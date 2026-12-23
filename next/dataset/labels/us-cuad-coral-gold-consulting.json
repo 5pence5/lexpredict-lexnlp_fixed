@@ -1,0 +1,6618 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-coral-gold-consulting",
+ "language": "en",
+ "title": "CORALGOLDRESOURCES,LTD 05 28 2020-EX-4.1-CONSULTING AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "consulting",
+ "split": "dev",
+ "group": "cuad-coralgoldresourcesltd",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "909f4a9d8ca8ef197dcf0c99f79cc682ea5b3df022f07c1b295da82deb4cd8b8",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "ENGAGEMENT OF CONSULTANT",
+   "at": {
+    "start": 1533,
+    "end": 1834,
+    "quote": "1. ENGAGEMENT OF CONSULTANT\n\n1.1 The Company hereby appoints and engages the Consultant as a consultant with respect to the Services (as defined below) and the Consultant hereby accepts such appointment and engagement by the Company, all upon and subject to the terms and conditions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 1562,
+    "end": 1834,
+    "quote": "1.1 The Company hereby appoints and engages the Consultant as a consultant with respect to the Services (as defined below) and the Consultant hereby accepts such appointment and engagement by the Company, all upon and subject to the terms and conditions of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "SERVICES OF CONSULTANT",
+   "at": {
+    "start": 1836,
+    "end": 2603,
+    "quote": "2. SERVICES OF CONSULTANT\n\n2.1 During the Term (as defined below), the Consultant shall provide to the Company advisory and consulting services as more particularly set forth in Schedule \"A\" or as the Company may request from time to time (collectively, the \"Services\").\n\n-1-\n\n\n\n\n\n2.2 The Consultant shall at all times and in all respects do its utmost to enhance and develop the business interests and welfareof the Company.\n\n2.3 The Consultant shall be subject to such supervision as may be imposed by the Company in its sole discretion, and the Consultant shall furnish regular reports and any other data and information relating to the Services as may, from time to time, be requested by the Company.\n\n2.4 The Consultant shall provide its services to the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 1863,
+    "end": 2111,
+    "quote": "2.1 During the Term (as defined below), the Consultant shall provide to the Company advisory and consulting services as more particularly set forth in Schedule \"A\" or as the Company may request from time to time (collectively, the \"Services\").\n\n-1-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2117,
+    "end": 2261,
+    "quote": "2.2 The Consultant shall at all times and in all respects do its utmost to enhance and develop the business interests and welfareof the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2263,
+    "end": 2540,
+    "quote": "2.3 The Consultant shall be subject to such supervision as may be imposed by the Company in its sole discretion, and the Consultant shall furnish regular reports and any other data and information relating to the Services as may, from time to time, be requested by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 2542,
+    "end": 2603,
+    "quote": "2.4 The Consultant shall provide its services to the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "FEES",
+   "at": {
+    "start": 2605,
+    "end": 3511,
+    "quote": "3. FEES\n\n3.1 The Company will pay the Consultant basic remuneration for its services in the sum of $10,000 per month (the \"Consulting Fee\") commencing on the 1st day of February, 2020, and payable on the last day of each month thereafter up to and including the 31st day of January, 2025, together with any such increments thereto as the Compensation Committee of the Board of Directors of the Company may from time to time determine. In addition, the Company will pay to the Consultant all reasonable expenses of the Consultant as agreed to from time to time which are incurred by the Consultant in delivery of the Services, based on monthly invoices submitted to the Company, including copies of all paid receipts; plus harmonized sales taxes or goods and services taxes, as the case may be, in addition to the Consulting Fees, which taxes will be remitted by the Consultant to the Canada Revenue Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 2614,
+    "end": 3511,
+    "quote": "3.1 The Company will pay the Consultant basic remuneration for its services in the sum of $10,000 per month (the \"Consulting Fee\") commencing on the 1st day of February, 2020, and payable on the last day of each month thereafter up to and including the 31st day of January, 2025, together with any such increments thereto as the Compensation Committee of the Board of Directors of the Company may from time to time determine. In addition, the Company will pay to the Consultant all reasonable expenses of the Consultant as agreed to from time to time which are incurred by the Consultant in delivery of the Services, based on monthly invoices submitted to the Company, including copies of all paid receipts; plus harmonized sales taxes or goods and services taxes, as the case may be, in addition to the Consulting Fees, which taxes will be remitted by the Consultant to the Canada Revenue Agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "TERM AND RENEWAL",
+   "at": {
+    "start": 3513,
+    "end": 4017,
+    "quote": "4. TERM AND RENEWAL\n\n4.1 During the term of this Agreement, the Consultant shall provide its Services to the Company through its Principal, and the Consultant shall ensure that the Principal will be available to provide such Services to the Company in a timely manner.\n\n4.2 The term of this Agreement is for a period of five (5) years (the \"Term\") commencing on the Effective Date and, unless terminated earlier in accordance with the termination provisions of this Agreement, ending on January 31, 2025."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 3534,
+    "end": 3781,
+    "quote": "4.1 During the term of this Agreement, the Consultant shall provide its Services to the Company through its Principal, and the Consultant shall ensure that the Principal will be available to provide such Services to the Company in a timely manner."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 3783,
+    "end": 4017,
+    "quote": "4.2 The term of this Agreement is for a period of five (5) years (the \"Term\") commencing on the Effective Date and, unless terminated earlier in accordance with the termination provisions of this Agreement, ending on January 31, 2025."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "TERMINATION",
+   "at": {
+    "start": 4019,
+    "end": 7261,
+    "quote": "5. TERMINATION\n\n5.1 This Agreement can be terminated at any time prior to the expiry of the Term, as follows: (a) by the Consultant electing to give the Company not less than 3 months prior notice of such termination;\n\n(b) by the Company electing to give the Consultant 3 months prior notice of such termination along with a termination payment equal to the annual Consulting Fee;\n\n(c) by the Consultant electing to give the Company notice, in the event that there occurs a Change of Control (as defined below) within six (6) months of the effective date of such Change of Control, and if the Consultant so elects to terminate this Agreement, then the Consultant will be immediately entitled to a termination payment equal to CDN$750,000; and\n\n-2-\n\n\n\n\n\n(d) For the purpose of this clause, a Change of Control shall be deemed to have occurred when: (i) any person, entity or group becomes the beneficial owner of 20% or more of the combined voting power of the Company's then outstanding voting securities entitled to vote generally in the election of directors, and such person, entity or group uses such effective voting control to change a majority of the Board of Directors of the Company, either all at once or through any series of elections and appointments when considered together; or\n\n(ii) completion of the sale or other disposition by the Company of all or substantially all of the Company's assets or a reorganization or merger or consolidation of the Company with any other entity or corporation, other than: (A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or\n\n(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor. 5.2 On any termination of this Agreement under Section 5.l (a), (b), or (c) all outstanding stock options granted to the Consultant shall be exercisable in accordance with the terms of the option agreements covering such grants. If there is any inconsistency between the terms of this Agreement and the terms of any stock option agreement governing the grant of any stock options to the Consultant or the Principal, then the terms of such stock option agreement shall prevail.\n\n5.3 This Agreement and the Term shall terminate automatically, without any prior notice or any payment to the Consultant, inthe event that: a. the five year Term expires on January 31, 2025;\n\nb. the Consultant should no longer be able to provide the Services through the Principal for any reason;\n\nc. upon the death or permanent incapacity of the Principal; or\n\nd. The Consultant commits any material breach of this Agreement which breach is not remedied within 30 days after notice to the Consultant of such breach."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 4035,
+    "end": 6266,
+    "quote": "5.1 This Agreement can be terminated at any time prior to the expiry of the Term, as follows: (a) by the Consultant electing to give the Company not less than 3 months prior notice of such termination;\n\n(b) by the Company electing to give the Consultant 3 months prior notice of such termination along with a termination payment equal to the annual Consulting Fee;\n\n(c) by the Consultant electing to give the Company notice, in the event that there occurs a Change of Control (as defined below) within six (6) months of the effective date of such Change of Control, and if the Consultant so elects to terminate this Agreement, then the Consultant will be immediately entitled to a termination payment equal to CDN$750,000; and\n\n-2-\n\n\n\n\n\n(d) For the purpose of this clause, a Change of Control shall be deemed to have occurred when: (i) any person, entity or group becomes the beneficial owner of 20% or more of the combined voting power of the Company's then outstanding voting securities entitled to vote generally in the election of directors, and such person, entity or group uses such effective voting control to change a majority of the Board of Directors of the Company, either all at once or through any series of elections and appointments when considered together; or\n\n(ii) completion of the sale or other disposition by the Company of all or substantially all of the Company's assets or a reorganization or merger or consolidation of the Company with any other entity or corporation, other than: (A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or\n\n(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(a)",
+   "label": "5.1(a)",
+   "parent": "c5.1",
+   "at": {
+    "start": 4129,
+    "end": 4236,
+    "quote": "(a) by the Consultant electing to give the Company not less than 3 months prior notice of such termination;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(b)",
+   "label": "5.1(b)",
+   "parent": "c5.1",
+   "at": {
+    "start": 4238,
+    "end": 4399,
+    "quote": "(b) by the Company electing to give the Consultant 3 months prior notice of such termination along with a termination payment equal to the annual Consulting Fee;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(c)",
+   "label": "5.1(c)",
+   "parent": "c5.1",
+   "at": {
+    "start": 4401,
+    "end": 4766,
+    "quote": "(c) by the Consultant electing to give the Company notice, in the event that there occurs a Change of Control (as defined below) within six (6) months of the effective date of such Change of Control, and if the Consultant so elects to terminate this Agreement, then the Consultant will be immediately entitled to a termination payment equal to CDN$750,000; and\n\n-2-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(d)",
+   "label": "5.1(d)",
+   "parent": "c5.1",
+   "at": {
+    "start": 4772,
+    "end": 6266,
+    "quote": "(d) For the purpose of this clause, a Change of Control shall be deemed to have occurred when: (i) any person, entity or group becomes the beneficial owner of 20% or more of the combined voting power of the Company's then outstanding voting securities entitled to vote generally in the election of directors, and such person, entity or group uses such effective voting control to change a majority of the Board of Directors of the Company, either all at once or through any series of elections and appointments when considered together; or\n\n(ii) completion of the sale or other disposition by the Company of all or substantially all of the Company's assets or a reorganization or merger or consolidation of the Company with any other entity or corporation, other than: (A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or\n\n(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(d)(i)",
+   "label": "5.1(d)(i)",
+   "parent": "c5.1(d)",
+   "at": {
+    "start": 4867,
+    "end": 5311,
+    "quote": "(i) any person, entity or group becomes the beneficial owner of 20% or more of the combined voting power of the Company's then outstanding voting securities entitled to vote generally in the election of directors, and such person, entity or group uses such effective voting control to change a majority of the Board of Directors of the Company, either all at once or through any series of elections and appointments when considered together; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(d)(ii)",
+   "label": "5.1(d)(ii)",
+   "parent": "c5.1(d)",
+   "at": {
+    "start": 5313,
+    "end": 6266,
+    "quote": "(ii) completion of the sale or other disposition by the Company of all or substantially all of the Company's assets or a reorganization or merger or consolidation of the Company with any other entity or corporation, other than: (A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or\n\n(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(d)(ii)(A)",
+   "label": "5.1(d)(ii)(A)",
+   "parent": "c5.1(d)(ii)",
+   "at": {
+    "start": 5541,
+    "end": 5993,
+    "quote": "(A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1(d)(ii)(B)",
+   "label": "5.1(d)(ii)(B)",
+   "parent": "c5.1(d)(ii)",
+   "at": {
+    "start": 5995,
+    "end": 6266,
+    "quote": "(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": {
+    "start": 6267,
+    "end": 6743,
+    "quote": "5.2 On any termination of this Agreement under Section 5.l (a), (b), or (c) all outstanding stock options granted to the Consultant shall be exercisable in accordance with the terms of the option agreements covering such grants. If there is any inconsistency between the terms of this Agreement and the terms of any stock option agreement governing the grant of any stock options to the Consultant or the Principal, then the terms of such stock option agreement shall prevail."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": {
+    "start": 6745,
+    "end": 7261,
+    "quote": "5.3 This Agreement and the Term shall terminate automatically, without any prior notice or any payment to the Consultant, inthe event that: a. the five year Term expires on January 31, 2025;\n\nb. the Consultant should no longer be able to provide the Services through the Principal for any reason;\n\nc. upon the death or permanent incapacity of the Principal; or\n\nd. The Consultant commits any material breach of this Agreement which breach is not remedied within 30 days after notice to the Consultant of such breach."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3.a",
+   "label": "5.3.a",
+   "parent": "c5.3",
+   "at": {
+    "start": 6885,
+    "end": 6935,
+    "quote": "a. the five year Term expires on January 31, 2025;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3.b",
+   "label": "5.3.b",
+   "parent": "c5.3",
+   "at": {
+    "start": 6937,
+    "end": 7041,
+    "quote": "b. the Consultant should no longer be able to provide the Services through the Principal for any reason;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3.c",
+   "label": "5.3.c",
+   "parent": "c5.3",
+   "at": {
+    "start": 7043,
+    "end": 7105,
+    "quote": "c. upon the death or permanent incapacity of the Principal; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.3.d",
+   "label": "5.3.d",
+   "parent": "c5.3",
+   "at": {
+    "start": 7107,
+    "end": 7261,
+    "quote": "d. The Consultant commits any material breach of this Agreement which breach is not remedied within 30 days after notice to the Consultant of such breach."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "CONFIDENTIALITY",
+   "at": {
+    "start": 7262,
+    "end": 12275,
+    "quote": "6. CONFIDENTIALITY\n\n6.1 The Consultant acknowledges and agrees that in the performance of its obligations under this Agreement, it may obtain knowledge of Confidential Information (as defined below) relating to the business or affairs of the Company or its affiliated companies (the \"Affiliated Companies\").\n\n-3-\n\n\n\n\n\nThe Consultant and the Principal shall not, without the prior written consent of the Company, either during the Term or at any time thereafter: (a) use or disclose any Confidential Information outside of the Company or the Affiliated Companies;\n\n(b) except in undertaking the Services, remove or aid in the removal from the premises of the Company or any of the Affiliated Companies any Confidential Information or any property or material relating thereto; or\n\n(c) use the Confidential Information for any purpose other than in performing the Services. 6.2 The Consultant shall exercise a reasonable degree of care in safeguarding the aforementioned Confidential Information against loss, theft, or other inadvertent disclosure, and further agrees to take all reasonable steps necessary to ensure the maintenance of confidentiality.\n\n6.3 Upon the termination of this Agreement, or upon the Company's earlier request, the Consultant and the Principal shall promptly deliver to the Company all of the Confidential Information that the Consultant and the Principal may have in their possession or control.\n\n6.4 In this Agreement, \"Confidential Information\" shall mean any information or knowledge including, without limitation, any document, materials, know how, discovery, strategy, method, idea, client list, marketing strategy or employee compensation, or copies or adaptations thereof, that relates to the business or affairs of the Company and I or the Affiliated Companies; and is private or confidential in that it is not generally known or available to the public. Without limiting the generality of the forgoing \"Confidential Information\" will include: (a) information regarding the Company and the Affiliated Companies' business operations, methods and practices, including marketing strategies, product pricing, margins and hourly rates for staff, costs and all information regarding the financial affairs of the Company and the Affiliated Companies;\n\n(b) all information related to the mineral exploration interests of the Company and the Affiliated Companies including maps, data, records, reports, technical studies, drill hole logs, calculations, opinions, charts, drawings, sketches, plans, documents, summaries, memoranda, analysis and all geological or technical information;\n\n(c) all information related to the properties, projects, facilities, equipment and other assets used in the business of the Company and the Affiliated Companies, and all information related to the exploration or development of (or potential exploration or development of) the Company and the Affiliated Companies' properties or projects, including without limitation any properties or projects in respect of which the Company has made any application or is in any negotiations for the acquisition of an ownership, leasehold or other interest in;\n\n(d) terms of the Company and the Affiliated Companies' relationship with, its investors, (if not otherwise publically available), partners, clients, suppliers of products or services, and the Company and the Affiliated Companies' referral sources;\n\n(e) all information concerning exploration, financing or other business opportunities of the Company and the Affiliated Companies, including all projects, ventures or joint ventures considered by the Company and the Affiliated Companies, whether or not pursued; and\n\n-4-\n\n\n\n\n\n(f) all trade secrets or other confidential or proprietary information of the Company and the Affiliated Companies including, business plans, concepts, techniques, processes, designs, data, software programs, formula, development or experimental work, work in process or other know-how.\n\n(g) Confidential Information shall specifically not include anything that:\n\n(h) is in or enters lawfully into the public domain other than as a result of a disclosure by the Consultant or the Principal;\n\n(i) becomes available to the Consultant on a non-confidential basis from a source other than the Company or the affiliated Companies, or any of its representatives, and that source was not under any obligation of confidentiality; or\n\n(j) the Consultant is required to disclose pursuant to an order of a court of competent jurisdiction or by the operation of law; provided that, the Consultant provides prompt prior written notice to the Company of such required disclosure and of the action which is proposed to be taken in response. In such an event, and only after the Consultant shall have made a reasonable effort to obtain a protective order or other reliable assurance affording such information confidential treatment, the Consultant shall furnish only that portion of the Confidential Information which it is required to disclose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 7282,
+    "end": 8133,
+    "quote": "6.1 The Consultant acknowledges and agrees that in the performance of its obligations under this Agreement, it may obtain knowledge of Confidential Information (as defined below) relating to the business or affairs of the Company or its affiliated companies (the \"Affiliated Companies\").\n\n-3-\n\n\n\n\n\nThe Consultant and the Principal shall not, without the prior written consent of the Company, either during the Term or at any time thereafter: (a) use or disclose any Confidential Information outside of the Company or the Affiliated Companies;\n\n(b) except in undertaking the Services, remove or aid in the removal from the premises of the Company or any of the Affiliated Companies any Confidential Information or any property or material relating thereto; or\n\n(c) use the Confidential Information for any purpose other than in performing the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1(a)",
+   "label": "6.1(a)",
+   "parent": "c6.1",
+   "at": {
+    "start": 7724,
+    "end": 7824,
+    "quote": "(a) use or disclose any Confidential Information outside of the Company or the Affiliated Companies;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1(b)",
+   "label": "6.1(b)",
+   "parent": "c6.1",
+   "at": {
+    "start": 7826,
+    "end": 8040,
+    "quote": "(b) except in undertaking the Services, remove or aid in the removal from the premises of the Company or any of the Affiliated Companies any Confidential Information or any property or material relating thereto; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1(c)",
+   "label": "6.1(c)",
+   "parent": "c6.1",
+   "at": {
+    "start": 8042,
+    "end": 8133,
+    "quote": "(c) use the Confidential Information for any purpose other than in performing the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 8134,
+    "end": 8413,
+    "quote": "6.2 The Consultant shall exercise a reasonable degree of care in safeguarding the aforementioned Confidential Information against loss, theft, or other inadvertent disclosure, and further agrees to take all reasonable steps necessary to ensure the maintenance of confidentiality."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 8415,
+    "end": 8683,
+    "quote": "6.3 Upon the termination of this Agreement, or upon the Company's earlier request, the Consultant and the Principal shall promptly deliver to the Company all of the Confidential Information that the Consultant and the Principal may have in their possession or control."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 8685,
+    "end": 12275,
+    "quote": "6.4 In this Agreement, \"Confidential Information\" shall mean any information or knowledge including, without limitation, any document, materials, know how, discovery, strategy, method, idea, client list, marketing strategy or employee compensation, or copies or adaptations thereof, that relates to the business or affairs of the Company and I or the Affiliated Companies; and is private or confidential in that it is not generally known or available to the public. Without limiting the generality of the forgoing \"Confidential Information\" will include: (a) information regarding the Company and the Affiliated Companies' business operations, methods and practices, including marketing strategies, product pricing, margins and hourly rates for staff, costs and all information regarding the financial affairs of the Company and the Affiliated Companies;\n\n(b) all information related to the mineral exploration interests of the Company and the Affiliated Companies including maps, data, records, reports, technical studies, drill hole logs, calculations, opinions, charts, drawings, sketches, plans, documents, summaries, memoranda, analysis and all geological or technical information;\n\n(c) all information related to the properties, projects, facilities, equipment and other assets used in the business of the Company and the Affiliated Companies, and all information related to the exploration or development of (or potential exploration or development of) the Company and the Affiliated Companies' properties or projects, including without limitation any properties or projects in respect of which the Company has made any application or is in any negotiations for the acquisition of an ownership, leasehold or other interest in;\n\n(d) terms of the Company and the Affiliated Companies' relationship with, its investors, (if not otherwise publically available), partners, clients, suppliers of products or services, and the Company and the Affiliated Companies' referral sources;\n\n(e) all information concerning exploration, financing or other business opportunities of the Company and the Affiliated Companies, including all projects, ventures or joint ventures considered by the Company and the Affiliated Companies, whether or not pursued; and\n\n-4-\n\n\n\n\n\n(f) all trade secrets or other confidential or proprietary information of the Company and the Affiliated Companies including, business plans, concepts, techniques, processes, designs, data, software programs, formula, development or experimental work, work in process or other know-how.\n\n(g) Confidential Information shall specifically not include anything that:\n\n(h) is in or enters lawfully into the public domain other than as a result of a disclosure by the Consultant or the Principal;\n\n(i) becomes available to the Consultant on a non-confidential basis from a source other than the Company or the affiliated Companies, or any of its representatives, and that source was not under any obligation of confidentiality; or\n\n(j) the Consultant is required to disclose pursuant to an order of a court of competent jurisdiction or by the operation of law; provided that, the Consultant provides prompt prior written notice to the Company of such required disclosure and of the action which is proposed to be taken in response. In such an event, and only after the Consultant shall have made a reasonable effort to obtain a protective order or other reliable assurance affording such information confidential treatment, the Consultant shall furnish only that portion of the Confidential Information which it is required to disclose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(a)",
+   "label": "6.4(a)",
+   "parent": "c6.4",
+   "at": {
+    "start": 9240,
+    "end": 9539,
+    "quote": "(a) information regarding the Company and the Affiliated Companies' business operations, methods and practices, including marketing strategies, product pricing, margins and hourly rates for staff, costs and all information regarding the financial affairs of the Company and the Affiliated Companies;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(b)",
+   "label": "6.4(b)",
+   "parent": "c6.4",
+   "at": {
+    "start": 9541,
+    "end": 9871,
+    "quote": "(b) all information related to the mineral exploration interests of the Company and the Affiliated Companies including maps, data, records, reports, technical studies, drill hole logs, calculations, opinions, charts, drawings, sketches, plans, documents, summaries, memoranda, analysis and all geological or technical information;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(c)",
+   "label": "6.4(c)",
+   "parent": "c6.4",
+   "at": {
+    "start": 9873,
+    "end": 10418,
+    "quote": "(c) all information related to the properties, projects, facilities, equipment and other assets used in the business of the Company and the Affiliated Companies, and all information related to the exploration or development of (or potential exploration or development of) the Company and the Affiliated Companies' properties or projects, including without limitation any properties or projects in respect of which the Company has made any application or is in any negotiations for the acquisition of an ownership, leasehold or other interest in;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(d)",
+   "label": "6.4(d)",
+   "parent": "c6.4",
+   "at": {
+    "start": 10420,
+    "end": 10667,
+    "quote": "(d) terms of the Company and the Affiliated Companies' relationship with, its investors, (if not otherwise publically available), partners, clients, suppliers of products or services, and the Company and the Affiliated Companies' referral sources;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(e)",
+   "label": "6.4(e)",
+   "parent": "c6.4",
+   "at": {
+    "start": 10669,
+    "end": 10939,
+    "quote": "(e) all information concerning exploration, financing or other business opportunities of the Company and the Affiliated Companies, including all projects, ventures or joint ventures considered by the Company and the Affiliated Companies, whether or not pursued; and\n\n-4-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(f)",
+   "label": "6.4(f)",
+   "parent": "c6.4",
+   "at": {
+    "start": 10945,
+    "end": 11231,
+    "quote": "(f) all trade secrets or other confidential or proprietary information of the Company and the Affiliated Companies including, business plans, concepts, techniques, processes, designs, data, software programs, formula, development or experimental work, work in process or other know-how."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(g)",
+   "label": "6.4(g)",
+   "parent": "c6.4",
+   "at": {
+    "start": 11233,
+    "end": 11307,
+    "quote": "(g) Confidential Information shall specifically not include anything that:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(h)",
+   "label": "6.4(h)",
+   "parent": "c6.4",
+   "at": {
+    "start": 11309,
+    "end": 11435,
+    "quote": "(h) is in or enters lawfully into the public domain other than as a result of a disclosure by the Consultant or the Principal;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(i)",
+   "label": "6.4(i)",
+   "parent": "c6.4",
+   "at": {
+    "start": 11437,
+    "end": 11669,
+    "quote": "(i) becomes available to the Consultant on a non-confidential basis from a source other than the Company or the affiliated Companies, or any of its representatives, and that source was not under any obligation of confidentiality; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4(j)",
+   "label": "6.4(j)",
+   "parent": "c6.4",
+   "at": {
+    "start": 11671,
+    "end": 12275,
+    "quote": "(j) the Consultant is required to disclose pursuant to an order of a court of competent jurisdiction or by the operation of law; provided that, the Consultant provides prompt prior written notice to the Company of such required disclosure and of the action which is proposed to be taken in response. In such an event, and only after the Consultant shall have made a reasonable effort to obtain a protective order or other reliable assurance affording such information confidential treatment, the Consultant shall furnish only that portion of the Confidential Information which it is required to disclose."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "NON-SOLICITATION",
+   "at": {
+    "start": 12276,
+    "end": 13353,
+    "quote": "7. NON-SOLICITATION\n\n7.1 The Consultant covenants, undertakes and agrees with the Company that during the Term and for a period of one year from the date of expiration or termination of this Agreement for any reason whatsoever, it shall not, on its own behalf or on behalf of any person, whether directly or indirectly, in any capacity whatsoever, offer employment to or solicit the employment of or otherwise entice away from the employment of the Company or any of the Affiliated Companies, any individual who is employed or engaged by the Company or any of the Affiliated Companies at the date of expiration or termination of this Agreement or who was employed or engaged by the Company or any of the Affiliated Companies, within the one year period immediately preceding the date of expiration or termination of this Agreement, as applicable.\n\n7.2 The Consultant acknowledges and agrees that the above restriction on non-solicitation is reasonable and necessary for the proper protection of the businesses, property and goodwill of the Company and the Affiliated Companies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 12297,
+    "end": 13122,
+    "quote": "7.1 The Consultant covenants, undertakes and agrees with the Company that during the Term and for a period of one year from the date of expiration or termination of this Agreement for any reason whatsoever, it shall not, on its own behalf or on behalf of any person, whether directly or indirectly, in any capacity whatsoever, offer employment to or solicit the employment of or otherwise entice away from the employment of the Company or any of the Affiliated Companies, any individual who is employed or engaged by the Company or any of the Affiliated Companies at the date of expiration or termination of this Agreement or who was employed or engaged by the Company or any of the Affiliated Companies, within the one year period immediately preceding the date of expiration or termination of this Agreement, as applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 13124,
+    "end": 13353,
+    "quote": "7.2 The Consultant acknowledges and agrees that the above restriction on non-solicitation is reasonable and necessary for the proper protection of the businesses, property and goodwill of the Company and the Affiliated Companies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "DISCLOSURE AND ASSIGNMENT OF PROJECTS AND WORKS",
+   "at": {
+    "start": 13355,
+    "end": 14702,
+    "quote": "8. DISCLOSURE AND ASSIGNMENT OF PROJECTS AND WORKS\n\n8.1 The Consultant agrees that all discoveries, maps, technical studies, plans, spreadsheets, documents, inventions, copyright, software, improvements, know-how or other intellectual property, whether or not patentable or copyrightable, created by the Consultant during the Term of this Agreement pertaining to any service, matter, thing, process or method related to this Agreement (the \"Works\") will be the sole and absolute property of the Company. The Consultant will keep and maintain adequate and current written records of all Works made, which records will be available at all times to the Company and will remain the sole property of the Company.\n\n8.2 The Consultant will assist the Company in obtaining and enforcing, for the Company's own benefit, patents, copyrights and any other protections in any and all countries for any and all Works made by the Consultant (in whole or in part) the rights to which belong to or have been assigned to the Company. The Consultant agrees, upon request, to execute all applications, assignments, instruments and papers and perform all acts that the Company or its counsel may deem necessary or desirable to obtain any and all patents, copyrights or other protection in such Works and otherwise to protect the interests of the Company therein.\n\n-5-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 13407,
+    "end": 14062,
+    "quote": "8.1 The Consultant agrees that all discoveries, maps, technical studies, plans, spreadsheets, documents, inventions, copyright, software, improvements, know-how or other intellectual property, whether or not patentable or copyrightable, created by the Consultant during the Term of this Agreement pertaining to any service, matter, thing, process or method related to this Agreement (the \"Works\") will be the sole and absolute property of the Company. The Consultant will keep and maintain adequate and current written records of all Works made, which records will be available at all times to the Company and will remain the sole property of the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 14064,
+    "end": 14702,
+    "quote": "8.2 The Consultant will assist the Company in obtaining and enforcing, for the Company's own benefit, patents, copyrights and any other protections in any and all countries for any and all Works made by the Consultant (in whole or in part) the rights to which belong to or have been assigned to the Company. The Consultant agrees, upon request, to execute all applications, assignments, instruments and papers and perform all acts that the Company or its counsel may deem necessary or desirable to obtain any and all patents, copyrights or other protection in such Works and otherwise to protect the interests of the Company therein.\n\n-5-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "COMPLIANCE WITH LAWS",
+   "at": {
+    "start": 14708,
+    "end": 14905,
+    "quote": "9. COMPLIANCE WITH LAWS\n\n9.1 The Services undertaken by the Consultant under this Agreement shall be in full compliance with all applicable laws andconsistent with a high degree of business ethics."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 14733,
+    "end": 14905,
+    "quote": "9.1 The Services undertaken by the Consultant under this Agreement shall be in full compliance with all applicable laws andconsistent with a high degree of business ethics."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "INDEMNIFICATION",
+   "at": {
+    "start": 14907,
+    "end": 16519,
+    "quote": "10. INDEMNIFICATION\n\n10.1 The Consultant shall indemnify and save harmless the Company for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Company arising out of third party claims relating to the presence or activities of the Consultant or its representatives in performing the Services to the extent that such losses, damages, costs or other amounts are caused by: (a) any breach of the Consultant's obligation in Section 9 herein; and\n\n(b) any negligence, willful misconduct or fraud on the part of the Consultant in performing the Services. 10.2 Subject to the Consultant's obligation to indemnify the Company under this Section 10, and provided that the Consultant has not breached Section 9, the Company shall indemnify and save harmless the Consultant for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Consultant arising out of third party claims relating to the presence or activities of the Consultant and/or its representatives in performing the Services to the extent that such losses, damages, costs or other amounts are caused by the negligence, willful misconduct or fraud on the part of the Company.\n\n10.3 Neither the Company nor the Consultant shall be liable for any consequential loss, including but not limited to, claims for loss of profit, revenue or capital, loss of use of utilities, equipment or facilities, down-time cost, service interruption, cost of money, injury or damage of any character whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 14928,
+    "end": 15541,
+    "quote": "10.1 The Consultant shall indemnify and save harmless the Company for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Company arising out of third party claims relating to the presence or activities of the Consultant or its representatives in performing the Services to the extent that such losses, damages, costs or other amounts are caused by: (a) any breach of the Consultant's obligation in Section 9 herein; and\n\n(b) any negligence, willful misconduct or fraud on the part of the Consultant in performing the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1(a)",
+   "label": "10.1(a)",
+   "parent": "c10.1",
+   "at": {
+    "start": 15364,
+    "end": 15434,
+    "quote": "(a) any breach of the Consultant's obligation in Section 9 herein; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1(b)",
+   "label": "10.1(b)",
+   "parent": "c10.1",
+   "at": {
+    "start": 15436,
+    "end": 15541,
+    "quote": "(b) any negligence, willful misconduct or fraud on the part of the Consultant in performing the Services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": {
+    "start": 15542,
+    "end": 16203,
+    "quote": "10.2 Subject to the Consultant's obligation to indemnify the Company under this Section 10, and provided that the Consultant has not breached Section 9, the Company shall indemnify and save harmless the Consultant for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Consultant arising out of third party claims relating to the presence or activities of the Consultant and/or its representatives in performing the Services to the extent that such losses, damages, costs or other amounts are caused by the negligence, willful misconduct or fraud on the part of the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": {
+    "start": 16205,
+    "end": 16519,
+    "quote": "10.3 Neither the Company nor the Consultant shall be liable for any consequential loss, including but not limited to, claims for loss of profit, revenue or capital, loss of use of utilities, equipment or facilities, down-time cost, service interruption, cost of money, injury or damage of any character whatsoever."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "REMEDIES",
+   "at": {
+    "start": 16521,
+    "end": 17786,
+    "quote": "11. REMEDIES\n\n11.1 The Consultant acknowledges and agrees that any breach of this Agreement by it could cause irreparable damage to the Company and I or the Affiliated Companies and that in the event of a breach by the Consultant, the Company shall have in addition to any and all other remedies at law or in equity, the right to an injunction, specific performance or other equitable relief to prevent any violation by the Consultant of any of the provisions of this Agreement. In the event of any such dispute, the Consultant agrees that the Company shall be entitled, without showing actual damages, to a temporary or permanent injunction restraining conduct of the Consultant pending a determination of such dispute and that no bond or other security shall be required from the Company in connection therewith. The Consultant acknowledges and agrees that the remedies of the Company specified in this Agreement are in addition to and not in substitution for any other rights and remedies of the Company at law or in equity and that all such rights and remedies are cumulative and not alternative or exclusive of any other rights or remedies and that the Company may have recourse to any one or more of its available rights and remedies as it shall see fit.\n\n-6-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 16535,
+    "end": 17786,
+    "quote": "11.1 The Consultant acknowledges and agrees that any breach of this Agreement by it could cause irreparable damage to the Company and I or the Affiliated Companies and that in the event of a breach by the Consultant, the Company shall have in addition to any and all other remedies at law or in equity, the right to an injunction, specific performance or other equitable relief to prevent any violation by the Consultant of any of the provisions of this Agreement. In the event of any such dispute, the Consultant agrees that the Company shall be entitled, without showing actual damages, to a temporary or permanent injunction restraining conduct of the Consultant pending a determination of such dispute and that no bond or other security shall be required from the Company in connection therewith. The Consultant acknowledges and agrees that the remedies of the Company specified in this Agreement are in addition to and not in substitution for any other rights and remedies of the Company at law or in equity and that all such rights and remedies are cumulative and not alternative or exclusive of any other rights or remedies and that the Company may have recourse to any one or more of its available rights and remedies as it shall see fit.\n\n-6-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "RELATIONSHIP",
+   "at": {
+    "start": 17792,
+    "end": 19759,
+    "quote": "12. RELATIONSHIP\n\n12.1 The Company and Consultant each acknowledge and agree that the only relationship of the Consultant to the Company created by this Agreement shall for all purposes be that of a contractor, and all persons employed or engaged by the Consultant, including David Wolfin in connection herewith shall for all purposes be considered to be employed or engaged, as applicable, by the Consultant and not by the Company. The Company shall have no obligation whatsoever to pay or compensate the Consultant and/or any representative of the Consultant including David Wolfin, for taxes of any kind whatsoever that arise out of or with respect to any Consulting Fee, or any other fee, remuneration or compensation provided to the Consultant under this Agreement.\n\n12.2 The Consultant shall fully indemnify and hold harmless the Company from and against all assessments, claims, liabilities, costs, expenses and damages that the Company and I or any of the Affiliated Companies may suffer or incur with respect to any such taxes or benefits. For greater clarity, the Consultant is solely responsible for the deduction and remissions of income tax, pension and employment insurance in respect of any employees retained by the Consultant to perform the services under this Agreement. Furthermore, if these amounts are not remitted, the Consultant will, in addition to any other provision under this Agreement, indemnify and hold harmless the Company, its subsidiaries, affiliates and their respective directors and officers from and against any claim for taxes, penalties and for withholding of funds by the applicable tax, worker's compensation, employment standards and insurance agencies or any other government agency with respect to any amount found to be payable by the Company to such agency or commission in respect of the Consultant's provision of services under this Agreement, including any legal fees incurred by the Company in defending such claims."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 17810,
+    "end": 18562,
+    "quote": "12.1 The Company and Consultant each acknowledge and agree that the only relationship of the Consultant to the Company created by this Agreement shall for all purposes be that of a contractor, and all persons employed or engaged by the Consultant, including David Wolfin in connection herewith shall for all purposes be considered to be employed or engaged, as applicable, by the Consultant and not by the Company. The Company shall have no obligation whatsoever to pay or compensate the Consultant and/or any representative of the Consultant including David Wolfin, for taxes of any kind whatsoever that arise out of or with respect to any Consulting Fee, or any other fee, remuneration or compensation provided to the Consultant under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": {
+    "start": 18564,
+    "end": 19759,
+    "quote": "12.2 The Consultant shall fully indemnify and hold harmless the Company from and against all assessments, claims, liabilities, costs, expenses and damages that the Company and I or any of the Affiliated Companies may suffer or incur with respect to any such taxes or benefits. For greater clarity, the Consultant is solely responsible for the deduction and remissions of income tax, pension and employment insurance in respect of any employees retained by the Consultant to perform the services under this Agreement. Furthermore, if these amounts are not remitted, the Consultant will, in addition to any other provision under this Agreement, indemnify and hold harmless the Company, its subsidiaries, affiliates and their respective directors and officers from and against any claim for taxes, penalties and for withholding of funds by the applicable tax, worker's compensation, employment standards and insurance agencies or any other government agency with respect to any amount found to be payable by the Company to such agency or commission in respect of the Consultant's provision of services under this Agreement, including any legal fees incurred by the Company in defending such claims."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "SURVIVAL OF TERMS",
+   "at": {
+    "start": 19761,
+    "end": 20234,
+    "quote": "13. SURVIVAL OF TERMS\n\n13.l Sections 6 through 12, inclusive, and this Section 13, shall survive and remain in force notwithstanding the expiration or other termination of this Agreement for any reason whatsoever. Any expiration or termination of this Agreement shall be without prejudice to any rights and obligations of the parties hereto arising or existing up to the effective date of such expiration or termination, or any remedies of the parties with respect thereto."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": {
+    "start": 19784,
+    "end": 20234,
+    "quote": "13.l Sections 6 through 12, inclusive, and this Section 13, shall survive and remain in force notwithstanding the expiration or other termination of this Agreement for any reason whatsoever. Any expiration or termination of this Agreement shall be without prejudice to any rights and obligations of the parties hereto arising or existing up to the effective date of such expiration or termination, or any remedies of the parties with respect thereto."
+   },
+   "note": "Printed with a letter l for the last 1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "LIMITED AUTHORITY AS AGENT",
+   "at": {
+    "start": 20236,
+    "end": 20847,
+    "quote": "14. LIMITED AUTHORITY AS AGENT\n\n14.1 Unless otherwise agreed to in writing by the parties, the Consultant may not act as an agent of the Company; however, this does not and is not intended to restrict the powers of the Principal to act as President and Chief Executive Officer of the Company in any way. Without limiting the generality of the foregoing, the Consultant shall not commit or be entitled to commit the Company to any obligation whatsoever nor shall the Consultant incur or be entitled to incur any debt or liability whatsoever on behalf of the Company, except as otherwise agreed to by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": {
+    "start": 20268,
+    "end": 20847,
+    "quote": "14.1 Unless otherwise agreed to in writing by the parties, the Consultant may not act as an agent of the Company; however, this does not and is not intended to restrict the powers of the Principal to act as President and Chief Executive Officer of the Company in any way. Without limiting the generality of the foregoing, the Consultant shall not commit or be entitled to commit the Company to any obligation whatsoever nor shall the Consultant incur or be entitled to incur any debt or liability whatsoever on behalf of the Company, except as otherwise agreed to by the Company."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "NO ASSIGNMENT",
+   "at": {
+    "start": 20849,
+    "end": 21030,
+    "quote": "15. NO ASSIGNMENT\n\n15.1 Neither this Agreement nor any of the rights of any of the parties under this Agreement shall be assigned without thewritten consent of all the parties.\n\n-7-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "parent": "c15",
+   "at": {
+    "start": 20868,
+    "end": 21030,
+    "quote": "15.1 Neither this Agreement nor any of the rights of any of the parties under this Agreement shall be assigned without thewritten consent of all the parties.\n\n-7-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": {
+    "start": 21036,
+    "end": 21252,
+    "quote": "16. SUCCESSORS AND ASSIGNS\n\n16.1 The Agreement shall enure to the benefit of and be binding upon the parties and their respective heirs, executors,administrators, successors and permitted assigns, as the case may be."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "parent": "c16",
+   "at": {
+    "start": 21064,
+    "end": 21252,
+    "quote": "16.1 The Agreement shall enure to the benefit of and be binding upon the parties and their respective heirs, executors,administrators, successors and permitted assigns, as the case may be."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "WAIVER",
+   "at": {
+    "start": 21254,
+    "end": 21638,
+    "quote": "17. WAIVER\n\n17.1 Any waiver of any breach or default under this Agreement shall only be effective if in writing signed by the party against whom the waiver is sought to be enforced, and no waiver shall be implied by indulgence, delay or other act, omission or conduct. Any waiver shall only apply to the specific matter waived and only in the specific instance i n which it is waived."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "parent": "c17",
+   "at": {
+    "start": 21266,
+    "end": 21638,
+    "quote": "17.1 Any waiver of any breach or default under this Agreement shall only be effective if in writing signed by the party against whom the waiver is sought to be enforced, and no waiver shall be implied by indulgence, delay or other act, omission or conduct. Any waiver shall only apply to the specific matter waived and only in the specific instance i n which it is waived."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "GOVERNING LAWS",
+   "at": {
+    "start": 21640,
+    "end": 21994,
+    "quote": "18. GOVERNING LAWS\n\n18.1 Unless otherwise agreed to in writing by the parties, the Agreement shall be governed by and construed in accordance with the laws of the Province of British Columbia and the federal laws of Canada applicable therein, and the parties hereto submit and attorn to the jurisdiction of the courts of the Province of British Columbia."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "parent": "c18",
+   "at": {
+    "start": 21660,
+    "end": 21994,
+    "quote": "18.1 Unless otherwise agreed to in writing by the parties, the Agreement shall be governed by and construed in accordance with the laws of the Province of British Columbia and the federal laws of Canada applicable therein, and the parties hereto submit and attorn to the jurisdiction of the courts of the Province of British Columbia."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "FURTHER ASSURANCES",
+   "at": {
+    "start": 21996,
+    "end": 22442,
+    "quote": "19. FURTHER ASSURANCES\n\n19.1 Each of the parties shall, on request by the other party, execute and deliver or cause to be executed and delivered all such further documents and instruments and do all such further acts and things as the other party may reasonably require to evidence, carry out and give full effect to the terms, conditions, intent and meaning of this Agreement and to ensure the completion of the transactions contemplated hereby."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "parent": "c19",
+   "at": {
+    "start": 22020,
+    "end": 22442,
+    "quote": "19.1 Each of the parties shall, on request by the other party, execute and deliver or cause to be executed and delivered all such further documents and instruments and do all such further acts and things as the other party may reasonably require to evidence, carry out and give full effect to the terms, conditions, intent and meaning of this Agreement and to ensure the completion of the transactions contemplated hereby."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "NOTICES",
+   "at": {
+    "start": 22444,
+    "end": 23423,
+    "quote": "20. NOTICES\n\n20.1 All notices required or permitted under this Agreement shall be in writing and shall be given by delivering such notice or mailing such notice by pre-paid registered mail, by facsimile transmission or electronic mail to the addresses provided under the names of each party on the first page to this Agreement. Any such notice or other communication shall, if delivered, be deemed to have been given or made and received on the date delivered (or the next business day if the day of delivery is not a business day), and if mailed, shall be deemed to have been given or made and received on the fifth business day following the day on which it was so mailed and if faxed (with confirmation received) shall be deemed to have been given or made and received on the day on which it was so faxed (or the next business day if the day of sending is not a business day). The parties may give from time to time written notice of change of address in the manner aforesaid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20.1",
+   "label": "20.1",
+   "parent": "c20",
+   "at": {
+    "start": 22457,
+    "end": 23423,
+    "quote": "20.1 All notices required or permitted under this Agreement shall be in writing and shall be given by delivering such notice or mailing such notice by pre-paid registered mail, by facsimile transmission or electronic mail to the addresses provided under the names of each party on the first page to this Agreement. Any such notice or other communication shall, if delivered, be deemed to have been given or made and received on the date delivered (or the next business day if the day of delivery is not a business day), and if mailed, shall be deemed to have been given or made and received on the fifth business day following the day on which it was so mailed and if faxed (with confirmation received) shall be deemed to have been given or made and received on the day on which it was so faxed (or the next business day if the day of sending is not a business day). The parties may give from time to time written notice of change of address in the manner aforesaid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "CONSTRUCTION",
+   "at": {
+    "start": 23425,
+    "end": 25864,
+    "quote": "21. CONSTRUCTION\n\n21.1 In this Agreement, unless otherwise indicated: (a) \"Agreement\" means this Consulting Agreement;\n\n(b) the words \"include\", \"including\" or \"in particular\", when following any general term or statement, shall not be construed as limiting the general term or statement to the specific items or matters set forth or to similar items or matters, but rather as permitting the general term or statement to refer to all other items or matters that could reasonably fall within the broadest possible scope of the general term or statement;\n\n-8-\n\n\n\n\n\n(c) \"herein\", \"hereby\", \"hereunder\", \"hereof', \"hereto\" and words of similar import, refer to this Agreement as a whole and not to any particular Section of this Agreement;\n\n(d) a reference to a statute means that statute, as amended and in effect as of the date hereof, and includes each and every regulation and rule made thereunder and in effect as of the date hereof, and includes all amendments thereof given effect from time to time;\n\n(e) a reference to a Section means, unless the context otherwise requires, that specific Section in Agreement;\n\n(f) a reference to a \"consent\", \"notice\" or \"agreement\" means a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto;\n\n(g) where a word, term or phrase is defined herein, its derivatives or other grammatical forms have a corresponding meaning;\n\n(h) all words, other than defined terms, used in this Agreement, regardless of the number and gender in which they are used, shall be deemed and construed to include the singular or the plural and the masculine, feminine or body corporate, as the context may require;\n\n(i) time is of the essence;\n\n(j) in the event that any date on which any action is required to be taken hereunder by any of the parties hereto is not a business day, such action shall be required to be taken on the next succeeding day which is a business day;\n\n(k) references to a \"party\" or \"parties\" are references to a party or parties to this Agreement;\n\n(l) the headings in this Agreement form no part of this Agreement and shall be deemed to have been inserted for convenience only;\n\n(m) unless otherwise agreed to in writing by the parties, all dollar amount referred to herein are expressed in Canadian dollars; and\n\n(n) the Effective Date of this Agreement shall be February 1, 2020, despite the actual date of execution of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "parent": "c21",
+   "at": {
+    "start": 23443,
+    "end": 25864,
+    "quote": "21.1 In this Agreement, unless otherwise indicated: (a) \"Agreement\" means this Consulting Agreement;\n\n(b) the words \"include\", \"including\" or \"in particular\", when following any general term or statement, shall not be construed as limiting the general term or statement to the specific items or matters set forth or to similar items or matters, but rather as permitting the general term or statement to refer to all other items or matters that could reasonably fall within the broadest possible scope of the general term or statement;\n\n-8-\n\n\n\n\n\n(c) \"herein\", \"hereby\", \"hereunder\", \"hereof', \"hereto\" and words of similar import, refer to this Agreement as a whole and not to any particular Section of this Agreement;\n\n(d) a reference to a statute means that statute, as amended and in effect as of the date hereof, and includes each and every regulation and rule made thereunder and in effect as of the date hereof, and includes all amendments thereof given effect from time to time;\n\n(e) a reference to a Section means, unless the context otherwise requires, that specific Section in Agreement;\n\n(f) a reference to a \"consent\", \"notice\" or \"agreement\" means a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto;\n\n(g) where a word, term or phrase is defined herein, its derivatives or other grammatical forms have a corresponding meaning;\n\n(h) all words, other than defined terms, used in this Agreement, regardless of the number and gender in which they are used, shall be deemed and construed to include the singular or the plural and the masculine, feminine or body corporate, as the context may require;\n\n(i) time is of the essence;\n\n(j) in the event that any date on which any action is required to be taken hereunder by any of the parties hereto is not a business day, such action shall be required to be taken on the next succeeding day which is a business day;\n\n(k) references to a \"party\" or \"parties\" are references to a party or parties to this Agreement;\n\n(l) the headings in this Agreement form no part of this Agreement and shall be deemed to have been inserted for convenience only;\n\n(m) unless otherwise agreed to in writing by the parties, all dollar amount referred to herein are expressed in Canadian dollars; and\n\n(n) the Effective Date of this Agreement shall be February 1, 2020, despite the actual date of execution of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(a)",
+   "label": "21.1(a)",
+   "parent": "c21.1",
+   "at": {
+    "start": 23495,
+    "end": 23543,
+    "quote": "(a) \"Agreement\" means this Consulting Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(b)",
+   "label": "21.1(b)",
+   "parent": "c21.1",
+   "at": {
+    "start": 23545,
+    "end": 23982,
+    "quote": "(b) the words \"include\", \"including\" or \"in particular\", when following any general term or statement, shall not be construed as limiting the general term or statement to the specific items or matters set forth or to similar items or matters, but rather as permitting the general term or statement to refer to all other items or matters that could reasonably fall within the broadest possible scope of the general term or statement;\n\n-8-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(c)",
+   "label": "21.1(c)",
+   "parent": "c21.1",
+   "at": {
+    "start": 23988,
+    "end": 24160,
+    "quote": "(c) \"herein\", \"hereby\", \"hereunder\", \"hereof', \"hereto\" and words of similar import, refer to this Agreement as a whole and not to any particular Section of this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(d)",
+   "label": "21.1(d)",
+   "parent": "c21.1",
+   "at": {
+    "start": 24162,
+    "end": 24427,
+    "quote": "(d) a reference to a statute means that statute, as amended and in effect as of the date hereof, and includes each and every regulation and rule made thereunder and in effect as of the date hereof, and includes all amendments thereof given effect from time to time;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(e)",
+   "label": "21.1(e)",
+   "parent": "c21.1",
+   "at": {
+    "start": 24429,
+    "end": 24539,
+    "quote": "(e) a reference to a Section means, unless the context otherwise requires, that specific Section in Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(f)",
+   "label": "21.1(f)",
+   "parent": "c21.1",
+   "at": {
+    "start": 24541,
+    "end": 24719,
+    "quote": "(f) a reference to a \"consent\", \"notice\" or \"agreement\" means a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(g)",
+   "label": "21.1(g)",
+   "parent": "c21.1",
+   "at": {
+    "start": 24721,
+    "end": 24845,
+    "quote": "(g) where a word, term or phrase is defined herein, its derivatives or other grammatical forms have a corresponding meaning;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(h)",
+   "label": "21.1(h)",
+   "parent": "c21.1",
+   "at": {
+    "start": 24847,
+    "end": 25114,
+    "quote": "(h) all words, other than defined terms, used in this Agreement, regardless of the number and gender in which they are used, shall be deemed and construed to include the singular or the plural and the masculine, feminine or body corporate, as the context may require;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(i)",
+   "label": "21.1(i)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25116,
+    "end": 25143,
+    "quote": "(i) time is of the essence;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(j)",
+   "label": "21.1(j)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25145,
+    "end": 25375,
+    "quote": "(j) in the event that any date on which any action is required to be taken hereunder by any of the parties hereto is not a business day, such action shall be required to be taken on the next succeeding day which is a business day;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(k)",
+   "label": "21.1(k)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25377,
+    "end": 25473,
+    "quote": "(k) references to a \"party\" or \"parties\" are references to a party or parties to this Agreement;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(l)",
+   "label": "21.1(l)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25475,
+    "end": 25604,
+    "quote": "(l) the headings in this Agreement form no part of this Agreement and shall be deemed to have been inserted for convenience only;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(m)",
+   "label": "21.1(m)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25606,
+    "end": 25739,
+    "quote": "(m) unless otherwise agreed to in writing by the parties, all dollar amount referred to herein are expressed in Canadian dollars; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21.1(n)",
+   "label": "21.1(n)",
+   "parent": "c21.1",
+   "at": {
+    "start": 25741,
+    "end": 25864,
+    "quote": "(n) the Effective Date of this Agreement shall be February 1, 2020, despite the actual date of execution of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "SEVERABILITY",
+   "at": {
+    "start": 25865,
+    "end": 26429,
+    "quote": "22. SEVERABILITY\n\n22.1 If any provision of this Agreement is held by a court of competent jurisdiction to be invalid, illegal or unenforceable, then tothe fullest extent permitted by law: (a) all other provisions of this Agreement shall remain in full force and effect in such jurisdiction and shall be liberally construed in order to carry out the intentions of the parties as nearly as may be possible; and\n\n(b) such invalidity, illegality or unenforceability shall not affect the validity, legality or enforceability of such provision in any other jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22.1",
+   "label": "22.1",
+   "parent": "c22",
+   "at": {
+    "start": 25883,
+    "end": 26429,
+    "quote": "22.1 If any provision of this Agreement is held by a court of competent jurisdiction to be invalid, illegal or unenforceable, then tothe fullest extent permitted by law: (a) all other provisions of this Agreement shall remain in full force and effect in such jurisdiction and shall be liberally construed in order to carry out the intentions of the parties as nearly as may be possible; and\n\n(b) such invalidity, illegality or unenforceability shall not affect the validity, legality or enforceability of such provision in any other jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22.1(a)",
+   "label": "22.1(a)",
+   "parent": "c22.1",
+   "at": {
+    "start": 26053,
+    "end": 26273,
+    "quote": "(a) all other provisions of this Agreement shall remain in full force and effect in such jurisdiction and shall be liberally construed in order to carry out the intentions of the parties as nearly as may be possible; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22.1(b)",
+   "label": "22.1(b)",
+   "parent": "c22.1",
+   "at": {
+    "start": 26275,
+    "end": 26429,
+    "quote": "(b) such invalidity, illegality or unenforceability shall not affect the validity, legality or enforceability of such provision in any other jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "COUNTERPARTS AND FACSIMILE",
+   "at": {
+    "start": 26430,
+    "end": 26684,
+    "quote": "23. COUNTERPARTS AND FACSIMILE\n\n23.l This Agreement may be executed in one or more counterparts and delivered by facsimile, each of which when so executed shall constitute an original and all of which together shall constitute one and the same agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23.1",
+   "label": "23.1",
+   "parent": "c23",
+   "at": {
+    "start": 26462,
+    "end": 26684,
+    "quote": "23.l This Agreement may be executed in one or more counterparts and delivered by facsimile, each of which when so executed shall constitute an original and all of which together shall constitute one and the same agreement."
+   },
+   "note": "Printed with a letter l for the last 1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "heading": "INDEPENDENT LEGAL ADVICE",
+   "at": {
+    "start": 26686,
+    "end": 27011,
+    "quote": "24. INDEPENDENT LEGAL ADVICE\n\n24.1 The Company has recommended to the Consultant that it obtain independent legal advice prior to signing this Agreement. The Consultant acknowledges that it has received independent legal advice or have waived the opportunity to do so and have elected to proceed without benefit of same.\n\n-9-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c24.1",
+   "label": "24.1",
+   "parent": "c24",
+   "at": {
+    "start": 26716,
+    "end": 27011,
+    "quote": "24.1 The Company has recommended to the Consultant that it obtain independent legal advice prior to signing this Agreement. The Consultant acknowledges that it has received independent legal advice or have waived the opportunity to do so and have elected to proceed without benefit of same.\n\n-9-"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cSA",
+   "label": "Schedule A",
+   "at": {
+    "start": 27248,
+    "end": 29749,
+    "quote": "SCHEDULE \"A\" TO THE CONSULTING AGREEMENT BETWEEN CORAL GOLD RESOURCES LTD. AND lNTERMARK CAPlTAL CORP. Description of Consulting Services: The Consultant shall provide management and financial consulting services, including the supervision of the senior management, all staff, and all field personnel of the Company, whether employees or consultants, strategic planning and property acquisitions, strategic financial planning and annual budget reviews, as well as the implementation and monitoring of the Company's compliance with continuous reporting requirements, internal controls over accounting systems and financial reporting to the Company. Duties and Responsibilities: The Executive shall serve the Company as an executive officer in the position of President and Chief Executive Officer. The Executive shall report to the Board and shall undertake and perform the following duties and responsibilities: · actively engage with the Board to ensure that the initiatives of the management team are aligned with the strategic direction and objectives for the Company that have been established by the Board;\n\n· provide overall direction for the Company in order for it to implement agreed strategies in order to meet Company goals and objectives;\n\n· provide shareholder and investor communication and manage key investment banking and institutional relationships;\n\n· make decisions in line with organizational goals, leading to desired results, and will be responsible and accountable for results;\n\n· create and sustain the organizational culture and environment needed to achieve objectives and results and recruit and retain a high-performance operating team;\n\n· oversee the implementation and monitoring of internal controls, reporting compliance obligations, sign off on CEO Certificates for the interim and annual financial statements and setting environmental protection policies; and\n\n· such other duties and responsibilities as may be assigned or vested in him by the Board from time to time and which are consistent with the duties and responsibilities of a President and Chief Executive Officer. The Executive agrees, during the continuance of his employment, to devote sufficient working time, services, skill and ability to such employment and to serve at all times with loyalty and honesty in the best interests of the Company. The Executive acknowledges that the position of President and CEO will involve significant travel for business development and for investor relations.\n\n-11-"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cSA1",
+   "label": "Description of Consulting Services",
+   "heading": "Description of Consulting Services",
+   "at": {
+    "start": 27351,
+    "end": 27895,
+    "quote": "Description of Consulting Services: The Consultant shall provide management and financial consulting services, including the supervision of the senior management, all staff, and all field personnel of the Company, whether employees or consultants, strategic planning and property acquisitions, strategic financial planning and annual budget reviews, as well as the implementation and monitoring of the Company's compliance with continuous reporting requirements, internal controls over accounting systems and financial reporting to the Company."
+   },
+   "parent": "cSA",
+   "found_by": "a"
+  },
+  {
+   "id": "cSA2",
+   "label": "Duties and Responsibilities",
+   "heading": "Duties and Responsibilities",
+   "at": {
+    "start": 27896,
+    "end": 29749,
+    "quote": "Duties and Responsibilities: The Executive shall serve the Company as an executive officer in the position of President and Chief Executive Officer. The Executive shall report to the Board and shall undertake and perform the following duties and responsibilities: · actively engage with the Board to ensure that the initiatives of the management team are aligned with the strategic direction and objectives for the Company that have been established by the Board;\n\n· provide overall direction for the Company in order for it to implement agreed strategies in order to meet Company goals and objectives;\n\n· provide shareholder and investor communication and manage key investment banking and institutional relationships;\n\n· make decisions in line with organizational goals, leading to desired results, and will be responsible and accountable for results;\n\n· create and sustain the organizational culture and environment needed to achieve objectives and results and recruit and retain a high-performance operating team;\n\n· oversee the implementation and monitoring of internal controls, reporting compliance obligations, sign off on CEO Certificates for the interim and annual financial statements and setting environmental protection policies; and\n\n· such other duties and responsibilities as may be assigned or vested in him by the Board from time to time and which are consistent with the duties and responsibilities of a President and Chief Executive Officer. The Executive agrees, during the continuance of his employment, to devote sufficient working time, services, skill and ability to such employment and to serve at all times with loyalty and honesty in the best interests of the Company. The Executive acknowledges that the position of President and CEO will involve significant travel for business development and for investor relations.\n\n-11-"
+   },
+   "parent": "cSA",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "co",
+   "name": "CORAL GOLD RESOURCES LTD.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "at": {
+    "start": 134,
+    "end": 159,
+    "quote": "CORAL GOLD RESOURCES LTD."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 134,
+     "end": 159,
+     "quote": "CORAL GOLD RESOURCES LTD."
+    },
+    {
+     "start": 352,
+     "end": 359,
+     "quote": "Company"
+    },
+    {
+     "start": 606,
+     "end": 613,
+     "quote": "Company"
+    },
+    {
+     "start": 990,
+     "end": 997,
+     "quote": "Company"
+    },
+    {
+     "start": 1011,
+     "end": 1018,
+     "quote": "Company"
+    },
+    {
+     "start": 1140,
+     "end": 1147,
+     "quote": "Company"
+    },
+    {
+     "start": 1208,
+     "end": 1215,
+     "quote": "Company"
+    },
+    {
+     "start": 1570,
+     "end": 1577,
+     "quote": "Company"
+    },
+    {
+     "start": 1758,
+     "end": 1765,
+     "quote": "Company"
+    },
+    {
+     "start": 1939,
+     "end": 1946,
+     "quote": "Company"
+    },
+    {
+     "start": 2037,
+     "end": 2044,
+     "quote": "Company"
+    },
+    {
+     "start": 2253,
+     "end": 2260,
+     "quote": "Company"
+    },
+    {
+     "start": 2344,
+     "end": 2351,
+     "quote": "Company"
+    },
+    {
+     "start": 2532,
+     "end": 2539,
+     "quote": "Company"
+    },
+    {
+     "start": 2595,
+     "end": 2602,
+     "quote": "Company"
+    },
+    {
+     "start": 2622,
+     "end": 2629,
+     "quote": "Company"
+    },
+    {
+     "start": 2999,
+     "end": 3006,
+     "quote": "Company"
+    },
+    {
+     "start": 3057,
+     "end": 3064,
+     "quote": "Company"
+    },
+    {
+     "start": 3274,
+     "end": 3281,
+     "quote": "Company"
+    },
+    {
+     "start": 3622,
+     "end": 3629,
+     "quote": "Company"
+    },
+    {
+     "start": 3754,
+     "end": 3761,
+     "quote": "Company"
+    },
+    {
+     "start": 4172,
+     "end": 4179,
+     "quote": "Company"
+    },
+    {
+     "start": 4249,
+     "end": 4256,
+     "quote": "Company"
+    },
+    {
+     "start": 4444,
+     "end": 4451,
+     "quote": "Company"
+    },
+    {
+     "start": 4979,
+     "end": 4986,
+     "quote": "Company"
+    },
+    {
+     "start": 5203,
+     "end": 5210,
+     "quote": "Company"
+    },
+    {
+     "start": 5369,
+     "end": 5376,
+     "quote": "Company"
+    },
+    {
+     "start": 5412,
+     "end": 5419,
+     "quote": "Company"
+    },
+    {
+     "start": 5483,
+     "end": 5490,
+     "quote": "Company"
+    },
+    {
+     "start": 5639,
+     "end": 5646,
+     "quote": "Company"
+    },
+    {
+     "start": 5884,
+     "end": 5891,
+     "quote": "Company"
+    },
+    {
+     "start": 6110,
+     "end": 6117,
+     "quote": "Company"
+    },
+    {
+     "start": 6241,
+     "end": 6248,
+     "quote": "Company"
+    },
+    {
+     "start": 7504,
+     "end": 7511,
+     "quote": "Company"
+    },
+    {
+     "start": 7665,
+     "end": 7672,
+     "quote": "Company"
+    },
+    {
+     "start": 7788,
+     "end": 7795,
+     "quote": "Company"
+    },
+    {
+     "start": 7920,
+     "end": 7927,
+     "quote": "Company"
+    },
+    {
+     "start": 8471,
+     "end": 8478,
+     "quote": "Company"
+    },
+    {
+     "start": 8561,
+     "end": 8568,
+     "quote": "Company"
+    },
+    {
+     "start": 9015,
+     "end": 9022,
+     "quote": "Company"
+    },
+    {
+     "start": 9270,
+     "end": 9277,
+     "quote": "Company"
+    },
+    {
+     "start": 9502,
+     "end": 9509,
+     "quote": "Company"
+    },
+    {
+     "start": 9613,
+     "end": 9620,
+     "quote": "Company"
+    },
+    {
+     "start": 9997,
+     "end": 10004,
+     "quote": "Company"
+    },
+    {
+     "start": 10149,
+     "end": 10156,
+     "quote": "Company"
+    },
+    {
+     "start": 10291,
+     "end": 10298,
+     "quote": "Company"
+    },
+    {
+     "start": 10437,
+     "end": 10444,
+     "quote": "Company"
+    },
+    {
+     "start": 10612,
+     "end": 10619,
+     "quote": "Company"
+    },
+    {
+     "start": 10762,
+     "end": 10769,
+     "quote": "Company"
+    },
+    {
+     "start": 10869,
+     "end": 10876,
+     "quote": "Company"
+    },
+    {
+     "start": 11023,
+     "end": 11030,
+     "quote": "Company"
+    },
+    {
+     "start": 11534,
+     "end": 11541,
+     "quote": "Company"
+    },
+    {
+     "start": 11874,
+     "end": 11881,
+     "quote": "Company"
+    },
+    {
+     "start": 12358,
+     "end": 12365,
+     "quote": "Company"
+    },
+    {
+     "start": 12725,
+     "end": 12732,
+     "quote": "Company"
+    },
+    {
+     "start": 12818,
+     "end": 12825,
+     "quote": "Company"
+    },
+    {
+     "start": 12958,
+     "end": 12965,
+     "quote": "Company"
+    },
+    {
+     "start": 13316,
+     "end": 13323,
+     "quote": "Company"
+    },
+    {
+     "start": 13850,
+     "end": 13857,
+     "quote": "Company"
+    },
+    {
+     "start": 14005,
+     "end": 14012,
+     "quote": "Company"
+    },
+    {
+     "start": 14054,
+     "end": 14061,
+     "quote": "Company"
+    },
+    {
+     "start": 14099,
+     "end": 14106,
+     "quote": "Company"
+    },
+    {
+     "start": 14143,
+     "end": 14150,
+     "quote": "Company"
+    },
+    {
+     "start": 14363,
+     "end": 14370,
+     "quote": "Company"
+    },
+    {
+     "start": 14504,
+     "end": 14511,
+     "quote": "Company"
+    },
+    {
+     "start": 14681,
+     "end": 14688,
+     "quote": "Company"
+    },
+    {
+     "start": 14986,
+     "end": 14993,
+     "quote": "Company"
+    },
+    {
+     "start": 15136,
+     "end": 15143,
+     "quote": "Company"
+    },
+    {
+     "start": 15603,
+     "end": 15610,
+     "quote": "Company"
+    },
+    {
+     "start": 15699,
+     "end": 15706,
+     "quote": "Company"
+    },
+    {
+     "start": 16195,
+     "end": 16202,
+     "quote": "Company"
+    },
+    {
+     "start": 16222,
+     "end": 16229,
+     "quote": "Company"
+    },
+    {
+     "start": 16657,
+     "end": 16664,
+     "quote": "Company"
+    },
+    {
+     "start": 16756,
+     "end": 16763,
+     "quote": "Company"
+    },
+    {
+     "start": 17065,
+     "end": 17072,
+     "quote": "Company"
+    },
+    {
+     "start": 17303,
+     "end": 17310,
+     "quote": "Company"
+    },
+    {
+     "start": 17400,
+     "end": 17407,
+     "quote": "Company"
+    },
+    {
+     "start": 17520,
+     "end": 17527,
+     "quote": "Company"
+    },
+    {
+     "start": 17679,
+     "end": 17686,
+     "quote": "Company"
+    },
+    {
+     "start": 17819,
+     "end": 17826,
+     "quote": "Company"
+    },
+    {
+     "start": 17921,
+     "end": 17928,
+     "quote": "Company"
+    },
+    {
+     "start": 18216,
+     "end": 18223,
+     "quote": "Company"
+    },
+    {
+     "start": 18229,
+     "end": 18236,
+     "quote": "Company"
+    },
+    {
+     "start": 18628,
+     "end": 18635,
+     "quote": "Company"
+    },
+    {
+     "start": 18728,
+     "end": 18735,
+     "quote": "Company"
+    },
+    {
+     "start": 19239,
+     "end": 19246,
+     "quote": "Company"
+    },
+    {
+     "start": 19573,
+     "end": 19580,
+     "quote": "Company"
+    },
+    {
+     "start": 19726,
+     "end": 19733,
+     "quote": "Company"
+    },
+    {
+     "start": 20373,
+     "end": 20380,
+     "quote": "Company"
+    },
+    {
+     "start": 20520,
+     "end": 20527,
+     "quote": "Company"
+    },
+    {
+     "start": 20651,
+     "end": 20658,
+     "quote": "Company"
+    },
+    {
+     "start": 20793,
+     "end": 20800,
+     "quote": "Company"
+    },
+    {
+     "start": 20839,
+     "end": 20846,
+     "quote": "Company"
+    },
+    {
+     "start": 26725,
+     "end": 26732,
+     "quote": "Company"
+    },
+    {
+     "start": 27095,
+     "end": 27120,
+     "quote": "CORAL GOLD RESOURCES LTD."
+    },
+    {
+     "start": 27297,
+     "end": 27322,
+     "quote": "CORAL GOLD RESOURCES LTD."
+    },
+    {
+     "start": 27556,
+     "end": 27563,
+     "quote": "Company"
+    },
+    {
+     "start": 27753,
+     "end": 27760,
+     "quote": "Company"
+    },
+    {
+     "start": 27887,
+     "end": 27894,
+     "quote": "Company"
+    },
+    {
+     "start": 27955,
+     "end": 27962,
+     "quote": "Company"
+    },
+    {
+     "start": 28311,
+     "end": 28318,
+     "quote": "Company"
+    },
+    {
+     "start": 28397,
+     "end": 28404,
+     "quote": "Company"
+    },
+    {
+     "start": 28469,
+     "end": 28476,
+     "quote": "Company"
+    },
+    {
+     "start": 29584,
+     "end": 29591,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "cn",
+   "name": "INTERMARK CAPITAL CORP.",
+   "kind": "company",
+   "role": "Consultant",
+   "aliases": [
+    "Consultant",
+    "lNTERMARK CAPlTAL CORP."
+   ],
+   "at": {
+    "start": 367,
+    "end": 390,
+    "quote": "INTERMARK CAPITAL CORP."
+   },
+   "note": "The schedule misprints the name with a letter l for I.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 367,
+     "end": 390,
+     "quote": "INTERMARK CAPITAL CORP."
+    },
+    {
+     "start": 577,
+     "end": 587,
+     "quote": "Consultant"
+    },
+    {
+     "start": 729,
+     "end": 739,
+     "quote": "Consultant"
+    },
+    {
+     "start": 873,
+     "end": 883,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1081,
+     "end": 1091,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1101,
+     "end": 1111,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1610,
+     "end": 1620,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1693,
+     "end": 1703,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1907,
+     "end": 1917,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2125,
+     "end": 2135,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2271,
+     "end": 2281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2384,
+     "end": 2394,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2550,
+     "end": 2560,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2643,
+     "end": 2653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3081,
+     "end": 3091,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3123,
+     "end": 3133,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3191,
+     "end": 3201,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3471,
+     "end": 3481,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3577,
+     "end": 3587,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3661,
+     "end": 3671,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4140,
+     "end": 4150,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4278,
+     "end": 4288,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4412,
+     "end": 4422,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4612,
+     "end": 4622,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4671,
+     "end": 4681,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6388,
+     "end": 6398,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6654,
+     "end": 6664,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6855,
+     "end": 6865,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6944,
+     "end": 6954,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7114,
+     "end": 7124,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7235,
+     "end": 7245,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7290,
+     "end": 7300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7584,
+     "end": 7594,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8142,
+     "end": 8152,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8502,
+     "end": 8512,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8614,
+     "end": 8624,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11407,
+     "end": 11417,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11466,
+     "end": 11476,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11679,
+     "end": 11689,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11819,
+     "end": 11829,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12008,
+     "end": 12018,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12167,
+     "end": 12177,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12305,
+     "end": 12315,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13132,
+     "end": 13142,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13415,
+     "end": 13425,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13659,
+     "end": 13669,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13863,
+     "end": 13873,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14072,
+     "end": 14082,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14271,
+     "end": 14281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14376,
+     "end": 14386,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14768,
+     "end": 14778,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14937,
+     "end": 14947,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15224,
+     "end": 15234,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15386,
+     "end": 15396,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15503,
+     "end": 15513,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15562,
+     "end": 15572,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15656,
+     "end": 15666,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15745,
+     "end": 15755,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15898,
+     "end": 15908,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15989,
+     "end": 15999,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16238,
+     "end": 16248,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16544,
+     "end": 16554,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16740,
+     "end": 16750,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16945,
+     "end": 16955,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17038,
+     "end": 17048,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17190,
+     "end": 17200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17340,
+     "end": 17350,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17831,
+     "end": 17841,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17903,
+     "end": 17913,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18046,
+     "end": 18056,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18190,
+     "end": 18200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18298,
+     "end": 18308,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18342,
+     "end": 18352,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18530,
+     "end": 18540,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18573,
+     "end": 18583,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18866,
+     "end": 18876,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19024,
+     "end": 19034,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19133,
+     "end": 19143,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19628,
+     "end": 19638,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20331,
+     "end": 20341,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20594,
+     "end": 20604,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20702,
+     "end": 20712,
+     "quote": "Consultant"
+    },
+    {
+     "start": 26756,
+     "end": 26766,
+     "quote": "Consultant"
+    },
+    {
+     "start": 26844,
+     "end": 26854,
+     "quote": "Consultant"
+    },
+    {
+     "start": 27164,
+     "end": 27187,
+     "quote": "INTERMARK CAPITAL CORP."
+    },
+    {
+     "start": 27327,
+     "end": 27350,
+     "quote": "lNTERMARK CAPlTAL CORP."
+    },
+    {
+     "start": 27391,
+     "end": 27401,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pr",
+   "name": "David Wolfin",
+   "kind": "person",
+   "role": "Principal",
+   "aliases": [
+    "Principal",
+    "Executive"
+   ],
+   "not_in": [
+    "Chief Executive Officer"
+   ],
+   "at": {
+    "start": 885,
+    "end": 897,
+    "quote": "David Wolfin"
+   },
+   "note": "Signs only for the Consultant, but is given duties by name. The schedule calls the same person 'the Executive' without defining it.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 885,
+     "end": 897,
+     "quote": "David Wolfin"
+    },
+    {
+     "start": 904,
+     "end": 913,
+     "quote": "Principal"
+    },
+    {
+     "start": 3642,
+     "end": 3651,
+     "quote": "Principal"
+    },
+    {
+     "start": 3694,
+     "end": 3703,
+     "quote": "Principal"
+    },
+    {
+     "start": 6672,
+     "end": 6681,
+     "quote": "Principal"
+    },
+    {
+     "start": 7016,
+     "end": 7025,
+     "quote": "Principal"
+    },
+    {
+     "start": 7092,
+     "end": 7101,
+     "quote": "Principal"
+    },
+    {
+     "start": 7603,
+     "end": 7612,
+     "quote": "Principal"
+    },
+    {
+     "start": 8521,
+     "end": 8530,
+     "quote": "Principal"
+    },
+    {
+     "start": 8633,
+     "end": 8642,
+     "quote": "Principal"
+    },
+    {
+     "start": 11425,
+     "end": 11434,
+     "quote": "Principal"
+    },
+    {
+     "start": 18068,
+     "end": 18080,
+     "quote": "David Wolfin"
+    },
+    {
+     "start": 18363,
+     "end": 18375,
+     "quote": "David Wolfin"
+    },
+    {
+     "start": 20455,
+     "end": 20464,
+     "quote": "Principal"
+    },
+    {
+     "start": 27194,
+     "end": 27206,
+     "quote": "David Wolfin"
+    },
+    {
+     "start": 27929,
+     "end": 27938,
+     "quote": "Executive"
+    },
+    {
+     "start": 28049,
+     "end": 28058,
+     "quote": "Executive"
+    },
+    {
+     "start": 29362,
+     "end": 29371,
+     "quote": "Executive"
+    },
+    {
+     "start": 29597,
+     "end": 29606,
+     "quote": "Executive"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d_1",
+   "term": {
+    "start": 107,
+    "end": 121,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 75,
+    "end": 100,
+    "quote": "1st day of February, 2020"
+   },
+   "note": "Stated again in 21.1(n).",
+   "uses": [
+    {
+     "start": 107,
+     "end": 121,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 3879,
+     "end": 3893,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 25749,
+     "end": 25763,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 27079,
+     "end": 27093,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_2",
+   "term": {
+    "start": 352,
+    "end": 359,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 134,
+    "end": 159,
+    "quote": "CORAL GOLD RESOURCES LTD."
+   },
+   "party": "co",
+   "uses": [
+    {
+     "start": 352,
+     "end": 359,
+     "quote": "Company"
+    },
+    {
+     "start": 606,
+     "end": 613,
+     "quote": "Company"
+    },
+    {
+     "start": 990,
+     "end": 997,
+     "quote": "Company"
+    },
+    {
+     "start": 1011,
+     "end": 1018,
+     "quote": "Company"
+    },
+    {
+     "start": 1140,
+     "end": 1147,
+     "quote": "Company"
+    },
+    {
+     "start": 1208,
+     "end": 1215,
+     "quote": "Company"
+    },
+    {
+     "start": 1570,
+     "end": 1577,
+     "quote": "Company"
+    },
+    {
+     "start": 1758,
+     "end": 1765,
+     "quote": "Company"
+    },
+    {
+     "start": 1939,
+     "end": 1946,
+     "quote": "Company"
+    },
+    {
+     "start": 2037,
+     "end": 2044,
+     "quote": "Company"
+    },
+    {
+     "start": 2253,
+     "end": 2260,
+     "quote": "Company"
+    },
+    {
+     "start": 2344,
+     "end": 2351,
+     "quote": "Company"
+    },
+    {
+     "start": 2532,
+     "end": 2539,
+     "quote": "Company"
+    },
+    {
+     "start": 2595,
+     "end": 2602,
+     "quote": "Company"
+    },
+    {
+     "start": 2622,
+     "end": 2629,
+     "quote": "Company"
+    },
+    {
+     "start": 2999,
+     "end": 3006,
+     "quote": "Company"
+    },
+    {
+     "start": 3057,
+     "end": 3064,
+     "quote": "Company"
+    },
+    {
+     "start": 3274,
+     "end": 3281,
+     "quote": "Company"
+    },
+    {
+     "start": 3622,
+     "end": 3629,
+     "quote": "Company"
+    },
+    {
+     "start": 3754,
+     "end": 3761,
+     "quote": "Company"
+    },
+    {
+     "start": 4172,
+     "end": 4179,
+     "quote": "Company"
+    },
+    {
+     "start": 4249,
+     "end": 4256,
+     "quote": "Company"
+    },
+    {
+     "start": 4444,
+     "end": 4451,
+     "quote": "Company"
+    },
+    {
+     "start": 4979,
+     "end": 4986,
+     "quote": "Company"
+    },
+    {
+     "start": 5203,
+     "end": 5210,
+     "quote": "Company"
+    },
+    {
+     "start": 5369,
+     "end": 5376,
+     "quote": "Company"
+    },
+    {
+     "start": 5412,
+     "end": 5419,
+     "quote": "Company"
+    },
+    {
+     "start": 5483,
+     "end": 5490,
+     "quote": "Company"
+    },
+    {
+     "start": 5639,
+     "end": 5646,
+     "quote": "Company"
+    },
+    {
+     "start": 5884,
+     "end": 5891,
+     "quote": "Company"
+    },
+    {
+     "start": 6110,
+     "end": 6117,
+     "quote": "Company"
+    },
+    {
+     "start": 6241,
+     "end": 6248,
+     "quote": "Company"
+    },
+    {
+     "start": 7504,
+     "end": 7511,
+     "quote": "Company"
+    },
+    {
+     "start": 7665,
+     "end": 7672,
+     "quote": "Company"
+    },
+    {
+     "start": 7788,
+     "end": 7795,
+     "quote": "Company"
+    },
+    {
+     "start": 7920,
+     "end": 7927,
+     "quote": "Company"
+    },
+    {
+     "start": 8471,
+     "end": 8478,
+     "quote": "Company"
+    },
+    {
+     "start": 8561,
+     "end": 8568,
+     "quote": "Company"
+    },
+    {
+     "start": 9015,
+     "end": 9022,
+     "quote": "Company"
+    },
+    {
+     "start": 9270,
+     "end": 9277,
+     "quote": "Company"
+    },
+    {
+     "start": 9502,
+     "end": 9509,
+     "quote": "Company"
+    },
+    {
+     "start": 9613,
+     "end": 9620,
+     "quote": "Company"
+    },
+    {
+     "start": 9997,
+     "end": 10004,
+     "quote": "Company"
+    },
+    {
+     "start": 10149,
+     "end": 10156,
+     "quote": "Company"
+    },
+    {
+     "start": 10291,
+     "end": 10298,
+     "quote": "Company"
+    },
+    {
+     "start": 10437,
+     "end": 10444,
+     "quote": "Company"
+    },
+    {
+     "start": 10612,
+     "end": 10619,
+     "quote": "Company"
+    },
+    {
+     "start": 10762,
+     "end": 10769,
+     "quote": "Company"
+    },
+    {
+     "start": 10869,
+     "end": 10876,
+     "quote": "Company"
+    },
+    {
+     "start": 11023,
+     "end": 11030,
+     "quote": "Company"
+    },
+    {
+     "start": 11534,
+     "end": 11541,
+     "quote": "Company"
+    },
+    {
+     "start": 11874,
+     "end": 11881,
+     "quote": "Company"
+    },
+    {
+     "start": 12358,
+     "end": 12365,
+     "quote": "Company"
+    },
+    {
+     "start": 12725,
+     "end": 12732,
+     "quote": "Company"
+    },
+    {
+     "start": 12818,
+     "end": 12825,
+     "quote": "Company"
+    },
+    {
+     "start": 12958,
+     "end": 12965,
+     "quote": "Company"
+    },
+    {
+     "start": 13316,
+     "end": 13323,
+     "quote": "Company"
+    },
+    {
+     "start": 13850,
+     "end": 13857,
+     "quote": "Company"
+    },
+    {
+     "start": 14005,
+     "end": 14012,
+     "quote": "Company"
+    },
+    {
+     "start": 14054,
+     "end": 14061,
+     "quote": "Company"
+    },
+    {
+     "start": 14099,
+     "end": 14106,
+     "quote": "Company"
+    },
+    {
+     "start": 14143,
+     "end": 14150,
+     "quote": "Company"
+    },
+    {
+     "start": 14363,
+     "end": 14370,
+     "quote": "Company"
+    },
+    {
+     "start": 14504,
+     "end": 14511,
+     "quote": "Company"
+    },
+    {
+     "start": 14681,
+     "end": 14688,
+     "quote": "Company"
+    },
+    {
+     "start": 14986,
+     "end": 14993,
+     "quote": "Company"
+    },
+    {
+     "start": 15136,
+     "end": 15143,
+     "quote": "Company"
+    },
+    {
+     "start": 15603,
+     "end": 15610,
+     "quote": "Company"
+    },
+    {
+     "start": 15699,
+     "end": 15706,
+     "quote": "Company"
+    },
+    {
+     "start": 16195,
+     "end": 16202,
+     "quote": "Company"
+    },
+    {
+     "start": 16222,
+     "end": 16229,
+     "quote": "Company"
+    },
+    {
+     "start": 16657,
+     "end": 16664,
+     "quote": "Company"
+    },
+    {
+     "start": 16756,
+     "end": 16763,
+     "quote": "Company"
+    },
+    {
+     "start": 17065,
+     "end": 17072,
+     "quote": "Company"
+    },
+    {
+     "start": 17303,
+     "end": 17310,
+     "quote": "Company"
+    },
+    {
+     "start": 17400,
+     "end": 17407,
+     "quote": "Company"
+    },
+    {
+     "start": 17520,
+     "end": 17527,
+     "quote": "Company"
+    },
+    {
+     "start": 17679,
+     "end": 17686,
+     "quote": "Company"
+    },
+    {
+     "start": 17819,
+     "end": 17826,
+     "quote": "Company"
+    },
+    {
+     "start": 17921,
+     "end": 17928,
+     "quote": "Company"
+    },
+    {
+     "start": 18216,
+     "end": 18223,
+     "quote": "Company"
+    },
+    {
+     "start": 18229,
+     "end": 18236,
+     "quote": "Company"
+    },
+    {
+     "start": 18628,
+     "end": 18635,
+     "quote": "Company"
+    },
+    {
+     "start": 18728,
+     "end": 18735,
+     "quote": "Company"
+    },
+    {
+     "start": 19239,
+     "end": 19246,
+     "quote": "Company"
+    },
+    {
+     "start": 19573,
+     "end": 19580,
+     "quote": "Company"
+    },
+    {
+     "start": 19726,
+     "end": 19733,
+     "quote": "Company"
+    },
+    {
+     "start": 20373,
+     "end": 20380,
+     "quote": "Company"
+    },
+    {
+     "start": 20520,
+     "end": 20527,
+     "quote": "Company"
+    },
+    {
+     "start": 20651,
+     "end": 20658,
+     "quote": "Company"
+    },
+    {
+     "start": 20793,
+     "end": 20800,
+     "quote": "Company"
+    },
+    {
+     "start": 20839,
+     "end": 20846,
+     "quote": "Company"
+    },
+    {
+     "start": 26725,
+     "end": 26732,
+     "quote": "Company"
+    },
+    {
+     "start": 27556,
+     "end": 27563,
+     "quote": "Company"
+    },
+    {
+     "start": 27753,
+     "end": 27760,
+     "quote": "Company"
+    },
+    {
+     "start": 27887,
+     "end": 27894,
+     "quote": "Company"
+    },
+    {
+     "start": 27955,
+     "end": 27962,
+     "quote": "Company"
+    },
+    {
+     "start": 28311,
+     "end": 28318,
+     "quote": "Company"
+    },
+    {
+     "start": 28397,
+     "end": 28404,
+     "quote": "Company"
+    },
+    {
+     "start": 28469,
+     "end": 28476,
+     "quote": "Company"
+    },
+    {
+     "start": 29584,
+     "end": 29591,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_3",
+   "term": {
+    "start": 577,
+    "end": 587,
+    "quote": "Consultant"
+   },
+   "meaning": {
+    "start": 367,
+    "end": 390,
+    "quote": "INTERMARK CAPITAL CORP."
+   },
+   "party": "cn",
+   "uses": [
+    {
+     "start": 577,
+     "end": 587,
+     "quote": "Consultant"
+    },
+    {
+     "start": 729,
+     "end": 739,
+     "quote": "Consultant"
+    },
+    {
+     "start": 873,
+     "end": 883,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1081,
+     "end": 1091,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1101,
+     "end": 1111,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1610,
+     "end": 1620,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1693,
+     "end": 1703,
+     "quote": "Consultant"
+    },
+    {
+     "start": 1907,
+     "end": 1917,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2125,
+     "end": 2135,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2271,
+     "end": 2281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2384,
+     "end": 2394,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2550,
+     "end": 2560,
+     "quote": "Consultant"
+    },
+    {
+     "start": 2643,
+     "end": 2653,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3081,
+     "end": 3091,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3123,
+     "end": 3133,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3191,
+     "end": 3201,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3471,
+     "end": 3481,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3577,
+     "end": 3587,
+     "quote": "Consultant"
+    },
+    {
+     "start": 3661,
+     "end": 3671,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4140,
+     "end": 4150,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4278,
+     "end": 4288,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4412,
+     "end": 4422,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4612,
+     "end": 4622,
+     "quote": "Consultant"
+    },
+    {
+     "start": 4671,
+     "end": 4681,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6388,
+     "end": 6398,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6654,
+     "end": 6664,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6855,
+     "end": 6865,
+     "quote": "Consultant"
+    },
+    {
+     "start": 6944,
+     "end": 6954,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7114,
+     "end": 7124,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7235,
+     "end": 7245,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7290,
+     "end": 7300,
+     "quote": "Consultant"
+    },
+    {
+     "start": 7584,
+     "end": 7594,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8142,
+     "end": 8152,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8502,
+     "end": 8512,
+     "quote": "Consultant"
+    },
+    {
+     "start": 8614,
+     "end": 8624,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11407,
+     "end": 11417,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11466,
+     "end": 11476,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11679,
+     "end": 11689,
+     "quote": "Consultant"
+    },
+    {
+     "start": 11819,
+     "end": 11829,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12008,
+     "end": 12018,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12167,
+     "end": 12177,
+     "quote": "Consultant"
+    },
+    {
+     "start": 12305,
+     "end": 12315,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13132,
+     "end": 13142,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13415,
+     "end": 13425,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13659,
+     "end": 13669,
+     "quote": "Consultant"
+    },
+    {
+     "start": 13863,
+     "end": 13873,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14072,
+     "end": 14082,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14271,
+     "end": 14281,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14376,
+     "end": 14386,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14768,
+     "end": 14778,
+     "quote": "Consultant"
+    },
+    {
+     "start": 14937,
+     "end": 14947,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15224,
+     "end": 15234,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15386,
+     "end": 15396,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15503,
+     "end": 15513,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15562,
+     "end": 15572,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15656,
+     "end": 15666,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15745,
+     "end": 15755,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15898,
+     "end": 15908,
+     "quote": "Consultant"
+    },
+    {
+     "start": 15989,
+     "end": 15999,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16238,
+     "end": 16248,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16544,
+     "end": 16554,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16740,
+     "end": 16750,
+     "quote": "Consultant"
+    },
+    {
+     "start": 16945,
+     "end": 16955,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17038,
+     "end": 17048,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17190,
+     "end": 17200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17340,
+     "end": 17350,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17831,
+     "end": 17841,
+     "quote": "Consultant"
+    },
+    {
+     "start": 17903,
+     "end": 17913,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18046,
+     "end": 18056,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18190,
+     "end": 18200,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18298,
+     "end": 18308,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18342,
+     "end": 18352,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18530,
+     "end": 18540,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18573,
+     "end": 18583,
+     "quote": "Consultant"
+    },
+    {
+     "start": 18866,
+     "end": 18876,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19024,
+     "end": 19034,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19133,
+     "end": 19143,
+     "quote": "Consultant"
+    },
+    {
+     "start": 19628,
+     "end": 19638,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20331,
+     "end": 20341,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20594,
+     "end": 20604,
+     "quote": "Consultant"
+    },
+    {
+     "start": 20702,
+     "end": 20712,
+     "quote": "Consultant"
+    },
+    {
+     "start": 26756,
+     "end": 26766,
+     "quote": "Consultant"
+    },
+    {
+     "start": 26844,
+     "end": 26854,
+     "quote": "Consultant"
+    },
+    {
+     "start": 27391,
+     "end": 27401,
+     "quote": "Consultant"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_4",
+   "term": {
+    "start": 904,
+    "end": 913,
+    "quote": "Principal"
+   },
+   "meaning": {
+    "start": 885,
+    "end": 897,
+    "quote": "David Wolfin"
+   },
+   "party": "pr",
+   "uses": [
+    {
+     "start": 904,
+     "end": 913,
+     "quote": "Principal"
+    },
+    {
+     "start": 3642,
+     "end": 3651,
+     "quote": "Principal"
+    },
+    {
+     "start": 3694,
+     "end": 3703,
+     "quote": "Principal"
+    },
+    {
+     "start": 6672,
+     "end": 6681,
+     "quote": "Principal"
+    },
+    {
+     "start": 7016,
+     "end": 7025,
+     "quote": "Principal"
+    },
+    {
+     "start": 7092,
+     "end": 7101,
+     "quote": "Principal"
+    },
+    {
+     "start": 7603,
+     "end": 7612,
+     "quote": "Principal"
+    },
+    {
+     "start": 8521,
+     "end": 8530,
+     "quote": "Principal"
+    },
+    {
+     "start": 8633,
+     "end": 8642,
+     "quote": "Principal"
+    },
+    {
+     "start": 11425,
+     "end": 11434,
+     "quote": "Principal"
+    },
+    {
+     "start": 20455,
+     "end": 20464,
+     "quote": "Principal"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_5",
+   "term": {
+    "start": 2095,
+    "end": 2103,
+    "quote": "Services"
+   },
+   "meaning": {
+    "start": 1947,
+    "end": 2074,
+    "quote": "advisory and consulting services as more particularly set forth in Schedule \"A\" or as the Company may request from time to time"
+   },
+   "uses": [
+    {
+     "start": 1657,
+     "end": 1665,
+     "quote": "Services"
+    },
+    {
+     "start": 2095,
+     "end": 2103,
+     "quote": "Services"
+    },
+    {
+     "start": 2476,
+     "end": 2484,
+     "quote": "Services"
+    },
+    {
+     "start": 3221,
+     "end": 3229,
+     "quote": "Services"
+    },
+    {
+     "start": 3606,
+     "end": 3614,
+     "quote": "Services"
+    },
+    {
+     "start": 3738,
+     "end": 3746,
+     "quote": "Services"
+    },
+    {
+     "start": 6995,
+     "end": 7003,
+     "quote": "Services"
+    },
+    {
+     "start": 7856,
+     "end": 7864,
+     "quote": "Services"
+    },
+    {
+     "start": 8124,
+     "end": 8132,
+     "quote": "Services"
+    },
+    {
+     "start": 14741,
+     "end": 14749,
+     "quote": "Services"
+    },
+    {
+     "start": 15276,
+     "end": 15284,
+     "quote": "Services"
+    },
+    {
+     "start": 15532,
+     "end": 15540,
+     "quote": "Services"
+    },
+    {
+     "start": 16045,
+     "end": 16053,
+     "quote": "Services"
+    },
+    {
+     "start": 27377,
+     "end": 27385,
+     "quote": "Services"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_6",
+   "term": {
+    "start": 2728,
+    "end": 2742,
+    "quote": "Consulting Fee"
+   },
+   "meaning": {
+    "start": 2654,
+    "end": 2721,
+    "quote": "basic remuneration for its services in the sum of $10,000 per month"
+   },
+   "uses": [
+    {
+     "start": 2728,
+     "end": 2742,
+     "quote": "Consulting Fee"
+    },
+    {
+     "start": 4384,
+     "end": 4398,
+     "quote": "Consulting Fee"
+    },
+    {
+     "start": 18451,
+     "end": 18465,
+     "quote": "Consulting Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_7",
+   "term": {
+    "start": 3854,
+    "end": 3858,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 3821,
+    "end": 3847,
+    "quote": "a period of five (5) years"
+   },
+   "uses": [
+    {
+     "start": 1878,
+     "end": 1882,
+     "quote": "Term"
+    },
+    {
+     "start": 3854,
+     "end": 3858,
+     "quote": "Term"
+    },
+    {
+     "start": 4111,
+     "end": 4115,
+     "quote": "Term"
+    },
+    {
+     "start": 6772,
+     "end": 6776,
+     "quote": "Term"
+    },
+    {
+     "start": 6902,
+     "end": 6906,
+     "quote": "Term"
+    },
+    {
+     "start": 7692,
+     "end": 7696,
+     "quote": "Term"
+    },
+    {
+     "start": 12382,
+     "end": 12386,
+     "quote": "Term"
+    },
+    {
+     "start": 13681,
+     "end": 13685,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_8",
+   "term": {
+    "start": 4810,
+    "end": 4827,
+    "quote": "Change of Control"
+   },
+   "meaning": {
+    "start": 4867,
+    "end": 6265,
+    "quote": "(i) any person, entity or group becomes the beneficial owner of 20% or more of the combined voting power of the Company's then outstanding voting securities entitled to vote generally in the election of directors, and such person, entity or group uses such effective voting control to change a majority of the Board of Directors of the Company, either all at once or through any series of elections and appointments when considered together; or\n\n(ii) completion of the sale or other disposition by the Company of all or substantially all of the Company's assets or a reorganization or merger or consolidation of the Company with any other entity or corporation, other than: (A) a reorganization or merger or consolidation that would result in the voting securities of the Company outstanding immediately prior thereto continuing to represent, either by remaining outstanding or by being converted into voting securities of another entity, more than 50.1 % of the combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation; or\n\n(B) a reorganization or merger or consolidation effected to implement a recapitalization or reincorporation of the Company (or similar transaction) that does not result in a material change in beneficial ownership of the voting securities of the Company or its successor"
+   },
+   "uses": [
+    {
+     "start": 4493,
+     "end": 4510,
+     "quote": "Change of Control"
+    },
+    {
+     "start": 4582,
+     "end": 4599,
+     "quote": "Change of Control"
+    },
+    {
+     "start": 4810,
+     "end": 4827,
+     "quote": "Change of Control"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_9",
+   "term": {
+    "start": 7546,
+    "end": 7566,
+    "quote": "Affiliated Companies"
+   },
+   "meaning": {
+    "start": 7515,
+    "end": 7539,
+    "quote": "its affiliated companies"
+   },
+   "uses": [
+    {
+     "start": 7546,
+     "end": 7566,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 7803,
+     "end": 7823,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 7942,
+     "end": 7962,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 9036,
+     "end": 9056,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 9286,
+     "end": 9306,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 9518,
+     "end": 9538,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 9629,
+     "end": 9649,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10013,
+     "end": 10033,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10165,
+     "end": 10185,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10453,
+     "end": 10473,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10628,
+     "end": 10648,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10778,
+     "end": 10798,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 10885,
+     "end": 10905,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 11039,
+     "end": 11059,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 12747,
+     "end": 12767,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 12840,
+     "end": 12860,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 12980,
+     "end": 13000,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 13332,
+     "end": 13352,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 16678,
+     "end": 16698,
+     "quote": "Affiliated Companies"
+    },
+    {
+     "start": 18756,
+     "end": 18776,
+     "quote": "Affiliated Companies"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_10",
+   "term": {
+    "start": 8709,
+    "end": 8733,
+    "quote": "Confidential Information"
+   },
+   "meaning": {
+    "start": 8746,
+    "end": 9149,
+    "quote": "any information or knowledge including, without limitation, any document, materials, know how, discovery, strategy, method, idea, client list, marketing strategy or employee compensation, or copies or adaptations thereof, that relates to the business or affairs of the Company and I or the Affiliated Companies; and is private or confidential in that it is not generally known or available to the public"
+   },
+   "note": "Widened and narrowed by the list that follows.",
+   "uses": [
+    {
+     "start": 7417,
+     "end": 7441,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 7748,
+     "end": 7772,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 7967,
+     "end": 7991,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 8054,
+     "end": 8078,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 8231,
+     "end": 8255,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 8580,
+     "end": 8604,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 8709,
+     "end": 8733,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 9200,
+     "end": 9224,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 11237,
+     "end": 11261,
+     "quote": "Confidential Information"
+    },
+    {
+     "start": 12217,
+     "end": 12241,
+     "quote": "Confidential Information"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_11",
+   "term": {
+    "start": 13796,
+    "end": 13801,
+    "quote": "Works"
+   },
+   "meaning": {
+    "start": 13438,
+    "end": 13789,
+    "quote": "all discoveries, maps, technical studies, plans, spreadsheets, documents, inventions, copyright, software, improvements, know-how or other intellectual property, whether or not patentable or copyrightable, created by the Consultant during the Term of this Agreement pertaining to any service, matter, thing, process or method related to this Agreement"
+   },
+   "uses": [
+    {
+     "start": 13796,
+     "end": 13801,
+     "quote": "Works"
+    },
+    {
+     "start": 13941,
+     "end": 13946,
+     "quote": "Works"
+    },
+    {
+     "start": 14253,
+     "end": 14258,
+     "quote": "Works"
+    },
+    {
+     "start": 14629,
+     "end": 14634,
+     "quote": "Works"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d_12",
+   "term": {
+    "start": 23500,
+    "end": 23509,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 23517,
+    "end": 23542,
+    "quote": "this Consulting Agreement"
+   },
+   "uses": [
+    {
+     "start": 1824,
+     "end": 1833,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3562,
+     "end": 3571,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3804,
+     "end": 3813,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3979,
+     "end": 3988,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4044,
+     "end": 4053,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4651,
+     "end": 4660,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6298,
+     "end": 6307,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6552,
+     "end": 6561,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6754,
+     "end": 6763,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7161,
+     "end": 7170,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7379,
+     "end": 7388,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8448,
+     "end": 8457,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8697,
+     "end": 8706,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12467,
+     "end": 12476,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12910,
+     "end": 12919,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13097,
+     "end": 13106,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13694,
+     "end": 13703,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13780,
+     "end": 13789,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14790,
+     "end": 14799,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16603,
+     "end": 16612,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16989,
+     "end": 16998,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17426,
+     "end": 17435,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17945,
+     "end": 17954,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18552,
+     "end": 18561,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19070,
+     "end": 19079,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19196,
+     "end": 19205,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19674,
+     "end": 19683,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19938,
+     "end": 19947,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20013,
+     "end": 20022,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20886,
+     "end": 20895,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20951,
+     "end": 20960,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21073,
+     "end": 21082,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21318,
+     "end": 21327,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21723,
+     "end": 21732,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22363,
+     "end": 22372,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22507,
+     "end": 22516,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22761,
+     "end": 22770,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23456,
+     "end": 23465,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23500,
+     "end": 23509,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23533,
+     "end": 23542,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24087,
+     "end": 24096,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24150,
+     "end": 24159,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24529,
+     "end": 24538,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24901,
+     "end": 24910,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25463,
+     "end": 25472,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25500,
+     "end": 25509,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25531,
+     "end": 25540,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25772,
+     "end": 25781,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25854,
+     "end": 25863,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25913,
+     "end": 25922,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26086,
+     "end": 26095,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26472,
+     "end": 26481,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26829,
+     "end": 26838,
+     "quote": "Agreement"
+    },
+    {
+     "start": 27041,
+     "end": 27050,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 24563,
+    "end": 24570,
+    "quote": "consent"
+   },
+   "meaning": {
+    "start": 24603,
+    "end": 24718,
+    "quote": "a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto"
+   },
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew1",
+   "uses": [
+    {
+     "start": 7650,
+     "end": 7657,
+     "quote": "consent"
+    },
+    {
+     "start": 20998,
+     "end": 21005,
+     "quote": "consent"
+    },
+    {
+     "start": 24563,
+     "end": 24570,
+     "quote": "consent"
+    },
+    {
+     "start": 24605,
+     "end": 24612,
+     "quote": "consent"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "term": {
+    "start": 24574,
+    "end": 24580,
+    "quote": "notice"
+   },
+   "meaning": {
+    "start": 24603,
+    "end": 24718,
+    "quote": "a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto"
+   },
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew3",
+   "uses": [
+    {
+     "start": 4209,
+     "end": 4215,
+     "quote": "notice"
+    },
+    {
+     "start": 4304,
+     "end": 4310,
+     "quote": "notice"
+    },
+    {
+     "start": 4452,
+     "end": 4458,
+     "quote": "notice"
+    },
+    {
+     "start": 6826,
+     "end": 6832,
+     "quote": "notice"
+    },
+    {
+     "start": 7221,
+     "end": 7227,
+     "quote": "notice"
+    },
+    {
+     "start": 11860,
+     "end": 11866,
+     "quote": "notice"
+    },
+    {
+     "start": 22575,
+     "end": 22581,
+     "quote": "notice"
+    },
+    {
+     "start": 22598,
+     "end": 22604,
+     "quote": "notice"
+    },
+    {
+     "start": 22781,
+     "end": 22787,
+     "quote": "notice"
+    },
+    {
+     "start": 23371,
+     "end": 23377,
+     "quote": "notice"
+    },
+    {
+     "start": 24574,
+     "end": 24580,
+     "quote": "notice"
+    },
+    {
+     "start": 24614,
+     "end": 24620,
+     "quote": "notice"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "term": {
+    "start": 24586,
+    "end": 24595,
+    "quote": "agreement"
+   },
+   "meaning": {
+    "start": 24603,
+    "end": 24718,
+    "quote": "a consent, notice or agreement, as the case may be, by an authorized representative of the party or parties thereto"
+   },
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew2",
+   "uses": [
+    {
+     "start": 6596,
+     "end": 6605,
+     "quote": "agreement"
+    },
+    {
+     "start": 6719,
+     "end": 6728,
+     "quote": "agreement"
+    },
+    {
+     "start": 24586,
+     "end": 24595,
+     "quote": "agreement"
+    },
+    {
+     "start": 24624,
+     "end": 24633,
+     "quote": "agreement"
+    },
+    {
+     "start": 26674,
+     "end": 26683,
+     "quote": "agreement"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x_24",
+   "kind": "condition",
+   "at": {
+    "start": 3231,
+    "end": 3320,
+    "quote": "based on monthly invoices submitted to the Company, including copies of all paid receipts"
+   },
+   "note": "The expenses are paid against invoices and receipts.",
+   "found_by": "b"
+  },
+  {
+   "id": "x_25",
+   "kind": "condition",
+   "at": {
+    "start": 4242,
+    "end": 4330,
+    "quote": "by the Company electing to give the Consultant 3 months prior notice of such termination"
+   },
+   "note": "No opening word. The payment is due only if the Company uses this right.",
+   "found_by": "settling"
+  },
+  {
+   "id": "x_1",
+   "kind": "condition",
+   "at": {
+    "start": 4460,
+    "end": 4510,
+    "quote": "in the event that there occurs a Change of Control"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_2",
+   "kind": "condition",
+   "at": {
+    "start": 4605,
+    "end": 4660,
+    "quote": "if the Consultant so elects to terminate this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_3",
+   "kind": "condition",
+   "at": {
+    "start": 6271,
+    "end": 6342,
+    "quote": "On any termination of this Agreement under Section 5.l (a), (b), or (c)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_4",
+   "kind": "exception",
+   "at": {
+    "start": 7624,
+    "end": 7672,
+    "quote": "without the prior written consent of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_5",
+   "kind": "exception",
+   "at": {
+    "start": 7830,
+    "end": 7864,
+    "quote": "except in undertaking the Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_6",
+   "kind": "exception",
+   "at": {
+    "start": 8095,
+    "end": 8132,
+    "quote": "other than in performing the Services"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_7",
+   "kind": "condition",
+   "at": {
+    "start": 8419,
+    "end": 8457,
+    "quote": "Upon the termination of this Agreement"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x_8",
+   "kind": "condition",
+   "at": {
+    "start": 8462,
+    "end": 8496,
+    "quote": "upon the Company's earlier request"
+   },
+   "note": "any of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x_9",
+   "kind": "condition",
+   "at": {
+    "start": 11675,
+    "end": 11798,
+    "quote": "the Consultant is required to disclose pursuant to an order of a court of competent jurisdiction or by the operation of law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_10",
+   "kind": "condition",
+   "at": {
+    "start": 11971,
+    "end": 11987,
+    "quote": "In such an event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_11",
+   "kind": "condition",
+   "at": {
+    "start": 11993,
+    "end": 12161,
+    "quote": "only after the Consultant shall have made a reasonable effort to obtain a protective order or other reliable assurance affording such information confidential treatment"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x_12",
+   "kind": "condition",
+   "at": {
+    "start": 14395,
+    "end": 14407,
+    "quote": "upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_15",
+   "kind": "condition",
+   "at": {
+    "start": 15638,
+    "end": 15693,
+    "quote": "provided that the Consultant has not breached Section 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_16",
+   "kind": "condition",
+   "at": {
+    "start": 16054,
+    "end": 16202,
+    "quote": "to the extent that such losses, damages, costs or other amounts are caused by the negligence, willful misconduct or fraud on the part of the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_17",
+   "kind": "condition",
+   "at": {
+    "start": 16708,
+    "end": 16750,
+    "quote": "in the event of a breach by the Consultant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_18",
+   "kind": "condition",
+   "at": {
+    "start": 17000,
+    "end": 17032,
+    "quote": "In the event of any such dispute"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_19",
+   "kind": "condition",
+   "at": {
+    "start": 19094,
+    "end": 19127,
+    "quote": "if these amounts are not remitted"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_20",
+   "kind": "exception",
+   "at": {
+    "start": 20273,
+    "end": 20325,
+    "quote": "Unless otherwise agreed to in writing by the parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_21",
+   "kind": "exception",
+   "at": {
+    "start": 20802,
+    "end": 20846,
+    "quote": "except as otherwise agreed to by the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_22",
+   "kind": "exception",
+   "at": {
+    "start": 20979,
+    "end": 21024,
+    "quote": "without thewritten consent of all the parties"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x_23",
+   "kind": "condition",
+   "at": {
+    "start": 22052,
+    "end": 22081,
+    "quote": "on request by the other party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t_1",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "effective",
+   "at": {
+    "start": 75,
+    "end": 100,
+    "quote": "1st day of February, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_2",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "deadline",
+   "at": {
+    "start": 2763,
+    "end": 2788,
+    "quote": "1st day of February, 2020"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_3",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "deadline",
+   "at": {
+    "start": 2867,
+    "end": 2892,
+    "quote": "31st day of January, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 3833,
+    "end": 3847,
+    "quote": "five (5) years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_5",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "expiry",
+   "at": {
+    "start": 4000,
+    "end": 4016,
+    "quote": "January 31, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 4194,
+    "end": 4202,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 4289,
+    "end": 4297,
+    "quote": "3 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": {
+    "start": 4537,
+    "end": 4551,
+    "quote": "six (6) months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_9",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 6892,
+    "end": 6901,
+    "quote": "five year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_10",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "expiry",
+   "at": {
+    "start": 6918,
+    "end": 6934,
+    "quote": "January 31, 2025"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7207,
+    "end": 7214,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 12407,
+    "end": 12415,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 13013,
+    "end": 13021,
+    "quote": "one year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t_14",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "other",
+   "at": {
+    "start": 23055,
+    "end": 23073,
+    "quote": "fifth business day"
+   },
+   "note": "When mailed notice is deemed received.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t_15",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "effective",
+   "at": {
+    "start": 25791,
+    "end": 25807,
+    "quote": "February 1, 2020"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l_1",
+   "relation": "during",
+   "anchor": {
+    "start": 1878,
+    "end": 1882,
+    "quote": "Term"
+   },
+   "at": {
+    "start": 1867,
+    "end": 1882,
+    "quote": "During the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_2",
+   "relation": "on",
+   "times": [
+    "t_2",
+    "t_3"
+   ],
+   "at": {
+    "start": 2745,
+    "end": 2892,
+    "quote": "commencing on the 1st day of February, 2020, and payable on the last day of each month thereafter up to and including the 31st day of January, 2025"
+   },
+   "note": "Payable on the last day of each month between the two dates.",
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: payment falls \"payable on the last day of each month\" / Monthly payments across a span \"commencing ... up to and including\": during. Should be: on"
+  },
+  {
+   "id": "l_3",
+   "relation": "during",
+   "anchor": {
+    "start": 3549,
+    "end": 3571,
+    "quote": "term of this Agreement"
+   },
+   "at": {
+    "start": 3538,
+    "end": 3571,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_4",
+   "relation": "before",
+   "anchor": {
+    "start": 4097,
+    "end": 4115,
+    "quote": "expiry of the Term"
+   },
+   "at": {
+    "start": 4084,
+    "end": 4115,
+    "quote": "prior to the expiry of the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_5",
+   "relation": "at_least_before",
+   "times": [
+    "t_6"
+   ],
+   "anchor": {
+    "start": 4219,
+    "end": 4235,
+    "quote": "such termination"
+   },
+   "at": {
+    "start": 4180,
+    "end": 4235,
+    "quote": "not less than 3 months prior notice of such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_6",
+   "relation": "at_least_before",
+   "times": [
+    "t_7"
+   ],
+   "anchor": {
+    "start": 4314,
+    "end": 4330,
+    "quote": "such termination"
+   },
+   "at": {
+    "start": 4289,
+    "end": 4330,
+    "quote": "3 months prior notice of such termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_7",
+   "relation": "within",
+   "times": [
+    "t_8"
+   ],
+   "anchor": {
+    "start": 4559,
+    "end": 4599,
+    "quote": "effective date of such Change of Control"
+   },
+   "at": {
+    "start": 4530,
+    "end": 4599,
+    "quote": "within six (6) months of the effective date of such Change of Control"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_8",
+   "relation": "within",
+   "at": {
+    "start": 4690,
+    "end": 4701,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_14",
+   "relation": "within",
+   "times": [
+    "t_11"
+   ],
+   "anchor": {
+    "start": 7221,
+    "end": 7260,
+    "quote": "notice to the Consultant of such breach"
+   },
+   "at": {
+    "start": 7200,
+    "end": 7260,
+    "quote": "within 30 days after notice to the Consultant of such breach"
+   },
+   "note": "Cure period inside a ground for automatic termination, so no norm to link.",
+   "found_by": "settling"
+  },
+  {
+   "id": "l_9",
+   "relation": "during",
+   "at": {
+    "start": 7681,
+    "end": 7722,
+    "quote": "during the Term or at any time thereafter"
+   },
+   "note": "Runs without end.",
+   "anchor": {
+    "start": 7692,
+    "end": 7696,
+    "quote": "Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_10",
+   "relation": "within",
+   "at": {
+    "start": 8537,
+    "end": 8545,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_11",
+   "relation": "before",
+   "at": {
+    "start": 11839,
+    "end": 11909,
+    "quote": "prompt prior written notice to the Company of such required disclosure"
+   },
+   "anchor": {
+    "start": 11885,
+    "end": 11909,
+    "quote": "such required disclosure"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l_12",
+   "relation": "during",
+   "times": [
+    "t_12"
+   ],
+   "anchor": {
+    "start": 12425,
+    "end": 12476,
+    "quote": "date of expiration or termination of this Agreement"
+   },
+   "at": {
+    "start": 12371,
+    "end": 12476,
+    "quote": "during the Term and for a period of one year from the date of expiration or termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l_13",
+   "relation": "during",
+   "anchor": {
+    "start": 29391,
+    "end": 29420,
+    "quote": "continuance of his employment"
+   },
+   "at": {
+    "start": 29380,
+    "end": 29420,
+    "quote": "during the continuance of his employment"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a_1",
+   "kind": "rate",
+   "value": "10000",
+   "currency": "CAD",
+   "per": "month",
+   "role": "fee",
+   "at": {
+    "start": 2704,
+    "end": 2721,
+    "quote": "$10,000 per month"
+   },
+   "note": "Canadian dollars under 21.1(m).",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_2",
+   "kind": "formula",
+   "role": "termination payment",
+   "at": {
+    "start": 4377,
+    "end": 4398,
+    "quote": "annual Consulting Fee"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a_3",
+   "kind": "fixed",
+   "value": "750000",
+   "currency": "CAD",
+   "role": "termination payment",
+   "at": {
+    "start": 4745,
+    "end": 4756,
+    "quote": "CDN$750,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a_4",
+   "kind": "percent",
+   "value": "20",
+   "base": {
+    "start": 4950,
+    "end": 5023,
+    "quote": "combined voting power of the Company's then outstanding voting securities"
+   },
+   "role": "minimum threshold",
+   "at": {
+    "start": 4931,
+    "end": 4934,
+    "quote": "20%"
+   },
+   "note": "Minimum holding for a change of control.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a_5",
+   "kind": "percent",
+   "value": "50.1",
+   "base": {
+    "start": 5830,
+    "end": 5989,
+    "quote": "combined voting power of the voting securities of the Company or such other entity outstanding immediately after such reorganization or merger or consolidation"
+   },
+   "role": "minimum threshold",
+   "at": {
+    "start": 5816,
+    "end": 5822,
+    "quote": "50.1 %"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n_1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1918,
+    "end": 1923,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1924,
+    "end": 2074,
+    "quote": "provide to the Company advisory and consulting services as more particularly set forth in Schedule \"A\" or as the Company may request from time to time"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n_2",
+   "type": "obligation",
+   "trigger": {
+    "start": 2136,
+    "end": 2141,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2142,
+    "end": 2260,
+    "quote": "at all times and in all respects do its utmost to enhance and develop the business interests and welfareof the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n_3",
+   "type": "obligation",
+   "trigger": {
+    "start": 2282,
+    "end": 2287,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2288,
+    "end": 2374,
+    "quote": "be subject to such supervision as may be imposed by the Company in its sole discretion"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2395,
+    "end": 2400,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2401,
+    "end": 2539,
+    "quote": "furnish regular reports and any other data and information relating to the Services as may, from time to time, be requested by the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2561,
+    "end": 2566,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2567,
+    "end": 2602,
+    "quote": "provide its services to the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2630,
+    "end": 2634,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2635,
+    "end": 2721,
+    "quote": "pay the Consultant basic remuneration for its services in the sum of $10,000 per month"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "deadlines": [
+    "l_2"
+   ],
+   "amounts": [
+    "a_1"
+   ],
+   "note": "Increments may be added as the Compensation Committee decides.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3065,
+    "end": 3069,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3070,
+    "end": 3229,
+    "quote": "pay to the Consultant all reasonable expenses of the Consultant as agreed to from time to time which are incurred by the Consultant in delivery of the Services"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_24"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n_63",
+   "type": "obligation",
+   "trigger": {
+    "start": 3065,
+    "end": 3069,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3327,
+    "end": 3433,
+    "quote": "harmonized sales taxes or goods and services taxes, as the case may be, in addition to the Consulting Fees"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "note": "Second object of 'will pay'.",
+   "found_by": "b"
+  },
+  {
+   "id": "n_8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3447,
+    "end": 3451,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3452,
+    "end": 3510,
+    "quote": "be remitted by the Consultant to the Canada Revenue Agency"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "note": "Performed to the Canada Revenue Agency, which is not a party.",
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_9",
+   "type": "obligation",
+   "trigger": {
+    "start": 3588,
+    "end": 3593,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3594,
+    "end": 3651,
+    "quote": "provide its Services to the Company through its Principal"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_10",
+   "type": "obligation",
+   "trigger": {
+    "start": 3672,
+    "end": 3677,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3678,
+    "end": 3780,
+    "quote": "ensure that the Principal will be available to provide such Services to the Company in a timely manner"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_11",
+   "type": "right",
+   "trigger": {
+    "start": 4054,
+    "end": 4057,
+    "quote": "can"
+   },
+   "action": {
+    "start": 4151,
+    "end": 4235,
+    "quote": "electing to give the Company not less than 3 months prior notice of such termination"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_5"
+   ],
+   "note": "'can be terminated ... by the Consultant electing to give'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_12",
+   "type": "right",
+   "trigger": {
+    "start": 4054,
+    "end": 4057,
+    "quote": "can"
+   },
+   "action": {
+    "start": 4257,
+    "end": 4330,
+    "quote": "electing to give the Consultant 3 months prior notice of such termination"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_6"
+   ],
+   "note": "The termination payment is its own duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_64",
+   "type": "obligation",
+   "action": {
+    "start": 4342,
+    "end": 4398,
+    "quote": "a termination payment equal to the annual Consulting Fee"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_25"
+   ],
+   "amounts": [
+    "a_2"
+   ],
+   "note": "'along with a termination payment': no duty word. The right to end is separate.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n_13",
+   "type": "right",
+   "trigger": {
+    "start": 4054,
+    "end": 4057,
+    "quote": "can"
+   },
+   "action": {
+    "start": 4423,
+    "end": 4458,
+    "quote": "electing to give the Company notice"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_1"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4682,
+    "end": 4713,
+    "quote": "will be immediately entitled to"
+   },
+   "action": {
+    "start": 4714,
+    "end": 4756,
+    "quote": "a termination payment equal to CDN$750,000"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_1",
+    "x_2"
+   ],
+   "deadlines": [
+    "l_8"
+   ],
+   "amounts": [
+    "a_3"
+   ],
+   "note": "Worded as an entitlement of the Consultant. The Company is the plain payer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_15",
+   "type": "right",
+   "trigger": {
+    "start": 6399,
+    "end": 6407,
+    "quote": "shall be"
+   },
+   "action": {
+    "start": 6408,
+    "end": 6494,
+    "quote": "exercisable in accordance with the terms of the option agreements covering such grants"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_3"
+   ],
+   "note": "The subject, outstanding stock options, comes before the trigger.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7613,
+    "end": 7622,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7728,
+    "end": 7823,
+    "quote": "use or disclose any Confidential Information outside of the Company or the Affiliated Companies"
+   },
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4"
+   ],
+   "deadlines": [
+    "l_9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7613,
+    "end": 7622,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7866,
+    "end": 8036,
+    "quote": "remove or aid in the removal from the premises of the Company or any of the Affiliated Companies any Confidential Information or any property or material relating thereto"
+   },
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4",
+    "x_5"
+   ],
+   "deadlines": [
+    "l_9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7613,
+    "end": 7622,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8046,
+    "end": 8094,
+    "quote": "use the Confidential Information for any purpose"
+   },
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4",
+    "x_6"
+   ],
+   "deadlines": [
+    "l_9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_19",
+   "type": "obligation",
+   "trigger": {
+    "start": 8153,
+    "end": 8158,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8159,
+    "end": 8308,
+    "quote": "exercise a reasonable degree of care in safeguarding the aforementioned Confidential Information against loss, theft, or other inadvertent disclosure"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_20",
+   "type": "obligation",
+   "trigger": {
+    "start": 8322,
+    "end": 8331,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8332,
+    "end": 8412,
+    "quote": "take all reasonable steps necessary to ensure the maintenance of confidentiality"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_21",
+   "type": "obligation",
+   "trigger": {
+    "start": 8531,
+    "end": 8536,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8546,
+    "end": 8682,
+    "quote": "deliver to the Company all of the Confidential Information that the Consultant and the Principal may have in their possession or control"
+   },
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_7",
+    "x_8"
+   ],
+   "deadlines": [
+    "l_10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_22",
+   "type": "obligation",
+   "trigger": {
+    "start": 11800,
+    "end": 11813,
+    "quote": "provided that"
+   },
+   "action": {
+    "start": 11830,
+    "end": 11969,
+    "quote": "provides prompt prior written notice to the Company of such required disclosure and of the action which is proposed to be taken in response"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_9"
+   ],
+   "deadlines": [
+    "l_11"
+   ],
+   "note": "A duty written as a proviso to an exclusion.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_23",
+   "type": "obligation",
+   "trigger": {
+    "start": 12178,
+    "end": 12183,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12184,
+    "end": 12274,
+    "quote": "furnish only that portion of the Confidential Information which it is required to disclose"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_10",
+    "x_11"
+   ],
+   "note": "The effort to get a protective order is read as a condition, not as a duty of its own.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12507,
+    "end": 12516,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12624,
+    "end": 13121,
+    "quote": "offer employment to or solicit the employment of or otherwise entice away from the employment of the Company or any of the Affiliated Companies, any individual who is employed or engaged by the Company or any of the Affiliated Companies at the date of expiration or termination of this Agreement or who was employed or engaged by the Company or any of the Affiliated Companies, within the one year period immediately preceding the date of expiration or termination of this Agreement, as applicable"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_25",
+   "type": "obligation",
+   "trigger": {
+    "start": 13874,
+    "end": 13878,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13879,
+    "end": 13951,
+    "quote": "keep and maintain adequate and current written records of all Works made"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_26",
+   "type": "obligation",
+   "trigger": {
+    "start": 13967,
+    "end": 13971,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13972,
+    "end": 14012,
+    "quote": "be available at all times to the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_27",
+   "type": "obligation",
+   "trigger": {
+    "start": 14083,
+    "end": 14087,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14088,
+    "end": 14370,
+    "quote": "assist the Company in obtaining and enforcing, for the Company's own benefit, patents, copyrights and any other protections in any and all countries for any and all Works made by the Consultant (in whole or in part) the rights to which belong to or have been assigned to the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_29",
+   "type": "obligation",
+   "trigger": {
+    "start": 14387,
+    "end": 14393,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 14412,
+    "end": 14696,
+    "quote": "execute all applications, assignments, instruments and papers and perform all acts that the Company or its counsel may deem necessary or desirable to obtain any and all patents, copyrights or other protection in such Works and otherwise to protect the interests of the Company therein"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_12"
+   ],
+   "note": "Signing papers and doing further acts is one duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_30",
+   "type": "obligation",
+   "trigger": {
+    "start": 14800,
+    "end": 14805,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14806,
+    "end": 14904,
+    "quote": "be in full compliance with all applicable laws andconsistent with a high degree of business ethics"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_31",
+   "type": "obligation",
+   "trigger": {
+    "start": 14948,
+    "end": 14953,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14954,
+    "end": 15540,
+    "quote": "indemnify and save harmless the Company for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Company arising out of third party claims relating to the presence or activities of the Consultant or its representatives in performing the Services to the extent that such losses, damages, costs or other amounts are caused by: (a) any breach of the Consultant's obligation in Section 9 herein; and\n\n(b) any negligence, willful misconduct or fraud on the part of the Consultant in performing the Services"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "note": "The listed grounds (a) and (b) are part of the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_32",
+   "type": "obligation",
+   "trigger": {
+    "start": 15707,
+    "end": 15712,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15713,
+    "end": 16053,
+    "quote": "indemnify and save harmless the Consultant for any demonstrated losses, damages, costs or other amounts, including without limitation reasonable legal fees, suffered or incurred by the Consultant arising out of third party claims relating to the presence or activities of the Consultant and/or its representatives in performing the Services"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_15",
+    "x_16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_33",
+   "type": "exemption",
+   "trigger": {
+    "start": 16249,
+    "end": 16254,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 16255,
+    "end": 16518,
+    "quote": "be liable for any consequential loss, including but not limited to, claims for loss of profit, revenue or capital, loss of use of utilities, equipment or facilities, down-time cost, service interruption, cost of money, injury or damage of any character whatsoever"
+   },
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "note": "'Neither' stands away from 'shall'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_34",
+   "type": "right",
+   "trigger": {
+    "start": 16764,
+    "end": 16774,
+    "quote": "shall have"
+   },
+   "action": {
+    "start": 16838,
+    "end": 16998,
+    "quote": "the right to an injunction, specific performance or other equitable relief to prevent any violation by the Consultant of any of the provisions of this Agreement"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_35",
+   "type": "right",
+   "trigger": {
+    "start": 17073,
+    "end": 17090,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 17124,
+    "end": 17240,
+    "quote": "to a temporary or permanent injunction restraining conduct of the Consultant pending a determination of such dispute"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_36",
+   "type": "exemption",
+   "trigger": {
+    "start": 17276,
+    "end": 17281,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17282,
+    "end": 17334,
+    "quote": "be required from the Company in connection therewith"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_18"
+   ],
+   "note": "'no bond or other security shall be required'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_37",
+   "type": "right",
+   "trigger": {
+    "start": 17687,
+    "end": 17690,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17691,
+    "end": 17780,
+    "quote": "have recourse to any one or more of its available rights and remedies as it shall see fit"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_38",
+   "type": "exemption",
+   "trigger": {
+    "start": 18237,
+    "end": 18275,
+    "quote": "shall have no obligation whatsoever to"
+   },
+   "action": {
+    "start": 18276,
+    "end": 18561,
+    "quote": "pay or compensate the Consultant and/or any representative of the Consultant including David Wolfin, for taxes of any kind whatsoever that arise out of or with respect to any Consulting Fee, or any other fee, remuneration or compensation provided to the Consultant under this Agreement"
+   },
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn",
+    "pr"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_39",
+   "type": "obligation",
+   "trigger": {
+    "start": 18584,
+    "end": 18589,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 18590,
+    "end": 18839,
+    "quote": "fully indemnify and hold harmless the Company from and against all assessments, claims, liabilities, costs, expenses and damages that the Company and I or any of the Affiliated Companies may suffer or incur with respect to any such taxes or benefits"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_40",
+   "type": "obligation",
+   "trigger": {
+    "start": 18877,
+    "end": 18902,
+    "quote": "is solely responsible for"
+   },
+   "action": {
+    "start": 18903,
+    "end": 19079,
+    "quote": "the deduction and remissions of income tax, pension and employment insurance in respect of any employees retained by the Consultant to perform the services under this Agreement"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_41",
+   "type": "obligation",
+   "trigger": {
+    "start": 19144,
+    "end": 19148,
+    "quote": "will"
+   },
+   "action": {
+    "start": 19207,
+    "end": 19758,
+    "quote": "indemnify and hold harmless the Company, its subsidiaries, affiliates and their respective directors and officers from and against any claim for taxes, penalties and for withholding of funds by the applicable tax, worker's compensation, employment standards and insurance agencies or any other government agency with respect to any amount found to be payable by the Company to such agency or commission in respect of the Consultant's provision of services under this Agreement, including any legal fees incurred by the Company in defending such claims"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20342,
+    "end": 20349,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 20350,
+    "end": 20380,
+    "quote": "act as an agent of the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20605,
+    "end": 20614,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 20615,
+    "end": 20687,
+    "quote": "commit or be entitled to commit the Company to any obligation whatsoever"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_44",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20688,
+    "end": 20697,
+    "quote": "nor shall"
+   },
+   "action": {
+    "start": 20713,
+    "end": 20800,
+    "quote": "incur or be entitled to incur any debt or liability whatsoever on behalf of the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 20961,
+    "end": 20966,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 20967,
+    "end": 20978,
+    "quote": "be assigned"
+   },
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "conditions": [
+    "x_22"
+   ],
+   "note": "'Neither' stands away from 'shall'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_47",
+   "type": "obligation",
+   "trigger": {
+    "start": 22045,
+    "end": 22050,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22083,
+    "end": 22441,
+    "quote": "execute and deliver or cause to be executed and delivered all such further documents and instruments and do all such further acts and things as the other party may reasonably require to evidence, carry out and give full effect to the terms, conditions, intent and meaning of this Agreement and to ensure the completion of the transactions contemplated hereby"
+   },
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "conditions": [
+    "x_23"
+   ],
+   "note": "Signing papers and doing further acts is one duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_48",
+   "type": "obligation",
+   "trigger": {
+    "start": 22517,
+    "end": 22522,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 22523,
+    "end": 22770,
+    "quote": "be in writing and shall be given by delivering such notice or mailing such notice by pre-paid registered mail, by facsimile transmission or electronic mail to the addresses provided under the names of each party on the first page to this Agreement"
+   },
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_49",
+   "type": "right",
+   "trigger": {
+    "start": 23336,
+    "end": 23339,
+    "quote": "may"
+   },
+   "action": {
+    "start": 23340,
+    "end": 23422,
+    "quote": "give from time to time written notice of change of address in the manner aforesaid"
+   },
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_50",
+   "type": "obligation",
+   "trigger": {
+    "start": 27402,
+    "end": 27407,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 27408,
+    "end": 27894,
+    "quote": "provide management and financial consulting services, including the supervision of the senior management, all staff, and all field personnel of the Company, whether employees or consultants, strategic planning and property acquisitions, strategic financial planning and annual budget reviews, as well as the implementation and monitoring of the Company's compliance with continuous reporting requirements, internal controls over accounting systems and financial reporting to the Company"
+   },
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_51",
+   "type": "obligation",
+   "trigger": {
+    "start": 27939,
+    "end": 27944,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 27945,
+    "end": 28043,
+    "quote": "serve the Company as an executive officer in the position of President and Chief Executive Officer"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_52",
+   "type": "obligation",
+   "trigger": {
+    "start": 28059,
+    "end": 28064,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 28065,
+    "end": 28084,
+    "quote": "report to the Board"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "note": "The Board is part of the Company.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n_53",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28162,
+    "end": 28358,
+    "quote": "actively engage with the Board to ensure that the initiatives of the management team are aligned with the strategic direction and objectives for the Company that have been established by the Board"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_54",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28363,
+    "end": 28497,
+    "quote": "provide overall direction for the Company in order for it to implement agreed strategies in order to meet Company goals and objectives"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_55",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28502,
+    "end": 28614,
+    "quote": "provide shareholder and investor communication and manage key investment banking and institutional relationships"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_56",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28619,
+    "end": 28695,
+    "quote": "make decisions in line with organizational goals, leading to desired results"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_60",
+   "type": "obligation",
+   "trigger": {
+    "start": 28701,
+    "end": 28708,
+    "quote": "will be"
+   },
+   "action": {
+    "start": 28709,
+    "end": 28748,
+    "quote": "responsible and accountable for results"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n_57",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28753,
+    "end": 28912,
+    "quote": "create and sustain the organizational culture and environment needed to achieve objectives and results and recruit and retain a high-performance operating team"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_58",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 28917,
+    "end": 29137,
+    "quote": "oversee the implementation and monitoring of internal controls, reporting compliance obligations, sign off on CEO Certificates for the interim and annual financial statements and setting environmental protection policies"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_59",
+   "type": "obligation",
+   "trigger": {
+    "start": 28089,
+    "end": 28116,
+    "quote": "shall undertake and perform"
+   },
+   "action": {
+    "start": 29146,
+    "end": 29356,
+    "quote": "such other duties and responsibilities as may be assigned or vested in him by the Board from time to time and which are consistent with the duties and responsibilities of a President and Chief Executive Officer"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_61",
+   "type": "obligation",
+   "trigger": {
+    "start": 29372,
+    "end": 29378,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 29425,
+    "end": 29503,
+    "quote": "devote sufficient working time, services, skill and ability to such employment"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n_62",
+   "type": "obligation",
+   "trigger": {
+    "start": 29372,
+    "end": 29378,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 29511,
+    "end": 29591,
+    "quote": "serve at all times with loyalty and honesty in the best interests of the Company"
+   },
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_13"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r_1",
+   "relation": "refers_to",
+   "targets": [
+    "cSA"
+   ],
+   "at": {
+    "start": 2014,
+    "end": 2026,
+    "quote": "Schedule \"A\""
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 4795,
+    "end": 4806,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_3",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1(a)",
+    "c5.1(b)",
+    "c5.1(c)"
+   ],
+   "at": {
+    "start": 6314,
+    "end": 6342,
+    "quote": "Section 5.l (a), (b), or (c)"
+   },
+   "note": "Printed with a letter l for 1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r_4",
+   "relation": "breach_of",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 15413,
+    "end": 15422,
+    "quote": "Section 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_5",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 15617,
+    "end": 15632,
+    "quote": "this Section 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_6",
+   "relation": "breach_of",
+   "targets": [
+    "c9"
+   ],
+   "at": {
+    "start": 15684,
+    "end": 15693,
+    "quote": "Section 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_7",
+   "relation": "refers_to",
+   "targets": [
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "at": {
+    "start": 19789,
+    "end": 19821,
+    "quote": "Sections 6 through 12, inclusive"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r_8",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": {
+    "start": 19827,
+    "end": 19842,
+    "quote": "this Section 13"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q_1",
+   "scope": "duty",
+   "duty": "n_30",
+   "norm": "n_31",
+   "at": {
+    "start": 15368,
+    "end": 15422,
+    "quote": "any breach of the Consultant's obligation in Section 9"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q_2",
+   "scope": "agreement",
+   "norm": "n_34",
+   "at": {
+    "start": 16708,
+    "end": 16750,
+    "quote": "in the event of a breach by the Consultant"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q_200",
+   "scope": "agreement",
+   "norm": "n_35",
+   "at": {
+    "start": 16708,
+    "end": 16750,
+    "quote": "in the event of a breach by the Consultant"
+   },
+   "note": "The injunction follows a dispute over that breach.",
+   "found_by": "settling"
+  },
+  {
+   "id": "q_3",
+   "scope": "duty",
+   "duty": "n_40",
+   "norm": "n_41",
+   "at": {
+    "start": 19094,
+    "end": 19127,
+    "quote": "if these amounts are not remitted"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

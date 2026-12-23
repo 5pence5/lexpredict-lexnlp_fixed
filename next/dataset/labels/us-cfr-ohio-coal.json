@@ -1,0 +1,4629 @@
+{
+ "format": "1.0",
+ "id": "us-cfr-ohio-coal",
+ "language": "en",
+ "title": "State-Federal Cooperative Agreement with Ohio on coal mining on federal lands, 30 CFR 935.30",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "cooperation agreement",
+ "split": "test",
+ "group": "cfr-ohio-coal",
+ "publisher": "US Department of the Interior (Code of Federal Regulations)",
+ "page": "https://www.govinfo.gov/about/policies",
+ "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title30-vol3/xml/CFR-2025-title30-vol3-part935.xml",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "0218b2dd44d9ca74166c76755fa6a9b9a532c68a30ea708a003695acbd63de8c",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cArticle_I",
+   "label": "Article I",
+   "at": {
+    "start": 373,
+    "end": 2671,
+    "quote": "Article I: Introduction, Purpose, and Responsible Administrative Agency\n\nA. Authority: This Agreement is authorized by section 523(c) of the Surface Mining Control and Reclamation Act (Act), 30 U.S.C. 1273(c), which allows a State with a permanent regulatory program approved by the Secretary under 30 U.S.C. 1253, to elect to enter into an Agreement with the Secretary of the Department of the Interior for State regulation of surface coal mining and reclamation operations on Federal lands. This Agreement provides for State regulation of surface coal mining and reclamation operations and of coal exploration operations not subject to 43 CFR part 3480, subparts 3480 through 3487, on Federal lands in Ohio which are under the jurisdiction of the United States Department of Agriculture, Forest Service, except those lands containing leased Federal coal, consistent with State and Federal laws governing such activities in Ohio, the Federal lands program (30 CFR parts 740-745) and the Ohio State program (approved State program).\n\nB. Purpose: The purpose of this Agreement is to (a) foster Federal-State cooperation in the regulation of surface coal mining and reclamation operations; (b) eliminate intergovernmental overlap and duplication; and (c) provide uniform and effective application of the approved State program on all lands in Ohio, except those containing leased Federal coal, in accordance with the Act, the approved State program, and this Agreement.\n\nC. Responsible Administrative Agencies: The Division shall be responsible for administering this Agreement on behalf of the Governor. The Assistant Secretary, Land and Minerals Management, acting through OSM, shall administer this Agreement on behalf of the Secretary in accordance with the regulations in 30 CFR Chapter VII. The Federal lands in Ohio covered by this Agreement are only those under the jurisdiction of the United States Department of Agriculture, Forest Service (Forest Service) and include all or parts of the Wayne National Forest. It is understood by both parties that the Forest Service will continue to be involved in mining operations on its respective lands pursuant to its laws, regulations, agreements and restrictions. These requirements are in addition to the requirements discussed in this Agreement."
+   },
+   "heading": "Introduction, Purpose, and Responsible Administrative Agency",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.A",
+   "label": "I.A",
+   "at": {
+    "start": 446,
+    "end": 1405,
+    "quote": "A. Authority: This Agreement is authorized by section 523(c) of the Surface Mining Control and Reclamation Act (Act), 30 U.S.C. 1273(c), which allows a State with a permanent regulatory program approved by the Secretary under 30 U.S.C. 1253, to elect to enter into an Agreement with the Secretary of the Department of the Interior for State regulation of surface coal mining and reclamation operations on Federal lands. This Agreement provides for State regulation of surface coal mining and reclamation operations and of coal exploration operations not subject to 43 CFR part 3480, subparts 3480 through 3487, on Federal lands in Ohio which are under the jurisdiction of the United States Department of Agriculture, Forest Service, except those lands containing leased Federal coal, consistent with State and Federal laws governing such activities in Ohio, the Federal lands program (30 CFR parts 740-745) and the Ohio State program (approved State program)."
+   },
+   "heading": "Authority",
+   "parent": "cArticle_I",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.B",
+   "label": "I.B",
+   "at": {
+    "start": 1407,
+    "end": 1840,
+    "quote": "B. Purpose: The purpose of this Agreement is to (a) foster Federal-State cooperation in the regulation of surface coal mining and reclamation operations; (b) eliminate intergovernmental overlap and duplication; and (c) provide uniform and effective application of the approved State program on all lands in Ohio, except those containing leased Federal coal, in accordance with the Act, the approved State program, and this Agreement."
+   },
+   "heading": "Purpose",
+   "parent": "cArticle_I",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.B(a)",
+   "label": "I.B(a)",
+   "at": {
+    "start": 1455,
+    "end": 1560,
+    "quote": "(a) foster Federal-State cooperation in the regulation of surface coal mining and reclamation operations;"
+   },
+   "parent": "cI.B",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.B(b)",
+   "label": "I.B(b)",
+   "at": {
+    "start": 1561,
+    "end": 1621,
+    "quote": "(b) eliminate intergovernmental overlap and duplication; and"
+   },
+   "parent": "cI.B",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.B(c)",
+   "label": "I.B(c)",
+   "at": {
+    "start": 1622,
+    "end": 1840,
+    "quote": "(c) provide uniform and effective application of the approved State program on all lands in Ohio, except those containing leased Federal coal, in accordance with the Act, the approved State program, and this Agreement."
+   },
+   "parent": "cI.B",
+   "found_by": "ab"
+  },
+  {
+   "id": "cI.C",
+   "label": "I.C",
+   "at": {
+    "start": 1842,
+    "end": 2671,
+    "quote": "C. Responsible Administrative Agencies: The Division shall be responsible for administering this Agreement on behalf of the Governor. The Assistant Secretary, Land and Minerals Management, acting through OSM, shall administer this Agreement on behalf of the Secretary in accordance with the regulations in 30 CFR Chapter VII. The Federal lands in Ohio covered by this Agreement are only those under the jurisdiction of the United States Department of Agriculture, Forest Service (Forest Service) and include all or parts of the Wayne National Forest. It is understood by both parties that the Forest Service will continue to be involved in mining operations on its respective lands pursuant to its laws, regulations, agreements and restrictions. These requirements are in addition to the requirements discussed in this Agreement."
+   },
+   "heading": "Responsible Administrative Agencies",
+   "parent": "cArticle_I",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_II",
+   "label": "Article II",
+   "at": {
+    "start": 2673,
+    "end": 2941,
+    "quote": "Article II: Effective Date\n\nAfter it has been signed by the Secretary and the Governor, this Agreement shall be effective upon publication in the Federal Register as a final rule. This Agreement shall remain in effect until terminated as provided in Article V.B. or X."
+   },
+   "heading": "Effective Date",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_III",
+   "label": "Article III",
+   "at": {
+    "start": 2943,
+    "end": 3443,
+    "quote": "Article III: Definitions\n\nAny terms and phrases used in this Agreement which are defined in the Act, 30 CFR parts 700, 701, and 740, or the approved State program shall be given the meanings set forth in said definitions. Where there is a conflict between the above referenced State and Federal definitions, the definitions used in the approved State program will apply, except in the case of a term or phrase which defines the Secretary's non-delegable responsibilities under the Act and other laws."
+   },
+   "heading": "Definitions",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_IV",
+   "label": "Article IV",
+   "at": {
+    "start": 3445,
+    "end": 4142,
+    "quote": "Article IV: Applicability\n\nIn accordance with the Federal lands program in 30 CFR parts 740-745, the laws, regulations, terms and conditions of the approved State program (conditionally approved on August 10, 1982, 30 CFR part 935, or as hereinafter amended in accordance with 30 CFR 732.17) are applicable to surface coal mining and reclamation operations on Federal lands in Ohio except as otherwise stated in this Agreement, the Act, 30 CFR 745.13, or other applicable laws or regulations.\n\nThis Agreement does not apply to surface coal mining and reclamation operations on lands containing leased Federal coal. This Agreement applies only to lands under the jurisdiction of the Forest Service."
+   },
+   "heading": "Applicability",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_V",
+   "label": "Article V",
+   "at": {
+    "start": 4144,
+    "end": 6176,
+    "quote": "Article V: General Requirements\n\nThe Governor and the Secretary affirm that they will comply with all the provisions of this Agreement and will continue to meet all the conditions and requirements specified in this Article.\n\nA. Authority of State Agency: The Division has and shall continue to have the authority under State law to carry out this Agreement.\n\nB. Funds: Upon application by the Division and subject to the availability of appropriations, the Department shall provide the State with the funds to defray the costs associated with carrying out responsibilities under this Agreement as provided in section 705(c) of the Act and 30 CFR part 735. If the State requests funds and sufficient funds have not been appropriated to OSM, OSM and the Division shall meet promptly to decide on appropriate measures that will ensure that surface coal mining and reclamation operations are regulated in accordance with the approved State program. If agreement cannot be reached, then either party may terminate the Agreement. Funds provided to the State under this Agreement shall be reduced; in proportion to the amount of fees collected by the State that are attributable to the Federal lands covered by this Agreement.\n\nC. Reports and Records: The Division shall make annual reports to OSMRE on the results of the Division's implementation and administration of this Agreement, pursuant to 30 CFR 745.12(d). Upon request, the Division and OSMRE shall exchange information developed under this Agreement, except where prohibited by Federal law. OSMRE shall provide the Division with a copy of any final evaluation report prepared concerning the Division's administration and enforcement of this Agreement.\n\nD. Personnel: The Division shall have the necessary personnel to implement this Agreement fully in accordance with the provisions of the Act and the approved State program.\n\nE. Equipment and Laboratories: The Division will assure itself access to facilities which are necessary to carry out the requirements of the Agreement."
+   },
+   "heading": "General Requirements",
+   "found_by": "ab"
+  },
+  {
+   "id": "cV.A",
+   "label": "V.A",
+   "at": {
+    "start": 4369,
+    "end": 4501,
+    "quote": "A. Authority of State Agency: The Division has and shall continue to have the authority under State law to carry out this Agreement."
+   },
+   "heading": "Authority of State Agency",
+   "parent": "cArticle_V",
+   "found_by": "ab"
+  },
+  {
+   "id": "cV.B",
+   "label": "V.B",
+   "at": {
+    "start": 4503,
+    "end": 5363,
+    "quote": "B. Funds: Upon application by the Division and subject to the availability of appropriations, the Department shall provide the State with the funds to defray the costs associated with carrying out responsibilities under this Agreement as provided in section 705(c) of the Act and 30 CFR part 735. If the State requests funds and sufficient funds have not been appropriated to OSM, OSM and the Division shall meet promptly to decide on appropriate measures that will ensure that surface coal mining and reclamation operations are regulated in accordance with the approved State program. If agreement cannot be reached, then either party may terminate the Agreement. Funds provided to the State under this Agreement shall be reduced; in proportion to the amount of fees collected by the State that are attributable to the Federal lands covered by this Agreement."
+   },
+   "heading": "Funds",
+   "parent": "cArticle_V",
+   "found_by": "ab"
+  },
+  {
+   "id": "cV.C",
+   "label": "V.C",
+   "at": {
+    "start": 5365,
+    "end": 5849,
+    "quote": "C. Reports and Records: The Division shall make annual reports to OSMRE on the results of the Division's implementation and administration of this Agreement, pursuant to 30 CFR 745.12(d). Upon request, the Division and OSMRE shall exchange information developed under this Agreement, except where prohibited by Federal law. OSMRE shall provide the Division with a copy of any final evaluation report prepared concerning the Division's administration and enforcement of this Agreement."
+   },
+   "heading": "Reports and Records",
+   "parent": "cArticle_V",
+   "found_by": "ab"
+  },
+  {
+   "id": "cV.D",
+   "label": "V.D",
+   "at": {
+    "start": 5851,
+    "end": 6023,
+    "quote": "D. Personnel: The Division shall have the necessary personnel to implement this Agreement fully in accordance with the provisions of the Act and the approved State program."
+   },
+   "heading": "Personnel",
+   "parent": "cArticle_V",
+   "found_by": "ab"
+  },
+  {
+   "id": "cV.E",
+   "label": "V.E",
+   "at": {
+    "start": 6025,
+    "end": 6176,
+    "quote": "E. Equipment and Laboratories: The Division will assure itself access to facilities which are necessary to carry out the requirements of the Agreement."
+   },
+   "heading": "Equipment and Laboratories",
+   "parent": "cArticle_V",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_VI",
+   "label": "Article VI",
+   "at": {
+    "start": 6178,
+    "end": 10054,
+    "quote": "Article VI: Review of Permit Application Package\n\nThe Division shall assume the primary responsibility for the review of permit application packages for surface coal mining and reclamation and coal exploration operations on Forest Service lands covered by this Agreement. The Division shall coordinate the review of permit application packages with the Forest Service and other Federal agencies which may be affected by the proposed surface coal mining and reclamation operation to ensure compliance with Federal laws other than the Act and regulations other than the approved State program. When requested by the State, OSMRE shall assist the State in identifying Federal agencies other than the Forest Service which may be affected by the mining proposal.\n\nA. Submission of Permit Application Package: The Division shall require an operator proposing to mine on Forest Service lands to submit a permit application package in an appropriate number of copies to the Division. The permit application package shall be in the format required by the Division and include any supplemental information (as specified by OSMRE or the Forest Service) needed to satisfy the requirements of non-delegable requirements of the Act, Federal laws other than the Act, and regulations other than the approved State program.\n\nB. Coordination With Affected Agencies: Upon receipt, the Division shall transmit a copy of the complete permit application package to the Forest Service and to other Federal agencies affected by the proposed surface coal mining and reclamation operation with a request for review pursuant to 30 CFR 740.13(c)(4). OSM shall determine whether or not a proposed surface coal mining and reclamation operation is prohibited or limited by the requirements of section 522(e) of the Act (30 U.S.C. 1272(e)) and 30 CFR parts 760-762 with respect to Federal areas designated by Congress as unsuitable for mining and shall make any necessary determinations under section 522(b) of the Act. The Division shall obtain, in a timely manner, the comments of the Forest Service and other Federal agencies affected by the mining proposal.\n\nC. Contact With the Applicant: As a matter of practice, OSMRE will not independently initiate contacts with the applicant regarding permit application packages. However, OSMRE reserves the right to act independently of the Division to carry out any non-delegable responsibilities under the Act, or under other Federal laws and regulations, provided, however, that OSMRE shall inform the Division of the necessity of such action taken and send copies of all relevant correspondence to the Division.\n\nD. File and Records: The Division shall maintain a title of all original correspondence with the applicant and any information received which may have a bearing on decisions regarding surface coal mining and reclamation operations on Forest Service lands. Upon request, the Division shall provide, for OSMRE or Forest Service review, copies of any titles and records for surface coal mining and reclamation operations on Forest Service lands.\n\nE. Permit Application Decision and Permit Issuance: After consultation with the Forest Service and after making a finding of compliance with the approved State program and other applicable requirements, the Division may approve a permit application or application for permit revision or renewal and issue a permit. The permit issued by the Division shall condition the initiation of surface coal mining and reclamation operations on compliance with the requirements of the approved State program and, as applicable, requirements of OSM or the Forest Service pursuant to Federal laws other than the Act and regulations other than the approved State program. After the Division issues its decision on the permit application, it shall promptly send a notice of the action to OSM and to the Forest Service."
+   },
+   "heading": "Review of Permit Application Package",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI.A",
+   "label": "VI.A",
+   "at": {
+    "start": 6937,
+    "end": 7484,
+    "quote": "A. Submission of Permit Application Package: The Division shall require an operator proposing to mine on Forest Service lands to submit a permit application package in an appropriate number of copies to the Division. The permit application package shall be in the format required by the Division and include any supplemental information (as specified by OSMRE or the Forest Service) needed to satisfy the requirements of non-delegable requirements of the Act, Federal laws other than the Act, and regulations other than the approved State program."
+   },
+   "heading": "Submission of Permit Application Package",
+   "parent": "cArticle_VI",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI.B",
+   "label": "VI.B",
+   "at": {
+    "start": 7486,
+    "end": 8307,
+    "quote": "B. Coordination With Affected Agencies: Upon receipt, the Division shall transmit a copy of the complete permit application package to the Forest Service and to other Federal agencies affected by the proposed surface coal mining and reclamation operation with a request for review pursuant to 30 CFR 740.13(c)(4). OSM shall determine whether or not a proposed surface coal mining and reclamation operation is prohibited or limited by the requirements of section 522(e) of the Act (30 U.S.C. 1272(e)) and 30 CFR parts 760-762 with respect to Federal areas designated by Congress as unsuitable for mining and shall make any necessary determinations under section 522(b) of the Act. The Division shall obtain, in a timely manner, the comments of the Forest Service and other Federal agencies affected by the mining proposal."
+   },
+   "heading": "Coordination With Affected Agencies",
+   "parent": "cArticle_VI",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI.C",
+   "label": "VI.C",
+   "at": {
+    "start": 8309,
+    "end": 8806,
+    "quote": "C. Contact With the Applicant: As a matter of practice, OSMRE will not independently initiate contacts with the applicant regarding permit application packages. However, OSMRE reserves the right to act independently of the Division to carry out any non-delegable responsibilities under the Act, or under other Federal laws and regulations, provided, however, that OSMRE shall inform the Division of the necessity of such action taken and send copies of all relevant correspondence to the Division."
+   },
+   "heading": "Contact With the Applicant",
+   "parent": "cArticle_VI",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI.D",
+   "label": "VI.D",
+   "at": {
+    "start": 8808,
+    "end": 9250,
+    "quote": "D. File and Records: The Division shall maintain a title of all original correspondence with the applicant and any information received which may have a bearing on decisions regarding surface coal mining and reclamation operations on Forest Service lands. Upon request, the Division shall provide, for OSMRE or Forest Service review, copies of any titles and records for surface coal mining and reclamation operations on Forest Service lands."
+   },
+   "heading": "File and Records",
+   "parent": "cArticle_VI",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVI.E",
+   "label": "VI.E",
+   "at": {
+    "start": 9252,
+    "end": 10054,
+    "quote": "E. Permit Application Decision and Permit Issuance: After consultation with the Forest Service and after making a finding of compliance with the approved State program and other applicable requirements, the Division may approve a permit application or application for permit revision or renewal and issue a permit. The permit issued by the Division shall condition the initiation of surface coal mining and reclamation operations on compliance with the requirements of the approved State program and, as applicable, requirements of OSM or the Forest Service pursuant to Federal laws other than the Act and regulations other than the approved State program. After the Division issues its decision on the permit application, it shall promptly send a notice of the action to OSM and to the Forest Service."
+   },
+   "heading": "Permit Application Decision and Permit Issuance",
+   "parent": "cArticle_VI",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_VII",
+   "label": "Article VII",
+   "at": {
+    "start": 10056,
+    "end": 12109,
+    "quote": "Article VII: Inspections\n\nThe Division shall conduct inspections on Forest Service lands covered by this Agreement and prepare and file inspection reports in accordance with the approved State program.\n\nA. Inspection Reports: The Division shall, within 15 days of conducting any inspection on Federal lands, file with OSM an inspection report describing (1) the general conditions of the lands under the permit; (2) whether the operator is complying with the applicable performance and reclamation requirements; and (3) the manner in which specific operations are being conducted.\n\nB. Division Authority: The Division shall be the point of contact and primary inspection authority in dealing with the operator concerning operations and compliance with the requirements covered by this Agreement, except as described in this Agreement and the Secretary's regulations. Nothing in this Agreement shall prevent inspections by authorized Federal or State agencies for purposes other than those covered by this Agreement.\n\nC. OSM Authority: For the purpose of evaluating the manner in which this Agreement is being carried out and to insure that performance and reclamation standards are being met, OSM may conduct inspections of surface coal mining and reclamation operations on Federal lands, without prior notice to the Division. In order to facilitate a joint Federal-State inspection, when OSM is responding to a citizen complaint of an imminent danger to the health or safety of the public or of a significant, imminent environmental harm pursuant to 30 CFR 842.11(b)(1)(i), it will contact the Division, if circumstances and time permit, prior to the Federal inspection. OSM may conduct any inspections necessary to comply with 30 CFR part 842. If an inspection is made without Division inspectors, OSM shall provide the Division with a copy of the inspection report within 10 days after inspection.\n\nD. Witness Availability: Personnel of the State and OSM shall be mutually available to serve as witnesses in enforcement actions taken by either party."
+   },
+   "heading": "Inspections",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.A",
+   "label": "VII.A",
+   "at": {
+    "start": 10259,
+    "end": 10636,
+    "quote": "A. Inspection Reports: The Division shall, within 15 days of conducting any inspection on Federal lands, file with OSM an inspection report describing (1) the general conditions of the lands under the permit; (2) whether the operator is complying with the applicable performance and reclamation requirements; and (3) the manner in which specific operations are being conducted."
+   },
+   "heading": "Inspection Reports",
+   "parent": "cArticle_VII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.A(1)",
+   "label": "VII.A(1)",
+   "at": {
+    "start": 10410,
+    "end": 10467,
+    "quote": "(1) the general conditions of the lands under the permit;"
+   },
+   "parent": "cVII.A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.A(2)",
+   "label": "VII.A(2)",
+   "at": {
+    "start": 10468,
+    "end": 10571,
+    "quote": "(2) whether the operator is complying with the applicable performance and reclamation requirements; and"
+   },
+   "parent": "cVII.A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.A(3)",
+   "label": "VII.A(3)",
+   "at": {
+    "start": 10572,
+    "end": 10636,
+    "quote": "(3) the manner in which specific operations are being conducted."
+   },
+   "parent": "cVII.A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.B",
+   "label": "VII.B",
+   "at": {
+    "start": 10638,
+    "end": 11071,
+    "quote": "B. Division Authority: The Division shall be the point of contact and primary inspection authority in dealing with the operator concerning operations and compliance with the requirements covered by this Agreement, except as described in this Agreement and the Secretary's regulations. Nothing in this Agreement shall prevent inspections by authorized Federal or State agencies for purposes other than those covered by this Agreement."
+   },
+   "heading": "Division Authority",
+   "parent": "cArticle_VII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.C",
+   "label": "VII.C",
+   "at": {
+    "start": 11073,
+    "end": 11956,
+    "quote": "C. OSM Authority: For the purpose of evaluating the manner in which this Agreement is being carried out and to insure that performance and reclamation standards are being met, OSM may conduct inspections of surface coal mining and reclamation operations on Federal lands, without prior notice to the Division. In order to facilitate a joint Federal-State inspection, when OSM is responding to a citizen complaint of an imminent danger to the health or safety of the public or of a significant, imminent environmental harm pursuant to 30 CFR 842.11(b)(1)(i), it will contact the Division, if circumstances and time permit, prior to the Federal inspection. OSM may conduct any inspections necessary to comply with 30 CFR part 842. If an inspection is made without Division inspectors, OSM shall provide the Division with a copy of the inspection report within 10 days after inspection."
+   },
+   "heading": "OSM Authority",
+   "parent": "cArticle_VII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVII.D",
+   "label": "VII.D",
+   "at": {
+    "start": 11958,
+    "end": 12109,
+    "quote": "D. Witness Availability: Personnel of the State and OSM shall be mutually available to serve as witnesses in enforcement actions taken by either party."
+   },
+   "heading": "Witness Availability",
+   "parent": "cArticle_VII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_VIII",
+   "label": "Article VIII",
+   "at": {
+    "start": 12111,
+    "end": 13404,
+    "quote": "Article VIII: Enforcement\n\nA. Division Enforcement: The Division shall have primary enforcement authority on Federal lands covered by this Agreement in accordance with the approved State program and this Agreement. During any joint inspection by OSM and the Division, the Division shall take appropriate enforcement action, including issuance of orders of cessation and notices of violation.\n\nB. Notification: The Division shall promptly notify the Forest Service of all violations of applicable laws, regulations, orders, and approved permits for surface coal mining and reclamation operations on lands administered by the Forest Service.\n\nC. Secretary's Authority: (1) This Agreement does not affect or limit the Secretary's authority to enforce violations of laws other than the Act. (2) During an inspection made solely by OSM or any joint inspection where the Division and OSMRE fail to agree regarding the propriety of any particular enforcement action, OSM may take any enforcement action necessary to comply with 30 CFR parts 843 and 845. Such enforcement action shall be based on the Act or the applicable substantive provisions included in the regulations of the approved State program and shall be taken using the procedures and penalty system contained in 30 CFR parts 843 and 845."
+   },
+   "heading": "Enforcement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVIII.A",
+   "label": "VIII.A",
+   "at": {
+    "start": 12138,
+    "end": 12502,
+    "quote": "A. Division Enforcement: The Division shall have primary enforcement authority on Federal lands covered by this Agreement in accordance with the approved State program and this Agreement. During any joint inspection by OSM and the Division, the Division shall take appropriate enforcement action, including issuance of orders of cessation and notices of violation."
+   },
+   "heading": "Division Enforcement",
+   "parent": "cArticle_VIII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVIII.B",
+   "label": "VIII.B",
+   "at": {
+    "start": 12504,
+    "end": 12750,
+    "quote": "B. Notification: The Division shall promptly notify the Forest Service of all violations of applicable laws, regulations, orders, and approved permits for surface coal mining and reclamation operations on lands administered by the Forest Service."
+   },
+   "heading": "Notification",
+   "parent": "cArticle_VIII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVIII.C",
+   "label": "VIII.C",
+   "at": {
+    "start": 12752,
+    "end": 13404,
+    "quote": "C. Secretary's Authority: (1) This Agreement does not affect or limit the Secretary's authority to enforce violations of laws other than the Act. (2) During an inspection made solely by OSM or any joint inspection where the Division and OSMRE fail to agree regarding the propriety of any particular enforcement action, OSM may take any enforcement action necessary to comply with 30 CFR parts 843 and 845. Such enforcement action shall be based on the Act or the applicable substantive provisions included in the regulations of the approved State program and shall be taken using the procedures and penalty system contained in 30 CFR parts 843 and 845."
+   },
+   "heading": "Secretary's Authority",
+   "parent": "cArticle_VIII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVIII.C(1)",
+   "label": "VIII.C(1)",
+   "at": {
+    "start": 12778,
+    "end": 12897,
+    "quote": "(1) This Agreement does not affect or limit the Secretary's authority to enforce violations of laws other than the Act."
+   },
+   "parent": "cVIII.C",
+   "found_by": "ab"
+  },
+  {
+   "id": "cVIII.C(2)",
+   "label": "VIII.C(2)",
+   "at": {
+    "start": 12898,
+    "end": 13404,
+    "quote": "(2) During an inspection made solely by OSM or any joint inspection where the Division and OSMRE fail to agree regarding the propriety of any particular enforcement action, OSM may take any enforcement action necessary to comply with 30 CFR parts 843 and 845. Such enforcement action shall be based on the Act or the applicable substantive provisions included in the regulations of the approved State program and shall be taken using the procedures and penalty system contained in 30 CFR parts 843 and 845."
+   },
+   "parent": "cVIII.C",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_IX",
+   "label": "Article IX",
+   "at": {
+    "start": 13406,
+    "end": 14833,
+    "quote": "Article IX: Bonds\n\nA. Performance Bond: The Division shall require all operators on Federal lands covered by this Agreement to submit a performance bond to cover the operator's responsibilities under the Federal Act and the approved State program, payable to both the United States and Ohio. The performance bond shall be of sufficient amount to comply with the requirements of the approved State program and any other conditions of the permit. Release of the performance bond shall be conditioned upon compliance with all applicable requirements. The Division shall obtain the concurrence of the Forest Service prior to releasing the operator from any obligation under the performance bond. If this Agreement is terminated, (1) the bond will revert to being payable only to the United States to the extent that Federal lands are involved, and (2) the bond will be delivered by the Division to OSM if only Federal lands are covered by the bond.\n\nB. Forfeiture: In the event of forfeiture by an operator of the performance bond for surface coal mining and reclamation operations on Federal lands covered by this Agreement, the State shall use funds received from bond forfeiture and, where necessary, funds from the Ohio Reclamation Forfeiture Special Account (pursuant to section 1513.18 of the Ohio Revised Code) to ensure that reclamation is accomplished in accordance with the approved State program and the approved permit."
+   },
+   "heading": "Bonds",
+   "found_by": "ab"
+  },
+  {
+   "id": "cIX.A",
+   "label": "IX.A",
+   "at": {
+    "start": 13425,
+    "end": 14350,
+    "quote": "A. Performance Bond: The Division shall require all operators on Federal lands covered by this Agreement to submit a performance bond to cover the operator's responsibilities under the Federal Act and the approved State program, payable to both the United States and Ohio. The performance bond shall be of sufficient amount to comply with the requirements of the approved State program and any other conditions of the permit. Release of the performance bond shall be conditioned upon compliance with all applicable requirements. The Division shall obtain the concurrence of the Forest Service prior to releasing the operator from any obligation under the performance bond. If this Agreement is terminated, (1) the bond will revert to being payable only to the United States to the extent that Federal lands are involved, and (2) the bond will be delivered by the Division to OSM if only Federal lands are covered by the bond."
+   },
+   "heading": "Performance Bond",
+   "parent": "cArticle_IX",
+   "found_by": "ab"
+  },
+  {
+   "id": "cIX.A(1)",
+   "label": "IX.A(1)",
+   "at": {
+    "start": 14131,
+    "end": 14249,
+    "quote": "(1) the bond will revert to being payable only to the United States to the extent that Federal lands are involved, and"
+   },
+   "parent": "cIX.A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cIX.A(2)",
+   "label": "IX.A(2)",
+   "at": {
+    "start": 14250,
+    "end": 14350,
+    "quote": "(2) the bond will be delivered by the Division to OSM if only Federal lands are covered by the bond."
+   },
+   "parent": "cIX.A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cIX.B",
+   "label": "IX.B",
+   "at": {
+    "start": 14352,
+    "end": 14833,
+    "quote": "B. Forfeiture: In the event of forfeiture by an operator of the performance bond for surface coal mining and reclamation operations on Federal lands covered by this Agreement, the State shall use funds received from bond forfeiture and, where necessary, funds from the Ohio Reclamation Forfeiture Special Account (pursuant to section 1513.18 of the Ohio Revised Code) to ensure that reclamation is accomplished in accordance with the approved State program and the approved permit."
+   },
+   "heading": "Forfeiture",
+   "parent": "cArticle_IX",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_X",
+   "label": "Article X",
+   "at": {
+    "start": 14835,
+    "end": 14988,
+    "quote": "Article X: Termination of Cooperative Agreement\n\nThis Agreement may be terminated by the Governor or the Secretary under the provisions of 30 CFR 745.15."
+   },
+   "heading": "Termination of Cooperative Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_XI",
+   "label": "Article XI",
+   "at": {
+    "start": 14990,
+    "end": 15159,
+    "quote": "Article XI: Reinstatement of Cooperative Agreement\n\nIf this Agreement has been terminated in whole or in part it may be reinstated under the provisions of 30 CFR 745.16."
+   },
+   "heading": "Reinstatement of Cooperative Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_XII",
+   "label": "Article XII",
+   "at": {
+    "start": 15161,
+    "end": 15327,
+    "quote": "Article XII: Amendment of Cooperative Agreement\n\nThis Agreement may be amended by mutual agreement of the Governor and the Secretary in accordance with 30 CFR 745.14."
+   },
+   "heading": "Amendment of Cooperative Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_XIII",
+   "label": "Article XIII",
+   "at": {
+    "start": 15329,
+    "end": 16374,
+    "quote": "Article XIII: Changes in State or Federal Standards\n\nA. Effect of Changes: The Secretary or the State may promulgate new Federal or State regulations, including new or revised performance or reclamation requirements or enforcement or administration procedures. OSM and the Division shall immediately inform each other of any final changes and of any effect such changes may have on the cooperative agreement. If it is determined to be necessary to keep this Agreement in force, the Division shall request necessary State legislative action and each party shall revise its regulations or promulgate new regulations, as applicable. Such changes shall be made under the procedures of 30 CFR part 732 for changes to the approved State program and sections 501 and 523 of the Federal Act for changes to the Federal lands program.\n\nB. Copies of Changes: The State and OSM shall provide each other with copies of any changes to their respective laws, rules, regulations, and standards pertaining to the enforcement and administration of this Agreement."
+   },
+   "heading": "Changes in State or Federal Standards",
+   "found_by": "ab"
+  },
+  {
+   "id": "cXIII.A",
+   "label": "XIII.A",
+   "at": {
+    "start": 15382,
+    "end": 16153,
+    "quote": "A. Effect of Changes: The Secretary or the State may promulgate new Federal or State regulations, including new or revised performance or reclamation requirements or enforcement or administration procedures. OSM and the Division shall immediately inform each other of any final changes and of any effect such changes may have on the cooperative agreement. If it is determined to be necessary to keep this Agreement in force, the Division shall request necessary State legislative action and each party shall revise its regulations or promulgate new regulations, as applicable. Such changes shall be made under the procedures of 30 CFR part 732 for changes to the approved State program and sections 501 and 523 of the Federal Act for changes to the Federal lands program."
+   },
+   "heading": "Effect of Changes",
+   "parent": "cArticle_XIII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cXIII.B",
+   "label": "XIII.B",
+   "at": {
+    "start": 16155,
+    "end": 16374,
+    "quote": "B. Copies of Changes: The State and OSM shall provide each other with copies of any changes to their respective laws, rules, regulations, and standards pertaining to the enforcement and administration of this Agreement."
+   },
+   "heading": "Copies of Changes",
+   "parent": "cArticle_XIII",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_XIV",
+   "label": "Article XIV",
+   "at": {
+    "start": 16376,
+    "end": 16671,
+    "quote": "Article XIV: Changes in Personnel and Organization\n\nThe Division and the Secretary shall, consistent with 30 CFR part 745, advise each other of substantial changes in statutes, regulations, funding, staff, or other changes which could affect the administration and enforcement of this Agreement."
+   },
+   "heading": "Changes in Personnel and Organization",
+   "found_by": "ab"
+  },
+  {
+   "id": "cArticle_XV",
+   "label": "Article XV",
+   "at": {
+    "start": 16673,
+    "end": 17163,
+    "quote": "Article XV: Reservation of Rights\n\nIn accordance with 30 CFR 745.13, this Agreement shall not be construed as waiving or preventing the assertion of any rights that have not been expressly addressed in this Agreement that the State or the Secretary may have under other laws or regulations, including but not limited to those listed in appendix A.\n\nApproved:\n\nRichard F. Celeste,\n\nGovernor of Ohio.\n\nDate: April 19, 1989.\n\nManuel Lujan,\n\nSecretary of the Interior.\n\nDate: December 11, 1989."
+   },
+   "heading": "Reservation of Rights",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A",
+   "label": "Appendix A",
+   "at": {
+    "start": 17165,
+    "end": 19084,
+    "quote": "Appendix A\n\n1. The Federal Land Policy and Management Act, 43 U.S.C. 1701 et seq., and implementing regulations.\n\n2. The Mineral Leasing Act of 1920, 30 U.S.C. 181 et seq., and implementing regulations, including 43 CFR part 3480.\n\n3. The National Environmental Policy Act of 1969, 42 U.S.C. 4321 et seq., and implementing regulations, including 40 CFR part 1500.\n\n4. The Endangered Species Act, as amended, 16 U.S.C. 1531 et seq., and implementing regulations, including 50 CFR part 402.\n\n5. The Fish and Wildlife Coordination Act, as amended, 16 U.S.C. 661 et seq., 48 Stat. 401.\n\n6. The National Historic Preservation Act of 1966, 16 U.S.C. 470 et seq., and implementing regulations, including 36 CFR part 800.\n\n7. The Clean Air Act, 42 U.S.C. 7401 et seq., and implementing regulations.\n\n8. The Federal Water Pollution Control Act, 33 U.S.C. 1251 et seq., and implementing regulations.\n\n9. The Resource Conservation and Recovery Act of 1976, 42 U.S.C. 6901 et seq., and implementing regulations.\n\n10. The Reservoir Salvage Act of 1960, as amended by the Preservation of Historical and Archaeological Data Act of 1974, 16 U.S.C. 469 et seq.\n\n11. Executive Order 11593 (May 13, 1971), Cultural Resource Inventories on Federal Lands.\n\n12. Executive Order 11988 (May 24, 1977), for flood plain protection.\n\n13. Executive Order 11990 (May 24, 1977), for wetlands protection.\n\n14. The Mineral Leasing Act for Acquired Lands, 30 U.S.C. 351 et seq., and implementing regulations.\n\n15. The Stock Raising Homestead Act of 1916, 43 U.S.C. 291 et seq.\n\n16. The Archaeological Resources Protection Act of 1979, 16 U.S.C. 470aa, et seq.\n\n17. The Constitution of the United States.\n\n18. The Surface Mining Control and Reclamation Act of 1977, 30 U.S.C. 1201 et seq., as amended.\n\n19. 30 CFR chapter VII.\n\n20. The Constitution of the State of Ohio.\n\n21. Ohio Revised Code, Chapter 1531.\n\n22. Ohio Administrative Code, Chapter 1501."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.1",
+   "label": "Appendix A.1",
+   "at": {
+    "start": 17177,
+    "end": 17277,
+    "quote": "1. The Federal Land Policy and Management Act, 43 U.S.C. 1701 et seq., and implementing regulations."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.2",
+   "label": "Appendix A.2",
+   "at": {
+    "start": 17279,
+    "end": 17395,
+    "quote": "2. The Mineral Leasing Act of 1920, 30 U.S.C. 181 et seq., and implementing regulations, including 43 CFR part 3480."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.3",
+   "label": "Appendix A.3",
+   "at": {
+    "start": 17397,
+    "end": 17528,
+    "quote": "3. The National Environmental Policy Act of 1969, 42 U.S.C. 4321 et seq., and implementing regulations, including 40 CFR part 1500."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.4",
+   "label": "Appendix A.4",
+   "at": {
+    "start": 17530,
+    "end": 17653,
+    "quote": "4. The Endangered Species Act, as amended, 16 U.S.C. 1531 et seq., and implementing regulations, including 50 CFR part 402."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.5",
+   "label": "Appendix A.5",
+   "at": {
+    "start": 17655,
+    "end": 17746,
+    "quote": "5. The Fish and Wildlife Coordination Act, as amended, 16 U.S.C. 661 et seq., 48 Stat. 401."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.6",
+   "label": "Appendix A.6",
+   "at": {
+    "start": 17748,
+    "end": 17878,
+    "quote": "6. The National Historic Preservation Act of 1966, 16 U.S.C. 470 et seq., and implementing regulations, including 36 CFR part 800."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.7",
+   "label": "Appendix A.7",
+   "at": {
+    "start": 17880,
+    "end": 17955,
+    "quote": "7. The Clean Air Act, 42 U.S.C. 7401 et seq., and implementing regulations."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.8",
+   "label": "Appendix A.8",
+   "at": {
+    "start": 17957,
+    "end": 18054,
+    "quote": "8. The Federal Water Pollution Control Act, 33 U.S.C. 1251 et seq., and implementing regulations."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.9",
+   "label": "Appendix A.9",
+   "at": {
+    "start": 18056,
+    "end": 18164,
+    "quote": "9. The Resource Conservation and Recovery Act of 1976, 42 U.S.C. 6901 et seq., and implementing regulations."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.10",
+   "label": "Appendix A.10",
+   "at": {
+    "start": 18166,
+    "end": 18308,
+    "quote": "10. The Reservoir Salvage Act of 1960, as amended by the Preservation of Historical and Archaeological Data Act of 1974, 16 U.S.C. 469 et seq."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.11",
+   "label": "Appendix A.11",
+   "at": {
+    "start": 18310,
+    "end": 18399,
+    "quote": "11. Executive Order 11593 (May 13, 1971), Cultural Resource Inventories on Federal Lands."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.12",
+   "label": "Appendix A.12",
+   "at": {
+    "start": 18401,
+    "end": 18470,
+    "quote": "12. Executive Order 11988 (May 24, 1977), for flood plain protection."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.13",
+   "label": "Appendix A.13",
+   "at": {
+    "start": 18472,
+    "end": 18538,
+    "quote": "13. Executive Order 11990 (May 24, 1977), for wetlands protection."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.14",
+   "label": "Appendix A.14",
+   "at": {
+    "start": 18540,
+    "end": 18640,
+    "quote": "14. The Mineral Leasing Act for Acquired Lands, 30 U.S.C. 351 et seq., and implementing regulations."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.15",
+   "label": "Appendix A.15",
+   "at": {
+    "start": 18642,
+    "end": 18708,
+    "quote": "15. The Stock Raising Homestead Act of 1916, 43 U.S.C. 291 et seq."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.16",
+   "label": "Appendix A.16",
+   "at": {
+    "start": 18710,
+    "end": 18791,
+    "quote": "16. The Archaeological Resources Protection Act of 1979, 16 U.S.C. 470aa, et seq."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.17",
+   "label": "Appendix A.17",
+   "at": {
+    "start": 18793,
+    "end": 18835,
+    "quote": "17. The Constitution of the United States."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.18",
+   "label": "Appendix A.18",
+   "at": {
+    "start": 18837,
+    "end": 18932,
+    "quote": "18. The Surface Mining Control and Reclamation Act of 1977, 30 U.S.C. 1201 et seq., as amended."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.19",
+   "label": "Appendix A.19",
+   "at": {
+    "start": 18934,
+    "end": 18957,
+    "quote": "19. 30 CFR chapter VII."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.20",
+   "label": "Appendix A.20",
+   "at": {
+    "start": 18959,
+    "end": 19001,
+    "quote": "20. The Constitution of the State of Ohio."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.21",
+   "label": "Appendix A.21",
+   "at": {
+    "start": 19003,
+    "end": 19039,
+    "quote": "21. Ohio Revised Code, Chapter 1531."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix_A.22",
+   "label": "Appendix A.22",
+   "at": {
+    "start": 19041,
+    "end": 19084,
+    "quote": "22. Ohio Administrative Code, Chapter 1501."
+   },
+   "parent": "cAppendix_A",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Governor of the State of Ohio",
+   "kind": "public_body",
+   "at": {
+    "start": 52,
+    "end": 81,
+    "quote": "Governor of the State of Ohio"
+   },
+   "aliases": [
+    "Governor",
+    "Governor of Ohio"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 52,
+     "end": 81,
+     "quote": "Governor of the State of Ohio"
+    },
+    {
+     "start": 1966,
+     "end": 1974,
+     "quote": "Governor"
+    },
+    {
+     "start": 2751,
+     "end": 2759,
+     "quote": "Governor"
+    },
+    {
+     "start": 4181,
+     "end": 4189,
+     "quote": "Governor"
+    },
+    {
+     "start": 14924,
+     "end": 14932,
+     "quote": "Governor"
+    },
+    {
+     "start": 15267,
+     "end": 15275,
+     "quote": "Governor"
+    },
+    {
+     "start": 17054,
+     "end": 17070,
+     "quote": "Governor of Ohio"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "State of Ohio",
+   "kind": "public_body",
+   "at": {
+    "start": 68,
+    "end": 81,
+    "quote": "State of Ohio"
+   },
+   "aliases": [
+    "State"
+   ],
+   "not_in": [
+    "Governor of the State of Ohio",
+    "Constitution of the State of Ohio",
+    "State-Federal",
+    "Federal-State",
+    "a State with",
+    "for State regulation",
+    "State and Federal",
+    "State or Federal",
+    "Federal or State",
+    "State law",
+    "State program",
+    "State Agency",
+    "State legislative"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 4630,
+     "end": 4635,
+     "quote": "State"
+    },
+    {
+     "start": 4807,
+     "end": 4812,
+     "quote": "State"
+    },
+    {
+     "start": 5190,
+     "end": 5195,
+     "quote": "State"
+    },
+    {
+     "start": 5288,
+     "end": 5293,
+     "quote": "State"
+    },
+    {
+     "start": 6792,
+     "end": 6797,
+     "quote": "State"
+    },
+    {
+     "start": 6822,
+     "end": 6827,
+     "quote": "State"
+    },
+    {
+     "start": 12000,
+     "end": 12005,
+     "quote": "State"
+    },
+    {
+     "start": 14532,
+     "end": 14537,
+     "quote": "State"
+    },
+    {
+     "start": 15425,
+     "end": 15430,
+     "quote": "State"
+    },
+    {
+     "start": 16181,
+     "end": 16186,
+     "quote": "State"
+    },
+    {
+     "start": 16899,
+     "end": 16904,
+     "quote": "State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Department of Natural Resources, Division of Reclamation",
+   "kind": "public_body",
+   "at": {
+    "start": 102,
+    "end": 158,
+    "quote": "Department of Natural Resources, Division of Reclamation"
+   },
+   "role": "Division",
+   "aliases": [
+    "Division"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 102,
+     "end": 158,
+     "quote": "Department of Natural Resources, Division of Reclamation"
+    },
+    {
+     "start": 160,
+     "end": 168,
+     "quote": "Division"
+    },
+    {
+     "start": 1886,
+     "end": 1894,
+     "quote": "Division"
+    },
+    {
+     "start": 4403,
+     "end": 4411,
+     "quote": "Division"
+    },
+    {
+     "start": 4537,
+     "end": 4545,
+     "quote": "Division"
+    },
+    {
+     "start": 4896,
+     "end": 4904,
+     "quote": "Division"
+    },
+    {
+     "start": 5393,
+     "end": 5401,
+     "quote": "Division"
+    },
+    {
+     "start": 5459,
+     "end": 5467,
+     "quote": "Division"
+    },
+    {
+     "start": 5571,
+     "end": 5579,
+     "quote": "Division"
+    },
+    {
+     "start": 5713,
+     "end": 5721,
+     "quote": "Division"
+    },
+    {
+     "start": 5789,
+     "end": 5797,
+     "quote": "Division"
+    },
+    {
+     "start": 5869,
+     "end": 5877,
+     "quote": "Division"
+    },
+    {
+     "start": 6060,
+     "end": 6068,
+     "quote": "Division"
+    },
+    {
+     "start": 6232,
+     "end": 6240,
+     "quote": "Division"
+    },
+    {
+     "start": 6454,
+     "end": 6462,
+     "quote": "Division"
+    },
+    {
+     "start": 6986,
+     "end": 6994,
+     "quote": "Division"
+    },
+    {
+     "start": 7144,
+     "end": 7152,
+     "quote": "Division"
+    },
+    {
+     "start": 7224,
+     "end": 7232,
+     "quote": "Division"
+    },
+    {
+     "start": 7544,
+     "end": 7552,
+     "quote": "Division"
+    },
+    {
+     "start": 8170,
+     "end": 8178,
+     "quote": "Division"
+    },
+    {
+     "start": 8532,
+     "end": 8540,
+     "quote": "Division"
+    },
+    {
+     "start": 8696,
+     "end": 8704,
+     "quote": "Division"
+    },
+    {
+     "start": 8797,
+     "end": 8805,
+     "quote": "Division"
+    },
+    {
+     "start": 8833,
+     "end": 8841,
+     "quote": "Division"
+    },
+    {
+     "start": 9082,
+     "end": 9090,
+     "quote": "Division"
+    },
+    {
+     "start": 9459,
+     "end": 9467,
+     "quote": "Division"
+    },
+    {
+     "start": 9592,
+     "end": 9600,
+     "quote": "Division"
+    },
+    {
+     "start": 9919,
+     "end": 9927,
+     "quote": "Division"
+    },
+    {
+     "start": 10086,
+     "end": 10094,
+     "quote": "Division"
+    },
+    {
+     "start": 10286,
+     "end": 10294,
+     "quote": "Division"
+    },
+    {
+     "start": 10641,
+     "end": 10649,
+     "quote": "Division"
+    },
+    {
+     "start": 10665,
+     "end": 10673,
+     "quote": "Division"
+    },
+    {
+     "start": 11373,
+     "end": 11381,
+     "quote": "Division"
+    },
+    {
+     "start": 11651,
+     "end": 11659,
+     "quote": "Division"
+    },
+    {
+     "start": 11835,
+     "end": 11843,
+     "quote": "Division"
+    },
+    {
+     "start": 11878,
+     "end": 11886,
+     "quote": "Division"
+    },
+    {
+     "start": 12141,
+     "end": 12149,
+     "quote": "Division"
+    },
+    {
+     "start": 12167,
+     "end": 12175,
+     "quote": "Division"
+    },
+    {
+     "start": 12369,
+     "end": 12377,
+     "quote": "Division"
+    },
+    {
+     "start": 12383,
+     "end": 12391,
+     "quote": "Division"
+    },
+    {
+     "start": 12525,
+     "end": 12533,
+     "quote": "Division"
+    },
+    {
+     "start": 12976,
+     "end": 12984,
+     "quote": "Division"
+    },
+    {
+     "start": 13450,
+     "end": 13458,
+     "quote": "Division"
+    },
+    {
+     "start": 13958,
+     "end": 13966,
+     "quote": "Division"
+    },
+    {
+     "start": 14288,
+     "end": 14296,
+     "quote": "Division"
+    },
+    {
+     "start": 15602,
+     "end": 15610,
+     "quote": "Division"
+    },
+    {
+     "start": 15811,
+     "end": 15819,
+     "quote": "Division"
+    },
+    {
+     "start": 16432,
+     "end": 16440,
+     "quote": "Division"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Secretary of the Department of the Interior",
+   "kind": "public_body",
+   "at": {
+    "start": 179,
+    "end": 222,
+    "quote": "Secretary of the Department of the Interior"
+   },
+   "aliases": [
+    "Secretary",
+    "Secretary of the Interior"
+   ],
+   "not_in": [
+    "Assistant Secretary"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 179,
+     "end": 222,
+     "quote": "Secretary of the Department of the Interior"
+    },
+    {
+     "start": 656,
+     "end": 665,
+     "quote": "Secretary"
+    },
+    {
+     "start": 733,
+     "end": 776,
+     "quote": "Secretary of the Department of the Interior"
+    },
+    {
+     "start": 2100,
+     "end": 2109,
+     "quote": "Secretary"
+    },
+    {
+     "start": 2733,
+     "end": 2742,
+     "quote": "Secretary"
+    },
+    {
+     "start": 3371,
+     "end": 3380,
+     "quote": "Secretary"
+    },
+    {
+     "start": 4198,
+     "end": 4207,
+     "quote": "Secretary"
+    },
+    {
+     "start": 10898,
+     "end": 10907,
+     "quote": "Secretary"
+    },
+    {
+     "start": 12755,
+     "end": 12764,
+     "quote": "Secretary"
+    },
+    {
+     "start": 12826,
+     "end": 12835,
+     "quote": "Secretary"
+    },
+    {
+     "start": 14940,
+     "end": 14949,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15284,
+     "end": 15293,
+     "quote": "Secretary"
+    },
+    {
+     "start": 15408,
+     "end": 15417,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16449,
+     "end": 16458,
+     "quote": "Secretary"
+    },
+    {
+     "start": 16912,
+     "end": 16921,
+     "quote": "Secretary"
+    },
+    {
+     "start": 17111,
+     "end": 17136,
+     "quote": "Secretary of the Interior"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "Department of the Interior",
+   "kind": "public_body",
+   "at": {
+    "start": 196,
+    "end": 222,
+    "quote": "Department of the Interior"
+   },
+   "aliases": [
+    "Department"
+   ],
+   "not_in": [
+    "Department of Natural Resources",
+    "Department of Agriculture",
+    "Secretary of the Department of the Interior"
+   ],
+   "note": "'the Department' in V.B is given the duty to fund. It is read as the Department of the Interior, though the text defines no such label.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 4601,
+     "end": 4611,
+     "quote": "Department"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "p4",
+   "name": "Office of Surface Mining Reclamation and Enforcement",
+   "kind": "public_body",
+   "at": {
+    "start": 243,
+    "end": 295,
+    "quote": "Office of Surface Mining Reclamation and Enforcement"
+   },
+   "role": "OSMRE",
+   "aliases": [
+    "OSMRE",
+    "OSM"
+   ],
+   "note": "The text uses OSM and OSMRE for the same body.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 243,
+     "end": 295,
+     "quote": "Office of Surface Mining Reclamation and Enforcement"
+    },
+    {
+     "start": 297,
+     "end": 302,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 2046,
+     "end": 2049,
+     "quote": "OSM"
+    },
+    {
+     "start": 4879,
+     "end": 4882,
+     "quote": "OSM"
+    },
+    {
+     "start": 4884,
+     "end": 4887,
+     "quote": "OSM"
+    },
+    {
+     "start": 5431,
+     "end": 5436,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 5584,
+     "end": 5589,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 5689,
+     "end": 5694,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 6799,
+     "end": 6804,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 7291,
+     "end": 7296,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 7800,
+     "end": 7803,
+     "quote": "OSM"
+    },
+    {
+     "start": 8365,
+     "end": 8370,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 8479,
+     "end": 8484,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 8673,
+     "end": 8678,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 9110,
+     "end": 9115,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 9784,
+     "end": 9787,
+     "quote": "OSM"
+    },
+    {
+     "start": 10024,
+     "end": 10027,
+     "quote": "OSM"
+    },
+    {
+     "start": 10374,
+     "end": 10377,
+     "quote": "OSM"
+    },
+    {
+     "start": 11076,
+     "end": 11079,
+     "quote": "OSM"
+    },
+    {
+     "start": 11249,
+     "end": 11252,
+     "quote": "OSM"
+    },
+    {
+     "start": 11445,
+     "end": 11448,
+     "quote": "OSM"
+    },
+    {
+     "start": 11728,
+     "end": 11731,
+     "quote": "OSM"
+    },
+    {
+     "start": 11856,
+     "end": 11859,
+     "quote": "OSM"
+    },
+    {
+     "start": 12010,
+     "end": 12013,
+     "quote": "OSM"
+    },
+    {
+     "start": 12357,
+     "end": 12360,
+     "quote": "OSM"
+    },
+    {
+     "start": 12938,
+     "end": 12941,
+     "quote": "OSM"
+    },
+    {
+     "start": 12989,
+     "end": 12994,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 13071,
+     "end": 13074,
+     "quote": "OSM"
+    },
+    {
+     "start": 14300,
+     "end": 14303,
+     "quote": "OSM"
+    },
+    {
+     "start": 15590,
+     "end": 15593,
+     "quote": "OSM"
+    },
+    {
+     "start": 16191,
+     "end": 16194,
+     "quote": "OSM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p8",
+   "name": "United States Department of Agriculture, Forest Service",
+   "kind": "public_body",
+   "at": {
+    "start": 1122,
+    "end": 1177,
+    "quote": "United States Department of Agriculture, Forest Service"
+   },
+   "role": "Forest Service",
+   "aliases": [
+    "Forest Service"
+   ],
+   "note": "Does not sign, but must be notified and must concur in bond release.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1122,
+     "end": 1177,
+     "quote": "United States Department of Agriculture, Forest Service"
+    },
+    {
+     "start": 2265,
+     "end": 2320,
+     "quote": "United States Department of Agriculture, Forest Service"
+    },
+    {
+     "start": 2322,
+     "end": 2336,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 2435,
+     "end": 2449,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 4127,
+     "end": 4141,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6402,
+     "end": 6416,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6531,
+     "end": 6545,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6875,
+     "end": 6889,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7042,
+     "end": 7056,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7304,
+     "end": 7318,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7625,
+     "end": 7639,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 8233,
+     "end": 8247,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9042,
+     "end": 9056,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9119,
+     "end": 9133,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9229,
+     "end": 9243,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9332,
+     "end": 9346,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9795,
+     "end": 9809,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 10039,
+     "end": 10053,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 10124,
+     "end": 10138,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 12560,
+     "end": 12574,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 12735,
+     "end": 12749,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 14003,
+     "end": 14017,
+     "quote": "Forest Service"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "Assistant Secretary, Land and Minerals Management",
+   "kind": "public_body",
+   "at": {
+    "start": 1980,
+    "end": 2029,
+    "quote": "Assistant Secretary, Land and Minerals Management"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1980,
+     "end": 2029,
+     "quote": "Assistant Secretary, Land and Minerals Management"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 160,
+    "end": 168,
+    "quote": "Division"
+   },
+   "meaning": {
+    "start": 98,
+    "end": 158,
+    "quote": "the Department of Natural Resources, Division of Reclamation"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 135,
+     "end": 143,
+     "quote": "Division"
+    },
+    {
+     "start": 160,
+     "end": 168,
+     "quote": "Division"
+    },
+    {
+     "start": 1886,
+     "end": 1894,
+     "quote": "Division"
+    },
+    {
+     "start": 4403,
+     "end": 4411,
+     "quote": "Division"
+    },
+    {
+     "start": 4537,
+     "end": 4545,
+     "quote": "Division"
+    },
+    {
+     "start": 4896,
+     "end": 4904,
+     "quote": "Division"
+    },
+    {
+     "start": 5393,
+     "end": 5401,
+     "quote": "Division"
+    },
+    {
+     "start": 5459,
+     "end": 5467,
+     "quote": "Division"
+    },
+    {
+     "start": 5571,
+     "end": 5579,
+     "quote": "Division"
+    },
+    {
+     "start": 5713,
+     "end": 5721,
+     "quote": "Division"
+    },
+    {
+     "start": 5789,
+     "end": 5797,
+     "quote": "Division"
+    },
+    {
+     "start": 5869,
+     "end": 5877,
+     "quote": "Division"
+    },
+    {
+     "start": 6060,
+     "end": 6068,
+     "quote": "Division"
+    },
+    {
+     "start": 6232,
+     "end": 6240,
+     "quote": "Division"
+    },
+    {
+     "start": 6454,
+     "end": 6462,
+     "quote": "Division"
+    },
+    {
+     "start": 6986,
+     "end": 6994,
+     "quote": "Division"
+    },
+    {
+     "start": 7144,
+     "end": 7152,
+     "quote": "Division"
+    },
+    {
+     "start": 7224,
+     "end": 7232,
+     "quote": "Division"
+    },
+    {
+     "start": 7544,
+     "end": 7552,
+     "quote": "Division"
+    },
+    {
+     "start": 8170,
+     "end": 8178,
+     "quote": "Division"
+    },
+    {
+     "start": 8532,
+     "end": 8540,
+     "quote": "Division"
+    },
+    {
+     "start": 8696,
+     "end": 8704,
+     "quote": "Division"
+    },
+    {
+     "start": 8797,
+     "end": 8805,
+     "quote": "Division"
+    },
+    {
+     "start": 8833,
+     "end": 8841,
+     "quote": "Division"
+    },
+    {
+     "start": 9082,
+     "end": 9090,
+     "quote": "Division"
+    },
+    {
+     "start": 9459,
+     "end": 9467,
+     "quote": "Division"
+    },
+    {
+     "start": 9592,
+     "end": 9600,
+     "quote": "Division"
+    },
+    {
+     "start": 9919,
+     "end": 9927,
+     "quote": "Division"
+    },
+    {
+     "start": 10086,
+     "end": 10094,
+     "quote": "Division"
+    },
+    {
+     "start": 10286,
+     "end": 10294,
+     "quote": "Division"
+    },
+    {
+     "start": 10641,
+     "end": 10649,
+     "quote": "Division"
+    },
+    {
+     "start": 10665,
+     "end": 10673,
+     "quote": "Division"
+    },
+    {
+     "start": 11373,
+     "end": 11381,
+     "quote": "Division"
+    },
+    {
+     "start": 11651,
+     "end": 11659,
+     "quote": "Division"
+    },
+    {
+     "start": 11835,
+     "end": 11843,
+     "quote": "Division"
+    },
+    {
+     "start": 11878,
+     "end": 11886,
+     "quote": "Division"
+    },
+    {
+     "start": 12141,
+     "end": 12149,
+     "quote": "Division"
+    },
+    {
+     "start": 12167,
+     "end": 12175,
+     "quote": "Division"
+    },
+    {
+     "start": 12369,
+     "end": 12377,
+     "quote": "Division"
+    },
+    {
+     "start": 12383,
+     "end": 12391,
+     "quote": "Division"
+    },
+    {
+     "start": 12525,
+     "end": 12533,
+     "quote": "Division"
+    },
+    {
+     "start": 12976,
+     "end": 12984,
+     "quote": "Division"
+    },
+    {
+     "start": 13450,
+     "end": 13458,
+     "quote": "Division"
+    },
+    {
+     "start": 13958,
+     "end": 13966,
+     "quote": "Division"
+    },
+    {
+     "start": 14288,
+     "end": 14296,
+     "quote": "Division"
+    },
+    {
+     "start": 15602,
+     "end": 15610,
+     "quote": "Division"
+    },
+    {
+     "start": 15811,
+     "end": 15819,
+     "quote": "Division"
+    },
+    {
+     "start": 16432,
+     "end": 16440,
+     "quote": "Division"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 297,
+    "end": 302,
+    "quote": "OSMRE"
+   },
+   "meaning": {
+    "start": 239,
+    "end": 295,
+    "quote": "the Office of Surface Mining Reclamation and Enforcement"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 297,
+     "end": 302,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 5431,
+     "end": 5436,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 5584,
+     "end": 5589,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 5689,
+     "end": 5694,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 6799,
+     "end": 6804,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 7291,
+     "end": 7296,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 8365,
+     "end": 8370,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 8479,
+     "end": 8484,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 8673,
+     "end": 8678,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 9110,
+     "end": 9115,
+     "quote": "OSMRE"
+    },
+    {
+     "start": 12989,
+     "end": 12994,
+     "quote": "OSMRE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 341,
+    "end": 350,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 316,
+    "end": 339,
+    "quote": "a Cooperative Agreement"
+   },
+   "uses": [
+    {
+     "start": 36,
+     "end": 45,
+     "quote": "Agreement"
+    },
+    {
+     "start": 330,
+     "end": 339,
+     "quote": "Agreement"
+    },
+    {
+     "start": 341,
+     "end": 350,
+     "quote": "Agreement"
+    },
+    {
+     "start": 465,
+     "end": 474,
+     "quote": "Agreement"
+    },
+    {
+     "start": 714,
+     "end": 723,
+     "quote": "Agreement"
+    },
+    {
+     "start": 871,
+     "end": 880,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1439,
+     "end": 1448,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1830,
+     "end": 1839,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1939,
+     "end": 1948,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2073,
+     "end": 2082,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2210,
+     "end": 2219,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2661,
+     "end": 2670,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2766,
+     "end": 2775,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2858,
+     "end": 2867,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3004,
+     "end": 3013,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3862,
+     "end": 3871,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3944,
+     "end": 3953,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4065,
+     "end": 4074,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4269,
+     "end": 4278,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4491,
+     "end": 4500,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4728,
+     "end": 4737,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5157,
+     "end": 5166,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5207,
+     "end": 5216,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5353,
+     "end": 5362,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5512,
+     "end": 5521,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5638,
+     "end": 5647,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5839,
+     "end": 5848,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5931,
+     "end": 5940,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6166,
+     "end": 6175,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6439,
+     "end": 6448,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10161,
+     "end": 10170,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10841,
+     "end": 10850,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10880,
+     "end": 10889,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10939,
+     "end": 10948,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11061,
+     "end": 11070,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11146,
+     "end": 11155,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12250,
+     "end": 12259,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12315,
+     "end": 12324,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12787,
+     "end": 12796,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13520,
+     "end": 13529,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14106,
+     "end": 14115,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14517,
+     "end": 14526,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14873,
+     "end": 14882,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14889,
+     "end": 14898,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15031,
+     "end": 15040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15050,
+     "end": 15059,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15199,
+     "end": 15208,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15215,
+     "end": 15224,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15787,
+     "end": 15796,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16364,
+     "end": 16373,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16661,
+     "end": 16670,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16747,
+     "end": 16756,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16880,
+     "end": 16889,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 558,
+    "end": 561,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 510,
+    "end": 556,
+    "quote": "the Surface Mining Control and Reclamation Act"
+   },
+   "uses": [
+    {
+     "start": 553,
+     "end": 556,
+     "quote": "Act"
+    },
+    {
+     "start": 558,
+     "end": 561,
+     "quote": "Act"
+    },
+    {
+     "start": 1788,
+     "end": 1791,
+     "quote": "Act"
+    },
+    {
+     "start": 3039,
+     "end": 3042,
+     "quote": "Act"
+    },
+    {
+     "start": 3424,
+     "end": 3427,
+     "quote": "Act"
+    },
+    {
+     "start": 3877,
+     "end": 3880,
+     "quote": "Act"
+    },
+    {
+     "start": 4775,
+     "end": 4778,
+     "quote": "Act"
+    },
+    {
+     "start": 5988,
+     "end": 5991,
+     "quote": "Act"
+    },
+    {
+     "start": 6711,
+     "end": 6714,
+     "quote": "Act"
+    },
+    {
+     "start": 7392,
+     "end": 7395,
+     "quote": "Act"
+    },
+    {
+     "start": 7425,
+     "end": 7428,
+     "quote": "Act"
+    },
+    {
+     "start": 7962,
+     "end": 7965,
+     "quote": "Act"
+    },
+    {
+     "start": 8161,
+     "end": 8164,
+     "quote": "Act"
+    },
+    {
+     "start": 8599,
+     "end": 8602,
+     "quote": "Act"
+    },
+    {
+     "start": 9850,
+     "end": 9853,
+     "quote": "Act"
+    },
+    {
+     "start": 12893,
+     "end": 12896,
+     "quote": "Act"
+    },
+    {
+     "start": 13204,
+     "end": 13207,
+     "quote": "Act"
+    },
+    {
+     "start": 13618,
+     "end": 13621,
+     "quote": "Act"
+    },
+    {
+     "start": 16108,
+     "end": 16111,
+     "quote": "Act"
+    },
+    {
+     "start": 17219,
+     "end": 17222,
+     "quote": "Act"
+    },
+    {
+     "start": 17302,
+     "end": 17305,
+     "quote": "Act"
+    },
+    {
+     "start": 17434,
+     "end": 17437,
+     "quote": "Act"
+    },
+    {
+     "start": 17556,
+     "end": 17559,
+     "quote": "Act"
+    },
+    {
+     "start": 17693,
+     "end": 17696,
+     "quote": "Act"
+    },
+    {
+     "start": 17786,
+     "end": 17789,
+     "quote": "Act"
+    },
+    {
+     "start": 17897,
+     "end": 17900,
+     "quote": "Act"
+    },
+    {
+     "start": 17996,
+     "end": 17999,
+     "quote": "Act"
+    },
+    {
+     "start": 18098,
+     "end": 18101,
+     "quote": "Act"
+    },
+    {
+     "start": 18192,
+     "end": 18195,
+     "quote": "Act"
+    },
+    {
+     "start": 18274,
+     "end": 18277,
+     "quote": "Act"
+    },
+    {
+     "start": 18564,
+     "end": 18567,
+     "quote": "Act"
+    },
+    {
+     "start": 18674,
+     "end": 18677,
+     "quote": "Act"
+    },
+    {
+     "start": 18754,
+     "end": 18757,
+     "quote": "Act"
+    },
+    {
+     "start": 18884,
+     "end": 18887,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1381,
+    "end": 1403,
+    "quote": "approved State program"
+   },
+   "meaning": {
+    "start": 1357,
+    "end": 1379,
+    "quote": "the Ohio State program"
+   },
+   "uses": [
+    {
+     "start": 1381,
+     "end": 1403,
+     "quote": "approved State program"
+    },
+    {
+     "start": 1675,
+     "end": 1697,
+     "quote": "approved State program"
+    },
+    {
+     "start": 1797,
+     "end": 1819,
+     "quote": "approved State program"
+    },
+    {
+     "start": 3083,
+     "end": 3105,
+     "quote": "approved State program"
+    },
+    {
+     "start": 3279,
+     "end": 3301,
+     "quote": "approved State program"
+    },
+    {
+     "start": 3593,
+     "end": 3615,
+     "quote": "approved State program"
+    },
+    {
+     "start": 5065,
+     "end": 5087,
+     "quote": "approved State program"
+    },
+    {
+     "start": 6000,
+     "end": 6022,
+     "quote": "approved State program"
+    },
+    {
+     "start": 6746,
+     "end": 6768,
+     "quote": "approved State program"
+    },
+    {
+     "start": 7461,
+     "end": 7483,
+     "quote": "approved State program"
+    },
+    {
+     "start": 9397,
+     "end": 9419,
+     "quote": "approved State program"
+    },
+    {
+     "start": 9725,
+     "end": 9747,
+     "quote": "approved State program"
+    },
+    {
+     "start": 9885,
+     "end": 9907,
+     "quote": "approved State program"
+    },
+    {
+     "start": 10234,
+     "end": 10256,
+     "quote": "approved State program"
+    },
+    {
+     "start": 12283,
+     "end": 12305,
+     "quote": "approved State program"
+    },
+    {
+     "start": 13284,
+     "end": 13306,
+     "quote": "approved State program"
+    },
+    {
+     "start": 13630,
+     "end": 13652,
+     "quote": "approved State program"
+    },
+    {
+     "start": 13788,
+     "end": 13810,
+     "quote": "approved State program"
+    },
+    {
+     "start": 14786,
+     "end": 14808,
+     "quote": "approved State program"
+    },
+    {
+     "start": 16045,
+     "end": 16067,
+     "quote": "approved State program"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2322,
+    "end": 2336,
+    "quote": "Forest Service"
+   },
+   "meaning": {
+    "start": 2261,
+    "end": 2320,
+    "quote": "the United States Department of Agriculture, Forest Service"
+   },
+   "party": "p8",
+   "uses": [
+    {
+     "start": 1163,
+     "end": 1177,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 2306,
+     "end": 2320,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 2322,
+     "end": 2336,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 2435,
+     "end": 2449,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 4127,
+     "end": 4141,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6402,
+     "end": 6416,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6531,
+     "end": 6545,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 6875,
+     "end": 6889,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7042,
+     "end": 7056,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7304,
+     "end": 7318,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 7625,
+     "end": 7639,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 8233,
+     "end": 8247,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9042,
+     "end": 9056,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9119,
+     "end": 9133,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9229,
+     "end": 9243,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9332,
+     "end": 9346,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 9795,
+     "end": 9809,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 10039,
+     "end": 10053,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 10124,
+     "end": 10138,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 12560,
+     "end": 12574,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 12735,
+     "end": 12749,
+     "quote": "Forest Service"
+    },
+    {
+     "start": 14003,
+     "end": 14017,
+     "quote": "Forest Service"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4513,
+    "end": 4545,
+    "quote": "Upon application by the Division"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4550,
+    "end": 4595,
+    "quote": "subject to the availability of appropriations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4800,
+    "end": 4882,
+    "quote": "If the State requests funds and sufficient funds have not been appropriated to OSM"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 5089,
+    "end": 5119,
+    "quote": "If agreement cannot be reached"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5553,
+    "end": 5565,
+    "quote": "Upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 5649,
+    "end": 5687,
+    "quote": "except where prohibited by Federal law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6770,
+    "end": 6797,
+    "quote": "When requested by the State"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 7526,
+    "end": 7538,
+    "quote": "Upon receipt"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 9064,
+    "end": 9076,
+    "quote": "Upon request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": {
+    "start": 10852,
+    "end": 10921,
+    "quote": "except as described in this Agreement and the Secretary's regulations"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 11440,
+    "end": 11629,
+    "quote": "when OSM is responding to a citizen complaint of an imminent danger to the health or safety of the public or of a significant, imminent environmental harm pursuant to 30 CFR 842.11(b)(1)(i)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 11661,
+    "end": 11693,
+    "quote": "if circumstances and time permit"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 11802,
+    "end": 11854,
+    "quote": "If an inspection is made without Division inspectors"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 12902,
+    "end": 13069,
+    "quote": "During an inspection made solely by OSM or any joint inspection where the Division and OSMRE fail to agree regarding the propriety of any particular enforcement action"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 14098,
+    "end": 14129,
+    "quote": "If this Agreement is terminated"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 14304,
+    "end": 14349,
+    "quote": "if only Federal lands are covered by the bond"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 14367,
+    "end": 14526,
+    "quote": "In the event of forfeiture by an operator of the performance bond for surface coal mining and reclamation operations on Federal lands covered by this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 15042,
+    "end": 15099,
+    "quote": "If this Agreement has been terminated in whole or in part"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 15738,
+    "end": 15805,
+    "quote": "If it is determined to be necessary to keep this Agreement in force"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 3643,
+    "end": 3658,
+    "quote": "August 10, 1982"
+   },
+   "value": "1982-08-10",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 10309,
+    "end": 10316,
+    "quote": "15 days"
+   },
+   "value": "15",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "deadline",
+   "at": {
+    "start": 11931,
+    "end": 11938,
+    "quote": "10 days"
+   },
+   "value": "10",
+   "unit": "day",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 17079,
+    "end": 17093,
+    "quote": "April 19, 1989"
+   },
+   "value": "1989-04-19",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 17145,
+    "end": 17162,
+    "quote": "December 11, 1989"
+   },
+   "value": "1989-12-11",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 4916,
+    "end": 4924,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": {
+    "start": 8193,
+    "end": 8211,
+    "quote": "in a timely manner"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "at": {
+    "start": 9304,
+    "end": 9453,
+    "quote": "After consultation with the Forest Service and after making a finding of compliance with the approved State program and other applicable requirements"
+   },
+   "anchor": {
+    "start": 9310,
+    "end": 9453,
+    "quote": "consultation with the Forest Service and after making a finding of compliance with the approved State program and other applicable requirements"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "after",
+   "at": {
+    "start": 9909,
+    "end": 9973,
+    "quote": "After the Division issues its decision on the permit application"
+   },
+   "anchor": {
+    "start": 9915,
+    "end": 9973,
+    "quote": "the Division issues its decision on the permit application"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": {
+    "start": 9984,
+    "end": 9992,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": {
+    "start": 10302,
+    "end": 10362,
+    "quote": "within 15 days of conducting any inspection on Federal lands"
+   },
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 10320,
+    "end": 10362,
+    "quote": "conducting any inspection on Federal lands"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "at": {
+    "start": 11695,
+    "end": 11726,
+    "quote": "prior to the Federal inspection"
+   },
+   "anchor": {
+    "start": 11708,
+    "end": 11726,
+    "quote": "Federal inspection"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": {
+    "start": 11924,
+    "end": 11955,
+    "quote": "within 10 days after inspection"
+   },
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 11945,
+    "end": 11955,
+    "quote": "inspection"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 12326,
+    "end": 12377,
+    "quote": "During any joint inspection by OSM and the Division"
+   },
+   "anchor": {
+    "start": 12333,
+    "end": 12377,
+    "quote": "any joint inspection by OSM and the Division"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": {
+    "start": 12540,
+    "end": 12548,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "before",
+   "at": {
+    "start": 14018,
+    "end": 14096,
+    "quote": "prior to releasing the operator from any obligation under the performance bond"
+   },
+   "anchor": {
+    "start": 14027,
+    "end": 14096,
+    "quote": "releasing the operator from any obligation under the performance bond"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 15617,
+    "end": 15628,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": {
+    "start": 5235,
+    "end": 5362,
+    "quote": "in proportion to the amount of fees collected by the State that are attributable to the Federal lands covered by this Agreement"
+   },
+   "role": "funding reduction",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": {
+    "start": 1920,
+    "end": 1974,
+    "quote": "administering this Agreement on behalf of the Governor"
+   },
+   "trigger": {
+    "start": 1895,
+    "end": 1919,
+    "quote": "shall be responsible for"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": {
+    "start": 2057,
+    "end": 2166,
+    "quote": "administer this Agreement on behalf of the Secretary in accordance with the regulations in 30 CFR Chapter VII"
+   },
+   "trigger": {
+    "start": 2051,
+    "end": 2056,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": {
+    "start": 4230,
+    "end": 4278,
+    "quote": "comply with all the provisions of this Agreement"
+   },
+   "trigger": {
+    "start": 4225,
+    "end": 4229,
+    "quote": "will"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "action": {
+    "start": 4288,
+    "end": 4366,
+    "quote": "continue to meet all the conditions and requirements specified in this Article"
+   },
+   "trigger": {
+    "start": 4283,
+    "end": 4287,
+    "quote": "will"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "action": {
+    "start": 4426,
+    "end": 4500,
+    "quote": "continue to have the authority under State law to carry out this Agreement"
+   },
+   "trigger": {
+    "start": 4420,
+    "end": 4425,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": {
+    "start": 4618,
+    "end": 4798,
+    "quote": "provide the State with the funds to defray the costs associated with carrying out responsibilities under this Agreement as provided in section 705(c) of the Act and 30 CFR part 735"
+   },
+   "trigger": {
+    "start": 4612,
+    "end": 4617,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The reduction in V.B happens by itself, so it is linked here as an amount and is not a norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "action": {
+    "start": 4911,
+    "end": 5087,
+    "quote": "meet promptly to decide on appropriate measures that will ensure that surface coal mining and reclamation operations are regulated in accordance with the approved State program"
+   },
+   "trigger": {
+    "start": 4905,
+    "end": 4910,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4",
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "action": {
+    "start": 5143,
+    "end": 5166,
+    "quote": "terminate the Agreement"
+   },
+   "trigger": {
+    "start": 5139,
+    "end": 5142,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "action": {
+    "start": 5408,
+    "end": 5551,
+    "quote": "make annual reports to OSMRE on the results of the Division's implementation and administration of this Agreement, pursuant to 30 CFR 745.12(d)"
+   },
+   "trigger": {
+    "start": 5402,
+    "end": 5407,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "action": {
+    "start": 5596,
+    "end": 5647,
+    "quote": "exchange information developed under this Agreement"
+   },
+   "trigger": {
+    "start": 5590,
+    "end": 5595,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p4"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": {
+    "start": 5701,
+    "end": 5848,
+    "quote": "provide the Division with a copy of any final evaluation report prepared concerning the Division's administration and enforcement of this Agreement"
+   },
+   "trigger": {
+    "start": 5695,
+    "end": 5700,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": {
+    "start": 5884,
+    "end": 6022,
+    "quote": "have the necessary personnel to implement this Agreement fully in accordance with the provisions of the Act and the approved State program"
+   },
+   "trigger": {
+    "start": 5878,
+    "end": 5883,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": {
+    "start": 6074,
+    "end": 6175,
+    "quote": "assure itself access to facilities which are necessary to carry out the requirements of the Agreement"
+   },
+   "trigger": {
+    "start": 6069,
+    "end": 6073,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "action": {
+    "start": 6247,
+    "end": 6448,
+    "quote": "assume the primary responsibility for the review of permit application packages for surface coal mining and reclamation and coal exploration operations on Forest Service lands covered by this Agreement"
+   },
+   "trigger": {
+    "start": 6241,
+    "end": 6246,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": {
+    "start": 6469,
+    "end": 6768,
+    "quote": "coordinate the review of permit application packages with the Forest Service and other Federal agencies which may be affected by the proposed surface coal mining and reclamation operation to ensure compliance with Federal laws other than the Act and regulations other than the approved State program"
+   },
+   "trigger": {
+    "start": 6463,
+    "end": 6468,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": {
+    "start": 6811,
+    "end": 6934,
+    "quote": "assist the State in identifying Federal agencies other than the Forest Service which may be affected by the mining proposal"
+   },
+   "trigger": {
+    "start": 6805,
+    "end": 6810,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": {
+    "start": 7001,
+    "end": 7152,
+    "quote": "require an operator proposing to mine on Forest Service lands to submit a permit application package in an appropriate number of copies to the Division"
+   },
+   "trigger": {
+    "start": 6995,
+    "end": 7000,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": {
+    "start": 7191,
+    "end": 7483,
+    "quote": "be in the format required by the Division and include any supplemental information (as specified by OSMRE or the Forest Service) needed to satisfy the requirements of non-delegable requirements of the Act, Federal laws other than the Act, and regulations other than the approved State program"
+   },
+   "trigger": {
+    "start": 7185,
+    "end": 7190,
+    "quote": "shall"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The operator who submits the package must meet this; the operator is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "action": {
+    "start": 7559,
+    "end": 7798,
+    "quote": "transmit a copy of the complete permit application package to the Forest Service and to other Federal agencies affected by the proposed surface coal mining and reclamation operation with a request for review pursuant to 30 CFR 740.13(c)(4)"
+   },
+   "trigger": {
+    "start": 7553,
+    "end": 7558,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": {
+    "start": 7810,
+    "end": 8088,
+    "quote": "determine whether or not a proposed surface coal mining and reclamation operation is prohibited or limited by the requirements of section 522(e) of the Act (30 U.S.C. 1272(e)) and 30 CFR parts 760-762 with respect to Federal areas designated by Congress as unsuitable for mining"
+   },
+   "trigger": {
+    "start": 7804,
+    "end": 7809,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": {
+    "start": 8099,
+    "end": 8164,
+    "quote": "make any necessary determinations under section 522(b) of the Act"
+   },
+   "trigger": {
+    "start": 8093,
+    "end": 8098,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "action": {
+    "start": 8185,
+    "end": 8306,
+    "quote": "obtain, in a timely manner, the comments of the Forest Service and other Federal agencies affected by the mining proposal"
+   },
+   "trigger": {
+    "start": 8179,
+    "end": 8184,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "prohibition",
+   "action": {
+    "start": 8380,
+    "end": 8468,
+    "quote": "independently initiate contacts with the applicant regarding permit application packages"
+   },
+   "trigger": {
+    "start": 8371,
+    "end": 8379,
+    "quote": "will not"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "action": {
+    "start": 8507,
+    "end": 8647,
+    "quote": "act independently of the Division to carry out any non-delegable responsibilities under the Act, or under other Federal laws and regulations"
+   },
+   "trigger": {
+    "start": 8485,
+    "end": 8506,
+    "quote": "reserves the right to"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": {
+    "start": 8685,
+    "end": 8742,
+    "quote": "inform the Division of the necessity of such action taken"
+   },
+   "trigger": {
+    "start": 8679,
+    "end": 8684,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": {
+    "start": 8747,
+    "end": 8805,
+    "quote": "send copies of all relevant correspondence to the Division"
+   },
+   "trigger": {
+    "start": 8679,
+    "end": 8684,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": {
+    "start": 8848,
+    "end": 9062,
+    "quote": "maintain a title of all original correspondence with the applicant and any information received which may have a bearing on decisions regarding surface coal mining and reclamation operations on Forest Service lands"
+   },
+   "trigger": {
+    "start": 8842,
+    "end": 8847,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "note": "'title' is a slip for 'file'.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "action": {
+    "start": 9097,
+    "end": 9249,
+    "quote": "provide, for OSMRE or Forest Service review, copies of any titles and records for surface coal mining and reclamation operations on Forest Service lands"
+   },
+   "trigger": {
+    "start": 9091,
+    "end": 9096,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p8"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "right",
+   "action": {
+    "start": 9472,
+    "end": 9546,
+    "quote": "approve a permit application or application for permit revision or renewal"
+   },
+   "trigger": {
+    "start": 9468,
+    "end": 9471,
+    "quote": "may"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "right",
+   "action": {
+    "start": 9551,
+    "end": 9565,
+    "quote": "issue a permit"
+   },
+   "trigger": {
+    "start": 9468,
+    "end": 9471,
+    "quote": "may"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "action": {
+    "start": 9607,
+    "end": 9907,
+    "quote": "condition the initiation of surface coal mining and reclamation operations on compliance with the requirements of the approved State program and, as applicable, requirements of OSM or the Forest Service pursuant to Federal laws other than the Act and regulations other than the approved State program"
+   },
+   "trigger": {
+    "start": 9601,
+    "end": 9606,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "action": {
+    "start": 9993,
+    "end": 10053,
+    "quote": "send a notice of the action to OSM and to the Forest Service"
+   },
+   "trigger": {
+    "start": 9978,
+    "end": 9983,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p8"
+   ],
+   "deadlines": [
+    "l13",
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "action": {
+    "start": 10101,
+    "end": 10170,
+    "quote": "conduct inspections on Forest Service lands covered by this Agreement"
+   },
+   "trigger": {
+    "start": 10095,
+    "end": 10100,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "action": {
+    "start": 10175,
+    "end": 10256,
+    "quote": "prepare and file inspection reports in accordance with the approved State program"
+   },
+   "trigger": {
+    "start": 10095,
+    "end": 10100,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "action": {
+    "start": 10364,
+    "end": 10635,
+    "quote": "file with OSM an inspection report describing (1) the general conditions of the lands under the permit; (2) whether the operator is complying with the applicable performance and reclamation requirements; and (3) the manner in which specific operations are being conducted"
+   },
+   "trigger": {
+    "start": 10295,
+    "end": 10300,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "action": {
+    "start": 10680,
+    "end": 10850,
+    "quote": "be the point of contact and primary inspection authority in dealing with the operator concerning operations and compliance with the requirements covered by this Agreement"
+   },
+   "trigger": {
+    "start": 10674,
+    "end": 10679,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "action": {
+    "start": 11257,
+    "end": 11381,
+    "quote": "conduct inspections of surface coal mining and reclamation operations on Federal lands, without prior notice to the Division"
+   },
+   "trigger": {
+    "start": 11253,
+    "end": 11256,
+    "quote": "may"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "action": {
+    "start": 11639,
+    "end": 11659,
+    "quote": "contact the Division"
+   },
+   "trigger": {
+    "start": 11634,
+    "end": 11638,
+    "quote": "will"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10",
+    "x11"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "action": {
+    "start": 11736,
+    "end": 11800,
+    "quote": "conduct any inspections necessary to comply with 30 CFR part 842"
+   },
+   "trigger": {
+    "start": 11732,
+    "end": 11735,
+    "quote": "may"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "action": {
+    "start": 11866,
+    "end": 11923,
+    "quote": "provide the Division with a copy of the inspection report"
+   },
+   "trigger": {
+    "start": 11860,
+    "end": 11865,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "action": {
+    "start": 12020,
+    "end": 12108,
+    "quote": "be mutually available to serve as witnesses in enforcement actions taken by either party"
+   },
+   "trigger": {
+    "start": 12014,
+    "end": 12019,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p5",
+    "p4"
+   ],
+   "counterparties": [
+    "p5",
+    "p4"
+   ],
+   "note": "The duty is on the personnel of each side.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "action": {
+    "start": 12187,
+    "end": 12324,
+    "quote": "primary enforcement authority on Federal lands covered by this Agreement in accordance with the approved State program and this Agreement"
+   },
+   "trigger": {
+    "start": 12176,
+    "end": 12186,
+    "quote": "shall have"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "action": {
+    "start": 12398,
+    "end": 12501,
+    "quote": "take appropriate enforcement action, including issuance of orders of cessation and notices of violation"
+   },
+   "trigger": {
+    "start": 12392,
+    "end": 12397,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "action": {
+    "start": 12549,
+    "end": 12749,
+    "quote": "notify the Forest Service of all violations of applicable laws, regulations, orders, and approved permits for surface coal mining and reclamation operations on lands administered by the Forest Service"
+   },
+   "trigger": {
+    "start": 12534,
+    "end": 12539,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "right",
+   "action": {
+    "start": 13079,
+    "end": 13156,
+    "quote": "take any enforcement action necessary to comply with 30 CFR parts 843 and 845"
+   },
+   "trigger": {
+    "start": 13075,
+    "end": 13078,
+    "quote": "may"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "action": {
+    "start": 13188,
+    "end": 13306,
+    "quote": "be based on the Act or the applicable substantive provisions included in the regulations of the approved State program"
+   },
+   "trigger": {
+    "start": 13182,
+    "end": 13187,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "action": {
+    "start": 13317,
+    "end": 13403,
+    "quote": "be taken using the procedures and penalty system contained in 30 CFR parts 843 and 845"
+   },
+   "trigger": {
+    "start": 13311,
+    "end": 13316,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "action": {
+    "start": 13465,
+    "end": 13696,
+    "quote": "require all operators on Federal lands covered by this Agreement to submit a performance bond to cover the operator's responsibilities under the Federal Act and the approved State program, payable to both the United States and Ohio"
+   },
+   "trigger": {
+    "start": 13459,
+    "end": 13464,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "action": {
+    "start": 13725,
+    "end": 13849,
+    "quote": "be of sufficient amount to comply with the requirements of the approved State program and any other conditions of the permit"
+   },
+   "trigger": {
+    "start": 13719,
+    "end": 13724,
+    "quote": "shall"
+   },
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The operator gives the bond; the operator is not a party.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "action": {
+    "start": 13889,
+    "end": 13952,
+    "quote": "be conditioned upon compliance with all applicable requirements"
+   },
+   "trigger": {
+    "start": 13883,
+    "end": 13888,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": {
+    "start": 13973,
+    "end": 14017,
+    "quote": "obtain the concurrence of the Forest Service"
+   },
+   "trigger": {
+    "start": 13967,
+    "end": 13972,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p8"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": {
+    "start": 14268,
+    "end": 14303,
+    "quote": "be delivered by the Division to OSM"
+   },
+   "trigger": {
+    "start": 14263,
+    "end": 14267,
+    "quote": "will"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "action": {
+    "start": 14544,
+    "end": 14832,
+    "quote": "use funds received from bond forfeiture and, where necessary, funds from the Ohio Reclamation Forfeiture Special Account (pursuant to section 1513.18 of the Ohio Revised Code) to ensure that reclamation is accomplished in accordance with the approved State program and the approved permit"
+   },
+   "trigger": {
+    "start": 14538,
+    "end": 14543,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "action": {
+    "start": 14903,
+    "end": 14987,
+    "quote": "be terminated by the Governor or the Secretary under the provisions of 30 CFR 745.15"
+   },
+   "trigger": {
+    "start": 14899,
+    "end": 14902,
+    "quote": "may"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "action": {
+    "start": 15107,
+    "end": 15158,
+    "quote": "be reinstated under the provisions of 30 CFR 745.16"
+   },
+   "trigger": {
+    "start": 15103,
+    "end": 15106,
+    "quote": "may"
+   },
+   "conditions": [
+    "x17"
+   ],
+   "note": "The text does not say who may reinstate.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "action": {
+    "start": 15435,
+    "end": 15588,
+    "quote": "promulgate new Federal or State regulations, including new or revised performance or reclamation requirements or enforcement or administration procedures"
+   },
+   "trigger": {
+    "start": 15431,
+    "end": 15434,
+    "quote": "may"
+   },
+   "bearers": [
+    "p3",
+    "p5"
+   ],
+   "counterparties": [
+    "p3",
+    "p5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "action": {
+    "start": 15629,
+    "end": 15736,
+    "quote": "inform each other of any final changes and of any effect such changes may have on the cooperative agreement"
+   },
+   "trigger": {
+    "start": 15611,
+    "end": 15616,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p4",
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": {
+    "start": 15826,
+    "end": 15868,
+    "quote": "request necessary State legislative action"
+   },
+   "trigger": {
+    "start": 15820,
+    "end": 15825,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "action": {
+    "start": 15890,
+    "end": 15957,
+    "quote": "revise its regulations or promulgate new regulations, as applicable"
+   },
+   "trigger": {
+    "start": 15884,
+    "end": 15889,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "action": {
+    "start": 15978,
+    "end": 16152,
+    "quote": "be made under the procedures of 30 CFR part 732 for changes to the approved State program and sections 501 and 523 of the Federal Act for changes to the Federal lands program"
+   },
+   "trigger": {
+    "start": 15972,
+    "end": 15977,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "action": {
+    "start": 16201,
+    "end": 16373,
+    "quote": "provide each other with copies of any changes to their respective laws, rules, regulations, and standards pertaining to the enforcement and administration of this Agreement"
+   },
+   "trigger": {
+    "start": 16195,
+    "end": 16200,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p5",
+    "p4"
+   ],
+   "counterparties": [
+    "p5",
+    "p4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "action": {
+    "start": 16499,
+    "end": 16670,
+    "quote": "advise each other of substantial changes in statutes, regulations, funding, staff, or other changes which could affect the administration and enforcement of this Agreement"
+   },
+   "trigger": {
+    "start": 16459,
+    "end": 16464,
+    "quote": "shall"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 2923,
+    "end": 2940,
+    "quote": "Article V.B. or X"
+   },
+   "targets": [
+    "cV.B",
+    "cArticle_X"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 4354,
+    "end": 4366,
+    "quote": "this Article"
+   },
+   "targets": [
+    "cArticle_V"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": {
+    "start": 17009,
+    "end": 17019,
+    "quote": "appendix A"
+   },
+   "targets": [
+    "cAppendix_A"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

@@ -1,0 +1,2249 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "DEFINITIONS",
+   "at": "3|1. DEFINITIONS"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "3|1.1 \"Activity"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": "4|1.2"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": "4|1.3"
+  },
+  {
+   "id": "c1.3(a)",
+   "label": "1.3(a)",
+   "parent": "c1.3",
+   "at": "6|(a)"
+  },
+  {
+   "id": "c1.3(b)",
+   "label": "1.3(b)",
+   "parent": "c1.3",
+   "at": "6|(b)"
+  },
+  {
+   "id": "c1.3(c)",
+   "label": "1.3(c)",
+   "parent": "c1.3",
+   "at": "7|(c)"
+  },
+  {
+   "id": "c1.3(d)",
+   "label": "1.3(d)",
+   "parent": "c1.3",
+   "at": "7|(d)"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "parent": "c1",
+   "at": "8|1.4"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "parent": "c1",
+   "at": "8|1.5"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "parent": "c1",
+   "at": "9|1.6"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "THE SERVICES",
+   "at": "9|2. THE SERVICES"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "10|2.1 PC"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "11|2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "11|2.3 where"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "WARRANTIES",
+   "at": "12|3. WARRANTIES"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "12|3.1 Each"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": "13|3.2"
+  },
+  {
+   "id": "c3.2(a)",
+   "label": "3.2(a)",
+   "parent": "c3.2",
+   "at": "13|(a)"
+  },
+  {
+   "id": "c3.2(b)",
+   "label": "3.2(b)",
+   "parent": "c3.2",
+   "at": "14|(b)"
+  },
+  {
+   "id": "c3.2(c)",
+   "label": "3.2(c)",
+   "parent": "c3.2",
+   "at": "15|(c)"
+  },
+  {
+   "id": "c3.2(d)",
+   "label": "3.2(d)",
+   "parent": "c3.2",
+   "at": "16|(d)"
+  },
+  {
+   "id": "c3.2(e)",
+   "label": "3.2(e)",
+   "parent": "c3.2",
+   "at": "17|(e)"
+  },
+  {
+   "id": "c3.2(f)",
+   "label": "3.2(f)",
+   "parent": "c3.2",
+   "at": "18|(f)"
+  },
+  {
+   "id": "c3.2(g)",
+   "label": "3.2(g)",
+   "parent": "c3.2",
+   "at": "18|(g)"
+  },
+  {
+   "id": "c3.2(h)",
+   "label": "3.2(h)",
+   "parent": "c3.2",
+   "at": "19|(h)"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": "20|3.3 PC"
+  },
+  {
+   "id": "c3.3(a)",
+   "label": "3.3(a)",
+   "parent": "c3.3",
+   "at": "20|(a)"
+  },
+  {
+   "id": "c3.3(b)",
+   "label": "3.3(b)",
+   "parent": "c3.3",
+   "at": "20|(b)"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": "21|3.4 Except"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "RIGHTS AND OBLIGATIONS",
+   "at": "22|4. RIGHTS"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "22|4.1 PC"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "23|4.2 PC"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": "24|4.3"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": "26|4.4 PC"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": "30|4.5 According"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "parent": "c4",
+   "at": "33|4.6 PC"
+  },
+  {
+   "id": "c4.6(a)",
+   "label": "4.6(a)",
+   "parent": "c4.6",
+   "at": "33|(a)"
+  },
+  {
+   "id": "c4.6(b)",
+   "label": "4.6(b)",
+   "parent": "c4.6",
+   "at": "33|(b)"
+  },
+  {
+   "id": "c4.6(c)",
+   "label": "4.6(c)",
+   "parent": "c4.6",
+   "at": "34|(c)"
+  },
+  {
+   "id": "c4.6(d)",
+   "label": "4.6(d)",
+   "parent": "c4.6",
+   "at": "34|(d)"
+  },
+  {
+   "id": "c4.6(e)",
+   "label": "4.6(e)",
+   "parent": "c4.6",
+   "at": "35|(e)"
+  },
+  {
+   "id": "c4.6(f)",
+   "label": "4.6(f)",
+   "parent": "c4.6",
+   "at": "35|(f)"
+  },
+  {
+   "id": "c4.6(g)",
+   "label": "4.6(g)",
+   "parent": "c4.6",
+   "at": "35|(g)"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "heading": "Data protection",
+   "parent": "c4",
+   "at": "36|4.7 Data"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "parent": "c4",
+   "at": "38|4.8 Both"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "INTELLECTUAL PROPERTY RIGHTS",
+   "at": "39|5. INTELLECTUAL"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "39|5.1 Nothing"
+  },
+  {
+   "id": "c5.1(a)",
+   "label": "5.1(a)",
+   "parent": "c5.1",
+   "at": "40|(a) all"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "COMPENSATION AND EXPENSES",
+   "at": "42|6. COMPENSATION"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "42|6.1 Subject"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "44|6.2 The"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": "44|6.3 The"
+  },
+  {
+   "id": "c6.3(a)",
+   "label": "6.3(a)",
+   "parent": "c6.3",
+   "at": "45|(a)"
+  },
+  {
+   "id": "c6.3(b)",
+   "label": "6.3(b)",
+   "parent": "c6.3",
+   "at": "46|(b)"
+  },
+  {
+   "id": "c6.3(c)",
+   "label": "6.3(c)",
+   "parent": "c6.3",
+   "at": "46|(c)"
+  },
+  {
+   "id": "c6.3(d)",
+   "label": "6.3(d)",
+   "parent": "c6.3",
+   "at": "46|(d)"
+  },
+  {
+   "id": "c6.3(e)",
+   "label": "6.3(e)",
+   "parent": "c6.3",
+   "at": "46|(e)"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": "47|6.4 The"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "parent": "c6",
+   "at": "48|6.5 In"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "CONFIDENTIALITY & PUBLICITY",
+   "at": "50|7. CONFIDENTIALITY"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "INDEMNIFICATION",
+   "at": "52|8. INDEMNIFICATION"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": "52|8.1 PC"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": "54|8.2"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": "56|8.3 Neither"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "TERM & TERMINATION",
+   "at": "57|9. TERM"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": "57|9.1 The"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": "59|9.2 This"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "parent": "c9",
+   "at": "60|9.3 This"
+  },
+  {
+   "id": "c9.3(a)",
+   "label": "9.3(a)",
+   "parent": "c9.3",
+   "at": "60|(a) so"
+  },
+  {
+   "id": "c9.3(b)",
+   "label": "9.3(b)",
+   "parent": "c9.3",
+   "at": "60|(b) a"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "parent": "c9",
+   "at": "61|9.4 Upon"
+  },
+  {
+   "id": "c9.4(i)",
+   "label": "9.4(i)",
+   "parent": "c9.4",
+   "at": "61|(i) Each"
+  },
+  {
+   "id": "c9.4(ii)",
+   "label": "9.4(ii)",
+   "parent": "c9.4",
+   "at": "62|(ii) Each"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "MISCELLANEOUS",
+   "at": "63|10. MISCELLANEOUS"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "63|10.1"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": "66|10.2"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": "68|10.3"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "parent": "c10",
+   "at": "72|10.4"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "parent": "c10",
+   "at": "73|10.5"
+  },
+  {
+   "id": "c10.6",
+   "label": "10.6",
+   "parent": "c10",
+   "at": "74|10.6"
+  },
+  {
+   "id": "c10.7",
+   "label": "10.7",
+   "parent": "c10",
+   "at": "76|10.7"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "PC Financial Services Private Limited",
+   "kind": "company",
+   "role": "PC Financial",
+   "aliases": [
+    "PC Financial",
+    "PC FINANCIAL"
+   ],
+   "at": "1|PC Financial Services Private Limited",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Mobimagic Co., Ltd.",
+   "kind": "company",
+   "role": "Mobimagic",
+   "aliases": [
+    "Mobimagic",
+    "MOBIMAGIC",
+    "Mobimaigc"
+   ],
+   "at": "1|Mobimagic Co., Ltd.",
+   "note": "Mobimaigc is a slip in 6.5",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Reserve Bank of India",
+   "kind": "public_body",
+   "role": "RBI",
+   "aliases": [
+    "RBI"
+   ],
+   "at": "38|Reserve Bank of India",
+   "standing": "other"
+  },
+  {
+   "id": "p4",
+   "name": "PCF Indemnified Parties",
+   "kind": "class",
+   "role": "PCF Indemnified Parties",
+   "at": "54|PCF Indemnified Parties",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "1#2|Agreement",
+   "meaning": "1|This Service Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "1|Effective Date",
+   "meaning": "1|April. 1st 2019"
+  },
+  {
+   "id": "d3",
+   "term": "1#2|PC Financial",
+   "meaning": "1|PC Financial Services Private Limited",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "1|NBFC",
+   "meaning": "1|Non-banking Financial Company"
+  },
+  {
+   "id": "d5",
+   "term": "2#1|Mobimagic",
+   "meaning": "1|Mobimagic Co., Ltd.",
+   "party": "p2"
+  },
+  {
+   "id": "d6",
+   "term": "2|Party",
+   "meaning": "2|PC Financial and Mobimagic"
+  },
+  {
+   "id": "d7",
+   "term": "2|Parties",
+   "meaning": "2|PC Financial and Mobimagic"
+  },
+  {
+   "id": "d8",
+   "term": "3|Activity",
+   "meaning": "3|the offering >> by PC Financial"
+  },
+  {
+   "id": "d9",
+   "term": "4|Business Data",
+   "meaning": "4|all end user data >> in the Territory"
+  },
+  {
+   "id": "d10",
+   "term": "4|Confidential Information",
+   "meaning": "4|non-public information >> treated as confidential"
+  },
+  {
+   "id": "d11",
+   "term": "4|disclosing Party",
+   "meaning": "4|a Party or Its affiliates"
+  },
+  {
+   "id": "d12",
+   "term": "4|receiving Party",
+   "meaning": "4|the other Party or its affiliates"
+  },
+  {
+   "id": "d13",
+   "term": "8|Marks",
+   "meaning": "8|the trademarks >> in the Territory"
+  },
+  {
+   "id": "d14",
+   "term": "8|Service Period",
+   "meaning": "8|April. 1st 2019 through to March 30, 2020"
+  },
+  {
+   "id": "d15",
+   "term": "9|Services",
+   "meaning": "9|the services to be performed >> Service Period"
+  },
+  {
+   "id": "d16",
+   "term": "19|SDN",
+   "meaning": "19|Specially Designated Nationals"
+  },
+  {
+   "id": "d17",
+   "term": "38|RBI",
+   "meaning": "38|the Reserve Bank of India",
+   "party": "p3"
+  },
+  {
+   "id": "d18",
+   "term": "42|Fee",
+   "meaning": "42|a fixed service fee >> for each month"
+  },
+  {
+   "id": "d19",
+   "term": "44|GST",
+   "meaning": "44|Goods and Service Tax"
+  },
+  {
+   "id": "d20",
+   "term": "52#1|Action",
+   "meaning": "52|any claim, demand, suit or action"
+  },
+  {
+   "id": "d21",
+   "term": "54|PCF Indemnified Parties",
+   "meaning": "54|PC Financial and its officers, direct0l8 and Affiliates",
+   "party": "p4"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "11|where required"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "16|save and except >> billing PC Financial"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "18|except for the data passing through Services"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "27|save and except >> billing the PC Financial"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "33|without the prior written consent of the Mobimagic"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "33|other than the authorized users In furtherance of the Activity"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "43|After PC Financial confirms that invoice contents are correct"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "45|If law requires that taxes be withheld"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "46|if there Is any preferential tax treatment available"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "48|In case of any complaint >> in this Agreement"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "49|If the cause of the difference >> efforts of the Parties"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": "50|other than fur the proper fulfillment of this Agreement"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "52|to the extent that such Action is related to PC Financial's breach of this Agreement"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "56|except for such loss attributable to breach of confidentiality"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "59|if the other Party is in material breach >> by the other Party"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "61|Upon termination or expiration of this Agreement"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "61|If so authorized in writing by the other Party"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "70|In the event of any dispute >> provisions of this Agreement"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": "73|without the other Party's express prior written consent"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "effective",
+   "at": "1|April. 1st 2019"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2019-04-01",
+   "role": "effective",
+   "at": "8|April. 1st 2019"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2020-03-30",
+   "role": "expiry",
+   "at": "8|March 30, 2020"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "183",
+   "unit": "day",
+   "role": "period",
+   "at": "11|183 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "11|12 months"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": "43|45 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "48|20 business days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "at": "52|five (5) years"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "59|thirty (30) days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "12|during the Service Period"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": "17|on the Effective Date and during the Service Period"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": "20|on the Effective Date and during the Service Period"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "22|within the timeline as permitted under the prevailing India regulations"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "38|within a reasonable time"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "42|within the timeline as permitted under the prevailing India regulations"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "43|confirming thus",
+   "at": "43|within 45 days after confirming thus"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "48|getting Mobimaigc's invoice",
+   "at": "48|within 20 business days after getting Mobimaigc's invoice"
+  },
+  {
+   "id": "l9",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": "52|expiration of this Agreement",
+   "at": "52|the expiration of this Agreement for a period of five (5) years"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "53|promptly"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "55|promptly"
+  },
+  {
+   "id": "l12",
+   "relation": "before",
+   "anchor": "59|end of the Service Period",
+   "at": "59|prior to the end of the Service Period"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "59|Party in breach has been notified In writing of such breach by the other Party",
+   "at": "59|for a period of thirty (30) days after the Party in breach has been notified In writing of such breach by the other Party"
+  },
+  {
+   "relation": "during",
+   "at": "43|on monthly basis",
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "role": "fee",
+   "at": "42|970,000 United States Dollars (USD 970,000)",
+   "value": "970000",
+   "currency": "USD",
+   "per": "month"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": "67|AGGREGATE AMOUNT >> UNDER THIS AGREEMENT"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11#1|will",
+   "action": "11|provide the system / platform maintenance services and data processing services to PC Financial",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "11|may",
+   "action": "11|assign its employees >> rendering of Services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "11#2|will",
+   "action": "11|be less than 183 days in the aggregate in any 12 months",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'estimated' presence days; read as a limit because of 'in any case'"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "12|will",
+   "action": "12|retain during >> obligations under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "prohibition",
+   "trigger": "14#1|will not",
+   "action": "14|infringe any legal >> third parties",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "prohibition",
+   "trigger": "14#2|will not",
+   "action": "14|violate any provision of laws and regulations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|be provided in a good >> similar services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "16#1|shall not",
+   "action": "16#1|store or retain",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "The object, 'any information belonging to the PC Financial', is shared with the next norm"
+  },
+  {
+   "id": "n9",
+   "type": "exemption",
+   "trigger": "16|shall not be required to",
+   "action": "16#2|store or retain >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "17|will",
+   "action": "17|conduct its business >> any third party",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": "18|will not",
+   "action": "18|intend to access to the data relating to Indian operations of the PC Financial",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": "19|will not",
+   "action": "19|violate any provision >> laws in the Territory",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "20#1|will",
+   "action": "20|conduct its business >> any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "20|will not",
+   "action": "20|violate any provision >> laws in the Territory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|pay a monthly Fee to Mobimagic in accordance with this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "23|shall be responsible for",
+   "action": "23|acquiring the technical equipment necessary for receiving the Service",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "23#2|shall",
+   "action": "23|bear its own costs >> software applications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": "24#1|will not",
+   "action": "24|infringe any legal >> third parties",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "24#2|will not",
+   "action": "24|violate any provision of laws and regulations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|be provided in a good >> similar services",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "25|has the right to",
+   "action": "25|continuous review and assesses the Services provided by Mobimagic",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "25|has the right to",
+   "action": "25|give its necessary suggestions towards the Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "26|may",
+   "action": "26|take necessary corrective measures >> PC Financial's requirements",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "26|shall",
+   "action": "26|maintain an updated privacy policy >> using the Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "27#1|shall not",
+   "action": "27#1|store or retain",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Shares its object with the next norm"
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": "27|shall not be required to",
+   "action": "27#2|store or retain >> pursuant to this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "prohibition",
+   "trigger": "28|will not",
+   "action": "28|take any action >> consent driven architecture",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "exemption",
+   "trigger": "29|shall not",
+   "action": "29|be held or be responsible >> any PC Financial data",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "29#2|shall",
+   "action": "29|be the sole responsibility of PC Financial",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Responsibility for what arises from not keeping the data; the clause can also be read as covering the data itself"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "32|shall be responsible for",
+   "action": "32|data security management and confidentiality responsibilities",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "32|shall not be responsible for",
+   "action": "32|the usage and consequences of the data information acquired by PC Financial",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "33|remove any proprietary notices or labels",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "33|make the Services available to any third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "34|falsely imply any sponsorship or association with Mobimagic",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "34|use the Services to send >> unsolicited messages",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "35|use the Services to store >> intellectual property rights",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "35|use the Services to knowingly >> harmful software",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "33|shall not",
+   "action": "35|knowingly use the Services in violation of this Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "36|agrees to",
+   "action": "36|comply with all >> under the Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "36|agrees to",
+   "action": "36|reasonably co-operate >> from time to time",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "37#1|shall",
+   "action": "37|treat all data >> as confidential",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "37#2|shall",
+   "action": "37|take appropriate technical >> the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "38|has right to",
+   "action": "38|access and inspect >> processed by Mobimagic",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|pay to Mobimagic a fixed service fee >> (the \"Fee\")",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|send an invoice >> progress of the service",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "lnew1"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "43|shall",
+   "action": "43|pay",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "action": "44|effected by means of bank transfer >> Mobimagic's invoice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "No trigger word: 'The payment is effected'"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "45|will",
+   "action": "45|be the responsibility by each party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "45|deduct those taxes from the Fee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "46|pay the taxes to the proper governmental body",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "46|send evidence of the obligation and proof of tax payment to Mobimagic",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "46|remit the Fee amount, after deductions and withholding",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "45|shall",
+   "action": "46|cooperate with Mobimagic to obtain refunds of such taxes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8",
+    "x9"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "48|shall",
+   "action": "48|raise the problems",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "49|shall",
+   "action": "49|engage in reasonable efforts to negotiate and solve the problems together",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "right",
+   "trigger": "49|may",
+   "action": "49|be employed to give an inspection",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "note": "Passive: the Parties are taken to be the ones employing the third party"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "50#2|shall",
+   "action": "50|be borne by the Parties according to their respective faults",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "trigger": "50|Neither Party shall",
+   "action": "50|disclose the other Party's Confidential Information to any third party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "prohibition",
+   "trigger": "50|Neither Party shall",
+   "action": "50|use Confidential Information for any purpose",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "51|undertakes to",
+   "action": "51|safeguard the Confidential Information >> reasonable care",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "52|shall",
+   "action": "52|defend at its own expense",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "52|shall",
+   "action": "52|indemnify Mobimagic against >> by a third party",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "53#1|will",
+   "action": "53|inform PC Financial in writing of any such Action",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "53#2|will",
+   "action": "53|co-operate in the defence and/or settlement of the Action",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "53#1|shall",
+   "action": "53|act reasonably",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "53#2|shall",
+   "action": "53|obtain Mobimagic's prior, written consent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "prohibition",
+   "trigger": "53|shall not",
+   "action": "53|be unreasonably withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|indemnify and hold harmless >> applicable law",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "55#1|will",
+   "action": "55|inform Mobimagic in writing of any such Action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "55#2|will",
+   "action": "55|co-operate in the defence and/or settlement of the Action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "55#1|shall",
+   "action": "55|act reasonably",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "55#2|shall",
+   "action": "55|obtain PC Financial's prior, written consent",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": "55|shall not",
+   "action": "55|be unreasonably withheld",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "exemption",
+   "trigger": "56|Neither Party shall",
+   "action": "56|be liable to the other Party >> expenses of any kind",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "right",
+   "trigger": "59|may",
+   "action": "59|be terminated by either Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|return to the other Party or destroy >> possession or control",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "note": "The authorisation applies to destruction only"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|cause an officer >> has done so",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|represent itself to be an employee or agent of the other Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The text says 'Either Party will', plainly a slip for 'Neither'; labelled as printed"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|enter into any agreement >> other Party's name",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "The text says 'Either Party will', plainly a slip for 'Neither'; labelled as printed"
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "trigger": "65|neither Party will be entitled to",
+   "action": "65|waive any entitlement >> its employees",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "exemption",
+   "trigger": "66|WILL",
+   "action": "66|BE LIABLE >> THIS AGREEMENT",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "exemption",
+   "trigger": "67|WILL NOT",
+   "action": "67|EXCEED THE AGGREGATE >> UNDER THIS AGREEMENT",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "note": "Printed as a double negative ('NEITHER PARTIES' ... WILL NOT EXCEED'); read as a cap"
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": "69|shall",
+   "action": "69|exclusive jurisdiction >> or otherwise",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "70|shall",
+   "action": "70|be settled by arbitration >> on that date",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "71#1|shall",
+   "action": "71|be carried out in English language",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": "71#2|shall",
+   "action": "71|be New Delhi",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "prohibition",
+   "trigger": "73|may not",
+   "action": "73|be assigned, delegated, or otherwise transferred >> by a Party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2"
+   ],
+   "at": "9|clause 2.2"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "21|this Section 3"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": "57|this Section"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "at": "62|Sections 3 through 10"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n60",
+   "at": "52|PC Financial's breach of this Agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n61",
+   "at": "52|PC Financial's breach of this Agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n67",
+   "at": "54|Mobimagic's breach of this Agreement or applicable law"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n74",
+   "at": "59|if the other Party is in material breach of any tem, or condition of this Agreement"
+  }
+ ],
+ "end": "77|IN WITNESS"
+}

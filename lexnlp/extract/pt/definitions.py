@@ -25,9 +25,11 @@ from collections.abc import Generator
 import regex as re
 
 from lexnlp.extract.common.annotations.definition_annotation import DefinitionAnnotation
+from lexnlp.extract.common.clauses import definition_extraction
 from lexnlp.extract.common.definitions.common_definition_patterns import CommonDefinitionPatterns
 from lexnlp.extract.common.definitions.universal_definition_parser import UniversalDefinitionsParser
 from lexnlp.extract.common.pattern_found import PatternFound
+from lexnlp.extract.pt.definition_grammar import DEFINITION_GRAMMAR
 from lexnlp.extract.pt.language_tokens import PtLanguageTokens
 from lexnlp.utils.lines_processing.line_processor import LineSplitParams
 
@@ -207,6 +209,7 @@ def make_pt_definitions_parser() -> UniversalDefinitionsParser:
     return UniversalDefinitionsParser(functions, split_params)
 
 
+# the older line-based patterns, for callers who use them directly
 parser = make_pt_definitions_parser()
 
 
@@ -221,7 +224,7 @@ def get_definition_annotations(text: str, language: str = "pt") -> Generator[Def
     Returns:
         Generator[DefinitionAnnotation]: A generator that yields a DefinitionAnnotation for each detected definition.
     """
-    yield from parser.parse(text, language)
+    yield from definition_extraction.get_definition_annotations(text, DEFINITION_GRAMMAR, language)
 
 
 def get_definition_annotation_list(text: str, language: str = "pt") -> list[DefinitionAnnotation]:
@@ -249,7 +252,7 @@ def get_definitions(text: str, language: str = "pt") -> Generator[dict]:
     Returns:
         dict: A dictionary for each definition annotation found in the text.
     """
-    for annotation in parser.parse(text, language):
+    for annotation in get_definition_annotations(text, language):
         yield annotation.to_dictionary()
 
 

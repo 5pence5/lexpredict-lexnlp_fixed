@@ -1,0 +1,4290 @@
+{
+ "format": "1.0",
+ "id": "us-doj-ups-ier",
+ "language": "en",
+ "title": "Settlement Agreement, United Parcel Service, Inc. and DOJ Immigrant and Employee Rights Section (2023)",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "settlement",
+ "split": "dev",
+ "group": "doj-ups-ier",
+ "publisher": "US Department of Justice",
+ "page": "https://www.justice.gov/legalpolicies",
+ "url": "https://www.justice.gov/d9/2023-09/ups_settlement_agreement_september_21.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "18a56e1b30a86f91b0224a23045fff98eb414b3a36bd81ff1315c94f1b873cb4",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "I",
+   "heading": "BACKGROUND",
+   "at": {
+    "start": 282,
+    "end": 2948,
+    "quote": "I. BACKGROUND\n\nWHEREAS, on August 19, 2021, IER accepted as complete a charge filed pursuant to 8 U.S.C. § 1324b(b)(1) on behalf of (“Injured Party”) against Respondent, DJ# 197-36-322 (the “IER Charge”), alleging unfair documentary practices, citizenship status discrimination, and retaliation in violation of 8 U.S.C. § 1324b (“Act”). Further, on February 10, 2022, IER notified Respondent that it had initiated an independent investigation (DJ # 197-36-328) (together with the IER Charge investigation, referred to as the “IER Investigations”) to determine whether Respondent had engaged in any pattern or practice of discrimination under 8 U.S.C. § 1324b when hiring individuals to work at one of Respondent’s airport locations;\n\nWHEREAS, based on the IER Investigations, IER determined that there is reasonable cause to believe that Respondent: 1) discriminated against the Injured Party based on his citizenship or immigration status, in violation of 8 U.S.C. § 1324b(a)(1)(B),\n\n2) terminated the Injured Party’s employment in retaliation for complaints of discrimination, in violation of 8 U.S.C. § 1324b(a)(5), and 3) from at least April 2021 to at least November 2021, had a policy or practice of discrimination in the hiring process, by rejecting valid documentation from non-U.S. citizens for the airport badging process, due to citizenship or immigration status, in violation of 8 U.S.C. § 1324b(a)(1)(B). With respect to the third finding, IER determined that Respondent unlawfully rejected documents that appeared in foreign passports (such as Machine Readable Immigrant Visas) based solely on the fact that they were contained within a foreign passport, even though such documents were valid and acceptable by the relevant airport badging office;\n\nWHEREAS, the mandated Logan Airport badging office requirements at issue in the IER Investigations are uniform for all badge applicants, regardless of the applicants’ citizenship or immigration status, and not the cause of Respondent’s alleged violations;\n\nWHEREAS, Respondent categorically denies that it engaged in any unlawful discrimination, retaliation, or mistreatment of Injured Party or any other employee on account of immigration or citizenship status or national origin, or violated 8 U.S.C. § 1324b in any manner;\n\nWHEREAS, the parties wish to resolve the IER Investigations without further delay or expense and hereby acknowledge that they are voluntarily entering into this Agreement;\n\nNOW, THEREFORE, in consideration of the mutual promises contained below and to fully and finally resolve the IER Investigations as of the date of the latest signature below, the parties agree as follows:"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "cII",
+   "label": "II",
+   "heading": "TERMS OF SETTLEMENT",
+   "at": {
+    "start": 2950,
+    "end": 13337,
+    "quote": "II. TERMS OF SETTLEMENT\n\n1. This Agreement becomes effective as of the date of the latest signature on the dually-signed Agreement, which date is considered to be and referenced herein as the “Effective Date.” The “term of this Agreement” is 30 months following the Effective Date.\n\n2. Respondent shall pay civil penalties to the United States Treasury in the amount of $8,930.\n\n3. Respondent shall provide IER with the name, title, email address, and telephone number of the individual responsible for effectuating payment of the civil penalties no later than seven days after the Effective Date. Respondent shall pay the monies discussed in paragraph 2 via the FedWire electronic fund transfer system within 21 days of receiving fund transfer instructions from IER. On the day of payment, Respondent shall send confirmation of the payment to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates). The email confirming payment shall have Respondent’s name and DJ # 197-36-322 and 197-36-328, in the subject line.\n\n4. Respondent shall, within 14 days from the Effective Date, pay the Injured Party the amount of $98,883.53, less any withholding required by law. The sum is a calculation of: A) base wages, bonuses, benefits, and other forms of compensation that the Injured Party would have received if he worked for Respondent from July 6, 2021 through the Effective Date, minus the amount the Injured Party earned with reasonable diligence during that period, plus accumulated interest, and B) front pay. Interest is calculated at the IRS underpayment rate, through the Effective Date. On the day of payment, Respondent shall confirm via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) that payment was made. Respondent shall pay the Injured Party using the method of payment the Injured Party selects.\n\n5. In accordance with 8 U.S.C. § 1324b, Respondent shall not discriminate against individuals based on citizenship, immigration status, or national origin during the recruitment, hiring, firing, and employment eligibility verification process, or intimidate, threaten, coerce, or retaliate against any person for participating in the IER Investigations or exercising any right or privilege secured by 8 U.S.C. § 1324b.\n\n6. Respondent shall remove, and shall not make in the future, any reference to the IER Charge, IER Investigations, or this Agreement in any applicant or other personnel records Respondent maintains regarding the Injured Party, and shall not disclose to any employer or prospective employer of the Injured Party any information or documentation concerning the IER Charge, the IER Investigations, or this Agreement, unless required by law. Respondent shall also remove any negative personnel records from the Injured Party’s personnel file and will not change the Injured Party’s termination code without IER’s approval.\n\n7. Respondent shall post an English and Spanish version of the IER “If You Have The Right to Work” poster (“IER Poster”), in color and measuring no smaller than 8.5” x 11”, an image of which is available at https://www.justice.gov/crt/worker- information#poster, in its Logan Airport location and in all locations in the greater area of Boston, Massachusetts where Respondent normally posts notices to employees and job applicants (including electronic notices). Respondent shall post the IER Posters within 14 days from the Effective Date and they will remain posted at least during the term of this Agreement.\n\n8. Within 90 days of the Effective Date, Respondent shall review any existing employment policies that relate to nondiscrimination in the badging process for Respondent’s Logan Airport location and revise or create such policies to include the requirements of this paragraph, and provide them to IER. IER shall review and approve such policies, and Respondent shall implement the revised policies within 21 days after IER’s approval. These revised or new employment policies shall:\n\n(a) prohibit discrimination on the basis of citizenship, immigration status, and national origin (1) in the hiring, airport badging, and firing process; (2) during the Form I-9 employment eligibility verification process; and (3) in the E-Verify process;\n\n(b) include citizenship, immigration status, and national origin as prohibited bases of discrimination; any similar Equal Employment Opportunity (EEO) statements Respondent includes in printed or electronic materials available to the public or employees shall also include these prohibited bases of discrimination;\n\n(c) state the reporting and escalation process human resource employees and supervisors or managers at Respondent’s Logan Airport location must follow if they receive a complaint of discrimination from an applicant or employee;\n\n(d) provide educational material, online resources, and images of documentation that airport badge applicants can use to obtain a badge, and steps Respondent employees should take if they have unresolved questions about such documentation;\n\n(e) refer applicants and employees who complain formally of discrimination in the hiring, firing, or Form I-9 employment eligibility verification and reverification process immediately to the Immigrant and Employee Rights Section by directing the affected individual to the IER Poster; and\n\n(f) prohibit any reprisal action against an employee for having opposed any employment practice made unlawful by 8 U.S.C. § 1324b, or for filing any charge, or participating in a lawful manner in any investigation or action under 8 U.S.C. § 1324b.\n\n9. During the term of this Agreement, Respondent shall provide any proposed revisions to its policies developed or reviewed pursuant to Paragraph 8 to IER for review and approval at least 14 days prior to the proposed effective date of such new or revised policies.\n\n10. Within 90 days of the Effective Date, Respondent shall provide training on 8 U.S.C. § 1324b, to: A) all Respondent employees involved in the Injured Party’s hiring, badging, or termination, and B) all Respondent employees who, at any time during the term of this Agreement, are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing Respondent’s badging application process at Logan Airport, as follows:\n\n(a) At IER’s discretion, the training will consist of either (i) viewing a free IER webinar presentation; or (ii) viewing a free in-person IER presentation at a time and location mutually agreed upon by the parties.\n\n(b) All Respondent employees will be paid their normal rate of pay, and the training will occur during their normally scheduled workdays and work hours, unless the parties otherwise agree. Respondent shall bear all of its costs associated with these training sessions.\n\n(c) During the term of this Agreement, all new Respondent personnel who are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing, Respondent’s badging application process at Logan Airportbadging application process at Logan Airport, and who are hired after the training described in this paragraph has been conducted, shall attend an IER Employer/HR webinar training within 90 days of hire, transfer, or promotion.\n\n(d) Respondent shall compile attendance records listing the individuals who comply with the training as described in this paragraph, including the individuals’ full name, job title, signature, and the date of the training, and send the records via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) within 10 days of each training session. The emails transmitting attendance records shall have Respondent’s name and DJ # 197- 36-322 and 197-36-328, in the subject line.\n\n11. During the term of this Agreement, IER reserves the right to make such reasonable inquiries as it, in its discretion, believes necessary or appropriate to assess Respondent’s compliance with this Agreement, including but not limited to, requiring written reports from Respondent concerning its compliance; inspecting Respondent’s premises; interviewing Respondent’s employees, officials or other persons; and requesting copies of Respondent’s documents.\n\n12. Nothing in this Agreement limits IER’s right to inspect Respondent’s Forms I-9 within three business days pursuant to 8 C.F.R. § 274a.2(b)(2)(ii). Respondent shall, at IER’s discretion, provide data field from such documents in Excel spreadsheet format pursuant to 28 C.F.R. 274a.2(c)(8)(iii), unless requested otherwise.\n\n13. If IER has reason to believe that Respondent is in violation of any provision of this Agreement other than paragraph 5, IER may, in its sole discretion, notify Respondent of the purported violation rather than initiate a new investigation or seek to judicially enforce the Agreement. Before seeking to enforce paragraph 5 of this Agreement, IER shall notify Respondent of the purported violation(s) of 8 U.S.C. § 1324b. If IER notifies Respondent of any purported violation(s) of 8 U.S.C. § 1324b, Respondent shall have 60 days from the date IER notifies it of the purported violation(s) to cure the violation(s) to IER’s satisfaction, including by providing any applicable remedies listed under § 1324b(g), before IER deems Respondent in violation of this Agreement.\n\n14. This Agreement does not affect the right of any individual to file a charge under the Act alleging an unfair immigration-related employment practice against Respondent, IER’s authority to investigate Respondent or file a complaint on behalf of any such individual, or IER’s authority to conduct an independent investigation of Respondent’s employment practices occurring after the Effective Date or outside of the scope of the IER Investigations.\n\n15. This Agreement resolves any and all differences under 8 U.S.C. § 1324b between the parties relating to the IER Investigations, through the Effective Date. The provisions of paragraph 2 notwithstanding, IER shall not seek from Respondent any additional civil penalty for the discrimination in violation of 8 U.S.C. § 1324b that is the subject of the IER Investigations through the Effective Date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cII",
+   "at": {
+    "start": 2975,
+    "end": 3231,
+    "quote": "1. This Agreement becomes effective as of the date of the latest signature on the dually-signed Agreement, which date is considered to be and referenced herein as the “Effective Date.” The “term of this Agreement” is 30 months following the Effective Date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cII",
+   "at": {
+    "start": 3233,
+    "end": 3327,
+    "quote": "2. Respondent shall pay civil penalties to the United States Treasury in the amount of $8,930."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cII",
+   "at": {
+    "start": 3329,
+    "end": 4035,
+    "quote": "3. Respondent shall provide IER with the name, title, email address, and telephone number of the individual responsible for effectuating payment of the civil penalties no later than seven days after the Effective Date. Respondent shall pay the monies discussed in paragraph 2 via the FedWire electronic fund transfer system within 21 days of receiving fund transfer instructions from IER. On the day of payment, Respondent shall send confirmation of the payment to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates). The email confirming payment shall have Respondent’s name and DJ # 197-36-322 and 197-36-328, in the subject line."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cII",
+   "at": {
+    "start": 4037,
+    "end": 4913,
+    "quote": "4. Respondent shall, within 14 days from the Effective Date, pay the Injured Party the amount of $98,883.53, less any withholding required by law. The sum is a calculation of: A) base wages, bonuses, benefits, and other forms of compensation that the Injured Party would have received if he worked for Respondent from July 6, 2021 through the Effective Date, minus the amount the Injured Party earned with reasonable diligence during that period, plus accumulated interest, and B) front pay. Interest is calculated at the IRS underpayment rate, through the Effective Date. On the day of payment, Respondent shall confirm via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) that payment was made. Respondent shall pay the Injured Party using the method of payment the Injured Party selects."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4A",
+   "label": "4(A)",
+   "parent": "c4",
+   "at": {
+    "start": 4213,
+    "end": 4514,
+    "quote": "A) base wages, bonuses, benefits, and other forms of compensation that the Injured Party would have received if he worked for Respondent from July 6, 2021 through the Effective Date, minus the amount the Injured Party earned with reasonable diligence during that period, plus accumulated interest, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4B",
+   "label": "4(B)",
+   "parent": "c4",
+   "at": {
+    "start": 4515,
+    "end": 4913,
+    "quote": "B) front pay. Interest is calculated at the IRS underpayment rate, through the Effective Date. On the day of payment, Respondent shall confirm via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) that payment was made. Respondent shall pay the Injured Party using the method of payment the Injured Party selects."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cII",
+   "at": {
+    "start": 4915,
+    "end": 5333,
+    "quote": "5. In accordance with 8 U.S.C. § 1324b, Respondent shall not discriminate against individuals based on citizenship, immigration status, or national origin during the recruitment, hiring, firing, and employment eligibility verification process, or intimidate, threaten, coerce, or retaliate against any person for participating in the IER Investigations or exercising any right or privilege secured by 8 U.S.C. § 1324b."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cII",
+   "at": {
+    "start": 5335,
+    "end": 5953,
+    "quote": "6. Respondent shall remove, and shall not make in the future, any reference to the IER Charge, IER Investigations, or this Agreement in any applicant or other personnel records Respondent maintains regarding the Injured Party, and shall not disclose to any employer or prospective employer of the Injured Party any information or documentation concerning the IER Charge, the IER Investigations, or this Agreement, unless required by law. Respondent shall also remove any negative personnel records from the Injured Party’s personnel file and will not change the Injured Party’s termination code without IER’s approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cII",
+   "at": {
+    "start": 5955,
+    "end": 6566,
+    "quote": "7. Respondent shall post an English and Spanish version of the IER “If You Have The Right to Work” poster (“IER Poster”), in color and measuring no smaller than 8.5” x 11”, an image of which is available at https://www.justice.gov/crt/worker- information#poster, in its Logan Airport location and in all locations in the greater area of Boston, Massachusetts where Respondent normally posts notices to employees and job applicants (including electronic notices). Respondent shall post the IER Posters within 14 days from the Effective Date and they will remain posted at least during the term of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cII",
+   "at": {
+    "start": 6568,
+    "end": 8631,
+    "quote": "8. Within 90 days of the Effective Date, Respondent shall review any existing employment policies that relate to nondiscrimination in the badging process for Respondent’s Logan Airport location and revise or create such policies to include the requirements of this paragraph, and provide them to IER. IER shall review and approve such policies, and Respondent shall implement the revised policies within 21 days after IER’s approval. These revised or new employment policies shall:\n\n(a) prohibit discrimination on the basis of citizenship, immigration status, and national origin (1) in the hiring, airport badging, and firing process; (2) during the Form I-9 employment eligibility verification process; and (3) in the E-Verify process;\n\n(b) include citizenship, immigration status, and national origin as prohibited bases of discrimination; any similar Equal Employment Opportunity (EEO) statements Respondent includes in printed or electronic materials available to the public or employees shall also include these prohibited bases of discrimination;\n\n(c) state the reporting and escalation process human resource employees and supervisors or managers at Respondent’s Logan Airport location must follow if they receive a complaint of discrimination from an applicant or employee;\n\n(d) provide educational material, online resources, and images of documentation that airport badge applicants can use to obtain a badge, and steps Respondent employees should take if they have unresolved questions about such documentation;\n\n(e) refer applicants and employees who complain formally of discrimination in the hiring, firing, or Form I-9 employment eligibility verification and reverification process immediately to the Immigrant and Employee Rights Section by directing the affected individual to the IER Poster; and\n\n(f) prohibit any reprisal action against an employee for having opposed any employment practice made unlawful by 8 U.S.C. § 1324b, or for filing any charge, or participating in a lawful manner in any investigation or action under 8 U.S.C. § 1324b."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 7051,
+    "end": 7305,
+    "quote": "(a) prohibit discrimination on the basis of citizenship, immigration status, and national origin (1) in the hiring, airport badging, and firing process; (2) during the Form I-9 employment eligibility verification process; and (3) in the E-Verify process;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a1",
+   "label": "8(a)(1)",
+   "parent": "c8a",
+   "at": {
+    "start": 7148,
+    "end": 7203,
+    "quote": "(1) in the hiring, airport badging, and firing process;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a2",
+   "label": "8(a)(2)",
+   "parent": "c8a",
+   "at": {
+    "start": 7204,
+    "end": 7276,
+    "quote": "(2) during the Form I-9 employment eligibility verification process; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8a3",
+   "label": "8(a)(3)",
+   "parent": "c8a",
+   "at": {
+    "start": 7277,
+    "end": 7305,
+    "quote": "(3) in the E-Verify process;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 7307,
+    "end": 7621,
+    "quote": "(b) include citizenship, immigration status, and national origin as prohibited bases of discrimination; any similar Equal Employment Opportunity (EEO) statements Respondent includes in printed or electronic materials available to the public or employees shall also include these prohibited bases of discrimination;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 7623,
+    "end": 7850,
+    "quote": "(c) state the reporting and escalation process human resource employees and supervisors or managers at Respondent’s Logan Airport location must follow if they receive a complaint of discrimination from an applicant or employee;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": {
+    "start": 7852,
+    "end": 8091,
+    "quote": "(d) provide educational material, online resources, and images of documentation that airport badge applicants can use to obtain a badge, and steps Respondent employees should take if they have unresolved questions about such documentation;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8e",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": {
+    "start": 8093,
+    "end": 8382,
+    "quote": "(e) refer applicants and employees who complain formally of discrimination in the hiring, firing, or Form I-9 employment eligibility verification and reverification process immediately to the Immigrant and Employee Rights Section by directing the affected individual to the IER Poster; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8f",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": {
+    "start": 8384,
+    "end": 8631,
+    "quote": "(f) prohibit any reprisal action against an employee for having opposed any employment practice made unlawful by 8 U.S.C. § 1324b, or for filing any charge, or participating in a lawful manner in any investigation or action under 8 U.S.C. § 1324b."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cII",
+   "at": {
+    "start": 8633,
+    "end": 8898,
+    "quote": "9. During the term of this Agreement, Respondent shall provide any proposed revisions to its policies developed or reviewed pursuant to Paragraph 8 to IER for review and approval at least 14 days prior to the proposed effective date of such new or revised policies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cII",
+   "at": {
+    "start": 8900,
+    "end": 10925,
+    "quote": "10. Within 90 days of the Effective Date, Respondent shall provide training on 8 U.S.C. § 1324b, to: A) all Respondent employees involved in the Injured Party’s hiring, badging, or termination, and B) all Respondent employees who, at any time during the term of this Agreement, are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing Respondent’s badging application process at Logan Airport, as follows:\n\n(a) At IER’s discretion, the training will consist of either (i) viewing a free IER webinar presentation; or (ii) viewing a free in-person IER presentation at a time and location mutually agreed upon by the parties.\n\n(b) All Respondent employees will be paid their normal rate of pay, and the training will occur during their normally scheduled workdays and work hours, unless the parties otherwise agree. Respondent shall bear all of its costs associated with these training sessions.\n\n(c) During the term of this Agreement, all new Respondent personnel who are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing, Respondent’s badging application process at Logan Airportbadging application process at Logan Airport, and who are hired after the training described in this paragraph has been conducted, shall attend an IER Employer/HR webinar training within 90 days of hire, transfer, or promotion.\n\n(d) Respondent shall compile attendance records listing the individuals who comply with the training as described in this paragraph, including the individuals’ full name, job title, signature, and the date of the training, and send the records via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) within 10 days of each training session. The emails transmitting attendance records shall have Respondent’s name and DJ # 197- 36-322 and 197-36-328, in the subject line."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10A",
+   "label": "10(A)",
+   "parent": "c10",
+   "at": {
+    "start": 9001,
+    "end": 9097,
+    "quote": "A) all Respondent employees involved in the Injured Party’s hiring, badging, or termination, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10B",
+   "label": "10(B)",
+   "parent": "c10",
+   "at": {
+    "start": 9098,
+    "end": 9386,
+    "quote": "B) all Respondent employees who, at any time during the term of this Agreement, are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing Respondent’s badging application process at Logan Airport, as follows:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10Bi",
+   "label": "10(B)(i)",
+   "parent": "c10B",
+   "at": {
+    "start": 9198,
+    "end": 9208,
+    "quote": "i) hiring,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10Bii",
+   "label": "10(B)(ii)",
+   "parent": "c10B",
+   "at": {
+    "start": 9209,
+    "end": 9220,
+    "quote": "ii) firing,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10Biii",
+   "label": "10(B)(iii)",
+   "parent": "c10B",
+   "at": {
+    "start": 9221,
+    "end": 9298,
+    "quote": "iii) developing Respondent’s badging application process at Logan Airport, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10Biv",
+   "label": "10(B)(iv)",
+   "parent": "c10B",
+   "at": {
+    "start": 9299,
+    "end": 9386,
+    "quote": "iv) implementing Respondent’s badging application process at Logan Airport, as follows:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": {
+    "start": 9388,
+    "end": 9603,
+    "quote": "(a) At IER’s discretion, the training will consist of either (i) viewing a free IER webinar presentation; or (ii) viewing a free in-person IER presentation at a time and location mutually agreed upon by the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10a1",
+   "label": "10(a)(i)",
+   "parent": "c10a",
+   "at": {
+    "start": 9449,
+    "end": 9496,
+    "quote": "(i) viewing a free IER webinar presentation; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10a2",
+   "label": "10(a)(ii)",
+   "parent": "c10a",
+   "at": {
+    "start": 9497,
+    "end": 9603,
+    "quote": "(ii) viewing a free in-person IER presentation at a time and location mutually agreed upon by the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": {
+    "start": 9605,
+    "end": 9873,
+    "quote": "(b) All Respondent employees will be paid their normal rate of pay, and the training will occur during their normally scheduled workdays and work hours, unless the parties otherwise agree. Respondent shall bear all of its costs associated with these training sessions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10c",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": {
+    "start": 9875,
+    "end": 10370,
+    "quote": "(c) During the term of this Agreement, all new Respondent personnel who are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing, Respondent’s badging application process at Logan Airportbadging application process at Logan Airport, and who are hired after the training described in this paragraph has been conducted, shall attend an IER Employer/HR webinar training within 90 days of hire, transfer, or promotion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10ci",
+   "label": "10(c)(i)",
+   "parent": "c10c",
+   "at": {
+    "start": 9967,
+    "end": 9977,
+    "quote": "i) hiring,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10cii",
+   "label": "10(c)(ii)",
+   "parent": "c10c",
+   "at": {
+    "start": 9978,
+    "end": 9989,
+    "quote": "ii) firing,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10ciii",
+   "label": "10(c)(iii)",
+   "parent": "c10c",
+   "at": {
+    "start": 9990,
+    "end": 10067,
+    "quote": "iii) developing Respondent’s badging application process at Logan Airport, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10civ",
+   "label": "10(c)(iv)",
+   "parent": "c10c",
+   "at": {
+    "start": 10068,
+    "end": 10370,
+    "quote": "iv) implementing, Respondent’s badging application process at Logan Airportbadging application process at Logan Airport, and who are hired after the training described in this paragraph has been conducted, shall attend an IER Employer/HR webinar training within 90 days of hire, transfer, or promotion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10d",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": {
+    "start": 10372,
+    "end": 10925,
+    "quote": "(d) Respondent shall compile attendance records listing the individuals who comply with the training as described in this paragraph, including the individuals’ full name, job title, signature, and the date of the training, and send the records via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) within 10 days of each training session. The emails transmitting attendance records shall have Respondent’s name and DJ # 197- 36-322 and 197-36-328, in the subject line."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cII",
+   "at": {
+    "start": 10927,
+    "end": 11384,
+    "quote": "11. During the term of this Agreement, IER reserves the right to make such reasonable inquiries as it, in its discretion, believes necessary or appropriate to assess Respondent’s compliance with this Agreement, including but not limited to, requiring written reports from Respondent concerning its compliance; inspecting Respondent’s premises; interviewing Respondent’s employees, officials or other persons; and requesting copies of Respondent’s documents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cII",
+   "at": {
+    "start": 11386,
+    "end": 11711,
+    "quote": "12. Nothing in this Agreement limits IER’s right to inspect Respondent’s Forms I-9 within three business days pursuant to 8 C.F.R. § 274a.2(b)(2)(ii). Respondent shall, at IER’s discretion, provide data field from such documents in Excel spreadsheet format pursuant to 28 C.F.R. 274a.2(c)(8)(iii), unless requested otherwise."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cII",
+   "at": {
+    "start": 11713,
+    "end": 12484,
+    "quote": "13. If IER has reason to believe that Respondent is in violation of any provision of this Agreement other than paragraph 5, IER may, in its sole discretion, notify Respondent of the purported violation rather than initiate a new investigation or seek to judicially enforce the Agreement. Before seeking to enforce paragraph 5 of this Agreement, IER shall notify Respondent of the purported violation(s) of 8 U.S.C. § 1324b. If IER notifies Respondent of any purported violation(s) of 8 U.S.C. § 1324b, Respondent shall have 60 days from the date IER notifies it of the purported violation(s) to cure the violation(s) to IER’s satisfaction, including by providing any applicable remedies listed under § 1324b(g), before IER deems Respondent in violation of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "parent": "cII",
+   "at": {
+    "start": 12486,
+    "end": 12936,
+    "quote": "14. This Agreement does not affect the right of any individual to file a charge under the Act alleging an unfair immigration-related employment practice against Respondent, IER’s authority to investigate Respondent or file a complaint on behalf of any such individual, or IER’s authority to conduct an independent investigation of Respondent’s employment practices occurring after the Effective Date or outside of the scope of the IER Investigations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cII",
+   "at": {
+    "start": 12938,
+    "end": 13337,
+    "quote": "15. This Agreement resolves any and all differences under 8 U.S.C. § 1324b between the parties relating to the IER Investigations, through the Effective Date. The provisions of paragraph 2 notwithstanding, IER shall not seek from Respondent any additional civil penalty for the discrimination in violation of 8 U.S.C. § 1324b that is the subject of the IER Investigations through the Effective Date."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cIII",
+   "label": "III",
+   "heading": "ADDITIONAL TERMS OF SETTLEMENT",
+   "at": {
+    "start": 13339,
+    "end": 15768,
+    "quote": "III. ADDITIONAL TERMS OF SETTLEMENT\n\n16. This Agreement is governed by the laws of the United States. This Agreement shall be deemed to have been drafted by both parties and shall not be construed against any one party in the event of a subsequent dispute concerned the terms of this Agreement. The parties agree that the paragraphs set forth in Part II of this Agreement (entitled “Terms of Settlement”) are material terms.\n\n17. The United States District Court for the District of Massachusetts shall be the preferred venue for enforcement of any claims over which that court has subject matter jurisdiction. Otherwise, a party must bring any claim or counterclaim to enforce the agreement in a court of competent jurisdiction. This provision does not constitute a waiver of sovereign immunity or any other defense the parties might have against a claim for enforcement or counterclaims asserted against it, except as provided in Paragraph 18.\n\n18. Should any court declare or determine that any provision of this Agreement is illegal or invalid, the validity of the remaining parts, terms or provisions shall not be affected and said illegal or invalid term or provision shall be deemed not to be a part of this Agreement. The parties will not, individually or in combination with another, seek to have any court declare or determine that any provision of this Agreement is invalid.\n\n19. The parties agree that, as of the Effective Date, litigation concerning the violations of 8 U.S.C. § 1324b that are the subject of the IER Investigations is not reasonably foreseeable. To the extent any party previously implement a litigation hold to preserve documents, electronically stored information, or things related to this matter, the party is no longer required to maintain such a litigation hold. Nothing in this paragraph relieves either party of any other obligations imposed by this Agreement.\n\n20. The parties shall bear their own costs, attorneys’ fees and other expenses incurred in this investigation.\n\n21. This Agreement sets forth the entire agreement between the parties and fully supersedes any and all prior agreements or understandings between the parties pertaining to the subject matter herein.\n\n22. This Agreement may be executed in multiple counterparts, each of which together shall be considered an original but all of which shall constitute one agreement. The parties shall be bound by facsimile signatures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cIII",
+   "at": {
+    "start": 13376,
+    "end": 13763,
+    "quote": "16. This Agreement is governed by the laws of the United States. This Agreement shall be deemed to have been drafted by both parties and shall not be construed against any one party in the event of a subsequent dispute concerned the terms of this Agreement. The parties agree that the paragraphs set forth in Part II of this Agreement (entitled “Terms of Settlement”) are material terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cIII",
+   "at": {
+    "start": 13765,
+    "end": 14284,
+    "quote": "17. The United States District Court for the District of Massachusetts shall be the preferred venue for enforcement of any claims over which that court has subject matter jurisdiction. Otherwise, a party must bring any claim or counterclaim to enforce the agreement in a court of competent jurisdiction. This provision does not constitute a waiver of sovereign immunity or any other defense the parties might have against a claim for enforcement or counterclaims asserted against it, except as provided in Paragraph 18."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cIII",
+   "at": {
+    "start": 14286,
+    "end": 14724,
+    "quote": "18. Should any court declare or determine that any provision of this Agreement is illegal or invalid, the validity of the remaining parts, terms or provisions shall not be affected and said illegal or invalid term or provision shall be deemed not to be a part of this Agreement. The parties will not, individually or in combination with another, seek to have any court declare or determine that any provision of this Agreement is invalid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cIII",
+   "at": {
+    "start": 14726,
+    "end": 15237,
+    "quote": "19. The parties agree that, as of the Effective Date, litigation concerning the violations of 8 U.S.C. § 1324b that are the subject of the IER Investigations is not reasonably foreseeable. To the extent any party previously implement a litigation hold to preserve documents, electronically stored information, or things related to this matter, the party is no longer required to maintain such a litigation hold. Nothing in this paragraph relieves either party of any other obligations imposed by this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cIII",
+   "at": {
+    "start": 15239,
+    "end": 15349,
+    "quote": "20. The parties shall bear their own costs, attorneys’ fees and other expenses incurred in this investigation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cIII",
+   "at": {
+    "start": 15351,
+    "end": 15550,
+    "quote": "21. This Agreement sets forth the entire agreement between the parties and fully supersedes any and all prior agreements or understandings between the parties pertaining to the subject matter herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cIII",
+   "at": {
+    "start": 15552,
+    "end": 15768,
+    "quote": "22. This Agreement may be executed in multiple counterparts, each of which together shall be considered an original but all of which shall constitute one agreement. The parties shall be bound by facsimile signatures."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "United Parcel Service, Inc.",
+   "kind": "company",
+   "role": "Respondent",
+   "aliases": [
+    "Respondent"
+   ],
+   "at": {
+    "start": 97,
+    "end": 124,
+    "quote": "United Parcel Service, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 97,
+     "end": 124,
+     "quote": "United Parcel Service, Inc."
+    },
+    {
+     "start": 127,
+     "end": 137,
+     "quote": "Respondent"
+    },
+    {
+     "start": 440,
+     "end": 450,
+     "quote": "Respondent"
+    },
+    {
+     "start": 663,
+     "end": 673,
+     "quote": "Respondent"
+    },
+    {
+     "start": 850,
+     "end": 860,
+     "quote": "Respondent"
+    },
+    {
+     "start": 983,
+     "end": 993,
+     "quote": "Respondent"
+    },
+    {
+     "start": 1120,
+     "end": 1130,
+     "quote": "Respondent"
+    },
+    {
+     "start": 1755,
+     "end": 1765,
+     "quote": "Respondent"
+    },
+    {
+     "start": 2268,
+     "end": 2278,
+     "quote": "Respondent"
+    },
+    {
+     "start": 2311,
+     "end": 2321,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3236,
+     "end": 3246,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3332,
+     "end": 3342,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3548,
+     "end": 3558,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3741,
+     "end": 3751,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3961,
+     "end": 3971,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4040,
+     "end": 4050,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4339,
+     "end": 4349,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4633,
+     "end": 4643,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4820,
+     "end": 4830,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4955,
+     "end": 4965,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5338,
+     "end": 5348,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5512,
+     "end": 5522,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5773,
+     "end": 5783,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5958,
+     "end": 5968,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6320,
+     "end": 6330,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6418,
+     "end": 6428,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6609,
+     "end": 6619,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6726,
+     "end": 6736,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6917,
+     "end": 6927,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7469,
+     "end": 7479,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7726,
+     "end": 7736,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7999,
+     "end": 8009,
+     "quote": "Respondent"
+    },
+    {
+     "start": 8671,
+     "end": 8681,
+     "quote": "Respondent"
+    },
+    {
+     "start": 8942,
+     "end": 8952,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9008,
+     "end": 9018,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9105,
+     "end": 9115,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9237,
+     "end": 9247,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9316,
+     "end": 9326,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9613,
+     "end": 9623,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9794,
+     "end": 9804,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9922,
+     "end": 9932,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10006,
+     "end": 10016,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10086,
+     "end": 10096,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10376,
+     "end": 10386,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10850,
+     "end": 10860,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11093,
+     "end": 11103,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11199,
+     "end": 11209,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11248,
+     "end": 11258,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11284,
+     "end": 11294,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11361,
+     "end": 11371,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11446,
+     "end": 11456,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11537,
+     "end": 11547,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11751,
+     "end": 11761,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11877,
+     "end": 11887,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12075,
+     "end": 12085,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12153,
+     "end": 12163,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12215,
+     "end": 12225,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12442,
+     "end": 12452,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12647,
+     "end": 12657,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12690,
+     "end": 12700,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12817,
+     "end": 12827,
+     "quote": "Respondent"
+    },
+    {
+     "start": 13168,
+     "end": 13178,
+     "quote": "Respondent"
+    },
+    {
+     "start": 15770,
+     "end": 15797,
+     "quote": "United Parcel Service, Inc."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section",
+   "kind": "public_body",
+   "role": "IER",
+   "aliases": [
+    "IER",
+    "Immigrant and Employee Rights Section"
+   ],
+   "not_in": [
+    "IER Charge",
+    "IER Investigations",
+    "IER Poster",
+    "IER Posters"
+   ],
+   "at": {
+    "start": 148,
+    "end": 245,
+    "quote": "United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 148,
+     "end": 245,
+     "quote": "United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section"
+    },
+    {
+     "start": 248,
+     "end": 251,
+     "quote": "IER"
+    },
+    {
+     "start": 326,
+     "end": 329,
+     "quote": "IER"
+    },
+    {
+     "start": 650,
+     "end": 653,
+     "quote": "IER"
+    },
+    {
+     "start": 1058,
+     "end": 1061,
+     "quote": "IER"
+    },
+    {
+     "start": 1735,
+     "end": 1738,
+     "quote": "IER"
+    },
+    {
+     "start": 3357,
+     "end": 3360,
+     "quote": "IER"
+    },
+    {
+     "start": 3713,
+     "end": 3716,
+     "quote": "IER"
+    },
+    {
+     "start": 3904,
+     "end": 3907,
+     "quote": "IER"
+    },
+    {
+     "start": 4781,
+     "end": 4784,
+     "quote": "IER"
+    },
+    {
+     "start": 5938,
+     "end": 5941,
+     "quote": "IER"
+    },
+    {
+     "start": 6018,
+     "end": 6021,
+     "quote": "IER"
+    },
+    {
+     "start": 6864,
+     "end": 6867,
+     "quote": "IER"
+    },
+    {
+     "start": 6869,
+     "end": 6872,
+     "quote": "IER"
+    },
+    {
+     "start": 6986,
+     "end": 6989,
+     "quote": "IER"
+    },
+    {
+     "start": 8285,
+     "end": 8322,
+     "quote": "Immigrant and Employee Rights Section"
+    },
+    {
+     "start": 8784,
+     "end": 8787,
+     "quote": "IER"
+    },
+    {
+     "start": 9395,
+     "end": 9398,
+     "quote": "IER"
+    },
+    {
+     "start": 9468,
+     "end": 9471,
+     "quote": "IER"
+    },
+    {
+     "start": 9527,
+     "end": 9530,
+     "quote": "IER"
+    },
+    {
+     "start": 10290,
+     "end": 10293,
+     "quote": "IER"
+    },
+    {
+     "start": 10739,
+     "end": 10742,
+     "quote": "IER"
+    },
+    {
+     "start": 10966,
+     "end": 10969,
+     "quote": "IER"
+    },
+    {
+     "start": 11423,
+     "end": 11426,
+     "quote": "IER"
+    },
+    {
+     "start": 11558,
+     "end": 11561,
+     "quote": "IER"
+    },
+    {
+     "start": 11720,
+     "end": 11723,
+     "quote": "IER"
+    },
+    {
+     "start": 11837,
+     "end": 11840,
+     "quote": "IER"
+    },
+    {
+     "start": 12058,
+     "end": 12061,
+     "quote": "IER"
+    },
+    {
+     "start": 12140,
+     "end": 12143,
+     "quote": "IER"
+    },
+    {
+     "start": 12259,
+     "end": 12262,
+     "quote": "IER"
+    },
+    {
+     "start": 12333,
+     "end": 12336,
+     "quote": "IER"
+    },
+    {
+     "start": 12432,
+     "end": 12435,
+     "quote": "IER"
+    },
+    {
+     "start": 12659,
+     "end": 12662,
+     "quote": "IER"
+    },
+    {
+     "start": 12758,
+     "end": 12761,
+     "quote": "IER"
+    },
+    {
+     "start": 13144,
+     "end": 13147,
+     "quote": "IER"
+    },
+    {
+     "start": 15839,
+     "end": 15876,
+     "quote": "Immigrant and Employee Rights Section"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Injured Party",
+   "kind": "person",
+   "role": "Injured Party",
+   "at": {
+    "start": 416,
+    "end": 429,
+    "quote": "Injured Party"
+   },
+   "note": "The person's name is removed from the text",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 416,
+     "end": 429,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 1161,
+     "end": 1174,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 1285,
+     "end": 1298,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 2423,
+     "end": 2436,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4106,
+     "end": 4119,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4288,
+     "end": 4301,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4417,
+     "end": 4430,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4845,
+     "end": 4858,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4891,
+     "end": 4904,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5547,
+     "end": 5560,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5632,
+     "end": 5645,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5842,
+     "end": 5855,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5897,
+     "end": 5910,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 9045,
+     "end": 9058,
+     "quote": "Injured Party"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "United States Treasury",
+   "kind": "public_body",
+   "at": {
+    "start": 3280,
+    "end": 3302,
+    "quote": "United States Treasury"
+   },
+   "note": "Not a signatory. It receives the civil penalties",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3280,
+     "end": 3302,
+     "quote": "United States Treasury"
+    }
+   ],
+   "found_by": "b"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 54,
+    "end": 63,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 22,
+    "end": 47,
+    "quote": "THIS SETTLEMENT AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 54,
+     "end": 63,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2733,
+     "end": 2742,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2983,
+     "end": 2992,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3071,
+     "end": 3080,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5458,
+     "end": 5467,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5738,
+     "end": 5747,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11127,
+     "end": 11136,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11406,
+     "end": 11415,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11803,
+     "end": 11812,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11990,
+     "end": 11999,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12047,
+     "end": 12056,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12474,
+     "end": 12483,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12495,
+     "end": 12504,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12947,
+     "end": 12956,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13385,
+     "end": 13394,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13446,
+     "end": 13455,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13623,
+     "end": 13632,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13701,
+     "end": 13710,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14355,
+     "end": 14364,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14554,
+     "end": 14563,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14703,
+     "end": 14712,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15227,
+     "end": 15236,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15360,
+     "end": 15369,
+     "quote": "Agreement"
+    },
+    {
+     "start": 15561,
+     "end": 15570,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 127,
+    "end": 137,
+    "quote": "Respondent"
+   },
+   "meaning": {
+    "start": 97,
+    "end": 124,
+    "quote": "United Parcel Service, Inc."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 127,
+     "end": 137,
+     "quote": "Respondent"
+    },
+    {
+     "start": 440,
+     "end": 450,
+     "quote": "Respondent"
+    },
+    {
+     "start": 663,
+     "end": 673,
+     "quote": "Respondent"
+    },
+    {
+     "start": 850,
+     "end": 860,
+     "quote": "Respondent"
+    },
+    {
+     "start": 983,
+     "end": 993,
+     "quote": "Respondent"
+    },
+    {
+     "start": 1120,
+     "end": 1130,
+     "quote": "Respondent"
+    },
+    {
+     "start": 1755,
+     "end": 1765,
+     "quote": "Respondent"
+    },
+    {
+     "start": 2268,
+     "end": 2278,
+     "quote": "Respondent"
+    },
+    {
+     "start": 2311,
+     "end": 2321,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3236,
+     "end": 3246,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3332,
+     "end": 3342,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3548,
+     "end": 3558,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3741,
+     "end": 3751,
+     "quote": "Respondent"
+    },
+    {
+     "start": 3961,
+     "end": 3971,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4040,
+     "end": 4050,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4339,
+     "end": 4349,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4633,
+     "end": 4643,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4820,
+     "end": 4830,
+     "quote": "Respondent"
+    },
+    {
+     "start": 4955,
+     "end": 4965,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5338,
+     "end": 5348,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5512,
+     "end": 5522,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5773,
+     "end": 5783,
+     "quote": "Respondent"
+    },
+    {
+     "start": 5958,
+     "end": 5968,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6320,
+     "end": 6330,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6418,
+     "end": 6428,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6609,
+     "end": 6619,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6726,
+     "end": 6736,
+     "quote": "Respondent"
+    },
+    {
+     "start": 6917,
+     "end": 6927,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7469,
+     "end": 7479,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7726,
+     "end": 7736,
+     "quote": "Respondent"
+    },
+    {
+     "start": 7999,
+     "end": 8009,
+     "quote": "Respondent"
+    },
+    {
+     "start": 8671,
+     "end": 8681,
+     "quote": "Respondent"
+    },
+    {
+     "start": 8942,
+     "end": 8952,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9008,
+     "end": 9018,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9105,
+     "end": 9115,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9237,
+     "end": 9247,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9316,
+     "end": 9326,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9613,
+     "end": 9623,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9794,
+     "end": 9804,
+     "quote": "Respondent"
+    },
+    {
+     "start": 9922,
+     "end": 9932,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10006,
+     "end": 10016,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10086,
+     "end": 10096,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10376,
+     "end": 10386,
+     "quote": "Respondent"
+    },
+    {
+     "start": 10850,
+     "end": 10860,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11093,
+     "end": 11103,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11199,
+     "end": 11209,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11248,
+     "end": 11258,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11284,
+     "end": 11294,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11361,
+     "end": 11371,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11446,
+     "end": 11456,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11537,
+     "end": 11547,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11751,
+     "end": 11761,
+     "quote": "Respondent"
+    },
+    {
+     "start": 11877,
+     "end": 11887,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12075,
+     "end": 12085,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12153,
+     "end": 12163,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12215,
+     "end": 12225,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12442,
+     "end": 12452,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12647,
+     "end": 12657,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12690,
+     "end": 12700,
+     "quote": "Respondent"
+    },
+    {
+     "start": 12817,
+     "end": 12827,
+     "quote": "Respondent"
+    },
+    {
+     "start": 13168,
+     "end": 13178,
+     "quote": "Respondent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 248,
+    "end": 251,
+    "quote": "IER"
+   },
+   "meaning": {
+    "start": 148,
+    "end": 245,
+    "quote": "United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 248,
+     "end": 251,
+     "quote": "IER"
+    },
+    {
+     "start": 326,
+     "end": 329,
+     "quote": "IER"
+    },
+    {
+     "start": 650,
+     "end": 653,
+     "quote": "IER"
+    },
+    {
+     "start": 1058,
+     "end": 1061,
+     "quote": "IER"
+    },
+    {
+     "start": 1735,
+     "end": 1738,
+     "quote": "IER"
+    },
+    {
+     "start": 3357,
+     "end": 3360,
+     "quote": "IER"
+    },
+    {
+     "start": 3713,
+     "end": 3716,
+     "quote": "IER"
+    },
+    {
+     "start": 3904,
+     "end": 3907,
+     "quote": "IER"
+    },
+    {
+     "start": 4781,
+     "end": 4784,
+     "quote": "IER"
+    },
+    {
+     "start": 5938,
+     "end": 5941,
+     "quote": "IER"
+    },
+    {
+     "start": 6018,
+     "end": 6021,
+     "quote": "IER"
+    },
+    {
+     "start": 6444,
+     "end": 6447,
+     "quote": "IER"
+    },
+    {
+     "start": 6864,
+     "end": 6867,
+     "quote": "IER"
+    },
+    {
+     "start": 6869,
+     "end": 6872,
+     "quote": "IER"
+    },
+    {
+     "start": 6986,
+     "end": 6989,
+     "quote": "IER"
+    },
+    {
+     "start": 8784,
+     "end": 8787,
+     "quote": "IER"
+    },
+    {
+     "start": 9395,
+     "end": 9398,
+     "quote": "IER"
+    },
+    {
+     "start": 9468,
+     "end": 9471,
+     "quote": "IER"
+    },
+    {
+     "start": 9527,
+     "end": 9530,
+     "quote": "IER"
+    },
+    {
+     "start": 10290,
+     "end": 10293,
+     "quote": "IER"
+    },
+    {
+     "start": 10739,
+     "end": 10742,
+     "quote": "IER"
+    },
+    {
+     "start": 10966,
+     "end": 10969,
+     "quote": "IER"
+    },
+    {
+     "start": 11423,
+     "end": 11426,
+     "quote": "IER"
+    },
+    {
+     "start": 11558,
+     "end": 11561,
+     "quote": "IER"
+    },
+    {
+     "start": 11720,
+     "end": 11723,
+     "quote": "IER"
+    },
+    {
+     "start": 11837,
+     "end": 11840,
+     "quote": "IER"
+    },
+    {
+     "start": 12058,
+     "end": 12061,
+     "quote": "IER"
+    },
+    {
+     "start": 12140,
+     "end": 12143,
+     "quote": "IER"
+    },
+    {
+     "start": 12259,
+     "end": 12262,
+     "quote": "IER"
+    },
+    {
+     "start": 12333,
+     "end": 12336,
+     "quote": "IER"
+    },
+    {
+     "start": 12432,
+     "end": 12435,
+     "quote": "IER"
+    },
+    {
+     "start": 12659,
+     "end": 12662,
+     "quote": "IER"
+    },
+    {
+     "start": 12758,
+     "end": 12761,
+     "quote": "IER"
+    },
+    {
+     "start": 13144,
+     "end": 13147,
+     "quote": "IER"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 270,
+    "end": 277,
+    "quote": "parties"
+   },
+   "meaning": {
+    "start": 97,
+    "end": 245,
+    "quote": "United Parcel Service, Inc. (“Respondent”) and the United States Department of Justice, Civil Rights Division, Immigrant and Employee Rights Section"
+   },
+   "uses": [
+    {
+     "start": 270,
+     "end": 277,
+     "quote": "parties"
+    },
+    {
+     "start": 2585,
+     "end": 2592,
+     "quote": "parties"
+    },
+    {
+     "start": 2923,
+     "end": 2930,
+     "quote": "parties"
+    },
+    {
+     "start": 9595,
+     "end": 9602,
+     "quote": "parties"
+    },
+    {
+     "start": 9769,
+     "end": 9776,
+     "quote": "parties"
+    },
+    {
+     "start": 13025,
+     "end": 13032,
+     "quote": "parties"
+    },
+    {
+     "start": 13501,
+     "end": 13508,
+     "quote": "parties"
+    },
+    {
+     "start": 13638,
+     "end": 13645,
+     "quote": "parties"
+    },
+    {
+     "start": 14160,
+     "end": 14167,
+     "quote": "parties"
+    },
+    {
+     "start": 14569,
+     "end": 14576,
+     "quote": "parties"
+    },
+    {
+     "start": 14734,
+     "end": 14741,
+     "quote": "parties"
+    },
+    {
+     "start": 15247,
+     "end": 15254,
+     "quote": "parties"
+    },
+    {
+     "start": 15414,
+     "end": 15421,
+     "quote": "parties"
+    },
+    {
+     "start": 15502,
+     "end": 15509,
+     "quote": "parties"
+    },
+    {
+     "start": 15721,
+     "end": 15728,
+     "quote": "parties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 416,
+    "end": 429,
+    "quote": "Injured Party"
+   },
+   "meaning": {
+    "start": 416,
+    "end": 429,
+    "quote": "Injured Party"
+   },
+   "party": "p3",
+   "note": "The name it stands for is removed from the text",
+   "uses": [
+    {
+     "start": 416,
+     "end": 429,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 1161,
+     "end": 1174,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 1285,
+     "end": 1298,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 2423,
+     "end": 2436,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4106,
+     "end": 4119,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4288,
+     "end": 4301,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4417,
+     "end": 4430,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4845,
+     "end": 4858,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 4891,
+     "end": 4904,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5547,
+     "end": 5560,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5632,
+     "end": 5645,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5842,
+     "end": 5855,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 5897,
+     "end": 5910,
+     "quote": "Injured Party"
+    },
+    {
+     "start": 9045,
+     "end": 9058,
+     "quote": "Injured Party"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 473,
+    "end": 483,
+    "quote": "IER Charge"
+   },
+   "meaning": {
+    "start": 351,
+    "end": 466,
+    "quote": "a charge filed pursuant to 8 U.S.C. § 1324b(b)(1) on behalf of (“Injured Party”) against Respondent, DJ# 197-36-322"
+   },
+   "uses": [
+    {
+     "start": 473,
+     "end": 483,
+     "quote": "IER Charge"
+    },
+    {
+     "start": 762,
+     "end": 772,
+     "quote": "IER Charge"
+    },
+    {
+     "start": 5418,
+     "end": 5428,
+     "quote": "IER Charge"
+    },
+    {
+     "start": 5694,
+     "end": 5704,
+     "quote": "IER Charge"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 612,
+    "end": 615,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 593,
+    "end": 609,
+    "quote": "8 U.S.C. § 1324b"
+   },
+   "uses": [
+    {
+     "start": 612,
+     "end": 615,
+     "quote": "Act"
+    },
+    {
+     "start": 12576,
+     "end": 12579,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 808,
+    "end": 826,
+    "quote": "IER Investigations"
+   },
+   "meaning": {
+    "start": 696,
+    "end": 786,
+    "quote": "an independent investigation (DJ # 197-36-328) (together with the IER Charge investigation"
+   },
+   "uses": [
+    {
+     "start": 808,
+     "end": 826,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 1038,
+     "end": 1056,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 2125,
+     "end": 2143,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 2613,
+     "end": 2631,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 2854,
+     "end": 2872,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 5249,
+     "end": 5267,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 5430,
+     "end": 5448,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 5710,
+     "end": 5728,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 12917,
+     "end": 12935,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 13049,
+     "end": 13067,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 13291,
+     "end": 13309,
+     "quote": "IER Investigations"
+    },
+    {
+     "start": 14865,
+     "end": 14883,
+     "quote": "IER Investigations"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3143,
+    "end": 3157,
+    "quote": "Effective Date"
+   },
+   "meaning": {
+    "start": 3017,
+    "end": 3080,
+    "quote": "the date of the latest signature on the dually-signed Agreement"
+   },
+   "uses": [
+    {
+     "start": 3143,
+     "end": 3157,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 3216,
+     "end": 3230,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 3532,
+     "end": 3546,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 4082,
+     "end": 4096,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 4380,
+     "end": 4394,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 4594,
+     "end": 4608,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 6480,
+     "end": 6494,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 6593,
+     "end": 6607,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 8926,
+     "end": 8940,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 12871,
+     "end": 12885,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 13081,
+     "end": 13095,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 13322,
+     "end": 13336,
+     "quote": "Effective Date"
+    },
+    {
+     "start": 14764,
+     "end": 14778,
+     "quote": "Effective Date"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3165,
+    "end": 3187,
+    "quote": "term of this Agreement"
+   },
+   "meaning": {
+    "start": 3192,
+    "end": 3230,
+    "quote": "30 months following the Effective Date"
+   },
+   "uses": [
+    {
+     "start": 3165,
+     "end": 3187,
+     "quote": "term of this Agreement"
+    },
+    {
+     "start": 6543,
+     "end": 6565,
+     "quote": "term of this Agreement"
+    },
+    {
+     "start": 8647,
+     "end": 8669,
+     "quote": "term of this Agreement"
+    },
+    {
+     "start": 9154,
+     "end": 9176,
+     "quote": "term of this Agreement"
+    },
+    {
+     "start": 9890,
+     "end": 9912,
+     "quote": "term of this Agreement"
+    },
+    {
+     "start": 10942,
+     "end": 10964,
+     "quote": "term of this Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 6063,
+    "end": 6073,
+    "quote": "IER Poster"
+   },
+   "meaning": {
+    "start": 6014,
+    "end": 6060,
+    "quote": "the IER “If You Have The Right to Work” poster"
+   },
+   "uses": [
+    {
+     "start": 6063,
+     "end": 6073,
+     "quote": "IER Poster"
+    },
+    {
+     "start": 8367,
+     "end": 8377,
+     "quote": "IER Poster"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 7453,
+    "end": 7456,
+    "quote": "EEO"
+   },
+   "meaning": {
+    "start": 7423,
+    "end": 7451,
+    "quote": "Equal Employment Opportunity"
+   },
+   "uses": [
+    {
+     "start": 7453,
+     "end": 7456,
+     "quote": "EEO"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": {
+    "start": 5749,
+    "end": 5771,
+    "quote": "unless required by law"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 5930,
+    "end": 5952,
+    "quote": "without IER’s approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 9392,
+    "end": 9411,
+    "quote": "At IER’s discretion"
+   },
+   "found_by": "a",
+   "disputed": "'At IER's discretion' says who picks the training format and does not switch the duty on or off. Should be: no condition"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 9758,
+    "end": 9792,
+    "quote": "unless the parties otherwise agree"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 11555,
+    "end": 11574,
+    "quote": "at IER’s discretion"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": {
+    "start": 11684,
+    "end": 11710,
+    "quote": "unless requested otherwise"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 11717,
+    "end": 11835,
+    "quote": "If IER has reason to believe that Respondent is in violation of any provision of this Agreement other than paragraph 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 12137,
+    "end": 12213,
+    "quote": "If IER notifies Respondent of any purported violation(s) of 8 U.S.C. § 1324b"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 13950,
+    "end": 13959,
+    "quote": "Otherwise"
+   },
+   "note": "Where the Massachusetts district court has no subject matter jurisdiction",
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 14915,
+    "end": 15068,
+    "quote": "To the extent any party previously implement a litigation hold to preserve documents, electronically stored information, or things related to this matter"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2021-08-19",
+   "role": "other",
+   "at": {
+    "start": 309,
+    "end": 324,
+    "quote": "August 19, 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2022-02-10",
+   "role": "other",
+   "at": {
+    "start": 631,
+    "end": 648,
+    "quote": "February 10, 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 1422,
+    "end": 1432,
+    "quote": "April 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "period",
+   "at": {
+    "start": 1445,
+    "end": 1458,
+    "quote": "November 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 3192,
+    "end": 3201,
+    "quote": "30 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3511,
+    "end": 3521,
+    "quote": "seven days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3660,
+    "end": 3667,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4065,
+    "end": 4072,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2021-07-06",
+   "role": "period",
+   "at": {
+    "start": 4355,
+    "end": 4367,
+    "quote": "July 6, 2021"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6463,
+    "end": 6470,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6578,
+    "end": 6585,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6972,
+    "end": 6979,
+    "quote": "21 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8821,
+    "end": 8828,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8911,
+    "end": 8918,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10330,
+    "end": 10337,
+    "quote": "90 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10762,
+    "end": 10769,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 11476,
+    "end": 11495,
+    "quote": "three business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "60",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 12237,
+    "end": 12244,
+    "quote": "60 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2023-09-21",
+   "role": "signature",
+   "at": {
+    "start": 15892,
+    "end": 15901,
+    "quote": "9-21-2023"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 3528,
+    "end": 3546,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 3497,
+    "end": 3546,
+    "quote": "no later than seven days after the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 3671,
+    "end": 3716,
+    "quote": "receiving fund transfer instructions from IER"
+   },
+   "at": {
+    "start": 3653,
+    "end": 3716,
+    "quote": "within 21 days of receiving fund transfer instructions from IER"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 3732,
+    "end": 3739,
+    "quote": "payment"
+   },
+   "at": {
+    "start": 3718,
+    "end": 3739,
+    "quote": "On the day of payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 4078,
+    "end": 4096,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 4058,
+    "end": 4096,
+    "quote": "within 14 days from the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "anchor": {
+    "start": 4624,
+    "end": 4631,
+    "quote": "payment"
+   },
+   "at": {
+    "start": 4610,
+    "end": 4631,
+    "quote": "On the day of payment"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t10"
+   ],
+   "anchor": {
+    "start": 6476,
+    "end": 6494,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 6456,
+    "end": 6494,
+    "quote": "within 14 days from the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": {
+    "start": 6539,
+    "end": 6565,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 6523,
+    "end": 6565,
+    "quote": "at least during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 6589,
+    "end": 6607,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 6571,
+    "end": 6607,
+    "quote": "Within 90 days of the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 6986,
+    "end": 7000,
+    "quote": "IER’s approval"
+   },
+   "at": {
+    "start": 6965,
+    "end": 7000,
+    "quote": "within 21 days after IER’s approval"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "during",
+   "anchor": {
+    "start": 8643,
+    "end": 8669,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 8636,
+    "end": 8669,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "at_least_before",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 8838,
+    "end": 8897,
+    "quote": "the proposed effective date of such new or revised policies"
+   },
+   "at": {
+    "start": 8812,
+    "end": 8897,
+    "quote": "at least 14 days prior to the proposed effective date of such new or revised policies"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 8922,
+    "end": 8940,
+    "quote": "the Effective Date"
+   },
+   "at": {
+    "start": 8904,
+    "end": 8940,
+    "quote": "Within 90 days of the Effective Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "during",
+   "anchor": {
+    "start": 9886,
+    "end": 9912,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 9879,
+    "end": 9912,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": {
+    "start": 10341,
+    "end": 10369,
+    "quote": "hire, transfer, or promotion"
+   },
+   "at": {
+    "start": 10323,
+    "end": 10369,
+    "quote": "within 90 days of hire, transfer, or promotion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": {
+    "start": 10773,
+    "end": 10794,
+    "quote": "each training session"
+   },
+   "at": {
+    "start": 10755,
+    "end": 10794,
+    "quote": "within 10 days of each training session"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "during",
+   "anchor": {
+    "start": 10938,
+    "end": 10964,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 10931,
+    "end": 10964,
+    "quote": "During the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "before",
+   "anchor": {
+    "start": 12008,
+    "end": 12056,
+    "quote": "seeking to enforce paragraph 5 of this Agreement"
+   },
+   "at": {
+    "start": 12001,
+    "end": 12056,
+    "quote": "Before seeking to enforce paragraph 5 of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "anchor": {
+    "start": 12250,
+    "end": 12304,
+    "quote": "the date IER notifies it of the purported violation(s)"
+   },
+   "at": {
+    "start": 12237,
+    "end": 12304,
+    "quote": "60 days from the date IER notifies it of the purported violation(s)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "8930",
+   "currency": "USD",
+   "role": "civil penalty",
+   "at": {
+    "start": 3320,
+    "end": 3326,
+    "quote": "$8,930"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "98883.53",
+   "currency": "USD",
+   "role": "back pay",
+   "at": {
+    "start": 4134,
+    "end": 4144,
+    "quote": "$98,883.53"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "role": "interest",
+   "at": {
+    "start": 4559,
+    "end": 4580,
+    "quote": "IRS underpayment rate"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3247,
+    "end": 3252,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3253,
+    "end": 3326,
+    "quote": "pay civil penalties to the United States Treasury in the amount of $8,930"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on deadlines: [17] expressly times \"the monies discussed in paragraph 2\" / Batches 1-3 keep order and timing in different paragraphs as two norms LATER Should be: \"within 21 days of receiving fund transfer instructions from IER\" [17]"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3343,
+    "end": 3348,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3349,
+    "end": 3496,
+    "quote": "provide IER with the name, title, email address, and telephone number of the individual responsible for effectuating payment of the civil penalties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 3559,
+    "end": 3564,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3565,
+    "end": 3652,
+    "quote": "pay the monies discussed in paragraph 2 via the FedWire electronic fund transfer system"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 3752,
+    "end": 3757,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3758,
+    "end": 3919,
+    "quote": "send confirmation of the payment to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3950,
+    "end": 3955,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3956,
+    "end": 4034,
+    "quote": "have Respondent’s name and DJ # 197-36-322 and 197-36-328, in the subject line"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 4051,
+    "end": 4056,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4098,
+    "end": 4182,
+    "quote": "pay the Injured Party the amount of $98,883.53, less any withholding required by law"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 4644,
+    "end": 4649,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4650,
+    "end": 4818,
+    "quote": "confirm via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates) that payment was made"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 4831,
+    "end": 4836,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4837,
+    "end": 4912,
+    "quote": "pay the Injured Party using the method of payment the Injured Party selects"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4966,
+    "end": 4975,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4976,
+    "end": 5157,
+    "quote": "discriminate against individuals based on citizenship, immigration status, or national origin during the recruitment, hiring, firing, and employment eligibility verification process"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4966,
+    "end": 4975,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5162,
+    "end": 5332,
+    "quote": "intimidate, threaten, coerce, or retaliate against any person for participating in the IER Investigations or exercising any right or privilege secured by 8 U.S.C. § 1324b"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5349,
+    "end": 5354,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5355,
+    "end": 5560,
+    "quote": "remove, and shall not make in the future, any reference to the IER Charge, IER Investigations, or this Agreement in any applicant or other personnel records Respondent maintains regarding the Injured Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5367,
+    "end": 5376,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5377,
+    "end": 5560,
+    "quote": "make in the future, any reference to the IER Charge, IER Investigations, or this Agreement in any applicant or other personnel records Respondent maintains regarding the Injured Party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5566,
+    "end": 5575,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 5576,
+    "end": 5747,
+    "quote": "disclose to any employer or prospective employer of the Injured Party any information or documentation concerning the IER Charge, the IER Investigations, or this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 5784,
+    "end": 5789,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5795,
+    "end": 5872,
+    "quote": "remove any negative personnel records from the Injured Party’s personnel file"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5877,
+    "end": 5885,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5886,
+    "end": 5929,
+    "quote": "change the Injured Party’s termination code"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "IER can approve a change. The Injured Party benefits but does not hold the promise",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 5969,
+    "end": 5974,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5975,
+    "end": 6416,
+    "quote": "post an English and Spanish version of the IER “If You Have The Right to Work” poster (“IER Poster”), in color and measuring no smaller than 8.5” x 11”, an image of which is available at https://www.justice.gov/crt/worker- information#poster, in its Logan Airport location and in all locations in the greater area of Boston, Massachusetts where Respondent normally posts notices to employees and job applicants (including electronic notices)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6504,
+    "end": 6508,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6509,
+    "end": 6522,
+    "quote": "remain posted"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6620,
+    "end": 6625,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6626,
+    "end": 6761,
+    "quote": "review any existing employment policies that relate to nondiscrimination in the badging process for Respondent’s Logan Airport location"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6620,
+    "end": 6625,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6766,
+    "end": 6842,
+    "quote": "revise or create such policies to include the requirements of this paragraph"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6620,
+    "end": 6625,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6848,
+    "end": 6867,
+    "quote": "provide them to IER"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6873,
+    "end": 6878,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6879,
+    "end": 6911,
+    "quote": "review and approve such policies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 6928,
+    "end": 6933,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6934,
+    "end": 6964,
+    "quote": "implement the revised policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7043,
+    "end": 7048,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7055,
+    "end": 8630,
+    "quote": "prohibit discrimination on the basis of citizenship, immigration status, and national origin (1) in the hiring, airport badging, and firing process; (2) during the Form I-9 employment eligibility verification process; and (3) in the E-Verify process;\n\n(b) include citizenship, immigration status, and national origin as prohibited bases of discrimination; any similar Equal Employment Opportunity (EEO) statements Respondent includes in printed or electronic materials available to the public or employees shall also include these prohibited bases of discrimination;\n\n(c) state the reporting and escalation process human resource employees and supervisors or managers at Respondent’s Logan Airport location must follow if they receive a complaint of discrimination from an applicant or employee;\n\n(d) provide educational material, online resources, and images of documentation that airport badge applicants can use to obtain a badge, and steps Respondent employees should take if they have unresolved questions about such documentation;\n\n(e) refer applicants and employees who complain formally of discrimination in the hiring, firing, or Form I-9 employment eligibility verification and reverification process immediately to the Immigrant and Employee Rights Section by directing the affected individual to the IER Poster; and\n\n(f) prohibit any reprisal action against an employee for having opposed any employment practice made unlawful by 8 U.S.C. § 1324b, or for filing any charge, or participating in a lawful manner in any investigation or action under 8 U.S.C. § 1324b"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Items (a) to (f) describe what one set of policies must contain",
+   "found_by": "a"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 7561,
+    "end": 7566,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7567,
+    "end": 7620,
+    "quote": "also include these prohibited bases of discrimination"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8682,
+    "end": 8687,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8688,
+    "end": 8811,
+    "quote": "provide any proposed revisions to its policies developed or reviewed pursuant to Paragraph 8 to IER for review and approval"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10",
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 8953,
+    "end": 8958,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8959,
+    "end": 9373,
+    "quote": "provide training on 8 U.S.C. § 1324b, to: A) all Respondent employees involved in the Injured Party’s hiring, badging, or termination, and B) all Respondent employees who, at any time during the term of this Agreement, are responsible for i) hiring, ii) firing, iii) developing Respondent’s badging application process at Logan Airport, or iv) implementing Respondent’s badging application process at Logan Airport"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 9426,
+    "end": 9430,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9431,
+    "end": 9602,
+    "quote": "consist of either (i) viewing a free IER webinar presentation; or (ii) viewing a free in-person IER presentation at a time and location mutually agreed upon by the parties"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 9634,
+    "end": 9638,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9639,
+    "end": 9671,
+    "quote": "be paid their normal rate of pay"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "note": "Owed for the benefit of the employees",
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 9690,
+    "end": 9694,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9695,
+    "end": 9756,
+    "quote": "occur during their normally scheduled workdays and work hours"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9805,
+    "end": 9810,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9811,
+    "end": 9872,
+    "quote": "bear all of its costs associated with these training sessions"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 10274,
+    "end": 10279,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10280,
+    "end": 10322,
+    "quote": "attend an IER Employer/HR webinar training"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13",
+    "l14"
+   ],
+   "note": "The duty is on Respondent's new personnel",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 10387,
+    "end": 10392,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10393,
+    "end": 10593,
+    "quote": "compile attendance records listing the individuals who comply with the training as described in this paragraph, including the individuals’ full name, job title, signature, and the date of the training"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on deadlines: \"within 10 days\" attaches to \"send the records\", the separate second duty / Records must be compiled and sent \"within 10 days of each training session\" Should be: (none)"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 10387,
+    "end": 10392,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10599,
+    "end": 10754,
+    "quote": "send the records via email to Tamara Hoflejzer at XXXXXXXXXXXXXXXXXXXXXXXXXX and Liza Zamd at XXXXXXXXXXXXXXXXXXX (or any other individuals IER designates)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 10839,
+    "end": 10844,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 10845,
+    "end": 10924,
+    "quote": "have Respondent’s name and DJ # 197- 36-322 and 197-36-328, in the subject line"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 10970,
+    "end": 10991,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 10992,
+    "end": 11383,
+    "quote": "make such reasonable inquiries as it, in its discretion, believes necessary or appropriate to assess Respondent’s compliance with this Agreement, including but not limited to, requiring written reports from Respondent concerning its compliance; inspecting Respondent’s premises; interviewing Respondent’s employees, officials or other persons; and requesting copies of Respondent’s documents"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 11548,
+    "end": 11553,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11576,
+    "end": 11682,
+    "quote": "provide data field from such documents in Excel spreadsheet format pursuant to 28 C.F.R. 274a.2(c)(8)(iii)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "right",
+   "trigger": {
+    "start": 11841,
+    "end": 11844,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11870,
+    "end": 11999,
+    "quote": "notify Respondent of the purported violation rather than initiate a new investigation or seek to judicially enforce the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 12062,
+    "end": 12067,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12068,
+    "end": 12135,
+    "quote": "notify Respondent of the purported violation(s) of 8 U.S.C. § 1324b"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 12226,
+    "end": 12236,
+    "quote": "shall have"
+   },
+   "action": {
+    "start": 12308,
+    "end": 12423,
+    "quote": "cure the violation(s) to IER’s satisfaction, including by providing any applicable remedies listed under § 1324b(g)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13148,
+    "end": 13157,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 13158,
+    "end": 13336,
+    "quote": "seek from Respondent any additional civil penalty for the discrimination in violation of 8 U.S.C. § 1324b that is the subject of the IER Investigations through the Effective Date"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 13969,
+    "end": 13973,
+    "quote": "must"
+   },
+   "action": {
+    "start": 13974,
+    "end": 14067,
+    "quote": "bring any claim or counterclaim to enforce the agreement in a court of competent jurisdiction"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14577,
+    "end": 14585,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 14632,
+    "end": 14723,
+    "quote": "seek to have any court declare or determine that any provision of this Agreement is invalid"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "exemption",
+   "trigger": {
+    "start": 15080,
+    "end": 15104,
+    "quote": "is no longer required to"
+   },
+   "action": {
+    "start": 15105,
+    "end": 15136,
+    "quote": "maintain such a litigation hold"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 15255,
+    "end": 15260,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15261,
+    "end": 15348,
+    "quote": "bear their own costs, attorneys’ fees and other expenses incurred in this investigation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3593,
+    "end": 3604,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 6828,
+    "end": 6842,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 8769,
+    "end": 8780,
+    "quote": "Paragraph 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c10c"
+   ],
+   "at": {
+    "start": 10239,
+    "end": 10253,
+    "quote": "this paragraph"
+   },
+   "note": "By the guide's rule. The sense is paragraph 10",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c10d"
+   ],
+   "at": {
+    "start": 10489,
+    "end": 10503,
+    "quote": "this paragraph"
+   },
+   "note": "By the guide's rule. The sense is paragraph 10",
+   "found_by": "ab",
+   "disputed": "'the training as described in this paragraph' means the training of paragraph 10, though the words sit in item 10(d). Should be: c10"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 11824,
+    "end": 11835,
+    "quote": "paragraph 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 12027,
+    "end": 12038,
+    "quote": "paragraph 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 13115,
+    "end": 13126,
+    "quote": "paragraph 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cII"
+   ],
+   "at": {
+    "start": 13685,
+    "end": 13692,
+    "quote": "Part II"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c17"
+   ],
+   "at": {
+    "start": 14069,
+    "end": 14083,
+    "quote": "This provision"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r10",
+   "relation": "subject_to",
+   "targets": [
+    "c18"
+   ],
+   "at": {
+    "start": 14271,
+    "end": 14283,
+    "quote": "Paragraph 18"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": {
+    "start": 15149,
+    "end": 15163,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n37",
+   "at": {
+    "start": 11751,
+    "end": 11835,
+    "quote": "Respondent is in violation of any provision of this Agreement other than paragraph 5"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

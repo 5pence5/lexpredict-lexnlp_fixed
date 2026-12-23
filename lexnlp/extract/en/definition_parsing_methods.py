@@ -38,12 +38,13 @@ class DefinitionCaught:
     its name, full text and "coords" within the whole document
     """
 
-    __slots__ = ["coords", "name", "text"]
+    __slots__ = ["coords", "name", "structure", "text"]
 
-    def __init__(self, name: str, text: str, coords: tuple[int, int]):
+    def __init__(self, name: str, text: str, coords: tuple[int, int], structure=None):
         self.name = name
         self.text = text
         self.coords = coords
+        self.structure = structure  # DefinitionSpan with the meaning, kind and scope, when they are known
 
     def __repr__(self):
         return "%s [%d, %d]" % (self.name, self.coords[0], self.coords[1])
@@ -340,6 +341,12 @@ def _decode_preserving_length(text: str) -> str:
         replacement = character if character.isascii() else unidecode.unidecode(character)
         decoded.append(replacement if len(replacement) == 1 else character if replacement else " ")
     return "".join(decoded)
+
+
+def get_normalized_sentence(sentence: str, decode_unicode: bool = True) -> str:
+    """:return: the sentence of the same length, with plain quotes and brackets and, optionally, ASCII characters only"""
+    sentence = TextBeautifier.unify_quotes_braces(sentence, empty_replacement=" ")
+    return _decode_preserving_length(sentence) if decode_unicode else sentence
 
 
 def get_definition_list_in_sentence(

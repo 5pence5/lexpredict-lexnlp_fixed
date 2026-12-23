@@ -1,0 +1,4764 @@
+{
+ "format": "1.0",
+ "id": "uk-training-course-terms",
+ "language": "en",
+ "title": "UKHSA standard terms for scheduled events and courses",
+ "jurisdiction": "UK",
+ "kind": "terms",
+ "type": "training services",
+ "split": "test",
+ "group": "training-course-terms",
+ "publisher": "UK Health Security Agency",
+ "page": "https://www.gov.uk/guidance/probabilistic-accident-consequence-evaluation-pace-software",
+ "url": "https://assets.publishing.service.gov.uk/media/6aeded67a9bae1ad0d15b98a/UKHSA_Terms_and_Conditions_-_Scheduled_Training_Courses.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "f73e0b6d259af2e20ae62068528f640780c96307e72a68a2f1401324166e70c0",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Registration & confirmation",
+   "at": {
+    "start": 1195,
+    "end": 2007,
+    "quote": "1. Registration & confirmation\n\n1.1 Your registration, by submitting a booking form (accessible through our website www.UKHSA-protectionservices.org.uk/rpt/resources/) is an offer to us to attend an Event. Upon registering to attend an Event, you will receive an automated acknowledgment of your registration from us.\n\n1.2 Our acceptance of your registration will take place when you receive an automated acknowledgement from us at which point a binding contract will come into existence between you and us. We will use the contact details you provided at the time of registration. Please contact us if you have not received a confirmation email from us within 5 days of your registration.\n\n1.3 We reserve the right, at our sole discretion, to refuse to accept your registration. You will be informed in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": {
+    "start": 1227,
+    "end": 1512,
+    "quote": "1.1 Your registration, by submitting a booking form (accessible through our website www.UKHSA-protectionservices.org.uk/rpt/resources/) is an offer to us to attend an Event. Upon registering to attend an Event, you will receive an automated acknowledgment of your registration from us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 1514,
+    "end": 1884,
+    "quote": "1.2 Our acceptance of your registration will take place when you receive an automated acknowledgement from us at which point a binding contract will come into existence between you and us. We will use the contact details you provided at the time of registration. Please contact us if you have not received a confirmation email from us within 5 days of your registration."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "parent": "c1",
+   "at": {
+    "start": 1886,
+    "end": 2007,
+    "quote": "1.3 We reserve the right, at our sole discretion, to refuse to accept your registration. You will be informed in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Fees, Payment & Discounts",
+   "at": {
+    "start": 2009,
+    "end": 3931,
+    "quote": "2. Fees, Payment & Discounts\n\n2.1 You will pay us a fee for the Event in accordance with the prices specified on our website [https://www.UKHSA-protectionservices.org.uk/rpt/courses/] (the \"Fee\")\n\n2.2 Upon submitting the booking form, you will be required to pay the Fee. If you are using the downloaded version of the booking form, you will be asked to pay the Fee in advance of the Event by BACS or by contacting the Event administrator, details of whom are set on the reverse of the booking form.\n\n2.3 Payment of the Fee is made in advance and confirms your place on the Event. Payment of the Fee must be received in full and in cleared funds by us from you in accordance with our payment terms from time to time in force but in any event not later than 14 days before the Event.\n\nIf payment of the Fee in full is not received 14 days before the Event, we may (at our sole discretion) either require such payment as a condition of your entry to the Event or refuse you entry to the Event. No refunds of any proportion of the Fee already paid (if any) will be made and any balance of the Fee will remain due and payable where entry to an Event is refused under this Condition 2.\n\n2.4 Fees for each Event, where applicable, are correct at the time of publication. We reserve the right to change the prices at any time, but changes will not affect registrations which have already been accepted by us.\n\n2.5 Prices quoted for an Event are exclusive of VAT and any other taxes. We reserve the right to charge VAT and any other taxes, if applicable.\n\n2.6 If you are eligible for a discount, you must state your discount arrangement on your booking form. If you register for an Event under a discount arrangement you must provide evidence of eligibility for the discount when requested or be liable to pay the full fee.\n\n2.7 Discounts can only be applied at the time of registration. All discounts are subject to our approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": {
+    "start": 2039,
+    "end": 2204,
+    "quote": "2.1 You will pay us a fee for the Event in accordance with the prices specified on our website [https://www.UKHSA-protectionservices.org.uk/rpt/courses/] (the \"Fee\")"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": {
+    "start": 2206,
+    "end": 2508,
+    "quote": "2.2 Upon submitting the booking form, you will be required to pay the Fee. If you are using the downloaded version of the booking form, you will be asked to pay the Fee in advance of the Event by BACS or by contacting the Event administrator, details of whom are set on the reverse of the booking form."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2510,
+    "end": 3189,
+    "quote": "2.3 Payment of the Fee is made in advance and confirms your place on the Event. Payment of the Fee must be received in full and in cleared funds by us from you in accordance with our payment terms from time to time in force but in any event not later than 14 days before the Event.\n\nIf payment of the Fee in full is not received 14 days before the Event, we may (at our sole discretion) either require such payment as a condition of your entry to the Event or refuse you entry to the Event. No refunds of any proportion of the Fee already paid (if any) will be made and any balance of the Fee will remain due and payable where entry to an Event is refused under this Condition 2."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 3191,
+    "end": 3410,
+    "quote": "2.4 Fees for each Event, where applicable, are correct at the time of publication. We reserve the right to change the prices at any time, but changes will not affect registrations which have already been accepted by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "parent": "c2",
+   "at": {
+    "start": 3412,
+    "end": 3555,
+    "quote": "2.5 Prices quoted for an Event are exclusive of VAT and any other taxes. We reserve the right to charge VAT and any other taxes, if applicable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "parent": "c2",
+   "at": {
+    "start": 3557,
+    "end": 3824,
+    "quote": "2.6 If you are eligible for a discount, you must state your discount arrangement on your booking form. If you register for an Event under a discount arrangement you must provide evidence of eligibility for the discount when requested or be liable to pay the full fee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "parent": "c2",
+   "at": {
+    "start": 3826,
+    "end": 3931,
+    "quote": "2.7 Discounts can only be applied at the time of registration. All discounts are subject to our approval."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Cancellation & Delegate Substitution",
+   "at": {
+    "start": 3933,
+    "end": 5584,
+    "quote": "3. Cancellation & Delegate Substitution\n\n3.1 You may cancel your registration at any time. Cancellation may, at our discretion, incur the following cancellation fees:\n\n3.1.1 if you cancel your registration less than 28 days, but more than 10 days before the Event, 20% of the Fee is payable; or\n\n3.1.2 if you cancel your registration less than 14 days before the Event or if you fail to attend the Event, the Fee remains payable in full.\n\n3.2 We will refund any portion of the Fee you have paid which is due to you within 30 days of receipt of your cancellation. You acknowledge that the refund of the Fee in accordance with this Condition 3 is your sole remedy in respect of any cancellation of your registration by you and that we expressly exclude all other liability.\n\n3.3 All cancellations must be sent by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX and must be received by us (telephone cancellations are not accepted).\n\n3.4 If you are unable to attend the Event for any reason, you may email us at XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX prior to the date of the Event, with the name of a colleague from your organisation who will attend on your behalf. On receipt of your email we will make the substitution. Telephone notice of substitution will not be accepted.\n\n3.5 Subject to Condition 3.4, in all other respects delegate registrations are issued for your personal use only and cannot be shared with any person during the Event. You may not purchase registrations as agent for any third party or sell or otherwise transfer your registration to others or exploit the registration commercially or non-commercially in any way without our prior permission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": {
+    "start": 3974,
+    "end": 4370,
+    "quote": "3.1 You may cancel your registration at any time. Cancellation may, at our discretion, incur the following cancellation fees:\n\n3.1.1 if you cancel your registration less than 28 days, but more than 10 days before the Event, 20% of the Fee is payable; or\n\n3.1.2 if you cancel your registration less than 14 days before the Event or if you fail to attend the Event, the Fee remains payable in full."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1.1",
+   "label": "3.1.1",
+   "parent": "c3.1",
+   "at": {
+    "start": 4101,
+    "end": 4227,
+    "quote": "3.1.1 if you cancel your registration less than 28 days, but more than 10 days before the Event, 20% of the Fee is payable; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1.2",
+   "label": "3.1.2",
+   "parent": "c3.1",
+   "at": {
+    "start": 4229,
+    "end": 4370,
+    "quote": "3.1.2 if you cancel your registration less than 14 days before the Event or if you fail to attend the Event, the Fee remains payable in full."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "parent": "c3",
+   "at": {
+    "start": 4372,
+    "end": 4704,
+    "quote": "3.2 We will refund any portion of the Fee you have paid which is due to you within 30 days of receipt of your cancellation. You acknowledge that the refund of the Fee in accordance with this Condition 3 is your sole remedy in respect of any cancellation of your registration by you and that we expressly exclude all other liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "parent": "c3",
+   "at": {
+    "start": 4706,
+    "end": 4854,
+    "quote": "3.3 All cancellations must be sent by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX and must be received by us (telephone cancellations are not accepted)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "parent": "c3",
+   "at": {
+    "start": 4856,
+    "end": 5191,
+    "quote": "3.4 If you are unable to attend the Event for any reason, you may email us at XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX prior to the date of the Event, with the name of a colleague from your organisation who will attend on your behalf. On receipt of your email we will make the substitution. Telephone notice of substitution will not be accepted."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "parent": "c3",
+   "at": {
+    "start": 5193,
+    "end": 5584,
+    "quote": "3.5 Subject to Condition 3.4, in all other respects delegate registrations are issued for your personal use only and cannot be shared with any person during the Event. You may not purchase registrations as agent for any third party or sell or otherwise transfer your registration to others or exploit the registration commercially or non-commercially in any way without our prior permission."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Event Changes",
+   "at": {
+    "start": 5586,
+    "end": 8325,
+    "quote": "4. Event Changes\n\n4.1 We may (at our sole discretion) change the format, speakers, participants, content, venue location and programme or any other aspect of the Event at any time and for any reason, whether or not due to a Force Majeure Event, in each case without liability.\n\n4.2 \"Force Majeure Event\" means any event arising that is beyond our reasonable control including (without limitation) to speaker or participant cancellation or withdrawal, supplier or contractor failure, venue damage or cancellation, health scares, industrial dispute, governmental regulations or action, military action, fire, flood, disaster, civil riot, acts of terrorism or war.\n\n4.3 We may (at our sole discretion) change the date or cancel an Event at any time for any reason. Where we change the date or cancel the Event for any reason except due to a Force Majeure Event (in which case the terms of Condition 10 shall apply) we shall offer you the option of attending any rearranged Event that we choose to organise (acting in our sole discretion). If you promptly notify us in writing before the date of the Event that you do not wish to attend the rearranged Event or if we elect not to rearrange the Event then you will (as your sole remedy) be entitled, at your discretion, to receive either a credit note or a refund in respect of the Fee received by us.\n\n4.4 Where a Force Majeure Event has or may have (in our sole discretion) an adverse impact on: (i) our ability to hold the Event at the planned venue or on the planned date; or (ii) the Event generally, then we shall be entitled but not obliged to either: (i) provide alternative facilities or venue for the Event; and/or (ii) reschedule the Event. Any of the Fee received by us shall be applied to any rearranged or rescheduled Event held pursuant to this Condition 4.4 and you shall not be entitled to object to such rearranged or rescheduled Event or have any right to claim any compensation in respect thereof. These terms and conditions shall apply to the rearranged or rescheduled Event. If we are unable, or elect not to rearrange or reschedule the Event pursuant to this Condition 4.4, then you will (as your sole remedy) be entitled to receive either a refund or credit note in respect of the Fee received by us.\n\n4.5 To the fullest extent permitted by the applicable law, we shall not be liable to you for any loss, delay, damage or other liability incurred resulting from or arising in connection with the cancellation or date change of the Event howsoever arising or any venue change. You acknowledge and agree that the provisions of Conditions 4.3 and\n\n4.4 set out your sole remedy should the Event date be changed or cancelled and all our other liability is expressly excluded."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": {
+    "start": 5604,
+    "end": 5862,
+    "quote": "4.1 We may (at our sole discretion) change the format, speakers, participants, content, venue location and programme or any other aspect of the Event at any time and for any reason, whether or not due to a Force Majeure Event, in each case without liability."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": {
+    "start": 5864,
+    "end": 6247,
+    "quote": "4.2 \"Force Majeure Event\" means any event arising that is beyond our reasonable control including (without limitation) to speaker or participant cancellation or withdrawal, supplier or contractor failure, venue damage or cancellation, health scares, industrial dispute, governmental regulations or action, military action, fire, flood, disaster, civil riot, acts of terrorism or war."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "parent": "c4",
+   "at": {
+    "start": 6249,
+    "end": 6932,
+    "quote": "4.3 We may (at our sole discretion) change the date or cancel an Event at any time for any reason. Where we change the date or cancel the Event for any reason except due to a Force Majeure Event (in which case the terms of Condition 10 shall apply) we shall offer you the option of attending any rearranged Event that we choose to organise (acting in our sole discretion). If you promptly notify us in writing before the date of the Event that you do not wish to attend the rearranged Event or if we elect not to rearrange the Event then you will (as your sole remedy) be entitled, at your discretion, to receive either a credit note or a refund in respect of the Fee received by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "parent": "c4",
+   "at": {
+    "start": 6934,
+    "end": 7855,
+    "quote": "4.4 Where a Force Majeure Event has or may have (in our sole discretion) an adverse impact on: (i) our ability to hold the Event at the planned venue or on the planned date; or (ii) the Event generally, then we shall be entitled but not obliged to either: (i) provide alternative facilities or venue for the Event; and/or (ii) reschedule the Event. Any of the Fee received by us shall be applied to any rearranged or rescheduled Event held pursuant to this Condition 4.4 and you shall not be entitled to object to such rearranged or rescheduled Event or have any right to claim any compensation in respect thereof. These terms and conditions shall apply to the rearranged or rescheduled Event. If we are unable, or elect not to rearrange or reschedule the Event pursuant to this Condition 4.4, then you will (as your sole remedy) be entitled to receive either a refund or credit note in respect of the Fee received by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4i",
+   "label": "4.4(i)",
+   "parent": "c4.4",
+   "at": {
+    "start": 7029,
+    "end": 7110,
+    "quote": "(i) our ability to hold the Event at the planned venue or on the planned date; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4ii",
+   "label": "4.4(ii)",
+   "parent": "c4.4",
+   "at": {
+    "start": 7111,
+    "end": 7189,
+    "quote": "(ii) the Event generally, then we shall be entitled but not obliged to either:"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4i2",
+   "label": "4.4(i) (alternative)",
+   "parent": "c4.4",
+   "at": {
+    "start": 7190,
+    "end": 7255,
+    "quote": "(i) provide alternative facilities or venue for the Event; and/or"
+   },
+   "note": "4.4 prints (i) and (ii) twice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4ii2",
+   "label": "4.4(ii) (alternative)",
+   "parent": "c4.4",
+   "at": {
+    "start": 7256,
+    "end": 7855,
+    "quote": "(ii) reschedule the Event. Any of the Fee received by us shall be applied to any rearranged or rescheduled Event held pursuant to this Condition 4.4 and you shall not be entitled to object to such rearranged or rescheduled Event or have any right to claim any compensation in respect thereof. These terms and conditions shall apply to the rearranged or rescheduled Event. If we are unable, or elect not to rearrange or reschedule the Event pursuant to this Condition 4.4, then you will (as your sole remedy) be entitled to receive either a refund or credit note in respect of the Fee received by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "parent": "c4",
+   "at": {
+    "start": 7857,
+    "end": 8325,
+    "quote": "4.5 To the fullest extent permitted by the applicable law, we shall not be liable to you for any loss, delay, damage or other liability incurred resulting from or arising in connection with the cancellation or date change of the Event howsoever arising or any venue change. You acknowledge and agree that the provisions of Conditions 4.3 and\n\n4.4 set out your sole remedy should the Event date be changed or cancelled and all our other liability is expressly excluded."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Intellectual Property",
+   "at": {
+    "start": 8327,
+    "end": 8546,
+    "quote": "5. Intellectual Property\n\n5.1 You acknowledge that we are the sole owner (subject to any third party rights) of all intellectual property rights in any materials provided to you prior to, during or following, the Event."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": {
+    "start": 8353,
+    "end": 8546,
+    "quote": "5.1 You acknowledge that we are the sole owner (subject to any third party rights) of all intellectual property rights in any materials provided to you prior to, during or following, the Event."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Conduct of delegates",
+   "at": {
+    "start": 8548,
+    "end": 9873,
+    "quote": "6. Conduct of delegates\n\n6.1 You agree to comply with all reasonable instructions issued by us or the venue owners at the Event.\n\nWe may refuse admission to, or eject from the Event, any person who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event. If this happens, we will not be liable to refund your Fee or any part of it.\n\n6.2 You will not cause any damage to any part of the Event venue (including the interior, exterior, fixtures and fittings). You are solely liable for any damage caused by you, your employees, contractors and agents, to any such area of the venue and will reimburse us fully for any damage so caused.\n\n6.3 Please keep your personal belongings with you at all times during the Event. We accept no liability for any damage to, or loss or theft of any of your belongings or other items brought to the Event by you.\n\n6.4 We may (at our sole discretion) refuse admission to, or eject from the Event, any person, including (without limitation) any person who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event. You agree to comply with all reasonable instructions issued by us or the venue owners at the Event."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": {
+    "start": 8573,
+    "end": 8971,
+    "quote": "6.1 You agree to comply with all reasonable instructions issued by us or the venue owners at the Event.\n\nWe may refuse admission to, or eject from the Event, any person who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event. If this happens, we will not be liable to refund your Fee or any part of it."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": {
+    "start": 8973,
+    "end": 9272,
+    "quote": "6.2 You will not cause any damage to any part of the Event venue (including the interior, exterior, fixtures and fittings). You are solely liable for any damage caused by you, your employees, contractors and agents, to any such area of the venue and will reimburse us fully for any damage so caused."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": {
+    "start": 9274,
+    "end": 9483,
+    "quote": "6.3 Please keep your personal belongings with you at all times during the Event. We accept no liability for any damage to, or loss or theft of any of your belongings or other items brought to the Event by you."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": {
+    "start": 9485,
+    "end": 9873,
+    "quote": "6.4 We may (at our sole discretion) refuse admission to, or eject from the Event, any person, including (without limitation) any person who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event. You agree to comply with all reasonable instructions issued by us or the venue owners at the Event."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Photography, filming and sound recording",
+   "at": {
+    "start": 9875,
+    "end": 10358,
+    "quote": "7. Photography, filming and sound recording\n\n7.1 Unauthorised photography of the Event and the recording or transmitting of audio or visual material from the Event is expressly prohibited.\n\n7.2 We may wish to film or photograph the Event and reserve the right to do so for our own internal use and future promotional use. If we are filming or taking photographs, we will notify you on the day of the Event and you should tell us if you do not consent to being filmed or photographed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": {
+    "start": 9920,
+    "end": 10063,
+    "quote": "7.1 Unauthorised photography of the Event and the recording or transmitting of audio or visual material from the Event is expressly prohibited."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": {
+    "start": 10065,
+    "end": 10358,
+    "quote": "7.2 We may wish to film or photograph the Event and reserve the right to do so for our own internal use and future promotional use. If we are filming or taking photographs, we will notify you on the day of the Event and you should tell us if you do not consent to being filmed or photographed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Personal information",
+   "at": {
+    "start": 10360,
+    "end": 11285,
+    "quote": "8. Personal information\n\n8.1 By submitting your details on the booking form, you agree that we will use your personal information for the purpose of communicating with you in preparation for, and follow up from, the Event. We may also pass your personal information to our third- party partners who need to have it for the purposes of delivering the Event. Your booking form will give you the option to receive other communication from us if you so wish.\n\n8.2 We will use your personal information in accordance with our Privacy Policy available at https://www.gov.uk/government/organisations/public-health-england/about/personal- information-charter.\n\n8.3 You may amend, update or delete your personal information at any time, as set out in our Privacy Policy.\n\n8.4 If you have any questions or concerns about the personal information we hold about you in relation to the Event, please contact XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": {
+    "start": 10385,
+    "end": 10814,
+    "quote": "8.1 By submitting your details on the booking form, you agree that we will use your personal information for the purpose of communicating with you in preparation for, and follow up from, the Event. We may also pass your personal information to our third- party partners who need to have it for the purposes of delivering the Event. Your booking form will give you the option to receive other communication from us if you so wish."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": {
+    "start": 10816,
+    "end": 11011,
+    "quote": "8.2 We will use your personal information in accordance with our Privacy Policy available at https://www.gov.uk/government/organisations/public-health-england/about/personal- information-charter."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "parent": "c8",
+   "at": {
+    "start": 11013,
+    "end": 11121,
+    "quote": "8.3 You may amend, update or delete your personal information at any time, as set out in our Privacy Policy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "parent": "c8",
+   "at": {
+    "start": 11123,
+    "end": 11285,
+    "quote": "8.4 If you have any questions or concerns about the personal information we hold about you in relation to the Event, please contact XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Liability",
+   "at": {
+    "start": 11287,
+    "end": 12240,
+    "quote": "9. Liability\n\n9.1 To the fullest extent permitted by the applicable law, we exclude: (a) all liability for loss, injury or damage to persons or property at the Event; (b) all indemnities, warranties, representations, terms and conditions (whether express or implied); and (c) any actual or alleged indirect loss or consequential loss howsoever arising suffered by you or any loss of profits, anticipated profits, savings, loss of business revenue, loss of business, loss of opportunity, loss of goodwill, or any other type of economic loss (whether direct or indirect). If we are liable to you for any reason, our total liability to you in relation to the Event (whether under these terms or conditions or otherwise) is limited to the amount of the Fees received by us.\n\n9.2 You accept and acknowledge that neither we nor the venue maintain insurance covering any delegate property or delegate liability and these remain the responsibility of delegates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": {
+    "start": 11301,
+    "end": 12056,
+    "quote": "9.1 To the fullest extent permitted by the applicable law, we exclude: (a) all liability for loss, injury or damage to persons or property at the Event; (b) all indemnities, warranties, representations, terms and conditions (whether express or implied); and (c) any actual or alleged indirect loss or consequential loss howsoever arising suffered by you or any loss of profits, anticipated profits, savings, loss of business revenue, loss of business, loss of opportunity, loss of goodwill, or any other type of economic loss (whether direct or indirect). If we are liable to you for any reason, our total liability to you in relation to the Event (whether under these terms or conditions or otherwise) is limited to the amount of the Fees received by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1a",
+   "label": "9.1(a)",
+   "parent": "c9.1",
+   "at": {
+    "start": 11372,
+    "end": 11453,
+    "quote": "(a) all liability for loss, injury or damage to persons or property at the Event;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1b",
+   "label": "9.1(b)",
+   "parent": "c9.1",
+   "at": {
+    "start": 11454,
+    "end": 11558,
+    "quote": "(b) all indemnities, warranties, representations, terms and conditions (whether express or implied); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.1c",
+   "label": "9.1(c)",
+   "parent": "c9.1",
+   "at": {
+    "start": 11559,
+    "end": 12056,
+    "quote": "(c) any actual or alleged indirect loss or consequential loss howsoever arising suffered by you or any loss of profits, anticipated profits, savings, loss of business revenue, loss of business, loss of opportunity, loss of goodwill, or any other type of economic loss (whether direct or indirect). If we are liable to you for any reason, our total liability to you in relation to the Event (whether under these terms or conditions or otherwise) is limited to the amount of the Fees received by us."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "parent": "c9",
+   "at": {
+    "start": 12058,
+    "end": 12240,
+    "quote": "9.2 You accept and acknowledge that neither we nor the venue maintain insurance covering any delegate property or delegate liability and these remain the responsibility of delegates."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Force Majeure",
+   "at": {
+    "start": 12242,
+    "end": 12851,
+    "quote": "10. Force Majeure\n\n10.1 If, by reason of any Force Majeure Event, we are delayed in or prevented from performing any of our obligations under these terms and conditions, then such delay or non-performance shall not be deemed to be a breach of these terms and conditions and no loss or damage shall be claimed by you by reason thereof. Our obligations shall be suspended during the period of the delay or non-performance and UKHSA and you shall each use reasonable endeavours to mitigate the effect of the Force Majeure Event. The provisions of this Condition 10.1 are subject to the provisions of Condition 4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": {
+    "start": 12261,
+    "end": 12851,
+    "quote": "10.1 If, by reason of any Force Majeure Event, we are delayed in or prevented from performing any of our obligations under these terms and conditions, then such delay or non-performance shall not be deemed to be a breach of these terms and conditions and no loss or damage shall be claimed by you by reason thereof. Our obligations shall be suspended during the period of the delay or non-performance and UKHSA and you shall each use reasonable endeavours to mitigate the effect of the Force Majeure Event. The provisions of this Condition 10.1 are subject to the provisions of Condition 4."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Variation",
+   "at": {
+    "start": 12853,
+    "end": 13056,
+    "quote": "11. Variation\n\n11.1 We reserve the right to amend these terms and conditions from time to time. However, you will be subject to the terms and conditions in force at the time you submit your registration."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": {
+    "start": 12868,
+    "end": 13056,
+    "quote": "11.1 We reserve the right to amend these terms and conditions from time to time. However, you will be subject to the terms and conditions in force at the time you submit your registration."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Third Party Rights",
+   "at": {
+    "start": 13058,
+    "end": 13335,
+    "quote": "12. Third Party Rights\n\n12.1 No person other than you and UKHSA shall have the right (whether under the Contracts (Rights of Third Parties) Act 1999 (the \"Act\") or otherwise) to enforce these terms and conditions between us without the prior written agreement of you and UKHSA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": {
+    "start": 13082,
+    "end": 13335,
+    "quote": "12.1 No person other than you and UKHSA shall have the right (whether under the Contracts (Rights of Third Parties) Act 1999 (the \"Act\") or otherwise) to enforce these terms and conditions between us without the prior written agreement of you and UKHSA."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Governing Law & Jurisdiction",
+   "at": {
+    "start": 13337,
+    "end": 13620,
+    "quote": "13. Governing Law & Jurisdiction\n\n13.1 This Agreement is governed by English law and you submit to the exclusive jurisdiction of the English courts. Nothing in this Condition 19 shall prevent or restrict us from pursuing any action against you in any court of competent jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": {
+    "start": 13371,
+    "end": 13620,
+    "quote": "13.1 This Agreement is governed by English law and you submit to the exclusive jurisdiction of the English courts. Nothing in this Condition 19 shall prevent or restrict us from pursuing any action against you in any court of competent jurisdiction."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p2",
+   "name": "UK Health Security Agency",
+   "kind": "public_body",
+   "at": {
+    "start": 71,
+    "end": 96,
+    "quote": "UK Health Security Agency"
+   },
+   "aliases": [
+    "UKHSA"
+   ],
+   "not_in": [
+    "UKHSA-protectionservices"
+   ],
+   "note": "Written as 'we', 'us' and 'our'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 71,
+     "end": 96,
+     "quote": "UK Health Security Agency"
+    },
+    {
+     "start": 356,
+     "end": 381,
+     "quote": "UK Health Security Agency"
+    },
+    {
+     "start": 551,
+     "end": 556,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 12666,
+     "end": 12671,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 13116,
+     "end": 13121,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 13329,
+     "end": 13334,
+     "quote": "UKHSA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p1",
+   "name": "person, firm, company or other entity specified on your booking form",
+   "kind": "other",
+   "at": {
+    "start": 265,
+    "end": 333,
+    "quote": "person, firm, company or other entity specified on your booking form"
+   },
+   "note": "No name or label but 'you' and 'your'.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 265,
+     "end": 333,
+     "quote": "person, firm, company or other entity specified on your booking form"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 336,
+    "end": 339,
+    "quote": "you"
+   },
+   "meaning": {
+    "start": 265,
+    "end": 333,
+    "quote": "person, firm, company or other entity specified on your booking form"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 336,
+     "end": 339,
+     "quote": "you"
+    },
+    {
+     "start": 806,
+     "end": 809,
+     "quote": "you"
+    },
+    {
+     "start": 913,
+     "end": 916,
+     "quote": "you"
+    },
+    {
+     "start": 1023,
+     "end": 1026,
+     "quote": "you"
+    },
+    {
+     "start": 1090,
+     "end": 1093,
+     "quote": "you"
+    },
+    {
+     "start": 1438,
+     "end": 1441,
+     "quote": "you"
+    },
+    {
+     "start": 1575,
+     "end": 1578,
+     "quote": "you"
+    },
+    {
+     "start": 1691,
+     "end": 1694,
+     "quote": "you"
+    },
+    {
+     "start": 1735,
+     "end": 1738,
+     "quote": "you"
+    },
+    {
+     "start": 1798,
+     "end": 1801,
+     "quote": "you"
+    },
+    {
+     "start": 2244,
+     "end": 2247,
+     "quote": "you"
+    },
+    {
+     "start": 2284,
+     "end": 2287,
+     "quote": "you"
+    },
+    {
+     "start": 2342,
+     "end": 2345,
+     "quote": "you"
+    },
+    {
+     "start": 2666,
+     "end": 2669,
+     "quote": "you"
+    },
+    {
+     "start": 2977,
+     "end": 2980,
+     "quote": "you"
+    },
+    {
+     "start": 3564,
+     "end": 3567,
+     "quote": "you"
+    },
+    {
+     "start": 3597,
+     "end": 3600,
+     "quote": "you"
+    },
+    {
+     "start": 3663,
+     "end": 3666,
+     "quote": "you"
+    },
+    {
+     "start": 3718,
+     "end": 3721,
+     "quote": "you"
+    },
+    {
+     "start": 4110,
+     "end": 4113,
+     "quote": "you"
+    },
+    {
+     "start": 4238,
+     "end": 4241,
+     "quote": "you"
+    },
+    {
+     "start": 4308,
+     "end": 4311,
+     "quote": "you"
+    },
+    {
+     "start": 4414,
+     "end": 4417,
+     "quote": "you"
+    },
+    {
+     "start": 4444,
+     "end": 4447,
+     "quote": "you"
+    },
+    {
+     "start": 4650,
+     "end": 4653,
+     "quote": "you"
+    },
+    {
+     "start": 4863,
+     "end": 4866,
+     "quote": "you"
+    },
+    {
+     "start": 4914,
+     "end": 4917,
+     "quote": "you"
+    },
+    {
+     "start": 6513,
+     "end": 6516,
+     "quote": "you"
+    },
+    {
+     "start": 6625,
+     "end": 6628,
+     "quote": "you"
+    },
+    {
+     "start": 6693,
+     "end": 6696,
+     "quote": "you"
+    },
+    {
+     "start": 6787,
+     "end": 6790,
+     "quote": "you"
+    },
+    {
+     "start": 7409,
+     "end": 7412,
+     "quote": "you"
+    },
+    {
+     "start": 7733,
+     "end": 7736,
+     "quote": "you"
+    },
+    {
+     "start": 7942,
+     "end": 7945,
+     "quote": "you"
+    },
+    {
+     "start": 8501,
+     "end": 8504,
+     "quote": "you"
+    },
+    {
+     "start": 9144,
+     "end": 9147,
+     "quote": "you"
+    },
+    {
+     "start": 9320,
+     "end": 9323,
+     "quote": "you"
+    },
+    {
+     "start": 9479,
+     "end": 9482,
+     "quote": "you"
+    },
+    {
+     "start": 10253,
+     "end": 10256,
+     "quote": "you"
+    },
+    {
+     "start": 10285,
+     "end": 10288,
+     "quote": "you"
+    },
+    {
+     "start": 10307,
+     "end": 10310,
+     "quote": "you"
+    },
+    {
+     "start": 10437,
+     "end": 10440,
+     "quote": "you"
+    },
+    {
+     "start": 10528,
+     "end": 10531,
+     "quote": "you"
+    },
+    {
+     "start": 10745,
+     "end": 10748,
+     "quote": "you"
+    },
+    {
+     "start": 10802,
+     "end": 10805,
+     "quote": "you"
+    },
+    {
+     "start": 11130,
+     "end": 11133,
+     "quote": "you"
+    },
+    {
+     "start": 11210,
+     "end": 11213,
+     "quote": "you"
+    },
+    {
+     "start": 11651,
+     "end": 11654,
+     "quote": "you"
+    },
+    {
+     "start": 11877,
+     "end": 11880,
+     "quote": "you"
+    },
+    {
+     "start": 11920,
+     "end": 11923,
+     "quote": "you"
+    },
+    {
+     "start": 12554,
+     "end": 12557,
+     "quote": "you"
+    },
+    {
+     "start": 12676,
+     "end": 12679,
+     "quote": "you"
+    },
+    {
+     "start": 12958,
+     "end": 12961,
+     "quote": "you"
+    },
+    {
+     "start": 13027,
+     "end": 13030,
+     "quote": "you"
+    },
+    {
+     "start": 13108,
+     "end": 13111,
+     "quote": "you"
+    },
+    {
+     "start": 13321,
+     "end": 13324,
+     "quote": "you"
+    },
+    {
+     "start": 13422,
+     "end": 13425,
+     "quote": "you"
+    },
+    {
+     "start": 13577,
+     "end": 13580,
+     "quote": "you"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 345,
+    "end": 349,
+    "quote": "your"
+   },
+   "meaning": {
+    "start": 265,
+    "end": 333,
+    "quote": "person, firm, company or other entity specified on your booking form"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 316,
+     "end": 320,
+     "quote": "your"
+    },
+    {
+     "start": 345,
+     "end": 349,
+     "quote": "your"
+    },
+    {
+     "start": 2565,
+     "end": 2569,
+     "quote": "your"
+    },
+    {
+     "start": 2943,
+     "end": 2947,
+     "quote": "your"
+    },
+    {
+     "start": 3612,
+     "end": 3616,
+     "quote": "your"
+    },
+    {
+     "start": 3641,
+     "end": 3645,
+     "quote": "your"
+    },
+    {
+     "start": 4477,
+     "end": 4481,
+     "quote": "your"
+    },
+    {
+     "start": 4578,
+     "end": 4582,
+     "quote": "your"
+    },
+    {
+     "start": 5031,
+     "end": 5035,
+     "quote": "your"
+    },
+    {
+     "start": 5068,
+     "end": 5072,
+     "quote": "your"
+    },
+    {
+     "start": 5095,
+     "end": 5099,
+     "quote": "your"
+    },
+    {
+     "start": 5283,
+     "end": 5287,
+     "quote": "your"
+    },
+    {
+     "start": 6800,
+     "end": 6804,
+     "quote": "your"
+    },
+    {
+     "start": 6834,
+     "end": 6838,
+     "quote": "your"
+    },
+    {
+     "start": 7746,
+     "end": 7750,
+     "quote": "your"
+    },
+    {
+     "start": 8212,
+     "end": 8216,
+     "quote": "your"
+    },
+    {
+     "start": 8944,
+     "end": 8948,
+     "quote": "your"
+    },
+    {
+     "start": 9149,
+     "end": 9153,
+     "quote": "your"
+    },
+    {
+     "start": 9290,
+     "end": 9294,
+     "quote": "your"
+    },
+    {
+     "start": 9424,
+     "end": 9428,
+     "quote": "your"
+    },
+    {
+     "start": 10403,
+     "end": 10407,
+     "quote": "your"
+    },
+    {
+     "start": 10464,
+     "end": 10468,
+     "quote": "your"
+    },
+    {
+     "start": 10600,
+     "end": 10604,
+     "quote": "your"
+    },
+    {
+     "start": 10832,
+     "end": 10836,
+     "quote": "your"
+    },
+    {
+     "start": 11049,
+     "end": 11053,
+     "quote": "your"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 551,
+    "end": 556,
+    "quote": "UKHSA"
+   },
+   "meaning": {
+    "start": 356,
+    "end": 381,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 551,
+     "end": 556,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 1315,
+     "end": 1320,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 2147,
+     "end": 2152,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 12666,
+     "end": 12671,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 13116,
+     "end": 13121,
+     "quote": "UKHSA"
+    },
+    {
+     "start": 13329,
+     "end": 13334,
+     "quote": "UKHSA"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 562,
+    "end": 564,
+    "quote": "we"
+   },
+   "meaning": {
+    "start": 356,
+    "end": 381,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 562,
+     "end": 564,
+     "quote": "we"
+    },
+    {
+     "start": 972,
+     "end": 974,
+     "quote": "we"
+    },
+    {
+     "start": 2865,
+     "end": 2867,
+     "quote": "we"
+    },
+    {
+     "start": 4663,
+     "end": 4665,
+     "quote": "we"
+    },
+    {
+     "start": 5106,
+     "end": 5108,
+     "quote": "we"
+    },
+    {
+     "start": 6354,
+     "end": 6356,
+     "quote": "we"
+    },
+    {
+     "start": 6498,
+     "end": 6500,
+     "quote": "we"
+    },
+    {
+     "start": 6567,
+     "end": 6569,
+     "quote": "we"
+    },
+    {
+     "start": 6746,
+     "end": 6748,
+     "quote": "we"
+    },
+    {
+     "start": 7142,
+     "end": 7144,
+     "quote": "we"
+    },
+    {
+     "start": 7631,
+     "end": 7633,
+     "quote": "we"
+    },
+    {
+     "start": 7916,
+     "end": 7918,
+     "quote": "we"
+    },
+    {
+     "start": 8378,
+     "end": 8380,
+     "quote": "we"
+    },
+    {
+     "start": 8912,
+     "end": 8914,
+     "quote": "we"
+    },
+    {
+     "start": 10200,
+     "end": 10202,
+     "quote": "we"
+    },
+    {
+     "start": 10238,
+     "end": 10240,
+     "quote": "we"
+    },
+    {
+     "start": 10452,
+     "end": 10454,
+     "quote": "we"
+    },
+    {
+     "start": 11196,
+     "end": 11198,
+     "quote": "we"
+    },
+    {
+     "start": 11360,
+     "end": 11362,
+     "quote": "we"
+    },
+    {
+     "start": 11860,
+     "end": 11862,
+     "quote": "we"
+    },
+    {
+     "start": 12102,
+     "end": 12104,
+     "quote": "we"
+    },
+    {
+     "start": 12308,
+     "end": 12310,
+     "quote": "we"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 570,
+    "end": 572,
+    "quote": "us"
+   },
+   "meaning": {
+    "start": 356,
+    "end": 381,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 570,
+     "end": 572,
+     "quote": "us"
+    },
+    {
+     "start": 1378,
+     "end": 1380,
+     "quote": "us"
+    },
+    {
+     "start": 1509,
+     "end": 1511,
+     "quote": "us"
+    },
+    {
+     "start": 1621,
+     "end": 1623,
+     "quote": "us"
+    },
+    {
+     "start": 1699,
+     "end": 1701,
+     "quote": "us"
+    },
+    {
+     "start": 1792,
+     "end": 1794,
+     "quote": "us"
+    },
+    {
+     "start": 1846,
+     "end": 1848,
+     "quote": "us"
+    },
+    {
+     "start": 2056,
+     "end": 2058,
+     "quote": "us"
+    },
+    {
+     "start": 2658,
+     "end": 2660,
+     "quote": "us"
+    },
+    {
+     "start": 3407,
+     "end": 3409,
+     "quote": "us"
+    },
+    {
+     "start": 4808,
+     "end": 4810,
+     "quote": "us"
+    },
+    {
+     "start": 4928,
+     "end": 4930,
+     "quote": "us"
+    },
+    {
+     "start": 6645,
+     "end": 6647,
+     "quote": "us"
+    },
+    {
+     "start": 6929,
+     "end": 6931,
+     "quote": "us"
+    },
+    {
+     "start": 7310,
+     "end": 7312,
+     "quote": "us"
+    },
+    {
+     "start": 7852,
+     "end": 7854,
+     "quote": "us"
+    },
+    {
+     "start": 8640,
+     "end": 8642,
+     "quote": "us"
+    },
+    {
+     "start": 9238,
+     "end": 9240,
+     "quote": "us"
+    },
+    {
+     "start": 9837,
+     "end": 9839,
+     "quote": "us"
+    },
+    {
+     "start": 10301,
+     "end": 10303,
+     "quote": "us"
+    },
+    {
+     "start": 10796,
+     "end": 10798,
+     "quote": "us"
+    },
+    {
+     "start": 12053,
+     "end": 12055,
+     "quote": "us"
+    },
+    {
+     "start": 13279,
+     "end": 13281,
+     "quote": "us"
+    },
+    {
+     "start": 13541,
+     "end": 13543,
+     "quote": "us"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 578,
+    "end": 581,
+    "quote": "our"
+   },
+   "meaning": {
+    "start": 356,
+    "end": 381,
+    "quote": "UK Health Security Agency"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 578,
+     "end": 581,
+     "quote": "our"
+    },
+    {
+     "start": 1299,
+     "end": 1302,
+     "quote": "our"
+    },
+    {
+     "start": 1915,
+     "end": 1918,
+     "quote": "our"
+    },
+    {
+     "start": 2122,
+     "end": 2125,
+     "quote": "our"
+    },
+    {
+     "start": 2689,
+     "end": 2692,
+     "quote": "our"
+    },
+    {
+     "start": 2876,
+     "end": 2879,
+     "quote": "our"
+    },
+    {
+     "start": 3918,
+     "end": 3921,
+     "quote": "our"
+    },
+    {
+     "start": 4045,
+     "end": 4048,
+     "quote": "our"
+    },
+    {
+     "start": 5563,
+     "end": 5566,
+     "quote": "our"
+    },
+    {
+     "start": 5619,
+     "end": 5622,
+     "quote": "our"
+    },
+    {
+     "start": 5929,
+     "end": 5932,
+     "quote": "our"
+    },
+    {
+     "start": 6264,
+     "end": 6267,
+     "quote": "our"
+    },
+    {
+     "start": 6600,
+     "end": 6603,
+     "quote": "our"
+    },
+    {
+     "start": 6986,
+     "end": 6989,
+     "quote": "our"
+    },
+    {
+     "start": 7033,
+     "end": 7036,
+     "quote": "our"
+    },
+    {
+     "start": 8283,
+     "end": 8286,
+     "quote": "our"
+    },
+    {
+     "start": 8804,
+     "end": 8807,
+     "quote": "our"
+    },
+    {
+     "start": 9500,
+     "end": 9503,
+     "quote": "our"
+    },
+    {
+     "start": 9683,
+     "end": 9686,
+     "quote": "our"
+    },
+    {
+     "start": 10148,
+     "end": 10151,
+     "quote": "our"
+    },
+    {
+     "start": 10629,
+     "end": 10632,
+     "quote": "our"
+    },
+    {
+     "start": 10877,
+     "end": 10880,
+     "quote": "our"
+    },
+    {
+     "start": 11102,
+     "end": 11105,
+     "quote": "our"
+    },
+    {
+     "start": 11897,
+     "end": 11900,
+     "quote": "our"
+    },
+    {
+     "start": 12362,
+     "end": 12365,
+     "quote": "our"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 657,
+    "end": 662,
+    "quote": "Event"
+   },
+   "meaning": {
+    "start": 615,
+    "end": 654,
+    "quote": "the event specified on the booking form"
+   },
+   "uses": [
+    {
+     "start": 657,
+     "end": 662,
+     "quote": "Event"
+    },
+    {
+     "start": 778,
+     "end": 783,
+     "quote": "Event"
+    },
+    {
+     "start": 1394,
+     "end": 1399,
+     "quote": "Event"
+    },
+    {
+     "start": 1431,
+     "end": 1436,
+     "quote": "Event"
+    },
+    {
+     "start": 2073,
+     "end": 2078,
+     "quote": "Event"
+    },
+    {
+     "start": 2393,
+     "end": 2398,
+     "quote": "Event"
+    },
+    {
+     "start": 2428,
+     "end": 2433,
+     "quote": "Event"
+    },
+    {
+     "start": 2583,
+     "end": 2588,
+     "quote": "Event"
+    },
+    {
+     "start": 2785,
+     "end": 2790,
+     "quote": "Event"
+    },
+    {
+     "start": 2858,
+     "end": 2863,
+     "quote": "Event"
+    },
+    {
+     "start": 2961,
+     "end": 2966,
+     "quote": "Event"
+    },
+    {
+     "start": 2994,
+     "end": 2999,
+     "quote": "Event"
+    },
+    {
+     "start": 3149,
+     "end": 3154,
+     "quote": "Event"
+    },
+    {
+     "start": 3209,
+     "end": 3214,
+     "quote": "Event"
+    },
+    {
+     "start": 3437,
+     "end": 3442,
+     "quote": "Event"
+    },
+    {
+     "start": 3683,
+     "end": 3688,
+     "quote": "Event"
+    },
+    {
+     "start": 4191,
+     "end": 4196,
+     "quote": "Event"
+    },
+    {
+     "start": 4296,
+     "end": 4301,
+     "quote": "Event"
+    },
+    {
+     "start": 4331,
+     "end": 4336,
+     "quote": "Event"
+    },
+    {
+     "start": 4892,
+     "end": 4897,
+     "quote": "Event"
+    },
+    {
+     "start": 4990,
+     "end": 4995,
+     "quote": "Event"
+    },
+    {
+     "start": 5354,
+     "end": 5359,
+     "quote": "Event"
+    },
+    {
+     "start": 5589,
+     "end": 5594,
+     "quote": "Event"
+    },
+    {
+     "start": 5748,
+     "end": 5753,
+     "quote": "Event"
+    },
+    {
+     "start": 6314,
+     "end": 6319,
+     "quote": "Event"
+    },
+    {
+     "start": 6387,
+     "end": 6392,
+     "quote": "Event"
+    },
+    {
+     "start": 6556,
+     "end": 6561,
+     "quote": "Event"
+    },
+    {
+     "start": 6682,
+     "end": 6687,
+     "quote": "Event"
+    },
+    {
+     "start": 6734,
+     "end": 6739,
+     "quote": "Event"
+    },
+    {
+     "start": 6776,
+     "end": 6781,
+     "quote": "Event"
+    },
+    {
+     "start": 7057,
+     "end": 7062,
+     "quote": "Event"
+    },
+    {
+     "start": 7120,
+     "end": 7125,
+     "quote": "Event"
+    },
+    {
+     "start": 7242,
+     "end": 7247,
+     "quote": "Event"
+    },
+    {
+     "start": 7276,
+     "end": 7281,
+     "quote": "Event"
+    },
+    {
+     "start": 7363,
+     "end": 7368,
+     "quote": "Event"
+    },
+    {
+     "start": 7479,
+     "end": 7484,
+     "quote": "Event"
+    },
+    {
+     "start": 7621,
+     "end": 7626,
+     "quote": "Event"
+    },
+    {
+     "start": 7690,
+     "end": 7695,
+     "quote": "Event"
+    },
+    {
+     "start": 8086,
+     "end": 8091,
+     "quote": "Event"
+    },
+    {
+     "start": 8240,
+     "end": 8245,
+     "quote": "Event"
+    },
+    {
+     "start": 8540,
+     "end": 8545,
+     "quote": "Event"
+    },
+    {
+     "start": 8670,
+     "end": 8675,
+     "quote": "Event"
+    },
+    {
+     "start": 8724,
+     "end": 8729,
+     "quote": "Event"
+    },
+    {
+     "start": 8888,
+     "end": 8893,
+     "quote": "Event"
+    },
+    {
+     "start": 9026,
+     "end": 9031,
+     "quote": "Event"
+    },
+    {
+     "start": 9348,
+     "end": 9353,
+     "quote": "Event"
+    },
+    {
+     "start": 9470,
+     "end": 9475,
+     "quote": "Event"
+    },
+    {
+     "start": 9560,
+     "end": 9565,
+     "quote": "Event"
+    },
+    {
+     "start": 9767,
+     "end": 9772,
+     "quote": "Event"
+    },
+    {
+     "start": 9867,
+     "end": 9872,
+     "quote": "Event"
+    },
+    {
+     "start": 9956,
+     "end": 9961,
+     "quote": "Event"
+    },
+    {
+     "start": 10033,
+     "end": 10038,
+     "quote": "Event"
+    },
+    {
+     "start": 10107,
+     "end": 10112,
+     "quote": "Event"
+    },
+    {
+     "start": 10275,
+     "end": 10280,
+     "quote": "Event"
+    },
+    {
+     "start": 10576,
+     "end": 10581,
+     "quote": "Event"
+    },
+    {
+     "start": 10710,
+     "end": 10715,
+     "quote": "Event"
+    },
+    {
+     "start": 11233,
+     "end": 11238,
+     "quote": "Event"
+    },
+    {
+     "start": 11447,
+     "end": 11452,
+     "quote": "Event"
+    },
+    {
+     "start": 11943,
+     "end": 11948,
+     "quote": "Event"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 786,
+    "end": 803,
+    "quote": "your registration"
+   },
+   "meaning": {
+    "start": 746,
+    "end": 783,
+    "quote": "your registration to attend the Event"
+   },
+   "uses": [
+    {
+     "start": 746,
+     "end": 763,
+     "quote": "your registration"
+    },
+    {
+     "start": 786,
+     "end": 803,
+     "quote": "your registration"
+    },
+    {
+     "start": 1000,
+     "end": 1017,
+     "quote": "your registration"
+    },
+    {
+     "start": 1486,
+     "end": 1503,
+     "quote": "your registration"
+    },
+    {
+     "start": 1536,
+     "end": 1553,
+     "quote": "your registration"
+    },
+    {
+     "start": 1866,
+     "end": 1883,
+     "quote": "your registration"
+    },
+    {
+     "start": 1956,
+     "end": 1973,
+     "quote": "your registration"
+    },
+    {
+     "start": 3993,
+     "end": 4010,
+     "quote": "your registration"
+    },
+    {
+     "start": 4121,
+     "end": 4138,
+     "quote": "your registration"
+    },
+    {
+     "start": 4249,
+     "end": 4266,
+     "quote": "your registration"
+    },
+    {
+     "start": 4629,
+     "end": 4646,
+     "quote": "your registration"
+    },
+    {
+     "start": 5455,
+     "end": 5472,
+     "quote": "your registration"
+    },
+    {
+     "start": 13038,
+     "end": 13055,
+     "quote": "your registration"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 2199,
+    "end": 2202,
+    "quote": "Fee"
+   },
+   "meaning": {
+    "start": 2059,
+    "end": 2192,
+    "quote": "a fee for the Event in accordance with the prices specified on our website [https://www.UKHSA-protectionservices.org.uk/rpt/courses/]"
+   },
+   "uses": [
+    {
+     "start": 2199,
+     "end": 2202,
+     "quote": "Fee"
+    },
+    {
+     "start": 2276,
+     "end": 2279,
+     "quote": "Fee"
+    },
+    {
+     "start": 2371,
+     "end": 2374,
+     "quote": "Fee"
+    },
+    {
+     "start": 2529,
+     "end": 2532,
+     "quote": "Fee"
+    },
+    {
+     "start": 2605,
+     "end": 2608,
+     "quote": "Fee"
+    },
+    {
+     "start": 2811,
+     "end": 2814,
+     "quote": "Fee"
+    },
+    {
+     "start": 3037,
+     "end": 3040,
+     "quote": "Fee"
+    },
+    {
+     "start": 3099,
+     "end": 3102,
+     "quote": "Fee"
+    },
+    {
+     "start": 4209,
+     "end": 4212,
+     "quote": "Fee"
+    },
+    {
+     "start": 4342,
+     "end": 4345,
+     "quote": "Fee"
+    },
+    {
+     "start": 4410,
+     "end": 4413,
+     "quote": "Fee"
+    },
+    {
+     "start": 4535,
+     "end": 4538,
+     "quote": "Fee"
+    },
+    {
+     "start": 6913,
+     "end": 6916,
+     "quote": "Fee"
+    },
+    {
+     "start": 7294,
+     "end": 7297,
+     "quote": "Fee"
+    },
+    {
+     "start": 7836,
+     "end": 7839,
+     "quote": "Fee"
+    },
+    {
+     "start": 8949,
+     "end": 8952,
+     "quote": "Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 5869,
+    "end": 5888,
+    "quote": "Force Majeure Event"
+   },
+   "meaning": {
+    "start": 5896,
+    "end": 6246,
+    "quote": "any event arising that is beyond our reasonable control including (without limitation) to speaker or participant cancellation or withdrawal, supplier or contractor failure, venue damage or cancellation, health scares, industrial dispute, governmental regulations or action, military action, fire, flood, disaster, civil riot, acts of terrorism or war"
+   },
+   "uses": [
+    {
+     "start": 5810,
+     "end": 5829,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 5869,
+     "end": 5888,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 6424,
+     "end": 6443,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 6946,
+     "end": 6965,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 12287,
+     "end": 12306,
+     "quote": "Force Majeure Event"
+    },
+    {
+     "start": 12747,
+     "end": 12766,
+     "quote": "Force Majeure Event"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 13213,
+    "end": 13216,
+    "quote": "Act"
+   },
+   "meaning": {
+    "start": 13158,
+    "end": 13206,
+    "quote": "the Contracts (Rights of Third Parties) Act 1999"
+   },
+   "uses": [
+    {
+     "start": 13198,
+     "end": 13201,
+     "quote": "Act"
+    },
+    {
+     "start": 13213,
+     "end": 13216,
+     "quote": "Act"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 1020,
+    "end": 1088,
+    "quote": "If you are submitting a registration on behalf of multiple delegates"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 1401,
+    "end": 1436,
+    "quote": "Upon registering to attend an Event"
+   },
+   "found_by": "ab",
+   "disputed": "'Upon registering to attend' only times the acknowledgment, like 'upon signing'. Should be: deadline, relation on"
+  },
+  {
+   "id": "x31",
+   "kind": "condition",
+   "at": {
+    "start": 1795,
+    "end": 1883,
+    "quote": "if you have not received a confirmation email from us within 5 days of your registration"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 2281,
+    "end": 2340,
+    "quote": "If you are using the downloaded version of the booking form"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 2793,
+    "end": 2863,
+    "quote": "If payment of the Fee in full is not received 14 days before the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 3131,
+    "end": 3188,
+    "quote": "where entry to an Event is refused under this Condition 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 3541,
+    "end": 3554,
+    "quote": "if applicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 3561,
+    "end": 3595,
+    "quote": "If you are eligible for a discount"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 3660,
+    "end": 3717,
+    "quote": "If you register for an Event under a discount arrangement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 3776,
+    "end": 3790,
+    "quote": "when requested"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 3907,
+    "end": 3930,
+    "quote": "subject to our approval"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 4042,
+    "end": 4059,
+    "quote": "at our discretion"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 4107,
+    "end": 4196,
+    "quote": "if you cancel your registration less than 28 days, but more than 10 days before the Event"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 4235,
+    "end": 4301,
+    "quote": "if you cancel your registration less than 14 days before the Event"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 4305,
+    "end": 4336,
+    "quote": "if you fail to attend the Event"
+   },
+   "note": "Any one of the two grounds in 3.1.2 is enough.",
+   "found_by": "a"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 4860,
+    "end": 4912,
+    "quote": "If you are unable to attend the Event for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 5081,
+    "end": 5105,
+    "quote": "On receipt of your email"
+   },
+   "found_by": "ab",
+   "disputed": "'On receipt of your email we will make the substitution' only sets when. Should be: deadline, relation on"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 5555,
+    "end": 5583,
+    "quote": "without our prior permission"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 6348,
+    "end": 6407,
+    "quote": "Where we change the date or cancel the Event for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 6408,
+    "end": 6443,
+    "quote": "except due to a Force Majeure Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 6622,
+    "end": 6739,
+    "quote": "If you promptly notify us in writing before the date of the Event that you do not wish to attend the rearranged Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 6743,
+    "end": 6781,
+    "quote": "if we elect not to rearrange the Event"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 6938,
+    "end": 7135,
+    "quote": "Where a Force Majeure Event has or may have (in our sole discretion) an adverse impact on: (i) our ability to hold the Event at the planned venue or on the planned date; or (ii) the Event generally"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 7628,
+    "end": 7726,
+    "quote": "If we are unable, or elect not to rearrange or reschedule the Event pursuant to this Condition 4.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "condition",
+   "at": {
+    "start": 8742,
+    "end": 8893,
+    "quote": "who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event"
+   },
+   "note": "Any of these grounds is enough.",
+   "found_by": "b"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 8895,
+    "end": 8910,
+    "quote": "If this happens"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 10197,
+    "end": 10236,
+    "quote": "If we are filming or taking photographs"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 10304,
+    "end": 10357,
+    "quote": "if you do not consent to being filmed or photographed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 11857,
+    "end": 11895,
+    "quote": "If we are liable to you for any reason"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 12266,
+    "end": 12410,
+    "quote": "If, by reason of any Force Majeure Event, we are delayed in or prevented from performing any of our obligations under these terms and conditions"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 1856,
+    "end": 1862,
+    "quote": "5 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2766,
+    "end": 2773,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 2839,
+    "end": 2846,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4149,
+    "end": 4156,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4172,
+    "end": 4179,
+    "quote": "10 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4277,
+    "end": 4284,
+    "quote": "14 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4455,
+    "end": 4462,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l16",
+   "relation": "within",
+   "times": [
+    "t1"
+   ],
+   "anchor": {
+    "start": 1866,
+    "end": 1883,
+    "quote": "your registration"
+   },
+   "at": {
+    "start": 1849,
+    "end": 1883,
+    "quote": "within 5 days of your registration"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 2215,
+    "end": 2242,
+    "quote": "submitting the booking form"
+   },
+   "at": {
+    "start": 2210,
+    "end": 2242,
+    "quote": "Upon submitting the booking form"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": {
+    "start": 2389,
+    "end": 2398,
+    "quote": "the Event"
+   },
+   "at": {
+    "start": 2375,
+    "end": 2398,
+    "quote": "in advance of the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "at_least_before",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 2751,
+    "end": 2790,
+    "quote": "not later than 14 days before the Event"
+   },
+   "anchor": {
+    "start": 2781,
+    "end": 2790,
+    "quote": "the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 2839,
+    "end": 2863,
+    "quote": "14 days before the Event"
+   },
+   "anchor": {
+    "start": 2854,
+    "end": 2863,
+    "quote": "the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "on",
+   "anchor": {
+    "start": 3875,
+    "end": 3887,
+    "quote": "registration"
+   },
+   "at": {
+    "start": 3860,
+    "end": 3887,
+    "quote": "at the time of registration"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t4",
+    "t5"
+   ],
+   "at": {
+    "start": 4139,
+    "end": 4196,
+    "quote": "less than 28 days, but more than 10 days before the Event"
+   },
+   "anchor": {
+    "start": 4187,
+    "end": 4196,
+    "quote": "the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 4267,
+    "end": 4301,
+    "quote": "less than 14 days before the Event"
+   },
+   "anchor": {
+    "start": 4292,
+    "end": 4301,
+    "quote": "the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 4466,
+    "end": 4494,
+    "quote": "receipt of your cancellation"
+   },
+   "at": {
+    "start": 4448,
+    "end": 4494,
+    "quote": "within 30 days of receipt of your cancellation"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "before",
+   "anchor": {
+    "start": 4974,
+    "end": 4995,
+    "quote": "the date of the Event"
+   },
+   "at": {
+    "start": 4965,
+    "end": 4995,
+    "quote": "prior to the date of the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "during",
+   "anchor": {
+    "start": 5350,
+    "end": 5359,
+    "quote": "the Event"
+   },
+   "at": {
+    "start": 5343,
+    "end": 5359,
+    "quote": "during the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": {
+    "start": 6629,
+    "end": 6637,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": {
+    "start": 6666,
+    "end": 6687,
+    "quote": "the date of the Event"
+   },
+   "at": {
+    "start": 6659,
+    "end": 6687,
+    "quote": "before the date of the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "during",
+   "anchor": {
+    "start": 9344,
+    "end": 9353,
+    "quote": "the Event"
+   },
+   "at": {
+    "start": 9337,
+    "end": 9353,
+    "quote": "during the Event"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l15",
+   "relation": "on",
+   "anchor": {
+    "start": 10260,
+    "end": 10280,
+    "quote": "the day of the Event"
+   },
+   "at": {
+    "start": 10257,
+    "end": 10280,
+    "quote": "on the day of the Event"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "price",
+   "at": {
+    "start": 2059,
+    "end": 2133,
+    "quote": "a fee for the Event in accordance with the prices specified on our website"
+   },
+   "note": "The Fee. The prices themselves are on the website.",
+   "found_by": "b"
+  },
+  {
+   "id": "a1",
+   "kind": "percent",
+   "at": {
+    "start": 4198,
+    "end": 4201,
+    "quote": "20%"
+   },
+   "value": "20",
+   "base": {
+    "start": 4205,
+    "end": 4212,
+    "quote": "the Fee"
+   },
+   "role": "cancellation fee",
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "at": {
+    "start": 12018,
+    "end": 12055,
+    "quote": "the amount of the Fees received by us"
+   },
+   "role": "liability cap",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1094,
+    "end": 1100,
+    "quote": "should"
+   },
+   "action": {
+    "start": 1101,
+    "end": 1192,
+    "quote": "ensure that each person attending is aware of these terms, and understands and accepts them"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1442,
+    "end": 1446,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1447,
+    "end": 1511,
+    "quote": "receive an automated acknowledgment of your registration from us"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "'You will receive' is a promise by UKHSA to send.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1706,
+    "end": 1710,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1711,
+    "end": 1775,
+    "quote": "use the contact details you provided at the time of registration"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 1777,
+    "end": 1783,
+    "quote": "Please"
+   },
+   "action": {
+    "start": 1784,
+    "end": 1794,
+    "quote": "contact us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x31"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 1893,
+    "end": 1910,
+    "quote": "reserve the right"
+   },
+   "action": {
+    "start": 1939,
+    "end": 1973,
+    "quote": "refuse to accept your registration"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 1979,
+    "end": 1983,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1984,
+    "end": 2006,
+    "quote": "be informed in writing"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2047,
+    "end": 2051,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2052,
+    "end": 2133,
+    "quote": "pay us a fee for the Event in accordance with the prices specified on our website"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "When it is due is said in 2.2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 2346,
+    "end": 2362,
+    "quote": "will be asked to"
+   },
+   "action": {
+    "start": 2363,
+    "end": 2447,
+    "quote": "pay the Fee in advance of the Event by BACS or by contacting the Event administrator"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2609,
+    "end": 2613,
+    "quote": "must"
+   },
+   "action": {
+    "start": 2614,
+    "end": 2733,
+    "quote": "be received in full and in cleared funds by us from you in accordance with our payment terms from time to time in force"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2868,
+    "end": 2871,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2904,
+    "end": 2966,
+    "quote": "require such payment as a condition of your entry to the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 2868,
+    "end": 2871,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2970,
+    "end": 2999,
+    "quote": "refuse you entry to the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": {
+    "start": 3001,
+    "end": 3003,
+    "quote": "No"
+   },
+   "action": {
+    "start": 3004,
+    "end": 3075,
+    "quote": "refunds of any proportion of the Fee already paid (if any) will be made"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 3103,
+    "end": 3107,
+    "quote": "will"
+   },
+   "action": {
+    "start": 3108,
+    "end": 3130,
+    "quote": "remain due and payable"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "note": "What stays payable: any balance of the Fee.",
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 3277,
+    "end": 3297,
+    "quote": "reserve the right to"
+   },
+   "action": {
+    "start": 3298,
+    "end": 3327,
+    "quote": "change the prices at any time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Registrations already accepted are not affected.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 3488,
+    "end": 3508,
+    "quote": "reserve the right to"
+   },
+   "action": {
+    "start": 3509,
+    "end": 3539,
+    "quote": "charge VAT and any other taxes"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 3601,
+    "end": 3605,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3606,
+    "end": 3658,
+    "quote": "state your discount arrangement on your booking form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 3722,
+    "end": 3726,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3727,
+    "end": 3775,
+    "quote": "provide evidence of eligibility for the discount"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 3794,
+    "end": 3806,
+    "quote": "be liable to"
+   },
+   "action": {
+    "start": 3807,
+    "end": 3823,
+    "quote": "pay the full fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 3840,
+    "end": 3848,
+    "quote": "can only"
+   },
+   "action": {
+    "start": 3849,
+    "end": 3887,
+    "quote": "be applied at the time of registration"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "The person applying the discount is not named; taken as the customer.",
+   "found_by": "a"
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": {
+    "start": 3982,
+    "end": 3985,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3986,
+    "end": 4022,
+    "quote": "cancel your registration at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 4213,
+    "end": 4223,
+    "quote": "is payable"
+   },
+   "action": {
+    "start": 4198,
+    "end": 4212,
+    "quote": "20% of the Fee"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "Overlaps with 3.1.2, which starts at 14 days.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 4346,
+    "end": 4361,
+    "quote": "remains payable"
+   },
+   "action": {
+    "start": 4338,
+    "end": 4369,
+    "quote": "the Fee remains payable in full"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12",
+    "x14",
+    "x15"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 4379,
+    "end": 4383,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4384,
+    "end": 4447,
+    "quote": "refund any portion of the Fee you have paid which is due to you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "exemption",
+   "trigger": {
+    "start": 4676,
+    "end": 4683,
+    "quote": "exclude"
+   },
+   "action": {
+    "start": 4684,
+    "end": 4703,
+    "quote": "all other liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 4728,
+    "end": 4732,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4733,
+    "end": 4810,
+    "quote": "be sent by email to XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX and must be received by us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": {
+    "start": 4918,
+    "end": 4921,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4922,
+    "end": 5079,
+    "quote": "email us at XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX prior to the date of the Event, with the name of a colleague from your organisation who will attend on your behalf"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 5109,
+    "end": 5113,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5114,
+    "end": 5135,
+    "quote": "make the substitution"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5310,
+    "end": 5316,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 5317,
+    "end": 5359,
+    "quote": "be shared with any person during the Event"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5365,
+    "end": 5372,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 5373,
+    "end": 5424,
+    "quote": "purchase registrations as agent for any third party"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n69",
+   "action": {
+    "start": 5428,
+    "end": 5482,
+    "quote": "sell or otherwise transfer your registration to others"
+   },
+   "type": "prohibition",
+   "trigger": {
+    "start": 5365,
+    "end": 5372,
+    "quote": "may not"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n70",
+   "action": {
+    "start": 5486,
+    "end": 5554,
+    "quote": "exploit the registration commercially or non-commercially in any way"
+   },
+   "type": "prohibition",
+   "trigger": {
+    "start": 5365,
+    "end": 5372,
+    "quote": "may not"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": {
+    "start": 5611,
+    "end": 5614,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5640,
+    "end": 5784,
+    "quote": "change the format, speakers, participants, content, venue location and programme or any other aspect of the Event at any time and for any reason"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "exemption",
+   "trigger": {
+    "start": 5844,
+    "end": 5851,
+    "quote": "without"
+   },
+   "action": {
+    "start": 5852,
+    "end": 5861,
+    "quote": "liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Covers every change allowed by 4.1.",
+   "found_by": "b"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 6256,
+    "end": 6259,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6285,
+    "end": 6346,
+    "quote": "change the date or cancel an Event at any time for any reason"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 6501,
+    "end": 6506,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6507,
+    "end": 6588,
+    "quote": "offer you the option of attending any rearranged Event that we choose to organise"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19",
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": {
+    "start": 6818,
+    "end": 6829,
+    "quote": "be entitled"
+   },
+   "action": {
+    "start": 6854,
+    "end": 6931,
+    "quote": "receive either a credit note or a refund in respect of the Fee received by us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": {
+    "start": 7145,
+    "end": 7162,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 7194,
+    "end": 7247,
+    "quote": "provide alternative facilities or venue for the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": {
+    "start": 7145,
+    "end": 7162,
+    "quote": "shall be entitled"
+   },
+   "action": {
+    "start": 7261,
+    "end": 7281,
+    "quote": "reschedule the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 7313,
+    "end": 7318,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7319,
+    "end": 7404,
+    "quote": "be applied to any rearranged or rescheduled Event held pursuant to this Condition 4.4"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "What is applied: any of the Fee received.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7413,
+    "end": 7422,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7423,
+    "end": 7547,
+    "quote": "be entitled to object to such rearranged or rescheduled Event or have any right to claim any compensation in respect thereof"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": {
+    "start": 7764,
+    "end": 7778,
+    "quote": "be entitled to"
+   },
+   "action": {
+    "start": 7779,
+    "end": 7854,
+    "quote": "receive either a refund or credit note in respect of the Fee received by us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x24"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "exemption",
+   "trigger": {
+    "start": 7919,
+    "end": 7928,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7929,
+    "end": 8129,
+    "quote": "be liable to you for any loss, delay, damage or other liability incurred resulting from or arising in connection with the cancellation or date change of the Event howsoever arising or any venue change"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": {
+    "start": 8303,
+    "end": 8324,
+    "quote": "is expressly excluded"
+   },
+   "action": {
+    "start": 8279,
+    "end": 8302,
+    "quote": "all our other liability"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 8581,
+    "end": 8589,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 8590,
+    "end": 8675,
+    "quote": "comply with all reasonable instructions issued by us or the venue owners at the Event"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": {
+    "start": 8681,
+    "end": 8684,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8685,
+    "end": 8741,
+    "quote": "refuse admission to, or eject from the Event, any person"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n44",
+   "type": "exemption",
+   "trigger": {
+    "start": 8915,
+    "end": 8923,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8924,
+    "end": 8970,
+    "quote": "be liable to refund your Fee or any part of it"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8981,
+    "end": 8989,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8990,
+    "end": 9095,
+    "quote": "cause any damage to any part of the Event venue (including the interior, exterior, fixtures and fittings)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": {
+    "start": 9223,
+    "end": 9227,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9228,
+    "end": 9271,
+    "quote": "reimburse us fully for any damage so caused"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Taken as one duty with 'are solely liable for any damage'.",
+   "found_by": "a"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 9278,
+    "end": 9284,
+    "quote": "Please"
+   },
+   "action": {
+    "start": 9285,
+    "end": 9336,
+    "quote": "keep your personal belongings with you at all times"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "note": "A polite request, not a strict duty.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "exemption",
+   "trigger": {
+    "start": 9358,
+    "end": 9381,
+    "quote": "accept no liability for"
+   },
+   "action": {
+    "start": 9382,
+    "end": 9482,
+    "quote": "any damage to, or loss or theft of any of your belongings or other items brought to the Event by you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": {
+    "start": 9492,
+    "end": 9495,
+    "quote": "may"
+   },
+   "action": {
+    "start": 9521,
+    "end": 9772,
+    "quote": "refuse admission to, or eject from the Event, any person, including (without limitation) any person who fails to comply with these terms and conditions or who in our opinion represents a security risk, nuisance or annoyance to the running of the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 9778,
+    "end": 9786,
+    "quote": "agree to"
+   },
+   "action": {
+    "start": 9787,
+    "end": 9872,
+    "quote": "comply with all reasonable instructions issued by us or the venue owners at the Event"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Repeats 6.1.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10039,
+    "end": 10062,
+    "quote": "is expressly prohibited"
+   },
+   "action": {
+    "start": 9924,
+    "end": 10038,
+    "quote": "Unauthorised photography of the Event and the recording or transmitting of audio or visual material from the Event"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "right",
+   "trigger": {
+    "start": 10117,
+    "end": 10137,
+    "quote": "reserve the right to"
+   },
+   "action": {
+    "start": 10138,
+    "end": 10195,
+    "quote": "do so for our own internal use and future promotional use"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Do so' is to film or photograph the Event.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 10241,
+    "end": 10245,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10246,
+    "end": 10256,
+    "quote": "notify you"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 10289,
+    "end": 10295,
+    "quote": "should"
+   },
+   "action": {
+    "start": 10296,
+    "end": 10303,
+    "quote": "tell us"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 10455,
+    "end": 10459,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10460,
+    "end": 10581,
+    "quote": "use your personal information for the purpose of communicating with you in preparation for, and follow up from, the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The customer's consent, so a right of UKHSA.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": {
+    "start": 10586,
+    "end": 10589,
+    "quote": "may"
+   },
+   "action": {
+    "start": 10595,
+    "end": 10715,
+    "quote": "pass your personal information to our third- party partners who need to have it for the purposes of delivering the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 10823,
+    "end": 10827,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10828,
+    "end": 10895,
+    "quote": "use your personal information in accordance with our Privacy Policy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "right",
+   "trigger": {
+    "start": 11021,
+    "end": 11024,
+    "quote": "may"
+   },
+   "action": {
+    "start": 11025,
+    "end": 11086,
+    "quote": "amend, update or delete your personal information at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "exemption",
+   "trigger": {
+    "start": 11363,
+    "end": 11370,
+    "quote": "exclude"
+   },
+   "action": {
+    "start": 11376,
+    "end": 11452,
+    "quote": "all liability for loss, injury or damage to persons or property at the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n72",
+   "type": "exemption",
+   "trigger": {
+    "start": 11363,
+    "end": 11370,
+    "quote": "exclude"
+   },
+   "action": {
+    "start": 11563,
+    "end": 11855,
+    "quote": "any actual or alleged indirect loss or consequential loss howsoever arising suffered by you or any loss of profits, anticipated profits, savings, loss of business revenue, loss of business, loss of opportunity, loss of goodwill, or any other type of economic loss (whether direct or indirect)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Item (b), which excludes warranties and terms, is not a norm.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "exemption",
+   "trigger": {
+    "start": 12004,
+    "end": 12017,
+    "quote": "is limited to"
+   },
+   "action": {
+    "start": 11897,
+    "end": 11948,
+    "quote": "our total liability to you in relation to the Event"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 12201,
+    "end": 12229,
+    "quote": "remain the responsibility of"
+   },
+   "action": {
+    "start": 12128,
+    "end": 12190,
+    "quote": "insurance covering any delegate property or delegate liability"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Said of delegates; given to the customer.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "exemption",
+   "trigger": {
+    "start": 12447,
+    "end": 12456,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 12457,
+    "end": 12511,
+    "quote": "be deemed to be a breach of these terms and conditions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n64",
+   "type": "prohibition",
+   "trigger": {
+    "start": 12534,
+    "end": 12539,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12516,
+    "end": 12575,
+    "quote": "no loss or damage shall be claimed by you by reason thereof"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x29"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 12680,
+    "end": 12685,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12691,
+    "end": 12766,
+    "quote": "use reasonable endeavours to mitigate the effect of the Force Majeure Event"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "right",
+   "trigger": {
+    "start": 12876,
+    "end": 12896,
+    "quote": "reserve the right to"
+   },
+   "action": {
+    "start": 12897,
+    "end": 12947,
+    "quote": "amend these terms and conditions from time to time"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 13426,
+    "end": 13435,
+    "quote": "submit to"
+   },
+   "action": {
+    "start": 13440,
+    "end": 13484,
+    "quote": "exclusive jurisdiction of the English courts"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Binds only the customer. UKHSA may sue elsewhere.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "right",
+   "trigger": {
+    "start": 13486,
+    "end": 13540,
+    "quote": "Nothing in this Condition 19 shall prevent or restrict"
+   },
+   "action": {
+    "start": 13549,
+    "end": 13619,
+    "quote": "pursuing any action against you in any court of competent jurisdiction"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Kept because this is the only place that lets UKHSA sue outside the English courts.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3172,
+    "end": 3188,
+    "quote": "this Condition 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 4558,
+    "end": 4574,
+    "quote": "this Condition 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c3.4"
+   ],
+   "at": {
+    "start": 5208,
+    "end": 5221,
+    "quote": "Condition 3.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 6472,
+    "end": 6484,
+    "quote": "Condition 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": {
+    "start": 7386,
+    "end": 7404,
+    "quote": "this Condition 4.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4.4"
+   ],
+   "at": {
+    "start": 7708,
+    "end": 7726,
+    "quote": "this Condition 4.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c4.3",
+    "c4.4"
+   ],
+   "at": {
+    "start": 8180,
+    "end": 8203,
+    "quote": "Conditions 4.3 and\n\n4.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c10.1"
+   ],
+   "at": {
+    "start": 12786,
+    "end": 12805,
+    "quote": "this Condition 10.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "subject_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 12839,
+    "end": 12850,
+    "quote": "Condition 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "at": {
+    "start": 13497,
+    "end": 13514,
+    "quote": "this Condition 19"
+   },
+   "note": "There is no Condition 19. It probably means 13, the clause it is in.",
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n11",
+   "at": {
+    "start": 2796,
+    "end": 2863,
+    "quote": "payment of the Fee in full is not received 14 days before the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n10",
+   "norm": "n12",
+   "at": {
+    "start": 2796,
+    "end": 2863,
+    "quote": "payment of the Fee in full is not received 14 days before the Event"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n18",
+   "norm": "n19",
+   "at": {
+    "start": 3791,
+    "end": 3803,
+    "quote": "or be liable"
+   },
+   "note": "Only the word 'or' marks the failure.",
+   "found_by": "ab"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n43",
+   "at": {
+    "start": 8746,
+    "end": 8793,
+    "quote": "fails to comply with these terms and conditions"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n45",
+   "norm": "n47",
+   "at": {
+    "start": 9251,
+    "end": 9271,
+    "quote": "any damage so caused"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n50",
+   "at": {
+    "start": 9625,
+    "end": 9672,
+    "quote": "fails to comply with these terms and conditions"
+   },
+   "found_by": "a"
+  }
+ ]
+}

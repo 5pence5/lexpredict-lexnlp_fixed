@@ -1,0 +1,2182 @@
+{
+ "end": "123|IN WITNESS",
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "ENGAGEMENT OF CONSULTANT",
+   "at": "6|1. ENGAGEMENT OF CONSULTANT"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "SERVICES OF CONSULTANT",
+   "at": "8|2. SERVICES OF CONSULTANT"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "FEES",
+   "at": "14|3. FEES"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "TERM AND RENEWAL",
+   "at": "17|4. TERM AND RENEWAL"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "TERMINATION",
+   "at": "20|5. TERMINATION"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "CONFIDENTIALITY",
+   "at": "34|6. CONFIDENTIALITY"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "NON-SOLICITATION",
+   "at": "53|7. NON-SOLICITATION"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "DISCLOSURE AND ASSIGNMENT OF PROJECTS AND WORKS",
+   "at": "56|8. DISCLOSURE AND ASSIGNMENT OF PROJECTS AND WORKS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "COMPLIANCE WITH LAWS",
+   "at": "62|9. COMPLIANCE WITH LAWS"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "INDEMNIFICATION",
+   "at": "64|10. INDEMNIFICATION"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "REMEDIES",
+   "at": "69|11. REMEDIES"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "RELATIONSHIP",
+   "at": "74|12. RELATIONSHIP"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "SURVIVAL OF TERMS",
+   "at": "80|13. SURVIVAL OF TERMS"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "LIMITED AUTHORITY AS AGENT",
+   "at": "83|14. LIMITED AUTHORITY AS AGENT"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "NO ASSIGNMENT",
+   "at": "86|15. NO ASSIGNMENT"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": "89|16. SUCCESSORS AND ASSIGNS"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "WAIVER",
+   "at": "91|17. WAIVER"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "GOVERNING LAWS",
+   "at": "93|18. GOVERNING LAWS"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "FURTHER ASSURANCES",
+   "at": "95|19. FURTHER ASSURANCES"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "NOTICES",
+   "at": "97|20. NOTICES"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "CONSTRUCTION",
+   "at": "101|21. CONSTRUCTION"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "SEVERABILITY",
+   "at": "116|22. SEVERABILITY"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "COUNTERPARTS AND FACSIMILE",
+   "at": "118|23. COUNTERPARTS AND FACSIMILE"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "heading": "INDEPENDENT LEGAL ADVICE",
+   "at": "120|24. INDEPENDENT LEGAL ADVICE"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "parent": "c1",
+   "at": "7|1.1 The"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "parent": "c2",
+   "at": "9|2.1 During"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "parent": "c2",
+   "at": "11|2.2 The"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": "12|2.3 The"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": "13|2.4 The"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "parent": "c3",
+   "at": "15|3.1 The"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "parent": "c4",
+   "at": "18|4.1 During"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "parent": "c4",
+   "at": "19|4.2 The"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "parent": "c5",
+   "at": "21|5.1 This"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "parent": "c5",
+   "at": "29|5.2 On"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "parent": "c5",
+   "at": "31|5.3 This"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "parent": "c6",
+   "at": "35|6.1 The"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "parent": "c6",
+   "at": "39|6.2 The"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "parent": "c6",
+   "at": "40|6.3 Upon"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "parent": "c6",
+   "at": "41|6.4 In"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "parent": "c7",
+   "at": "54|7.1 The"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "parent": "c7",
+   "at": "55|7.2 The"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "parent": "c8",
+   "at": "57|8.1 The"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "parent": "c8",
+   "at": "59|8.2 The"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "parent": "c9",
+   "at": "63|9.1 The"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "parent": "c10",
+   "at": "65|10.1 The"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "parent": "c10",
+   "at": "67|10.2 Subject"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "parent": "c10",
+   "at": "68|10.3 Neither"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "parent": "c11",
+   "at": "70|11.1 The"
+  },
+  {
+   "id": "c12.1",
+   "label": "12.1",
+   "parent": "c12",
+   "at": "75|12.1 The"
+  },
+  {
+   "id": "c12.2",
+   "label": "12.2",
+   "parent": "c12",
+   "at": "77|12.2 The"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "parent": "c13",
+   "at": "81|13.l Sections",
+   "note": "Printed with a letter l for the last 1."
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "c14",
+   "at": "84|14.1 Unless"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "parent": "c15",
+   "at": "87|15.1 Neither"
+  },
+  {
+   "id": "c16.1",
+   "label": "16.1",
+   "parent": "c16",
+   "at": "90|16.1 The"
+  },
+  {
+   "id": "c17.1",
+   "label": "17.1",
+   "parent": "c17",
+   "at": "92|17.1 Any"
+  },
+  {
+   "id": "c18.1",
+   "label": "18.1",
+   "parent": "c18",
+   "at": "94|18.1 Unless"
+  },
+  {
+   "id": "c19.1",
+   "label": "19.1",
+   "parent": "c19",
+   "at": "96|19.1 Each"
+  },
+  {
+   "id": "c20.1",
+   "label": "20.1",
+   "parent": "c20",
+   "at": "98|20.1 All"
+  },
+  {
+   "id": "c21.1",
+   "label": "21.1",
+   "parent": "c21",
+   "at": "102|21.1 In"
+  },
+  {
+   "id": "c22.1",
+   "label": "22.1",
+   "parent": "c22",
+   "at": "117|22.1 If"
+  },
+  {
+   "id": "c23.1",
+   "label": "23.1",
+   "parent": "c23",
+   "at": "119|23.l This",
+   "note": "Printed with a letter l for the last 1."
+  },
+  {
+   "id": "c24.1",
+   "label": "24.1",
+   "parent": "c24",
+   "at": "121|24.1 The"
+  },
+  {
+   "id": "c5.1(a)",
+   "label": "5.1(a)",
+   "parent": "c5.1",
+   "at": "21|(a) by"
+  },
+  {
+   "id": "c5.1(b)",
+   "label": "5.1(b)",
+   "parent": "c5.1",
+   "at": "22|(b) by"
+  },
+  {
+   "id": "c5.1(c)",
+   "label": "5.1(c)",
+   "parent": "c5.1",
+   "at": "23|(c) by"
+  },
+  {
+   "id": "c5.1(d)",
+   "label": "5.1(d)",
+   "parent": "c5.1",
+   "at": "25|(d) For"
+  },
+  {
+   "id": "c5.1(d)(i)",
+   "label": "5.1(d)(i)",
+   "parent": "c5.1(d)",
+   "at": "25|(i) any"
+  },
+  {
+   "id": "c5.1(d)(ii)",
+   "label": "5.1(d)(ii)",
+   "parent": "c5.1(d)",
+   "at": "26|(ii) completion"
+  },
+  {
+   "id": "c5.1(d)(ii)(A)",
+   "label": "5.1(d)(ii)(A)",
+   "parent": "c5.1(d)(ii)",
+   "at": "27|(A) a"
+  },
+  {
+   "id": "c5.1(d)(ii)(B)",
+   "label": "5.1(d)(ii)(B)",
+   "parent": "c5.1(d)(ii)",
+   "at": "28|(B) a"
+  },
+  {
+   "id": "c5.3.a",
+   "label": "5.3.a",
+   "parent": "c5.3",
+   "at": "31|a. the"
+  },
+  {
+   "id": "c5.3.b",
+   "label": "5.3.b",
+   "parent": "c5.3",
+   "at": "32|b. the"
+  },
+  {
+   "id": "c5.3.c",
+   "label": "5.3.c",
+   "parent": "c5.3",
+   "at": "33|c. upon"
+  },
+  {
+   "id": "c5.3.d",
+   "label": "5.3.d",
+   "parent": "c5.3",
+   "at": "34|d. The"
+  },
+  {
+   "id": "c6.1(a)",
+   "label": "6.1(a)",
+   "parent": "c6.1",
+   "at": "37|(a) use"
+  },
+  {
+   "id": "c6.1(b)",
+   "label": "6.1(b)",
+   "parent": "c6.1",
+   "at": "38|(b) except"
+  },
+  {
+   "id": "c6.1(c)",
+   "label": "6.1(c)",
+   "parent": "c6.1",
+   "at": "39|(c) use"
+  },
+  {
+   "id": "c6.4(a)",
+   "label": "6.4(a)",
+   "parent": "c6.4",
+   "at": "42|(a) information"
+  },
+  {
+   "id": "c6.4(b)",
+   "label": "6.4(b)",
+   "parent": "c6.4",
+   "at": "43|(b) all"
+  },
+  {
+   "id": "c6.4(c)",
+   "label": "6.4(c)",
+   "parent": "c6.4",
+   "at": "44|(c) all"
+  },
+  {
+   "id": "c6.4(d)",
+   "label": "6.4(d)",
+   "parent": "c6.4",
+   "at": "45|(d) terms"
+  },
+  {
+   "id": "c6.4(e)",
+   "label": "6.4(e)",
+   "parent": "c6.4",
+   "at": "46|(e) all"
+  },
+  {
+   "id": "c6.4(f)",
+   "label": "6.4(f)",
+   "parent": "c6.4",
+   "at": "48|(f) all"
+  },
+  {
+   "id": "c6.4(g)",
+   "label": "6.4(g)",
+   "parent": "c6.4",
+   "at": "49|(g) Confidential"
+  },
+  {
+   "id": "c6.4(h)",
+   "label": "6.4(h)",
+   "parent": "c6.4",
+   "at": "50|(h) is"
+  },
+  {
+   "id": "c6.4(i)",
+   "label": "6.4(i)",
+   "parent": "c6.4",
+   "at": "51|(i) becomes"
+  },
+  {
+   "id": "c6.4(j)",
+   "label": "6.4(j)",
+   "parent": "c6.4",
+   "at": "52|(j) the"
+  },
+  {
+   "id": "c10.1(a)",
+   "label": "10.1(a)",
+   "parent": "c10.1",
+   "at": "66|(a) any"
+  },
+  {
+   "id": "c10.1(b)",
+   "label": "10.1(b)",
+   "parent": "c10.1",
+   "at": "67|(b) any"
+  },
+  {
+   "id": "c21.1(a)",
+   "label": "21.1(a)",
+   "parent": "c21.1",
+   "at": "102|(a) \"Agreement"
+  },
+  {
+   "id": "c21.1(b)",
+   "label": "21.1(b)",
+   "parent": "c21.1",
+   "at": "103|(b) the"
+  },
+  {
+   "id": "c21.1(c)",
+   "label": "21.1(c)",
+   "parent": "c21.1",
+   "at": "105|(c) \"herein"
+  },
+  {
+   "id": "c21.1(d)",
+   "label": "21.1(d)",
+   "parent": "c21.1",
+   "at": "106|(d) a"
+  },
+  {
+   "id": "c21.1(e)",
+   "label": "21.1(e)",
+   "parent": "c21.1",
+   "at": "107|(e) a"
+  },
+  {
+   "id": "c21.1(f)",
+   "label": "21.1(f)",
+   "parent": "c21.1",
+   "at": "108|(f) a"
+  },
+  {
+   "id": "c21.1(g)",
+   "label": "21.1(g)",
+   "parent": "c21.1",
+   "at": "109|(g) where"
+  },
+  {
+   "id": "c21.1(h)",
+   "label": "21.1(h)",
+   "parent": "c21.1",
+   "at": "110|(h) all"
+  },
+  {
+   "id": "c21.1(i)",
+   "label": "21.1(i)",
+   "parent": "c21.1",
+   "at": "111|(i) time"
+  },
+  {
+   "id": "c21.1(j)",
+   "label": "21.1(j)",
+   "parent": "c21.1",
+   "at": "112|(j) in"
+  },
+  {
+   "id": "c21.1(k)",
+   "label": "21.1(k)",
+   "parent": "c21.1",
+   "at": "113|(k) references"
+  },
+  {
+   "id": "c21.1(l)",
+   "label": "21.1(l)",
+   "parent": "c21.1",
+   "at": "114|(l) the"
+  },
+  {
+   "id": "c21.1(m)",
+   "label": "21.1(m)",
+   "parent": "c21.1",
+   "at": "115|(m) unless"
+  },
+  {
+   "id": "c21.1(n)",
+   "label": "21.1(n)",
+   "parent": "c21.1",
+   "at": "116|(n) the"
+  },
+  {
+   "id": "c22.1(a)",
+   "label": "22.1(a)",
+   "parent": "c22.1",
+   "at": "117|(a) all"
+  },
+  {
+   "id": "c22.1(b)",
+   "label": "22.1(b)",
+   "parent": "c22.1",
+   "at": "118|(b) such"
+  },
+  {
+   "id": "cSA",
+   "label": "Schedule A",
+   "at": "125|SCHEDULE \"A\" TO"
+  },
+  {
+   "id": "cSA1",
+   "label": "Description of Consulting Services",
+   "heading": "Description of Consulting Services",
+   "at": "125|Description of Consulting Services",
+   "parent": "cSA"
+  },
+  {
+   "id": "cSA2",
+   "label": "Duties and Responsibilities",
+   "heading": "Duties and Responsibilities",
+   "at": "126|Duties and Responsibilities",
+   "parent": "cSA"
+  }
+ ],
+ "parties": [
+  {
+   "id": "co",
+   "name": "CORAL GOLD RESOURCES LTD.",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company"
+   ],
+   "at": "1|CORAL GOLD RESOURCES LTD.",
+   "standing": "contracting"
+  },
+  {
+   "id": "cn",
+   "name": "INTERMARK CAPITAL CORP.",
+   "kind": "company",
+   "role": "Consultant",
+   "aliases": [
+    "Consultant",
+    "lNTERMARK CAPlTAL CORP."
+   ],
+   "at": "2|INTERMARK CAPITAL CORP.",
+   "note": "The schedule misprints the name with a letter l for I.",
+   "standing": "contracting"
+  },
+  {
+   "id": "pr",
+   "name": "David Wolfin",
+   "kind": "person",
+   "role": "Principal",
+   "aliases": [
+    "Principal",
+    "Executive"
+   ],
+   "not_in": [
+    "Chief Executive Officer"
+   ],
+   "at": "4|David Wolfin",
+   "note": "Signs only for the Consultant, but is given duties by name. The schedule calls the same person 'the Executive' without defining it.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d_1",
+   "term": "1|Effective Date",
+   "meaning": "1|1st day of February, 2020",
+   "note": "Stated again in 21.1(n)."
+  },
+  {
+   "id": "d_2",
+   "term": "1|Company",
+   "meaning": "1|CORAL GOLD RESOURCES LTD.",
+   "party": "co"
+  },
+  {
+   "id": "d_3",
+   "term": "2|Consultant",
+   "meaning": "2|INTERMARK CAPITAL CORP.",
+   "party": "cn"
+  },
+  {
+   "id": "d_4",
+   "term": "4|Principal",
+   "meaning": "4|David Wolfin",
+   "party": "pr"
+  },
+  {
+   "id": "d_5",
+   "term": "9|Services",
+   "meaning": "9|advisory and consulting services >> from time to time"
+  },
+  {
+   "id": "d_6",
+   "term": "15|Consulting Fee",
+   "meaning": "15|basic remuneration >> per month"
+  },
+  {
+   "id": "d_7",
+   "term": "19|Term",
+   "meaning": "19|a period of five (5) years"
+  },
+  {
+   "id": "d_8",
+   "term": "25|Change of Control",
+   "meaning": "25|(i) any person >> of the Company or its successor"
+  },
+  {
+   "id": "d_9",
+   "term": "35|Affiliated Companies",
+   "meaning": "35|its affiliated companies"
+  },
+  {
+   "id": "d_10",
+   "term": "41|Confidential Information",
+   "meaning": "41|any information or knowledge >> available to the public",
+   "note": "Widened and narrowed by the list that follows."
+  },
+  {
+   "id": "d_11",
+   "term": "57|Works",
+   "meaning": "57|all discoveries, maps >> related to this Agreement"
+  },
+  {
+   "id": "d_12",
+   "term": "102#2|Agreement",
+   "meaning": "102|this Consulting Agreement"
+  },
+  {
+   "term": "108#1|consent",
+   "meaning": "108|a consent, notice or agreement, as the case may be >> party or parties thereto",
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew1"
+  },
+  {
+   "term": "108#1|agreement",
+   "meaning": "108|a consent, notice or agreement, as the case may be >> party or parties thereto",
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew2"
+  },
+  {
+   "term": "108#1|notice",
+   "meaning": "108|a consent, notice or agreement, as the case may be >> party or parties thereto",
+   "note": "one meaning shared by consent, notice and agreement",
+   "id": "dnew3"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x_1",
+   "kind": "condition",
+   "at": "23|in the event that there occurs a Change of Control"
+  },
+  {
+   "id": "x_25",
+   "kind": "condition",
+   "at": "22|by the Company electing to give the Consultant 3 months prior notice of such termination",
+   "note": "No opening word. The payment is due only if the Company uses this right."
+  },
+  {
+   "id": "x_2",
+   "kind": "condition",
+   "at": "23|if the Consultant so elects to terminate this Agreement"
+  },
+  {
+   "id": "x_3",
+   "kind": "condition",
+   "at": "29|On any termination of this Agreement under Section 5.l (a), (b), or (c)"
+  },
+  {
+   "id": "x_24",
+   "kind": "condition",
+   "at": "16|based on monthly invoices >> all paid receipts",
+   "note": "The expenses are paid against invoices and receipts."
+  },
+  {
+   "id": "x_4",
+   "kind": "exception",
+   "at": "37|without the prior written consent of the Company"
+  },
+  {
+   "id": "x_5",
+   "kind": "exception",
+   "at": "38|except in undertaking the Services"
+  },
+  {
+   "id": "x_6",
+   "kind": "exception",
+   "at": "39|other than in performing the Services"
+  },
+  {
+   "id": "x_7",
+   "kind": "condition",
+   "at": "40|Upon the termination of this Agreement",
+   "note": "any of these"
+  },
+  {
+   "id": "x_8",
+   "kind": "condition",
+   "at": "40|upon the Company's earlier request",
+   "note": "any of these"
+  },
+  {
+   "id": "x_9",
+   "kind": "condition",
+   "at": "52|the Consultant is required to disclose >> operation of law"
+  },
+  {
+   "id": "x_10",
+   "kind": "condition",
+   "at": "53|In such an event"
+  },
+  {
+   "id": "x_11",
+   "kind": "condition",
+   "at": "53|only after the Consultant shall have made >> confidential treatment"
+  },
+  {
+   "id": "x_12",
+   "kind": "condition",
+   "at": "60|upon request"
+  },
+  {
+   "id": "x_15",
+   "kind": "condition",
+   "at": "67|provided that the Consultant has not breached Section 9"
+  },
+  {
+   "id": "x_16",
+   "kind": "condition",
+   "at": "67|to the extent that such losses >> part of the Company"
+  },
+  {
+   "id": "x_17",
+   "kind": "condition",
+   "at": "70|in the event of a breach by the Consultant"
+  },
+  {
+   "id": "x_18",
+   "kind": "condition",
+   "at": "71|In the event of any such dispute"
+  },
+  {
+   "id": "x_19",
+   "kind": "condition",
+   "at": "79|if these amounts are not remitted"
+  },
+  {
+   "id": "x_20",
+   "kind": "exception",
+   "at": "84|Unless otherwise agreed to in writing by the parties"
+  },
+  {
+   "id": "x_21",
+   "kind": "exception",
+   "at": "85|except as otherwise agreed to by the Company"
+  },
+  {
+   "id": "x_22",
+   "kind": "exception",
+   "at": "87|without >> of all the parties"
+  },
+  {
+   "id": "x_23",
+   "kind": "condition",
+   "at": "96|on request by the other party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t_1",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "effective",
+   "at": "1|1st day of February, 2020"
+  },
+  {
+   "id": "t_2",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "deadline",
+   "at": "15|1st day of February, 2020"
+  },
+  {
+   "id": "t_3",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "deadline",
+   "at": "15|31st day of January, 2025"
+  },
+  {
+   "id": "t_4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "19|five (5) years"
+  },
+  {
+   "id": "t_5",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "expiry",
+   "at": "19|January 31, 2025"
+  },
+  {
+   "id": "t_6",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": "21|3 months"
+  },
+  {
+   "id": "t_7",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": "22|3 months"
+  },
+  {
+   "id": "t_8",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "deadline",
+   "at": "23|six (6) months"
+  },
+  {
+   "id": "t_9",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": "31|five year"
+  },
+  {
+   "id": "t_10",
+   "kind": "date",
+   "value": "2025-01-31",
+   "role": "expiry",
+   "at": "31|January 31, 2025"
+  },
+  {
+   "id": "t_11",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "34|30 days"
+  },
+  {
+   "id": "t_12",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": "54#1|one year"
+  },
+  {
+   "id": "t_13",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": "54#2|one year"
+  },
+  {
+   "id": "t_14",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "other",
+   "at": "99|fifth business day",
+   "note": "When mailed notice is deemed received."
+  },
+  {
+   "id": "t_15",
+   "kind": "date",
+   "value": "2020-02-01",
+   "role": "effective",
+   "at": "116|February 1, 2020"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l_1",
+   "relation": "during",
+   "anchor": "9#1|Term",
+   "at": "9|During the Term"
+  },
+  {
+   "id": "l_2",
+   "relation": "on",
+   "times": [
+    "t_2",
+    "t_3"
+   ],
+   "at": "15|commencing on the 1st day >> January, 2025",
+   "note": "Payable on the last day of each month between the two dates."
+  },
+  {
+   "id": "l_3",
+   "relation": "during",
+   "anchor": "18|term of this Agreement",
+   "at": "18|During the term of this Agreement"
+  },
+  {
+   "id": "l_4",
+   "relation": "before",
+   "anchor": "21|expiry of the Term",
+   "at": "21|prior to the expiry of the Term"
+  },
+  {
+   "id": "l_5",
+   "relation": "at_least_before",
+   "times": [
+    "t_6"
+   ],
+   "anchor": "21|such termination",
+   "at": "21|not less than 3 months prior notice of such termination"
+  },
+  {
+   "id": "l_6",
+   "relation": "at_least_before",
+   "times": [
+    "t_7"
+   ],
+   "anchor": "22|such termination",
+   "at": "22|3 months prior notice of such termination"
+  },
+  {
+   "id": "l_7",
+   "relation": "within",
+   "times": [
+    "t_8"
+   ],
+   "anchor": "23|effective date of such Change of Control",
+   "at": "23|within six (6) months of the effective date of such Change of Control"
+  },
+  {
+   "id": "l_8",
+   "relation": "within",
+   "at": "23|immediately"
+  },
+  {
+   "id": "l_14",
+   "relation": "within",
+   "times": [
+    "t_11"
+   ],
+   "anchor": "34|notice to the Consultant of such breach",
+   "at": "34|within 30 days after notice to the Consultant of such breach",
+   "note": "Cure period inside a ground for automatic termination, so no norm to link."
+  },
+  {
+   "id": "l_9",
+   "relation": "during",
+   "at": "37|during the Term or at any time thereafter",
+   "note": "Runs without end.",
+   "anchor": "37|Term"
+  },
+  {
+   "id": "l_10",
+   "relation": "within",
+   "at": "40|promptly"
+  },
+  {
+   "id": "l_11",
+   "relation": "before",
+   "at": "52|prompt prior written notice >> required disclosure",
+   "anchor": "52|such required disclosure"
+  },
+  {
+   "id": "l_12",
+   "relation": "during",
+   "times": [
+    "t_12"
+   ],
+   "anchor": "54#1|date of expiration or termination of this Agreement",
+   "at": "54|during the Term and for a period of one year >> termination of this Agreement"
+  },
+  {
+   "id": "l_13",
+   "relation": "during",
+   "anchor": "133|continuance of his employment",
+   "at": "133|during the continuance of his employment"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a_1",
+   "kind": "rate",
+   "value": "10000",
+   "currency": "CAD",
+   "per": "month",
+   "role": "fee",
+   "at": "15|$10,000 per month",
+   "note": "Canadian dollars under 21.1(m)."
+  },
+  {
+   "id": "a_2",
+   "kind": "formula",
+   "role": "termination payment",
+   "at": "22|annual Consulting Fee"
+  },
+  {
+   "id": "a_3",
+   "kind": "fixed",
+   "value": "750000",
+   "currency": "CAD",
+   "role": "termination payment",
+   "at": "23|CDN$750,000"
+  },
+  {
+   "id": "a_4",
+   "kind": "percent",
+   "value": "20",
+   "base": "25|combined voting power of the Company's then outstanding voting securities",
+   "role": "minimum threshold",
+   "at": "25|20%",
+   "note": "Minimum holding for a change of control."
+  },
+  {
+   "id": "a_5",
+   "kind": "percent",
+   "value": "50.1",
+   "base": "27|combined voting power of the voting securities >> merger or consolidation",
+   "role": "minimum threshold",
+   "at": "27|50.1 %"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n_1",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|provide to the Company >> from time to time",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_1"
+   ]
+  },
+  {
+   "id": "n_2",
+   "type": "obligation",
+   "trigger": "11|shall",
+   "action": "11|at all times and in all respects do its utmost >> welfareof the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_3",
+   "type": "obligation",
+   "trigger": "12#1|shall",
+   "action": "12|be subject to such supervision >> sole discretion",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_4",
+   "type": "obligation",
+   "trigger": "12#2|shall",
+   "action": "12|furnish regular reports >> requested by the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_5",
+   "type": "obligation",
+   "trigger": "13|shall",
+   "action": "13|provide its services to the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_6",
+   "type": "obligation",
+   "trigger": "15|will",
+   "action": "15|pay the Consultant basic remuneration for its services in the sum of $10,000 per month",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "deadlines": [
+    "l_2"
+   ],
+   "amounts": [
+    "a_1"
+   ],
+   "note": "Increments may be added as the Compensation Committee decides."
+  },
+  {
+   "id": "n_7",
+   "type": "obligation",
+   "trigger": "16#1|will",
+   "action": "16|pay to the Consultant all reasonable expenses >> in delivery of the Services",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_24"
+   ]
+  },
+  {
+   "id": "n_63",
+   "type": "obligation",
+   "trigger": "16#1|will",
+   "action": "16|harmonized sales taxes or goods and services taxes, as the case may be, in addition to the Consulting Fees",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "note": "Second object of 'will pay'."
+  },
+  {
+   "id": "n_8",
+   "type": "obligation",
+   "trigger": "16#2|will",
+   "action": "16|be remitted by the Consultant to the Canada Revenue Agency",
+   "bearers": [
+    "cn"
+   ],
+   "note": "Performed to the Canada Revenue Agency, which is not a party.",
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_9",
+   "type": "obligation",
+   "trigger": "18#1|shall",
+   "action": "18|provide its Services to the Company through its Principal",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_3"
+   ]
+  },
+  {
+   "id": "n_10",
+   "type": "obligation",
+   "trigger": "18#2|shall",
+   "action": "18|ensure that the Principal >> in a timely manner",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_3"
+   ]
+  },
+  {
+   "id": "n_11",
+   "type": "right",
+   "trigger": "21|can",
+   "action": "21|electing to give the Company >> such termination",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_5"
+   ],
+   "note": "'can be terminated ... by the Consultant electing to give'."
+  },
+  {
+   "id": "n_12",
+   "type": "right",
+   "trigger": "21|can",
+   "action": "22|electing to give the Consultant 3 months prior notice of such termination",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_6"
+   ],
+   "note": "The termination payment is its own duty."
+  },
+  {
+   "id": "n_64",
+   "type": "obligation",
+   "action": "22|a termination payment equal to the annual Consulting Fee",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_25"
+   ],
+   "amounts": [
+    "a_2"
+   ],
+   "note": "'along with a termination payment': no duty word. The right to end is separate."
+  },
+  {
+   "id": "n_13",
+   "type": "right",
+   "trigger": "21|can",
+   "action": "23|electing to give the Company notice",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_1"
+   ],
+   "deadlines": [
+    "l_4",
+    "l_7"
+   ]
+  },
+  {
+   "id": "n_14",
+   "type": "obligation",
+   "trigger": "23|will be immediately entitled to",
+   "action": "23|a termination payment equal to CDN$750,000",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_1",
+    "x_2"
+   ],
+   "deadlines": [
+    "l_8"
+   ],
+   "amounts": [
+    "a_3"
+   ],
+   "note": "Worded as an entitlement of the Consultant. The Company is the plain payer."
+  },
+  {
+   "id": "n_15",
+   "type": "right",
+   "trigger": "29|shall be",
+   "action": "29|exercisable in accordance with the terms >> such grants",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_3"
+   ],
+   "note": "The subject, outstanding stock options, comes before the trigger."
+  },
+  {
+   "id": "n_16",
+   "type": "prohibition",
+   "trigger": "37|shall not",
+   "action": "37|use or disclose >> Affiliated Companies",
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4"
+   ],
+   "deadlines": [
+    "l_9"
+   ]
+  },
+  {
+   "id": "n_17",
+   "type": "prohibition",
+   "trigger": "37|shall not",
+   "action": "38|remove or aid >> relating thereto",
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4",
+    "x_5"
+   ],
+   "deadlines": [
+    "l_9"
+   ]
+  },
+  {
+   "id": "n_18",
+   "type": "prohibition",
+   "trigger": "37|shall not",
+   "action": "39|use the Confidential Information for any purpose",
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_4",
+    "x_6"
+   ],
+   "deadlines": [
+    "l_9"
+   ]
+  },
+  {
+   "id": "n_19",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|exercise a reasonable degree >> inadvertent disclosure",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_20",
+   "type": "obligation",
+   "trigger": "39|agrees to",
+   "action": "39|take all reasonable steps >> of confidentiality",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_21",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|deliver to the Company >> possession or control",
+   "bearers": [
+    "cn",
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_7",
+    "x_8"
+   ],
+   "deadlines": [
+    "l_10"
+   ]
+  },
+  {
+   "id": "n_22",
+   "type": "obligation",
+   "trigger": "52|provided that",
+   "action": "52|provides prompt prior written notice >> taken in response",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_9"
+   ],
+   "deadlines": [
+    "l_11"
+   ],
+   "note": "A duty written as a proviso to an exclusion."
+  },
+  {
+   "id": "n_23",
+   "type": "obligation",
+   "trigger": "53#2|shall",
+   "action": "53|furnish only that portion >> required to disclose",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_10",
+    "x_11"
+   ],
+   "note": "The effort to get a protective order is read as a condition, not as a duty of its own."
+  },
+  {
+   "id": "n_24",
+   "type": "prohibition",
+   "trigger": "54|shall not",
+   "action": "54|offer employment to or solicit >> as applicable",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_12"
+   ]
+  },
+  {
+   "id": "n_25",
+   "type": "obligation",
+   "trigger": "58#1|will",
+   "action": "58|keep and maintain >> Works made",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_26",
+   "type": "obligation",
+   "trigger": "58#2|will",
+   "action": "58|be available at all times to the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_27",
+   "type": "obligation",
+   "trigger": "59|will",
+   "action": "59|assist the Company in obtaining >> assigned to the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_29",
+   "type": "obligation",
+   "trigger": "60|agrees",
+   "action": "60|execute all applications >> of the Company therein",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_12"
+   ],
+   "note": "Signing papers and doing further acts is one duty."
+  },
+  {
+   "id": "n_30",
+   "type": "obligation",
+   "trigger": "63|shall",
+   "action": "63|be in full compliance >> business ethics",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_31",
+   "type": "obligation",
+   "trigger": "65|shall",
+   "action": "65|indemnify and save harmless >> on the part of the Consultant in performing the Services",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "note": "The listed grounds (a) and (b) are part of the action."
+  },
+  {
+   "id": "n_32",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|indemnify and save harmless the Consultant >> performing the Services",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_15",
+    "x_16"
+   ]
+  },
+  {
+   "id": "n_33",
+   "type": "exemption",
+   "trigger": "68|shall",
+   "action": "68|be liable for any consequential loss >> character whatsoever",
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "note": "'Neither' stands away from 'shall'."
+  },
+  {
+   "id": "n_34",
+   "type": "right",
+   "trigger": "70|shall have",
+   "action": "70|the right to an injunction >> provisions of this Agreement",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_17"
+   ]
+  },
+  {
+   "id": "n_35",
+   "type": "right",
+   "trigger": "71|shall be entitled",
+   "action": "71|to a temporary or permanent injunction >> such dispute",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_18"
+   ]
+  },
+  {
+   "id": "n_36",
+   "type": "exemption",
+   "trigger": "71#2|shall",
+   "action": "71|be required from the Company in connection therewith",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ],
+   "conditions": [
+    "x_18"
+   ],
+   "note": "'no bond or other security shall be required'."
+  },
+  {
+   "id": "n_37",
+   "type": "right",
+   "trigger": "72|may",
+   "action": "72|have recourse to any one or more of its available rights and remedies as it shall see fit",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn"
+   ]
+  },
+  {
+   "id": "n_38",
+   "type": "exemption",
+   "trigger": "76|shall have no obligation whatsoever to",
+   "action": "76|pay or compensate >> under this Agreement",
+   "bearers": [
+    "co"
+   ],
+   "counterparties": [
+    "cn",
+    "pr"
+   ]
+  },
+  {
+   "id": "n_39",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|fully indemnify >> taxes or benefits",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_40",
+   "type": "obligation",
+   "trigger": "78|is solely responsible for",
+   "action": "78|the deduction and remissions >> under this Agreement",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_41",
+   "type": "obligation",
+   "trigger": "79|will",
+   "action": "79|indemnify and hold harmless >> defending such claims",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_19"
+   ]
+  },
+  {
+   "id": "n_42",
+   "type": "prohibition",
+   "trigger": "84|may not",
+   "action": "84|act as an agent of the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_20"
+   ]
+  },
+  {
+   "id": "n_43",
+   "type": "prohibition",
+   "trigger": "85|shall not",
+   "action": "85|commit or be entitled to commit >> whatsoever",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_21"
+   ]
+  },
+  {
+   "id": "n_44",
+   "type": "prohibition",
+   "trigger": "85|nor shall",
+   "action": "85|incur or be entitled to incur >> behalf of the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "conditions": [
+    "x_21"
+   ]
+  },
+  {
+   "id": "n_45",
+   "type": "prohibition",
+   "trigger": "87|shall",
+   "action": "87|be assigned",
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "conditions": [
+    "x_22"
+   ],
+   "note": "'Neither' stands away from 'shall'."
+  },
+  {
+   "id": "n_47",
+   "type": "obligation",
+   "trigger": "96|shall",
+   "action": "96|execute and deliver >> contemplated hereby",
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ],
+   "conditions": [
+    "x_23"
+   ],
+   "note": "Signing papers and doing further acts is one duty."
+  },
+  {
+   "id": "n_48",
+   "type": "obligation",
+   "trigger": "98#1|shall",
+   "action": "98|be in writing >> page to this Agreement",
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ]
+  },
+  {
+   "id": "n_49",
+   "type": "right",
+   "trigger": "100|may",
+   "action": "100|give from time to time written notice of change of address in the manner aforesaid",
+   "bearers": [
+    "co",
+    "cn"
+   ],
+   "counterparties": [
+    "cn",
+    "co"
+   ]
+  },
+  {
+   "id": "n_50",
+   "type": "obligation",
+   "trigger": "125|shall",
+   "action": "125|provide management and financial consulting services >> reporting to the Company",
+   "bearers": [
+    "cn"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_51",
+   "type": "obligation",
+   "trigger": "126#1|shall",
+   "action": "126|serve the Company >> Chief Executive Officer",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_52",
+   "type": "obligation",
+   "trigger": "126#2|shall",
+   "action": "126|report to the Board",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "note": "The Board is part of the Company."
+  },
+  {
+   "id": "n_53",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "126|actively engage >> established by the Board",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_54",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "127|provide overall direction >> goals and objectives",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_55",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "128|provide shareholder >> institutional relationships",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_56",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "129|make decisions >> desired results",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_57",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "130|create and sustain >> operating team",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_58",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "131|oversee the implementation >> protection policies",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_59",
+   "type": "obligation",
+   "trigger": "126|shall undertake and perform",
+   "action": "132|such other duties >> Chief Executive Officer",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_60",
+   "type": "obligation",
+   "trigger": "129|will be",
+   "action": "129|responsible and accountable for results",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ]
+  },
+  {
+   "id": "n_61",
+   "type": "obligation",
+   "trigger": "133|agrees",
+   "action": "133|devote sufficient working time >> such employment",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_13"
+   ]
+  },
+  {
+   "id": "n_62",
+   "type": "obligation",
+   "trigger": "133|agrees",
+   "action": "133|serve at all times >> interests of the Company",
+   "bearers": [
+    "pr"
+   ],
+   "counterparties": [
+    "co"
+   ],
+   "deadlines": [
+    "l_13"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r_1",
+   "relation": "refers_to",
+   "targets": [
+    "cSA"
+   ],
+   "at": "9|Schedule \"A\""
+  },
+  {
+   "id": "r_2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "25|this clause"
+  },
+  {
+   "id": "r_3",
+   "relation": "refers_to",
+   "targets": [
+    "c5.1(a)",
+    "c5.1(b)",
+    "c5.1(c)"
+   ],
+   "at": "29|Section 5.l (a), (b), or (c)",
+   "note": "Printed with a letter l for 1."
+  },
+  {
+   "id": "r_4",
+   "relation": "breach_of",
+   "targets": [
+    "c9"
+   ],
+   "at": "66|Section 9"
+  },
+  {
+   "id": "r_5",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "67|this Section 10"
+  },
+  {
+   "id": "r_6",
+   "relation": "breach_of",
+   "targets": [
+    "c9"
+   ],
+   "at": "67|Section 9"
+  },
+  {
+   "id": "r_7",
+   "relation": "refers_to",
+   "targets": [
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "at": "81|Sections 6 through 12, inclusive"
+  },
+  {
+   "id": "r_8",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": "81|this Section 13"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q_1",
+   "scope": "duty",
+   "duty": "n_30",
+   "norm": "n_31",
+   "at": "66|any breach of the Consultant's obligation in Section 9"
+  },
+  {
+   "id": "q_2",
+   "scope": "agreement",
+   "norm": "n_34",
+   "at": "70|in the event of a breach by the Consultant"
+  },
+  {
+   "id": "q_3",
+   "scope": "duty",
+   "duty": "n_40",
+   "norm": "n_41",
+   "at": "79|if these amounts are not remitted"
+  },
+  {
+   "id": "q_200",
+   "scope": "agreement",
+   "norm": "n_35",
+   "at": "70|in the event of a breach by the Consultant",
+   "note": "The injunction follows a dispute over that breach."
+  }
+ ]
+}

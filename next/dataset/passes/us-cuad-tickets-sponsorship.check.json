@@ -1,0 +1,25 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 95,
+ "not_shown": [
+  "d8",
+  "l2",
+  "n18",
+  "n29",
+  "t9",
+  "x4",
+  "x7",
+  "x8"
+ ],
+ "disputed": {
+  "n18": {
+   "why": "Later readers split on amounts: overstatement above 5% is the threshold that triggers the credit too / 5% is the overstatement trigger, not the Impressions credited",
+   "should": "\"five percent (5%)\" [18]"
+  },
+  "n29": {
+   "why": "Later readers split on type: prevailing party's costs fall on the other of two parties, the payer / prevailing party \"entitled to\" fees; payer not named: right",
+   "should": "obligation"
+  }
+ }
+}

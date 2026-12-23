@@ -42,7 +42,8 @@
     "Vendor"
    ],
    "at": "1|NETGEAR, Inc.",
-   "note": "Called Vendor in the second amendment"
+   "note": "Called Vendor in the second amendment",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -60,7 +61,8 @@
    "note": "Called Ingram in the second amendment",
    "not_in": [
     "Distributor Agreement"
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -232,15 +234,6 @@
     "l1"
    ],
    "note": "Exclusivity: the duty not to appoint others falls on NETGEAR"
-  },
-  {
-   "id": "n2",
-   "type": "obligation",
-   "trigger": "4#2|shall",
-   "action": "4|be attached to and made a part of this Agreement as Exhibit 4a",
-   "bearers": [],
-   "counterparties": [],
-   "note": "Passive; the text does not say who attaches the plan"
   },
   {
    "id": "n3",

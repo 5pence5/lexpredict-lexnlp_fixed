@@ -17,6 +17,37 @@ Added
 * ``get_cusip`` finds CINS codes, which begin with a letter.  ``get_ssns`` and
   ``get_us_phones`` accept non-breaking hyphens, and
   ``get_us_phones`` finds a number inside parentheses.
+* Identifiers and phone numbers are found in more of the forms that real
+  contracts use: an area code before a slash, a code run together with the next
+  word, a number whose label follows it on a cover page, and tables of patents
+  and trademarks.
+* English definition annotations carry the meaning of the term, how it is
+  defined, its aliases and its scope.  Condition annotations carry their kind,
+  the clause they introduce and the clause they govern.  Constraint annotations
+  carry an operator and the limit.  Many more trigger phrases are recognised.
+* A new definition model.  ``parser_ml_classifier`` is now a
+  ``DefinitionCandidateDetector``: ``load_compressed()`` loads the bundled JSON
+  model, annotations have the same shape as those of the rules, and texts over
+  127 words no longer fail.  ``definition_model_layered.skops.zip`` is no longer
+  bundled.  ``LayeredDefinitionDetector`` still reads models trained by users.
+* Conditions and constraints in German, Spanish and Portuguese, in
+  ``lexnlp.extract.{de,es,pt}.conditions`` and ``constraints``, with the same
+  fields as the English ones.
+* German, Spanish and Portuguese definitions are found by a new grammar, which
+  reads glossaries, operators such as "significa" and party labels such as
+  "nachfolgend", and gives the meaning, kind and aliases.  **Changed:** as in
+  English, ``coords`` now cover the term only and ``name`` has no quotation
+  marks.  Statements such as "the contract is void" are no longer definitions.
+  The ``make_*_definitions_parser`` functions still give the old results.
+* ``scripts/score_clauses.py`` and labelled contract passages in
+  ``benchmarks/labels`` measure all of this.
+* ``get_persons``, ``get_addresses`` and ``get_geopolitical`` use rules and
+  shipped name and place lists instead of the NLTK chunker and the address
+  classifier.  ``get_person_annotations`` and ``get_place_annotations`` are new,
+  and address annotations carry street, city, region, postcode and country.
+  Two people are no longer joined into one, a town is joined only with its own
+  state or country, and ``window`` no longer has an effect.  The earlier address
+  classifier is ``get_address_spans_by_classifier``.
 * An experimental lossless English legal-document hierarchy with exact source
   spans, conservative and statute profiles, composable structural, paragraph
   and sentence backends, and realised-tree manifests.  Every character of the
@@ -58,10 +89,18 @@ Added
   tenancies, grants, frameworks and data sharing agreements.
 * ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
   openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
+* ``lexnlp.nlp.en.segments.outline``: ``get_outline`` finds the clauses of a contract,
+  their headings and how they nest, and the title, table of contents, signature blocks and
+  attached schedules.  It reads the numbering as a sequence, so it also works where many
+  clauses share one line.  ``segment_document(..., structure_profile="contract")`` builds
+  the lossless hierarchy from it.
 
 Changed
 ~~~~~~~
 
+* Citations are found about twice as fast in court opinions and five times as
+  fast in contracts when eyecite is installed, with the same results.  A
+  citation after whitespace at the very start of a text is no longer missed.
 * Contract-type probabilities are calibrated.  The previous default model was so
   unsure of right answers that ``detect_contract_type`` almost never answered on
   full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
@@ -70,9 +109,26 @@ Changed
   ``is_contract`` first.
 * The contract-type predictor no longer trains a model on first use when the
   released one cannot be loaded.
+* ``get_titles`` gives the name of the document first, as ``get_outline`` finds it, and
+  gives each title once.
+* ``get_paragraph_spans`` and ``get_pages`` read the layout instead of asking a classifier.
+  Paragraphs are also found where a text has no blank lines, and pages by page numbers,
+  ruled lines and form feeds.  ``get_page_spans`` gives the positions.  The earlier versions
+  remain as ``get_model_paragraph_spans`` and ``get_model_pages``, and are used if
+  ``window_pre``, ``window_post`` or ``score_threshold`` is given.
+* ``get_sentence_span`` and the functions built on it now use NUPunkt (MIT, no
+  dependencies of its own) for full stops and LexNLP rules for layout.  Clause
+  numbers such as ``8.`` stay with their heading, a sentence continues over a
+  page break, and Windows line endings work.  The earlier splitter remains as
+  ``get_punkt_sentence_span``.  The default sentence backend identity of the
+  hierarchy is now ``lexnlp.sentences.get_sentence_span:v2``, so manifests and
+  chunk identities change.
 
 Security
 ~~~~~~~~
+
+* Sentence splitting takes linear time.  32 KB of widely spaced text took
+  several seconds.
 
 * Model downloads are verified against a reviewed manifest of SHA256 digests
   shipped in the package.  Previously the only integrity check was an optional

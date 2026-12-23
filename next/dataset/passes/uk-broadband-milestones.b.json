@@ -1,0 +1,2723 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "1|1. BACKGROUND",
+   "heading": "BACKGROUND"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "2|1.1 This",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.1.1",
+   "label": "1.1.1",
+   "at": "3|1.1.1 the",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1.2",
+   "label": "1.1.2",
+   "at": "4|1.1.2 the",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1.3",
+   "label": "1.1.3",
+   "at": "5|1.1.3 certain",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1.4",
+   "label": "1.1.4",
+   "at": "6|1.1.4 details",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1.5",
+   "label": "1.1.5",
+   "at": "9|1.1.5 the",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "10|2. MILESTONE",
+   "heading": "MILESTONE PAYMENTS"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "11|2.1 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "13|2.2 If",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2.1",
+   "at": "15|2.2.1 a",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2.2",
+   "at": "18|2.2.2 the",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.3",
+   "label": "2.2.3",
+   "at": "21|2.2.3 a",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.4",
+   "label": "2.2.4",
+   "at": "22|2.2.4 a",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2.5",
+   "label": "2.2.5",
+   "at": "23|2.2.5 a",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "24|2.3 Notwithstanding",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3.1",
+   "label": "2.3.1",
+   "at": "25|2.3.1 cumulative",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3.2",
+   "label": "2.3.2",
+   "at": "26|2.3.2 (cumulative",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3.3",
+   "label": "2.3.3",
+   "at": "28|2.3.3 cumulative",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": "29|2.4 Qualifying",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": "33|2.5 Qualifying",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "at": "35|2.6 Paragraphs",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "36|3. MILESTONE",
+   "heading": "MILESTONE PAYMENT CLAIMS"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "37|3.1 Where",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "40|3.2 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": "42|3.3 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3.1",
+   "label": "3.3.1",
+   "at": "43|3.3.1 the",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.2",
+   "label": "3.3.2",
+   "at": "44|3.3.2 a",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.3",
+   "label": "3.3.3",
+   "at": "45|3.3.3 the",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.4",
+   "label": "3.3.4",
+   "at": "47|3.3.4 Milestone",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.5",
+   "label": "3.3.5",
+   "at": "48|3.3.5 the",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.6",
+   "label": "3.3.6",
+   "at": "49|3.3.6 the",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.7",
+   "label": "3.3.7",
+   "at": "50|3.3.7 a",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.3.8",
+   "label": "3.3.8",
+   "at": "52|3.3.8 the",
+   "parent": "c3.3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": "54|3.4 Each",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": "55|3.5 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": "57|3.6 All",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "at": "58|3.7 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "at": "59|3.8 Only",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "at": "60|3.9 Where",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.9.1",
+   "label": "3.9.1",
+   "at": "62|3.9.1 where",
+   "parent": "c3.9"
+  },
+  {
+   "id": "c3.9.2",
+   "label": "3.9.2",
+   "at": "64|3.9.2 where",
+   "parent": "c3.9"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "at": "77|3.10 Without",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "at": "79|3.11 Following",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "82|4. MPC",
+   "heading": "MPC SUPPORTING DOCUMENTATION"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "83|4.1 Each",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.1.1",
+   "label": "4.1.1",
+   "at": "85|4.1.1 evidence",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.1(a)",
+   "label": "4.1.1(a)",
+   "at": "87|(a) falls",
+   "parent": "c4.1.1"
+  },
+  {
+   "id": "c4.1.1(b)",
+   "label": "4.1.1(b)",
+   "at": "89|(b) is",
+   "parent": "c4.1.1"
+  },
+  {
+   "id": "c4.1.2",
+   "label": "4.1.2",
+   "at": "90|4.1.2 evidence",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.2A",
+   "label": "4.1.2A",
+   "at": "93|4.1.2A NGA",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.2A(a)",
+   "label": "4.1.2A(a)",
+   "at": "97|4.1.2A(a) the",
+   "parent": "c4.1.2A"
+  },
+  {
+   "id": "c4.1.2A(b)",
+   "label": "4.1.2A(b)",
+   "at": "98|4.1.2A(b) the",
+   "parent": "c4.1.2A"
+  },
+  {
+   "id": "c4.1.2A(c)",
+   "label": "4.1.2A(c)",
+   "at": "99|4.1.2A(c) providing",
+   "parent": "c4.1.2A"
+  },
+  {
+   "id": "c4.1.3",
+   "label": "4.1.3",
+   "at": "104|4.1.3 all",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.3(a)",
+   "label": "4.1.3(a)",
+   "at": "105|(a) WIP",
+   "parent": "c4.1.3"
+  },
+  {
+   "id": "c4.1.3(b)",
+   "label": "4.1.3(b)",
+   "at": "106|(b) WIP",
+   "parent": "c4.1.3"
+  },
+  {
+   "id": "c4.1.4",
+   "label": "4.1.4",
+   "at": "107|4.1.4 signed",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.4(a)",
+   "label": "4.1.4(a)",
+   "at": "109|(a) the",
+   "parent": "c4.1.4"
+  },
+  {
+   "id": "c4.1.4(a)(i)",
+   "label": "4.1.4(a)(i)",
+   "at": "109|(i) any",
+   "parent": "c4.1.4(a)"
+  },
+  {
+   "id": "c4.1.4(a)(ii)",
+   "label": "4.1.4(a)(ii)",
+   "at": "109|(ii) more",
+   "parent": "c4.1.4(a)"
+  },
+  {
+   "id": "c4.1.4(b)",
+   "label": "4.1.4(b)",
+   "at": "111|(b) the",
+   "parent": "c4.1.4"
+  },
+  {
+   "id": "c4.1.5",
+   "label": "4.1.5",
+   "at": "113|4.1.5 signed",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.1.6",
+   "label": "4.1.6",
+   "at": "116|4.1.6 signed",
+   "parent": "c4.1"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "120|4.2 In",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "121|4.3 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "124|5. PROJECT",
+   "heading": "PROJECT ACCOUNTS AND FINANCIAL RECORDS"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "125|5.1 The",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.1.1",
+   "label": "5.1.1",
+   "at": "127|5.1.1 a",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.2",
+   "label": "5.1.2",
+   "at": "129|5.1.2 a",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.3",
+   "label": "5.1.3",
+   "at": "130|5.1.3 details",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.4",
+   "label": "5.1.4",
+   "at": "132|5.1.4 supporting",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.1.5",
+   "label": "5.1.5",
+   "at": "133|5.1.5 actual",
+   "parent": "c5.1"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "134|5.2 The",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2.1",
+   "label": "5.2.1",
+   "at": "135|5.2.1 prepared",
+   "parent": "c5.2"
+  },
+  {
+   "id": "c5.2.2",
+   "label": "5.2.2",
+   "at": "138|5.2.2 subject",
+   "parent": "c5.2"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "139|5.3 Within",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "141|5.4 The",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "142|6. SUPPLIER",
+   "heading": "SUPPLIER AUDIT AND FINANCIAL CONTROL"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "143|6.1 The",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "144|6.2 As",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "147|6.3 Paragraphs",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3.1",
+   "label": "6.3.1",
+   "at": "148|6.3.1 12",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c6.3.2",
+   "label": "6.3.2",
+   "at": "150|6.3.2 in",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "151|7. PROJECT",
+   "heading": "PROJECT MODEL OUTPUTS"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "152|7.1 The",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "at": "153|7.1.1 contains",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "at": "154|7.1.2 calculates",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.3",
+   "label": "7.1.3",
+   "at": "155|7.1.3 calculates",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "at": "156|7.2 Where",
+   "parent": "c7"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "160|8. DEPLOYMENT",
+   "heading": "DEPLOYMENT COMPLETION"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "161|8.1 Notwithstanding",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "165|8.2 Where",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2.1",
+   "label": "8.2.1",
+   "at": "167|8.2.1 the",
+   "parent": "c8.2"
+  },
+  {
+   "id": "c8.2.2",
+   "label": "8.2.2",
+   "at": "169|8.2.2 where",
+   "parent": "c8.2"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "173|9. OVER-SUBSIDY",
+   "heading": "OVER-SUBSIDY CLAW-BACK: POST IMPLEMENTATION"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "174|9.1 At",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "175|9.2 At",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.3",
+   "label": "9.3",
+   "at": "187|9.3 Exposure",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.4",
+   "label": "9.4",
+   "at": "192|9.4 At",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.5",
+   "label": "9.5",
+   "at": "196|9.5 At",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.3(i)",
+   "label": "9.3(i)",
+   "at": "190|(i) the Project",
+   "parent": "c9.3"
+  },
+  {
+   "id": "c9.3(ii)",
+   "label": "9.3(ii)",
+   "at": "190|(ii)",
+   "parent": "c9.3"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "201|10. OVER-SUBSIDY",
+   "heading": "OVER-SUBSIDY CLAW-BACK: ADDITIONAL SERVICES"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "202|10.1 At",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "204|10.2 At",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "at": "212|10.3 At",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "at": "218|10.4 For",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.4.1",
+   "label": "10.4.1",
+   "at": "220|10.4.1 The",
+   "parent": "c10.4"
+  },
+  {
+   "id": "c10.4.2",
+   "label": "10.4.2",
+   "at": "221|10.4.2 As",
+   "parent": "c10.4"
+  },
+  {
+   "id": "c10.4.2(i)",
+   "label": "10.4.2(i)",
+   "at": "221|(i) the extent",
+   "parent": "c10.4.2"
+  },
+  {
+   "id": "c10.4.2(ii)",
+   "label": "10.4.2(ii)",
+   "at": "221|(ii) the Commission",
+   "parent": "c10.4.2"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "224|11. NEGATIVE",
+   "heading": "NEGATIVE CLAWBACK SUM"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "229|12. LIABILITY",
+   "heading": "LIABILITY IN AUDITED ACCOUNTS"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "233|13. CONTINGENCY",
+   "heading": "CONTINGENCY"
+  },
+  {
+   "id": "cAppendix 1",
+   "label": "Appendix 1",
+   "at": "235|APPENDIX 1",
+   "heading": "MILESTONE PAYMENTS"
+  },
+  {
+   "id": "cAppendix 2",
+   "label": "Appendix 2",
+   "at": "238|APPENDIX 2",
+   "heading": "QUALIFYING CAPITAL EXPENDITURE CATEGORIES"
+  },
+  {
+   "id": "cAppendix 2(i)",
+   "label": "Appendix 2(i)",
+   "at": "241|(i) can",
+   "parent": "cAppendix 2"
+  },
+  {
+   "id": "cAppendix 2(ii)",
+   "label": "Appendix 2(ii)",
+   "at": "241|(ii) is incremental",
+   "parent": "cAppendix 2"
+  },
+  {
+   "id": "cAppendix 2(iii)",
+   "label": "Appendix 2(iii)",
+   "at": "242|(iii) is incurred",
+   "parent": "cAppendix 2"
+  },
+  {
+   "id": "cAppendix 2(iii)(alternative)",
+   "label": "Appendix 2(iii)(alternative)",
+   "at": "242|(iii) is directly",
+   "parent": "cAppendix 2"
+  },
+  {
+   "id": "cAppendix 2(iv)",
+   "label": "Appendix 2(iv)",
+   "at": "242|(iv) is capable",
+   "parent": "cAppendix 2"
+  },
+  {
+   "id": "cAppendix 3",
+   "label": "Appendix 3",
+   "at": "255|APPENDIX 3",
+   "heading": "QUALIFYING OPERATING EXPENDITURE CATEGORIES"
+  },
+  {
+   "id": "cAppendix 3(i)",
+   "label": "Appendix 3(i)",
+   "at": "259|(i) is incremental",
+   "parent": "cAppendix 3"
+  },
+  {
+   "id": "cAppendix 3(ii)",
+   "label": "Appendix 3(ii)",
+   "at": "260|(ii) can",
+   "parent": "cAppendix 3"
+  },
+  {
+   "id": "cAppendix 3(iii)",
+   "label": "Appendix 3(iii)",
+   "at": "260|(iii) is incurred",
+   "parent": "cAppendix 3"
+  },
+  {
+   "id": "cAppendix 3(iv)",
+   "label": "Appendix 3(iv)",
+   "at": "261|(iv) is directly",
+   "parent": "cAppendix 3"
+  },
+  {
+   "id": "cAppendix 3(iv)(alternative)",
+   "label": "Appendix 3(iv)(alternative)",
+   "at": "261|(iv) is not capable",
+   "parent": "cAppendix 3"
+  },
+  {
+   "id": "cAppendix 4",
+   "label": "Appendix 4",
+   "at": "274|APPENDIX 4",
+   "heading": "NON-QUALIFYING CAPITAL EXPENDITURE CATEGORIES"
+  },
+  {
+   "id": "cAppendix 4(i)",
+   "label": "Appendix 4(i)",
+   "at": "278|(i) is directly",
+   "parent": "cAppendix 4"
+  },
+  {
+   "id": "cAppendix 4(ii)",
+   "label": "Appendix 4(ii)",
+   "at": "279|(ii) is incremental",
+   "parent": "cAppendix 4"
+  },
+  {
+   "id": "cAppendix 4(iii)",
+   "label": "Appendix 4(iii)",
+   "at": "279|(iii) can",
+   "parent": "cAppendix 4"
+  },
+  {
+   "id": "cAppendix 4(iv)",
+   "label": "Appendix 4(iv)",
+   "at": "279|(iv) is incurred",
+   "parent": "cAppendix 4"
+  },
+  {
+   "id": "cAppendix 4(v)",
+   "label": "Appendix 4(v)",
+   "at": "279|(v) is capable",
+   "parent": "cAppendix 4"
+  },
+  {
+   "id": "cAppendix 5",
+   "label": "Appendix 5",
+   "at": "283|APPENDIX 5",
+   "heading": "NON-QUALIFYING OPERATING EXPENDITURE CATEGORIES"
+  },
+  {
+   "id": "cAppendix 5(i)",
+   "label": "Appendix 5(i)",
+   "at": "288|(i) is directly",
+   "parent": "cAppendix 5"
+  },
+  {
+   "id": "cAppendix 5(ii)",
+   "label": "Appendix 5(ii)",
+   "at": "289|(ii) is incremental",
+   "parent": "cAppendix 5"
+  },
+  {
+   "id": "cAppendix 5(iii)",
+   "label": "Appendix 5(iii)",
+   "at": "290|(iii) can",
+   "parent": "cAppendix 5"
+  },
+  {
+   "id": "cAppendix 5(iv)",
+   "label": "Appendix 5(iv)",
+   "at": "290|(iv) is incurred",
+   "parent": "cAppendix 5"
+  },
+  {
+   "id": "cAppendix 5(v)",
+   "label": "Appendix 5(v)",
+   "at": "290|(v) is not capable",
+   "parent": "cAppendix 5"
+  },
+  {
+   "id": "cAppendix 6",
+   "label": "Appendix 6",
+   "at": "299|APPENDIX 6",
+   "heading": "EXCLUDED EXPENDITURE CATEGORIES"
+  },
+  {
+   "id": "cAppendix 7",
+   "label": "Appendix 7",
+   "at": "349|APPENDIX 7",
+   "heading": "MILESTONE COMPLETION CERTIFICATE"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Supplier",
+   "kind": "company",
+   "role": "Supplier",
+   "at": "11|Supplier"
+  },
+  {
+   "id": "p2",
+   "name": "Authority",
+   "kind": "public_body",
+   "role": "Authority",
+   "aliases": [
+    "AUTHORITY"
+   ],
+   "at": "31|Authority",
+   "not_in": [
+    "Programme Authority"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Programme Authority",
+   "kind": "public_body",
+   "role": "Programme Authority",
+   "at": "56|Programme Authority"
+  },
+  {
+   "id": "p4",
+   "name": "Regulatory Body",
+   "kind": "public_body",
+   "role": "Regulatory Body",
+   "at": "79|Regulatory Body"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "92#1|incurred",
+   "meaning": "92|the circumstances in paragraph 4.1.2A are satisfied",
+   "note": "deeming rule given with a quoted word"
+  },
+  {
+   "id": "d2",
+   "term": "70|C",
+   "meaning": "70|the amount of credit"
+  },
+  {
+   "id": "d3",
+   "term": "71|O",
+   "meaning": "71|the overpayment"
+  },
+  {
+   "id": "d4",
+   "term": "72|Interest rate",
+   "meaning": "72|an annual rate >> Financial Times"
+  },
+  {
+   "id": "d5",
+   "term": "74|T",
+   "meaning": "74|the number of days >> other Party"
+  },
+  {
+   "id": "d6",
+   "term": "178|Cumulative Sum",
+   "meaning": "177|the sum of the cumulative actual Take-up per >> Project Period"
+  },
+  {
+   "id": "d7",
+   "term": "179|Net Additional Take-up",
+   "meaning": "179|the difference"
+  },
+  {
+   "id": "d8",
+   "term": "207|Net Additional Service Revenue",
+   "meaning": "207|the difference"
+  },
+  {
+   "id": "d9",
+   "term": "240|Qualifying Capital Expenditure",
+   "meaning": "240|that capital expenditure >> under this Contract"
+  },
+  {
+   "id": "d10",
+   "term": "257|Qualifying Operating Expenditure",
+   "meaning": "257|that operating expenditure >> Contract"
+  },
+  {
+   "id": "d11",
+   "term": "276|Non-Qualifying Capital Expenditure",
+   "meaning": "276|that capital expenditure >> under this Contract"
+  },
+  {
+   "id": "d12",
+   "term": "285|Non-Qualifying Operating Expenditure",
+   "meaning": "285|that operating expenditure >> (actual)"
+  },
+  {
+   "id": "d13",
+   "term": "301|Excluded Expenditure",
+   "meaning": "301|that expenditure which >> of this Contract"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "29|other than that falling within the scope of paragraph >> 2.5"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "37|Where the Authority has issued >> Milestone"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "58|if it complies with the provisions of this Contract"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "58|Where any MPC is identified >> provisions of this Contract"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "59|unless otherwise agreed by the Authority"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "60|Where either Party identifies >> been achieved)"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "62|where the next planned MPC payment date >> of the overpayment"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "64|where no further MPC payments >> of the overpayment"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "66|At the Authority’s discretion"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "66|where the overpayment is due to a Default of the >> Supplier"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "77|where the Authority has reasonable grounds >> any MPC"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "99|providing a minimum of 90 days >> relevant MPC"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "100|If no such evidence can be provided"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "100|if the Authority requests a refunding of the payment made by the Authority"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "103|If subsequently the Supplier provides evidence >> to the Subcontractors"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "139|On expiry or termination of this >> Contract"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "145|In such circumstances"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "156|Where the forecast NGA Network >> Project Model"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "165|Where at the Full Service Commencement Date >> in the Project Model"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "169|where, following completion >> in the Project Model"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "225|Where any of the calculations >> those provisions"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "230|Where at any Take-up Review Point >> under those paragraphs"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "2",
+   "unit": "quarter",
+   "role": "deadline",
+   "at": "31|second Quarter"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40|30 calendar days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": "59|30 day"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "other",
+   "at": "62|90 days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "other",
+   "at": "65|90 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "7",
+   "unit": "year",
+   "role": "period",
+   "at": "76|7 years"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "15",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "78|15 Working Days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "other",
+   "at": "99|90 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "139|30 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "139|12 months"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": "148|12 months"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "24",
+   "unit": "month",
+   "role": "period",
+   "at": "150|24 months"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "167|20 Working Days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "171|20 Working Days"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "195|20 Working Days"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "199|20 >> Working Days"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "211|20 Working Days"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "217|20 Working Days"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "10",
+   "unit": "business_day",
+   "role": "period",
+   "at": "222|10 Working Days"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "20",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "227|20 Working >> Days"
+  },
+  {
+   "id": "t21",
+   "kind": "date",
+   "role": "signature",
+   "at": "354|Date"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "times": [
+    "t1"
+   ],
+   "anchor": "31|the Quarter in which >> issued by the Authority",
+   "at": "31|by the end of the second Quarter >> issued by the Authority"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "anchor": "33|the Quarter in which the relevant cost is incurred",
+   "at": "33|by the end of the Quarter >> cost is incurred"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "40|receipt of >> Schedule 5.1",
+   "at": "40|within 30 calendar days of receipt of >> Schedule 5.1"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "41|in a timely fashion"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "at": "58|promptly"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "65|promptly"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "78|receiving that Authority request",
+   "at": "78|within 15 Working Days of receiving that Authority request"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "anchor": "79|successful completion >> Payment Claim",
+   "at": "79|Following successful completion >> Payment Claim"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "100|as soon as reasonably practical"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": "139|each anniversary of the Effective Date",
+   "at": "139|Within 30 days of each anniversary of the Effective Date"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "146|as soon as is reasonably practical"
+  },
+  {
+   "id": "l12",
+   "relation": "until",
+   "anchor": "161|the Full Service Commencement Date is Achieved",
+   "at": "161|up to the end of the Quarter >> is Achieved"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": "167|receipt of the final MPC",
+   "at": "167|within 20 Working Days of receipt of the final MPC"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": "172|Authority issuing >> Completion Certificate",
+   "at": "171|within 20 Working Days of the >> Completion Certificate"
+  },
+  {
+   "id": "l15",
+   "relation": "on",
+   "anchor": "174|each Take-up Review Point",
+   "at": "174|At each Take-up Review Point"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "anchor": "175|each Take-up Review Point",
+   "at": "175|At each Take-up Review Point"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": "195|the Take-up Review Point",
+   "at": "194|within >> Take-up Review Point"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "times": [
+    "t16"
+   ],
+   "anchor": "200|the final Take-up Review Point",
+   "at": "199|within 20 >> Take-up Review Point"
+  },
+  {
+   "id": "l19",
+   "relation": "on",
+   "anchor": "202|each Additional Service Review Point",
+   "at": "202|At each Additional Service Review Point"
+  },
+  {
+   "id": "l20",
+   "relation": "on",
+   "anchor": "204|each Additional Service Review Point",
+   "at": "204|At each Additional Service Review Point"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "times": [
+    "t17"
+   ],
+   "at": "211|within 20 Working Days"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "times": [
+    "t18"
+   ],
+   "at": "217|within 20 Working Days"
+  },
+  {
+   "id": "l23",
+   "relation": "on",
+   "anchor": "218|each >> Additional Service Review Point",
+   "at": "218|at each >> Additional Service Review Point"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "times": [
+    "t20"
+   ],
+   "at": "227|within 20 Working >> Days"
+  },
+  {
+   "id": "l25",
+   "relation": "within",
+   "at": "231|in accordance with the corresponding re-payment timings noted in paragraphs 9 or 10"
+  },
+  {
+   "id": "l26",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "anchor": "99|payment of the relevant MPC",
+   "at": "99|a minimum of 90 days has elapsed since payment of the relevant MPC"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "cap",
+   "at": "24|lower of the >> Capital Expenditure for Achieved Milestones"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "interest",
+   "at": "68|C = O >> (T • 365))"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "role": "interest",
+   "at": "72|2% above the Bank of England base rate",
+   "value": "2",
+   "per": "year"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "repayment",
+   "at": "167|the difference between >> in the Project Model"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "repayment",
+   "at": "169|any further difference between >> in the Project Model"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "share",
+   "at": "189|Net Additional Take-up x >> at that time)"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "share",
+   "at": "193|Exposure to claw-back >> to the Authority"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "role": "share",
+   "at": "197|Exposure to claw-back >> to the Authority"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "role": "share",
+   "at": "208|Net Additional Service Revenue x A% >> Authority"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "role": "share",
+   "at": "208|A%",
+   "base": "208|Net Additional Service Revenue"
+  },
+  {
+   "id": "a11",
+   "kind": "formula",
+   "role": "share",
+   "at": "214|Net Additional Service Revenue x >> Authority"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "role": "share",
+   "at": "215|A%",
+   "base": "214|Net Additional Service Revenue"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "24|shall in any event only be entitled to",
+   "action": "24|claim the lower >> Capital Expenditure for Achieved Milestones",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "30|may only",
+   "action": "30|be claimed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "31|may only",
+   "action": "31|be counted within the mechanisms under this Schedule 5.1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "exemption",
+   "trigger": "32|cannot",
+   "action": "32|be claimed from the Authority >> Schedule 5.1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "time-barred expenditure; 'Any such ... not claimed within that period' is the subject"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": "33#1|may only",
+   "action": "33|be claimed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "33#2|may only",
+   "action": "33|be counted within the mechanisms under this Schedule 5.1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": "34|cannot",
+   "action": "34|be claimed from the Authority >> Schedule 5.1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "38|shall be entitled to",
+   "action": "38|claim (subject >> requirements of this Schedule",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|make payment to the Supplier",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|consider and verify MPCs",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "42|shall",
+   "action": "42|ensure that each MPC contains the following information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "54|shall",
+   "action": "54|at all times be accompanied >> properly payable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "55|shall",
+   "action": "55|submit all MPCs >> Programme Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "56|may",
+   "action": "56|reasonably specify",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "57#1|shall",
+   "action": "57|be expressed in Pounds Sterling >> in writing",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "58#1|shall",
+   "action": "58|only regard an MPC as valid",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "58#2|shall",
+   "action": "58|return the deficient MPC >> identifying the deficiencies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "58#3|shall",
+   "action": "58|issue a replacement MPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|take place in any 30 day period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "note": "limit of one submission per 30 days"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "62|reduce the claim for the next MPC >> payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "65|issue a refund for that overpayment to the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x8"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "67|shall",
+   "action": "67|also include an interest rate based uplift",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "amounts": [
+    "a2",
+    "a3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "77|may",
+   "action": "77|request that the Supplier >> paragraph 4.1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|be provided by the >> Supplier",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "79|shall",
+   "action": "79|issue to the >> to this Schedule",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "83|shall",
+   "action": "83|be provided together with >> Documentation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "99|may",
+   "action": "99|subsequently request >> to the Subcontractors",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l26"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "100|shall",
+   "action": "100|refund",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "101|to be",
+   "action": "101|notified to the Supplier by the >> Authority",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "103|will",
+   "action": "103|then be re-paid by the Authority to the Supplier",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "120|shall",
+   "action": "120|be of sufficient detail >> validity of the MPC",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "121|must",
+   "action": "121|separately identify >> this Schedule 5.1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "125|shall",
+   "action": "125|maintain separate summary Project Accounts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "126|shall",
+   "action": "126|include",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "contents of the Project Accounts, 5.1.1 to 5.1.5"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "135|prepared on a basis >> audit standards",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "138|subject to the Supplier's own internal and external audit procedures",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "139|shall",
+   "action": "139|submit to the Authority >> of the Supplier",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "140|shall",
+   "action": "140|prepare an equivalent copy >> paragraph 5.3",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "141#1|shall",
+   "action": "141|maintain accounting records >> Clause 37",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "141#2|shall",
+   "action": "141|include, original invoices >> electronic form",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "143|shall",
+   "action": "143|ensure that all public subsidy >> audit processes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "right",
+   "trigger": "145|may",
+   "action": "145|undertake reviews >> under this Contract",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "right",
+   "trigger": "146|may",
+   "action": "146|require the Supplier >> paragraph 4.1)",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "152|shall",
+   "action": "153|contains the details >> Deployment Period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "152|shall",
+   "action": "154|calculates a Project Investment Ratio",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "152|shall",
+   "action": "155|calculates a Project Unit Margin",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "156|shall",
+   "action": "156|require an appropriate reduction >> Project Model",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "right",
+   "trigger": "161|can only",
+   "action": "161|be submitted by the Supplier",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "right",
+   "trigger": "162|may",
+   "action": "162|be submitted after that date >> of this paragraph",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "exemption",
+   "trigger": "163|cannot",
+   "action": "163|be claimed from the Authority >> Schedule 5.1",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "167|shall",
+   "action": "167|pay directly to the Authority >> in the Project Model",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "171|shall",
+   "action": "171|pay any such residual balance directly to the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19",
+    "x20"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [
+    "a5"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "174|shall",
+   "action": "174|perform an assessment of Take-up >> paragraph 9.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "175#1|shall",
+   "action": "175|submit updated Project Accounts >> per Project Period",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "194|shall",
+   "action": "194|be repaid direct to the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "amounts": [
+    "a6",
+    "a7"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "199|shall",
+   "action": "199|be repaid direct to the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "amounts": [
+    "a8"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "202|shall",
+   "action": "202|perform an assessment >> paragraph 10.2",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l19"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "204|shall",
+   "action": "204|submit updated Project >> to this Contract",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "210#1|shall",
+   "action": "210|be shall be repaid direct to the >> Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [
+    "a9",
+    "a10"
+   ],
+   "note": "'shall be' printed twice"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "217|shall",
+   "action": "217|be repaid direct to the Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "amounts": [
+    "a11",
+    "a12"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "220|shall",
+   "action": "220|provide to the Authority details >> that margin",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "227|shall",
+   "action": "227|be refunded by the Authority directly to the Supplier",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "231|shall",
+   "action": "231|re-pay that higher amount",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "11|Schedule 4.1",
+   "external": true
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix 1"
+   ],
+   "at": "12|Appendix 1"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "at": "16|paragraph 8 of Schedule 4.1",
+   "external": true
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "19|paragraph 10 of Schedule 4.1",
+   "external": true
+  },
+  {
+   "id": "r5",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2"
+   ],
+   "at": "24|paragraph 2"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2.5"
+   ],
+   "at": "29|paragraph >> 2.5"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c2.4",
+    "c2.5"
+   ],
+   "at": "35|Paragraphs 2.4 and 2.5"
+  },
+  {
+   "id": "r8",
+   "relation": "subject_to",
+   "targets": [
+    "c8.1"
+   ],
+   "at": "35|paragraph 8.1"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix 1"
+   ],
+   "at": "45|Appendix 1"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c3.9"
+   ],
+   "at": "76|paragraph 3.9"
+  },
+  {
+   "id": "r11",
+   "relation": "notwithstanding",
+   "targets": [
+    "c3.9"
+   ],
+   "at": "77|paragraph 3.9"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": "77|paragraph 4.1"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix 7"
+   ],
+   "at": "80|Appendix 7"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c3.9",
+    "c3.10"
+   ],
+   "at": "79|paragraph 3.9, >> 3.10"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1.2A"
+   ],
+   "at": "92|paragraph 4.1.2A"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c5.3"
+   ],
+   "at": "140|paragraph 5.3"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "141|Clause 37",
+   "external": true
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c4.1"
+   ],
+   "at": "146|paragraph 4.1"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "c3.10",
+    "c6.2"
+   ],
+   "at": "147|Paragraphs 3.10 and 6.2"
+  },
+  {
+   "id": "r20",
+   "relation": "notwithstanding",
+   "targets": [
+    "c2.4",
+    "c2.5"
+   ],
+   "at": "161|paragraphs 2.4 and 2.5"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c8.1"
+   ],
+   "at": "163#1|this paragraph"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c8.1"
+   ],
+   "at": "163#2|this paragraph"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c9.2"
+   ],
+   "at": "174|paragraph 9.2"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c10.2"
+   ],
+   "at": "186|paragraph 10.2",
+   "note": "printed in 9.2, probably meaning 9.2"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c10.2"
+   ],
+   "at": "203|paragraph 10.2"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "c10.2",
+    "c10.3"
+   ],
+   "at": "218|paragraphs 10.2 and 10.3"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c9",
+    "c10"
+   ],
+   "at": "225|paragraphs 9 or 10"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "c9",
+    "c10"
+   ],
+   "at": "230|paragraphs 9 >> or 10"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "c9",
+    "c10"
+   ],
+   "at": "231|paragraphs 9 or 10"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix 5(i)"
+   ],
+   "at": "273|point (i) of Appendix 5"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "at": "308|Clause 10",
+   "external": true
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "at": "310|Clause 10",
+   "external": true
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n17",
+   "at": "58|not conforming to the provisions of this Contract"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n18",
+   "at": "58|not conforming to the provisions of this Contract"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n22",
+   "at": "66|the overpayment is due to a Default of the >> Supplier"
+  }
+ ]
+}

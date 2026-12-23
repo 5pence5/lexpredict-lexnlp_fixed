@@ -1,0 +1,1643 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-herimports-maintenance",
+ "language": "en",
+ "title": "HerImports 20161018 8-KA EX-10.14 9765707 EX-10.14 Maintenance Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "website maintenance",
+ "split": "dev",
+ "group": "cuad-herimports",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "58a3602dd88ac590b470ca3fa7942fd838e1445c9d1e71a86a9ea3e00a33b83e",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "EXTENSION OF SERVICE AGREEMENT",
+   "at": {
+    "start": 856,
+    "end": 1043,
+    "quote": "1. EXTENSION OF SERVICE AGREEMENT. Subject to all other terms and conditions set forth herein, as of the date of this agreement, LEADER maintain the software for an additional five years."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "COMPENSATION TO LEADER",
+   "at": {
+    "start": 1046,
+    "end": 1215,
+    "quote": "2. COMPENSATION TO LEADER. The compensation to LEADER shall be: 3,000,000 shares of EZJR's unregistered restricted common stock which shall be issuable upon the closing;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "LEADER' REPRESENTATIONS AND WARRANTIES",
+   "at": {
+    "start": 1218,
+    "end": 3357,
+    "quote": "3. LEADER' REPRESENTATIONS AND WARRANTIES. LEADER represents and warrants to EZJR as follows:   A. LEADER is a corporation duly organized, validly existing, and in good standing under the laws of the Nevada. Leader has all requisite corporate power and authority to enter into this Agreement and perform its obligations hereunder.   B. The execution, delivery, and performance of this Agreement has been duly authorized and approved by the Board of Directors of LEADER, and this Agreement constitutes a valid and binding Agreement of LEADER in accordance with its terms.   C. LEADER has not employed any broker or finder in connection with the transaction contemplated by this Agreement and has taken no action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment.   D. LEADER has not employed any broker or finder in connection with the transactions contemplated by this Agreement, or taken action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment.\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016\n\n\n\n\n\n        F. The execution and delivery of this Agreement by LEADER and the consummation of the contemplated transactions, will not result in the creation or imposition of any valid lien, charge, or encumbrance on any of the Assets, and will not require the authorization, consent, or approval of any third party, including any governmental subdivision or regulatory agency.   G. LEADER has no knowledge of any claim, litigation, proceeding, or investigation pending or threatened against LEADER or its Assets that might result in any material adverse change in the business or condition of the Assets being conveyed under this Agreement.   H. None of the representations or warranties of LEADER contain or will contain any untrue statement of a material fact or omit or will omit or misstate a material fact necessary in order to make statements in this Agreement not misleading. LEADER knows of no fact that has resulted, or will result in a material change in the business, operations, or assets of LEADER."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3A",
+   "label": "3.A",
+   "parent": "c3",
+   "at": {
+    "start": 1314,
+    "end": 1548,
+    "quote": "A. LEADER is a corporation duly organized, validly existing, and in good standing under the laws of the Nevada. Leader has all requisite corporate power and authority to enter into this Agreement and perform its obligations hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3B",
+   "label": "3.B",
+   "parent": "c3",
+   "at": {
+    "start": 1551,
+    "end": 1788,
+    "quote": "B. The execution, delivery, and performance of this Agreement has been duly authorized and approved by the Board of Directors of LEADER, and this Agreement constitutes a valid and binding Agreement of LEADER in accordance with its terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3C",
+   "label": "3.C",
+   "parent": "c3",
+   "at": {
+    "start": 1791,
+    "end": 2049,
+    "quote": "C. LEADER has not employed any broker or finder in connection with the transaction contemplated by this Agreement and has taken no action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3D",
+   "label": "3.D",
+   "parent": "c3",
+   "at": {
+    "start": 2052,
+    "end": 2344,
+    "quote": "D. LEADER has not employed any broker or finder in connection with the transactions contemplated by this Agreement, or taken action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment.\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3F",
+   "label": "3.F",
+   "parent": "c3",
+   "at": {
+    "start": 2358,
+    "end": 2722,
+    "quote": "F. The execution and delivery of this Agreement by LEADER and the consummation of the contemplated transactions, will not result in the creation or imposition of any valid lien, charge, or encumbrance on any of the Assets, and will not require the authorization, consent, or approval of any third party, including any governmental subdivision or regulatory agency."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3G",
+   "label": "3.G",
+   "parent": "c3",
+   "at": {
+    "start": 2725,
+    "end": 2986,
+    "quote": "G. LEADER has no knowledge of any claim, litigation, proceeding, or investigation pending or threatened against LEADER or its Assets that might result in any material adverse change in the business or condition of the Assets being conveyed under this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3H",
+   "label": "3.H",
+   "parent": "c3",
+   "at": {
+    "start": 2989,
+    "end": 3357,
+    "quote": "H. None of the representations or warranties of LEADER contain or will contain any untrue statement of a material fact or omit or will omit or misstate a material fact necessary in order to make statements in this Agreement not misleading. LEADER knows of no fact that has resulted, or will result in a material change in the business, operations, or assets of LEADER."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "REPRESENTATIONS OF EZJR",
+   "at": {
+    "start": 3360,
+    "end": 4408,
+    "quote": "4. REPRESENTATIONS OF EZJR. EZJR represents and warrants as follows:   A. EZJR is a corporation duly organized, validly existing, and in good standing under the laws of the State of Nevada. EZJR has all requisite corporate power and authority to enter into this Agreement and perform its obligations hereunder.   B. The execution, delivery, and performance of this Agreement has been duly authorized and approved by the Board of Directors of EZJR, and this Agreement constitutes a valid and binding Agreement of EZJR in accordance with its terms.   C. EZJR has not employed any broker or finder in connection with the transaction contemplated by this Agreement and has taken no action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment.   D. None of the representations or warranties of EZJR contain or will contain any untrue statement of a material fact or omit or will omit or misstate a material fact necessary in order to make the statements contained herein not misleading."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4A",
+   "label": "4.A",
+   "parent": "c4",
+   "at": {
+    "start": 3431,
+    "end": 3670,
+    "quote": "A. EZJR is a corporation duly organized, validly existing, and in good standing under the laws of the State of Nevada. EZJR has all requisite corporate power and authority to enter into this Agreement and perform its obligations hereunder."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4B",
+   "label": "4.B",
+   "parent": "c4",
+   "at": {
+    "start": 3673,
+    "end": 3906,
+    "quote": "B. The execution, delivery, and performance of this Agreement has been duly authorized and approved by the Board of Directors of EZJR, and this Agreement constitutes a valid and binding Agreement of EZJR in accordance with its terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4C",
+   "label": "4.C",
+   "parent": "c4",
+   "at": {
+    "start": 3909,
+    "end": 4165,
+    "quote": "C. EZJR has not employed any broker or finder in connection with the transaction contemplated by this Agreement and has taken no action that would give rise to a valid claim against any party for a brokerage commission, finder's fee, or other like payment."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4D",
+   "label": "4.D",
+   "parent": "c4",
+   "at": {
+    "start": 4168,
+    "end": 4408,
+    "quote": "D. None of the representations or warranties of EZJR contain or will contain any untrue statement of a material fact or omit or will omit or misstate a material fact necessary in order to make the statements contained herein not misleading."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3x",
+   "label": "3 (alternative)",
+   "heading": "INDEMNIFICATION AND SURVIVAL",
+   "at": {
+    "start": 4411,
+    "end": 5608,
+    "quote": "3. INDEMNIFICATION AND SURVIVAL. All representations and warranties made in this Agreement shall survive the Closing of this Agreement, except that any party to whom a representation or warranty has been made in this Agreement shall be deemed to have waived any misrepresentation or breach of representation or warranty of which such party had knowledge prior to Closing. Any party learning of a misrepresentation or breach of representation or warranty under this Agreement shall immediately give written notice thereof to all other parties to this Agreement. The representations and warranties in this Agreement shall terminate one year from the Closing Date, and such representations or warranties shall thereafter be without force or effect, except any claim with respect to which notice has been given to the party to be charged prior to such expiration date. LEADER hereby agrees to indemnify and hold EZJR, it successors, and assigns harmless from and against any and all damage or deficiency resulting from any material misrepresentation, breach of warranty or covenant, or nonfulfillment of any agreement on the part of LEADER under this Agreement.\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4x",
+   "label": "4 (alternative)",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 5622,
+    "end": 6104,
+    "quote": "4. GOVERNING LAW. This Agreement and any matters arising out of or related to this Agreement will be governed by the laws of the State of Nevada. If any action is brought among the parties with respect to this Agreement or otherwise, by way of a claim or counterclaim, the parties agree that in any such action, and on all issues, the parties irrevocably waive their right to a trial by jury. Exclusive jurisdiction and venue for any such action shall be the State Courts of Nevada."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "ENTIRE AGREEMENT",
+   "at": {
+    "start": 6107,
+    "end": 6329,
+    "quote": "5. ENTIRE AGREEMENT. This Agreement contains the entire agreement among the parties, and supersedes all prior agreements, representations and understandings of the parties, relating to the subject matter of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "FURTHER ACTIONS",
+   "at": {
+    "start": 6332,
+    "end": 6595,
+    "quote": "6. FURTHER ACTIONS. Each party agrees that after the delivery of this Agreement it or he will execute and deliver such further documents and do such further acts and things as another party may reasonably request in order to carry out the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "AMENDMENT",
+   "at": {
+    "start": 6598,
+    "end": 6722,
+    "quote": "7. AMENDMENT. No supplement to or amendment of this Agreement will be binding unless executed in writing by LEADER and EZJR."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "SUCCESSORS AND ASSIGNS",
+   "at": {
+    "start": 6725,
+    "end": 6943,
+    "quote": "8. SUCCESSORS AND ASSIGNS. This Agreement will be binding on, and will inure to the benefit of, the parties and their respective successors and assigns, and shall not confer any rights or remedies on any other Persons."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "COUNTERPARTS",
+   "at": {
+    "start": 6946,
+    "end": 7151,
+    "quote": "9. COUNTERPARTS. This Agreement may be executed in one or more counterparts, each of which will be deemed a valid, original agreement, but all of which together will constitute one and the same instrument."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "SEVERABILITY",
+   "at": {
+    "start": 7154,
+    "end": 7484,
+    "quote": "10. SEVERABILITY. If any provision of this Agreement or its application to any Person or circumstances is held to be unenforceable or invalid by any court of competent jurisdiction, its other applications and the remaining provisions of this Agreement will be interpreted so as best reasonably to effect the intent of the parties."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "ATTORNEYS' FEES",
+   "at": {
+    "start": 7487,
+    "end": 8126,
+    "quote": "11. ATTORNEYS' FEES. Each party will pay its or his own legal fees and other expenses in connection with the preparation of this Agreement and the sale of Assets in accordance with this Agreement. However, if any legal action or other proceeding is brought for the enforcement of this Agreement, or because or arising out of an alleged dispute, breach, default or misrepresentation in connection with any of the provisions of this Agreement, the prevailing party will be entitled to recover reasonable attorney's fees and other costs incurred in that action or proceeding, in addition to any other relief to which it or he may be entitled."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "NOTICES",
+   "at": {
+    "start": 8129,
+    "end": 8458,
+    "quote": "12. NOTICES. All notices, requests, demands, and other communications required or permitted hereunder will be in writing and will be deemed to have been duly given when delivered by hand, by overnight courier, or fax, or two days after being mailed by certified or registered mail, return receipt requested, with postage prepaid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "WAIVERS",
+   "at": {
+    "start": 8461,
+    "end": 8905,
+    "quote": "13. WAIVERS. Any provision of this Agreement may be waived at anytime by the party entitled to the benefit thereof by a written instrument executed by the party or by a duly authorized officer of the party. No waiver of any of the provisions of this Agreement will be deemed, or will constitute, a waiver of any other provision, whether or not similar, nor will any waiver constitute a continuing waiver.\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cExA",
+   "label": "Exhibit A",
+   "heading": "Customer Relationship Management System Description",
+   "at": {
+    "start": 9134,
+    "end": 10217,
+    "quote": "Exhibit A   Customer Relationship Management System Description   The Customer Relationship Management (\"CRM\") system entails all aspects of interaction that a company has with its customer, whether it is sales or service-related. It also provides a greater understanding of the customer and helps manage customer data and all interaction with the customer. Advantages and features of the CRM are as following:     ● Enhanced customer relationship management including retention tools and fraud prevention.         ● Recurring billing feature that allows for fully automated billing and tools to determine approval and decline rates and automated retries of declines.         ● Profit management tools including affiliate commission tracking, price point testing and indemnification of revenue loss causes.         ● Gateway integration and merchant account load balancing.         ● Improved affiliate management and affiliate fraud detection.         ● Better reporting and performance tracking.\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016\n\n\n\n\n\n\n\nSource: HER IMPORTS, 8-K/A, 10/18/2016"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Leader Act Ltd HK",
+   "kind": "company",
+   "role": "LEADER",
+   "aliases": [
+    "LEADER",
+    "Leader",
+    "LEADER ACT LTD HK"
+   ],
+   "at": {
+    "start": 151,
+    "end": 168,
+    "quote": "Leader Act Ltd HK"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 151,
+     "end": 168,
+     "quote": "Leader Act Ltd HK"
+    },
+    {
+     "start": 171,
+     "end": 177,
+     "quote": "LEADER"
+    },
+    {
+     "start": 232,
+     "end": 238,
+     "quote": "Leader"
+    },
+    {
+     "start": 423,
+     "end": 429,
+     "quote": "LEADER"
+    },
+    {
+     "start": 515,
+     "end": 521,
+     "quote": "LEADER"
+    },
+    {
+     "start": 585,
+     "end": 591,
+     "quote": "LEADER"
+    },
+    {
+     "start": 985,
+     "end": 991,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1065,
+     "end": 1071,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1093,
+     "end": 1099,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1221,
+     "end": 1227,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1261,
+     "end": 1267,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1317,
+     "end": 1323,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1426,
+     "end": 1432,
+     "quote": "Leader"
+    },
+    {
+     "start": 1680,
+     "end": 1686,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1752,
+     "end": 1758,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1794,
+     "end": 1800,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2055,
+     "end": 2061,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2409,
+     "end": 2415,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2728,
+     "end": 2734,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2837,
+     "end": 2843,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3037,
+     "end": 3043,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3229,
+     "end": 3235,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3350,
+     "end": 3356,
+     "quote": "LEADER"
+    },
+    {
+     "start": 5276,
+     "end": 5282,
+     "quote": "LEADER"
+    },
+    {
+     "start": 5540,
+     "end": 5546,
+     "quote": "LEADER"
+    },
+    {
+     "start": 6706,
+     "end": 6712,
+     "quote": "LEADER"
+    },
+    {
+     "start": 8945,
+     "end": 8962,
+     "quote": "LEADER ACT LTD HK"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "EZJR, Inc.",
+   "kind": "company",
+   "role": "EZJR",
+   "aliases": [
+    "EZJR",
+    "EZJR, INC."
+   ],
+   "at": {
+    "start": 246,
+    "end": 256,
+    "quote": "EZJR, Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 246,
+     "end": 256,
+     "quote": "EZJR, Inc."
+    },
+    {
+     "start": 308,
+     "end": 312,
+     "quote": "EZJR"
+    },
+    {
+     "start": 327,
+     "end": 331,
+     "quote": "EZJR"
+    },
+    {
+     "start": 480,
+     "end": 484,
+     "quote": "EZJR"
+    },
+    {
+     "start": 607,
+     "end": 611,
+     "quote": "EZJR"
+    },
+    {
+     "start": 1130,
+     "end": 1134,
+     "quote": "EZJR"
+    },
+    {
+     "start": 1295,
+     "end": 1299,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3382,
+     "end": 3386,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3388,
+     "end": 3392,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3434,
+     "end": 3438,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3550,
+     "end": 3554,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3802,
+     "end": 3806,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3872,
+     "end": 3876,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3912,
+     "end": 3916,
+     "quote": "EZJR"
+    },
+    {
+     "start": 4216,
+     "end": 4220,
+     "quote": "EZJR"
+    },
+    {
+     "start": 5319,
+     "end": 5323,
+     "quote": "EZJR"
+    },
+    {
+     "start": 6717,
+     "end": 6721,
+     "quote": "EZJR"
+    },
+    {
+     "start": 8932,
+     "end": 8942,
+     "quote": "EZJR, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 91,
+    "end": 100,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 49,
+    "end": 84,
+    "quote": "This Software Maintenance Agreement"
+   },
+   "uses": [
+    {
+     "start": 75,
+     "end": 84,
+     "quote": "Agreement"
+    },
+    {
+     "start": 91,
+     "end": 100,
+     "quote": "Agreement"
+    },
+    {
+     "start": 813,
+     "end": 822,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1500,
+     "end": 1509,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1603,
+     "end": 1612,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1697,
+     "end": 1706,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1739,
+     "end": 1748,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1895,
+     "end": 1904,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2157,
+     "end": 2166,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2396,
+     "end": 2405,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2976,
+     "end": 2985,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3203,
+     "end": 3212,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3622,
+     "end": 3631,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3725,
+     "end": 3734,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3817,
+     "end": 3826,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3859,
+     "end": 3868,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4011,
+     "end": 4020,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4492,
+     "end": 4501,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4536,
+     "end": 4545,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4628,
+     "end": 4637,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4876,
+     "end": 4885,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4961,
+     "end": 4970,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5015,
+     "end": 5024,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5558,
+     "end": 5567,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5645,
+     "end": 5654,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5705,
+     "end": 5714,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5832,
+     "end": 5841,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6133,
+     "end": 6142,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6319,
+     "end": 6328,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6402,
+     "end": 6411,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6585,
+     "end": 6594,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6650,
+     "end": 6659,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6757,
+     "end": 6766,
+     "quote": "Agreement"
+    },
+    {
+     "start": 6968,
+     "end": 6977,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7197,
+     "end": 7206,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7396,
+     "end": 7405,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7616,
+     "end": 7625,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7673,
+     "end": 7682,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7772,
+     "end": 7781,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7918,
+     "end": 7927,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8496,
+     "end": 8505,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8711,
+     "end": 8720,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 171,
+    "end": 177,
+    "quote": "LEADER"
+   },
+   "meaning": {
+    "start": 151,
+    "end": 168,
+    "quote": "Leader Act Ltd HK"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 171,
+     "end": 177,
+     "quote": "LEADER"
+    },
+    {
+     "start": 423,
+     "end": 429,
+     "quote": "LEADER"
+    },
+    {
+     "start": 515,
+     "end": 521,
+     "quote": "LEADER"
+    },
+    {
+     "start": 585,
+     "end": 591,
+     "quote": "LEADER"
+    },
+    {
+     "start": 985,
+     "end": 991,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1065,
+     "end": 1071,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1093,
+     "end": 1099,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1221,
+     "end": 1227,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1261,
+     "end": 1267,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1317,
+     "end": 1323,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1680,
+     "end": 1686,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1752,
+     "end": 1758,
+     "quote": "LEADER"
+    },
+    {
+     "start": 1794,
+     "end": 1800,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2055,
+     "end": 2061,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2409,
+     "end": 2415,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2728,
+     "end": 2734,
+     "quote": "LEADER"
+    },
+    {
+     "start": 2837,
+     "end": 2843,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3037,
+     "end": 3043,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3229,
+     "end": 3235,
+     "quote": "LEADER"
+    },
+    {
+     "start": 3350,
+     "end": 3356,
+     "quote": "LEADER"
+    },
+    {
+     "start": 5276,
+     "end": 5282,
+     "quote": "LEADER"
+    },
+    {
+     "start": 5540,
+     "end": 5546,
+     "quote": "LEADER"
+    },
+    {
+     "start": 6706,
+     "end": 6712,
+     "quote": "LEADER"
+    },
+    {
+     "start": 8945,
+     "end": 8951,
+     "quote": "LEADER"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 232,
+    "end": 238,
+    "quote": "Leader"
+   },
+   "meaning": {
+    "start": 151,
+    "end": 168,
+    "quote": "Leader Act Ltd HK"
+   },
+   "party": "p1",
+   "note": "Same party labelled a second time",
+   "uses": [
+    {
+     "start": 151,
+     "end": 157,
+     "quote": "Leader"
+    },
+    {
+     "start": 232,
+     "end": 238,
+     "quote": "Leader"
+    },
+    {
+     "start": 1426,
+     "end": 1432,
+     "quote": "Leader"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 308,
+    "end": 312,
+    "quote": "EZJR"
+   },
+   "meaning": {
+    "start": 246,
+    "end": 256,
+    "quote": "EZJR, Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 246,
+     "end": 250,
+     "quote": "EZJR"
+    },
+    {
+     "start": 308,
+     "end": 312,
+     "quote": "EZJR"
+    },
+    {
+     "start": 327,
+     "end": 331,
+     "quote": "EZJR"
+    },
+    {
+     "start": 480,
+     "end": 484,
+     "quote": "EZJR"
+    },
+    {
+     "start": 607,
+     "end": 611,
+     "quote": "EZJR"
+    },
+    {
+     "start": 1130,
+     "end": 1134,
+     "quote": "EZJR"
+    },
+    {
+     "start": 1295,
+     "end": 1299,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3382,
+     "end": 3386,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3388,
+     "end": 3392,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3434,
+     "end": 3438,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3550,
+     "end": 3554,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3802,
+     "end": 3806,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3872,
+     "end": 3876,
+     "quote": "EZJR"
+    },
+    {
+     "start": 3912,
+     "end": 3916,
+     "quote": "EZJR"
+    },
+    {
+     "start": 4216,
+     "end": 4220,
+     "quote": "EZJR"
+    },
+    {
+     "start": 5319,
+     "end": 5323,
+     "quote": "EZJR"
+    },
+    {
+     "start": 6717,
+     "end": 6721,
+     "quote": "EZJR"
+    },
+    {
+     "start": 8932,
+     "end": 8936,
+     "quote": "EZJR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 384,
+    "end": 387,
+    "quote": "CRM"
+   },
+   "meaning": {
+    "start": 349,
+    "end": 381,
+    "quote": "Customer Relationship Management"
+   },
+   "uses": [
+    {
+     "start": 384,
+     "end": 387,
+     "quote": "CRM"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 9239,
+    "end": 9242,
+    "quote": "CRM"
+   },
+   "meaning": {
+    "start": 9204,
+    "end": 9236,
+    "quote": "Customer Relationship Management"
+   },
+   "uses": [
+    {
+     "start": 9239,
+     "end": 9242,
+     "quote": "CRM"
+    },
+    {
+     "start": 9523,
+     "end": 9526,
+     "quote": "CRM"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4793,
+    "end": 4885,
+    "quote": "learning of a misrepresentation or breach of representation or warranty under this Agreement"
+   },
+   "note": "No opening word is printed; \"Any party learning of\" works as \"if a party learns of\"",
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 7693,
+    "end": 7927,
+    "quote": "if any legal action or other proceeding is brought for the enforcement of this Agreement, or because or arising out of an alleged dispute, breach, default or misrepresentation in connection with any of the provisions of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-10-13",
+   "role": "agreement",
+   "at": {
+    "start": 125,
+    "end": 141,
+    "quote": "October 13, 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 563,
+    "end": 572,
+    "quote": "two years"
+   },
+   "note": "Term of the earlier agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-05-28",
+   "role": "expiry",
+   "at": {
+    "start": 700,
+    "end": 712,
+    "quote": "May 28, 2016"
+   },
+   "note": "Expiry of the earlier agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 1032,
+    "end": 1042,
+    "quote": "five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 2334,
+    "end": 2344,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 5041,
+    "end": 5049,
+    "quote": "one year"
+   },
+   "note": "How long the representations survive",
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 5598,
+    "end": 5608,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "day",
+   "role": "other",
+   "at": {
+    "start": 8350,
+    "end": 8358,
+    "quote": "two days"
+   },
+   "note": "Deemed receipt of mailed notices",
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 8895,
+    "end": 8905,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 9110,
+    "end": 9120,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 10161,
+    "end": 10171,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2016-10-18",
+   "role": "other",
+   "at": {
+    "start": 10207,
+    "end": 10217,
+    "quote": "10/18/2016"
+   },
+   "note": "Page footer",
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "times": [
+    "t4"
+   ],
+   "at": {
+    "start": 1014,
+    "end": 1042,
+    "quote": "for an additional five years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 1207,
+    "end": 1214,
+    "quote": "closing"
+   },
+   "at": {
+    "start": 1198,
+    "end": 1214,
+    "quote": "upon the closing"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "anchor": {
+    "start": 4793,
+    "end": 4885,
+    "quote": "learning of a misrepresentation or breach of representation or warranty under this Agreement"
+   },
+   "at": {
+    "start": 4892,
+    "end": 4903,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "anchor": {
+    "start": 6385,
+    "end": 6411,
+    "quote": "delivery of this Agreement"
+   },
+   "at": {
+    "start": 6375,
+    "end": 6411,
+    "quote": "after the delivery of this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": {
+    "start": 992,
+    "end": 1013,
+    "quote": "maintain the software"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "No trigger word is printed: \"LEADER maintain the software\"",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1100,
+    "end": 1105,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1106,
+    "end": 1173,
+    "quote": "be: 3,000,000 shares of EZJR's unregistered restricted common stock"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "Payment is in shares, so there is no amount record",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 4886,
+    "end": 4891,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4904,
+    "end": 4970,
+    "quote": "give written notice thereof to all other parties to this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5290,
+    "end": 5299,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5300,
+    "end": 5567,
+    "quote": "indemnify and hold EZJR, it successors, and assigns harmless from and against any and all damage or deficiency resulting from any material misrepresentation, breach of warranty or covenant, or nonfulfillment of any agreement on the part of LEADER under this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 6068,
+    "end": 6073,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6015,
+    "end": 6103,
+    "quote": "Exclusive jurisdiction and venue for any such action shall be the State Courts of Nevada"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 6421,
+    "end": 6425,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6426,
+    "end": 6594,
+    "quote": "execute and deliver such further documents and do such further acts and things as another party may reasonably request in order to carry out the terms of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 7519,
+    "end": 7523,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7524,
+    "end": 7682,
+    "quote": "pay its or his own legal fees and other expenses in connection with the preparation of this Agreement and the sale of Assets in accordance with this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 7950,
+    "end": 7969,
+    "quote": "will be entitled to"
+   },
+   "action": {
+    "start": 7970,
+    "end": 8058,
+    "quote": "recover reasonable attorney's fees and other costs incurred in that action or proceeding"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Held by whichever party prevails",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 8231,
+    "end": 8235,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8236,
+    "end": 8249,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 8506,
+    "end": 8509,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8510,
+    "end": 8666,
+    "quote": "be waived at anytime by the party entitled to the benefit thereof by a written instrument executed by the party or by a duly authorized officer of the party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n4",
+   "at": {
+    "start": 5426,
+    "end": 5567,
+    "quote": "any material misrepresentation, breach of warranty or covenant, or nonfulfillment of any agreement on the part of LEADER under this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

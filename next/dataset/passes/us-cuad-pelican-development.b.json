@@ -1,0 +1,2002 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "7|1. Project",
+   "heading": "Project Overview"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "8|2. Specifications",
+   "heading": "Specifications"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "11|3. Delivery",
+   "heading": "Delivery Schedule"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "12|4. Fee",
+   "heading": "Fee Payment Schedule"
+  },
+  {
+   "id": "c4m",
+   "label": "Milestone Delivery Schedule for Phase 1",
+   "at": "15|Milestone Delivery Schedule",
+   "parent": "c4",
+   "heading": "Milestone Delivery Schedule for Phase 1"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "19|5. Statement",
+   "heading": "Statement of Work"
+  },
+  {
+   "id": "w",
+   "label": "Website (Customer Portal)",
+   "at": "19|Website (Customer Portal)",
+   "parent": "c5",
+   "heading": "Website (Customer Portal)"
+  },
+  {
+   "id": "w1",
+   "label": "Header",
+   "at": "20|Header",
+   "parent": "w",
+   "heading": "Header"
+  },
+  {
+   "id": "w2",
+   "label": "Login / Signup",
+   "at": "20|Login / Signup",
+   "parent": "w",
+   "heading": "Login / Signup"
+  },
+  {
+   "id": "w3",
+   "label": "Profile",
+   "at": "21|Profile",
+   "parent": "w",
+   "heading": "Profile"
+  },
+  {
+   "id": "w4",
+   "label": "My Orders",
+   "at": "21|My Orders",
+   "parent": "w",
+   "heading": "My Orders"
+  },
+  {
+   "id": "w5",
+   "label": "Search",
+   "at": "25|Search o",
+   "parent": "w",
+   "heading": "Search"
+  },
+  {
+   "id": "w6",
+   "label": "Selecting Dispensary",
+   "at": "26|Selecting Dispensary",
+   "parent": "w",
+   "heading": "Selecting Dispensary"
+  },
+  {
+   "id": "w7",
+   "label": "Payment",
+   "at": "26|Payment o",
+   "parent": "w",
+   "heading": "Payment"
+  },
+  {
+   "id": "w8",
+   "label": "Age / ID Verification",
+   "at": "26|Age / ID Verification",
+   "parent": "w",
+   "heading": "Age / ID Verification"
+  },
+  {
+   "id": "w9",
+   "label": "Check out",
+   "at": "26|Check out",
+   "parent": "w",
+   "heading": "Check out"
+  },
+  {
+   "id": "dp",
+   "label": "Dispensary Portal",
+   "at": "30|Dispensary Portal",
+   "parent": "c5",
+   "heading": "Dispensary Portal"
+  },
+  {
+   "id": "dp1",
+   "label": "POS System",
+   "at": "32|POS System",
+   "parent": "dp",
+   "heading": "POS System"
+  },
+  {
+   "id": "dp2",
+   "label": "Notifications",
+   "at": "32|Notifications",
+   "parent": "dp",
+   "heading": "Notifications"
+  },
+  {
+   "id": "dp3",
+   "label": "Orders",
+   "at": "32|Orders",
+   "parent": "dp",
+   "heading": "Orders"
+  },
+  {
+   "id": "dp4",
+   "label": "Products",
+   "at": "36|Products o",
+   "parent": "dp",
+   "heading": "Products"
+  },
+  {
+   "id": "ap",
+   "label": "Admin Portal",
+   "at": "36|Admin Portal",
+   "parent": "c5",
+   "heading": "Admin Portal"
+  },
+  {
+   "id": "ap1",
+   "label": "Verifications",
+   "at": "36|Verifications",
+   "parent": "ap",
+   "heading": "Verifications"
+  },
+  {
+   "id": "ap2",
+   "label": "Reports",
+   "at": "36|Reports Reports",
+   "parent": "ap",
+   "heading": "Reports"
+  },
+  {
+   "id": "ap3",
+   "label": "User management",
+   "at": "37|User management",
+   "parent": "ap",
+   "heading": "User management"
+  },
+  {
+   "id": "be",
+   "label": "Back-end Development",
+   "at": "40|Back-end Development",
+   "parent": "c5",
+   "heading": "Back-end Development"
+  },
+  {
+   "id": "be1",
+   "label": "Evergreen Gateway",
+   "at": "40#1|Evergreen Gateway o",
+   "parent": "be",
+   "heading": "Evergreen Gateway"
+  },
+  {
+   "id": "be2",
+   "label": "Daily Pay",
+   "at": "40|Daily Pay o",
+   "parent": "be",
+   "heading": "Daily Pay"
+  },
+  {
+   "id": "be3",
+   "label": "Trulioo",
+   "at": "41|Trulioo o",
+   "parent": "be",
+   "heading": "Trulioo"
+  },
+  {
+   "id": "be4",
+   "label": "Twilio",
+   "at": "41|Twilio",
+   "parent": "be",
+   "heading": "Twilio"
+  },
+  {
+   "id": "be5",
+   "label": "Payouts, Subscription fees, flat fees, commissions fees",
+   "at": "41|Payouts, Subscription",
+   "parent": "be",
+   "heading": "Payouts, Subscription fees, flat fees, commissions fees"
+  },
+  {
+   "id": "be6",
+   "label": "Integrating with Dispensaries POS system",
+   "at": "43|Integrating with Dispensaries",
+   "parent": "be",
+   "heading": "Integrating with Dispensaries POS system"
+  },
+  {
+   "id": "be7",
+   "label": "State Module - Creating state rules",
+   "at": "43|State Module",
+   "parent": "be",
+   "heading": "State Module - Creating state rules"
+  },
+  {
+   "id": "be8",
+   "label": "Dispensary Sign Up",
+   "at": "46|Dispensary Sign Up",
+   "parent": "be",
+   "heading": "Dispensary Sign Up"
+  },
+  {
+   "id": "da",
+   "label": "Driver Companion App (iOS)",
+   "at": "46|Driver Companion App (iOS)",
+   "parent": "c5",
+   "heading": "Driver Companion App (iOS)"
+  },
+  {
+   "id": "da1",
+   "label": "Login / Signup",
+   "at": "48|Login / Signup",
+   "parent": "da",
+   "heading": "Login / Signup"
+  },
+  {
+   "id": "da2",
+   "label": "Profile",
+   "at": "49|Profile",
+   "parent": "da",
+   "heading": "Profile"
+  },
+  {
+   "id": "da3",
+   "label": "Delivery Info",
+   "at": "52|Delivery Info",
+   "parent": "da",
+   "heading": "Delivery Info"
+  },
+  {
+   "id": "da4",
+   "label": "Delivery History",
+   "at": "53|Delivery History",
+   "parent": "da",
+   "heading": "Delivery History"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "56|7. Acknowledgement",
+   "heading": "Acknowledgement by Client"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "SEATTLE SOFTWARE DEVELOPERS, Inc.",
+   "kind": "company",
+   "role": "Developer",
+   "aliases": [
+    "Developer",
+    "Seattle Software Developers",
+    "SEATTLE SOFTWARE DEVELOPERS"
+   ],
+   "at": "56|SEATTLE SOFTWARE DEVELOPERS, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "PELICAN DELIVERS INC.",
+   "kind": "company",
+   "role": "Client",
+   "aliases": [
+    "Client",
+    "Pelican",
+    "Pelican Delivers",
+    "PELICAN DELIVERS",
+    "PELICAN DELIVERS, INC."
+   ],
+   "at": "57|PELICAN DELIVERS INC."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6#2|Agreement",
+   "meaning": "6|that Software Development Agreement executed >> on the Effective Date"
+  },
+  {
+   "id": "d2",
+   "term": "11|Customer Portal",
+   "meaning": "11|the website"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "20|If users have forgotten their password"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "26|When users select a dispensary"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "26|Once a product has been added to cart"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "26|Once verification is completed"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "26|If customer ID has been verified and the customer's cart is confirmed"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "27|If the driver accepts"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "27|If the driver declines"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "30|If no drivers are found"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "30|If no drivers are found"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "31|Once Pelican verifies all their information"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "32|If a product is low"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "33|After funds have been released"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "36|Once verified they can select \"Approved\""
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "36|If accepted"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "36|If declined"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "36|Once all documents are verified"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "37|if they are pushed to Phase 2"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "46|If Medical Marijuana State"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "46|When new retail shops sign up"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "46|Once a zip code is claimed"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "46|until that dispensary stops he monthly fee or gets removed from the system"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "48|If drivers have forgotten their password"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "52|Upon arrival at customer location"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "5|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "10|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "at": "18|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "23|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "at": "29|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "35|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "39|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "45|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "51|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "55|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "59|2/11/2020",
+   "role": "other",
+   "value": "2020-02-11"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "at": "11|six [4] months",
+   "role": "term",
+   "unit": "month"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "at": "11|3 months",
+   "role": "period",
+   "value": "3",
+   "unit": "month"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "at": "27|10 seconds",
+   "role": "other"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "at": "16|January 1st, 2019",
+   "role": "deadline",
+   "value": "2019-01-01"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "at": "16|February 1st, 2019",
+   "role": "deadline",
+   "value": "2019-02-01"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "at": "16|March 1st, 2019",
+   "role": "deadline",
+   "value": "2019-03-01"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "at": "16|April 1st, 2019",
+   "role": "deadline",
+   "value": "2019-04-01"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": "12|at the start of the project",
+   "anchor": "12|start of the project"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "13|upon completion of Milestone #1",
+   "anchor": "13|completion of Milestone #1"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": "13|upon completion of Milestone #2",
+   "anchor": "13|completion of Milestone #2"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "13|upon completion of Milestone #3",
+   "anchor": "13|completion of Milestone #3"
+  },
+  {
+   "id": "l5",
+   "relation": "on",
+   "at": "14|upon completion of Milestone #4",
+   "anchor": "14|completion of Milestone #4"
+  },
+  {
+   "id": "l6",
+   "relation": "before",
+   "at": "20|Before a user can gain access to the website",
+   "anchor": "20|a user can gain access to the website"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "at": "26|After payment is confirmed",
+   "anchor": "26#1|payment is confirmed"
+  },
+  {
+   "id": "l8",
+   "relation": "before",
+   "at": "30|Before dispensaries can access their account",
+   "anchor": "30|dispensaries can access their account"
+  },
+  {
+   "id": "l9",
+   "relation": "before",
+   "at": "40|right before they handle the delivery to the customer",
+   "anchor": "40|they handle the delivery to the customer"
+  },
+  {
+   "id": "l10",
+   "relation": "after",
+   "at": "41|After this last ID check",
+   "anchor": "41|this last ID check"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "279000",
+   "role": "price",
+   "at": "12|$279,000.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "20",
+   "role": "deposit",
+   "at": "12|20%",
+   "base": "12#1|Fees"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "55800",
+   "role": "deposit",
+   "at": "12|$55,800.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "20",
+   "role": "instalment",
+   "at": "13#1|20%"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "55800",
+   "role": "instalment",
+   "at": "13#1|$55,800.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "20",
+   "role": "instalment",
+   "at": "13#2|20%"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "55800",
+   "role": "instalment",
+   "at": "13#2|$55,800.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "20",
+   "role": "instalment",
+   "at": "13#3|20%"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "55800",
+   "role": "instalment",
+   "at": "13#3|$55,800.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "20",
+   "role": "instalment",
+   "at": "14|20%"
+  },
+  {
+   "id": "a11",
+   "kind": "fixed",
+   "value": "55800",
+   "role": "instalment",
+   "at": "14|$55,800.00",
+   "currency": "USD"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "value": "25",
+   "role": "commission",
+   "at": "41|25%",
+   "base": "41|delivery orders"
+  },
+  {
+   "id": "a13",
+   "kind": "fixed",
+   "value": "1",
+   "role": "flat fee",
+   "at": "42#1|$1",
+   "currency": "USD"
+  },
+  {
+   "id": "a14",
+   "kind": "rate",
+   "value": "500",
+   "role": "subscription fee",
+   "at": "42|$500 a month",
+   "per": "month",
+   "currency": "USD"
+  },
+  {
+   "id": "a15",
+   "kind": "rate",
+   "value": "750",
+   "role": "subscription fee",
+   "at": "42|$750",
+   "per": "month",
+   "currency": "USD"
+  },
+  {
+   "id": "a16",
+   "kind": "fixed",
+   "value": "500",
+   "role": "subscription fee",
+   "at": "42#2|$500",
+   "currency": "USD"
+  },
+  {
+   "id": "a17",
+   "kind": "fixed",
+   "value": "1",
+   "role": "withdrawal fee",
+   "at": "42#2|$1",
+   "currency": "USD"
+  },
+  {
+   "id": "a18",
+   "kind": "percent",
+   "value": "20",
+   "role": "delivery fee share",
+   "at": "42|20%",
+   "base": "42|delivery fee"
+  },
+  {
+   "id": "a19",
+   "kind": "percent",
+   "value": "80",
+   "role": "delivery fee share",
+   "at": "43|80%"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "12#2|shall",
+   "action": "12|pay Developer",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "a9",
+    "a10",
+    "a11"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "19|will",
+   "action": "19|be able to go to >> order cannabis",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "20#1|must",
+   "action": "20|first verify their birthday",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "20#2|must",
+   "action": "20|be 21 and over",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "20#1|will",
+   "action": "20|be a header with a few basic informal menu items >> Features, etc.",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "20#2|will",
+   "action": "20|be a Login/ Signup button and My Cart",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "20#3|will",
+   "action": "20|prompt the user to either Login or Signup for a new account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "20#4|will",
+   "action": "20|ask the user for their email ID and password",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "20#5|will",
+   "action": "20|provide them with a recovery email",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "21#1|will",
+   "action": "21|ask for the user's: >> Birthday",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "21#2|will",
+   "action": "21|Edit their profile information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "21#2|will",
+   "action": "21|Add and verify their ID",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "21#2|will",
+   "action": "21|Add delivery addresses",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "21#2|will",
+   "action": "21|Select current delivery address",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "21|shall",
+   "action": "21|be able to add their payment information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "21#3|will",
+   "action": "21|use Daily Pay and link to the customers bank",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "25#1|will",
+   "action": "25|be powered by Google Maps",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "25#2|will",
+   "action": "25|vary depending on the user's current delivery address >> search field",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "25#3|will",
+   "action": "25|be displayed are ones that can delivery to that address and are open",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "26#1|will",
+   "action": "26|be displayed at the bottom of the screen and be grayed out",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "26#2|will",
+   "action": "26|have the dispensaries logo, name, address, phone number, and open hours",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "26|'ll",
+   "action": "26|be able to search for products >> change the size of the item",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "26#3|will",
+   "action": "26|update",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "26#4|will",
+   "action": "26|pay by linking their bank accounts via Evergreen Gateway",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "26#5|will",
+   "action": "26|be stored and used for future orders",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "26|must",
+   "action": "26|upload their government issued ID and a selfie",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "26#6|will",
+   "action": "26|verify if the issued ID is valid and if the selfie matches the ID",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "26#7|will",
+   "action": "26|be able to complete the order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "26#8|will",
+   "action": "26|search for nearby drivers",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "26#9|will",
+   "action": "26|be notified one at a time >> then the next driver",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "26#10|will",
+   "action": "26|have a set amount of time >> to accept or reject the order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "27#1|will",
+   "action": "27|automatically be rejected by time",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "27#2|will",
+   "action": "27|be recorded for future reference/internal driver ranking in the future",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "27#3|will",
+   "action": "27|be notified of the order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "27#4|will",
+   "action": "27|look for another drive",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "30|will not",
+   "action": "30|be charged",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "30#2|will",
+   "action": "30|have the option to pick up the order in-store or browse for a new dispensary",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "30#4|will",
+   "action": "30|receive updates on the status of their order via SMS, email, or website",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "30|must",
+   "action": "30|provide the owners first and last >> picture of their license",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "31|will",
+   "action": "31|be given credentials to access the dispensary portal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "32#1|will",
+   "action": "32|have a database of business and license information >> verification process",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "32|must",
+   "action": "32|still manually authorize new dispensaries",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "32#2|will",
+   "action": "32|tie into the dispensaries POS system >> price, and quantity",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "32#3|will",
+   "action": "32|pull data from the POS system once every 1-2 hours",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": "32|will not",
+   "action": "32|be displayed on the front-end website or mobile apps",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "32#5|will",
+   "action": "32|notify dispensaries when an order comes through via >> Portal Notification",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "32#6|will",
+   "action": "32|be listed at the top of the list",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "32#7|will",
+   "action": "32|be able to view the status of an order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "33#1|will",
+   "action": "33|be at the top of the list",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "33#4|will",
+   "action": "33|be automatically updated",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "36#1|will",
+   "action": "36|be populated by pulling inventory from POS system",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "36#2|will",
+   "action": "36|run every 1-2 hours to update the inventory",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "36#3|will",
+   "action": "36|manually verify new dispensaries >> uploaded documents",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "36#4|will",
+   "action": "36|grant the dispensary access to the portal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "36#5|will",
+   "action": "36#1|send an automated email to the dispensary notifying them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "36#6|will",
+   "action": "36#2|send an automated email to the dispensary notifying them",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": "36|will have to",
+   "action": "36|fill out and upload a 1099 or w-9 tax document",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "36#8|will",
+   "action": "36|appear",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "36#9|will",
+   "action": "36|be very basic for phase 1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "37|will try their best to",
+   "action": "37|complete the following features in Phase 1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "exemption",
+   "trigger": "37|will not",
+   "action": "37|be penalized",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "40#1|will",
+   "action": "40|both have Daily Pay accounts tied to their bank accounts",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "40#2|will",
+   "action": "40|scan the customers ID using the Trulioo API",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "41|will",
+   "action": "41|be completed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "41#1|Will",
+   "action": "41|be used to verify government issued IDs >> Make sure users are of age",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": "41#2|Will",
+   "action": "41|be used for client to customer communication during an order",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "42#1|will",
+   "action": "42|have the ability to change the % or fee based on dispensary",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "42#2|will",
+   "action": "42|pay $750 instead of $500",
+   "bearers": [],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a15"
+   ],
+   "note": "top sponsors are not a party"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": "42#3|will",
+   "action": "42|go to Pelican",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a18"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|go to driver",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a19"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "43|should",
+   "action": "43|be searchable for web",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": "46#1|will",
+   "action": "46|need an upload feature >> medical marijuana recommendation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": "46#2|will",
+   "action": "46|be allowed in phase 1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "negation is in 'no medical orders'"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "46#3|will",
+   "action": "46|have a list of available zip codes",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n75",
+   "type": "prohibition",
+   "trigger": "46#4|will",
+   "action": "46#2|be allowed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "'Only one dispensary per zip code'"
+  },
+  {
+   "id": "n76",
+   "type": "prohibition",
+   "trigger": "46|will not",
+   "action": "46#1|be available",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20",
+    "x21"
+   ]
+  },
+  {
+   "id": "n77",
+   "type": "obligation",
+   "trigger": "46#6|will",
+   "action": "46|be available on the iOS platform for Phase 1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": "47|will",
+   "action": "47|allow drivers to signup >> view order histories",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": "48#1|will",
+   "action": "48|prompt the driver to either Login or Signup for a new account",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n80",
+   "type": "obligation",
+   "trigger": "48#2|will",
+   "action": "48|ask the drivers for their email ID and password",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n81",
+   "type": "obligation",
+   "trigger": "48#3|will",
+   "action": "48|provide them with a recovery email",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n82",
+   "type": "obligation",
+   "trigger": "49#1|will",
+   "action": "49|ask for the user's: >> Upload car insurance paperwork",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n83",
+   "type": "obligation",
+   "trigger": "49#2|will",
+   "action": "49|Edit their profile information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n84",
+   "type": "obligation",
+   "trigger": "49#2|will",
+   "action": "49|Change Password",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": "49#2|will",
+   "action": "49|Submit vehicle change information",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": "49#2|will",
+   "action": "49|Set Delivery Radius",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": "49#3|will",
+   "action": "49|be shown to the driver",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": "52|will",
+   "action": "52|come based on Google API",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": "52|must",
+   "action": "52|verify customer identity by >> the customer's ID",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n90",
+   "type": "obligation",
+   "trigger": "53|must",
+   "action": "53|confirm receipt of the product",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "stated of end users or their software flow; taken as a requirement on the developer"
+  },
+  {
+   "id": "n91",
+   "type": "obligation",
+   "trigger": "53|will",
+   "action": "53|be able to view their previous deliveries",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": "56|Statement of work Appendix A",
+   "note": "this document itself is Appendix A"
+  }
+ ],
+ "consequences": [],
+ "end": "56|IN WITNESS",
+ "notes": "A statement of work: statements with will/shall/must/should about what the software does are labelled as the developer's obligations; 'can'/'may' and unmodalled feature lines are not."
+}

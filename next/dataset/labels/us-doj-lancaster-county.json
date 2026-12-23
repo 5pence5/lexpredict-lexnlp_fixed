@@ -594,6 +594,7 @@
     "end": 58,
     "quote": "UNITED STATES OF AMERICA"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 34,
@@ -773,6 +774,7 @@
     "Lancaster County Courthouse",
     "Lancaster County Magistrates' Offices"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 65,
@@ -1038,6 +1040,8 @@
    "not_in": [
     "Assistant Attorney General"
    ],
+   "standing": "contracting",
+   "note": "Standing was a judgement call: two readers differed.",
    "mentions": [
     {
      "start": 2183,
@@ -1068,6 +1072,7 @@
     "quote": "ADA Coordinator(s)"
    },
    "note": "Appointed or hired by the County",
+   "standing": "other",
    "mentions": [
     {
      "start": 4381,
@@ -1098,6 +1103,7 @@
     "quote": "Complainant"
    },
    "note": "Not named",
+   "standing": "other",
    "mentions": [
     {
      "start": 8670,

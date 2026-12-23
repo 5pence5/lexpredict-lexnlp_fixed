@@ -1,0 +1,5017 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-creditcards-affiliate",
+ "language": "en",
+ "title": "CreditcardscomInc 20070810 S-1 EX-10.33 362297 EX-10.33 Affiliate Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "affiliate",
+ "split": "test",
+ "group": "cuad-creditcardscominc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "29b719c456250aea65501b771c0dc859094c9a5d5b074a6af4fe4254bd5c4384",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Enrollment in the Affiliate Program; Restricted Content",
+   "at": {
+    "start": 1229,
+    "end": 5296,
+    "quote": "1. Enrollment in the Affiliate Program; Restricted Content   To enroll in the Affiliate Program, you must submit a complete \"Affiliate Registration Form\" via the Chase Affiliate Website:   For new affiliates: https://ssl.linksynergy.com/php-bin/reg/sregister.shtml?mid=2291   For existing affiliates: http://www.linkshare.com/joinprograms?oid=87909   Chase will evaluate your registration form and will notify you via e-mail of the acceptance or rejection of your registration form. Chase reserves, in its sole discretion, with or without reason, the right to accept or reject your registration into the Chase Affiliate Program, including but not limited to a determination that your site is unsuitable for or incompatible with the Affiliate Program based on the following criteria (collectively \"Restricted Content\"):   • Incorporates images or content that is any way unlawful, offensive, profane, harmful, threatening, defamatory, obscene, harassing or racially, ethically or otherwise objectionable   • Promote illegal activities, including gambling   • Promotes or depicts sexually explicit, obscene or pornographic images   • Promotes or depicts violence or hate speech   • Promotes discrimination based on race, sex, religion, nationality, disability, sexual orientation or age\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  • Incorporates any materials which infringe or assist others to infringe on any copyright, trademark or other intellectual property rights   • Contains or promotes politically sensitive or controversial issues   Chase also reserves the right to terminate this Agreement in the event that any Restricted Content is incorporated on Affiliate's site after acceptance of your registration form and the commencement of the term of this Agreement. Chase may also terminate this Agreement if your site is deemed unsuitable based on the criteria below:   • Manipulates key word searches on portals   • Misrepresents itself as a Chase Website by altering the visual \"look and feel\" of or text from Chase's site, and/or engage in \"framing\" the Chase Website   • Engages in domain squatting   • Engages in spamming or unsolicited commercial e-mail   • Engages in unauthorized telemarketing or remarketing of Chase Credit Card offers via telephone   • Uses Chase products and services in the domain name, URL or URI, including, but not limited to, any combination of the following words:   • JP • MORGAN • CHASE • MANHATTAN • AARP • AMAZON.COM • BALL STATE UNIVERSITY • BORDERS • BRITISH AIRWAYS • CASH PLUS • CHASE FREEDOM • CENTRAL MICHIGAN UNIVERSITY • CONTINENTAL • CORNELL UNIVERSITY • DISNEY • DUKE UNIVERSITY • FLEXIBLE REWARDS • FREE CASH • HARVARD COOP • HESS • HOME IMPROVEMENT • LEHIGH UNIVERSITY • LOUISIANA STATE UNIVERSITY • MARATHON • MARRIOTT • MIAMI UNIVERSITY • OHIO UNIVERSITY • OVERSTOCK • PERFECT CARD • PRIORITY CLUB / HOLIDAY INN • SONY • SOUTHERN ILLINOIS UNIVERSITY • SPEEDWAY SUPER AMERICA\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  • STARBUCKS • SUBARU • TEMPLE UNIVERSITY • TOYS \"R\" US • TRAVEL PLUS • TRUMP • ULTIMATE REWARDS • UNITED • UNIVERSAL • UNIVERSITY OF ARIZONA ATHLETICS • UNIVERSITY OF CHICAGO • UNIVERSITY OF FLORIDA • UNIVERSITY OF HOUSTON • UNIVERSITY OF IDAHO • UNIVERSITY OF KENTUCKY • UNIVERSITY OF MARYLAND • UNIVERSITY OF MEMPHIS • UNIVERSITY OF MINNESOTA ATHLETICS • UNIVERSITY OF NOTRE DAME • UNIVERSITY OF OKLAHOMA • UNIVERSITY OF OREGON • UNIVERSITY OF SOUTH CAROLINA • UNIVERSITY OF TENNESSEE • UNIVERSITY OF VIRGINIA • UTAH STATE UNIVERSITY • VALUE MILES • VIRGINIA TECH APPROVED ACCOUNT • VOLKSWAGEN • WESTERN ILLINOIS UNIVERSITY • YALE UNIVERSTIY   • Uses a proxy server or redirector server to proxy Chase web pages or web sites through your website, URL or URI • Otherwise violates intellectual property rights, including, without limitation, \"scraping\" text or images from Chase's Website • Does not clearly state an online privacy policy to its visitors • Is based outside of the United States • Is otherwise considered offensive or inappropriate, at Chase's discretion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Affiliate Responsibilities",
+   "at": {
+    "start": 5299,
+    "end": 6751,
+    "quote": "2. Affiliate Responsibilities:   • Affiliate cannot use or implement creative that is not available through the LinkShare affiliate interface. • Affiliates may not harvest or collect personal information, or email addresses using the Chase brand without the written consent of Chase • If Affiliate manages a sub-affiliate network, upon Chase's request, Affiliate shall promptly provide Chase with a current, written list identifying the sub-affiliates or other third parties associated. • Chase reserves the right to review and approve all sub-affiliate partners. • Chase shall only use the list for the sole purpose of administering the program and monitoring proper usage, and will not poach or contact subaffiliates directly. • Affiliates will not use the following product keyword search terms. (See Appendix)\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  • If Affiliate manages a sub-affiliate network, the Affiliate may not pay sub-affiliates or other partners higher referral fees than the lowest tier of the public offer ($55.00). • Affiliate is prohibited from (a) installing spyware on another person's computer, (b) causing spyware to be installed on another person's computer, or (c) using a context based triggering mechanism to display an advertisement that partially or wholly covers or obscures paid advertising or other content on an Internet website in a way that interferes with a user's ability to view the Internet website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": {
+    "start": 6377,
+    "end": 6429,
+    "quote": "(a) installing spyware on another person's computer,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": {
+    "start": 6430,
+    "end": 6498,
+    "quote": "(b) causing spyware to be installed on another person's computer, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.c",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": {
+    "start": 6499,
+    "end": 6751,
+    "quote": "(c) using a context based triggering mechanism to display an advertisement that partially or wholly covers or obscures paid advertising or other content on an Internet website in a way that interferes with a user's ability to view the Internet website."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Referral Fee",
+   "at": {
+    "start": 6754,
+    "end": 7185,
+    "quote": "3. Referral Fee   For each Approved Account (as defined in section 4 below) received through Affiliate's site, Affiliate will earn a referral fee calculated in accordance with the schedule set forth below (\"Commission\") paid monthly.   • Tiered or flat commission based on private offer terms in the network.   Chase reserves the right to alter above referral fees from time to time upon written notice to Affiliate of such change."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Approved Account",
+   "at": {
+    "start": 7188,
+    "end": 7534,
+    "quote": "4. Approved Account   For purposes of determining Affiliate's Commission, an \"Approved Account\" means any Chase credit card application that is: (i) submitted by any user who clicks on an e-mail, banner or any other advertising material from Affiliate's Website; (ii) is approved by Chase; and (iii) is reported as approved by Chase to Affiliate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.i",
+   "label": "4(i)",
+   "parent": "c4",
+   "at": {
+    "start": 7333,
+    "end": 7450,
+    "quote": "(i) submitted by any user who clicks on an e-mail, banner or any other advertising material from Affiliate's Website;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.ii",
+   "label": "4(ii)",
+   "parent": "c4",
+   "at": {
+    "start": 7451,
+    "end": 7481,
+    "quote": "(ii) is approved by Chase; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.iii",
+   "label": "4(iii)",
+   "parent": "c4",
+   "at": {
+    "start": 7482,
+    "end": 7534,
+    "quote": "(iii) is reported as approved by Chase to Affiliate."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Term of this Agreement",
+   "at": {
+    "start": 7537,
+    "end": 8222,
+    "quote": "5.Term of this Agreement   The term of this Agreement will commence on the date that the Affiliate Registration Form is approved by Chase and will end when terminated by either party. Either Affiliate or Chase may terminate this Agreement at any time, with or without cause, by giving the other party written or e-mail notice of termination. At the time of termination, any links to Chase's Website must be removed immediately. Affiliate will continue to receive Commission payments for all Approved Accounts placed during the term of this Agreement. Notwithstanding the foregoing, Chase may   terminate this Agreement if Affiliate does not comply with the terms and conditions herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Links",
+   "at": {
+    "start": 8225,
+    "end": 8961,
+    "quote": "6. Links   Affiliate agrees to place Chase's links provided by Linkshare NetworkTM which manages the Affiliate Program (\"Links\") on its Affiliate's website. Affiliate is responsible for obtaining prior written approval from the Chase Affiliate manager or Linkshare Network to link any or all other sites owned or managed by the Affiliate, other than the site that was approved at the time of original registration. Affiliate may select or remove Links, at any time without prior approval from Chase. Affiliate is also responsible for removing and/or informing Chase of potential inactive or misdirected Links. Affiliate agrees to cooperate with Chase in establishing and maintaining Links.\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Order Processing",
+   "at": {
+    "start": 8969,
+    "end": 9637,
+    "quote": "7. Order Processing   Chase will be solely responsible for processing each order placed by a customer from Affiliate's Links. Customers may only use the Chase on-line application process to apply for a Chase credit card. \"Customers\" are defined herein as individuals who apply for Chase credit cards through a link in Affiliate's Web site. Chase shall be responsible for administering application forms and related customer service. All of the rules, operating procedures and policies of Chase regarding customer orders and accounts will apply to orders received through the Links. Chase reserves the right to reject any credit card application in its sole discretion."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Tracking of Sales",
+   "at": {
+    "start": 9640,
+    "end": 10217,
+    "quote": "8. Tracking of Sales   Chase will be solely responsible for tracking Approved Accounts made to customers who follow Affiliate's Links. Affiliate will be solely responsible for ensuring that the Links are formatted properly and maintained in a manner, which allows Chase to track such Approved Accounts. No Commission shall be paid if the Approved Account cannot be tracked by Chase's system or if the customer accesses the Chase site through means other than the Links. Chase will provide Affiliate with statements of Approved Account activity at the time Commissions are paid."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Terms and Conditions of Credit Cards",
+   "at": {
+    "start": 10220,
+    "end": 10549,
+    "quote": "9. Terms and Conditions of Credit Cards   Chase is solely responsible for determining the terms and conditions of the credit cards. The credit card offers may vary from time to time and are subject to change. Affiliate may not specify details regarding the Chase credit card on their Websites without the prior approval of Chase."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Chase Customers",
+   "at": {
+    "start": 10552,
+    "end": 11024,
+    "quote": "10. Chase Customers   Customers who apply for Chase credit cards through the Chase Affiliate Program are customers of Chase. Affiliate has no authority to make or accept any offer on behalf of Chase. All Chase policies regarding customer orders, including availability, pricing and problem resolution, will apply to these customers. Affiliate has no authority to make, and Chase is not responsible for, any representations made by Affiliate that contradict these policies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Product Descriptions",
+   "at": {
+    "start": 11027,
+    "end": 11144,
+    "quote": "11. Product Descriptions   Affiliate will only use credit card descriptions provided or approved in writing by Chase."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Copyrighted Material",
+   "at": {
+    "start": 11147,
+    "end": 11567,
+    "quote": "12. Copyrighted Material   Affiliate is solely responsible for ensuring that its reviews and articles obey all applicable copyright and other laws. Generally, Affiliate must have express permission to use another party's copyrighted or other proprietary material. Chase is not responsible for Affiliate's improper use of another party's copyrighted or proprietary material.\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Commercial Use",
+   "at": {
+    "start": 11575,
+    "end": 11931,
+    "quote": "13. Commercial Use   This program is intended for commercial use only. Commissions are payable for Approved Accounts to third parties who access the Chase URL's (marketing pages) through the Links located on Affiliate's sponsoring Web site. Affiliates who use this program to apply for credit cards for their own use are NOT in violation of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Trademarks",
+   "at": {
+    "start": 11934,
+    "end": 12395,
+    "quote": "14. Trademarks   All Chase trademarks, trade names and service marks (collectively, the \"Marks\") are the exclusive property of Chase. Notwithstanding anything set forth in this Agreement, Chase reserves full ownership of the Marks and the Licensed Materials (as defined below). All   use of the Marks by Affiliate is limited solely to the use contemplated by this Agreement. All use of Chase Marks by Affiliate is subject to the prior written approval of Chase."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Licenses and Use of the Chase Logos and Trademarks",
+   "at": {
+    "start": 12398,
+    "end": 14103,
+    "quote": "15. Licenses and Use of the Chase Logos and Trademarks   Chase grants Affiliate a non-exclusive, nontransferable, revocable right to (a) access the Chase site through the links solely in accordance with the terms of this Agreement and (b) solely in connection with such links, to use Chase's logos, trade names, trademarks, and similar identifying material relating to Chase (collectively, the \"Licensed Materials\"), for the sole purpose of booking Chase products. Prior to using any of the Licensed Materials, Affiliate will submit to Chase for approval a draft of all proposed material that incorporates the Licensed Materials, together with a brief statement setting forth the proposed use of such materials and any other background or supporting material reasonably requested by Chase to allow Chase to make an informed judgment. All such materials shall be submitted to Chase at least seven (7) days prior to the date of first intended use. Chase will notify Affiliate of its approval or disapproval of such materials within five (5) business days of its receipt of all information required to be submitted.   The approval or disapproval of such materials will be in Chase's sole discretion. Any materials not receiving Chase's specific written preliminary approval will be deemed disapproved. Affiliate may not alter, modify, or change the Licensed Materials in any way. Affiliate is only entitled to use the licensed materials to the extent that it is a member in good standing of the Chase Affiliate Program. Affiliate agrees not to use the Licensed Materials in any manner that is disparaging or that otherwise portrays Chase in a negative light. Chase may revoke Affiliate's license at any time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.a",
+   "label": "15(a)",
+   "parent": "c15",
+   "at": {
+    "start": 12531,
+    "end": 12632,
+    "quote": "(a) access the Chase site through the links solely in accordance with the terms of this Agreement and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.b",
+   "label": "15(b)",
+   "parent": "c15",
+   "at": {
+    "start": 12633,
+    "end": 14103,
+    "quote": "(b) solely in connection with such links, to use Chase's logos, trade names, trademarks, and similar identifying material relating to Chase (collectively, the \"Licensed Materials\"), for the sole purpose of booking Chase products. Prior to using any of the Licensed Materials, Affiliate will submit to Chase for approval a draft of all proposed material that incorporates the Licensed Materials, together with a brief statement setting forth the proposed use of such materials and any other background or supporting material reasonably requested by Chase to allow Chase to make an informed judgment. All such materials shall be submitted to Chase at least seven (7) days prior to the date of first intended use. Chase will notify Affiliate of its approval or disapproval of such materials within five (5) business days of its receipt of all information required to be submitted.   The approval or disapproval of such materials will be in Chase's sole discretion. Any materials not receiving Chase's specific written preliminary approval will be deemed disapproved. Affiliate may not alter, modify, or change the Licensed Materials in any way. Affiliate is only entitled to use the licensed materials to the extent that it is a member in good standing of the Chase Affiliate Program. Affiliate agrees not to use the Licensed Materials in any manner that is disparaging or that otherwise portrays Chase in a negative light. Chase may revoke Affiliate's license at any time."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Service Interruption",
+   "at": {
+    "start": 14106,
+    "end": 14311,
+    "quote": "16. Service Interruption   Certain technical difficulties may, from time to time, result in service interruptions. Affiliate agrees not to hold Chase responsible for the consequences of such interruptions."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Indemnification",
+   "at": {
+    "start": 14314,
+    "end": 15060,
+    "quote": "17. Indemnification\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  Affiliate hereby agrees to indemnify, defend, and hold harmless Chase, its shareholders, officers, directors, employees, agents, affiliates and their respective directors, officers, employees and agents, successors and assigns, from and against any and all claims, demands, losses, liabilities, damages or expenses (including attorneys' fees and costs) of any nature whatsoever incurred or suffered by Chase (collectively the \"losses\"), in so far as such losses (or actions in respect thereof) arise out of, are related to, or are based on (i) the breach of any representation, warranty, or covenant made by Affiliate herein; or (ii) any claim related to Affiliate's site."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.i",
+   "label": "17(i)",
+   "parent": "c17",
+   "at": {
+    "start": 14928,
+    "end": 15016,
+    "quote": "(i) the breach of any representation, warranty, or covenant made by Affiliate herein; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17.ii",
+   "label": "17(ii)",
+   "parent": "c17",
+   "at": {
+    "start": 15017,
+    "end": 15060,
+    "quote": "(ii) any claim related to Affiliate's site."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Confidentiality",
+   "at": {
+    "start": 15063,
+    "end": 16229,
+    "quote": "18. Confidentiality   Except as otherwise provided in this Agreement or with the consent of the other party hereto, each of the parties hereto agrees that all information including, without limitation, the terms of this Agreement, business and financial information, customer and vendor lists, and pricing and sales information, concerning Chase, Customer or Affiliate shall remain strictly confidential and secret and shall not be utilized, directly or indirectly, by such party for its own business purposes or for any other purpose except and solely to the extent necessary to exercise rights and perform obligations under this Agreement. The foregoing restrictions will not apply to information to the extent it (i) was known to the receiving party at the time of disclosure; (ii) has become publicly known through no wrongful act of the receiving party; (iii) has been rightfully received from a third party under no obligation to the disclosing party; (iv) has been disclosed by court order or as otherwise required by law if the receiving party has given the disclosing party a reasonable opportunity to contest or limit the scope of such required disclosure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.i",
+   "label": "18(i)",
+   "parent": "c18",
+   "at": {
+    "start": 15779,
+    "end": 15842,
+    "quote": "(i) was known to the receiving party at the time of disclosure;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.ii",
+   "label": "18(ii)",
+   "parent": "c18",
+   "at": {
+    "start": 15843,
+    "end": 15921,
+    "quote": "(ii) has become publicly known through no wrongful act of the receiving party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.iii",
+   "label": "18(iii)",
+   "parent": "c18",
+   "at": {
+    "start": 15922,
+    "end": 16020,
+    "quote": "(iii) has been rightfully received from a third party under no obligation to the disclosing party;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18.iv",
+   "label": "18(iv)",
+   "parent": "c18",
+   "at": {
+    "start": 16021,
+    "end": 16229,
+    "quote": "(iv) has been disclosed by court order or as otherwise required by law if the receiving party has given the disclosing party a reasonable opportunity to contest or limit the scope of such required disclosure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Modification",
+   "at": {
+    "start": 16232,
+    "end": 16951,
+    "quote": "19. Modification   Chase reserves the right to change any and all of the terms and conditions in this Agreement, at any time and in its sole discretion, by posting a new agreement on its Website. Without limiting the generality of the foregoing, the amount of Commissions, the definition of Approved Accounts, and all other provisions of this Agreement are subject to change without notice other than posting such information on the Chase Website. IF ANY MODIFICATION IS UNACCEPTABLE TO AFFILIATE, THE ONLY RECOURSE IS TO TERMINATE THIS AGREEMENT. AFFILIATE'S CONTINUED PARTICIPATION IN THE AFFILIATE PROGRAM FOLLOWING CHASE'S POSTING OF A NEW AGREEMENT ON ITS WEB SITE WILL CONSTITUTE BINDING ACCEPTANCE OF THE CHANGE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Warranty Disclaimer",
+   "at": {
+    "start": 16954,
+    "end": 17444,
+    "quote": "20. Warranty Disclaimer   Chase makes no warranties, representations or conditions with regard to the Chase Affiliate Program or any services provided hereunder, whether express or implied, arising by law or otherwise, INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE OR NONINFRINGEMENT OR ANY IMPLIED WARRANTY ARISING OUT OF COURSE OF PERFORMANCE, COURSE OF DEALING OR USAGE OF TRADE.\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Limitation of Damages",
+   "at": {
+    "start": 17452,
+    "end": 17980,
+    "quote": "21. Limitation of Damages   Chase shall have no liability for any indirect, incidental, special or consequential damages or any loss of revenue or profits arising under or with respect to this Agreement or the Affiliate Program, regardless of whether Chase has been advised of the possibility of such damages. Further, Chase's aggregate liability arising under or with respect to this Agreement or the Affiliate Program shall in no event exceed the total Commissions paid or payable by Chase to Affiliate under this   Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "heading": "Independent Investigation",
+   "at": {
+    "start": 17983,
+    "end": 18674,
+    "quote": "22. Independent Investigation   AFFILIATE ACKNOWLEDGES THAT IT HAS READ THIS AGREEMENT, HAS HAD AN OPPORTUNITY TO CONSULT WITH ITS OWN LEGAL ADVISERS IF IT SO DESIRED, AND AGREES TO ALL ITS TERMS AND CONDITIONS. AFFILIATE AGREES THAT, IN INTERPRETING THIS AGREEMENT, NO WEIGHT SHALL BE PLACED UPON THE FACT THAT THIS AGREEMENT HAS BEEN DRAFTED BY CHASE, AND IT SHALL NOT ASSERT THAT THIS AGREEMENT IS UNENFORCEABLE OR INVALID ON THE GROUNDS THAT IT IS A CONTRACT OF ADHESION, THAT IT IS UNCONSCIONABLE, OR ANY SIMILAR THEORY. AFFILIATE UNDERSTANDS THAT CHASE MAY AT ANY TIME (DIRECTLY OR INDIRECTLY) SOLICIT CUSTOMER REFERRALS ON TERMS THAT MAY DIFFER FROM THOSE CONTAINED IN THIS AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "heading": "Governing Law",
+   "at": {
+    "start": 18677,
+    "end": 18836,
+    "quote": "23. Governing Law   This Agreement will be governed in all respects by the laws of the State of Delaware, including its conflict with law provisions.   Accept."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAppendix",
+   "label": "Appendix",
+   "heading": "List of Restricted Trademark Terms",
+   "at": {
+    "start": 18839,
+    "end": 28804,
+    "quote": "Appendix   List of Restricted Trademark Terms   Partner Restricted Trademark Terms Chase Brand Add Chase as a negative Keyword to your Search strategy.   In addition, the following terms are prohibited: Chase, Chase bank, www.chase.com, www.creditcardsatchase.com, www.chasecreditcard.com, chase.com, creditcardsatchase.com, chasecreditcard.com, chase credit card, chase credit cards, Chase Freedom, Freedom Card   AARP AARP.org, AARP.com, AARP membership, AARPmagazine.com, AARPhealthcare.com, AARP foundation, AARP passport, www.travelocity.com/AARP, AARP Bulletin, American Association of Retired Persons, AARP Insurance, AARP partner, AARP providers, AARP advocacy, Segunda Juventud, AARP Hot Deals Amazon Amazon, Amazon.com, www.amazon.com, Amazon Books, Amazon DVD, Amazon Movies, Amazon Music Borders Borders, Borders Stores, Borders Books, www.borders.com, www.bordersbooks.com Waldenbooks, Waldenbooks Stores, www.waldenbooks.com, www.waldenbooksstores.com\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  British Air British Airways, British Air, www.britishairways.com, www.ba.com, ba, Continental See Continental Tab Disney See \"Disney\" Tab Hess Hess, www.hess.com, Amerada Holiday Inn/Priority Club Holiday Inn, Holiday Inn Express, Priority Club, IHG, www.ichotelsgroup.com, InterContinental, InterContinental Hotels Group, Crowne Plaza, Hotel Indigo, Staybridge Suites, Candlewood Suites, Marathon Marathon, Marathon Oil, Marathon Petroleum Company, Speedway, Speedway SuperAmerica, SuperAmerica Marriott www.marriottrewards.com, www.marriott.com, Marriott, Marriott Rewards Overstock overstock.com, www.overstock.com, overstocked.com, overstock/com, overstock com, overstock com, overstockcom, overstock .com, overstock?com, overstock>com, overstock, overstocked.com, overstocks.com, over stock.com, overstock .com, overstockcom Sony Sony, www.sonystyle.com, ImageStation, My Sony, Vaio, EverQuest Speedway Speedway SuperAmerica, Speedway, SuperAmerica, Speedy Rewards, Marathon, Marathon Oil, Marathon Petroleum Company Starbucks Starbucks, Starbucks Coffee, Starbucks Foundation, Starbucks Coffee Company, Starbucks Corporation Subaru Subaru, My Subaru, Subaru World, Subaru of America Toys www.toysrus.com, Toysrus.com, Toys \"R\" Us, Toys \"R\" Us International, Kids\"R\"Us, Babies\"R\"Us, Babiesrus.com, Toyologist, Toysrus/Amazon, Babiesrus/Amazon, www.personalizedbyrus.com Trump Trump, www.trump.com, The Apprentice, Trumped, Trump University, Trump Taj Mahal, Trump Plaza, Trump Marina, Trump Indiana, Trump Club Privee, Trump National Golf Club, Trump Tower, Trump Park Avenue, Trump World Tower, Trump International Hotel & Tower, Trump Place, Trump Palace, Trump Parc & Trump Parc East, Trump Grande, Mar-a-Lago United See \"United\" Tab Universal Universal, Universal Studios, Universal Movies, Unviersal Entertainment, Universal Hollywood, www.universal.com, Universal movie tickets, universal movie ticket, universal theme parks, universal discount, universal discounts, universal ticket, universal tickets, universal vacation, universal vacations, universal travel, universal deals, universal offer, universal offers, universal park, universal parks, universal getaway, universal getaways, universal family getaway, universal family getaways, universal deal, universal deals Volkswagen Volkswagen, Volkswagen International, Volkswagen Group, Volkswagen AG, Audi   Disney Restricted Key Words cheap disney vacation disney world vacations cheap disney vacations disneyland bargain child vacation disneyland bargains childrens vacations disneyland cheap discount disney travel disneyland discount discount disney vacation disneyland discounts discount disney vacations disneyland offer discount vacation disneyland offers discount vacations disneyland promotion\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  disney disneyland promotions disney bargain disneyland save disney bargains disneyland save disney cheap disneyland savings disney cruise disneyland savings disney cruise vacations disneyland travel disney deal disneyland trip disney discount disneyland trips disney family vacation disneyland vacation disney family vacations disneyland vacations disney florida vacation disneyworld bargain disney florida vacations disneyworld bargains disney golf vacations disneyworld cheap disney honeymoon disneyworld offer disney honeymoon vacation disneyworld offers disney honeymoons disneyworld promotions disney offer disneyworld save disney offers disneyworld savings disney package disneyworld vacation disney package vacations disneyworld vacations disney promotion family vacation disney promotions family vacations disney resort kid vacation disney resort vacation kids vacations disney resort vacations magic kingdom disney resorts orlando disney vacations disney savings orlando rentals disney travel orlando vacations disney travel package special disney travel disney vacation special vacation packages disney vacation club walt disney bargain disney vacations walt disney bargains disney vacations florida walt disney cheap disney vacations orlando walt disney deal disney world bargain walt disney deals disney world bargains walt disney offer disney world cheap walt disney offers disney world discount walt disney resort vacations disney world offer walt disney save disney world offers walt disney savings disney world package walt disney vacation disney world save walt disney vacations disney world savings walt disney world vacation disney world vacation walt disney world vacations     United Restricted Key Words united airlines united air fare united united airlines reservations online united air united airline fare united.com United Escapes united airline international united flights www.united.com untied air united flight united first class unitedairlines.com United Vacation\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  UAL united travel united airlines.com united star alliance ual.com united airlines specials united air lines united discounts www.unitedairlines.com united trip united airlines schedule travel with united united airline travel united airlines discounts united reservation united airlines official website www.ual.com united business class united express united airlines airports united reservations united airlines star alliance www.united airlines.com united non-stop flights united fares united packages united airline flight international united travel united and airlines united airlines economy plus United Vacations united airports united airlines tickets united group travel united airlines flights United Escape united express airlines easy update united flights united air vacations unitedair united fare sale United airfare united last minute fares www.united airlines united efares untied airlines united getaways www.unitedairlines united low fares united airline.com united airlines bookings united air line cities united flies united airlines travel fly on united united airlines homepage united airlines group travel united airlines website united airlines travel certificates united destinations United Easy Update united airline flights united airlines business travel united airlines home page united special deals United airfares united business travel e-fares untiedair united airlines site united economy class united airlines fares united package deals www.unitedairline.com international united ticket united airlines home international united tickets united airlines vacations shop for united flights vacation travel United EasyUpdate united specials fly with united www.united airline.com united e fares unitied airlines united travel certificates united deals united air star alliance international united flight united fare search united airlines online United Escapes united e-fares international united flight united airlines cities united airlines online united air fare united e-fares united airlines reservations online united airlines cities united airline fare\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  Continental Restricted Key Words Continental airlines Continental air fare Continental Continental airlines reservations online continental.com Continental airline fare continental airline international Continental flights www.continental.com Continental air continental flight Continental first class continental air lines Continental Vacation continental airlines schedule Continental travel continental airline travel Continental airlines specials continental reservation Continental discounts continental reservations Continental trip continental fares travel with Continental continental airline flight Continental airlines discounts continental and airlines Continental airlines official website Continental Vacations Continental business class continental airlines tickets Continental airlines airports continental airlines flights Continental non stop flights continental flights continental airlines Continental packages continental air line International Continental travel continental airlines travel Continental airports continental airlines homepage Continental group travel continental airlines website Continental air vacations continental destinations Continental fare sale continental airlines vacations Continental last minute fares continental air fare Continental getaways continental airlines reservations online Continental low fares continental airline fare Continental airlines bookings international continental flight cities Continental flies continental airlines online fly on Continental continental airlines cities Continental airlines group travel Continental economy class Continental airlines travel certificates Continental package deals Continental airlines business travel international Continental ticket Continental special deals international Continental tickets Continental business travel shop for Continental flights fly with Continental\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cDisney_Restricted_Key_Words",
+   "label": "Disney Restricted Key Words",
+   "heading": "Disney Restricted Key Words",
+   "parent": "cAppendix",
+   "at": {
+    "start": 22231,
+    "end": 24373,
+    "quote": "Disney Restricted Key Words cheap disney vacation disney world vacations cheap disney vacations disneyland bargain child vacation disneyland bargains childrens vacations disneyland cheap discount disney travel disneyland discount discount disney vacation disneyland discounts discount disney vacations disneyland offer discount vacation disneyland offers discount vacations disneyland promotion\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  disney disneyland promotions disney bargain disneyland save disney bargains disneyland save disney cheap disneyland savings disney cruise disneyland savings disney cruise vacations disneyland travel disney deal disneyland trip disney discount disneyland trips disney family vacation disneyland vacation disney family vacations disneyland vacations disney florida vacation disneyworld bargain disney florida vacations disneyworld bargains disney golf vacations disneyworld cheap disney honeymoon disneyworld offer disney honeymoon vacation disneyworld offers disney honeymoons disneyworld promotions disney offer disneyworld save disney offers disneyworld savings disney package disneyworld vacation disney package vacations disneyworld vacations disney promotion family vacation disney promotions family vacations disney resort kid vacation disney resort vacation kids vacations disney resort vacations magic kingdom disney resorts orlando disney vacations disney savings orlando rentals disney travel orlando vacations disney travel package special disney travel disney vacation special vacation packages disney vacation club walt disney bargain disney vacations walt disney bargains disney vacations florida walt disney cheap disney vacations orlando walt disney deal disney world bargain walt disney deals disney world bargains walt disney offer disney world cheap walt disney offers disney world discount walt disney resort vacations disney world offer walt disney save disney world offers walt disney savings disney world package walt disney vacation disney world save walt disney vacations disney world savings walt disney world vacation disney world vacation walt disney world vacations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cUnited_Restricted_Key_Words",
+   "label": "United Restricted Key Words",
+   "heading": "United Restricted Key Words",
+   "parent": "cAppendix",
+   "at": {
+    "start": 24378,
+    "end": 26871,
+    "quote": "United Restricted Key Words united airlines united air fare united united airlines reservations online united air united airline fare united.com United Escapes united airline international united flights www.united.com untied air united flight united first class unitedairlines.com United Vacation\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007\n\n\n\n\n\n  UAL united travel united airlines.com united star alliance ual.com united airlines specials united air lines united discounts www.unitedairlines.com united trip united airlines schedule travel with united united airline travel united airlines discounts united reservation united airlines official website www.ual.com united business class united express united airlines airports united reservations united airlines star alliance www.united airlines.com united non-stop flights united fares united packages united airline flight international united travel united and airlines united airlines economy plus United Vacations united airports united airlines tickets united group travel united airlines flights United Escape united express airlines easy update united flights united air vacations unitedair united fare sale United airfare united last minute fares www.united airlines united efares untied airlines united getaways www.unitedairlines united low fares united airline.com united airlines bookings united air line cities united flies united airlines travel fly on united united airlines homepage united airlines group travel united airlines website united airlines travel certificates united destinations United Easy Update united airline flights united airlines business travel united airlines home page united special deals United airfares united business travel e-fares untiedair united airlines site united economy class united airlines fares united package deals www.unitedairline.com international united ticket united airlines home international united tickets united airlines vacations shop for united flights vacation travel United EasyUpdate united specials fly with united www.united airline.com united e fares unitied airlines united travel certificates united deals united air star alliance international united flight united fare search united airlines online United Escapes united e-fares international united flight united airlines cities united airlines online united air fare united e-fares united airlines reservations online united airlines cities united airline fare\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cContinental_Restricted_Key_Words",
+   "label": "Continental Restricted Key Words",
+   "heading": "Continental Restricted Key Words",
+   "parent": "cAppendix",
+   "at": {
+    "start": 26879,
+    "end": 28804,
+    "quote": "Continental Restricted Key Words Continental airlines Continental air fare Continental Continental airlines reservations online continental.com Continental airline fare continental airline international Continental flights www.continental.com Continental air continental flight Continental first class continental air lines Continental Vacation continental airlines schedule Continental travel continental airline travel Continental airlines specials continental reservation Continental discounts continental reservations Continental trip continental fares travel with Continental continental airline flight Continental airlines discounts continental and airlines Continental airlines official website Continental Vacations Continental business class continental airlines tickets Continental airlines airports continental airlines flights Continental non stop flights continental flights continental airlines Continental packages continental air line International Continental travel continental airlines travel Continental airports continental airlines homepage Continental group travel continental airlines website Continental air vacations continental destinations Continental fare sale continental airlines vacations Continental last minute fares continental air fare Continental getaways continental airlines reservations online Continental low fares continental airline fare Continental airlines bookings international continental flight cities Continental flies continental airlines online fly on Continental continental airlines cities Continental airlines group travel Continental economy class Continental airlines travel certificates Continental package deals Continental airlines business travel international Continental ticket Continental special deals international Continental tickets Continental business travel shop for Continental flights fly with Continental\n\nSource: CREDITCARDS.COM, INC., S-1, 8/10/2007"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Chase Bank USA, N.A.",
+   "kind": "company",
+   "role": "Chase",
+   "aliases": [
+    "Chase",
+    "CHASE"
+   ],
+   "not_in": [
+    "Chase Freedom",
+    "CHASE FREEDOM",
+    "Chase.com",
+    "JP • MORGAN • CHASE",
+    "Add Chase as a negative Keyword",
+    "Chase, Chase bank"
+   ],
+   "at": {
+    "start": 145,
+    "end": 165,
+    "quote": "Chase Bank USA, N.A."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 48,
+     "end": 53,
+     "quote": "CHASE"
+    },
+    {
+     "start": 145,
+     "end": 165,
+     "quote": "Chase Bank USA, N.A."
+    },
+    {
+     "start": 168,
+     "end": 173,
+     "quote": "Chase"
+    },
+    {
+     "start": 209,
+     "end": 214,
+     "quote": "Chase"
+    },
+    {
+     "start": 380,
+     "end": 385,
+     "quote": "Chase"
+    },
+    {
+     "start": 577,
+     "end": 582,
+     "quote": "CHASE"
+    },
+    {
+     "start": 762,
+     "end": 767,
+     "quote": "CHASE"
+    },
+    {
+     "start": 831,
+     "end": 836,
+     "quote": "CHASE"
+    },
+    {
+     "start": 1203,
+     "end": 1208,
+     "quote": "Chase"
+    },
+    {
+     "start": 1391,
+     "end": 1396,
+     "quote": "Chase"
+    },
+    {
+     "start": 1580,
+     "end": 1585,
+     "quote": "Chase"
+    },
+    {
+     "start": 1712,
+     "end": 1717,
+     "quote": "Chase"
+    },
+    {
+     "start": 1833,
+     "end": 1838,
+     "quote": "Chase"
+    },
+    {
+     "start": 2780,
+     "end": 2785,
+     "quote": "Chase"
+    },
+    {
+     "start": 3010,
+     "end": 3015,
+     "quote": "Chase"
+    },
+    {
+     "start": 3188,
+     "end": 3193,
+     "quote": "Chase"
+    },
+    {
+     "start": 3257,
+     "end": 3262,
+     "quote": "Chase"
+    },
+    {
+     "start": 3302,
+     "end": 3307,
+     "quote": "Chase"
+    },
+    {
+     "start": 3465,
+     "end": 3470,
+     "quote": "Chase"
+    },
+    {
+     "start": 3513,
+     "end": 3518,
+     "quote": "Chase"
+    },
+    {
+     "start": 4924,
+     "end": 4929,
+     "quote": "Chase"
+    },
+    {
+     "start": 5099,
+     "end": 5104,
+     "quote": "Chase"
+    },
+    {
+     "start": 5278,
+     "end": 5283,
+     "quote": "Chase"
+    },
+    {
+     "start": 5533,
+     "end": 5538,
+     "quote": "Chase"
+    },
+    {
+     "start": 5576,
+     "end": 5581,
+     "quote": "Chase"
+    },
+    {
+     "start": 5635,
+     "end": 5640,
+     "quote": "Chase"
+    },
+    {
+     "start": 5685,
+     "end": 5690,
+     "quote": "Chase"
+    },
+    {
+     "start": 5788,
+     "end": 5793,
+     "quote": "Chase"
+    },
+    {
+     "start": 5865,
+     "end": 5870,
+     "quote": "Chase"
+    },
+    {
+     "start": 7065,
+     "end": 7070,
+     "quote": "Chase"
+    },
+    {
+     "start": 7294,
+     "end": 7299,
+     "quote": "Chase"
+    },
+    {
+     "start": 7471,
+     "end": 7476,
+     "quote": "Chase"
+    },
+    {
+     "start": 7515,
+     "end": 7520,
+     "quote": "Chase"
+    },
+    {
+     "start": 7669,
+     "end": 7674,
+     "quote": "Chase"
+    },
+    {
+     "start": 7741,
+     "end": 7746,
+     "quote": "Chase"
+    },
+    {
+     "start": 7920,
+     "end": 7925,
+     "quote": "Chase"
+    },
+    {
+     "start": 8119,
+     "end": 8124,
+     "quote": "Chase"
+    },
+    {
+     "start": 8262,
+     "end": 8267,
+     "quote": "Chase"
+    },
+    {
+     "start": 8453,
+     "end": 8458,
+     "quote": "Chase"
+    },
+    {
+     "start": 8718,
+     "end": 8723,
+     "quote": "Chase"
+    },
+    {
+     "start": 8785,
+     "end": 8790,
+     "quote": "Chase"
+    },
+    {
+     "start": 8870,
+     "end": 8875,
+     "quote": "Chase"
+    },
+    {
+     "start": 8991,
+     "end": 8996,
+     "quote": "Chase"
+    },
+    {
+     "start": 9122,
+     "end": 9127,
+     "quote": "Chase"
+    },
+    {
+     "start": 9171,
+     "end": 9176,
+     "quote": "Chase"
+    },
+    {
+     "start": 9250,
+     "end": 9255,
+     "quote": "Chase"
+    },
+    {
+     "start": 9309,
+     "end": 9314,
+     "quote": "Chase"
+    },
+    {
+     "start": 9457,
+     "end": 9462,
+     "quote": "Chase"
+    },
+    {
+     "start": 9551,
+     "end": 9556,
+     "quote": "Chase"
+    },
+    {
+     "start": 9663,
+     "end": 9668,
+     "quote": "Chase"
+    },
+    {
+     "start": 9904,
+     "end": 9909,
+     "quote": "Chase"
+    },
+    {
+     "start": 10016,
+     "end": 10021,
+     "quote": "Chase"
+    },
+    {
+     "start": 10063,
+     "end": 10068,
+     "quote": "Chase"
+    },
+    {
+     "start": 10110,
+     "end": 10115,
+     "quote": "Chase"
+    },
+    {
+     "start": 10262,
+     "end": 10267,
+     "quote": "Chase"
+    },
+    {
+     "start": 10477,
+     "end": 10482,
+     "quote": "Chase"
+    },
+    {
+     "start": 10543,
+     "end": 10548,
+     "quote": "Chase"
+    },
+    {
+     "start": 10556,
+     "end": 10561,
+     "quote": "Chase"
+    },
+    {
+     "start": 10598,
+     "end": 10603,
+     "quote": "Chase"
+    },
+    {
+     "start": 10629,
+     "end": 10634,
+     "quote": "Chase"
+    },
+    {
+     "start": 10670,
+     "end": 10675,
+     "quote": "Chase"
+    },
+    {
+     "start": 10745,
+     "end": 10750,
+     "quote": "Chase"
+    },
+    {
+     "start": 10756,
+     "end": 10761,
+     "quote": "Chase"
+    },
+    {
+     "start": 10925,
+     "end": 10930,
+     "quote": "Chase"
+    },
+    {
+     "start": 11138,
+     "end": 11143,
+     "quote": "Chase"
+    },
+    {
+     "start": 11411,
+     "end": 11416,
+     "quote": "Chase"
+    },
+    {
+     "start": 11724,
+     "end": 11729,
+     "quote": "Chase"
+    },
+    {
+     "start": 11955,
+     "end": 11960,
+     "quote": "Chase"
+    },
+    {
+     "start": 12061,
+     "end": 12066,
+     "quote": "Chase"
+    },
+    {
+     "start": 12122,
+     "end": 12127,
+     "quote": "Chase"
+    },
+    {
+     "start": 12320,
+     "end": 12325,
+     "quote": "Chase"
+    },
+    {
+     "start": 12389,
+     "end": 12394,
+     "quote": "Chase"
+    },
+    {
+     "start": 12426,
+     "end": 12431,
+     "quote": "Chase"
+    },
+    {
+     "start": 12455,
+     "end": 12460,
+     "quote": "Chase"
+    },
+    {
+     "start": 12546,
+     "end": 12551,
+     "quote": "Chase"
+    },
+    {
+     "start": 12682,
+     "end": 12687,
+     "quote": "Chase"
+    },
+    {
+     "start": 12767,
+     "end": 12772,
+     "quote": "Chase"
+    },
+    {
+     "start": 12847,
+     "end": 12852,
+     "quote": "Chase"
+    },
+    {
+     "start": 12934,
+     "end": 12939,
+     "quote": "Chase"
+    },
+    {
+     "start": 13181,
+     "end": 13186,
+     "quote": "Chase"
+    },
+    {
+     "start": 13196,
+     "end": 13201,
+     "quote": "Chase"
+    },
+    {
+     "start": 13273,
+     "end": 13278,
+     "quote": "Chase"
+    },
+    {
+     "start": 13344,
+     "end": 13349,
+     "quote": "Chase"
+    },
+    {
+     "start": 13570,
+     "end": 13575,
+     "quote": "Chase"
+    },
+    {
+     "start": 13623,
+     "end": 13628,
+     "quote": "Chase"
+    },
+    {
+     "start": 13890,
+     "end": 13895,
+     "quote": "Chase"
+    },
+    {
+     "start": 14027,
+     "end": 14032,
+     "quote": "Chase"
+    },
+    {
+     "start": 14054,
+     "end": 14059,
+     "quote": "Chase"
+    },
+    {
+     "start": 14250,
+     "end": 14255,
+     "quote": "Chase"
+    },
+    {
+     "start": 14452,
+     "end": 14457,
+     "quote": "Chase"
+    },
+    {
+     "start": 14790,
+     "end": 14795,
+     "quote": "Chase"
+    },
+    {
+     "start": 15403,
+     "end": 15408,
+     "quote": "Chase"
+    },
+    {
+     "start": 16251,
+     "end": 16256,
+     "quote": "Chase"
+    },
+    {
+     "start": 16665,
+     "end": 16670,
+     "quote": "Chase"
+    },
+    {
+     "start": 16851,
+     "end": 16856,
+     "quote": "CHASE"
+    },
+    {
+     "start": 16980,
+     "end": 16985,
+     "quote": "Chase"
+    },
+    {
+     "start": 17056,
+     "end": 17061,
+     "quote": "Chase"
+    },
+    {
+     "start": 17480,
+     "end": 17485,
+     "quote": "Chase"
+    },
+    {
+     "start": 17703,
+     "end": 17708,
+     "quote": "Chase"
+    },
+    {
+     "start": 17771,
+     "end": 17776,
+     "quote": "Chase"
+    },
+    {
+     "start": 17938,
+     "end": 17943,
+     "quote": "Chase"
+    },
+    {
+     "start": 18330,
+     "end": 18335,
+     "quote": "CHASE"
+    },
+    {
+     "start": 18536,
+     "end": 18541,
+     "quote": "CHASE"
+    },
+    {
+     "start": 18922,
+     "end": 18927,
+     "quote": "Chase"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Affiliate",
+   "kind": "company",
+   "role": "Affiliate",
+   "aliases": [
+    "AFFILIATE",
+    "Affiliates"
+   ],
+   "not_in": [
+    "Affiliate Program",
+    "AFFILIATE PROGRAM",
+    "Affiliate Registration Form",
+    "AFFILIATE REGISTRATION FORM",
+    "AFFILIATE AGREEMENT",
+    "Affiliate Website",
+    "Affiliate manager"
+   ],
+   "at": {
+    "start": 191,
+    "end": 200,
+    "quote": "Affiliate"
+   },
+   "note": "Not named. Also addressed as \"you\". Taken as a business because the program is for commercial use only",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 191,
+     "end": 200,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 305,
+     "end": 314,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 344,
+     "end": 353,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 395,
+     "end": 404,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 480,
+     "end": 489,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 563,
+     "end": 572,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 957,
+     "end": 966,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 1112,
+     "end": 1121,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 1189,
+     "end": 1198,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 2898,
+     "end": 2907,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5302,
+     "end": 5311,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5334,
+     "end": 5343,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5444,
+     "end": 5454,
+     "quote": "Affiliates"
+    },
+    {
+     "start": 5587,
+     "end": 5596,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5652,
+     "end": 5661,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6030,
+     "end": 6040,
+     "quote": "Affiliates"
+    },
+    {
+     "start": 6172,
+     "end": 6181,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6219,
+     "end": 6228,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6348,
+     "end": 6357,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6847,
+     "end": 6856,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6865,
+     "end": 6874,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7160,
+     "end": 7169,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7238,
+     "end": 7247,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7430,
+     "end": 7439,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7524,
+     "end": 7533,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7728,
+     "end": 7737,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7965,
+     "end": 7974,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8159,
+     "end": 8168,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8236,
+     "end": 8245,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8361,
+     "end": 8370,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8382,
+     "end": 8391,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8553,
+     "end": 8562,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8640,
+     "end": 8649,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8725,
+     "end": 8734,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8835,
+     "end": 8844,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9076,
+     "end": 9085,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9287,
+     "end": 9296,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9756,
+     "end": 9765,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9775,
+     "end": 9784,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10129,
+     "end": 10138,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10429,
+     "end": 10438,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10677,
+     "end": 10686,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10885,
+     "end": 10894,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10983,
+     "end": 10992,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11054,
+     "end": 11063,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11174,
+     "end": 11183,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11306,
+     "end": 11315,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11440,
+     "end": 11449,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11783,
+     "end": 11792,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11816,
+     "end": 11826,
+     "quote": "Affiliates"
+    },
+    {
+     "start": 12238,
+     "end": 12247,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12335,
+     "end": 12344,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12468,
+     "end": 12477,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12909,
+     "end": 12918,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13362,
+     "end": 13371,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13697,
+     "end": 13706,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13775,
+     "end": 13784,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13915,
+     "end": 13924,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14071,
+     "end": 14080,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14221,
+     "end": 14230,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14388,
+     "end": 14397,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14996,
+     "end": 15005,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 15043,
+     "end": 15052,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 15422,
+     "end": 15431,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 16719,
+     "end": 16728,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 16780,
+     "end": 16789,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 17947,
+     "end": 17956,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 18015,
+     "end": 18024,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 18195,
+     "end": 18204,
+     "quote": "AFFILIATE"
+    },
+    {
+     "start": 18509,
+     "end": 18518,
+     "quote": "AFFILIATE"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p200",
+   "name": "Linkshare Network",
+   "kind": "company",
+   "standing": "other",
+   "at": {
+    "start": 8288,
+    "end": 8307,
+    "quote": "Linkshare NetworkTM"
+   },
+   "note": "Runs the programme and can approve links.",
+   "mentions": [
+    {
+     "start": 8480,
+     "end": 8497,
+     "quote": "Linkshare Network"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p3",
+   "name": "Customers",
+   "kind": "class",
+   "role": "Customers",
+   "aliases": [
+    "Customer",
+    "customers",
+    "customer"
+   ],
+   "at": {
+    "start": 9191,
+    "end": 9200,
+    "quote": "Customers"
+   },
+   "note": "Individuals who apply for Chase credit cards through the links",
+   "standing": "other",
+   "not_in": [
+    "customer service",
+    "customer orders",
+    "customer and vendor lists"
+   ],
+   "mentions": [
+    {
+     "start": 9062,
+     "end": 9070,
+     "quote": "customer"
+    },
+    {
+     "start": 9095,
+     "end": 9104,
+     "quote": "Customers"
+    },
+    {
+     "start": 9191,
+     "end": 9200,
+     "quote": "Customers"
+    },
+    {
+     "start": 9735,
+     "end": 9744,
+     "quote": "customers"
+    },
+    {
+     "start": 10041,
+     "end": 10049,
+     "quote": "customer"
+    },
+    {
+     "start": 10562,
+     "end": 10571,
+     "quote": "Customers"
+    },
+    {
+     "start": 10574,
+     "end": 10583,
+     "quote": "Customers"
+    },
+    {
+     "start": 10657,
+     "end": 10666,
+     "quote": "customers"
+    },
+    {
+     "start": 10874,
+     "end": 10883,
+     "quote": "customers"
+    },
+    {
+     "start": 15410,
+     "end": 15418,
+     "quote": "Customer"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 168,
+    "end": 173,
+    "quote": "Chase"
+   },
+   "meaning": {
+    "start": 145,
+    "end": 165,
+    "quote": "Chase Bank USA, N.A."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 145,
+     "end": 150,
+     "quote": "Chase"
+    },
+    {
+     "start": 168,
+     "end": 173,
+     "quote": "Chase"
+    },
+    {
+     "start": 209,
+     "end": 214,
+     "quote": "Chase"
+    },
+    {
+     "start": 368,
+     "end": 373,
+     "quote": "Chase"
+    },
+    {
+     "start": 380,
+     "end": 385,
+     "quote": "Chase"
+    },
+    {
+     "start": 1203,
+     "end": 1208,
+     "quote": "Chase"
+    },
+    {
+     "start": 1391,
+     "end": 1396,
+     "quote": "Chase"
+    },
+    {
+     "start": 1580,
+     "end": 1585,
+     "quote": "Chase"
+    },
+    {
+     "start": 1712,
+     "end": 1717,
+     "quote": "Chase"
+    },
+    {
+     "start": 1833,
+     "end": 1838,
+     "quote": "Chase"
+    },
+    {
+     "start": 2780,
+     "end": 2785,
+     "quote": "Chase"
+    },
+    {
+     "start": 3010,
+     "end": 3015,
+     "quote": "Chase"
+    },
+    {
+     "start": 3188,
+     "end": 3193,
+     "quote": "Chase"
+    },
+    {
+     "start": 3257,
+     "end": 3262,
+     "quote": "Chase"
+    },
+    {
+     "start": 3302,
+     "end": 3307,
+     "quote": "Chase"
+    },
+    {
+     "start": 3465,
+     "end": 3470,
+     "quote": "Chase"
+    },
+    {
+     "start": 3513,
+     "end": 3518,
+     "quote": "Chase"
+    },
+    {
+     "start": 4924,
+     "end": 4929,
+     "quote": "Chase"
+    },
+    {
+     "start": 5099,
+     "end": 5104,
+     "quote": "Chase"
+    },
+    {
+     "start": 5278,
+     "end": 5283,
+     "quote": "Chase"
+    },
+    {
+     "start": 5533,
+     "end": 5538,
+     "quote": "Chase"
+    },
+    {
+     "start": 5576,
+     "end": 5581,
+     "quote": "Chase"
+    },
+    {
+     "start": 5635,
+     "end": 5640,
+     "quote": "Chase"
+    },
+    {
+     "start": 5685,
+     "end": 5690,
+     "quote": "Chase"
+    },
+    {
+     "start": 5788,
+     "end": 5793,
+     "quote": "Chase"
+    },
+    {
+     "start": 5865,
+     "end": 5870,
+     "quote": "Chase"
+    },
+    {
+     "start": 7065,
+     "end": 7070,
+     "quote": "Chase"
+    },
+    {
+     "start": 7294,
+     "end": 7299,
+     "quote": "Chase"
+    },
+    {
+     "start": 7471,
+     "end": 7476,
+     "quote": "Chase"
+    },
+    {
+     "start": 7515,
+     "end": 7520,
+     "quote": "Chase"
+    },
+    {
+     "start": 7669,
+     "end": 7674,
+     "quote": "Chase"
+    },
+    {
+     "start": 7741,
+     "end": 7746,
+     "quote": "Chase"
+    },
+    {
+     "start": 7920,
+     "end": 7925,
+     "quote": "Chase"
+    },
+    {
+     "start": 8119,
+     "end": 8124,
+     "quote": "Chase"
+    },
+    {
+     "start": 8262,
+     "end": 8267,
+     "quote": "Chase"
+    },
+    {
+     "start": 8453,
+     "end": 8458,
+     "quote": "Chase"
+    },
+    {
+     "start": 8718,
+     "end": 8723,
+     "quote": "Chase"
+    },
+    {
+     "start": 8785,
+     "end": 8790,
+     "quote": "Chase"
+    },
+    {
+     "start": 8870,
+     "end": 8875,
+     "quote": "Chase"
+    },
+    {
+     "start": 8991,
+     "end": 8996,
+     "quote": "Chase"
+    },
+    {
+     "start": 9122,
+     "end": 9127,
+     "quote": "Chase"
+    },
+    {
+     "start": 9171,
+     "end": 9176,
+     "quote": "Chase"
+    },
+    {
+     "start": 9250,
+     "end": 9255,
+     "quote": "Chase"
+    },
+    {
+     "start": 9309,
+     "end": 9314,
+     "quote": "Chase"
+    },
+    {
+     "start": 9457,
+     "end": 9462,
+     "quote": "Chase"
+    },
+    {
+     "start": 9551,
+     "end": 9556,
+     "quote": "Chase"
+    },
+    {
+     "start": 9663,
+     "end": 9668,
+     "quote": "Chase"
+    },
+    {
+     "start": 9904,
+     "end": 9909,
+     "quote": "Chase"
+    },
+    {
+     "start": 10016,
+     "end": 10021,
+     "quote": "Chase"
+    },
+    {
+     "start": 10063,
+     "end": 10068,
+     "quote": "Chase"
+    },
+    {
+     "start": 10110,
+     "end": 10115,
+     "quote": "Chase"
+    },
+    {
+     "start": 10262,
+     "end": 10267,
+     "quote": "Chase"
+    },
+    {
+     "start": 10477,
+     "end": 10482,
+     "quote": "Chase"
+    },
+    {
+     "start": 10543,
+     "end": 10548,
+     "quote": "Chase"
+    },
+    {
+     "start": 10556,
+     "end": 10561,
+     "quote": "Chase"
+    },
+    {
+     "start": 10598,
+     "end": 10603,
+     "quote": "Chase"
+    },
+    {
+     "start": 10629,
+     "end": 10634,
+     "quote": "Chase"
+    },
+    {
+     "start": 10670,
+     "end": 10675,
+     "quote": "Chase"
+    },
+    {
+     "start": 10745,
+     "end": 10750,
+     "quote": "Chase"
+    },
+    {
+     "start": 10756,
+     "end": 10761,
+     "quote": "Chase"
+    },
+    {
+     "start": 10925,
+     "end": 10930,
+     "quote": "Chase"
+    },
+    {
+     "start": 11138,
+     "end": 11143,
+     "quote": "Chase"
+    },
+    {
+     "start": 11411,
+     "end": 11416,
+     "quote": "Chase"
+    },
+    {
+     "start": 11724,
+     "end": 11729,
+     "quote": "Chase"
+    },
+    {
+     "start": 11955,
+     "end": 11960,
+     "quote": "Chase"
+    },
+    {
+     "start": 12061,
+     "end": 12066,
+     "quote": "Chase"
+    },
+    {
+     "start": 12122,
+     "end": 12127,
+     "quote": "Chase"
+    },
+    {
+     "start": 12320,
+     "end": 12325,
+     "quote": "Chase"
+    },
+    {
+     "start": 12389,
+     "end": 12394,
+     "quote": "Chase"
+    },
+    {
+     "start": 12426,
+     "end": 12431,
+     "quote": "Chase"
+    },
+    {
+     "start": 12455,
+     "end": 12460,
+     "quote": "Chase"
+    },
+    {
+     "start": 12546,
+     "end": 12551,
+     "quote": "Chase"
+    },
+    {
+     "start": 12682,
+     "end": 12687,
+     "quote": "Chase"
+    },
+    {
+     "start": 12767,
+     "end": 12772,
+     "quote": "Chase"
+    },
+    {
+     "start": 12847,
+     "end": 12852,
+     "quote": "Chase"
+    },
+    {
+     "start": 12934,
+     "end": 12939,
+     "quote": "Chase"
+    },
+    {
+     "start": 13181,
+     "end": 13186,
+     "quote": "Chase"
+    },
+    {
+     "start": 13196,
+     "end": 13201,
+     "quote": "Chase"
+    },
+    {
+     "start": 13273,
+     "end": 13278,
+     "quote": "Chase"
+    },
+    {
+     "start": 13344,
+     "end": 13349,
+     "quote": "Chase"
+    },
+    {
+     "start": 13570,
+     "end": 13575,
+     "quote": "Chase"
+    },
+    {
+     "start": 13623,
+     "end": 13628,
+     "quote": "Chase"
+    },
+    {
+     "start": 13890,
+     "end": 13895,
+     "quote": "Chase"
+    },
+    {
+     "start": 14027,
+     "end": 14032,
+     "quote": "Chase"
+    },
+    {
+     "start": 14054,
+     "end": 14059,
+     "quote": "Chase"
+    },
+    {
+     "start": 14250,
+     "end": 14255,
+     "quote": "Chase"
+    },
+    {
+     "start": 14452,
+     "end": 14457,
+     "quote": "Chase"
+    },
+    {
+     "start": 14790,
+     "end": 14795,
+     "quote": "Chase"
+    },
+    {
+     "start": 15403,
+     "end": 15408,
+     "quote": "Chase"
+    },
+    {
+     "start": 16251,
+     "end": 16256,
+     "quote": "Chase"
+    },
+    {
+     "start": 16665,
+     "end": 16670,
+     "quote": "Chase"
+    },
+    {
+     "start": 16980,
+     "end": 16985,
+     "quote": "Chase"
+    },
+    {
+     "start": 17056,
+     "end": 17061,
+     "quote": "Chase"
+    },
+    {
+     "start": 17480,
+     "end": 17485,
+     "quote": "Chase"
+    },
+    {
+     "start": 17703,
+     "end": 17708,
+     "quote": "Chase"
+    },
+    {
+     "start": 17771,
+     "end": 17776,
+     "quote": "Chase"
+    },
+    {
+     "start": 17938,
+     "end": 17943,
+     "quote": "Chase"
+    },
+    {
+     "start": 18922,
+     "end": 18927,
+     "quote": "Chase"
+    },
+    {
+     "start": 18938,
+     "end": 18943,
+     "quote": "Chase"
+    },
+    {
+     "start": 19042,
+     "end": 19047,
+     "quote": "Chase"
+    },
+    {
+     "start": 19049,
+     "end": 19054,
+     "quote": "Chase"
+    },
+    {
+     "start": 19224,
+     "end": 19229,
+     "quote": "Chase"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 191,
+    "end": 200,
+    "quote": "Affiliate"
+   },
+   "meaning": {
+    "start": 180,
+    "end": 183,
+    "quote": "you"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 191,
+     "end": 200,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 305,
+     "end": 314,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 344,
+     "end": 353,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 395,
+     "end": 404,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 480,
+     "end": 489,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 1189,
+     "end": 1198,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 1354,
+     "end": 1363,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 1397,
+     "end": 1406,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 2898,
+     "end": 2907,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5302,
+     "end": 5311,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5334,
+     "end": 5343,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5587,
+     "end": 5596,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 5652,
+     "end": 5661,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6172,
+     "end": 6181,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6219,
+     "end": 6228,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6348,
+     "end": 6357,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6847,
+     "end": 6856,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 6865,
+     "end": 6874,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7160,
+     "end": 7169,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7238,
+     "end": 7247,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7430,
+     "end": 7439,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7524,
+     "end": 7533,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7626,
+     "end": 7635,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7728,
+     "end": 7737,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 7965,
+     "end": 7974,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8159,
+     "end": 8168,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8236,
+     "end": 8245,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8361,
+     "end": 8370,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8382,
+     "end": 8391,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8459,
+     "end": 8468,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8553,
+     "end": 8562,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8640,
+     "end": 8649,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8725,
+     "end": 8734,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 8835,
+     "end": 8844,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9076,
+     "end": 9085,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9287,
+     "end": 9296,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9756,
+     "end": 9765,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 9775,
+     "end": 9784,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10129,
+     "end": 10138,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10429,
+     "end": 10438,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10677,
+     "end": 10686,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10885,
+     "end": 10894,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 10983,
+     "end": 10992,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11054,
+     "end": 11063,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11174,
+     "end": 11183,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11306,
+     "end": 11315,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11440,
+     "end": 11449,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 11783,
+     "end": 11792,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12238,
+     "end": 12247,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12335,
+     "end": 12344,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12468,
+     "end": 12477,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 12909,
+     "end": 12918,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13362,
+     "end": 13371,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13697,
+     "end": 13706,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13775,
+     "end": 13784,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 13915,
+     "end": 13924,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14071,
+     "end": 14080,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14221,
+     "end": 14230,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14388,
+     "end": 14397,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 14996,
+     "end": 15005,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 15043,
+     "end": 15052,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 15422,
+     "end": 15431,
+     "quote": "Affiliate"
+    },
+    {
+     "start": 17947,
+     "end": 17956,
+     "quote": "Affiliate"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 239,
+    "end": 256,
+    "quote": "Affiliate Program"
+   },
+   "meaning": {
+    "start": 205,
+    "end": 232,
+    "quote": "the Chase Affiliate Program"
+   },
+   "uses": [
+    {
+     "start": 215,
+     "end": 232,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 239,
+     "end": 256,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 283,
+     "end": 300,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 1170,
+     "end": 1187,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 1250,
+     "end": 1267,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 1307,
+     "end": 1324,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 1839,
+     "end": 1856,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 1961,
+     "end": 1978,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 8326,
+     "end": 8343,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 10635,
+     "end": 10652,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 13896,
+     "end": 13913,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 17062,
+     "end": 17079,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 17662,
+     "end": 17679,
+     "quote": "Affiliate Program"
+    },
+    {
+     "start": 17854,
+     "end": 17871,
+     "quote": "Affiliate Program"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 2026,
+    "end": 2044,
+    "quote": "Restricted Content"
+   },
+   "meaning": {
+    "start": 1988,
+    "end": 2010,
+    "quote": "the following criteria"
+   },
+   "note": "The criteria are the bullets that follow",
+   "uses": [
+    {
+     "start": 1269,
+     "end": 1287,
+     "quote": "Restricted Content"
+    },
+    {
+     "start": 2026,
+     "end": 2044,
+     "quote": "Restricted Content"
+    },
+    {
+     "start": 2860,
+     "end": 2878,
+     "quote": "Restricted Content"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 6961,
+    "end": 6971,
+    "quote": "Commission"
+   },
+   "meaning": {
+    "start": 6885,
+    "end": 6958,
+    "quote": "a referral fee calculated in accordance with the schedule set forth below"
+   },
+   "uses": [
+    {
+     "start": 6961,
+     "end": 6971,
+     "quote": "Commission"
+    },
+    {
+     "start": 7250,
+     "end": 7260,
+     "quote": "Commission"
+    },
+    {
+     "start": 8000,
+     "end": 8010,
+     "quote": "Commission"
+    },
+    {
+     "start": 9946,
+     "end": 9956,
+     "quote": "Commission"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 7266,
+    "end": 7282,
+    "quote": "Approved Account"
+   },
+   "meaning": {
+    "start": 7290,
+    "end": 7533,
+    "quote": "any Chase credit card application that is: (i) submitted by any user who clicks on an e-mail, banner or any other advertising material from Affiliate's Website; (ii) is approved by Chase; and (iii) is reported as approved by Chase to Affiliate"
+   },
+   "uses": [
+    {
+     "start": 6781,
+     "end": 6797,
+     "quote": "Approved Account"
+    },
+    {
+     "start": 7191,
+     "end": 7207,
+     "quote": "Approved Account"
+    },
+    {
+     "start": 7266,
+     "end": 7282,
+     "quote": "Approved Account"
+    },
+    {
+     "start": 9978,
+     "end": 9994,
+     "quote": "Approved Account"
+    },
+    {
+     "start": 10158,
+     "end": 10174,
+     "quote": "Approved Account"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 8346,
+    "end": 8351,
+    "quote": "Links"
+   },
+   "meaning": {
+    "start": 8262,
+    "end": 8343,
+    "quote": "Chase's links provided by Linkshare NetworkTM which manages the Affiliate Program"
+   },
+   "uses": [
+    {
+     "start": 8228,
+     "end": 8233,
+     "quote": "Links"
+    },
+    {
+     "start": 8346,
+     "end": 8351,
+     "quote": "Links"
+    },
+    {
+     "start": 8671,
+     "end": 8676,
+     "quote": "Links"
+    },
+    {
+     "start": 8828,
+     "end": 8833,
+     "quote": "Links"
+    },
+    {
+     "start": 8908,
+     "end": 8913,
+     "quote": "Links"
+    },
+    {
+     "start": 9088,
+     "end": 9093,
+     "quote": "Links"
+    },
+    {
+     "start": 9544,
+     "end": 9549,
+     "quote": "Links"
+    },
+    {
+     "start": 9768,
+     "end": 9773,
+     "quote": "Links"
+    },
+    {
+     "start": 9834,
+     "end": 9839,
+     "quote": "Links"
+    },
+    {
+     "start": 10103,
+     "end": 10108,
+     "quote": "Links"
+    },
+    {
+     "start": 11766,
+     "end": 11771,
+     "quote": "Links"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 9191,
+    "end": 9200,
+    "quote": "Customers"
+   },
+   "meaning": {
+    "start": 9224,
+    "end": 9307,
+    "quote": "individuals who apply for Chase credit cards through a link in Affiliate's Web site"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 9095,
+     "end": 9104,
+     "quote": "Customers"
+    },
+    {
+     "start": 9191,
+     "end": 9200,
+     "quote": "Customers"
+    },
+    {
+     "start": 10562,
+     "end": 10571,
+     "quote": "Customers"
+    },
+    {
+     "start": 10574,
+     "end": 10583,
+     "quote": "Customers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 12023,
+    "end": 12028,
+    "quote": "Marks"
+   },
+   "meaning": {
+    "start": 11951,
+    "end": 12002,
+    "quote": "All Chase trademarks, trade names and service marks"
+   },
+   "uses": [
+    {
+     "start": 12023,
+     "end": 12028,
+     "quote": "Marks"
+    },
+    {
+     "start": 12159,
+     "end": 12164,
+     "quote": "Marks"
+    },
+    {
+     "start": 12229,
+     "end": 12234,
+     "quote": "Marks"
+    },
+    {
+     "start": 12326,
+     "end": 12331,
+     "quote": "Marks"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 12793,
+    "end": 12811,
+    "quote": "Licensed Materials"
+   },
+   "meaning": {
+    "start": 12682,
+    "end": 12772,
+    "quote": "Chase's logos, trade names, trademarks, and similar identifying material relating to Chase"
+   },
+   "uses": [
+    {
+     "start": 12173,
+     "end": 12191,
+     "quote": "Licensed Materials"
+    },
+    {
+     "start": 12793,
+     "end": 12811,
+     "quote": "Licensed Materials"
+    },
+    {
+     "start": 12889,
+     "end": 12907,
+     "quote": "Licensed Materials"
+    },
+    {
+     "start": 13008,
+     "end": 13026,
+     "quote": "Licensed Materials"
+    },
+    {
+     "start": 13744,
+     "end": 13762,
+     "quote": "Licensed Materials"
+    },
+    {
+     "start": 13947,
+     "end": 13965,
+     "quote": "Licensed Materials"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 14815,
+    "end": 14821,
+    "quote": "losses"
+   },
+   "meaning": {
+    "start": 14633,
+    "end": 14795,
+    "quote": "any and all claims, demands, losses, liabilities, damages or expenses (including attorneys' fees and costs) of any nature whatsoever incurred or suffered by Chase"
+   },
+   "uses": [
+    {
+     "start": 14662,
+     "end": 14668,
+     "quote": "losses"
+    },
+    {
+     "start": 14815,
+     "end": 14821,
+     "quote": "losses"
+    },
+    {
+     "start": 14843,
+     "end": 14849,
+     "quote": "losses"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 2838,
+    "end": 3008,
+    "quote": "in the event that any Restricted Content is incorporated on Affiliate's site after acceptance of your registration form and the commencement of the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3050,
+    "end": 3111,
+    "quote": "if your site is deemed unsuitable based on the criteria below"
+   },
+   "note": "Any of the listed criteria, which run on to unit 13",
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 5545,
+    "end": 5581,
+    "quote": "without the written consent of Chase"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 5584,
+    "end": 5628,
+    "quote": "If Affiliate manages a sub-affiliate network"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 5630,
+    "end": 5650,
+    "quote": "upon Chase's request"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 6169,
+    "end": 6213,
+    "quote": "If Affiliate manages a sub-affiliate network"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 7137,
+    "end": 7184,
+    "quote": "upon written notice to Affiliate of such change"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 7879,
+    "end": 7905,
+    "quote": "At the time of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8156,
+    "end": 8221,
+    "quote": "if Affiliate does not comply with the terms and conditions herein"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 8564,
+    "end": 8638,
+    "quote": "other than the site that was approved at the time of original registration"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 9971,
+    "end": 10030,
+    "quote": "if the Approved Account cannot be tracked by Chase's system"
+   },
+   "note": "Either of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10034,
+    "end": 10108,
+    "quote": "if the customer accesses the Chase site through means other than the Links"
+   },
+   "note": "Either of these",
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": {
+    "start": 10513,
+    "end": 10548,
+    "quote": "without the prior approval of Chase"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 13832,
+    "end": 13913,
+    "quote": "to the extent that it is a member in good standing of the Chase Affiliate Program"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 15085,
+    "end": 15177,
+    "quote": "Except as otherwise provided in this Agreement or with the consent of the other party hereto"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "exception",
+   "at": {
+    "start": 15598,
+    "end": 15703,
+    "quote": "except and solely to the extent necessary to exercise rights and perform obligations under this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": {
+    "start": 15779,
+    "end": 15841,
+    "quote": "(i) was known to the receiving party at the time of disclosure"
+   },
+   "note": "Any of the four: \"The foregoing restrictions will not apply to information to the extent it\"",
+   "found_by": "b"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": {
+    "start": 15843,
+    "end": 15920,
+    "quote": "(ii) has become publicly known through no wrongful act of the receiving party"
+   },
+   "note": "Any of the four: \"The foregoing restrictions will not apply to information to the extent it\"",
+   "found_by": "b"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": {
+    "start": 15922,
+    "end": 16019,
+    "quote": "(iii) has been rightfully received from a third party under no obligation to the disclosing party"
+   },
+   "note": "Any of the four: \"The foregoing restrictions will not apply to information to the extent it\"",
+   "found_by": "b"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": {
+    "start": 16021,
+    "end": 16228,
+    "quote": "(iv) has been disclosed by court order or as otherwise required by law if the receiving party has given the disclosing party a reasonable opportunity to contest or limit the scope of such required disclosure"
+   },
+   "note": "Any of the four: \"The foregoing restrictions will not apply to information to the extent it\"",
+   "found_by": "b"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 16680,
+    "end": 16728,
+    "quote": "IF ANY MODIFICATION IS UNACCEPTABLE TO AFFILIATE"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-04-06",
+   "role": "other",
+   "at": {
+    "start": 30,
+    "end": 43,
+    "quote": "April 6, 2007"
+   },
+   "note": "Date the form was last updated",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 2551,
+    "end": 2560,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 4209,
+    "end": 4218,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 6150,
+    "end": 6159,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 8952,
+    "end": 8961,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 11558,
+    "end": 11567,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13288,
+    "end": 13302,
+    "quote": "seven (7) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 13428,
+    "end": 13450,
+    "quote": "five (5) business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 14371,
+    "end": 14380,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 17435,
+    "end": 17444,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 19842,
+    "end": 19851,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 22663,
+    "end": 22672,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 24713,
+    "end": 24722,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 26862,
+    "end": 26871,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2007-08-10",
+   "role": "other",
+   "at": {
+    "start": 28795,
+    "end": 28804,
+    "quote": "8/10/2007"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "at": {
+    "start": 5668,
+    "end": 5676,
+    "quote": "promptly"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": {
+    "start": 6979,
+    "end": 6986,
+    "quote": "monthly"
+   },
+   "note": "How often the fee is paid; no day is given",
+   "found_by": "b"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": {
+    "start": 7952,
+    "end": 7963,
+    "quote": "immediately"
+   },
+   "anchor": {
+    "start": 7882,
+    "end": 7905,
+    "quote": "the time of termination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "anchor": {
+    "start": 10196,
+    "end": 10216,
+    "quote": "Commissions are paid"
+   },
+   "at": {
+    "start": 10184,
+    "end": 10216,
+    "quote": "at the time Commissions are paid"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": {
+    "start": 12872,
+    "end": 12907,
+    "quote": "using any of the Licensed Materials"
+   },
+   "at": {
+    "start": 12863,
+    "end": 12907,
+    "quote": "Prior to using any of the Licensed Materials"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "at_least_before",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 13312,
+    "end": 13342,
+    "quote": "the date of first intended use"
+   },
+   "at": {
+    "start": 13279,
+    "end": 13342,
+    "quote": "at least seven (7) days prior to the date of first intended use"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t15"
+   ],
+   "anchor": {
+    "start": 13454,
+    "end": 13509,
+    "quote": "its receipt of all information required to be submitted"
+   },
+   "at": {
+    "start": 13421,
+    "end": 13509,
+    "quote": "within five (5) business days of its receipt of all information required to be submitted"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "55.00",
+   "currency": "USD",
+   "role": "commission",
+   "at": {
+    "start": 6337,
+    "end": 6343,
+    "quote": "$55.00"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "formula",
+   "role": "commission",
+   "at": {
+    "start": 6992,
+    "end": 7061,
+    "quote": "Tiered or flat commission based on private offer terms in the network"
+   },
+   "note": "The rates are not printed",
+   "found_by": "b"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "liability cap",
+   "at": {
+    "start": 17901,
+    "end": 17979,
+    "quote": "total Commissions paid or payable by Chase to Affiliate under this   Agreement"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1586,
+    "end": 1590,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1591,
+    "end": 1622,
+    "quote": "evaluate your registration form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 1627,
+    "end": 1631,
+    "quote": "will"
+   },
+   "action": {
+    "start": 1632,
+    "end": 1710,
+    "quote": "notify you via e-mail of the acceptance or rejection of your registration form"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 1718,
+    "end": 1726,
+    "quote": "reserves"
+   },
+   "action": {
+    "start": 1789,
+    "end": 1856,
+    "quote": "accept or reject your registration into the Chase Affiliate Program"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The words \"the right to\" are printed after an inserted phrase",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 2791,
+    "end": 2812,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 2813,
+    "end": 2837,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 3016,
+    "end": 3019,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3025,
+    "end": 3049,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5344,
+    "end": 5350,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 5351,
+    "end": 5440,
+    "quote": "use or implement creative that is not available through the LinkShare affiliate interface"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5455,
+    "end": 5462,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 5463,
+    "end": 5544,
+    "quote": "harvest or collect personal information, or email addresses using the Chase brand"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 5662,
+    "end": 5667,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5677,
+    "end": 5784,
+    "quote": "provide Chase with a current, written list identifying the sub-affiliates or other third parties associated"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "right",
+   "trigger": {
+    "start": 5794,
+    "end": 5815,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 5816,
+    "end": 5861,
+    "quote": "review and approve all sub-affiliate partners"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 5871,
+    "end": 5876,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5877,
+    "end": 5972,
+    "quote": "only use the list for the sole purpose of administering the program and monitoring proper usage"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5978,
+    "end": 5986,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 5987,
+    "end": 6026,
+    "quote": "poach or contact subaffiliates directly"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6041,
+    "end": 6049,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6050,
+    "end": 6096,
+    "quote": "use the following product keyword search terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6229,
+    "end": 6236,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6237,
+    "end": 6344,
+    "quote": "pay sub-affiliates or other partners higher referral fees than the lowest tier of the public offer ($55.00)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6358,
+    "end": 6376,
+    "quote": "is prohibited from"
+   },
+   "action": {
+    "start": 6381,
+    "end": 6428,
+    "quote": "installing spyware on another person's computer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6358,
+    "end": 6376,
+    "quote": "is prohibited from"
+   },
+   "action": {
+    "start": 6434,
+    "end": 6494,
+    "quote": "causing spyware to be installed on another person's computer"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6358,
+    "end": 6376,
+    "quote": "is prohibited from"
+   },
+   "action": {
+    "start": 6503,
+    "end": 6750,
+    "quote": "using a context based triggering mechanism to display an advertisement that partially or wholly covers or obscures paid advertising or other content on an Internet website in a way that interferes with a user's ability to view the Internet website"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6875,
+    "end": 6879,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6880,
+    "end": 6958,
+    "quote": "earn a referral fee calculated in accordance with the schedule set forth below"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Chase is the payer",
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 7071,
+    "end": 7092,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 7093,
+    "end": 7136,
+    "quote": "alter above referral fees from time to time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 7747,
+    "end": 7750,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7751,
+    "end": 7877,
+    "quote": "terminate this Agreement at any time, with or without cause, by giving the other party written or e-mail notice of termination"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7936,
+    "end": 7940,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7941,
+    "end": 7951,
+    "quote": "be removed"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "note": "The links sit on the Affiliate's site",
+   "found_by": "b"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 7975,
+    "end": 7979,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7980,
+    "end": 8086,
+    "quote": "continue to receive Commission payments for all Approved Accounts placed during the term of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Chase is the payer",
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": {
+    "start": 8125,
+    "end": 8128,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8131,
+    "end": 8155,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8246,
+    "end": 8255,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8256,
+    "end": 8380,
+    "quote": "place Chase's links provided by Linkshare NetworkTM which manages the Affiliate Program (\"Links\") on its Affiliate's website"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8392,
+    "end": 8410,
+    "quote": "is responsible for"
+   },
+   "action": {
+    "start": 8411,
+    "end": 8562,
+    "quote": "obtaining prior written approval from the Chase Affiliate manager or Linkshare Network to link any or all other sites owned or managed by the Affiliate"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "right",
+   "trigger": {
+    "start": 8650,
+    "end": 8653,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8654,
+    "end": 8723,
+    "quote": "select or remove Links, at any time without prior approval from Chase"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 8735,
+    "end": 8758,
+    "quote": "is also responsible for"
+   },
+   "action": {
+    "start": 8759,
+    "end": 8833,
+    "quote": "removing and/or informing Chase of potential inactive or misdirected Links"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 8845,
+    "end": 8854,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 8855,
+    "end": 8913,
+    "quote": "cooperate with Chase in establishing and maintaining Links"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8997,
+    "end": 9027,
+    "quote": "will be solely responsible for"
+   },
+   "action": {
+    "start": 9028,
+    "end": 9093,
+    "quote": "processing each order placed by a customer from Affiliate's Links"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9105,
+    "end": 9113,
+    "quote": "may only"
+   },
+   "action": {
+    "start": 9114,
+    "end": 9188,
+    "quote": "use the Chase on-line application process to apply for a Chase credit card"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Falls on customers, who do not sign this agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 9315,
+    "end": 9339,
+    "quote": "shall be responsible for"
+   },
+   "action": {
+    "start": 9340,
+    "end": 9400,
+    "quote": "administering application forms and related customer service"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": {
+    "start": 9557,
+    "end": 9578,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 9579,
+    "end": 9636,
+    "quote": "reject any credit card application in its sole discretion"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": {
+    "start": 9669,
+    "end": 9699,
+    "quote": "will be solely responsible for"
+   },
+   "action": {
+    "start": 9700,
+    "end": 9773,
+    "quote": "tracking Approved Accounts made to customers who follow Affiliate's Links"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 9785,
+    "end": 9815,
+    "quote": "will be solely responsible for"
+   },
+   "action": {
+    "start": 9816,
+    "end": 9941,
+    "quote": "ensuring that the Links are formatted properly and maintained in a manner, which allows Chase to track such Approved Accounts"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "exemption",
+   "trigger": {
+    "start": 9957,
+    "end": 9962,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 9963,
+    "end": 9970,
+    "quote": "be paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13",
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 10116,
+    "end": 10120,
+    "quote": "will"
+   },
+   "action": {
+    "start": 10121,
+    "end": 10183,
+    "quote": "provide Affiliate with statements of Approved Account activity"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 10268,
+    "end": 10293,
+    "quote": "is solely responsible for"
+   },
+   "action": {
+    "start": 10294,
+    "end": 10350,
+    "quote": "determining the terms and conditions of the credit cards"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10439,
+    "end": 10446,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 10447,
+    "end": 10512,
+    "quote": "specify details regarding the Chase credit card on their Websites"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10687,
+    "end": 10706,
+    "quote": "has no authority to"
+   },
+   "action": {
+    "start": 10707,
+    "end": 10750,
+    "quote": "make or accept any offer on behalf of Chase"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10895,
+    "end": 10914,
+    "quote": "has no authority to"
+   },
+   "action": {
+    "start": 10915,
+    "end": 11023,
+    "quote": "make, and Chase is not responsible for, any representations made by Affiliate that contradict these policies"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "exemption",
+   "trigger": {
+    "start": 10931,
+    "end": 10953,
+    "quote": "is not responsible for"
+   },
+   "action": {
+    "start": 10955,
+    "end": 11023,
+    "quote": "any representations made by Affiliate that contradict these policies"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 11064,
+    "end": 11068,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11069,
+    "end": 11143,
+    "quote": "only use credit card descriptions provided or approved in writing by Chase"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 11184,
+    "end": 11209,
+    "quote": "is solely responsible for"
+   },
+   "action": {
+    "start": 11210,
+    "end": 11293,
+    "quote": "ensuring that its reviews and articles obey all applicable copyright and other laws"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 11316,
+    "end": 11320,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11321,
+    "end": 11409,
+    "quote": "have express permission to use another party's copyrighted or other proprietary material"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "exemption",
+   "trigger": {
+    "start": 11417,
+    "end": 11439,
+    "quote": "is not responsible for"
+   },
+   "action": {
+    "start": 11440,
+    "end": 11519,
+    "quote": "Affiliate's improper use of another party's copyrighted or proprietary material"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": {
+    "start": 11658,
+    "end": 11669,
+    "quote": "are payable"
+   },
+   "action": {
+    "start": 11670,
+    "end": 11814,
+    "quote": "for Approved Accounts to third parties who access the Chase URL's (marketing pages) through the Links located on Affiliate's sponsoring Web site"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Chase is the payer",
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "exemption",
+   "trigger": {
+    "start": 11892,
+    "end": 11915,
+    "quote": "are NOT in violation of"
+   },
+   "action": {
+    "start": 11831,
+    "end": 11891,
+    "quote": "use this program to apply for credit cards for their own use"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 12248,
+    "end": 12268,
+    "quote": "is limited solely to"
+   },
+   "action": {
+    "start": 12269,
+    "end": 12307,
+    "quote": "the use contemplated by this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 12345,
+    "end": 12358,
+    "quote": "is subject to"
+   },
+   "action": {
+    "start": 12359,
+    "end": 12394,
+    "quote": "the prior written approval of Chase"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "right",
+   "trigger": {
+    "start": 12461,
+    "end": 12530,
+    "quote": "grants Affiliate a non-exclusive, nontransferable, revocable right to"
+   },
+   "action": {
+    "start": 12535,
+    "end": 12628,
+    "quote": "access the Chase site through the links solely in accordance with the terms of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "right",
+   "trigger": {
+    "start": 12461,
+    "end": 12530,
+    "quote": "grants Affiliate a non-exclusive, nontransferable, revocable right to"
+   },
+   "action": {
+    "start": 12678,
+    "end": 12861,
+    "quote": "use Chase's logos, trade names, trademarks, and similar identifying material relating to Chase (collectively, the \"Licensed Materials\"), for the sole purpose of booking Chase products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 12919,
+    "end": 12923,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12924,
+    "end": 13230,
+    "quote": "submit to Chase for approval a draft of all proposed material that incorporates the Licensed Materials, together with a brief statement setting forth the proposed use of such materials and any other background or supporting material reasonably requested by Chase to allow Chase to make an informed judgment"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 13350,
+    "end": 13354,
+    "quote": "will"
+   },
+   "action": {
+    "start": 13355,
+    "end": 13420,
+    "quote": "notify Affiliate of its approval or disapproval of such materials"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": {
+    "start": 13559,
+    "end": 13593,
+    "quote": "will be in Chase's sole discretion"
+   },
+   "action": {
+    "start": 13517,
+    "end": 13558,
+    "quote": "approval or disapproval of such materials"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13707,
+    "end": 13714,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 13715,
+    "end": 13773,
+    "quote": "alter, modify, or change the Licensed Materials in any way"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 13785,
+    "end": 13804,
+    "quote": "is only entitled to"
+   },
+   "action": {
+    "start": 13805,
+    "end": 13831,
+    "quote": "use the licensed materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "prohibition",
+   "trigger": {
+    "start": 13925,
+    "end": 13938,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 13939,
+    "end": 14052,
+    "quote": "use the Licensed Materials in any manner that is disparaging or that otherwise portrays Chase in a negative light"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "right",
+   "trigger": {
+    "start": 14060,
+    "end": 14063,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14064,
+    "end": 14102,
+    "quote": "revoke Affiliate's license at any time"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14231,
+    "end": 14244,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 14245,
+    "end": 14310,
+    "quote": "hold Chase responsible for the consequences of such interruptions"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 14405,
+    "end": 14414,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 14415,
+    "end": 15059,
+    "quote": "indemnify, defend, and hold harmless Chase, its shareholders, officers, directors, employees, agents, affiliates and their respective directors, officers, employees and agents, successors and assigns, from and against any and all claims, demands, losses, liabilities, damages or expenses (including attorneys' fees and costs) of any nature whatsoever incurred or suffered by Chase (collectively the \"losses\"), in so far as such losses (or actions in respect thereof) arise out of, are related to, or are based on (i) the breach of any representation, warranty, or covenant made by Affiliate herein; or (ii) any claim related to Affiliate's site"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 15432,
+    "end": 15437,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15438,
+    "end": 15477,
+    "quote": "remain strictly confidential and secret"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x22",
+    "x23",
+    "x24",
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15482,
+    "end": 15491,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 15492,
+    "end": 15597,
+    "quote": "be utilized, directly or indirectly, by such party for its own business purposes or for any other purpose"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x18",
+    "x20",
+    "x22",
+    "x23",
+    "x24",
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": {
+    "start": 16257,
+    "end": 16278,
+    "quote": "reserves the right to"
+   },
+   "action": {
+    "start": 16279,
+    "end": 16426,
+    "quote": "change any and all of the terms and conditions in this Agreement, at any time and in its sole discretion, by posting a new agreement on its Website"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 16730,
+    "end": 16753,
+    "quote": "THE ONLY RECOURSE IS TO"
+   },
+   "action": {
+    "start": 16754,
+    "end": 16778,
+    "quote": "TERMINATE THIS AGREEMENT"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "exemption",
+   "trigger": {
+    "start": 17486,
+    "end": 17513,
+    "quote": "shall have no liability for"
+   },
+   "action": {
+    "start": 17514,
+    "end": 17679,
+    "quote": "any indirect, incidental, special or consequential damages or any loss of revenue or profits arising under or with respect to this Agreement or the Affiliate Program"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "exemption",
+   "trigger": {
+    "start": 17872,
+    "end": 17896,
+    "quote": "shall in no event exceed"
+   },
+   "action": {
+    "start": 17897,
+    "end": 17979,
+    "quote": "the total Commissions paid or payable by Chase to Affiliate under this   Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 18155,
+    "end": 18164,
+    "quote": "AGREES TO"
+   },
+   "action": {
+    "start": 18165,
+    "end": 18193,
+    "quote": "ALL ITS TERMS AND CONDITIONS"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18344,
+    "end": 18353,
+    "quote": "SHALL NOT"
+   },
+   "action": {
+    "start": 18354,
+    "end": 18507,
+    "quote": "ASSERT THAT THIS AGREEMENT IS UNENFORCEABLE OR INVALID ON THE GROUNDS THAT IT IS A CONTRACT OF ADHESION, THAT IT IS UNCONSCIONABLE, OR ANY SIMILAR THEORY"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "right",
+   "trigger": {
+    "start": 18542,
+    "end": 18545,
+    "quote": "MAY"
+   },
+   "action": {
+    "start": 18583,
+    "end": 18673,
+    "quote": "SOLICIT CUSTOMER REFERRALS ON TERMS THAT MAY DIFFER FROM THOSE CONTAINED IN THIS AGREEMENT"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "action": {
+    "start": 18934,
+    "end": 18989,
+    "quote": "Add Chase as a negative Keyword to your Search strategy"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "prohibition",
+   "trigger": {
+    "start": 19026,
+    "end": 19040,
+    "quote": "are prohibited"
+   },
+   "action": {
+    "start": 19006,
+    "end": 19025,
+    "quote": "the following terms"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Gives the terms for the keyword ban in section 2",
+   "found_by": "a"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cAppendix"
+   ],
+   "at": {
+    "start": 6103,
+    "end": 6111,
+    "quote": "Appendix"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 6813,
+    "end": 6822,
+    "quote": "section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 6930,
+    "end": 6958,
+    "quote": "the schedule set forth below"
+   },
+   "note": "The rates themselves are not printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cContinental_Restricted_Key_Words"
+   ],
+   "at": {
+    "start": 19957,
+    "end": 19972,
+    "quote": "Continental Tab"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cDisney_Restricted_Key_Words"
+   ],
+   "at": {
+    "start": 19984,
+    "end": 19996,
+    "quote": "\"Disney\" Tab"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cUnited_Restricted_Key_Words"
+   ],
+   "at": {
+    "start": 21588,
+    "end": 21600,
+    "quote": "\"United\" Tab"
+   },
+   "found_by": "b"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "agreement",
+   "norm": "n23",
+   "at": {
+    "start": 8156,
+    "end": 8221,
+    "quote": "if Affiliate does not comply with the terms and conditions herein"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n35",
+   "at": {
+    "start": 9971,
+    "end": 10030,
+    "quote": "if the Approved Account cannot be tracked by Chase's system"
+   },
+   "note": "The links not being trackable may also be the fault of Chase's system",
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n60",
+   "at": {
+    "start": 14932,
+    "end": 15012,
+    "quote": "the breach of any representation, warranty, or covenant made by Affiliate herein"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

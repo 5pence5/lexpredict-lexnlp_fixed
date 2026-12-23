@@ -1,0 +1,22 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 60,
+ "not_shown": [
+  "a1",
+  "n6",
+  "r2",
+  "x4",
+  "x5"
+ ],
+ "disputed": {
+  "q1": {
+   "why": "The indemnity covers 'misrepresentations or false statements ... in the Marketing Materials', and clause 7 holds only a representation with no labelled norm.",
+   "should": "drop, or keep as a consequence of the clause 7 representation"
+  },
+  "x2": {
+   "why": "Later readers split on kind: \"provided\" clauses are listed as conditions, and death switches the duty off / Proviso switches the royalty off on death: a carve-out",
+   "should": "condition"
+  }
+ }
+}

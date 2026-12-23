@@ -33,16 +33,16 @@ class TestParseDeCourts(TestCase):
     def test_parse_precise_and_type_only(self):
         text = "Bei dir läuft, deine Verfassungsgerichtshof des Freistaates Sachsen rauchen Joints vor der Kamera. Amtsgerichte - arbeit nicht frei."
         ret = get_court_list(text)
-        self.assertEqual(2, len(ret))
+        # "Amtsgerichte" names no court
+        self.assertEqual(1, len(ret))
         self.assertEqual(
             "Verfassungsgerichtshof des Freistaates Sachsen", ret[0]["tags"]["Extracted Entity Court Name"]
         )
-        self.assertEqual("Amtsgerichte", ret[1]["tags"]["Extracted Entity Court Name"])
 
     def test_load_courts(self):
         text = load_resource_document("lexnlp/extract/de/sample_de_courts01.txt", "utf-8")
         ret = get_court_annotation_list(text, "y")
-        self.assertEqual(4, len(ret))
+        self.assertEqual(["Bundesverfassungsgericht"] * 4 + ["Sozialgericht Gotha"], [court.name for court in ret])
         self.assertEqual("y", ret[0].locale)
 
     def test_parse_baden_baden_court(self):
@@ -53,7 +53,7 @@ class TestParseDeCourts(TestCase):
     def test_load_courts_with_toponyms(self):
         text = load_resource_document("lexnlp/extract/de/sample_de_courts02.txt", "utf-8")
         ret = get_court_list(text)
-        self.assertEqual(2, len(ret))
+        self.assertEqual(["Bundessozialgericht"], [c["tags"]["Extracted Entity Court Name"] for c in ret])
         jurisdiction = ret[0]["tags"]["Extracted Entity Court Jurisdiction"]
         self.assertEqual("Federal", jurisdiction)
 

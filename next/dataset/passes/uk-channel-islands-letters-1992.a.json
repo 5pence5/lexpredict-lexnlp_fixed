@@ -1,0 +1,427 @@
+{
+ "clauses": [
+  {
+   "id": "L1",
+   "label": "No. 1",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE SOCIAL SECURITY COMMITTEE",
+   "at": "2|No. 1"
+  },
+  {
+   "id": "L2",
+   "label": "No. 2",
+   "heading": "THE SECRETARY OF STATE FOR SOCIAL SECURITY TO THE STATES INSURNACE AUTHORITY",
+   "at": "27|No. 2"
+  },
+  {
+   "id": "L3",
+   "label": "No. 3",
+   "heading": "THE SOCIAL SECURITY COMMITTEE TO THE SECRETARY OF STATE FOR SOCIAL SECURITY",
+   "at": "35|No. 3"
+  },
+  {
+   "id": "L4",
+   "label": "No. 4",
+   "heading": "THE STATES INSURANCE AUTHORITY TO THE SECRETARY OF STATE FOR SOCIAL SECURITY",
+   "at": "44|No. 4"
+  },
+  {
+   "id": "ca",
+   "label": "No. 1(a)",
+   "parent": "L1",
+   "at": "8|(a) In"
+  },
+  {
+   "id": "cb",
+   "label": "No. 1(b)",
+   "parent": "L1",
+   "at": "10|(b) In"
+  },
+  {
+   "id": "cc",
+   "label": "No. 1(c)",
+   "parent": "L1",
+   "at": "12|(c) In"
+  },
+  {
+   "id": "cd",
+   "label": "No. 1(d)",
+   "parent": "L1",
+   "at": "14|(d) In"
+  },
+  {
+   "id": "ce",
+   "label": "No. 1(e)",
+   "parent": "L1",
+   "at": "15|(e) In"
+  },
+  {
+   "id": "cf",
+   "label": "No. 1(f)",
+   "parent": "L1",
+   "at": "17|(f) For"
+  },
+  {
+   "id": "n1k",
+   "label": "Article 1(1)(k)",
+   "parent": "ca",
+   "at": "9|(k)"
+  },
+  {
+   "id": "n171",
+   "label": "Article 17(1)",
+   "parent": "cb",
+   "at": "11|(1) Where"
+  },
+  {
+   "id": "n1710",
+   "label": "Article 17(10)",
+   "parent": "cc",
+   "at": "13|(10) For"
+  },
+  {
+   "id": "n213",
+   "label": "Article 21(3)",
+   "parent": "ce",
+   "at": "16|(3) The"
+  },
+  {
+   "id": "n6",
+   "label": "Part VI",
+   "heading": "ATTENDANCE BENEFIT",
+   "parent": "cf",
+   "at": "18|PART VI"
+  },
+  {
+   "id": "n23",
+   "label": "Article 23",
+   "parent": "n6",
+   "at": "20|ARTICLE 23"
+  },
+  {
+   "id": "n231",
+   "label": "Article 23(1)",
+   "parent": "n23",
+   "at": "21|(1) For"
+  },
+  {
+   "id": "n232",
+   "label": "Article 23(2)",
+   "parent": "n23",
+   "at": "22|(2) For"
+  },
+  {
+   "id": "n233",
+   "label": "Article 23(3)",
+   "parent": "n23",
+   "at": "23|(3) Where"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pS",
+   "name": "Secretary of State for Social Security",
+   "kind": "public_body",
+   "aliases": [
+    "SECRETARY OF STATE FOR SOCIAL SECURITY"
+   ],
+   "at": "1|SECRETARY OF STATE FOR SOCIAL SECURITY"
+  },
+  {
+   "id": "pJ",
+   "name": "Social Security Committee",
+   "kind": "public_body",
+   "aliases": [
+    "JERSEY SOCIAL SECURITY COMMITTEE",
+    "SOCIAL SECURITY COMMITTEE"
+   ],
+   "at": "1|JERSEY SOCIAL SECURITY COMMITTEE"
+  },
+  {
+   "id": "pG",
+   "name": "States Insurance Authority",
+   "kind": "public_body",
+   "aliases": [
+    "GUERNSEY STATES INSURANCE AUTHORITY",
+    "STATES INSURANCE AUTHORITY",
+    "STATES INSURNACE AUTHORITY"
+   ],
+   "at": "1|GUERNSEY STATES INSURANCE AUTHORITY",
+   "note": "'INSURNACE' is a misprint in the text."
+  },
+  {
+   "id": "pC",
+   "name": "competent authority of the United Kingdom or the Isle of Man",
+   "kind": "public_body",
+   "at": "16|competent authority of the United Kingdom or the Isle of Man",
+   "note": "Chooses how benefit is paid under the new Article 21(3)."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|Principal Agreement",
+   "meaning": "6|the Agreement on Social Security between >> on 6 November 1978"
+  },
+  {
+   "id": "d2",
+   "term": "9|attendance benefit",
+   "meaning": "9|in relation to the United Kingdom or the Isle of Man >> payable under the legislation of Guernsey"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "11|Where, but for the provisions of this Article, old age benefit or widow’s benefit would not be payable under the legislation of one country"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "11|where such benefit would be so payable >> legislation of the first country"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "16|except in the case of a person >> either the United Kingdom or the Isle of Man"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "23|Where, but for the provisions of this paragraph >> for the same period"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "agreement",
+   "at": "1|30th JUNE 1992"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": "4|16 June 1992"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1978-11-06",
+   "role": "other",
+   "at": "6|6 November 1978",
+   "note": "When the Principal Agreement took effect."
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "other",
+   "at": "16|27 July 1992"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": "24|27 July 1992"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "signature",
+   "at": "29|16 June 1992"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "1992-07-27",
+   "role": "effective",
+   "at": "32|27 July 1992"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "1992-06-30",
+   "role": "signature",
+   "at": "37|30th June 1992"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": "39|16 June 1992"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "1992-06-19",
+   "role": "signature",
+   "at": "46|19 June 1992"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "1992-06-16",
+   "role": "other",
+   "at": "48|16 June 1992"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "11|shall",
+   "action": "11|be payable under the legislation of that country",
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "note": "The payer is whichever country's scheme applies, and is not named."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "16#1|shall",
+   "action": "16|be by whatever method the competent authority of the United Kingdom or the Isle of Man shall determine",
+   "bearers": [
+    "pC"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Owed to the person residing in Jersey or Guernsey, who is not a party."
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "23|shall be entitled to",
+   "action": "23|receive payment only under the legislation of the country in which he is currently ordinarily resident",
+   "conditions": [
+    "x4"
+   ],
+   "note": "Held by 'a person', who is not a party."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "external": true,
+   "at": "8|Article 1"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "8|sub-paragraph (j) of paragraph (1)"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10|Article 17"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "external": true,
+   "at": "10|paragraph (1)"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "11|this Article"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "12|Article 17"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "external": true,
+   "at": "12|paragraph (9)"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": "13|this Article"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": "14|Article 21(2)"
+  },
+  {
+   "id": "r10",
+   "relation": "subject_to",
+   "targets": [
+    "n213"
+   ],
+   "at": "14|paragraph (3)"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": "15|Article 21"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": "15|paragraph (2)"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "external": true,
+   "at": "17|Part VI"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "n233"
+   ],
+   "at": "23|this paragraph"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": "31|No. 1"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "L1"
+   ],
+   "at": "40|No. 1"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "L2"
+   ],
+   "at": "49|No. 2"
+  }
+ ],
+ "consequences": [],
+ "notes": "An exchange of four letters that amends the 1978 Principal Agreement. References to articles of the Principal Agreement are marked external."
+}

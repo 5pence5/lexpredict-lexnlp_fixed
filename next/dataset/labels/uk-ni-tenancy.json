@@ -1,0 +1,5433 @@
+{
+ "format": "1.0",
+ "id": "uk-ni-tenancy",
+ "language": "en",
+ "title": "Model Tenancy Agreement (Northern Ireland)",
+ "jurisdiction": "UK",
+ "kind": "template",
+ "type": "tenancy",
+ "split": "dev",
+ "group": "ni-tenancy",
+ "publisher": "Department for Communities, Northern Ireland",
+ "page": "https://www.communities-ni.gov.uk/articles/crown-copyright-communities",
+ "url": "https://www.communities-ni.gov.uk/sites/default/files/publications/dsd/dfc-model-tenancy-agreement.DOCX",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "4c61bbc4b5138f8b2d4d01c0178467a3b841fa99b83dd576c22b87349e3b9d80",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 25,
+    "end": 1751,
+    "quote": "1 This Agreement is between:\n\nThe Landlord\n\nThe Tenant or Tenants\n\nThe Agent\n\nThe Guarantor (if applicable)\n\n1.1 Start Date of Tenancy\n\n1.2 Tenancy relates to the accommodation at\n\nPost Code\n\nIs this dwelling house a *House in Multiple Occupation (HMO)? Yes/No\n\nIf yes, what is the HMO licence number - _______________\n\n*A House in Multiple Occupation (HMO) is a privately rented house that is shared with 3 or more people from a least 2 different families.\n\nThe rent is £_______________ per ______________ payable in advance on the\n\n___________ day of the _____________.\n\nLandlords should offer tenants a choice of payment method and not insist only on cash payments.\n\nMETHOD OF PAYMENT\n\nBy Standing Order to the landlord/ agent\n\nBy cheque to the landlord/ agent\n\nBy cash to the landlord/agent\n\nBy Housing Benefit/UC Housing costs\n\nOther\n\nEither party to this agreement can change the method of payment by giving the other party one month’s prior written notice.\n\nRATES\n\nRates are included in the rent amount Yes/No\n\nIf yes, what is the amount of rates included in the rent? £_________\n\nAmount of deposit (if applicable) £_____________________________\n\nDEPOSIT\n\nFrom the 1 April 2023 landlords can no longer ask for a tenancy deposit of more than 1 month’s rent.\n\nDETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY (see para 3.6)\n\nDESCRIPTION\n\nAMOUNT\n\nFREQUENCY\n\nINVENTORY\n\nIs there an inventory of furniture/furnishings provided under the tenancy, signed by both tenant(s) and landlord? Yes/No\n\nIf yes, a copy should be attached to this document.\n\nADDITIONAL INFORMATION\n\nAny additional information or mutual agreements should be included in notes on page 14 (eg landlord’s consent needed to redecorate, keep pets, sublet etc)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "Start Date of Tenancy",
+   "parent": "c1",
+   "at": {
+    "start": 134,
+    "end": 159,
+    "quote": "1.1 Start Date of Tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "parent": "c1",
+   "at": {
+    "start": 161,
+    "end": 693,
+    "quote": "1.2 Tenancy relates to the accommodation at\n\nPost Code\n\nIs this dwelling house a *House in Multiple Occupation (HMO)? Yes/No\n\nIf yes, what is the HMO licence number - _______________\n\n*A House in Multiple Occupation (HMO) is a privately rented house that is shared with 3 or more people from a least 2 different families.\n\nThe rent is £_______________ per ______________ payable in advance on the\n\n___________ day of the _____________.\n\nLandlords should offer tenants a choice of payment method and not insist only on cash payments."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT16",
+   "label": "METHOD OF PAYMENT",
+   "heading": "METHOD OF PAYMENT",
+   "parent": "c1",
+   "at": {
+    "start": 695,
+    "end": 988,
+    "quote": "METHOD OF PAYMENT\n\nBy Standing Order to the landlord/ agent\n\nBy cheque to the landlord/ agent\n\nBy cash to the landlord/agent\n\nBy Housing Benefit/UC Housing costs\n\nOther\n\nEither party to this agreement can change the method of payment by giving the other party one month’s prior written notice."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT23",
+   "label": "RATES",
+   "heading": "RATES",
+   "parent": "c1",
+   "at": {
+    "start": 990,
+    "end": 1177,
+    "quote": "RATES\n\nRates are included in the rent amount Yes/No\n\nIf yes, what is the amount of rates included in the rent? £_________\n\nAmount of deposit (if applicable) £_____________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT27",
+   "label": "DEPOSIT",
+   "heading": "DEPOSIT",
+   "parent": "c1",
+   "at": {
+    "start": 1179,
+    "end": 1288,
+    "quote": "DEPOSIT\n\nFrom the 1 April 2023 landlords can no longer ask for a tenancy deposit of more than 1 month’s rent."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT29",
+   "label": "DETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY",
+   "heading": "DETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY",
+   "parent": "c1",
+   "at": {
+    "start": 1290,
+    "end": 1384,
+    "quote": "DETAILS OF OTHER PAYMENTS WHICH TENANT MUST PAY (see para 3.6)\n\nDESCRIPTION\n\nAMOUNT\n\nFREQUENCY"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT33",
+   "label": "INVENTORY",
+   "heading": "INVENTORY",
+   "parent": "c1",
+   "at": {
+    "start": 1386,
+    "end": 1570,
+    "quote": "INVENTORY\n\nIs there an inventory of furniture/furnishings provided under the tenancy, signed by both tenant(s) and landlord? Yes/No\n\nIf yes, a copy should be attached to this document."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cT36",
+   "label": "ADDITIONAL INFORMATION",
+   "heading": "ADDITIONAL INFORMATION",
+   "parent": "c1",
+   "at": {
+    "start": 1572,
+    "end": 1751,
+    "quote": "ADDITIONAL INFORMATION\n\nAny additional information or mutual agreements should be included in notes on page 14 (eg landlord’s consent needed to redecorate, keep pets, sublet etc)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Tenancy Agreement",
+   "at": {
+    "start": 1753,
+    "end": 2676,
+    "quote": "2 Tenancy Agreement\n\nThis Tenancy Agreement (‘the tenancy’) is between:\n\n2.1 The landlord\n\nName and telephone number\n\nEmergency telephone number\n\nE-mail address\n\nHMO licence number (if applicable)\n\nLandlord Registration Number\n\nAddress\n\n(If an agent is managing the property on the landlord’s behalf, a correspondence address for the landlord may be entered here, for example, the landlord’s solicitor’s address.)\n\n2.2 The tenant(s) (individually and together if there is more than one person)\n\n(1) Name\n\nTelephone Number\n\nE-mail address\n\n(2) Name\n\nTelephone number\n\nE-mail address\n\n2.3 Letting agent (if applicable) will act on behalf of the landlord\n\nName\n\nAddress\n\nTelephone Number\n\nEmergency out of hours telephone number\n\nE-mail address\n\nServices provided by agent\n\n2.4 Guarantor (if applicable) agrees to pay, immediately on demand of the same, the rent, if the tenant misses any payments.\n\nName of Guarantor\n\nAddress"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "The landlord",
+   "parent": "c2",
+   "at": {
+    "start": 1826,
+    "end": 2166,
+    "quote": "2.1 The landlord\n\nName and telephone number\n\nEmergency telephone number\n\nE-mail address\n\nHMO licence number (if applicable)\n\nLandlord Registration Number\n\nAddress\n\n(If an agent is managing the property on the landlord’s behalf, a correspondence address for the landlord may be entered here, for example, the landlord’s solicitor’s address.)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "The tenant(s)",
+   "parent": "c2",
+   "at": {
+    "start": 2168,
+    "end": 2334,
+    "quote": "2.2 The tenant(s) (individually and together if there is more than one person)\n\n(1) Name\n\nTelephone Number\n\nE-mail address\n\n(2) Name\n\nTelephone number\n\nE-mail address"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2.1",
+   "label": "2.2(1)",
+   "parent": "c2.2",
+   "at": {
+    "start": 2248,
+    "end": 2290,
+    "quote": "(1) Name\n\nTelephone Number\n\nE-mail address"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c2.2.2",
+   "label": "2.2(2)",
+   "parent": "c2.2",
+   "at": {
+    "start": 2292,
+    "end": 2334,
+    "quote": "(2) Name\n\nTelephone number\n\nE-mail address"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "parent": "c2",
+   "at": {
+    "start": 2336,
+    "end": 2522,
+    "quote": "2.3 Letting agent (if applicable) will act on behalf of the landlord\n\nName\n\nAddress\n\nTelephone Number\n\nEmergency out of hours telephone number\n\nE-mail address\n\nServices provided by agent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "parent": "c2",
+   "at": {
+    "start": 2524,
+    "end": 2676,
+    "quote": "2.4 Guarantor (if applicable) agrees to pay, immediately on demand of the same, the rent, if the tenant misses any payments.\n\nName of Guarantor\n\nAddress"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 2678,
+    "end": 8810,
+    "quote": "3 This Tenancy Agreement is offered and accepted on the following terms and conditions\n\n3.1 Period of tenancy\n\nThe tenancy starts on …. day of ………… 20…... including that day. The period of the tenancy is for …………………… months from the start date of this tenancy. Unless the landlord or the tenant(s) has brought the tenancy to an end at, or before, the end of the period, the tenancy will continue on a month to month basis until terminated in terms of Section 5 of this agreement. (If your tenancy has an end date, it is a fixed term tenancy and cannot end before the end date unless there is a breach of any of the tenancy terms.)\n\n3.2 Length of tenancy\n\nIf you do not have a tenancy agreement or the tenancy agreement does not state when the tenancy will end, under the law you have a right to a tenancy that will run for six months to begin with and after this period it will become a periodic tenancy (eg month to month).\n\n3.3 Landlords Notice Relating to the Granting of a Private Tenancy (Tenancy Information Notice & Notice of Variation)\n\nThe landlord must provide a tenant(s) with a free tenancy information notice within 28 days of a private tenancy starting. The landlord must also provide the tenant(s) with a notice of variation (Landlords Notice Relating to the Variation of a Private\n\nTenancy) if there are any changes to the information contained in the original information notice. This must also be provided within 28 days of any changes made and will be free of charge.\n\n3.4 Receipts for cash payments\n\nAll private tenants have a legal right to a receipt for any cash payment made in in relation to their tenancy. The receipt should detail:\n\n• The amount paid,\n\n• The date it was paid,\n\n• What the payment was for,\n\n• If an amount remains outstanding, the amount, or\n\n• If payment was made in full, that no amount of arrears remains outstanding.\n\nThe landlord should provide the receipt when the payment is made or as soon as reasonably possible afterwards.\n\n3.5 Rent increases\n\nProtected and statutory tenancies – rent for these properties can only be increased by the Rent Officer.\n\nOther tenancies - landlords and tenants should agree the amount of rent and arrangements for paying it before the tenancy begins. These details should be included in the tenancy agreement.\n\nFixed term tenancies - the tenancy agreement should state that the rent will be fixed for the length of the term or that it will be reviewed at regular intervals and how it will be reviewed.\n\nPeriodic tenancies – the tenancy agreement should say how often the rent will be reviewed and how it will be reviewed.\n\nThe landlord cannot increase the rent by more than the amount agreed in the tenancy agreement unless the tenant agrees.\n\nHelp with payment of rent and rates – tenants are entitled to apply for help with the payment of rent and rates through Universal Credit, which is a benefit paid by the Department for Communities. In certain circumstances, a tenant may be entitled to Housing Benefit. For further information contact the local Jobs and Benefits office.\n\n3.6 Bills\n\nThe tenant(s) is/are responsible for the payment of all charges for the supply of utilities (such as electricity, gas, water and telephone) in respect of the accommodation during the period of the tenancy. The tenant(s) will take all reasonable steps to transfer such utilities into his/her own name. The tenant(s) must not seek, or allow, disconnection of any utility, or alter the identity of the supplier without the prior written permission of the landlord. The tenant(s) will be liable for the cost of reconnection of any of these services.\n\n3.7 Tenancy Deposit\n\nFrom 1 April 2023 a landlord cannot ask for a tenancy deposit of more than one month’s rent.\n\nAll tenancy deposits paid from 1 April 2013 must be protected within 28 days of the start of the tenancy by the landlord in an approved Tenancy Deposit Scheme.\n\nThe landlord must provide the tenant(s) with information relating to the protection of the deposit within 35 days from the start of the tenancy.\n\nThe Tenancy Deposit Scheme Administrator protecting the deposit is ___________________________ and the type of scheme the deposit is protected in is custodial/insurance. The telephone number for the scheme is ________________.\n\nAt the end of the tenancy the deposit will be returned to the tenant(s) either by the scheme administrator or the landlord, depending on which type of scheme the landlord has chosen for protecting the deposit and subject to any non-payment of rent or costs for damage caused to the property.\n\nIf there is no dispute over the amount of the deposit to be repaid to the tenant(s), then the deposit must be paid to the tenant(s) within 5 days from the date repayment of the deposit is requested. If the tenant(s) or landlord has a dispute over the amount of the deposit being returned, they can use the dispute resolution mechanism provided free of charge by the scheme administrator.\n\n3.8 Joint and several liability\n\nIf more than one tenant signs the agreement each will be liable together and individually for all obligations of the tenancy.\n\n3.9 Declarations by tenant(s)\n\nThe signature of the tenant(s) on this agreement confirms the following:\n\n• that the tenant(s) has/have not knowingly or carelessly given false or misleading information to the landlord in connection with obtaining this tenancy;\n\n• that the tenant(s) made a full and true disclosure of all information sought by the landlord in connection with the grant of this tenancy.\n\n3.10 Service of notices\n\nAny notices or documents may be served on or sent to the landlord at the address in part 2 above. The landlord shall be entitled to send, serve or deliver any notice or document to the tenant at the address of the accommodation.\n\n3.11 Permissions\n\nWherever in this agreement the permission of the landlord is required, that permission will not be unreasonably withheld or delayed.\n\n3.12 Landlord Registration\n\nAll private landlords must register with the Landlord Registration Scheme prior to the letting of a new tenancy. A landlord should provide their registration number to the tenant(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "Period of tenancy",
+   "parent": "c3",
+   "at": {
+    "start": 2766,
+    "end": 3308,
+    "quote": "3.1 Period of tenancy\n\nThe tenancy starts on …. day of ………… 20…... including that day. The period of the tenancy is for …………………… months from the start date of this tenancy. Unless the landlord or the tenant(s) has brought the tenancy to an end at, or before, the end of the period, the tenancy will continue on a month to month basis until terminated in terms of Section 5 of this agreement. (If your tenancy has an end date, it is a fixed term tenancy and cannot end before the end date unless there is a breach of any of the tenancy terms.)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "Length of tenancy",
+   "parent": "c3",
+   "at": {
+    "start": 3310,
+    "end": 3602,
+    "quote": "3.2 Length of tenancy\n\nIf you do not have a tenancy agreement or the tenancy agreement does not state when the tenancy will end, under the law you have a right to a tenancy that will run for six months to begin with and after this period it will become a periodic tenancy (eg month to month)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "Landlords Notice Relating to the Granting of a Private Tenancy (Tenancy Information Notice & Notice of Variation)",
+   "parent": "c3",
+   "at": {
+    "start": 3604,
+    "end": 4164,
+    "quote": "3.3 Landlords Notice Relating to the Granting of a Private Tenancy (Tenancy Information Notice & Notice of Variation)\n\nThe landlord must provide a tenant(s) with a free tenancy information notice within 28 days of a private tenancy starting. The landlord must also provide the tenant(s) with a notice of variation (Landlords Notice Relating to the Variation of a Private\n\nTenancy) if there are any changes to the information contained in the original information notice. This must also be provided within 28 days of any changes made and will be free of charge."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "Receipts for cash payments",
+   "parent": "c3",
+   "at": {
+    "start": 4166,
+    "end": 4652,
+    "quote": "3.4 Receipts for cash payments\n\nAll private tenants have a legal right to a receipt for any cash payment made in in relation to their tenancy. The receipt should detail:\n\n• The amount paid,\n\n• The date it was paid,\n\n• What the payment was for,\n\n• If an amount remains outstanding, the amount, or\n\n• If payment was made in full, that no amount of arrears remains outstanding.\n\nThe landlord should provide the receipt when the payment is made or as soon as reasonably possible afterwards."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "heading": "Rent increases",
+   "parent": "c3",
+   "at": {
+    "start": 4654,
+    "end": 5738,
+    "quote": "3.5 Rent increases\n\nProtected and statutory tenancies – rent for these properties can only be increased by the Rent Officer.\n\nOther tenancies - landlords and tenants should agree the amount of rent and arrangements for paying it before the tenancy begins. These details should be included in the tenancy agreement.\n\nFixed term tenancies - the tenancy agreement should state that the rent will be fixed for the length of the term or that it will be reviewed at regular intervals and how it will be reviewed.\n\nPeriodic tenancies – the tenancy agreement should say how often the rent will be reviewed and how it will be reviewed.\n\nThe landlord cannot increase the rent by more than the amount agreed in the tenancy agreement unless the tenant agrees.\n\nHelp with payment of rent and rates – tenants are entitled to apply for help with the payment of rent and rates through Universal Credit, which is a benefit paid by the Department for Communities. In certain circumstances, a tenant may be entitled to Housing Benefit. For further information contact the local Jobs and Benefits office."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "heading": "Bills",
+   "parent": "c3",
+   "at": {
+    "start": 5740,
+    "end": 6296,
+    "quote": "3.6 Bills\n\nThe tenant(s) is/are responsible for the payment of all charges for the supply of utilities (such as electricity, gas, water and telephone) in respect of the accommodation during the period of the tenancy. The tenant(s) will take all reasonable steps to transfer such utilities into his/her own name. The tenant(s) must not seek, or allow, disconnection of any utility, or alter the identity of the supplier without the prior written permission of the landlord. The tenant(s) will be liable for the cost of reconnection of any of these services."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.7",
+   "label": "3.7",
+   "heading": "Tenancy Deposit",
+   "parent": "c3",
+   "at": {
+    "start": 6298,
+    "end": 7628,
+    "quote": "3.7 Tenancy Deposit\n\nFrom 1 April 2023 a landlord cannot ask for a tenancy deposit of more than one month’s rent.\n\nAll tenancy deposits paid from 1 April 2013 must be protected within 28 days of the start of the tenancy by the landlord in an approved Tenancy Deposit Scheme.\n\nThe landlord must provide the tenant(s) with information relating to the protection of the deposit within 35 days from the start of the tenancy.\n\nThe Tenancy Deposit Scheme Administrator protecting the deposit is ___________________________ and the type of scheme the deposit is protected in is custodial/insurance. The telephone number for the scheme is ________________.\n\nAt the end of the tenancy the deposit will be returned to the tenant(s) either by the scheme administrator or the landlord, depending on which type of scheme the landlord has chosen for protecting the deposit and subject to any non-payment of rent or costs for damage caused to the property.\n\nIf there is no dispute over the amount of the deposit to be repaid to the tenant(s), then the deposit must be paid to the tenant(s) within 5 days from the date repayment of the deposit is requested. If the tenant(s) or landlord has a dispute over the amount of the deposit being returned, they can use the dispute resolution mechanism provided free of charge by the scheme administrator."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.8",
+   "label": "3.8",
+   "heading": "Joint and several liability",
+   "parent": "c3",
+   "at": {
+    "start": 7630,
+    "end": 7788,
+    "quote": "3.8 Joint and several liability\n\nIf more than one tenant signs the agreement each will be liable together and individually for all obligations of the tenancy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.9",
+   "label": "3.9",
+   "heading": "Declarations by tenant(s)",
+   "parent": "c3",
+   "at": {
+    "start": 7790,
+    "end": 8191,
+    "quote": "3.9 Declarations by tenant(s)\n\nThe signature of the tenant(s) on this agreement confirms the following:\n\n• that the tenant(s) has/have not knowingly or carelessly given false or misleading information to the landlord in connection with obtaining this tenancy;\n\n• that the tenant(s) made a full and true disclosure of all information sought by the landlord in connection with the grant of this tenancy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.10",
+   "label": "3.10",
+   "heading": "Service of notices",
+   "parent": "c3",
+   "at": {
+    "start": 8193,
+    "end": 8446,
+    "quote": "3.10 Service of notices\n\nAny notices or documents may be served on or sent to the landlord at the address in part 2 above. The landlord shall be entitled to send, serve or deliver any notice or document to the tenant at the address of the accommodation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.11",
+   "label": "3.11",
+   "heading": "Permissions",
+   "parent": "c3",
+   "at": {
+    "start": 8448,
+    "end": 8598,
+    "quote": "3.11 Permissions\n\nWherever in this agreement the permission of the landlord is required, that permission will not be unreasonably withheld or delayed."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.12",
+   "label": "3.12",
+   "heading": "Landlord Registration",
+   "parent": "c3",
+   "at": {
+    "start": 8600,
+    "end": 8810,
+    "quote": "3.12 Landlord Registration\n\nAll private landlords must register with the Landlord Registration Scheme prior to the letting of a new tenancy. A landlord should provide their registration number to the tenant(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "USE OF THE ACCOMMODATION",
+   "at": {
+    "start": 8812,
+    "end": 10586,
+    "quote": "4 USE OF THE ACCOMMODATION\n\n4.1 Private Residence\n\nThe tenant(s) as named in this agreement must occupy the accommodation only as his/her private residence.\n\n4.2 Assignment\n\nThe tenant(s) is/are not entitled to assign the tenancy, sub-let any part of the accommodation, take in lodgers or other paying guests or otherwise part with possession of any part of the accommodation without the prior written permission of the landlord. The tenant(s) must not operate any kind of business from the accommodation without the prior written permission of the landlord.\n\n4.3 Take reasonable care\n\nThe tenant(s), and those living with or visiting the tenant(s), will take reasonable care not to cause or allow damage to be caused to the accommodation, decoration, fixtures, fittings, furnishings, the common parts and property of neighbours.\n\n4.4 Security\n\nThe tenant(s) and landlord will take all reasonable steps to safeguard the accommodation against burglary. The tenant(s) will inform the landlord in advance if the accommodation is to be left unoccupied for more than 30 days.\n\n4.5 No illegal or immoral use\n\nThe accommodation must not be used for illegal or immoral purposes.\n\n4.6 Pets\n\nThe tenant(s) must not keep any pets without the prior written consent of the landlord.\n\n4.7 Common parts tidy\n\nThe tenant(s) must keep the common parts clean and tidy to the extent that it is within their control to do so.\n\n4.8 Refuse\n\nThe tenant(s) must ensure that all household refuse is disposed of in an appropriate manner and at the appropriate time in the bins provided. The local council’s arrangements for refuse collection must be complied with. Rubbish must not be placed anywhere in the common parts and should be put out for collection only on the day designated for collection."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "Private Residence",
+   "parent": "c4",
+   "at": {
+    "start": 8840,
+    "end": 8968,
+    "quote": "4.1 Private Residence\n\nThe tenant(s) as named in this agreement must occupy the accommodation only as his/her private residence."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "Assignment",
+   "parent": "c4",
+   "at": {
+    "start": 8970,
+    "end": 9370,
+    "quote": "4.2 Assignment\n\nThe tenant(s) is/are not entitled to assign the tenancy, sub-let any part of the accommodation, take in lodgers or other paying guests or otherwise part with possession of any part of the accommodation without the prior written permission of the landlord. The tenant(s) must not operate any kind of business from the accommodation without the prior written permission of the landlord."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "heading": "Take reasonable care",
+   "parent": "c4",
+   "at": {
+    "start": 9372,
+    "end": 9641,
+    "quote": "4.3 Take reasonable care\n\nThe tenant(s), and those living with or visiting the tenant(s), will take reasonable care not to cause or allow damage to be caused to the accommodation, decoration, fixtures, fittings, furnishings, the common parts and property of neighbours."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "heading": "Security",
+   "parent": "c4",
+   "at": {
+    "start": 9643,
+    "end": 9882,
+    "quote": "4.4 Security\n\nThe tenant(s) and landlord will take all reasonable steps to safeguard the accommodation against burglary. The tenant(s) will inform the landlord in advance if the accommodation is to be left unoccupied for more than 30 days."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "heading": "No illegal or immoral use",
+   "parent": "c4",
+   "at": {
+    "start": 9884,
+    "end": 9982,
+    "quote": "4.5 No illegal or immoral use\n\nThe accommodation must not be used for illegal or immoral purposes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "heading": "Pets",
+   "parent": "c4",
+   "at": {
+    "start": 9984,
+    "end": 10081,
+    "quote": "4.6 Pets\n\nThe tenant(s) must not keep any pets without the prior written consent of the landlord."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "heading": "Common parts tidy",
+   "parent": "c4",
+   "at": {
+    "start": 10083,
+    "end": 10217,
+    "quote": "4.7 Common parts tidy\n\nThe tenant(s) must keep the common parts clean and tidy to the extent that it is within their control to do so."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "heading": "Refuse",
+   "parent": "c4",
+   "at": {
+    "start": 10219,
+    "end": 10586,
+    "quote": "4.8 Refuse\n\nThe tenant(s) must ensure that all household refuse is disposed of in an appropriate manner and at the appropriate time in the bins provided. The local council’s arrangements for refuse collection must be complied with. Rubbish must not be placed anywhere in the common parts and should be put out for collection only on the day designated for collection."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "RESPECT FOR OTHERS",
+   "at": {
+    "start": 10588,
+    "end": 11444,
+    "quote": "5 RESPECT FOR OTHERS\n\n5.1 Anti-social behaviour\n\nThe tenant(s), those living with the tenant(s) and visitors to the accommodation must not harass, or act in an anti-social manner to any person in the neighbourhood on any ground, including that person’s racial or ethnic origin, colour, religion, sex, gender, sexual orientation, age, disability or other status.\n\nAnti-social means causing, or likely to cause, alarm, distress, nuisance or annoyance to any person or causing damage to anyone’s property. Harassment of a person includes causing the person alarm or distress.\n\n5.2 Quiet enjoyment of the property\n\nThe landlord must not interrupt or interfere with the tenant’s right to quiet enjoyment of the property. The landlord cannot make unannounced visits and must comply with the terms of this agreement and the law in all dealings with the tenant(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "Anti-social behaviour",
+   "parent": "c5",
+   "at": {
+    "start": 10610,
+    "end": 11160,
+    "quote": "5.1 Anti-social behaviour\n\nThe tenant(s), those living with the tenant(s) and visitors to the accommodation must not harass, or act in an anti-social manner to any person in the neighbourhood on any ground, including that person’s racial or ethnic origin, colour, religion, sex, gender, sexual orientation, age, disability or other status.\n\nAnti-social means causing, or likely to cause, alarm, distress, nuisance or annoyance to any person or causing damage to anyone’s property. Harassment of a person includes causing the person alarm or distress."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "heading": "Quiet enjoyment of the property",
+   "parent": "c5",
+   "at": {
+    "start": 11162,
+    "end": 11444,
+    "quote": "5.2 Quiet enjoyment of the property\n\nThe landlord must not interrupt or interfere with the tenant’s right to quiet enjoyment of the property. The landlord cannot make unannounced visits and must comply with the terms of this agreement and the law in all dealings with the tenant(s)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "REPAIRS AND MAINTENANCE",
+   "at": {
+    "start": 11446,
+    "end": 18727,
+    "quote": "6 REPAIRS AND MAINTENANCE\n\n6.1 Landlord’s Responsibilities and Rights\n\n6.1.1 At the start of the tenancy\n\nThe landlord ensures that at the beginning of the tenancy, the property is fit to be lived in.\n\n6.1.2 Fire Safety\n\nThe landlord will be responsible for ensuring that all furniture and furnishings, and all electrical, gas, fire safety, domestic heaters and other appliances and equipment meet the current safety standards/regulations and provide the tenant(s) with a copy of the required safety checks in relation to gas appliances and flues.\n\n6.1.3 Safety checks\n\nThe landlord will provide copies of required safety checks made in relation to gas appliances of flues.\n\n6.1.4 Fitness for human habitation\n\nThe landlord of a private tenancy commencing after 1 April 2007 of a property built before 1 January 1945 will require a certificate of fitness issued by a district council to decide if the property is fit for human habitation. If not, the property will be subject to rent control and rent will be determined by the Rent Officer for Northern Ireland.\n\n6.1.5 Repairs\n\nDuring the course of the tenancy, the landlord will carry out repairs or other work necessary to make the accommodation fit to be lived in. The landlord or his agent will take care of the tenant’s property when carrying out such repairs.\n\n6.1.6 Specific repair obligations\n\nThe landlord will keep in repair and reasonable order:\n\n• The structure and exterior of the property, including drains, gutters, external pipes and paintwork\n\n• Any fixtures, fittings, appliances or furnishings which the landlord has provided under the terms of the tenancy\n\n• Installations for supply and use of the gas, water, electricity, space heating and water-heating (including fittings and flues)\n\n• Appliances for making use of the supply of water, gas, electricity or other sources of heating\n\n• Installations for sanitation (including basins, sinks, baths, showers, toilets)\n\n• Installations for the detection of smoke, fire, carbon monoxide and intruders\n\n• Door entry systems\n\n• Common areas or areas required for access (ensuring these areas are adequately lit and safe to use)\n\nThe landlord is not responsible for maintenance or repair of any gas appliances which the tenant(s) will take with them at the end of the tenancy.\n\n6.1.7 The landlord’s obligations to repair, maintain and decorate must be construed subject to the following:\n\n• The landlord is not under any duty to repair or maintain anything which is a tenant responsibility or to carry out any works for which the tenant is liable by virtue of this agreement or otherwise.\n\n• The landlord is not under any duty to repair or maintain anything:\n\n(i) which was not constructed or provided by the landlord, or\n\n(ii) which the tenant is entitled to remove from the dwelling.\n\n• The landlord is not required to rebuild or re-instate the dwelling house in the case of destruction or damage by fire, flood or other inevitable accident.\n\n• In determining the standard of repair or maintenance necessary for compliance with the landlord’s obligations, regard is to be had to the age, character and prospective life of the dwelling at the time of the need for the relevant repair or maintenance.\n\n• The landlord is not under any duty to carry out any work until a reasonable period has elapsed after the landlord has been given written and specific notice (by or on behalf of the tenant) of the need for such work.\n\n• The landlord’s duties to repair, maintain and decorate are subject to the tenants’ responsibilities.\n\n6.1.8 Right of entry\n\nThe landlord has the right to enter the accommodation for inspection or to carry out repairs or maintenance to the accommodation or the utilities serving it, at reasonable times after providing reasonable prior written notice to the tenant(s). A landlord may enter the property unannounced if he has reason to believe that there is an urgent repair or emergency (eg a burst pipe, gas leak or fire) or if the landlord has reason to believe the property has been abandoned.\n\n6.1.9 Common parts\n\nThe landlord will, in conjunction with other co-owners, take reasonable steps to keep the common parts in repair and fit for use by the tenant(s). Any part of the building which the tenant(s) is/are entitled to use for access should be adequately lit and safe to use.\n\nThe landlord shall return to the tenant(s) any rent payable in respect of any period during which the property may have been rendered uninhabitable.\n\n6.2 Tenant’s Responsibilities and Rights\n\n6.2.1 Duty to report\n\nThe tenant(s) must report any damage to the accommodation, or the common parts, or the need for repairs or maintenance, as soon as reasonably practicable. The tenant(s) must immediately report to the landlord any emergencies affecting the accommodation including interruption to the supply of water, gas and electricity.\n\n6.2.2 Reasonable care and maintenance\n\nThe tenant(s) is/are responsible for taking reasonable care of the accommodation. This includes carrying out minor routine maintenance, replacement of appliances and internal decoration. The tenant(s) must keep the accommodation in a reasonable state of cleanliness and decoration.\n\n6.2.3 Repairs through tenant fault\n\nThe tenant(s) is/are responsible for repair (including replacement) of damage to the accommodation, or loss of any of the fixtures, fittings and items in the inventory, caused through the fault of the tenant(s), anyone in the tenant’s household or visitors of the tenant(s). For the avoidance of doubt the tenant(s) must bear the cost of clearing blocked drains caused by dirty gully traps, or clearing waste pipes inside individual dwellings where the obstruction has been caused by misuse.\n\n6.2.4 Alterations\n\nThe tenant(s) is/are not entitled without the prior written permission of the landlord to:\n\n• alter, improve or enlarge the accommodation\n\n• add new fixtures or fittings to the accommodation\n\n• install external satellite aerials or dishes\n\n• erect any type of sign, flag or advertisement visible from outside the accommodation\n\n• erect a shed, garage or other structure at the accommodation\n\n• decorate the outside of the accommodation\n\n• change any of the locks in the accommodation or add new locks.\n\n6.3 Security of tenure\n\nThe tenant(s) cannot be evicted from the property without the correct notice to quit and a possession order issued by a court of law if the notice to quit has expired, although the tenant(s) may be liable for legal costs incurred if an order is issued.\n\n6.4 Illegal eviction and harassment\n\nIt is an offence for the landlord or anyone acting on his behalf to harass the tenant(s) or the tenant’s household or illegally evict them. This could include entering the home without permission (unless in an emergency), removing the tenants’ possessions or cutting off services such as water or electricity with the intention of making the tenant(s) leave the property. District councils have powers to take legal action should any of these occur.\n\n6.5 Legal process for evictions\n\nThe tenant(s) cannot be evicted from the property until the landlord has followed the correct legal process and obtains a possession order from the court. However, the tenant(s) may be liable for legal costs incurred if a possession order is issued."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "heading": "Landlord’s Responsibilities and Rights",
+   "parent": "c6",
+   "at": {
+    "start": 11473,
+    "end": 15918,
+    "quote": "6.1 Landlord’s Responsibilities and Rights\n\n6.1.1 At the start of the tenancy\n\nThe landlord ensures that at the beginning of the tenancy, the property is fit to be lived in.\n\n6.1.2 Fire Safety\n\nThe landlord will be responsible for ensuring that all furniture and furnishings, and all electrical, gas, fire safety, domestic heaters and other appliances and equipment meet the current safety standards/regulations and provide the tenant(s) with a copy of the required safety checks in relation to gas appliances and flues.\n\n6.1.3 Safety checks\n\nThe landlord will provide copies of required safety checks made in relation to gas appliances of flues.\n\n6.1.4 Fitness for human habitation\n\nThe landlord of a private tenancy commencing after 1 April 2007 of a property built before 1 January 1945 will require a certificate of fitness issued by a district council to decide if the property is fit for human habitation. If not, the property will be subject to rent control and rent will be determined by the Rent Officer for Northern Ireland.\n\n6.1.5 Repairs\n\nDuring the course of the tenancy, the landlord will carry out repairs or other work necessary to make the accommodation fit to be lived in. The landlord or his agent will take care of the tenant’s property when carrying out such repairs.\n\n6.1.6 Specific repair obligations\n\nThe landlord will keep in repair and reasonable order:\n\n• The structure and exterior of the property, including drains, gutters, external pipes and paintwork\n\n• Any fixtures, fittings, appliances or furnishings which the landlord has provided under the terms of the tenancy\n\n• Installations for supply and use of the gas, water, electricity, space heating and water-heating (including fittings and flues)\n\n• Appliances for making use of the supply of water, gas, electricity or other sources of heating\n\n• Installations for sanitation (including basins, sinks, baths, showers, toilets)\n\n• Installations for the detection of smoke, fire, carbon monoxide and intruders\n\n• Door entry systems\n\n• Common areas or areas required for access (ensuring these areas are adequately lit and safe to use)\n\nThe landlord is not responsible for maintenance or repair of any gas appliances which the tenant(s) will take with them at the end of the tenancy.\n\n6.1.7 The landlord’s obligations to repair, maintain and decorate must be construed subject to the following:\n\n• The landlord is not under any duty to repair or maintain anything which is a tenant responsibility or to carry out any works for which the tenant is liable by virtue of this agreement or otherwise.\n\n• The landlord is not under any duty to repair or maintain anything:\n\n(i) which was not constructed or provided by the landlord, or\n\n(ii) which the tenant is entitled to remove from the dwelling.\n\n• The landlord is not required to rebuild or re-instate the dwelling house in the case of destruction or damage by fire, flood or other inevitable accident.\n\n• In determining the standard of repair or maintenance necessary for compliance with the landlord’s obligations, regard is to be had to the age, character and prospective life of the dwelling at the time of the need for the relevant repair or maintenance.\n\n• The landlord is not under any duty to carry out any work until a reasonable period has elapsed after the landlord has been given written and specific notice (by or on behalf of the tenant) of the need for such work.\n\n• The landlord’s duties to repair, maintain and decorate are subject to the tenants’ responsibilities.\n\n6.1.8 Right of entry\n\nThe landlord has the right to enter the accommodation for inspection or to carry out repairs or maintenance to the accommodation or the utilities serving it, at reasonable times after providing reasonable prior written notice to the tenant(s). A landlord may enter the property unannounced if he has reason to believe that there is an urgent repair or emergency (eg a burst pipe, gas leak or fire) or if the landlord has reason to believe the property has been abandoned.\n\n6.1.9 Common parts\n\nThe landlord will, in conjunction with other co-owners, take reasonable steps to keep the common parts in repair and fit for use by the tenant(s). Any part of the building which the tenant(s) is/are entitled to use for access should be adequately lit and safe to use.\n\nThe landlord shall return to the tenant(s) any rent payable in respect of any period during which the property may have been rendered uninhabitable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.1",
+   "label": "6.1.1",
+   "heading": "At the start of the tenancy",
+   "parent": "c6.1",
+   "at": {
+    "start": 11517,
+    "end": 11646,
+    "quote": "6.1.1 At the start of the tenancy\n\nThe landlord ensures that at the beginning of the tenancy, the property is fit to be lived in."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.2",
+   "label": "6.1.2",
+   "heading": "Fire Safety",
+   "parent": "c6.1",
+   "at": {
+    "start": 11648,
+    "end": 11993,
+    "quote": "6.1.2 Fire Safety\n\nThe landlord will be responsible for ensuring that all furniture and furnishings, and all electrical, gas, fire safety, domestic heaters and other appliances and equipment meet the current safety standards/regulations and provide the tenant(s) with a copy of the required safety checks in relation to gas appliances and flues."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.3",
+   "label": "6.1.3",
+   "heading": "Safety checks",
+   "parent": "c6.1",
+   "at": {
+    "start": 11995,
+    "end": 12119,
+    "quote": "6.1.3 Safety checks\n\nThe landlord will provide copies of required safety checks made in relation to gas appliances of flues."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.4",
+   "label": "6.1.4",
+   "heading": "Fitness for human habitation",
+   "parent": "c6.1",
+   "at": {
+    "start": 12121,
+    "end": 12507,
+    "quote": "6.1.4 Fitness for human habitation\n\nThe landlord of a private tenancy commencing after 1 April 2007 of a property built before 1 January 1945 will require a certificate of fitness issued by a district council to decide if the property is fit for human habitation. If not, the property will be subject to rent control and rent will be determined by the Rent Officer for Northern Ireland."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.5",
+   "label": "6.1.5",
+   "heading": "Repairs",
+   "parent": "c6.1",
+   "at": {
+    "start": 12509,
+    "end": 12761,
+    "quote": "6.1.5 Repairs\n\nDuring the course of the tenancy, the landlord will carry out repairs or other work necessary to make the accommodation fit to be lived in. The landlord or his agent will take care of the tenant’s property when carrying out such repairs."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.6",
+   "label": "6.1.6",
+   "heading": "Specific repair obligations",
+   "parent": "c6.1",
+   "at": {
+    "start": 12763,
+    "end": 13737,
+    "quote": "6.1.6 Specific repair obligations\n\nThe landlord will keep in repair and reasonable order:\n\n• The structure and exterior of the property, including drains, gutters, external pipes and paintwork\n\n• Any fixtures, fittings, appliances or furnishings which the landlord has provided under the terms of the tenancy\n\n• Installations for supply and use of the gas, water, electricity, space heating and water-heating (including fittings and flues)\n\n• Appliances for making use of the supply of water, gas, electricity or other sources of heating\n\n• Installations for sanitation (including basins, sinks, baths, showers, toilets)\n\n• Installations for the detection of smoke, fire, carbon monoxide and intruders\n\n• Door entry systems\n\n• Common areas or areas required for access (ensuring these areas are adequately lit and safe to use)\n\nThe landlord is not responsible for maintenance or repair of any gas appliances which the tenant(s) will take with them at the end of the tenancy."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.7",
+   "label": "6.1.7",
+   "parent": "c6.1",
+   "at": {
+    "start": 13739,
+    "end": 14984,
+    "quote": "6.1.7 The landlord’s obligations to repair, maintain and decorate must be construed subject to the following:\n\n• The landlord is not under any duty to repair or maintain anything which is a tenant responsibility or to carry out any works for which the tenant is liable by virtue of this agreement or otherwise.\n\n• The landlord is not under any duty to repair or maintain anything:\n\n(i) which was not constructed or provided by the landlord, or\n\n(ii) which the tenant is entitled to remove from the dwelling.\n\n• The landlord is not required to rebuild or re-instate the dwelling house in the case of destruction or damage by fire, flood or other inevitable accident.\n\n• In determining the standard of repair or maintenance necessary for compliance with the landlord’s obligations, regard is to be had to the age, character and prospective life of the dwelling at the time of the need for the relevant repair or maintenance.\n\n• The landlord is not under any duty to carry out any work until a reasonable period has elapsed after the landlord has been given written and specific notice (by or on behalf of the tenant) of the need for such work.\n\n• The landlord’s duties to repair, maintain and decorate are subject to the tenants’ responsibilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.7i",
+   "label": "6.1.7(i)",
+   "parent": "c6.1.7",
+   "at": {
+    "start": 14121,
+    "end": 14182,
+    "quote": "(i) which was not constructed or provided by the landlord, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.7ii",
+   "label": "6.1.7(ii)",
+   "parent": "c6.1.7",
+   "at": {
+    "start": 14184,
+    "end": 14984,
+    "quote": "(ii) which the tenant is entitled to remove from the dwelling.\n\n• The landlord is not required to rebuild or re-instate the dwelling house in the case of destruction or damage by fire, flood or other inevitable accident.\n\n• In determining the standard of repair or maintenance necessary for compliance with the landlord’s obligations, regard is to be had to the age, character and prospective life of the dwelling at the time of the need for the relevant repair or maintenance.\n\n• The landlord is not under any duty to carry out any work until a reasonable period has elapsed after the landlord has been given written and specific notice (by or on behalf of the tenant) of the need for such work.\n\n• The landlord’s duties to repair, maintain and decorate are subject to the tenants’ responsibilities."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.8",
+   "label": "6.1.8",
+   "heading": "Right of entry",
+   "parent": "c6.1",
+   "at": {
+    "start": 14986,
+    "end": 15479,
+    "quote": "6.1.8 Right of entry\n\nThe landlord has the right to enter the accommodation for inspection or to carry out repairs or maintenance to the accommodation or the utilities serving it, at reasonable times after providing reasonable prior written notice to the tenant(s). A landlord may enter the property unannounced if he has reason to believe that there is an urgent repair or emergency (eg a burst pipe, gas leak or fire) or if the landlord has reason to believe the property has been abandoned."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.1.9",
+   "label": "6.1.9",
+   "heading": "Common parts",
+   "parent": "c6.1",
+   "at": {
+    "start": 15481,
+    "end": 15918,
+    "quote": "6.1.9 Common parts\n\nThe landlord will, in conjunction with other co-owners, take reasonable steps to keep the common parts in repair and fit for use by the tenant(s). Any part of the building which the tenant(s) is/are entitled to use for access should be adequately lit and safe to use.\n\nThe landlord shall return to the tenant(s) any rent payable in respect of any period during which the property may have been rendered uninhabitable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "heading": "Tenant’s Responsibilities and Rights",
+   "parent": "c6",
+   "at": {
+    "start": 15920,
+    "end": 17677,
+    "quote": "6.2 Tenant’s Responsibilities and Rights\n\n6.2.1 Duty to report\n\nThe tenant(s) must report any damage to the accommodation, or the common parts, or the need for repairs or maintenance, as soon as reasonably practicable. The tenant(s) must immediately report to the landlord any emergencies affecting the accommodation including interruption to the supply of water, gas and electricity.\n\n6.2.2 Reasonable care and maintenance\n\nThe tenant(s) is/are responsible for taking reasonable care of the accommodation. This includes carrying out minor routine maintenance, replacement of appliances and internal decoration. The tenant(s) must keep the accommodation in a reasonable state of cleanliness and decoration.\n\n6.2.3 Repairs through tenant fault\n\nThe tenant(s) is/are responsible for repair (including replacement) of damage to the accommodation, or loss of any of the fixtures, fittings and items in the inventory, caused through the fault of the tenant(s), anyone in the tenant’s household or visitors of the tenant(s). For the avoidance of doubt the tenant(s) must bear the cost of clearing blocked drains caused by dirty gully traps, or clearing waste pipes inside individual dwellings where the obstruction has been caused by misuse.\n\n6.2.4 Alterations\n\nThe tenant(s) is/are not entitled without the prior written permission of the landlord to:\n\n• alter, improve or enlarge the accommodation\n\n• add new fixtures or fittings to the accommodation\n\n• install external satellite aerials or dishes\n\n• erect any type of sign, flag or advertisement visible from outside the accommodation\n\n• erect a shed, garage or other structure at the accommodation\n\n• decorate the outside of the accommodation\n\n• change any of the locks in the accommodation or add new locks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2.1",
+   "label": "6.2.1",
+   "heading": "Duty to report",
+   "parent": "c6.2",
+   "at": {
+    "start": 15962,
+    "end": 16304,
+    "quote": "6.2.1 Duty to report\n\nThe tenant(s) must report any damage to the accommodation, or the common parts, or the need for repairs or maintenance, as soon as reasonably practicable. The tenant(s) must immediately report to the landlord any emergencies affecting the accommodation including interruption to the supply of water, gas and electricity."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2.2",
+   "label": "6.2.2",
+   "heading": "Reasonable care and maintenance",
+   "parent": "c6.2",
+   "at": {
+    "start": 16306,
+    "end": 16626,
+    "quote": "6.2.2 Reasonable care and maintenance\n\nThe tenant(s) is/are responsible for taking reasonable care of the accommodation. This includes carrying out minor routine maintenance, replacement of appliances and internal decoration. The tenant(s) must keep the accommodation in a reasonable state of cleanliness and decoration."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2.3",
+   "label": "6.2.3",
+   "heading": "Repairs through tenant fault",
+   "parent": "c6.2",
+   "at": {
+    "start": 16628,
+    "end": 17155,
+    "quote": "6.2.3 Repairs through tenant fault\n\nThe tenant(s) is/are responsible for repair (including replacement) of damage to the accommodation, or loss of any of the fixtures, fittings and items in the inventory, caused through the fault of the tenant(s), anyone in the tenant’s household or visitors of the tenant(s). For the avoidance of doubt the tenant(s) must bear the cost of clearing blocked drains caused by dirty gully traps, or clearing waste pipes inside individual dwellings where the obstruction has been caused by misuse."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.2.4",
+   "label": "6.2.4",
+   "heading": "Alterations",
+   "parent": "c6.2",
+   "at": {
+    "start": 17157,
+    "end": 17677,
+    "quote": "6.2.4 Alterations\n\nThe tenant(s) is/are not entitled without the prior written permission of the landlord to:\n\n• alter, improve or enlarge the accommodation\n\n• add new fixtures or fittings to the accommodation\n\n• install external satellite aerials or dishes\n\n• erect any type of sign, flag or advertisement visible from outside the accommodation\n\n• erect a shed, garage or other structure at the accommodation\n\n• decorate the outside of the accommodation\n\n• change any of the locks in the accommodation or add new locks."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "heading": "Security of tenure",
+   "parent": "c6",
+   "at": {
+    "start": 17679,
+    "end": 17955,
+    "quote": "6.3 Security of tenure\n\nThe tenant(s) cannot be evicted from the property without the correct notice to quit and a possession order issued by a court of law if the notice to quit has expired, although the tenant(s) may be liable for legal costs incurred if an order is issued."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "heading": "Illegal eviction and harassment",
+   "parent": "c6",
+   "at": {
+    "start": 17957,
+    "end": 18443,
+    "quote": "6.4 Illegal eviction and harassment\n\nIt is an offence for the landlord or anyone acting on his behalf to harass the tenant(s) or the tenant’s household or illegally evict them. This could include entering the home without permission (unless in an emergency), removing the tenants’ possessions or cutting off services such as water or electricity with the intention of making the tenant(s) leave the property. District councils have powers to take legal action should any of these occur."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.5",
+   "label": "6.5",
+   "heading": "Legal process for evictions",
+   "parent": "c6",
+   "at": {
+    "start": 18445,
+    "end": 18727,
+    "quote": "6.5 Legal process for evictions\n\nThe tenant(s) cannot be evicted from the property until the landlord has followed the correct legal process and obtains a possession order from the court. However, the tenant(s) may be liable for legal costs incurred if a possession order is issued."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "ENDING THE TENANCY",
+   "at": {
+    "start": 18729,
+    "end": 20351,
+    "quote": "7 ENDING THE TENANCY\n\nThe tenancy may be ended in any of the following ways:\n\n• when the period of the tenancy as agreed has expired; or\n\n• after the term of the tenancy has expired and the tenancy has continued on a month to month basis either party can give notice to terminate the tenancy; or\n\n• in the case of material breach to the agreement by either party written notice must be given to the other party to terminate the tenancy.\n\nThe tables below show the minimum period of notice required by the landlord and the tenant(s) when ending the tenancy.\n\nDepending on the length of the tenancy the landlord must give their tenant(s) a minimum notice to quit period. These notice periods have been amended in line with the Private Tenancies Act 2022 as follows:\n\nLength of Tenancy\n\nNotice to Quit\n\nTenancy not been in existence for more than 12 months\n\nNo less than 4 weeks written notice\n\nTenancy has been in existence for more than 12 months but not more than 10 years\n\nNo less than 8 weeks written notice\n\nTenancy has been in existence for more than 10 years\n\nNo less than 12 weeks written notice\n\nDepending on the length of the tenancy the tenant(s) must give their landlord a minimum notice to quit period. These notice periods have been amended in line with the Private Tenancies Act 2022 as follows:\n\nIn order to evict a tenant(s), a landlord must follow the due process of law. This applies even where a tenant(s) refuses to quit the property after a notice to quit has expired. The landlord must obtain a court order as to forcibly remove the tenant(s) or their possessions could be seen as an illegal eviction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Further Advice",
+   "at": {
+    "start": 20353,
+    "end": 20655,
+    "quote": "8 Further Advice\n\nIndependent advice or help with any problems in relation to a private tenancy, can be provided by contacting:\n\n• Your local council’s environmental health department,\n\n• Housing Rights (telephone number 028 9024 5640),\n\n• Advice NI (telephone number 0800 915 4604), or\n\n• A solicitor."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pL",
+   "name": "Landlord",
+   "kind": "person",
+   "role": "Landlord",
+   "aliases": [
+    "landlord",
+    "LANDLORD",
+    "landlords",
+    "Landlords"
+   ],
+   "not_in": [
+    "Landlord Registration Number",
+    "Landlord Registration Scheme",
+    "Landlord Registration",
+    "Landlords Notice"
+   ],
+   "at": {
+    "start": 59,
+    "end": 67,
+    "quote": "Landlord"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 59,
+     "end": 67,
+     "quote": "Landlord"
+    },
+    {
+     "start": 598,
+     "end": 607,
+     "quote": "Landlords"
+    },
+    {
+     "start": 739,
+     "end": 747,
+     "quote": "landlord"
+    },
+    {
+     "start": 773,
+     "end": 781,
+     "quote": "landlord"
+    },
+    {
+     "start": 805,
+     "end": 813,
+     "quote": "landlord"
+    },
+    {
+     "start": 1210,
+     "end": 1219,
+     "quote": "landlords"
+    },
+    {
+     "start": 1501,
+     "end": 1509,
+     "quote": "landlord"
+    },
+    {
+     "start": 1687,
+     "end": 1695,
+     "quote": "landlord"
+    },
+    {
+     "start": 1834,
+     "end": 1842,
+     "quote": "landlord"
+    },
+    {
+     "start": 2035,
+     "end": 2043,
+     "quote": "landlord"
+    },
+    {
+     "start": 2087,
+     "end": 2095,
+     "quote": "landlord"
+    },
+    {
+     "start": 2134,
+     "end": 2142,
+     "quote": "landlord"
+    },
+    {
+     "start": 2396,
+     "end": 2404,
+     "quote": "landlord"
+    },
+    {
+     "start": 2950,
+     "end": 2958,
+     "quote": "landlord"
+    },
+    {
+     "start": 3727,
+     "end": 3735,
+     "quote": "landlord"
+    },
+    {
+     "start": 3850,
+     "end": 3858,
+     "quote": "landlord"
+    },
+    {
+     "start": 4546,
+     "end": 4554,
+     "quote": "landlord"
+    },
+    {
+     "start": 4798,
+     "end": 4807,
+     "quote": "landlords"
+    },
+    {
+     "start": 5286,
+     "end": 5294,
+     "quote": "landlord"
+    },
+    {
+     "start": 6203,
+     "end": 6211,
+     "quote": "landlord"
+    },
+    {
+     "start": 6339,
+     "end": 6347,
+     "quote": "landlord"
+    },
+    {
+     "start": 6525,
+     "end": 6533,
+     "quote": "landlord"
+    },
+    {
+     "start": 6578,
+     "end": 6586,
+     "quote": "landlord"
+    },
+    {
+     "start": 7062,
+     "end": 7070,
+     "quote": "landlord"
+    },
+    {
+     "start": 7110,
+     "end": 7118,
+     "quote": "landlord"
+    },
+    {
+     "start": 7460,
+     "end": 7468,
+     "quote": "landlord"
+    },
+    {
+     "start": 7998,
+     "end": 8006,
+     "quote": "landlord"
+    },
+    {
+     "start": 8137,
+     "end": 8145,
+     "quote": "landlord"
+    },
+    {
+     "start": 8275,
+     "end": 8283,
+     "quote": "landlord"
+    },
+    {
+     "start": 8320,
+     "end": 8328,
+     "quote": "landlord"
+    },
+    {
+     "start": 8515,
+     "end": 8523,
+     "quote": "landlord"
+    },
+    {
+     "start": 8640,
+     "end": 8649,
+     "quote": "landlords"
+    },
+    {
+     "start": 8743,
+     "end": 8751,
+     "quote": "landlord"
+    },
+    {
+     "start": 9232,
+     "end": 9240,
+     "quote": "landlord"
+    },
+    {
+     "start": 9361,
+     "end": 9369,
+     "quote": "landlord"
+    },
+    {
+     "start": 9675,
+     "end": 9683,
+     "quote": "landlord"
+    },
+    {
+     "start": 9794,
+     "end": 9802,
+     "quote": "landlord"
+    },
+    {
+     "start": 10072,
+     "end": 10080,
+     "quote": "landlord"
+    },
+    {
+     "start": 11203,
+     "end": 11211,
+     "quote": "landlord"
+    },
+    {
+     "start": 11308,
+     "end": 11316,
+     "quote": "landlord"
+    },
+    {
+     "start": 11477,
+     "end": 11485,
+     "quote": "Landlord"
+    },
+    {
+     "start": 11556,
+     "end": 11564,
+     "quote": "landlord"
+    },
+    {
+     "start": 11671,
+     "end": 11679,
+     "quote": "landlord"
+    },
+    {
+     "start": 12020,
+     "end": 12028,
+     "quote": "landlord"
+    },
+    {
+     "start": 12161,
+     "end": 12169,
+     "quote": "landlord"
+    },
+    {
+     "start": 12562,
+     "end": 12570,
+     "quote": "landlord"
+    },
+    {
+     "start": 12668,
+     "end": 12676,
+     "quote": "landlord"
+    },
+    {
+     "start": 12802,
+     "end": 12810,
+     "quote": "landlord"
+    },
+    {
+     "start": 13019,
+     "end": 13027,
+     "quote": "landlord"
+    },
+    {
+     "start": 13595,
+     "end": 13603,
+     "quote": "landlord"
+    },
+    {
+     "start": 13749,
+     "end": 13757,
+     "quote": "landlord"
+    },
+    {
+     "start": 13856,
+     "end": 13864,
+     "quote": "landlord"
+    },
+    {
+     "start": 14057,
+     "end": 14065,
+     "quote": "landlord"
+    },
+    {
+     "start": 14170,
+     "end": 14178,
+     "quote": "landlord"
+    },
+    {
+     "start": 14254,
+     "end": 14262,
+     "quote": "landlord"
+    },
+    {
+     "start": 14495,
+     "end": 14503,
+     "quote": "landlord"
+    },
+    {
+     "start": 14669,
+     "end": 14677,
+     "quote": "landlord"
+    },
+    {
+     "start": 14770,
+     "end": 14778,
+     "quote": "landlord"
+    },
+    {
+     "start": 14888,
+     "end": 14896,
+     "quote": "landlord"
+    },
+    {
+     "start": 15012,
+     "end": 15020,
+     "quote": "landlord"
+    },
+    {
+     "start": 15254,
+     "end": 15262,
+     "quote": "landlord"
+    },
+    {
+     "start": 15416,
+     "end": 15424,
+     "quote": "landlord"
+    },
+    {
+     "start": 15505,
+     "end": 15513,
+     "quote": "landlord"
+    },
+    {
+     "start": 15774,
+     "end": 15782,
+     "quote": "landlord"
+    },
+    {
+     "start": 16184,
+     "end": 16192,
+     "quote": "landlord"
+    },
+    {
+     "start": 17254,
+     "end": 17262,
+     "quote": "landlord"
+    },
+    {
+     "start": 18019,
+     "end": 18027,
+     "quote": "landlord"
+    },
+    {
+     "start": 18538,
+     "end": 18546,
+     "quote": "landlord"
+    },
+    {
+     "start": 19234,
+     "end": 19242,
+     "quote": "landlord"
+    },
+    {
+     "start": 19330,
+     "end": 19338,
+     "quote": "landlord"
+    },
+    {
+     "start": 19901,
+     "end": 19909,
+     "quote": "landlord"
+    },
+    {
+     "start": 20072,
+     "end": 20080,
+     "quote": "landlord"
+    },
+    {
+     "start": 20222,
+     "end": 20230,
+     "quote": "landlord"
+    },
+    {
+     "start": 20671,
+     "end": 20679,
+     "quote": "LANDLORD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pT",
+   "name": "Tenant",
+   "kind": "person",
+   "role": "Tenant",
+   "aliases": [
+    "Tenant or Tenants",
+    "Tenants",
+    "tenant",
+    "tenants",
+    "tenant(s)",
+    "TENANT",
+    "TENANT(S)"
+   ],
+   "at": {
+    "start": 73,
+    "end": 90,
+    "quote": "Tenant or Tenants"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 73,
+     "end": 90,
+     "quote": "Tenant or Tenants"
+    },
+    {
+     "start": 621,
+     "end": 628,
+     "quote": "tenants"
+    },
+    {
+     "start": 1322,
+     "end": 1328,
+     "quote": "TENANT"
+    },
+    {
+     "start": 1487,
+     "end": 1496,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 2176,
+     "end": 2185,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 2621,
+     "end": 2627,
+     "quote": "tenant"
+    },
+    {
+     "start": 2966,
+     "end": 2975,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 3751,
+     "end": 3760,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 3881,
+     "end": 3890,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 4210,
+     "end": 4217,
+     "quote": "tenants"
+    },
+    {
+     "start": 4812,
+     "end": 4819,
+     "quote": "tenants"
+    },
+    {
+     "start": 5387,
+     "end": 5393,
+     "quote": "tenant"
+    },
+    {
+     "start": 5441,
+     "end": 5448,
+     "quote": "tenants"
+    },
+    {
+     "start": 5628,
+     "end": 5634,
+     "quote": "tenant"
+    },
+    {
+     "start": 5755,
+     "end": 5764,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 5961,
+     "end": 5970,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 6056,
+     "end": 6065,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 6217,
+     "end": 6226,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 6604,
+     "end": 6613,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7010,
+     "end": 7019,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7315,
+     "end": 7324,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7363,
+     "end": 7372,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7447,
+     "end": 7456,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7680,
+     "end": 7686,
+     "quote": "tenant"
+    },
+    {
+     "start": 7810,
+     "end": 7819,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7842,
+     "end": 7851,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 7906,
+     "end": 7915,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 8062,
+     "end": 8071,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 8403,
+     "end": 8409,
+     "quote": "tenant"
+    },
+    {
+     "start": 8800,
+     "end": 8809,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 8867,
+     "end": 8876,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 8990,
+     "end": 8999,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9246,
+     "end": 9255,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9402,
+     "end": 9411,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9451,
+     "end": 9460,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9661,
+     "end": 9670,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9768,
+     "end": 9777,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 9998,
+     "end": 10007,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 10110,
+     "end": 10119,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 10235,
+     "end": 10244,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 10641,
+     "end": 10650,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 10674,
+     "end": 10683,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 11253,
+     "end": 11259,
+     "quote": "tenant"
+    },
+    {
+     "start": 11434,
+     "end": 11443,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 11901,
+     "end": 11910,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 12712,
+     "end": 12718,
+     "quote": "tenant"
+    },
+    {
+     "start": 13681,
+     "end": 13690,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 13929,
+     "end": 13935,
+     "quote": "tenant"
+    },
+    {
+     "start": 13991,
+     "end": 13997,
+     "quote": "tenant"
+    },
+    {
+     "start": 14199,
+     "end": 14205,
+     "quote": "tenant"
+    },
+    {
+     "start": 14846,
+     "end": 14852,
+     "quote": "tenant"
+    },
+    {
+     "start": 14958,
+     "end": 14965,
+     "quote": "tenants"
+    },
+    {
+     "start": 15241,
+     "end": 15250,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 15637,
+     "end": 15646,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 15683,
+     "end": 15692,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 15803,
+     "end": 15812,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 15924,
+     "end": 15930,
+     "quote": "Tenant"
+    },
+    {
+     "start": 15988,
+     "end": 15997,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16143,
+     "end": 16152,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16349,
+     "end": 16358,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16536,
+     "end": 16545,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16650,
+     "end": 16656,
+     "quote": "tenant"
+    },
+    {
+     "start": 16668,
+     "end": 16677,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16865,
+     "end": 16874,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16890,
+     "end": 16896,
+     "quote": "tenant"
+    },
+    {
+     "start": 16928,
+     "end": 16937,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 16970,
+     "end": 16979,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 17180,
+     "end": 17189,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 17707,
+     "end": 17716,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 17884,
+     "end": 17893,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 18073,
+     "end": 18082,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 18090,
+     "end": 18096,
+     "quote": "tenant"
+    },
+    {
+     "start": 18229,
+     "end": 18236,
+     "quote": "tenants"
+    },
+    {
+     "start": 18336,
+     "end": 18345,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 18482,
+     "end": 18491,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 18646,
+     "end": 18655,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 19251,
+     "end": 19260,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 19355,
+     "end": 19364,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 19875,
+     "end": 19884,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 20059,
+     "end": 20068,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 20143,
+     "end": 20152,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 20283,
+     "end": 20292,
+     "quote": "tenant(s)"
+    },
+    {
+     "start": 20772,
+     "end": 20781,
+     "quote": "TENANT(S)"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pA",
+   "name": "Agent",
+   "kind": "company",
+   "role": "Agent",
+   "aliases": [
+    "agent",
+    "Letting agent"
+   ],
+   "at": {
+    "start": 96,
+    "end": 101,
+    "quote": "Agent"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 96,
+     "end": 101,
+     "quote": "Agent"
+    },
+    {
+     "start": 749,
+     "end": 754,
+     "quote": "agent"
+    },
+    {
+     "start": 783,
+     "end": 788,
+     "quote": "agent"
+    },
+    {
+     "start": 814,
+     "end": 819,
+     "quote": "agent"
+    },
+    {
+     "start": 1997,
+     "end": 2002,
+     "quote": "agent"
+    },
+    {
+     "start": 2340,
+     "end": 2353,
+     "quote": "Letting agent"
+    },
+    {
+     "start": 2517,
+     "end": 2522,
+     "quote": "agent"
+    },
+    {
+     "start": 12684,
+     "end": 12689,
+     "quote": "agent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pG",
+   "name": "Guarantor",
+   "kind": "person",
+   "role": "Guarantor",
+   "at": {
+    "start": 107,
+    "end": 116,
+    "quote": "Guarantor"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 107,
+     "end": 116,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2528,
+     "end": 2537,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 2658,
+     "end": 2667,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 20899,
+     "end": 20908,
+     "quote": "Guarantor"
+    },
+    {
+     "start": 20938,
+     "end": 20947,
+     "quote": "Guarantor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pS",
+   "name": "Tenancy Deposit Scheme Administrator",
+   "kind": "other",
+   "aliases": [
+    "scheme administrator"
+   ],
+   "at": {
+    "start": 6724,
+    "end": 6760,
+    "quote": "Tenancy Deposit Scheme Administrator"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 6724,
+     "end": 6760,
+     "quote": "Tenancy Deposit Scheme Administrator"
+    },
+    {
+     "start": 7034,
+     "end": 7054,
+     "quote": "scheme administrator"
+    },
+    {
+     "start": 7607,
+     "end": 7627,
+     "quote": "scheme administrator"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 273,
+    "end": 276,
+    "quote": "HMO"
+   },
+   "meaning": {
+    "start": 243,
+    "end": 271,
+    "quote": "House in Multiple Occupation"
+   },
+   "uses": [
+    {
+     "start": 273,
+     "end": 276,
+     "quote": "HMO"
+    },
+    {
+     "start": 307,
+     "end": 310,
+     "quote": "HMO"
+    },
+    {
+     "start": 1915,
+     "end": 1918,
+     "quote": "HMO"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 348,
+    "end": 376,
+    "quote": "House in Multiple Occupation"
+   },
+   "meaning": {
+    "start": 386,
+    "end": 481,
+    "quote": "a privately rented house that is shared with 3 or more people from a least 2 different families"
+   },
+   "uses": [
+    {
+     "start": 243,
+     "end": 271,
+     "quote": "House in Multiple Occupation"
+    },
+    {
+     "start": 348,
+     "end": 376,
+     "quote": "House in Multiple Occupation"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "term": {
+    "start": 378,
+    "end": 381,
+    "quote": "HMO"
+   },
+   "meaning": {
+    "start": 348,
+    "end": 376,
+    "quote": "House in Multiple Occupation"
+   },
+   "id": "dnew1",
+   "uses": [
+    {
+     "start": 378,
+     "end": 381,
+     "quote": "HMO"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 1803,
+    "end": 1810,
+    "quote": "tenancy"
+   },
+   "meaning": {
+    "start": 1774,
+    "end": 1796,
+    "quote": "This Tenancy Agreement"
+   },
+   "uses": [
+    {
+     "start": 1244,
+     "end": 1251,
+     "quote": "tenancy"
+    },
+    {
+     "start": 1463,
+     "end": 1470,
+     "quote": "tenancy"
+    },
+    {
+     "start": 1803,
+     "end": 1810,
+     "quote": "tenancy"
+    },
+    {
+     "start": 2780,
+     "end": 2787,
+     "quote": "tenancy"
+    },
+    {
+     "start": 2793,
+     "end": 2800,
+     "quote": "tenancy"
+    },
+    {
+     "start": 2871,
+     "end": 2878,
+     "quote": "tenancy"
+    },
+    {
+     "start": 2930,
+     "end": 2937,
+     "quote": "tenancy"
+    },
+    {
+     "start": 2992,
+     "end": 2999,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3052,
+     "end": 3059,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3167,
+     "end": 3174,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3293,
+     "end": 3300,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3324,
+     "end": 3331,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3354,
+     "end": 3361,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3379,
+     "end": 3386,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3421,
+     "end": 3428,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3475,
+     "end": 3482,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3574,
+     "end": 3581,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3773,
+     "end": 3780,
+     "quote": "tenancy"
+    },
+    {
+     "start": 3828,
+     "end": 3835,
+     "quote": "tenancy"
+    },
+    {
+     "start": 4300,
+     "end": 4307,
+     "quote": "tenancy"
+    },
+    {
+     "start": 4894,
+     "end": 4901,
+     "quote": "tenancy"
+    },
+    {
+     "start": 4950,
+     "end": 4957,
+     "quote": "tenancy"
+    },
+    {
+     "start": 4997,
+     "end": 5004,
+     "quote": "tenancy"
+    },
+    {
+     "start": 5187,
+     "end": 5194,
+     "quote": "tenancy"
+    },
+    {
+     "start": 5358,
+     "end": 5365,
+     "quote": "tenancy"
+    },
+    {
+     "start": 5948,
+     "end": 5955,
+     "quote": "tenancy"
+    },
+    {
+     "start": 6365,
+     "end": 6372,
+     "quote": "tenancy"
+    },
+    {
+     "start": 6417,
+     "end": 6424,
+     "quote": "tenancy"
+    },
+    {
+     "start": 6510,
+     "end": 6517,
+     "quote": "tenancy"
+    },
+    {
+     "start": 6710,
+     "end": 6717,
+     "quote": "tenancy"
+    },
+    {
+     "start": 6966,
+     "end": 6973,
+     "quote": "tenancy"
+    },
+    {
+     "start": 7780,
+     "end": 7787,
+     "quote": "tenancy"
+    },
+    {
+     "start": 8041,
+     "end": 8048,
+     "quote": "tenancy"
+    },
+    {
+     "start": 8183,
+     "end": 8190,
+     "quote": "tenancy"
+    },
+    {
+     "start": 8732,
+     "end": 8739,
+     "quote": "tenancy"
+    },
+    {
+     "start": 9034,
+     "end": 9041,
+     "quote": "tenancy"
+    },
+    {
+     "start": 11543,
+     "end": 11550,
+     "quote": "tenancy"
+    },
+    {
+     "start": 11602,
+     "end": 11609,
+     "quote": "tenancy"
+    },
+    {
+     "start": 12183,
+     "end": 12190,
+     "quote": "tenancy"
+    },
+    {
+     "start": 12549,
+     "end": 12556,
+     "quote": "tenancy"
+    },
+    {
+     "start": 13064,
+     "end": 13071,
+     "quote": "tenancy"
+    },
+    {
+     "start": 13729,
+     "end": 13736,
+     "quote": "tenancy"
+    },
+    {
+     "start": 18755,
+     "end": 18762,
+     "quote": "tenancy"
+    },
+    {
+     "start": 18832,
+     "end": 18839,
+     "quote": "tenancy"
+    },
+    {
+     "start": 18891,
+     "end": 18898,
+     "quote": "tenancy"
+    },
+    {
+     "start": 18919,
+     "end": 18926,
+     "quote": "tenancy"
+    },
+    {
+     "start": 19013,
+     "end": 19020,
+     "quote": "tenancy"
+    },
+    {
+     "start": 19157,
+     "end": 19164,
+     "quote": "tenancy"
+    },
+    {
+     "start": 19277,
+     "end": 19284,
+     "quote": "tenancy"
+    },
+    {
+     "start": 19318,
+     "end": 19325,
+     "quote": "tenancy"
+    },
+    {
+     "start": 19863,
+     "end": 19870,
+     "quote": "tenancy"
+    },
+    {
+     "start": 20441,
+     "end": 20448,
+     "quote": "tenancy"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 3200,
+    "end": 3218,
+    "quote": "fixed term tenancy"
+   },
+   "meaning": {
+    "start": 3162,
+    "end": 3190,
+    "quote": "your tenancy has an end date"
+   },
+   "note": "The meaning is given by an \"if\" sentence.",
+   "uses": [
+    {
+     "start": 3200,
+     "end": 3218,
+     "quote": "fixed term tenancy"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 10951,
+    "end": 10962,
+    "quote": "Anti-social"
+   },
+   "meaning": {
+    "start": 10969,
+    "end": 11089,
+    "quote": "causing, or likely to cause, alarm, distress, nuisance or annoyance to any person or causing damage to anyone’s property"
+   },
+   "uses": [
+    {
+     "start": 10614,
+     "end": 10625,
+     "quote": "Anti-social"
+    },
+    {
+     "start": 10951,
+     "end": 10962,
+     "quote": "Anti-social"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 11091,
+    "end": 11101,
+    "quote": "Harassment"
+   },
+   "meaning": {
+    "start": 11123,
+    "end": 11159,
+    "quote": "causing the person alarm or distress"
+   },
+   "uses": [
+    {
+     "start": 11091,
+     "end": 11101,
+     "quote": "Harassment"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 2614,
+    "end": 2647,
+    "quote": "if the tenant misses any payments"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3985,
+    "end": 4073,
+    "quote": "if there are any changes to the information contained in the original information notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 5376,
+    "end": 5400,
+    "quote": "unless the tenant agrees"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 6159,
+    "end": 6211,
+    "quote": "without the prior written permission of the landlord"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7161,
+    "end": 7238,
+    "quote": "subject to any non-payment of rent or costs for damage caused to the property"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7241,
+    "end": 7324,
+    "quote": "If there is no dispute over the amount of the deposit to be repaid to the tenant(s)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7440,
+    "end": 7528,
+    "quote": "If the tenant(s) or landlord has a dispute over the amount of the deposit being returned"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 7663,
+    "end": 7706,
+    "quote": "If more than one tenant signs the agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8466,
+    "end": 8535,
+    "quote": "Wherever in this agreement the permission of the landlord is required"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": {
+    "start": 9188,
+    "end": 9240,
+    "quote": "without the prior written permission of the landlord"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": {
+    "start": 9317,
+    "end": 9369,
+    "quote": "without the prior written permission of the landlord"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 9814,
+    "end": 9881,
+    "quote": "if the accommodation is to be left unoccupied for more than 30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "exception",
+   "at": {
+    "start": 10031,
+    "end": 10080,
+    "quote": "without the prior written consent of the landlord"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 10162,
+    "end": 10216,
+    "quote": "to the extent that it is within their control to do so"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 12730,
+    "end": 12760,
+    "quote": "when carrying out such repairs"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 14323,
+    "end": 14403,
+    "quote": "in the case of destruction or damage by fire, flood or other inevitable accident"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 15298,
+    "end": 15369,
+    "quote": "if he has reason to believe that there is an urgent repair or emergency"
+   },
+   "note": "Either of the two grounds is enough.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": {
+    "start": 15409,
+    "end": 15478,
+    "quote": "if the landlord has reason to believe the property has been abandoned"
+   },
+   "note": "Either of the two grounds is enough.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": {
+    "start": 17210,
+    "end": 17262,
+    "quote": "without the prior written permission of the landlord"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "exception",
+   "at": {
+    "start": 17753,
+    "end": 17869,
+    "quote": "without the correct notice to quit and a possession order issued by a court of law if the notice to quit has expired"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 18869,
+    "end": 18966,
+    "quote": "after the term of the tenancy has expired and the tenancy has continued on a month to month basis"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 19028,
+    "end": 19091,
+    "quote": "in the case of material breach to the agreement by either party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 19529,
+    "end": 19582,
+    "quote": "Tenancy not been in existence for more than 12 months"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 19621,
+    "end": 19701,
+    "quote": "Tenancy has been in existence for more than 12 months but not more than 10 years"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 19740,
+    "end": 19792,
+    "quote": "Tenancy has been in existence for more than 10 years"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 20039,
+    "end": 20068,
+    "quote": "In order to evict a tenant(s)"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 138,
+    "end": 148,
+    "quote": "Start Date"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "deadline",
+   "at": {
+    "start": 559,
+    "end": 595,
+    "quote": "___________ day of the _____________"
+   },
+   "note": "Blank day on which rent is due.",
+   "found_by": "a"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 955,
+    "end": 964,
+    "quote": "one month"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2023-04-01",
+   "role": "other",
+   "at": {
+    "start": 1197,
+    "end": 1209,
+    "quote": "1 April 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 1273,
+    "end": 1280,
+    "quote": "1 month"
+   },
+   "note": "Used to measure the deposit cap.",
+   "found_by": "b"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "effective",
+   "at": {
+    "start": 2811,
+    "end": 2832,
+    "quote": "…. day of ………… 20…..."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 2886,
+    "end": 2901,
+    "quote": "…………………… months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "month",
+   "role": "term",
+   "at": {
+    "start": 3501,
+    "end": 3511,
+    "quote": "six months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 3807,
+    "end": 3814,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4109,
+    "end": 4116,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2023-04-01",
+   "role": "other",
+   "at": {
+    "start": 6324,
+    "end": 6336,
+    "quote": "1 April 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "value": "1",
+   "unit": "month",
+   "role": "other",
+   "at": {
+    "start": 6394,
+    "end": 6403,
+    "quote": "one month"
+   },
+   "note": "Used to measure the deposit cap.",
+   "found_by": "b"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2013-04-01",
+   "role": "other",
+   "at": {
+    "start": 6444,
+    "end": 6456,
+    "quote": "1 April 2013"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "28",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6482,
+    "end": 6489,
+    "quote": "28 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "35",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6680,
+    "end": 6687,
+    "quote": "35 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 7380,
+    "end": 7386,
+    "quote": "5 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "period",
+   "at": {
+    "start": 9874,
+    "end": 9881,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2007-04-01",
+   "role": "other",
+   "at": {
+    "start": 12208,
+    "end": 12220,
+    "quote": "1 April 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "1945-01-01",
+   "role": "other",
+   "at": {
+    "start": 12248,
+    "end": 12262,
+    "quote": "1 January 1945"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 19573,
+    "end": 19582,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "value": "4",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 19597,
+    "end": 19604,
+    "quote": "4 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "at": {
+    "start": 19665,
+    "end": 19674,
+    "quote": "12 months"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 19693,
+    "end": 19701,
+    "quote": "10 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "value": "8",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 19716,
+    "end": 19723,
+    "quote": "8 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "value": "10",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 19784,
+    "end": 19792,
+    "quote": "10 years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "value": "12",
+   "unit": "week",
+   "role": "notice",
+   "at": {
+    "start": 19807,
+    "end": 19815,
+    "quote": "12 weeks"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts223",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20698,
+    "end": 20702,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts226",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20732,
+    "end": 20736,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts231",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20804,
+    "end": 20808,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts234",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20831,
+    "end": 20835,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts237",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20865,
+    "end": 20869,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "ts241",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 20921,
+    "end": 20925,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "times": [
+    "t2"
+   ],
+   "at": {
+    "start": 551,
+    "end": 595,
+    "quote": "on the\n\n___________ day of the _____________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "at_least_before",
+   "times": [
+    "t3"
+   ],
+   "at": {
+    "start": 955,
+    "end": 987,
+    "quote": "one month’s prior written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "anchor": {
+    "start": 2584,
+    "end": 2602,
+    "quote": "demand of the same"
+   },
+   "at": {
+    "start": 2569,
+    "end": 2602,
+    "quote": "immediately on demand of the same"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t8"
+   ],
+   "anchor": {
+    "start": 3818,
+    "end": 3844,
+    "quote": "a private tenancy starting"
+   },
+   "at": {
+    "start": 3800,
+    "end": 3844,
+    "quote": "within 28 days of a private tenancy starting"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t9"
+   ],
+   "anchor": {
+    "start": 4120,
+    "end": 4136,
+    "quote": "any changes made"
+   },
+   "at": {
+    "start": 4102,
+    "end": 4136,
+    "quote": "within 28 days of any changes made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "anchor": {
+    "start": 4587,
+    "end": 4606,
+    "quote": "the payment is made"
+   },
+   "at": {
+    "start": 4582,
+    "end": 4651,
+    "quote": "when the payment is made or as soon as reasonably possible afterwards"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "anchor": {
+    "start": 5934,
+    "end": 5955,
+    "quote": "period of the tenancy"
+   },
+   "at": {
+    "start": 5923,
+    "end": 5955,
+    "quote": "during the period of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "after",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 6319,
+    "end": 6336,
+    "quote": "From 1 April 2023"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t12"
+   ],
+   "anchor": {
+    "start": 6497,
+    "end": 6517,
+    "quote": "start of the tenancy"
+   },
+   "at": {
+    "start": 6475,
+    "end": 6517,
+    "quote": "within 28 days of the start of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 6697,
+    "end": 6717,
+    "quote": "start of the tenancy"
+   },
+   "at": {
+    "start": 6673,
+    "end": 6717,
+    "quote": "within 35 days from the start of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "anchor": {
+    "start": 6955,
+    "end": 6973,
+    "quote": "end of the tenancy"
+   },
+   "at": {
+    "start": 6948,
+    "end": 6973,
+    "quote": "At the end of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "times": [
+    "t14"
+   ],
+   "anchor": {
+    "start": 7401,
+    "end": 7438,
+    "quote": "repayment of the deposit is requested"
+   },
+   "at": {
+    "start": 7373,
+    "end": 7438,
+    "quote": "within 5 days from the date repayment of the deposit is requested"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "anchor": {
+    "start": 8715,
+    "end": 8739,
+    "quote": "letting of a new tenancy"
+   },
+   "at": {
+    "start": 8702,
+    "end": 8739,
+    "quote": "prior to the letting of a new tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "before",
+   "at": {
+    "start": 9803,
+    "end": 9813,
+    "quote": "in advance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "on",
+   "at": {
+    "start": 10549,
+    "end": 10585,
+    "quote": "on the day designated for collection"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "anchor": {
+    "start": 11585,
+    "end": 11609,
+    "quote": "beginning of the tenancy"
+   },
+   "at": {
+    "start": 11578,
+    "end": 11609,
+    "quote": "at the beginning of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "during",
+   "anchor": {
+    "start": 12535,
+    "end": 12556,
+    "quote": "course of the tenancy"
+   },
+   "at": {
+    "start": 12524,
+    "end": 12556,
+    "quote": "During the course of the tenancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "until",
+   "anchor": {
+    "start": 14766,
+    "end": 14821,
+    "quote": "the landlord has been given written and specific notice"
+   },
+   "at": {
+    "start": 14722,
+    "end": 14879,
+    "quote": "until a reasonable period has elapsed after the landlord has been given written and specific notice (by or on behalf of the tenant) of the need for such work"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "at_least_before",
+   "at": {
+    "start": 15202,
+    "end": 15233,
+    "quote": "reasonable prior written notice"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l20",
+   "relation": "within",
+   "at": {
+    "start": 16104,
+    "end": 16137,
+    "quote": "as soon as reasonably practicable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "within",
+   "at": {
+    "start": 16158,
+    "end": 16169,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "until",
+   "anchor": {
+    "start": 18534,
+    "end": 18631,
+    "quote": "the landlord has followed the correct legal process and obtains a possession order from the court"
+   },
+   "at": {
+    "start": 18528,
+    "end": 18631,
+    "quote": "until the landlord has followed the correct legal process and obtains a possession order from the court"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "at_least_before",
+   "times": [
+    "t19"
+   ],
+   "at": {
+    "start": 19584,
+    "end": 19619,
+    "quote": "No less than 4 weeks written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l24",
+   "relation": "at_least_before",
+   "times": [
+    "t22"
+   ],
+   "at": {
+    "start": 19703,
+    "end": 19738,
+    "quote": "No less than 8 weeks written notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l25",
+   "relation": "at_least_before",
+   "times": [
+    "t24"
+   ],
+   "at": {
+    "start": 19794,
+    "end": 19830,
+    "quote": "No less than 12 weeks written notice"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "currency": "GBP",
+   "role": "rent",
+   "at": {
+    "start": 496,
+    "end": 531,
+    "quote": "£_______________ per ______________"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "currency": "GBP",
+   "role": "rates",
+   "at": {
+    "start": 1101,
+    "end": 1111,
+    "quote": "£_________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "currency": "GBP",
+   "role": "deposit",
+   "at": {
+    "start": 1147,
+    "end": 1177,
+    "quote": "£_____________________________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "cap",
+   "role": "deposit cap",
+   "at": {
+    "start": 1273,
+    "end": 1287,
+    "quote": "1 month’s rent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "cap",
+   "role": "rent increase cap",
+   "at": {
+    "start": 5337,
+    "end": 5375,
+    "quote": "amount agreed in the tenancy agreement"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "a5",
+   "kind": "cap",
+   "role": "deposit cap",
+   "at": {
+    "start": 6394,
+    "end": 6410,
+    "quote": "one month’s rent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "formula",
+   "role": "refund",
+   "at": {
+    "start": 15813,
+    "end": 15917,
+    "quote": "any rent payable in respect of any period during which the property may have been rendered uninhabitable"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 532,
+    "end": 539,
+    "quote": "payable"
+   },
+   "action": {
+    "start": 540,
+    "end": 550,
+    "quote": "in advance"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "note": "The rent clause has no verb of duty; 'payable' stands for it.",
+   "found_by": "a"
+  },
+  {
+   "id": "n200",
+   "type": "obligation",
+   "trigger": {
+    "start": 608,
+    "end": 614,
+    "quote": "should"
+   },
+   "action": {
+    "start": 615,
+    "end": 692,
+    "quote": "offer tenants a choice of payment method and not insist only on cash payments"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 896,
+    "end": 899,
+    "quote": "can"
+   },
+   "action": {
+    "start": 900,
+    "end": 928,
+    "quote": "change the method of payment"
+   },
+   "bearers": [
+    "pL",
+    "pT"
+   ],
+   "counterparties": [
+    "pL",
+    "pT"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 2370,
+    "end": 2374,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2375,
+    "end": 2404,
+    "quote": "act on behalf of the landlord"
+   },
+   "bearers": [
+    "pA"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2554,
+    "end": 2563,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2564,
+    "end": 2612,
+    "quote": "pay, immediately on demand of the same, the rent"
+   },
+   "bearers": [
+    "pG"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 3736,
+    "end": 3740,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3741,
+    "end": 3799,
+    "quote": "provide a tenant(s) with a free tenancy information notice"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 3859,
+    "end": 3863,
+    "quote": "must"
+   },
+   "action": {
+    "start": 3869,
+    "end": 3984,
+    "quote": "provide the tenant(s) with a notice of variation (Landlords Notice Relating to the Variation of a Private\n\nTenancy)"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n89",
+   "type": "obligation",
+   "trigger": {
+    "start": 4141,
+    "end": 4145,
+    "quote": "will"
+   },
+   "action": {
+    "start": 4146,
+    "end": 4163,
+    "quote": "be free of charge"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Said of the notice of variation.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4321,
+    "end": 4327,
+    "quote": "should"
+   },
+   "action": {
+    "start": 4328,
+    "end": 4539,
+    "quote": "detail:\n\n• The amount paid,\n\n• The date it was paid,\n\n• What the payment was for,\n\n• If an amount remains outstanding, the amount, or\n\n• If payment was made in full, that no amount of arrears remains outstanding"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "note": "A list of what the receipt must contain.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 4555,
+    "end": 4561,
+    "quote": "should"
+   },
+   "action": {
+    "start": 4562,
+    "end": 4581,
+    "quote": "provide the receipt"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "prohibition",
+   "trigger": {
+    "start": 5295,
+    "end": 5301,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 5302,
+    "end": 5375,
+    "quote": "increase the rent by more than the amount agreed in the tenancy agreement"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "amounts": [
+    "a7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 5765,
+    "end": 5787,
+    "quote": "is/are responsible for"
+   },
+   "action": {
+    "start": 5788,
+    "end": 5922,
+    "quote": "the payment of all charges for the supply of utilities (such as electricity, gas, water and telephone) in respect of the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 5971,
+    "end": 5975,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5976,
+    "end": 6050,
+    "quote": "take all reasonable steps to transfer such utilities into his/her own name"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6066,
+    "end": 6074,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 6075,
+    "end": 6119,
+    "quote": "seek, or allow, disconnection of any utility"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6066,
+    "end": 6074,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 6124,
+    "end": 6158,
+    "quote": "alter the identity of the supplier"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6227,
+    "end": 6245,
+    "quote": "will be liable for"
+   },
+   "action": {
+    "start": 6246,
+    "end": 6295,
+    "quote": "the cost of reconnection of any of these services"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6348,
+    "end": 6354,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 6355,
+    "end": 6410,
+    "quote": "ask for a tenancy deposit of more than one month’s rent"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a5"
+   ],
+   "note": "Close to a plain statement of law, but printed among the terms.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 6457,
+    "end": 6461,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6462,
+    "end": 6571,
+    "quote": "be protected within 28 days of the start of the tenancy by the landlord in an approved Tenancy Deposit Scheme"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 6587,
+    "end": 6591,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6592,
+    "end": 6672,
+    "quote": "provide the tenant(s) with information relating to the protection of the deposit"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 6986,
+    "end": 6990,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6991,
+    "end": 7070,
+    "quote": "be returned to the tenant(s) either by the scheme administrator or the landlord"
+   },
+   "bearers": [
+    "pL",
+    "pS"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "Which of the two returns it depends on the type of scheme.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7343,
+    "end": 7347,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7348,
+    "end": 7372,
+    "quote": "be paid to the tenant(s)"
+   },
+   "bearers": [
+    "pL",
+    "pS"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "The payer is whoever holds the deposit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 7535,
+    "end": 7538,
+    "quote": "can"
+   },
+   "action": {
+    "start": 7539,
+    "end": 7627,
+    "quote": "use the dispute resolution mechanism provided free of charge by the scheme administrator"
+   },
+   "bearers": [
+    "pL",
+    "pT"
+   ],
+   "counterparties": [
+    "pS"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on counterparties: mechanism is \"provided free of charge by the scheme administrator\" / Either tenant or landlord may use it against the other in a dispute. Should be: Tenancy Deposit Scheme Administrator"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7712,
+    "end": 7726,
+    "quote": "will be liable"
+   },
+   "action": {
+    "start": 7727,
+    "end": 7787,
+    "quote": "together and individually for all obligations of the tenancy"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": {
+    "start": 8243,
+    "end": 8246,
+    "quote": "may"
+   },
+   "action": {
+    "start": 8247,
+    "end": 8314,
+    "quote": "be served on or sent to the landlord at the address in part 2 above"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": {
+    "start": 8329,
+    "end": 8349,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 8350,
+    "end": 8445,
+    "quote": "send, serve or deliver any notice or document to the tenant at the address of the accommodation"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8553,
+    "end": 8561,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 8562,
+    "end": 8597,
+    "quote": "be unreasonably withheld or delayed"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 8650,
+    "end": 8654,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8655,
+    "end": 8701,
+    "quote": "register with the Landlord Registration Scheme"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l13"
+   ],
+   "note": "Close to a plain statement of law, but printed among the terms.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": {
+    "start": 8752,
+    "end": 8758,
+    "quote": "should"
+   },
+   "action": {
+    "start": 8759,
+    "end": 8809,
+    "quote": "provide their registration number to the tenant(s)"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8904,
+    "end": 8908,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8909,
+    "end": 8967,
+    "quote": "occupy the accommodation only as his/her private residence"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9000,
+    "end": 9022,
+    "quote": "is/are not entitled to"
+   },
+   "action": {
+    "start": 9023,
+    "end": 9041,
+    "quote": "assign the tenancy"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9000,
+    "end": 9022,
+    "quote": "is/are not entitled to"
+   },
+   "action": {
+    "start": 9043,
+    "end": 9080,
+    "quote": "sub-let any part of the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9000,
+    "end": 9022,
+    "quote": "is/are not entitled to"
+   },
+   "action": {
+    "start": 9082,
+    "end": 9120,
+    "quote": "take in lodgers or other paying guests"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n33",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9000,
+    "end": 9022,
+    "quote": "is/are not entitled to"
+   },
+   "action": {
+    "start": 9124,
+    "end": 9187,
+    "quote": "otherwise part with possession of any part of the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9256,
+    "end": 9264,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 9265,
+    "end": 9316,
+    "quote": "operate any kind of business from the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 9462,
+    "end": 9466,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9467,
+    "end": 9640,
+    "quote": "take reasonable care not to cause or allow damage to be caused to the accommodation, decoration, fixtures, fittings, furnishings, the common parts and property of neighbours"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "note": "Those living with or visiting the tenant are included.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 9684,
+    "end": 9688,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9689,
+    "end": 9762,
+    "quote": "take all reasonable steps to safeguard the accommodation against burglary"
+   },
+   "bearers": [
+    "pT",
+    "pL"
+   ],
+   "counterparties": [
+    "pT",
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 9778,
+    "end": 9782,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9783,
+    "end": 9802,
+    "quote": "inform the landlord"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": {
+    "start": 9933,
+    "end": 9941,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 9942,
+    "end": 9981,
+    "quote": "be used for illegal or immoral purposes"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10008,
+    "end": 10016,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 10017,
+    "end": 10030,
+    "quote": "keep any pets"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 10120,
+    "end": 10124,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10125,
+    "end": 10161,
+    "quote": "keep the common parts clean and tidy"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 10245,
+    "end": 10249,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10250,
+    "end": 10371,
+    "quote": "ensure that all household refuse is disposed of in an appropriate manner and at the appropriate time in the bins provided"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": {
+    "start": 10428,
+    "end": 10432,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10433,
+    "end": 10449,
+    "quote": "be complied with"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "note": "What must be complied with is the local council's arrangements for refuse collection.",
+   "found_by": "a"
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10459,
+    "end": 10467,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 10468,
+    "end": 10506,
+    "quote": "be placed anywhere in the common parts"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 10511,
+    "end": 10517,
+    "quote": "should"
+   },
+   "action": {
+    "start": 10518,
+    "end": 10585,
+    "quote": "be put out for collection only on the day designated for collection"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "prohibition",
+   "trigger": {
+    "start": 10718,
+    "end": 10726,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 10727,
+    "end": 10815,
+    "quote": "harass, or act in an anti-social manner to any person in the neighbourhood on any ground"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "note": "Those living with the tenant and visitors are included.",
+   "found_by": "a"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11212,
+    "end": 11220,
+    "quote": "must not"
+   },
+   "action": {
+    "start": 11221,
+    "end": 11302,
+    "quote": "interrupt or interfere with the tenant’s right to quiet enjoyment of the property"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "prohibition",
+   "trigger": {
+    "start": 11317,
+    "end": 11323,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 11324,
+    "end": 11347,
+    "quote": "make unannounced visits"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": {
+    "start": 11352,
+    "end": 11356,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11357,
+    "end": 11443,
+    "quote": "comply with the terms of this agreement and the law in all dealings with the tenant(s)"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 11565,
+    "end": 11572,
+    "quote": "ensures"
+   },
+   "action": {
+    "start": 11573,
+    "end": 11645,
+    "quote": "that at the beginning of the tenancy, the property is fit to be lived in"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l16"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": {
+    "start": 11680,
+    "end": 11703,
+    "quote": "will be responsible for"
+   },
+   "action": {
+    "start": 11704,
+    "end": 11884,
+    "quote": "ensuring that all furniture and furnishings, and all electrical, gas, fire safety, domestic heaters and other appliances and equipment meet the current safety standards/regulations"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 11680,
+    "end": 11684,
+    "quote": "will"
+   },
+   "action": {
+    "start": 11889,
+    "end": 11992,
+    "quote": "provide the tenant(s) with a copy of the required safety checks in relation to gas appliances and flues"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": {
+    "start": 12029,
+    "end": 12033,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12034,
+    "end": 12118,
+    "quote": "provide copies of required safety checks made in relation to gas appliances of flues"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 12571,
+    "end": 12575,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12576,
+    "end": 12662,
+    "quote": "carry out repairs or other work necessary to make the accommodation fit to be lived in"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": {
+    "start": 12690,
+    "end": 12694,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12695,
+    "end": 12729,
+    "quote": "take care of the tenant’s property"
+   },
+   "bearers": [
+    "pL",
+    "pA"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x26"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": {
+    "start": 12811,
+    "end": 12815,
+    "quote": "will"
+   },
+   "action": {
+    "start": 12816,
+    "end": 13589,
+    "quote": "keep in repair and reasonable order:\n\n• The structure and exterior of the property, including drains, gutters, external pipes and paintwork\n\n• Any fixtures, fittings, appliances or furnishings which the landlord has provided under the terms of the tenancy\n\n• Installations for supply and use of the gas, water, electricity, space heating and water-heating (including fittings and flues)\n\n• Appliances for making use of the supply of water, gas, electricity or other sources of heating\n\n• Installations for sanitation (including basins, sinks, baths, showers, toilets)\n\n• Installations for the detection of smoke, fire, carbon monoxide and intruders\n\n• Door entry systems\n\n• Common areas or areas required for access (ensuring these areas are adequately lit and safe to use)"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "note": "The bullets only list what must be kept in repair.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "exemption",
+   "trigger": {
+    "start": 13604,
+    "end": 13626,
+    "quote": "is not responsible for"
+   },
+   "action": {
+    "start": 13627,
+    "end": 13736,
+    "quote": "maintenance or repair of any gas appliances which the tenant(s) will take with them at the end of the tenancy"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "exemption",
+   "trigger": {
+    "start": 13865,
+    "end": 13889,
+    "quote": "is not under any duty to"
+   },
+   "action": {
+    "start": 13890,
+    "end": 13950,
+    "quote": "repair or maintain anything which is a tenant responsibility"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": {
+    "start": 13865,
+    "end": 13889,
+    "quote": "is not under any duty to"
+   },
+   "action": {
+    "start": 13957,
+    "end": 14048,
+    "quote": "carry out any works for which the tenant is liable by virtue of this agreement or otherwise"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "exemption",
+   "trigger": {
+    "start": 14066,
+    "end": 14090,
+    "quote": "is not under any duty to"
+   },
+   "action": {
+    "start": 14091,
+    "end": 14245,
+    "quote": "repair or maintain anything:\n\n(i) which was not constructed or provided by the landlord, or\n\n(ii) which the tenant is entitled to remove from the dwelling"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "exemption",
+   "trigger": {
+    "start": 14263,
+    "end": 14281,
+    "quote": "is not required to"
+   },
+   "action": {
+    "start": 14282,
+    "end": 14322,
+    "quote": "rebuild or re-instate the dwelling house"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "exemption",
+   "trigger": {
+    "start": 14678,
+    "end": 14702,
+    "quote": "is not under any duty to"
+   },
+   "action": {
+    "start": 14703,
+    "end": 14721,
+    "quote": "carry out any work"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": {
+    "start": 15021,
+    "end": 15037,
+    "quote": "has the right to"
+   },
+   "action": {
+    "start": 15038,
+    "end": 15185,
+    "quote": "enter the accommodation for inspection or to carry out repairs or maintenance to the accommodation or the utilities serving it, at reasonable times"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": {
+    "start": 15263,
+    "end": 15266,
+    "quote": "may"
+   },
+   "action": {
+    "start": 15267,
+    "end": 15297,
+    "quote": "enter the property unannounced"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x16",
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": {
+    "start": 15514,
+    "end": 15518,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15557,
+    "end": 15646,
+    "quote": "take reasonable steps to keep the common parts in repair and fit for use by the tenant(s)"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 15727,
+    "end": 15733,
+    "quote": "should"
+   },
+   "action": {
+    "start": 15734,
+    "end": 15767,
+    "quote": "be adequately lit and safe to use"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 15783,
+    "end": 15788,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15789,
+    "end": 15917,
+    "quote": "return to the tenant(s) any rent payable in respect of any period during which the property may have been rendered uninhabitable"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 15998,
+    "end": 16002,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16003,
+    "end": 16102,
+    "quote": "report any damage to the accommodation, or the common parts, or the need for repairs or maintenance"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 16153,
+    "end": 16157,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16170,
+    "end": 16303,
+    "quote": "report to the landlord any emergencies affecting the accommodation including interruption to the supply of water, gas and electricity"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "obligation",
+   "trigger": {
+    "start": 16359,
+    "end": 16381,
+    "quote": "is/are responsible for"
+   },
+   "action": {
+    "start": 16382,
+    "end": 16425,
+    "quote": "taking reasonable care of the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 16546,
+    "end": 16550,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16551,
+    "end": 16625,
+    "quote": "keep the accommodation in a reasonable state of cleanliness and decoration"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "obligation",
+   "trigger": {
+    "start": 16678,
+    "end": 16700,
+    "quote": "is/are responsible for"
+   },
+   "action": {
+    "start": 16701,
+    "end": 16937,
+    "quote": "repair (including replacement) of damage to the accommodation, or loss of any of the fixtures, fittings and items in the inventory, caused through the fault of the tenant(s), anyone in the tenant’s household or visitors of the tenant(s)"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "obligation",
+   "trigger": {
+    "start": 16980,
+    "end": 16984,
+    "quote": "must"
+   },
+   "action": {
+    "start": 16985,
+    "end": 17154,
+    "quote": "bear the cost of clearing blocked drains caused by dirty gully traps, or clearing waste pipes inside individual dwellings where the obstruction has been caused by misuse"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "note": "\"Where the obstruction has been caused by misuse\" goes with the waste pipes only, so it stays in the action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17270,
+    "end": 17313,
+    "quote": "alter, improve or enlarge the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n75",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17317,
+    "end": 17366,
+    "quote": "add new fixtures or fittings to the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17370,
+    "end": 17414,
+    "quote": "install external satellite aerials or dishes"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17418,
+    "end": 17502,
+    "quote": "erect any type of sign, flag or advertisement visible from outside the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17506,
+    "end": 17566,
+    "quote": "erect a shed, garage or other structure at the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17570,
+    "end": 17611,
+    "quote": "decorate the outside of the accommodation"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17190,
+    "end": 17209,
+    "quote": "is/are not entitled"
+   },
+   "action": {
+    "start": 17615,
+    "end": 17676,
+    "quote": "change any of the locks in the accommodation or add new locks"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n81",
+   "type": "prohibition",
+   "trigger": {
+    "start": 17717,
+    "end": 17723,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 17724,
+    "end": 17752,
+    "quote": "be evicted from the property"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n82",
+   "type": "prohibition",
+   "trigger": {
+    "start": 18492,
+    "end": 18498,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 18499,
+    "end": 18527,
+    "quote": "be evicted from the property"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n83",
+   "type": "right",
+   "trigger": {
+    "start": 18980,
+    "end": 18983,
+    "quote": "can"
+   },
+   "action": {
+    "start": 18984,
+    "end": 19020,
+    "quote": "give notice to terminate the tenancy"
+   },
+   "bearers": [
+    "pL",
+    "pT"
+   ],
+   "counterparties": [
+    "pL",
+    "pT"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n84",
+   "type": "right",
+   "trigger": {
+    "start": 18763,
+    "end": 18766,
+    "quote": "may"
+   },
+   "action": {
+    "start": 19092,
+    "end": 19164,
+    "quote": "written notice must be given to the other party to terminate the tenancy"
+   },
+   "bearers": [
+    "pL",
+    "pT"
+   ],
+   "counterparties": [
+    "pL",
+    "pT"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "note": "One of the ways the tenancy \"may be ended\"; read as a right to end it by written notice, though the item itself says \"must\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n85",
+   "type": "obligation",
+   "trigger": {
+    "start": 19339,
+    "end": 19343,
+    "quote": "must"
+   },
+   "action": {
+    "start": 19344,
+    "end": 19396,
+    "quote": "give their tenant(s) a minimum notice to quit period"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x22",
+    "x23",
+    "x24"
+   ],
+   "deadlines": [
+    "l23",
+    "l24",
+    "l25"
+   ],
+   "note": "Each notice period goes with the length of tenancy printed above it.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n86",
+   "type": "obligation",
+   "trigger": {
+    "start": 19885,
+    "end": 19889,
+    "quote": "must"
+   },
+   "action": {
+    "start": 19890,
+    "end": 19941,
+    "quote": "give their landlord a minimum notice to quit period"
+   },
+   "bearers": [
+    "pT"
+   ],
+   "counterparties": [
+    "pL"
+   ],
+   "note": "The table of periods for tenants is missing from the text.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n87",
+   "type": "obligation",
+   "trigger": {
+    "start": 20081,
+    "end": 20085,
+    "quote": "must"
+   },
+   "action": {
+    "start": 20086,
+    "end": 20115,
+    "quote": "follow the due process of law"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n88",
+   "type": "obligation",
+   "trigger": {
+    "start": 20231,
+    "end": 20235,
+    "quote": "must"
+   },
+   "action": {
+    "start": 20236,
+    "end": 20256,
+    "quote": "obtain a court order"
+   },
+   "bearers": [
+    "pL"
+   ],
+   "counterparties": [
+    "pT"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on conditions: court order needed only to evict; like \"To view documents you need a ticket\" LATER / \"In order to\" states purpose, and sits in the previous sentence. LATER Should be: \"In order to evict a tenant(s)\" [213]"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c3.6"
+   ],
+   "at": {
+    "start": 1343,
+    "end": 1351,
+    "quote": "para 3.6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 1675,
+    "end": 1682,
+    "quote": "page 14"
+   },
+   "note": "The notes page is not attached.",
+   "found_by": "b"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": {
+    "start": 3129,
+    "end": 3138,
+    "quote": "Section 5"
+   },
+   "note": "Printed number linked. Ending the tenancy is in fact part 7.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 8302,
+    "end": 8308,
+    "quote": "part 2"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": {
+    "start": 2614,
+    "end": 2647,
+    "quote": "if the tenant misses any payments"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "qnew2",
+   "norm": "n16",
+   "at": {
+    "start": 6246,
+    "end": 6295,
+    "quote": "the cost of reconnection of any of these services"
+   },
+   "scope": "duty",
+   "duty": "n14",
+   "found_by": "settling"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n35",
+   "norm": "n72",
+   "at": {
+    "start": 16833,
+    "end": 16937,
+    "quote": "caused through the fault of the tenant(s), anyone in the tenant’s household or visitors of the tenant(s)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n84",
+   "at": {
+    "start": 19043,
+    "end": 19091,
+    "quote": "material breach to the agreement by either party"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

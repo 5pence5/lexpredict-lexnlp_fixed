@@ -67,15 +67,12 @@ class TestParseDeutscheDefinitions(TestCase):
         ret = get_definition_annotation_list(text)
         self.assertGreater(len(ret), 5)
 
-        start = ret[0].coords[0]
-        end = ret[0].coords[1]
-        def_name = ret[0].name
-        self.assertTrue("Diensteanbieter" in def_name)
-        definition = text[start:end]
-        self.assertTrue(def_name in definition)
+        self.assertEqual(["TMG", "Diensteanbieter"], [d.name for d in ret[:2]])
+        for definition in ret:
+            self.assertEqual(definition.name, text[slice(*definition.coords)])
         annotate_definitions_text(text, ret, "output/de_definitions_01.html")
 
-    def test_parse_for_clear_def_name(self):
+    def test_im_sinne_without_a_definition(self):
         text = (
             "(3b) Ordnungswidrig handelt, wer als Mitglied des Aufsichtsrats oder als Mitglied eines "
             + "Prüfungsausschusses einer Gesellschaft, die kapitalmarktorientiert im Sinne des § 264d des "
@@ -83,8 +80,8 @@ class TestParseDeutscheDefinitions(TestCase):
             + "mit Ausnahme der in § 2 Absatz 1 Nummer 1 und 2 des Kreditwesengesetzes genannten Institute, oder "
             + "die Versicherungsunternehmen ist im Sinne des Artikels 2 Absatz 1 der Richtlinie 91/674/EWG des Rates vom 19."
         )
-        ret = get_definition_list(text)
-        assert len(ret) > 0
+        # the sentence describes who acts unlawfully and defines nothing
+        self.assertEqual([], get_definition_list(text))
 
     def test_parse_de_definitions_tail_break(self):
         """

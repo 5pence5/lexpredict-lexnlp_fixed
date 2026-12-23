@@ -1,0 +1,1532 @@
+{
+ "format": "1.0",
+ "id": "uk-electricity-redundancy-1970",
+ "language": "en",
+ "title": "Electricity boards and unions redundancy payments agreement, 20 January 1970 (Schedule to SI 1970/354)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "collective agreement",
+ "split": "dev",
+ "group": "electricity-redundancy-1970",
+ "publisher": "The National Archives, legislation.gov.uk (Crown copyright)",
+ "page": "https://www.legislation.gov.uk/uksi/1970/354/schedule/made",
+ "url": "https://www.legislation.gov.uk/uksi/1970/354/schedule/made",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "d5dbdf414dcf13b58411cc8d392871da757f6541d4664bdaa1695755a3eb7d57",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 2521,
+    "end": 2965,
+    "quote": "1. The Electricity Boards and the Unions shall apply to the First Secretary of State being the Minister now responsible for the administration of the Redundancy Payments Act for an Order to be made under section 11 of the Redundancy Payments Act 1965 in respect of this Agreement that section 1 of the Act shall not apply to any person in respect of his employment with an Electricity Board, being an employment to which this Agreement applies."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 2967,
+    "end": 4264,
+    "quote": "2. The Electricity Boards and the Unions agree that Electricity Board employees shall have a right to payments on the termination of their contract of employment for reasons of redundancy on terms and provisions which subject to this clause are not less favourable than those laid down in the Redundancy Payments Act 1965 or any statutory modification thereof and although the Electricity Boards are not “associated companies” as defined in section 48 of the Redundancy Payments Act 1965 continuity of employment shall not have been or be broken where an employee has been or is during his employment with an Electricity Board transferred to another Electricity Board for any reason and re-engagement made by an Electricity Board or an offer of employment by an Electricity Board shall be treated as if the re-engagement or offer was made by an associated company as defined under section 48 of the Act but subject to the provisions of section 24 of the Redundancy Payments Act 1965 in the case of an employee to whom a previous redundancy payment has been paid and the provisions of this paragraph shall apply to every employee in whatever capacity he may have been or be employed by an Electricity Board immediately before or after the date of his transfer from one Electricity Board to another."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 4266,
+    "end": 4692,
+    "quote": "3. The Electricity Boards and the Unions are willing to submit to such a tribunal as is referred to in section 9 of the Redundancy Payments Act 1965 any question arising under this Agreement as to the right of an employee to a payment on the termination of his employment or as to the amount of such a payment as if the payment were a redundancy payment and the question arose under Part I of the Redundancy Payments Act 1965."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 4694,
+    "end": 5086,
+    "quote": "4. In order that all employees shall enjoy the advantages of this Agreement this Agreement shall form part of the contract of employment of each individual employee and this Agreement shall be incorporated into each individual contract of employment either specifically or by setting out this Agreement in a handbook which the individual contracts of employment will incorporate by reference."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 5088,
+    "end": 5370,
+    "quote": "5. Clauses 2 to 4 of this Agreement shall commence on the date of the coming into operation of the exemption order under section 11 of the Redundancy Payments Act 1965 for which application is to be made to the First Secretary of State in accordance with Clause 1 of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1",
+   "label": "Appendix 1",
+   "at": {
+    "start": 6062,
+    "end": 7057,
+    "quote": "APPENDIX 1\n\n(a) Trade Unions represented on the National Joint Industrial Council—\n\nAmalgamated Union of Engineering and Foundry Workers\n\nElectrical, Electronic and Telecommunications Union—Plumbing Trades Union\n\nGeneral and Municipal Workers Union\n\nTransport and General Workers Union\n\n(b) Trade Union represented on the National Joint (Building and Civil Engineering) Committee—\n\nNational Federation of Construction Unions\n\n(c) Trade Unions represented on the National Joint Council—\n\nClerical and Administrative Workers Union\n\nNational and Local Government Officers Association\n\nGeneral and Municipal Workers Union\n\nTransport and General Workers Union\n\n(d) Trade Union represented on the National Joint Board—\n\nElectrical Power Engineers Association\n\n(e) Trade Unions represented on the National Joint Managerial and Higher Executive Grades Committee—\n\nAssociation of Managerial Electrical Executives\n\nElectrical Power Engineers Association\n\nNational and Local Government Officers Association"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1a",
+   "label": "Appendix 1(a)",
+   "parent": "a1",
+   "at": {
+    "start": 6074,
+    "end": 6347,
+    "quote": "(a) Trade Unions represented on the National Joint Industrial Council—\n\nAmalgamated Union of Engineering and Foundry Workers\n\nElectrical, Electronic and Telecommunications Union—Plumbing Trades Union\n\nGeneral and Municipal Workers Union\n\nTransport and General Workers Union"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1b",
+   "label": "Appendix 1(b)",
+   "parent": "a1",
+   "at": {
+    "start": 6349,
+    "end": 6486,
+    "quote": "(b) Trade Union represented on the National Joint (Building and Civil Engineering) Committee—\n\nNational Federation of Construction Unions"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1c",
+   "label": "Appendix 1(c)",
+   "parent": "a1",
+   "at": {
+    "start": 6488,
+    "end": 6716,
+    "quote": "(c) Trade Unions represented on the National Joint Council—\n\nClerical and Administrative Workers Union\n\nNational and Local Government Officers Association\n\nGeneral and Municipal Workers Union\n\nTransport and General Workers Union"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1d",
+   "label": "Appendix 1(d)",
+   "parent": "a1",
+   "at": {
+    "start": 6718,
+    "end": 6814,
+    "quote": "(d) Trade Union represented on the National Joint Board—\n\nElectrical Power Engineers Association"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a1e",
+   "label": "Appendix 1(e)",
+   "parent": "a1",
+   "at": {
+    "start": 6816,
+    "end": 7057,
+    "quote": "(e) Trade Unions represented on the National Joint Managerial and Higher Executive Grades Committee—\n\nAssociation of Managerial Electrical Executives\n\nElectrical Power Engineers Association\n\nNational and Local Government Officers Association"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "label": "Appendix 2",
+   "at": {
+    "start": 7059,
+    "end": 7593,
+    "quote": "APPENDIX 2\n\nThe Electricity Council\n\nThe Central Electricity Generating Board\n\nLondon Electricity Board\n\nSouth Eastern Electricity Board\n\nSouthern Electricity Board\n\nSouth Western Electricity Board\n\nEastern Electricity Board\n\nEast Midlands Electricity Board\n\nMidlands Electricity Board\n\nSouth Wales Electricity Board\n\nMerseyside and North Wales Electricity Board\n\nYorkshire Electricity Board\n\nNorth Eastern Electricity Board\n\nNorth Western Electricity Board\n\nSouth of Scotland Electricity Board\n\nNorth of Scotland Hydro-Electric Board"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "pCO",
+   "name": "The Electricity Council",
+   "kind": "public_body",
+   "role": "Council",
+   "aliases": [
+    "ELECTRICITY COUNCIL",
+    "Electricity Council",
+    "Council"
+   ],
+   "not_in": [
+    "National Joint Industrial Council",
+    "National Joint Council"
+   ],
+   "at": {
+    "start": 109,
+    "end": 132,
+    "quote": "THE ELECTRICITY COUNCIL"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 113,
+     "end": 132,
+     "quote": "ELECTRICITY COUNCIL"
+    },
+    {
+     "start": 158,
+     "end": 165,
+     "quote": "Council"
+    },
+    {
+     "start": 277,
+     "end": 284,
+     "quote": "Council"
+    },
+    {
+     "start": 639,
+     "end": 646,
+     "quote": "Council"
+    },
+    {
+     "start": 937,
+     "end": 944,
+     "quote": "Council"
+    },
+    {
+     "start": 7071,
+     "end": 7094,
+     "quote": "The Electricity Council"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pNS",
+   "name": "North of Scotland Hydro-Electric Board",
+   "kind": "public_body",
+   "aliases": [
+    "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+   ],
+   "at": {
+    "start": 172,
+    "end": 210,
+    "quote": "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 172,
+     "end": 210,
+     "quote": "NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD"
+    },
+    {
+     "start": 652,
+     "end": 690,
+     "quote": "North of Scotland Hydro-Electric Board"
+    },
+    {
+     "start": 7555,
+     "end": 7593,
+     "quote": "North of Scotland Hydro-Electric Board"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pSS",
+   "name": "South of Scotland Electricity Board",
+   "kind": "public_body",
+   "aliases": [
+    "SOUTH OF SCOTLAND ELECTRICITY BOARD"
+   ],
+   "at": {
+    "start": 219,
+    "end": 254,
+    "quote": "SOUTH OF SCOTLAND ELECTRICITY BOARD"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 219,
+     "end": 254,
+     "quote": "SOUTH OF SCOTLAND ELECTRICITY BOARD"
+    },
+    {
+     "start": 696,
+     "end": 731,
+     "quote": "South of Scotland Electricity Board"
+    },
+    {
+     "start": 7518,
+     "end": 7553,
+     "quote": "South of Scotland Electricity Board"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pCE",
+   "name": "Central Electricity Generating Board",
+   "kind": "public_body",
+   "at": {
+    "start": 737,
+    "end": 773,
+    "quote": "Central Electricity Generating Board"
+   },
+   "note": "The Council signs on its behalf (recital 2).",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 737,
+     "end": 773,
+     "quote": "Central Electricity Generating Board"
+    },
+    {
+     "start": 969,
+     "end": 1005,
+     "quote": "Central Electricity Generating Board"
+    },
+    {
+     "start": 7100,
+     "end": 7136,
+     "quote": "Central Electricity Generating Board"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "pEM",
+   "name": "Electricity Board employees",
+   "kind": "class",
+   "aliases": [
+    "employees",
+    "employee"
+   ],
+   "at": {
+    "start": 2370,
+    "end": 2397,
+    "quote": "Electricity Board employees"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 1925,
+     "end": 1933,
+     "quote": "employee"
+    },
+    {
+     "start": 2370,
+     "end": 2397,
+     "quote": "Electricity Board employees"
+    },
+    {
+     "start": 3019,
+     "end": 3046,
+     "quote": "Electricity Board employees"
+    },
+    {
+     "start": 3522,
+     "end": 3530,
+     "quote": "employee"
+    },
+    {
+     "start": 3968,
+     "end": 3976,
+     "quote": "employee"
+    },
+    {
+     "start": 4087,
+     "end": 4095,
+     "quote": "employee"
+    },
+    {
+     "start": 4479,
+     "end": 4487,
+     "quote": "employee"
+    },
+    {
+     "start": 4715,
+     "end": 4724,
+     "quote": "employees"
+    },
+    {
+     "start": 4850,
+     "end": 4858,
+     "quote": "employee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "pU16",
+   "name": "Amalgamated Union of Engineering and Foundry Workers",
+   "kind": "company",
+   "at": {
+    "start": 6146,
+    "end": 6198,
+    "quote": "Amalgamated Union of Engineering and Foundry Workers"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6146,
+     "end": 6198,
+     "quote": "Amalgamated Union of Engineering and Foundry Workers"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU17",
+   "name": "Electrical, Electronic and Telecommunications Union—Plumbing Trades Union",
+   "kind": "company",
+   "at": {
+    "start": 6200,
+    "end": 6273,
+    "quote": "Electrical, Electronic and Telecommunications Union—Plumbing Trades Union"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6200,
+     "end": 6273,
+     "quote": "Electrical, Electronic and Telecommunications Union—Plumbing Trades Union"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU18",
+   "name": "General and Municipal Workers Union",
+   "kind": "company",
+   "at": {
+    "start": 6275,
+    "end": 6310,
+    "quote": "General and Municipal Workers Union"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6275,
+     "end": 6310,
+     "quote": "General and Municipal Workers Union"
+    },
+    {
+     "start": 6644,
+     "end": 6679,
+     "quote": "General and Municipal Workers Union"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU19",
+   "name": "Transport and General Workers Union",
+   "kind": "company",
+   "at": {
+    "start": 6312,
+    "end": 6347,
+    "quote": "Transport and General Workers Union"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6312,
+     "end": 6347,
+     "quote": "Transport and General Workers Union"
+    },
+    {
+     "start": 6681,
+     "end": 6716,
+     "quote": "Transport and General Workers Union"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU21",
+   "name": "National Federation of Construction Unions",
+   "kind": "company",
+   "at": {
+    "start": 6444,
+    "end": 6486,
+    "quote": "National Federation of Construction Unions"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6444,
+     "end": 6486,
+     "quote": "National Federation of Construction Unions"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU23",
+   "name": "Clerical and Administrative Workers Union",
+   "kind": "company",
+   "at": {
+    "start": 6549,
+    "end": 6590,
+    "quote": "Clerical and Administrative Workers Union"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6549,
+     "end": 6590,
+     "quote": "Clerical and Administrative Workers Union"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU24",
+   "name": "National and Local Government Officers Association",
+   "kind": "company",
+   "at": {
+    "start": 6592,
+    "end": 6642,
+    "quote": "National and Local Government Officers Association"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6592,
+     "end": 6642,
+     "quote": "National and Local Government Officers Association"
+    },
+    {
+     "start": 7007,
+     "end": 7057,
+     "quote": "National and Local Government Officers Association"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU28",
+   "name": "Electrical Power Engineers Association",
+   "kind": "company",
+   "at": {
+    "start": 6776,
+    "end": 6814,
+    "quote": "Electrical Power Engineers Association"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6776,
+     "end": 6814,
+     "quote": "Electrical Power Engineers Association"
+    },
+    {
+     "start": 6967,
+     "end": 7005,
+     "quote": "Electrical Power Engineers Association"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pU30",
+   "name": "Association of Managerial Electrical Executives",
+   "kind": "company",
+   "at": {
+    "start": 6918,
+    "end": 6965,
+    "quote": "Association of Managerial Electrical Executives"
+   },
+   "note": "One of \"the Unions\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 6918,
+     "end": 6965,
+     "quote": "Association of Managerial Electrical Executives"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA36",
+   "name": "London Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7138,
+    "end": 7162,
+    "quote": "London Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7138,
+     "end": 7162,
+     "quote": "London Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA37",
+   "name": "South Eastern Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7164,
+    "end": 7195,
+    "quote": "South Eastern Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7164,
+     "end": 7195,
+     "quote": "South Eastern Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA38",
+   "name": "Southern Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7197,
+    "end": 7223,
+    "quote": "Southern Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7197,
+     "end": 7223,
+     "quote": "Southern Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA39",
+   "name": "South Western Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7225,
+    "end": 7256,
+    "quote": "South Western Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7225,
+     "end": 7256,
+     "quote": "South Western Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA40",
+   "name": "Eastern Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7258,
+    "end": 7283,
+    "quote": "Eastern Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "not_in": [
+    "South Eastern Electricity Board",
+    "North Eastern Electricity Board"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7258,
+     "end": 7283,
+     "quote": "Eastern Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA41",
+   "name": "East Midlands Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7285,
+    "end": 7316,
+    "quote": "East Midlands Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7285,
+     "end": 7316,
+     "quote": "East Midlands Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA42",
+   "name": "Midlands Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7318,
+    "end": 7344,
+    "quote": "Midlands Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "not_in": [
+    "East Midlands Electricity Board"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7318,
+     "end": 7344,
+     "quote": "Midlands Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA43",
+   "name": "South Wales Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7346,
+    "end": 7375,
+    "quote": "South Wales Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7346,
+     "end": 7375,
+     "quote": "South Wales Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA44",
+   "name": "Merseyside and North Wales Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7377,
+    "end": 7421,
+    "quote": "Merseyside and North Wales Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7377,
+     "end": 7421,
+     "quote": "Merseyside and North Wales Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA45",
+   "name": "Yorkshire Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7423,
+    "end": 7450,
+    "quote": "Yorkshire Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7423,
+     "end": 7450,
+     "quote": "Yorkshire Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA46",
+   "name": "North Eastern Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7452,
+    "end": 7483,
+    "quote": "North Eastern Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7452,
+     "end": 7483,
+     "quote": "North Eastern Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  },
+  {
+   "id": "pA47",
+   "name": "North Western Electricity Board",
+   "kind": "public_body",
+   "at": {
+    "start": 7485,
+    "end": 7516,
+    "quote": "North Western Electricity Board"
+   },
+   "note": "Bound through the Council (recital 2); one of \"the Electricity Boards\".",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 7485,
+     "end": 7516,
+     "quote": "North Western Electricity Board"
+    }
+   ],
+   "found_by": "settling"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 158,
+    "end": 165,
+    "quote": "Council"
+   },
+   "meaning": {
+    "start": 109,
+    "end": 132,
+    "quote": "THE ELECTRICITY COUNCIL"
+   },
+   "party": "pCO",
+   "uses": [
+    {
+     "start": 158,
+     "end": 165,
+     "quote": "Council"
+    },
+    {
+     "start": 277,
+     "end": 284,
+     "quote": "Council"
+    },
+    {
+     "start": 639,
+     "end": 646,
+     "quote": "Council"
+    },
+    {
+     "start": 937,
+     "end": 944,
+     "quote": "Council"
+    },
+    {
+     "start": 1189,
+     "end": 1196,
+     "quote": "Council"
+    },
+    {
+     "start": 1432,
+     "end": 1439,
+     "quote": "Council"
+    },
+    {
+     "start": 5495,
+     "end": 5502,
+     "quote": "Council"
+    },
+    {
+     "start": 5842,
+     "end": 5849,
+     "quote": "Council"
+    },
+    {
+     "start": 6136,
+     "end": 6143,
+     "quote": "Council"
+    },
+    {
+     "start": 6539,
+     "end": 6546,
+     "quote": "Council"
+    },
+    {
+     "start": 7087,
+     "end": 7094,
+     "quote": "Council"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 310,
+    "end": 319,
+    "quote": "Employers"
+   },
+   "meaning": {
+    "start": 109,
+    "end": 254,
+    "quote": "THE ELECTRICITY COUNCIL (hereinafter called “the Council”) THE NORTH OF SCOTLAND HYDRO-ELECTRIC BOARD and THE SOUTH OF SCOTLAND ELECTRICITY BOARD"
+   },
+   "uses": [
+    {
+     "start": 310,
+     "end": 319,
+     "quote": "Employers"
+    },
+    {
+     "start": 2247,
+     "end": 2256,
+     "quote": "Employers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 478,
+    "end": 484,
+    "quote": "Unions"
+   },
+   "meaning": {
+    "start": 346,
+    "end": 418,
+    "quote": "TRADE UNIONS whose names are set out in the Appendix 1 to this Agreement"
+   },
+   "note": "A label for the nine unions named in Appendix 1, so it has no party of its own.",
+   "uses": [
+    {
+     "start": 478,
+     "end": 484,
+     "quote": "Unions"
+    },
+    {
+     "start": 2268,
+     "end": 2274,
+     "quote": "Unions"
+    },
+    {
+     "start": 2469,
+     "end": 2475,
+     "quote": "Unions"
+    },
+    {
+     "start": 2555,
+     "end": 2561,
+     "quote": "Unions"
+    },
+    {
+     "start": 3001,
+     "end": 3007,
+     "quote": "Unions"
+    },
+    {
+     "start": 4300,
+     "end": 4306,
+     "quote": "Unions"
+    },
+    {
+     "start": 6084,
+     "end": 6090,
+     "quote": "Unions"
+    },
+    {
+     "start": 6480,
+     "end": 6486,
+     "quote": "Unions"
+    },
+    {
+     "start": 6498,
+     "end": 6504,
+     "quote": "Unions"
+    },
+    {
+     "start": 6826,
+     "end": 6832,
+     "quote": "Unions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 536,
+    "end": 553,
+    "quote": "Electricity Board"
+   },
+   "meaning": {
+    "start": 635,
+    "end": 926,
+    "quote": "the Council, the North of Scotland Hydro-Electric Board, the South of Scotland Electricity Board, the Central Electricity Generating Board or an Area Electricity Board (all of whose names are set out in the Appendix 2 to this Agreement) and where appropriate shall include their predecessors"
+   },
+   "note": "A label for the sixteen boards named in Appendix 2, so it has no party of its own.",
+   "uses": [
+    {
+     "start": 536,
+     "end": 553,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 714,
+     "end": 731,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 785,
+     "end": 802,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 2370,
+     "end": 2387,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 2894,
+     "end": 2911,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 3019,
+     "end": 3036,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 3576,
+     "end": 3593,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 3617,
+     "end": 3634,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 3679,
+     "end": 3696,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 3729,
+     "end": 3746,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 4155,
+     "end": 4172,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 4235,
+     "end": 4252,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7145,
+     "end": 7162,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7178,
+     "end": 7195,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7206,
+     "end": 7223,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7239,
+     "end": 7256,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7266,
+     "end": 7283,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7299,
+     "end": 7316,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7327,
+     "end": 7344,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7358,
+     "end": 7375,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7404,
+     "end": 7421,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7433,
+     "end": 7450,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7466,
+     "end": 7483,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7499,
+     "end": 7516,
+     "quote": "Electricity Board"
+    },
+    {
+     "start": 7536,
+     "end": 7553,
+     "quote": "Electricity Board"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3078,
+    "end": 3154,
+    "quote": "on the termination of their contract of employment for reasons of redundancy"
+   },
+   "found_by": "a"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "1970-01-20",
+   "role": "agreement",
+   "at": {
+    "start": 38,
+    "end": 100,
+    "quote": "Twentieth day of January One thousand nine hundred and seventy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "1969-12-18",
+   "role": "other",
+   "at": {
+    "start": 1204,
+    "end": 1271,
+    "quote": "eighteenth day of December One thousand nine hundred and sixty-nine"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "1970-01-14",
+   "role": "other",
+   "at": {
+    "start": 1345,
+    "end": 1408,
+    "quote": "fourteenth day of January One thousand nine hundred and seventy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "1970-01-13",
+   "role": "other",
+   "at": {
+    "start": 1447,
+    "end": 1510,
+    "quote": "thirteenth day of January One thousand nine hundred and seventy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "1969-12-16",
+   "role": "other",
+   "at": {
+    "start": 1547,
+    "end": 1613,
+    "quote": "sixteenth day of December One thousand nine hundred and sixty-nine"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "1969-12-19",
+   "role": "other",
+   "at": {
+    "start": 1696,
+    "end": 1763,
+    "quote": "nineteenth day of December One thousand nine hundred and sixty-nine"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 2562,
+    "end": 2567,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2568,
+    "end": 2964,
+    "quote": "apply to the First Secretary of State being the Minister now responsible for the administration of the Redundancy Payments Act for an Order to be made under section 11 of the Redundancy Payments Act 1965 in respect of this Agreement that section 1 of the Act shall not apply to any person in respect of his employment with an Electricity Board, being an employment to which this Agreement applies"
+   },
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": {
+    "start": 3047,
+    "end": 3068,
+    "quote": "shall have a right to"
+   },
+   "action": {
+    "start": 3069,
+    "end": 3326,
+    "quote": "payments on the termination of their contract of employment for reasons of redundancy on terms and provisions which subject to this clause are not less favourable than those laid down in the Redundancy Payments Act 1965 or any statutory modification thereof"
+   },
+   "bearers": [
+    "pEM"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 4307,
+    "end": 4321,
+    "quote": "are willing to"
+   },
+   "action": {
+    "start": 4322,
+    "end": 4691,
+    "quote": "submit to such a tribunal as is referred to in section 9 of the Redundancy Payments Act 1965 any question arising under this Agreement as to the right of an employee to a payment on the termination of his employment or as to the amount of such a payment as if the payment were a redundancy payment and the question arose under Part I of the Redundancy Payments Act 1965"
+   },
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "counterparties": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "note": "\"Willing to submit\" read as an agreement to submit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 4878,
+    "end": 4883,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4884,
+    "end": 5085,
+    "quote": "be incorporated into each individual contract of employment either specifically or by setting out this Agreement in a handbook which the individual contracts of employment will incorporate by reference"
+   },
+   "bearers": [
+    "pCO",
+    "pNS",
+    "pSS",
+    "pCE",
+    "pA36",
+    "pA37",
+    "pA38",
+    "pA39",
+    "pA40",
+    "pA41",
+    "pA42",
+    "pA43",
+    "pA44",
+    "pA45",
+    "pA46",
+    "pA47"
+   ],
+   "counterparties": [
+    "pEM",
+    "pU16",
+    "pU17",
+    "pU18",
+    "pU19",
+    "pU21",
+    "pU23",
+    "pU24",
+    "pU28",
+    "pU30"
+   ],
+   "note": "The Boards are taken as the makers of the employment contracts.",
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": {
+    "start": 390,
+    "end": 400,
+    "quote": "Appendix 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "a2"
+   ],
+   "at": {
+    "start": 842,
+    "end": 852,
+    "quote": "Appendix 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "a1"
+   ],
+   "at": {
+    "start": 2295,
+    "end": 2305,
+    "quote": "Appendix 1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 3196,
+    "end": 3207,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 4051,
+    "end": 4065,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "at": {
+    "start": 5091,
+    "end": 5105,
+    "quote": "Clauses 2 to 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": {
+    "start": 5343,
+    "end": 5351,
+    "quote": "Clause 1"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

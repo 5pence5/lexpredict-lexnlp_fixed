@@ -68,6 +68,7 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
      "reasonable best efforts"),
     ("null and void", "void"),
     ("two", "both"),
+    ("within", "no later than", "not later than"),
     ("own", "respective"),
     ("cure", "remedy", "rectify"),
     ("may not", "cannot", "can not", "shall not", "will not", "must not", "is not permitted to",

@@ -1,0 +1,860 @@
+{
+ "end": "38|IN WITNESS",
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Lifeway Foods, Inc.",
+   "kind": "company",
+   "role": "Lifeway",
+   "aliases": [
+    "Lifeway",
+    "LIFEWAY FOODS, INC."
+   ],
+   "at": "2|Lifeway Foods, Inc."
+  },
+  {
+   "id": "p2",
+   "name": "Ludmila Smolyansky",
+   "kind": "person",
+   "role": "Individual",
+   "aliases": [
+    "Individual"
+   ],
+   "at": "2|Ludmila Smolyansky"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "License",
+   "at": "4|1. License"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Marketing Materials",
+   "at": "6|2. Marketing Materials"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Release",
+   "at": "7|3. Release"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Right to Edit",
+   "at": "8|4. Right to Edit"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Ownership",
+   "at": "11|5. Ownership"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Non-Competing Services",
+   "at": "12|6. Non-Competing Services"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Representation",
+   "at": "13|7. Representation"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Indemnification",
+   "at": "14|8. Indemnification"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Compensation",
+   "at": "15|9. Compensation"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Confidentiality",
+   "at": "19|10. Confidentiality"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Mutual Representations, Warranties and Covenants",
+   "at": "24|11. Mutual Representations, Warranties and Covenants"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Assignment",
+   "at": "27|12. Assignment"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Notice",
+   "at": "28|13. Notice"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": "29|14. [Intentionally Omitted.]"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Choice of Law and Forum",
+   "at": "29|15."
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Survival",
+   "at": "31|16. Survival"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Force Majeure",
+   "at": "32|17. Force Majeure"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Waiver",
+   "at": "33|18. Waiver"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Counterparts and Facsimile Signatures",
+   "at": "35|19. Counterparts and Facsimile Signatures"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Entire Agreement and Amendment",
+   "at": "36|20. Entire Agreement and Amendment"
+  },
+  {
+   "id": "c9a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": "15|(a) In consideration"
+  },
+  {
+   "id": "c9b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": "17|(b) All amounts"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": "19|(c) The Royalty"
+  },
+  {
+   "id": "c10i",
+   "label": "10(i)",
+   "parent": "c10",
+   "at": "20|(i) protect"
+  },
+  {
+   "id": "c10ii",
+   "label": "10(ii)",
+   "parent": "c10",
+   "at": "20|(ii) use"
+  },
+  {
+   "id": "c10iii",
+   "label": "10(iii)",
+   "parent": "c10",
+   "at": "20|(iii) reproduce"
+  },
+  {
+   "id": "c10xi",
+   "label": "10(i) (alternative)",
+   "parent": "c10",
+   "at": "21|(i) publicly",
+   "note": "Second list in clause 10; the numbers start again."
+  },
+  {
+   "id": "c10xii",
+   "label": "10(ii) (alternative)",
+   "parent": "c10",
+   "at": "21|(ii) already",
+   "note": "Second list in clause 10; the numbers start again."
+  },
+  {
+   "id": "c10xiii",
+   "label": "10(iii) (alternative)",
+   "parent": "c10",
+   "at": "21|(iii) disclosed",
+   "note": "Second list in clause 10; the numbers start again."
+  },
+  {
+   "id": "c10xiv",
+   "label": "10(iv)",
+   "parent": "c10",
+   "at": "22|(iv) independently",
+   "note": "Second list in clause 10; the numbers start again."
+  },
+  {
+   "id": "c10xv",
+   "label": "10(v)",
+   "parent": "c10",
+   "at": "22|(v) disclosed",
+   "note": "Second list in clause 10; the numbers start again."
+  },
+  {
+   "id": "c11a",
+   "label": "11(a)",
+   "parent": "c11",
+   "at": "25|(a) the Warranting"
+  },
+  {
+   "id": "c11b",
+   "label": "11(b)",
+   "parent": "c11",
+   "at": "26|(b) the performance"
+  },
+  {
+   "id": "c11c",
+   "label": "11(c)",
+   "parent": "c11",
+   "at": "26|(c) with respect"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#2|Agreement",
+   "meaning": "2|This Endorsement Agreement"
+  },
+  {
+   "id": "d2",
+   "term": "2|Effective Date",
+   "meaning": "2|14th day of March, 2016"
+  },
+  {
+   "id": "d3",
+   "term": "2#2|Lifeway",
+   "meaning": "2|Lifeway Foods, Inc.",
+   "party": "p1"
+  },
+  {
+   "id": "d4",
+   "term": "2|Individual",
+   "meaning": "2|Ludmila Smolyansky",
+   "party": "p2"
+  },
+  {
+   "id": "d5",
+   "term": "3|parties",
+   "meaning": "3|Lifeway and Individual"
+  },
+  {
+   "id": "d6",
+   "term": "3|party",
+   "meaning": "3|Lifeway and Individual",
+   "note": "Used for each of them individually."
+  },
+  {
+   "id": "d7",
+   "term": "6#2|Marketing Materials",
+   "meaning": "6|those marketing, sales, advertising >> and posters"
+  },
+  {
+   "id": "d8",
+   "term": "15#1|Royalty",
+   "meaning": "15|a royalty"
+  },
+  {
+   "id": "d9",
+   "term": "17|Taxes",
+   "meaning": "17|any applicable taxes, duties >> custom duties"
+  },
+  {
+   "id": "d10",
+   "term": "24|Warranting Party",
+   "meaning": "24|Each party"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "agreement",
+   "at": "2|14th day of March, 2016"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": "10|3/16/2016"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": "23|3/16/2016"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": "34|3/16/2016"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2016-03-16",
+   "role": "other",
+   "at": "40|3/16/2016"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "16|thirty (30) days"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "signature",
+   "at": "39#1|March 14, 2016"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-03-14",
+   "role": "signature",
+   "at": "39#2|March 14, 2016"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "rate",
+   "value": "0.02",
+   "role": "royalty",
+   "at": "15|$0.02 for each Lifeway product or individual item",
+   "currency": "USD",
+   "per": "product",
+   "cap": "a2"
+  },
+  {
+   "id": "a2",
+   "kind": "cap",
+   "value": "50000",
+   "role": "royalty",
+   "at": "16|$50,000 in any month",
+   "currency": "USD",
+   "per": "month"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "4|grants",
+   "action": "4|use, reuse, publish, reproduce >> internal sales meetings",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Also granted to Lifeway's affiliates, subsidiaries, parent companies and their staff."
+  },
+  {
+   "id": "n2",
+   "type": "exemption",
+   "trigger": "5|shall be under no obligation to",
+   "action": "5|cause the Marketing Materials to be displayed, published or performed",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": "8#1|may",
+   "action": "8|modify and vary the Marketing Materials produced hereunder, as it may elect",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "8#1|may",
+   "action": "8|make additional versions of such Marketing Materials in any manner without approval from Individual",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": "8|shall not be required to",
+   "action": "8|render any services in connection with the production of such modifications or variations",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "9|may",
+   "action": "9|use the Marketing Materials with or without her name",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "prohibition",
+   "trigger": "11|shall not",
+   "action": "11|claim to have, either under this Agreement >> used in the Marketing Materials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "prohibition",
+   "trigger": "12|will not",
+   "action": "12|render similar services for",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "note": "'for ... any other Kefir product' and the list after it apply to both acts."
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": "12|will not",
+   "action": "12|permit the use of her name >> by Lifeway and its affiliates, subsidiaries and parent companies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "14|agrees to",
+   "action": "14|indemnify, defend and hold harmless Lifeway >> in the Marketing Materials",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "15|agrees to",
+   "action": "15|pay Individual a royalty >> other identifying personal characteristics",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": "16|will not",
+   "action": "16|exceed $50,000 in any month",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "16#1|shall",
+   "action": "16|be made in U.S. dollars in cash or to the order of Individual",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "18|will be solely responsible for",
+   "action": "18|the payment of all Taxes >> primarily liable",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "19|shall",
+   "action": "19|be paid to Individual at the address set forth above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "19|agrees to",
+   "action": "20|protect the confidential information in a reasonable and appropriate manner",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "19|agrees to",
+   "action": "20|use confidential information only >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "19|agrees to",
+   "action": "20|reproduce confidential information only >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "26|will not",
+   "action": "26|conflict with or result in >> Warranting Party is bound",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "26#2|will",
+   "action": "26|comply with all applicable laws, rules and regulation",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "prohibition",
+   "trigger": "27|Neither party will",
+   "action": "27|assign any of its rights or obligations under this Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "prohibition",
+   "trigger": "27|not to",
+   "action": "27|be unreasonably, conditioned, withheld or delayed",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "28|shall",
+   "action": "28|be sent via overnight mail >> listed in the Agreement",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "29#1|may",
+   "action": "29|change its address",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "right",
+   "trigger": "29#2|may",
+   "action": "29|be via email",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "exemption",
+   "trigger": "32|will be excused from",
+   "action": "32|such performance to the extent of such prevention, restriction or interference",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "38|may",
+   "action": "38|be changed",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "note": "'only' is printed before 'be changed'."
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": "12|during the Term hereof"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "16|the end of each calendar month",
+   "at": "16|within thirty (30) days after the end of each calendar month"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "exception",
+   "at": "12|other than those products manufactured >> parent companies"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "15|the Royalty will cease being paid upon the death of Individual"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "21|This section shall not apply to information >> legal requirement or order",
+   "note": "Any of the five items."
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "27|without the prior written consent of the other party"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "29|upon written notice to the other party"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "32|If performance hereunder >> control of a party"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "32|upon giving prompt notice to the other party"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "38|by mutual agreement of authorized representatives of the parties in writing"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n10",
+   "at": "14|any misrepresentations or false statements made by the Individual in the Marketing Materials"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c9"
+   ],
+   "at": "4|Section 9"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "21|This section"
+  }
+ ]
+}

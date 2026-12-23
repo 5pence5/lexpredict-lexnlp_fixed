@@ -1,0 +1,26 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.3",
+ "shown": 164,
+ "not_shown": [
+  "d13",
+  "d21",
+  "d3",
+  "d8",
+  "n17",
+  "n27",
+  "n28",
+  "n3",
+  "n36",
+  "n53",
+  "n54",
+  "n7",
+  "t9"
+ ],
+ "disputed": {
+  "l13": {
+   "why": "Later readers split on relation: \"not remedied for a period of\" is like \"continues for five days\", so after LATER / breach continuing unremedied for thirty days: after LATER / ruling treats \"not remedied within 30 days\" inside a condition as a within deadline",
+   "should": "after"
+  }
+ }
+}

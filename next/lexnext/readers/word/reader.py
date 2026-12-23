@@ -8,15 +8,16 @@ from typing import Final
 from xml.etree import ElementTree as ET
 
 from lexnext import Annotation, Document, Issue
-from lexnext.readers.word.assemble import Assembler, Reference, block_id, plain_text
+from lexnext.readers.word.assemble import Assembler, Reference, block_id, plain_text, printed_text
 from lexnext.readers.word.errors import WordReadError
 from lexnext.readers.word.numbering import Numbering
 from lexnext.readers.word.numformat import format_number
 from lexnext.readers.word.package import Package, Relationship, Source
 from lexnext.readers.word.properties import Styles, is_on, to_int
-from lexnext.readers.word.story import BlockItem, StoryReader, raw_text
+from lexnext.readers.word.story import BlockItem, StoryReader
 from lexnext.readers.word.view import Grid, Line, Revisions, Shown, View
 
+_REGIONS: Final = {"w_headerReference": "header", "w_footerReference": "footer"}
 _MESSAGES: Final = {
     "word.too_deep": "some content is nested too deeply and was left out",
     "word.embedded_document": "the file embeds another document, which was not read",
@@ -113,7 +114,7 @@ class _Reader:
         sections = _sections(root)
         for kind in ("footnote", "endnote"):
             self._notes(kind, sections, settings)
-        self._regions(sections)
+        self._regions(sections, settings)
         self._comments()
         self._references()
         self._external_links()
@@ -161,9 +162,8 @@ class _Reader:
             note = notes.get(call.id)
             if note is None:
                 continue
-            if call.change is not None:
-                text = "\n".join(line for line in raw_text(stories.blocks(note)) if line)
-                self._out.lost_note(call, text.strip())
+            if call.changes:
+                self._out.lost_note(call, stories.blocks(note))
                 continue
             rule = rules[min(call.section, len(rules) - 1)]
             if section < 0 or (rule.restart == "eachSect" and call.section != section):
@@ -177,15 +177,39 @@ class _Reader:
             mark = None if call.custom else format_number(number, rule.format)
             written[call.id] = (mark, self._out.note(call, mark, shown))
 
-    def _regions(self, sections: list[ET.Element]) -> None:
+    def _printed(self, sections: list[ET.Element], settings: ET.Element | None) -> set[str]:
+        """Return the headers and footers that some page can show."""
+        even = settings is not None and bool(is_on(settings.find("w_evenAndOddHeaders")))
+        out: set[str] = set()
+        current: dict[tuple[str, str], str] = {}  # A section without its own keeps the last one.
+        for properties in sections:
+            for reference in properties:
+                link = self._links.get(reference.get("r_id", ""))
+                if reference.tag in _REGIONS and link is not None and not link.external:
+                    pages = reference.get("w_type", "default")
+                    current[reference.tag, pages] = self._package.key(link.target)
+            first = self._has_first_page(properties)
+            shown = {"default": True, "first": first, "even": even}
+            out.update(key for (_, pages), key in current.items() if shown.get(pages, True))
+        return out
+
+    def _has_first_page(self, properties: ET.Element) -> bool:
+        """Return whether the first page of a section differs, before or after a tracked change."""
+        now = bool(is_on(properties.find("w_titlePg")))
+        change = properties.find("w_sectPrChange")
+        if change is None or self._view.revisions == "final":
+            return now
+        before = bool(is_on(change.find("w_sectPr/w_titlePg")))
+        return before if self._view.revisions == "original" else before or now
+
+    def _regions(self, sections: list[ET.Element], settings: ET.Element | None) -> None:
         """Write each header and footer once, in the order in which sections use them."""
+        printed = self._printed(sections, settings)
         seen: set[str] = set()
         counters = self._view.counters()
         for section, properties in enumerate(sections, 1):
             for reference in properties:
-                kind = {"w_headerReference": "header", "w_footerReference": "footer"}.get(
-                    reference.tag
-                )
+                kind = _REGIONS.get(reference.tag)
                 link = self._links.get(reference.get("r_id", ""))
                 if kind is None or link is None or link.external:
                     continue
@@ -198,7 +222,13 @@ class _Reader:
                     continue
                 stories = StoryReader(link.target, part, self._styles, self._report)
                 shown = self._view.lay_out(stories.blocks(part), counters)
-                if plain_text(shown).strip():
+                if key not in printed:
+                    text = printed_text(shown).strip()
+                    if text:
+                        self._out.unused_region(kind, text)
+                elif not printed_text(shown).strip():
+                    self._out.remember(shown, kind)
+                else:
                     pages = reference.get("w_type", "default")
                     self._out.region(kind, shown, {"section": section, "pages": pages})
 

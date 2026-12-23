@@ -13,7 +13,7 @@ import pytest
 
 import lexnext
 from lexnext import LazyResource, PluginLoadError, Registry, default_engine, extract
-from lexnext.testing import check_extractor, check_hostile, check_scaling
+from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 from .fakes import Fake, finder, spec
 
@@ -102,6 +102,17 @@ def test_kit_accepts_a_good_extractor():
     check_extractor(good, ["REF-1 REF-22", "none"], "en")
     check_scaling(good, "REF-1 and some words")
     check_hostile(good, extra=["REF-"])
+    check_fragments(good, ["REF-1 REF-22"])
+
+
+def test_kit_rejects_extractors_that_need_whole_sentences():
+    def run(view, context):
+        if view.text.endswith("the"):
+            raise IndexError
+        return []
+
+    with pytest.raises(AssertionError, match="before position 7"):
+        check_fragments(Fake(spec("t.x"), run), ["Pay the fee."])
 
 
 def stateful():
@@ -135,6 +146,35 @@ def test_kit_rejects_slow_extractors():
     backtracking = finder("t.slow", r"(?:a+)+$")
     with pytest.raises(AssertionError, match="took"):
         check_hostile(backtracking, characters=2600, seconds=0.2)
+    after_a_match = finder("t.slow", r"within \d+ days *,? *of")
+    check_hostile(after_a_match, characters=40_000, seconds=0.2)
+    with pytest.raises(AssertionError, match=r"after 'within 30 days' took"):
+        check_hostile(after_a_match, samples=["within 30 days."], characters=40_000, seconds=0.2)
+
+
+def test_a_slow_machine_is_not_a_slow_extractor():
+    def steady(view, context):
+        time.sleep(len(view.text) / 25_000)
+        return []
+
+    def squared(view, context):
+        time.sleep((len(view.text) / 4500) ** 2)
+        return []
+
+    check_hostile(Fake(spec("t.steady"), steady), characters=2000, seconds=0.07)
+    with pytest.raises(AssertionError, match="2000 characters"):
+        check_hostile(Fake(spec("t.squared"), squared), characters=2000, seconds=0.07)
+
+
+def test_loading_at_first_use_is_not_measured():
+    waits = [0.3]
+
+    def loads_late(view, context):
+        if waits:
+            time.sleep(waits.pop())
+        return []
+
+    check_hostile(Fake(spec("t.late"), loads_late), characters=1000, seconds=0.2)
 
 
 def test_lazy_resource_loads_once_and_retries():

@@ -23,6 +23,7 @@ NORMS = {"obligation", "prohibition", "right", "exemption"}
 UNITS = {"hour", "day", "business_day", "week", "month", "quarter", "year"}
 CHOICES: dict[tuple[str, str], set[str]] = {
     ("parties", "kind"): {"company", "public_body", "person", "class", "other"},
+    ("parties", "standing"): {"contracting", "other"},
     ("norms", "type"): NORMS,
     ("conditions", "kind"): {"condition", "exception"},
     ("times", "kind"): {"date", "duration"},
@@ -61,14 +62,14 @@ CHOICES: dict[tuple[str, str], set[str]] = {
 # layer -> (required spans, optional spans, required values, optional values, links to layers)
 LAYERS: dict[str, tuple[set[str], set[str], set[str], set[str], dict[str, str]]] = {
     "clauses": ({"at"}, set(), {"label"}, {"heading"}, {"parent": "clauses"}),
-    "parties": ({"at"}, set(), {"name", "kind"}, {"role", "aliases", "not_in"}, {}),
+    "parties": ({"at"}, set(), {"name", "kind"}, {"role", "standing", "aliases", "not_in"}, {}),
     "definitions": ({"term", "meaning"}, set(), set(), set(), {"party": "parties"}),
     "conditions": ({"at"}, set(), {"kind"}, set(), {}),
     "times": ({"at"}, set(), {"kind"}, {"value", "unit", "role"}, {}),
     "deadlines": ({"at"}, {"anchor"}, {"relation"}, set(), {"times": "times"}),
     "amounts": (
         {"at"},
-        {"base"},
+        {"base", "measure"},
         {"kind"},
         {"value", "currency", "per", "role"},
         {"cap": "amounts"},
@@ -280,16 +281,29 @@ def _mentions(out: dict[str, Any], quotes: Quotes) -> None:
     for party in out["parties"]:
         party["mentions"] = []
     # Longer phrases that only contain a name ("Group Company") are found first, then dropped.
-    masks = {phrase for p in out["parties"] for phrase in p.get("not_in", [])}
+    # A phrase that is another party's own name stays a mention of that party.
+    masks = {phrase for p in out["parties"] for phrase in p.get("not_in", [])} - owner.keys()
     for start, end, word in quotes.every([*owner, *masks]):
         if word in masks:
             continue
         owner[word]["mentions"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
-    terms = {d["term"]["quote"].strip("\"“”'‘’ "): d for d in out["definitions"]}
-    for definition in out["definitions"]:
+    terms: dict[str, list[dict[str, Any]]] = {}
+    for definition in sorted(out["definitions"], key=lambda d: d["term"]["start"]):
         definition["uses"] = []
+        terms.setdefault(definition["term"]["quote"].strip("\"“”'‘’ "), []).append(definition)
+    tops = [c["at"] for c in out["clauses"] if not c.get("parent")]
     for start, end, word in quotes.every([t for t in terms if t]):
-        terms[word]["uses"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
+        meant = _meant(terms[word], start, tops)
+        meant["uses"].append({"start": start, "end": end, "quote": quotes.text[start:end]})
+
+
+def _meant(same: list[dict[str, Any]], at: int, tops: list[dict[str, Any]]) -> dict[str, Any]:
+    """Which definition of a term a use means: its own, else one in the same clause or schedule, else the first."""
+    own = [d for d in same if d["term"]["start"] <= at < d["term"]["end"]]
+    here = [top for top in tops if top["start"] <= at < top["end"]]
+    near = [d for d in same if any(top["start"] <= d["term"]["start"] < top["end"] for top in here)]
+    before = [d for d in near if d["term"]["start"] <= at]
+    return (own or before[-1:] or near or same)[0]
 
 
 def spans_of(record: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:

@@ -62,11 +62,11 @@ class TestLocaleRouting:
         assert isinstance(annotations[0], GeoAnnotation)
         assert (annotations[0].coords, annotations[0].name) == ((10, 16), "Berlin")
 
-    def test_unknown_locale_falls_back_to_default(self) -> None:
+    def test_any_language_works_with_a_dictionary(self) -> None:
         annotations = list(get_geoentity_annotations("fr_FR", _TEXT, _CONFIG))
         assert [(a.coords, a.name) for a in annotations] == [((10, 16), "Berlin")]
 
-    def test_en_and_fallback_agree(self) -> None:
+    def test_languages_without_a_routine_agree_with_english(self) -> None:
         expected = [(a.coords, a.name, a.alias) for a in get_geoentity_annotations("en", _TEXT, _CONFIG)]
         actual = [(a.coords, a.name, a.alias) for a in get_geoentity_annotations("xx", _TEXT, _CONFIG)]
         assert actual == expected

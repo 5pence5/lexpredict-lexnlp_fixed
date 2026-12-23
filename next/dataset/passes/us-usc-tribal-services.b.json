@@ -1,0 +1,1868 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "1|SECTION 1.",
+   "heading": "AGREEMENT BETWEEN THE SECRETARY AND THE ____________ TRIBAL GOVERNMENT"
+  },
+  {
+   "id": "c1(a)",
+   "label": "1(a)",
+   "at": "2|(a) Authority",
+   "parent": "c1",
+   "heading": "Authority and Purpose"
+  },
+  {
+   "id": "c1(a)(1)",
+   "label": "1(a)(1)",
+   "at": "3|(1) Authority",
+   "parent": "c1(a)",
+   "heading": "Authority"
+  },
+  {
+   "id": "c1(a)(2)",
+   "label": "1(a)(2)",
+   "at": "6|(2) Purpose",
+   "parent": "c1(a)",
+   "heading": "Purpose"
+  },
+  {
+   "id": "c1(b)",
+   "label": "1(b)",
+   "at": "8|(b) Terms",
+   "parent": "c1",
+   "heading": "Terms, Provisions, and Conditions"
+  },
+  {
+   "id": "c1(b)(1)",
+   "label": "1(b)(1)",
+   "at": "9|(1) Term",
+   "parent": "c1(b)",
+   "heading": "Term"
+  },
+  {
+   "id": "c1(b)(2)",
+   "label": "1(b)(2)",
+   "at": "11|(2) Effective",
+   "parent": "c1(b)",
+   "heading": "Effective date"
+  },
+  {
+   "id": "c1(b)(3)",
+   "label": "1(b)(3)",
+   "at": "12|(3) Program",
+   "parent": "c1(b)",
+   "heading": "Program standard"
+  },
+  {
+   "id": "c1(b)(4)",
+   "label": "1(b)(4)",
+   "at": "13|(4) Funding",
+   "parent": "c1(b)",
+   "heading": "Funding amount"
+  },
+  {
+   "id": "c1(b)(5)",
+   "label": "1(b)(5)",
+   "at": "14|(5) Limitation",
+   "parent": "c1(b)",
+   "heading": "Limitation of costs"
+  },
+  {
+   "id": "c1(b)(6)",
+   "label": "1(b)(6)",
+   "at": "17|(6) Payment",
+   "parent": "c1(b)",
+   "heading": "Payment"
+  },
+  {
+   "id": "c1(b)(7)",
+   "label": "1(b)(7)",
+   "at": "25|(7) Records",
+   "parent": "c1(b)",
+   "heading": "Records and monitoring"
+  },
+  {
+   "id": "c1(b)(8)",
+   "label": "1(b)(8)",
+   "at": "33|(8) Property",
+   "parent": "c1(b)",
+   "heading": "Property"
+  },
+  {
+   "id": "c1(b)(9)",
+   "label": "1(b)(9)",
+   "at": "42|(9) Availability",
+   "parent": "c1(b)",
+   "heading": "Availability of funds"
+  },
+  {
+   "id": "c1(b)(10)",
+   "label": "1(b)(10)",
+   "at": "47|(10) Transportation",
+   "parent": "c1(b)",
+   "heading": "Transportation"
+  },
+  {
+   "id": "c1(b)(11)",
+   "label": "1(b)(11)",
+   "at": "48|(11) Federal",
+   "parent": "c1(b)",
+   "heading": "Federal program guidelines, manuals, or policy directives"
+  },
+  {
+   "id": "c1(b)(12)",
+   "label": "1(b)(12)",
+   "at": "49|(12) Disputes",
+   "parent": "c1(b)",
+   "heading": "Disputes"
+  },
+  {
+   "id": "c1(b)(13)",
+   "label": "1(b)(13)",
+   "at": "57|(13) Administrative",
+   "parent": "c1(b)",
+   "heading": "Administrative procedures of contractor"
+  },
+  {
+   "id": "c1(b)(14)",
+   "label": "1(b)(14)",
+   "at": "58|(14) Successor",
+   "parent": "c1(b)",
+   "heading": "Successor annual funding agreement"
+  },
+  {
+   "id": "c1(b)(15)",
+   "label": "1(b)(15)",
+   "at": "62|(15) Contract",
+   "parent": "c1(b)",
+   "heading": "Contract requirements; approval by secretary"
+  },
+  {
+   "id": "c1(b)(6)(A)",
+   "label": "1(b)(6)(A)",
+   "at": "18|(A) In general",
+   "parent": "c1(b)(6)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(6)(B)",
+   "label": "1(b)(6)(B)",
+   "at": "21|(B) Quarterly",
+   "parent": "c1(b)(6)",
+   "heading": "Quarterly, semiannual, lump-sum, and other methods of payment"
+  },
+  {
+   "id": "c1(b)(6)(A)(i)",
+   "label": "1(b)(6)(A)(i)",
+   "at": "19|(i) be made",
+   "parent": "c1(b)(6)(A)"
+  },
+  {
+   "id": "c1(b)(6)(A)(ii)",
+   "label": "1(b)(6)(A)(ii)",
+   "at": "20|(ii) include",
+   "parent": "c1(b)(6)(A)"
+  },
+  {
+   "id": "c1(b)(6)(B)(i)",
+   "label": "1(b)(6)(B)(i)",
+   "at": "22|(i) In general",
+   "parent": "c1(b)(6)(B)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(6)(B)(ii)",
+   "label": "1(b)(6)(B)(ii)",
+   "at": "23|(ii) Method",
+   "parent": "c1(b)(6)(B)",
+   "heading": "Method of quarterly payment"
+  },
+  {
+   "id": "c1(b)(6)(B)(iii)",
+   "label": "1(b)(6)(B)(iii)",
+   "at": "24|(iii) Applicability",
+   "parent": "c1(b)(6)(B)",
+   "heading": "Applicability"
+  },
+  {
+   "id": "c1(b)(7)(A)",
+   "label": "1(b)(7)(A)",
+   "at": "26|(A) In general",
+   "parent": "c1(b)(7)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(7)(B)",
+   "label": "1(b)(7)(B)",
+   "at": "27|(B) Recordkeeping",
+   "parent": "c1(b)(7)",
+   "heading": "Recordkeeping system"
+  },
+  {
+   "id": "c1(b)(7)(C)",
+   "label": "1(b)(7)(C)",
+   "at": "28|(C) Responsibilities",
+   "parent": "c1(b)(7)",
+   "heading": "Responsibilities of contractor"
+  },
+  {
+   "id": "c1(b)(7)(C)(i)",
+   "label": "1(b)(7)(C)(i)",
+   "at": "30|(i) the Contractor",
+   "parent": "c1(b)(7)(C)"
+  },
+  {
+   "id": "c1(b)(7)(C)(ii)",
+   "label": "1(b)(7)(C)(ii)",
+   "at": "31|(ii) the appropriate",
+   "parent": "c1(b)(7)(C)"
+  },
+  {
+   "id": "c1(b)(8)(A)",
+   "label": "1(b)(8)(A)",
+   "at": "34|(A) In general",
+   "parent": "c1(b)(8)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(8)(B)",
+   "label": "1(b)(8)(B)",
+   "at": "36|(B) Records",
+   "parent": "c1(b)(8)",
+   "heading": "Records"
+  },
+  {
+   "id": "c1(b)(8)(C)",
+   "label": "1(b)(8)(C)",
+   "at": "37|(C) Joint",
+   "parent": "c1(b)(8)",
+   "heading": "Joint use agreements"
+  },
+  {
+   "id": "c1(b)(8)(D)",
+   "label": "1(b)(8)(D)",
+   "at": "38|(D) Acquisition",
+   "parent": "c1(b)(8)",
+   "heading": "Acquisition of property"
+  },
+  {
+   "id": "c1(b)(8)(E)",
+   "label": "1(b)(8)(E)",
+   "at": "39|(E) Confiscated",
+   "parent": "c1(b)(8)",
+   "heading": "Confiscated or excess property"
+  },
+  {
+   "id": "c1(b)(8)(F)",
+   "label": "1(b)(8)(F)",
+   "at": "40|(F) Screener",
+   "parent": "c1(b)(8)",
+   "heading": "Screener identification card"
+  },
+  {
+   "id": "c1(b)(8)(G)",
+   "label": "1(b)(8)(G)",
+   "at": "41|(G) Capital",
+   "parent": "c1(b)(8)",
+   "heading": "Capital equipment"
+  },
+  {
+   "id": "c1(b)(9)(A)",
+   "label": "1(b)(9)(A)",
+   "at": "43|(A) shall remain",
+   "parent": "c1(b)(9)"
+  },
+  {
+   "id": "c1(b)(9)(B)",
+   "label": "1(b)(9)(B)",
+   "at": "44|(B) with respect",
+   "parent": "c1(b)(9)"
+  },
+  {
+   "id": "c1(b)(9)(B)(i)",
+   "label": "1(b)(9)(B)(i)",
+   "at": "45|(i) approval",
+   "parent": "c1(b)(9)(B)"
+  },
+  {
+   "id": "c1(b)(9)(B)(ii)",
+   "label": "1(b)(9)(B)(ii)",
+   "at": "46|(ii) justifying",
+   "parent": "c1(b)(9)(B)"
+  },
+  {
+   "id": "c1(b)(12)(A)",
+   "label": "1(b)(12)(A)",
+   "at": "50|(A) Third-party",
+   "parent": "c1(b)(12)",
+   "heading": "Third-party mediation defined"
+  },
+  {
+   "id": "c1(b)(12)(B)",
+   "label": "1(b)(12)(B)",
+   "at": "51|(B) Alternative",
+   "parent": "c1(b)(12)",
+   "heading": "Alternative procedures"
+  },
+  {
+   "id": "c1(b)(12)(C)",
+   "label": "1(b)(12)(C)",
+   "at": "56|(C) Effect",
+   "parent": "c1(b)(12)",
+   "heading": "Effect of decisions"
+  },
+  {
+   "id": "c1(b)(12)(B)(i)",
+   "label": "1(b)(12)(B)(i)",
+   "at": "52|(i) submit",
+   "parent": "c1(b)(12)(B)"
+  },
+  {
+   "id": "c1(b)(12)(B)(ii)",
+   "label": "1(b)(12)(B)(ii)",
+   "at": "53|(ii) submit",
+   "parent": "c1(b)(12)(B)"
+  },
+  {
+   "id": "c1(b)(12)(B)(iii)",
+   "label": "1(b)(12)(B)(iii)",
+   "at": "54|(iii) submit",
+   "parent": "c1(b)(12)(B)"
+  },
+  {
+   "id": "c1(b)(12)(B)(iv)",
+   "label": "1(b)(12)(B)(iv)",
+   "at": "55|(iv) use",
+   "parent": "c1(b)(12)(B)"
+  },
+  {
+   "id": "c1(b)(14)(A)",
+   "label": "1(b)(14)(A)",
+   "at": "59|(A) In general",
+   "parent": "c1(b)(14)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(14)(B)",
+   "label": "1(b)(14)(B)",
+   "at": "61|(B) Information",
+   "parent": "c1(b)(14)",
+   "heading": "Information"
+  },
+  {
+   "id": "c1(b)(15)(A)",
+   "label": "1(b)(15)(A)",
+   "at": "63|(A) In general",
+   "parent": "c1(b)(15)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(b)(15)(B)",
+   "label": "1(b)(15)(B)",
+   "at": "64|(B) Requirements",
+   "parent": "c1(b)(15)",
+   "heading": "Requirements"
+  },
+  {
+   "id": "c1(b)(15)(B)(i)",
+   "label": "1(b)(15)(B)(i)",
+   "at": "65|(i) be in",
+   "parent": "c1(b)(15)(B)"
+  },
+  {
+   "id": "c1(b)(15)(B)(ii)",
+   "label": "1(b)(15)(B)(ii)",
+   "at": "66|(ii) identify",
+   "parent": "c1(b)(15)(B)"
+  },
+  {
+   "id": "c1(b)(15)(B)(iii)",
+   "label": "1(b)(15)(B)(iii)",
+   "at": "67|(iii) state",
+   "parent": "c1(b)(15)(B)"
+  },
+  {
+   "id": "c1(b)(15)(B)(iv)",
+   "label": "1(b)(15)(B)(iv)",
+   "at": "68|(iv) state",
+   "parent": "c1(b)(15)(B)"
+  },
+  {
+   "id": "c1(c)",
+   "label": "1(c)",
+   "at": "69|(c) Obligation",
+   "parent": "c1",
+   "heading": "Obligation of the Contractor"
+  },
+  {
+   "id": "c1(c)(1)",
+   "label": "1(c)(1)",
+   "at": "70|(1) Contract performance",
+   "parent": "c1(c)",
+   "heading": "Contract performance"
+  },
+  {
+   "id": "c1(c)(2)",
+   "label": "1(c)(2)",
+   "at": "71|(2) Amount",
+   "parent": "c1(c)",
+   "heading": "Amount of funds"
+  },
+  {
+   "id": "c1(c)(3)",
+   "label": "1(c)(3)",
+   "at": "72|(3) Contracted",
+   "parent": "c1(c)",
+   "heading": "Contracted programs"
+  },
+  {
+   "id": "c1(c)(4)",
+   "label": "1(c)(4)",
+   "at": "73|(4) Trust",
+   "parent": "c1(c)",
+   "heading": "Trust services for individual indians"
+  },
+  {
+   "id": "c1(c)(5)",
+   "label": "1(c)(5)",
+   "at": "76|(5) Fair",
+   "parent": "c1(c)",
+   "heading": "Fair and uniform services"
+  },
+  {
+   "id": "c1(c)(4)(A)",
+   "label": "1(c)(4)(A)",
+   "at": "74|(A) In general",
+   "parent": "c1(c)(4)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(c)(4)(B)",
+   "label": "1(c)(4)(B)",
+   "at": "75|(B) Trust",
+   "parent": "c1(c)(4)",
+   "heading": "Trust services to individual indians"
+  },
+  {
+   "id": "c1(d)",
+   "label": "1(d)",
+   "at": "77|(d) Obligation",
+   "parent": "c1",
+   "heading": "Obligation of the United States"
+  },
+  {
+   "id": "c1(d)(1)",
+   "label": "1(d)(1)",
+   "at": "78|(1) Trust",
+   "parent": "c1(d)",
+   "heading": "Trust responsibility"
+  },
+  {
+   "id": "c1(d)(2)",
+   "label": "1(d)(2)",
+   "at": "81|(2) Good",
+   "parent": "c1(d)",
+   "heading": "Good faith"
+  },
+  {
+   "id": "c1(d)(3)",
+   "label": "1(d)(3)",
+   "at": "82|(3) Programs",
+   "parent": "c1(d)",
+   "heading": "Programs retained"
+  },
+  {
+   "id": "c1(d)(1)(A)",
+   "label": "1(d)(1)(A)",
+   "at": "79|(A) In general",
+   "parent": "c1(d)(1)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(d)(1)(B)",
+   "label": "1(d)(1)(B)",
+   "at": "80|(B) Construction",
+   "parent": "c1(d)(1)",
+   "heading": "Construction of contract"
+  },
+  {
+   "id": "c1(e)",
+   "label": "1(e)",
+   "at": "83|(e) Other",
+   "parent": "c1",
+   "heading": "Other Provisions"
+  },
+  {
+   "id": "c1(e)(1)",
+   "label": "1(e)(1)",
+   "at": "84|(1) Designated",
+   "parent": "c1(e)",
+   "heading": "Designated officials"
+  },
+  {
+   "id": "c1(e)(2)",
+   "label": "1(e)(2)",
+   "at": "85|(2) Contract",
+   "parent": "c1(e)",
+   "heading": "Contract modifications or amendment"
+  },
+  {
+   "id": "c1(e)(3)",
+   "label": "1(e)(3)",
+   "at": "88|(3) Officials",
+   "parent": "c1(e)",
+   "heading": "Officials not to benefit"
+  },
+  {
+   "id": "c1(e)(4)",
+   "label": "1(e)(4)",
+   "at": "90|(4) Covenant",
+   "parent": "c1(e)",
+   "heading": "Covenant against contingent fees"
+  },
+  {
+   "id": "c1(e)(2)(A)",
+   "label": "1(e)(2)(A)",
+   "at": "86|(A) In general",
+   "parent": "c1(e)(2)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(e)(2)(B)",
+   "label": "1(e)(2)(B)",
+   "at": "87|(B) Exception",
+   "parent": "c1(e)(2)",
+   "heading": "Exception"
+  },
+  {
+   "id": "c1(f)",
+   "label": "1(f)",
+   "at": "91|(f) Attachments",
+   "parent": "c1",
+   "heading": "Attachments"
+  },
+  {
+   "id": "c1(f)(1)",
+   "label": "1(f)(1)",
+   "at": "92|(1) Approval",
+   "parent": "c1(f)",
+   "heading": "Approval of contract"
+  },
+  {
+   "id": "c1(f)(2)",
+   "label": "1(f)(2)",
+   "at": "93|(2) Annual",
+   "parent": "c1(f)",
+   "heading": "Annual funding agreement"
+  },
+  {
+   "id": "c1(f)(2)(A)",
+   "label": "1(f)(2)(A)",
+   "at": "94|(A) In general",
+   "parent": "c1(f)(2)",
+   "heading": "In general"
+  },
+  {
+   "id": "c1(f)(2)(B)",
+   "label": "1(f)(2)(B)",
+   "at": "97|(B) Incorporation",
+   "parent": "c1(f)(2)",
+   "heading": "Incorporation by reference"
+  },
+  {
+   "id": "c1(f)(2)(A)(i)",
+   "label": "1(f)(2)(A)(i)",
+   "at": "95|(i) terms",
+   "parent": "c1(f)(2)(A)"
+  },
+  {
+   "id": "c1(f)(2)(A)(ii)",
+   "label": "1(f)(2)(A)(ii)",
+   "at": "96|(ii) subject",
+   "parent": "c1(f)(2)(A)"
+  }
+ ],
+ "parties": [
+  {
+   "id": "sec",
+   "name": "Secretary",
+   "kind": "public_body",
+   "at": "3|Secretary of the Interior or the Secretary of Health and Human Services",
+   "role": "Secretary",
+   "aliases": [
+    "Secretary of the Interior",
+    "Secretary of Health and Human Services"
+   ],
+   "note": "Template alternative: Interior or HHS, one party"
+  },
+  {
+   "id": "con",
+   "name": "Contractor",
+   "kind": "other",
+   "at": "4|Contractor",
+   "role": "Contractor"
+  },
+  {
+   "id": "us",
+   "name": "United States",
+   "kind": "public_body",
+   "at": "3|United States",
+   "not_in": [
+    "United States Code"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "3#2|Contract",
+   "meaning": "3|a Self-Determination Contract"
+  },
+  {
+   "id": "d2",
+   "term": "3#3|Secretary",
+   "meaning": "3|the Secretary of the Interior or the Secretary of Health and Human Services",
+   "party": "sec"
+  },
+  {
+   "id": "d3",
+   "term": "4|Contractor",
+   "meaning": "4|the ____________ tribal government or tribal organization",
+   "party": "con"
+  },
+  {
+   "id": "d4",
+   "term": "50|third-party mediation",
+   "meaning": "50|a form of mediation >> disputes under this Contract"
+  },
+  {
+   "id": "d5",
+   "term": "75|trust services for individual Indians",
+   "meaning": "75|only those services >> individually held allotments"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "13|Subject to the availability of appropriations"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "15|If, at any time, the Contractor has reason to believe >> awarded under this Contract"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "16|If the appropriate Secretary does not take such action >> awarded under this Contract"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "20|to the extent permitted by such resolutions"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "23|If quarterly payments are specified >> subsection (f)(2)"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "23|except that in any case in which the Contract year coincides with the Federal fiscal year"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "23|in any case in which the Contract year coincides with the Federal fiscal year"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "27|upon reasonable advance request"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "29|unless\u2014 >> one or more additional visits"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "31|the appropriate official determines that >> may exist"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "34|at the request of the Contractor"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "37|Upon the request of the Contractor"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "40|upon request"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "48|Except as specifically provided >> (25 U.S.C. 450 et seq.)"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "48|unless otherwise agreed to >> required by law"
+  },
+  {
+   "id": "x16",
+   "kind": "exception",
+   "at": "56|except that the Secretary shall not be bound >> or the United States"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": "60|Except as provided in section 105(c)(2) >> 450j(c)(2))"
+  },
+  {
+   "id": "x18",
+   "kind": "exception",
+   "at": "70|Except as provided in subsection (d)(2)"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "72|Subject to the availability of appropriated funds"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "74|To the extent that the annual funding agreement provides funding >> by the Secretary"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "74|subject to the availability of appropriated funds for such services"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "81|To the extent that health programs are included in this Contract"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "81|within available funds"
+  },
+  {
+   "id": "x24",
+   "kind": "exception",
+   "at": "89|This paragraph may not be construed to apply >> benefit of the corporation"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "at": "9|____ years",
+   "unit": "year",
+   "role": "term"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "at": "23|10 calendar days",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "59|120 days",
+   "value": "120",
+   "unit": "day",
+   "role": "deadline"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "until",
+   "at": "16|until such time as additional funds are awarded",
+   "anchor": "16|additional funds are awarded"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "19|as expeditiously as practicable"
+  },
+  {
+   "id": "l3",
+   "relation": "on",
+   "at": "23|on the first day of each quarter of the fiscal year",
+   "anchor": "23|each quarter of the fiscal year"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "23|not later than the date that is 10 calendar days after >> subject to this Contract",
+   "times": [
+    "t2"
+   ],
+   "anchor": "23|the date on which the Office of Management and Budget apportions the appropriations"
+  },
+  {
+   "id": "l5",
+   "relation": "until",
+   "at": "32|until such time as reasonable advance notice >> given to the Contractor",
+   "anchor": "32|reasonable advance notice"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": "40|not later than the effective date of this Contract",
+   "anchor": "40|effective date of this Contract"
+  },
+  {
+   "id": "l7",
+   "relation": "after",
+   "at": "47|Beginning on the effective date of this Contract",
+   "anchor": "47|effective date of this Contract"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "at": "59|not later than 120 days prior to the conclusion of the preceding annual funding agreement",
+   "times": [
+    "t3"
+   ],
+   "anchor": "59|conclusion of the preceding annual funding agreement"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "61|promptly"
+  },
+  {
+   "id": "l10",
+   "relation": "by",
+   "at": "84|Not later than the effective date of this Contract",
+   "anchor": "84|effective date of this Contract"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "13|the total amount specified in the annual funding agreement",
+   "role": "funding"
+  },
+  {
+   "id": "a2",
+   "kind": "floor",
+   "at": "13|not be less than the applicable amount >> 450j\u20131)",
+   "role": "funding floor"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "at": "14|in excess of the amount of funds awarded under this Contract",
+   "role": "expenditure cap"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "at": "22|one-quarter of the total amount provided for in the annual funding agreement for that fiscal year",
+   "value": "25",
+   "base": "22|the total amount provided for in the annual funding agreement for that fiscal year",
+   "role": "quarterly payment"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "at": "71|total amount of funds to be paid under this Contract pursuant to section 106(a)",
+   "role": "funding"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "12|agrees to",
+   "action": "12|administer the program >> (list standards)",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "13#1|shall",
+   "action": "13|make available to the Contractor the total amount >> subsection (f)(2)",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "13|shall not",
+   "action": "13|be less than the applicable amount >> 450j\u20131)",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "amounts": [
+    "a2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "exemption",
+   "trigger": "14|shall not be obligated to",
+   "action": "14|continue performance >> under this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "15|shall",
+   "action": "15|provide reasonable notice to the appropriate Secretary",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "16#2|may",
+   "action": "16|suspend performance of the Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "19|be made as expeditiously as practicable",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "18|shall",
+   "action": "20|include financial arrangements >> continuing appropriations",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "22|shall",
+   "action": "22|make available to the Contractor the funds >> specified in the annual funding agreement.",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "23#1|shall",
+   "action": "23|be made on the first day of each quarter of the fiscal year",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x5",
+    "x6"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "23#2|shall",
+   "action": "23|be made not later than >> subject to this Contract",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x5",
+    "x7"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|maintain a recordkeeping system",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|provide reasonable access to such records to the Secretary",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "28|shall be responsible for",
+   "action": "28|managing the day-to-day operations conducted under this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "28|shall be responsible for",
+   "action": "28|monitoring activities conducted >> applicable Federal requirements",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "prohibition",
+   "trigger": "29|shall be limited to",
+   "action": "29|not more than two performance monitoring visits >> of such head",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x9",
+    "x10"
+   ],
+   "note": "Either exception"
+  },
+  {
+   "id": "n17",
+   "type": "prohibition",
+   "trigger": "32|shall",
+   "action": "32|be made until such time >> given to the Contractor",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "34|may",
+   "action": "34|make available, or transfer to the Contractor >> covered by this Contract",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|be prepared by the Secretary",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|periodically revised by the Secretary",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "36|shall",
+   "action": "36|maintain a record of all property >> purposes of replacement",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|enter into a separate joint use agreement >> reasonably divisible",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "right",
+   "trigger": "38|is granted the authority to",
+   "action": "38|acquire such excess property >> pursuant to this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "39|shall",
+   "action": "39|assist the Contractor in obtaining >> local governments",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "40#1|shall",
+   "action": "40|be issued to the Contractor",
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "note": "Passive; the issuer is not named"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "40#2|shall",
+   "action": "40|assist the Contractor in securing the use of the card",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "note": "'Designated official' taken to be the Secretary's"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "41#1|shall",
+   "action": "41|determine the capital equipment >> under this subsection",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "41#2|shall",
+   "action": "41|acquire and maintain records >> procurement procedures of the Contractor",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "exemption",
+   "trigger": "46|shall",
+   "action": "46|be required prior to the expenditure of such funds",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "note": "Neither approval nor justifying documentation is needed"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "47|shall",
+   "action": "47|authorize the Contractor to obtain >> under this Contract",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "exemption",
+   "trigger": "48|is not required to",
+   "action": "48|abide by program guidelines, manuals, or policy directives of the Secretary",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "52|submit disputes under this Contract to third-party mediation",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "53|submit the dispute to the adjudicatory body >> court of the Contractor",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "54|submit the dispute to mediation processes >> of the Contractor",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "right",
+   "trigger": "51|may",
+   "action": "55|use the administrative dispute resolution processes >> United States Code",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "56#1|shall",
+   "action": "56|be bound by decisions >> subparagraph (B)",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "exemption",
+   "trigger": "56|shall not be",
+   "action": "56|bound by any decision >> or the United States",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|provide for administrative due process >> pursuant to this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|begin",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "note": "The act is the negotiations for a successor agreement"
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "60|shall only",
+   "action": "60|be reduced pursuant to section 106(b) >> 450j\u20131(b))",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|prepare and supply relevant information",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "61|shall",
+   "action": "61|comply with any request >> of this Contract",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "64|shall",
+   "action": "65|be in writing; >> which shall be fixed",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "70|shall",
+   "action": "70|perform the programs >> of this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x18"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "72|shall",
+   "action": "72|administer the programs >> subsection (f)(2)",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "74|shall",
+   "action": "74|maintain at least the same level of service >> individual Indians",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ],
+   "conditions": [
+    "x20",
+    "x21"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "76#1|shall",
+   "action": "76|provide services under this Contract in a fair and uniform manner",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "76#2|shall",
+   "action": "76|provide access to an administrative or judicial body >> performance of the Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "sec"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "80|shall",
+   "action": "80|act in good faith in upholding such trust responsibility",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "81|shall",
+   "action": "81|act in good faith in cooperating >> (25 U.S.C. 1601 et seq.)",
+   "bearers": [
+    "sec"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "84#1|shall",
+   "action": "84|provide to the Contractor",
+   "bearers": [
+    "us"
+   ],
+   "counterparties": [
+    "con"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "84#2|shall",
+   "action": "84|provide to the United States, a written designation >> for this Contract",
+   "bearers": [
+    "con"
+   ],
+   "counterparties": [
+    "us"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "prohibition",
+   "trigger": "88|shall",
+   "action": "88|be admitted to any share >> from such contract",
+   "conditions": [
+    "x24"
+   ],
+   "note": "Binds Members of Congress and resident commissioners, who are not parties"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "94|shall",
+   "action": "94|only contain\u2014 >> to which the parties agree",
+   "bearers": [
+    "sec",
+    "con"
+   ],
+   "counterparties": [
+    "sec",
+    "con"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "10|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r2",
+   "at": "11|this paragraph",
+   "targets": [
+    "c1(b)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r3",
+   "at": "12|subsection (a)(2)",
+   "targets": [
+    "c1(a)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r4",
+   "at": "13|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r5",
+   "at": "22|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r6",
+   "at": "23|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r7",
+   "at": "23|clause (i)",
+   "targets": [
+    "c1(b)(6)(B)(i)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r8",
+   "at": "24|clause (i)",
+   "targets": [
+    "c1(b)(6)(B)(i)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r9",
+   "at": "32|clause (ii)",
+   "targets": [
+    "c1(b)(7)(C)(ii)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r10",
+   "at": "36|subparagraph (A)",
+   "targets": [
+    "c1(b)(8)(A)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r11",
+   "at": "41|this subsection",
+   "targets": [
+    "c1(b)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r12",
+   "at": "56|subparagraph (B)",
+   "targets": [
+    "c1(b)(12)(B)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r13",
+   "at": "59|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r14",
+   "at": "61|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r15",
+   "at": "63|subparagraph (B)",
+   "targets": [
+    "c1(b)(15)(B)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r16",
+   "at": "70|subsection (d)(2)",
+   "targets": [
+    "c1(d)(2)"
+   ],
+   "relation": "refers_to",
+   "note": "Probably misprinted; linked as printed"
+  },
+  {
+   "id": "r17",
+   "at": "70|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r18",
+   "at": "72|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r19",
+   "at": "75|this paragraph",
+   "targets": [
+    "c1(c)(4)(B)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r20",
+   "at": "82|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r21",
+   "at": "86|subparagraph (B)",
+   "targets": [
+    "c1(e)(2)(B)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r22",
+   "at": "87|subsection (f)(2)",
+   "targets": [
+    "c1(f)(2)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r23",
+   "at": "87|subparagraph (A)",
+   "targets": [
+    "c1(e)(2)(A)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r24",
+   "at": "89|This paragraph",
+   "targets": [
+    "c1(e)(3)"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r25",
+   "at": "92|attachment 1",
+   "relation": "refers_to"
+  },
+  {
+   "id": "r26",
+   "at": "97|attachment 2",
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": []
+}

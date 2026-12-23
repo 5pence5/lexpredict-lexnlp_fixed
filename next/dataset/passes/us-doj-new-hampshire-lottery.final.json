@@ -146,7 +146,8 @@
    "aliases": [
     "UNITED STATES OF AMERICA"
    ],
-   "at": "3|UNITED STATES OF AMERICA"
+   "at": "3|UNITED STATES OF AMERICA",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -157,7 +158,8 @@
     "Commission",
     "NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
    ],
-   "at": "5|NEW HAMPSHIRE SWEEPSTAKES COMMISSION"
+   "at": "5|NEW HAMPSHIRE SWEEPSTAKES COMMISSION",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -169,7 +171,8 @@
     "Department of Justice",
     "U.S. Department of Justice"
    ],
-   "at": "7|United States Department of Justice"
+   "at": "7|United States Department of Justice",
+   "standing": "contracting"
   }
  ],
  "definitions": [

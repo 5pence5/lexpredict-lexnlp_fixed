@@ -1,0 +1,2107 @@
+{
+ "end": "123|This Agreement was executed",
+ "notes": "Government and church template with alternatives for single and multi academy trusts. Clause 2 lists the parties but is a numbered clause, so it is labelled as one.",
+ "clauses": [
+  {
+   "id": "cI",
+   "label": "INTRODUCTION",
+   "heading": "INTRODUCTION",
+   "at": "12|INTRODUCTION"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "parent": "cI",
+   "at": "13|1) This Agreement is being"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "parent": "cI",
+   "at": "14|2) This Agreement is made"
+  },
+  {
+   "id": "c2a",
+   "label": "2(a)",
+   "parent": "c2",
+   "at": "15|a) the Secretary of State"
+  },
+  {
+   "id": "c2b",
+   "label": "2(b)",
+   "parent": "c2",
+   "at": "16|b) [a [exempt] trust corporation]"
+  },
+  {
+   "id": "c2c",
+   "label": "2(c)",
+   "parent": "c2",
+   "at": "17|c) [The [Archbishop] [Bishop] of"
+  },
+  {
+   "id": "c2d",
+   "label": "2(d)",
+   "parent": "c2",
+   "at": "18|d) the Company"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "parent": "cI",
+   "at": "19|3) Not used"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "parent": "cI",
+   "at": "20|4) The Company is also"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "parent": "cI",
+   "at": "21|5) In this Agreement the"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "parent": "cI",
+   "at": "29|6) The Interpretation Act 1978"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "parent": "cI",
+   "at": "33|7) Expressions defined in this"
+  },
+  {
+   "id": "cL",
+   "label": "LEGAL AGREEMENT FOR USE OF LAND",
+   "heading": "LEGAL AGREEMENT FOR USE OF LAND",
+   "at": "34|LEGAL AGREEMENT FOR USE OF LAND"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "parent": "cL",
+   "at": "35|8) In consideration of:"
+  },
+  {
+   "id": "c8a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": "36|a) the Company undertaking to"
+  },
+  {
+   "id": "c8b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": "37|b) the Secretary of State:"
+  },
+  {
+   "id": "c8bi",
+   "label": "8(b)(i)",
+   "parent": "c8b",
+   "at": "38|i) agreeing to make payments"
+  },
+  {
+   "id": "c8bii",
+   "label": "8(b)(ii)",
+   "parent": "c8b",
+   "at": "39|ii) undertaking to the Trustees"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "parent": "cL",
+   "at": "41|9) This Agreement shall commence"
+  },
+  {
+   "id": "c9c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": "42|c) the termination of the"
+  },
+  {
+   "id": "c9d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": "43|d) the date upon which"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "parent": "cL",
+   "at": "44|10) The termination of this"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "parent": "cL",
+   "at": "45|11) Clause 16 of this"
+  },
+  {
+   "id": "cP",
+   "label": "PARTNERSHIP IN THE PROVISION OF EDUCATION",
+   "heading": "PARTNERSHIP IN THE PROVISION OF EDUCATION",
+   "at": "46|PARTNERSHIP IN THE PROVISION OF EDUCATION"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "parent": "cP",
+   "at": "47|12) This Agreement recognises the"
+  },
+  {
+   "id": "c12e",
+   "label": "12(e)",
+   "parent": "c12",
+   "at": "49|e) maintaining a good working"
+  },
+  {
+   "id": "c12f",
+   "label": "12(f)",
+   "parent": "c12",
+   "at": "50|f) the support (financial and"
+  },
+  {
+   "id": "c12A",
+   "label": "12(A)",
+   "parent": "c12",
+   "at": "52|A) to consider the use"
+  },
+  {
+   "id": "c12B",
+   "label": "12(B)",
+   "parent": "c12",
+   "at": "53|B) to maintain an open"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "parent": "cP",
+   "at": "54|13) Whilst recognising the desire"
+  },
+  {
+   "id": "c13a",
+   "label": "13(a)",
+   "parent": "c13",
+   "at": "55|a) grant the Company any"
+  },
+  {
+   "id": "c13b",
+   "label": "13(b)",
+   "parent": "c13",
+   "at": "56|b) interfere with the right"
+  },
+  {
+   "id": "c13c",
+   "label": "13(c)",
+   "parent": "c13",
+   "at": "57|c) oblige any party to"
+  },
+  {
+   "id": "c13d",
+   "label": "13(d)",
+   "parent": "c13",
+   "at": "58|d) fetter the ability of"
+  },
+  {
+   "id": "c13e",
+   "label": "13(e)",
+   "parent": "c13",
+   "at": "59|e) prevent the Company from"
+  },
+  {
+   "id": "cPP",
+   "label": "PROTECTION OF PUBLIC INVESTMENT IN LAND",
+   "heading": "PROTECTION OF PUBLIC INVESTMENT IN LAND",
+   "at": "60|PROTECTION OF PUBLIC INVESTMENT IN LAND"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "parent": "cPP",
+   "at": "61|14.1) Whilst the Academy operates"
+  },
+  {
+   "id": "c14.1a",
+   "label": "14.1(a)",
+   "parent": "c14.1",
+   "at": "62|a) facilitate any maintenance, upkeep"
+  },
+  {
+   "id": "c14.1b",
+   "label": "14.1(b)",
+   "parent": "c14.1",
+   "at": "63|b) keep the Land insured"
+  },
+  {
+   "id": "c14.1c",
+   "label": "14.1(c)",
+   "parent": "c14.1",
+   "at": "64|c) pay the premiums for"
+  },
+  {
+   "id": "c14.1d",
+   "label": "14.1(d)",
+   "parent": "c14.1",
+   "at": "65|d) following the incidence of"
+  },
+  {
+   "id": "c14.1e",
+   "label": "14.1(e)",
+   "parent": "c14.1",
+   "at": "66|e) produce to the Secretary"
+  },
+  {
+   "id": "c14.1f",
+   "label": "14.1(f)",
+   "parent": "c14.1",
+   "at": "67|f) not knowingly do anything"
+  },
+  {
+   "id": "c14.1g",
+   "label": "14.1(g)",
+   "parent": "c14.1",
+   "at": "68|g) insure against liability in"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "parent": "cPP",
+   "at": "69|14.2) To meet all of"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "parent": "cPP",
+   "at": "70|15) While the Academy operates"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "parent": "cPP",
+   "at": "71|16) In the exercise of"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "parent": "cPP",
+   "at": "72|17) In relation to any"
+  },
+  {
+   "id": "cCG",
+   "label": "CAPITAL GRANTS",
+   "heading": "CAPITAL GRANTS",
+   "at": "73|CAPITAL GRANTS"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "parent": "cCG",
+   "at": "74|18) The Trustees and the"
+  },
+  {
+   "id": "c18a",
+   "label": "18(a)",
+   "parent": "c18",
+   "at": "75|a) to acknowledge the Trustees’"
+  },
+  {
+   "id": "c18b",
+   "label": "18(b)",
+   "parent": "c18",
+   "at": "76|b) to recognise the Trustees’"
+  },
+  {
+   "id": "c18c",
+   "label": "18(c)",
+   "parent": "c18",
+   "at": "77|c) at the Secretary of"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "parent": "cCG",
+   "at": "78|19) To the extent that"
+  },
+  {
+   "id": "cIS",
+   "label": "INTERVENTION AND SUPPORT",
+   "heading": "INTERVENTION AND SUPPORT",
+   "at": "80|INTERVENTION AND SUPPORT"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "parent": "cIS",
+   "at": "81|20) The Trustees and the"
+  },
+  {
+   "id": "c20A",
+   "label": "20A",
+   "parent": "cIS",
+   "at": "83|20A) Without prejudice to the"
+  },
+  {
+   "id": "c20B",
+   "label": "20B",
+   "parent": "cIS",
+   "at": "84|20B) As soon as possible"
+  },
+  {
+   "id": "c20Ba",
+   "label": "20B(a)",
+   "parent": "c20B",
+   "at": "85|a) the Diocesan Authority acknowledges"
+  },
+  {
+   "id": "c20Bb",
+   "label": "20B(b)",
+   "parent": "c20B",
+   "at": "86|b) the Secretary of State"
+  },
+  {
+   "id": "c20C",
+   "label": "20C",
+   "parent": "cIS",
+   "at": "87|20C) To the extent the"
+  },
+  {
+   "id": "c20D",
+   "label": "20D",
+   "parent": "cIS",
+   "at": "88|20D) If the Diocesan Authority"
+  },
+  {
+   "id": "c20E",
+   "label": "20E",
+   "parent": "cIS",
+   "at": "89|20E) To the extent the"
+  },
+  {
+   "id": "c20F",
+   "label": "20F",
+   "parent": "cIS",
+   "at": "90|20F) Notwithstanding clauses 20D and"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "parent": "cIS",
+   "at": "91|21) Not used."
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "parent": "cIS",
+   "at": "92|22) In the spirit of"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "parent": "cIS",
+   "at": "93|23) The Secretary of State"
+  },
+  {
+   "id": "c23A",
+   "label": "23A",
+   "parent": "cIS",
+   "at": "95|23A) The parties acknowledge that"
+  },
+  {
+   "id": "c23B",
+   "label": "23B",
+   "parent": "cIS",
+   "at": "97|23B) The Trustees acknowledge that"
+  },
+  {
+   "id": "c23Ba",
+   "label": "23B(a)",
+   "parent": "c23B",
+   "at": "98|a) eliminate discrimination, harassment, victimisation"
+  },
+  {
+   "id": "c23Bb",
+   "label": "23B(b)",
+   "parent": "c23B",
+   "at": "99|b) advance equality of opportunity"
+  },
+  {
+   "id": "c23Bc",
+   "label": "23B(c)",
+   "parent": "c23B",
+   "at": "100|c) foster good relations between"
+  },
+  {
+   "id": "c23C",
+   "label": "23C",
+   "parent": "cIS",
+   "at": "101|23C) The Secretary of State"
+  },
+  {
+   "id": "c23D",
+   "label": "23D",
+   "parent": "cIS",
+   "at": "102|23D) Notwithstanding the freedoms afforded"
+  },
+  {
+   "id": "c23E",
+   "label": "23E",
+   "parent": "cIS",
+   "at": "105|23E) The parties acknowledge that"
+  },
+  {
+   "id": "c23F",
+   "label": "23F",
+   "parent": "cIS",
+   "at": "106|23F) The parties recognise that"
+  },
+  {
+   "id": "c23G",
+   "label": "23G",
+   "parent": "cIS",
+   "at": "108|23G) The Secretary of State"
+  },
+  {
+   "id": "cTE",
+   "label": "TERMINATION",
+   "heading": "TERMINATION",
+   "at": "109|TERMINATION"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "parent": "cTE",
+   "at": "110|24) The Trustees may give"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "parent": "cTE",
+   "at": "111|25) In the event of"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "parent": "cTE",
+   "at": "112|26) Notwithstanding any termination or"
+  },
+  {
+   "id": "cM",
+   "label": "MISCELLANEOUS",
+   "heading": "MISCELLANEOUS",
+   "at": "113|MISCELLANEOUS"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "parent": "cM",
+   "at": "114|27) Any notice or other"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "parent": "cM",
+   "at": "115|28) a) The Company shall"
+  },
+  {
+   "id": "c28a",
+   "label": "28(a)",
+   "parent": "c28",
+   "at": "115|a) The Company shall not"
+  },
+  {
+   "id": "c28b",
+   "label": "28(b)",
+   "parent": "c28",
+   "at": "116|b) If the Company, in"
+  },
+  {
+   "id": "c28bi",
+   "label": "28(b)(i)",
+   "parent": "c28b",
+   "at": "117|i) treat the conflicting clauses"
+  },
+  {
+   "id": "c28bii",
+   "label": "28(b)(ii)",
+   "parent": "c28b",
+   "at": "118|ii) not rely on or"
+  },
+  {
+   "id": "c28biii",
+   "label": "28(b)(iii)",
+   "parent": "c28b",
+   "at": "119|iii) not act in accordance"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "parent": "cM",
+   "at": "120|29) No term of this"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "parent": "cM",
+   "at": "121|30) Save for clause 28"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "parent": "cM",
+   "at": "122|31) For the avoidance of"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Secretary of State for Education",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State"
+   ],
+   "at": "13|Secretary of State for Education"
+  },
+  {
+   "id": "p2",
+   "name": "Trustees",
+   "kind": "other",
+   "role": "Trustees",
+   "at": "16|Trustees",
+   "note": "Blank in the template: a trust corporation, a charitable trust or a company."
+  },
+  {
+   "id": "p3",
+   "name": "Diocesan Authority",
+   "kind": "other",
+   "role": "Diocesan Authority",
+   "aliases": [
+    "appropriate diocesan authority"
+   ],
+   "at": "17|Diocesan Authority",
+   "note": "Blank in the template: the Archbishop or Bishop of a diocese."
+  },
+  {
+   "id": "p4",
+   "name": "Company",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Academy Trust"
+   ],
+   "not_in": [
+    "Single Academy Trust Companies",
+    "Multi Academy Trust Companies"
+   ],
+   "at": "13#1|Company",
+   "note": "'Academy Trust' is used for the Company in clauses 18 and 23D."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "13#1|Funding Agreement",
+   "meaning": "13|a funding agreement",
+   "note": "Single academy alternative."
+  },
+  {
+   "id": "d2",
+   "term": "13#2|Supplemental Funding Agreement",
+   "meaning": "13#1|Supplemental Funding Agreement",
+   "note": "Multi academy alternative."
+  },
+  {
+   "id": "d3",
+   "term": "13#2|Master Funding Agreement",
+   "meaning": "13|its Master Funding Agreement"
+  },
+  {
+   "id": "d4",
+   "term": "13#6|Funding Agreement",
+   "meaning": "13#1|Supplemental Funding Agreement >> dated [ ]",
+   "note": "Multi academy alternative."
+  },
+  {
+   "id": "d5",
+   "term": "13#2|Secretary of State",
+   "meaning": "13|the Secretary of State for Education",
+   "party": "p1"
+  },
+  {
+   "id": "d6",
+   "term": "13#1|Company",
+   "meaning": "13|[ ] a company limited by guarantee registered at Companies House with company number [ ]",
+   "party": "p4"
+  },
+  {
+   "id": "d7",
+   "term": "16|Trustees",
+   "meaning": "16|[a [exempt] trust corporation] >> of [ ]",
+   "party": "p2"
+  },
+  {
+   "id": "d8",
+   "term": "17|appropriate diocesan authority",
+   "meaning": "17|[The [Archbishop] [Bishop] of [insert diocese] of [insert address ]",
+   "party": "p3"
+  },
+  {
+   "id": "d9",
+   "term": "17|Diocesan Authority",
+   "meaning": "17|[The [Archbishop] [Bishop] of [insert diocese] of [insert address ]",
+   "party": "p3"
+  },
+  {
+   "id": "d10",
+   "term": "22#1|Articles of Association",
+   "meaning": "22|the Memorandum >> time being in force"
+  },
+  {
+   "id": "d11",
+   "term": "23|Capital Grant",
+   "meaning": "23|the meaning given to it >> Master Funding Agreement]",
+   "note": "Template alternatives; the drafting note after them is left out."
+  },
+  {
+   "id": "d12",
+   "term": "24|DfE",
+   "meaning": "24|Department for Education"
+  },
+  {
+   "id": "d13",
+   "term": "25|Insurance/cover",
+   "meaning": "25|either (i) >> Secretary of State"
+  },
+  {
+   "id": "d14",
+   "term": "25#2|Risk Protection Arrangement",
+   "meaning": "25|the Risk Protection Arrangement for academy trust companies provided by the Secretary of State"
+  },
+  {
+   "id": "d15",
+   "term": "26|Insured/covered Risks",
+   "meaning": "26|fire, lightning >> apply from time to time"
+  },
+  {
+   "id": "d16",
+   "term": "27|Land",
+   "meaning": "27|the land (including >> Academy operates"
+  },
+  {
+   "id": "d17",
+   "term": "28#1|Termination Warning Notice",
+   "meaning": "28|any warning notice >> Funding Agreement"
+  },
+  {
+   "id": "d18",
+   "term": "30#1|party",
+   "meaning": "30|any party to this Agreement"
+  },
+  {
+   "id": "d19",
+   "term": "31#1|persons",
+   "meaning": "31|a body of persons, corporate or incorporate"
+  },
+  {
+   "id": "d20",
+   "term": "32|school",
+   "meaning": "32|the Academy"
+  },
+  {
+   "id": "d21",
+   "term": "36#2|Academy",
+   "meaning": "36|an independent school in England to be known as the [INSERT] [Academy]"
+  },
+  {
+   "id": "d22",
+   "term": "83#1|Relevant Appointee",
+   "meaning": "83|any director or member of the Company"
+  },
+  {
+   "id": "d23",
+   "term": "97#2|Act",
+   "meaning": "97|Equality Act 2010"
+  },
+  {
+   "id": "d24",
+   "term": "97#1|PSED",
+   "meaning": "97|Public Sector Equality Duty"
+  },
+  {
+   "id": "d25",
+   "term": "116|conflicting clauses",
+   "meaning": "116|any clause or clauses of that agreement are inconsistent with, or contrary to, the terms of this agreement"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "52|if requested to do so in writing >> no longer being complied with"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "61|Whilst the Academy operates from the Land otherwise than pursuant to a lease between the Trustees and the Company"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "61|provided that the Company meets >> costs of the Trustees)"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "65|following the incidence of damage to or destruction of the Land"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "65|subject to receipt of all necessary consents licences permissions and the like"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "66|whenever reasonably requested"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "66|but no more often than once in any period of 12 months in both cases",
+   "note": "A limit on frequency."
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "71|In the exercise of any discretion >> Academies Act 2010"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "72|without first consulting >> by the Trustees and the Diocesan Authority"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "78|To the extent that the Secretary of State considers it necessary"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "79|If the Secretary of State determines such further agreement is required"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "83|to the extent the Secretary of State has concerns >> Relevant Appointee)"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "87|To the extent the Diocesan Authority agrees >> have merit"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "88|If the Diocesan Authority does not agree with the Secretary of State’s concerns regarding a Relevant Appointee",
+   "note": "Any of these."
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "88|the Diocesan Authority (in the Secretary of State’s opinion) unreasonably delays taking remedial action",
+   "note": "Any of these."
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "88|does not otherwise (in the Secretary of State’s opinion) take appropriate remedial action",
+   "note": "Any of these."
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "89|To the extent the Diocesan Authority does not reconsider its approach",
+   "note": "Any of these."
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "89|otherwise does not take remedial action to the Secretary of State’s satisfaction",
+   "note": "Any of these."
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "92|where the Trustees and/or the Diocesan Authority put forward a school improvement plan"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "93|provided these do not occur any more often than once every three years"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "111|In the event of any termination >> otherwise be closing"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "116|If the Company, in breach of clause 28(a), enters into such an agreement"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "116|to the extent they are lawfully permitted to do so"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "84|which is reasonably requested by the Secretary of State"
+  },
+  {
+   "id": "x25",
+   "kind": "exception",
+   "at": "121|Save for clause 28"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "2|November 2018",
+   "role": "other",
+   "note": "Date of the template."
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "13#1|[ ]",
+   "role": "other",
+   "note": "Blank date of the funding agreements."
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "66|12 months",
+   "value": "12",
+   "unit": "month",
+   "role": "period",
+   "note": "Limits how often evidence can be asked for."
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "at": "93|three years",
+   "value": "3",
+   "unit": "year",
+   "role": "period",
+   "note": "Limits how often inspections are paid for."
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "110|two years",
+   "value": "2",
+   "unit": "year",
+   "role": "notice"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "123|[ ]",
+   "role": "agreement"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": "64|they become due",
+   "at": "64|promptly as they become due"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "at": "65|as soon as may be reasonably practicable"
+  },
+  {
+   "id": "l3",
+   "relation": "before",
+   "anchor": "82|taking any such action and in particular serving any Termination Warning Notice",
+   "at": "82|before taking any such action and in particular serving any Termination Warning Notice"
+  },
+  {
+   "id": "l4",
+   "relation": "before",
+   "anchor": "82|finally taking any action",
+   "at": "82|before finally taking any action"
+  },
+  {
+   "id": "l5",
+   "relation": "before",
+   "anchor": "83|exercising any available remedies >> Funding Agreement",
+   "at": "83|before exercising any available remedies >> Funding Agreement"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "anchor": "84|the Secretary of State providing notification under clause 20A",
+   "at": "84|As soon as possible following the Secretary of State providing notification under clause 20A"
+  },
+  {
+   "id": "l7",
+   "relation": "before",
+   "anchor": "87|the Secretary of State exercises any available remedies under the Funding Agreement",
+   "at": "87|before the Secretary of State exercises any available remedies under the Funding Agreement"
+  },
+  {
+   "id": "l8",
+   "relation": "at_least_before",
+   "times": [
+    "t5"
+   ],
+   "at": "110|not less than two years written notice"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "role": "insured sum",
+   "at": "63|sum which represents the reinstatement value of the Land from time to time"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "36|undertaking",
+   "action": "36|establish and maintain, and to carry on >> Articles of Association",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Stated as part of the consideration."
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "38|agreeing to",
+   "action": "38|make payments to the Company >> Funding Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "Stated as part of the consideration."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "40|undertake",
+   "action": "40|make the Land available >> terms of this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "51|agrees",
+   "action": "52|consider the use of his termination powers as set out in the Funding Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "51|agrees",
+   "action": "53|maintain an open and frank dialogue >> each party’s viewpoint",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "54|shall",
+   "action": "56|interfere with the right of each party to arrange its affairs >> effective and efficient",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "'Nothing shall' interfere. The only place that gives this right."
+  },
+  {
+   "id": "n7",
+   "type": "exemption",
+   "trigger": "54|shall",
+   "action": "57|oblige any party to incur >> under this Agreement",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "'Nothing' is printed apart from 'shall'."
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "54|shall",
+   "action": "59|prevent the Company from teaching >> evidence or enquiry",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "'Nothing shall' prevent. The only place that gives this right."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "62|facilitate any maintenance, upkeep or replacement of any buildings or facilities on the Land by the Company",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "63|keep the Land insured >> from time to time",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "amounts": [
+    "a1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "64|pay the premiums for insurance",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "64|maintain in force the policies of insurance on the Land",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "65|apply the proceeds >> reinstating the Land",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "66|produce to the Secretary of State a copy >> amount of cover",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x6",
+    "x7"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "61|will",
+   "action": "67|knowingly do anything >> void or voidable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "note": "'Not' is printed apart from 'will'."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "68|insure against liability >> occupiers liability",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": "69|may",
+   "action": "69|consent to the Company becoming a member of the Risk Protection Arrangement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p4"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "71|agrees to",
+   "action": "71|comply with any guidance >> used for the Academy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "prohibition",
+   "trigger": "72|agrees not to",
+   "action": "72|give consent to any disposal >> in the Funding Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "74|commits to",
+   "action": "75|acknowledge the Trustees’ and the Diocesan Authority’s right >> Capital Grant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "right",
+   "trigger": "75|right to",
+   "action": "75|consent to the carrying out of any works to Land",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The right the Secretary of State commits to acknowledge."
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "74|commits to",
+   "action": "76|recognise the Trustees’ and the Diocesan Authority’s interest >> such works",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "74|commits to",
+   "action": "77|make any Capital Grant >> behalf of the Company",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "At the Secretary of State's discretion."
+  },
+  {
+   "id": "n24",
+   "type": "right",
+   "trigger": "78|may",
+   "action": "78|require the Company >> Capital Grant",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p4",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "79|agree to",
+   "action": "79|negotiate in good faith >> to be paid",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "82|agrees",
+   "action": "82|notify the Trustees and the Diocesan Authority that he intends to take action giving his reasons for such action",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "82|agrees",
+   "action": "82|allow the Trustees >> failing of the Academy",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "82|will",
+   "action": "82|have due regard to",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "note": "The object is the representations named earlier in the sentence."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "83|will",
+   "action": "83|notify the Diocesan Authority of his concerns",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "84|will",
+   "action": "84|meet to discuss the Secretary of State’s concerns",
+   "bearers": [
+    "p1",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p3"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "84|agrees to",
+   "action": "84|provide any further information on the Relevant Appointee",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "right",
+   "trigger": "85|may",
+   "action": "85|carry out any additional due diligence on the Relevant Appointee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "85|agrees to",
+   "action": "85|act reasonably in co-operating with any requests for assistance by the Secretary of State",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "86|agrees to",
+   "action": "86|share any information of concern with the Diocesan Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "86|agrees to",
+   "action": "86|consult with the Diocesan Authority >> Relevant Appointee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "right",
+   "trigger": "87|may",
+   "action": "87|determine what remedial action to take in respect of that Relevant Appointee",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "88|shall",
+   "action": "88|issue a notice under the Funding Agreement >> information of concern",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x14",
+    "x15",
+    "x16"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "right",
+   "trigger": "89|reserves the right to",
+   "action": "89|exercise any available remedies available to him under the Funding Agreement",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "right",
+   "trigger": "90|is the sole responsibility of",
+   "action": "90|the decision to remove a Relevant Appointee",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Reserves the decision to the Diocesan Authority, so read as a right."
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "92#1|will",
+   "action": "92|consider any proposals within it",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "92#2|will",
+   "action": "92|consider any resource or funding implications",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x19"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "exemption",
+   "trigger": "92|being under any obligation",
+   "action": "92|agree to fund such proposals",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "'Without' is printed apart."
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "93|agrees to",
+   "action": "93|meet the costs of any relevant statutory denominational inspection proposed by the Trustees or Diocesan Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "right",
+   "trigger": "110|may",
+   "action": "110|give not less than two years >> terminate this Agreement",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "111|will",
+   "action": "111|have due regard to any wishes >> Framework Act 1998",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x21"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "114#1|shall",
+   "action": "114|be sent, in the case of a notice >> by the Trustees and Diocesan Authority",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "114#1|shall",
+   "action": "114|in the case of a notice or communication from the Trustees >> by the Secretary of State",
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The verb 'be sent' is shared with the first half of the sentence."
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "115|shall not",
+   "action": "115|enter into any other agreement >> terms of this agreement",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "116|will",
+   "action": "117|treat the conflicting clauses as if they were void and of no effect",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": "116|will",
+   "action": "118|rely on or enforce the conflicting clauses",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "note": "'Not' is printed in the item."
+  },
+  {
+   "id": "n51",
+   "type": "prohibition",
+   "trigger": "116|will",
+   "action": "119|act in accordance with the conflicting clauses",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x22",
+    "x23"
+   ],
+   "note": "'Not' is printed in the item."
+  },
+  {
+   "id": "n52",
+   "type": "exemption",
+   "trigger": "121|shall",
+   "action": "121|be deemed to be liable >> Secretary of State",
+   "bearers": [
+    "p4",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "note": "'None of' is printed apart from 'shall'."
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2",
+    "c28"
+   ],
+   "at": "20|clauses 14 and 28",
+   "note": "There is no clause 14, only 14.1 and 14.2."
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": "23|clause 3.5"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": "26|clause 14"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "33|Annex",
+   "note": "No annex is attached."
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "external": true,
+   "at": "36#1|clause 1.13"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": "36#2|clause 1.13"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "41|clause 10"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": "41|clause 16"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c24"
+   ],
+   "at": "43|clause 24"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c16"
+   ],
+   "at": "45|Clause 16"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1"
+   ],
+   "at": "65|this clause"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c1"
+   ],
+   "at": "69|clause 1(b) to (g)",
+   "note": "Plainly a misprint for clause 14.1(b) to (g)."
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": "70|clause 14"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c20"
+   ],
+   "at": "83|clause 20"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c20A"
+   ],
+   "at": "84|clause 20A"
+  },
+  {
+   "id": "r16",
+   "relation": "notwithstanding",
+   "targets": [
+    "c20D",
+    "c20E"
+   ],
+   "at": "90|clauses 20D and 20E"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": "92|clause 20"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c23A",
+    "c23B",
+    "c23C",
+    "c23D"
+   ],
+   "at": "94|Clauses 23A to 23D",
+   "note": "Drafting note."
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95|clause 1.19"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": "95|clause 1I"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103#1|clause 1.19"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103#1|clause 1I"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103#2|clause 1.19"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "external": true,
+   "at": "103#2|clause 1I"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "external": true,
+   "at": "104|clause 1.19"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "external": true,
+   "at": "104|clause 1I"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": "105|clauses 2.44 and 2.45"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": "105|clauses 2.24 and 2.25"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|clauses 2.44 and 2.45"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "external": true,
+   "at": "106|clauses 2.24 and 2.25"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "external": true,
+   "at": "108|clauses 2.44 and 2.45"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "external": true,
+   "at": "108|clauses 2.24 and 2.25"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "targets": [
+    "c23F"
+   ],
+   "at": "108|clause 23F"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "targets": [
+    "c25"
+   ],
+   "at": "112|clause 25"
+  },
+  {
+   "id": "r35",
+   "relation": "breach_of",
+   "targets": [
+    "c28a"
+   ],
+   "at": "116|clause 28(a)"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "targets": [
+    "c28"
+   ],
+   "at": "121|clause 28"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n49",
+   "at": "116|If the Company, in breach of clause 28(a), enters into such an agreement"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n50",
+   "at": "116|If the Company, in breach of clause 28(a), enters into such an agreement"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n48",
+   "norm": "n51",
+   "at": "116|If the Company, in breach of clause 28(a), enters into such an agreement"
+  }
+ ]
+}

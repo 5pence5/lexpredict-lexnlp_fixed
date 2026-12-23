@@ -17,7 +17,7 @@ from itertools import groupby
 import nltk
 
 from lexnlp.extract.common.annotations.phrase_position_finder import PhrasePositionFinder
-from lexnlp.utils.nltk_models import pos_tag
+from lexnlp.utils.nltk_models import chunk_phrases, pos_tag
 from lexnlp.utils.pos_adjustments import TokenPosTagAdjustment
 
 # Default punctuation to accept
@@ -99,7 +99,7 @@ class NPExtractor:
         pos_tokens = pos_tag(tokens)
         for adjustment in self.token_pos_tag_adjustments:
             pos_tokens = [*map(adjustment, pos_tokens)]
-        chunks = self.chunker.parse(pos_tokens)
+        chunks = chunk_phrases(self.chunker, pos_tokens)
         for tree in chunks.subtrees(filter=lambda t: t.label() == "NP"):
             leaves = self.cleanup_leaves(tree.leaves())
             for np_items in leaves:

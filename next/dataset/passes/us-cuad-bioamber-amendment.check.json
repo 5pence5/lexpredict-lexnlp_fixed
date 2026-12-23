@@ -1,0 +1,16 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 56,
+ "not_shown": [
+  "d7",
+  "l3",
+  "n6"
+ ],
+ "disputed": {
+  "n12": {
+   "why": "\"will be as provided for the original FTEs in Section 2.2\" only says how terms are set, the payment is ordered in Section 2.2, and no payer is named here.",
+   "should": "not a norm"
+  }
+ }
+}

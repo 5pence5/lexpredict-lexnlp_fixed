@@ -39,6 +39,10 @@ class UnsupportedLocaleError(CoreError, ValueError):
     """The kind exists, but not for the locale that was asked for."""
 
 
+class UnknownLanguageError(CoreError, ValueError):
+    """No locale was given, and the text does not settle its language."""
+
+
 class UncalibratedError(CoreError, ValueError):
     """``min_confidence`` was used on results that have no confidence."""
 

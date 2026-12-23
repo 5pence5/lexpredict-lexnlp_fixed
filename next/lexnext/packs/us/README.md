@@ -95,6 +95,24 @@ AI readers. It set eyecite up itself.
 
 So the pack is level with eyecite on full case citations, and clearly better at linking short forms and at statutes.
 
+### After the work on court rules, state codes and named laws
+
+The tables above are from the first version. These are from other excerpts, labelled later by an AI model and
+measured once, with the first version run on the same excerpts for comparison.
+
+| New held-back excerpts | First version | This version | eyecite 2.7.8 |
+|---|---|---|---|
+| Opinions, references found | 284 of 323 (87.9%) | 295 of 323 (91.3%) | 244 of 323 (75.5%) |
+| Opinions, precision | 97.9% | 98.3% | 97.2% |
+| Court rules found | 19 of 43 | 26 of 43 | 0 of 43 |
+| State codes found | 25 of 32 | 29 of 32 | 12 of 32 |
+| Short forms tied to the right source | 24 of 29 | 24 of 29 | 16 of 29 |
+| Contracts, references found | 138 of 165 (83.6%) | 143 of 165 (86.7%) | not measured |
+| Contracts, right law named | 118 of 165 (71.5%) | 122 of 165 (73.9%) | not measured |
+
+On the excerpts used for tuning, the right law rose to 147 of 166 (88.6%), so most of that gain does not carry over
+to new contracts.
+
 Speed on 5.1 million characters of opinions, one core: 0.78 million characters a second, against 0.24 for eyecite
 with Hyperscan and 0.09 with its default tokenizer. The second check also found it about 3 times
 as fast as eyecite with Hyperscan. The first call takes about a third of a second to read the small tables;

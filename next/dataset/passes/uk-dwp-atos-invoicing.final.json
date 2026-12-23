@@ -1,0 +1,1216 @@
+{
+ "clauses": [
+  {
+   "id": "s16",
+   "label": "Schedule 16",
+   "heading": "INVOICING AND PAYMENT PROCEDURES",
+   "at": "1|SCHEDULE 16"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Invoicing",
+   "at": "2|1. Invoicing",
+   "parent": "s16"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Valid Form Invoice for an Invoice Period",
+   "at": "7|2. Valid Form Invoice for an Invoice Period",
+   "parent": "s16"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Invoice Dispute Resolution",
+   "at": "61|3. Invoice Dispute Resolution",
+   "parent": "s16"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Service Credits",
+   "at": "69|4. Service Credits",
+   "parent": "s16"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Other Adjustments",
+   "at": "73|5. Other Adjustments",
+   "parent": "s16"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "heading": "",
+   "at": "3|1.1 The",
+   "parent": "c1"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "heading": "",
+   "at": "8|2.1 A Valid",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "heading": "",
+   "at": "9|2.2 Subject",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "heading": "",
+   "at": "31|2.3 Subject",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "heading": "",
+   "at": "37|2.4 Where",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "heading": "",
+   "at": "38|2.5 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "heading": "",
+   "at": "39|2.6 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "heading": "",
+   "at": "41|2.7 In",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.8",
+   "label": "2.8",
+   "heading": "",
+   "at": "42|2.8 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.9",
+   "label": "2.9",
+   "heading": "",
+   "at": "56|2.9 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.10",
+   "label": "2.10",
+   "heading": "",
+   "at": "57|2.10 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.11",
+   "label": "2.11",
+   "heading": "",
+   "at": "58|2.11 The",
+   "parent": "c2"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "heading": "",
+   "at": "62|3.1 The",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "heading": "",
+   "at": "64|3.2 Any",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "heading": "",
+   "at": "65|3.3 If",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "heading": "",
+   "at": "66|3.4 In",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "heading": "",
+   "at": "67|3.5 Where",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "heading": "",
+   "at": "68|3.6 Notwithstanding",
+   "parent": "c3"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "",
+   "at": "70|4.1 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "",
+   "at": "71|4.2 If",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "heading": "",
+   "at": "72|4.3 The",
+   "parent": "c4"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "heading": "",
+   "at": "74|5.1 The",
+   "parent": "c5"
+  },
+  {
+   "id": "c1.1A",
+   "label": "1.1(A)",
+   "heading": "",
+   "at": "4|(A) in",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1B",
+   "label": "1.1(B)",
+   "heading": "",
+   "at": "5|(B) for",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c1.1C",
+   "label": "1.1(C)",
+   "heading": "",
+   "at": "6|(C) for",
+   "parent": "c1.1"
+  },
+  {
+   "id": "c2.2A",
+   "label": "2.2(A)",
+   "heading": "",
+   "at": "10|(A) Line 1",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2B",
+   "label": "2.2(B)",
+   "heading": "",
+   "at": "14|(B) Line 2",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2C",
+   "label": "2.2(C)",
+   "heading": "",
+   "at": "15|(C) Line 3",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2D",
+   "label": "2.2(D)",
+   "heading": "",
+   "at": "18|(D) Line 4",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2E",
+   "label": "2.2(E)",
+   "heading": "",
+   "at": "23|(E) Line 5",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2F",
+   "label": "2.2(F)",
+   "heading": "",
+   "at": "26|(F) Line 6",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2G",
+   "label": "2.2(G)",
+   "heading": "",
+   "at": "27|(G) Line 7",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2H",
+   "label": "2.2(H)",
+   "heading": "",
+   "at": "28|(H) Line 8",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2I",
+   "label": "2.2(I)",
+   "heading": "",
+   "at": "29|(I) Line 9",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.2J",
+   "label": "2.2(J)",
+   "heading": "",
+   "at": "30|(J) Line 10",
+   "parent": "c2.2"
+  },
+  {
+   "id": "c2.3A",
+   "label": "2.3(A)",
+   "heading": "",
+   "at": "32|(A) Line 1",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3B",
+   "label": "2.3(B)",
+   "heading": "",
+   "at": "33|(B) Line 2",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3C",
+   "label": "2.3(C)",
+   "heading": "",
+   "at": "34|(C) Line 3",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3D",
+   "label": "2.3(D)",
+   "heading": "",
+   "at": "35|(D) Line 4",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.3E",
+   "label": "2.3(E)",
+   "heading": "",
+   "at": "36|(E) Line 5",
+   "parent": "c2.3"
+  },
+  {
+   "id": "c2.8A",
+   "label": "2.8(A)",
+   "heading": "",
+   "at": "44|(A) Valid",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8B",
+   "label": "2.8(B)",
+   "heading": "",
+   "at": "45|(B) details",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8C",
+   "label": "2.8(C)",
+   "heading": "",
+   "at": "46|(C) Service",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8D",
+   "label": "2.8(D)",
+   "heading": "",
+   "at": "47|(D) KPIs",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8E",
+   "label": "2.8(E)",
+   "heading": "",
+   "at": "48|(E) reconciliation",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8F",
+   "label": "2.8(F)",
+   "heading": "",
+   "at": "49|(F) milestones",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8G",
+   "label": "2.8(G)",
+   "heading": "",
+   "at": "50|(G) number",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8H",
+   "label": "2.8(H)",
+   "heading": "",
+   "at": "51|(H) number",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8I",
+   "label": "2.8(I)",
+   "heading": "",
+   "at": "52|(I) bonus",
+   "parent": "c2.8"
+  },
+  {
+   "id": "c2.8I1",
+   "label": "2.8(I)(1)",
+   "heading": "",
+   "at": "53|(1) Continuous",
+   "parent": "c2.8I"
+  },
+  {
+   "id": "c2.8I2",
+   "label": "2.8(I)(2)",
+   "heading": "",
+   "at": "54|(2) gainshare",
+   "parent": "c2.8I"
+  },
+  {
+   "id": "c2.8I3",
+   "label": "2.8(I)(3)",
+   "heading": "",
+   "at": "55|(3) adjustments",
+   "parent": "c2.8I"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CONTRACTOR",
+   "kind": "company",
+   "role": "CONTRACTOR",
+   "at": "3|CONTRACTOR",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "AUTHORITY",
+   "kind": "public_body",
+   "role": "AUTHORITY",
+   "at": "8|AUTHORITY",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5#1|Invoice Period",
+   "meaning": "5|each month"
+  },
+  {
+   "id": "d3",
+   "term": "8|Valid Form Invoice",
+   "meaning": "8|an invoice produced and submitted to the AUTHORITY >> Schedule 15 (Charges)"
+  },
+  {
+   "id": "d2",
+   "term": "74|Operations Board",
+   "meaning": "74|as defined in Schedule 13 Governance & Reporting",
+   "note": "Defined in a schedule that isn't attached."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "37|Where any liquidated damages >> are payable"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "38|if the United Kingdom joins the European Monetary Union"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "38|provided always that the exchange rate >> has been fixed"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "39|other than any payment withheld under paragraph 3 below"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "58|provided that it meets the format described at paragraphs 2.2 or 2.3 above"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "65|If any issue or discrepancy remains unresolved"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "66|In relation to an invoice based on achievement of milestone",
+   "note": "Says which invoices the right covers."
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "67|Where it is subsequently agreed or determined that the amount in dispute is payable by the AUTHORITY"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": "68|where Service Credits and/or gainshare have been agreed >> Schedule 15 (Charges)"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "71|If Service Credits are payable"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": "38|three (3) month’s"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "57|five (5) Working Days"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "59|thirty >> (30) days"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "62|five (5) Working Days"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "63|three (3) Working Days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "67|thirty (30) days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "72|30 days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": "5|end of each month",
+   "at": "5|at the end of each month"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": "6|achievement of that milestone",
+   "at": "6|upon achievement of that milestone"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": "38|upon giving three (3) month’s Notice"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": "57|date of receipt of the invalid invoice",
+   "at": "57|within five (5) Working Days of the date of receipt of the invalid invoice"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": "60|date of receipt of the Valid Form Invoice",
+   "at": "59|within thirty >> Valid Form Invoice"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": "62|date of receipt of the Invoice Generation Pack",
+   "at": "62|within five (5) Working Days from the date of receipt of the Invoice Generation Pack"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": "63|the AUTHORITY raising the issue or discrepancy",
+   "at": "63|within three (3) Working Days of the AUTHORITY raising the issue or discrepancy"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "67|date of such agreement or determination",
+   "at": "67|within thirty (30) days of the date of such agreement or determination"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": "72|receipt of the initial Valid Form Invoices",
+   "at": "72|within 30 days of receipt of the initial Valid Form Invoices"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "3|shall",
+   "action": "3|submit correctly formatted invoices relating to the provision of the Services",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "note": "Items (A) to (C) give the form and timing of one act."
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "9|shall",
+   "action": "9|on every occasion contain the following line item headings >> of the applicable Charges",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "31|shall",
+   "action": "31|on every occasion contain the following line item headings >> of the applicable Charges",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "37|shall",
+   "action": "37|be detailed in the Valid Form Invoice in full under an additional and appropriate line item heading",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "38#1|shall",
+   "action": "38|only submit invoices to the AUTHORITY denominated in sterling",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": "38|be entitled to",
+   "action": "38|require the CONTRACTOR at no additional charge >> EC Regulation number 1103/97",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "39|may",
+   "action": "39|claim interest on any late payments under this Schedule 16",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "41|shall",
+   "action": "41|submit to the AUTHORITY an Invoice Generation Pack",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "43#2|shall",
+   "action": "43|include at least the following elements",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": "56|shall be entitled to",
+   "action": "56|reject any invoice received from the CONTRACTOR >> Invoice Generation Pack",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "57|shall",
+   "action": "57|use all reasonable endeavours to notify >> in writing or by e-mail",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "58|will",
+   "action": "58|authorise a Valid Form Invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "59|shall",
+   "action": "59|make payment in full to the CONTRACTOR",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "62|must",
+   "action": "62|raise any issues or discrepancies arising from an invoice in writing or by e-mail with the CONTRACTOR",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "63#1|shall",
+   "action": "63|be discussed with the CONTRACTOR",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "63#2|shall",
+   "action": "63|use their Schedule 16 >> in good faith",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A page header is printed inside the sentence."
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|be corrected",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Bearer read from who issues the invoice."
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|the Valid Form Invoice and Invoice Generation Pack resubmitted",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": "65|shall have the right to",
+   "action": "65|withhold from the payment of the invoice the amount which has remained in dispute",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "65#2|shall",
+   "action": "65|use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": "66|may",
+   "action": "66|withhold payment for any element of the Charges which it reasonably believes to be incorrect or unsubstantiated whilst paying the balance of the invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "66|shall",
+   "action": "66|use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "67|will",
+   "action": "67|pay such amount",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": "68|cannot",
+   "action": "68|be amended",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "71|shall",
+   "action": "71|deduct the amount of the Service Credits >> agreed with the AUTHORITY",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "72|shall not",
+   "action": "72|delay the payment of a Valid Form Invoice",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "72#2|shall",
+   "action": "72|pay the amount invoiced",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "72|will",
+   "action": "72|be dealt with by way of credit notes or as an additional invoice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "Bearer read from who issues invoices and credit notes."
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "74#2|will",
+   "action": "74|take into account and agree a reconciliation >> provision of the Services",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "s16"
+   ],
+   "at": "8|this Schedule 16"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": "8|Schedule 15"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "9|paragraph 2.4"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": "27|Schedule 15"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": "31|paragraph 2.4"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": "35|Schedule 15"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "s16"
+   ],
+   "at": "39|this Schedule 16"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "39|paragraph 3"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": "42|Schedule 15"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2",
+    "c2.3"
+   ],
+   "at": "58|paragraphs 2.2 or 2.3"
+  },
+  {
+   "id": "r11",
+   "relation": "subject_to",
+   "targets": [
+    "c2.11"
+   ],
+   "at": "58|this paragraph 2.11"
+  },
+  {
+   "id": "r12",
+   "relation": "subject_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": "58#2|paragraph >> 3.2"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "64|paragraph 3.1"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c3.1"
+   ],
+   "at": "68|paragraph 3.1"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": "68|Schedule 4"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": "68|Schedule 15"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": "70|Schedule 4"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": "70|Schedule 15"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": "74|Schedule 13"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n11",
+   "at": "56|which is not a Valid Form Invoice with an Invoice Generation Pack"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "at": "56|which is not a Valid Form Invoice with an Invoice Generation Pack"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n14",
+   "norm": "n8",
+   "at": "39|any late payments under this Schedule 16"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n24",
+   "norm": "n8",
+   "at": "39|any late payments under this Schedule 16"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n29",
+   "norm": "n8",
+   "at": "39|any late payments under this Schedule 16"
+  }
+ ],
+ "notes": "The text is one schedule of a larger contract. Other schedules it cites are references with no target."
+}

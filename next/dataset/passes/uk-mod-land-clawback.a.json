@@ -1,0 +1,2311 @@
+{
+ "clauses": [
+  {
+   "id": "ccov",
+   "label": "(2)",
+   "heading": "Clawback covenant",
+   "at": "1|(2) Clawback covenant"
+  },
+  {
+   "id": "cS",
+   "label": "Schedule",
+   "heading": "Clawback Provisions",
+   "at": "2|THE SCHEDULE"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "",
+   "at": "4|1.",
+   "parent": "cS"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "",
+   "at": "25|2.",
+   "parent": "cS"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "",
+   "at": "26|3.",
+   "parent": "cS"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "",
+   "at": "27|4.",
+   "parent": "cS"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "",
+   "at": "30|5.",
+   "parent": "cS"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "",
+   "at": "31|6.",
+   "parent": "cS"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "",
+   "at": "32|7.",
+   "parent": "cS"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "",
+   "at": "51|8.",
+   "parent": "cS"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "",
+   "at": "52|9.",
+   "parent": "cS"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "",
+   "at": "53|10.",
+   "parent": "cS"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "",
+   "at": "54|11.",
+   "parent": "cS"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "",
+   "at": "57|12.",
+   "parent": "cS"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "",
+   "at": "59|13.",
+   "parent": "cS"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "",
+   "at": "61|14.",
+   "parent": "cS"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "",
+   "at": "67|15.",
+   "parent": "cS"
+  },
+  {
+   "id": "c1Da",
+   "label": "1 “Disposition”(a)",
+   "heading": "",
+   "at": "9|(a) a mowing",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Db",
+   "label": "1 “Disposition”(b)",
+   "heading": "",
+   "at": "10|(b) a mortgage",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Ma",
+   "label": "1 “Market Value”(a)",
+   "heading": "",
+   "at": "14|(a)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Mb",
+   "label": "1 “Market Value”(b)",
+   "heading": "",
+   "at": "15|(b)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Mc",
+   "label": "1 “Market Value”(c)",
+   "heading": "",
+   "at": "16|(c)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Md",
+   "label": "1 “Market Value”(d)",
+   "heading": "",
+   "at": "17|(d)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Me",
+   "label": "1 “Market Value”(e)",
+   "heading": "",
+   "at": "18|(e)",
+   "parent": "c1"
+  },
+  {
+   "id": "c1Mf",
+   "label": "1 “Market Value”(f)",
+   "heading": "",
+   "at": "19|(f)",
+   "parent": "c1"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "heading": "",
+   "at": "28|4.1",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "heading": "",
+   "at": "29|4.2",
+   "parent": "c4"
+  },
+  {
+   "id": "c6(a)",
+   "label": "6(a)",
+   "heading": "",
+   "at": "31|(a) any sum",
+   "parent": "c6"
+  },
+  {
+   "id": "c6(b)",
+   "label": "6(b)",
+   "heading": "",
+   "at": "31|(b) any monetary",
+   "parent": "c6"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "heading": "",
+   "at": "33|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.2",
+   "label": "7.2",
+   "heading": "",
+   "at": "34|7.2",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.3",
+   "label": "7.3",
+   "heading": "",
+   "at": "35|7.3",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.4",
+   "label": "7.4",
+   "heading": "",
+   "at": "36|7.4",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.5",
+   "label": "7.5",
+   "heading": "",
+   "at": "37|7.5",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.6",
+   "label": "7.6",
+   "heading": "",
+   "at": "38|7.6",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.7",
+   "label": "7.7",
+   "heading": "",
+   "at": "39|7.7 If",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.8",
+   "label": "7.8",
+   "heading": "",
+   "at": "40|7.8",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.9",
+   "label": "7.9",
+   "heading": "",
+   "at": "45|7.9",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.10",
+   "label": "7.10",
+   "heading": "",
+   "at": "46|7.10",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.11",
+   "label": "7.11",
+   "heading": "",
+   "at": "47|7.11",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.12",
+   "label": "7.12",
+   "heading": "",
+   "at": "48|7.12",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.13",
+   "label": "7.13",
+   "heading": "",
+   "at": "49|7.13",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.14",
+   "label": "7.14",
+   "heading": "",
+   "at": "50|7.14",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.8(i)",
+   "label": "7.8(i)",
+   "heading": "",
+   "at": "41|(i)",
+   "parent": "c7.8"
+  },
+  {
+   "id": "c7.8(ii)",
+   "label": "7.8(ii)",
+   "heading": "",
+   "at": "42|(ii)",
+   "parent": "c7.8"
+  },
+  {
+   "id": "c7.8(iii)",
+   "label": "7.8(iii)",
+   "heading": "",
+   "at": "43|(iii)",
+   "parent": "c7.8"
+  },
+  {
+   "id": "c7.8(iv)",
+   "label": "7.8(iv)",
+   "heading": "",
+   "at": "44|(iv)",
+   "parent": "c7.8"
+  },
+  {
+   "id": "c11.1",
+   "label": "11.1",
+   "heading": "",
+   "at": "55|11.1",
+   "parent": "c11"
+  },
+  {
+   "id": "c11.2",
+   "label": "11.2",
+   "heading": "",
+   "at": "56|11.2",
+   "parent": "c11"
+  },
+  {
+   "id": "c14.1",
+   "label": "14.1",
+   "heading": "",
+   "at": "62|14.1",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.2",
+   "label": "14.2",
+   "heading": "",
+   "at": "63|14.2",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.3",
+   "label": "14.3",
+   "heading": "",
+   "at": "64|14.3",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.4",
+   "label": "14.4",
+   "heading": "",
+   "at": "65|14.4",
+   "parent": "c14"
+  },
+  {
+   "id": "c14.5",
+   "label": "14.5",
+   "heading": "",
+   "at": "66|14.5",
+   "parent": "c14"
+  },
+  {
+   "id": "c15.1",
+   "label": "15.1",
+   "heading": "",
+   "at": "68|15.1",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.2",
+   "label": "15.2",
+   "heading": "",
+   "at": "69|15.2",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.3",
+   "label": "15.3",
+   "heading": "",
+   "at": "70|15.3",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.4",
+   "label": "15.4",
+   "heading": "",
+   "at": "71|15.4",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.5",
+   "label": "15.5",
+   "heading": "",
+   "at": "72|15.5",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.6",
+   "label": "15.6",
+   "heading": "",
+   "at": "73|15.6",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.7",
+   "label": "15.7",
+   "heading": "",
+   "at": "74|15.7",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.8",
+   "label": "15.8",
+   "heading": "",
+   "at": "75|15.8",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.9",
+   "label": "15.9",
+   "heading": "",
+   "at": "76|15.9",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.10",
+   "label": "15.10",
+   "heading": "",
+   "at": "77|15.10",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.11",
+   "label": "15.11",
+   "heading": "",
+   "at": "82|15.11",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.12",
+   "label": "15.12",
+   "heading": "",
+   "at": "83|15.12",
+   "parent": "c15"
+  },
+  {
+   "id": "c15.10(i)",
+   "label": "15.10(i)",
+   "heading": "",
+   "at": "78|(i)",
+   "parent": "c15.10"
+  },
+  {
+   "id": "c15.10(ii)",
+   "label": "15.10(ii)",
+   "heading": "",
+   "at": "79|(ii)",
+   "parent": "c15.10"
+  },
+  {
+   "id": "c15.10(iii)",
+   "label": "15.10(iii)",
+   "heading": "",
+   "at": "80|(iii)",
+   "parent": "c15.10"
+  },
+  {
+   "id": "c15.10(iv)",
+   "label": "15.10(iv)",
+   "heading": "",
+   "at": "81|(iv)",
+   "parent": "c15.10"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Transferor",
+   "kind": "other",
+   "at": "2#1|Transferor",
+   "role": "Transferor",
+   "not_in": [
+    "willing Transferor"
+   ],
+   "note": "Template: the name is not given."
+  },
+  {
+   "id": "p2",
+   "name": "Transferee",
+   "kind": "other",
+   "at": "2#1|Transferee",
+   "role": "Transferee",
+   "not_in": [
+    "willing Transferee"
+   ],
+   "note": "Template: the name is not given."
+  },
+  {
+   "id": "p3",
+   "name": "Expert",
+   "kind": "person",
+   "at": "31#1|Expert",
+   "role": "Expert",
+   "note": "Appointed to settle disputes; given duties and rights by label."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "2#1|Clawback Provisions",
+   "meaning": "2#2|the planning clawback clauses set out in the Schedule to this Transfer"
+  },
+  {
+   "id": "d2",
+   "term": "5|Base Value",
+   "meaning": "5|the Market Value >> Planning Permission"
+  },
+  {
+   "id": "d3",
+   "term": "6|Clawback Period",
+   "meaning": "6|the period ending with >> have been finally disposed of"
+  },
+  {
+   "id": "d4",
+   "term": "6|potential Trigger Event",
+   "meaning": "6|any application is made >> by the Termination Date"
+  },
+  {
+   "id": "d5",
+   "term": "7|Development",
+   "meaning": "7|the meaning given in TCPA 1990"
+  },
+  {
+   "id": "d6",
+   "term": "8|Disposition",
+   "meaning": "8|a conveyance, transfer >> mortgage and charge"
+  },
+  {
+   "id": "d7",
+   "term": "8|dispose of",
+   "meaning": "8|a corresponding meaning"
+  },
+  {
+   "id": "d8",
+   "term": "8|disposal of",
+   "meaning": "8|a corresponding meaning"
+  },
+  {
+   "id": "d9",
+   "term": "11|Enhanced Value",
+   "meaning": "11|the Market Value of >> to or from the Property"
+  },
+  {
+   "id": "d10",
+   "term": "12|Finally disposed of",
+   "meaning": "12|that all time limits >> have finally expired"
+  },
+  {
+   "id": "d11",
+   "term": "13|Market Value",
+   "meaning": "13|the estimated amount >> fully reinstated"
+  },
+  {
+   "id": "d12",
+   "term": "20|Planning Acts",
+   "meaning": "20|the meaning given in TCPA 1990"
+  },
+  {
+   "id": "d13",
+   "term": "21|Planning Permission",
+   "meaning": "21|the meaning given in TCPA 1990"
+  },
+  {
+   "id": "d14",
+   "term": "22|TCPA 1990",
+   "meaning": "22|the Town and Country Planning Act 1990"
+  },
+  {
+   "id": "d15",
+   "term": "23|Termination Date",
+   "meaning": "23|[…insert…] years from the date hereof"
+  },
+  {
+   "id": "d16",
+   "term": "24#1|Trigger Event",
+   "meaning": "24|the grant of Planning Permission"
+  },
+  {
+   "id": "d17",
+   "term": "31#1|Expert",
+   "meaning": "31|an independent person",
+   "party": "p3"
+  },
+  {
+   "id": "d18",
+   "term": "34#1|Appointing Authority",
+   "meaning": "34|the President for the time being of the Royal Institution of Chartered Surveyors"
+  },
+  {
+   "id": "d19",
+   "term": "41|directions meeting",
+   "meaning": "41|a meeting"
+  },
+  {
+   "id": "d20",
+   "term": "56|1925 Act",
+   "meaning": "56|the Law of Property Act 1925"
+  },
+  {
+   "id": "d21",
+   "term": "68#1|Property",
+   "meaning": "68|any part of the Property",
+   "note": "Only an inclusion; nothing else defines the term here."
+  },
+  {
+   "id": "d22",
+   "term": "69#1|Transferee",
+   "meaning": "69|the Transferee’s successors in title",
+   "party": "p2",
+   "note": "Only an inclusion; nothing else defines the term here."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "25|if and so often as any Trigger Event occurs >> expiry of the Clawback Period"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "26|If any Planning Permission >> other than the Transferee"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": "26|until either that permission >> first happen"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": "26|save that this paragraph >> encouragement of the Transferee"
+  },
+  {
+   "id": "x5",
+   "kind": "exception",
+   "at": "26|where the Transferee enters >> to the Trigger Event",
+   "note": "The second case in which the paragraph does not apply."
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": "30|if the Trigger Event does not occur >> in the occurrence of the Trigger Event"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "31|If the parties are unable to agree >> with this agreement"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "34|If within 21 days >> appointed as the Expert"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": "36|In the event that >> within 14 days"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "37|unless he is a chartered surveyor of more than 7 years standing"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": "39|If any such disclosure is made"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "39|in which case",
+   "note": "Refers to a party objecting."
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "40|Upon the person appointed as Expert >> disclosure made by the Expert"
+  },
+  {
+   "id": "x14",
+   "kind": "exception",
+   "at": "48|Save for submissions made orally >> parties are present"
+  },
+  {
+   "id": "x15",
+   "kind": "exception",
+   "at": "49|unless all parties have had notice >> attend such meeting"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "50|In the event that >> or otherwise)"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "51|If any sum >> it became payable"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "52|if there is a reference to determine a dispute pursuant to paragraph 6 above"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "53|on any Disposition prior to the expiry of the Clawback Period"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "54|when required to do so by the Transferor"
+  },
+  {
+   "id": "x21",
+   "kind": "exception",
+   "at": "58|without the consent in writing of the Transferor"
+  },
+  {
+   "id": "x22",
+   "kind": "exception",
+   "at": "59|unless otherwise requested by the Transferor"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": "61|subject as the case may be to reimbursement >> release novation or consent"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "62|if the disponee >> from the disponee"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "64|if as part of any freehold disposition >> the terms of this schedule"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "65|subject to the Transferee indemnifying him in respect of all such matters"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "66|upon written request to do so by the Transferee"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "82|if any VAT is chargeable >> pursuant to this Schedule"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "82|on receipt of a valid VAT invoice"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "unit": "year",
+   "role": "period",
+   "at": "23|[…insert…] years"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "7",
+   "unit": "year",
+   "role": "other",
+   "at": "37|7 years"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "80",
+   "unit": "year",
+   "role": "period",
+   "at": "76|80 years"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "25|3 months"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30#1|7 days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "30#2|7 days"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "34#1|21 days"
+  },
+  {
+   "id": "t8",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "34#2|21 days"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "35|14 days"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "36|14 days"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": "39|7 days"
+  },
+  {
+   "id": "t12",
+   "kind": "duration",
+   "value": "21",
+   "unit": "day",
+   "role": "deadline",
+   "at": "40|21 days"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline",
+   "at": "41|14 days"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline",
+   "at": "42|3 months"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "value": "2",
+   "unit": "month",
+   "role": "deadline",
+   "at": "51|2 months"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "value": "30",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": "63|30 working days"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "at": "2|after the date hereof",
+   "anchor": "2|date hereof"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "at": "25|on the first day after the expiry of 3 months from and including the Trigger Event",
+   "anchor": "25#2|Trigger Event",
+   "times": [
+    "t4"
+   ]
+  },
+  {
+   "id": "l3",
+   "relation": "within",
+   "at": "30|forthwith (and in any event within 7 days) upon the happening of any Trigger Event",
+   "anchor": "30|happening of any Trigger Event",
+   "times": [
+    "t5"
+   ]
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": "30#2|forthwith (and in any event within 7 days) >> actual notice of the Transferee",
+   "anchor": "30|such Trigger Event coming to the actual notice of the Transferee",
+   "times": [
+    "t6"
+   ]
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": "30|during the Clawback Period",
+   "anchor": "30|Clawback Period"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "at": "34|within 21 days from the service of the notice",
+   "anchor": "34|service of the notice",
+   "times": [
+    "t7"
+   ],
+   "note": "Sits inside the condition."
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "34|within 21 days of receipt of the request by the Appointing Authority",
+   "anchor": "34|receipt of the request by the Appointing Authority",
+   "times": [
+    "t8"
+   ],
+   "note": "Limits the appointment that is asked for."
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "35|within 14 days",
+   "times": [
+    "t9"
+   ]
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "36|within 14 days",
+   "times": [
+    "t10"
+   ],
+   "note": "Sits inside the condition."
+  },
+  {
+   "id": "l10",
+   "relation": "until",
+   "at": "36|until a person so identified >> accept the appointment",
+   "anchor": "36|a person so identified >> accept the appointment"
+  },
+  {
+   "id": "l11",
+   "relation": "on",
+   "at": "38|at the time of confirming that he is willing and able to accept such appointment",
+   "anchor": "38|confirming that he is willing and able to accept such appointment"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "39|within 7 days",
+   "times": [
+    "t11"
+   ]
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "at": "40|within 21 days of the Expert confirming his willingness and ability to act",
+   "anchor": "40|Expert confirming his willingness and ability to act",
+   "times": [
+    "t12"
+   ]
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "41|not later than 14 days after the confirmation of his appointment",
+   "anchor": "41|confirmation of his appointment",
+   "times": [
+    "t13"
+   ]
+  },
+  {
+   "id": "l15",
+   "relation": "after",
+   "at": "42|as soon as reasonably practicable after receipt >> consider necessary",
+   "anchor": "42|receipt of all written >> consider necessary"
+  },
+  {
+   "id": "l16",
+   "relation": "within",
+   "at": "42|within 3 months of the directions meeting",
+   "anchor": "42|directions meeting",
+   "times": [
+    "t14"
+   ]
+  },
+  {
+   "id": "l17",
+   "relation": "on",
+   "at": "48|simultaneously"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "51|within 2 months of the date upon which it became payable",
+   "anchor": "51|date upon which it became payable",
+   "times": [
+    "t15"
+   ],
+   "note": "Sits inside the condition."
+  },
+  {
+   "id": "l19",
+   "relation": "until",
+   "at": "51|from the date upon which it became due until it is paid",
+   "anchor": "51|it is paid"
+  },
+  {
+   "id": "l20",
+   "relation": "on",
+   "at": "52|on the payment date fixed by the terms of paragraph 2 above",
+   "anchor": "52|payment date fixed by the terms of paragraph 2 above"
+  },
+  {
+   "id": "l21",
+   "relation": "after",
+   "at": "52|from that date",
+   "anchor": "52|that date"
+  },
+  {
+   "id": "l22",
+   "relation": "before",
+   "at": "53|prior to the expiry of the Clawback Period",
+   "anchor": "53|expiry of the Clawback Period",
+   "note": "Sits inside the condition."
+  },
+  {
+   "id": "l23",
+   "relation": "during",
+   "at": "58|so long as this security continues",
+   "anchor": "58|this security continues"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": "63|within 30 working days from the date of any written request to do so",
+   "anchor": "63|date of any written request to do so",
+   "times": [
+    "t16"
+   ]
+  },
+  {
+   "id": "l25",
+   "relation": "after",
+   "at": "66|after the end of the Clawback Period",
+   "anchor": "66|end of the Clawback Period"
+  },
+  {
+   "id": "l26",
+   "relation": "after",
+   "at": "75|at any time after payment >> in paying the same",
+   "anchor": "75|payment of the money >> in paying the same"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "formula",
+   "at": "25|50% of the difference >> Base Value of the Property",
+   "role": "share"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "at": "25|50%",
+   "value": "50",
+   "role": "share",
+   "base": "25|the difference >> Base Value of the Property"
+  },
+  {
+   "id": "a3",
+   "kind": "rate",
+   "at": "51|4 % above the base rate from time to time of Royal Bank of Scotland plc",
+   "value": "4",
+   "role": "interest",
+   "base": "51|that sum",
+   "note": "Margin over a base rate; the period is not stated."
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "at": "82|an amount equal to that VAT",
+   "role": "tax"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "2|will",
+   "action": "2|observe and perform the Clawback Provisions",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": "25|will",
+   "action": "25|on each such occasion pay >> Base Value of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": "26#1|shall not",
+   "action": "26|become payable",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "30|covenants with the Transferor to",
+   "action": "30|notify him",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "30|covenants to",
+   "action": "30|notify the Transferor",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "action": "30|takes reasonable steps >> actual knowledge has occurred",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Written in the present tense after \"Provided Always that\", so there is no trigger word."
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "30|shall",
+   "action": "30|be sent to the Transferor by recorded delivery post to [ ADDRESS OF TRANSFEROR ]",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "31#1|shall",
+   "action": "31|be referred to an independent person",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "31#2|shall",
+   "action": "31|act as an Expert and not as an arbitrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "33#1|shall",
+   "action": "33|give notice to that effect to the other party",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party wants the appointment."
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "33#2|shall",
+   "action": "33|give details of the matters >> to an Expert",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Falls on whichever party wants the appointment."
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": "34|may",
+   "action": "34|apply to the President >> request by the Appointing Authority",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "deadlines": [
+    "l6",
+    "l7"
+   ],
+   "note": "Held by the party who gave the notice."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "35|shall",
+   "action": "35|confirm within 14 days whether or not he is willing and able to accept the appointment",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "right",
+   "trigger": "36|may",
+   "action": "36|request the Appointing Authority to suggest an alternative appointment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l9",
+    "l10"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "prohibition",
+   "trigger": "37|shall",
+   "action": "37|be appointed to act as an Expert under this agreement",
+   "conditions": [
+    "x10"
+   ],
+   "note": "\"No person shall be appointed\": the text does not say who is bound, the parties or the Appointing Authority."
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|disclose to all parties any contact or relationship with any party to the dispute",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": "38|shall",
+   "action": "38|disclose to the parties any duty or interest >> to determine",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "right",
+   "trigger": "39|may",
+   "action": "39|object to the appointment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l12"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "39#1|shall",
+   "action": "39|be repeated",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x11",
+    "x12"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "prohibition",
+   "trigger": "39#2|shall",
+   "action": "39|be appointed an Expert under this agreement >> associated with any party to the dispute",
+   "note": "\"No person shall be appointed\": the text does not say who is bound."
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "40|shall",
+   "action": "40|jointly send a letter to the Expert containing the terms of his appointment",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l13"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "41#1|shall",
+   "action": "41|call the parties to a meeting",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l14"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "41#2|shall",
+   "action": "41|give directions as to the future conduct of the matter",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "41#3|shall",
+   "action": "41|from time to time give such further directions as he shall see fit",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "42#1|shall",
+   "action": "42|make his determination",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l15"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "42#3|shall",
+   "action": "42|endeavour to issue his decision",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "right",
+   "trigger": "43|shall be entitled to",
+   "action": "43|obtain such independent legal or other expert advice as he may reasonably require",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": "43#2|may",
+   "action": "43|obtain such secretarial assistance as is reasonably necessary",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": "44|shall",
+   "action": "44|give full written reasons for his determination",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": "45#1|shall",
+   "action": "45|act as an expert and not as an arbitrator",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "right",
+   "trigger": "47|shall be entitled to",
+   "action": "47|order that the costs >> he thinks fit",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "48#1|shall",
+   "action": "48|be made in writing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x14"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "48#2|shall",
+   "action": "48|be provided simultaneously to all other parties",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "prohibition",
+   "trigger": "49|shall",
+   "action": "49|take place",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "note": "\"No meeting between the Expert and a party shall take place\"."
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "50#2|shall",
+   "action": "50|be repeated",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|pay interest on that sum at the rate of 4 % >> Bank of Scotland plc",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "deadlines": [
+    "l18",
+    "l19"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "52#2|shall",
+   "action": "52|be payable (or be deemed to have become payable)",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "52#3|shall",
+   "action": "52|be payable under paragraph 8 above",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "53|will",
+   "action": "53|procure that the disponee >> may reasonably require hereto",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "54|undertakes",
+   "action": "55|do all things necessary >> H.M. Land Registry",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "54|undertakes",
+   "action": "56|execute and deliver to the Transferor >> become payable hereunder",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x20"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "prohibition",
+   "trigger": "58|will not",
+   "action": "58|dispose of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "prohibition",
+   "trigger": "58|will not",
+   "action": "58|cause or allow any person >> as the proprietor of the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "59#1|will",
+   "action": "59|do all things necessary to enable a restriction >> at the Land Registry",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "59#2|will",
+   "action": "59|apply to the Chief Land Registrar >> in the following terms",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x22"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": "62|not to",
+   "action": "62|withhold consent to the registration of a disposition of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x24"
+   ],
+   "note": "Opens with \"The Transferor covenants\" in the lead-in."
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "61|covenants",
+   "action": "63|provide within 30 working days >> on the part of the disponee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "deadlines": [
+    "l24"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "64#1|shall",
+   "action": "64|enter into a Novation Deed >> set out in paragraph 10 above",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x25"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|as mortgagee consent to and join in >> constructed on the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x26"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|apply for the withdrawal of the restriction entered against the title to the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23",
+    "x27"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "exemption",
+   "trigger": "71#2|shall",
+   "action": "71|any sum become payable (or repayable) by the Transferor to the Transferee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "\"in no circumstances shall any sum become payable\"."
+  },
+  {
+   "id": "n52",
+   "type": "right",
+   "trigger": "75|may",
+   "action": "75|be exercised",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "note": "The power to appoint a receiver; the holder is the chargee, the Transferor."
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "77|shall",
+   "action": "77|pay the Transferor 's reasonable legal >> consent to each Disposal",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": "82#1|shall",
+   "action": "82|pay the Transferor an amount equal to that VAT",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x28",
+    "x29"
+   ],
+   "amounts": [
+    "a4"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "subject_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "2#1|the Schedule to this Transfer"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "2#2|the Schedule to this Transfer"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "4|this Schedule"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "17|this Schedule"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "25|paragraph 3"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "26|the preceding paragraph"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "26#1|this paragraph"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "26#2|this paragraph"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "27|paragraph 3"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c5"
+   ],
+   "at": "30|this paragraph"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "32|the preceding paragraph"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c7.1",
+    "c7.2",
+    "c7.3",
+    "c7.4",
+    "c7.5",
+    "c7.6"
+   ],
+   "at": "39|sub- paragraphs 7.1 to 7.6"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c7.1",
+    "c7.2",
+    "c7.3",
+    "c7.4",
+    "c7.5",
+    "c7.6"
+   ],
+   "at": "50|sub- paragraphs 7.1 to 7.6"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "targets": [
+    "c7"
+   ],
+   "at": "45|this paragraph",
+   "note": "The Schedule calls its top-level items paragraphs, so this is paragraph 7."
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "targets": [
+    "c6"
+   ],
+   "at": "52|paragraph 6"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "52#1|paragraph 2"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": "52#2|paragraph 2"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": "52|paragraph 8"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "53|this Schedule"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "at": "53|the Annex",
+   "note": "The Annex is not attached."
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1",
+    "c14.2"
+   ],
+   "at": "57|sub-paragraphs >> 14.2"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "targets": [
+    "c10",
+    "c12"
+   ],
+   "at": "60|paragraphs 10 and 12 of the Schedule to the Transfer"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "62|paragraph 10"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1"
+   ],
+   "at": "63|sub paragraph 14.1"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "c14.1"
+   ],
+   "at": "64|sub paragraph 14.1"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "64|this schedule"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": "64|paragraph 10"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "67|this Schedule"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "76|this Schedule"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "82#1|this Schedule"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "82#2|this Schedule"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "83|this Schedule"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n36",
+   "at": "51|any sum which has become due hereunder is not paid >> it became payable"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n2",
+   "norm": "n52",
+   "at": "75|default has been made in paying the same"
+  }
+ ]
+}

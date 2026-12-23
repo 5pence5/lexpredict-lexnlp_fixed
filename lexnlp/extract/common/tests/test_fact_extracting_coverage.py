@@ -93,3 +93,17 @@ def test_ensure_parser_arguments_de_registers_geoentity_for_all_formats() -> Non
     finally:
         FactExtractor.parser_extra_arguments.clear()
         FactExtractor.parser_extra_arguments.update(saved)
+
+
+@pytest.mark.parametrize(
+    ("language", "text"),
+    [
+        (FactExtractor.LANGUAGE_DE, "Wenn der Mieter nicht zahlt, muss er innerhalb von zwei Wochen ausziehen."),
+        (FactExtractor.LANGUAGE_ES, "Si el cliente no paga, deberá salir en un plazo máximo de diez días."),
+    ],
+)
+@pytest.mark.parametrize("result_format", [ExtractorResultFormat.fmt_class, ExtractorResultFormat.fmt_object])
+def test_conditions_and_constraints_in_german_and_spanish(language, text, result_format) -> None:
+    wanted = {AnnotationType.condition, AnnotationType.constraint}
+    found = FactExtractor.parse_text(text, language, result_format, extract_all=False, include_types=wanted)
+    assert {kind for kind, facts in found.items() if facts} == wanted

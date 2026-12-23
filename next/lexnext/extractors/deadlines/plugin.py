@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
-from typing import Literal
+from decimal import Decimal
+from typing import Final, Literal
 
 from lexnext import (
     Candidate,
@@ -17,11 +19,13 @@ from lexnext import (
     Registry,
     TextView,
 )
+from lexnext import Link as ResultLink
 
-from .contract import ContractTime, read_contract_time
-from .events import EventType, Role, event_type, role_of
+from .contract import ContractTime, names_term, names_this_date, read_contract_time
+from .events import EventType, Role, event_type, is_payment_time, role_of
 from .gaps import ShortText, shorten
 from .scan import Limit, Link, Relation, TimeScan, scan
+from .spans import SpanRelation, find_spans
 from .timeline import duration
 
 # Every result contains one of these.
@@ -94,6 +98,16 @@ _TRIGGERS = frozenset(
 
 
 @dataclass(frozen=True, slots=True)
+class EventPeriod:
+    """A time tied to an event and to no amount of time: "until the Closing"."""
+
+    relation: SpanRelation
+    """``during`` a period, ``until`` or ``from`` an event, ``after`` or ``upon`` it."""
+    event: EventType
+    """What kind of event or period it is."""
+
+
+@dataclass(frozen=True, slots=True)
 class DeadlineRule:
     """A deadline: how long, in which direction, and from what."""
 
@@ -110,6 +124,12 @@ class DeadlineRule:
     role: Role = "performance"
     inclusive: bool = False
     """Whether the day of the event counts."""
+
+
+_INTERVAL: Final = re.compile(
+    r"(?:every|each)\s+(?=(?!one\b|1\b)(?:\d|[a-z-]+\s*(?:\(\d+\)\s*)?(?:hour|day|week|month|quarter|year)s))",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,6 +152,8 @@ class BusinessDayValue:
     """Places it names that have no built-in calendar."""
     weekend: tuple[int, ...] = (5, 6)
     """Weekdays that are never business days. Monday is 0."""
+    notes: tuple[str, ...] = ()
+    """What the calendars leave out of the definition. Empty when they match it fully."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,19 +171,23 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.1.0",
+        version="1.8.0",
         kinds=frozenset(
             {
                 "date",
                 "date.effective",
+                "date.agreement",
                 "duration",
                 "recurrence",
                 "deadline",
+                "period.lookback",
+                "period.event",
                 "calendar.business_day",
                 "calendar.roll",
             }
         ),
         locales=frozenset({"en"}),
+        relations=frozenset({"anchored_to"}),
         triggers=_TRIGGERS,
         nested=True,
     )
@@ -175,7 +201,7 @@ class TimeExtractor:
     def _read(self, text: str, context: Context) -> Iterator[Candidate]:
         found = scan(text, day_first=_day_first(context.locale))
         contract = read_contract_time(text, found.dates, found.periods)
-        yield from self._facts(contract, found)
+        yield from self._facts(text, contract, found)
         for item in found.periods:
             if contract.in_roll(item.quantity.start):
                 continue  # "it is due on the first Business Day before that day"
@@ -187,6 +213,8 @@ class TimeExtractor:
             attributes: dict[str, str | int | bool | None] = {}
             if value is None:
                 attributes["unit"] = quantity.unit  # "[***] days": the number is blank
+            if quantity.choices:
+                attributes["choices"] = ", ".join(str(n) for n in quantity.choices)
             if quantity.calendar:
                 attributes["calendar_days"] = True
             if quantity.conflict is not None:
@@ -204,24 +232,55 @@ class TimeExtractor:
                 attributes=attributes,
             )
             if item.link is not None:
-                yield _deadline(
-                    text, quantity.start, quantity.end, item.link, duration(quantity), low
+                yield deadline(
+                    text,
+                    (quantity.start, quantity.end),
+                    item.link,
+                    (duration(quantity), low),
+                    _anchors(text, item.link, contract, found),
                 )
         for cue in found.cues:
-            yield _deadline(text, cue.start, cue.end, cue.link, None, None)
+            anchors = _anchors(text, cue.link, contract, found)
+            yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
+        for span in find_spans(text, _reaches(found)):
+            yield Candidate(
+                kind="period.event",
+                start=span.start,
+                end=span.end,
+                value=EventPeriod(
+                    span.relation, event_type(" ".join(text[slice(*span.event)].split()))
+                ),
+                rule_id=f"event-{span.relation}",
+                parts=(Part("trigger", *span.event),),
+                attributes=_payment(text, span.start, span.end) if span.relation == "upon" else {},
+            )
 
-    def _facts(self, contract: ContractTime, found: TimeScan) -> Iterator[Candidate]:
+    def _facts(self, text: str, contract: ContractTime, found: TimeScan) -> Iterator[Candidate]:
         effective = {
             d.date_start for d in contract.defined_dates if d.term.lower() == "effective date"
         }
+        own = contract.agreement_date
+        made = own.mention.start if own is not None and own.made else None
+        starts = contract.start_date
+        if not effective and starts is not None and starts.start != made:
+            effective.add(starts.start)
+        if own is not None and own.effective and not effective:
+            effective.add(own.mention.start)
         for mention in found.dates:
+            both = mention.start == made and mention.start in effective
             yield Candidate(
-                kind="date.effective" if mention.start in effective else "date",
+                kind="date.agreement"
+                if mention.start == made
+                else "date.effective"
+                if mention.start in effective
+                else "date",
                 start=mention.start,
                 end=mention.end,
                 value=mention.value,
                 alternatives=mention.alternatives,
                 rule_id="date",
+                attributes={"effective": True} if both else {},
+                key=_date_key(mention.start),
             )
         for repeat in found.recurring:
             yield Candidate(
@@ -230,14 +289,30 @@ class TimeExtractor:
                 end=repeat.end,
                 value=RecurrenceValue(repeat.interval, repeat.unit, repeat.times),  # type: ignore[arg-type]
                 rule_id="recurring",
+                attributes={"role": "name"}
+                if _describes(text, repeat.start, repeat.end)
+                else _payment(text, repeat.start, repeat.end)
+                if _ADVERB.fullmatch(text, repeat.start, repeat.end)
+                else {},
             )
+            if written := _INTERVAL.match(text, repeat.start, repeat.end):
+                yield Candidate(  # the "six months" in "every six months"
+                    kind="duration",
+                    start=written.end(),
+                    end=repeat.end,
+                    value=DurationValue(Decimal(repeat.interval), repeat.unit),
+                    rule_id="interval",
+                )
         for definition in contract.business_days:
             yield Candidate(
                 kind="calendar.business_day",
                 start=definition.start,
                 end=definition.end,
                 value=BusinessDayValue(
-                    definition.calendars, definition.unknown_places, definition.weekend
+                    definition.calendars,
+                    definition.unknown_places,
+                    definition.weekend,
+                    definition.notes,
                 ),
                 rule_id="definition",
             )
@@ -249,6 +324,44 @@ class TimeExtractor:
                 value=RollValue(rule.roll, rule.scope, rule.subject),
                 rule_id="roll",
             )
+
+
+# "monthly" and "each month", but not the "annual" of "annual report"
+_ADVERB: Final = re.compile(
+    r"[\w\s-]*(?:ly|days)|(?:each|every|the|on|first|last|\d).*", re.IGNORECASE | re.DOTALL
+)
+_NAMES_IT: Final = re.compile(
+    r"\s+(?!(?:in|on|by|for|to|at|during|and|or|commencing|beginning|starting|as|upon|within|from|after|until|"
+    r"through\w*|via|with|of|thereafter|if|unless|subject|based|under|when|following|over|instal\w+|intervals?|pro)\b)\w",
+    re.IGNORECASE,
+)
+
+
+def _describes(text: str, start: int, end: int) -> bool:
+    """Return whether a word such as "annual" only describes the thing after it.
+
+    "The annual funding agreement" sets no time. "Annual payments of $5" does.
+    """
+    word = text[start:end]
+    return (
+        re.fullmatch(r"[\w-]+", word) is not None
+        and _NAMES_IT.match(text, end) is not None
+        and _PAID_OR_SENT.match(text, end) is None
+    )
+
+
+_PAID_OR_SENT: Final = re.compile(
+    r"\s+(?:\w+\s+){0,2}(?:payments?|instal(?:l)?ments?|fees?|rent|premiums?|reports?|statements?|invoices?|"
+    r"returns?|deliver\w+|meetings?|reviews?|audits?|inspections?|accounts|contributions?)\b",
+    re.IGNORECASE,
+)
+
+
+def _payment(text: str, start: int, end: int) -> dict[str, str | int | bool | None]:
+    """Mark "monthly in arrears" and "at the Closing" where they say when money is paid."""
+    if _NAMES_IT.match(text, end) or not is_payment_time(text, start, end):
+        return {}
+    return {"role": "payment"}
 
 
 def _moved(found: Candidate, short: ShortText) -> Candidate:
@@ -270,14 +383,53 @@ def _day_first(locale: str) -> bool:
     return bool(region) and region[-1] not in ("US", "PH", "CA")
 
 
-def _deadline(
+def _date_key(start: int) -> str:
+    return f"date-{start}"
+
+
+def _anchors(
+    text: str, link: Link, contract: ContractTime, found: TimeScan
+) -> tuple[ResultLink, ...]:
+    """Link a deadline to the calendar date in the contract that it is counted from.
+
+    That is the date in its own words ("after March 2, 2020"), or the one its
+    defined term stands for. A term with more than one date gets no link.
+    """
+    if link.trigger is None:
+        return ()
+    start, end = link.trigger
+    words = " ".join(text[start:end].split())
+    written = [d.start for d in found.dates if start <= d.start and d.end <= end]
+    named = [d.date_start for d in contract.defined_dates if names_term(d.term, words)]
+    rule, starts = ("written-date", written) if written else ("defined-date", named)
+    if not starts and contract.agreement_date and names_this_date(words):
+        rule, starts = "agreement-date", [contract.agreement_date.mention.start]
+    if len(starts) != 1:
+        return ()
+    return (ResultLink(kind="anchored_to", key=_date_key(starts[0]), rule_id=rule),)
+
+
+def _reaches(found: TimeScan) -> Iterator[tuple[int, int]]:
+    """Return where each deadline lies, with its event."""
+    links = [(p.quantity.start, p.quantity.end, p.link) for p in found.periods]
+    links += [(c.start, c.end, c.link) for c in found.cues]
+    for start, end, link in links:
+        if link is None or link.trigger is None:
+            yield start, end
+        else:
+            yield min(start, link.trigger[0]), max(end, link.trigger[1])
+
+
+def deadline(
     text: str,
-    start: int,
-    end: int,
+    span: tuple[int, int],
     link: Link,
-    offset: DurationValue | None,
-    low: DurationValue | None,
+    lengths: tuple[DurationValue | None, DurationValue | None],
+    anchors: tuple[ResultLink, ...],
 ) -> Candidate:
+    """Return a deadline. ``span`` is its amount or cue, ``lengths`` its offset and shorter end."""
+    start, end = span
+    offset, low = lengths
     parts = [Part("offset", start, end)]
     event: EventType | None = None
     outer = (start, end)
@@ -289,7 +441,7 @@ def _deadline(
     trigger_end = link.trigger[1] if link.trigger else 0
     role = role_of(text, (start, end), trigger_end, link.relation, link.limit)
     return Candidate(
-        kind="deadline",
+        kind="period.lookback" if role == "lookback" else "deadline",
         start=outer[0],
         end=outer[1],
         value=DeadlineRule(
@@ -303,12 +455,14 @@ def _deadline(
         ),
         rule_id=link.rule,
         parts=tuple(parts),
+        links=anchors,
     )
 
 
 def register(registry: Registry) -> None:
     """Add the extractor and its value types."""
     registry.add_value("deadline.rule", DeadlineRule)
+    registry.add_value("deadline.event_period", EventPeriod)
     registry.add_value("deadline.recurrence", RecurrenceValue)
     registry.add_value("deadline.business_day", BusinessDayValue)
     registry.add_value("deadline.roll", RollValue)
@@ -319,8 +473,10 @@ __all__ = [
     "BusinessDayValue",
     "DateValue",
     "DeadlineRule",
+    "EventPeriod",
     "RecurrenceValue",
     "RollValue",
     "TimeExtractor",
+    "deadline",
     "register",
 ]

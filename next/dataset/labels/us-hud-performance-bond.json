@@ -1,0 +1,2039 @@
+{
+ "format": "1.0",
+ "id": "us-hud-performance-bond",
+ "language": "en",
+ "title": "HUD-92452M, Performance Bond - Dual Obligee",
+ "jurisdiction": "US",
+ "kind": "template",
+ "type": "guarantee",
+ "split": "dev",
+ "group": "hud-performance-bond",
+ "publisher": "US Department of Housing and Urban Development",
+ "page": "https://www.hud.gov/sites/default/files/documents/webpubstandards.pdf",
+ "url": "https://www.hud.gov/sites/default/files/OCHCO/documents/92452M.pdf",
+ "licence": "US-PD",
+ "retrieved": "2026-12-23",
+ "sha256": "fd8f822e16f9444185e88baf7b364314142ebff1ee3cf36dae0a46779809d1a3",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 2480,
+    "end": 2719,
+    "quote": "1. Contractor has entered into a Construction Contract with Owner for the construction of the Project (“Contract”). The Contract (as the same may be now or hereafter amended by change order or otherwise) is made a part hereof by reference."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 2721,
+    "end": 3113,
+    "quote": "2. Lender has agreed to lend to Owner a sum of money to be secured by a mortgage between Owner and Lender (“Security Instrument”) on the Project that provides for advances under that certain note executed by Owner and payable to Lender (“Note”), in part, to make payment under the Contract, and desires protection as its interest appears, in event of default by Contractor under the Contract."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 3115,
+    "end": 3502,
+    "quote": "3. Contractor and Surety, jointly and severally (“Obligors”), bind themselves, their heirs, executors, administrators, successors and assigns, to Obligees in the sum of ________________________________________________ Dollars ($_______________), for the performance of the Contract. Any approved increase in the total Contract price shall increase the obligation of Obligors accordingly."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 3504,
+    "end": 3886,
+    "quote": "4. If the Contractor performs the Contract and fully indemnifies and saves harmless Obligees from all costs and damages which they may suffer by reason of failure to do so, and fully reimburse and repay Obligees all expenses which any Obligee may incur in making good any such default, then this obligation shall be null and void; otherwise it shall remain in full force and effect."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 3888,
+    "end": 4474,
+    "quote": "5. Surety shall not be liable under this Performance Bond to Obligees, or any of them, unless Obligees make payments to Contractor in accordance with the terms of the Contract as to payments, and/or perform any of the other obligations under the Contract. However, Surety shall not assert a failure by Obligees to make payments or perform obligations under the Contract unless each Obligee has been given written notice by Surety of any such failure and a reasonable period of time (but in no event less than thirty (30) days from receipt of said notice), in which to cure such failure."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 4476,
+    "end": 4800,
+    "quote": "6. Surety agrees that any right of action that any of Obligees herein may have under this Performance Bond may be assigned, without the consent of Contractor or Surety, to HUD, or to HUD’s sucessors and assigns, as their interests may appear, and that such assignment will in no manner invalidate or qualify this instrument."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 4802,
+    "end": 5381,
+    "quote": "7. The aggregate liability of Surety hereunder to Obligees or their assigns is limited to the penal sum above stated in paragraph 3, and Surety, upon making any payment hereunder, shall be subrogated to, and shall be entitled to an assignment of, all rights of the payee, either against Contractor or against any other party liable to the payee in connection with the loss which is the subject of the payment. Notwithstanding the foregoing, no amounts paid to Owner without the written consent of Lender shall reduce the liability of Surety to Lender under this Performance Bond."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 5383,
+    "end": 5788,
+    "quote": "8. Any suit, action or proceeding by reason of any default whatever shall be instituted within two years after the date Owner declares Contractor in default under the Contract. If this limitation is deemed to be in contravention of any controlling law, this Performance Bond is deemed amended so as to substitute the minimum period of limitation permitted by such controlling law for the above limitation."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 5790,
+    "end": 5946,
+    "quote": "9. Surety hereby waives notice of any change, except for changes of time, to the Contract or to related subcontracts, purchase orders and other obligations."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 5948,
+    "end": 6249,
+    "quote": "10. Notice to Surety, Owner, or Contractor shall be served by mailing the same by registered mail or certified mail, postage prepaid, to the address shown on this Performance Bond or to such other address as may have been previously specified by the recipient in a notice given in accordance herewith."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO",
+   "label": "ADDITIONAL OBLIGEE RIDER",
+   "at": {
+    "start": 6657,
+    "end": 8121,
+    "quote": "ADDITIONAL OBLIGEE RIDER (Additional obligee only allowed with prior written HUD approval.)\n\n1. This Additional Obligee Rider is attached to and made a part of that certain Performance Bond, dated ____________, 20__, executed and delivered by ___________________, as Contractor, and _____________, as Surety, in favor of Obligees, in the sum of _____________________ ($_______) with respect to the Project referenced above.\n\n2. All of the terms, conditions and provisions of the Performance Bond are hereby incorporated herein by this reference as if fully set forth herein.\n\n3. All defined terms as set forth in the Performance Bond shall have the same meanings herein.\n\n4. _______________________ is hereby added to the Performance Bond as an additional named Obligee.\n\n5. Nothing herein shall alter or affect any of the terms, conditions and other provisions of the Performance Bond, including especially but without limitation, the aggregate liability of Surety as described in paragraph 3 of the Performance Bond.\n\nSigned and sealed this ________ day of ___________, 20__.\n\nWitness as to Contractor: CONTRACTOR: ________________________ _______________________ By: __________________________________ _____________________________________ Name and Title (Printed) SURETY: _____________________________\n\nBy: __________________________________\n\n_____________________________________ Name and Title (Printed) Project Name:_____________ Project Number: ___________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO.1",
+   "label": "Additional Obligee Rider, paragraph 1",
+   "parent": "cO",
+   "at": {
+    "start": 6750,
+    "end": 7080,
+    "quote": "1. This Additional Obligee Rider is attached to and made a part of that certain Performance Bond, dated ____________, 20__, executed and delivered by ___________________, as Contractor, and _____________, as Surety, in favor of Obligees, in the sum of _____________________ ($_______) with respect to the Project referenced above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO.2",
+   "label": "Additional Obligee Rider, paragraph 2",
+   "parent": "cO",
+   "at": {
+    "start": 7082,
+    "end": 7231,
+    "quote": "2. All of the terms, conditions and provisions of the Performance Bond are hereby incorporated herein by this reference as if fully set forth herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO.3",
+   "label": "Additional Obligee Rider, paragraph 3",
+   "parent": "cO",
+   "at": {
+    "start": 7233,
+    "end": 7327,
+    "quote": "3. All defined terms as set forth in the Performance Bond shall have the same meanings herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO.4",
+   "label": "Additional Obligee Rider, paragraph 4",
+   "parent": "cO",
+   "at": {
+    "start": 7329,
+    "end": 7427,
+    "quote": "4. _______________________ is hereby added to the Performance Bond as an additional named Obligee."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cO.5",
+   "label": "Additional Obligee Rider, paragraph 5",
+   "parent": "cO",
+   "at": {
+    "start": 7429,
+    "end": 8121,
+    "quote": "5. Nothing herein shall alter or affect any of the terms, conditions and other provisions of the Performance Bond, including especially but without limitation, the aggregate liability of Surety as described in paragraph 3 of the Performance Bond.\n\nSigned and sealed this ________ day of ___________, 20__.\n\nWitness as to Contractor: CONTRACTOR: ________________________ _______________________ By: __________________________________ _____________________________________ Name and Title (Printed) SURETY: _____________________________\n\nBy: __________________________________\n\n_____________________________________ Name and Title (Printed) Project Name:_____________ Project Number: ___________"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS",
+   "label": "ADDITIONAL SURETY RIDER",
+   "at": {
+    "start": 8123,
+    "end": 10303,
+    "quote": "ADDITIONAL SURETY RIDER\n\n(Additional surety only allowed with prior written HUD approval.)\n\n1. This Additional Surety Rider is attached to and made a part of that certain Performance Bond, dated ____________, 20__, executed and delivered by ____________________________________, as Contractor, and ________________________________________, as Surety, in favor of Obligees, in the sum of _____________________________________ ($________) with respect to the Project referenced above.\n\n2. All of the terms, conditions and provisions of the Performance Bond are hereby incorporated herein by this reference as if fully set forth herein.\n\n3. Except as set forth in paragraph 5 below, all defined terms as set forth in the Performance Bond shall have the same meanings herein.\n\n4. ___________________________ (“Additional Surety”) is hereby added to the Performance Bond as an additional named surety, and all references in the Performance Bond to “Surety” shall include the Additional Surety.\n\n5. Each surety and additional surety (collectively, “Surety”) is held and firmly bound, jointly and severally, onto Obligees. Further, each undersigned Surety binds itself in the aforesaid full sum, jointly and severally, as well as severally, for the purpose of allowing joint action or singular actions against any or all of them in the full amount of this Performance Bond and for all other purposes each Surety binds itself, jointly and severally with Contractor, for the payment of the full sums above stated. All references in the Performance Bond to Surety shall include Additional Surety.\n\n6. Nothing herein shall alter or affect any of the terms, conditions and other provisions of the Performance Bond, including especially but without limitation, the aggregate liability of Surety as described in paragraph 3 of the Performance Bond.\n\nSIGNED AND SEALED this _______ day of ______________, 20___.\n\nWitness as to Contractor: CONTRACTOR:\n\n_________________________ _______________________ By: ______________________ _________________________ Name and Title (Printed)\n\nSURETY:\n\n_________________________\n\nBy: ______________________\n\n_________________________ Name and Title (Printed)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.1",
+   "label": "Additional Surety Rider, paragraph 1",
+   "parent": "cS",
+   "at": {
+    "start": 8215,
+    "end": 8605,
+    "quote": "1. This Additional Surety Rider is attached to and made a part of that certain Performance Bond, dated ____________, 20__, executed and delivered by ____________________________________, as Contractor, and ________________________________________, as Surety, in favor of Obligees, in the sum of _____________________________________ ($________) with respect to the Project referenced above."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.2",
+   "label": "Additional Surety Rider, paragraph 2",
+   "parent": "cS",
+   "at": {
+    "start": 8607,
+    "end": 8756,
+    "quote": "2. All of the terms, conditions and provisions of the Performance Bond are hereby incorporated herein by this reference as if fully set forth herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.3",
+   "label": "Additional Surety Rider, paragraph 3",
+   "parent": "cS",
+   "at": {
+    "start": 8758,
+    "end": 8894,
+    "quote": "3. Except as set forth in paragraph 5 below, all defined terms as set forth in the Performance Bond shall have the same meanings herein."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.4",
+   "label": "Additional Surety Rider, paragraph 4",
+   "parent": "cS",
+   "at": {
+    "start": 8896,
+    "end": 9111,
+    "quote": "4. ___________________________ (“Additional Surety”) is hereby added to the Performance Bond as an additional named surety, and all references in the Performance Bond to “Surety” shall include the Additional Surety."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.5",
+   "label": "Additional Surety Rider, paragraph 5",
+   "parent": "cS",
+   "at": {
+    "start": 9113,
+    "end": 9709,
+    "quote": "5. Each surety and additional surety (collectively, “Surety”) is held and firmly bound, jointly and severally, onto Obligees. Further, each undersigned Surety binds itself in the aforesaid full sum, jointly and severally, as well as severally, for the purpose of allowing joint action or singular actions against any or all of them in the full amount of this Performance Bond and for all other purposes each Surety binds itself, jointly and severally with Contractor, for the payment of the full sums above stated. All references in the Performance Bond to Surety shall include Additional Surety."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cS.6",
+   "label": "Additional Surety Rider, paragraph 6",
+   "parent": "cS",
+   "at": {
+    "start": 9711,
+    "end": 10303,
+    "quote": "6. Nothing herein shall alter or affect any of the terms, conditions and other provisions of the Performance Bond, including especially but without limitation, the aggregate liability of Surety as described in paragraph 3 of the Performance Bond.\n\nSIGNED AND SEALED this _______ day of ______________, 20___.\n\nWitness as to Contractor: CONTRACTOR:\n\n_________________________ _______________________ By: ______________________ _________________________ Name and Title (Printed)\n\nSURETY:\n\n_________________________\n\nBy: ______________________\n\n_________________________ Name and Title (Printed)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Contractor",
+   "kind": "company",
+   "at": {
+    "start": 1687,
+    "end": 1697,
+    "quote": "CONTRACTOR"
+   },
+   "role": "Contractor",
+   "aliases": [
+    "CONTRACTOR",
+    "PRINCIPAL"
+   ],
+   "note": "Blank template name.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1687,
+     "end": 1697,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 1698,
+     "end": 1707,
+     "quote": "PRINCIPAL"
+    },
+    {
+     "start": 2483,
+     "end": 2493,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3083,
+     "end": 3093,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3118,
+     "end": 3128,
+     "quote": "Contractor"
+    },
+    {
+     "start": 3514,
+     "end": 3524,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4008,
+     "end": 4018,
+     "quote": "Contractor"
+    },
+    {
+     "start": 4623,
+     "end": 4633,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5089,
+     "end": 5099,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5518,
+     "end": 5528,
+     "quote": "Contractor"
+    },
+    {
+     "start": 5980,
+     "end": 5990,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6331,
+     "end": 6341,
+     "quote": "Contractor"
+    },
+    {
+     "start": 6343,
+     "end": 6353,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 6924,
+     "end": 6934,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7750,
+     "end": 7760,
+     "quote": "Contractor"
+    },
+    {
+     "start": 7762,
+     "end": 7772,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 8405,
+     "end": 8415,
+     "quote": "Contractor"
+    },
+    {
+     "start": 9569,
+     "end": 9579,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10035,
+     "end": 10045,
+     "quote": "Contractor"
+    },
+    {
+     "start": 10047,
+     "end": 10057,
+     "quote": "CONTRACTOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Owner",
+   "kind": "company",
+   "at": {
+    "start": 1729,
+    "end": 1734,
+    "quote": "OWNER"
+   },
+   "role": "Owner",
+   "aliases": [
+    "OWNER"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1729,
+     "end": 1734,
+     "quote": "OWNER"
+    },
+    {
+     "start": 2150,
+     "end": 2155,
+     "quote": "Owner"
+    },
+    {
+     "start": 2540,
+     "end": 2545,
+     "quote": "Owner"
+    },
+    {
+     "start": 2753,
+     "end": 2758,
+     "quote": "Owner"
+    },
+    {
+     "start": 2810,
+     "end": 2815,
+     "quote": "Owner"
+    },
+    {
+     "start": 2929,
+     "end": 2934,
+     "quote": "Owner"
+    },
+    {
+     "start": 5262,
+     "end": 5267,
+     "quote": "Owner"
+    },
+    {
+     "start": 5503,
+     "end": 5508,
+     "quote": "Owner"
+    },
+    {
+     "start": 5970,
+     "end": 5975,
+     "quote": "Owner"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Lender",
+   "kind": "company",
+   "at": {
+    "start": 1756,
+    "end": 1762,
+    "quote": "LENDER"
+   },
+   "role": "Lender",
+   "aliases": [
+    "LENDER"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1756,
+     "end": 1762,
+     "quote": "LENDER"
+    },
+    {
+     "start": 2157,
+     "end": 2163,
+     "quote": "Lender"
+    },
+    {
+     "start": 2724,
+     "end": 2730,
+     "quote": "Lender"
+    },
+    {
+     "start": 2820,
+     "end": 2826,
+     "quote": "Lender"
+    },
+    {
+     "start": 2950,
+     "end": 2956,
+     "quote": "Lender"
+    },
+    {
+     "start": 5299,
+     "end": 5305,
+     "quote": "Lender"
+    },
+    {
+     "start": 5346,
+     "end": 5352,
+     "quote": "Lender"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "Surety",
+   "kind": "company",
+   "at": {
+    "start": 1784,
+    "end": 1790,
+    "quote": "SURETY"
+   },
+   "role": "Surety",
+   "aliases": [
+    "SURETY"
+   ],
+   "not_in": [
+    "ADDITIONAL SURETY RIDER",
+    "Additional Surety Rider"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 1784,
+     "end": 1790,
+     "quote": "SURETY"
+    },
+    {
+     "start": 3133,
+     "end": 3139,
+     "quote": "Surety"
+    },
+    {
+     "start": 3891,
+     "end": 3897,
+     "quote": "Surety"
+    },
+    {
+     "start": 4153,
+     "end": 4159,
+     "quote": "Surety"
+    },
+    {
+     "start": 4311,
+     "end": 4317,
+     "quote": "Surety"
+    },
+    {
+     "start": 4479,
+     "end": 4485,
+     "quote": "Surety"
+    },
+    {
+     "start": 4637,
+     "end": 4643,
+     "quote": "Surety"
+    },
+    {
+     "start": 4832,
+     "end": 4838,
+     "quote": "Surety"
+    },
+    {
+     "start": 4939,
+     "end": 4945,
+     "quote": "Surety"
+    },
+    {
+     "start": 5336,
+     "end": 5342,
+     "quote": "Surety"
+    },
+    {
+     "start": 5793,
+     "end": 5799,
+     "quote": "Surety"
+    },
+    {
+     "start": 5962,
+     "end": 5968,
+     "quote": "Surety"
+    },
+    {
+     "start": 6485,
+     "end": 6491,
+     "quote": "SURETY"
+    },
+    {
+     "start": 6958,
+     "end": 6964,
+     "quote": "Surety"
+    },
+    {
+     "start": 7616,
+     "end": 7622,
+     "quote": "Surety"
+    },
+    {
+     "start": 7925,
+     "end": 7931,
+     "quote": "SURETY"
+    },
+    {
+     "start": 8466,
+     "end": 8472,
+     "quote": "Surety"
+    },
+    {
+     "start": 9067,
+     "end": 9073,
+     "quote": "Surety"
+    },
+    {
+     "start": 9166,
+     "end": 9172,
+     "quote": "Surety"
+    },
+    {
+     "start": 9265,
+     "end": 9271,
+     "quote": "Surety"
+    },
+    {
+     "start": 9521,
+     "end": 9527,
+     "quote": "Surety"
+    },
+    {
+     "start": 9670,
+     "end": 9676,
+     "quote": "Surety"
+    },
+    {
+     "start": 9898,
+     "end": 9904,
+     "quote": "Surety"
+    },
+    {
+     "start": 10189,
+     "end": 10195,
+     "quote": "SURETY"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "Secretary of Housing and Urban Development",
+   "kind": "public_body",
+   "at": {
+    "start": 2234,
+    "end": 2276,
+    "quote": "Secretary of Housing and Urban Development"
+   },
+   "role": "HUD",
+   "aliases": [
+    "HUD",
+    "U.S. Department of Housing and Urban Development"
+   ],
+   "note": "The form text uses HUD for the Department, the bond for its Secretary.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 555,
+     "end": 603,
+     "quote": "U.S. Department of Housing and Urban Development"
+    },
+    {
+     "start": 908,
+     "end": 911,
+     "quote": "HUD"
+    },
+    {
+     "start": 999,
+     "end": 1002,
+     "quote": "HUD"
+    },
+    {
+     "start": 1017,
+     "end": 1020,
+     "quote": "HUD"
+    },
+    {
+     "start": 1556,
+     "end": 1604,
+     "quote": "U.S. Department of Housing and Urban Development"
+    },
+    {
+     "start": 1847,
+     "end": 1850,
+     "quote": "HUD"
+    },
+    {
+     "start": 2234,
+     "end": 2276,
+     "quote": "Secretary of Housing and Urban Development"
+    },
+    {
+     "start": 2279,
+     "end": 2282,
+     "quote": "HUD"
+    },
+    {
+     "start": 4648,
+     "end": 4651,
+     "quote": "HUD"
+    },
+    {
+     "start": 4659,
+     "end": 4662,
+     "quote": "HUD"
+    },
+    {
+     "start": 6734,
+     "end": 6737,
+     "quote": "HUD"
+    },
+    {
+     "start": 8199,
+     "end": 8202,
+     "quote": "HUD"
+    }
+   ],
+   "found_by": "ab",
+   "disputed": "'U.S. Department of Housing and Urban Development' names the department, while the party defined is the Secretary. Should be: aliases: HUD"
+  },
+  {
+   "id": "p6",
+   "name": "Additional Obligee",
+   "kind": "class",
+   "at": {
+    "start": 2367,
+    "end": 2388,
+    "quote": "additional obligee(s)"
+   },
+   "aliases": [
+    "additional obligee(s)",
+    "Additional obligee",
+    "additional named Obligee"
+   ],
+   "not_in": [
+    "ADDITIONAL OBLIGEE RIDER",
+    "Additional Obligee Rider"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 2367,
+     "end": 2388,
+     "quote": "additional obligee(s)"
+    },
+    {
+     "start": 6683,
+     "end": 6701,
+     "quote": "Additional obligee"
+    },
+    {
+     "start": 7402,
+     "end": 7426,
+     "quote": "additional named Obligee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "Additional Surety",
+   "kind": "company",
+   "at": {
+    "start": 8929,
+    "end": 8946,
+    "quote": "Additional Surety"
+   },
+   "role": "Additional Surety",
+   "aliases": [
+    "Additional surety",
+    "additional surety",
+    "additional named surety"
+   ],
+   "not_in": [
+    "ADDITIONAL SURETY RIDER",
+    "Additional Surety Rider"
+   ],
+   "note": "The name is left blank.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 8149,
+     "end": 8166,
+     "quote": "Additional surety"
+    },
+    {
+     "start": 8929,
+     "end": 8946,
+     "quote": "Additional Surety"
+    },
+    {
+     "start": 8995,
+     "end": 9018,
+     "quote": "additional named surety"
+    },
+    {
+     "start": 9093,
+     "end": 9110,
+     "quote": "Additional Surety"
+    },
+    {
+     "start": 9132,
+     "end": 9149,
+     "quote": "additional surety"
+    },
+    {
+     "start": 9691,
+     "end": 9708,
+     "quote": "Additional Surety"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 2061,
+    "end": 2073,
+    "quote": "Payment Bond"
+   },
+   "meaning": {
+    "start": 2044,
+    "end": 2058,
+    "quote": "a Payment Bond"
+   },
+   "uses": [
+    {
+     "start": 2046,
+     "end": 2058,
+     "quote": "Payment Bond"
+    },
+    {
+     "start": 2061,
+     "end": 2073,
+     "quote": "Payment Bond"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 2129,
+    "end": 2137,
+    "quote": "Obligees"
+   },
+   "meaning": {
+    "start": 2150,
+    "end": 2432,
+    "quote": "Owner; Lender, including its successors and assigns, as their interests may appear; Secretary of Housing and Urban Development (“HUD”), including his/her successors and assigns, as their interests may appear; and the additional obligee(s), if any, identified in a Rider to this Bond"
+   },
+   "uses": [
+    {
+     "start": 2129,
+     "end": 2137,
+     "quote": "Obligees"
+    },
+    {
+     "start": 2469,
+     "end": 2477,
+     "quote": "Obligees"
+    },
+    {
+     "start": 3261,
+     "end": 3269,
+     "quote": "Obligees"
+    },
+    {
+     "start": 3588,
+     "end": 3596,
+     "quote": "Obligees"
+    },
+    {
+     "start": 3707,
+     "end": 3715,
+     "quote": "Obligees"
+    },
+    {
+     "start": 3949,
+     "end": 3957,
+     "quote": "Obligees"
+    },
+    {
+     "start": 3982,
+     "end": 3990,
+     "quote": "Obligees"
+    },
+    {
+     "start": 4190,
+     "end": 4198,
+     "quote": "Obligees"
+    },
+    {
+     "start": 4530,
+     "end": 4538,
+     "quote": "Obligees"
+    },
+    {
+     "start": 4852,
+     "end": 4860,
+     "quote": "Obligees"
+    },
+    {
+     "start": 6978,
+     "end": 6986,
+     "quote": "Obligees"
+    },
+    {
+     "start": 8486,
+     "end": 8494,
+     "quote": "Obligees"
+    },
+    {
+     "start": 9229,
+     "end": 9237,
+     "quote": "Obligees"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 2279,
+    "end": 2282,
+    "quote": "HUD"
+   },
+   "meaning": {
+    "start": 2234,
+    "end": 2276,
+    "quote": "Secretary of Housing and Urban Development"
+   },
+   "party": "p5",
+   "uses": [
+    {
+     "start": 908,
+     "end": 911,
+     "quote": "HUD"
+    },
+    {
+     "start": 999,
+     "end": 1002,
+     "quote": "HUD"
+    },
+    {
+     "start": 1017,
+     "end": 1020,
+     "quote": "HUD"
+    },
+    {
+     "start": 1847,
+     "end": 1850,
+     "quote": "HUD"
+    },
+    {
+     "start": 2279,
+     "end": 2282,
+     "quote": "HUD"
+    },
+    {
+     "start": 4648,
+     "end": 4651,
+     "quote": "HUD"
+    },
+    {
+     "start": 4659,
+     "end": 4662,
+     "quote": "HUD"
+    },
+    {
+     "start": 6734,
+     "end": 6737,
+     "quote": "HUD"
+    },
+    {
+     "start": 8199,
+     "end": 8202,
+     "quote": "HUD"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 2438,
+    "end": 2445,
+    "quote": "Obligee"
+   },
+   "meaning": {
+    "start": 2458,
+    "end": 2477,
+    "quote": "any of the Obligees"
+   },
+   "uses": [
+    {
+     "start": 118,
+     "end": 125,
+     "quote": "Obligee"
+    },
+    {
+     "start": 2006,
+     "end": 2013,
+     "quote": "Obligee"
+    },
+    {
+     "start": 2438,
+     "end": 2445,
+     "quote": "Obligee"
+    },
+    {
+     "start": 3739,
+     "end": 3746,
+     "quote": "Obligee"
+    },
+    {
+     "start": 4270,
+     "end": 4277,
+     "quote": "Obligee"
+    },
+    {
+     "start": 6769,
+     "end": 6776,
+     "quote": "Obligee"
+    },
+    {
+     "start": 7419,
+     "end": 7426,
+     "quote": "Obligee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2584,
+    "end": 2592,
+    "quote": "Contract"
+   },
+   "meaning": {
+    "start": 2511,
+    "end": 2581,
+    "quote": "a Construction Contract with Owner for the construction of the Project"
+   },
+   "uses": [
+    {
+     "start": 2526,
+     "end": 2534,
+     "quote": "Contract"
+    },
+    {
+     "start": 2584,
+     "end": 2592,
+     "quote": "Contract"
+    },
+    {
+     "start": 2600,
+     "end": 2608,
+     "quote": "Contract"
+    },
+    {
+     "start": 3002,
+     "end": 3010,
+     "quote": "Contract"
+    },
+    {
+     "start": 3104,
+     "end": 3112,
+     "quote": "Contract"
+    },
+    {
+     "start": 3388,
+     "end": 3396,
+     "quote": "Contract"
+    },
+    {
+     "start": 3433,
+     "end": 3441,
+     "quote": "Contract"
+    },
+    {
+     "start": 3538,
+     "end": 3546,
+     "quote": "Contract"
+    },
+    {
+     "start": 4055,
+     "end": 4063,
+     "quote": "Contract"
+    },
+    {
+     "start": 4134,
+     "end": 4142,
+     "quote": "Contract"
+    },
+    {
+     "start": 4249,
+     "end": 4257,
+     "quote": "Contract"
+    },
+    {
+     "start": 5550,
+     "end": 5558,
+     "quote": "Contract"
+    },
+    {
+     "start": 5871,
+     "end": 5879,
+     "quote": "Contract"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2829,
+    "end": 2848,
+    "quote": "Security Instrument"
+   },
+   "meaning": {
+    "start": 2791,
+    "end": 2826,
+    "quote": "a mortgage between Owner and Lender"
+   },
+   "uses": [
+    {
+     "start": 2829,
+     "end": 2848,
+     "quote": "Security Instrument"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2959,
+    "end": 2963,
+    "quote": "Note"
+   },
+   "meaning": {
+    "start": 2899,
+    "end": 2956,
+    "quote": "that certain note executed by Owner and payable to Lender"
+   },
+   "uses": [
+    {
+     "start": 2959,
+     "end": 2963,
+     "quote": "Note"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3165,
+    "end": 3173,
+    "quote": "Obligors"
+   },
+   "meaning": {
+    "start": 3118,
+    "end": 3139,
+    "quote": "Contractor and Surety"
+   },
+   "uses": [
+    {
+     "start": 3165,
+     "end": 3173,
+     "quote": "Obligors"
+    },
+    {
+     "start": 3481,
+     "end": 3489,
+     "quote": "Obligors"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 8929,
+    "end": 8946,
+    "quote": "Additional Surety"
+   },
+   "meaning": {
+    "start": 8899,
+    "end": 8926,
+    "quote": "___________________________"
+   },
+   "party": "p7",
+   "uses": [
+    {
+     "start": 8223,
+     "end": 8240,
+     "quote": "Additional Surety"
+    },
+    {
+     "start": 8929,
+     "end": 8946,
+     "quote": "Additional Surety"
+    },
+    {
+     "start": 9093,
+     "end": 9110,
+     "quote": "Additional Surety"
+    },
+    {
+     "start": 9691,
+     "end": 9708,
+     "quote": "Additional Surety"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 9166,
+    "end": 9172,
+    "quote": "Surety"
+   },
+   "meaning": {
+    "start": 9116,
+    "end": 9149,
+    "quote": "Each surety and additional surety"
+   },
+   "note": "Widens Surety for the rider.",
+   "uses": [
+    {
+     "start": 3133,
+     "end": 3139,
+     "quote": "Surety"
+    },
+    {
+     "start": 3891,
+     "end": 3897,
+     "quote": "Surety"
+    },
+    {
+     "start": 4153,
+     "end": 4159,
+     "quote": "Surety"
+    },
+    {
+     "start": 4311,
+     "end": 4317,
+     "quote": "Surety"
+    },
+    {
+     "start": 4479,
+     "end": 4485,
+     "quote": "Surety"
+    },
+    {
+     "start": 4637,
+     "end": 4643,
+     "quote": "Surety"
+    },
+    {
+     "start": 4832,
+     "end": 4838,
+     "quote": "Surety"
+    },
+    {
+     "start": 4939,
+     "end": 4945,
+     "quote": "Surety"
+    },
+    {
+     "start": 5336,
+     "end": 5342,
+     "quote": "Surety"
+    },
+    {
+     "start": 5793,
+     "end": 5799,
+     "quote": "Surety"
+    },
+    {
+     "start": 5962,
+     "end": 5968,
+     "quote": "Surety"
+    },
+    {
+     "start": 6958,
+     "end": 6964,
+     "quote": "Surety"
+    },
+    {
+     "start": 7616,
+     "end": 7622,
+     "quote": "Surety"
+    },
+    {
+     "start": 8466,
+     "end": 8472,
+     "quote": "Surety"
+    },
+    {
+     "start": 9067,
+     "end": 9073,
+     "quote": "Surety"
+    },
+    {
+     "start": 9166,
+     "end": 9172,
+     "quote": "Surety"
+    },
+    {
+     "start": 9265,
+     "end": 9271,
+     "quote": "Surety"
+    },
+    {
+     "start": 9521,
+     "end": 9527,
+     "quote": "Surety"
+    },
+    {
+     "start": 9670,
+     "end": 9676,
+     "quote": "Surety"
+    },
+    {
+     "start": 9898,
+     "end": 9904,
+     "quote": "Surety"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3507,
+    "end": 3788,
+    "quote": "If the Contractor performs the Contract and fully indemnifies and saves harmless Obligees from all costs and damages which they may suffer by reason of failure to do so, and fully reimburse and repay Obligees all expenses which any Obligee may incur in making good any such default"
+   },
+   "note": "Switches the bond obligation off.",
+   "found_by": "a"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 3975,
+    "end": 4142,
+    "quote": "unless Obligees make payments to Contractor in accordance with the terms of the Contract as to payments, and/or perform any of the other obligations under the Contract"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": {
+    "start": 4258,
+    "end": 4473,
+    "quote": "unless each Obligee has been given written notice by Surety of any such failure and a reasonable period of time (but in no event less than thirty (30) days from receipt of said notice), in which to cure such failure"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4947,
+    "end": 4980,
+    "quote": "upon making any payment hereunder"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2027-12-31",
+   "role": "other",
+   "at": {
+    "start": 101,
+    "end": 111,
+    "quote": "12/31/2027"
+   },
+   "note": "Expiry of the form's approval, not of the bond.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "0.5",
+   "unit": "hour",
+   "role": "other",
+   "at": {
+    "start": 231,
+    "end": 240,
+    "quote": "0.5 hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 1905,
+    "end": 1909,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 1926,
+    "end": 1930,
+    "quote": "Date"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4397,
+    "end": 4413,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "deadline",
+   "at": {
+    "start": 5478,
+    "end": 5487,
+    "quote": "two years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 6274,
+    "end": 6314,
+    "quote": "__________ day of ________________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 6854,
+    "end": 6872,
+    "quote": "____________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 7700,
+    "end": 7733,
+    "quote": "________ day of ___________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "agreement",
+   "at": {
+    "start": 8318,
+    "end": 8336,
+    "quote": "____________, 20__"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": {
+    "start": 9982,
+    "end": 10018,
+    "quote": "_______ day of ______________, 20___"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4419,
+    "end": 4441,
+    "quote": "receipt of said notice"
+   },
+   "at": {
+    "start": 4375,
+    "end": 4441,
+    "quote": "in no event less than thirty (30) days from receipt of said notice"
+   },
+   "note": "Minimum cure period before Surety may rely on the failure.",
+   "found_by": "ab",
+   "disputed": "Later readers split on relation: minimum cure period: Surety may assert only once at least 30 days have passed / \"reasonable period ... in which to cure\", at least 30 days from receipt Should be: after"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 5494,
+    "end": 5558,
+    "quote": "the date Owner declares Contractor in default under the Contract"
+   },
+   "at": {
+    "start": 5471,
+    "end": 5558,
+    "quote": "within two years after the date Owner declares Contractor in default under the Contract"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "contract price",
+   "at": {
+    "start": 1911,
+    "end": 1917,
+    "quote": "Amount"
+   },
+   "note": "Blank.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": {
+    "start": 1932,
+    "end": 1938,
+    "quote": "Amount"
+   },
+   "note": "Blank.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": {
+    "start": 3284,
+    "end": 3359,
+    "quote": "________________________________________________ Dollars ($_______________)"
+   },
+   "currency": "USD",
+   "note": "The bond sum. Paragraph 7 also makes it the limit of the Surety’s liability.",
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": {
+    "start": 7002,
+    "end": 7034,
+    "quote": "_____________________ ($_______)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": {
+    "start": 8510,
+    "end": 8559,
+    "quote": "_____________________________________ ($________)"
+   },
+   "currency": "USD",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3177,
+    "end": 3181,
+    "quote": "bind"
+   },
+   "action": {
+    "start": 3182,
+    "end": 3396,
+    "quote": "themselves, their heirs, executors, administrators, successors and assigns, to Obligees in the sum of ________________________________________________ Dollars ($_______________), for the performance of the Contract"
+   },
+   "bearers": [
+    "p1",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "A bond: the promise is to answer for the Contractor’s performance in the stated sum.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "exemption",
+   "trigger": {
+    "start": 3898,
+    "end": 3907,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 3908,
+    "end": 3973,
+    "quote": "be liable under this Performance Bond to Obligees, or any of them"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4160,
+    "end": 4169,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 4170,
+    "end": 4257,
+    "quote": "assert a failure by Obligees to make payments or perform obligations under the Contract"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": {
+    "start": 4583,
+    "end": 4586,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4587,
+    "end": 4717,
+    "quote": "be assigned, without the consent of Contractor or Surety, to HUD, or to HUD’s sucessors and assigns, as their interests may appear"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "note": "Right of the Obligees to assign their right of action.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": {
+    "start": 4878,
+    "end": 4891,
+    "quote": "is limited to"
+   },
+   "action": {
+    "start": 4809,
+    "end": 4877,
+    "quote": "aggregate liability of Surety hereunder to Obligees or their assigns"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "a",
+   "disputed": "Later readers split on real: same norm as \"the penal sum\"; thing before the trigger stays outside the action LATER / \"aggregate liability ... is limited to\": exemption Should be: no"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 5010,
+    "end": 5030,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 5031,
+    "end": 5210,
+    "quote": "an assignment of, all rights of the payee, either against Contractor or against any other party liable to the payee in connection with the loss which is the subject of the payment"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5451,
+    "end": 5456,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5457,
+    "end": 5470,
+    "quote": "be instituted"
+   },
+   "bearers": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 5991,
+    "end": 5996,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5997,
+    "end": 6248,
+    "quote": "be served by mailing the same by registered mail or certified mail, postage prepaid, to the address shown on this Performance Bond or to such other address as may have been previously specified by the recipient in a notice given in accordance herewith"
+   },
+   "counterparties": [
+    "p4",
+    "p2",
+    "p1"
+   ],
+   "note": "The sender is not named.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 9175,
+    "end": 9199,
+    "quote": "is held and firmly bound"
+   },
+   "action": {
+    "start": 9201,
+    "end": 9237,
+    "quote": "jointly and severally, onto Obligees"
+   },
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "note": "The three binding statements in this paragraph overlap. Each is kept, as each has its own operative words.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 9272,
+    "end": 9277,
+    "quote": "binds"
+   },
+   "action": {
+    "start": 9278,
+    "end": 9355,
+    "quote": "itself in the aforesaid full sum, jointly and severally, as well as severally"
+   },
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 9528,
+    "end": 9533,
+    "quote": "binds"
+   },
+   "action": {
+    "start": 9534,
+    "end": 9626,
+    "quote": "itself, jointly and severally with Contractor, for the payment of the full sums above stated"
+   },
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cO",
+    "cS"
+   ],
+   "at": {
+    "start": 1941,
+    "end": 1960,
+    "quote": "RIDERS TO THIS BOND"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cO"
+   ],
+   "at": {
+    "start": 2414,
+    "end": 2432,
+    "quote": "Rider to this Bond"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 4922,
+    "end": 4933,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cO"
+   ],
+   "at": {
+    "start": 6753,
+    "end": 6782,
+    "quote": "This Additional Obligee Rider"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 7639,
+    "end": 7674,
+    "quote": "paragraph 3 of the Performance Bond"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": {
+    "start": 8218,
+    "end": 8246,
+    "quote": "This Additional Surety Rider"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cS.5"
+   ],
+   "at": {
+    "start": 8784,
+    "end": 8795,
+    "quote": "paragraph 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 9921,
+    "end": 9956,
+    "quote": "paragraph 3 of the Performance Bond"
+   },
+   "found_by": "a"
+  }
+ ],
+ "consequences": []
+}

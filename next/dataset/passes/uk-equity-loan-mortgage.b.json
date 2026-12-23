@@ -1,0 +1,3195 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "11|1 Interpretation",
+   "heading": "Interpretation"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": "12|1.1",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.2",
+   "label": "1.2",
+   "at": "50|1.2",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.3",
+   "label": "1.3",
+   "at": "51|1.3",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.4",
+   "label": "1.4",
+   "at": "52|1.4",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.5",
+   "label": "1.5",
+   "at": "53|1.5",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.6",
+   "label": "1.6",
+   "at": "54|1.6",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.7",
+   "label": "1.7",
+   "at": "55|1.7",
+   "heading": "Nominated Agent",
+   "parent": "c1"
+  },
+  {
+   "id": "c1.7.1",
+   "label": "1.7.1",
+   "at": "57|1.7.1",
+   "parent": "c1.7"
+  },
+  {
+   "id": "c1.7.2",
+   "label": "1.7.2",
+   "at": "58|1.7.2",
+   "parent": "c1.7"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "59|2 Mortgage",
+   "heading": "Mortgage"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": "60|2.1",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.1.1",
+   "label": "2.1.1",
+   "at": "61|2.1.1",
+   "parent": "c2.1"
+  },
+  {
+   "id": "c2.1.2",
+   "label": "2.1.2",
+   "at": "62|2.1.2",
+   "parent": "c2.1"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": "63|2.2",
+   "parent": "c2"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": "64|2.3",
+   "parent": "c2"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "65|3 Proviso",
+   "heading": "Proviso for redemption and power of sale"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": "66|3.1",
+   "parent": "c3"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": "67|3.2",
+   "parent": "c3"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "68|4 Covenants",
+   "heading": "Covenants by the borrower"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": "70|4.1",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": "72|4.2",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.2.1",
+   "label": "4.2.1",
+   "at": "73|4.2.1",
+   "parent": "c4.2"
+  },
+  {
+   "id": "c4.2.2",
+   "label": "4.2.2",
+   "at": "74|4.2.2",
+   "parent": "c4.2"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": "75|4.3",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.4",
+   "label": "4.4",
+   "at": "76|4.4",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.5",
+   "label": "4.5",
+   "at": "77|4.5",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.6",
+   "label": "4.6",
+   "at": "78|4.6",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.7",
+   "label": "4.7",
+   "at": "79|4.7",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.8",
+   "label": "4.8",
+   "at": "80|4.8",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.9",
+   "label": "4.9",
+   "at": "81|4.9",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.10",
+   "label": "4.10",
+   "at": "82|4.10",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.11",
+   "label": "4.11",
+   "at": "83|4.11",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.12",
+   "label": "4.12",
+   "at": "85|4.12",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.13",
+   "label": "4.13",
+   "at": "86|4.13",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.14",
+   "label": "4.14",
+   "at": "87|4.14",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.15",
+   "label": "4.15",
+   "at": "88|4.15",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.15.1",
+   "label": "4.15.1",
+   "at": "89|4.15.1",
+   "parent": "c4.15"
+  },
+  {
+   "id": "c4.15.2",
+   "label": "4.15.2",
+   "at": "90|4.15.2",
+   "parent": "c4.15"
+  },
+  {
+   "id": "c4.15.3",
+   "label": "4.15.3",
+   "at": "91|4.15.3",
+   "parent": "c4.15"
+  },
+  {
+   "id": "c4.16",
+   "label": "4.16",
+   "at": "92|4.16",
+   "parent": "c4"
+  },
+  {
+   "id": "c4.17",
+   "label": "4.17",
+   "at": "93|4.17",
+   "parent": "c4"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "94|5 Redemption",
+   "heading": "Redemption events"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": "96|5.1",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.2",
+   "label": "5.2",
+   "at": "97|5.2",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.3",
+   "label": "5.3",
+   "at": "98|5.3",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.4",
+   "label": "5.4",
+   "at": "99|5.4",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.5",
+   "label": "5.5",
+   "at": "100|5.5",
+   "parent": "c5"
+  },
+  {
+   "id": "c5.6",
+   "label": "5.6",
+   "at": "101|5.6",
+   "parent": "c5"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "102|6 Transfer",
+   "heading": "Transfer of the Property and Determining the Repayment Sum"
+  },
+  {
+   "id": "c6.1",
+   "label": "6.1",
+   "at": "103|6.1",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.2",
+   "label": "6.2",
+   "at": "104|6.2",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.3",
+   "label": "6.3",
+   "at": "105|6.3",
+   "parent": "c6"
+  },
+  {
+   "id": "c6.4",
+   "label": "6.4",
+   "at": "106|6.4",
+   "parent": "c6"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "108|7 Redemption",
+   "heading": "Redemption before transfer"
+  },
+  {
+   "id": "c7.1",
+   "label": "7.1",
+   "at": "109|7.1",
+   "parent": "c7"
+  },
+  {
+   "id": "c7.1.1",
+   "label": "7.1.1",
+   "at": "110|7.1.1",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.2",
+   "label": "7.1.2",
+   "at": "111|7.1.2",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.3",
+   "label": "7.1.3",
+   "at": "112|7.1.3",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c7.1.4",
+   "label": "7.1.4",
+   "at": "113|7.1.4",
+   "parent": "c7.1"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "114|8 Redemption",
+   "heading": "Redemption of part before transfer"
+  },
+  {
+   "id": "c8.1",
+   "label": "8.1",
+   "at": "115|8.1",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.2",
+   "label": "8.2",
+   "at": "116|8.2",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.3",
+   "label": "8.3",
+   "at": "117|8.3",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.4",
+   "label": "8.4",
+   "at": "118|8.4",
+   "parent": "c8"
+  },
+  {
+   "id": "c8.5",
+   "label": "8.5",
+   "at": "119|8.5",
+   "parent": "c8"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "120|9 Interest",
+   "heading": "Interest Review"
+  },
+  {
+   "id": "c9.1",
+   "label": "9.1",
+   "at": "121|9.1",
+   "parent": "c9"
+  },
+  {
+   "id": "c9.2",
+   "label": "9.2",
+   "at": "123|9.2",
+   "parent": "c9"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "124|10 Provisos",
+   "heading": "Provisos"
+  },
+  {
+   "id": "c10.1",
+   "label": "10.1",
+   "at": "125|10.1",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.1.1",
+   "label": "10.1.1",
+   "at": "126|10.1.1",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.1.2",
+   "label": "10.1.2",
+   "at": "127|10.1.2",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.1.3",
+   "label": "10.1.3",
+   "at": "128|10.1.3",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.1.4",
+   "label": "10.1.4",
+   "at": "129|10.1.4",
+   "parent": "c10.1"
+  },
+  {
+   "id": "c10.2",
+   "label": "10.2",
+   "at": "131|10.2",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.2.1",
+   "label": "10.2.1",
+   "at": "132|10.2.1",
+   "parent": "c10.2"
+  },
+  {
+   "id": "c10.2.2",
+   "label": "10.2.2",
+   "at": "133|10.2.2",
+   "parent": "c10.2"
+  },
+  {
+   "id": "c10.3",
+   "label": "10.3",
+   "at": "134|10.3",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.4",
+   "label": "10.4",
+   "at": "135|10.4",
+   "parent": "c10"
+  },
+  {
+   "id": "c10.5",
+   "label": "10.5",
+   "at": "136|10.5",
+   "parent": "c10"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": "137|11 Restriction",
+   "heading": "Restriction"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": "140|12 Possession",
+   "heading": "Possession"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": "142|13 Extension",
+   "heading": "Extension of the term of this Mortgage"
+  },
+  {
+   "id": "c13.1",
+   "label": "13.1",
+   "at": "143|13.1",
+   "parent": "c13"
+  },
+  {
+   "id": "c13.1.1",
+   "label": "13.1.1",
+   "at": "144|13.1.1",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1.2",
+   "label": "13.1.2",
+   "at": "145|13.1.2",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.1.3",
+   "label": "13.1.3",
+   "at": "146|13.1.3",
+   "parent": "c13.1"
+  },
+  {
+   "id": "c13.2",
+   "label": "13.2",
+   "at": "147|13.2",
+   "parent": "c13"
+  },
+  {
+   "id": "cFirstSchedule",
+   "label": "First Schedule",
+   "at": "148|The First Schedule",
+   "heading": "The Property"
+  },
+  {
+   "id": "cSecondSchedule",
+   "label": "Second Schedule",
+   "at": "150|The Second Schedule",
+   "heading": "Memorandum Of Redemption Of Part"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Borrower",
+   "kind": "person",
+   "at": "6|[●] of [●]",
+   "role": "Borrower"
+  },
+  {
+   "id": "p2",
+   "name": "Homes and Communities Agency",
+   "kind": "public_body",
+   "at": "7|Homes and Communities Agency",
+   "role": "Lender",
+   "aliases": [
+    "Lender"
+   ],
+   "not_in": [
+    "Lender Contribution",
+    "Lender's Contribution",
+    "Lender’s Contribution",
+    "Qualifying Lender"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Nominated Agent",
+   "kind": "other",
+   "at": "29|Nominated Agent",
+   "role": "Nominated Agent"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "6|Borrower",
+   "meaning": "6|[●] of [●]",
+   "party": "p1"
+  },
+  {
+   "id": "d2",
+   "term": "7|Lender",
+   "meaning": "7|Homes and Communities Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d3",
+   "term": "8|Property",
+   "meaning": "8|the property described in the First Schedule to this mortgage"
+  },
+  {
+   "id": "d4",
+   "term": "13|Bankrupt",
+   "meaning": "13|the Borrower has become >> in relation to the Borrower"
+  },
+  {
+   "id": "d5",
+   "term": "14|Default Interest Rate",
+   "meaning": "14|the lower of >> relevant default"
+  },
+  {
+   "id": "d6",
+   "term": "15#1|Disposal",
+   "meaning": "15|a transfer to a third party >> other than an Exempt Disposal"
+  },
+  {
+   "id": "d7",
+   "term": "16|Exempt Disposal",
+   "meaning": "16|a disposal that is >> death of the Borrower"
+  },
+  {
+   "id": "d8",
+   "term": "17|Extended Term Expiry Date",
+   "meaning": "17|the date confirmed >> Clause 13.2"
+  },
+  {
+   "id": "d9",
+   "term": "18|First Charge",
+   "meaning": "18|the charge or mortgage >> Clause 10.1"
+  },
+  {
+   "id": "d10",
+   "term": "19|Full Purchase Price",
+   "meaning": "19|the full purchase price >> Initial Market Value"
+  },
+  {
+   "id": "d11",
+   "term": "20|Gross Interest",
+   "meaning": "20|a sum equal to >> Clause 9"
+  },
+  {
+   "id": "d12",
+   "term": "21|Help to Buy Scheme",
+   "meaning": "21|the government home ownership >> from time to time"
+  },
+  {
+   "id": "d13",
+   "term": "22|Initial Market Value",
+   "meaning": "22|the sum of >> date of this mortgage"
+  },
+  {
+   "id": "d14",
+   "term": "23|Initial Proportion",
+   "meaning": "23|[●]% >> Contribution represents"
+  },
+  {
+   "id": "d15",
+   "term": "24|Lender Contribution",
+   "meaning": "24|the sum of >> Reduced Purchase Price"
+  },
+  {
+   "id": "d16",
+   "term": "25|Management Fee",
+   "meaning": "25|£1 per month payable in accordance with Clause 4.2"
+  },
+  {
+   "id": "d17",
+   "term": "26|Management Fee Commencement Date",
+   "meaning": "26|the first day >> is completed"
+  },
+  {
+   "id": "d18",
+   "term": "27#1|Market Value",
+   "meaning": "27|the price which >> calculating the Repayment Sum"
+  },
+  {
+   "id": "d19",
+   "term": "28#1|Memorandum",
+   "meaning": "28|the Memorandum of Redemption >> Second Schedule"
+  },
+  {
+   "id": "d20",
+   "term": "29|Nominated Agent",
+   "meaning": "29|such agent >> to the Borrower"
+  },
+  {
+   "id": "d21",
+   "term": "30|Payment Date",
+   "meaning": "30|the fifth anniversary >> date of this mortgage"
+  },
+  {
+   "id": "d22",
+   "term": "32|Reduced Purchase Price",
+   "meaning": "32|the Full Purchase Price >> Lender Contribution"
+  },
+  {
+   "id": "d23",
+   "term": "33|Remaining Proportion",
+   "meaning": "33|the Initial Proportion >> clause 8.4"
+  },
+  {
+   "id": "d24",
+   "term": "34|Repayment Sum",
+   "meaning": "34|the Remaining Proportion >> as the case may be"
+  },
+  {
+   "id": "d25",
+   "term": "38#1|RPI",
+   "meaning": "38|the United Kingdom General Index >> shall from that point onwards be the RPI"
+  },
+  {
+   "id": "d26",
+   "term": "39|Security Interest",
+   "meaning": "39|any mortgage >> similar effect"
+  },
+  {
+   "id": "d27",
+   "term": "40|Seller",
+   "meaning": "40|the party transferring >> on the date hereof"
+  },
+  {
+   "id": "d28",
+   "term": "41|Specified Interest",
+   "meaning": "41|a sum equal to >> monthly in arrears"
+  },
+  {
+   "id": "d29",
+   "term": "42#1|Specified Proportion",
+   "meaning": "42|a percentage stated >> less than 5%"
+  },
+  {
+   "id": "d30",
+   "term": "47|Transfer Notice",
+   "meaning": "47|notice served >> clause 6.1"
+  },
+  {
+   "id": "d31",
+   "term": "48|Valuation Notice",
+   "meaning": "48|notice of the determination >> Market Value"
+  },
+  {
+   "id": "d32",
+   "term": "49|Valuer",
+   "meaning": "49|an independent qualified valuer >> either party"
+  },
+  {
+   "id": "d33",
+   "term": "31|Qualifying Lender",
+   "meaning": "31|the meaning given in Statutory Instrument 2005/2863",
+   "note": "'has the meaning given in' is taken whole."
+  },
+  {
+   "id": "d34",
+   "term": "35|Review Date",
+   "meaning": "36|where this mortgage is dated >> each successive 1 April"
+  },
+  {
+   "id": "d35",
+   "term": "43|Term Date",
+   "meaning": "44|where (b) does not apply >> Extended Term Expiry Date"
+  },
+  {
+   "id": "d36",
+   "term": "16#2|member of the family",
+   "meaning": "16|the same meaning as that contained in Section 62 of the Housing Act 1996 (as amended or replaced from time to time)"
+  },
+  {
+   "id": "d37",
+   "term": "104#1|relevant event",
+   "meaning": "104|where any of the other events set out in Clause 5 applies",
+   "note": "Label covers the Transfer Notice event and the other Clause 5 events."
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "38|in the event that such ceases to be published >> altered to a material extent (as to which the Lender's reasonable decision shall be conclusive)"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "56|Where the Lender has confirmed that a Nominated Agent is appointed"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "57|unless the Lender has notified you otherwise (in writing) of any changes to this arrangement"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "66|If the Borrower pays to the Lender all the sums he covenants in this mortgage to pay the Lender"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": "76|on demand"
+  },
+  {
+   "id": "x6",
+   "kind": "exception",
+   "at": "82|without the previous consent in writing of the Lender"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": "84|If you do not comply with this clause"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": "85|at the request of the Lender"
+  },
+  {
+   "id": "x9",
+   "kind": "exception",
+   "at": "86|without the prior consent in writing of the Lender"
+  },
+  {
+   "id": "x10",
+   "kind": "exception",
+   "at": "87|other than in accordance with clause 6 or 7"
+  },
+  {
+   "id": "x11",
+   "kind": "exception",
+   "at": "88|save for >> prior written consent of the Lender"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": "103|If the Borrower wishes to make a Disposal"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": "105|in the case of a Disposal where completion of the Disposal does not take place within three (3) months (or as extended) of service of the Valuation Notice by the Borrower on the Lender"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": "106|Upon completion of the Disposal >> under Clause 6.2"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": "107|following completion of a Disposal"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": "109|If the Borrower wishes to redeem this mortgage before an event specified in clause 5"
+  },
+  {
+   "id": "x17",
+   "kind": "condition",
+   "at": "131|If default shall at any time be made by the Borrower in the performance of any of the covenants contained in this Mortgage"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": "133|in the case of any failure to repair in accordance with the covenants contained in this mortgage"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": "133|upon reasonable prior written notice"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": "134|on demand"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": "135|If the Borrower fails to pay any amount payable by it under this mortgage"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": "135|on demand by the Lender"
+  },
+  {
+   "id": "x23",
+   "kind": "exception",
+   "at": "138|without the consent in writing of the Lender"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": "138|if the Lender is not satisfied that other provisions of this Agreement have been complied with in relation to the Property"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": "141|If the Lender shall enter into possession of the Property (or any part of the Property)"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": "141|while in fact out of such possession"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": "143|Where prior to the Term Date >> an extension to the term of this Mortgage"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": "143|provided that >> remaining term of the First Charge"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": "147|In approving any extension of the term of this Mortgage pursuant to Clause 13.1"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "at": "1|201[ ]",
+   "role": "agreement"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "at": "4|[●] 201[ ]",
+   "role": "agreement"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "at": "16|12 months",
+   "value": "12",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "at": "21|25 March 2013",
+   "role": "other",
+   "value": "2013-03-25"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "at": "30|fifth anniversary",
+   "value": "5",
+   "unit": "year",
+   "role": "period",
+   "note": "Anniversary read as a length of time."
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "at": "36#1|1 April",
+   "role": "other"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "at": "36|31 December",
+   "role": "other"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "at": "36#2|1 April",
+   "role": "other"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "at": "36#3|1 April",
+   "role": "other"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "at": "37|1 January",
+   "role": "other"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "at": "37|31 March",
+   "role": "other"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "at": "37#1|1 April",
+   "role": "other"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "at": "37#2|1 April",
+   "role": "other"
+  },
+  {
+   "id": "t14",
+   "kind": "duration",
+   "at": "44|twenty-fifth anniversary",
+   "value": "25",
+   "unit": "year",
+   "role": "term"
+  },
+  {
+   "id": "t15",
+   "kind": "duration",
+   "at": "89|30 days",
+   "value": "30",
+   "unit": "day",
+   "role": "period"
+  },
+  {
+   "id": "t16",
+   "kind": "duration",
+   "at": "83|seven days",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t17",
+   "kind": "duration",
+   "at": "76|one week",
+   "value": "1",
+   "unit": "week",
+   "role": "deadline"
+  },
+  {
+   "id": "t18",
+   "kind": "duration",
+   "at": "104|fourteen (14) days",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t19",
+   "kind": "duration",
+   "at": "104|five (5) working days",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline"
+  },
+  {
+   "id": "t20",
+   "kind": "duration",
+   "at": "105#1|three (3) months",
+   "value": "3",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t21",
+   "kind": "duration",
+   "at": "105|four (4) months",
+   "value": "4",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t22",
+   "kind": "duration",
+   "at": "105#2|three (3) months",
+   "value": "3",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t23",
+   "kind": "duration",
+   "at": "106|seven (7) days",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t24",
+   "kind": "duration",
+   "at": "111|fourteen (14) days",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "at": "111|five working days",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline"
+  },
+  {
+   "id": "t26",
+   "kind": "duration",
+   "at": "112|three (3) months",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "at": "112|four (4) months",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline"
+  },
+  {
+   "id": "t28",
+   "kind": "duration",
+   "at": "117|fourteen (14) days",
+   "value": "14",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "at": "117|five (5) working days",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "at": "118|three (3) months",
+   "value": "3",
+   "unit": "month",
+   "role": "deadline"
+  },
+  {
+   "id": "t31",
+   "kind": "duration",
+   "at": "118|four (4) months",
+   "value": "4",
+   "unit": "month",
+   "role": "deadline"
+  },
+  {
+   "id": "t32",
+   "kind": "duration",
+   "at": "121|twelve >> month",
+   "value": "12",
+   "unit": "month",
+   "role": "period"
+  },
+  {
+   "id": "t33",
+   "kind": "duration",
+   "at": "141|seven days",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "at": "143|twenty-fourth anniversary",
+   "value": "24",
+   "unit": "year",
+   "role": "period"
+  },
+  {
+   "id": "t35",
+   "kind": "date",
+   "at": "153#1|[●] day of [●] 201[●]",
+   "role": "other"
+  },
+  {
+   "id": "t36",
+   "kind": "date",
+   "at": "153#2|[●] day of [●] 201[●]",
+   "role": "other"
+  },
+  {
+   "id": "t37",
+   "kind": "date",
+   "at": "154|[●] day of [●] 201[●]",
+   "role": "other"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "at": "64|as and when they fall due"
+  },
+  {
+   "id": "l2",
+   "relation": "after",
+   "at": "67|at any time after the occurrence of one of the events set out in Clause 5",
+   "anchor": "67|occurrence of one of the events set out in Clause 5"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "at": "70|on or immediately after a redemption event",
+   "anchor": "70|redemption event"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "at": "72|on the first day of each month (in arrears)"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "at": "73|from the Management Fee Commencement Date",
+   "anchor": "73|Management Fee Commencement Date"
+  },
+  {
+   "id": "l6",
+   "relation": "after",
+   "at": "74|from the Payment Date",
+   "anchor": "74|Payment Date"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "at": "76|immediately on the same becoming due or within one week of the due date",
+   "times": [
+    "t17"
+   ],
+   "anchor": "76|due date"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "at": "77|as soon as possible"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "at": "83|within seven days of receiving them",
+   "times": [
+    "t16"
+   ],
+   "anchor": "83|receiving them"
+  },
+  {
+   "id": "l10",
+   "relation": "within",
+   "at": "104|Within fourteen (14) days of service of the Transfer Notice or where any of the other events set out in Clause 5 applies",
+   "times": [
+    "t18"
+   ],
+   "anchor": "104|service of the Transfer Notice"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "at": "104|within five (5) working days of receipt of such determination",
+   "times": [
+    "t19"
+   ],
+   "anchor": "104|receipt of such determination"
+  },
+  {
+   "id": "l12",
+   "relation": "within",
+   "at": "105|within three (3) months (or as extended) of service of the Valuation Notice",
+   "times": [
+    "t22"
+   ],
+   "anchor": "105|service of the Valuation Notice"
+  },
+  {
+   "id": "l13",
+   "relation": "before",
+   "at": "105|prior to the Disposal",
+   "anchor": "105#3|Disposal"
+  },
+  {
+   "id": "l14",
+   "relation": "within",
+   "at": "106|within seven (7) days after determination of Market Value under Clause 6.2",
+   "times": [
+    "t23"
+   ],
+   "anchor": "106|determination of Market Value"
+  },
+  {
+   "id": "l15",
+   "relation": "until",
+   "at": "107|until such time as the sums due in accordance with clause 4.1 are paid to the Lender",
+   "anchor": "107|sums due in accordance with clause 4.1 are paid to the Lender"
+  },
+  {
+   "id": "l16",
+   "relation": "on",
+   "at": "107|at which time",
+   "anchor": "107|sums due in accordance with clause 4.1 are paid to the Lender"
+  },
+  {
+   "id": "l17",
+   "relation": "within",
+   "at": "111|Within fourteen (14) days of service of the notice as specified in 7.1.1",
+   "times": [
+    "t24"
+   ],
+   "anchor": "111|service of the notice"
+  },
+  {
+   "id": "l18",
+   "relation": "within",
+   "at": "111|within five working days of receipt of such determination by the Valuer",
+   "times": [
+    "t25"
+   ],
+   "anchor": "111|receipt of such determination by the Valuer"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "at": "112|within three (3) months (or four (4) months if extended by the Valuer) of service of the Valuation Notice",
+   "times": [
+    "t26",
+    "t27"
+   ],
+   "anchor": "112|service of the Valuation Notice"
+  },
+  {
+   "id": "l20",
+   "relation": "after",
+   "at": "113|As soon as reasonably possible after receipt of such payment",
+   "anchor": "113|receipt of such payment"
+  },
+  {
+   "id": "l21",
+   "relation": "before",
+   "at": "115|before an event specified in clause 5",
+   "anchor": "115|event specified in clause 5"
+  },
+  {
+   "id": "l22",
+   "relation": "within",
+   "at": "117|Within fourteen (14) days of service of such an application",
+   "times": [
+    "t28"
+   ],
+   "anchor": "117|service of such an application"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "at": "117|within five (5) working days of receipt of such determination by the Valuer",
+   "times": [
+    "t29"
+   ],
+   "anchor": "117|receipt of such determination by the Valuer"
+  },
+  {
+   "id": "l24",
+   "relation": "within",
+   "at": "118|within three (3) months (or four (4) months if extended by the Valuer) of service of the Valuation Notice",
+   "times": [
+    "t30",
+    "t31"
+   ],
+   "anchor": "118|service of the Valuation Notice"
+  },
+  {
+   "id": "l25",
+   "relation": "after",
+   "at": "119|As soon as reasonably possible after receipt of such payment",
+   "anchor": "119|receipt of such payment"
+  },
+  {
+   "id": "l26",
+   "relation": "during",
+   "at": "135|from the date upon which such amount was due up to the date of actual payment",
+   "anchor": "135|date upon which such amount was due"
+  },
+  {
+   "id": "l27",
+   "relation": "on",
+   "at": "138|at the same time as registering this mortgage",
+   "anchor": "138|registering this mortgage"
+  },
+  {
+   "id": "l28",
+   "relation": "within",
+   "at": "141|within seven days after its happening",
+   "times": [
+    "t33"
+   ],
+   "anchor": "141|its happening"
+  },
+  {
+   "id": "l29",
+   "relation": "before",
+   "at": "143|prior to the Term Date (but no earlier than the twenty-fourth anniversary of the date of this Mortgage)",
+   "times": [
+    "t34"
+   ],
+   "anchor": "143|Term Date"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "at": "9|£[●]",
+   "role": "contribution",
+   "currency": "GBP"
+  },
+  {
+   "id": "a2",
+   "kind": "rate",
+   "at": "14|1%",
+   "role": "interest",
+   "value": "1",
+   "base": "14|Bank of England base lending rate"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "at": "20|1.75%",
+   "role": "interest",
+   "value": "1.75",
+   "base": "20|Initial Market Value"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "at": "22|£[●]",
+   "role": "market value",
+   "currency": "GBP"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "at": "23|[●]%",
+   "role": "proportion",
+   "base": "23|Initial Market Value"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "at": "24|£[ ]",
+   "role": "contribution",
+   "currency": "GBP"
+  },
+  {
+   "id": "a7",
+   "kind": "rate",
+   "at": "25|£1 per month",
+   "role": "fee",
+   "value": "1",
+   "currency": "GBP",
+   "per": "month"
+  },
+  {
+   "id": "a8",
+   "kind": "formula",
+   "at": "32|Full Purchase Price less the Lender Contribution",
+   "role": "price"
+  },
+  {
+   "id": "a9",
+   "kind": "formula",
+   "at": "34|the Remaining Proportion of the Market Value",
+   "role": "repayment"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "at": "41|a sum equal to the Remaining Proportion of the Gross Interest per annum",
+   "role": "interest"
+  },
+  {
+   "id": "a11",
+   "kind": "percent",
+   "at": "42|10%",
+   "role": "minimum proportion",
+   "value": "10",
+   "base": "42|Market Value"
+  },
+  {
+   "id": "a12",
+   "kind": "percent",
+   "at": "42|5%",
+   "role": "minimum proportion",
+   "value": "5"
+  },
+  {
+   "id": "a13",
+   "kind": "formula",
+   "at": "70|an amount equal to the Repayment Sum",
+   "role": "repayment"
+  },
+  {
+   "id": "a14",
+   "kind": "percent",
+   "at": "121|1%",
+   "role": "interest increase",
+   "value": "1",
+   "base": "121|actual amount of Gross Interest payable immediately before that Review Date"
+  },
+  {
+   "id": "a15",
+   "kind": "formula",
+   "at": "123|an amount equal to the Remaining Proportion of the Gross Interest",
+   "role": "interest"
+  },
+  {
+   "id": "a16",
+   "kind": "cap",
+   "at": "130|the sum equal to the Initial Market Value less the Contribution and any deposit paid by the Borrower",
+   "role": "borrowing cap"
+  },
+  {
+   "id": "a17",
+   "kind": "cap",
+   "at": "130|the amount payable in respect of such improvements",
+   "role": "borrowing cap"
+  },
+  {
+   "id": "a18",
+   "kind": "cap",
+   "at": "130|the sum required to redeem a sum pursuant to Clause 7 or 8",
+   "role": "borrowing cap"
+  },
+  {
+   "id": "a19",
+   "kind": "cap",
+   "at": "130|the amount originally borrowed under the existing loan (plus any further advances)",
+   "role": "borrowing cap"
+  },
+  {
+   "id": "a20",
+   "kind": "formula",
+   "at": "112|an amount equal to the Repayment Sum",
+   "role": "repayment"
+  },
+  {
+   "id": "a21",
+   "kind": "formula",
+   "at": "118|the Specified Proportion (as specified in accordance with 8.2 or 8.3) of the Market Value",
+   "role": "repayment"
+  },
+  {
+   "id": "a22",
+   "kind": "rate",
+   "at": "135|Default Interest Rate",
+   "role": "interest"
+  },
+  {
+   "id": "a23",
+   "kind": "fixed",
+   "at": "153|£[●]",
+   "role": "repayment",
+   "currency": "GBP"
+  },
+  {
+   "id": "a24",
+   "kind": "percent",
+   "at": "153|[●]%",
+   "role": "proportion",
+   "base": "153|Market Value"
+  },
+  {
+   "id": "a25",
+   "kind": "percent",
+   "at": "154|[●]%",
+   "role": "proportion"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": "38|may",
+   "action": "38|give written notice to the Borrower of some other published index >> as a substituted index",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "note": "Right stated inside a definition."
+  },
+  {
+   "id": "n2",
+   "type": "right",
+   "trigger": "56|reserves the right",
+   "action": "56|appoint a Nominated Agent to administer this loan on its behalf and to collect all payments that are due",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": "57|should",
+   "action": "57|be directed to the Nominated Agent",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p3"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "58|will be entitled to",
+   "action": "58|recover from the Borrower on behalf of the Lender any reasonable costs >> under the terms of this Mortgage",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|discharge all of its obligations which arise under the terms of this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "64|will",
+   "action": "64|make all payments to the Lender as set out in this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "66|will",
+   "action": "66|duly discharge this security in accordance with the terms of this Mortgage",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": "67|shall",
+   "action": "67|have the power of sale and of appointing a receiver and other powers conferred by the Law of Property Act 1925",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "70|pay to the Lender >> payable and outstanding under this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "amounts": [
+    "a13"
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "71|is to be",
+   "action": "71|made in the way described in Clause 6",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "72|pay by monthly instalments >> the Management Fee",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l5"
+   ],
+   "amounts": [
+    "a7"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "74|the Specified Interest",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l4",
+    "l6"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "note": "4.2.2; verb 'pay' is in the lead-in of 4.2."
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "75|occupy the Property as the Borrower's only or main residence",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "prohibition",
+   "trigger": "75|not",
+   "action": "75|hold a legal or beneficial interest in any residential property other than the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "76|keep the Property and all additions to the Property in good and substantial repair",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "76|allowing the Lender to enter and view the state of repair of the same at all reasonable times on reasonable notice",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "exemption",
+   "trigger": "76|without becoming liable",
+   "action": "76|to account as mortgagee in possession",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "76|insured against loss or damage by fire >> insurance office of repute",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "76#1|will",
+   "action": "76|duly and punctually pay all premiums and other monies necessary for effecting and keeping up such insurance",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "76#2|will",
+   "action": "76|produce to the Lender the policy or policies of such insurance and the receipt for every such payment",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "77|apply all monies received >> discharge of the Repayment Sum",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l8"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "78|observe and perform all restrictive and other covenants >> any part of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "79|pay and discharge all existing and future rents >> owner or occupier of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "80|execute and do at the expense of the Borrower >> owner or occupier of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "81|obtain all licences permissions and consents",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "81|execute and do all works and things",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "81|bear and pay all expenses required or imposed by any existing or future legislation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": "82|Not",
+   "action": "82|make or cause or permit to be made any alteration in or addition to the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n29",
+   "type": "prohibition",
+   "trigger": "82|Not",
+   "action": "82|carry out any development or change of use on the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "prohibition",
+   "trigger": "82|not to",
+   "action": "82|be unreasonably withheld",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "83|deliver to the Lender >> which the Borrower receives",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ]
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "83|take all necessary steps to comply with any such notice or order or proposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "84|must",
+   "action": "84|permit the Lender to enter on the Property for the purpose of taking such steps",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "85|make or join with the Lender in making such representations >> may reasonably require",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x8"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "85|indemnify the Lender against all costs charges and expenses >> objections and appeals",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "prohibition",
+   "trigger": "86|Not",
+   "action": "86|exercise the power of leasing >> Law of Property Act 1925",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "prohibition",
+   "trigger": "86|Not",
+   "action": "86|grant or agree to grant any lease or tenancy of the Property or any part of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "prohibition",
+   "trigger": "86|Not",
+   "action": "86|confer upon any person any contractual licence right or interest to occupy the Property or any part of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "prohibition",
+   "trigger": "86|Not",
+   "action": "86|part with possession of the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "prohibition",
+   "trigger": "87|Not",
+   "action": "87|deal with his interest in the Property in any way",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "prohibition",
+   "trigger": "88|not to",
+   "action": "88|create or permit to subsist any Security Interest on the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "69|covenants",
+   "action": "93|keep the Lender fully indemnified >> contained in this clause",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "103|must",
+   "action": "103|notify the Lender in writing to the effect that he wishes to make a Disposal",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x12"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "104#1|shall",
+   "action": "104|apply (at its own cost) to the Valuer (whose decision shall be final) to determine the Market Value >> as the case may be",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "104#3|shall",
+   "action": "104|serve a Valuation Notice on the Lender",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "105#2|shall",
+   "action": "105|the procedure set out in Clauses 6.1 and 6.2 >> repeated",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "deadlines": [
+    "l12",
+    "l13"
+   ],
+   "note": "Passive; the Borrower runs the 6.1 and 6.2 procedure. Action starts at the subject."
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "106|shall",
+   "action": "106|pay to the Lender the sums due in accordance with clause >> 4.1",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l14"
+   ],
+   "amounts": [
+    "a13"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": "107|no person shall",
+   "action": "107|be registered as proprietor of the Property",
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l15"
+   ],
+   "note": "Restriction on registration; no actor is named."
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "107#2|shall",
+   "action": "107|provide consent to the registration in accordance with Clause 11",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "107#2|shall",
+   "action": "107|apply to the Land Registry to remove the restriction referred to in Clause 11 from the Register",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "deadlines": [
+    "l16"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": "110|shall",
+   "action": "110|apply in writing to the Lender",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "trigger": "111#1|shall",
+   "action": "111|apply (at its own cost) to the Valuer >> date of receipt of such application",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l17"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": "111#3|shall",
+   "action": "111|serve a Valuation Notice on the Lender",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l18"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "right",
+   "trigger": "112|may",
+   "action": "112|pay an amount equal to the Repayment Sum >> payable and outstanding under this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "amounts": [
+    "a20"
+   ]
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "trigger": "113|will",
+   "action": "113|duly discharge this security",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "trigger": "113|will",
+   "action": "113|apply to the Land Registry to remove the restriction referred to in clause 11 from the Register",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l20"
+   ]
+  },
+  {
+   "id": "n57",
+   "type": "right",
+   "trigger": "115|shall be permitted to",
+   "action": "115|redeem a Specified Proportion of this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l21"
+   ]
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": "116|shall",
+   "action": "116|apply in writing to the Lender indicating what Specified Proportion the Borrower would like to redeem",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "117#1|shall",
+   "action": "117|apply to the Valuer to determine the Market Value as at the date of receipt of such application",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l22"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "117#2|shall",
+   "action": "117|serve a Valuation Notice on the Lender together with written confirmation >> following on from such valuation",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l23"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "right",
+   "trigger": "118|may",
+   "action": "118|pay the Specified Proportion >> payable and outstanding under this Mortgage",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l24"
+   ],
+   "amounts": [
+    "a21"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "119|shall",
+   "action": "119|execute a Memorandum evidencing the redemption of part >> revised amount of Specified Interest",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "trigger": "119|shall",
+   "action": "119|provide such Memorandum to the Borrower",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l25"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "right",
+   "trigger": "131|shall be lawful for",
+   "action": "132|perform the same and to pay all costs and damages reasonably occasioned by such default",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "right",
+   "trigger": "131|shall be lawful for",
+   "action": "133|enter upon the Property",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17",
+    "x18",
+    "x19"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "exemption",
+   "trigger": "133|without becoming liable",
+   "action": "133|to account as mortgagee in possession",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x17",
+    "x18"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": "134|shall",
+   "action": "134|be repaid to the Lender by the Borrower",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "Passive; the object (monies and costs) comes before the trigger."
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": "135#1|shall",
+   "action": "135|pay interest on both the overdue amount >> at the Default Interest Rate",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21",
+    "x22"
+   ],
+   "deadlines": [
+    "l26"
+   ],
+   "amounts": [
+    "a22"
+   ]
+  },
+  {
+   "id": "n69",
+   "type": "prohibition",
+   "trigger": "138|no person or persons shall",
+   "action": "138|be registered under the Land Registration Acts >> any part of the Property",
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "note": "Agreed by 'the parties'."
+  },
+  {
+   "id": "n70",
+   "type": "prohibition",
+   "trigger": "138|shall not",
+   "action": "138|be granted",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x24"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": "138#3|shall",
+   "action": "138|apply to HM Land Registry for the following restriction >> register of the title to the Property",
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l27"
+   ]
+  },
+  {
+   "id": "n72",
+   "type": "right",
+   "trigger": "141|may",
+   "action": "141|from time to time go out of such possession",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ]
+  },
+  {
+   "id": "n73",
+   "type": "exemption",
+   "trigger": "141|shall not be liable",
+   "action": "141|to account as mortgagee in possession",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25",
+    "x26"
+   ]
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": "141#3|shall",
+   "action": "141|be served on the Borrower",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x25"
+   ],
+   "deadlines": [
+    "l28"
+   ],
+   "note": "Passive; notice is the Lender's to serve."
+  },
+  {
+   "id": "n75",
+   "type": "obligation",
+   "trigger": "143|agrees to",
+   "action": "143|consent to such request",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x27",
+    "x28"
+   ],
+   "deadlines": [
+    "l29"
+   ]
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": "147|shall",
+   "action": "147|confirm in writing the length of the extension and the Extended Term Expiry Date",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x29"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "at": "8|First Schedule",
+   "targets": [
+    "cFirstSchedule"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r2",
+   "at": "17|Clause 13.2",
+   "targets": [
+    "c13.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r3",
+   "at": "18|Clause 10.1",
+   "targets": [
+    "c10.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r4",
+   "at": "20|Clause 9",
+   "targets": [
+    "c9"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r5",
+   "at": "25|Clause 4.2",
+   "targets": [
+    "c4.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r6",
+   "at": "28|Second Schedule",
+   "targets": [
+    "cSecondSchedule"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r7",
+   "at": "33|clause 8.4",
+   "targets": [
+    "c8.4"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r8",
+   "at": "34|clause 6, 7 or 8",
+   "targets": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r9",
+   "at": "42|Clause 8.2",
+   "targets": [
+    "c8.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r10",
+   "at": "45|Clause >> 13",
+   "targets": [
+    "c13"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r11",
+   "at": "47|clause 6.1",
+   "targets": [
+    "c6.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r12",
+   "at": "56|Clauses 6,7 and/or 8",
+   "targets": [
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r13",
+   "at": "63|clause 2.3",
+   "targets": [
+    "c2.3"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r14",
+   "at": "67|Clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r15",
+   "at": "70|Clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r16",
+   "at": "71|Clause 6",
+   "targets": [
+    "c6"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r17",
+   "at": "77|Clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r18",
+   "at": "84|this clause",
+   "targets": [
+    "c4"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r19",
+   "at": "87|clause 6 or 7",
+   "targets": [
+    "c6",
+    "c7"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r20",
+   "at": "88|Clause 4.14",
+   "targets": [
+    "c4.14"
+   ],
+   "relation": "notwithstanding"
+  },
+  {
+   "id": "r21",
+   "at": "90|paragraph 10.1",
+   "targets": [
+    "c10.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r22",
+   "at": "93|this clause",
+   "targets": [
+    "c4"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r23",
+   "at": "95|Clause 4.1",
+   "targets": [
+    "c4.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r24",
+   "at": "98|Clause 10",
+   "targets": [
+    "c10"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r25",
+   "at": "104|Clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r26",
+   "at": "105|Clauses 6.1 and 6.2",
+   "targets": [
+    "c6.1",
+    "c6.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r27",
+   "at": "106|this Clause 6",
+   "targets": [
+    "c6"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r28",
+   "at": "106|Clause 6.2",
+   "targets": [
+    "c6.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r29",
+   "at": "106|clause >> 4.1",
+   "targets": [
+    "c4.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r30",
+   "at": "107|clause 4.1",
+   "targets": [
+    "c4.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r31",
+   "at": "107#1|Clause 11",
+   "targets": [
+    "c11"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r32",
+   "at": "107#2|Clause 11",
+   "targets": [
+    "c11"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r33",
+   "at": "109|clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r34",
+   "at": "111|7.1.1",
+   "targets": [
+    "c7.1.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r35",
+   "at": "113|clause 11",
+   "targets": [
+    "c11"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r36",
+   "at": "115|Clause 8.2",
+   "targets": [
+    "c8.2"
+   ],
+   "relation": "subject_to"
+  },
+  {
+   "id": "r37",
+   "at": "115|clause 5",
+   "targets": [
+    "c5"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r38",
+   "at": "117|8.2",
+   "targets": [
+    "c8.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r39",
+   "at": "118|8.2 or 8.3",
+   "targets": [
+    "c8.2",
+    "c8.3"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r40",
+   "at": "123|clause 9.1",
+   "targets": [
+    "c9.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r41",
+   "at": "128|Clause 7 or 8",
+   "targets": [
+    "c7",
+    "c8"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r42",
+   "at": "129|clause 10.1",
+   "targets": [
+    "c10.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r43",
+   "at": "130|clause 10.1.1",
+   "targets": [
+    "c10.1.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r44",
+   "at": "130|clause 10.1.2",
+   "targets": [
+    "c10.1.2"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r45",
+   "at": "130|clause 10.1.3",
+   "targets": [
+    "c10.1.3"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r46",
+   "at": "130#1|Clause 7 or 8",
+   "targets": [
+    "c7",
+    "c8"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r47",
+   "at": "130|10.1.4",
+   "targets": [
+    "c10.1.4"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r48",
+   "at": "130|this Clause 10.1",
+   "targets": [
+    "c10.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r49",
+   "at": "144|Clause 10.1",
+   "targets": [
+    "c10.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r50",
+   "at": "147|Clause 13.1",
+   "targets": [
+    "c13.1"
+   ],
+   "relation": "refers_to"
+  },
+  {
+   "id": "r51",
+   "at": "147|Clause 5.5",
+   "targets": [
+    "c5.5"
+   ],
+   "relation": "refers_to"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n31",
+   "norm": "n33",
+   "at": "84|If you do not comply with this clause"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n32",
+   "norm": "n33",
+   "at": "84|If you do not comply with this clause"
+  },
+  {
+   "id": "q3",
+   "scope": "clause",
+   "clause": "c4",
+   "norm": "n42",
+   "at": "93|any breach or non-observance of the covenants contained in this clause"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n9",
+   "at": "97|the Borrower is in breach of the Borrower’s covenants and obligations under this Mortgage",
+   "note": "Breach, then an unmet default notice, is a redemption event that triggers payment under 4.1."
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n64",
+   "at": "131|If default shall at any time be made by the Borrower in the performance of any of the covenants"
+  },
+  {
+   "id": "q6",
+   "scope": "duty",
+   "duty": "n15",
+   "norm": "n65",
+   "at": "133|any failure to repair in accordance with the covenants"
+  },
+  {
+   "id": "q7",
+   "scope": "agreement",
+   "norm": "n68",
+   "at": "135|If the Borrower fails to pay any amount payable by it under this mortgage"
+  }
+ ],
+ "end": "148|In witness",
+ "notes": "Template with blanks. Seller and Valuer are not parties and have no norms. The schedules follow the witness statement; the Second Schedule runs on into the execution block."
+}

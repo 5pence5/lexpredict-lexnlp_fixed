@@ -1,0 +1,1613 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "Purpose of the agreement",
+   "heading": "Purpose of the agreement",
+   "at": "1|Purpose of the agreement"
+  },
+  {
+   "id": "c2",
+   "label": "Agreement partners",
+   "heading": "Agreement partners",
+   "at": "17|Agreement partners"
+  },
+  {
+   "id": "c3",
+   "label": "Health inequalities experienced by people seeking asylum",
+   "heading": "Health inequalities experienced by people seeking asylum",
+   "at": "25|Health inequalities experienced by people seeking asylum"
+  },
+  {
+   "id": "c4",
+   "label": "Our core shared objectives and commitment to deliver",
+   "heading": "Our core shared objectives and commitment to deliver",
+   "at": "40|Our core shared objectives and commitment to deliver"
+  },
+  {
+   "id": "c4a",
+   "label": "Baselining and meeting needs",
+   "heading": "Baselining and meeting needs",
+   "at": "42|Baselining and meeting needs",
+   "parent": "c4"
+  },
+  {
+   "id": "c4ap",
+   "label": "Priorities for 2025-28",
+   "heading": "Priorities for 2025-28",
+   "at": "44|Priorities for 2025-28",
+   "parent": "c4a"
+  },
+  {
+   "id": "pr1",
+   "label": "1",
+   "heading": "Baselining of physical and mental health needs",
+   "at": "45|1. Baselining of physical and mental health needs",
+   "parent": "c4ap"
+  },
+  {
+   "id": "pr2",
+   "label": "2",
+   "heading": "Public health interventions",
+   "at": "47|2. Public health interventions",
+   "parent": "c4ap"
+  },
+  {
+   "id": "c4b",
+   "label": "Providing continuity of health and wellbeing support",
+   "heading": "Providing continuity of health and wellbeing support",
+   "at": "50|Providing continuity of health and wellbeing support",
+   "parent": "c4"
+  },
+  {
+   "id": "c4bp",
+   "label": "Priorities for 2025-28",
+   "heading": "Priorities for 2025-28",
+   "at": "53|Priorities for 2025-28",
+   "parent": "c4b"
+  },
+  {
+   "id": "pr3",
+   "label": "3",
+   "heading": "Access to healthcare",
+   "at": "54|3. Access to healthcare",
+   "parent": "c4bp"
+  },
+  {
+   "id": "pr4",
+   "label": "4",
+   "heading": "Data flow (infrastructure)",
+   "at": "56|4. Data flow (infrastructure)",
+   "parent": "c4bp"
+  },
+  {
+   "id": "pr5",
+   "label": "5",
+   "heading": "Move on",
+   "at": "58|5. Move on",
+   "parent": "c4bp"
+  },
+  {
+   "id": "c4c",
+   "label": "Keeping people safe",
+   "heading": "Keeping people safe",
+   "at": "60|Keeping people safe",
+   "parent": "c4"
+  },
+  {
+   "id": "c4cp",
+   "label": "Priorities for 2025-28",
+   "heading": "Priorities for 2025-28",
+   "at": "63|Priorities for 2025-28",
+   "parent": "c4c"
+  },
+  {
+   "id": "pr6",
+   "label": "6",
+   "heading": "Safeguarding adults and children",
+   "at": "64|6. Safeguarding adults and children",
+   "parent": "c4cp"
+  },
+  {
+   "id": "pr7",
+   "label": "7",
+   "heading": "Suicide prevention",
+   "at": "66|7. Suicide prevention",
+   "parent": "c4cp"
+  },
+  {
+   "id": "pr8",
+   "label": "8",
+   "heading": "Data sharing (information)",
+   "at": "68|8. Data sharing (information)",
+   "parent": "c4cp"
+  },
+  {
+   "id": "c4d",
+   "label": "Supporting systems",
+   "heading": "Supporting systems",
+   "at": "70|Supporting systems",
+   "parent": "c4"
+  },
+  {
+   "id": "c4dp",
+   "label": "Priorities for 2025-28",
+   "heading": "Priorities for 2025-28",
+   "at": "72|Priorities for 2025-28",
+   "parent": "c4d"
+  },
+  {
+   "id": "pr9",
+   "label": "9",
+   "heading": "System changes",
+   "at": "73|9. System changes",
+   "parent": "c4dp"
+  },
+  {
+   "id": "pr10",
+   "label": "10",
+   "heading": "Funding",
+   "at": "75|10. Funding",
+   "parent": "c4dp"
+  },
+  {
+   "id": "c5",
+   "label": "How we will deliver",
+   "heading": "How we will deliver",
+   "at": "79|How we will deliver"
+  },
+  {
+   "id": "c6",
+   "label": "Partnership governance",
+   "heading": "Partnership governance",
+   "at": "90|Partnership governance"
+  },
+  {
+   "id": "c7",
+   "label": "Delivery governance",
+   "heading": "Delivery governance",
+   "at": "97|Delivery governance"
+  },
+  {
+   "id": "c7a",
+   "label": "Independent Chief Inspector of Borders & Immigration (ICIBI)",
+   "heading": "Independent Chief Inspector of Borders & Immigration (ICIBI)",
+   "at": "99|Independent Chief Inspector of Borders & Immigration (ICIBI)",
+   "parent": "c7"
+  },
+  {
+   "id": "c7b",
+   "label": "National Audit Office (NAO) and Treasury",
+   "heading": "National Audit Office (NAO) and Treasury",
+   "at": "101|National Audit Office (NAO) and Treasury",
+   "parent": "c7"
+  },
+  {
+   "id": "c7c",
+   "label": "Care Quality Commission",
+   "heading": "Care Quality Commission",
+   "at": "103|Care Quality Commission",
+   "parent": "c7"
+  },
+  {
+   "id": "c7d",
+   "label": "Local authorities",
+   "heading": "Local authorities",
+   "at": "105|Local authorities",
+   "parent": "c7"
+  },
+  {
+   "id": "c7e",
+   "label": "Parliament",
+   "heading": "Parliament",
+   "at": "108|Parliament",
+   "parent": "c7"
+  },
+  {
+   "id": "c7f",
+   "label": "Healthwatch",
+   "heading": "Healthwatch",
+   "at": "110|Healthwatch",
+   "parent": "c7"
+  },
+  {
+   "id": "c7g",
+   "label": "Internal Organisational Governance",
+   "heading": "Internal Organisational Governance",
+   "at": "112|Internal Organisational Governance",
+   "note": "Printed after the outside scrutiny bodies but isn't one of them, so read as its own section."
+  },
+  {
+   "id": "ap",
+   "label": "Appendix 1",
+   "heading": "",
+   "at": "119|Appendix 1"
+  },
+  {
+   "id": "apa",
+   "label": "All teams",
+   "heading": "All teams",
+   "at": "120|All teams",
+   "parent": "ap"
+  },
+  {
+   "id": "apb",
+   "label": "Local system teams",
+   "heading": "Local system teams",
+   "at": "124|Local system teams",
+   "parent": "ap"
+  },
+  {
+   "id": "apc",
+   "label": "Regional teams",
+   "heading": "Regional teams",
+   "at": "130|Regional teams",
+   "parent": "ap"
+  },
+  {
+   "id": "apd",
+   "label": "National and regional teams",
+   "heading": "National and regional teams",
+   "at": "137|National and regional teams",
+   "parent": "ap"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Home Office",
+   "kind": "public_body",
+   "role": "HO",
+   "aliases": [
+    "HO"
+   ],
+   "at": "2|Home Office",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "UK Health Security Agency",
+   "kind": "public_body",
+   "role": "UKHSA",
+   "aliases": [
+    "UKHSA"
+   ],
+   "at": "2|UK Health Security Agency",
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Department of Health and Social Care",
+   "kind": "public_body",
+   "role": "DHSC",
+   "aliases": [
+    "DHSC"
+   ],
+   "at": "2|Department of Health and Social Care",
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "NHS England",
+   "kind": "public_body",
+   "role": "NHSE",
+   "aliases": [
+    "NHSE"
+   ],
+   "at": "2|NHS England",
+   "standing": "contracting"
+  },
+  {
+   "id": "p5",
+   "name": "Office for Health Improvement and Disparities",
+   "kind": "public_body",
+   "role": "OHID",
+   "aliases": [
+    "OHID",
+    "Office of Health Improvement and Disparities"
+   ],
+   "at": "22|Office for Health Improvement and Disparities",
+   "note": "Part of the Department of Health and Social Care, given its own role in Appendix 1.",
+   "standing": "other"
+  },
+  {
+   "id": "p6",
+   "name": "Strategic Senior Health Oversight Group",
+   "kind": "other",
+   "role": "S-SHOG",
+   "aliases": [
+    "S-SHOG"
+   ],
+   "at": "93|Strategic Senior Health Oversight Group",
+   "note": "A joint group of the partners, given duties by name.",
+   "standing": "other"
+  },
+  {
+   "id": "p7",
+   "name": "Tactical Senior Health Oversight Group",
+   "kind": "other",
+   "role": "T-SHOG",
+   "aliases": [
+    "T-SHOG"
+   ],
+   "at": "94|Tactical Senior Health Oversight Group",
+   "note": "A joint group of the partners, given duties by name.",
+   "standing": "other"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "5#1|IRC",
+   "meaning": "5#1|immigration removal centre"
+  },
+  {
+   "id": "d2",
+   "term": "15#1|LAs",
+   "meaning": "15#1|local authorities"
+  },
+  {
+   "id": "d3",
+   "term": "15#1|VCSEs",
+   "meaning": "15#1|Voluntary, Community and Social Enterprise organisations"
+  },
+  {
+   "id": "d4",
+   "term": "15#1|SMPs",
+   "meaning": "15#1|Strategic Migration Partnerships"
+  },
+  {
+   "id": "d5",
+   "term": "19#1|HO",
+   "meaning": "19#1|Home Office",
+   "party": "p1"
+  },
+  {
+   "id": "d6",
+   "term": "20#1|UKHSA",
+   "meaning": "20#1|UK Health Security Agency",
+   "party": "p2"
+  },
+  {
+   "id": "d7",
+   "term": "21#1|NHSE",
+   "meaning": "21#1|NHS England",
+   "party": "p4"
+  },
+  {
+   "id": "d8",
+   "term": "22#1|DHSC",
+   "meaning": "22#1|Department of Health and Social Care",
+   "party": "p3"
+  },
+  {
+   "id": "d9",
+   "term": "22#1|OHID",
+   "meaning": "22#1|the Office for Health Improvement and Disparities",
+   "party": "p5"
+  },
+  {
+   "id": "d10",
+   "term": "26#1|health inequalities",
+   "meaning": "26#1|avoidable differences in health outcomes between groups or populations"
+  },
+  {
+   "id": "d11",
+   "term": "49#1|IPC",
+   "meaning": "49#1|Infection, Prevention and Control"
+  },
+  {
+   "id": "d12",
+   "term": "77#1|ICB",
+   "meaning": "77#1|Integrated Care Boards"
+  },
+  {
+   "id": "d13",
+   "term": "77#1|SMP",
+   "meaning": "77#1|Strategic Migration Partnership"
+  },
+  {
+   "id": "d14",
+   "term": "93#1|S-SHOG",
+   "meaning": "93#1|the Strategic Senior Health Oversight Group",
+   "party": "p6"
+  },
+  {
+   "id": "d15",
+   "term": "94#1|T-SHOG",
+   "meaning": "94#1|the Tactical Senior Health Oversight Group",
+   "party": "p7"
+  },
+  {
+   "id": "d16",
+   "term": "95#1|RDPH",
+   "meaning": "95#1|Regional Directors of Public Health"
+  },
+  {
+   "id": "d17",
+   "term": "95#1|HPTs",
+   "meaning": "95#1|Health Protection Teams"
+  },
+  {
+   "id": "d18",
+   "term": "99#1|ICIBI",
+   "meaning": "99#1|Independent Chief Inspector of Borders & Immigration"
+  },
+  {
+   "id": "d19",
+   "term": "101#1|NAO",
+   "meaning": "101#1|National Audit Office"
+  },
+  {
+   "id": "d20",
+   "term": "107#1|LSCBs",
+   "meaning": "107#1|Local Safeguarding Children Boards"
+  },
+  {
+   "id": "d21",
+   "term": "107#1|SABs",
+   "meaning": "107#1|Safeguarding Adults Boards"
+  },
+  {
+   "id": "d22",
+   "term": "109#1|HASC",
+   "meaning": "109#1|The Home Affairs Committee"
+  },
+  {
+   "id": "d23",
+   "term": "127#1|ICBs",
+   "meaning": "127#1|Integrated care boards"
+  },
+  {
+   "id": "d24",
+   "term": "134#1|OHID",
+   "meaning": "134#1|Office of Health Improvement and Disparities",
+   "party": "p5"
+  },
+  {
+   "id": "d25",
+   "term": "147#1|IRC",
+   "meaning": "147#1|immigration removal centre"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "59|when individuals are moved across regional boundaries"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": "65|wherever possible"
+  }
+ ],
+ "times": [],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": "43|asylum seeker’s journey",
+   "at": "43|early in the asylum seeker’s journey"
+  },
+  {
+   "relation": "during",
+   "at": "89|at regular interval",
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "action": "20|prevents, prepares for and responds to >> incident response",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "action": "21|lead the NHS in England >> health service commissioners",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "action": "22|Support ministers in leading >> healthier lives for longer",
+   "bearers": [
+    "p3",
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": "35|will",
+   "action": "35|endeavour to ensure that people >> asylum journey",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|support access to healthcare and wellbeing services",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": "36|will",
+   "action": "36|facilitate continuity of care by influencing >> as possible",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "37#2|will",
+   "action": "37|ensure that the design of these services >> performing effectively",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "38|should",
+   "action": "38|be commensurate to the standards >> immigration status",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "39|are to be",
+   "action": "39|made available based on clinical and social need >> HO policies",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "action": "43|Seeking to expand and improve access >> arrive in England",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "The first shared objective, printed with no duty word. Read as part of what the partners commit to deliver."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "43|will",
+   "action": "43|endeavour to offer a healthcare assessment >> the wider community",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "action": "46|Improve the health and wellbeing >> those with vulnerabilities",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "action": "48|Improve individual and collective health outcomes >> accommodation settings",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "action": "49|Ensure settings have access >> outbreak risk",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": "51|will",
+   "action": "51|be aligned to provide continuity of support during the accommodation pathway",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "action": "55|Collectively seek to address >> language barriers",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "action": "57|Ensure relevant information systems are linked >> public health intelligence",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "action": "59|Facilitate continuity of access to health and wellbeing support",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "action": "59|Ensure those seeking asylum have sufficient information >> without facing barriers",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": "59|will",
+   "action": "59|ensure that all partner systems work together to transfer information",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x1"
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": "61|will",
+   "action": "61|ensure robust safeguarding procedures >> their circumstances",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": "65|Ensure our safeguarding mechanisms >> adults at risk",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|work with other experts",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": "65|will",
+   "action": "65|prevent avoidable, detrimental health outcomes e.g. infection outbreaks, modern slavery",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "action": "67|Learn lessons to prevent death and self-inflicted harm",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "action": "67|improve related practice >> themselves or others",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "action": "69|Improve the quality of data and intelligence collection(s)",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "action": "69|enable better data sharing between partners >> health outcome measures",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n28",
+   "type": "obligation",
+   "trigger": "71|will",
+   "action": "71|work collaboratively to support local providers >> for communities",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "'National agencies' is read as the four partners."
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "action": "74|Work collectively to ensure >> over the period 2025-2028",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "action": "76|Ensure a whole system approach >> those seeking asylum",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": "77|should",
+   "action": "77|be adopted using the same principles outlined in our four core objectives and ten priorities",
+   "note": "The text doesn't say who must adopt them locally."
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": "77|will",
+   "action": "77|engage with Integrated Care Boards (ICB) >> for their populations",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n33",
+   "type": "obligation",
+   "trigger": "78|commitment to",
+   "action": "78|ensure the service user voice is represented >> governance arrangements",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": "78|will",
+   "action": "78|involve people with lived experience >> joint working plans",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "81|Focusing on our ten priorities",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "82|Building on and developing existing partnership mechanisms",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "83|Meeting the strategic objectives and public task responsibilities of all partner organisations",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "84|Working together with local partnerships to deliver improvement activities and projects",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": "80|will",
+   "action": "85|Delivering through a workplan >> timelines, and owners",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": "86|are committed to",
+   "action": "86|developing an agreed workplan to deliver the priorities",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": "86|will",
+   "action": "86|include the governance and evaluation method to ensure our partnership objectives are met",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "trigger": "87#1|will",
+   "action": "87|set out priorities against each one of the objectives",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "What the workplan must contain."
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": "87#2|will",
+   "action": "87|be delivered by ensuring that the work completed >> congruent",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": "89|will",
+   "action": "89|be reviewed at regular interval through the governance groups",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "deadlines": [
+    "lnew1"
+   ]
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": "91|are jointly committed to and accountable for",
+   "action": "91|delivering shared objectives, within our legal and statutory framework remits",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n46",
+   "type": "obligation",
+   "trigger": "91|must",
+   "action": "91|work together to ensure provision >> Home Office provided accommodation",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n47",
+   "type": "obligation",
+   "trigger": "93|will",
+   "action": "93|govern the overarching principles of this partnership agreement",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n48",
+   "type": "obligation",
+   "trigger": "93|will",
+   "action": "93|monitor progress on deliverables",
+   "bearers": [
+    "p6"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|lead activities outlined in the workplan",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n50",
+   "type": "obligation",
+   "trigger": "94|will",
+   "action": "94|report into the S-SHOG",
+   "bearers": [
+    "p7"
+   ],
+   "counterparties": [
+    "p6"
+   ]
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "action": "121|Working in partnership with people and communities",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n52",
+   "type": "obligation",
+   "action": "122|Working in collaboration across government departments and national, regional and local agencies",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "action": "123|Promoting practical actions to improve health and wellbeing",
+   "bearers": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "action": "133|provide public health advice and operational support >> other agencies",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4"
+   ],
+   "note": "Said of the agency's health protection teams."
+  },
+  {
+   "id": "n55",
+   "type": "obligation",
+   "action": "134|lead on health improvement >> priorities for government",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "obligation",
+   "action": "135|support the delivery of national and regional priorities >> across the regional system",
+   "bearers": [
+    "p5"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "note": "Said of OHID's regional public health teams."
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "action": "136|support local decision making >> their local populations",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Said of NHS England's regional teams."
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "action": "136|continue to fulfil some of the commissioning functions >> secure settings",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "Said of NHS England's regional teams."
+  },
+  {
+   "id": "n59",
+   "type": "obligation",
+   "trigger": "140|is responsible for",
+   "action": "140|protecting every member of every community >> other health threats",
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": "144|role is to",
+   "action": "144|support ministers in leading >> healthier lives for longer",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": "144|Responsibilities include",
+   "action": "144|making sure the department and arm’s length bodies deliver on agreed plans and commitments",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": "144|Responsibilities include",
+   "action": "144|make sure the legislative, financial, administrative and policy frameworks are fit for purpose and work together",
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "id": "n63",
+   "type": "obligation",
+   "action": "145|leads the NHS in England >> NHS IT infrastructure",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n64",
+   "type": "obligation",
+   "trigger": "146|is also responsible for",
+   "action": "146|the commissioning of specialised services and highly specialised services",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "obligation",
+   "trigger": "146|is also responsible for",
+   "action": "146|the provision of healthcare services >> ‘prescribed accommodation’",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "ap"
+   ],
+   "at": "23|Appendix 1"
+  }
+ ],
+ "consequences": [],
+ "notes": "'We', 'our', 'the partners' and 'the four organisations' mean the four partners together, so those duties name all four. Priorities and role lists are printed without a duty word, so those norms have no trigger. Work of bodies that did not enter the agreement (councils, care boards, inspectors) is read as background. The Home Office's power to support destitute asylum seekers only repeats the 1999 Act, so it is not a norm.",
+ "end": "114|Signatories"
+}

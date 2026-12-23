@@ -70,6 +70,7 @@
     "end": 220,
     "quote": "NMS COMMUNICATIONS CORP."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 196,
@@ -142,6 +143,7 @@
     "end": 291,
     "quote": "VERSO BACKHAUL SOLUTIONS, INC."
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 261,
@@ -219,6 +221,7 @@
     "Buyer Designee"
    ],
    "note": "Does not sign, but may ask for further assurances.",
+   "standing": "other",
    "mentions": [
     {
      "start": 361,

@@ -252,6 +252,7 @@
     "end": 98,
     "quote": "EWSD 1, LLC"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 87,
@@ -357,6 +358,7 @@
     "quote": "Gridiron BioNutrients, Inc"
    },
    "note": "\"Buyer\" is used in 1.C and 1.D without being defined; it can only be Gridiron.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 173,

@@ -14,6 +14,7 @@ from lexnlp.extract.common.base_path import lexnlp_test_path
 from lexnlp.extract.en.cusip import get_cusip_list
 from lexnlp.extract.en.identifiers import (
     get_identifier_annotation_list,
+    get_identifier_annotations,
     get_identifier_list,
     redact_identifiers,
 )
@@ -332,3 +333,63 @@ def test_lines_of_contents_and_identity_cards_are_not_codes():
     assert get_identifier_list("(PRC ID Card No.: 150103600421102)") == []
     assert get_identifier_list("4111\n1111\n1111\n1111") == []
     assert get_identifier_list("in this lease;\n\n253\n254 1968, No. 15]") == []
+
+
+def _find(text):
+    return [(ant.identifier_type, ant.value) for ant in get_identifier_annotations(text)]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Written like the cases that were missed in real contracts, with invented numbers.
+        ("The dial-in number for the call is 212/555-0142, conference ID 1234567.", [("phone", "+12125550142")]),
+        ("Principal Amount: $ CUSIP No. 037833100Maturity Date: May 1, 2030", [("cusip", "037833100")]),
+        ("(Zip Code) 212-736-5000 (Registrant's Telephone Number)", [("phone", "+12127365000")]),
+        ("1-9999 (Commission File Number) 62-1234567 (I.R.S. Employer Identification No.)", [("ein", "62-1234567")]),
+        ("ABOVE PERSON (ENTITIES ONLY) Example Ltd. IRS # 981234567", [("ein", "98-1234567")]),
+        ("*U.S. Patent No s. 6,123,456; 7,123,457;.8,123,458", ["us_patent"] * 3),
+        ("designs claimed in the following patents: D701,234; D701,235", ["us_patent"] * 2),
+        ("Swift Code: BOFAUS3N", [("bic", "BOFAUS3N")]),
+        ("ABA Number of Bank: 021000021", [("routing_number", "021000021")]),
+        ("ABA #:\n21000021\n", [("routing_number", "021000021")]),
+        ("ABA: 021000021\nDDA: 123456789012", [("routing_number", "021000021"), ("bank_account", "123456789012")]),
+        ("Bank of Examples\nAccount No. : xxxxxxx – x1234", [("partial_account", "****1234")]),
+        ("US. Patent Application No. 20060123456", [("us_patent_publication", "US20060123456")]),
+        (
+            "Trademark Serial No. Registered No.\nACME 9/13/2011 85123456 \n4123456 ACME TOO 9/13/2011 85123457 4123457",
+            ["us_trademark_serial", "us_trademark_registration"] * 2,
+        ),
+        ("U.S. Application No. 77/123,456\n\nSO ACME—Registration No. 3123456", None),
+        ("Patent Number\n\nDescription\n\n5,123,456\n\nTool Carousel\n\n09/30/97", [("us_patent", "US5123456")]),
+        ("Trademark\nU.S. Reg. No.\nACME\n3,123,456\n4/17/2007", [("us_trademark_registration", "3123456")]),
+    ],
+)
+def test_forms_from_real_contracts(text, expected):
+    found = _find(text)
+    if expected is None:
+        assert [kind for kind, _ in found] == ["us_trademark_serial", "us_trademark_registration"]
+    elif isinstance(expected[0], str):
+        assert [kind for kind, _ in found] == expected
+    else:
+        assert found == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Account Name: Example Group\nBank of Examples\nAccount Address: 3200 N. Example Road",
+        # amounts in a table are not patents, and a table of patents holds no marks
+        "Net sales\n5,123,456\n6,123,456",
+        "Trademark\nReg. No.\nACME\n\nPatents and applications\n6,123,456\n",
+        "Order 85123456 4123456",
+    ],
+)
+def test_similar_numbers_are_left_out(text):
+    assert _find(text) == []
+
+
+def test_rows_of_numbers_take_linear_time():
+    started = time.perf_counter()
+    list(get_identifier_annotations("85123456 4123456 item\n" * 4000))
+    assert time.perf_counter() - started < 10

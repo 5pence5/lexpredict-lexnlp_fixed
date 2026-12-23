@@ -263,7 +263,8 @@
     "Cremer",
     "CREMER OLEO GmbH & Co. KG"
    ],
-   "at": "4|CREMER OLEO GmbH & Co KG"
+   "at": "4|CREMER OLEO GmbH & Co KG",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -273,7 +274,8 @@
    "aliases": [
     "Ultragenyx"
    ],
-   "at": "8|Ultragenyx Pharmaceutical Inc"
+   "at": "8|Ultragenyx Pharmaceutical Inc",
+   "standing": "contracting"
   }
  ],
  "definitions": [

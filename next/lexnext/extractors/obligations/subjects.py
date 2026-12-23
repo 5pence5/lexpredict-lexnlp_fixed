@@ -1,0 +1,598 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
+"""Read the clause left of a trigger to find whose rule it is."""
+
+from __future__ import annotations
+
+from . import lexicon as lx
+from .base import TextReader
+from .people import is_adverb
+from .phrases import cue_at
+from .records import Draft, Subject, Trigger
+
+
+class SubjectReader(TextReader):
+    """Finds the subject of a trigger, or that the clause lays down no rule."""
+
+    def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
+        """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        lo = self._after_number(lo, t.a)
+        s = self._subject_of(t, lo, prev)
+        joined = s and not s.person and not t.inverted and self._low(s.b - 2) in ("and", "but")
+        if s and joined and self._low(s.b - 1) in lx.PRONOUNS:  # "... has read this and it shall"
+            return Subject(s.b - 1, s.b, s.b - 2, True)
+        if (s is None or not s.person) and self._low(t.a - 1) == "and" and not t.inverted:
+            s = self._sharing(t.a - 1, lo) or s
+        if (s is None or not s.person) and self._low(t.a - 1) == "," and not t.inverted:
+            e = self.people.full_phrase(lo, t.a)
+            if e and self._low(e) == "," and self._low(e + 1) in ("and", "or"):
+                s = Subject(lo, e, lo, True, self._neg(lo))  # "The Tenant, and any guest, shall"
+        if s is None and not t.inverted and t.a > lo:
+            s = self._after_opening(t, lo)
+        return s
+
+    def _sharing(self, end: int, lo: int) -> Subject | None:
+        """Read "Defendant waives and shall not plead": two verbs with one subject."""
+        for v in range(end - 1, max(lo, end - 6), -1):
+            if (
+                self._low(v) in ("is", "was", "has", "does")
+                or not self._low(v).endswith("s")
+                or not self.toks[v].word
+                or self.toks[v].cap
+            ):
+                continue
+            for s in range(max(lo, v - 6), v):
+                if self.people.full_phrase(s, v) == v and self._low(s - 1) not in lx.PREPOSITIONS:
+                    return Subject(s, v, s, True, self._neg(s))
+        return None
+
+    def _after_number(self, lo: int, end: int) -> int:
+        """Pass over the "Section 10.2" that some clauses open with."""
+        if (
+            self._low(lo) in ("section", "clause", "article", "paragraph")
+            and lo + 2 < end
+            and self.toks[lo + 1].text[0].isdigit()
+        ):
+            k = lo + 2 + (self.toks[lo + 2].text in ".:")
+            if k < end and self.toks[k].cap:
+                return k
+        return lo
+
+    def _after_opening(self, t: Trigger, lo: int) -> Subject | None:
+        """Read "Upon termination of this Agreement Acme shall", where a comma is missing."""
+        toks, e, start = self.toks, t.a, lo
+        while e > lo and is_adverb(toks[e - 1]):
+            e -= 1
+        while start < e and toks[start].text[0].isdigit():
+            start += 1
+        event = self._low(start) == "in" and self._low(start + 2) in ("event", "case")
+        if start >= e or not (
+            event or toks[start].low in ("upon", "on", "following", "after", "during")
+        ):
+            return None
+        for s in range(start + 2, e):
+            before = toks[s - 1]
+            if (
+                before.word
+                and (before.low in lx.THING_NOUNS or (event and s == start + 3))
+                and self.people.full_phrase(s, e) == e
+                and (toks[s].cap or (event and toks[s + 1].cap))
+            ):
+                return Subject(s, e, start, True, self._neg(s))
+        return None
+
+    def _subject_of(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:  # noqa: PLR0915
+        """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        toks = self.toks
+        if t.inverted:
+            a, b = t.inverted
+            return Subject(a, b, t.a, t.rule == "task" or self._is_person(a, b))
+        e = t.a
+        while (
+            e > lo
+            and (is_adverb(toks[e - 1]) or toks[e - 1].low in ("hereby", "hereto"))
+            and (
+                toks[e - 1].low not in ("both", "each", "either", "all")
+                or (
+                    e - 2 > lo
+                    and toks[e - 2].word
+                    and toks[e - 2].low not in lx.CONJ | lx.PREPOSITIONS
+                )
+            )
+        ):
+            e -= 1
+        if e - 2 > lo and self._low(e - 1) == "particular" and self._low(e - 2) == "in":
+            e -= 2  # "and in particular must"
+        inner: tuple[int, int] | None = None
+        if e > lo and toks[e - 1].text == ",":
+            j = e - 2
+            depth = 0
+            while j > lo and (toks[j].text != "," or depth):
+                depth += (toks[j].text == ")") - (toks[j].text == "(")
+                j -= 1
+            head = self._low(j + 1)
+            if j > lo and head not in ("and", "or", "but"):
+                inner = (j + 1, e - 1)
+                e = j
+            elif (j <= lo and not self._starts_np(j)) or j <= lo:
+                e -= 1
+            else:
+                e -= 1
+        if e > lo and toks[e - 1].text == ")":
+            d = 0
+            for j in range(e - 1, lo - 1, -1):
+                d += (toks[j].text == ")") - (toks[j].text == "(")
+                if d == 0:
+                    e = j
+                    break
+        if inner:
+            t.mid.append(inner)
+        for j in range(max(lo, e - 60), e):
+            if self._low(j) == "neither" and any(self._low(q) == "nor" for q in range(j, e)):
+                return Subject(j, e, j, self._is_person(j + 1, e), True)
+        # walk left to the start of the clause
+        cs, depth = e, 0
+        while cs > lo:
+            p = toks[cs - 1]
+            depth += (p.text == ")") - (p.text == "(")
+            if depth < 0:
+                break
+            if depth == 0:
+                if p.text in ',;:—–"”' or p.label:
+                    break
+                if p.text == "-" and p.gap and cs < e and toks[cs].gap:
+                    break  # "Assignment - Neither party will"
+                if (
+                    p.text == "."
+                    and (toks[cs].gap or toks[cs].cap)
+                    and self._low(cs - 2) not in lx.ABBREVIATIONS
+                ):
+                    break
+                if (
+                    p.low == "that"
+                    and (role := self._that(cs - 1)) != "det"
+                    and (
+                        role != "relative"
+                        or not (self._has_finite(cs, e) or (cs < e and not self._starts_np(cs)))
+                    )
+                ):
+                    break
+                if (
+                    "\n" in toks[cs].gap
+                    and p.word
+                    and p.cap
+                    and toks[cs].cap
+                    and p.low not in lx.DETERMINERS
+                    and not p.low.endswith("'s")
+                    and not self.people.noun(cs - 1)
+                ):
+                    break
+            cs -= 1
+        for j in range(e - 2, max(lo, e - 9), -1):  # "shall have 5 days during which it shall"
+            if self._low(j) == "which" and self._low(j - 1) in ("during", "within"):
+                named = self.people.full_phrase(lo, e)
+                if named is None or self._low(named) not in lx.MODALS | {"has", "have"}:
+                    break
+                if self.people.full_phrase(j + 1, e) == e or self._low(e - 1) in lx.PRONOUNS:
+                    return Subject(j + 1, e, j - 1, True, promisor=(lo, named))
+        if e > lo + 3 and toks[e - 1].low == "and" and prev is None:
+            for j in range(e - 2, lo, -1):
+                if self._low(j) == "that" and self._low(j - 1) in lx.ACK_VERBS:
+                    speaker = self._promisor(j, lo)  # "acknowledges that it is watched and shall"
+                    if speaker:
+                        return Subject(*speaker, e - 1, True, self._neg(speaker[0]))
+                    break
+        # "A, B and C shall"
+        best = None
+        for s in range(lo, e):
+            if self._np_edge(s, lo) and self.people.full_phrase(s, e) == e:
+                best = s
+                break
+        who = self.people.full_phrase(lo, e) if lo < e else None
+        if who and who < e and self._low(who) in ("that", "who", "which") and best is None:
+            return Subject(lo, e, lo, True, self._neg(lo))
+        post = cs < e and self._low(cs) in (
+            "including",
+            "excluding",
+            "whether",
+            "together",
+            "such",
+            "other",
+            "plus",
+        )
+        if (
+            (inner or post)
+            and cs < e
+            and lo < cs
+            and (best is None or self._low(best - 1) in lx.PREPOSITIONS)
+            and not self._starts_np(cs)
+            and toks[cs - 1].text == ","
+        ):
+            t.a, keep = cs, t.a  # another inserted phrase: look further left
+            if inner:
+                t.mid.pop()
+            try:
+                return self._subject(t, lo, prev)
+            finally:
+                t.a = keep
+        if e > lo and toks[e - 1].low in ("and", "or", "but", "nor") and prev is not None:
+            return self._inherit(prev, e - 1)
+        if e > lo and toks[e - 1].low in lx.SUBORDINATORS | {"than"}:
+            return None
+        clause = cs
+        start = cs
+        while start < e and (
+            toks[start].low
+            in lx.CONJ | {",", "however", "further", "then", "therefore", "accordingly", ")", "."}
+            or toks[start].text[0].isdigit()
+        ):
+            start += 1
+        while start < e - 1 and toks[start].low in ("although", "though", "whereas"):
+            start += 1
+        joined = start > cs or (cs > lo and toks[cs - 1].text == ",")
+        if start >= e:
+            if prev is None or (cs > lo and self._low(cs - 1) == "that" and start == cs):
+                return None  # "any suit that may arise"
+            return self._inherit(prev, cs)
+        if (
+            cs > lo
+            and self._low(cs - 1) == "that"
+            and all(is_adverb(toks[q]) for q in range(cs, e))
+        ):
+            return None  # "in a manner that will not delay the work"
+        if (
+            best is not None
+            and best - 2 >= lo
+            and self._low(best - 1) in ("and", "or")
+            and toks[best - 2].cap
+            and self._name_like(best - 2, best - 1)
+        ) and (
+            best - 2 == lo
+            or not toks[best - 3].word
+            or toks[best - 3].low in lx.CONJ | {"foregoing"}
+        ):
+            best -= 2
+        rel = toks[e - 1].low in ("which", "who", "that") and e - 1 >= start
+        if rel or (toks[start].low == "which" and best is None):
+            return self._relative(t, start, e, lo)
+        if best is not None and best < start:
+            start = best
+            clause = best
+        before = self._low(cs - 1)
+        if before == "that":
+            role = self._that(cs - 1)
+            if role in ("relative", "subordinate", "ensure"):
+                return None
+            person = self._is_person(start, e)
+            promisor = self._promisor(cs - 1, lo) if role == "promise" else None
+            clause = self._matrix_start(cs - 1, lo)
+            if best is not None and best > start and not self._starts_np(start):
+                start = best
+            return Subject(start, e, clause, person, self._neg(start), promisor=promisor)
+        first = toks[start].low
+        if prev is not None and cs == lo:
+            for k in range(e - 1, lo, -1):
+                if (
+                    toks[k].low in ("and", "but")
+                    and self._starts_np(k + 1)
+                    and self.people.full_phrase(k + 1, e) == e
+                ):
+                    return Subject(k + 1, e, k, True, self._neg(k + 1))
+        if prev is None and self._has_finite(start, e):
+            for k in range(e - 1, start, -1):
+                if (
+                    toks[k].low in ("and", "but")
+                    and self._starts_np(k + 1)
+                    and self._has_finite(start, k)
+                    and not self._has_finite(k, e)
+                ):
+                    return Subject(k + 1, e, k, self._is_person(k + 1, e), self._neg(k + 1))
+        if first == "whose" or (
+            best is None
+            and any(
+                self._low(q) in ("when", "whether", "how", "where", "if") for q in range(start, e)
+            )
+        ):
+            return None
+        if best is not None and best > start and self._low(best - 1) in lx.PROMISE_VERBS:
+            return Subject(best, e, start, True, self._neg(best), promisor=self._promisor(best, lo))
+        if (
+            self._low(start) in ("in", "to")
+            and best is not None
+            and first == "in"
+            and self._low(start + 1) == "addition"
+        ):
+            return Subject(best, e, clause, True, self._neg(best))
+        if first in lx.SUBORDINATORS or self._subordinate_opening(start, e):
+            if best is None or best <= start + self._opening_len(start, e):
+                return None
+            if self._finite_between(start, best):
+                return Subject(best, e, best, True, self._neg(best))
+            return None
+        if best is not None and best > start:
+            left = toks[best - 1]
+            if first in lx.PREPOSITIONS and prev is not None and cs == lo:
+                return None
+            if first in lx.PREPOSITIONS and left.low not in lx.PREPOSITIONS | lx.CONJ:
+                return Subject(best, e, clause, True, self._neg(best))
+            if left.low in ("and", "or", "but", "nor") and prev is not None:
+                return Subject(best, e, best - 1, True, self._neg(best))
+            if left.low in ("whom", "which", "that", "as", "what", "whatever"):
+                return None
+            if (
+                left.word
+                and left.low not in lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS
+                and not left.low.endswith("'s")
+            ):
+                if (
+                    left.cap
+                    or (toks[best].cap and (len(toks[best].gap) > 1 or "\n" in toks[best].gap))
+                    or self._neg(best)
+                ):
+                    return Subject(best, e, best, True, self._neg(best))
+                return None  # "all information Licensor may request"
+        if prev is not None and prev.trig.verb >= lo - 1:
+            for k in range(e - 1, start, -1):
+                if (
+                    toks[k].low in ("and", "or", "but")
+                    and self._starts_np(k + 1)
+                    and (best is None or best > k)
+                ) and k > start:
+                    return Subject(k + 1, e, k, self._is_person(k + 1, e), self._neg(k + 1))
+            if not joined and not self._starts_np(start):
+                return None
+        if first in lx.PREPOSITIONS and best is None:
+            for k in range(e - 2, start + 2, -1):
+                if (
+                    toks[k].low in ("the", "any", "all", "each", "such")
+                    and toks[k - 1].word
+                    and toks[k - 1].low
+                    not in (lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | lx.RELATIVES | lx.BE_FORMS)
+                ):
+                    return Subject(k, e, clause, self._is_person(k, e), self._neg(k))
+        if first in lx.PREPOSITIONS and not (toks[start].cap and start > lo and e - start == 1):
+            return None
+        if (
+            self._has_finite(start, e)
+            and best is not None
+            and best > start
+            and self._low(best - 1) in ("and", "but")
+        ):
+            return Subject(best, e, best - 1, True, self._neg(best))
+        return Subject(start, e, clause, self._is_person(start, e), self._neg(start))
+
+    def _has_finite(self, a: int, b: int) -> bool:
+        return any(
+            self._low(k) in lx.BE_FORMS - {"be", "been", "being"} | {"has", "have", "does", "do"}
+            for k in range(a, b)
+        )
+
+    def _np_edge(self, s: int, lo: int) -> bool:
+        if s == lo:
+            return True
+        p = self.toks[s - 1]
+        return (
+            not (p.low in lx.DETERMINERS and p.low not in ("that",))
+            and not (
+                p.low == "of"
+                and self._low(s - 2) in ("each", "either", "neither", "both", "all", "any", "none")
+            )
+            and not (
+                p.cap
+                and self.toks[s].cap
+                and p.word
+                and p.low not in lx.THING_NOUNS
+                and p.low not in lx.PREPOSITIONS | lx.CONJ | lx.SUBORDINATORS
+                and self.people.phrase(s - 1, s + 1) == s + 1
+            )
+        )
+
+    def _opening_len(self, s: int, e: int) -> int:
+        hit = cue_at(self.toks, s, e)
+        return (hit[2] - s) if hit else 1
+
+    def _subordinate_opening(self, s: int, e: int) -> bool:
+        hit = cue_at(self.toks, s, e)
+        if hit is None or hit[1] not in ("condition", "exception"):
+            return False
+        cue = hit[0]
+        return (
+            cue.split()[0] not in ("on", "with", "following", "only", "provided", "upon")
+            and not cue.startswith("in any")
+            and cue not in ("subject to", "at the request")
+        )
+
+    def _finite_between(self, a: int, b: int) -> bool:
+        return b - a > 3
+
+    def _that(self, k: int) -> str:
+        """Say what the word "that" at ``k`` introduces."""
+        p = self._low(k - 1)
+        j = k - 1
+        if p == ",":
+            j -= 1
+            p = self._low(j)
+        if p in ("provided", "except", "proviso", "providing", "however", "save"):
+            return "proviso"
+        if p in (
+            "agrees",
+            "agree",
+            "agreed",
+            "covenants",
+            "covenant",
+            "undertakes",
+            "undertake",
+            "warrants",
+            "warrant",
+            "guarantees",
+            "guarantee",
+            "represents",
+            "represent",
+            "promises",
+            "confirms",
+            "confirm",
+            "certifies",
+            "stipulate",
+        ):
+            return "promise"
+        if p in lx.ACK_VERBS | {"understood", "acknowledged", "notes"}:
+            return "ack"
+        if p in (
+            "event",
+            "extent",
+            "condition",
+            "so",
+            "case",
+            "such",
+            "believes",
+            "determines",
+            "reason",
+            "conclude",
+        ):
+            return "subordinate"
+        if p in (
+            "ensure",
+            "ensuring",
+            "require",
+            "requires",
+            "provide",
+            "provides",
+            "assure",
+            "procure",
+            "sure",
+            "see",
+            "requiring",
+            "specify",
+            "stating",
+            "request",
+        ):
+            return "ensure"
+        if (
+            self._low(k + 1) in lx.PERSON_NOUNS
+            and not self.toks[k + 1].cap
+            and p not in ("agrees", "agree")
+        ):
+            return "det"
+        if self._low(k - 1) == "," and not self._agree_before(k):
+            return "relative"
+        if p in lx.PREPOSITIONS | lx.CONJ or not p[:1].isalnum():
+            return "promise" if self._agree_before(k) else "det"
+        if (
+            self.toks[k - 1].word
+            and self._agree_before(k)
+            and self._low(k + 1) in lx.DETERMINERS | lx.PRONOUNS
+        ):
+            return "promise"
+        return "relative"
+
+    def _agree_before(self, k: int) -> bool:
+        for j in range(k - 1, max(-1, k - 14), -1):
+            if self.toks[j].text in ".;":
+                return False
+            if self._low(j) in lx.PROMISE_VERBS | {"agreed", "warrants"}:
+                return True
+        return False
+
+    def _promisor(self, that: int, lo: int) -> tuple[int, int] | None:
+        """Find who agrees, in "Acme agrees with Buyer that ..."."""
+        speak = lx.PROMISE_VERBS | lx.WARRANT_VERBS | lx.ACK_VERBS
+        verb = next(
+            (j for j in range(that - 1, max(lo - 1, that - 9), -1) if self._low(j) in speak), None
+        )
+        if verb is not None:
+            if (
+                self._low(verb + 1) in ("to", "with")
+                and self.people.full_phrase(verb + 2, that) == that
+            ):
+                that = verb + 1
+            if self._low(verb - 1) == "and":  # "Smith acknowledges ... and covenants that"
+                for s in range(max(lo, verb - 80), verb - 1):
+                    e = self.people.full_phrase(s, verb)
+                    if e is not None and self._low(e) in speak:
+                        return s, e
+        for j in range(that - 1, max(lo - 1, that - 16), -1):
+            if self._low(j) in lx.PROMISE_VERBS | lx.WARRANT_VERBS | lx.ACK_VERBS | {
+                "hereby",
+                "and",
+                ",",
+            } or is_adverb(self.toks[j]):
+                continue
+            for s in range(max(lo, j - 12), j + 1):
+                if self._np_edge(s, lo) and self.people.full_phrase(s, j + 1) == j + 1:
+                    return s, j + 1
+            break
+        return None
+
+    def _matrix_start(self, that: int, lo: int) -> int:
+        if self._low(that - 1) in ("provided", "except", "however", ","):
+            j = that
+            while j > lo and self._low(j - 1) in (
+                "provided",
+                "except",
+                "however",
+                ",",
+                "further",
+                "and",
+            ):
+                j -= 1
+            return j
+        p = self._promisor(that, lo)
+        return p[0] if p else that
+
+    def _relative(self, t: Trigger, start: int, e: int, lo: int) -> Subject | None:
+        """Relative clauses count only when they lay down a rule of their own."""
+        toks = self.toks
+        w = toks[start].low
+        comma = start > lo and toks[start - 1].text in ",("
+        if w == "which" and e - 1 > start:  # "which consent shall not be unreasonably withheld"
+            return Subject(start, e, start, False, relative=True)
+        comma = comma or (t.passive and t.modal in ("shall", "must"))
+        if (
+            not comma
+            or (t.modal not in ("shall", "must", "will") and not (t.modal == "may" and t.passive))
+            or toks[e - 1].low == "that"
+        ):
+            return None
+        if w == "who":
+            for s in range(max(lo, start - 12), start - 1):
+                if self._np_edge(s, lo) and self.people.full_phrase(s, start - 1) == start - 1:
+                    return Subject(s, start - 1, start - 1, True, relative=True)
+            return None
+        return Subject(start, e, start - 1, False, relative=True)
+
+    def _inherit(self, prev: Draft, cs: int) -> Subject | None:
+        if prev.subj is None:
+            return None
+        s = prev.subj
+        return Subject(
+            s.a,
+            s.b,
+            cs,
+            s.person,
+            s.negative,
+            inherited=True,
+            promisor=s.promisor,
+            relative=s.relative,
+        )
+
+    def _is_person(self, a: int, b: int) -> bool:
+        """Return whether the noun phrase ``[a, b)`` is headed by a person or body."""
+        toks = self.toks
+        if toks[a].low in lx.PRONOUNS:
+            return toks[a].low != "it" or b - a == 1
+        e = self.people.full_phrase(a, b)
+        if e is None:
+            return False
+        if e >= b:
+            return True
+        n = toks[e]
+        return n.low in lx.PREPOSITIONS | lx.RELATIVES | {
+            ",",
+            "(",
+            "to",
+            "so",
+            "each",
+            "and",
+            "or",
+            "and/or",
+        } or n.low.endswith(("ing", "ed"))

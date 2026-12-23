@@ -1,0 +1,717 @@
+{
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": "16|1."
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": "17|2."
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": "18|3."
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": "19|4."
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": "20|5."
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": "22|6."
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": "23|7."
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": "25|8."
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": "26|9."
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": "27|10."
+  },
+  {
+   "id": "cO",
+   "label": "ADDITIONAL OBLIGEE RIDER",
+   "at": "36|ADDITIONAL OBLIGEE RIDER"
+  },
+  {
+   "id": "cO.1",
+   "label": "Additional Obligee Rider, paragraph 1",
+   "parent": "cO",
+   "at": "37|1."
+  },
+  {
+   "id": "cO.2",
+   "label": "Additional Obligee Rider, paragraph 2",
+   "parent": "cO",
+   "at": "38|2."
+  },
+  {
+   "id": "cO.3",
+   "label": "Additional Obligee Rider, paragraph 3",
+   "parent": "cO",
+   "at": "39|3."
+  },
+  {
+   "id": "cO.4",
+   "label": "Additional Obligee Rider, paragraph 4",
+   "parent": "cO",
+   "at": "40|4."
+  },
+  {
+   "id": "cO.5",
+   "label": "Additional Obligee Rider, paragraph 5",
+   "parent": "cO",
+   "at": "41|5."
+  },
+  {
+   "id": "cS",
+   "label": "ADDITIONAL SURETY RIDER",
+   "at": "46|ADDITIONAL SURETY RIDER"
+  },
+  {
+   "id": "cS.1",
+   "label": "Additional Surety Rider, paragraph 1",
+   "parent": "cS",
+   "at": "48|1."
+  },
+  {
+   "id": "cS.2",
+   "label": "Additional Surety Rider, paragraph 2",
+   "parent": "cS",
+   "at": "49|2."
+  },
+  {
+   "id": "cS.3",
+   "label": "Additional Surety Rider, paragraph 3",
+   "parent": "cS",
+   "at": "50|3."
+  },
+  {
+   "id": "cS.4",
+   "label": "Additional Surety Rider, paragraph 4",
+   "parent": "cS",
+   "at": "51|4."
+  },
+  {
+   "id": "cS.5",
+   "label": "Additional Surety Rider, paragraph 5",
+   "parent": "cS",
+   "at": "52|5."
+  },
+  {
+   "id": "cS.6",
+   "label": "Additional Surety Rider, paragraph 6",
+   "parent": "cS",
+   "at": "54|6."
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Contractor",
+   "kind": "company",
+   "at": "7|CONTRACTOR",
+   "role": "Contractor",
+   "aliases": [
+    "CONTRACTOR",
+    "PRINCIPAL"
+   ],
+   "note": "Blank template name.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p2",
+   "name": "Owner",
+   "kind": "company",
+   "at": "8|OWNER",
+   "role": "Owner",
+   "aliases": [
+    "OWNER"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p3",
+   "name": "Lender",
+   "kind": "company",
+   "at": "9|LENDER",
+   "role": "Lender",
+   "aliases": [
+    "LENDER"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p4",
+   "name": "Surety",
+   "kind": "company",
+   "at": "10|SURETY",
+   "role": "Surety",
+   "aliases": [
+    "SURETY"
+   ],
+   "not_in": [
+    "ADDITIONAL SURETY RIDER",
+    "Additional Surety Rider"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p5",
+   "name": "Secretary of Housing and Urban Development",
+   "kind": "public_body",
+   "at": "15|Secretary of Housing and Urban Development",
+   "role": "HUD",
+   "aliases": [
+    "HUD",
+    "U.S. Department of Housing and Urban Development"
+   ],
+   "note": "The form text uses HUD for the Department, the bond for its Secretary.",
+   "standing": "contracting"
+  },
+  {
+   "id": "p6",
+   "name": "Additional Obligee",
+   "kind": "class",
+   "at": "15|additional obligee(s)",
+   "aliases": [
+    "additional obligee(s)",
+    "Additional obligee",
+    "additional named Obligee"
+   ],
+   "not_in": [
+    "ADDITIONAL OBLIGEE RIDER",
+    "Additional Obligee Rider"
+   ],
+   "standing": "contracting"
+  },
+  {
+   "id": "p7",
+   "name": "Additional Surety",
+   "kind": "company",
+   "at": "51#1|Additional Surety",
+   "role": "Additional Surety",
+   "aliases": [
+    "Additional surety",
+    "additional surety",
+    "additional named surety"
+   ],
+   "not_in": [
+    "ADDITIONAL SURETY RIDER",
+    "Additional Surety Rider"
+   ],
+   "note": "The name is left blank.",
+   "standing": "contracting"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": "14#2|Payment Bond",
+   "meaning": "14|a Payment Bond"
+  },
+  {
+   "id": "d2",
+   "term": "15#1|Obligees",
+   "meaning": "15|Owner; Lender >> Rider to this Bond"
+  },
+  {
+   "id": "d3",
+   "term": "15|HUD",
+   "meaning": "15|Secretary of Housing and Urban Development",
+   "party": "p5"
+  },
+  {
+   "id": "d4",
+   "term": "15|Obligee",
+   "meaning": "15|any of the Obligees"
+  },
+  {
+   "id": "d5",
+   "term": "16#2|Contract",
+   "meaning": "16|a Construction Contract with Owner for the construction of the Project"
+  },
+  {
+   "id": "d6",
+   "term": "17|Security Instrument",
+   "meaning": "17|a mortgage between Owner and Lender"
+  },
+  {
+   "id": "d7",
+   "term": "17|Note",
+   "meaning": "17|that certain note executed by Owner and payable to Lender"
+  },
+  {
+   "id": "d8",
+   "term": "18#1|Obligors",
+   "meaning": "18|Contractor and Surety"
+  },
+  {
+   "id": "d9",
+   "term": "51#1|Additional Surety",
+   "meaning": "51|___________________________",
+   "party": "p7"
+  },
+  {
+   "id": "d10",
+   "term": "52#1|Surety",
+   "meaning": "52|Each surety and additional surety",
+   "note": "Widens Surety for the rider."
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2027-12-31",
+   "role": "other",
+   "at": "1|12/31/2027",
+   "note": "Expiry of the form's approval, not of the bond."
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "0.5",
+   "unit": "hour",
+   "role": "other",
+   "at": "1|0.5 hours"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "role": "agreement",
+   "at": "12|Date"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "role": "agreement",
+   "at": "13|Date"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": "21|thirty (30) days"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "deadline",
+   "at": "25|two years"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "role": "signature",
+   "at": "28|__________ day of ________________, 20__"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "role": "agreement",
+   "at": "37|____________, 20__"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "signature",
+   "at": "42|________ day of ___________, 20__"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "role": "agreement",
+   "at": "48|____________, 20__"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "role": "signature",
+   "at": "55|_______ day of ______________, 20___"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "after",
+   "times": [
+    "t5"
+   ],
+   "anchor": "21|receipt of said notice",
+   "at": "21|in no event less than thirty (30) days from receipt of said notice",
+   "note": "Minimum cure period before Surety may rely on the failure."
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": "25|the date Owner declares Contractor in default under the Contract",
+   "at": "25|within two years after the date Owner declares Contractor in default under the Contract"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "role": "contract price",
+   "at": "12|Amount",
+   "note": "Blank."
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": "13|Amount",
+   "note": "Blank."
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": "18|________________________________________________ Dollars ($_______________)",
+   "currency": "USD",
+   "note": "The bond sum. Paragraph 7 also makes it the limit of the Surety’s liability."
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": "37|_____________________ ($_______)",
+   "currency": "USD"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "role": "penal sum",
+   "at": "48|_____________________________________ ($________)",
+   "currency": "USD"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": "19|If the Contractor performs the Contract >> making good any such default",
+   "note": "Switches the bond obligation off."
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": "20|unless Obligees make payments >> obligations under the Contract"
+  },
+  {
+   "id": "x3",
+   "kind": "exception",
+   "at": "21|unless each Obligee has been given >> cure such failure"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": "23|upon making any payment hereunder"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": "18|bind",
+   "action": "18|themselves, their heirs >> for the performance of the Contract",
+   "bearers": [
+    "p1",
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "note": "A bond: the promise is to answer for the Contractor’s performance in the stated sum."
+  },
+  {
+   "id": "n2",
+   "type": "exemption",
+   "trigger": "20|shall not",
+   "action": "20|be liable under this Performance Bond to Obligees, or any of them",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x2"
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": "21|shall not",
+   "action": "21|assert a failure by Obligees to make payments or perform obligations under the Contract",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "deadlines": [
+    "l1"
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "right",
+   "trigger": "22#2|may",
+   "action": "22|be assigned, without the consent >> as their interests may appear",
+   "bearers": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "note": "Right of the Obligees to assign their right of action."
+  },
+  {
+   "id": "n5",
+   "type": "exemption",
+   "trigger": "23|is limited to",
+   "action": "23|aggregate liability of Surety hereunder to Obligees or their assigns",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a3"
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": "23|shall be entitled to",
+   "action": "23|an assignment of, all rights of the payee >> subject of the payment",
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "conditions": [
+    "x4"
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": "25|shall",
+   "action": "25|be instituted",
+   "bearers": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "counterparties": [
+    "p4",
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": "27|shall",
+   "action": "27|be served by mailing >> in accordance herewith",
+   "counterparties": [
+    "p4",
+    "p2",
+    "p1"
+   ],
+   "note": "The sender is not named."
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": "52|is held and firmly bound",
+   "action": "52#1|jointly and severally, onto Obligees",
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ],
+   "note": "The three binding statements in this paragraph overlap. Each is kept, as each has its own operative words."
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": "52#1|binds",
+   "action": "52|itself in the aforesaid full sum, jointly and severally, as well as severally",
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": "52#2|binds",
+   "action": "52|itself, jointly and severally with Contractor, for the payment of the full sums above stated",
+   "bearers": [
+    "p4",
+    "p7"
+   ],
+   "counterparties": [
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "amounts": [
+    "a6"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "cO"
+   ],
+   "at": "15|Rider to this Bond"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "23|paragraph 3"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "cO"
+   ],
+   "at": "37|This Additional Obligee Rider"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "41|paragraph 3 of the Performance Bond"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "cS"
+   ],
+   "at": "48|This Additional Surety Rider"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "cS.5"
+   ],
+   "at": "50|paragraph 5"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": "54|paragraph 3 of the Performance Bond"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "cO",
+    "cS"
+   ],
+   "at": "14|RIDERS TO THIS BOND"
+  }
+ ],
+ "end": "28|SIGNED and SEALED",
+ "notes": "Blank form. The public-burden notice and the bracketed HUD approval lines on the riders are not labelled as norms."
+}

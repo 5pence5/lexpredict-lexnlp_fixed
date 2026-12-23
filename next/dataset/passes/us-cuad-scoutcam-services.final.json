@@ -113,7 +113,8 @@
    "role": "Maimon",
    "aliases": [
     "Maimon"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -124,7 +125,8 @@
    "aliases": [
     "Company",
     "INTELLISENSE SOLUTIONS, INC."
-   ]
+   ],
+   "standing": "contracting"
   }
  ],
  "definitions": [

@@ -1,0 +1,7686 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-performance-endorsement",
+ "language": "en",
+ "title": "PerformanceSportsBrandsInc 20110909 S-1 EX-10.10 7220214 EX-10.10 Endorsement Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "endorsement",
+ "split": "test",
+ "group": "cuad-performancesportsbrandsinc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "80a3a91142176917210c8cb78f5009602fff8d1de53dc603b28661e8d253702d",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "at": {
+    "start": 2644,
+    "end": 3558,
+    "quote": "1. Definitions. As used herein, the following terms shall be defined as set forth below:\n\n  a. \"Contract Period\" shall mean that period of time from February 21, 2011 through December 31, 2012.\n\n  b. \"Contract Year\" shall mean the specific period of time during the Contract Period as more specifically set forth below:    · Contract Year 2011 (2/21/11 - 12/31/11)    · Contract Year 2012 (1/1/12- 12/31/12)\n\n  c. \"Contract Territory\" shall mean the world.\n\n  d. \"North's Likeness\" shall mean and include North's name, image, photograph, voice, initials, signature, biographical information, and  persona.\n\n  f. \"North's Endorsement\" shall mean and include North's public statements and comments about Company's Product.\n\n  Page 3 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  g. \"Endorsed Product(s)\" shall only mean and include Company's irons, woods, wedges and putters."
+   },
+   "heading": "Definitions",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.a",
+   "label": "1.a",
+   "at": {
+    "start": 2736,
+    "end": 2837,
+    "quote": "a. \"Contract Period\" shall mean that period of time from February 21, 2011 through December 31, 2012."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.b",
+   "label": "1.b",
+   "at": {
+    "start": 2841,
+    "end": 3051,
+    "quote": "b. \"Contract Year\" shall mean the specific period of time during the Contract Period as more specifically set forth below:    · Contract Year 2011 (2/21/11 - 12/31/11)    · Contract Year 2012 (1/1/12- 12/31/12)"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.c",
+   "label": "1.c",
+   "at": {
+    "start": 3055,
+    "end": 3100,
+    "quote": "c. \"Contract Territory\" shall mean the world."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.d",
+   "label": "1.d",
+   "at": {
+    "start": 3104,
+    "end": 3249,
+    "quote": "d. \"North's Likeness\" shall mean and include North's name, image, photograph, voice, initials, signature, biographical information, and  persona."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.f",
+   "label": "1.f",
+   "at": {
+    "start": 3253,
+    "end": 3436,
+    "quote": "f. \"North's Endorsement\" shall mean and include North's public statements and comments about Company's Product.\n\n  Page 3 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.g",
+   "label": "1.g",
+   "at": {
+    "start": 3462,
+    "end": 3558,
+    "quote": "g. \"Endorsed Product(s)\" shall only mean and include Company's irons, woods, wedges and putters."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "at": {
+    "start": 3560,
+    "end": 3696,
+    "quote": "2. Term. The Term of this Agreement shall be for the Contract Period unless it is terminated or extended as set forth in this Agreement."
+   },
+   "heading": "Term",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "at": {
+    "start": 3698,
+    "end": 5114,
+    "quote": "3. Grant of License and Exclusivity. Subject to the terms set forth in this Agreement, North hereby grants to Company the right and privilege  to use North's Likeness and North's Endorsement during the Term and within the Contract Territory in all reasonable forms of advertising  including, but not limited to television (including the infomercial format), radio, print advertising, brochures, pamphlets, product packaging,  point-of-purchase materials, Company's  web-site and a demonstration video (hereinafter referred to as \"Advertising Materials\")  in connection with Company's advertisement and sale of the Endorsed Product only. During the Term of this Agreement and within the  Contract Territory, North agrees not to enter into an agreement with another company or entity for the purpose of endorsing or promoting  products similar to the Endorsed Products. Upon the expiration or termination of this Agreement, Company shall be prohibited from using or  distributing any new or existing Advertising Materials using North's Likeness and North's Endorsement except for Endorsed Product with  North's Likeness and/or North's Endorsement on the packaging that is already in the channel of retail distribution. Company shall be  prohibited from selling or shipping any new Endorsed Product with North's Likeness and/or North's Endorsement on the packaging upon  the expiration or termination of this Agreement."
+   },
+   "heading": "Grant of License and Exclusivity",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "at": {
+    "start": 5116,
+    "end": 5374,
+    "quote": "4. Retention of Rights. All rights not specifically granted or licensed to Company hereunder shall be reserved and retained by North and may  be utilized or licensed by North to any third parties in any manner which is not in contravention of this Agreement."
+   },
+   "heading": "Retention of Rights",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "at": {
+    "start": 5376,
+    "end": 8954,
+    "quote": "5. Appearances.\n\n  a. Production Appearances.\n\n  i. Contract Year 2011. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2011  for the purpose of producing the following: (1) one 30-minute infomercial; (2) one 30-second television commercial; (3) one  demonstration dvd on how to use the Endorsed Product. (4) product testimonials and (5) still photographs for print  advertisements and packaging (hereinafter referred to as \"Production Appearance\"). Said Production Appearance shall take  place on February 22 & 23, 2011 in or around Phoenix, AZ. The Production Appearance shall be approximately nine (9)  hours in duration on February 22nd and five (5) hours in duration on February 23rd. During such Production Appearance,  North shall be permitted to wear the apparel of his choice.    ii. Contract Year 2012. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2012  for the purpose of producing either new or updated Advertising Materials. Said Production Appearance shall take place at a  mutually agreed upon time and location. The Production Appearance shall be approximately nine (9) hours in duration on  the first day and five (5) hours in duration on the second day. During such Production Appearance, North shall be permitted  to wear the apparel of his choice.\n\n  Page 4 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  b. Additional Production/Promotional Appearances. If requested by Company, North agrees to use reasonable effort to make Additional  Production/Promotional Appearances on behalf of Company (hereinafter referred to as \"Additional Production/Promotional  Appearances\"). Should Company request for North to conduct Additional Production/Promotional Appearances and North agrees to  appear, Company shall pay North an additional fee for such appearance(s) as set forth in paragraph 6.d. below. North has no obligation  to make such appearance.\n\n  c. Voice-Over Appearances. If requested by Company, North shall make one (1) voice over appearance during the Term. The voice over  appearance shall take place at North's personal residence or at another mutually agreed upon location in Wisconsin, and shall not  exceed two (2) hours in duration.\n\n  d. Promotional Appearance. If requested by Company, North agrees to make one (1) promotional appearance each Contract Year during  the Term at certain events to promote the Endorsed Products. Said appearance shall be approximately three (3) hours in duration.\n\n  e. Promotion/Media Activities. North will use reasonable efforts to mention the benefits of Company's Endorsed Products when North is  being interviewed or North is participating in Public Events as defined below.\n\n  f. Expenses. If travel is necessary to provide the services set forth in this Agreement, Company shall provide or reimburse all such travel  expenses of North, including round-trip first-class airfare on the airline of North's choice, first-class hotel accommodations, reasonable  meal and ground transportation expenses. Company shall deliver the airline tickets to North at least seven (7) days prior to the  scheduled appearance, and reimburse North for other such expenses within ten (10) days after receipt of the expense receipts.\n\n  g. Scheduling. All appearances shall be scheduled on dates, times and locations that are mutually agreed upon by Company and North.  All such appearances shall be scheduled through North's duly authorized agent for this project-Fidelity Sports Group, LLC."
+   },
+   "heading": "Appearances",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a",
+   "label": "5.a",
+   "at": {
+    "start": 5395,
+    "end": 6808,
+    "quote": "a. Production Appearances.\n\n  i. Contract Year 2011. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2011  for the purpose of producing the following: (1) one 30-minute infomercial; (2) one 30-second television commercial; (3) one  demonstration dvd on how to use the Endorsed Product. (4) product testimonials and (5) still photographs for print  advertisements and packaging (hereinafter referred to as \"Production Appearance\"). Said Production Appearance shall take  place on February 22 & 23, 2011 in or around Phoenix, AZ. The Production Appearance shall be approximately nine (9)  hours in duration on February 22nd and five (5) hours in duration on February 23rd. During such Production Appearance,  North shall be permitted to wear the apparel of his choice.    ii. Contract Year 2012. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2012  for the purpose of producing either new or updated Advertising Materials. Said Production Appearance shall take place at a  mutually agreed upon time and location. The Production Appearance shall be approximately nine (9) hours in duration on  the first day and five (5) hours in duration on the second day. During such Production Appearance, North shall be permitted  to wear the apparel of his choice.\n\n  Page 4 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "heading": "Production Appearances",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i",
+   "label": "5.a.i",
+   "at": {
+    "start": 5425,
+    "end": 6206,
+    "quote": "i. Contract Year 2011. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2011  for the purpose of producing the following: (1) one 30-minute infomercial; (2) one 30-second television commercial; (3) one  demonstration dvd on how to use the Endorsed Product. (4) product testimonials and (5) still photographs for print  advertisements and packaging (hereinafter referred to as \"Production Appearance\"). Said Production Appearance shall take  place on February 22 & 23, 2011 in or around Phoenix, AZ. The Production Appearance shall be approximately nine (9)  hours in duration on February 22nd and five (5) hours in duration on February 23rd. During such Production Appearance,  North shall be permitted to wear the apparel of his choice."
+   },
+   "heading": "Contract Year 2011",
+   "parent": "c5.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i(1)",
+   "label": "5.a.i(1)",
+   "at": {
+    "start": 5591,
+    "end": 5621,
+    "quote": "(1) one 30-minute infomercial;"
+   },
+   "parent": "c5.a.i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i(2)",
+   "label": "5.a.i(2)",
+   "at": {
+    "start": 5622,
+    "end": 5662,
+    "quote": "(2) one 30-second television commercial;"
+   },
+   "parent": "c5.a.i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i(3)",
+   "label": "5.a.i(3)",
+   "at": {
+    "start": 5663,
+    "end": 5725,
+    "quote": "(3) one  demonstration dvd on how to use the Endorsed Product."
+   },
+   "parent": "c5.a.i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i(4)",
+   "label": "5.a.i(4)",
+   "at": {
+    "start": 5726,
+    "end": 5754,
+    "quote": "(4) product testimonials and"
+   },
+   "parent": "c5.a.i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.i(5)",
+   "label": "5.a.i(5)",
+   "at": {
+    "start": 5755,
+    "end": 6206,
+    "quote": "(5) still photographs for print  advertisements and packaging (hereinafter referred to as \"Production Appearance\"). Said Production Appearance shall take  place on February 22 & 23, 2011 in or around Phoenix, AZ. The Production Appearance shall be approximately nine (9)  hours in duration on February 22nd and five (5) hours in duration on February 23rd. During such Production Appearance,  North shall be permitted to wear the apparel of his choice."
+   },
+   "parent": "c5.a.i",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.a.ii",
+   "label": "5.a.ii",
+   "at": {
+    "start": 6210,
+    "end": 6808,
+    "quote": "ii. Contract Year 2012. North agrees to make one (1) Production Appearance on behalf of Company during Contract Year 2012  for the purpose of producing either new or updated Advertising Materials. Said Production Appearance shall take place at a  mutually agreed upon time and location. The Production Appearance shall be approximately nine (9) hours in duration on  the first day and five (5) hours in duration on the second day. During such Production Appearance, North shall be permitted  to wear the apparel of his choice.\n\n  Page 4 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "heading": "Contract Year 2012",
+   "parent": "c5.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.b",
+   "label": "5.b",
+   "at": {
+    "start": 6836,
+    "end": 7375,
+    "quote": "b. Additional Production/Promotional Appearances. If requested by Company, North agrees to use reasonable effort to make Additional  Production/Promotional Appearances on behalf of Company (hereinafter referred to as \"Additional Production/Promotional  Appearances\"). Should Company request for North to conduct Additional Production/Promotional Appearances and North agrees to  appear, Company shall pay North an additional fee for such appearance(s) as set forth in paragraph 6.d. below. North has no obligation  to make such appearance."
+   },
+   "heading": "Additional Production/Promotional Appearances",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.c",
+   "label": "5.c",
+   "at": {
+    "start": 7379,
+    "end": 7675,
+    "quote": "c. Voice-Over Appearances. If requested by Company, North shall make one (1) voice over appearance during the Term. The voice over  appearance shall take place at North's personal residence or at another mutually agreed upon location in Wisconsin, and shall not  exceed two (2) hours in duration."
+   },
+   "heading": "Voice-Over Appearances",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.d",
+   "label": "5.d",
+   "at": {
+    "start": 7679,
+    "end": 7938,
+    "quote": "d. Promotional Appearance. If requested by Company, North agrees to make one (1) promotional appearance each Contract Year during  the Term at certain events to promote the Endorsed Products. Said appearance shall be approximately three (3) hours in duration."
+   },
+   "heading": "Promotional Appearance",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.e",
+   "label": "5.e",
+   "at": {
+    "start": 7942,
+    "end": 8155,
+    "quote": "e. Promotion/Media Activities. North will use reasonable efforts to mention the benefits of Company's Endorsed Products when North is  being interviewed or North is participating in Public Events as defined below."
+   },
+   "heading": "Promotion/Media Activities",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.f",
+   "label": "5.f",
+   "at": {
+    "start": 8159,
+    "end": 8695,
+    "quote": "f. Expenses. If travel is necessary to provide the services set forth in this Agreement, Company shall provide or reimburse all such travel  expenses of North, including round-trip first-class airfare on the airline of North's choice, first-class hotel accommodations, reasonable  meal and ground transportation expenses. Company shall deliver the airline tickets to North at least seven (7) days prior to the  scheduled appearance, and reimburse North for other such expenses within ten (10) days after receipt of the expense receipts."
+   },
+   "heading": "Expenses",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.g",
+   "label": "5.g",
+   "at": {
+    "start": 8699,
+    "end": 8954,
+    "quote": "g. Scheduling. All appearances shall be scheduled on dates, times and locations that are mutually agreed upon by Company and North.  All such appearances shall be scheduled through North's duly authorized agent for this project-Fidelity Sports Group, LLC."
+   },
+   "heading": "Scheduling",
+   "parent": "c5",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "at": {
+    "start": 8956,
+    "end": 10100,
+    "quote": "6. Use of F2 Wedges/Using F2 Golf Bag. During the Contract Period and within the Contract Territory, North agrees to:\n\n  a. Wedges. Use Company's F2 branded wedges when competing professionally, conducting public clinics or outings, participating in  public golf events and when appearing at other public functions where it is appropriate to use or have golf clubs at such events (herein  \"Public Events').\n\n  Page 5 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n  The Contract Year 2011 Guaranteed Fee shall be paid as follows:\n\nThe Contract Year 2012 Guaranteed Fee shall be paid as follows:\n\n\n\n\n\n\n\n\n\n  b. Golf Bag. Use and carry Company's F2 branded golf bag at all Public Events as defined immediately above. North shall have the right to  place a maximum of two (2) non-competitive third party sponsor names/logos that are of a reasonable size on the belly portion of the F2  branded golf bag.\n\n  c. Irons, Woods, Putter. Use reasonable efforts to use F2 branded irons, woods and putter at all Public Events. For purposes of  clarification, North shall not be required to use F2 branded irons, woods and putters."
+   },
+   "heading": "Use of F2 Wedges/Using F2 Golf Bag",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.a",
+   "label": "6.a",
+   "at": {
+    "start": 9077,
+    "end": 9576,
+    "quote": "a. Wedges. Use Company's F2 branded wedges when competing professionally, conducting public clinics or outings, participating in  public golf events and when appearing at other public functions where it is appropriate to use or have golf clubs at such events (herein  \"Public Events').\n\n  Page 5 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n  The Contract Year 2011 Guaranteed Fee shall be paid as follows:\n\nThe Contract Year 2012 Guaranteed Fee shall be paid as follows:"
+   },
+   "heading": "Wedges",
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.b",
+   "label": "6.b",
+   "at": {
+    "start": 9588,
+    "end": 9881,
+    "quote": "b. Golf Bag. Use and carry Company's F2 branded golf bag at all Public Events as defined immediately above. North shall have the right to  place a maximum of two (2) non-competitive third party sponsor names/logos that are of a reasonable size on the belly portion of the F2  branded golf bag."
+   },
+   "heading": "Golf Bag",
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c6.c",
+   "label": "6.c",
+   "at": {
+    "start": 9885,
+    "end": 10100,
+    "quote": "c. Irons, Woods, Putter. Use reasonable efforts to use F2 branded irons, woods and putter at all Public Events. For purposes of  clarification, North shall not be required to use F2 branded irons, woods and putters."
+   },
+   "heading": "Irons, Woods, Putter",
+   "parent": "c6",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "at": {
+    "start": 10102,
+    "end": 14266,
+    "quote": "7. Compensation.    a. Guaranteed Service Fee and Marketing Retainer. In consideration for the rights, services and benefits granted by North hereunder,  Company agrees to pay North a non-refundable Guaranteed Service Fee and Marketing Retainer (hereinafter referred to as \"Guaranteed  Fee\") of fifty-five thousand dollars ($55,000USD) in Contract Year 2011 and seventy thousand dollars ($70,000USD) in Contract Year  2012.\n\n  (i) Twenty-Five thousand dollars ($25,000USD) on or before two days after this Agreement is fully executed.    (ii) Fifteen thousand dollars ($15,000USD) on or before July 1, 2011.    (iii) Fifteen thousand dollars ($ 15,000USD) on or before November 1, 2011.\n\n  (i) Twenty-Five thousand dollars ($25,000USD) on or before February 1, 2012    (ii) Twenty-Five thousand dollars ($25,000USD) on or before July 1, 2012    (iii) Twenty thousand dollars ($20,000USD) on or before November 1, 2012\n\n  b. Royalties. In addition to payments due North by Company as set forth in paragraphs 7.a. above, Company further agrees to pay North  a one percent (1%) royalty on all Gross Revenue generated from the sale of all Company Products (herein \"Royalties\").\n\n  c. Payment of Royalties/Statement of Accounts.    (i) Company agrees to pay all royalties due as set forth in section 7.b. above on or before thirty (30) days following the end  of each quarterly period during the Contract Period. The quarterly royalty payment shall be accompanied by a statement  of account indicating the quantities of Products sold, the Gross Revenue generated from all sales of the Product where  the sales were derived from (i.e. direct sales or retail sales) and the royalty payment that is due to North.    (ii) Company shall keep, at its principal office, 1021 N. Sepulveda Blvd., Suite G, Manhattan Beach, CA 90266, a complete and  accurate set of books and records maintained in accordance with generally accepted accounting principles and business  practices. Said books and records shall be maintained for a two (2) year period following the expiration or termination of  this Agreement. Company shall make said books available to North or North's representative on reasonable notice during  the Term of this Agreement and the two (2) year period immediately following thereafter. The cost of any and all  inspections shall be paid by North, unless an inspection shows an under-reporting or under-payment of more than five- percent (5%) for any quarterly period, in which event Company shall reimburse North for all such inspection costs.\n\n  Page 6 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n  Fidelity Sports Group, LLC  Bank of America  ABA #: XXXXXXXXX  SWIFT Code #: XXXXXXXX  Trust Account #: XXXX XXXX XXXX\n\n\n\n\n\n\n\n\n\n  d. Additional Production/Promotional Appearances Fee. In addition to the amounts payable by Company to North set forth in paragraph  7.a. and 7.b. above, and should Company request for North to make Additional Production/Promotional Appearances, Company further  agrees to pay North a mutually agreed upon fee for each Additional Production/Promotional Appearance conducted by North. All  compensation to be paid to North for Additional Production/Promotional Appearances shall be due and payable to North prior to each  scheduled Additional Production/Promotional Appearance.\n\n  e. Form of Payment. All payments hereunder shall be made payable to the order of \"Fidelity Sports Group, LLC, as agent for Andy North\"  and shall be paid via check or wire transfer. If by wire transfer, then direct payment to the following bank account:\n\n  f. Late Payments. Amounts not received within ten (10) days following their respective due dates shall be assessed a late charge equal to  one and one-half percent (1 _%) per month of the overdue amount until paid, commencing on the eleventh day.\n\n  g. Supply of Endorsed Products. Company shall deliver to North, at no charge, and in a timely fashion, a reasonable number of Endorsed  Products for North's personal use each Contract Year during the Contract Period. All postage expenses associated with the delivery of  the Endorsed Products shall be borne by Company."
+   },
+   "heading": "Compensation",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a",
+   "label": "7.a",
+   "at": {
+    "start": 10122,
+    "end": 11019,
+    "quote": "a. Guaranteed Service Fee and Marketing Retainer. In consideration for the rights, services and benefits granted by North hereunder,  Company agrees to pay North a non-refundable Guaranteed Service Fee and Marketing Retainer (hereinafter referred to as \"Guaranteed  Fee\") of fifty-five thousand dollars ($55,000USD) in Contract Year 2011 and seventy thousand dollars ($70,000USD) in Contract Year  2012.\n\n  (i) Twenty-Five thousand dollars ($25,000USD) on or before two days after this Agreement is fully executed.    (ii) Fifteen thousand dollars ($15,000USD) on or before July 1, 2011.    (iii) Fifteen thousand dollars ($ 15,000USD) on or before November 1, 2011.\n\n  (i) Twenty-Five thousand dollars ($25,000USD) on or before February 1, 2012    (ii) Twenty-Five thousand dollars ($25,000USD) on or before July 1, 2012    (iii) Twenty thousand dollars ($20,000USD) on or before November 1, 2012"
+   },
+   "heading": "Guaranteed Service Fee and Marketing Retainer",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(i)",
+   "label": "7.a(i)",
+   "at": {
+    "start": 10529,
+    "end": 10636,
+    "quote": "(i) Twenty-Five thousand dollars ($25,000USD) on or before two days after this Agreement is fully executed."
+   },
+   "parent": "c7.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(ii)",
+   "label": "7.a(ii)",
+   "at": {
+    "start": 10640,
+    "end": 10709,
+    "quote": "(ii) Fifteen thousand dollars ($15,000USD) on or before July 1, 2011."
+   },
+   "parent": "c7.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(iii)",
+   "label": "7.a(iii)",
+   "at": {
+    "start": 10713,
+    "end": 10788,
+    "quote": "(iii) Fifteen thousand dollars ($ 15,000USD) on or before November 1, 2011."
+   },
+   "parent": "c7.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(i)_(alternative)",
+   "label": "7.a(i) (alternative)",
+   "at": {
+    "start": 10792,
+    "end": 10867,
+    "quote": "(i) Twenty-Five thousand dollars ($25,000USD) on or before February 1, 2012"
+   },
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(ii)_(alternative)",
+   "label": "7.a(ii) (alternative)",
+   "at": {
+    "start": 10871,
+    "end": 10943,
+    "quote": "(ii) Twenty-Five thousand dollars ($25,000USD) on or before July 1, 2012"
+   },
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.a(iii)_(alternative)",
+   "label": "7.a(iii) (alternative)",
+   "at": {
+    "start": 10947,
+    "end": 11019,
+    "quote": "(iii) Twenty thousand dollars ($20,000USD) on or before November 1, 2012"
+   },
+   "parent": "c7.a",
+   "note": "The contract prints this number twice under 7.a. This is the Contract Year 2012 list",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.b",
+   "label": "7.b",
+   "at": {
+    "start": 11023,
+    "end": 11275,
+    "quote": "b. Royalties. In addition to payments due North by Company as set forth in paragraphs 7.a. above, Company further agrees to pay North  a one percent (1%) royalty on all Gross Revenue generated from the sale of all Company Products (herein \"Royalties\")."
+   },
+   "heading": "Royalties",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.c",
+   "label": "7.c",
+   "at": {
+    "start": 11279,
+    "end": 12848,
+    "quote": "c. Payment of Royalties/Statement of Accounts.    (i) Company agrees to pay all royalties due as set forth in section 7.b. above on or before thirty (30) days following the end  of each quarterly period during the Contract Period. The quarterly royalty payment shall be accompanied by a statement  of account indicating the quantities of Products sold, the Gross Revenue generated from all sales of the Product where  the sales were derived from (i.e. direct sales or retail sales) and the royalty payment that is due to North.    (ii) Company shall keep, at its principal office, 1021 N. Sepulveda Blvd., Suite G, Manhattan Beach, CA 90266, a complete and  accurate set of books and records maintained in accordance with generally accepted accounting principles and business  practices. Said books and records shall be maintained for a two (2) year period following the expiration or termination of  this Agreement. Company shall make said books available to North or North's representative on reasonable notice during  the Term of this Agreement and the two (2) year period immediately following thereafter. The cost of any and all  inspections shall be paid by North, unless an inspection shows an under-reporting or under-payment of more than five- percent (5%) for any quarterly period, in which event Company shall reimburse North for all such inspection costs.\n\n  Page 6 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n  Fidelity Sports Group, LLC  Bank of America  ABA #: XXXXXXXXX  SWIFT Code #: XXXXXXXX  Trust Account #: XXXX XXXX XXXX"
+   },
+   "heading": "Payment of Royalties/Statement of Accounts",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.c(i)",
+   "label": "7.c(i)",
+   "at": {
+    "start": 11329,
+    "end": 11806,
+    "quote": "(i) Company agrees to pay all royalties due as set forth in section 7.b. above on or before thirty (30) days following the end  of each quarterly period during the Contract Period. The quarterly royalty payment shall be accompanied by a statement  of account indicating the quantities of Products sold, the Gross Revenue generated from all sales of the Product where  the sales were derived from (i.e. direct sales or retail sales) and the royalty payment that is due to North."
+   },
+   "parent": "c7.c",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.c(ii)",
+   "label": "7.c(ii)",
+   "at": {
+    "start": 11810,
+    "end": 12848,
+    "quote": "(ii) Company shall keep, at its principal office, 1021 N. Sepulveda Blvd., Suite G, Manhattan Beach, CA 90266, a complete and  accurate set of books and records maintained in accordance with generally accepted accounting principles and business  practices. Said books and records shall be maintained for a two (2) year period following the expiration or termination of  this Agreement. Company shall make said books available to North or North's representative on reasonable notice during  the Term of this Agreement and the two (2) year period immediately following thereafter. The cost of any and all  inspections shall be paid by North, unless an inspection shows an under-reporting or under-payment of more than five- percent (5%) for any quarterly period, in which event Company shall reimburse North for all such inspection costs.\n\n  Page 6 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n  Fidelity Sports Group, LLC  Bank of America  ABA #: XXXXXXXXX  SWIFT Code #: XXXXXXXX  Trust Account #: XXXX XXXX XXXX"
+   },
+   "parent": "c7.c",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.d",
+   "label": "7.d",
+   "at": {
+    "start": 12860,
+    "end": 13436,
+    "quote": "d. Additional Production/Promotional Appearances Fee. In addition to the amounts payable by Company to North set forth in paragraph  7.a. and 7.b. above, and should Company request for North to make Additional Production/Promotional Appearances, Company further  agrees to pay North a mutually agreed upon fee for each Additional Production/Promotional Appearance conducted by North. All  compensation to be paid to North for Additional Production/Promotional Appearances shall be due and payable to North prior to each  scheduled Additional Production/Promotional Appearance."
+   },
+   "heading": "Additional Production/Promotional Appearances Fee",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.e",
+   "label": "7.e",
+   "at": {
+    "start": 13440,
+    "end": 13693,
+    "quote": "e. Form of Payment. All payments hereunder shall be made payable to the order of \"Fidelity Sports Group, LLC, as agent for Andy North\"  and shall be paid via check or wire transfer. If by wire transfer, then direct payment to the following bank account:"
+   },
+   "heading": "Form of Payment",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.f",
+   "label": "7.f",
+   "at": {
+    "start": 13697,
+    "end": 13943,
+    "quote": "f. Late Payments. Amounts not received within ten (10) days following their respective due dates shall be assessed a late charge equal to  one and one-half percent (1 _%) per month of the overdue amount until paid, commencing on the eleventh day."
+   },
+   "heading": "Late Payments",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c7.g",
+   "label": "7.g",
+   "at": {
+    "start": 13947,
+    "end": 14266,
+    "quote": "g. Supply of Endorsed Products. Company shall deliver to North, at no charge, and in a timely fashion, a reasonable number of Endorsed  Products for North's personal use each Contract Year during the Contract Period. All postage expenses associated with the delivery of  the Endorsed Products shall be borne by Company."
+   },
+   "heading": "Supply of Endorsed Products",
+   "parent": "c7",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "at": {
+    "start": 14268,
+    "end": 16033,
+    "quote": "8. Approval of Advertising.    a. Company agrees that it will not use North's Likeness or North's Endorsement hereunder unless and until all Advertising Materials and  their intended use has been approved by North. North agrees that any Advertising Materials submitted for approval as provided herein  may be deemed by Company to have been approved hereunder if the same is not disapproved by North within seven (7) business days  after receipt thereof. North agrees that any Advertising Materials submitted hereunder will not be unreasonably disapproved and, if it  is disapproved, that Company will be advised of the specific grounds for the disapproval. Company shall not use such disapproved  Advertising Materials until it has written approval from North.\n\n  Page 7 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  b. Should Company utilize stock photographs of North, Company agrees to use current photographs and not to add, delete, alter, amend  or modify any existing names, logos, designs, trademarks or other indicia of any other sponsor of North which appear in the portion of  the photograph used by Company.\n\n  c. Company acknowledges and agrees that the script and layout of the Advertising Materials, including, but not limited to the infomercial,  shall be reasonably compatible with North's personality and/or style. Should the Advertising Materials be approved as set forth in  Section 8.a. above, the Advertising Materials shall reflect North's personal experience and/or \"testimonial\" concerning the Product.  Such Advertising Material shall be deemed to be North's representation and warranty that such testimonial copy in fact reflects  North's personal experience with and opinion of the Endorsed Product."
+   },
+   "heading": "Approval of Advertising",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.a",
+   "label": "8.a",
+   "at": {
+    "start": 14299,
+    "end": 15100,
+    "quote": "a. Company agrees that it will not use North's Likeness or North's Endorsement hereunder unless and until all Advertising Materials and  their intended use has been approved by North. North agrees that any Advertising Materials submitted for approval as provided herein  may be deemed by Company to have been approved hereunder if the same is not disapproved by North within seven (7) business days  after receipt thereof. North agrees that any Advertising Materials submitted hereunder will not be unreasonably disapproved and, if it  is disapproved, that Company will be advised of the specific grounds for the disapproval. Company shall not use such disapproved  Advertising Materials until it has written approval from North.\n\n  Page 7 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.b",
+   "label": "8.b",
+   "at": {
+    "start": 15124,
+    "end": 15425,
+    "quote": "b. Should Company utilize stock photographs of North, Company agrees to use current photographs and not to add, delete, alter, amend  or modify any existing names, logos, designs, trademarks or other indicia of any other sponsor of North which appear in the portion of  the photograph used by Company."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c8.c",
+   "label": "8.c",
+   "at": {
+    "start": 15429,
+    "end": 16033,
+    "quote": "c. Company acknowledges and agrees that the script and layout of the Advertising Materials, including, but not limited to the infomercial,  shall be reasonably compatible with North's personality and/or style. Should the Advertising Materials be approved as set forth in  Section 8.a. above, the Advertising Materials shall reflect North's personal experience and/or \"testimonial\" concerning the Product.  Such Advertising Material shall be deemed to be North's representation and warranty that such testimonial copy in fact reflects  North's personal experience with and opinion of the Endorsed Product."
+   },
+   "parent": "c8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "at": {
+    "start": 16035,
+    "end": 16713,
+    "quote": "9. Ownership. All materials, in any form whatsoever, relating to the Advertising Materials will be and shall remain the absolute property of  Company. North acknowledge that they do not now have and in the future will assert no right, title, or interest of any kind or nature  whatsoever, in or to any component of the Advertising Materials. Furthermore, subject to North's approval as set forth in section 8 above,  Company shall have the right at any time during the Term of this Agreement to make any revisions to the Advertising Materials or prepare  versions of all or any part of the Advertising Materials to conform to the requirements of individual markets or customers."
+   },
+   "heading": "Ownership",
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "at": {
+    "start": 16715,
+    "end": 17574,
+    "quote": "10. SAG and/or AFTRA. In the event of any of the Advertising Materials contemplated herein come within the purview or jurisdiction of the  Screen Actors Guild (\"SAG\") and/or the American Federation of Television and Radio Artists (\"AFTRA\"), and North is required for any  reason to become a member thereof, North agrees to join such union(s), and Company agrees to pay any and all expenses whatsoever  including all dues, assessments, or contributions necessary in order for North to render his services hereunder, including any and all  pension and health contributions or assessments that may be required by such entities. North's participation in any such Advertising  Materials pursuant to this paragraph in the Agreement shall not result in any expenses or diminution of the Guaranteed Fee or Royalties of  this Endorsement Agreement whatsoever to North."
+   },
+   "heading": "SAG and/or AFTRA",
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "at": {
+    "start": 17576,
+    "end": 17865,
+    "quote": "11. Standards. Company and North shall at all times deal with each other in good faith and strive to maintain and enhance each other's positive  image and reputation. North and Company shall act at all times in a manner that shall not be in contravention of public morals and  conventions."
+   },
+   "heading": "Standards",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "at": {
+    "start": 17867,
+    "end": 18797,
+    "quote": "12. Event of Default.    a. It shall be an event of default hereunder by North if i) North shall materially breach this Agreement and such breach remains uncured  for a period of thirty (30) days after written notice thereof from Company to North, or ii) North shall be indicted for a felony involving  moral turpitude which brings disrepute to the Company.\n\n  Page 8 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe foregoing indemnity shall survive the expiration, fulfillment or termination of this Agreement.\n\n\n\n\n\n\n\n  b. It shall be an event of default hereunder by Company if i) Company fails to pay all fees when due and payable pursuant to this  Agreement, ii) Company is adjudicated as insolvent or declares bankruptcy, or iii) Company shall materially breach this Agreement and  such breach remains uncured for a period of thirty (30) days after written notice thereof from North to Company."
+   },
+   "heading": "Event of Default",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a",
+   "label": "12.a",
+   "at": {
+    "start": 17892,
+    "end": 18409,
+    "quote": "a. It shall be an event of default hereunder by North if i) North shall materially breach this Agreement and such breach remains uncured  for a period of thirty (30) days after written notice thereof from Company to North, or ii) North shall be indicted for a felony involving  moral turpitude which brings disrepute to the Company.\n\n  Page 8 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe foregoing indemnity shall survive the expiration, fulfillment or termination of this Agreement."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.i",
+   "label": "12.a.i",
+   "at": {
+    "start": 17949,
+    "end": 18117,
+    "quote": "i) North shall materially breach this Agreement and such breach remains uncured  for a period of thirty (30) days after written notice thereof from Company to North, or"
+   },
+   "parent": "c12.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.a.ii",
+   "label": "12.a.ii",
+   "at": {
+    "start": 18118,
+    "end": 18409,
+    "quote": "ii) North shall be indicted for a felony involving  moral turpitude which brings disrepute to the Company.\n\n  Page 8 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe foregoing indemnity shall survive the expiration, fulfillment or termination of this Agreement."
+   },
+   "parent": "c12.a",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b",
+   "label": "12.b",
+   "at": {
+    "start": 18419,
+    "end": 18797,
+    "quote": "b. It shall be an event of default hereunder by Company if i) Company fails to pay all fees when due and payable pursuant to this  Agreement, ii) Company is adjudicated as insolvent or declares bankruptcy, or iii) Company shall materially breach this Agreement and  such breach remains uncured for a period of thirty (30) days after written notice thereof from North to Company."
+   },
+   "parent": "c12",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b.i",
+   "label": "12.b.i",
+   "at": {
+    "start": 18478,
+    "end": 18560,
+    "quote": "i) Company fails to pay all fees when due and payable pursuant to this  Agreement,"
+   },
+   "parent": "c12.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b.ii",
+   "label": "12.b.ii",
+   "at": {
+    "start": 18561,
+    "end": 18627,
+    "quote": "ii) Company is adjudicated as insolvent or declares bankruptcy, or"
+   },
+   "parent": "c12.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c12.b.iii",
+   "label": "12.b.iii",
+   "at": {
+    "start": 18628,
+    "end": 18797,
+    "quote": "iii) Company shall materially breach this Agreement and  such breach remains uncured for a period of thirty (30) days after written notice thereof from North to Company."
+   },
+   "parent": "c12.b",
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "at": {
+    "start": 18799,
+    "end": 19272,
+    "quote": "13. Termination/Remedies. Either party shall have the right to terminate this Agreement upon the occurrence of an event of default by the other  party by providing written notice thereof to the defaulting party. All rights and remedies of the parties herein specified are cumulative and  are in addition to, not in limitation of, any rights and remedies the parties may have at law or in equity and all such rights and remedies may  be exercised singularly or concurrently."
+   },
+   "heading": "Termination/Remedies",
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "at": {
+    "start": 19274,
+    "end": 19659,
+    "quote": "14. Company's Debts. North shall not be liable for any debts or obligations of Company resulting directly or indirectly from the aforesaid use of  the North's Likeness, North's Endorsement or the services provided by North. Company shall make no representation, or in any way imply  in its actions or failure to act, that North is on will be liable for debts or obligations of Company."
+   },
+   "heading": "Company's Debts",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "at": {
+    "start": 19661,
+    "end": 20733,
+    "quote": "15. Indemnification. Company shall indemnify, defend, and hold harmless North and its employees, officers, agents, and representatives from  and against any and all claims, suits, assessments, losses, obligations, penalties, charges, actions, damages, liabilities, costs, and expenses  including reasonable attorney's fees whether incurred at trial or in connection with any review by appeal or certiorari of both the trial and  appellate court levels (collectively referred to as \"Claims\") arising out of or in connection with:    a Any claim or action for negligent or intentional misconduct of Company in relation to the advertisement, promotion, or sale of the  Endorsed Product, or Company's use of North's Likeness or North's Endorsement to advertise, promote, distribute, or sell the  Endorsed Product; or    b. Any claim or action for personal injury, death, or property damage resulting from a customer's use of the Endorsed Product; or    c. Any claims or action for the breach by Company of any of its representations and warranties set forth in this Agreement."
+   },
+   "heading": "Indemnification",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.a",
+   "label": "15.a",
+   "at": {
+    "start": 20193,
+    "end": 20473,
+    "quote": "a Any claim or action for negligent or intentional misconduct of Company in relation to the advertisement, promotion, or sale of the  Endorsed Product, or Company's use of North's Likeness or North's Endorsement to advertise, promote, distribute, or sell the  Endorsed Product; or"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.b",
+   "label": "15.b",
+   "at": {
+    "start": 20477,
+    "end": 20606,
+    "quote": "b. Any claim or action for personal injury, death, or property damage resulting from a customer's use of the Endorsed Product; or"
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c15.c",
+   "label": "15.c",
+   "at": {
+    "start": 20610,
+    "end": 20733,
+    "quote": "c. Any claims or action for the breach by Company of any of its representations and warranties set forth in this Agreement."
+   },
+   "parent": "c15",
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "at": {
+    "start": 20735,
+    "end": 21430,
+    "quote": "16. Insurance. Company agrees, at its own expense, to obtain and maintain general comprehensive liability insurance, with an insurance  company that has a rating of A++ (per AM Best), insuring North as a \"named insured party\", against any claims, suits, losses and damages  arising out of or caused by Company's use of North's Likeness. North's Endorsement or North's services hereunder. Such insurance policy  shall be maintained with limits of not less than two million dollars ($2,000,000). Said policy of insurance shall remain in force for the duration  of this Agreement. A copy of such insurance policy shall be provided to North within thirty (30) days after execution of this Agreement."
+   },
+   "heading": "Insurance",
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "at": {
+    "start": 21432,
+    "end": 21838,
+    "quote": "17. Waiver. The failure of either party at any time or times to demand strict performance of the other party of any of the terms, covenants or  conditions set forth herein shall not be construed as a continuing waiver or relinquishment thereof and each party may at any time demand  strict and complete performance by the other party.\n\n  Page 9 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "heading": "Waiver",
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "at": {
+    "start": 21864,
+    "end": 22408,
+    "quote": "18. Notices. All notices, claims, certificates, requests, demands and other communication hereunder shall be made in writing and will be deemed  to have been duly given if delivered by hand, via facsimile transmission, or mailed and addressed as follows:\n\nTo Company: Golfers Incorporated    1021 N. Sepulveda Blvd., Suite G    Manhattan Beach, CA 90266    Attention: Mike or Steve Abram      To North: Andy North    c/o Fidelity Sports Group, LLC    514 Broadway Avenue    Orlando, Florida 32803    Attention: David J. Moorman, President & CEO"
+   },
+   "heading": "Notices",
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "at": {
+    "start": 22410,
+    "end": 22555,
+    "quote": "19. Assignment. Neither party to this Agreement shall assign the rights and benefits herein without the prior written consent of the other party."
+   },
+   "heading": "Assignment",
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "at": {
+    "start": 22557,
+    "end": 22800,
+    "quote": "20. Independent Contractor. Company has engaged North for certain rights which are set forth in this Agreement, and North's relationship to  Company, and Company's relationship to North, shall at all times be that of an independent contractor."
+   },
+   "heading": "Independent Contractor",
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "at": {
+    "start": 22802,
+    "end": 23006,
+    "quote": "21. Joint Venture. This Agreement does not constitute a partnership or joint venture between North and Company. No party shall have the  right to obligate or bind the other party in any manner whatsoever."
+   },
+   "heading": "Joint Venture",
+   "found_by": "ab"
+  },
+  {
+   "id": "c22",
+   "label": "22",
+   "at": {
+    "start": 23008,
+    "end": 23311,
+    "quote": "22. Governing Law. The Agreement shall be governed by and construed under the laws of the State of Florida in the United States of America,  and venue for any such legal action shall be in the Circuit Court or County Court in Orlando, FL or the U.S. District Court having jurisdiction  over Orlando, FL."
+   },
+   "heading": "Governing Law",
+   "found_by": "ab"
+  },
+  {
+   "id": "c23",
+   "label": "23",
+   "at": {
+    "start": 23313,
+    "end": 23597,
+    "quote": "23. Entire Agreement. This writing constitutes the entire agreement and understanding between the parties with respect to its subject matter.  This Agreement supersedes all prior or contemporaneous agreements and understandings between the parties with respect to its subject  matter."
+   },
+   "heading": "Entire Agreement",
+   "found_by": "ab"
+  },
+  {
+   "id": "c24",
+   "label": "24",
+   "at": {
+    "start": 23599,
+    "end": 23777,
+    "quote": "24. Amendments. This Agreement may be amended only by a written instrument duly executed by both parties.\n\n  Page 10 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "heading": "Amendments",
+   "found_by": "ab"
+  },
+  {
+   "id": "c25",
+   "label": "25",
+   "at": {
+    "start": 23801,
+    "end": 24253,
+    "quote": "25. Authority. Each party warrants and represents to the other that it has the full right, power and authority to enter into and perform this  Agreement, to make the covenants and representations contained in this Agreement and further, that the execution, delivery and  performance of this Agreement will not violate, conflict with, or constitute a default under, any contract, agreement or undertaking to which  it is a party or by which it is bound."
+   },
+   "heading": "Authority",
+   "found_by": "ab"
+  },
+  {
+   "id": "c26",
+   "label": "26",
+   "at": {
+    "start": 24255,
+    "end": 24568,
+    "quote": "26. Severability. The illegality, unenforceability or invalidity of any term, clause or provision of this Agreement shall not affect any other term,  clause or provision hereof, and this Agreement shall continue in full force and effect, and be construed and enforced, as if such provision  had not been included."
+   },
+   "heading": "Severability",
+   "found_by": "ab"
+  },
+  {
+   "id": "c27",
+   "label": "27",
+   "at": {
+    "start": 24570,
+    "end": 25027,
+    "quote": "27. Compliance with Laws. Company represents and warrants to North that it will comply with all rules, regulations, laws, orders, decrees and  ordinances of the United States, each state and political subdivision thereof, and each and every foreign country having legal jurisdiction  over any aspect of Company's activities under this Agreement, including, but not limited to, the use of North's Likeness in advertisements  for and on behalf of the Company."
+   },
+   "heading": "Compliance with Laws",
+   "found_by": "ab"
+  },
+  {
+   "id": "c28",
+   "label": "28",
+   "at": {
+    "start": 25029,
+    "end": 25475,
+    "quote": "28. Attorney's Fees and Costs. The prevailing party in any litigation or other proceeding between the parties arising out of the interpretation,  application, or enforcement of any provision of this Agreement shall be entitled to recover all of its reasonable fees, court costs, and  expenses, including fees for attorneys, whether incurred at trial or in connection with any review by appeal or certiorari, accountants, and  other professionals."
+   },
+   "heading": "Attorney's Fees and Costs",
+   "found_by": "ab"
+  },
+  {
+   "id": "c29",
+   "label": "29",
+   "at": {
+    "start": 25477,
+    "end": 26035,
+    "quote": "29. Force Majeure. In the event any of the appearances set forth in this Agreement are cancelled or delayed due to matters of \"Force Majeure\",  as such term is defined below, Company and North shall use their reasonable efforts to reschedule such appearance as soon as possible  following such cancellation or delay. As used herein, the term \"Force Majeure\" shall mean war, civil unrest, acts of God, unusually severe  weather, environmental matters, failure of common carrier, governmental action, labor disputes, casualty, illness, injury and/or emergency."
+   },
+   "heading": "Force Majeure",
+   "found_by": "ab"
+  },
+  {
+   "id": "c30",
+   "label": "30",
+   "at": {
+    "start": 26037,
+    "end": 26448,
+    "quote": "30. Confidentiality. The compensation terms of this Agreement hereunder and any financial information collected through the review of  Company's records or statements shall be treated by the parties as confidential information. The parties hereto agree not to disclose any  such terms, amounts or information to any other person or entity whatsoever other than its attorneys, accountants, or as required by law."
+   },
+   "heading": "Confidentiality",
+   "found_by": "ab"
+  },
+  {
+   "id": "c31",
+   "label": "31",
+   "at": {
+    "start": 26450,
+    "end": 26716,
+    "quote": "31. Counterparts. This Agreement may be executed in one or more counterparts, each of which shall be deemed an original, but all of which  together shall constitute one and the same instrument.\n\n  Page 11 of 12\n\nSource: PERFORMANCE SPORTS BRANDS, INC., S-1, 9/9/2011"
+   },
+   "heading": "Counterparts",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "Golfers Incorporated",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "GOLFERS INCORPORATED"
+   ],
+   "at": {
+    "start": 1298,
+    "end": 1319,
+    "quote": "Golfers  Incorporated"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 80,
+     "end": 100,
+     "quote": "GOLFERS INCORPORATED"
+    },
+    {
+     "start": 613,
+     "end": 620,
+     "quote": "Company"
+    },
+    {
+     "start": 1298,
+     "end": 1319,
+     "quote": "Golfers  Incorporated"
+    },
+    {
+     "start": 1463,
+     "end": 1470,
+     "quote": "Company"
+    },
+    {
+     "start": 1946,
+     "end": 1953,
+     "quote": "Company"
+    },
+    {
+     "start": 2077,
+     "end": 2084,
+     "quote": "Company"
+    },
+    {
+     "start": 2311,
+     "end": 2318,
+     "quote": "Company"
+    },
+    {
+     "start": 2371,
+     "end": 2378,
+     "quote": "Company"
+    },
+    {
+     "start": 3346,
+     "end": 3353,
+     "quote": "Company"
+    },
+    {
+     "start": 3515,
+     "end": 3522,
+     "quote": "Company"
+    },
+    {
+     "start": 3808,
+     "end": 3815,
+     "quote": "Company"
+    },
+    {
+     "start": 4153,
+     "end": 4160,
+     "quote": "Company"
+    },
+    {
+     "start": 4272,
+     "end": 4279,
+     "quote": "Company"
+    },
+    {
+     "start": 4620,
+     "end": 4627,
+     "quote": "Company"
+    },
+    {
+     "start": 4915,
+     "end": 4922,
+     "quote": "Company"
+    },
+    {
+     "start": 5191,
+     "end": 5198,
+     "quote": "Company"
+    },
+    {
+     "start": 5512,
+     "end": 5519,
+     "quote": "Company"
+    },
+    {
+     "start": 6298,
+     "end": 6305,
+     "quote": "Company"
+    },
+    {
+     "start": 6902,
+     "end": 6909,
+     "quote": "Company"
+    },
+    {
+     "start": 7017,
+     "end": 7024,
+     "quote": "Company"
+    },
+    {
+     "start": 7111,
+     "end": 7118,
+     "quote": "Company"
+    },
+    {
+     "start": 7223,
+     "end": 7230,
+     "quote": "Company"
+    },
+    {
+     "start": 7422,
+     "end": 7429,
+     "quote": "Company"
+    },
+    {
+     "start": 7722,
+     "end": 7729,
+     "quote": "Company"
+    },
+    {
+     "start": 8034,
+     "end": 8041,
+     "quote": "Company"
+    },
+    {
+     "start": 8248,
+     "end": 8255,
+     "quote": "Company"
+    },
+    {
+     "start": 8481,
+     "end": 8488,
+     "quote": "Company"
+    },
+    {
+     "start": 8812,
+     "end": 8819,
+     "quote": "Company"
+    },
+    {
+     "start": 9092,
+     "end": 9099,
+     "quote": "Company"
+    },
+    {
+     "start": 9615,
+     "end": 9622,
+     "quote": "Company"
+    },
+    {
+     "start": 10256,
+     "end": 10263,
+     "quote": "Company"
+    },
+    {
+     "start": 11074,
+     "end": 11081,
+     "quote": "Company"
+    },
+    {
+     "start": 11121,
+     "end": 11128,
+     "quote": "Company"
+    },
+    {
+     "start": 11237,
+     "end": 11244,
+     "quote": "Company"
+    },
+    {
+     "start": 11333,
+     "end": 11340,
+     "quote": "Company"
+    },
+    {
+     "start": 11815,
+     "end": 11822,
+     "quote": "Company"
+    },
+    {
+     "start": 12196,
+     "end": 12203,
+     "quote": "Company"
+    },
+    {
+     "start": 12586,
+     "end": 12593,
+     "quote": "Company"
+    },
+    {
+     "start": 12952,
+     "end": 12959,
+     "quote": "Company"
+    },
+    {
+     "start": 13025,
+     "end": 13032,
+     "quote": "Company"
+    },
+    {
+     "start": 13106,
+     "end": 13113,
+     "quote": "Company"
+    },
+    {
+     "start": 13979,
+     "end": 13986,
+     "quote": "Company"
+    },
+    {
+     "start": 14258,
+     "end": 14265,
+     "quote": "Company"
+    },
+    {
+     "start": 14302,
+     "end": 14309,
+     "quote": "Company"
+    },
+    {
+     "start": 14587,
+     "end": 14594,
+     "quote": "Company"
+    },
+    {
+     "start": 14856,
+     "end": 14863,
+     "quote": "Company"
+    },
+    {
+     "start": 14925,
+     "end": 14932,
+     "quote": "Company"
+    },
+    {
+     "start": 15134,
+     "end": 15141,
+     "quote": "Company"
+    },
+    {
+     "start": 15178,
+     "end": 15185,
+     "quote": "Company"
+    },
+    {
+     "start": 15417,
+     "end": 15424,
+     "quote": "Company"
+    },
+    {
+     "start": 15432,
+     "end": 15439,
+     "quote": "Company"
+    },
+    {
+     "start": 16177,
+     "end": 16184,
+     "quote": "Company"
+    },
+    {
+     "start": 16452,
+     "end": 16459,
+     "quote": "Company"
+    },
+    {
+     "start": 17062,
+     "end": 17069,
+     "quote": "Company"
+    },
+    {
+     "start": 17591,
+     "end": 17598,
+     "quote": "Company"
+    },
+    {
+     "start": 17753,
+     "end": 17760,
+     "quote": "Company"
+    },
+    {
+     "start": 18097,
+     "end": 18104,
+     "quote": "Company"
+    },
+    {
+     "start": 18216,
+     "end": 18223,
+     "quote": "Company"
+    },
+    {
+     "start": 18467,
+     "end": 18474,
+     "quote": "Company"
+    },
+    {
+     "start": 18481,
+     "end": 18488,
+     "quote": "Company"
+    },
+    {
+     "start": 18565,
+     "end": 18572,
+     "quote": "Company"
+    },
+    {
+     "start": 18633,
+     "end": 18640,
+     "quote": "Company"
+    },
+    {
+     "start": 18789,
+     "end": 18796,
+     "quote": "Company"
+    },
+    {
+     "start": 19278,
+     "end": 19285,
+     "quote": "Company"
+    },
+    {
+     "start": 19353,
+     "end": 19360,
+     "quote": "Company"
+    },
+    {
+     "start": 19498,
+     "end": 19505,
+     "quote": "Company"
+    },
+    {
+     "start": 19651,
+     "end": 19658,
+     "quote": "Company"
+    },
+    {
+     "start": 19682,
+     "end": 19689,
+     "quote": "Company"
+    },
+    {
+     "start": 20258,
+     "end": 20265,
+     "quote": "Company"
+    },
+    {
+     "start": 20348,
+     "end": 20355,
+     "quote": "Company"
+    },
+    {
+     "start": 20652,
+     "end": 20659,
+     "quote": "Company"
+    },
+    {
+     "start": 20750,
+     "end": 20757,
+     "quote": "Company"
+    },
+    {
+     "start": 21037,
+     "end": 21044,
+     "quote": "Company"
+    },
+    {
+     "start": 22123,
+     "end": 22130,
+     "quote": "Company"
+    },
+    {
+     "start": 22132,
+     "end": 22152,
+     "quote": "Golfers Incorporated"
+    },
+    {
+     "start": 22585,
+     "end": 22592,
+     "quote": "Company"
+    },
+    {
+     "start": 22698,
+     "end": 22705,
+     "quote": "Company"
+    },
+    {
+     "start": 22711,
+     "end": 22718,
+     "quote": "Company"
+    },
+    {
+     "start": 22905,
+     "end": 22912,
+     "quote": "Company"
+    },
+    {
+     "start": 24596,
+     "end": 24603,
+     "quote": "Company"
+    },
+    {
+     "start": 24873,
+     "end": 24880,
+     "quote": "Company"
+    },
+    {
+     "start": 25019,
+     "end": 25026,
+     "quote": "Company"
+    },
+    {
+     "start": 25652,
+     "end": 25659,
+     "quote": "Company"
+    },
+    {
+     "start": 26172,
+     "end": 26179,
+     "quote": "Company"
+    },
+    {
+     "start": 26862,
+     "end": 26882,
+     "quote": "GOLFERS INCORPORATED"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Andy North",
+   "kind": "person",
+   "role": "North",
+   "aliases": [
+    "North",
+    "ANDY NORTH"
+   ],
+   "at": {
+    "start": 1477,
+    "end": 1487,
+    "quote": "Andy North"
+   },
+   "note": "Fidelity Sports Group, LLC is only North's agent and payee, so it is not a party of its own",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 57,
+     "end": 67,
+     "quote": "ANDY NORTH"
+    },
+    {
+     "start": 1477,
+     "end": 1487,
+     "quote": "Andy North"
+    },
+    {
+     "start": 1590,
+     "end": 1595,
+     "quote": "North"
+    },
+    {
+     "start": 1625,
+     "end": 1630,
+     "quote": "North"
+    },
+    {
+     "start": 1750,
+     "end": 1755,
+     "quote": "North"
+    },
+    {
+     "start": 2103,
+     "end": 2108,
+     "quote": "North"
+    },
+    {
+     "start": 2212,
+     "end": 2217,
+     "quote": "North"
+    },
+    {
+     "start": 2348,
+     "end": 2353,
+     "quote": "North"
+    },
+    {
+     "start": 3108,
+     "end": 3113,
+     "quote": "North"
+    },
+    {
+     "start": 3149,
+     "end": 3154,
+     "quote": "North"
+    },
+    {
+     "start": 3257,
+     "end": 3262,
+     "quote": "North"
+    },
+    {
+     "start": 3301,
+     "end": 3306,
+     "quote": "North"
+    },
+    {
+     "start": 3785,
+     "end": 3790,
+     "quote": "North"
+    },
+    {
+     "start": 3848,
+     "end": 3853,
+     "quote": "North"
+    },
+    {
+     "start": 3869,
+     "end": 3874,
+     "quote": "North"
+    },
+    {
+     "start": 4405,
+     "end": 4410,
+     "quote": "North"
+    },
+    {
+     "start": 4724,
+     "end": 4729,
+     "quote": "North"
+    },
+    {
+     "start": 4745,
+     "end": 4750,
+     "quote": "North"
+    },
+    {
+     "start": 4799,
+     "end": 4804,
+     "quote": "North"
+    },
+    {
+     "start": 4823,
+     "end": 4828,
+     "quote": "North"
+    },
+    {
+     "start": 4999,
+     "end": 5004,
+     "quote": "North"
+    },
+    {
+     "start": 5023,
+     "end": 5028,
+     "quote": "North"
+    },
+    {
+     "start": 5243,
+     "end": 5248,
+     "quote": "North"
+    },
+    {
+     "start": 5285,
+     "end": 5290,
+     "quote": "North"
+    },
+    {
+     "start": 5448,
+     "end": 5453,
+     "quote": "North"
+    },
+    {
+     "start": 6147,
+     "end": 6152,
+     "quote": "North"
+    },
+    {
+     "start": 6234,
+     "end": 6239,
+     "quote": "North"
+    },
+    {
+     "start": 6676,
+     "end": 6681,
+     "quote": "North"
+    },
+    {
+     "start": 6911,
+     "end": 6916,
+     "quote": "North"
+    },
+    {
+     "start": 7131,
+     "end": 7136,
+     "quote": "North"
+    },
+    {
+     "start": 7198,
+     "end": 7203,
+     "quote": "North"
+    },
+    {
+     "start": 7241,
+     "end": 7246,
+     "quote": "North"
+    },
+    {
+     "start": 7326,
+     "end": 7331,
+     "quote": "North"
+    },
+    {
+     "start": 7431,
+     "end": 7436,
+     "quote": "North"
+    },
+    {
+     "start": 7542,
+     "end": 7547,
+     "quote": "North"
+    },
+    {
+     "start": 7731,
+     "end": 7736,
+     "quote": "North"
+    },
+    {
+     "start": 7973,
+     "end": 7978,
+     "quote": "North"
+    },
+    {
+     "start": 8067,
+     "end": 8072,
+     "quote": "North"
+    },
+    {
+     "start": 8098,
+     "end": 8103,
+     "quote": "North"
+    },
+    {
+     "start": 8312,
+     "end": 8317,
+     "quote": "North"
+    },
+    {
+     "start": 8378,
+     "end": 8383,
+     "quote": "North"
+    },
+    {
+     "start": 8526,
+     "end": 8531,
+     "quote": "North"
+    },
+    {
+     "start": 8606,
+     "end": 8611,
+     "quote": "North"
+    },
+    {
+     "start": 8824,
+     "end": 8829,
+     "quote": "North"
+    },
+    {
+     "start": 8880,
+     "end": 8885,
+     "quote": "North"
+    },
+    {
+     "start": 9057,
+     "end": 9062,
+     "quote": "North"
+    },
+    {
+     "start": 9696,
+     "end": 9701,
+     "quote": "North"
+    },
+    {
+     "start": 10029,
+     "end": 10034,
+     "quote": "North"
+    },
+    {
+     "start": 10238,
+     "end": 10243,
+     "quote": "North"
+    },
+    {
+     "start": 10278,
+     "end": 10283,
+     "quote": "North"
+    },
+    {
+     "start": 11065,
+     "end": 11070,
+     "quote": "North"
+    },
+    {
+     "start": 11151,
+     "end": 11156,
+     "quote": "North"
+    },
+    {
+     "start": 11800,
+     "end": 11805,
+     "quote": "North"
+    },
+    {
+     "start": 12239,
+     "end": 12244,
+     "quote": "North"
+    },
+    {
+     "start": 12248,
+     "end": 12253,
+     "quote": "North"
+    },
+    {
+     "start": 12443,
+     "end": 12448,
+     "quote": "North"
+    },
+    {
+     "start": 12610,
+     "end": 12615,
+     "quote": "North"
+    },
+    {
+     "start": 12963,
+     "end": 12968,
+     "quote": "North"
+    },
+    {
+     "start": 13045,
+     "end": 13050,
+     "quote": "North"
+    },
+    {
+     "start": 13137,
+     "end": 13142,
+     "quote": "North"
+    },
+    {
+     "start": 13237,
+     "end": 13242,
+     "quote": "North"
+    },
+    {
+     "start": 13276,
+     "end": 13281,
+     "quote": "North"
+    },
+    {
+     "start": 13360,
+     "end": 13365,
+     "quote": "North"
+    },
+    {
+     "start": 13563,
+     "end": 13573,
+     "quote": "Andy North"
+    },
+    {
+     "start": 14004,
+     "end": 14009,
+     "quote": "North"
+    },
+    {
+     "start": 14096,
+     "end": 14101,
+     "quote": "North"
+    },
+    {
+     "start": 14338,
+     "end": 14343,
+     "quote": "North"
+    },
+    {
+     "start": 14358,
+     "end": 14363,
+     "quote": "North"
+    },
+    {
+     "start": 14476,
+     "end": 14481,
+     "quote": "North"
+    },
+    {
+     "start": 14483,
+     "end": 14488,
+     "quote": "North"
+    },
+    {
+     "start": 14661,
+     "end": 14666,
+     "quote": "North"
+    },
+    {
+     "start": 14722,
+     "end": 14727,
+     "quote": "North"
+    },
+    {
+     "start": 15022,
+     "end": 15027,
+     "quote": "North"
+    },
+    {
+     "start": 15171,
+     "end": 15176,
+     "quote": "North"
+    },
+    {
+     "start": 15356,
+     "end": 15361,
+     "quote": "North"
+    },
+    {
+     "start": 15605,
+     "end": 15610,
+     "quote": "North"
+    },
+    {
+     "start": 15761,
+     "end": 15766,
+     "quote": "North"
+    },
+    {
+     "start": 15883,
+     "end": 15888,
+     "quote": "North"
+    },
+    {
+     "start": 15964,
+     "end": 15969,
+     "quote": "North"
+    },
+    {
+     "start": 16186,
+     "end": 16191,
+     "quote": "North"
+    },
+    {
+     "start": 16401,
+     "end": 16406,
+     "quote": "North"
+    },
+    {
+     "start": 16960,
+     "end": 16965,
+     "quote": "North"
+    },
+    {
+     "start": 17022,
+     "end": 17027,
+     "quote": "North"
+    },
+    {
+     "start": 17190,
+     "end": 17195,
+     "quote": "North"
+    },
+    {
+     "start": 17340,
+     "end": 17345,
+     "quote": "North"
+    },
+    {
+     "start": 17568,
+     "end": 17573,
+     "quote": "North"
+    },
+    {
+     "start": 17603,
+     "end": 17608,
+     "quote": "North"
+    },
+    {
+     "start": 17743,
+     "end": 17748,
+     "quote": "North"
+    },
+    {
+     "start": 17940,
+     "end": 17945,
+     "quote": "North"
+    },
+    {
+     "start": 17952,
+     "end": 17957,
+     "quote": "North"
+    },
+    {
+     "start": 18108,
+     "end": 18113,
+     "quote": "North"
+    },
+    {
+     "start": 18122,
+     "end": 18127,
+     "quote": "North"
+    },
+    {
+     "start": 18780,
+     "end": 18785,
+     "quote": "North"
+    },
+    {
+     "start": 19295,
+     "end": 19300,
+     "quote": "North"
+    },
+    {
+     "start": 19425,
+     "end": 19430,
+     "quote": "North"
+    },
+    {
+     "start": 19443,
+     "end": 19448,
+     "quote": "North"
+    },
+    {
+     "start": 19491,
+     "end": 19496,
+     "quote": "North"
+    },
+    {
+     "start": 19596,
+     "end": 19601,
+     "quote": "North"
+    },
+    {
+     "start": 19733,
+     "end": 19738,
+     "quote": "North"
+    },
+    {
+     "start": 20365,
+     "end": 20370,
+     "quote": "North"
+    },
+    {
+     "start": 20385,
+     "end": 20390,
+     "quote": "North"
+    },
+    {
+     "start": 20928,
+     "end": 20933,
+     "quote": "North"
+    },
+    {
+     "start": 21054,
+     "end": 21059,
+     "quote": "North"
+    },
+    {
+     "start": 21072,
+     "end": 21077,
+     "quote": "North"
+    },
+    {
+     "start": 21095,
+     "end": 21100,
+     "quote": "North"
+    },
+    {
+     "start": 21366,
+     "end": 21371,
+     "quote": "North"
+    },
+    {
+     "start": 22260,
+     "end": 22265,
+     "quote": "North"
+    },
+    {
+     "start": 22267,
+     "end": 22277,
+     "quote": "Andy North"
+    },
+    {
+     "start": 22605,
+     "end": 22610,
+     "quote": "North"
+    },
+    {
+     "start": 22673,
+     "end": 22678,
+     "quote": "North"
+    },
+    {
+     "start": 22737,
+     "end": 22742,
+     "quote": "North"
+    },
+    {
+     "start": 22895,
+     "end": 22900,
+     "quote": "North"
+    },
+    {
+     "start": 24631,
+     "end": 24636,
+     "quote": "North"
+    },
+    {
+     "start": 24958,
+     "end": 24963,
+     "quote": "North"
+    },
+    {
+     "start": 25664,
+     "end": 25669,
+     "quote": "North"
+    },
+    {
+     "start": 26845,
+     "end": 26855,
+     "quote": "ANDY NORTH"
+    },
+    {
+     "start": 27022,
+     "end": 27032,
+     "quote": "Andy North"
+    },
+    {
+     "start": 27061,
+     "end": 27071,
+     "quote": "Andy North"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 1222,
+    "end": 1231,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 1182,
+    "end": 1208,
+    "quote": "THIS ENDORSEMENT AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 842,
+     "end": 851,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1222,
+     "end": 1231,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3586,
+     "end": 3595,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3686,
+     "end": 3695,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3774,
+     "end": 3783,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4359,
+     "end": 4368,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4609,
+     "end": 4618,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5104,
+     "end": 5113,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5364,
+     "end": 5373,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8237,
+     "end": 8246,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10608,
+     "end": 10617,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12185,
+     "end": 12194,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12317,
+     "end": 12326,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16517,
+     "end": 16526,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17431,
+     "end": 17440,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17544,
+     "end": 17553,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17987,
+     "end": 17996,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18399,
+     "end": 18408,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18550,
+     "end": 18559,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18670,
+     "end": 18679,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18877,
+     "end": 18886,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20723,
+     "end": 20732,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21302,
+     "end": 21311,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21420,
+     "end": 21429,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22448,
+     "end": 22457,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22658,
+     "end": 22667,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22826,
+     "end": 22835,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23031,
+     "end": 23040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23324,
+     "end": 23333,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23461,
+     "end": 23470,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23620,
+     "end": 23629,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23944,
+     "end": 23953,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24015,
+     "end": 24024,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24092,
+     "end": 24101,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24361,
+     "end": 24370,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24442,
+     "end": 24451,
+     "quote": "Agreement"
+    },
+    {
+     "start": 24905,
+     "end": 24914,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25228,
+     "end": 25237,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25550,
+     "end": 25559,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26089,
+     "end": 26098,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26473,
+     "end": 26482,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26780,
+     "end": 26789,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1463,
+    "end": 1470,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 1298,
+    "end": 1319,
+    "quote": "Golfers  Incorporated"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 613,
+     "end": 620,
+     "quote": "Company"
+    },
+    {
+     "start": 1463,
+     "end": 1470,
+     "quote": "Company"
+    },
+    {
+     "start": 1946,
+     "end": 1953,
+     "quote": "Company"
+    },
+    {
+     "start": 2077,
+     "end": 2084,
+     "quote": "Company"
+    },
+    {
+     "start": 2311,
+     "end": 2318,
+     "quote": "Company"
+    },
+    {
+     "start": 2371,
+     "end": 2378,
+     "quote": "Company"
+    },
+    {
+     "start": 3346,
+     "end": 3353,
+     "quote": "Company"
+    },
+    {
+     "start": 3515,
+     "end": 3522,
+     "quote": "Company"
+    },
+    {
+     "start": 3808,
+     "end": 3815,
+     "quote": "Company"
+    },
+    {
+     "start": 4153,
+     "end": 4160,
+     "quote": "Company"
+    },
+    {
+     "start": 4272,
+     "end": 4279,
+     "quote": "Company"
+    },
+    {
+     "start": 4620,
+     "end": 4627,
+     "quote": "Company"
+    },
+    {
+     "start": 4915,
+     "end": 4922,
+     "quote": "Company"
+    },
+    {
+     "start": 5191,
+     "end": 5198,
+     "quote": "Company"
+    },
+    {
+     "start": 5512,
+     "end": 5519,
+     "quote": "Company"
+    },
+    {
+     "start": 6298,
+     "end": 6305,
+     "quote": "Company"
+    },
+    {
+     "start": 6902,
+     "end": 6909,
+     "quote": "Company"
+    },
+    {
+     "start": 7017,
+     "end": 7024,
+     "quote": "Company"
+    },
+    {
+     "start": 7111,
+     "end": 7118,
+     "quote": "Company"
+    },
+    {
+     "start": 7223,
+     "end": 7230,
+     "quote": "Company"
+    },
+    {
+     "start": 7422,
+     "end": 7429,
+     "quote": "Company"
+    },
+    {
+     "start": 7722,
+     "end": 7729,
+     "quote": "Company"
+    },
+    {
+     "start": 8034,
+     "end": 8041,
+     "quote": "Company"
+    },
+    {
+     "start": 8248,
+     "end": 8255,
+     "quote": "Company"
+    },
+    {
+     "start": 8481,
+     "end": 8488,
+     "quote": "Company"
+    },
+    {
+     "start": 8812,
+     "end": 8819,
+     "quote": "Company"
+    },
+    {
+     "start": 9092,
+     "end": 9099,
+     "quote": "Company"
+    },
+    {
+     "start": 9615,
+     "end": 9622,
+     "quote": "Company"
+    },
+    {
+     "start": 10256,
+     "end": 10263,
+     "quote": "Company"
+    },
+    {
+     "start": 11074,
+     "end": 11081,
+     "quote": "Company"
+    },
+    {
+     "start": 11121,
+     "end": 11128,
+     "quote": "Company"
+    },
+    {
+     "start": 11237,
+     "end": 11244,
+     "quote": "Company"
+    },
+    {
+     "start": 11333,
+     "end": 11340,
+     "quote": "Company"
+    },
+    {
+     "start": 11815,
+     "end": 11822,
+     "quote": "Company"
+    },
+    {
+     "start": 12196,
+     "end": 12203,
+     "quote": "Company"
+    },
+    {
+     "start": 12586,
+     "end": 12593,
+     "quote": "Company"
+    },
+    {
+     "start": 12952,
+     "end": 12959,
+     "quote": "Company"
+    },
+    {
+     "start": 13025,
+     "end": 13032,
+     "quote": "Company"
+    },
+    {
+     "start": 13106,
+     "end": 13113,
+     "quote": "Company"
+    },
+    {
+     "start": 13979,
+     "end": 13986,
+     "quote": "Company"
+    },
+    {
+     "start": 14258,
+     "end": 14265,
+     "quote": "Company"
+    },
+    {
+     "start": 14302,
+     "end": 14309,
+     "quote": "Company"
+    },
+    {
+     "start": 14587,
+     "end": 14594,
+     "quote": "Company"
+    },
+    {
+     "start": 14856,
+     "end": 14863,
+     "quote": "Company"
+    },
+    {
+     "start": 14925,
+     "end": 14932,
+     "quote": "Company"
+    },
+    {
+     "start": 15134,
+     "end": 15141,
+     "quote": "Company"
+    },
+    {
+     "start": 15178,
+     "end": 15185,
+     "quote": "Company"
+    },
+    {
+     "start": 15417,
+     "end": 15424,
+     "quote": "Company"
+    },
+    {
+     "start": 15432,
+     "end": 15439,
+     "quote": "Company"
+    },
+    {
+     "start": 16177,
+     "end": 16184,
+     "quote": "Company"
+    },
+    {
+     "start": 16452,
+     "end": 16459,
+     "quote": "Company"
+    },
+    {
+     "start": 17062,
+     "end": 17069,
+     "quote": "Company"
+    },
+    {
+     "start": 17591,
+     "end": 17598,
+     "quote": "Company"
+    },
+    {
+     "start": 17753,
+     "end": 17760,
+     "quote": "Company"
+    },
+    {
+     "start": 18097,
+     "end": 18104,
+     "quote": "Company"
+    },
+    {
+     "start": 18216,
+     "end": 18223,
+     "quote": "Company"
+    },
+    {
+     "start": 18467,
+     "end": 18474,
+     "quote": "Company"
+    },
+    {
+     "start": 18481,
+     "end": 18488,
+     "quote": "Company"
+    },
+    {
+     "start": 18565,
+     "end": 18572,
+     "quote": "Company"
+    },
+    {
+     "start": 18633,
+     "end": 18640,
+     "quote": "Company"
+    },
+    {
+     "start": 18789,
+     "end": 18796,
+     "quote": "Company"
+    },
+    {
+     "start": 19278,
+     "end": 19285,
+     "quote": "Company"
+    },
+    {
+     "start": 19353,
+     "end": 19360,
+     "quote": "Company"
+    },
+    {
+     "start": 19498,
+     "end": 19505,
+     "quote": "Company"
+    },
+    {
+     "start": 19651,
+     "end": 19658,
+     "quote": "Company"
+    },
+    {
+     "start": 19682,
+     "end": 19689,
+     "quote": "Company"
+    },
+    {
+     "start": 20258,
+     "end": 20265,
+     "quote": "Company"
+    },
+    {
+     "start": 20348,
+     "end": 20355,
+     "quote": "Company"
+    },
+    {
+     "start": 20652,
+     "end": 20659,
+     "quote": "Company"
+    },
+    {
+     "start": 20750,
+     "end": 20757,
+     "quote": "Company"
+    },
+    {
+     "start": 21037,
+     "end": 21044,
+     "quote": "Company"
+    },
+    {
+     "start": 22123,
+     "end": 22130,
+     "quote": "Company"
+    },
+    {
+     "start": 22585,
+     "end": 22592,
+     "quote": "Company"
+    },
+    {
+     "start": 22698,
+     "end": 22705,
+     "quote": "Company"
+    },
+    {
+     "start": 22711,
+     "end": 22718,
+     "quote": "Company"
+    },
+    {
+     "start": 22905,
+     "end": 22912,
+     "quote": "Company"
+    },
+    {
+     "start": 24596,
+     "end": 24603,
+     "quote": "Company"
+    },
+    {
+     "start": 24873,
+     "end": 24880,
+     "quote": "Company"
+    },
+    {
+     "start": 25019,
+     "end": 25026,
+     "quote": "Company"
+    },
+    {
+     "start": 25652,
+     "end": 25659,
+     "quote": "Company"
+    },
+    {
+     "start": 26172,
+     "end": 26179,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 1590,
+    "end": 1595,
+    "quote": "North"
+   },
+   "meaning": {
+    "start": 1477,
+    "end": 1487,
+    "quote": "Andy North"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 1482,
+     "end": 1487,
+     "quote": "North"
+    },
+    {
+     "start": 1590,
+     "end": 1595,
+     "quote": "North"
+    },
+    {
+     "start": 1625,
+     "end": 1630,
+     "quote": "North"
+    },
+    {
+     "start": 1750,
+     "end": 1755,
+     "quote": "North"
+    },
+    {
+     "start": 2103,
+     "end": 2108,
+     "quote": "North"
+    },
+    {
+     "start": 2212,
+     "end": 2217,
+     "quote": "North"
+    },
+    {
+     "start": 2348,
+     "end": 2353,
+     "quote": "North"
+    },
+    {
+     "start": 3149,
+     "end": 3154,
+     "quote": "North"
+    },
+    {
+     "start": 3301,
+     "end": 3306,
+     "quote": "North"
+    },
+    {
+     "start": 3785,
+     "end": 3790,
+     "quote": "North"
+    },
+    {
+     "start": 4405,
+     "end": 4410,
+     "quote": "North"
+    },
+    {
+     "start": 5243,
+     "end": 5248,
+     "quote": "North"
+    },
+    {
+     "start": 5285,
+     "end": 5290,
+     "quote": "North"
+    },
+    {
+     "start": 5448,
+     "end": 5453,
+     "quote": "North"
+    },
+    {
+     "start": 6147,
+     "end": 6152,
+     "quote": "North"
+    },
+    {
+     "start": 6234,
+     "end": 6239,
+     "quote": "North"
+    },
+    {
+     "start": 6676,
+     "end": 6681,
+     "quote": "North"
+    },
+    {
+     "start": 6911,
+     "end": 6916,
+     "quote": "North"
+    },
+    {
+     "start": 7131,
+     "end": 7136,
+     "quote": "North"
+    },
+    {
+     "start": 7198,
+     "end": 7203,
+     "quote": "North"
+    },
+    {
+     "start": 7241,
+     "end": 7246,
+     "quote": "North"
+    },
+    {
+     "start": 7326,
+     "end": 7331,
+     "quote": "North"
+    },
+    {
+     "start": 7431,
+     "end": 7436,
+     "quote": "North"
+    },
+    {
+     "start": 7542,
+     "end": 7547,
+     "quote": "North"
+    },
+    {
+     "start": 7731,
+     "end": 7736,
+     "quote": "North"
+    },
+    {
+     "start": 7973,
+     "end": 7978,
+     "quote": "North"
+    },
+    {
+     "start": 8067,
+     "end": 8072,
+     "quote": "North"
+    },
+    {
+     "start": 8098,
+     "end": 8103,
+     "quote": "North"
+    },
+    {
+     "start": 8312,
+     "end": 8317,
+     "quote": "North"
+    },
+    {
+     "start": 8378,
+     "end": 8383,
+     "quote": "North"
+    },
+    {
+     "start": 8526,
+     "end": 8531,
+     "quote": "North"
+    },
+    {
+     "start": 8606,
+     "end": 8611,
+     "quote": "North"
+    },
+    {
+     "start": 8824,
+     "end": 8829,
+     "quote": "North"
+    },
+    {
+     "start": 8880,
+     "end": 8885,
+     "quote": "North"
+    },
+    {
+     "start": 9057,
+     "end": 9062,
+     "quote": "North"
+    },
+    {
+     "start": 9696,
+     "end": 9701,
+     "quote": "North"
+    },
+    {
+     "start": 10029,
+     "end": 10034,
+     "quote": "North"
+    },
+    {
+     "start": 10238,
+     "end": 10243,
+     "quote": "North"
+    },
+    {
+     "start": 10278,
+     "end": 10283,
+     "quote": "North"
+    },
+    {
+     "start": 11065,
+     "end": 11070,
+     "quote": "North"
+    },
+    {
+     "start": 11151,
+     "end": 11156,
+     "quote": "North"
+    },
+    {
+     "start": 11800,
+     "end": 11805,
+     "quote": "North"
+    },
+    {
+     "start": 12239,
+     "end": 12244,
+     "quote": "North"
+    },
+    {
+     "start": 12248,
+     "end": 12253,
+     "quote": "North"
+    },
+    {
+     "start": 12443,
+     "end": 12448,
+     "quote": "North"
+    },
+    {
+     "start": 12610,
+     "end": 12615,
+     "quote": "North"
+    },
+    {
+     "start": 12963,
+     "end": 12968,
+     "quote": "North"
+    },
+    {
+     "start": 13045,
+     "end": 13050,
+     "quote": "North"
+    },
+    {
+     "start": 13137,
+     "end": 13142,
+     "quote": "North"
+    },
+    {
+     "start": 13237,
+     "end": 13242,
+     "quote": "North"
+    },
+    {
+     "start": 13276,
+     "end": 13281,
+     "quote": "North"
+    },
+    {
+     "start": 13360,
+     "end": 13365,
+     "quote": "North"
+    },
+    {
+     "start": 13568,
+     "end": 13573,
+     "quote": "North"
+    },
+    {
+     "start": 14004,
+     "end": 14009,
+     "quote": "North"
+    },
+    {
+     "start": 14096,
+     "end": 14101,
+     "quote": "North"
+    },
+    {
+     "start": 14476,
+     "end": 14481,
+     "quote": "North"
+    },
+    {
+     "start": 14483,
+     "end": 14488,
+     "quote": "North"
+    },
+    {
+     "start": 14661,
+     "end": 14666,
+     "quote": "North"
+    },
+    {
+     "start": 14722,
+     "end": 14727,
+     "quote": "North"
+    },
+    {
+     "start": 15022,
+     "end": 15027,
+     "quote": "North"
+    },
+    {
+     "start": 15171,
+     "end": 15176,
+     "quote": "North"
+    },
+    {
+     "start": 15356,
+     "end": 15361,
+     "quote": "North"
+    },
+    {
+     "start": 15605,
+     "end": 15610,
+     "quote": "North"
+    },
+    {
+     "start": 15761,
+     "end": 15766,
+     "quote": "North"
+    },
+    {
+     "start": 15883,
+     "end": 15888,
+     "quote": "North"
+    },
+    {
+     "start": 15964,
+     "end": 15969,
+     "quote": "North"
+    },
+    {
+     "start": 16186,
+     "end": 16191,
+     "quote": "North"
+    },
+    {
+     "start": 16401,
+     "end": 16406,
+     "quote": "North"
+    },
+    {
+     "start": 16960,
+     "end": 16965,
+     "quote": "North"
+    },
+    {
+     "start": 17022,
+     "end": 17027,
+     "quote": "North"
+    },
+    {
+     "start": 17190,
+     "end": 17195,
+     "quote": "North"
+    },
+    {
+     "start": 17340,
+     "end": 17345,
+     "quote": "North"
+    },
+    {
+     "start": 17568,
+     "end": 17573,
+     "quote": "North"
+    },
+    {
+     "start": 17603,
+     "end": 17608,
+     "quote": "North"
+    },
+    {
+     "start": 17743,
+     "end": 17748,
+     "quote": "North"
+    },
+    {
+     "start": 17940,
+     "end": 17945,
+     "quote": "North"
+    },
+    {
+     "start": 17952,
+     "end": 17957,
+     "quote": "North"
+    },
+    {
+     "start": 18108,
+     "end": 18113,
+     "quote": "North"
+    },
+    {
+     "start": 18122,
+     "end": 18127,
+     "quote": "North"
+    },
+    {
+     "start": 18780,
+     "end": 18785,
+     "quote": "North"
+    },
+    {
+     "start": 19295,
+     "end": 19300,
+     "quote": "North"
+    },
+    {
+     "start": 19491,
+     "end": 19496,
+     "quote": "North"
+    },
+    {
+     "start": 19596,
+     "end": 19601,
+     "quote": "North"
+    },
+    {
+     "start": 19733,
+     "end": 19738,
+     "quote": "North"
+    },
+    {
+     "start": 20928,
+     "end": 20933,
+     "quote": "North"
+    },
+    {
+     "start": 21095,
+     "end": 21100,
+     "quote": "North"
+    },
+    {
+     "start": 21366,
+     "end": 21371,
+     "quote": "North"
+    },
+    {
+     "start": 22260,
+     "end": 22265,
+     "quote": "North"
+    },
+    {
+     "start": 22272,
+     "end": 22277,
+     "quote": "North"
+    },
+    {
+     "start": 22605,
+     "end": 22610,
+     "quote": "North"
+    },
+    {
+     "start": 22673,
+     "end": 22678,
+     "quote": "North"
+    },
+    {
+     "start": 22737,
+     "end": 22742,
+     "quote": "North"
+    },
+    {
+     "start": 22895,
+     "end": 22900,
+     "quote": "North"
+    },
+    {
+     "start": 24631,
+     "end": 24636,
+     "quote": "North"
+    },
+    {
+     "start": 25664,
+     "end": 25669,
+     "quote": "North"
+    },
+    {
+     "start": 27027,
+     "end": 27032,
+     "quote": "North"
+    },
+    {
+     "start": 27066,
+     "end": 27071,
+     "quote": "North"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 2062,
+    "end": 2069,
+    "quote": "Product"
+   },
+   "meaning": {
+    "start": 2018,
+    "end": 2031,
+    "quote": "F2 Golf Clubs"
+   },
+   "uses": [
+    {
+     "start": 2062,
+     "end": 2069,
+     "quote": "Product"
+    },
+    {
+     "start": 2187,
+     "end": 2194,
+     "quote": "Product"
+    },
+    {
+     "start": 3356,
+     "end": 3363,
+     "quote": "Product"
+    },
+    {
+     "start": 4321,
+     "end": 4328,
+     "quote": "Product"
+    },
+    {
+     "start": 4785,
+     "end": 4792,
+     "quote": "Product"
+    },
+    {
+     "start": 4986,
+     "end": 4993,
+     "quote": "Product"
+    },
+    {
+     "start": 5717,
+     "end": 5724,
+     "quote": "Product"
+    },
+    {
+     "start": 11682,
+     "end": 11689,
+     "quote": "Product"
+    },
+    {
+     "start": 15825,
+     "end": 15832,
+     "quote": "Product"
+    },
+    {
+     "start": 16025,
+     "end": 16032,
+     "quote": "Product"
+    },
+    {
+     "start": 20336,
+     "end": 20343,
+     "quote": "Product"
+    },
+    {
+     "start": 20462,
+     "end": 20469,
+     "quote": "Product"
+    },
+    {
+     "start": 20595,
+     "end": 20602,
+     "quote": "Product"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 2740,
+    "end": 2755,
+    "quote": "Contract Period"
+   },
+   "meaning": {
+    "start": 2768,
+    "end": 2836,
+    "quote": "that period of time from February 21, 2011 through December 31, 2012"
+   },
+   "uses": [
+    {
+     "start": 2740,
+     "end": 2755,
+     "quote": "Contract Period"
+    },
+    {
+     "start": 2910,
+     "end": 2925,
+     "quote": "Contract Period"
+    },
+    {
+     "start": 3613,
+     "end": 3628,
+     "quote": "Contract Period"
+    },
+    {
+     "start": 9006,
+     "end": 9021,
+     "quote": "Contract Period"
+    },
+    {
+     "start": 11493,
+     "end": 11508,
+     "quote": "Contract Period"
+    },
+    {
+     "start": 14147,
+     "end": 14162,
+     "quote": "Contract Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 2845,
+    "end": 2858,
+    "quote": "Contract Year"
+   },
+   "meaning": {
+    "start": 2871,
+    "end": 3051,
+    "quote": "the specific period of time during the Contract Period as more specifically set forth below:    · Contract Year 2011 (2/21/11 - 12/31/11)    · Contract Year 2012 (1/1/12- 12/31/12)"
+   },
+   "uses": [
+    {
+     "start": 2845,
+     "end": 2858,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 2969,
+     "end": 2982,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 3014,
+     "end": 3027,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 5428,
+     "end": 5441,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 5527,
+     "end": 5540,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 6214,
+     "end": 6227,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 6313,
+     "end": 6326,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 7788,
+     "end": 7801,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 9452,
+     "end": 9465,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 9517,
+     "end": 9530,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 10441,
+     "end": 10454,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 10505,
+     "end": 10518,
+     "quote": "Contract Year"
+    },
+    {
+     "start": 14122,
+     "end": 14135,
+     "quote": "Contract Year"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 3059,
+    "end": 3077,
+    "quote": "Contract Territory"
+   },
+   "meaning": {
+    "start": 3090,
+    "end": 3099,
+    "quote": "the world"
+   },
+   "uses": [
+    {
+     "start": 3059,
+     "end": 3077,
+     "quote": "Contract Territory"
+    },
+    {
+     "start": 3920,
+     "end": 3938,
+     "quote": "Contract Territory"
+    },
+    {
+     "start": 4385,
+     "end": 4403,
+     "quote": "Contract Territory"
+    },
+    {
+     "start": 9037,
+     "end": 9055,
+     "quote": "Contract Territory"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 3108,
+    "end": 3124,
+    "quote": "North's Likeness"
+   },
+   "meaning": {
+    "start": 3149,
+    "end": 3248,
+    "quote": "North's name, image, photograph, voice, initials, signature, biographical information, and  persona"
+   },
+   "uses": [
+    {
+     "start": 3108,
+     "end": 3124,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 3848,
+     "end": 3864,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 4724,
+     "end": 4740,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 4799,
+     "end": 4815,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 4999,
+     "end": 5015,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 14338,
+     "end": 14354,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 19425,
+     "end": 19441,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 20365,
+     "end": 20381,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 21054,
+     "end": 21070,
+     "quote": "North's Likeness"
+    },
+    {
+     "start": 24958,
+     "end": 24974,
+     "quote": "North's Likeness"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 3257,
+    "end": 3276,
+    "quote": "North's Endorsement"
+   },
+   "meaning": {
+    "start": 3301,
+    "end": 3363,
+    "quote": "North's public statements and comments about Company's Product"
+   },
+   "uses": [
+    {
+     "start": 3257,
+     "end": 3276,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 3869,
+     "end": 3888,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 4745,
+     "end": 4764,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 4823,
+     "end": 4842,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 5023,
+     "end": 5042,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 14358,
+     "end": 14377,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 19443,
+     "end": 19462,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 20385,
+     "end": 20404,
+     "quote": "North's Endorsement"
+    },
+    {
+     "start": 21072,
+     "end": 21091,
+     "quote": "North's Endorsement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 3466,
+    "end": 3485,
+    "quote": "Endorsed Product(s)"
+   },
+   "meaning": {
+    "start": 3515,
+    "end": 3557,
+    "quote": "Company's irons, woods, wedges and putters"
+   },
+   "uses": [
+    {
+     "start": 3466,
+     "end": 3485,
+     "quote": "Endorsed Product(s)"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 3573,
+    "end": 3577,
+    "quote": "Term"
+   },
+   "meaning": {
+    "start": 3609,
+    "end": 3628,
+    "quote": "the Contract Period"
+   },
+   "uses": [
+    {
+     "start": 277,
+     "end": 281,
+     "quote": "Term"
+    },
+    {
+     "start": 3563,
+     "end": 3567,
+     "quote": "Term"
+    },
+    {
+     "start": 3573,
+     "end": 3577,
+     "quote": "Term"
+    },
+    {
+     "start": 3900,
+     "end": 3904,
+     "quote": "Term"
+    },
+    {
+     "start": 4346,
+     "end": 4350,
+     "quote": "Term"
+    },
+    {
+     "start": 7489,
+     "end": 7493,
+     "quote": "Term"
+    },
+    {
+     "start": 7814,
+     "end": 7818,
+     "quote": "Term"
+    },
+    {
+     "start": 12304,
+     "end": 12308,
+     "quote": "Term"
+    },
+    {
+     "start": 16504,
+     "end": 16508,
+     "quote": "Term"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 4228,
+    "end": 4249,
+    "quote": "Advertising Materials"
+   },
+   "meaning": {
+    "start": 3942,
+    "end": 4198,
+    "quote": "all reasonable forms of advertising  including, but not limited to television (including the infomercial format), radio, print advertising, brochures, pamphlets, product packaging,  point-of-purchase materials, Company's  web-site and a demonstration video"
+   },
+   "uses": [
+    {
+     "start": 4228,
+     "end": 4249,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 4696,
+     "end": 4717,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 6384,
+     "end": 6405,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 14409,
+     "end": 14430,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 14505,
+     "end": 14526,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 14744,
+     "end": 14765,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 14965,
+     "end": 14986,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 15498,
+     "end": 15519,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 15650,
+     "end": 15671,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 15725,
+     "end": 15746,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 16104,
+     "end": 16125,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 16354,
+     "end": 16375,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 16556,
+     "end": 16577,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 16625,
+     "end": 16646,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 16764,
+     "end": 16785,
+     "quote": "Advertising Materials"
+    },
+    {
+     "start": 17374,
+     "end": 17396,
+     "quote": "Advertising  Materials"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 5846,
+    "end": 5867,
+    "quote": "Production Appearance"
+   },
+   "meaning": {
+    "start": 5595,
+    "end": 5816,
+    "quote": "one 30-minute infomercial; (2) one 30-second television commercial; (3) one  demonstration dvd on how to use the Endorsed Product. (4) product testimonials and (5) still photographs for print  advertisements and packaging"
+   },
+   "note": "The label follows a list of what the appearance is to produce",
+   "uses": [
+    {
+     "start": 5477,
+     "end": 5498,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 5846,
+     "end": 5867,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 5876,
+     "end": 5897,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 5972,
+     "end": 5993,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 6123,
+     "end": 6144,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 6263,
+     "end": 6284,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 6412,
+     "end": 6433,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 6501,
+     "end": 6522,
+     "quote": "Production Appearance"
+    },
+    {
+     "start": 6653,
+     "end": 6674,
+     "quote": "Production Appearance"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 7054,
+    "end": 7100,
+    "quote": "Additional Production/Promotional  Appearances"
+   },
+   "meaning": {
+    "start": 6957,
+    "end": 7003,
+    "quote": "Additional  Production/Promotional Appearances"
+   },
+   "uses": [
+    {
+     "start": 6839,
+     "end": 6884,
+     "quote": "Additional Production/Promotional Appearances"
+    },
+    {
+     "start": 6957,
+     "end": 7003,
+     "quote": "Additional  Production/Promotional Appearances"
+    },
+    {
+     "start": 7054,
+     "end": 7100,
+     "quote": "Additional Production/Promotional  Appearances"
+    },
+    {
+     "start": 7148,
+     "end": 7193,
+     "quote": "Additional Production/Promotional Appearances"
+    },
+    {
+     "start": 12863,
+     "end": 12908,
+     "quote": "Additional Production/Promotional Appearances"
+    },
+    {
+     "start": 13059,
+     "end": 13104,
+     "quote": "Additional Production/Promotional Appearances"
+    },
+    {
+     "start": 13286,
+     "end": 13331,
+     "quote": "Additional Production/Promotional Appearances"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 9346,
+    "end": 9359,
+    "quote": "Public Events"
+   },
+   "meaning": {
+    "start": 9125,
+    "end": 9335,
+    "quote": "competing professionally, conducting public clinics or outings, participating in  public golf events and when appearing at other public functions where it is appropriate to use or have golf clubs at such events"
+   },
+   "uses": [
+    {
+     "start": 8124,
+     "end": 8137,
+     "quote": "Public Events"
+    },
+    {
+     "start": 9346,
+     "end": 9359,
+     "quote": "Public Events"
+    },
+    {
+     "start": 9652,
+     "end": 9665,
+     "quote": "Public Events"
+    },
+    {
+     "start": 9982,
+     "end": 9995,
+     "quote": "Public Events"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 10376,
+    "end": 10391,
+    "quote": "Guaranteed  Fee"
+   },
+   "meaning": {
+    "start": 10284,
+    "end": 10346,
+    "quote": "a non-refundable Guaranteed Service Fee and Marketing Retainer"
+   },
+   "uses": [
+    {
+     "start": 9471,
+     "end": 9485,
+     "quote": "Guaranteed Fee"
+    },
+    {
+     "start": 9536,
+     "end": 9550,
+     "quote": "Guaranteed Fee"
+    },
+    {
+     "start": 10376,
+     "end": 10391,
+     "quote": "Guaranteed  Fee"
+    },
+    {
+     "start": 17495,
+     "end": 17509,
+     "quote": "Guaranteed Fee"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 11263,
+    "end": 11272,
+    "quote": "Royalties"
+   },
+   "meaning": {
+    "start": 11158,
+    "end": 11253,
+    "quote": "a one percent (1%) royalty on all Gross Revenue generated from the sale of all Company Products"
+   },
+   "uses": [
+    {
+     "start": 11026,
+     "end": 11035,
+     "quote": "Royalties"
+    },
+    {
+     "start": 11263,
+     "end": 11272,
+     "quote": "Royalties"
+    },
+    {
+     "start": 11293,
+     "end": 11302,
+     "quote": "Royalties"
+    },
+    {
+     "start": 17513,
+     "end": 17522,
+     "quote": "Royalties"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 16876,
+    "end": 16879,
+    "quote": "SAG"
+   },
+   "meaning": {
+    "start": 16849,
+    "end": 16873,
+    "quote": "the  Screen Actors Guild"
+   },
+   "uses": [
+    {
+     "start": 503,
+     "end": 506,
+     "quote": "SAG"
+    },
+    {
+     "start": 16719,
+     "end": 16722,
+     "quote": "SAG"
+    },
+    {
+     "start": 16876,
+     "end": 16879,
+     "quote": "SAG"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d19",
+   "term": {
+    "start": 16947,
+    "end": 16952,
+    "quote": "AFTRA"
+   },
+   "meaning": {
+    "start": 16889,
+    "end": 16944,
+    "quote": "the American Federation of Television and Radio Artists"
+   },
+   "uses": [
+    {
+     "start": 514,
+     "end": 519,
+     "quote": "AFTRA"
+    },
+    {
+     "start": 16730,
+     "end": 16735,
+     "quote": "AFTRA"
+    },
+    {
+     "start": 16947,
+     "end": 16952,
+     "quote": "AFTRA"
+    }
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "d20",
+   "term": {
+    "start": 20143,
+    "end": 20149,
+    "quote": "Claims"
+   },
+   "meaning": {
+    "start": 19814,
+    "end": 20112,
+    "quote": "any and all claims, suits, assessments, losses, obligations, penalties, charges, actions, damages, liabilities, costs, and expenses  including reasonable attorney's fees whether incurred at trial or in connection with any review by appeal or certiorari of both the trial and  appellate court levels"
+   },
+   "uses": [
+    {
+     "start": 20143,
+     "end": 20149,
+     "quote": "Claims"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d21",
+   "term": {
+    "start": 25820,
+    "end": 25833,
+    "quote": "Force Majeure"
+   },
+   "meaning": {
+    "start": 25846,
+    "end": 26034,
+    "quote": "war, civil unrest, acts of God, unusually severe  weather, environmental matters, failure of common carrier, governmental action, labor disputes, casualty, illness, injury and/or emergency"
+   },
+   "uses": [
+    {
+     "start": 1005,
+     "end": 1018,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 25481,
+     "end": 25494,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 25604,
+     "end": 25617,
+     "quote": "Force Majeure"
+    },
+    {
+     "start": 25820,
+     "end": 25833,
+     "quote": "Force Majeure"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4566,
+    "end": 4618,
+    "quote": "Upon the expiration or termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 4765,
+    "end": 4913,
+    "quote": "except for Endorsed Product with  North's Likeness and/or North's Endorsement on the packaging that is already in the channel of retail distribution"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 5060,
+    "end": 5113,
+    "quote": "upon  the expiration or termination of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6886,
+    "end": 6909,
+    "quote": "If requested by Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 7104,
+    "end": 7221,
+    "quote": "Should Company request for North to conduct Additional Production/Promotional Appearances and North agrees to  appear"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 7406,
+    "end": 7429,
+    "quote": "If requested by Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7706,
+    "end": 7729,
+    "quote": "If requested by Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 8062,
+    "end": 8154,
+    "quote": "when North is  being interviewed or North is participating in Public Events as defined below"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 8172,
+    "end": 8246,
+    "quote": "If travel is necessary to provide the services set forth in this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 9120,
+    "end": 9335,
+    "quote": "when competing professionally, conducting public clinics or outings, participating in  public golf events and when appearing at other public functions where it is appropriate to use or have golf clubs at such events"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 12271,
+    "end": 12291,
+    "quote": "on reasonable notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "exception",
+   "at": {
+    "start": 12450,
+    "end": 12569,
+    "quote": "unless an inspection shows an under-reporting or under-payment of more than five- percent (5%) for any quarterly period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 12457,
+    "end": 12569,
+    "quote": "an inspection shows an under-reporting or under-payment of more than five- percent (5%) for any quarterly period"
+   },
+   "note": "Picked up by 'in which event'",
+   "found_by": "b"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 13018,
+    "end": 13104,
+    "quote": "should Company request for North to make Additional Production/Promotional Appearances"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 13622,
+    "end": 13641,
+    "quote": "If by wire transfer"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x16",
+   "kind": "condition",
+   "at": {
+    "start": 13715,
+    "end": 13793,
+    "quote": "Amounts not received within ten (10) days following their respective due dates"
+   },
+   "note": "No opening word",
+   "found_by": "ab"
+  },
+  {
+   "id": "x17",
+   "kind": "exception",
+   "at": {
+    "start": 14388,
+    "end": 14481,
+    "quote": "unless and until all Advertising Materials and  their intended use has been approved by North"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x18",
+   "kind": "condition",
+   "at": {
+    "start": 14627,
+    "end": 14720,
+    "quote": "if the same is not disapproved by North within seven (7) business days  after receipt thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x19",
+   "kind": "condition",
+   "at": {
+    "start": 14828,
+    "end": 14849,
+    "quote": "if it  is disapproved"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x34",
+   "kind": "exception",
+   "at": {
+    "start": 14987,
+    "end": 15027,
+    "quote": "until it has written approval from North"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "x20",
+   "kind": "condition",
+   "at": {
+    "start": 15127,
+    "end": 15176,
+    "quote": "Should Company utilize stock photographs of North"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x21",
+   "kind": "condition",
+   "at": {
+    "start": 15639,
+    "end": 15719,
+    "quote": "Should the Advertising Materials be approved as set forth in  Section 8.a. above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x22",
+   "kind": "condition",
+   "at": {
+    "start": 16390,
+    "end": 16449,
+    "quote": "subject to North's approval as set forth in section 8 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x23",
+   "kind": "condition",
+   "at": {
+    "start": 16737,
+    "end": 17020,
+    "quote": "In the event of any of the Advertising Materials contemplated herein come within the purview or jurisdiction of the  Screen Actors Guild (\"SAG\") and/or the American Federation of Television and Radio Artists (\"AFTRA\"), and North is required for any  reason to become a member thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x25",
+   "kind": "condition",
+   "at": {
+    "start": 17946,
+    "end": 18113,
+    "quote": "if i) North shall materially breach this Agreement and such breach remains uncured  for a period of thirty (30) days after written notice thereof from Company to North"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x26",
+   "kind": "condition",
+   "at": {
+    "start": 18118,
+    "end": 18223,
+    "quote": "ii) North shall be indicted for a felony involving  moral turpitude which brings disrepute to the Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x27",
+   "kind": "condition",
+   "at": {
+    "start": 18475,
+    "end": 18559,
+    "quote": "if i) Company fails to pay all fees when due and payable pursuant to this  Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x28",
+   "kind": "condition",
+   "at": {
+    "start": 18561,
+    "end": 18623,
+    "quote": "ii) Company is adjudicated as insolvent or declares bankruptcy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x29",
+   "kind": "condition",
+   "at": {
+    "start": 18628,
+    "end": 18796,
+    "quote": "iii) Company shall materially breach this Agreement and  such breach remains uncured for a period of thirty (30) days after written notice thereof from North to Company"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x24",
+   "kind": "condition",
+   "at": {
+    "start": 18887,
+    "end": 18949,
+    "quote": "upon the occurrence of an event of default by the other  party"
+   },
+   "note": "Any of the events in clause 12 will do",
+   "found_by": "ab"
+  },
+  {
+   "id": "x30",
+   "kind": "exception",
+   "at": {
+    "start": 22502,
+    "end": 22554,
+    "quote": "without the prior written consent of the other party"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x32",
+   "kind": "condition",
+   "at": {
+    "start": 25496,
+    "end": 25650,
+    "quote": "In the event any of the appearances set forth in this Agreement are cancelled or delayed due to matters of \"Force Majeure\",  as such term is defined below"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x33",
+   "kind": "exception",
+   "at": {
+    "start": 26387,
+    "end": 26447,
+    "quote": "other than its attorneys, accountants, or as required by law"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": {
+    "start": 115,
+    "end": 132,
+    "quote": "February 21, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 182,
+    "end": 190,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 1140,
+    "end": 1148,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": {
+    "start": 1255,
+    "end": 1281,
+    "quote": "21s t day of February 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "effective",
+   "at": {
+    "start": 2793,
+    "end": 2810,
+    "quote": "February 21, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2012-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 2819,
+    "end": 2836,
+    "quote": "December 31, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t17",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "period",
+   "at": {
+    "start": 2989,
+    "end": 2996,
+    "quote": "2/21/11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t18",
+   "kind": "date",
+   "value": "2011-12-31",
+   "role": "period",
+   "at": {
+    "start": 2999,
+    "end": 3007,
+    "quote": "12/31/11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t19",
+   "kind": "date",
+   "value": "2012-01-01",
+   "role": "period",
+   "at": {
+    "start": 3034,
+    "end": 3040,
+    "quote": "1/1/12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t20",
+   "kind": "date",
+   "value": "2012-12-31",
+   "role": "period",
+   "at": {
+    "start": 3042,
+    "end": 3050,
+    "quote": "12/31/12"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 3428,
+    "end": 3436,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t23",
+   "kind": "date",
+   "value": "2011-02-22",
+   "role": "deadline",
+   "at": {
+    "start": 5919,
+    "end": 5930,
+    "quote": "February 22"
+   },
+   "note": "Shares the year printed after the second date",
+   "found_by": "ab"
+  },
+  {
+   "id": "t24",
+   "kind": "date",
+   "value": "2011-02-23",
+   "role": "deadline",
+   "at": {
+    "start": 5933,
+    "end": 5941,
+    "quote": "23, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t25",
+   "kind": "duration",
+   "value": "9",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 6017,
+    "end": 6032,
+    "quote": "nine (9)  hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t26",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6048,
+    "end": 6061,
+    "quote": "February 22nd"
+   },
+   "note": "No year printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "t27",
+   "kind": "duration",
+   "value": "5",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 6066,
+    "end": 6080,
+    "quote": "five (5) hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t28",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 6096,
+    "end": 6109,
+    "quote": "February 23rd"
+   },
+   "note": "No year printed",
+   "found_by": "ab"
+  },
+  {
+   "id": "t29",
+   "kind": "duration",
+   "value": "9",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 6546,
+    "end": 6560,
+    "quote": "nine (9) hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t30",
+   "kind": "duration",
+   "value": "5",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 6595,
+    "end": 6609,
+    "quote": "five (5) hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 6800,
+    "end": 6808,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t31",
+   "kind": "duration",
+   "value": "2",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 7649,
+    "end": 7662,
+    "quote": "two (2) hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t32",
+   "kind": "duration",
+   "value": "3",
+   "unit": "hour",
+   "role": "period",
+   "at": {
+    "start": 7910,
+    "end": 7925,
+    "quote": "three (3) hours"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t33",
+   "kind": "duration",
+   "value": "7",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8541,
+    "end": 8555,
+    "quote": "seven (7) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t34",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8643,
+    "end": 8656,
+    "quote": "ten (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 9426,
+    "end": 9434,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t35",
+   "kind": "duration",
+   "value": "2",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 10588,
+    "end": 10596,
+    "quote": "two days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t36",
+   "kind": "date",
+   "value": "2011-07-01",
+   "role": "deadline",
+   "at": {
+    "start": 10696,
+    "end": 10708,
+    "quote": "July 1, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t37",
+   "kind": "date",
+   "value": "2011-11-01",
+   "role": "deadline",
+   "at": {
+    "start": 10771,
+    "end": 10787,
+    "quote": "November 1, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t38",
+   "kind": "date",
+   "value": "2012-02-01",
+   "role": "deadline",
+   "at": {
+    "start": 10851,
+    "end": 10867,
+    "quote": "February 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t39",
+   "kind": "date",
+   "value": "2012-07-01",
+   "role": "deadline",
+   "at": {
+    "start": 10931,
+    "end": 10943,
+    "quote": "July 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t40",
+   "kind": "date",
+   "value": "2012-11-01",
+   "role": "deadline",
+   "at": {
+    "start": 11003,
+    "end": 11019,
+    "quote": "November 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t41",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 11421,
+    "end": 11437,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t42",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 12116,
+    "end": 12128,
+    "quote": "two (2) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t43",
+   "kind": "duration",
+   "value": "2",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 12335,
+    "end": 12347,
+    "quote": "two (2) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 12710,
+    "end": 12718,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t44",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13743,
+    "end": 13756,
+    "quote": "ten (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t45",
+   "kind": "duration",
+   "value": "11",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 13930,
+    "end": 13942,
+    "quote": "eleventh day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t46",
+   "kind": "duration",
+   "value": "7",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 14674,
+    "end": 14697,
+    "quote": "seven (7) business days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 15092,
+    "end": 15100,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t47",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 18046,
+    "end": 18062,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 18288,
+    "end": 18296,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t48",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 18729,
+    "end": 18745,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t49",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 21379,
+    "end": 21395,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 21830,
+    "end": 21838,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 23769,
+    "end": 23777,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 26708,
+    "end": 26716,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t50",
+   "kind": "date",
+   "value": "2011-02-21",
+   "role": "signature",
+   "at": {
+    "start": 27001,
+    "end": 27008,
+    "quote": "2-21-11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t51",
+   "kind": "date",
+   "value": "2011-02-20",
+   "role": "signature",
+   "at": {
+    "start": 27084,
+    "end": 27091,
+    "quote": "2-20-11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2011-09-09",
+   "role": "other",
+   "at": {
+    "start": 27158,
+    "end": 27166,
+    "quote": "9/9/2011"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "at": {
+    "start": 3889,
+    "end": 3904,
+    "quote": "during the Term"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "during",
+   "at": {
+    "start": 4335,
+    "end": 4368,
+    "quote": "During the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "during",
+   "at": {
+    "start": 5520,
+    "end": 5545,
+    "quote": "during Contract Year 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "on",
+   "times": [
+    "t23",
+    "t24"
+   ],
+   "at": {
+    "start": 5916,
+    "end": 5941,
+    "quote": "on February 22 & 23, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "during",
+   "at": {
+    "start": 6111,
+    "end": 6144,
+    "quote": "During such Production Appearance"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l6",
+   "relation": "during",
+   "at": {
+    "start": 6306,
+    "end": 6331,
+    "quote": "during Contract Year 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "during",
+   "at": {
+    "start": 6641,
+    "end": 6674,
+    "quote": "During such Production Appearance"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l8",
+   "relation": "during",
+   "at": {
+    "start": 7478,
+    "end": 7493,
+    "quote": "during the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "during",
+   "at": {
+    "start": 7783,
+    "end": 7818,
+    "quote": "each Contract Year during  the Term"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l10",
+   "relation": "at_least_before",
+   "times": [
+    "t33"
+   ],
+   "anchor": {
+    "start": 8565,
+    "end": 8590,
+    "quote": "the  scheduled appearance"
+   },
+   "at": {
+    "start": 8532,
+    "end": 8590,
+    "quote": "at least seven (7) days prior to the  scheduled appearance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l11",
+   "relation": "within",
+   "times": [
+    "t34"
+   ],
+   "anchor": {
+    "start": 8663,
+    "end": 8694,
+    "quote": "receipt of the expense receipts"
+   },
+   "at": {
+    "start": 8636,
+    "end": 8694,
+    "quote": "within ten (10) days after receipt of the expense receipts"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l12",
+   "relation": "during",
+   "at": {
+    "start": 8995,
+    "end": 9021,
+    "quote": "During the Contract Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l13",
+   "relation": "within",
+   "times": [
+    "t35"
+   ],
+   "anchor": {
+    "start": 10603,
+    "end": 10635,
+    "quote": "this Agreement is fully executed"
+   },
+   "at": {
+    "start": 10575,
+    "end": 10635,
+    "quote": "on or before two days after this Agreement is fully executed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l14",
+   "relation": "by",
+   "times": [
+    "t36"
+   ],
+   "at": {
+    "start": 10683,
+    "end": 10708,
+    "quote": "on or before July 1, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l15",
+   "relation": "by",
+   "times": [
+    "t37"
+   ],
+   "at": {
+    "start": 10758,
+    "end": 10787,
+    "quote": "on or before November 1, 2011"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l16",
+   "relation": "by",
+   "times": [
+    "t38"
+   ],
+   "at": {
+    "start": 10838,
+    "end": 10867,
+    "quote": "on or before February 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l17",
+   "relation": "by",
+   "times": [
+    "t39"
+   ],
+   "at": {
+    "start": 10918,
+    "end": 10943,
+    "quote": "on or before July 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l18",
+   "relation": "by",
+   "times": [
+    "t40"
+   ],
+   "at": {
+    "start": 10990,
+    "end": 11019,
+    "quote": "on or before November 1, 2012"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l19",
+   "relation": "within",
+   "times": [
+    "t41"
+   ],
+   "anchor": {
+    "start": 11448,
+    "end": 11508,
+    "quote": "the end  of each quarterly period during the Contract Period"
+   },
+   "at": {
+    "start": 11408,
+    "end": 11508,
+    "quote": "on or before thirty (30) days following the end  of each quarterly period during the Contract Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l20",
+   "relation": "during",
+   "times": [
+    "t42"
+   ],
+   "anchor": {
+    "start": 12146,
+    "end": 12194,
+    "quote": "the expiration or termination of  this Agreement"
+   },
+   "at": {
+    "start": 12110,
+    "end": 12194,
+    "quote": "for a two (2) year period following the expiration or termination of  this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l21",
+   "relation": "during",
+   "times": [
+    "t43"
+   ],
+   "at": {
+    "start": 12292,
+    "end": 12387,
+    "quote": "during  the Term of this Agreement and the two (2) year period immediately following thereafter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l22",
+   "relation": "before",
+   "anchor": {
+    "start": 13375,
+    "end": 13435,
+    "quote": "each  scheduled Additional Production/Promotional Appearance"
+   },
+   "at": {
+    "start": 13366,
+    "end": 13435,
+    "quote": "prior to each  scheduled Additional Production/Promotional Appearance"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l23",
+   "relation": "within",
+   "times": [
+    "t44"
+   ],
+   "anchor": {
+    "start": 13767,
+    "end": 13793,
+    "quote": "their respective due dates"
+   },
+   "at": {
+    "start": 13736,
+    "end": 13793,
+    "quote": "within ten (10) days following their respective due dates"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l25",
+   "relation": "until",
+   "at": {
+    "start": 13900,
+    "end": 13910,
+    "quote": "until paid"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l24",
+   "relation": "after",
+   "times": [
+    "t45"
+   ],
+   "at": {
+    "start": 13912,
+    "end": 13942,
+    "quote": "commencing on the eleventh day"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l26",
+   "relation": "within",
+   "at": {
+    "start": 14029,
+    "end": 14048,
+    "quote": "in a timely fashion"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l27",
+   "relation": "during",
+   "at": {
+    "start": 14117,
+    "end": 14162,
+    "quote": "each Contract Year during the Contract Period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l28",
+   "relation": "within",
+   "times": [
+    "t46"
+   ],
+   "anchor": {
+    "start": 14705,
+    "end": 14720,
+    "quote": "receipt thereof"
+   },
+   "at": {
+    "start": 14667,
+    "end": 14720,
+    "quote": "within seven (7) business days  after receipt thereof"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l30",
+   "relation": "during",
+   "at": {
+    "start": 16493,
+    "end": 16526,
+    "quote": "during the Term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l31",
+   "relation": "within",
+   "times": [
+    "t47"
+   ],
+   "anchor": {
+    "start": 18069,
+    "end": 18091,
+    "quote": "written notice thereof"
+   },
+   "at": {
+    "start": 18030,
+    "end": 18113,
+    "quote": "for a period of thirty (30) days after written notice thereof from Company to North"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l32",
+   "relation": "within",
+   "times": [
+    "t48"
+   ],
+   "anchor": {
+    "start": 18752,
+    "end": 18774,
+    "quote": "written notice thereof"
+   },
+   "at": {
+    "start": 18713,
+    "end": 18796,
+    "quote": "for a period of thirty (30) days after written notice thereof from North to Company"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l33",
+   "relation": "during",
+   "at": {
+    "start": 21276,
+    "end": 21311,
+    "quote": "for the duration  of this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l34",
+   "relation": "within",
+   "times": [
+    "t49"
+   ],
+   "anchor": {
+    "start": 21402,
+    "end": 21429,
+    "quote": "execution of this Agreement"
+   },
+   "at": {
+    "start": 21372,
+    "end": 21429,
+    "quote": "within thirty (30) days after execution of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l35",
+   "relation": "within",
+   "anchor": {
+    "start": 25766,
+    "end": 25792,
+    "quote": "such cancellation or delay"
+   },
+   "at": {
+    "start": 25735,
+    "end": 25792,
+    "quote": "as soon as possible  following such cancellation or delay"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "55000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10397,
+    "end": 10437,
+    "quote": "fifty-five thousand dollars ($55,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "70000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10464,
+    "end": 10501,
+    "quote": "seventy thousand dollars ($70,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10533,
+    "end": 10574,
+    "quote": "Twenty-Five thousand dollars ($25,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "fixed",
+   "value": "15000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10645,
+    "end": 10682,
+    "quote": "Fifteen thousand dollars ($15,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "fixed",
+   "value": "15000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10719,
+    "end": 10757,
+    "quote": "Fifteen thousand dollars ($ 15,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10796,
+    "end": 10837,
+    "quote": "Twenty-Five thousand dollars ($25,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "fixed",
+   "value": "25000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10876,
+    "end": 10917,
+    "quote": "Twenty-Five thousand dollars ($25,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "20000",
+   "currency": "USD",
+   "role": "fee",
+   "at": {
+    "start": 10953,
+    "end": 10989,
+    "quote": "Twenty thousand dollars ($20,000USD)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "percent",
+   "value": "1",
+   "role": "royalty",
+   "base": {
+    "start": 11188,
+    "end": 11253,
+    "quote": "all Gross Revenue generated from the sale of all Company Products"
+   },
+   "at": {
+    "start": 11160,
+    "end": 11176,
+    "quote": "one percent (1%)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "percent",
+   "value": "5",
+   "role": "audit threshold",
+   "at": {
+    "start": 12526,
+    "end": 12544,
+    "quote": "five- percent (5%)"
+   },
+   "note": "A stated minimum: more than",
+   "found_by": "ab"
+  },
+  {
+   "id": "a11",
+   "kind": "rate",
+   "value": "1.5",
+   "role": "interest",
+   "per": "month",
+   "base": {
+    "start": 13881,
+    "end": 13899,
+    "quote": "the overdue amount"
+   },
+   "at": {
+    "start": 13836,
+    "end": 13877,
+    "quote": "one and one-half percent (1 _%) per month"
+   },
+   "note": "The fraction in the figures is misprinted",
+   "found_by": "ab"
+  },
+  {
+   "id": "a12",
+   "kind": "floor",
+   "value": "2000000",
+   "currency": "USD",
+   "role": "insurance",
+   "at": {
+    "start": 21195,
+    "end": 21227,
+    "quote": "two million dollars ($2,000,000)"
+   },
+   "note": "A stated minimum",
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "right",
+   "trigger": {
+    "start": 3798,
+    "end": 3804,
+    "quote": "grants"
+   },
+   "action": {
+    "start": 3844,
+    "end": 4333,
+    "quote": "use North's Likeness and North's Endorsement during the Term and within the Contract Territory in all reasonable forms of advertising  including, but not limited to television (including the infomercial format), radio, print advertising, brochures, pamphlets, product packaging,  point-of-purchase materials, Company's  web-site and a demonstration video (hereinafter referred to as \"Advertising Materials\")  in connection with Company's advertisement and sale of the Endorsed Product only"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4411,
+    "end": 4424,
+    "quote": "agrees not to"
+   },
+   "action": {
+    "start": 4425,
+    "end": 4564,
+    "quote": "enter into an agreement with another company or entity for the purpose of endorsing or promoting  products similar to the Endorsed Products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4628,
+    "end": 4652,
+    "quote": "shall be prohibited from"
+   },
+   "action": {
+    "start": 4653,
+    "end": 4764,
+    "quote": "using or  distributing any new or existing Advertising Materials using North's Likeness and North's Endorsement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1",
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "prohibition",
+   "trigger": {
+    "start": 4923,
+    "end": 4948,
+    "quote": "shall be  prohibited from"
+   },
+   "action": {
+    "start": 4949,
+    "end": 5059,
+    "quote": "selling or shipping any new Endorsed Product with North's Likeness and/or North's Endorsement on the packaging"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 5253,
+    "end": 5256,
+    "quote": "may"
+   },
+   "action": {
+    "start": 5258,
+    "end": 5373,
+    "quote": "be utilized or licensed by North to any third parties in any manner which is not in contravention of this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5454,
+    "end": 5463,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 5464,
+    "end": 5816,
+    "quote": "make one (1) Production Appearance on behalf of Company during Contract Year 2011  for the purpose of producing the following: (1) one 30-minute infomercial; (2) one 30-second television commercial; (3) one  demonstration dvd on how to use the Endorsed Product. (4) product testimonials and (5) still photographs for print  advertisements and packaging"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5898,
+    "end": 5903,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5904,
+    "end": 5966,
+    "quote": "take  place on February 22 & 23, 2011 in or around Phoenix, AZ"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 5994,
+    "end": 5999,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6000,
+    "end": 6109,
+    "quote": "be approximately nine (9)  hours in duration on February 22nd and five (5) hours in duration on February 23rd"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance",
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 6153,
+    "end": 6174,
+    "quote": "shall be permitted to"
+   },
+   "action": {
+    "start": 6175,
+    "end": 6205,
+    "quote": "wear the apparel of his choice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 6240,
+    "end": 6249,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6250,
+    "end": 6405,
+    "quote": "make one (1) Production Appearance on behalf of Company during Contract Year 2012  for the purpose of producing either new or updated Advertising Materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 6523,
+    "end": 6528,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6529,
+    "end": 6639,
+    "quote": "be approximately nine (9) hours in duration on  the first day and five (5) hours in duration on the second day"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 6682,
+    "end": 6704,
+    "quote": "shall be permitted  to"
+   },
+   "action": {
+    "start": 6705,
+    "end": 6735,
+    "quote": "wear the apparel of his choice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6917,
+    "end": 6926,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 6927,
+    "end": 7024,
+    "quote": "use reasonable effort to make Additional  Production/Promotional Appearances on behalf of Company"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 7231,
+    "end": 7236,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7237,
+    "end": 7317,
+    "quote": "pay North an additional fee for such appearance(s) as set forth in paragraph 6.d"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "exemption",
+   "trigger": {
+    "start": 7332,
+    "end": 7353,
+    "quote": "has no obligation  to"
+   },
+   "action": {
+    "start": 7354,
+    "end": 7374,
+    "quote": "make such appearance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 7437,
+    "end": 7442,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7443,
+    "end": 7477,
+    "quote": "make one (1) voice over appearance"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 7522,
+    "end": 7527,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7528,
+    "end": 7625,
+    "quote": "take place at North's personal residence or at another mutually agreed upon location in Wisconsin"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "Bearer worked out: North makes the appearance",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7631,
+    "end": 7640,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 7642,
+    "end": 7674,
+    "quote": "exceed two (2) hours in duration"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call. A limit on what Company can ask of North",
+   "found_by": "a"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7737,
+    "end": 7746,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 7747,
+    "end": 7869,
+    "quote": "make one (1) promotional appearance each Contract Year during  the Term at certain events to promote the Endorsed Products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 7887,
+    "end": 7892,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7893,
+    "end": 7937,
+    "quote": "be approximately three (3) hours in duration"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7979,
+    "end": 7983,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7984,
+    "end": 8061,
+    "quote": "use reasonable efforts to mention the benefits of Company's Endorsed Products"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 8256,
+    "end": 8261,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8262,
+    "end": 8479,
+    "quote": "provide or reimburse all such travel  expenses of North, including round-trip first-class airfare on the airline of North's choice, first-class hotel accommodations, reasonable  meal and ground transportation expenses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 8489,
+    "end": 8494,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8495,
+    "end": 8531,
+    "quote": "deliver the airline tickets to North"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l10"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8489,
+    "end": 8494,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8596,
+    "end": 8635,
+    "quote": "reimburse North for other such expenses"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l11"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "obligation",
+   "trigger": {
+    "start": 8853,
+    "end": 8858,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8859,
+    "end": 8953,
+    "quote": "be scheduled through North's duly authorized agent for this project-Fidelity Sports Group, LLC"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Judgement call. Both agree the dates; the duty to go through North's agent is read as Company's",
+   "found_by": "ab"
+  },
+  {
+   "id": "n26",
+   "type": "obligation",
+   "trigger": {
+    "start": 9063,
+    "end": 9072,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9088,
+    "end": 9119,
+    "quote": "Use Company's F2 branded wedges"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 9063,
+    "end": 9072,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9601,
+    "end": 9665,
+    "quote": "Use and carry Company's F2 branded golf bag at all Public Events"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "right",
+   "trigger": {
+    "start": 9702,
+    "end": 9725,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 9727,
+    "end": 9880,
+    "quote": "place a maximum of two (2) non-competitive third party sponsor names/logos that are of a reasonable size on the belly portion of the F2  branded golf bag"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 9063,
+    "end": 9072,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 9910,
+    "end": 9995,
+    "quote": "Use reasonable efforts to use F2 branded irons, woods and putter at all Public Events"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "exemption",
+   "trigger": {
+    "start": 10035,
+    "end": 10059,
+    "quote": "shall not be required to"
+   },
+   "action": {
+    "start": 10060,
+    "end": 10099,
+    "quote": "use F2 branded irons, woods and putters"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 10264,
+    "end": 10273,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 10274,
+    "end": 10524,
+    "quote": "pay North a non-refundable Guaranteed Service Fee and Marketing Retainer (hereinafter referred to as \"Guaranteed  Fee\") of fifty-five thousand dollars ($55,000USD) in Contract Year 2011 and seventy thousand dollars ($70,000USD) in Contract Year  2012"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l13",
+    "l14",
+    "l15",
+    "l16",
+    "l17",
+    "l18"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "note": "Instalments are in units 59 and 60; their opening lines are printed out of place in units 54 and 55",
+   "found_by": "ab"
+  },
+  {
+   "id": "n32",
+   "type": "obligation",
+   "trigger": {
+    "start": 11137,
+    "end": 11146,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 11147,
+    "end": 11253,
+    "quote": "pay North  a one percent (1%) royalty on all Gross Revenue generated from the sale of all Company Products"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "deadlines": [
+    "l19"
+   ],
+   "note": "7.b orders the payment and 7.c(i) times it, so they are one norm",
+   "found_by": "ab"
+  },
+  {
+   "id": "n34",
+   "type": "obligation",
+   "trigger": {
+    "start": 11540,
+    "end": 11545,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11546,
+    "end": 11805,
+    "quote": "be accompanied by a statement  of account indicating the quantities of Products sold, the Gross Revenue generated from all sales of the Product where  the sales were derived from (i.e. direct sales or retail sales) and the royalty payment that is due to North"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n35",
+   "type": "obligation",
+   "trigger": {
+    "start": 11823,
+    "end": 11828,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 11829,
+    "end": 12065,
+    "quote": "keep, at its principal office, 1021 N. Sepulveda Blvd., Suite G, Manhattan Beach, CA 90266, a complete and  accurate set of books and records maintained in accordance with generally accepted accounting principles and business  practices"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n36",
+   "type": "obligation",
+   "trigger": {
+    "start": 12204,
+    "end": 12209,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12210,
+    "end": 12270,
+    "quote": "make said books available to North or North's representative"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "deadlines": [
+    "l21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n37",
+   "type": "obligation",
+   "trigger": {
+    "start": 12426,
+    "end": 12431,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12432,
+    "end": 12448,
+    "quote": "be paid by North"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n38",
+   "type": "obligation",
+   "trigger": {
+    "start": 12594,
+    "end": 12599,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 12600,
+    "end": 12645,
+    "quote": "reimburse North for all such inspection costs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x13"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n39",
+   "type": "obligation",
+   "trigger": {
+    "start": 13123,
+    "end": 13132,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 13133,
+    "end": 13242,
+    "quote": "pay North a mutually agreed upon fee for each Additional Production/Promotional Appearance conducted by North"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x14"
+   ],
+   "deadlines": [
+    "l22"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n40",
+   "type": "obligation",
+   "trigger": {
+    "start": 13483,
+    "end": 13488,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13489,
+    "end": 13574,
+    "quote": "be made payable to the order of \"Fidelity Sports Group, LLC, as agent for Andy North\""
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n41",
+   "type": "obligation",
+   "trigger": {
+    "start": 13580,
+    "end": 13585,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13586,
+    "end": 13620,
+    "quote": "be paid via check or wire transfer"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n42",
+   "type": "obligation",
+   "action": {
+    "start": 13648,
+    "end": 13692,
+    "quote": "direct payment to the following bank account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x15"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n43",
+   "type": "obligation",
+   "trigger": {
+    "start": 13794,
+    "end": 13799,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13800,
+    "end": 13910,
+    "quote": "be assessed a late charge equal to  one and one-half percent (1 _%) per month of the overdue amount until paid"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x16"
+   ],
+   "deadlines": [
+    "l24",
+    "l25",
+    "l23"
+   ],
+   "amounts": [
+    "a11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n44",
+   "type": "obligation",
+   "trigger": {
+    "start": 13987,
+    "end": 13992,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 13993,
+    "end": 14116,
+    "quote": "deliver to North, at no charge, and in a timely fashion, a reasonable number of Endorsed  Products for North's personal use"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l26",
+    "l27"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n45",
+   "type": "obligation",
+   "trigger": {
+    "start": 14240,
+    "end": 14245,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 14246,
+    "end": 14265,
+    "quote": "be borne by Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n46",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14325,
+    "end": 14333,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 14334,
+    "end": 14387,
+    "quote": "use North's Likeness or North's Endorsement hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x17"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n47",
+   "type": "right",
+   "trigger": {
+    "start": 14570,
+    "end": 14573,
+    "quote": "may"
+   },
+   "action": {
+    "start": 14574,
+    "end": 14626,
+    "quote": "be deemed by Company to have been approved hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x18"
+   ],
+   "deadlines": [
+    "l28"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n48",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14786,
+    "end": 14794,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 14795,
+    "end": 14822,
+    "quote": "be unreasonably disapproved"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n49",
+   "type": "obligation",
+   "trigger": {
+    "start": 14864,
+    "end": 14868,
+    "quote": "will"
+   },
+   "action": {
+    "start": 14869,
+    "end": 14923,
+    "quote": "be advised of the specific grounds for the disapproval"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x19"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n50",
+   "type": "prohibition",
+   "trigger": {
+    "start": 14933,
+    "end": 14942,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 14943,
+    "end": 14986,
+    "quote": "use such disapproved  Advertising Materials"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x34"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n51",
+   "type": "obligation",
+   "trigger": {
+    "start": 15186,
+    "end": 15195,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15196,
+    "end": 15219,
+    "quote": "use current photographs"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n52",
+   "type": "prohibition",
+   "trigger": {
+    "start": 15186,
+    "end": 15195,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 15231,
+    "end": 15424,
+    "quote": "add, delete, alter, amend  or modify any existing names, logos, designs, trademarks or other indicia of any other sponsor of North which appear in the portion of  the photograph used by Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x20"
+   ],
+   "note": "The not is printed away from the trigger",
+   "found_by": "ab"
+  },
+  {
+   "id": "n53",
+   "type": "obligation",
+   "trigger": {
+    "start": 15569,
+    "end": 15574,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15575,
+    "end": 15637,
+    "quote": "be reasonably compatible with North's personality and/or style"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n54",
+   "type": "obligation",
+   "trigger": {
+    "start": 15747,
+    "end": 15752,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 15753,
+    "end": 15832,
+    "quote": "reflect North's personal experience and/or \"testimonial\" concerning the Product"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x21"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n55",
+   "type": "prohibition",
+   "trigger": {
+    "start": 16248,
+    "end": 16252,
+    "quote": "will"
+   },
+   "action": {
+    "start": 16253,
+    "end": 16375,
+    "quote": "assert no right, title, or interest of any kind or nature  whatsoever, in or to any component of the Advertising Materials"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "The no is printed away from the trigger",
+   "found_by": "ab"
+  },
+  {
+   "id": "n56",
+   "type": "right",
+   "trigger": {
+    "start": 16460,
+    "end": 16480,
+    "quote": "shall have the right"
+   },
+   "action": {
+    "start": 16530,
+    "end": 16712,
+    "quote": "make any revisions to the Advertising Materials or prepare  versions of all or any part of the Advertising Materials to conform to the requirements of individual markets or customers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x22"
+   ],
+   "deadlines": [
+    "l30"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n57",
+   "type": "obligation",
+   "trigger": {
+    "start": 17028,
+    "end": 17037,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 17038,
+    "end": 17056,
+    "quote": "join such union(s)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n58",
+   "type": "obligation",
+   "trigger": {
+    "start": 17070,
+    "end": 17079,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 17080,
+    "end": 17338,
+    "quote": "pay any and all expenses whatsoever  including all dues, assessments, or contributions necessary in order for North to render his services hereunder, including any and all  pension and health contributions or assessments that may be required by such entities"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x23"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n59",
+   "type": "exemption",
+   "trigger": {
+    "start": 17441,
+    "end": 17450,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 17451,
+    "end": 17573,
+    "quote": "result in any expenses or diminution of the Guaranteed Fee or Royalties of  this Endorsement Agreement whatsoever to North"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "note": "North is protected from cost or a lower fee for this participation",
+   "found_by": "ab"
+  },
+  {
+   "id": "n60",
+   "type": "obligation",
+   "trigger": {
+    "start": 17609,
+    "end": 17614,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17628,
+    "end": 17662,
+    "quote": "deal with each other in good faith"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n61",
+   "type": "obligation",
+   "trigger": {
+    "start": 17609,
+    "end": 17614,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17667,
+    "end": 17741,
+    "quote": "strive to maintain and enhance each other's positive  image and reputation"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n62",
+   "type": "obligation",
+   "trigger": {
+    "start": 17761,
+    "end": 17766,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 17767,
+    "end": 17864,
+    "quote": "act at all times in a manner that shall not be in contravention of public morals and  conventions"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n63",
+   "type": "right",
+   "trigger": {
+    "start": 18838,
+    "end": 18861,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 18862,
+    "end": 18886,
+    "quote": "terminate this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x24",
+    "x25",
+    "x26",
+    "x27",
+    "x28",
+    "x29"
+   ],
+   "deadlines": [
+    "l31",
+    "l32"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n64",
+   "type": "exemption",
+   "trigger": {
+    "start": 19301,
+    "end": 19324,
+    "quote": "shall not be liable for"
+   },
+   "action": {
+    "start": 19325,
+    "end": 19496,
+    "quote": "any debts or obligations of Company resulting directly or indirectly from the aforesaid use of  the North's Likeness, North's Endorsement or the services provided by North"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n65",
+   "type": "prohibition",
+   "trigger": {
+    "start": 19506,
+    "end": 19511,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19512,
+    "end": 19658,
+    "quote": "make no representation, or in any way imply  in its actions or failure to act, that North is on will be liable for debts or obligations of Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The no is printed away from the trigger",
+   "found_by": "ab"
+  },
+  {
+   "id": "n66",
+   "type": "obligation",
+   "trigger": {
+    "start": 19690,
+    "end": 19695,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 19696,
+    "end": 20732,
+    "quote": "indemnify, defend, and hold harmless North and its employees, officers, agents, and representatives from  and against any and all claims, suits, assessments, losses, obligations, penalties, charges, actions, damages, liabilities, costs, and expenses  including reasonable attorney's fees whether incurred at trial or in connection with any review by appeal or certiorari of both the trial and  appellate court levels (collectively referred to as \"Claims\") arising out of or in connection with:    a Any claim or action for negligent or intentional misconduct of Company in relation to the advertisement, promotion, or sale of the  Endorsed Product, or Company's use of North's Likeness or North's Endorsement to advertise, promote, distribute, or sell the  Endorsed Product; or    b. Any claim or action for personal injury, death, or property damage resulting from a customer's use of the Endorsed Product; or    c. Any claims or action for the breach by Company of any of its representations and warranties set forth in this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n67",
+   "type": "obligation",
+   "trigger": {
+    "start": 20758,
+    "end": 20764,
+    "quote": "agrees"
+   },
+   "action": {
+    "start": 20789,
+    "end": 21121,
+    "quote": "obtain and maintain general comprehensive liability insurance, with an insurance  company that has a rating of A++ (per AM Best), insuring North as a \"named insured party\", against any claims, suits, losses and damages  arising out of or caused by Company's use of North's Likeness. North's Endorsement or North's services hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l33"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "note": "A full stop is printed in the middle of the sentence",
+   "found_by": "ab"
+  },
+  {
+   "id": "n68",
+   "type": "obligation",
+   "trigger": {
+    "start": 21146,
+    "end": 21151,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21152,
+    "end": 21227,
+    "quote": "be maintained with limits of not less than two million dollars ($2,000,000)"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "amounts": [
+    "a12"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n69",
+   "type": "obligation",
+   "trigger": {
+    "start": 21345,
+    "end": 21350,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21351,
+    "end": 21371,
+    "quote": "be provided to North"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l34"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n70",
+   "type": "right",
+   "trigger": {
+    "start": 21691,
+    "end": 21694,
+    "quote": "may"
+   },
+   "action": {
+    "start": 21707,
+    "end": 21765,
+    "quote": "demand  strict and complete performance by the other party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n71",
+   "type": "obligation",
+   "trigger": {
+    "start": 21964,
+    "end": 21969,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 21970,
+    "end": 21988,
+    "quote": "be made in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n72",
+   "type": "prohibition",
+   "trigger": {
+    "start": 22426,
+    "end": 22463,
+    "quote": "Neither party to this Agreement shall"
+   },
+   "action": {
+    "start": 22464,
+    "end": 22501,
+    "quote": "assign the rights and benefits herein"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x30"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n73",
+   "type": "prohibition",
+   "trigger": {
+    "start": 22914,
+    "end": 22947,
+    "quote": "No party shall have the  right to"
+   },
+   "action": {
+    "start": 22948,
+    "end": 23005,
+    "quote": "obligate or bind the other party in any manner whatsoever"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n74",
+   "type": "obligation",
+   "trigger": {
+    "start": 23185,
+    "end": 23190,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 23191,
+    "end": 23310,
+    "quote": "be in the Circuit Court or County Court in Orlando, FL or the U.S. District Court having jurisdiction  over Orlando, FL"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n76",
+   "type": "obligation",
+   "trigger": {
+    "start": 24645,
+    "end": 24649,
+    "quote": "will"
+   },
+   "action": {
+    "start": 24650,
+    "end": 25026,
+    "quote": "comply with all rules, regulations, laws, orders, decrees and  ordinances of the United States, each state and political subdivision thereof, and each and every foreign country having legal jurisdiction  over any aspect of Company's activities under this Agreement, including, but not limited to, the use of North's Likeness in advertisements  for and on behalf of the Company"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n77",
+   "type": "right",
+   "trigger": {
+    "start": 25238,
+    "end": 25258,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 25259,
+    "end": 25474,
+    "quote": "recover all of its reasonable fees, court costs, and  expenses, including fees for attorneys, whether incurred at trial or in connection with any review by appeal or certiorari, accountants, and  other professionals"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "note": "Held by whichever party prevails",
+   "found_by": "ab"
+  },
+  {
+   "id": "n78",
+   "type": "obligation",
+   "trigger": {
+    "start": 25670,
+    "end": 25675,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 25676,
+    "end": 25734,
+    "quote": "use their reasonable efforts to reschedule such appearance"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x32"
+   ],
+   "deadlines": [
+    "l35"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n79",
+   "type": "obligation",
+   "trigger": {
+    "start": 26204,
+    "end": 26209,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 26210,
+    "end": 26263,
+    "quote": "be treated by the parties as confidential information"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n80",
+   "type": "prohibition",
+   "trigger": {
+    "start": 26284,
+    "end": 26296,
+    "quote": "agree not to"
+   },
+   "action": {
+    "start": 26297,
+    "end": 26386,
+    "quote": "disclose any  such terms, amounts or information to any other person or entity whatsoever"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x33"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 7304,
+    "end": 7317,
+    "quote": "paragraph 6.d"
+   },
+   "note": "No 6.d is printed. Clause 7.d is probably meant",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c7.a"
+   ],
+   "at": {
+    "start": 11098,
+    "end": 11112,
+    "quote": "paragraphs 7.a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c7.b"
+   ],
+   "at": {
+    "start": 11389,
+    "end": 11400,
+    "quote": "section 7.b"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c7.a",
+    "c7.b"
+   ],
+   "at": {
+    "start": 12982,
+    "end": 13005,
+    "quote": "paragraph  7.a. and 7.b"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c8.a"
+   ],
+   "at": {
+    "start": 15701,
+    "end": 15712,
+    "quote": "Section 8.a"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 16434,
+    "end": 16443,
+    "quote": "section 8"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 17409,
+    "end": 17423,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n32",
+   "norm": "n38",
+   "at": {
+    "start": 12477,
+    "end": 12569,
+    "quote": "an under-reporting or under-payment of more than five- percent (5%) for any quarterly period"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q7",
+   "scope": "duty",
+   "duty": "n34",
+   "norm": "n38",
+   "at": {
+    "start": 12477,
+    "end": 12569,
+    "quote": "an under-reporting or under-payment of more than five- percent (5%) for any quarterly period"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "q2",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n43",
+   "at": {
+    "start": 13715,
+    "end": 13793,
+    "quote": "Amounts not received within ten (10) days following their respective due dates"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q3",
+   "scope": "agreement",
+   "norm": "n63",
+   "at": {
+    "start": 17952,
+    "end": 17996,
+    "quote": "North shall materially breach this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "clause",
+   "clause": "c7",
+   "norm": "n63",
+   "at": {
+    "start": 18481,
+    "end": 18531,
+    "quote": "Company fails to pay all fees when due and payable"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "agreement",
+   "norm": "n63",
+   "at": {
+    "start": 18633,
+    "end": 18679,
+    "quote": "Company shall materially breach this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n66",
+   "at": {
+    "start": 20638,
+    "end": 20732,
+    "quote": "the breach by Company of any of its representations and warranties set forth in this Agreement"
+   },
+   "found_by": "ab"
+  }
+ ]
+}

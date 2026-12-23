@@ -9,11 +9,12 @@ from typing import Final
 
 _AFTER_CHARS: Final = 700
 _BRACKET_CHARS: Final = 200
-_BESIDE_MAY: Final = re.compile(r"(?:\d|\d\s?(?:st|nd|rd|th)|\bof)\s+$", re.IGNORECASE)
 _TOKEN: Final = re.compile(
-    r"[A-Za-z][\w'’&/-]*(?:\.(?=\w))?|\d(?:[\d.,:/-]*\d)?\w*|\s+|.", re.DOTALL
+    r"[A-Za-z][\w'’&/-]*(?:\.(?=[^\W²³¹⁰⁴-⁹]))?|\d(?:[\d.,:/-]*\d)?\w*|\s+|.", re.DOTALL
 )
-_SENTENCE_NEXT: Final = re.compile(r"[\"”’)]?\s+[\"“(]?(?:[A-Z\d“\"(\[]|[a-z]\.\s|$)|[\"”’)]?\s*$")
+_SENTENCE_NEXT: Final = re.compile(
+    r"[\"”’)]?\s+[\"“(]?(?:[A-Z\d“\"(\[]|[a-z][.)]\s|$)|[\"”’)]?\s*$"
+)
 ABBREVIATIONS: Final = frozenset(
     [
         "inc",
@@ -106,7 +107,8 @@ ACTIONS: Final = (
     r"match|approve|return|remove|file|sell|reach|negotiate|evaluate|decide|test|inspect|raise|comment|"
     r"do\s+so|the\s+(?:address|addressee)|reply|request|demand)"
 )
-_INFINITIVE: Final = re.compile(rf"to\s+(?:either\s+)?{ACTIONS}\b", re.IGNORECASE)
+_AIMS: Final = r"(?:enable|allow|permit|ensure|adjust|reflect|account|facilitate|avoid)"
+_INFINITIVE: Final = re.compile(rf"to\s+(?:either\s+)?(?:{ACTIONS}|{_AIMS})\b", re.IGNORECASE)
 _ACTION: Final = re.compile(rf"\s*{ACTIONS}\b(?!\s+of\b)")
 _AT_THE_RATE: Final = re.compile(r"at\s+(?:the|a)\s+rate\b", re.IGNORECASE)
 _TAKES_INFINITIVE: Final = re.compile(
@@ -142,9 +144,10 @@ _LIST_AFTER_COMMA: Final = re.compile(
     r"[a-z][a-z-]*\b(?:\s+(?!(?:to|of|by|that|its|their|any|all)\b)[\w-]+){0,3}?(?:,\s*[a-z][\w-]*(?:\s+(?!(?:to|of|by|that|its|their)\b)[\w-]+){0,3}?){0,4},?\s+(?:or|and)\s+(?!shall|will|may|must)"
 )
 _DATE_COMMA: Final = re.compile(r",\s*(?:(?:19|20)\d\d|of\s+(?:each|every|any|that|such))\b")
+_DAY_OF_MONTH: Final = re.compile(r"\bday\s+of\s+[A-Z][a-z]+$")
 _COMPANY_COMMA: Final = re.compile(r",\s*(?:Inc|LLC|L\.L\.C|Ltd|L\.P|LP|Corp|N\.A|S\.A)\b")
 _CHOICE: Final = re.compile(
-    r"\s*(?:the\s+)?(?:date\s+(?:that|which)\s+is\s+)?(?:the\s+)?(?:earlier|earliest|later|latest|first|last|sooner|soonest)"
+    r"\s*(?:the\s+)?(?:date\s+(?:that|which)\s+is\s+)?(?:the\s+)?(?:earlier|earliest|later|latest|latter|first|last|sooner|soonest)"
     r"(?:\s+to\s+occur)?\s+(?:of|between)\b",
     re.IGNORECASE,
 )
@@ -154,6 +157,32 @@ _CHOICE_COMMA: Final = re.compile(
 _GROUP_CONTINUES: Final = re.compile(
     r"\s+(?:of|from|by|to|and|or|in|that|which|under|for|with|on|between|during|after|thereof)\b"
 )
+_HAVING: Final = re.compile(
+    r"\s+have\s+(?:been\s+|duly\s+|not\s+)*"
+    r"(?:\w{2,}ed|\w+en|paid|sent|made|sold|bought|met|begun|left|lost|held|had)\b"
+)
+# "after end of quarter 3.2 Payment terms", "receipt of invoice 4 EXCLUSIVITY COPYRIGHT"
+_NEXT_NUMBERED: Final = re.compile(
+    r"\d{1,2}\.\d{1,2}(?:\.\d{1,2})?\.?\s+[A-Z][a-z]|\d{1,2}\.?\s+[A-Z]{4,}\s"
+)
+_FINITE: Final = frozenset(["is", "are", "was", "were", "has"])
+_AFTER_HEREOF: Final = frozenset(
+    ["and", "or", "by", "in", "under", "from", "to", "until", "through"]
+)
+_BESIDE_MAY: Final = re.compile(r"(?:\d|\d\s?(?:st|nd|rd|th)|\bof)\s+$", re.IGNORECASE)
+_LETTERED_CLAUSE: Final = re.compile(r"\s[a-z]\.\s+[A-Z][a-z]")  # "the day sent d. Severability"
+# What follows is a new statement and no part of the event: "receipt of a notice and Seller shall
+# reply", "its release and that the contents are true", "such change such Party shall pay".
+_NEXT_STATEMENT: Final = re.compile(
+    r"and\s+that\b"
+    r"|(?:and\s+)?such\s+[A-Z]\w+\s+(?:shall|will|must)\b(?!\s+have\b)"
+    r"|and\s+(?:(?:the|such|each|either|neither)\s+)?(?:[A-Z][\w.&'’-]*\s+){1,4}"
+    r"(?:shall|will|must|agrees|may)\b(?!\s+have\b)"
+    r"|(?:is|are)\s+(?:considered|deemed)\b"
+    r"|(?:but\s+)?(?:no|not)\s+later\s+than\b|not\s+to\b"
+    r"|(?:it|they)\s+(?:shall|will|must|may)\b(?!\s+have\b)"
+)
+_ITEM: Final = re.compile(r"\s+\((?:[b-h]|ii|iii|iv|v|vi|[2-9])\)")
 _LABEL: Final = re.compile(r"\(\s*(?:[a-z]|[ivx]{1,4}|\d{1,2})\s*\)", re.IGNORECASE)
 _BEFORE_AMOUNT: Final = frozenset(
     [
@@ -188,15 +217,22 @@ _DATED: Final = frozenset(
     ["date", "day", "time", "receipt", "giving", "delivery", "exercise", "result"]
 )
 _RELATIVE: Final = re.compile(r"\s*whi?(?:ch|om)\b", re.IGNORECASE)
+_PARTY_DOING: Final = re.compile(
+    r"(?:(?:one|either|a|the|such|any)\s+)?(?:other\s+)?party\s+\w+ing\b", re.IGNORECASE
+)
+_PASSIVE: Final = re.compile(
+    r"\s+(?:due|received|given|made|sent|delivered|deposited|mailed|payable|posted|served)\b(?!\s+on\b)"
+)
 _MAX_WORDS: Final = 70
 _REDACTED: Final = re.compile(r"\[[\s*●•_]{1,12}\]")
 _LETTERED: Final = frozenset(
     ["exhibit", "schedule", "annex", "appendix", "attachment", "section", "part"]
 )
 _PAGE_NUMBER: Final = re.compile(r"-\s*\d{1,4}\s*-(?!\w)")
+_GLUED_CLAUSE: Final = re.compile(r"\s*[a-z\d]{1,2}\.\s?[A-Z][a-z]+")  # ". e.Equity Award"
 _NUMBERED_CLAUSE: Final = re.compile(r"\s+\d+(?:\.\d+)+\.?\s+[A-Z]")
 _DANGLING: Final = re.compile(
-    r"(?:\s+(?:(?i:and|or|of|the|by|to|in|for|as|at|on|with|from|that|which)|a))+$"
+    r"(?:\s+(?:(?i:and|or|of|the|by|to|in|for|as|at|on|with|from|that|which|not)|a))+$"
 )
 _QUOTED_NAME: Final = re.compile(r'["“][A-Z][^"”\n]{1,60}["”]')
 _UNIT_NEXT: Final = re.compile(r"\s+(?:day|month|year|week|hour|business)", re.IGNORECASE)
@@ -248,11 +284,26 @@ class _Reader:
         return max(self.end, self.start)
 
     def _space(self, token: str, after: int) -> int | None:
+        text = self.text
+        lettered = text[after + 1 : after + 2] == "."
+        if (lettered and _LETTERED_CLAUSE.match(text, after - 1)) or (
+            self.words
+            and text[after : after + 1] in "abinst"
+            and _NEXT_STATEMENT.match(text, after)
+        ):
+            return None
+        if (
+            text[after : after + 1].isdigit()
+            and self.words
+            and self.words[-1].lower() not in _CITED
+            and _NEXT_NUMBERED.match(text, after)
+        ):
+            return None
         # A heading or a new paragraph ends the event. A wrapped line does not.
         lines = token.count("\n")
-        begins = re.match(r"[A-Z(\d]", self.text[after : after + 1] or "A")
-        wrapped = lines < 2 or (lines == 2 and self.text[self.end - 1 : self.end].isalnum())
-        return after if wrapped or not begins else None
+        if lines < 2 or (lines == 2 and text[self.end - 1 : self.end].isalnum()):
+            return after
+        return None if re.match(r"[A-Z(\d]", text[after : after + 1] or "A") else after
 
     def _mark(self, mark: str, position: int) -> int | None:
         """Return where to read on after a punctuation mark, or ``None`` to stop."""
@@ -271,11 +322,13 @@ class _Reader:
             return self.end
         if mark == "-" and _PAGE_NUMBER.match(self.text, position):
             return None
-        if mark in ";:”)]?!":
+        if mark in ";:”)]?!" or self.text.startswith("***", position):
             return None
         if mark == "$" and not (self.words and self.words[-1].lower() in _BEFORE_AMOUNT):
             return None  # the next cell of a table: "the Effective Date $5,000"
         if mark == ".":
+            if self.text.startswith("....", position):
+                return None  # the dots of a table of contents
             return self._full_stop(position)
         if mark == "(":
             return self._bracket(position)
@@ -284,6 +337,10 @@ class _Reader:
         return after
 
     def _full_stop(self, position: int) -> int | None:
+        if self.text[position + 1 : position + 2] in tuple("¹²³⁴⁵⁶⁷⁸⁹"):
+            return None  # the mark of a footnote ends the sentence
+        if _GLUED_CLAUSE.match(self.text, position + 1):
+            return None
         word = self.words[-1].lower() if self.words else ""
         lettered = len(self.words) > 1 and self.words[-2].lower() in _LETTERED
         initial = len(word) == 1 and word.isalpha() and not lettered
@@ -326,6 +383,10 @@ class _Reader:
         return bool(
             (before_digit and re.match(r"\d{3}", text[position + 1 : position + 4]))
             or (before_digit and self.end == position and _DATE_COMMA.match(text, position))
+            or (
+                _DAY_OF_MONTH.search(text, self.start, position)
+                and _DATE_COMMA.match(text, position)
+            )
             or _COMPANY_COMMA.match(text, position)
             or (self.choice and _CHOICE_COMMA.match(text, position))
             or (
@@ -349,10 +410,19 @@ class _Reader:
             text, max(self.start, position - 8), position
         ):
             return False  # the month: "1 May 2026", "the 1st day of May"
+        if word in _MODALS and _PARTY_DOING.match(" ".join(self.words)):
+            return True  # "one Party notifying the other of a dispute shall be settled"
+        if word in _MODALS and last != "Date" and _HAVING.match(text, after):
+            self.clause = True  # "after Buyer shall have paid the price"
+            return False
         if word in _MODALS:
+            if self.clause and _FINITE.intersection(self.words):
+                return True  # "the time the issue is raised by a Party shall be settled"
             if self.subject or not (self.clause or _short_subject(self.words)):
                 return True
             self.clause = True
+        if previous in ("hereof", "thereof") and word not in _AFTER_HEREOF:
+            return True  # "30 days from the date hereof Buyer shall pay"
         ends = (
             (
                 word == "to"
@@ -367,20 +437,39 @@ class _Reader:
                 and _TABLE_AMOUNT.match(text, after)
             )
             or (last in _FINAL_NOUNS and word in ("the", "each", "either", "such"))
+            or (last in _FINAL_NOUNS and word.isdigit())  # a page number
+            or (
+                previous in ("month", "quarter", "year")
+                and re.fullmatch(r"[A-Z]{2,}", text[position:after]) is not None
+            )
+            or (word in ("less", "minus", "plus") and previous not in ("no", "not", "or", "and"))
+            or (word == "and" and re.match(r"and\s+notify\b", text[position : position + 20]))
+            or (word == "and" and re.match(r"and\s+if\b", text[position : position + 20]))
             or (
                 last == "Date" and text[position].isupper() and text[position + 1 : after].islower()
             )
             or (word == "of" and previous not in _DATED and _PURPOSE.match(text, position))
             or (word == "at" and _AT_THE_RATE.match(text, position))
             or (last == "Date" and _ACTION.match(text, position))
+            or (word in ("and", "or") and not self.choice and self._next_item(after))
             or (word == "and" and _NEW_VERB.match(text, position))
             or (word == "and" and last in _FINAL_NOUNS and _AND_VERB.match(text, position))
             or (word in ("and", "or") and not self.choice and _JOINED.match(text, position))
-            or (self.subject and not self.clause and word in _VERBS)
+            or (
+                self.subject
+                and not self.clause
+                and word in _VERBS
+                and not (len(self.words) > 1 and _PASSIVE.match(text, after))
+            )
         )
         if word in _CLAUSE_MARKERS:
             self.clause = True
         return bool(ends)
+
+    def _next_item(self, after: int) -> bool:
+        """Return whether a list goes on: "prior to the date hereof and (ii) in accordance"."""
+        label = _ITEM.match(self.text, after)
+        return label is not None and "(" not in self.text[self.start : self.end]
 
     def _harmless(self, word: str, previous: str, after: int) -> bool:
         """Return whether a word that usually ends an event is part of it here."""

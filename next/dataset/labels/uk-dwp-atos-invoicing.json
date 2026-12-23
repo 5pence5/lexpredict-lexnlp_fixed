@@ -1,0 +1,2435 @@
+{
+ "format": "1.0",
+ "id": "uk-dwp-atos-invoicing",
+ "language": "en",
+ "title": "DWP and Atos government gateway contract, Schedule 16: invoicing and payment procedures",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "payment schedule",
+ "split": "dev",
+ "group": "dwp-atos-invoicing",
+ "publisher": "Department for Work and Pensions",
+ "page": "https://www.gov.uk/government/publications/contract-schedules",
+ "url": "https://assets.publishing.service.gov.uk/media/5a7c873fed915d48c24105c9/atos-contract-sch16.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "a1be827186f0de6143a07702b5117bbe060123cdb85a00278bf4b9d54c71746b",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "s16",
+   "label": "Schedule 16",
+   "heading": "INVOICING AND PAYMENT PROCEDURES",
+   "at": {
+    "start": 0,
+    "end": 9579,
+    "quote": "SCHEDULE 16 INVOICING AND PAYMENT PROCEDURES\n\n1. Invoicing\n\n1.1 The CONTRACTOR shall submit correctly formatted invoices relating to the provision of the Services:\n\n(A) in the form of a Valid Form Invoice; and\n\n(B) for Charges which are to be invoiced monthly in arrears - at the end of each month (“Invoice Period”) in arrears, covering the Charges for that Invoice Period in full; and\n\n(C) for Charges which are to be invoiced on the achievement of a milestone - upon achievement of that milestone.\n\n2. Valid Form Invoice for an Invoice Period\n\n2.1 A Valid Form Invoice shall consist of an invoice produced and submitted to the AUTHORITY strictly in accordance with this Schedule 16 (Invoicing and Payment Procedures) and the procedures relating to Charges detailed in Schedule 15 (Charges).\n\n2.2 Subject to paragraph 2.4 of this Schedule 16 (Invoicing and Payment Procedures), the Valid Form Invoice for an Invoice Period shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Managed Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n- of which Charges relating to Service Build\n\n• Monthly Variation charge;\n\n(B) Line 2 - Transition (including the CONTRACTOR Cost of Financing) Recurring Monthly Charge for the Invoice Period;\n\n(C) Line 3 – Hosting Services for the Invoice Period:\n\n• Data Centre Space Rental Services Charge inclusive of Hosting Set-Up Charge\n\n• Data Centre Operations Services Charge;\n\n(D) Line 4 – Disaster Recovery Services Charge:\n\n• Disaster Recovery Project Charge\n\n• Second Data Centre Space Rental Service Charge\n\n• Second Data Centre Operational Service Charge;\n\nSchedule 16: Invoicing and Payment Procedures\n\n(E) Line 5 - Development Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n• Monthly Variable Charge;\n\n(F) Line 6 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(G) Line 7 – Expenses claimed in accordance with Schedule 15 (Charges) relating to the Invoice Period;\n\n(H) Line 8 – CIP initiatives net savings/net benefits share relating to the Invoice Period;\n\n(I) Line 9 – Service Credits relating to the Invoice Period (including details of how such Service Credits have been calculated); and\n\n(J) Line 10 – VAT chargeable as applicable.\n\n2.3 Subject to paragraph 2.4 of this Schedule, the Valid Form Invoice for Charges invoiced on the achievement of a milestone (Transformation Charges, Ad-Hoc Project Services Charges including CIP projects, Transition initial payment, Ad Hoc Testing) shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Charges related to the achieved milestone, including, if applicable, summary details of the Change, together with the CCN number;\n\n(B) Line 2 – any credit note(s) to be applied against the invoice;\n\n(C) Line 3 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(D) Line 4 – Expenses claimed in accordance with Schedule 15; and\n\n(E) Line 5 – VAT chargeable as applicable.\n\n2.4 Where any liquidated damages, gainshare, bonus or any element of the Charges which do not appear to properly fall within the context of one of the above line item headings are payable, then any such element shall be detailed in the Valid Form Invoice in full under an additional and appropriate line item heading.\n\n2.5 The CONTRACTOR shall only submit invoices to the AUTHORITY denominated in sterling. Notwithstanding the foregoing, if the United Kingdom joins the European Monetary Union (and provided always that the exchange rate for conversion between sterling and the Euro has been fixed), the AUTHORITY shall, at any time thereafter, upon giving three (3) month’s Notice to the CONTRACTOR, be entitled to require the CONTRACTOR at no additional charge to the AUTHORITY to convert the Charges from sterling into Euros in accordance with EC Regulation number 1103/97.\n\n2.6 The CONTRACTOR may claim interest on any late payments under this Schedule 16 (other than any payment withheld under paragraph 3 below) under the Late Payment of Commercial Debts Act 1998.\n\nSchedule 16: Invoicing and Payment Procedures\n\n2.7 In addition to submitting a Valid Form Invoice for an Invoice Period and/or submitting a Valid Form Invoice for Charges invoiced on the achievement of a milestone, the CONTRACTOR shall submit to the AUTHORITY an Invoice Generation Pack.\n\n2.8 The Invoice Generation Pack is not to operate as an invoice for payment but rather as an appropriate and relevant information bundle to enable the AUTHORITY to verify that the information used to generate the Charges is accurate and conforms to the charging model detailed in Schedule 15 (Charges) and a detailed breakdown of Miscellaneous Charges, Expenses and Credit Notes. The contents of the Invoice Generation Pack shall be further agreed by the Parties during Transition and shall include at least the following elements:\n\n(A) Valid Form Invoice;\n\n(B) details of any expenses and miscellaneous costs;\n\n(C) Service Levels achieved during the Invoice Period and cumulative for the Year;\n\n(D) KPIs achieved during the Invoice Period and cumulative for the Year;\n\n(E) reconciliation of Service Credits (if applicable);\n\n(F) milestones statement for Ad Hoc Projects Services and Development Services;\n\n(G) number of Maintenance Releases during the Invoice Period and cumulative for the Year;\n\n(H) number of Service Builds during the Invoice Period and cumulative for the Year;\n\n(I) bonus pot calculator;\n\n(1) Continuous Improvement;\n\n(2) gainshare; and\n\n(3) adjustments of bonus pot for LDs.\n\n2.9 The AUTHORITY shall be entitled to reject any invoice received from the CONTRACTOR, which is not a Valid Form Invoice with an Invoice Generation Pack.\n\n2.10 The AUTHORITY shall use all reasonable endeavours to notify the CONTRACTOR of the reason for rejection of any invoice by the AUTHORITY within five (5) Working Days of the date of receipt of the invalid invoice in writing or by e-mail.\n\n2.11 The AUTHORITY will authorise a Valid Form Invoice provided that it meets the format described at paragraphs 2.2 or 2.3 above. Subject to this paragraph 2.11 and paragraph\n\n3.2 below, the AUTHORITY shall make payment in full to the CONTRACTOR within thirty\n\n(30) days of the date of receipt of the Valid Form Invoice.\n\n3. Invoice Dispute Resolution\n\n3.1 The AUTHORITY must raise any issues or discrepancies arising from an invoice in writing or by e-mail with the CONTRACTOR within five (5) Working Days from the date of receipt of the Invoice Generation Pack. Any such issues and discrepancies raised by the AUTHORITY shall be discussed with the CONTRACTOR and the Parties shall use their Schedule 16: Invoicing and Payment Procedures reasonable endeavours to resolve any such issues and discrepancies in good faith within three (3) Working Days of the AUTHORITY raising the issue or discrepancy.\n\n3.2 Any resultant changes required to the Charges invoiced in relation to an Invoice Period and agreed by the Parties as a result of paragraph 3.1 above will be corrected and the Valid Form Invoice and Invoice Generation Pack resubmitted.\n\n3.3 If any issue or discrepancy remains unresolved, the AUTHORITY shall have the right to withhold from the payment of the invoice the amount which has remained in dispute. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy.\n\n3.4 In relation to an invoice based on achievement of milestone, the AUTHORITY may withhold payment for any element of the Charges which it reasonably believes to be incorrect or unsubstantiated whilst paying the balance of the invoice. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy.\n\n3.5 Where it is subsequently agreed or determined that the amount in dispute is payable by the AUTHORITY then the AUTHORITY will pay such amount within thirty (30) days of the date of such agreement or determination.\n\n3.6 Notwithstanding paragraph 3.1 above, where Service Credits and/or gainshare have been agreed between the Parties in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges) then these cannot be amended.\n\n4. Service Credits\n\n4.1 The Service Credits for each Invoice Period will be calculated in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges).\n\n4.2 If Service Credits are payable the CONTRACTOR shall deduct the amount of the Service Credits from the Charges otherwise due in respect of the next following Invoice Period or any other period agreed with the AUTHORITY.\n\n4.3 The validation of the Service Credit calculation shall not delay the payment of a Valid Form Invoice. The AUTHORITY shall pay the amount invoiced and any changes to that amount as a result of the validation of the Service Credit calculation will be dealt with by way of credit notes or as an additional invoice within 30 days of receipt of the initial Valid Form Invoices.\n\n5. Other Adjustments\n\n5.1 The AUTHORITY and the CONTRACTOR will agree any invoicing adjustments at the monthly meetings of Operations Board (as defined in Schedule 13 Governance & Reporting). Each Party will take into account and agree a reconciliation of liquidated damages, Service Credits and any extra expenditures incurred during the provision of the Services."
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Invoicing",
+   "at": {
+    "start": 46,
+    "end": 500,
+    "quote": "1. Invoicing\n\n1.1 The CONTRACTOR shall submit correctly formatted invoices relating to the provision of the Services:\n\n(A) in the form of a Valid Form Invoice; and\n\n(B) for Charges which are to be invoiced monthly in arrears - at the end of each month (“Invoice Period”) in arrears, covering the Charges for that Invoice Period in full; and\n\n(C) for Charges which are to be invoiced on the achievement of a milestone - upon achievement of that milestone."
+   },
+   "parent": "s16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1",
+   "label": "1.1",
+   "at": {
+    "start": 60,
+    "end": 500,
+    "quote": "1.1 The CONTRACTOR shall submit correctly formatted invoices relating to the provision of the Services:\n\n(A) in the form of a Valid Form Invoice; and\n\n(B) for Charges which are to be invoiced monthly in arrears - at the end of each month (“Invoice Period”) in arrears, covering the Charges for that Invoice Period in full; and\n\n(C) for Charges which are to be invoiced on the achievement of a milestone - upon achievement of that milestone."
+   },
+   "parent": "c1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1A",
+   "label": "1.1(A)",
+   "at": {
+    "start": 165,
+    "end": 209,
+    "quote": "(A) in the form of a Valid Form Invoice; and"
+   },
+   "parent": "c1.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1B",
+   "label": "1.1(B)",
+   "at": {
+    "start": 211,
+    "end": 386,
+    "quote": "(B) for Charges which are to be invoiced monthly in arrears - at the end of each month (“Invoice Period”) in arrears, covering the Charges for that Invoice Period in full; and"
+   },
+   "parent": "c1.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c1.1C",
+   "label": "1.1(C)",
+   "at": {
+    "start": 388,
+    "end": 500,
+    "quote": "(C) for Charges which are to be invoiced on the achievement of a milestone - upon achievement of that milestone."
+   },
+   "parent": "c1.1",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Valid Form Invoice for an Invoice Period",
+   "at": {
+    "start": 502,
+    "end": 6459,
+    "quote": "2. Valid Form Invoice for an Invoice Period\n\n2.1 A Valid Form Invoice shall consist of an invoice produced and submitted to the AUTHORITY strictly in accordance with this Schedule 16 (Invoicing and Payment Procedures) and the procedures relating to Charges detailed in Schedule 15 (Charges).\n\n2.2 Subject to paragraph 2.4 of this Schedule 16 (Invoicing and Payment Procedures), the Valid Form Invoice for an Invoice Period shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Managed Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n- of which Charges relating to Service Build\n\n• Monthly Variation charge;\n\n(B) Line 2 - Transition (including the CONTRACTOR Cost of Financing) Recurring Monthly Charge for the Invoice Period;\n\n(C) Line 3 – Hosting Services for the Invoice Period:\n\n• Data Centre Space Rental Services Charge inclusive of Hosting Set-Up Charge\n\n• Data Centre Operations Services Charge;\n\n(D) Line 4 – Disaster Recovery Services Charge:\n\n• Disaster Recovery Project Charge\n\n• Second Data Centre Space Rental Service Charge\n\n• Second Data Centre Operational Service Charge;\n\nSchedule 16: Invoicing and Payment Procedures\n\n(E) Line 5 - Development Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n• Monthly Variable Charge;\n\n(F) Line 6 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(G) Line 7 – Expenses claimed in accordance with Schedule 15 (Charges) relating to the Invoice Period;\n\n(H) Line 8 – CIP initiatives net savings/net benefits share relating to the Invoice Period;\n\n(I) Line 9 – Service Credits relating to the Invoice Period (including details of how such Service Credits have been calculated); and\n\n(J) Line 10 – VAT chargeable as applicable.\n\n2.3 Subject to paragraph 2.4 of this Schedule, the Valid Form Invoice for Charges invoiced on the achievement of a milestone (Transformation Charges, Ad-Hoc Project Services Charges including CIP projects, Transition initial payment, Ad Hoc Testing) shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Charges related to the achieved milestone, including, if applicable, summary details of the Change, together with the CCN number;\n\n(B) Line 2 – any credit note(s) to be applied against the invoice;\n\n(C) Line 3 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(D) Line 4 – Expenses claimed in accordance with Schedule 15; and\n\n(E) Line 5 – VAT chargeable as applicable.\n\n2.4 Where any liquidated damages, gainshare, bonus or any element of the Charges which do not appear to properly fall within the context of one of the above line item headings are payable, then any such element shall be detailed in the Valid Form Invoice in full under an additional and appropriate line item heading.\n\n2.5 The CONTRACTOR shall only submit invoices to the AUTHORITY denominated in sterling. Notwithstanding the foregoing, if the United Kingdom joins the European Monetary Union (and provided always that the exchange rate for conversion between sterling and the Euro has been fixed), the AUTHORITY shall, at any time thereafter, upon giving three (3) month’s Notice to the CONTRACTOR, be entitled to require the CONTRACTOR at no additional charge to the AUTHORITY to convert the Charges from sterling into Euros in accordance with EC Regulation number 1103/97.\n\n2.6 The CONTRACTOR may claim interest on any late payments under this Schedule 16 (other than any payment withheld under paragraph 3 below) under the Late Payment of Commercial Debts Act 1998.\n\nSchedule 16: Invoicing and Payment Procedures\n\n2.7 In addition to submitting a Valid Form Invoice for an Invoice Period and/or submitting a Valid Form Invoice for Charges invoiced on the achievement of a milestone, the CONTRACTOR shall submit to the AUTHORITY an Invoice Generation Pack.\n\n2.8 The Invoice Generation Pack is not to operate as an invoice for payment but rather as an appropriate and relevant information bundle to enable the AUTHORITY to verify that the information used to generate the Charges is accurate and conforms to the charging model detailed in Schedule 15 (Charges) and a detailed breakdown of Miscellaneous Charges, Expenses and Credit Notes. The contents of the Invoice Generation Pack shall be further agreed by the Parties during Transition and shall include at least the following elements:\n\n(A) Valid Form Invoice;\n\n(B) details of any expenses and miscellaneous costs;\n\n(C) Service Levels achieved during the Invoice Period and cumulative for the Year;\n\n(D) KPIs achieved during the Invoice Period and cumulative for the Year;\n\n(E) reconciliation of Service Credits (if applicable);\n\n(F) milestones statement for Ad Hoc Projects Services and Development Services;\n\n(G) number of Maintenance Releases during the Invoice Period and cumulative for the Year;\n\n(H) number of Service Builds during the Invoice Period and cumulative for the Year;\n\n(I) bonus pot calculator;\n\n(1) Continuous Improvement;\n\n(2) gainshare; and\n\n(3) adjustments of bonus pot for LDs.\n\n2.9 The AUTHORITY shall be entitled to reject any invoice received from the CONTRACTOR, which is not a Valid Form Invoice with an Invoice Generation Pack.\n\n2.10 The AUTHORITY shall use all reasonable endeavours to notify the CONTRACTOR of the reason for rejection of any invoice by the AUTHORITY within five (5) Working Days of the date of receipt of the invalid invoice in writing or by e-mail.\n\n2.11 The AUTHORITY will authorise a Valid Form Invoice provided that it meets the format described at paragraphs 2.2 or 2.3 above. Subject to this paragraph 2.11 and paragraph\n\n3.2 below, the AUTHORITY shall make payment in full to the CONTRACTOR within thirty\n\n(30) days of the date of receipt of the Valid Form Invoice."
+   },
+   "parent": "s16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.1",
+   "label": "2.1",
+   "at": {
+    "start": 547,
+    "end": 793,
+    "quote": "2.1 A Valid Form Invoice shall consist of an invoice produced and submitted to the AUTHORITY strictly in accordance with this Schedule 16 (Invoicing and Payment Procedures) and the procedures relating to Charges detailed in Schedule 15 (Charges)."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2",
+   "label": "2.2",
+   "at": {
+    "start": 795,
+    "end": 2357,
+    "quote": "2.2 Subject to paragraph 2.4 of this Schedule 16 (Invoicing and Payment Procedures), the Valid Form Invoice for an Invoice Period shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Managed Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n- of which Charges relating to Service Build\n\n• Monthly Variation charge;\n\n(B) Line 2 - Transition (including the CONTRACTOR Cost of Financing) Recurring Monthly Charge for the Invoice Period;\n\n(C) Line 3 – Hosting Services for the Invoice Period:\n\n• Data Centre Space Rental Services Charge inclusive of Hosting Set-Up Charge\n\n• Data Centre Operations Services Charge;\n\n(D) Line 4 – Disaster Recovery Services Charge:\n\n• Disaster Recovery Project Charge\n\n• Second Data Centre Space Rental Service Charge\n\n• Second Data Centre Operational Service Charge;\n\nSchedule 16: Invoicing and Payment Procedures\n\n(E) Line 5 - Development Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n• Monthly Variable Charge;\n\n(F) Line 6 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(G) Line 7 – Expenses claimed in accordance with Schedule 15 (Charges) relating to the Invoice Period;\n\n(H) Line 8 – CIP initiatives net savings/net benefits share relating to the Invoice Period;\n\n(I) Line 9 – Service Credits relating to the Invoice Period (including details of how such Service Credits have been calculated); and\n\n(J) Line 10 – VAT chargeable as applicable."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2A",
+   "label": "2.2(A)",
+   "at": {
+    "start": 1069,
+    "end": 1228,
+    "quote": "(A) Line 1 – Managed Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n- of which Charges relating to Service Build\n\n• Monthly Variation charge;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2B",
+   "label": "2.2(B)",
+   "at": {
+    "start": 1230,
+    "end": 1347,
+    "quote": "(B) Line 2 - Transition (including the CONTRACTOR Cost of Financing) Recurring Monthly Charge for the Invoice Period;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2C",
+   "label": "2.2(C)",
+   "at": {
+    "start": 1349,
+    "end": 1524,
+    "quote": "(C) Line 3 – Hosting Services for the Invoice Period:\n\n• Data Centre Space Rental Services Charge inclusive of Hosting Set-Up Charge\n\n• Data Centre Operations Services Charge;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2D",
+   "label": "2.2(D)",
+   "at": {
+    "start": 1526,
+    "end": 1756,
+    "quote": "(D) Line 4 – Disaster Recovery Services Charge:\n\n• Disaster Recovery Project Charge\n\n• Second Data Centre Space Rental Service Charge\n\n• Second Data Centre Operational Service Charge;\n\nSchedule 16: Invoicing and Payment Procedures"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2E",
+   "label": "2.2(E)",
+   "at": {
+    "start": 1758,
+    "end": 1874,
+    "quote": "(E) Line 5 - Development Services Charge for the Invoice Period:\n\n• Monthly Fixed Charge\n\n• Monthly Variable Charge;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2F",
+   "label": "2.2(F)",
+   "at": {
+    "start": 1876,
+    "end": 1980,
+    "quote": "(F) Line 6 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2G",
+   "label": "2.2(G)",
+   "at": {
+    "start": 1982,
+    "end": 2084,
+    "quote": "(G) Line 7 – Expenses claimed in accordance with Schedule 15 (Charges) relating to the Invoice Period;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2H",
+   "label": "2.2(H)",
+   "at": {
+    "start": 2086,
+    "end": 2177,
+    "quote": "(H) Line 8 – CIP initiatives net savings/net benefits share relating to the Invoice Period;"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2I",
+   "label": "2.2(I)",
+   "at": {
+    "start": 2179,
+    "end": 2312,
+    "quote": "(I) Line 9 – Service Credits relating to the Invoice Period (including details of how such Service Credits have been calculated); and"
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.2J",
+   "label": "2.2(J)",
+   "at": {
+    "start": 2314,
+    "end": 2357,
+    "quote": "(J) Line 10 – VAT chargeable as applicable."
+   },
+   "parent": "c2.2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3",
+   "label": "2.3",
+   "at": {
+    "start": 2359,
+    "end": 3180,
+    "quote": "2.3 Subject to paragraph 2.4 of this Schedule, the Valid Form Invoice for Charges invoiced on the achievement of a milestone (Transformation Charges, Ad-Hoc Project Services Charges including CIP projects, Transition initial payment, Ad Hoc Testing) shall on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges:\n\n(A) Line 1 – Charges related to the achieved milestone, including, if applicable, summary details of the Change, together with the CCN number;\n\n(B) Line 2 – any credit note(s) to be applied against the invoice;\n\n(C) Line 3 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;\n\n(D) Line 4 – Expenses claimed in accordance with Schedule 15; and\n\n(E) Line 5 – VAT chargeable as applicable."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3A",
+   "label": "2.3(A)",
+   "at": {
+    "start": 2753,
+    "end": 2895,
+    "quote": "(A) Line 1 – Charges related to the achieved milestone, including, if applicable, summary details of the Change, together with the CCN number;"
+   },
+   "parent": "c2.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3B",
+   "label": "2.3(B)",
+   "at": {
+    "start": 2897,
+    "end": 2963,
+    "quote": "(B) Line 2 – any credit note(s) to be applied against the invoice;"
+   },
+   "parent": "c2.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3C",
+   "label": "2.3(C)",
+   "at": {
+    "start": 2965,
+    "end": 3069,
+    "quote": "(C) Line 3 – Miscellaneous Charges as agreed from time to time between the AUTHORITY and the CONTRACTOR;"
+   },
+   "parent": "c2.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3D",
+   "label": "2.3(D)",
+   "at": {
+    "start": 3071,
+    "end": 3136,
+    "quote": "(D) Line 4 – Expenses claimed in accordance with Schedule 15; and"
+   },
+   "parent": "c2.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.3E",
+   "label": "2.3(E)",
+   "at": {
+    "start": 3138,
+    "end": 3180,
+    "quote": "(E) Line 5 – VAT chargeable as applicable."
+   },
+   "parent": "c2.3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.4",
+   "label": "2.4",
+   "at": {
+    "start": 3182,
+    "end": 3499,
+    "quote": "2.4 Where any liquidated damages, gainshare, bonus or any element of the Charges which do not appear to properly fall within the context of one of the above line item headings are payable, then any such element shall be detailed in the Valid Form Invoice in full under an additional and appropriate line item heading."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.5",
+   "label": "2.5",
+   "at": {
+    "start": 3501,
+    "end": 4058,
+    "quote": "2.5 The CONTRACTOR shall only submit invoices to the AUTHORITY denominated in sterling. Notwithstanding the foregoing, if the United Kingdom joins the European Monetary Union (and provided always that the exchange rate for conversion between sterling and the Euro has been fixed), the AUTHORITY shall, at any time thereafter, upon giving three (3) month’s Notice to the CONTRACTOR, be entitled to require the CONTRACTOR at no additional charge to the AUTHORITY to convert the Charges from sterling into Euros in accordance with EC Regulation number 1103/97."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.6",
+   "label": "2.6",
+   "at": {
+    "start": 4060,
+    "end": 4299,
+    "quote": "2.6 The CONTRACTOR may claim interest on any late payments under this Schedule 16 (other than any payment withheld under paragraph 3 below) under the Late Payment of Commercial Debts Act 1998.\n\nSchedule 16: Invoicing and Payment Procedures"
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.7",
+   "label": "2.7",
+   "at": {
+    "start": 4301,
+    "end": 4541,
+    "quote": "2.7 In addition to submitting a Valid Form Invoice for an Invoice Period and/or submitting a Valid Form Invoice for Charges invoiced on the achievement of a milestone, the CONTRACTOR shall submit to the AUTHORITY an Invoice Generation Pack."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8",
+   "label": "2.8",
+   "at": {
+    "start": 4543,
+    "end": 5739,
+    "quote": "2.8 The Invoice Generation Pack is not to operate as an invoice for payment but rather as an appropriate and relevant information bundle to enable the AUTHORITY to verify that the information used to generate the Charges is accurate and conforms to the charging model detailed in Schedule 15 (Charges) and a detailed breakdown of Miscellaneous Charges, Expenses and Credit Notes. The contents of the Invoice Generation Pack shall be further agreed by the Parties during Transition and shall include at least the following elements:\n\n(A) Valid Form Invoice;\n\n(B) details of any expenses and miscellaneous costs;\n\n(C) Service Levels achieved during the Invoice Period and cumulative for the Year;\n\n(D) KPIs achieved during the Invoice Period and cumulative for the Year;\n\n(E) reconciliation of Service Credits (if applicable);\n\n(F) milestones statement for Ad Hoc Projects Services and Development Services;\n\n(G) number of Maintenance Releases during the Invoice Period and cumulative for the Year;\n\n(H) number of Service Builds during the Invoice Period and cumulative for the Year;\n\n(I) bonus pot calculator;\n\n(1) Continuous Improvement;\n\n(2) gainshare; and\n\n(3) adjustments of bonus pot for LDs."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8A",
+   "label": "2.8(A)",
+   "at": {
+    "start": 5076,
+    "end": 5099,
+    "quote": "(A) Valid Form Invoice;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8B",
+   "label": "2.8(B)",
+   "at": {
+    "start": 5101,
+    "end": 5153,
+    "quote": "(B) details of any expenses and miscellaneous costs;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8C",
+   "label": "2.8(C)",
+   "at": {
+    "start": 5155,
+    "end": 5237,
+    "quote": "(C) Service Levels achieved during the Invoice Period and cumulative for the Year;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8D",
+   "label": "2.8(D)",
+   "at": {
+    "start": 5239,
+    "end": 5311,
+    "quote": "(D) KPIs achieved during the Invoice Period and cumulative for the Year;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8E",
+   "label": "2.8(E)",
+   "at": {
+    "start": 5313,
+    "end": 5367,
+    "quote": "(E) reconciliation of Service Credits (if applicable);"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8F",
+   "label": "2.8(F)",
+   "at": {
+    "start": 5369,
+    "end": 5448,
+    "quote": "(F) milestones statement for Ad Hoc Projects Services and Development Services;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8G",
+   "label": "2.8(G)",
+   "at": {
+    "start": 5450,
+    "end": 5539,
+    "quote": "(G) number of Maintenance Releases during the Invoice Period and cumulative for the Year;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8H",
+   "label": "2.8(H)",
+   "at": {
+    "start": 5541,
+    "end": 5624,
+    "quote": "(H) number of Service Builds during the Invoice Period and cumulative for the Year;"
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8I",
+   "label": "2.8(I)",
+   "at": {
+    "start": 5626,
+    "end": 5739,
+    "quote": "(I) bonus pot calculator;\n\n(1) Continuous Improvement;\n\n(2) gainshare; and\n\n(3) adjustments of bonus pot for LDs."
+   },
+   "parent": "c2.8",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8I1",
+   "label": "2.8(I)(1)",
+   "at": {
+    "start": 5653,
+    "end": 5680,
+    "quote": "(1) Continuous Improvement;"
+   },
+   "parent": "c2.8I",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8I2",
+   "label": "2.8(I)(2)",
+   "at": {
+    "start": 5682,
+    "end": 5700,
+    "quote": "(2) gainshare; and"
+   },
+   "parent": "c2.8I",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.8I3",
+   "label": "2.8(I)(3)",
+   "at": {
+    "start": 5702,
+    "end": 5739,
+    "quote": "(3) adjustments of bonus pot for LDs."
+   },
+   "parent": "c2.8I",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.9",
+   "label": "2.9",
+   "at": {
+    "start": 5741,
+    "end": 5895,
+    "quote": "2.9 The AUTHORITY shall be entitled to reject any invoice received from the CONTRACTOR, which is not a Valid Form Invoice with an Invoice Generation Pack."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.10",
+   "label": "2.10",
+   "at": {
+    "start": 5897,
+    "end": 6136,
+    "quote": "2.10 The AUTHORITY shall use all reasonable endeavours to notify the CONTRACTOR of the reason for rejection of any invoice by the AUTHORITY within five (5) Working Days of the date of receipt of the invalid invoice in writing or by e-mail."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c2.11",
+   "label": "2.11",
+   "at": {
+    "start": 6138,
+    "end": 6459,
+    "quote": "2.11 The AUTHORITY will authorise a Valid Form Invoice provided that it meets the format described at paragraphs 2.2 or 2.3 above. Subject to this paragraph 2.11 and paragraph\n\n3.2 below, the AUTHORITY shall make payment in full to the CONTRACTOR within thirty\n\n(30) days of the date of receipt of the Valid Form Invoice."
+   },
+   "parent": "c2",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Invoice Dispute Resolution",
+   "at": {
+    "start": 6461,
+    "end": 8422,
+    "quote": "3. Invoice Dispute Resolution\n\n3.1 The AUTHORITY must raise any issues or discrepancies arising from an invoice in writing or by e-mail with the CONTRACTOR within five (5) Working Days from the date of receipt of the Invoice Generation Pack. Any such issues and discrepancies raised by the AUTHORITY shall be discussed with the CONTRACTOR and the Parties shall use their Schedule 16: Invoicing and Payment Procedures reasonable endeavours to resolve any such issues and discrepancies in good faith within three (3) Working Days of the AUTHORITY raising the issue or discrepancy.\n\n3.2 Any resultant changes required to the Charges invoiced in relation to an Invoice Period and agreed by the Parties as a result of paragraph 3.1 above will be corrected and the Valid Form Invoice and Invoice Generation Pack resubmitted.\n\n3.3 If any issue or discrepancy remains unresolved, the AUTHORITY shall have the right to withhold from the payment of the invoice the amount which has remained in dispute. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy.\n\n3.4 In relation to an invoice based on achievement of milestone, the AUTHORITY may withhold payment for any element of the Charges which it reasonably believes to be incorrect or unsubstantiated whilst paying the balance of the invoice. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy.\n\n3.5 Where it is subsequently agreed or determined that the amount in dispute is payable by the AUTHORITY then the AUTHORITY will pay such amount within thirty (30) days of the date of such agreement or determination.\n\n3.6 Notwithstanding paragraph 3.1 above, where Service Credits and/or gainshare have been agreed between the Parties in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges) then these cannot be amended."
+   },
+   "parent": "s16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.1",
+   "label": "3.1",
+   "at": {
+    "start": 6492,
+    "end": 7039,
+    "quote": "3.1 The AUTHORITY must raise any issues or discrepancies arising from an invoice in writing or by e-mail with the CONTRACTOR within five (5) Working Days from the date of receipt of the Invoice Generation Pack. Any such issues and discrepancies raised by the AUTHORITY shall be discussed with the CONTRACTOR and the Parties shall use their Schedule 16: Invoicing and Payment Procedures reasonable endeavours to resolve any such issues and discrepancies in good faith within three (3) Working Days of the AUTHORITY raising the issue or discrepancy."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.2",
+   "label": "3.2",
+   "at": {
+    "start": 7041,
+    "end": 7279,
+    "quote": "3.2 Any resultant changes required to the Charges invoiced in relation to an Invoice Period and agreed by the Parties as a result of paragraph 3.1 above will be corrected and the Valid Form Invoice and Invoice Generation Pack resubmitted."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.3",
+   "label": "3.3",
+   "at": {
+    "start": 7281,
+    "end": 7586,
+    "quote": "3.3 If any issue or discrepancy remains unresolved, the AUTHORITY shall have the right to withhold from the payment of the invoice the amount which has remained in dispute. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.4",
+   "label": "3.4",
+   "at": {
+    "start": 7588,
+    "end": 7957,
+    "quote": "3.4 In relation to an invoice based on achievement of milestone, the AUTHORITY may withhold payment for any element of the Charges which it reasonably believes to be incorrect or unsubstantiated whilst paying the balance of the invoice. The Parties shall use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.5",
+   "label": "3.5",
+   "at": {
+    "start": 7959,
+    "end": 8175,
+    "quote": "3.5 Where it is subsequently agreed or determined that the amount in dispute is payable by the AUTHORITY then the AUTHORITY will pay such amount within thirty (30) days of the date of such agreement or determination."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c3.6",
+   "label": "3.6",
+   "at": {
+    "start": 8177,
+    "end": 8422,
+    "quote": "3.6 Notwithstanding paragraph 3.1 above, where Service Credits and/or gainshare have been agreed between the Parties in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges) then these cannot be amended."
+   },
+   "parent": "c3",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Service Credits",
+   "at": {
+    "start": 8424,
+    "end": 9212,
+    "quote": "4. Service Credits\n\n4.1 The Service Credits for each Invoice Period will be calculated in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges).\n\n4.2 If Service Credits are payable the CONTRACTOR shall deduct the amount of the Service Credits from the Charges otherwise due in respect of the next following Invoice Period or any other period agreed with the AUTHORITY.\n\n4.3 The validation of the Service Credit calculation shall not delay the payment of a Valid Form Invoice. The AUTHORITY shall pay the amount invoiced and any changes to that amount as a result of the validation of the Service Credit calculation will be dealt with by way of credit notes or as an additional invoice within 30 days of receipt of the initial Valid Form Invoices."
+   },
+   "parent": "s16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.1",
+   "label": "4.1",
+   "at": {
+    "start": 8444,
+    "end": 8610,
+    "quote": "4.1 The Service Credits for each Invoice Period will be calculated in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges)."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.2",
+   "label": "4.2",
+   "at": {
+    "start": 8612,
+    "end": 8834,
+    "quote": "4.2 If Service Credits are payable the CONTRACTOR shall deduct the amount of the Service Credits from the Charges otherwise due in respect of the next following Invoice Period or any other period agreed with the AUTHORITY."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c4.3",
+   "label": "4.3",
+   "at": {
+    "start": 8836,
+    "end": 9212,
+    "quote": "4.3 The validation of the Service Credit calculation shall not delay the payment of a Valid Form Invoice. The AUTHORITY shall pay the amount invoiced and any changes to that amount as a result of the validation of the Service Credit calculation will be dealt with by way of credit notes or as an additional invoice within 30 days of receipt of the initial Valid Form Invoices."
+   },
+   "parent": "c4",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Other Adjustments",
+   "at": {
+    "start": 9214,
+    "end": 9579,
+    "quote": "5. Other Adjustments\n\n5.1 The AUTHORITY and the CONTRACTOR will agree any invoicing adjustments at the monthly meetings of Operations Board (as defined in Schedule 13 Governance & Reporting). Each Party will take into account and agree a reconciliation of liquidated damages, Service Credits and any extra expenditures incurred during the provision of the Services."
+   },
+   "parent": "s16",
+   "found_by": "ab"
+  },
+  {
+   "id": "c5.1",
+   "label": "5.1",
+   "at": {
+    "start": 9236,
+    "end": 9579,
+    "quote": "5.1 The AUTHORITY and the CONTRACTOR will agree any invoicing adjustments at the monthly meetings of Operations Board (as defined in Schedule 13 Governance & Reporting). Each Party will take into account and agree a reconciliation of liquidated damages, Service Credits and any extra expenditures incurred during the provision of the Services."
+   },
+   "parent": "c5",
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "CONTRACTOR",
+   "kind": "company",
+   "role": "CONTRACTOR",
+   "at": {
+    "start": 68,
+    "end": 78,
+    "quote": "CONTRACTOR"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 68,
+     "end": 78,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 1269,
+     "end": 1279,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 1969,
+     "end": 1979,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 3058,
+     "end": 3068,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 3509,
+     "end": 3519,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 3871,
+     "end": 3881,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 3910,
+     "end": 3920,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 4068,
+     "end": 4078,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 4473,
+     "end": 4483,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 5817,
+     "end": 5827,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 5966,
+     "end": 5976,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 6374,
+     "end": 6384,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 6606,
+     "end": 6616,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 6789,
+     "end": 6799,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 8651,
+     "end": 8661,
+     "quote": "CONTRACTOR"
+    },
+    {
+     "start": 9262,
+     "end": 9272,
+     "quote": "CONTRACTOR"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "AUTHORITY",
+   "kind": "public_body",
+   "role": "AUTHORITY",
+   "at": {
+    "start": 630,
+    "end": 639,
+    "quote": "AUTHORITY"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 630,
+     "end": 639,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 1951,
+     "end": 1960,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 3040,
+     "end": 3049,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 3554,
+     "end": 3563,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 3786,
+     "end": 3795,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 3952,
+     "end": 3961,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 4504,
+     "end": 4513,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 4694,
+     "end": 4703,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 5749,
+     "end": 5758,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 5906,
+     "end": 5915,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6027,
+     "end": 6036,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6147,
+     "end": 6156,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6330,
+     "end": 6339,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6500,
+     "end": 6509,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6751,
+     "end": 6760,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 6996,
+     "end": 7005,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 7337,
+     "end": 7346,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 7657,
+     "end": 7666,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 8054,
+     "end": 8063,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 8073,
+     "end": 8082,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 8824,
+     "end": 8833,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 8946,
+     "end": 8955,
+     "quote": "AUTHORITY"
+    },
+    {
+     "start": 9244,
+     "end": 9253,
+     "quote": "AUTHORITY"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 300,
+    "end": 314,
+    "quote": "Invoice Period"
+   },
+   "meaning": {
+    "start": 287,
+    "end": 297,
+    "quote": "each month"
+   },
+   "uses": [
+    {
+     "start": 300,
+     "end": 314,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 359,
+     "end": 373,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 531,
+     "end": 545,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 910,
+     "end": 924,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 1114,
+     "end": 1128,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 1332,
+     "end": 1346,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 1387,
+     "end": 1401,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 1807,
+     "end": 1821,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 2069,
+     "end": 2083,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 2162,
+     "end": 2176,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 2224,
+     "end": 2238,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 4359,
+     "end": 4373,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 5194,
+     "end": 5208,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 5268,
+     "end": 5282,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 5496,
+     "end": 5510,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 5581,
+     "end": 5595,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 7118,
+     "end": 7132,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 8477,
+     "end": 8491,
+     "quote": "Invoice Period"
+    },
+    {
+     "start": 8773,
+     "end": 8787,
+     "quote": "Invoice Period"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 553,
+    "end": 571,
+    "quote": "Valid Form Invoice"
+   },
+   "meaning": {
+    "start": 589,
+    "end": 792,
+    "quote": "an invoice produced and submitted to the AUTHORITY strictly in accordance with this Schedule 16 (Invoicing and Payment Procedures) and the procedures relating to Charges detailed in Schedule 15 (Charges)"
+   },
+   "uses": [
+    {
+     "start": 186,
+     "end": 204,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 505,
+     "end": 523,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 553,
+     "end": 571,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 884,
+     "end": 902,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 2410,
+     "end": 2428,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 3418,
+     "end": 3436,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 4333,
+     "end": 4351,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 4394,
+     "end": 4412,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 5080,
+     "end": 5098,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 5844,
+     "end": 5862,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 6174,
+     "end": 6192,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 6440,
+     "end": 6458,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 7220,
+     "end": 7238,
+     "quote": "Valid Form Invoice"
+    },
+    {
+     "start": 8922,
+     "end": 8940,
+     "quote": "Valid Form Invoice"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 9337,
+    "end": 9353,
+    "quote": "Operations Board"
+   },
+   "meaning": {
+    "start": 9355,
+    "end": 9403,
+    "quote": "as defined in Schedule 13 Governance & Reporting"
+   },
+   "note": "Defined in a schedule that isn't attached.",
+   "uses": [
+    {
+     "start": 9337,
+     "end": 9353,
+     "quote": "Operations Board"
+    }
+   ],
+   "found_by": "a"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3186,
+    "end": 3369,
+    "quote": "Where any liquidated damages, gainshare, bonus or any element of the Charges which do not appear to properly fall within the context of one of the above line item headings are payable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 3620,
+    "end": 3675,
+    "quote": "if the United Kingdom joins the European Monetary Union"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 3681,
+    "end": 3779,
+    "quote": "provided always that the exchange rate for conversion between sterling and the Euro has been fixed"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "exception",
+   "at": {
+    "start": 4143,
+    "end": 4198,
+    "quote": "other than any payment withheld under paragraph 3 below"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6193,
+    "end": 6267,
+    "quote": "provided that it meets the format described at paragraphs 2.2 or 2.3 above"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 7285,
+    "end": 7331,
+    "quote": "If any issue or discrepancy remains unresolved"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 7592,
+    "end": 7651,
+    "quote": "In relation to an invoice based on achievement of milestone"
+   },
+   "note": "Says which invoices the right covers.",
+   "found_by": "a"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 7963,
+    "end": 8063,
+    "quote": "Where it is subsequently agreed or determined that the amount in dispute is payable by the AUTHORITY"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 8218,
+    "end": 8392,
+    "quote": "where Service Credits and/or gainshare have been agreed between the Parties in accordance with Schedule 4 (KPIs, Service Levels and Service Credits) and Schedule 15 (Charges)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 8616,
+    "end": 8646,
+    "quote": "If Service Credits are payable"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "duration",
+   "value": "3",
+   "unit": "month",
+   "role": "notice",
+   "at": {
+    "start": 3839,
+    "end": 3856,
+    "quote": "three (3) month’s"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 6044,
+    "end": 6065,
+    "quote": "five (5) Working Days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 6392,
+    "end": 6409,
+    "quote": "thirty\n\n(30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "5",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 6624,
+    "end": 6645,
+    "quote": "five (5) Working Days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "3",
+   "unit": "business_day",
+   "role": "deadline",
+   "at": {
+    "start": 6966,
+    "end": 6988,
+    "quote": "three (3) Working Days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 8111,
+    "end": 8127,
+    "quote": "thirty (30) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "30",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 9158,
+    "end": 9165,
+    "quote": "30 days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "on",
+   "anchor": {
+    "start": 280,
+    "end": 297,
+    "quote": "end of each month"
+   },
+   "at": {
+    "start": 273,
+    "end": 297,
+    "quote": "at the end of each month"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "anchor": {
+    "start": 470,
+    "end": 499,
+    "quote": "achievement of that milestone"
+   },
+   "at": {
+    "start": 465,
+    "end": 499,
+    "quote": "upon achievement of that milestone"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "at_least_before",
+   "times": [
+    "t1"
+   ],
+   "at": {
+    "start": 3827,
+    "end": 3863,
+    "quote": "upon giving three (3) month’s Notice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "times": [
+    "t2"
+   ],
+   "anchor": {
+    "start": 6073,
+    "end": 6111,
+    "quote": "date of receipt of the invalid invoice"
+   },
+   "at": {
+    "start": 6037,
+    "end": 6111,
+    "quote": "within five (5) Working Days of the date of receipt of the invalid invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "within",
+   "times": [
+    "t3"
+   ],
+   "anchor": {
+    "start": 6417,
+    "end": 6458,
+    "quote": "date of receipt of the Valid Form Invoice"
+   },
+   "at": {
+    "start": 6385,
+    "end": 6458,
+    "quote": "within thirty\n\n(30) days of the date of receipt of the Valid Form Invoice"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 6655,
+    "end": 6701,
+    "quote": "date of receipt of the Invoice Generation Pack"
+   },
+   "at": {
+    "start": 6617,
+    "end": 6701,
+    "quote": "within five (5) Working Days from the date of receipt of the Invoice Generation Pack"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 6992,
+    "end": 7038,
+    "quote": "the AUTHORITY raising the issue or discrepancy"
+   },
+   "at": {
+    "start": 6959,
+    "end": 7038,
+    "quote": "within three (3) Working Days of the AUTHORITY raising the issue or discrepancy"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "within",
+   "times": [
+    "t6"
+   ],
+   "anchor": {
+    "start": 8135,
+    "end": 8174,
+    "quote": "date of such agreement or determination"
+   },
+   "at": {
+    "start": 8104,
+    "end": 8174,
+    "quote": "within thirty (30) days of the date of such agreement or determination"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l9",
+   "relation": "within",
+   "times": [
+    "t7"
+   ],
+   "anchor": {
+    "start": 9169,
+    "end": 9211,
+    "quote": "receipt of the initial Valid Form Invoices"
+   },
+   "at": {
+    "start": 9151,
+    "end": 9211,
+    "quote": "within 30 days of receipt of the initial Valid Form Invoices"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 79,
+    "end": 84,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 85,
+    "end": 162,
+    "quote": "submit correctly formatted invoices relating to the provision of the Services"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "note": "Items (A) to (C) give the form and timing of one act.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 925,
+    "end": 930,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 931,
+    "end": 1066,
+    "quote": "on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 2609,
+    "end": 2614,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2615,
+    "end": 2750,
+    "quote": "on every occasion contain the following line item headings, followed in each case by an appropriate breakdown of the applicable Charges"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 3393,
+    "end": 3398,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3399,
+    "end": 3498,
+    "quote": "be detailed in the Valid Form Invoice in full under an additional and appropriate line item heading"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 3520,
+    "end": 3525,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 3526,
+    "end": 3587,
+    "quote": "only submit invoices to the AUTHORITY denominated in sterling"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on type: \"shall\" with action \"only submit\"; affirmative shall, not \"shall not\" or \"may only\" / \"shall only submit\" in sterling restricts, like \"may only\": prohibition. LATER Should be: obligation"
+  },
+  {
+   "id": "n7",
+   "type": "right",
+   "trigger": {
+    "start": 3883,
+    "end": 3897,
+    "quote": "be entitled to"
+   },
+   "action": {
+    "start": 3898,
+    "end": 4057,
+    "quote": "require the CONTRACTOR at no additional charge to the AUTHORITY to convert the Charges from sterling into Euros in accordance with EC Regulation number 1103/97"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x2",
+    "x3"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 4079,
+    "end": 4082,
+    "quote": "may"
+   },
+   "action": {
+    "start": 4083,
+    "end": 4141,
+    "quote": "claim interest on any late payments under this Schedule 16"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 4484,
+    "end": 4489,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4490,
+    "end": 4540,
+    "quote": "submit to the AUTHORITY an Invoice Generation Pack"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 5028,
+    "end": 5033,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5034,
+    "end": 5073,
+    "quote": "include at least the following elements"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 5759,
+    "end": 5779,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 5780,
+    "end": 5894,
+    "quote": "reject any invoice received from the CONTRACTOR, which is not a Valid Form Invoice with an Invoice Generation Pack"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 5916,
+    "end": 5921,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 5922,
+    "end": 6135,
+    "quote": "use all reasonable endeavours to notify the CONTRACTOR of the reason for rejection of any invoice by the AUTHORITY within five (5) Working Days of the date of receipt of the invalid invoice in writing or by e-mail"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 6157,
+    "end": 6161,
+    "quote": "will"
+   },
+   "action": {
+    "start": 6162,
+    "end": 6192,
+    "quote": "authorise a Valid Form Invoice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 6340,
+    "end": 6345,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6346,
+    "end": 6384,
+    "quote": "make payment in full to the CONTRACTOR"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 6510,
+    "end": 6514,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6515,
+    "end": 6616,
+    "quote": "raise any issues or discrepancies arising from an invoice in writing or by e-mail with the CONTRACTOR"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 6761,
+    "end": 6766,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6767,
+    "end": 6799,
+    "quote": "be discussed with the CONTRACTOR"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 6816,
+    "end": 6821,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6822,
+    "end": 6958,
+    "quote": "use their Schedule 16: Invoicing and Payment Procedures reasonable endeavours to resolve any such issues and discrepancies in good faith"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "note": "A page header is printed inside the sentence.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 7194,
+    "end": 7198,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7199,
+    "end": 7211,
+    "quote": "be corrected"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Bearer read from who issues the invoice.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 7194,
+    "end": 7198,
+    "quote": "will"
+   },
+   "action": {
+    "start": 7216,
+    "end": 7278,
+    "quote": "the Valid Form Invoice and Invoice Generation Pack resubmitted"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n20",
+   "type": "right",
+   "trigger": {
+    "start": 7347,
+    "end": 7370,
+    "quote": "shall have the right to"
+   },
+   "action": {
+    "start": 7371,
+    "end": 7452,
+    "quote": "withhold from the payment of the invoice the amount which has remained in dispute"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 7466,
+    "end": 7471,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7472,
+    "end": 7585,
+    "quote": "use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "Later readers split on conditions: \"If any issue remains\" governs the withholding sentence; this sentence has none / \"the outstanding issue\" refers back to \"If any issue ... remains unresolved\". Should be: (none)"
+  },
+  {
+   "id": "n22",
+   "type": "right",
+   "trigger": {
+    "start": 7667,
+    "end": 7670,
+    "quote": "may"
+   },
+   "action": {
+    "start": 7671,
+    "end": 7823,
+    "quote": "withhold payment for any element of the Charges which it reasonably believes to be incorrect or unsubstantiated whilst paying the balance of the invoice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 7837,
+    "end": 7842,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7843,
+    "end": 7956,
+    "quote": "use the Escalation Procedure and the Dispute Resolution Procedure to resolve the outstanding issue or discrepancy"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "obligation",
+   "trigger": {
+    "start": 8083,
+    "end": 8087,
+    "quote": "will"
+   },
+   "action": {
+    "start": 8088,
+    "end": 8103,
+    "quote": "pay such amount"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x9"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n25",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8404,
+    "end": 8410,
+    "quote": "cannot"
+   },
+   "action": {
+    "start": 8411,
+    "end": 8421,
+    "quote": "be amended"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x10"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n27",
+   "type": "obligation",
+   "trigger": {
+    "start": 8662,
+    "end": 8667,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8668,
+    "end": 8833,
+    "quote": "deduct the amount of the Service Credits from the Charges otherwise due in respect of the next following Invoice Period or any other period agreed with the AUTHORITY"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n28",
+   "type": "prohibition",
+   "trigger": {
+    "start": 8889,
+    "end": 8898,
+    "quote": "shall not"
+   },
+   "action": {
+    "start": 8899,
+    "end": 8940,
+    "quote": "delay the payment of a Valid Form Invoice"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n29",
+   "type": "obligation",
+   "trigger": {
+    "start": 8956,
+    "end": 8961,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8962,
+    "end": 8985,
+    "quote": "pay the amount invoiced"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n30",
+   "type": "obligation",
+   "trigger": {
+    "start": 9081,
+    "end": 9085,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9086,
+    "end": 9150,
+    "quote": "be dealt with by way of credit notes or as an additional invoice"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l9"
+   ],
+   "note": "Bearer read from who issues invoices and credit notes.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n31",
+   "type": "obligation",
+   "trigger": {
+    "start": 9417,
+    "end": 9421,
+    "quote": "will"
+   },
+   "action": {
+    "start": 9422,
+    "end": 9578,
+    "quote": "take into account and agree a reconciliation of liquidated damages, Service Credits and any extra expenditures incurred during the provision of the Services"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab",
+   "disputed": "'Each Party will take into account and agree a reconciliation' is an agreement to agree, which the rulings treat as not a norm. Should be: no norm"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "s16"
+   ],
+   "at": {
+    "start": 668,
+    "end": 684,
+    "quote": "this Schedule 16"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "at": {
+    "start": 771,
+    "end": 782,
+    "quote": "Schedule 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "subject_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": {
+    "start": 810,
+    "end": 823,
+    "quote": "paragraph 2.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "at": {
+    "start": 2031,
+    "end": 2042,
+    "quote": "Schedule 15"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r5",
+   "relation": "subject_to",
+   "targets": [
+    "c2.4"
+   ],
+   "at": {
+    "start": 2374,
+    "end": 2387,
+    "quote": "paragraph 2.4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "at": {
+    "start": 3120,
+    "end": 3131,
+    "quote": "Schedule 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "targets": [
+    "s16"
+   ],
+   "at": {
+    "start": 4125,
+    "end": 4141,
+    "quote": "this Schedule 16"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "targets": [
+    "c3"
+   ],
+   "at": {
+    "start": 4181,
+    "end": 4192,
+    "quote": "paragraph 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "at": {
+    "start": 4823,
+    "end": 4834,
+    "quote": "Schedule 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c2.2",
+    "c2.3"
+   ],
+   "at": {
+    "start": 6240,
+    "end": 6261,
+    "quote": "paragraphs 2.2 or 2.3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "subject_to",
+   "targets": [
+    "c2.11"
+   ],
+   "at": {
+    "start": 6280,
+    "end": 6299,
+    "quote": "this paragraph 2.11"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "subject_to",
+   "targets": [
+    "c3.2"
+   ],
+   "at": {
+    "start": 6304,
+    "end": 6318,
+    "quote": "paragraph\n\n3.2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 7174,
+    "end": 7187,
+    "quote": "paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "notwithstanding",
+   "targets": [
+    "c3.1"
+   ],
+   "at": {
+    "start": 8197,
+    "end": 8210,
+    "quote": "paragraph 3.1"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "at": {
+    "start": 8313,
+    "end": 8323,
+    "quote": "Schedule 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "at": {
+    "start": 8371,
+    "end": 8382,
+    "quote": "Schedule 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "at": {
+    "start": 8530,
+    "end": 8540,
+    "quote": "Schedule 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "at": {
+    "start": 8588,
+    "end": 8599,
+    "quote": "Schedule 15"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "at": {
+    "start": 9369,
+    "end": 9380,
+    "quote": "Schedule 13"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n14",
+   "norm": "n8",
+   "at": {
+    "start": 4101,
+    "end": 4141,
+    "quote": "any late payments under this Schedule 16"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "duty",
+   "duty": "n24",
+   "norm": "n8",
+   "at": {
+    "start": 4101,
+    "end": 4141,
+    "quote": "any late payments under this Schedule 16"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n29",
+   "norm": "n8",
+   "at": {
+    "start": 4101,
+    "end": 4141,
+    "quote": "any late payments under this Schedule 16"
+   },
+   "found_by": "settling"
+  },
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n11",
+   "at": {
+    "start": 5829,
+    "end": 5894,
+    "quote": "which is not a Valid Form Invoice with an Invoice Generation Pack"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "duty": "n9",
+   "norm": "n11",
+   "at": {
+    "start": 5829,
+    "end": 5894,
+    "quote": "which is not a Valid Form Invoice with an Invoice Generation Pack"
+   },
+   "found_by": "b"
+  }
+ ]
+}

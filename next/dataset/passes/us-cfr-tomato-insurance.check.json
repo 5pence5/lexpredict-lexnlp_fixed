@@ -1,0 +1,32 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.5",
+ "shown": 182,
+ "not_shown": [
+  "a24",
+  "a35",
+  "n13",
+  "n8",
+  "n9",
+  "r25",
+  "r28",
+  "r31",
+  "t2",
+  "t9",
+  "x9"
+ ],
+ "disputed": {
+  "t7": {
+   "why": "'three previous crop years' can be read as 3 years, but no value or unit is given.",
+   "should": "3 year"
+  },
+  "t8": {
+   "why": "'three previous crop years' can be read as 3 years, but no value or unit is given.",
+   "should": "3 year"
+  },
+  "n1": {
+   "why": "'you may select only one coverage level' works as a limit ('may only'), which the guide treats as a prohibition.",
+   "should": "prohibition"
+  }
+ }
+}

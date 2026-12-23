@@ -96,6 +96,7 @@
     "quote": "NETGEAR, Inc."
    },
    "note": "Called Vendor in the second amendment",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 90,
@@ -186,6 +187,7 @@
    "not_in": [
     "Distributor Agreement"
    ],
+   "standing": "contracting",
    "mentions": [
     {
      "start": 170,
@@ -424,7 +426,43 @@
     "end": 325,
     "quote": "a Distributor Agreement"
    },
-   "uses": [],
+   "uses": [
+    {
+     "start": 316,
+     "end": 325,
+     "quote": "Agreement"
+    },
+    {
+     "start": 328,
+     "end": 337,
+     "quote": "Agreement"
+    },
+    {
+     "start": 413,
+     "end": 422,
+     "quote": "Agreement"
+    },
+    {
+     "start": 535,
+     "end": 544,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1012,
+     "end": 1021,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3629,
+     "end": 3638,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3700,
+     "end": 3709,
+     "quote": "Agreement"
+    }
+   ],
    "found_by": "ab"
   },
   {
@@ -577,31 +615,6 @@
    },
    "uses": [
     {
-     "start": 316,
-     "end": 325,
-     "quote": "Agreement"
-    },
-    {
-     "start": 328,
-     "end": 337,
-     "quote": "Agreement"
-    },
-    {
-     "start": 413,
-     "end": 422,
-     "quote": "Agreement"
-    },
-    {
-     "start": 535,
-     "end": 544,
-     "quote": "Agreement"
-    },
-    {
-     "start": 1012,
-     "end": 1021,
-     "quote": "Agreement"
-    },
-    {
      "start": 2085,
      "end": 2094,
      "quote": "Agreement"
@@ -619,16 +632,6 @@
     {
      "start": 3420,
      "end": 3429,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3629,
-     "end": 3638,
-     "quote": "Agreement"
-    },
-    {
-     "start": 3700,
-     "end": 3709,
      "quote": "Agreement"
     }
    ],
@@ -834,22 +837,6 @@
     "l1"
    ],
    "note": "Exclusivity: the duty not to appoint others falls on NETGEAR",
-   "found_by": "ab"
-  },
-  {
-   "id": "n2",
-   "type": "obligation",
-   "trigger": {
-    "start": 958,
-    "end": 963,
-    "quote": "shall"
-   },
-   "action": {
-    "start": 964,
-    "end": 1035,
-    "quote": "be attached to          and made a part of this Agreement as Exhibit 4a"
-   },
-   "note": "Passive; the text does not say who attaches the plan",
    "found_by": "ab"
   },
   {

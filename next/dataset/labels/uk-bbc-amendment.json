@@ -1,0 +1,3907 @@
+{
+ "format": "1.0",
+ "id": "uk-bbc-amendment",
+ "language": "en",
+ "title": "Agreement between the Culture Secretary and the BBC amending the 2016 Framework Agreement (CP 682)",
+ "jurisdiction": "UK",
+ "kind": "executed",
+ "type": "amendment",
+ "split": "dev",
+ "group": "bbc-amendment",
+ "publisher": "Department for Digital, Culture, Media and Sport",
+ "page": "https://www.gov.uk/government/publications/bbc-charter-and-framework-agreement",
+ "url": "https://assets.publishing.service.gov.uk/media/628dea60e90e071f6af14658/E02743849_CP_682_Web_Accessible.pdf",
+ "licence": "OGL-UK-3.0",
+ "retrieved": "2026-12-23",
+ "sha256": "17b44df47abcd9842adcf9f4f7bd3d371031b091bbf805b56441349336f66db6",
+ "guide": "1.3",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "i",
+   "label": "INTRODUCTION",
+   "heading": "INTRODUCTION",
+   "at": {
+    "start": 4105,
+    "end": 4433,
+    "quote": "INTRODUCTION\n\n1. Status of this Agreement and commencement\n\n• This is a Framework Agreement made for the purposes of the Charter and amends the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016 (“the 2016 Agreement”).\n\n• The provisions of this Agreement will take effect on the date it is made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Status of this Agreement and commencement",
+   "parent": "i",
+   "at": {
+    "start": 4119,
+    "end": 4433,
+    "quote": "1. Status of this Agreement and commencement\n\n• This is a Framework Agreement made for the purposes of the Charter and amends the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016 (“the 2016 Agreement”).\n\n• The provisions of this Agreement will take effect on the date it is made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "am",
+   "label": "AMENDMENTS TO THE 2016 AGREEMENT",
+   "heading": "AMENDMENTS TO THE 2016 AGREEMENT",
+   "at": {
+    "start": 4435,
+    "end": 5267,
+    "quote": "AMENDMENTS TO THE 2016 AGREEMENT\n\n2. Amendments\n\n• Subject to sub-paragraph (3), the 2016 Agreement is amended as specified by clauses 3 to 6 of this Agreement.\n\n• The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on progress the BBC has made towards the matters in paragraphs 2, 5A to 5C and 16 to 18 of Schedule 3 to the 2016 Agreement as amended by this Agreement.\n\n• The matters set out in this Agreement are subject to the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation (the “enabling measures”); and the Secretary of State will seek to secure, and the BBC will support the securing of, the enabling measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Amendments",
+   "parent": "am",
+   "at": {
+    "start": 4469,
+    "end": 5267,
+    "quote": "2. Amendments\n\n• Subject to sub-paragraph (3), the 2016 Agreement is amended as specified by clauses 3 to 6 of this Agreement.\n\n• The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on progress the BBC has made towards the matters in paragraphs 2, 5A to 5C and 16 to 18 of Schedule 3 to the 2016 Agreement as amended by this Agreement.\n\n• The matters set out in this Agreement are subject to the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation (the “enabling measures”); and the Secretary of State will seek to secure, and the BBC will support the securing of, the enabling measures."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h3",
+   "label": "BBC content",
+   "heading": "BBC content",
+   "at": {
+    "start": 5269,
+    "end": 6001,
+    "quote": "BBC content\n\n3. Fairness, due impartiality, due accuracy, and editorial integrity\n\n• Paragraph 2 of Schedule 3 to the 2016 Agreement is amended as follows.\n\n• For sub-paragraph (1) substitute—\n\n“(1) The Board must—\n\n(a) oversee, set, review and publish plans and guidelines designed to secure appropriate standards in the content of the UK Public Services;\n\n(b) ensure in particular that any such guidelines set appropriate standards to secure the fairness, due impartiality, due accuracy and editorial integrity of the content of the UK Public Services;\n\n(c) be responsible for assessing the BBC’s performance on the timely delivery of those plans and guidelines.\n\n(1A) The BBC must observe guidelines set under sub-paragraph (1)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Fairness, due impartiality, due accuracy, and editorial integrity",
+   "parent": "h3",
+   "at": {
+    "start": 5282,
+    "end": 6001,
+    "quote": "3. Fairness, due impartiality, due accuracy, and editorial integrity\n\n• Paragraph 2 of Schedule 3 to the 2016 Agreement is amended as follows.\n\n• For sub-paragraph (1) substitute—\n\n“(1) The Board must—\n\n(a) oversee, set, review and publish plans and guidelines designed to secure appropriate standards in the content of the UK Public Services;\n\n(b) ensure in particular that any such guidelines set appropriate standards to secure the fairness, due impartiality, due accuracy and editorial integrity of the content of the UK Public Services;\n\n(c) be responsible for assessing the BBC’s performance on the timely delivery of those plans and guidelines.\n\n(1A) The BBC must observe guidelines set under sub-paragraph (1)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1",
+   "label": "3(1)",
+   "parent": "c3",
+   "at": {
+    "start": 5464,
+    "end": 5933,
+    "quote": "(1) The Board must—\n\n(a) oversee, set, review and publish plans and guidelines designed to secure appropriate standards in the content of the UK Public Services;\n\n(b) ensure in particular that any such guidelines set appropriate standards to secure the fairness, due impartiality, due accuracy and editorial integrity of the content of the UK Public Services;\n\n(c) be responsible for assessing the BBC’s performance on the timely delivery of those plans and guidelines."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1a",
+   "label": "3(1)(a)",
+   "parent": "q1",
+   "at": {
+    "start": 5485,
+    "end": 5625,
+    "quote": "(a) oversee, set, review and publish plans and guidelines designed to secure appropriate standards in the content of the UK Public Services;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1b",
+   "label": "3(1)(b)",
+   "parent": "q1",
+   "at": {
+    "start": 5627,
+    "end": 5823,
+    "quote": "(b) ensure in particular that any such guidelines set appropriate standards to secure the fairness, due impartiality, due accuracy and editorial integrity of the content of the UK Public Services;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1c",
+   "label": "3(1)(c)",
+   "parent": "q1",
+   "at": {
+    "start": 5825,
+    "end": 5933,
+    "quote": "(c) be responsible for assessing the BBC’s performance on the timely delivery of those plans and guidelines."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "q1A",
+   "label": "3(1A)",
+   "parent": "c3",
+   "at": {
+    "start": 5935,
+    "end": 6001,
+    "quote": "(1A) The BBC must observe guidelines set under sub-paragraph (1)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h4",
+   "label": "Shifting the BBC’s creative focus",
+   "heading": "Shifting the BBC’s creative focus",
+   "at": {
+    "start": 6003,
+    "end": 10027,
+    "quote": "Shifting the BBC’s creative focus\n\n4. Across the UK\n\nIn Schedule 3 to the 2016 Agreement, after paragraph 5 insert—\n\n“5A. The BBC’s creative focus\n\n(1) The BBC must use its best endeavours to deliver the “across the UK objective” by the end of the Charter period.\n\n(2) In this paragraph, the BBC’s “across the UK objective” means the objective of enabling more of the creative focus and creative decision- making of the BBC to represent the whole of the UK and to secure (amongst other things) that—\n\n(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and\n\n(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK.\n\n(3) The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on the BBC’s progress in the year covered by the report towards achieving its across the UK objective.\n\n5B. Further provision about TV network programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 60% of its expenditure on relevant TV programmes made in the United Kingdom is referable to programme production at different production centres outside the M25 area.\n\n(2) For these purposes— “expenditure”, in relation to a programme, means expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n“relevant TV programmes” means network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.\n\n5C. Audio programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 50% of its relevant expenditure on network radio programmes and music (taken together) is referable to different centres outside the M25 area.\n\n(2) For these purposes—\n\n“expenditure” means expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Across the UK",
+   "parent": "h4",
+   "at": {
+    "start": 6038,
+    "end": 10027,
+    "quote": "4. Across the UK\n\nIn Schedule 3 to the 2016 Agreement, after paragraph 5 insert—\n\n“5A. The BBC’s creative focus\n\n(1) The BBC must use its best endeavours to deliver the “across the UK objective” by the end of the Charter period.\n\n(2) In this paragraph, the BBC’s “across the UK objective” means the objective of enabling more of the creative focus and creative decision- making of the BBC to represent the whole of the UK and to secure (amongst other things) that—\n\n(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and\n\n(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK.\n\n(3) The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on the BBC’s progress in the year covered by the report towards achieving its across the UK objective.\n\n5B. Further provision about TV network programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 60% of its expenditure on relevant TV programmes made in the United Kingdom is referable to programme production at different production centres outside the M25 area.\n\n(2) For these purposes— “expenditure”, in relation to a programme, means expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n“relevant TV programmes” means network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.\n\n5C. Audio programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 50% of its relevant expenditure on network radio programmes and music (taken together) is referable to different centres outside the M25 area.\n\n(2) For these purposes—\n\n“expenditure” means expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A",
+   "label": "5A",
+   "heading": "The BBC’s creative focus",
+   "parent": "c4",
+   "at": {
+    "start": 6121,
+    "end": 7020,
+    "quote": "5A. The BBC’s creative focus\n\n(1) The BBC must use its best endeavours to deliver the “across the UK objective” by the end of the Charter period.\n\n(2) In this paragraph, the BBC’s “across the UK objective” means the objective of enabling more of the creative focus and creative decision- making of the BBC to represent the whole of the UK and to secure (amongst other things) that—\n\n(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and\n\n(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK.\n\n(3) The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on the BBC’s progress in the year covered by the report towards achieving its across the UK objective."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A_1",
+   "label": "5A(1)",
+   "parent": "s5A",
+   "at": {
+    "start": 6151,
+    "end": 6266,
+    "quote": "(1) The BBC must use its best endeavours to deliver the “across the UK objective” by the end of the Charter period."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A_2",
+   "label": "5A(2)",
+   "parent": "s5A",
+   "at": {
+    "start": 6268,
+    "end": 6795,
+    "quote": "(2) In this paragraph, the BBC’s “across the UK objective” means the objective of enabling more of the creative focus and creative decision- making of the BBC to represent the whole of the UK and to secure (amongst other things) that—\n\n(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and\n\n(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A_2_a",
+   "label": "5A(2)(a)",
+   "parent": "s5A_2",
+   "at": {
+    "start": 6504,
+    "end": 6672,
+    "quote": "(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A_2_b",
+   "label": "5A(2)(b)",
+   "parent": "s5A_2",
+   "at": {
+    "start": 6674,
+    "end": 6795,
+    "quote": "(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5A_3",
+   "label": "5A(3)",
+   "parent": "s5A",
+   "at": {
+    "start": 6797,
+    "end": 7020,
+    "quote": "(3) The BBC’s annual report must include (in addition to the matters mentioned in article 37(2) of the Charter) a report on the BBC’s progress in the year covered by the report towards achieving its across the UK objective."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B",
+   "label": "5B",
+   "heading": "Further provision about TV network programme-making in the nations and regions",
+   "parent": "c4",
+   "at": {
+    "start": 7022,
+    "end": 8239,
+    "quote": "5B. Further provision about TV network programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 60% of its expenditure on relevant TV programmes made in the United Kingdom is referable to programme production at different production centres outside the M25 area.\n\n(2) For these purposes— “expenditure”, in relation to a programme, means expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n“relevant TV programmes” means network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B_1",
+   "label": "5B(1)",
+   "parent": "s5B",
+   "at": {
+    "start": 7106,
+    "end": 7340,
+    "quote": "(1) The BBC must deliver plans to ensure that, by 31 December 2027, 60% of its expenditure on relevant TV programmes made in the United Kingdom is referable to programme production at different production centres outside the M25 area."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B_2",
+   "label": "5B(2)",
+   "parent": "s5B",
+   "at": {
+    "start": 7342,
+    "end": 8038,
+    "quote": "(2) For these purposes— “expenditure”, in relation to a programme, means expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n“relevant TV programmes” means network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B_2_a",
+   "label": "5B(2)(a)",
+   "parent": "s5B_2",
+   "at": {
+    "start": 7461,
+    "end": 7557,
+    "quote": "(a) constitutes an investment in or is otherwise attributable to the making of the programme; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B_2_b",
+   "label": "5B(2)(b)",
+   "parent": "s5B_2",
+   "at": {
+    "start": 7559,
+    "end": 8038,
+    "quote": "(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n“relevant TV programmes” means network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5B_3",
+   "label": "5B(3)",
+   "parent": "s5B",
+   "at": {
+    "start": 8040,
+    "end": 8239,
+    "quote": "(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C",
+   "label": "5C",
+   "heading": "Audio programme-making in the nations and regions",
+   "parent": "c4",
+   "at": {
+    "start": 8241,
+    "end": 10027,
+    "quote": "5C. Audio programme-making in the nations and regions\n\n(1) The BBC must deliver plans to ensure that, by 31 December 2027, 50% of its relevant expenditure on network radio programmes and music (taken together) is referable to different centres outside the M25 area.\n\n(2) For these purposes—\n\n“expenditure” means expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25).\n\n(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_1",
+   "label": "5C(1)",
+   "parent": "s5C",
+   "at": {
+    "start": 8296,
+    "end": 8506,
+    "quote": "(1) The BBC must deliver plans to ensure that, by 31 December 2027, 50% of its relevant expenditure on network radio programmes and music (taken together) is referable to different centres outside the M25 area."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2",
+   "label": "5C(2)",
+   "parent": "s5C",
+   "at": {
+    "start": 8508,
+    "end": 9824,
+    "quote": "(2) For these purposes—\n\n“expenditure” means expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_a",
+   "label": "5C(2)(a)",
+   "parent": "s5C_2",
+   "at": {
+    "start": 8592,
+    "end": 8919,
+    "quote": "(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_a_i",
+   "label": "5C(2)(a)(i)",
+   "parent": "s5C_2_a",
+   "at": {
+    "start": 8643,
+    "end": 8757,
+    "quote": "(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_a_ii",
+   "label": "5C(2)(a)(ii)",
+   "parent": "s5C_2_a",
+   "at": {
+    "start": 8759,
+    "end": 8919,
+    "quote": "(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_b",
+   "label": "5C(2)(b)",
+   "parent": "s5C_2",
+   "at": {
+    "start": 8921,
+    "end": 9824,
+    "quote": "(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_b_i",
+   "label": "5C(2)(b)(i)",
+   "parent": "s5C_2_b",
+   "at": {
+    "start": 8971,
+    "end": 9023,
+    "quote": "(i) composing music (or commissioning compositions),"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_b_ii",
+   "label": "5C(2)(b)(ii)",
+   "parent": "s5C_2_b",
+   "at": {
+    "start": 9025,
+    "end": 9144,
+    "quote": "(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_b_iii",
+   "label": "5C(2)(b)(iii)",
+   "parent": "s5C_2_b",
+   "at": {
+    "start": 9146,
+    "end": 9251,
+    "quote": "(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_2_b_iv",
+   "label": "5C(2)(b)(iv)",
+   "parent": "s5C_2_b",
+   "at": {
+    "start": 9253,
+    "end": 9824,
+    "quote": "(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a);\n\n“relevant radio programme” means a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds; and\n\n“the M25 area” means the area the outer boundary of which is represented by the London Orbital Motorway (M25)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s5C_3",
+   "label": "5C(3)",
+   "parent": "s5C",
+   "at": {
+    "start": 9826,
+    "end": 10027,
+    "quote": "(3) The BBC must meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement.”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h5",
+   "label": "Obligations across the BBC Group",
+   "heading": "Obligations across the BBC Group",
+   "at": {
+    "start": 10029,
+    "end": 13120,
+    "quote": "Obligations across the BBC Group\n\n5. Further provisions about Schedule 3\n\n• The title of Schedule 3 to the 2016 Agreement is changed to:\n\n“BBC OBLIGATIONS”.\n\n• The existing provisions of that Schedule (as amended by paragraphs 3 and 4 of this Agreement) become Part 1 of that Schedule, and the title of that Part is:\n\n“PART 1 REGULATORY OBLIGATIONS FOR THE UK PUBLIC SERVICES”.\n\n• After those provisions, insert—\n\n“PART 2 BBC GROUP OBLIGATIONS\n\n15. The “BBC Group”\n\nIn this Part of this Schedule, “the BBC Group” means the BBC and any entity (whenever established) that, in accordance with International Financial Reporting Standards, is controlled by the BBC and falls to be included in consolidated group accounts.\n\n16. Apprentices\n\n(1) The BBC Group must make arrangements to—\n\n(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;\n\n(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and\n\n(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023.\n\n(2) For the purposes of this paragraph “apprentice” means any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes.\n\n17. Targets for the make-up of the BBC Group’s workforce\n\n(1) The BBC must deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people.\n\n(2) In sub-paragraph (1), the reference to the BBC’s workforce is a reference to all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere).\n\n18. Reporting on the international impact of the BBC’s commercial activities The BBC must report annually on the extent to which its commercial activities have contributed to increasing the BBC’s cultural and economic impact outside the UK which must include—\n\n(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and\n\n(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK.”.\n\n• In clause 59(c) of the 2016 Agreement—\n\n(a) before “Schedule 3” insert “Part 1 of”; and\n\n(b) after “editorial guidelines)” insert “and paragraphs 5A (BBC’s creative focus), 5B (further provision about TV network programme-making in the nations and regions) and 5C (audio programme-making in the nations and regions)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Further provisions about Schedule 3",
+   "parent": "h5",
+   "at": {
+    "start": 10063,
+    "end": 13120,
+    "quote": "5. Further provisions about Schedule 3\n\n• The title of Schedule 3 to the 2016 Agreement is changed to:\n\n“BBC OBLIGATIONS”.\n\n• The existing provisions of that Schedule (as amended by paragraphs 3 and 4 of this Agreement) become Part 1 of that Schedule, and the title of that Part is:\n\n“PART 1 REGULATORY OBLIGATIONS FOR THE UK PUBLIC SERVICES”.\n\n• After those provisions, insert—\n\n“PART 2 BBC GROUP OBLIGATIONS\n\n15. The “BBC Group”\n\nIn this Part of this Schedule, “the BBC Group” means the BBC and any entity (whenever established) that, in accordance with International Financial Reporting Standards, is controlled by the BBC and falls to be included in consolidated group accounts.\n\n16. Apprentices\n\n(1) The BBC Group must make arrangements to—\n\n(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;\n\n(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and\n\n(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023.\n\n(2) For the purposes of this paragraph “apprentice” means any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes.\n\n17. Targets for the make-up of the BBC Group’s workforce\n\n(1) The BBC must deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people.\n\n(2) In sub-paragraph (1), the reference to the BBC’s workforce is a reference to all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere).\n\n18. Reporting on the international impact of the BBC’s commercial activities The BBC must report annually on the extent to which its commercial activities have contributed to increasing the BBC’s cultural and economic impact outside the UK which must include—\n\n(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and\n\n(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK.”.\n\n• In clause 59(c) of the 2016 Agreement—\n\n(a) before “Schedule 3” insert “Part 1 of”; and\n\n(b) after “editorial guidelines)” insert “and paragraphs 5A (BBC’s creative focus), 5B (further provision about TV network programme-making in the nations and regions) and 5C (audio programme-making in the nations and regions)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "pt1",
+   "label": "PART 1",
+   "heading": "REGULATORY OBLIGATIONS FOR THE UK PUBLIC SERVICES",
+   "parent": "c5",
+   "at": {
+    "start": 10348,
+    "end": 10444,
+    "quote": "PART 1 REGULATORY OBLIGATIONS FOR THE UK PUBLIC SERVICES”.\n\n• After those provisions, insert—\n\n“"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "pt2",
+   "label": "PART 2",
+   "heading": "BBC GROUP OBLIGATIONS",
+   "parent": "c5",
+   "at": {
+    "start": 10444,
+    "end": 12841,
+    "quote": "PART 2 BBC GROUP OBLIGATIONS\n\n15. The “BBC Group”\n\nIn this Part of this Schedule, “the BBC Group” means the BBC and any entity (whenever established) that, in accordance with International Financial Reporting Standards, is controlled by the BBC and falls to be included in consolidated group accounts.\n\n16. Apprentices\n\n(1) The BBC Group must make arrangements to—\n\n(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;\n\n(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and\n\n(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023.\n\n(2) For the purposes of this paragraph “apprentice” means any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes.\n\n17. Targets for the make-up of the BBC Group’s workforce\n\n(1) The BBC must deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people.\n\n(2) In sub-paragraph (1), the reference to the BBC’s workforce is a reference to all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere).\n\n18. Reporting on the international impact of the BBC’s commercial activities The BBC must report annually on the extent to which its commercial activities have contributed to increasing the BBC’s cultural and economic impact outside the UK which must include—\n\n(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and\n\n(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK.”.\n\n• In clause 59(c) of the 2016 Agreement—"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s15",
+   "label": "15",
+   "heading": "The “BBC Group”",
+   "parent": "pt2",
+   "at": {
+    "start": 10474,
+    "end": 10745,
+    "quote": "15. The “BBC Group”\n\nIn this Part of this Schedule, “the BBC Group” means the BBC and any entity (whenever established) that, in accordance with International Financial Reporting Standards, is controlled by the BBC and falls to be included in consolidated group accounts."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16",
+   "label": "16",
+   "heading": "Apprentices",
+   "parent": "pt2",
+   "at": {
+    "start": 10747,
+    "end": 11595,
+    "quote": "16. Apprentices\n\n(1) The BBC Group must make arrangements to—\n\n(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;\n\n(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and\n\n(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023.\n\n(2) For the purposes of this paragraph “apprentice” means any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16_1",
+   "label": "16(1)",
+   "parent": "s16",
+   "at": {
+    "start": 10764,
+    "end": 11317,
+    "quote": "(1) The BBC Group must make arrangements to—\n\n(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;\n\n(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and\n\n(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16_1_a",
+   "label": "16(1)(a)",
+   "parent": "s16_1",
+   "at": {
+    "start": 10810,
+    "end": 10975,
+    "quote": "(a) increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16_1_b",
+   "label": "16(1)(b)",
+   "parent": "s16_1",
+   "at": {
+    "start": 10977,
+    "end": 11162,
+    "quote": "(b) seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16_1_c",
+   "label": "16(1)(c)",
+   "parent": "s16_1",
+   "at": {
+    "start": 11164,
+    "end": 11317,
+    "quote": "(c) work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area by 31 December 2023."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s16_2",
+   "label": "16(2)",
+   "parent": "s16",
+   "at": {
+    "start": 11319,
+    "end": 11595,
+    "quote": "(2) For the purposes of this paragraph “apprentice” means any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s17",
+   "label": "17",
+   "heading": "Targets for the make-up of the BBC Group’s workforce",
+   "parent": "pt2",
+   "at": {
+    "start": 11597,
+    "end": 12198,
+    "quote": "17. Targets for the make-up of the BBC Group’s workforce\n\n(1) The BBC must deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people.\n\n(2) In sub-paragraph (1), the reference to the BBC’s workforce is a reference to all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s17_1",
+   "label": "17(1)",
+   "parent": "s17",
+   "at": {
+    "start": 11655,
+    "end": 11957,
+    "quote": "(1) The BBC must deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s17_2",
+   "label": "17(2)",
+   "parent": "s17",
+   "at": {
+    "start": 11959,
+    "end": 12198,
+    "quote": "(2) In sub-paragraph (1), the reference to the BBC’s workforce is a reference to all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s18",
+   "label": "18",
+   "heading": "Reporting on the international impact of the BBC’s commercial activities",
+   "parent": "pt2",
+   "at": {
+    "start": 12200,
+    "end": 12841,
+    "quote": "18. Reporting on the international impact of the BBC’s commercial activities The BBC must report annually on the extent to which its commercial activities have contributed to increasing the BBC’s cultural and economic impact outside the UK which must include—\n\n(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and\n\n(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK.”.\n\n• In clause 59(c) of the 2016 Agreement—"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s18_a",
+   "label": "18(a)",
+   "parent": "s18",
+   "at": {
+    "start": 12461,
+    "end": 12677,
+    "quote": "(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "s18_b",
+   "label": "18(b)",
+   "parent": "s18",
+   "at": {
+    "start": 12679,
+    "end": 12841,
+    "quote": "(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK.”.\n\n• In clause 59(c) of the 2016 Agreement—"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5_a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 12843,
+    "end": 12890,
+    "quote": "(a) before “Schedule 3” insert “Part 1 of”; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5_b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 12892,
+    "end": 13120,
+    "quote": "(b) after “editorial guidelines)” insert “and paragraphs 5A (BBC’s creative focus), 5B (further provision about TV network programme-making in the nations and regions) and 5C (audio programme-making in the nations and regions)”."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "h6",
+   "label": "Funding for S4C",
+   "heading": "Funding for S4C",
+   "at": {
+    "start": 13122,
+    "end": 13711,
+    "quote": "Funding for S4C\n\n6. Funding for S4C\n\n• Clause 39 of the 2016 Agreement is amended as follows.\n\n• In paragraph (1) for “the S4C Authority (“S4C”)” substitute “S4C”.\n\n• For paragraph (3)(b) substitute— “(b) in each of the financial years 2022/2023 and 2023/2024, £88,850,000;\n\n(c) in each of the financial years from 2024/2025 to 2027/2028, the amount for the previous financial year increased by the same percentage as any percentage increase attributable to an increase in the Consumer Prices Index applied to the TV licence fee for the financial year in question.”.\n\n• Omit paragraph (4)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Funding for S4C",
+   "parent": "h6",
+   "at": {
+    "start": 13139,
+    "end": 13711,
+    "quote": "6. Funding for S4C\n\n• Clause 39 of the 2016 Agreement is amended as follows.\n\n• In paragraph (1) for “the S4C Authority (“S4C”)” substitute “S4C”.\n\n• For paragraph (3)(b) substitute— “(b) in each of the financial years 2022/2023 and 2023/2024, £88,850,000;\n\n(c) in each of the financial years from 2024/2025 to 2027/2028, the amount for the previous financial year increased by the same percentage as any percentage increase attributable to an increase in the Consumer Prices Index applied to the TV licence fee for the financial year in question.”.\n\n• Omit paragraph (4)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6_b",
+   "label": "6(b)",
+   "parent": "c6",
+   "at": {
+    "start": 13323,
+    "end": 13395,
+    "quote": "(b) in each of the financial years 2022/2023 and 2023/2024, £88,850,000;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6_c",
+   "label": "6(c)",
+   "parent": "c6",
+   "at": {
+    "start": 13397,
+    "end": 13711,
+    "quote": "(c) in each of the financial years from 2024/2025 to 2027/2028, the amount for the previous financial year increased by the same percentage as any percentage increase attributable to an increase in the Consumer Prices Index applied to the TV licence fee for the financial year in question.”.\n\n• Omit paragraph (4)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an",
+   "label": "ANNEX",
+   "heading": "EQUALITY OF OPPORTUNITY",
+   "at": {
+    "start": 14271,
+    "end": 16017,
+    "quote": "ANNEX: EQUALITY OF OPPORTUNITY\n\nDirections given by the Secretary of State under paragraph 12 of Schedule 3 to the BBC Framework Agreement The Secretary of State for Digital, Culture, Media and Sport gives the following directions under paragraph 12(3) of Schedule 3 to the BBC Framework Agreement:\n\nCommencement\n\n1. These directions come into force on 26 May 2022.\n\nInterpretation\n\n2. (1) In these directions—\n\n“BBC Framework Agreement” means the Agreement dated 7 November 2016 and made between the Secretary of State for Culture, Media and Sport(a) and the British Broadcasting Corporation pursuant to article 53 of the BBC Charter;\n\n“BBC Charter” means the Royal Charter for the Continuance of the British Broadcasting Corporation 2016 sealed on 8 December 2016.\n\n(2) Terms used in these directions which are also used in paragraph 12 of Schedule 3 to the BBC Framework Agreement have the same meaning as in the Agreement.\n\nAmendment to paragraph 12(1)\n\n3. In paragraph 12 of Schedule 3 to the BBC Framework Agreement, for sub-paragraph (1) substitute—\n\n“(1) The BBC must make arrangements for promoting, in relation to the persons mentioned in sub-paragraph (2), equality of opportunity:\n\n• between those who share a relevant protected characteristic and those who do not share it; and\n\n• between those who belong to a low socio-economic group and those who do not belong to such a group.”.\n\n26 May 2022 Nadine Dorries Secretary of State Department for Digital, Culture, Media and Sport ___________________________________________________________________\n\n(a) Now the Secretary of State for Digital, Culture, Media and Sport as per the Transfer of Functions (Secretary of State for Digital, Culture, Media and Sport) Order 2017, SI 2017/979."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an1h",
+   "label": "Commencement",
+   "heading": "Commencement",
+   "parent": "an",
+   "at": {
+    "start": 14571,
+    "end": 14636,
+    "quote": "Commencement\n\n1. These directions come into force on 26 May 2022."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an1",
+   "label": "Annex 1",
+   "parent": "an1h",
+   "at": {
+    "start": 14585,
+    "end": 14636,
+    "quote": "1. These directions come into force on 26 May 2022."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an2h",
+   "label": "Interpretation",
+   "heading": "Interpretation",
+   "parent": "an",
+   "at": {
+    "start": 14638,
+    "end": 15197,
+    "quote": "Interpretation\n\n2. (1) In these directions—\n\n“BBC Framework Agreement” means the Agreement dated 7 November 2016 and made between the Secretary of State for Culture, Media and Sport(a) and the British Broadcasting Corporation pursuant to article 53 of the BBC Charter;\n\n“BBC Charter” means the Royal Charter for the Continuance of the British Broadcasting Corporation 2016 sealed on 8 December 2016.\n\n(2) Terms used in these directions which are also used in paragraph 12 of Schedule 3 to the BBC Framework Agreement have the same meaning as in the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an2",
+   "label": "Annex 2",
+   "parent": "an2h",
+   "at": {
+    "start": 14654,
+    "end": 15197,
+    "quote": "2. (1) In these directions—\n\n“BBC Framework Agreement” means the Agreement dated 7 November 2016 and made between the Secretary of State for Culture, Media and Sport(a) and the British Broadcasting Corporation pursuant to article 53 of the BBC Charter;\n\n“BBC Charter” means the Royal Charter for the Continuance of the British Broadcasting Corporation 2016 sealed on 8 December 2016.\n\n(2) Terms used in these directions which are also used in paragraph 12 of Schedule 3 to the BBC Framework Agreement have the same meaning as in the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an2_1",
+   "label": "Annex 2(1)",
+   "parent": "an2",
+   "at": {
+    "start": 14657,
+    "end": 15037,
+    "quote": "(1) In these directions—\n\n“BBC Framework Agreement” means the Agreement dated 7 November 2016 and made between the Secretary of State for Culture, Media and Sport(a) and the British Broadcasting Corporation pursuant to article 53 of the BBC Charter;\n\n“BBC Charter” means the Royal Charter for the Continuance of the British Broadcasting Corporation 2016 sealed on 8 December 2016."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an2_2",
+   "label": "Annex 2(2)",
+   "parent": "an2",
+   "at": {
+    "start": 15039,
+    "end": 15197,
+    "quote": "(2) Terms used in these directions which are also used in paragraph 12 of Schedule 3 to the BBC Framework Agreement have the same meaning as in the Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an3h",
+   "label": "Amendment to paragraph 12(1)",
+   "heading": "Amendment to paragraph 12(1)",
+   "parent": "an",
+   "at": {
+    "start": 15199,
+    "end": 16017,
+    "quote": "Amendment to paragraph 12(1)\n\n3. In paragraph 12 of Schedule 3 to the BBC Framework Agreement, for sub-paragraph (1) substitute—\n\n“(1) The BBC must make arrangements for promoting, in relation to the persons mentioned in sub-paragraph (2), equality of opportunity:\n\n• between those who share a relevant protected characteristic and those who do not share it; and\n\n• between those who belong to a low socio-economic group and those who do not belong to such a group.”.\n\n26 May 2022 Nadine Dorries Secretary of State Department for Digital, Culture, Media and Sport ___________________________________________________________________\n\n(a) Now the Secretary of State for Digital, Culture, Media and Sport as per the Transfer of Functions (Secretary of State for Digital, Culture, Media and Sport) Order 2017, SI 2017/979."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an3",
+   "label": "Annex 3",
+   "parent": "an3h",
+   "at": {
+    "start": 15229,
+    "end": 16017,
+    "quote": "3. In paragraph 12 of Schedule 3 to the BBC Framework Agreement, for sub-paragraph (1) substitute—\n\n“(1) The BBC must make arrangements for promoting, in relation to the persons mentioned in sub-paragraph (2), equality of opportunity:\n\n• between those who share a relevant protected characteristic and those who do not share it; and\n\n• between those who belong to a low socio-economic group and those who do not belong to such a group.”.\n\n26 May 2022 Nadine Dorries Secretary of State Department for Digital, Culture, Media and Sport ___________________________________________________________________\n\n(a) Now the Secretary of State for Digital, Culture, Media and Sport as per the Transfer of Functions (Secretary of State for Digital, Culture, Media and Sport) Order 2017, SI 2017/979."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "an3_1",
+   "label": "Annex 3(1)",
+   "parent": "an3",
+   "at": {
+    "start": 15330,
+    "end": 16017,
+    "quote": "(1) The BBC must make arrangements for promoting, in relation to the persons mentioned in sub-paragraph (2), equality of opportunity:\n\n• between those who share a relevant protected characteristic and those who do not share it; and\n\n• between those who belong to a low socio-economic group and those who do not belong to such a group.”.\n\n26 May 2022 Nadine Dorries Secretary of State Department for Digital, Culture, Media and Sport ___________________________________________________________________\n\n(a) Now the Secretary of State for Digital, Culture, Media and Sport as per the Transfer of Functions (Secretary of State for Digital, Culture, Media and Sport) Order 2017, SI 2017/979."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "HER MAJESTY’S SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT",
+   "kind": "public_body",
+   "role": "Secretary of State",
+   "aliases": [
+    "Secretary of State",
+    "Her Majesty’s Secretary of State for Digital, Culture, Media and Sport",
+    "Secretary of State for Digital, Culture, Media and Sport",
+    "Secretary of State for Culture, Media and Sport",
+    "SECRETARY OF STATE FOR CULTURE, } MEDIA AND SPORT"
+   ],
+   "at": {
+    "start": 1367,
+    "end": 1437,
+    "quote": "HER MAJESTY’S SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT"
+   },
+   "not_in": [
+    "Transfer of Functions (Secretary of State for Digital, Culture, Media and Sport) Order 2017"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 21,
+     "end": 91,
+     "quote": "Her Majesty’s Secretary of State for Digital, Culture, Media and Sport"
+    },
+    {
+     "start": 172,
+     "end": 242,
+     "quote": "Her Majesty’s Secretary of State for Digital, Culture, Media and Sport"
+    },
+    {
+     "start": 315,
+     "end": 371,
+     "quote": "Secretary of State for Digital, Culture, Media and Sport"
+    },
+    {
+     "start": 1207,
+     "end": 1277,
+     "quote": "Her Majesty’s Secretary of State for Digital, Culture, Media and Sport"
+    },
+    {
+     "start": 1367,
+     "end": 1437,
+     "quote": "HER MAJESTY’S SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT"
+    },
+    {
+     "start": 1444,
+     "end": 1462,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1693,
+     "end": 1711,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1992,
+     "end": 2010,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2352,
+     "end": 2370,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 3361,
+     "end": 3379,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 3682,
+     "end": 3700,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4039,
+     "end": 4057,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5163,
+     "end": 5181,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13737,
+     "end": 13755,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13919,
+     "end": 13968,
+     "quote": "SECRETARY OF STATE FOR CULTURE, } MEDIA AND SPORT"
+    },
+    {
+     "start": 14061,
+     "end": 14079,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14327,
+     "end": 14345,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14414,
+     "end": 14470,
+     "quote": "Secretary of State for Digital, Culture, Media and Sport"
+    },
+    {
+     "start": 14772,
+     "end": 14819,
+     "quote": "Secretary of State for Culture, Media and Sport"
+    },
+    {
+     "start": 15695,
+     "end": 15713,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15844,
+     "end": 15900,
+     "quote": "Secretary of State for Digital, Culture, Media and Sport"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "BRITISH BROADCASTING CORPORATION",
+   "kind": "public_body",
+   "role": "BBC",
+   "aliases": [
+    "BBC",
+    "British Broadcasting Corporation",
+    "Corporation"
+   ],
+   "at": {
+    "start": 1477,
+    "end": 1509,
+    "quote": "BRITISH BROADCASTING CORPORATION"
+   },
+   "not_in": [
+    "BBC Framework Agreement",
+    "BBC Charter",
+    "BBC Radio 4 Extra",
+    "BBC Radio 5",
+    "BBC Radio 6 Music",
+    "BBC Asian Network",
+    "BBC Sounds",
+    "BBC Orchestras",
+    "BBC Impartiality and Editorial Standards Action Plan",
+    "BBC OBLIGATIONS",
+    "BBC GROUP OBLIGATIONS",
+    "Royal Charter for the Continuance of the British Broadcasting Corporation 2016"
+   ],
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 100,
+     "end": 132,
+     "quote": "British Broadcasting Corporation"
+    },
+    {
+     "start": 251,
+     "end": 283,
+     "quote": "British Broadcasting Corporation"
+    },
+    {
+     "start": 1286,
+     "end": 1318,
+     "quote": "British Broadcasting Corporation"
+    },
+    {
+     "start": 1477,
+     "end": 1509,
+     "quote": "BRITISH BROADCASTING CORPORATION"
+    },
+    {
+     "start": 1592,
+     "end": 1595,
+     "quote": "BBC"
+    },
+    {
+     "start": 1720,
+     "end": 1723,
+     "quote": "BBC"
+    },
+    {
+     "start": 1857,
+     "end": 1860,
+     "quote": "BBC"
+    },
+    {
+     "start": 2019,
+     "end": 2022,
+     "quote": "BBC"
+    },
+    {
+     "start": 2083,
+     "end": 2086,
+     "quote": "BBC"
+    },
+    {
+     "start": 2110,
+     "end": 2121,
+     "quote": "Corporation"
+    },
+    {
+     "start": 2313,
+     "end": 2316,
+     "quote": "BBC"
+    },
+    {
+     "start": 2407,
+     "end": 2410,
+     "quote": "BBC"
+    },
+    {
+     "start": 2649,
+     "end": 2652,
+     "quote": "BBC"
+    },
+    {
+     "start": 2724,
+     "end": 2727,
+     "quote": "BBC"
+    },
+    {
+     "start": 2878,
+     "end": 2881,
+     "quote": "BBC"
+    },
+    {
+     "start": 3030,
+     "end": 3033,
+     "quote": "BBC"
+    },
+    {
+     "start": 3151,
+     "end": 3154,
+     "quote": "BBC"
+    },
+    {
+     "start": 3266,
+     "end": 3269,
+     "quote": "BBC"
+    },
+    {
+     "start": 3302,
+     "end": 3305,
+     "quote": "BBC"
+    },
+    {
+     "start": 3430,
+     "end": 3433,
+     "quote": "BBC"
+    },
+    {
+     "start": 3817,
+     "end": 3820,
+     "quote": "BBC"
+    },
+    {
+     "start": 4066,
+     "end": 4069,
+     "quote": "BBC"
+    },
+    {
+     "start": 4603,
+     "end": 4606,
+     "quote": "BBC"
+    },
+    {
+     "start": 4732,
+     "end": 4735,
+     "quote": "BBC"
+    },
+    {
+     "start": 5211,
+     "end": 5214,
+     "quote": "BBC"
+    },
+    {
+     "start": 5269,
+     "end": 5272,
+     "quote": "BBC"
+    },
+    {
+     "start": 5862,
+     "end": 5865,
+     "quote": "BBC"
+    },
+    {
+     "start": 5944,
+     "end": 5947,
+     "quote": "BBC"
+    },
+    {
+     "start": 6016,
+     "end": 6019,
+     "quote": "BBC"
+    },
+    {
+     "start": 6129,
+     "end": 6132,
+     "quote": "BBC"
+    },
+    {
+     "start": 6159,
+     "end": 6162,
+     "quote": "BBC"
+    },
+    {
+     "start": 6295,
+     "end": 6298,
+     "quote": "BBC"
+    },
+    {
+     "start": 6423,
+     "end": 6426,
+     "quote": "BBC"
+    },
+    {
+     "start": 6678,
+     "end": 6681,
+     "quote": "BBC"
+    },
+    {
+     "start": 6805,
+     "end": 6808,
+     "quote": "BBC"
+    },
+    {
+     "start": 6925,
+     "end": 6928,
+     "quote": "BBC"
+    },
+    {
+     "start": 7114,
+     "end": 7117,
+     "quote": "BBC"
+    },
+    {
+     "start": 8048,
+     "end": 8051,
+     "quote": "BBC"
+    },
+    {
+     "start": 8304,
+     "end": 8307,
+     "quote": "BBC"
+    },
+    {
+     "start": 9834,
+     "end": 9837,
+     "quote": "BBC"
+    },
+    {
+     "start": 10552,
+     "end": 10555,
+     "quote": "BBC"
+    },
+    {
+     "start": 10685,
+     "end": 10688,
+     "quote": "BBC"
+    },
+    {
+     "start": 10856,
+     "end": 10859,
+     "quote": "BBC"
+    },
+    {
+     "start": 11566,
+     "end": 11569,
+     "quote": "BBC"
+    },
+    {
+     "start": 11663,
+     "end": 11666,
+     "quote": "BBC"
+    },
+    {
+     "start": 12006,
+     "end": 12009,
+     "quote": "BBC"
+    },
+    {
+     "start": 12249,
+     "end": 12252,
+     "quote": "BBC"
+    },
+    {
+     "start": 12281,
+     "end": 12284,
+     "quote": "BBC"
+    },
+    {
+     "start": 12390,
+     "end": 12393,
+     "quote": "BBC"
+    },
+    {
+     "start": 12764,
+     "end": 12767,
+     "quote": "BBC"
+    },
+    {
+     "start": 12953,
+     "end": 12956,
+     "quote": "BBC"
+    },
+    {
+     "start": 13828,
+     "end": 13831,
+     "quote": "BBC"
+    },
+    {
+     "start": 14146,
+     "end": 14178,
+     "quote": "BRITISH BROADCASTING CORPORATION"
+    },
+    {
+     "start": 14831,
+     "end": 14863,
+     "quote": "British Broadcasting Corporation"
+    },
+    {
+     "start": 15338,
+     "end": 15341,
+     "quote": "BBC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "BBC Board",
+   "kind": "other",
+   "role": "Board",
+   "aliases": [
+    "Board"
+   ],
+   "at": {
+    "start": 2541,
+    "end": 2550,
+    "quote": "BBC Board"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 2541,
+     "end": 2550,
+     "quote": "BBC Board"
+    },
+    {
+     "start": 5472,
+     "end": 5477,
+     "quote": "Board"
+    },
+    {
+     "start": 11817,
+     "end": 11822,
+     "quote": "Board"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "S4C",
+   "kind": "public_body",
+   "aliases": [
+    "S4C Authority"
+   ],
+   "at": {
+    "start": 3437,
+    "end": 3440,
+    "quote": "S4C"
+   },
+   "note": "Not a signatory. Receives the clause 6 sums.",
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 3437,
+     "end": 3440,
+     "quote": "S4C"
+    },
+    {
+     "start": 13134,
+     "end": 13137,
+     "quote": "S4C"
+    },
+    {
+     "start": 13154,
+     "end": 13157,
+     "quote": "S4C"
+    },
+    {
+     "start": 13245,
+     "end": 13258,
+     "quote": "S4C Authority"
+    },
+    {
+     "start": 13261,
+     "end": 13264,
+     "quote": "S4C"
+    },
+    {
+     "start": 13280,
+     "end": 13283,
+     "quote": "S4C"
+    }
+   ],
+   "found_by": "b"
+  },
+  {
+   "id": "p4",
+   "name": "BBC Group",
+   "kind": "class",
+   "role": "BBC Group",
+   "at": {
+    "start": 10531,
+    "end": 10540,
+    "quote": "BBC Group"
+   },
+   "standing": "other",
+   "mentions": [
+    {
+     "start": 10052,
+     "end": 10061,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10483,
+     "end": 10492,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10531,
+     "end": 10540,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10772,
+     "end": 10781,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 11475,
+     "end": 11484,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 11632,
+     "end": 11641,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 12145,
+     "end": 12154,
+     "quote": "BBC Group"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 1444,
+    "end": 1462,
+    "quote": "Secretary of State"
+   },
+   "meaning": {
+    "start": 1367,
+    "end": 1437,
+    "quote": "HER MAJESTY’S SECRETARY OF STATE FOR DIGITAL, CULTURE, MEDIA AND SPORT"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 35,
+     "end": 53,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 186,
+     "end": 204,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 315,
+     "end": 333,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1221,
+     "end": 1239,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1444,
+     "end": 1462,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1693,
+     "end": 1711,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 1992,
+     "end": 2010,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 2352,
+     "end": 2370,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 3361,
+     "end": 3379,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 3682,
+     "end": 3700,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 4039,
+     "end": 4057,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 5163,
+     "end": 5181,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 13737,
+     "end": 13755,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14061,
+     "end": 14079,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14327,
+     "end": 14345,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14414,
+     "end": 14432,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 14772,
+     "end": 14790,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15695,
+     "end": 15713,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15844,
+     "end": 15862,
+     "quote": "Secretary of State"
+    },
+    {
+     "start": 15935,
+     "end": 15953,
+     "quote": "Secretary of State"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 1592,
+    "end": 1595,
+    "quote": "BBC"
+   },
+   "meaning": {
+    "start": 1473,
+    "end": 1509,
+    "quote": "THE BRITISH BROADCASTING CORPORATION"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 1592,
+     "end": 1595,
+     "quote": "BBC"
+    },
+    {
+     "start": 1720,
+     "end": 1723,
+     "quote": "BBC"
+    },
+    {
+     "start": 1857,
+     "end": 1860,
+     "quote": "BBC"
+    },
+    {
+     "start": 2019,
+     "end": 2022,
+     "quote": "BBC"
+    },
+    {
+     "start": 2083,
+     "end": 2086,
+     "quote": "BBC"
+    },
+    {
+     "start": 2313,
+     "end": 2316,
+     "quote": "BBC"
+    },
+    {
+     "start": 2407,
+     "end": 2410,
+     "quote": "BBC"
+    },
+    {
+     "start": 2541,
+     "end": 2544,
+     "quote": "BBC"
+    },
+    {
+     "start": 2649,
+     "end": 2652,
+     "quote": "BBC"
+    },
+    {
+     "start": 2724,
+     "end": 2727,
+     "quote": "BBC"
+    },
+    {
+     "start": 2774,
+     "end": 2777,
+     "quote": "BBC"
+    },
+    {
+     "start": 2878,
+     "end": 2881,
+     "quote": "BBC"
+    },
+    {
+     "start": 3030,
+     "end": 3033,
+     "quote": "BBC"
+    },
+    {
+     "start": 3151,
+     "end": 3154,
+     "quote": "BBC"
+    },
+    {
+     "start": 3266,
+     "end": 3269,
+     "quote": "BBC"
+    },
+    {
+     "start": 3302,
+     "end": 3305,
+     "quote": "BBC"
+    },
+    {
+     "start": 3430,
+     "end": 3433,
+     "quote": "BBC"
+    },
+    {
+     "start": 3817,
+     "end": 3820,
+     "quote": "BBC"
+    },
+    {
+     "start": 4066,
+     "end": 4069,
+     "quote": "BBC"
+    },
+    {
+     "start": 4603,
+     "end": 4606,
+     "quote": "BBC"
+    },
+    {
+     "start": 4732,
+     "end": 4735,
+     "quote": "BBC"
+    },
+    {
+     "start": 5211,
+     "end": 5214,
+     "quote": "BBC"
+    },
+    {
+     "start": 5269,
+     "end": 5272,
+     "quote": "BBC"
+    },
+    {
+     "start": 5862,
+     "end": 5865,
+     "quote": "BBC"
+    },
+    {
+     "start": 5944,
+     "end": 5947,
+     "quote": "BBC"
+    },
+    {
+     "start": 6016,
+     "end": 6019,
+     "quote": "BBC"
+    },
+    {
+     "start": 6129,
+     "end": 6132,
+     "quote": "BBC"
+    },
+    {
+     "start": 6159,
+     "end": 6162,
+     "quote": "BBC"
+    },
+    {
+     "start": 6295,
+     "end": 6298,
+     "quote": "BBC"
+    },
+    {
+     "start": 6423,
+     "end": 6426,
+     "quote": "BBC"
+    },
+    {
+     "start": 6678,
+     "end": 6681,
+     "quote": "BBC"
+    },
+    {
+     "start": 6805,
+     "end": 6808,
+     "quote": "BBC"
+    },
+    {
+     "start": 6925,
+     "end": 6928,
+     "quote": "BBC"
+    },
+    {
+     "start": 7114,
+     "end": 7117,
+     "quote": "BBC"
+    },
+    {
+     "start": 8048,
+     "end": 8051,
+     "quote": "BBC"
+    },
+    {
+     "start": 8304,
+     "end": 8307,
+     "quote": "BBC"
+    },
+    {
+     "start": 9210,
+     "end": 9213,
+     "quote": "BBC"
+    },
+    {
+     "start": 9558,
+     "end": 9561,
+     "quote": "BBC"
+    },
+    {
+     "start": 9577,
+     "end": 9580,
+     "quote": "BBC"
+    },
+    {
+     "start": 9590,
+     "end": 9593,
+     "quote": "BBC"
+    },
+    {
+     "start": 9611,
+     "end": 9614,
+     "quote": "BBC"
+    },
+    {
+     "start": 9697,
+     "end": 9700,
+     "quote": "BBC"
+    },
+    {
+     "start": 9834,
+     "end": 9837,
+     "quote": "BBC"
+    },
+    {
+     "start": 10168,
+     "end": 10171,
+     "quote": "BBC"
+    },
+    {
+     "start": 10451,
+     "end": 10454,
+     "quote": "BBC"
+    },
+    {
+     "start": 10552,
+     "end": 10555,
+     "quote": "BBC"
+    },
+    {
+     "start": 10685,
+     "end": 10688,
+     "quote": "BBC"
+    },
+    {
+     "start": 10856,
+     "end": 10859,
+     "quote": "BBC"
+    },
+    {
+     "start": 11566,
+     "end": 11569,
+     "quote": "BBC"
+    },
+    {
+     "start": 11663,
+     "end": 11666,
+     "quote": "BBC"
+    },
+    {
+     "start": 12249,
+     "end": 12252,
+     "quote": "BBC"
+    },
+    {
+     "start": 12281,
+     "end": 12284,
+     "quote": "BBC"
+    },
+    {
+     "start": 12390,
+     "end": 12393,
+     "quote": "BBC"
+    },
+    {
+     "start": 12764,
+     "end": 12767,
+     "quote": "BBC"
+    },
+    {
+     "start": 12953,
+     "end": 12956,
+     "quote": "BBC"
+    },
+    {
+     "start": 13828,
+     "end": 13831,
+     "quote": "BBC"
+    },
+    {
+     "start": 15338,
+     "end": 15341,
+     "quote": "BBC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 1756,
+    "end": 1770,
+    "quote": "2016 Agreement"
+   },
+   "meaning": {
+    "start": 1737,
+    "end": 1749,
+    "quote": "an agreement"
+   },
+   "uses": [
+    {
+     "start": 1756,
+     "end": 1770,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 1927,
+     "end": 1941,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 2052,
+     "end": 2066,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 3611,
+     "end": 3625,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 3765,
+     "end": 3779,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 4520,
+     "end": 4534,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 4825,
+     "end": 4839,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 5387,
+     "end": 5401,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 6077,
+     "end": 6091,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 10136,
+     "end": 10150,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 12826,
+     "end": 12840,
+     "quote": "2016 Agreement"
+    },
+    {
+     "start": 13178,
+     "end": 13192,
+     "quote": "2016 Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 1909,
+    "end": 1916,
+    "quote": "Charter"
+   },
+   "meaning": {
+    "start": 1824,
+    "end": 1902,
+    "quote": "the Royal Charter granted to the BBC and published as Cm 9365 in December 2016"
+   },
+   "uses": [
+    {
+     "start": 1834,
+     "end": 1841,
+     "quote": "Charter"
+    },
+    {
+     "start": 1909,
+     "end": 1916,
+     "quote": "Charter"
+    },
+    {
+     "start": 1976,
+     "end": 1983,
+     "quote": "Charter"
+    },
+    {
+     "start": 2177,
+     "end": 2184,
+     "quote": "Charter"
+    },
+    {
+     "start": 2336,
+     "end": 2343,
+     "quote": "Charter"
+    },
+    {
+     "start": 2708,
+     "end": 2715,
+     "quote": "Charter"
+    },
+    {
+     "start": 4226,
+     "end": 4233,
+     "quote": "Charter"
+    },
+    {
+     "start": 4698,
+     "end": 4705,
+     "quote": "Charter"
+    },
+    {
+     "start": 6251,
+     "end": 6258,
+     "quote": "Charter"
+    },
+    {
+     "start": 6900,
+     "end": 6907,
+     "quote": "Charter"
+    },
+    {
+     "start": 8213,
+     "end": 8220,
+     "quote": "Charter"
+    },
+    {
+     "start": 9999,
+     "end": 10006,
+     "quote": "Charter"
+    },
+    {
+     "start": 11778,
+     "end": 11785,
+     "quote": "Charter"
+    },
+    {
+     "start": 12596,
+     "end": 12603,
+     "quote": "Charter"
+    },
+    {
+     "start": 14938,
+     "end": 14945,
+     "quote": "Charter"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 4339,
+    "end": 4353,
+    "quote": "2016 Agreement"
+   },
+   "meaning": {
+    "start": 4245,
+    "end": 4332,
+    "quote": "the Framework Agreement dated 7 November 2016 and published as Cm 9366 in December 2016"
+   },
+   "uses": [
+    {
+     "start": 4339,
+     "end": 4353,
+     "quote": "2016 Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 5134,
+    "end": 5151,
+    "quote": "enabling measures"
+   },
+   "meaning": {
+    "start": 4926,
+    "end": 5127,
+    "quote": "the making of any notification, the securing of any regulatory approval, clearance or exemption, and the enactment of any legislative changes which are necessary in order to enable their implementation"
+   },
+   "uses": [
+    {
+     "start": 5134,
+     "end": 5151,
+     "quote": "enabling measures"
+    },
+    {
+     "start": 5249,
+     "end": 5266,
+     "quote": "enabling measures"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 6302,
+    "end": 6325,
+    "quote": "across the UK objective"
+   },
+   "meaning": {
+    "start": 6333,
+    "end": 6794,
+    "quote": "the objective of enabling more of the creative focus and creative decision- making of the BBC to represent the whole of the UK and to secure (amongst other things) that—\n\n(a) the content of the UK Public Services more fully reflects and represents people and perspectives in the UK that currently are under-represented in that content, and\n\n(b) BBC investment in, and development of, the creative industries is more widely distributed across the whole of the UK"
+   },
+   "uses": [
+    {
+     "start": 6208,
+     "end": 6231,
+     "quote": "across the UK objective"
+    },
+    {
+     "start": 6302,
+     "end": 6325,
+     "quote": "across the UK objective"
+    },
+    {
+     "start": 6996,
+     "end": 7019,
+     "quote": "across the UK objective"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 7367,
+    "end": 7378,
+    "quote": "expenditure"
+   },
+   "meaning": {
+    "start": 7415,
+    "end": 7720,
+    "quote": "expenditure incurred in the UK which either—\n\n(a) constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(b) is expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast"
+   },
+   "uses": [
+    {
+     "start": 7185,
+     "end": 7196,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7367,
+     "end": 7378,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7415,
+     "end": 7426,
+     "quote": "expenditure"
+    },
+    {
+     "start": 7566,
+     "end": 7577,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8384,
+     "end": 8395,
+     "quote": "expenditure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 7724,
+    "end": 7746,
+    "quote": "relevant TV programmes"
+   },
+   "meaning": {
+    "start": 7754,
+    "end": 7921,
+    "quote": "network programmes (within the meaning of paragraph 7 of Schedule 2 to this Agreement) and any content made for inclusion in the UK Public On Demand Programme Services"
+   },
+   "uses": [
+    {
+     "start": 7200,
+     "end": 7222,
+     "quote": "relevant TV programmes"
+    },
+    {
+     "start": 7724,
+     "end": 7746,
+     "quote": "relevant TV programmes"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 7933,
+    "end": 7941,
+    "quote": "M25 area"
+   },
+   "meaning": {
+    "start": 7949,
+    "end": 8037,
+    "quote": "the area the outer boundary of which is represented by the London Orbital Motorway (M25)"
+   },
+   "uses": [
+    {
+     "start": 7331,
+     "end": 7339,
+     "quote": "M25 area"
+    },
+    {
+     "start": 7933,
+     "end": 7941,
+     "quote": "M25 area"
+    },
+    {
+     "start": 8497,
+     "end": 8505,
+     "quote": "M25 area"
+    },
+    {
+     "start": 11288,
+     "end": 11296,
+     "quote": "M25 area"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 8534,
+    "end": 8545,
+    "quote": "expenditure"
+   },
+   "meaning": {
+    "start": 8553,
+    "end": 9402,
+    "quote": "expenditure incurred in the UK which—\n\n(a) in relation to a radio programme, is either —\n\n(i) expenditure which constitutes an investment in or is otherwise attributable to the making of the programme; or\n\n(ii) expenditure on the commissioning or other acquisition of the programme or on the acquisition of a right to include it in a service or to have it broadcast;\n\n(b) in relation to music, means expenditure on —\n\n(i) composing music (or commissioning compositions),\n\n(ii) the acquisition of a right to broadcast music (or a performance of music) or otherwise to include it in a service,\n\n(iii) funding for performers or groups of performers (including BBC Orchestras and performing groups), or\n\n(iv) staging music performances, intended (in each case) for inclusion in the UK Public Services, but not including any expenditure counted under (a)"
+   },
+   "uses": [
+    {
+     "start": 8534,
+     "end": 8545,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8553,
+     "end": 8564,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8647,
+     "end": 8658,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8764,
+     "end": 8775,
+     "quote": "expenditure"
+    },
+    {
+     "start": 8953,
+     "end": 8964,
+     "quote": "expenditure"
+    },
+    {
+     "start": 9373,
+     "end": 9384,
+     "quote": "expenditure"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 9406,
+    "end": 9430,
+    "quote": "relevant radio programme"
+   },
+   "meaning": {
+    "start": 9438,
+    "end": 9707,
+    "quote": "a programme intended to be broadcast or otherwise transmitted first on Radio 1, Radio 1Xtra, Radio 2, Radio 3, Radio 4, BBC Radio 4 Extra, BBC Radio 5, BBC Radio 6 Music or BBC Asian Network, and any audio content for on-demand consumption, including through BBC Sounds"
+   },
+   "uses": [
+    {
+     "start": 9406,
+     "end": 9430,
+     "quote": "relevant radio programme"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 9719,
+    "end": 9727,
+    "quote": "M25 area"
+   },
+   "meaning": {
+    "start": 9735,
+    "end": 9823,
+    "quote": "the area the outer boundary of which is represented by the London Orbital Motorway (M25)"
+   },
+   "uses": [
+    {
+     "start": 9719,
+     "end": 9727,
+     "quote": "M25 area"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 10531,
+    "end": 10540,
+    "quote": "BBC Group"
+   },
+   "meaning": {
+    "start": 10548,
+    "end": 10744,
+    "quote": "the BBC and any entity (whenever established) that, in accordance with International Financial Reporting Standards, is controlled by the BBC and falls to be included in consolidated group accounts"
+   },
+   "party": "p4",
+   "uses": [
+    {
+     "start": 10052,
+     "end": 10061,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10483,
+     "end": 10492,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10531,
+     "end": 10540,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 10772,
+     "end": 10781,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 11475,
+     "end": 11484,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 11632,
+     "end": 11641,
+     "quote": "BBC Group"
+    },
+    {
+     "start": 12145,
+     "end": 12154,
+     "quote": "BBC Group"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d15",
+   "term": {
+    "start": 11359,
+    "end": 11369,
+    "quote": "apprentice"
+   },
+   "meaning": {
+    "start": 11377,
+    "end": 11594,
+    "quote": "any individual who enters into a contract of employment in the UK with an entity belonging to the BBC Group (whether they work in the UK or elsewhere), having secured a place on one of the BBC’s apprenticeship schemes"
+   },
+   "uses": [
+    {
+     "start": 10860,
+     "end": 10870,
+     "quote": "apprentice"
+    },
+    {
+     "start": 11043,
+     "end": 11053,
+     "quote": "apprentice"
+    },
+    {
+     "start": 11261,
+     "end": 11271,
+     "quote": "apprentice"
+    },
+    {
+     "start": 11359,
+     "end": 11369,
+     "quote": "apprentice"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d16",
+   "term": {
+    "start": 12006,
+    "end": 12021,
+    "quote": "BBC’s workforce"
+   },
+   "meaning": {
+    "start": 12040,
+    "end": 12197,
+    "quote": "all individuals who enter into a contract of employment in the UK to work for an entity belonging to the BBC Group (whether they work in the UK or elsewhere)"
+   },
+   "uses": [
+    {
+     "start": 12006,
+     "end": 12021,
+     "quote": "BBC’s workforce"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d17",
+   "term": {
+    "start": 14684,
+    "end": 14707,
+    "quote": "BBC Framework Agreement"
+   },
+   "meaning": {
+    "start": 14715,
+    "end": 14905,
+    "quote": "the Agreement dated 7 November 2016 and made between the Secretary of State for Culture, Media and Sport(a) and the British Broadcasting Corporation pursuant to article 53 of the BBC Charter"
+   },
+   "uses": [
+    {
+     "start": 14386,
+     "end": 14409,
+     "quote": "BBC Framework Agreement"
+    },
+    {
+     "start": 14545,
+     "end": 14568,
+     "quote": "BBC Framework Agreement"
+    },
+    {
+     "start": 14684,
+     "end": 14707,
+     "quote": "BBC Framework Agreement"
+    },
+    {
+     "start": 15131,
+     "end": 15154,
+     "quote": "BBC Framework Agreement"
+    },
+    {
+     "start": 15269,
+     "end": 15292,
+     "quote": "BBC Framework Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d18",
+   "term": {
+    "start": 14909,
+    "end": 14920,
+    "quote": "BBC Charter"
+   },
+   "meaning": {
+    "start": 14928,
+    "end": 15036,
+    "quote": "the Royal Charter for the Continuance of the British Broadcasting Corporation 2016 sealed on 8 December 2016"
+   },
+   "uses": [
+    {
+     "start": 14894,
+     "end": 14905,
+     "quote": "BBC Charter"
+    },
+    {
+     "start": 14909,
+     "end": 14920,
+     "quote": "BBC Charter"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 133,
+    "end": 141,
+    "quote": "May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 398,
+    "end": 406,
+    "quote": "May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "agreement",
+   "at": {
+    "start": 1341,
+    "end": 1352,
+    "quote": "26 May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": {
+    "start": 1630,
+    "end": 1645,
+    "quote": "7 November 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1663,
+    "end": 1676,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 1889,
+    "end": 1902,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "6",
+   "unit": "year",
+   "role": "period",
+   "at": {
+    "start": 2457,
+    "end": 2466,
+    "quote": "six years"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": {
+    "start": 4275,
+    "end": 4290,
+    "quote": "7 November 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "role": "other",
+   "at": {
+    "start": 4319,
+    "end": 4332,
+    "quote": "December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2027-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 7156,
+    "end": 7172,
+    "quote": "31 December 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2027-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 8346,
+    "end": 8362,
+    "quote": "31 December 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2023-12-31",
+   "role": "deadline",
+   "at": {
+    "start": 11300,
+    "end": 11316,
+    "quote": "31 December 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "effective",
+   "at": {
+    "start": 14624,
+    "end": 14635,
+    "quote": "26 May 2022"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2016-11-07",
+   "role": "other",
+   "at": {
+    "start": 14735,
+    "end": 14750,
+    "quote": "7 November 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2016-12-08",
+   "role": "other",
+   "at": {
+    "start": 15021,
+    "end": 15036,
+    "quote": "8 December 2016"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t16",
+   "kind": "date",
+   "value": "2022-05-26",
+   "role": "signature",
+   "at": {
+    "start": 15668,
+    "end": 15679,
+    "quote": "26 May 2022"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "by",
+   "anchor": {
+    "start": 6236,
+    "end": 6265,
+    "quote": "the end of the Charter period"
+   },
+   "at": {
+    "start": 6233,
+    "end": 6265,
+    "quote": "by the end of the Charter period"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "by",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 7153,
+    "end": 7172,
+    "quote": "by 31 December 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "by",
+   "times": [
+    "t10"
+   ],
+   "at": {
+    "start": 8099,
+    "end": 8120,
+    "quote": "by the date specified"
+   },
+   "note": "The date is the one in 5B(1).",
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "by",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 8343,
+    "end": 8362,
+    "quote": "by 31 December 2027"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "by",
+   "times": [
+    "t11"
+   ],
+   "at": {
+    "start": 9885,
+    "end": 9906,
+    "quote": "by the date specified"
+   },
+   "note": "The date is the one in 5C(1).",
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "at": {
+    "start": 10886,
+    "end": 10904,
+    "quote": "by the end of 2025"
+   },
+   "note": "A bare year, so no date record.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "by",
+   "times": [
+    "t12"
+   ],
+   "at": {
+    "start": 11297,
+    "end": 11316,
+    "quote": "by 31 December 2023"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l8",
+   "relation": "by",
+   "anchor": {
+    "start": 11763,
+    "end": 11785,
+    "quote": "the end of the Charter"
+   },
+   "at": {
+    "start": 11760,
+    "end": 11785,
+    "quote": "by the end of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "relation": "during",
+   "at": {
+    "start": 12297,
+    "end": 12305,
+    "quote": "annually"
+   },
+   "note": "how often the duty falls due; no time",
+   "id": "lnew1",
+   "found_by": "settling"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "percent",
+   "value": "75",
+   "role": "minimum recycled content",
+   "at": {
+    "start": 1046,
+    "end": 1049,
+    "quote": "75%"
+   },
+   "found_by": "ab",
+   "disputed": "Later readers split on real: percentage of recycled fibre is not money / recycled fibre content is a percentage by weight, not an amount LATER / all percentages count, yet percentages of material content are excluded like weight or strength Should be: no"
+  },
+  {
+   "id": "a2",
+   "kind": "percent",
+   "value": "60",
+   "role": "spending target",
+   "at": {
+    "start": 7174,
+    "end": 7177,
+    "quote": "60%"
+   },
+   "base": {
+    "start": 7181,
+    "end": 7249,
+    "quote": "its expenditure on relevant TV programmes made in the United Kingdom"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "percent",
+   "value": "50",
+   "role": "spending target",
+   "at": {
+    "start": 8364,
+    "end": 8367,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 8371,
+    "end": 8450,
+    "quote": "its relevant expenditure on network radio programmes and music (taken together)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "percent",
+   "value": "30",
+   "role": "minimum share",
+   "at": {
+    "start": 11014,
+    "end": 11025,
+    "quote": "30 per cent"
+   },
+   "base": {
+    "start": 11030,
+    "end": 11098,
+    "quote": "the external apprentice training places referred to in paragraph (a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "percent",
+   "value": "50",
+   "role": "workforce target",
+   "at": {
+    "start": 11836,
+    "end": 11839,
+    "quote": "50%"
+   },
+   "base": {
+    "start": 11746,
+    "end": 11759,
+    "quote": "its workforce"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "percent",
+   "value": "25",
+   "role": "workforce target",
+   "at": {
+    "start": 11847,
+    "end": 11850,
+    "quote": "25%"
+   },
+   "base": {
+    "start": 11746,
+    "end": 11759,
+    "quote": "its workforce"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "percent",
+   "value": "20",
+   "role": "workforce target",
+   "at": {
+    "start": 11883,
+    "end": 11886,
+    "quote": "20%"
+   },
+   "base": {
+    "start": 11746,
+    "end": 11759,
+    "quote": "its workforce"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "percent",
+   "value": "12",
+   "role": "workforce target",
+   "at": {
+    "start": 11937,
+    "end": 11940,
+    "quote": "12%"
+   },
+   "base": {
+    "start": 11746,
+    "end": 11759,
+    "quote": "its workforce"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "88850000",
+   "currency": "GBP",
+   "role": "funding",
+   "at": {
+    "start": 13383,
+    "end": 13394,
+    "quote": "£88,850,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "formula",
+   "role": "funding",
+   "at": {
+    "start": 13461,
+    "end": 13685,
+    "quote": "the amount for the previous financial year increased by the same percentage as any percentage increase attributable to an increase in the Consumer Prices Index applied to the TV licence fee for the financial year in question"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 4623,
+    "end": 4627,
+    "quote": "must"
+   },
+   "action": {
+    "start": 4628,
+    "end": 4868,
+    "quote": "include (in addition to the matters mentioned in article 37(2) of the Charter) a report on progress the BBC has made towards the matters in paragraphs 2, 5A to 5C and 16 to 18 of Schedule 3 to the 2016 Agreement as amended by this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 5182,
+    "end": 5186,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5187,
+    "end": 5266,
+    "quote": "seek to secure, and the BBC will support the securing of, the enabling measures"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Object is shared with the BBC's duty that follows.",
+   "found_by": "a"
+  },
+  {
+   "id": "n3",
+   "type": "obligation",
+   "trigger": {
+    "start": 5215,
+    "end": 5219,
+    "quote": "will"
+   },
+   "action": {
+    "start": 5220,
+    "end": 5266,
+    "quote": "support the securing of, the enabling measures"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 5478,
+    "end": 5482,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5489,
+    "end": 5624,
+    "quote": "oversee, set, review and publish plans and guidelines designed to secure appropriate standards in the content of the UK Public Services"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "obligation",
+   "trigger": {
+    "start": 5478,
+    "end": 5482,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5631,
+    "end": 5822,
+    "quote": "ensure in particular that any such guidelines set appropriate standards to secure the fairness, due impartiality, due accuracy and editorial integrity of the content of the UK Public Services"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 5478,
+    "end": 5482,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5829,
+    "end": 5932,
+    "quote": "be responsible for assessing the BBC’s performance on the timely delivery of those plans and guidelines"
+   },
+   "bearers": [
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 5948,
+    "end": 5952,
+    "quote": "must"
+   },
+   "action": {
+    "start": 5953,
+    "end": 5999,
+    "quote": "observe guidelines set under sub-paragraph (1)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 6163,
+    "end": 6167,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6168,
+    "end": 6232,
+    "quote": "use its best endeavours to deliver the “across the UK objective”"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "obligation",
+   "trigger": {
+    "start": 6825,
+    "end": 6829,
+    "quote": "must"
+   },
+   "action": {
+    "start": 6830,
+    "end": 7019,
+    "quote": "include (in addition to the matters mentioned in article 37(2) of the Charter) a report on the BBC’s progress in the year covered by the report towards achieving its across the UK objective"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 7118,
+    "end": 7122,
+    "quote": "must"
+   },
+   "action": {
+    "start": 7123,
+    "end": 7339,
+    "quote": "deliver plans to ensure that, by 31 December 2027, 60% of its expenditure on relevant TV programmes made in the United Kingdom is referable to programme production at different production centres outside the M25 area"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 8052,
+    "end": 8056,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8057,
+    "end": 8238,
+    "quote": "meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n12",
+   "type": "obligation",
+   "trigger": {
+    "start": 8308,
+    "end": 8312,
+    "quote": "must"
+   },
+   "action": {
+    "start": 8313,
+    "end": 8505,
+    "quote": "deliver plans to ensure that, by 31 December 2027, 50% of its relevant expenditure on network radio programmes and music (taken together) is referable to different centres outside the M25 area"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "obligation",
+   "trigger": {
+    "start": 9838,
+    "end": 9842,
+    "quote": "must"
+   },
+   "action": {
+    "start": 9843,
+    "end": 10024,
+    "quote": "meet its obligations under this paragraph by the date specified, in addition to meeting each year any similar Ofcom requirements under any provision of the Charter or this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 10782,
+    "end": 10786,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10814,
+    "end": 10974,
+    "quote": "increase the numbers participating in the BBC apprentice scheme so that by the end of 2025 the scheme is providing training places for 1000 apprentices per year"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 10782,
+    "end": 10786,
+    "quote": "must"
+   },
+   "action": {
+    "start": 10981,
+    "end": 11157,
+    "quote": "seek to ensure that no less than 30 per cent. of the external apprentice training places referred to in paragraph (a) are taken up by apprentices from low socio-economic groups"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "obligation",
+   "trigger": {
+    "start": 10782,
+    "end": 10786,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11168,
+    "end": 11296,
+    "quote": "work in partnership with other appropriate bodies to pilot the establishment of at least one apprentice hub outside the M25 area"
+   },
+   "bearers": [
+    "p4"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n17",
+   "type": "obligation",
+   "trigger": {
+    "start": 11667,
+    "end": 11671,
+    "quote": "must"
+   },
+   "action": {
+    "start": 11672,
+    "end": 11956,
+    "quote": "deliver plans to make significant progress in the diversity and makeup of its workforce by the end of the Charter, and in particular against the Board’s targets of 50% women, 25% from low socio-economic groups, 20% from Black, Asian and Minority Ethnic groups, and 12% disabled people"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l8"
+   ],
+   "amounts": [
+    "a5",
+    "a6",
+    "a7",
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 12285,
+    "end": 12289,
+    "quote": "must"
+   },
+   "action": {
+    "start": 12290,
+    "end": 12796,
+    "quote": "report annually on the extent to which its commercial activities have contributed to increasing the BBC’s cultural and economic impact outside the UK which must include—\n\n(a) the extent to which the commercial activities have contributed to the promotion of Public Purpose 5 set out in article 6(5) of the Charter (to reflect the United Kingdom, its culture and values to the world); and\n\n(b) the extent to which the commercial activities have contributed to increasing the BBC’s total reach outside the UK"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "lnew1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "action": {
+    "start": 13327,
+    "end": 13394,
+    "quote": "in each of the financial years 2022/2023 and 2023/2024, £88,850,000"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "amounts": [
+    "a9"
+   ],
+   "note": "New wording for a list inside clause 39 of the 2016 Agreement. No verb is printed; payer and payee come from unit 24.",
+   "found_by": "b"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "action": {
+    "start": 13401,
+    "end": 13685,
+    "quote": "in each of the financial years from 2024/2025 to 2027/2028, the amount for the previous financial year increased by the same percentage as any percentage increase attributable to an increase in the Consumer Prices Index applied to the TV licence fee for the financial year in question"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p5"
+   ],
+   "amounts": [
+    "a10"
+   ],
+   "note": "New wording for a list inside clause 39 of the 2016 Agreement. No verb is printed; payer and payee come from unit 24.",
+   "found_by": "b"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 15342,
+    "end": 15346,
+    "quote": "must"
+   },
+   "action": {
+    "start": 15347,
+    "end": 15663,
+    "quote": "make arrangements for promoting, in relation to the persons mentioned in sub-paragraph (2), equality of opportunity:\n\n• between those who share a relevant protected characteristic and those who do not share it; and\n\n• between those who belong to a low socio-economic group and those who do not belong to such a group"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "at": {
+    "start": 3644,
+    "end": 3660,
+    "quote": "recitals F and G"
+   },
+   "note": "Recitals are not clauses.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3728,
+    "end": 3779,
+    "quote": "paragraph 12(3) of Schedule 3 to the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "an"
+   ],
+   "at": {
+    "start": 3962,
+    "end": 3969,
+    "quote": "Annex A"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "subject_to",
+   "at": {
+    "start": 4497,
+    "end": 4514,
+    "quote": "sub-paragraph (3)"
+   },
+   "note": "Points at an unnumbered item of clause 2.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4",
+    "c5",
+    "c6"
+   ],
+   "at": {
+    "start": 4562,
+    "end": 4576,
+    "quote": "clauses 3 to 6"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4677,
+    "end": 4705,
+    "quote": "article 37(2) of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "refers_to",
+   "at": {
+    "start": 4768,
+    "end": 4839,
+    "quote": "paragraphs 2, 5A to 5C and 16 to 18 of Schedule 3 to the 2016 Agreement"
+   },
+   "targets": [
+    "s5A",
+    "s5B",
+    "s5C",
+    "s16",
+    "s17",
+    "s18"
+   ],
+   "note": "Links the paragraphs this deed inserts. Paragraph 2 itself is in the 2016 Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5354,
+    "end": 5401,
+    "quote": "Paragraph 2 of Schedule 3 to the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 5432,
+    "end": 5449,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "q1"
+   ],
+   "at": {
+    "start": 5982,
+    "end": 5999,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6059,
+    "end": 6091,
+    "quote": "Schedule 3 to the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6099,
+    "end": 6110,
+    "quote": "paragraph 5"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r13",
+   "relation": "refers_to",
+   "targets": [
+    "s5A"
+   ],
+   "at": {
+    "start": 6275,
+    "end": 6289,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r14",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 6879,
+    "end": 6907,
+    "quote": "article 37(2) of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r15",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 7796,
+    "end": 7839,
+    "quote": "paragraph 7 of Schedule 2 to this Agreement"
+   },
+   "note": "\"This Agreement\" here is the 2016 Agreement.",
+   "found_by": "ab"
+  },
+  {
+   "id": "r16",
+   "relation": "refers_to",
+   "targets": [
+    "s5B"
+   ],
+   "at": {
+    "start": 8084,
+    "end": 8098,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r17",
+   "relation": "refers_to",
+   "targets": [
+    "s5C_2_a"
+   ],
+   "at": {
+    "start": 9399,
+    "end": 9402,
+    "quote": "(a)"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r18",
+   "relation": "refers_to",
+   "targets": [
+    "s5C"
+   ],
+   "at": {
+    "start": 9870,
+    "end": 9884,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r19",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10091,
+    "end": 10101,
+    "quote": "Schedule 3"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r20",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10118,
+    "end": 10150,
+    "quote": "Schedule 3 to the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r44",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 10216,
+    "end": 10229,
+    "quote": "that Schedule"
+   },
+   "found_by": "b"
+  },
+  {
+   "id": "r21",
+   "relation": "refers_to",
+   "targets": [
+    "c3",
+    "c4"
+   ],
+   "at": {
+    "start": 10245,
+    "end": 10263,
+    "quote": "paragraphs 3 and 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r22",
+   "relation": "refers_to",
+   "at": {
+    "start": 10290,
+    "end": 10313,
+    "quote": "Part 1 of that Schedule"
+   },
+   "targets": [
+    "pt1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "r23",
+   "relation": "refers_to",
+   "targets": [
+    "pt2"
+   ],
+   "at": {
+    "start": 10498,
+    "end": 10524,
+    "quote": "this Part of this Schedule"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r24",
+   "relation": "refers_to",
+   "targets": [
+    "s16_1_a"
+   ],
+   "at": {
+    "start": 11085,
+    "end": 11098,
+    "quote": "paragraph (a)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r25",
+   "relation": "refers_to",
+   "targets": [
+    "s16"
+   ],
+   "at": {
+    "start": 11343,
+    "end": 11357,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r26",
+   "relation": "refers_to",
+   "targets": [
+    "s17_1"
+   ],
+   "at": {
+    "start": 11966,
+    "end": 11983,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r27",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12576,
+    "end": 12603,
+    "quote": "article 6(5) of the Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r28",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12806,
+    "end": 12840,
+    "quote": "clause 59(c) of the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r29",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 12855,
+    "end": 12865,
+    "quote": "Schedule 3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r30",
+   "relation": "refers_to",
+   "targets": [
+    "pt1"
+   ],
+   "at": {
+    "start": 12875,
+    "end": 12881,
+    "quote": "Part 1"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "r31",
+   "relation": "refers_to",
+   "targets": [
+    "s5A",
+    "s5B",
+    "s5C"
+   ],
+   "at": {
+    "start": 12938,
+    "end": 13066,
+    "quote": "paragraphs 5A (BBC’s creative focus), 5B (further provision about TV network programme-making in the nations and regions) and 5C"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r32",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13161,
+    "end": 13192,
+    "quote": "Clause 39 of the 2016 Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r33",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13222,
+    "end": 13235,
+    "quote": "paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r34",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13293,
+    "end": 13309,
+    "quote": "paragraph (3)(b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r35",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 13697,
+    "end": 13710,
+    "quote": "paragraph (4)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r36",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14352,
+    "end": 14409,
+    "quote": "paragraph 12 of Schedule 3 to the BBC Framework Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r37",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14508,
+    "end": 14568,
+    "quote": "paragraph 12(3) of Schedule 3 to the BBC Framework Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r38",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 14876,
+    "end": 14905,
+    "quote": "article 53 of the BBC Charter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r39",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15097,
+    "end": 15154,
+    "quote": "paragraph 12 of Schedule 3 to the BBC Framework Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r40",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15212,
+    "end": 15227,
+    "quote": "paragraph 12(1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r41",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15235,
+    "end": 15292,
+    "quote": "paragraph 12 of Schedule 3 to the BBC Framework Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r42",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15298,
+    "end": 15315,
+    "quote": "sub-paragraph (1)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r43",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 15420,
+    "end": 15437,
+    "quote": "sub-paragraph (2)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": []
+}

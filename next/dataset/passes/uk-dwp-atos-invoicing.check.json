@@ -1,0 +1,27 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 86,
+ "not_shown": [
+  "n14",
+  "n3",
+  "n8",
+  "t5",
+  "t7",
+  "x4"
+ ],
+ "disputed": {
+  "n31": {
+   "why": "'Each Party will take into account and agree a reconciliation' is an agreement to agree, which the rulings treat as not a norm.",
+   "should": "no norm"
+  },
+  "n21": {
+   "why": "Later readers split on conditions: \"If any issue remains\" governs the withholding sentence; this sentence has none / \"the outstanding issue\" refers back to \"If any issue ... remains unresolved\".",
+   "should": "(none)"
+  },
+  "n6": {
+   "why": "Later readers split on type: \"shall\" with action \"only submit\"; affirmative shall, not \"shall not\" or \"may only\" / \"shall only submit\" in sterling restricts, like \"may only\": prohibition. LATER",
+   "should": "obligation"
+  }
+ }
+}

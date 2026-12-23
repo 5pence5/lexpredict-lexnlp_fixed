@@ -143,7 +143,8 @@
     "STREMICK'S HERITAGE FOODS, LLC",
     "STREMICKS HERITAGE FOODS, LLC"
    ],
-   "at": "2|Stremick's Heritage Foods, LLC"
+   "at": "2|Stremick's Heritage Foods, LLC",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -155,7 +156,8 @@
     "PREMIER",
     "PREMIER NUTRITION CORPORATION"
    ],
-   "at": "2|Premier Nutrition Corporation"
+   "at": "2|Premier Nutrition Corporation",
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -165,7 +167,8 @@
     "Jasper"
    ],
    "at": "65|Jasper Products, LLC",
-   "note": "Not in the parties line, but Heritage signs 'as and for' it."
+   "note": "Not in the parties line, but Heritage signs 'as and for' it.",
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -395,7 +398,8 @@
     "p2"
    ],
    "counterparties": [
-    "p1"
+    "p1",
+    "p3"
    ]
   },
   {

@@ -466,7 +466,8 @@
    "note": "Clause 1.3 reads the two names as one.",
    "not_in": [
     "DWP and Scottish Government Joint Communications Framework"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -483,7 +484,8 @@
    "not_in": [
     "DWP and Scottish Government Joint Communications Framework",
     "Scottish Government Joint Communications Framework"
-   ]
+   ],
+   "standing": "contracting"
   },
   {
    "id": "p3",
@@ -494,7 +496,8 @@
     "OAG"
    ],
    "at": "55|Office of the Advocate General",
-   "note": "Not a signatory, but given duties by name."
+   "note": "Not a signatory, but given duties by name.",
+   "standing": "other"
   },
   {
    "id": "p4",
@@ -505,7 +508,8 @@
     "CRU"
    ],
    "at": "36|Compensation Recovery Unit",
-   "note": "Part of DWP, but given duties under its own label."
+   "note": "Part of DWP, but given duties under its own label.",
+   "standing": "other"
   }
  ],
  "definitions": [

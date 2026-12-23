@@ -1,0 +1,5236 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-suntron-maintenance",
+ "language": "en",
+ "title": "SUNTRONCORP 05 17 2006-EX-10.22-MAINTENANCE AGREEMENT",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "maintenance",
+ "split": "test",
+ "group": "cuad-suntroncorp",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "6c19f0c99eb4478d7850e30d387fbe1cf48889d32baf585af69b06ee03dc5ba2",
+ "guide": "1.5",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Defined Terms",
+   "at": {
+    "start": 1932,
+    "end": 3256,
+    "quote": "1. Defined Terms. Capitalized terms not otherwise defined in this Agreement shall have the meanings given such terms in the Financing Agreement. For purposes of this Agreement, the following terms shall have the following meanings:\n\n\"Required Capital Contributions\" means some combination of (a) one or      more unrestricted cash contributions to the capital of one or more of the      Borrowers made by the Investor, and/or (b) one or more Qualified      Subordinated Loans made by the Investor to one or more of the Borrowers, in      each case as required under Section 2 below, in any or all cases, in an      aggregate amount not to exceed $5,000,000 during the term of this      Agreement.\n\n\"Qualified Subordinated Loan\" shall mean a loan or other financial      accommodation (excluding interest paid in kind) extended by any Person to      one or more of the Borrowers which is subordinated in right of payment and      security to the Obligations pursuant to the terms of a written      subordination agreement (substantially equivalent to the Subordination      Agreement bearing even date herewith executed by the Investor in favor of      the Agent), the proceeds of which loan or other financial accommodation      have been delivered to the applicable Borrower(s) in the form of cash or      cash equivalents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1_a",
+   "label": "1(a)",
+   "parent": "c1",
+   "at": {
+    "start": 2224,
+    "end": 2357,
+    "quote": "(a) one or      more unrestricted cash contributions to the capital of one or more of the      Borrowers made by the Investor, and/or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c1_b",
+   "label": "1(b)",
+   "parent": "c1",
+   "at": {
+    "start": 2358,
+    "end": 3256,
+    "quote": "(b) one or more Qualified      Subordinated Loans made by the Investor to one or more of the Borrowers, in      each case as required under Section 2 below, in any or all cases, in an      aggregate amount not to exceed $5,000,000 during the term of this      Agreement.\n\n\"Qualified Subordinated Loan\" shall mean a loan or other financial      accommodation (excluding interest paid in kind) extended by any Person to      one or more of the Borrowers which is subordinated in right of payment and      security to the Obligations pursuant to the terms of a written      subordination agreement (substantially equivalent to the Subordination      Agreement bearing even date herewith executed by the Investor in favor of      the Agent), the proceeds of which loan or other financial accommodation      have been delivered to the applicable Borrower(s) in the form of cash or      cash equivalents."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Contributions to Capital",
+   "at": {
+    "start": 3258,
+    "end": 4561,
+    "quote": "2. Contributions to Capital. The Investor agrees to make, and the applicable Borrower(s) agree(s) to accept, Required Capital Contributions in respect of the applicable 12 Month Period (or shorter period prior to July 3, 2006, as applicable) in an amount sufficient to cause (via an addition to Adjusted EBITDAR in the amount of such Required Capital Contributions) the Borrowers to comply with Section 2 of Schedule 10.28 to the Financing Agreement as of the last day of each Fiscal Quarter. Notwithstanding the foregoing or any other provision of this Agreement to the contrary, the Agent acknowledges and agrees that the Investor's obligation to make Required Capital Contributions hereunder shall be limited to an aggregate amount of $5,000,000 during the term of this Agreement. The Agent further acknowledges and agrees that, regardless of whether other \"Events of Default\" (as defined therein) have occurred and are continuing under the Financing Agreement, in no event shall the Investor be obligated to make any Required Capital Contributions hereunder if the Borrowers have fully complied with Section 2 of Schedule 10.28 to the Financing Agreement as of the last day of the applicable Fiscal Quarter for the applicable 12 Month Period (or shorter period prior to July 3, 2006, as applicable)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Timing of Required Capital Contributions",
+   "at": {
+    "start": 4563,
+    "end": 4877,
+    "quote": "3. Timing of Required Capital Contributions. The Required Capital Contributions shall be made within forty-five (45) days following the last day of each Fiscal Quarter, unless the last day of such Fiscal Quarter is the same as the fiscal year end, and in such case, ninety (90) days following such fiscal year end."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Specific Performance and Liquidated Damages",
+   "at": {
+    "start": 4879,
+    "end": 7027,
+    "quote": "4. Specific Performance and Liquidated Damages. The Investor acknowledges and agrees that if a Maintenance Event of Default (as defined in Section 10 below) has occurred and is continuing hereunder, the Agent, for itself and on behalf of the Lenders, shall have the non-exclusive right to\n\n\n\n\n\nobtain specific performance of the obligation of the Investor to make the Required Capital Contributions. If specific performance is not a remedy then available to the Agent and the Lenders for any reason, the Agent and the Lenders will suffer damages in an amount which, due to the special nature of the transaction contemplated by this Agreement, will be impracticable or extremely difficult to ascertain. Determination of such damages would necessitate determinations of value which would be based upon speculative determination of the value of assets of the Borrowers and the capacity of assets of the Borrowers to pay the Obligations and other Indebtedness of the Borrowers. Such damages are uncertain and incapable of estimation as of the date of this Agreement and shall remain so to the date of the occurrence of any Maintenance Event of Default hereunder. The Investor, the Agent and the Lenders hereby acknowledge and agree that (a) an amount equal to the lesser of (i) the full amount of each Required Capital Contribution that has not been made by the Investor and (ii) the then-outstanding balance of the Obligations, represents a reasonable estimate of the damages which the Agent and the Lenders will sustain upon the occurrence of an Maintenance Event of Default hereunder, and (b) such lesser amount will be the full, agreed and liquidated damages resulting from the occurrence of any Maintenance Event of Default hereunder. The payment of such amount is intended to constitute liquidated damages to the Agent and the Lenders and shall not be deemed to constitute a forfeiture or penalty. Upon receipt by the Agent, such amount may, in the sole discretion of the Agent, be applied to the Obligations when and as due; provided, however, that such amount, if so applied, may not be reborrowed by any Borrower under the Financing Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4_a",
+   "label": "4(a)",
+   "parent": "c4",
+   "at": {
+    "start": 6112,
+    "end": 6466,
+    "quote": "(a) an amount equal to the lesser of (i) the full amount of each Required Capital Contribution that has not been made by the Investor and (ii) the then-outstanding balance of the Obligations, represents a reasonable estimate of the damages which the Agent and the Lenders will sustain upon the occurrence of an Maintenance Event of Default hereunder, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4_a_i",
+   "label": "4(a)(i)",
+   "parent": "c4_a",
+   "at": {
+    "start": 6149,
+    "end": 6249,
+    "quote": "(i) the full amount of each Required Capital Contribution that has not been made by the Investor and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4_a_ii",
+   "label": "4(a)(ii)",
+   "parent": "c4_a",
+   "at": {
+    "start": 6250,
+    "end": 6466,
+    "quote": "(ii) the then-outstanding balance of the Obligations, represents a reasonable estimate of the damages which the Agent and the Lenders will sustain upon the occurrence of an Maintenance Event of Default hereunder, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4_b",
+   "label": "4(b)",
+   "parent": "c4",
+   "at": {
+    "start": 6467,
+    "end": 7027,
+    "quote": "(b) such lesser amount will be the full, agreed and liquidated damages resulting from the occurrence of any Maintenance Event of Default hereunder. The payment of such amount is intended to constitute liquidated damages to the Agent and the Lenders and shall not be deemed to constitute a forfeiture or penalty. Upon receipt by the Agent, such amount may, in the sole discretion of the Agent, be applied to the Obligations when and as due; provided, however, that such amount, if so applied, may not be reborrowed by any Borrower under the Financing Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Representations and Warranties",
+   "at": {
+    "start": 7029,
+    "end": 8038,
+    "quote": "5. Representations and Warranties. The Investor hereby represents and warrants as follows:\n\n(a) The execution, delivery and performance of this Agreement will not      result in any violation of, or be in conflict with or constitute a default      under, any agreement or under any law, statute, regulation or ordinance      applicable to the Investor or result in the creation of any Lien upon any      properties or assets of the Investor.\n\n2\n\n(b) This Agreement has been duly executed and delivered by the      Investor, and constitutes a legal, valid and binding obligation of the      Investor, enforceable against the Investor in accordance with its&bbsp;terms.\n\n(c) No consent or authorization of, filing with or other act by or in      respect of, any governmental authority and no consent of any other Person      (including, without limitation, any creditor of the Investor) is required      in connection with the execution, delivery, performance, validity or      enforceability of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5_a",
+   "label": "5(a)",
+   "parent": "c5",
+   "at": {
+    "start": 7121,
+    "end": 7473,
+    "quote": "(a) The execution, delivery and performance of this Agreement will not      result in any violation of, or be in conflict with or constitute a default      under, any agreement or under any law, statute, regulation or ordinance      applicable to the Investor or result in the creation of any Lien upon any      properties or assets of the Investor.\n\n2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5_b",
+   "label": "5(b)",
+   "parent": "c5",
+   "at": {
+    "start": 7475,
+    "end": 7696,
+    "quote": "(b) This Agreement has been duly executed and delivered by the      Investor, and constitutes a legal, valid and binding obligation of the      Investor, enforceable against the Investor in accordance with its&bbsp;terms."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5_c",
+   "label": "5(c)",
+   "parent": "c5",
+   "at": {
+    "start": 7698,
+    "end": 8038,
+    "quote": "(c) No consent or authorization of, filing with or other act by or in      respect of, any governmental authority and no consent of any other Person      (including, without limitation, any creditor of the Investor) is required      in connection with the execution, delivery, performance, validity or      enforceability of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Special Account",
+   "at": {
+    "start": 8040,
+    "end": 8173,
+    "quote": "6. Special Account. All Required Capital Contributions shall be made by Investor via wire transfer directly into the Special Account."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Unconditional Obligations, Waivers of Defenses",
+   "at": {
+    "start": 8175,
+    "end": 11901,
+    "quote": "7. Unconditional Obligations, Waivers of Defenses. The obligations of the Investor under this Agreement shall be absolute and unconditional under any and all circumstances, and shall not be to any extent or in any way discharged, impaired or otherwise affected except by performance in full. Without limiting the generality of the foregoing, such obligations shall not be affected by: (a) any lack of validity or enforceability of the Financing Agreement or any other Loan Document, (b) any amendment of or addition or supplement to, or any waiver or consent with respect to, the Financing Agreement or any other Loan Document, (c) any exercise or nonexercise of any right, power or remedy under or in respect of the Financing Agreement or any other Loan Document (d) any exchange, release or nonperfection of all or any portion of the Collateral, or any other action or omission to act with respect to all or any portion of the Collateral, or any release or amendment or waiver of or consent to departure from any guaranty for all or any of the Obligations, or any other release, extension, settlement, compromise, indulgence or other action, inaction, change, waiver or omission under or in respect of the Financing Agreement or any other Loan Document, (e) the value of all or any portion of the Collateral regardless of the manner of determining such value, (f) the subordination of the payment of the Obligations or any part thereof to the payment of any other Indebtedness which may at the time be due or owing by the Borrowers (or any of them) to the Agent or the Lenders or to any other Person, (g) any insolvency, bankruptcy, receivership, liquidation, reorganization, readjustment, composition, dissolution or other similar proceeding involving any Borrower or the Investor, (h) any \"Event of Default\" (as defined therein) under the Financing Agreement whether or not the Obligations shall have become, or been declared, due and payable (i) any claim, abatement, reduction, limitation, impairment, termination, set-off, defense, counterclaim or recoupment whatsoever or any right to any of the foregoing (including, but not limited to, claims, abatements, reductions, limitations, impairments, terminations, set-offs, defenses, counterclaims or recoupment for or on account of any past, present or future Indebtedness of any Borrower to the Investor or which may be asserted by any Borrower against the Agent or the Lenders, whether or not arising under this Agreement and whether or not arising out of any action or nonaction on the part of such Borrower, the Agent or the Lenders, including any disposition of any assets of such Borrower, pursuant to requirements of any governmental authority, actions of judicial receivers or trustees or otherwise, and whether or not arising from willful or negligent acts or omissions), (j) any failure on the part of any Borrower to perform its duties and obligations under this Agreement, (k) any other circumstances which constitutes or might be construed to constitute, an equitable or legal discharge of the Borrowers (or any of them) for the Obligations, or of the Investor under this Agreement, in bankruptcy or in any other instance, (l) any action or thing which might, but for this provision of this Agreement, be deemed a legal or equitable discharge of a surety or guarantor, other than irrevocable making of the Required Capital\n\n\n\n\n\nContributions or the liquidated damage amount specified in this Agreement, or (m) any other circumstance, happening, condition or event whatsoever, whether or not similar to any of the foregoing; whether or not the Investor shall have notice or knowledge of any of the foregoing or shall have consented to any of the foregoing.\n\n3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_a",
+   "label": "7(a)",
+   "parent": "c7",
+   "at": {
+    "start": 8560,
+    "end": 8657,
+    "quote": "(a) any lack of validity or enforceability of the Financing Agreement or any other Loan Document,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_b",
+   "label": "7(b)",
+   "parent": "c7",
+   "at": {
+    "start": 8658,
+    "end": 8802,
+    "quote": "(b) any amendment of or addition or supplement to, or any waiver or consent with respect to, the Financing Agreement or any other Loan Document,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_c",
+   "label": "7(c)",
+   "parent": "c7",
+   "at": {
+    "start": 8803,
+    "end": 8938,
+    "quote": "(c) any exercise or nonexercise of any right, power or remedy under or in respect of the Financing Agreement or any other Loan Document"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_d",
+   "label": "7(d)",
+   "parent": "c7",
+   "at": {
+    "start": 8939,
+    "end": 9430,
+    "quote": "(d) any exchange, release or nonperfection of all or any portion of the Collateral, or any other action or omission to act with respect to all or any portion of the Collateral, or any release or amendment or waiver of or consent to departure from any guaranty for all or any of the Obligations, or any other release, extension, settlement, compromise, indulgence or other action, inaction, change, waiver or omission under or in respect of the Financing Agreement or any other Loan Document,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_e",
+   "label": "7(e)",
+   "parent": "c7",
+   "at": {
+    "start": 9431,
+    "end": 9536,
+    "quote": "(e) the value of all or any portion of the Collateral regardless of the manner of determining such value,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_f",
+   "label": "7(f)",
+   "parent": "c7",
+   "at": {
+    "start": 9537,
+    "end": 9777,
+    "quote": "(f) the subordination of the payment of the Obligations or any part thereof to the payment of any other Indebtedness which may at the time be due or owing by the Borrowers (or any of them) to the Agent or the Lenders or to any other Person,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_g",
+   "label": "7(g)",
+   "parent": "c7",
+   "at": {
+    "start": 9778,
+    "end": 9959,
+    "quote": "(g) any insolvency, bankruptcy, receivership, liquidation, reorganization, readjustment, composition, dissolution or other similar proceeding involving any Borrower or the Investor,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_h",
+   "label": "7(h)",
+   "parent": "c7",
+   "at": {
+    "start": 9960,
+    "end": 10121,
+    "quote": "(h) any \"Event of Default\" (as defined therein) under the Financing Agreement whether or not the Obligations shall have become, or been declared, due and payable"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_i",
+   "label": "7(i)",
+   "parent": "c7",
+   "at": {
+    "start": 10122,
+    "end": 11010,
+    "quote": "(i) any claim, abatement, reduction, limitation, impairment, termination, set-off, defense, counterclaim or recoupment whatsoever or any right to any of the foregoing (including, but not limited to, claims, abatements, reductions, limitations, impairments, terminations, set-offs, defenses, counterclaims or recoupment for or on account of any past, present or future Indebtedness of any Borrower to the Investor or which may be asserted by any Borrower against the Agent or the Lenders, whether or not arising under this Agreement and whether or not arising out of any action or nonaction on the part of such Borrower, the Agent or the Lenders, including any disposition of any assets of such Borrower, pursuant to requirements of any governmental authority, actions of judicial receivers or trustees or otherwise, and whether or not arising from willful or negligent acts or omissions),"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_j",
+   "label": "7(j)",
+   "parent": "c7",
+   "at": {
+    "start": 11011,
+    "end": 11114,
+    "quote": "(j) any failure on the part of any Borrower to perform its duties and obligations under this Agreement,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_k",
+   "label": "7(k)",
+   "parent": "c7",
+   "at": {
+    "start": 11115,
+    "end": 11365,
+    "quote": "(k) any other circumstances which constitutes or might be construed to constitute, an equitable or legal discharge of the Borrowers (or any of them) for the Obligations, or of the Investor under this Agreement, in bankruptcy or in any other instance,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_l",
+   "label": "7(l)",
+   "parent": "c7",
+   "at": {
+    "start": 11366,
+    "end": 11648,
+    "quote": "(l) any action or thing which might, but for this provision of this Agreement, be deemed a legal or equitable discharge of a surety or guarantor, other than irrevocable making of the Required Capital\n\n\n\n\n\nContributions or the liquidated damage amount specified in this Agreement, or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7_m",
+   "label": "7(m)",
+   "parent": "c7",
+   "at": {
+    "start": 11649,
+    "end": 11901,
+    "quote": "(m) any other circumstance, happening, condition or event whatsoever, whether or not similar to any of the foregoing; whether or not the Investor shall have notice or knowledge of any of the foregoing or shall have consented to any of the foregoing.\n\n3"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Waivers",
+   "at": {
+    "start": 11903,
+    "end": 15069,
+    "quote": "8. Waivers. The Investor hereby irrevocably waives, to the extent that it may do so under applicable law: (a) any defense based on the adequacy of a remedy at law which may be asserted as a bar to the remedy of specific performance in any action brought against the Investor for specific performance of this Agreement by Agent, for itself and on behalf of the Lenders, or for the benefit of the Agent and the Lenders by a receiver or trustee appointed for any Borrower or in respect of all or a substantial part of any Borrower's assets under the bankruptcy or insolvency laws of any jurisdiction to which such Borrower is, or its assets are, subject, (b) all statutes of limitations as a defense to any action or proceeding brought against the Investor by the Agent, for itself and on behalf of the Lenders under this Agreement, to the fullest extent permitted by law, (c) any right the Investor may have to require the Agent or the Lenders to proceed against the Borrowers (or any of them), proceed against or exhaust any security held from the Borrowers (or any of them), or pursue any other remedy in the Agent's or the Lenders' power to pursue, (d) any defense based on any claim that the Investor's obligations hereunder exceed or are more burdensome than those of the Borrowers under the Financing Agreement or the other Loan Documents (as defined in the Financing Agreement), (e) any defense based on (i) any legal disability of any Borrower, (ii) any release, discharge, modification, impairment or limitation of the liability of any Borrower to the Agent or the Lenders from any cause, whether consented to by the Agent and/or the Lenders or arising by operation of law or from any bankruptcy or other voluntary or involuntary proceeding, in or out of court, for the adjustment of debtor creditor relationships (\"Insolvency Proceeding\") and (iii) any rejection or disaffirmance of this Agreement or the obligations hereunder, or the Obligations, or any portion thereof, or any security held therefor, in any such Insolvency Proceeding; (f) any defense based on any action taken or omitted by the Agent or the Lenders in any Insolvency Proceeding involving any Borrower, including any election to have the Agent's claims allowed as being secured, partially secured or unsecured, any extension of credit by the Agent and the Lenders to the Borrowers (or any of them) in any Insolvency Proceeding, and the taking and holding by the Agent and the Lenders of any security for any such extension of credit, (g) all presentments, demands for performance, notices of nonperformance, protests, notices of protest, notices of dishonor, notices of acceptance of this Agreement and of the existence, creation, or incurring of new or additional indebtedness, and demands and notices of every kind, (h) any defense based on or arising out of any defense that the Borrowers (or any of them) may have to the payment or performance of the Obligations or any part of them; and (i) any defense based on or arising out of any action of the Agent or the Lenders under this Agreement, the Financing Agreement or any of the Loan Documents (as defined in the Financing Agreement)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_a",
+   "label": "8(a)",
+   "parent": "c8",
+   "at": {
+    "start": 12009,
+    "end": 12554,
+    "quote": "(a) any defense based on the adequacy of a remedy at law which may be asserted as a bar to the remedy of specific performance in any action brought against the Investor for specific performance of this Agreement by Agent, for itself and on behalf of the Lenders, or for the benefit of the Agent and the Lenders by a receiver or trustee appointed for any Borrower or in respect of all or a substantial part of any Borrower's assets under the bankruptcy or insolvency laws of any jurisdiction to which such Borrower is, or its assets are, subject,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_b",
+   "label": "8(b)",
+   "parent": "c8",
+   "at": {
+    "start": 12555,
+    "end": 12772,
+    "quote": "(b) all statutes of limitations as a defense to any action or proceeding brought against the Investor by the Agent, for itself and on behalf of the Lenders under this Agreement, to the fullest extent permitted by law,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_c",
+   "label": "8(c)",
+   "parent": "c8",
+   "at": {
+    "start": 12773,
+    "end": 13052,
+    "quote": "(c) any right the Investor may have to require the Agent or the Lenders to proceed against the Borrowers (or any of them), proceed against or exhaust any security held from the Borrowers (or any of them), or pursue any other remedy in the Agent's or the Lenders' power to pursue,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_d",
+   "label": "8(d)",
+   "parent": "c8",
+   "at": {
+    "start": 13053,
+    "end": 13286,
+    "quote": "(d) any defense based on any claim that the Investor's obligations hereunder exceed or are more burdensome than those of the Borrowers under the Financing Agreement or the other Loan Documents (as defined in the Financing Agreement),"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_e",
+   "label": "8(e)",
+   "parent": "c8",
+   "at": {
+    "start": 13287,
+    "end": 13948,
+    "quote": "(e) any defense based on (i) any legal disability of any Borrower, (ii) any release, discharge, modification, impairment or limitation of the liability of any Borrower to the Agent or the Lenders from any cause, whether consented to by the Agent and/or the Lenders or arising by operation of law or from any bankruptcy or other voluntary or involuntary proceeding, in or out of court, for the adjustment of debtor creditor relationships (\"Insolvency Proceeding\") and (iii) any rejection or disaffirmance of this Agreement or the obligations hereunder, or the Obligations, or any portion thereof, or any security held therefor, in any such Insolvency Proceeding;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_e_i",
+   "label": "8(e)(i)",
+   "parent": "c8_e",
+   "at": {
+    "start": 13312,
+    "end": 13353,
+    "quote": "(i) any legal disability of any Borrower,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_e_ii",
+   "label": "8(e)(ii)",
+   "parent": "c8_e",
+   "at": {
+    "start": 13354,
+    "end": 13753,
+    "quote": "(ii) any release, discharge, modification, impairment or limitation of the liability of any Borrower to the Agent or the Lenders from any cause, whether consented to by the Agent and/or the Lenders or arising by operation of law or from any bankruptcy or other voluntary or involuntary proceeding, in or out of court, for the adjustment of debtor creditor relationships (\"Insolvency Proceeding\") and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_e_iii",
+   "label": "8(e)(iii)",
+   "parent": "c8_e",
+   "at": {
+    "start": 13754,
+    "end": 13948,
+    "quote": "(iii) any rejection or disaffirmance of this Agreement or the obligations hereunder, or the Obligations, or any portion thereof, or any security held therefor, in any such Insolvency Proceeding;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_f",
+   "label": "8(f)",
+   "parent": "c8",
+   "at": {
+    "start": 13949,
+    "end": 14413,
+    "quote": "(f) any defense based on any action taken or omitted by the Agent or the Lenders in any Insolvency Proceeding involving any Borrower, including any election to have the Agent's claims allowed as being secured, partially secured or unsecured, any extension of credit by the Agent and the Lenders to the Borrowers (or any of them) in any Insolvency Proceeding, and the taking and holding by the Agent and the Lenders of any security for any such extension of credit,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_g",
+   "label": "8(g)",
+   "parent": "c8",
+   "at": {
+    "start": 14414,
+    "end": 14697,
+    "quote": "(g) all presentments, demands for performance, notices of nonperformance, protests, notices of protest, notices of dishonor, notices of acceptance of this Agreement and of the existence, creation, or incurring of new or additional indebtedness, and demands and notices of every kind,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_h",
+   "label": "8(h)",
+   "parent": "c8",
+   "at": {
+    "start": 14698,
+    "end": 14871,
+    "quote": "(h) any defense based on or arising out of any defense that the Borrowers (or any of them) may have to the payment or performance of the Obligations or any part of them; and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8_i",
+   "label": "8(i)",
+   "parent": "c8",
+   "at": {
+    "start": 14872,
+    "end": 15069,
+    "quote": "(i) any defense based on or arising out of any action of the Agent or the Lenders under this Agreement, the Financing Agreement or any of the Loan Documents (as defined in the Financing Agreement)."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Non-Reliance on Agent or Lenders",
+   "at": {
+    "start": 15071,
+    "end": 16166,
+    "quote": "9. Non-Reliance on Agent or Lenders. The Investor hereby warrants and represents to the Agent and the Lenders that: (a) the Investor now has, and will continue to have, independent means of obtaining information concerning the affairs, financial condition and business of each Borrower, (b) the Investor is familiar with the financial condition of each Borrower and has independently evaluated such financial condition, (c) the Investor is not in any way relying on any representations made by the Agent or the Lenders as to any Borrower, the Obligations, the Loan Documents or any collateral security therefore or other guarantors or endorsers, co-singers or sureties thereof or any related matters, and (d) the Investor has had an opportunity to review the Financing Agreement, the Amendment and all of the other Loan Documents. Neither the Agent nor the Lenders shall have any duty or responsibility to provide the Investor with any credit or other information concerning the affairs, financial condition or business of any Borrower which may come into the Agent's or any Lender's possession."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9_a",
+   "label": "9(a)",
+   "parent": "c9",
+   "at": {
+    "start": 15187,
+    "end": 15357,
+    "quote": "(a) the Investor now has, and will continue to have, independent means of obtaining information concerning the affairs, financial condition and business of each Borrower,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9_b",
+   "label": "9(b)",
+   "parent": "c9",
+   "at": {
+    "start": 15358,
+    "end": 15490,
+    "quote": "(b) the Investor is familiar with the financial condition of each Borrower and has independently evaluated such financial condition,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9_c",
+   "label": "9(c)",
+   "parent": "c9",
+   "at": {
+    "start": 15491,
+    "end": 15775,
+    "quote": "(c) the Investor is not in any way relying on any representations made by the Agent or the Lenders as to any Borrower, the Obligations, the Loan Documents or any collateral security therefore or other guarantors or endorsers, co-singers or sureties thereof or any related matters, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9_d",
+   "label": "9(d)",
+   "parent": "c9",
+   "at": {
+    "start": 15776,
+    "end": 16166,
+    "quote": "(d) the Investor has had an opportunity to review the Financing Agreement, the Amendment and all of the other Loan Documents. Neither the Agent nor the Lenders shall have any duty or responsibility to provide the Investor with any credit or other information concerning the affairs, financial condition or business of any Borrower which may come into the Agent's or any Lender's possession."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Events of Default; Remedies",
+   "at": {
+    "start": 16168,
+    "end": 18113,
+    "quote": "10. Events of Default; Remedies. Any one or more of the following events shall constitute a \"Maintenance Event of Default\" under this Agreement: (a) if the Investor shall fail to pay, when and as due, any Required Capital Contribution and such failure shall continue for five (5) days; (b) if the Investor shall fail to perform any other of the Investor's obligations in this Agreement, and such failure shall continue for fifteen (15) days, (c) if any warranty or statement made or information provided\n\n4\n\nby the Investor in connection with this Agreement is untrue or misleading in any material respect on the date made; (d) if Investor shall, at any time, fail to have committed capital in an aggregate minimum amount equal to $5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement, as determined based on the most recent information made available by the Investor to the Agent pursuant to Section 20 below; or (e) the Investor shall become insolvent or generally fail to pay, or admit in writing its inability to pay, its debts as they mature or apply for or consent to the appointment of a trustee or other custodian for its properties, or make a general assignment for the benefit of creditors, or any bankruptcy, reorganization, debt arrangement or other proceeding under any bankruptcy or insolvency law, is instituted by or against the Investor. Upon the occurrence of any Maintenance Event of Default hereunder, the Agent, for itself and on behalf of the Lenders, may exercise any of its rights and remedies\n\n\n\n\n\navailable at law or in equity (including, without limitation, the rights and remedies described in Section 4 above). The Investor and the Borrowers each expressly acknowledge and agree that the occurrence of any Maintenance Event of Default hereunder shall constitute an \"Event of Default\" (as defined therein) under the Financing Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10_a",
+   "label": "10(a)",
+   "parent": "c10",
+   "at": {
+    "start": 16313,
+    "end": 16453,
+    "quote": "(a) if the Investor shall fail to pay, when and as due, any Required Capital Contribution and such failure shall continue for five (5) days;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10_b",
+   "label": "10(b)",
+   "parent": "c10",
+   "at": {
+    "start": 16454,
+    "end": 16609,
+    "quote": "(b) if the Investor shall fail to perform any other of the Investor's obligations in this Agreement, and such failure shall continue for fifteen (15) days,"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10_c",
+   "label": "10(c)",
+   "parent": "c10",
+   "at": {
+    "start": 16610,
+    "end": 16791,
+    "quote": "(c) if any warranty or statement made or information provided\n\n4\n\nby the Investor in connection with this Agreement is untrue or misleading in any material respect on the date made;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10_d",
+   "label": "10(d)",
+   "parent": "c10",
+   "at": {
+    "start": 16792,
+    "end": 17162,
+    "quote": "(d) if Investor shall, at any time, fail to have committed capital in an aggregate minimum amount equal to $5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement, as determined based on the most recent information made available by the Investor to the Agent pursuant to Section 20 below; or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10_e",
+   "label": "10(e)",
+   "parent": "c10",
+   "at": {
+    "start": 17163,
+    "end": 18113,
+    "quote": "(e) the Investor shall become insolvent or generally fail to pay, or admit in writing its inability to pay, its debts as they mature or apply for or consent to the appointment of a trustee or other custodian for its properties, or make a general assignment for the benefit of creditors, or any bankruptcy, reorganization, debt arrangement or other proceeding under any bankruptcy or insolvency law, is instituted by or against the Investor. Upon the occurrence of any Maintenance Event of Default hereunder, the Agent, for itself and on behalf of the Lenders, may exercise any of its rights and remedies\n\n\n\n\n\navailable at law or in equity (including, without limitation, the rights and remedies described in Section 4 above). The Investor and the Borrowers each expressly acknowledge and agree that the occurrence of any Maintenance Event of Default hereunder shall constitute an \"Event of Default\" (as defined therein) under the Financing Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Expenses",
+   "at": {
+    "start": 18115,
+    "end": 18447,
+    "quote": "11. Expenses. The Investor agrees to pay or reimburse (or cause the Borrowers to pay or reimburse) the Agent and the Lenders on demand for all out-of-pocket expenses (including in each case all reasonable attorneys' fees and expenses of counsel) incurred by the Agent or the Lenders in connection with enforcement of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Consideration and Reliance",
+   "at": {
+    "start": 18449,
+    "end": 18955,
+    "quote": "12. Consideration and Reliance. The Investor acknowledges that the Agent and the Lenders have relied upon and will continue to rely hereafter upon the Investor's undertakings herein in making or maintaining the advances under the Financing Agreement. The Investor acknowledges that the making or maintenance of such advances by the Agent and the Lenders produces economic benefit to the Investor, and that the Investor will receive consideration as the result of the making or maintaining of such advances."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Miscellaneous",
+   "at": {
+    "start": 18957,
+    "end": 19955,
+    "quote": "13. Miscellaneous. This Agreement supersedes and merges into it all prior agreements and understandings between the Investor, the Agent and the Lenders, whether oral or written, with respect to the subject matter of this Agreement. No delay or failure by the Agent or the Lenders in the exercise of any right or remedy shall constitute a waiver thereof and no single or partial exercise by the Agent or the Lenders of any right or remedy shall preclude other or further exercise of any other right or remedy. This Agreement shall be binding upon the Investor and the Investor's successors, transferees and assigns and shall inure to the benefit of, and be enforceable by, the Agent, for itself and on behalf of the Lenders, and its successors, transferees, and assigns. Any invalidity or unenforceability of any provision or application of this Agreement shall not affect other lawful provisions and applications hereof and to this end the provisions of this Agreement are declared to be severable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "No Third Party Beneficiaries",
+   "at": {
+    "start": 19957,
+    "end": 20242,
+    "quote": "14. No Third Party Beneficiaries. The Investor, the Agent and the Lenders have agreed that there are no intended third party beneficiaries of this Agreement, and specifically, that the Borrowers and their respective affiliates, successors and assigns are not third party beneficiaries."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "GOVERNING LAW",
+   "at": {
+    "start": 20244,
+    "end": 20445,
+    "quote": "15. GOVERNING LAW. THE VALIDITY, CONSTRUCTION AND ENFORCEABILITY OF THIS AGREEMENT SHALL BE GOVERNED BY THE LAWS OF THE STATE OF MINNESOTA, WITHOUT GIVING EFFECT TO CONFLICT OF LAWS PRINCIPLES THEREOF."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "CONSENT TO JURISDICTION",
+   "at": {
+    "start": 20447,
+    "end": 21348,
+    "quote": "16. CONSENT TO JURISDICTION. AT THE OPTION OF&sbsp;THE AGENT, FOR ITSELF AND ON BEHALF OF THE LENDERS, THIS AGREEMENT MAY BE ENFORCED IN ANY FEDERAL COURT OR MINNESOTA STATE COURT SITTING IN HENNEPIN COUNTY OR\n\n5\n\nRAMSEY COUNTY, MINNESOTA; AND THE INVESTOR, THE AGENT AND THE LENDERS CONSENT TO THE JURISDICTION AND VENUE OF ANY SUCH COURT AND WAIVE ANY ARGUMENT THAT VENUE IN SUCH FORUMS IS NOT CONVENIENT. IN THE EVENT ANY BORROWER OR THE AGENT, FOR ITSELF AND ON BEHALF OF THE LENDERS, COMMENCES ANY ACTION IN ANOTHER JURISDICTION OR VENUE UNDER ANY TORT OR CONTRACT THEORY ARISING DIRECTLY OR INDIRECTLY FROM THE RELATIONSHIP CREATED BY THIS AGREEMENT, THE OTHER PARTY AT ITS OPTION SHALL BE ENTITLED TO HAVE THE CASE TRANSFERRED TO ONE OF THE JURISDICTIONS AND VENUES ABOVE-DESCRIBED, OR IF SUCH TRANSFER CANNOT BE ACCOMPLISHED UNDER APPLICABLE LAW, TO HAVE SUCH CASE DISMISSED WITHOUT PREJUDICE."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "WAIVER OF TRIAL BY JURY",
+   "at": {
+    "start": 21350,
+    "end": 21550,
+    "quote": "17. WAIVER OF TRIAL BY JURY. EACH OF THE INVESTOR, THE AGENT AND THE LENDERS IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY LEGAL PROCEEDING ARISING OUT OF OR RELATING TO THIS AGREEMENT."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Continuing Agreement; Reinstatement",
+   "at": {
+    "start": 21552,
+    "end": 22906,
+    "quote": "18. Continuing Agreement; Reinstatement. This Agreement shall in all respects be a continuing agreement and, subject to Section 19 below, shall remain in full force and effect (notwithstanding, without limitation, the dissolution of the undersigned or that at any time or from time to time all of the Obligations may have been paid in full) until such time as (a) all of the Obligations (other than contingent indemnification obligations to the extent no unsatisfied claim giving rise thereto has been asserted) have been paid in full in cash, and (b) any commitment on the part of the Agent and the Lenders to extend further financial accommodations to the Borrowers (or any of them) has been terminated. This Agreement shall continue to be effective, or be reinstated, as the case may be, if at any time any payment, or any part thereof, on account of any of the Obligations is invalidated, declared to be fraudulent or preferential, set aside, rescinded or must otherwise be restored or returned by the Agent or the Lenders upon the insolvency, bankruptcy, liquidation, dissolution or reorganization of any Borrower or upon or as a result of the appointment of a receiver, intervenor or conservator of, or trustee or similar officer for any Borrower, or any substantial part of its property, or otherwise, all as though such payment had not been made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18_a",
+   "label": "18(a)",
+   "parent": "c18",
+   "at": {
+    "start": 21912,
+    "end": 22099,
+    "quote": "(a) all of the Obligations (other than contingent indemnification obligations to the extent no unsatisfied claim giving rise thereto has been asserted) have been paid in full in cash, and"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18_b",
+   "label": "18(b)",
+   "parent": "c18",
+   "at": {
+    "start": 22100,
+    "end": 22906,
+    "quote": "(b) any commitment on the part of the Agent and the Lenders to extend further financial accommodations to the Borrowers (or any of them) has been terminated. This Agreement shall continue to be effective, or be reinstated, as the case may be, if at any time any payment, or any part thereof, on account of any of the Obligations is invalidated, declared to be fraudulent or preferential, set aside, rescinded or must otherwise be restored or returned by the Agent or the Lenders upon the insolvency, bankruptcy, liquidation, dissolution or reorganization of any Borrower or upon or as a result of the appointment of a receiver, intervenor or conservator of, or trustee or similar officer for any Borrower, or any substantial part of its property, or otherwise, all as though such payment had not been made."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Release of Agreement",
+   "at": {
+    "start": 22908,
+    "end": 25234,
+    "quote": "19. Release of Agreement. The Investor may, at any time after March 31, 2007, and not more than once during any fiscal quarter of the Borrowers, request that the Agent release this Agreement by providing the Agent with written notice of the same (each, a \"Release Request\"). If such a request is made, the Agent agrees to release this Agreement on or before the Release Date (defined below) provided that all of the following conditions have been satisfied:\n\n(a) Unaudited financial statements of the Borrowers required under      Section 8.5 of the Financing Agreement, for the period of four (4)\n\n\n\n\n\nconsecutive Fiscal Quarters ending on, or most recently ended prior to, the      date of such Release Request (or, if the Fiscal Quarter ending on or most      recently ended prior to the date of such Release Request is the last Fiscal      Quarter of any Fiscal Year of the Borrowers, the audited financial      statements for the Borrowers required under Section 8.7 of the Financing      Agreement the Fiscal Year ending on, or most recently ended prior to, the      date of such Release Request) have been received by the Agent, and based on      the information contained in such financial statements, the Adjusted Fixed      Charge Coverage Ratio (as defined in the Financing Agreement) as of last      day of the Fiscal Quarter ending on or most recently ended prior to, the      date of such Release Request, for said period of four (4) consecutive      Fiscal Quarters, is no less than 1.25 to 1.0;\n\n(b) no \"Default\" or \"Event of Default\" (as those terms are defined in      the Financing Agreement) shall have occurred and be continuing as of the      date of such Release Request; and\n\n6\n\n(c) the Investor shall have provided the Agent, and shall have caused      the Borrowers to have provided the Agent, with such information as the      Agent may reasonably request to confirm that the conditions set forth in      subsections (a) and (b) above have been satisfied.\n\nFor purposes of this Section 19, the term \"Release Date\" shall mean the date which is five (5) days after the date on which the Agent has received all documentation and other information reasonably necessary to determine that all of the foregoing conditions have been satisfied and has confirmed such satisfaction to the Borrowers in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19_a",
+   "label": "19(a)",
+   "parent": "c19",
+   "at": {
+    "start": 23367,
+    "end": 24418,
+    "quote": "(a) Unaudited financial statements of the Borrowers required under      Section 8.5 of the Financing Agreement, for the period of four (4)\n\n\n\n\n\nconsecutive Fiscal Quarters ending on, or most recently ended prior to, the      date of such Release Request (or, if the Fiscal Quarter ending on or most      recently ended prior to the date of such Release Request is the last Fiscal      Quarter of any Fiscal Year of the Borrowers, the audited financial      statements for the Borrowers required under Section 8.7 of the Financing      Agreement the Fiscal Year ending on, or most recently ended prior to, the      date of such Release Request) have been received by the Agent, and based on      the information contained in such financial statements, the Adjusted Fixed      Charge Coverage Ratio (as defined in the Financing Agreement) as of last      day of the Fiscal Quarter ending on or most recently ended prior to, the      date of such Release Request, for said period of four (4) consecutive      Fiscal Quarters, is no less than 1.25 to 1.0;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19_b",
+   "label": "19(b)",
+   "parent": "c19",
+   "at": {
+    "start": 24420,
+    "end": 24609,
+    "quote": "(b) no \"Default\" or \"Event of Default\" (as those terms are defined in      the Financing Agreement) shall have occurred and be continuing as of the      date of such Release Request; and\n\n6"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19_c",
+   "label": "19(c)",
+   "parent": "c19",
+   "at": {
+    "start": 24611,
+    "end": 25234,
+    "quote": "(c) the Investor shall have provided the Agent, and shall have caused      the Borrowers to have provided the Agent, with such information as the      Agent may reasonably request to confirm that the conditions set forth in      subsections (a) and (b) above have been satisfied.\n\nFor purposes of this Section 19, the term \"Release Date\" shall mean the date which is five (5) days after the date on which the Agent has received all documentation and other information reasonably necessary to determine that all of the foregoing conditions have been satisfied and has confirmed such satisfaction to the Borrowers in writing."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Evidence of Minimum Liquidity",
+   "at": {
+    "start": 25236,
+    "end": 25681,
+    "quote": "20. Evidence of Minimum Liquidity. The Investor agrees to deliver to the Agent, from time to time, promptly following Agent's request therefor, a sworn affidavit or other evidence reasonably acceptable to the Agent substantiating that the Investor has committed capital in an aggregate minimum amount equal to $5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Termination",
+   "at": {
+    "start": 25683,
+    "end": 27045,
+    "quote": "21. Termination. This Agreement shall terminate upon the earliest to occur of: (i) the date on which the aggregate Required Capital Contributions paid by the Investor, and received by the Borrowers, in accordance with the terms of this Agreement equal $5,000,000; (ii) the Release Date (as defined in Section 19) or (iii) payment in full, in cash, of all Obligations and the termination of the Financing Agreement; provided, however, that this Agreement shall continue to be effective, or be reinstated, as the case may be, if at any time the aggregate Required Capital Contributions paid by the Investor, and received by the Borrowers, in accordance with the terms of this Agreement is less than $5,000,000 and any payment, or any part thereof, on account of any of the Obligations is invalidated, declared to be fraudulent or preferential, set aside, rescinded or must otherwise be restored or returned by the Agent or the Lenders upon the insolvency, bankruptcy, liquidation, dissolution or reorganization of any Borrower or upon or as a result of the appointment of a receiver, intervenor or conservator of, or trustee or similar officer for any Borrower, or any substantial part of its property, or otherwise, all as though such payment had not been made.\n\n[Remainder of page intentionally left blank;                              Signature page follows]\n\n7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21_i",
+   "label": "21(i)",
+   "parent": "c21",
+   "at": {
+    "start": 25762,
+    "end": 25946,
+    "quote": "(i) the date on which the aggregate Required Capital Contributions paid by the Investor, and received by the Borrowers, in accordance with the terms of this Agreement equal $5,000,000;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21_ii",
+   "label": "21(ii)",
+   "parent": "c21",
+   "at": {
+    "start": 25947,
+    "end": 25998,
+    "quote": "(ii) the Release Date (as defined in Section 19) or"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21_iii",
+   "label": "21(iii)",
+   "parent": "c21",
+   "at": {
+    "start": 25999,
+    "end": 27045,
+    "quote": "(iii) payment in full, in cash, of all Obligations and the termination of the Financing Agreement; provided, however, that this Agreement shall continue to be effective, or be reinstated, as the case may be, if at any time the aggregate Required Capital Contributions paid by the Investor, and received by the Borrowers, in accordance with the terms of this Agreement is less than $5,000,000 and any payment, or any part thereof, on account of any of the Obligations is invalidated, declared to be fraudulent or preferential, set aside, rescinded or must otherwise be restored or returned by the Agent or the Lenders upon the insolvency, bankruptcy, liquidation, dissolution or reorganization of any Borrower or upon or as a result of the appointment of a receiver, intervenor or conservator of, or trustee or similar officer for any Borrower, or any substantial part of its property, or otherwise, all as though such payment had not been made.\n\n[Remainder of page intentionally left blank;                              Signature page follows]\n\n7"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "cAcknowledgment_of_Borrowers",
+   "label": "Acknowledgment of Borrowers",
+   "heading": "ACKNOWLEDGMENT OF BORROWERS",
+   "at": {
+    "start": 28129,
+    "end": 32263,
+    "quote": "ACKNOWLEDGMENT OF BORROWERS\n\nThe undersigned, SUNTRON CORPORATION, a Delaware corporation, K*TEC OPERATING CORP., a Delaware corporation, SUNTRON GCO, L.P., a Texas limited partnership, EFTC OPERATING CORP., a Delaware corporation, SUNTRON-IOWA, INC., a Delaware corporation, CURRENT ELECTRONICS, INC., an Oregon corporation, RM ELECTRONICS, INC., a New Hampshire corporation, and SUNTRON-KANSAS, INC., a Delaware corporation (collectively, the \"Borrowers\"), hereby acknowledge receipt of a copy of the foregoing Maintenance Agreement (the \"Agreement\"). Capitalized terms not otherwise defined herein shall have the meanings specified in the Agreement. Each Borrower hereby waives notice of acceptance of the Agreement by the Agent and the Lenders and agrees to be bound by the terms and provisions thereof, to accept all payments of Required Capital Contributions due from the Investor pursuant to terms and provisions thereof, and to do every other act and thing necessary or reasonably appropriate to carry out such terms and provisions. Each Borrower represents and warrants to the Agent and the Lenders that no shareholder agreement, voting trust or other similar agreement binding upon such Borrower or the holder of any ownership interest in such Borrower will be violated by the payment of Required Capital Contributions by the Investor, or by the acceptance of the same by such Borrower, in each case pursuant to the terms and provisions of the Agreement.\n\nSUNTRON CORPORATION, a Delaware                                         corporation\n\nBy: /s/ Thomas B. Sabol                                             ------------------------------------                                         Name: Thomas B. Sabol                                         Title: Chief Financial Officer\n\nK*TEC OPERATING CORP.,                                         a Delaware Corporation\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\nSUNTRON GCO, L.P.,                                         a Texas limited partnership\n\nBy: RodniC LLC, a Texas limited                                             liability company, its general                                             partner\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Chief Accounting Officer\n\n9\n\nEFTC OPERATING CORP.,                                         a Delaware corporation\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\nSUNTRON-IOWA, INC.,                                         a Delaware corporation\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\nCURRENT ELECTRONICS, INC.,                                         a Oregon corporation\n\nBy: /s/ James A. Doran\n\n\n\n\n\n------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\nRM ELECTRONICS, INC.,                                         a New Hampshire corporation\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\nSUNTRON -KANSAS, INC.,                                         a Delaware corporation\n\nBy: /s/ James A. Doran                                             ------------------------------------                                         Name: James A. Doran                                         Title: Vice President\n\n10"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "THAYER EQUITY INVESTORS IV, L.P.",
+   "kind": "company",
+   "role": "Investor",
+   "aliases": [
+    "Investor",
+    "INVESTOR"
+   ],
+   "at": {
+    "start": 145,
+    "end": 177,
+    "quote": "THAYER EQUITY INVESTORS IV, L.P."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 145,
+     "end": 177,
+     "quote": "THAYER EQUITY INVESTORS IV, L.P."
+    },
+    {
+     "start": 184,
+     "end": 192,
+     "quote": "Investor"
+    },
+    {
+     "start": 1344,
+     "end": 1352,
+     "quote": "Investor"
+    },
+    {
+     "start": 1397,
+     "end": 1405,
+     "quote": "Investor"
+    },
+    {
+     "start": 2341,
+     "end": 2349,
+     "quote": "Investor"
+    },
+    {
+     "start": 2420,
+     "end": 2428,
+     "quote": "Investor"
+    },
+    {
+     "start": 3058,
+     "end": 3066,
+     "quote": "Investor"
+    },
+    {
+     "start": 3291,
+     "end": 3299,
+     "quote": "Investor"
+    },
+    {
+     "start": 3882,
+     "end": 3890,
+     "quote": "Investor"
+    },
+    {
+     "start": 4245,
+     "end": 4253,
+     "quote": "Investor"
+    },
+    {
+     "start": 4931,
+     "end": 4939,
+     "quote": "Investor"
+    },
+    {
+     "start": 5226,
+     "end": 5234,
+     "quote": "Investor"
+    },
+    {
+     "start": 6042,
+     "end": 6050,
+     "quote": "Investor"
+    },
+    {
+     "start": 6237,
+     "end": 6245,
+     "quote": "Investor"
+    },
+    {
+     "start": 7068,
+     "end": 7076,
+     "quote": "Investor"
+    },
+    {
+     "start": 7372,
+     "end": 7380,
+     "quote": "Investor"
+    },
+    {
+     "start": 7461,
+     "end": 7469,
+     "quote": "Investor"
+    },
+    {
+     "start": 7543,
+     "end": 7551,
+     "quote": "Investor"
+    },
+    {
+     "start": 7619,
+     "end": 7627,
+     "quote": "Investor"
+    },
+    {
+     "start": 7653,
+     "end": 7661,
+     "quote": "Investor"
+    },
+    {
+     "start": 7904,
+     "end": 7912,
+     "quote": "Investor"
+    },
+    {
+     "start": 8112,
+     "end": 8120,
+     "quote": "Investor"
+    },
+    {
+     "start": 8249,
+     "end": 8257,
+     "quote": "Investor"
+    },
+    {
+     "start": 9950,
+     "end": 9958,
+     "quote": "Investor"
+    },
+    {
+     "start": 10526,
+     "end": 10534,
+     "quote": "Investor"
+    },
+    {
+     "start": 11295,
+     "end": 11303,
+     "quote": "Investor"
+    },
+    {
+     "start": 11786,
+     "end": 11794,
+     "quote": "Investor"
+    },
+    {
+     "start": 11919,
+     "end": 11927,
+     "quote": "Investor"
+    },
+    {
+     "start": 12169,
+     "end": 12177,
+     "quote": "Investor"
+    },
+    {
+     "start": 12648,
+     "end": 12656,
+     "quote": "Investor"
+    },
+    {
+     "start": 12791,
+     "end": 12799,
+     "quote": "Investor"
+    },
+    {
+     "start": 13097,
+     "end": 13105,
+     "quote": "Investor"
+    },
+    {
+     "start": 15112,
+     "end": 15120,
+     "quote": "Investor"
+    },
+    {
+     "start": 15195,
+     "end": 15203,
+     "quote": "Investor"
+    },
+    {
+     "start": 15366,
+     "end": 15374,
+     "quote": "Investor"
+    },
+    {
+     "start": 15499,
+     "end": 15507,
+     "quote": "Investor"
+    },
+    {
+     "start": 15784,
+     "end": 15792,
+     "quote": "Investor"
+    },
+    {
+     "start": 15989,
+     "end": 15997,
+     "quote": "Investor"
+    },
+    {
+     "start": 16324,
+     "end": 16332,
+     "quote": "Investor"
+    },
+    {
+     "start": 16465,
+     "end": 16473,
+     "quote": "Investor"
+    },
+    {
+     "start": 16513,
+     "end": 16521,
+     "quote": "Investor"
+    },
+    {
+     "start": 16683,
+     "end": 16691,
+     "quote": "Investor"
+    },
+    {
+     "start": 16799,
+     "end": 16807,
+     "quote": "Investor"
+    },
+    {
+     "start": 16991,
+     "end": 16999,
+     "quote": "Investor"
+    },
+    {
+     "start": 17108,
+     "end": 17116,
+     "quote": "Investor"
+    },
+    {
+     "start": 17171,
+     "end": 17179,
+     "quote": "Investor"
+    },
+    {
+     "start": 17594,
+     "end": 17602,
+     "quote": "Investor"
+    },
+    {
+     "start": 17893,
+     "end": 17901,
+     "quote": "Investor"
+    },
+    {
+     "start": 18133,
+     "end": 18141,
+     "quote": "Investor"
+    },
+    {
+     "start": 18485,
+     "end": 18493,
+     "quote": "Investor"
+    },
+    {
+     "start": 18600,
+     "end": 18608,
+     "quote": "Investor"
+    },
+    {
+     "start": 18704,
+     "end": 18712,
+     "quote": "Investor"
+    },
+    {
+     "start": 18836,
+     "end": 18844,
+     "quote": "Investor"
+    },
+    {
+     "start": 18859,
+     "end": 18867,
+     "quote": "Investor"
+    },
+    {
+     "start": 19073,
+     "end": 19081,
+     "quote": "Investor"
+    },
+    {
+     "start": 19507,
+     "end": 19515,
+     "quote": "Investor"
+    },
+    {
+     "start": 19524,
+     "end": 19532,
+     "quote": "Investor"
+    },
+    {
+     "start": 19995,
+     "end": 20003,
+     "quote": "Investor"
+    },
+    {
+     "start": 20695,
+     "end": 20703,
+     "quote": "INVESTOR"
+    },
+    {
+     "start": 21391,
+     "end": 21399,
+     "quote": "INVESTOR"
+    },
+    {
+     "start": 22938,
+     "end": 22946,
+     "quote": "Investor"
+    },
+    {
+     "start": 24619,
+     "end": 24627,
+     "quote": "Investor"
+    },
+    {
+     "start": 25275,
+     "end": 25283,
+     "quote": "Investor"
+    },
+    {
+     "start": 25475,
+     "end": 25483,
+     "quote": "Investor"
+    },
+    {
+     "start": 25638,
+     "end": 25646,
+     "quote": "Investor"
+    },
+    {
+     "start": 25841,
+     "end": 25849,
+     "quote": "Investor"
+    },
+    {
+     "start": 26279,
+     "end": 26287,
+     "quote": "Investor"
+    },
+    {
+     "start": 27150,
+     "end": 27182,
+     "quote": "THAYER EQUITY INVESTORS IV, L.P."
+    },
+    {
+     "start": 29007,
+     "end": 29015,
+     "quote": "Investor"
+    },
+    {
+     "start": 29465,
+     "end": 29473,
+     "quote": "Investor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "U.S. BANK NATIONAL ASSOCIATION",
+   "kind": "company",
+   "role": "Agent",
+   "aliases": [
+    "Agent",
+    "AGENT"
+   ],
+   "at": {
+    "start": 208,
+    "end": 238,
+    "quote": "U.S. BANK NATIONAL ASSOCIATION"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 208,
+     "end": 238,
+     "quote": "U.S. BANK NATIONAL ASSOCIATION"
+    },
+    {
+     "start": 397,
+     "end": 402,
+     "quote": "Agent"
+    },
+    {
+     "start": 621,
+     "end": 626,
+     "quote": "Agent"
+    },
+    {
+     "start": 1316,
+     "end": 1321,
+     "quote": "Agent"
+    },
+    {
+     "start": 1684,
+     "end": 1689,
+     "quote": "Agent"
+    },
+    {
+     "start": 3088,
+     "end": 3093,
+     "quote": "Agent"
+    },
+    {
+     "start": 3843,
+     "end": 3848,
+     "quote": "Agent"
+    },
+    {
+     "start": 4046,
+     "end": 4051,
+     "quote": "Agent"
+    },
+    {
+     "start": 5082,
+     "end": 5087,
+     "quote": "Agent"
+    },
+    {
+     "start": 5341,
+     "end": 5346,
+     "quote": "Agent"
+    },
+    {
+     "start": 5383,
+     "end": 5388,
+     "quote": "Agent"
+    },
+    {
+     "start": 6056,
+     "end": 6061,
+     "quote": "Agent"
+    },
+    {
+     "start": 6362,
+     "end": 6367,
+     "quote": "Agent"
+    },
+    {
+     "start": 6694,
+     "end": 6699,
+     "quote": "Agent"
+    },
+    {
+     "start": 6799,
+     "end": 6804,
+     "quote": "Agent"
+    },
+    {
+     "start": 6853,
+     "end": 6858,
+     "quote": "Agent"
+    },
+    {
+     "start": 9733,
+     "end": 9738,
+     "quote": "Agent"
+    },
+    {
+     "start": 10588,
+     "end": 10593,
+     "quote": "Agent"
+    },
+    {
+     "start": 10746,
+     "end": 10751,
+     "quote": "Agent"
+    },
+    {
+     "start": 12224,
+     "end": 12229,
+     "quote": "Agent"
+    },
+    {
+     "start": 12298,
+     "end": 12303,
+     "quote": "Agent"
+    },
+    {
+     "start": 12664,
+     "end": 12669,
+     "quote": "Agent"
+    },
+    {
+     "start": 12824,
+     "end": 12829,
+     "quote": "Agent"
+    },
+    {
+     "start": 13012,
+     "end": 13017,
+     "quote": "Agent"
+    },
+    {
+     "start": 13462,
+     "end": 13467,
+     "quote": "Agent"
+    },
+    {
+     "start": 13527,
+     "end": 13532,
+     "quote": "Agent"
+    },
+    {
+     "start": 14009,
+     "end": 14014,
+     "quote": "Agent"
+    },
+    {
+     "start": 14118,
+     "end": 14123,
+     "quote": "Agent"
+    },
+    {
+     "start": 14222,
+     "end": 14227,
+     "quote": "Agent"
+    },
+    {
+     "start": 14342,
+     "end": 14347,
+     "quote": "Agent"
+    },
+    {
+     "start": 14933,
+     "end": 14938,
+     "quote": "Agent"
+    },
+    {
+     "start": 15090,
+     "end": 15095,
+     "quote": "Agent"
+    },
+    {
+     "start": 15159,
+     "end": 15164,
+     "quote": "Agent"
+    },
+    {
+     "start": 15569,
+     "end": 15574,
+     "quote": "Agent"
+    },
+    {
+     "start": 15914,
+     "end": 15919,
+     "quote": "Agent"
+    },
+    {
+     "start": 16131,
+     "end": 16136,
+     "quote": "Agent"
+    },
+    {
+     "start": 17124,
+     "end": 17129,
+     "quote": "Agent"
+    },
+    {
+     "start": 17675,
+     "end": 17680,
+     "quote": "Agent"
+    },
+    {
+     "start": 18218,
+     "end": 18223,
+     "quote": "Agent"
+    },
+    {
+     "start": 18377,
+     "end": 18382,
+     "quote": "Agent"
+    },
+    {
+     "start": 18516,
+     "end": 18521,
+     "quote": "Agent"
+    },
+    {
+     "start": 18781,
+     "end": 18786,
+     "quote": "Agent"
+    },
+    {
+     "start": 19087,
+     "end": 19092,
+     "quote": "Agent"
+    },
+    {
+     "start": 19216,
+     "end": 19221,
+     "quote": "Agent"
+    },
+    {
+     "start": 19351,
+     "end": 19356,
+     "quote": "Agent"
+    },
+    {
+     "start": 19633,
+     "end": 19638,
+     "quote": "Agent"
+    },
+    {
+     "start": 20009,
+     "end": 20014,
+     "quote": "Agent"
+    },
+    {
+     "start": 20502,
+     "end": 20507,
+     "quote": "AGENT"
+    },
+    {
+     "start": 20709,
+     "end": 20714,
+     "quote": "AGENT"
+    },
+    {
+     "start": 20888,
+     "end": 20893,
+     "quote": "AGENT"
+    },
+    {
+     "start": 21405,
+     "end": 21410,
+     "quote": "AGENT"
+    },
+    {
+     "start": 22138,
+     "end": 22143,
+     "quote": "Agent"
+    },
+    {
+     "start": 22558,
+     "end": 22563,
+     "quote": "Agent"
+    },
+    {
+     "start": 23070,
+     "end": 23075,
+     "quote": "Agent"
+    },
+    {
+     "start": 23116,
+     "end": 23121,
+     "quote": "Agent"
+    },
+    {
+     "start": 23214,
+     "end": 23219,
+     "quote": "Agent"
+    },
+    {
+     "start": 24037,
+     "end": 24042,
+     "quote": "Agent"
+    },
+    {
+     "start": 24652,
+     "end": 24657,
+     "quote": "Agent"
+    },
+    {
+     "start": 24721,
+     "end": 24726,
+     "quote": "Agent"
+    },
+    {
+     "start": 24762,
+     "end": 24767,
+     "quote": "Agent"
+    },
+    {
+     "start": 25020,
+     "end": 25025,
+     "quote": "Agent"
+    },
+    {
+     "start": 25309,
+     "end": 25314,
+     "quote": "Agent"
+    },
+    {
+     "start": 25354,
+     "end": 25359,
+     "quote": "Agent"
+    },
+    {
+     "start": 25445,
+     "end": 25450,
+     "quote": "Agent"
+    },
+    {
+     "start": 26595,
+     "end": 26600,
+     "quote": "Agent"
+    },
+    {
+     "start": 27943,
+     "end": 27973,
+     "quote": "U.S. BANK NATIONAL ASSOCIATION"
+    },
+    {
+     "start": 28855,
+     "end": 28860,
+     "quote": "Agent"
+    },
+    {
+     "start": 29215,
+     "end": 29220,
+     "quote": "Agent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p3",
+   "name": "Lenders",
+   "kind": "class",
+   "role": "Lenders",
+   "aliases": [
+    "LENDERS",
+    "Lender"
+   ],
+   "at": {
+    "start": 591,
+    "end": 598,
+    "quote": "Lenders"
+   },
+   "note": "Never named one by one. The Agent signs for them, and the text has them agree in their own right.",
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 591,
+     "end": 598,
+     "quote": "Lenders"
+    },
+    {
+     "start": 628,
+     "end": 635,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5121,
+     "end": 5128,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5355,
+     "end": 5362,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5397,
+     "end": 5404,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6070,
+     "end": 6077,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6376,
+     "end": 6383,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6708,
+     "end": 6715,
+     "quote": "Lenders"
+    },
+    {
+     "start": 9746,
+     "end": 9753,
+     "quote": "Lenders"
+    },
+    {
+     "start": 10601,
+     "end": 10608,
+     "quote": "Lenders"
+    },
+    {
+     "start": 10759,
+     "end": 10766,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12263,
+     "end": 12270,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12312,
+     "end": 12319,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12703,
+     "end": 12710,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12837,
+     "end": 12844,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13027,
+     "end": 13034,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13475,
+     "end": 13482,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13544,
+     "end": 13551,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14022,
+     "end": 14029,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14236,
+     "end": 14243,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14356,
+     "end": 14363,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14946,
+     "end": 14953,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15099,
+     "end": 15106,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15173,
+     "end": 15180,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15582,
+     "end": 15589,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15928,
+     "end": 15935,
+     "quote": "Lenders"
+    },
+    {
+     "start": 16146,
+     "end": 16152,
+     "quote": "Lender"
+    },
+    {
+     "start": 17714,
+     "end": 17721,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18232,
+     "end": 18239,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18390,
+     "end": 18397,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18530,
+     "end": 18537,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18795,
+     "end": 18802,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19101,
+     "end": 19108,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19229,
+     "end": 19236,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19364,
+     "end": 19371,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19672,
+     "end": 19679,
+     "quote": "Lenders"
+    },
+    {
+     "start": 20023,
+     "end": 20030,
+     "quote": "Lenders"
+    },
+    {
+     "start": 20541,
+     "end": 20548,
+     "quote": "LENDERS"
+    },
+    {
+     "start": 20723,
+     "end": 20730,
+     "quote": "LENDERS"
+    },
+    {
+     "start": 20927,
+     "end": 20934,
+     "quote": "LENDERS"
+    },
+    {
+     "start": 21419,
+     "end": 21426,
+     "quote": "LENDERS"
+    },
+    {
+     "start": 22152,
+     "end": 22159,
+     "quote": "Lenders"
+    },
+    {
+     "start": 22571,
+     "end": 22578,
+     "quote": "Lenders"
+    },
+    {
+     "start": 26608,
+     "end": 26615,
+     "quote": "Lenders"
+    },
+    {
+     "start": 28869,
+     "end": 28876,
+     "quote": "Lenders"
+    },
+    {
+     "start": 29229,
+     "end": 29236,
+     "quote": "Lenders"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p4",
+   "name": "SUNTRON CORPORATION",
+   "kind": "company",
+   "role": "Borrower",
+   "aliases": [
+    "Suntron Corporation"
+   ],
+   "at": {
+    "start": 640,
+    "end": 659,
+    "quote": "SUNTRON CORPORATION"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 640,
+     "end": 659,
+     "quote": "SUNTRON CORPORATION"
+    },
+    {
+     "start": 1426,
+     "end": 1445,
+     "quote": "Suntron Corporation"
+    },
+    {
+     "start": 28175,
+     "end": 28194,
+     "quote": "SUNTRON CORPORATION"
+    },
+    {
+     "start": 29595,
+     "end": 29614,
+     "quote": "SUNTRON CORPORATION"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p5",
+   "name": "K*TEC OPERATING CORP.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 685,
+    "end": 706,
+    "quote": "K*TEC OPERATING CORP."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 685,
+     "end": 706,
+     "quote": "K*TEC OPERATING CORP."
+    },
+    {
+     "start": 28220,
+     "end": 28241,
+     "quote": "K*TEC OPERATING CORP."
+    },
+    {
+     "start": 29919,
+     "end": 29940,
+     "quote": "K*TEC OPERATING CORP."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p6",
+   "name": "SUNTRON GCO, L.P.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 732,
+    "end": 749,
+    "quote": "SUNTRON GCO, L.P."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 732,
+     "end": 749,
+     "quote": "SUNTRON GCO, L.P."
+    },
+    {
+     "start": 28267,
+     "end": 28284,
+     "quote": "SUNTRON GCO, L.P."
+    },
+    {
+     "start": 30234,
+     "end": 30251,
+     "quote": "SUNTRON GCO, L.P."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p7",
+   "name": "EFTC OPERATING CORP.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 780,
+    "end": 800,
+    "quote": "EFTC OPERATING CORP."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 780,
+     "end": 800,
+     "quote": "EFTC OPERATING CORP."
+    },
+    {
+     "start": 28315,
+     "end": 28335,
+     "quote": "EFTC OPERATING CORP."
+    },
+    {
+     "start": 30723,
+     "end": 30743,
+     "quote": "EFTC OPERATING CORP."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p8",
+   "name": "SUNTRON-IOWA, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 826,
+    "end": 844,
+    "quote": "SUNTRON-IOWA, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 826,
+     "end": 844,
+     "quote": "SUNTRON-IOWA, INC."
+    },
+    {
+     "start": 28361,
+     "end": 28379,
+     "quote": "SUNTRON-IOWA, INC."
+    },
+    {
+     "start": 31037,
+     "end": 31055,
+     "quote": "SUNTRON-IOWA, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p9",
+   "name": "CURRENT ELECTRONICS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 870,
+    "end": 895,
+    "quote": "CURRENT ELECTRONICS, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 870,
+     "end": 895,
+     "quote": "CURRENT ELECTRONICS, INC."
+    },
+    {
+     "start": 28405,
+     "end": 28430,
+     "quote": "CURRENT ELECTRONICS, INC."
+    },
+    {
+     "start": 31349,
+     "end": 31374,
+     "quote": "CURRENT ELECTRONICS, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p10",
+   "name": "RM ELECTRONICS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "at": {
+    "start": 920,
+    "end": 940,
+    "quote": "RM ELECTRONICS, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 920,
+     "end": 940,
+     "quote": "RM ELECTRONICS, INC."
+    },
+    {
+     "start": 28455,
+     "end": 28475,
+     "quote": "RM ELECTRONICS, INC."
+    },
+    {
+     "start": 31627,
+     "end": 31647,
+     "quote": "RM ELECTRONICS, INC."
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p11",
+   "name": "SUNTRON-KANSAS, INC.",
+   "kind": "company",
+   "role": "Borrower",
+   "aliases": [
+    "SUNTRON -KANSAS, INC."
+   ],
+   "at": {
+    "start": 975,
+    "end": 995,
+    "quote": "SUNTRON-KANSAS, INC."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 975,
+     "end": 995,
+     "quote": "SUNTRON-KANSAS, INC."
+    },
+    {
+     "start": 28510,
+     "end": 28530,
+     "quote": "SUNTRON-KANSAS, INC."
+    },
+    {
+     "start": 31946,
+     "end": 31967,
+     "quote": "SUNTRON -KANSAS, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 72,
+    "end": 81,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 38,
+    "end": 64,
+    "quote": "THIS MAINTENANCE AGREEMENT"
+   },
+   "uses": [
+    {
+     "start": 72,
+     "end": 81,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1378,
+     "end": 1387,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1667,
+     "end": 1676,
+     "quote": "Agreement"
+    },
+    {
+     "start": 1998,
+     "end": 2007,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2098,
+     "end": 2107,
+     "quote": "Agreement"
+    },
+    {
+     "start": 2618,
+     "end": 2627,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3005,
+     "end": 3014,
+     "quote": "Agreement"
+    },
+    {
+     "start": 3812,
+     "end": 3821,
+     "quote": "Agreement"
+    },
+    {
+     "start": 4031,
+     "end": 4040,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5511,
+     "end": 5520,
+     "quote": "Agreement"
+    },
+    {
+     "start": 5931,
+     "end": 5940,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7173,
+     "end": 7182,
+     "quote": "Agreement"
+    },
+    {
+     "start": 7484,
+     "end": 7493,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8028,
+     "end": 8037,
+     "quote": "Agreement"
+    },
+    {
+     "start": 8269,
+     "end": 8278,
+     "quote": "Agreement"
+    },
+    {
+     "start": 10644,
+     "end": 10653,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11104,
+     "end": 11113,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11315,
+     "end": 11324,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11434,
+     "end": 11443,
+     "quote": "Agreement"
+    },
+    {
+     "start": 11635,
+     "end": 11644,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12211,
+     "end": 12220,
+     "quote": "Agreement"
+    },
+    {
+     "start": 12722,
+     "end": 12731,
+     "quote": "Agreement"
+    },
+    {
+     "start": 13799,
+     "end": 13808,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14569,
+     "end": 14578,
+     "quote": "Agreement"
+    },
+    {
+     "start": 14965,
+     "end": 14974,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16302,
+     "end": 16311,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16544,
+     "end": 16553,
+     "quote": "Agreement"
+    },
+    {
+     "start": 16716,
+     "end": 16725,
+     "quote": "Agreement"
+    },
+    {
+     "start": 17024,
+     "end": 17033,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18437,
+     "end": 18446,
+     "quote": "Agreement"
+    },
+    {
+     "start": 18981,
+     "end": 18990,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19178,
+     "end": 19187,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19471,
+     "end": 19480,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19802,
+     "end": 19811,
+     "quote": "Agreement"
+    },
+    {
+     "start": 19916,
+     "end": 19925,
+     "quote": "Agreement"
+    },
+    {
+     "start": 20104,
+     "end": 20113,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21567,
+     "end": 21576,
+     "quote": "Agreement"
+    },
+    {
+     "start": 21598,
+     "end": 21607,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22263,
+     "end": 22272,
+     "quote": "Agreement"
+    },
+    {
+     "start": 22923,
+     "end": 22932,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23089,
+     "end": 23098,
+     "quote": "Agreement"
+    },
+    {
+     "start": 23243,
+     "end": 23252,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25671,
+     "end": 25680,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25705,
+     "end": 25714,
+     "quote": "Agreement"
+    },
+    {
+     "start": 25919,
+     "end": 25928,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26127,
+     "end": 26136,
+     "quote": "Agreement"
+    },
+    {
+     "start": 26357,
+     "end": 26366,
+     "quote": "Agreement"
+    },
+    {
+     "start": 27072,
+     "end": 27081,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 184,
+    "end": 192,
+    "quote": "Investor"
+   },
+   "meaning": {
+    "start": 145,
+    "end": 177,
+    "quote": "THAYER EQUITY INVESTORS IV, L.P."
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 184,
+     "end": 192,
+     "quote": "Investor"
+    },
+    {
+     "start": 1344,
+     "end": 1352,
+     "quote": "Investor"
+    },
+    {
+     "start": 1397,
+     "end": 1405,
+     "quote": "Investor"
+    },
+    {
+     "start": 2341,
+     "end": 2349,
+     "quote": "Investor"
+    },
+    {
+     "start": 2420,
+     "end": 2428,
+     "quote": "Investor"
+    },
+    {
+     "start": 3058,
+     "end": 3066,
+     "quote": "Investor"
+    },
+    {
+     "start": 3291,
+     "end": 3299,
+     "quote": "Investor"
+    },
+    {
+     "start": 3882,
+     "end": 3890,
+     "quote": "Investor"
+    },
+    {
+     "start": 4245,
+     "end": 4253,
+     "quote": "Investor"
+    },
+    {
+     "start": 4931,
+     "end": 4939,
+     "quote": "Investor"
+    },
+    {
+     "start": 5226,
+     "end": 5234,
+     "quote": "Investor"
+    },
+    {
+     "start": 6042,
+     "end": 6050,
+     "quote": "Investor"
+    },
+    {
+     "start": 6237,
+     "end": 6245,
+     "quote": "Investor"
+    },
+    {
+     "start": 7068,
+     "end": 7076,
+     "quote": "Investor"
+    },
+    {
+     "start": 7372,
+     "end": 7380,
+     "quote": "Investor"
+    },
+    {
+     "start": 7461,
+     "end": 7469,
+     "quote": "Investor"
+    },
+    {
+     "start": 7543,
+     "end": 7551,
+     "quote": "Investor"
+    },
+    {
+     "start": 7619,
+     "end": 7627,
+     "quote": "Investor"
+    },
+    {
+     "start": 7653,
+     "end": 7661,
+     "quote": "Investor"
+    },
+    {
+     "start": 7904,
+     "end": 7912,
+     "quote": "Investor"
+    },
+    {
+     "start": 8112,
+     "end": 8120,
+     "quote": "Investor"
+    },
+    {
+     "start": 8249,
+     "end": 8257,
+     "quote": "Investor"
+    },
+    {
+     "start": 9950,
+     "end": 9958,
+     "quote": "Investor"
+    },
+    {
+     "start": 10526,
+     "end": 10534,
+     "quote": "Investor"
+    },
+    {
+     "start": 11295,
+     "end": 11303,
+     "quote": "Investor"
+    },
+    {
+     "start": 11786,
+     "end": 11794,
+     "quote": "Investor"
+    },
+    {
+     "start": 11919,
+     "end": 11927,
+     "quote": "Investor"
+    },
+    {
+     "start": 12169,
+     "end": 12177,
+     "quote": "Investor"
+    },
+    {
+     "start": 12648,
+     "end": 12656,
+     "quote": "Investor"
+    },
+    {
+     "start": 12791,
+     "end": 12799,
+     "quote": "Investor"
+    },
+    {
+     "start": 13097,
+     "end": 13105,
+     "quote": "Investor"
+    },
+    {
+     "start": 15112,
+     "end": 15120,
+     "quote": "Investor"
+    },
+    {
+     "start": 15195,
+     "end": 15203,
+     "quote": "Investor"
+    },
+    {
+     "start": 15366,
+     "end": 15374,
+     "quote": "Investor"
+    },
+    {
+     "start": 15499,
+     "end": 15507,
+     "quote": "Investor"
+    },
+    {
+     "start": 15784,
+     "end": 15792,
+     "quote": "Investor"
+    },
+    {
+     "start": 15989,
+     "end": 15997,
+     "quote": "Investor"
+    },
+    {
+     "start": 16324,
+     "end": 16332,
+     "quote": "Investor"
+    },
+    {
+     "start": 16465,
+     "end": 16473,
+     "quote": "Investor"
+    },
+    {
+     "start": 16513,
+     "end": 16521,
+     "quote": "Investor"
+    },
+    {
+     "start": 16683,
+     "end": 16691,
+     "quote": "Investor"
+    },
+    {
+     "start": 16799,
+     "end": 16807,
+     "quote": "Investor"
+    },
+    {
+     "start": 16991,
+     "end": 16999,
+     "quote": "Investor"
+    },
+    {
+     "start": 17108,
+     "end": 17116,
+     "quote": "Investor"
+    },
+    {
+     "start": 17171,
+     "end": 17179,
+     "quote": "Investor"
+    },
+    {
+     "start": 17594,
+     "end": 17602,
+     "quote": "Investor"
+    },
+    {
+     "start": 17893,
+     "end": 17901,
+     "quote": "Investor"
+    },
+    {
+     "start": 18133,
+     "end": 18141,
+     "quote": "Investor"
+    },
+    {
+     "start": 18485,
+     "end": 18493,
+     "quote": "Investor"
+    },
+    {
+     "start": 18600,
+     "end": 18608,
+     "quote": "Investor"
+    },
+    {
+     "start": 18704,
+     "end": 18712,
+     "quote": "Investor"
+    },
+    {
+     "start": 18836,
+     "end": 18844,
+     "quote": "Investor"
+    },
+    {
+     "start": 18859,
+     "end": 18867,
+     "quote": "Investor"
+    },
+    {
+     "start": 19073,
+     "end": 19081,
+     "quote": "Investor"
+    },
+    {
+     "start": 19507,
+     "end": 19515,
+     "quote": "Investor"
+    },
+    {
+     "start": 19524,
+     "end": 19532,
+     "quote": "Investor"
+    },
+    {
+     "start": 19995,
+     "end": 20003,
+     "quote": "Investor"
+    },
+    {
+     "start": 22938,
+     "end": 22946,
+     "quote": "Investor"
+    },
+    {
+     "start": 24619,
+     "end": 24627,
+     "quote": "Investor"
+    },
+    {
+     "start": 25275,
+     "end": 25283,
+     "quote": "Investor"
+    },
+    {
+     "start": 25475,
+     "end": 25483,
+     "quote": "Investor"
+    },
+    {
+     "start": 25638,
+     "end": 25646,
+     "quote": "Investor"
+    },
+    {
+     "start": 25841,
+     "end": 25849,
+     "quote": "Investor"
+    },
+    {
+     "start": 26279,
+     "end": 26287,
+     "quote": "Investor"
+    },
+    {
+     "start": 29007,
+     "end": 29015,
+     "quote": "Investor"
+    },
+    {
+     "start": 29465,
+     "end": 29473,
+     "quote": "Investor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 397,
+    "end": 402,
+    "quote": "Agent"
+   },
+   "meaning": {
+    "start": 208,
+    "end": 238,
+    "quote": "U.S. BANK NATIONAL ASSOCIATION"
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 397,
+     "end": 402,
+     "quote": "Agent"
+    },
+    {
+     "start": 621,
+     "end": 626,
+     "quote": "Agent"
+    },
+    {
+     "start": 1316,
+     "end": 1321,
+     "quote": "Agent"
+    },
+    {
+     "start": 1684,
+     "end": 1689,
+     "quote": "Agent"
+    },
+    {
+     "start": 3088,
+     "end": 3093,
+     "quote": "Agent"
+    },
+    {
+     "start": 3843,
+     "end": 3848,
+     "quote": "Agent"
+    },
+    {
+     "start": 4046,
+     "end": 4051,
+     "quote": "Agent"
+    },
+    {
+     "start": 5082,
+     "end": 5087,
+     "quote": "Agent"
+    },
+    {
+     "start": 5341,
+     "end": 5346,
+     "quote": "Agent"
+    },
+    {
+     "start": 5383,
+     "end": 5388,
+     "quote": "Agent"
+    },
+    {
+     "start": 6056,
+     "end": 6061,
+     "quote": "Agent"
+    },
+    {
+     "start": 6362,
+     "end": 6367,
+     "quote": "Agent"
+    },
+    {
+     "start": 6694,
+     "end": 6699,
+     "quote": "Agent"
+    },
+    {
+     "start": 6799,
+     "end": 6804,
+     "quote": "Agent"
+    },
+    {
+     "start": 6853,
+     "end": 6858,
+     "quote": "Agent"
+    },
+    {
+     "start": 9733,
+     "end": 9738,
+     "quote": "Agent"
+    },
+    {
+     "start": 10588,
+     "end": 10593,
+     "quote": "Agent"
+    },
+    {
+     "start": 10746,
+     "end": 10751,
+     "quote": "Agent"
+    },
+    {
+     "start": 12224,
+     "end": 12229,
+     "quote": "Agent"
+    },
+    {
+     "start": 12298,
+     "end": 12303,
+     "quote": "Agent"
+    },
+    {
+     "start": 12664,
+     "end": 12669,
+     "quote": "Agent"
+    },
+    {
+     "start": 12824,
+     "end": 12829,
+     "quote": "Agent"
+    },
+    {
+     "start": 13012,
+     "end": 13017,
+     "quote": "Agent"
+    },
+    {
+     "start": 13462,
+     "end": 13467,
+     "quote": "Agent"
+    },
+    {
+     "start": 13527,
+     "end": 13532,
+     "quote": "Agent"
+    },
+    {
+     "start": 14009,
+     "end": 14014,
+     "quote": "Agent"
+    },
+    {
+     "start": 14118,
+     "end": 14123,
+     "quote": "Agent"
+    },
+    {
+     "start": 14222,
+     "end": 14227,
+     "quote": "Agent"
+    },
+    {
+     "start": 14342,
+     "end": 14347,
+     "quote": "Agent"
+    },
+    {
+     "start": 14933,
+     "end": 14938,
+     "quote": "Agent"
+    },
+    {
+     "start": 15090,
+     "end": 15095,
+     "quote": "Agent"
+    },
+    {
+     "start": 15159,
+     "end": 15164,
+     "quote": "Agent"
+    },
+    {
+     "start": 15569,
+     "end": 15574,
+     "quote": "Agent"
+    },
+    {
+     "start": 15914,
+     "end": 15919,
+     "quote": "Agent"
+    },
+    {
+     "start": 16131,
+     "end": 16136,
+     "quote": "Agent"
+    },
+    {
+     "start": 17124,
+     "end": 17129,
+     "quote": "Agent"
+    },
+    {
+     "start": 17675,
+     "end": 17680,
+     "quote": "Agent"
+    },
+    {
+     "start": 18218,
+     "end": 18223,
+     "quote": "Agent"
+    },
+    {
+     "start": 18377,
+     "end": 18382,
+     "quote": "Agent"
+    },
+    {
+     "start": 18516,
+     "end": 18521,
+     "quote": "Agent"
+    },
+    {
+     "start": 18781,
+     "end": 18786,
+     "quote": "Agent"
+    },
+    {
+     "start": 19087,
+     "end": 19092,
+     "quote": "Agent"
+    },
+    {
+     "start": 19216,
+     "end": 19221,
+     "quote": "Agent"
+    },
+    {
+     "start": 19351,
+     "end": 19356,
+     "quote": "Agent"
+    },
+    {
+     "start": 19633,
+     "end": 19638,
+     "quote": "Agent"
+    },
+    {
+     "start": 20009,
+     "end": 20014,
+     "quote": "Agent"
+    },
+    {
+     "start": 22138,
+     "end": 22143,
+     "quote": "Agent"
+    },
+    {
+     "start": 22558,
+     "end": 22563,
+     "quote": "Agent"
+    },
+    {
+     "start": 23070,
+     "end": 23075,
+     "quote": "Agent"
+    },
+    {
+     "start": 23116,
+     "end": 23121,
+     "quote": "Agent"
+    },
+    {
+     "start": 23214,
+     "end": 23219,
+     "quote": "Agent"
+    },
+    {
+     "start": 24037,
+     "end": 24042,
+     "quote": "Agent"
+    },
+    {
+     "start": 24652,
+     "end": 24657,
+     "quote": "Agent"
+    },
+    {
+     "start": 24721,
+     "end": 24726,
+     "quote": "Agent"
+    },
+    {
+     "start": 24762,
+     "end": 24767,
+     "quote": "Agent"
+    },
+    {
+     "start": 25020,
+     "end": 25025,
+     "quote": "Agent"
+    },
+    {
+     "start": 25309,
+     "end": 25314,
+     "quote": "Agent"
+    },
+    {
+     "start": 25354,
+     "end": 25359,
+     "quote": "Agent"
+    },
+    {
+     "start": 25445,
+     "end": 25450,
+     "quote": "Agent"
+    },
+    {
+     "start": 26595,
+     "end": 26600,
+     "quote": "Agent"
+    },
+    {
+     "start": 28855,
+     "end": 28860,
+     "quote": "Agent"
+    },
+    {
+     "start": 29215,
+     "end": 29220,
+     "quote": "Agent"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 591,
+    "end": 598,
+    "quote": "Lenders"
+   },
+   "meaning": {
+    "start": 421,
+    "end": 496,
+    "quote": "the lending institutions from time to time party to the Financing Agreement"
+   },
+   "party": "p3",
+   "uses": [
+    {
+     "start": 591,
+     "end": 598,
+     "quote": "Lenders"
+    },
+    {
+     "start": 628,
+     "end": 635,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5121,
+     "end": 5128,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5355,
+     "end": 5362,
+     "quote": "Lenders"
+    },
+    {
+     "start": 5397,
+     "end": 5404,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6070,
+     "end": 6077,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6376,
+     "end": 6383,
+     "quote": "Lenders"
+    },
+    {
+     "start": 6708,
+     "end": 6715,
+     "quote": "Lenders"
+    },
+    {
+     "start": 9746,
+     "end": 9753,
+     "quote": "Lenders"
+    },
+    {
+     "start": 10601,
+     "end": 10608,
+     "quote": "Lenders"
+    },
+    {
+     "start": 10759,
+     "end": 10766,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12263,
+     "end": 12270,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12312,
+     "end": 12319,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12703,
+     "end": 12710,
+     "quote": "Lenders"
+    },
+    {
+     "start": 12837,
+     "end": 12844,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13027,
+     "end": 13034,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13475,
+     "end": 13482,
+     "quote": "Lenders"
+    },
+    {
+     "start": 13544,
+     "end": 13551,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14022,
+     "end": 14029,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14236,
+     "end": 14243,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14356,
+     "end": 14363,
+     "quote": "Lenders"
+    },
+    {
+     "start": 14946,
+     "end": 14953,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15099,
+     "end": 15106,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15173,
+     "end": 15180,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15582,
+     "end": 15589,
+     "quote": "Lenders"
+    },
+    {
+     "start": 15928,
+     "end": 15935,
+     "quote": "Lenders"
+    },
+    {
+     "start": 17714,
+     "end": 17721,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18232,
+     "end": 18239,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18390,
+     "end": 18397,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18530,
+     "end": 18537,
+     "quote": "Lenders"
+    },
+    {
+     "start": 18795,
+     "end": 18802,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19101,
+     "end": 19108,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19229,
+     "end": 19236,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19364,
+     "end": 19371,
+     "quote": "Lenders"
+    },
+    {
+     "start": 19672,
+     "end": 19679,
+     "quote": "Lenders"
+    },
+    {
+     "start": 20023,
+     "end": 20030,
+     "quote": "Lenders"
+    },
+    {
+     "start": 22152,
+     "end": 22159,
+     "quote": "Lenders"
+    },
+    {
+     "start": 22571,
+     "end": 22578,
+     "quote": "Lenders"
+    },
+    {
+     "start": 26608,
+     "end": 26615,
+     "quote": "Lenders"
+    },
+    {
+     "start": 28869,
+     "end": 28876,
+     "quote": "Lenders"
+    },
+    {
+     "start": 29229,
+     "end": 29236,
+     "quote": "Lenders"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 1040,
+    "end": 1049,
+    "quote": "Borrowers"
+   },
+   "meaning": {
+    "start": 640,
+    "end": 1019,
+    "quote": "SUNTRON CORPORATION, a Delaware corporation, K*TEC OPERATING CORP., a Delaware corporation, SUNTRON GCO, L.P., a Texas limited partnership, EFTC OPERATING CORP., a Delaware corporation, SUNTRON-IOWA, INC., a Delaware corporation, CURRENT ELECTRONICS, INC., an Oregon corporation, RM ELECTRONICS, INC., a New Hampshire corporation, and SUNTRON-KANSAS, INC., a Delaware corporation"
+   },
+   "uses": [
+    {
+     "start": 1040,
+     "end": 1049,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 1557,
+     "end": 1566,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2319,
+     "end": 2328,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2451,
+     "end": 2460,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 2800,
+     "end": 2809,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 3628,
+     "end": 3637,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 4327,
+     "end": 4336,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5735,
+     "end": 5744,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5779,
+     "end": 5788,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 5842,
+     "end": 5851,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 9699,
+     "end": 9708,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 11237,
+     "end": 11246,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 12868,
+     "end": 12877,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 12950,
+     "end": 12959,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 13178,
+     "end": 13187,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 14251,
+     "end": 14260,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 14762,
+     "end": 14771,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 17910,
+     "end": 17919,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 18183,
+     "end": 18192,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 20142,
+     "end": 20151,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 22210,
+     "end": 22219,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23042,
+     "end": 23051,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23409,
+     "end": 23418,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23786,
+     "end": 23795,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 23843,
+     "end": 23852,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 24690,
+     "end": 24699,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 25213,
+     "end": 25222,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 25871,
+     "end": 25880,
+     "quote": "Borrowers"
+    },
+    {
+     "start": 26309,
+     "end": 26318,
+     "quote": "Borrowers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 1211,
+    "end": 1230,
+    "quote": "Financing Agreement"
+   },
+   "meaning": {
+    "start": 1065,
+    "end": 1122,
+    "quote": "a certain Financing Agreement bearing event date herewith"
+   },
+   "uses": [
+    {
+     "start": 477,
+     "end": 496,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 1075,
+     "end": 1094,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 1211,
+     "end": 1230,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 1291,
+     "end": 1310,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 1583,
+     "end": 1602,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 2056,
+     "end": 2075,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 3688,
+     "end": 3707,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 4202,
+     "end": 4221,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 4397,
+     "end": 4416,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 7007,
+     "end": 7026,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 8610,
+     "end": 8629,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 8755,
+     "end": 8774,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 8892,
+     "end": 8911,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 9383,
+     "end": 9402,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 10018,
+     "end": 10037,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 13198,
+     "end": 13217,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 13265,
+     "end": 13284,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 14980,
+     "end": 14999,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 15048,
+     "end": 15067,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 15830,
+     "end": 15849,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 18093,
+     "end": 18112,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 18679,
+     "end": 18698,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 23458,
+     "end": 23477,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 23887,
+     "end": 23911,
+     "quote": "Financing      Agreement"
+    },
+    {
+     "start": 24183,
+     "end": 24202,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 24499,
+     "end": 24518,
+     "quote": "Financing Agreement"
+    },
+    {
+     "start": 26077,
+     "end": 26096,
+     "quote": "Financing Agreement"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 2166,
+    "end": 2196,
+    "quote": "Required Capital Contributions"
+   },
+   "meaning": {
+    "start": 2204,
+    "end": 2627,
+    "quote": "some combination of (a) one or      more unrestricted cash contributions to the capital of one or more of the      Borrowers made by the Investor, and/or (b) one or more Qualified      Subordinated Loans made by the Investor to one or more of the Borrowers, in      each case as required under Section 2 below, in any or all cases, in an      aggregate amount not to exceed $5,000,000 during the term of this      Agreement"
+   },
+   "uses": [
+    {
+     "start": 2166,
+     "end": 2196,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 3367,
+     "end": 3397,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 3592,
+     "end": 3622,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 3912,
+     "end": 3942,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 4279,
+     "end": 4309,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 4576,
+     "end": 4606,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 4612,
+     "end": 4642,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 5247,
+     "end": 5277,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 8064,
+     "end": 8094,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 11549,
+     "end": 11584,
+     "quote": "Required Capital\n\n\n\n\n\nContributions"
+    },
+    {
+     "start": 16930,
+     "end": 16960,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 25577,
+     "end": 25607,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 25798,
+     "end": 25828,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 26236,
+     "end": 26266,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 28963,
+     "end": 28993,
+     "quote": "Required Capital Contributions"
+    },
+    {
+     "start": 29427,
+     "end": 29457,
+     "quote": "Required Capital Contributions"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d8",
+   "term": {
+    "start": 2631,
+    "end": 2658,
+    "quote": "Qualified Subordinated Loan"
+   },
+   "meaning": {
+    "start": 2671,
+    "end": 3255,
+    "quote": "a loan or other financial      accommodation (excluding interest paid in kind) extended by any Person to      one or more of the Borrowers which is subordinated in right of payment and      security to the Obligations pursuant to the terms of a written      subordination agreement (substantially equivalent to the Subordination      Agreement bearing even date herewith executed by the Investor in favor of      the Agent), the proceeds of which loan or other financial accommodation      have been delivered to the applicable Borrower(s) in the form of cash or      cash equivalents"
+   },
+   "uses": [
+    {
+     "start": 2631,
+     "end": 2658,
+     "quote": "Qualified Subordinated Loan"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d9",
+   "term": {
+    "start": 13726,
+    "end": 13747,
+    "quote": "Insolvency Proceeding"
+   },
+   "meaning": {
+    "start": 13591,
+    "end": 13723,
+    "quote": "any bankruptcy or other voluntary or involuntary proceeding, in or out of court, for the adjustment of debtor creditor relationships"
+   },
+   "uses": [
+    {
+     "start": 13726,
+     "end": 13747,
+     "quote": "Insolvency Proceeding"
+    },
+    {
+     "start": 13926,
+     "end": 13947,
+     "quote": "Insolvency Proceeding"
+    },
+    {
+     "start": 14037,
+     "end": 14058,
+     "quote": "Insolvency Proceeding"
+    },
+    {
+     "start": 14285,
+     "end": 14306,
+     "quote": "Insolvency Proceeding"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d10",
+   "term": {
+    "start": 16261,
+    "end": 16289,
+    "quote": "Maintenance Event of Default"
+   },
+   "meaning": {
+    "start": 16201,
+    "end": 16240,
+    "quote": "Any one or more of the following events"
+   },
+   "uses": [
+    {
+     "start": 4974,
+     "end": 5002,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 5998,
+     "end": 6026,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 6423,
+     "end": 6451,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 6575,
+     "end": 6603,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 16261,
+     "end": 16289,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 17631,
+     "end": 17659,
+     "quote": "Maintenance Event of Default"
+    },
+    {
+     "start": 17984,
+     "end": 18012,
+     "quote": "Maintenance Event of Default"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d11",
+   "term": {
+    "start": 23164,
+    "end": 23179,
+    "quote": "Release Request"
+   },
+   "meaning": {
+    "start": 23053,
+    "end": 23153,
+    "quote": "request that the Agent release this Agreement by providing the Agent with written notice of the same"
+   },
+   "uses": [
+    {
+     "start": 23164,
+     "end": 23179,
+     "quote": "Release Request"
+    },
+    {
+     "start": 23605,
+     "end": 23620,
+     "quote": "Release Request"
+    },
+    {
+     "start": 23712,
+     "end": 23727,
+     "quote": "Release Request"
+    },
+    {
+     "start": 23994,
+     "end": 24009,
+     "quote": "Release Request"
+    },
+    {
+     "start": 24311,
+     "end": 24326,
+     "quote": "Release Request"
+    },
+    {
+     "start": 24586,
+     "end": 24601,
+     "quote": "Release Request"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d12",
+   "term": {
+    "start": 24935,
+    "end": 24947,
+    "quote": "Release Date"
+   },
+   "meaning": {
+    "start": 24960,
+    "end": 25233,
+    "quote": "the date which is five (5) days after the date on which the Agent has received all documentation and other information reasonably necessary to determine that all of the foregoing conditions have been satisfied and has confirmed such satisfaction to the Borrowers in writing"
+   },
+   "uses": [
+    {
+     "start": 23270,
+     "end": 23282,
+     "quote": "Release Date"
+    },
+    {
+     "start": 24935,
+     "end": 24947,
+     "quote": "Release Date"
+    },
+    {
+     "start": 25956,
+     "end": 25968,
+     "quote": "Release Date"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d13",
+   "term": {
+    "start": 28575,
+    "end": 28584,
+    "quote": "Borrowers"
+   },
+   "meaning": {
+    "start": 28175,
+    "end": 28554,
+    "quote": "SUNTRON CORPORATION, a Delaware corporation, K*TEC OPERATING CORP., a Delaware corporation, SUNTRON GCO, L.P., a Texas limited partnership, EFTC OPERATING CORP., a Delaware corporation, SUNTRON-IOWA, INC., a Delaware corporation, CURRENT ELECTRONICS, INC., an Oregon corporation, RM ELECTRONICS, INC., a New Hampshire corporation, and SUNTRON-KANSAS, INC., a Delaware corporation"
+   },
+   "uses": [
+    {
+     "start": 28575,
+     "end": 28584,
+     "quote": "Borrowers"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d14",
+   "term": {
+    "start": 28670,
+    "end": 28679,
+    "quote": "Agreement"
+   },
+   "meaning": {
+    "start": 28628,
+    "end": 28663,
+    "quote": "the foregoing Maintenance Agreement"
+   },
+   "uses": [
+    {
+     "start": 28654,
+     "end": 28663,
+     "quote": "Agreement"
+    },
+    {
+     "start": 28670,
+     "end": 28679,
+     "quote": "Agreement"
+    },
+    {
+     "start": 28771,
+     "end": 28780,
+     "quote": "Agreement"
+    },
+    {
+     "start": 28838,
+     "end": 28847,
+     "quote": "Agreement"
+    },
+    {
+     "start": 29583,
+     "end": 29592,
+     "quote": "Agreement"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 4320,
+    "end": 4560,
+    "quote": "if the Borrowers have fully complied with Section 2 of Schedule 10.28 to the Financing Agreement as of the last day of the applicable Fiscal Quarter for the applicable 12 Month Period (or shorter period prior to July 3, 2006, as applicable)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "exception",
+   "at": {
+    "start": 4732,
+    "end": 4809,
+    "quote": "unless the last day of such Fiscal Quarter is the same as the fiscal year end"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4969,
+    "end": 5076,
+    "quote": "if a Maintenance Event of Default (as defined in Section 10 below) has occurred and is continuing hereunder"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 6397,
+    "end": 6461,
+    "quote": "upon the occurrence of an Maintenance Event of Default hereunder"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6779,
+    "end": 6804,
+    "quote": "Upon receipt by the Agent"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6944,
+    "end": 6957,
+    "quote": "if so applied"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x8",
+   "kind": "condition",
+   "at": {
+    "start": 16614,
+    "end": 16790,
+    "quote": "if any warranty or statement made or information provided\n\n4\n\nby the Investor in connection with this Agreement is untrue or misleading in any material respect on the date made"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x9",
+   "kind": "condition",
+   "at": {
+    "start": 16796,
+    "end": 17158,
+    "quote": "if Investor shall, at any time, fail to have committed capital in an aggregate minimum amount equal to $5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement, as determined based on the most recent information made available by the Investor to the Agent pursuant to Section 20 below"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x10",
+   "kind": "condition",
+   "at": {
+    "start": 17167,
+    "end": 17602,
+    "quote": "the Investor shall become insolvent or generally fail to pay, or admit in writing its inability to pay, its debts as they mature or apply for or consent to the appointment of a trustee or other custodian for its properties, or make a general assignment for the benefit of creditors, or any bankruptcy, reorganization, debt arrangement or other proceeding under any bankruptcy or insolvency law, is instituted by or against the Investor"
+   },
+   "note": "No opening word; the \"if\" is not repeated in item (e).",
+   "found_by": "a"
+  },
+  {
+   "id": "x7",
+   "kind": "condition",
+   "at": {
+    "start": 17604,
+    "end": 17669,
+    "quote": "Upon the occurrence of any Maintenance Event of Default hereunder"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x11",
+   "kind": "condition",
+   "at": {
+    "start": 18240,
+    "end": 18249,
+    "quote": "on demand"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x12",
+   "kind": "condition",
+   "at": {
+    "start": 20855,
+    "end": 21102,
+    "quote": "IN THE EVENT ANY BORROWER OR THE AGENT, FOR ITSELF AND ON BEHALF OF THE LENDERS, COMMENCES ANY ACTION IN ANOTHER JURISDICTION OR VENUE UNDER ANY TORT OR CONTRACT THEORY ARISING DIRECTLY OR INDIRECTLY FROM THE RELATIONSHIP CREATED BY THIS AGREEMENT"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x13",
+   "kind": "condition",
+   "at": {
+    "start": 21240,
+    "end": 21300,
+    "quote": "IF SUCH TRANSFER CANNOT BE ACCOMPLISHED UNDER APPLICABLE LAW"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "x14",
+   "kind": "condition",
+   "at": {
+    "start": 23183,
+    "end": 23208,
+    "quote": "If such a request is made"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x15",
+   "kind": "condition",
+   "at": {
+    "start": 23299,
+    "end": 23364,
+    "quote": "provided that all of the following conditions have been satisfied"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2006-03-28",
+   "role": "agreement",
+   "at": {
+    "start": 119,
+    "end": 141,
+    "quote": "28th day of March 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "date",
+   "value": "2006-07-03",
+   "role": "other",
+   "at": {
+    "start": 3471,
+    "end": 3483,
+    "quote": "July 3, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "date",
+   "value": "2006-07-03",
+   "role": "other",
+   "at": {
+    "start": 4532,
+    "end": 4544,
+    "quote": "July 3, 2006"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "value": "45",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4664,
+    "end": 4684,
+    "quote": "forty-five (45) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "value": "90",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 4829,
+    "end": 4845,
+    "quote": "ninety (90) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 16439,
+    "end": 16452,
+    "quote": "five (5) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "duration",
+   "value": "15",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 16591,
+    "end": 16608,
+    "quote": "fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2007-03-31",
+   "role": "deadline",
+   "at": {
+    "start": 22970,
+    "end": 22984,
+    "quote": "March 31, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "duration",
+   "value": "4",
+   "unit": "quarter",
+   "role": "period",
+   "at": {
+    "start": 23497,
+    "end": 23538,
+    "quote": "four (4)\n\n\n\n\n\nconsecutive Fiscal Quarters"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "duration",
+   "value": "4",
+   "unit": "quarter",
+   "role": "period",
+   "at": {
+    "start": 24347,
+    "end": 24388,
+    "quote": "four (4) consecutive      Fiscal Quarters"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "duration",
+   "value": "5",
+   "unit": "day",
+   "role": "deadline",
+   "at": {
+    "start": 24978,
+    "end": 24991,
+    "quote": "five (5) days"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "within",
+   "times": [
+    "t4"
+   ],
+   "anchor": {
+    "start": 4695,
+    "end": 4730,
+    "quote": "the last day of each Fiscal Quarter"
+   },
+   "at": {
+    "start": 4657,
+    "end": 4730,
+    "quote": "within forty-five (45) days following the last day of each Fiscal Quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "within",
+   "times": [
+    "t5"
+   ],
+   "anchor": {
+    "start": 4856,
+    "end": 4876,
+    "quote": "such fiscal year end"
+   },
+   "at": {
+    "start": 4829,
+    "end": 4876,
+    "quote": "ninety (90) days following such fiscal year end"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "times": [
+    "t6"
+   ],
+   "at": {
+    "start": 16426,
+    "end": 16452,
+    "quote": "continue for five (5) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "after",
+   "times": [
+    "t7"
+   ],
+   "at": {
+    "start": 16578,
+    "end": 16608,
+    "quote": "continue for fifteen (15) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l5",
+   "relation": "after",
+   "times": [
+    "t8"
+   ],
+   "at": {
+    "start": 22952,
+    "end": 22984,
+    "quote": "at any time after March 31, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l6",
+   "relation": "by",
+   "times": [
+    "t11"
+   ],
+   "anchor": {
+    "start": 23266,
+    "end": 23282,
+    "quote": "the Release Date"
+   },
+   "at": {
+    "start": 23253,
+    "end": 23282,
+    "quote": "on or before the Release Date"
+   },
+   "note": "The Release Date is defined below by a 5 day period.",
+   "found_by": "ab"
+  },
+  {
+   "id": "l7",
+   "relation": "within",
+   "anchor": {
+    "start": 25354,
+    "end": 25378,
+    "quote": "Agent's request therefor"
+   },
+   "at": {
+    "start": 25335,
+    "end": 25378,
+    "quote": "promptly following Agent's request therefor"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "cap",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "liability cap",
+   "at": {
+    "start": 2578,
+    "end": 2588,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "formula",
+   "role": "capital contribution",
+   "at": {
+    "start": 3503,
+    "end": 3749,
+    "quote": "an amount sufficient to cause (via an addition to Adjusted EBITDAR in the amount of such Required Capital Contributions) the Borrowers to comply with Section 2 of Schedule 10.28 to the Financing Agreement as of the last day of each Fiscal Quarter"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a3",
+   "kind": "cap",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "liability cap",
+   "at": {
+    "start": 3996,
+    "end": 4006,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a4",
+   "kind": "formula",
+   "role": "damages",
+   "at": {
+    "start": 6135,
+    "end": 6302,
+    "quote": "the lesser of (i) the full amount of each Required Capital Contribution that has not been made by the Investor and (ii) the then-outstanding balance of the Obligations"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a6",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": {
+    "start": 16899,
+    "end": 16909,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a5",
+   "kind": "formula",
+   "role": "minimum commitment",
+   "at": {
+    "start": 16899,
+    "end": 17033,
+    "quote": "$5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a8",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "minimum commitment",
+   "at": {
+    "start": 25546,
+    "end": 25556,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a7",
+   "kind": "formula",
+   "role": "minimum commitment",
+   "at": {
+    "start": 25546,
+    "end": 25680,
+    "quote": "$5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a9",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 25935,
+    "end": 25945,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a10",
+   "kind": "fixed",
+   "value": "5000000",
+   "currency": "USD",
+   "role": "threshold",
+   "at": {
+    "start": 26380,
+    "end": 26390,
+    "quote": "$5,000,000"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 3300,
+    "end": 3309,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 3310,
+    "end": 3749,
+    "quote": "make, and the applicable Borrower(s) agree(s) to accept, Required Capital Contributions in respect of the applicable 12 Month Period (or shorter period prior to July 3, 2006, as applicable) in an amount sufficient to cause (via an addition to Adjusted EBITDAR in the amount of such Required Capital Contributions) the Borrowers to comply with Section 2 of Schedule 10.28 to the Financing Agreement as of the last day of each Fiscal Quarter"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a1",
+    "a2",
+    "a3"
+   ],
+   "deadlines": [
+    "l1",
+    "l2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "note": "Clause 3 only times this payment, so it is linked here. The exception applies to the 45 day limit; 90 days then applies.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 3347,
+    "end": 3358,
+    "quote": "agree(s) to"
+   },
+   "action": {
+    "start": 3359,
+    "end": 3397,
+    "quote": "accept, Required Capital Contributions"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "exemption",
+   "trigger": {
+    "start": 3953,
+    "end": 3972,
+    "quote": "shall be limited to"
+   },
+   "action": {
+    "start": 3893,
+    "end": 4006,
+    "quote": "obligation to make Required Capital Contributions hereunder shall be limited to an aggregate amount of $5,000,000"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "amounts": [
+    "a3"
+   ],
+   "found_by": "a"
+  },
+  {
+   "id": "n4",
+   "type": "exemption",
+   "trigger": {
+    "start": 4223,
+    "end": 4269,
+    "quote": "in no event shall the Investor be obligated to"
+   },
+   "action": {
+    "start": 4270,
+    "end": 4319,
+    "quote": "make any Required Capital Contributions hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n6",
+   "type": "right",
+   "trigger": {
+    "start": 5130,
+    "end": 5167,
+    "quote": "shall have the non-exclusive right to"
+   },
+   "action": {
+    "start": 5173,
+    "end": 5277,
+    "quote": "obtain specific performance of the obligation of the Investor to make the Required Capital Contributions"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "note": "Used by the Agent, for itself and on behalf of the Lenders.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 6490,
+    "end": 6497,
+    "quote": "will be"
+   },
+   "action": {
+    "start": 6498,
+    "end": 6613,
+    "quote": "the full, agreed and liquidated damages resulting from the occurrence of any Maintenance Event of Default hereunder"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "note": "Payment of the sum is assumed by the text, not ordered with a \"shall\".",
+   "found_by": "a"
+  },
+  {
+   "id": "n8",
+   "type": "right",
+   "trigger": {
+    "start": 6818,
+    "end": 6821,
+    "quote": "may"
+   },
+   "action": {
+    "start": 6860,
+    "end": 6905,
+    "quote": "be applied to the Obligations when and as due"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "amounts": [
+    "a4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "prohibition",
+   "trigger": {
+    "start": 6959,
+    "end": 6966,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 6967,
+    "end": 7026,
+    "quote": "be reborrowed by any Borrower under the Financing Agreement"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 8095,
+    "end": 8100,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 8101,
+    "end": 8172,
+    "quote": "be made by Investor via wire transfer directly into the Special Account"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "obligation",
+   "trigger": {
+    "start": 15217,
+    "end": 15221,
+    "quote": "will"
+   },
+   "action": {
+    "start": 15222,
+    "end": 15356,
+    "quote": "continue to have, independent means of obtaining information concerning the affairs, financial condition and business of each Borrower"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "note": "Inside a warranty, but a promise about the future.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "exemption",
+   "trigger": {
+    "start": 15902,
+    "end": 15976,
+    "quote": "Neither the Agent nor the Lenders shall have any duty or responsibility to"
+   },
+   "action": {
+    "start": 15977,
+    "end": 16165,
+    "quote": "provide the Investor with any credit or other information concerning the affairs, financial condition or business of any Borrower which may come into the Agent's or any Lender's possession"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "right",
+   "trigger": {
+    "start": 17723,
+    "end": 17726,
+    "quote": "may"
+   },
+   "action": {
+    "start": 17727,
+    "end": 17801,
+    "quote": "exercise any of its rights and remedies\n\n\n\n\n\navailable at law or in equity"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x7",
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "deadlines": [
+    "l3",
+    "l4"
+   ],
+   "note": "Any one of the events in 10(a) to (e). Used by the Agent, for itself and on behalf of the Lenders.",
+   "found_by": "a"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 18142,
+    "end": 18151,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 18152,
+    "end": 18446,
+    "quote": "pay or reimburse (or cause the Borrowers to pay or reimburse) the Agent and the Lenders on demand for all out-of-pocket expenses (including in each case all reasonable attorneys' fees and expenses of counsel) incurred by the Agent or the Lenders in connection with enforcement of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "conditions": [
+    "x11"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n200",
+   "type": "right",
+   "trigger": {
+    "start": 20565,
+    "end": 20568,
+    "quote": "MAY"
+   },
+   "action": {
+    "start": 20569,
+    "end": 20601,
+    "quote": "BE ENFORCED IN ANY FEDERAL COURT"
+   },
+   "bearers": [
+    "p2",
+    "p3"
+   ],
+   "counterparties": [
+    "p4"
+   ],
+   "note": "At the option of the Agent, for itself and the Lenders.",
+   "found_by": "settling"
+  },
+  {
+   "id": "n15",
+   "type": "right",
+   "trigger": {
+    "start": 21134,
+    "end": 21154,
+    "quote": "SHALL BE ENTITLED TO"
+   },
+   "action": {
+    "start": 21155,
+    "end": 21235,
+    "quote": "HAVE THE CASE TRANSFERRED TO ONE OF THE JURISDICTIONS AND VENUES ABOVE-DESCRIBED"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "conditions": [
+    "x12"
+   ],
+   "note": "\"The other party\" is not identified. Read as the Investor or the Agent, whichever did not start the action; only a Borrower or the Agent is named as starting one.",
+   "found_by": "a"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 21134,
+    "end": 21154,
+    "quote": "SHALL BE ENTITLED TO"
+   },
+   "action": {
+    "start": 21305,
+    "end": 21347,
+    "quote": "HAVE SUCH CASE DISMISSED WITHOUT PREJUDICE"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p2",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "conditions": [
+    "x12",
+    "x13"
+   ],
+   "note": "\"The other party\" is not identified. Read as the Investor or the Agent, whichever did not start the action; only a Borrower or the Agent is named as starting one.",
+   "found_by": "a"
+  },
+  {
+   "id": "n17",
+   "type": "right",
+   "trigger": {
+    "start": 22947,
+    "end": 22950,
+    "quote": "may"
+   },
+   "action": {
+    "start": 23053,
+    "end": 23153,
+    "quote": "request that the Agent release this Agreement by providing the Agent with written notice of the same"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l5"
+   ],
+   "note": "Not more than once in any fiscal quarter.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 23220,
+    "end": 23229,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 23230,
+    "end": 23252,
+    "quote": "release this Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x14",
+    "x15"
+   ],
+   "deadlines": [
+    "l6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "obligation",
+   "trigger": {
+    "start": 25284,
+    "end": 25293,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 25294,
+    "end": 25680,
+    "quote": "deliver to the Agent, from time to time, promptly following Agent's request therefor, a sworn affidavit or other evidence reasonably acceptable to the Agent substantiating that the Investor has committed capital in an aggregate minimum amount equal to $5,000,000 less the sum of all Required Capital Contributions (if any) actually made by the Investor during the term of this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "deadlines": [
+    "l7"
+   ],
+   "amounts": [
+    "a7",
+    "a8"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "obligation",
+   "trigger": {
+    "start": 28881,
+    "end": 28890,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 28891,
+    "end": 28935,
+    "quote": "be bound by the terms and provisions thereof"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 28881,
+    "end": 28890,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 28940,
+    "end": 29056,
+    "quote": "accept all payments of Required Capital Contributions due from the Investor pursuant to terms and provisions thereof"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "obligation",
+   "trigger": {
+    "start": 28881,
+    "end": 28890,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 29065,
+    "end": 29168,
+    "quote": "do every other act and thing necessary or reasonably appropriate to carry out such terms and provisions"
+   },
+   "bearers": [
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+   ],
+   "counterparties": [
+    "p2",
+    "p3"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c2"
+   ],
+   "at": {
+    "start": 2498,
+    "end": 2507,
+    "quote": "Section 2"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 3653,
+    "end": 3707,
+    "quote": "Section 2 of Schedule 10.28 to the Financing Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 4362,
+    "end": 4416,
+    "quote": "Section 2 of Schedule 10.28 to the Financing Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r4",
+   "relation": "refers_to",
+   "targets": [
+    "c10"
+   ],
+   "at": {
+    "start": 5018,
+    "end": 5028,
+    "quote": "Section 10"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r5",
+   "relation": "refers_to",
+   "targets": [
+    "c20"
+   ],
+   "at": {
+    "start": 17142,
+    "end": 17152,
+    "quote": "Section 20"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r6",
+   "relation": "refers_to",
+   "targets": [
+    "c4"
+   ],
+   "at": {
+    "start": 17871,
+    "end": 17880,
+    "quote": "Section 4"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r7",
+   "relation": "subject_to",
+   "targets": [
+    "c19"
+   ],
+   "at": {
+    "start": 21672,
+    "end": 21682,
+    "quote": "Section 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r8",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 23439,
+    "end": 23477,
+    "quote": "Section 8.5 of the Financing Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r9",
+   "relation": "refers_to",
+   "external": true,
+   "at": {
+    "start": 23868,
+    "end": 23911,
+    "quote": "Section 8.7 of the Financing      Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r10",
+   "relation": "refers_to",
+   "targets": [
+    "c19_a",
+    "c19_b"
+   ],
+   "at": {
+    "start": 24840,
+    "end": 24863,
+    "quote": "subsections (a) and (b)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r11",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": {
+    "start": 24908,
+    "end": 24923,
+    "quote": "this Section 19"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r12",
+   "relation": "refers_to",
+   "targets": [
+    "c19"
+   ],
+   "at": {
+    "start": 25984,
+    "end": 25994,
+    "quote": "Section 19"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n6",
+   "at": {
+    "start": 16317,
+    "end": 16402,
+    "quote": "if the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q3",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n7",
+   "at": {
+    "start": 16317,
+    "end": 16402,
+    "quote": "if the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q5",
+   "scope": "duty",
+   "duty": "n1",
+   "norm": "n13",
+   "at": {
+    "start": 16317,
+    "end": 16402,
+    "quote": "if the Investor shall fail to pay, when and as due, any Required Capital Contribution"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q2",
+   "scope": "agreement",
+   "norm": "n6",
+   "at": {
+    "start": 16458,
+    "end": 16553,
+    "quote": "if the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q4",
+   "scope": "agreement",
+   "norm": "n7",
+   "at": {
+    "start": 16458,
+    "end": 16553,
+    "quote": "if the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+   },
+   "found_by": "a"
+  },
+  {
+   "id": "q6",
+   "scope": "agreement",
+   "norm": "n13",
+   "at": {
+    "start": 16458,
+    "end": 16553,
+    "quote": "if the Investor shall fail to perform any other of the Investor's obligations in this Agreement"
+   },
+   "found_by": "a"
+  }
+ ]
+}

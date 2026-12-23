@@ -1,10 +1,13 @@
 """Train the clause model and write it in the package's own format.
 
-    python train.py --clauses clauses.jsonl --experts experts.jsonl --out clauses.model.xz
+    python train.py --clauses clauses.jsonl --experts experts.jsonl
+        --readers readers.jsonl --out clauses.model.xz
 
 ``clauses.jsonl`` comes from collect.py and ``experts.jsonl`` from cuad.py.
+``readers.jsonl`` holds clauses labelled by reading them, in the format of
+``experts.jsonl``, with every type in either ``yes`` or ``no``.
 Two more models are written next to it, ``clauses.0.xz`` and ``clauses.1.xz``.
-Each leaves out half of the expert contracts, to get scores for calibration
+Each leaves out half of the contracts in the last two files, to get scores for calibration
 from a model that has not seen them.
 
 One squared-hinge classifier per type, trained together with Adam. The steps:
@@ -34,6 +37,7 @@ from lexnext.extractors.clauses.taxonomy import TYPES
 KINDS = sorted(TYPES)
 UNSEEN = 2.0  # how much a word outside the vocabulary counts, in squares of the top rarity
 EXPERT_WEIGHT = 4
+READER_WEIGHT = 10
 BATCH = 1024
 L2 = 3e-6
 
@@ -232,7 +236,7 @@ def learn_vocabulary(texts: list[str], least: int) -> Vocabulary:
 def main() -> None:
     """Train and write a model."""
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("clauses", "experts", "out"):
+    for name in ("clauses", "experts", "readers", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--name", default="clauses")
     parser.add_argument("--least", type=int, default=14, help="texts a phrase must occur in")
@@ -246,8 +250,11 @@ def main() -> None:
     shaped = np.array([row["by_shape"] for row in data])
 
     # Every third text is enough to choose the phrases, and needs far less memory.
-    words = learn_vocabulary(texts[::3], options.least)
-    chosen = choose(rows_in_parallel(words, texts[::3]), y[::3], options.phrases)
+    readers = [json.loads(line) for line in options.readers.open(encoding="utf-8")]
+    some_texts = [*texts[::3], *(r["text"] for r in readers)]
+    some_y = np.vstack([y[::3], labels([r["yes"] for r in readers])])
+    words = learn_vocabulary(some_texts, options.least)
+    chosen = choose(rows_in_parallel(words, some_texts), some_y, options.phrases)
     words = words.keep(np.union1d(chosen, np.flatnonzero(words.single)))
     x = rows_in_parallel(words, texts)
 
@@ -266,7 +273,13 @@ def main() -> None:
     experts = [json.loads(line) for line in options.experts.open(encoding="utf-8")]
     all_texts = [texts[i] for i in good]
     for left_out in (None, 0, 1):
-        some = [r for r in experts if zlib.crc32(r["group"].encode()) % 2 != left_out]
+        some = [
+            row
+            for rows, weight in ((experts, EXPERT_WEIGHT), (readers, READER_WEIGHT))
+            for row in rows
+            if zlib.crc32(row["group"].encode()) % 2 != left_out
+            for _ in range(weight)
+        ]
         out = options.out if left_out is None else options.out.with_suffix(f".{left_out}.xz")
         found = finish(words, model, (all_texts, y), some, options.weights)
         write(out, *found, options.name)
@@ -279,16 +292,16 @@ def finish(
     experts: list[dict[str, list[str]]],
     weights: int,
 ) -> tuple[Vocabulary, np.ndarray, np.ndarray]:
-    """Train on with the lawyers' labels, then keep only the strongest weights."""
+    """Train on with the labels of people and readers, then keep only the strongest weights."""
     texts, y = drafters
     expert_y = labels([r["yes"] for r in experts])
     expert_known = np.maximum(expert_y, labels([r["no"] for r in experts]))
-    known = np.vstack([np.ones_like(y), *[expert_known] * EXPERT_WEIGHT])
-    y = np.vstack([y, *[expert_y] * EXPERT_WEIGHT])
+    known = np.vstack([np.ones_like(y), expert_known])
+    y = np.vstack([y, expert_y])
     expert_texts = [str(r["text"]) for r in experts]
 
     def both(words: Vocabulary) -> sp.csr_matrix:
-        return rows_in_parallel(words, [*texts, *expert_texts * EXPERT_WEIGHT])
+        return rows_in_parallel(words, [*texts, *expert_texts])
 
     w, b = train(both(words), y, known, rounds=2, rate=0.006, start=model)
     cut = np.sort(np.abs(w), axis=None)[-min(weights, w.size)]

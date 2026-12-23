@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: MIT
+"""Connects the obligations reader to the core."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from lexnext import Candidate, Context, ExtractorSpec, Part, Registry, TextValue, TextView
+from lexnext.core.plugins import LazyResource
+
+from . import neural
+from .engine import extract
+from .model import Consequence, Norm, Span
+
+KINDS = {
+    "obligation": "obligation",
+    "prohibition": "prohibition",
+    "right": "permission",
+    "exemption": "exemption",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class NormValue:
+    """The gist of a norm. The exact words are in the parts."""
+
+    verb: str
+    trigger: str
+    actor: str | None = None
+    """Who is bound or free. A pronoun is replaced by what it stands for, if found."""
+    label: str | None = None
+    """The list label the norm came from, such as ``(a)``."""
+
+
+class ObligationExtractor:
+    """Finds who must, may, must not and need not do what.
+
+    By default this uses the rules alone. Give it the folder of the trained
+    model, or anything with a ``guess`` method, to use both together.
+    """
+
+    spec = ExtractorSpec(
+        id="obligations.rules",
+        version="1.7.0",
+        kinds=frozenset({*KINDS.values(), "consequence"}),
+        locales=frozenset({"en"}),
+        nested=True,
+    )
+
+    def __init__(self, model: neural.Model | str | Path | None = None) -> None:
+        self._model: LazyResource[neural.Model] | None = None
+        if model is None:
+            return
+        self.spec = replace(self.spec, id="obligations.model", version="1.7.0")
+        self._model = _lazy(model)
+
+    def load(self) -> None:
+        """Load the model now, if there is one, instead of on first use."""
+        if self._model:
+            self._model.get()
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+        """Yield one candidate for each norm and each consequence."""
+        text = view.text
+        result = neural.extract(text, self._model.get()) if self._model else extract(text)
+        for norm in result.norms:
+            yield _norm(norm)
+        for effect in result.consequences:
+            yield _consequence(effect)
+
+
+class GuessExtractor:
+    """Yields every guess of the model on its own, unsure ones included.
+
+    This is for code that weighs several sources against each other. Most guesses
+    with a low score are wrong. For norms to rely on, use ``ObligationExtractor``.
+    """
+
+    spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.0.0")
+
+    def __init__(self, model: neural.Model | str | Path) -> None:
+        self._model: LazyResource[neural.Model] = _lazy(model)
+
+    def load(self) -> None:
+        """Load the model now instead of on first use."""
+        self._model.get()
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+        """Yield one candidate for each guess, scored with what the model said."""
+        for guess in self._model.get().guess(view.text):
+            norm = neural.as_norm(view.text, guess)
+            yield replace(_norm(norm), raw_score=min(1.0, max(0.0, guess.score)))
+
+
+def _lazy(model: neural.Model | str | Path) -> LazyResource[neural.Model]:
+    if isinstance(model, (str, Path)):
+        return LazyResource(lambda: neural.OnnxModel(model))
+    return LazyResource(lambda: model)
+
+
+def _parts(*roles: tuple[str, tuple[Span | None, ...]]) -> tuple[Part, ...]:
+    return tuple(Part(role, s.start, s.end) for role, spans in roles for s in spans if s)
+
+
+def _norm(norm: Norm) -> Candidate:
+    actor = norm.bearer_resolved or norm.bearer
+    return Candidate(
+        kind=KINDS[norm.kind],
+        start=norm.span.start,
+        end=norm.span.end,
+        value=NormValue(
+            verb=norm.verb.text.lower(),
+            trigger=" ".join(norm.trigger.text.lower().split()),
+            actor=" ".join(actor.text.split()) if actor else None,
+            label=norm.label,
+        ),
+        raw_score=norm.confidence,
+        rule_id=norm.rule,
+        parts=_parts(
+            ("actor", (norm.bearer,)),
+            ("subject", (norm.subject,)),
+            ("trigger", (norm.trigger,)),
+            ("action", (norm.action,)),
+            ("counterparty", norm.counterparties),
+            ("condition", norm.conditions),
+            ("exception", norm.exceptions),
+            ("timing", norm.timing),
+        ),
+    )
+
+
+def _consequence(effect: Consequence) -> Candidate:
+    return Candidate(
+        kind="consequence",
+        start=effect.span.start,
+        end=effect.span.end,
+        value=TextValue(" ".join(effect.effect.text.split())),
+        raw_score=effect.confidence,
+        rule_id="consequence",
+        parts=_parts(
+            ("trigger", (effect.cue,)),
+            ("action", (effect.effect,)),
+            ("condition", (effect.condition,)),
+        ),
+    )
+
+
+def register(registry: Registry) -> None:
+    """Add the extractor and its value type."""
+    registry.add_value("obligation.norm", NormValue)
+    registry.add(ObligationExtractor())

@@ -244,7 +244,8 @@
     "George D. Green"
    ],
    "at": "3|Dr. George D. Green",
-   "note": "The alias also matches inside \"Business Affiliate Agreement\" and \"Business Affiliate manual\", and the name matches the signature given for UDC."
+   "note": "The alias also matches inside \"Business Affiliate Agreement\" and \"Business Affiliate manual\", and the name matches the signature given for UDC.",
+   "standing": "contracting"
   },
   {
    "id": "p2",
@@ -254,7 +255,8 @@
    "aliases": [
     "UDC"
    ],
-   "at": "3|UNION DENTAL CORP."
+   "at": "3|UNION DENTAL CORP.",
+   "standing": "contracting"
   }
  ],
  "definitions": [
@@ -723,10 +725,7 @@
     "p1",
     "p2"
    ],
-   "note": "The negative is in the action: 'agrees to ... retain no copies'",
-   "deadlines": [
-    "l5"
-   ]
+   "note": "The negative is in the action: 'agrees to ... retain no copies'"
   },
   {
    "id": "n12",
@@ -968,20 +967,6 @@
    "note": "The deadline is only for the hard copy after a fax"
   },
   {
-   "id": "n27",
-   "type": "right",
-   "trigger": "41|may",
-   "action": "41|specify by similar notice to the other Party",
-   "bearers": [
-    "p1",
-    "p2"
-   ],
-   "counterparties": [
-    "p1",
-    "p2"
-   ]
-  },
-  {
    "id": "n28",
    "type": "obligation",
    "trigger": "43#1|shall",
@@ -1024,7 +1009,7 @@
   },
   {
    "id": "n31",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": "46|Neither Party shall",
    "action": "46|have any claim under >> benefits of any kind",
    "bearers": [
@@ -1052,7 +1037,7 @@
   },
   {
    "id": "n33",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": "47#2|will not",
    "action": "47|withhold on behalf of >> any government body",
    "bearers": [
@@ -1064,7 +1049,7 @@
   },
   {
    "id": "n34",
-   "type": "prohibition",
+   "type": "exemption",
    "trigger": "47#2|will not",
    "action": "47|make available any of the benefits afforded to employees of UDC",
    "bearers": [

@@ -106,7 +106,10 @@ def review_page(args: argparse.Namespace) -> int:
 
 def quick_page(args: argparse.Namespace) -> int:
     files = {name: (store.labels(name), store.text(name)) for name in args.ids or store.names()}
-    args.out.write_text(quick.page(files, args.doubtful, args.random))
+    lines = args.first.read_text().splitlines() if args.first else []
+    named = [line.split(maxsplit=2) for line in lines if line.strip() and not line.startswith("#")]
+    first = {(name, label): " ".join(question) for name, label, *question in named}
+    args.out.write_text(quick.page(files, args.doubtful, args.random, first))
     print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
     return 0
 
@@ -174,6 +177,9 @@ def main() -> int:
     command = add("quick", quick_page, "make a phone page for checking the most doubtful labels")
     command.add_argument("out", type=Path)
     command.add_argument("ids", nargs="*")
+    command.add_argument(
+        "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
+    )
     command.add_argument("--doubtful", type=int, default=20)
     command.add_argument("--random", type=int, default=20)
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)

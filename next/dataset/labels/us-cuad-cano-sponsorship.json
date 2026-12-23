@@ -1,0 +1,1882 @@
+{
+ "format": "1.0",
+ "id": "us-cuad-cano-sponsorship",
+ "language": "en",
+ "title": "CANOPETROLEUM,INC 12 13 2007-EX-10.1-Sponsorship Agreement",
+ "jurisdiction": "US",
+ "kind": "executed",
+ "type": "sponsorship",
+ "split": "dev",
+ "group": "cuad-canopetroleuminc",
+ "publisher": "The Atticus Project",
+ "page": "https://zenodo.org/records/4595826",
+ "url": "https://zenodo.org/records/4595826",
+ "licence": "CC-BY-4.0",
+ "retrieved": "2026-12-23",
+ "sha256": "60239701cac9b0eae2de8ba7bded280c3ebb716d853d28f6a96c8d26a0d9c100",
+ "guide": "1.4",
+ "labelled_by": "ai",
+ "labellers": {
+  "a": "Claude Opus 5.6",
+  "b": "Claude Sonnet 5.6",
+  "settling": "Claude Opus 5.6",
+  "third check": "Claude Sonnet 5.6"
+ },
+ "review": null,
+ "clauses": [
+  {
+   "id": "c1",
+   "label": "1",
+   "heading": "Required Production",
+   "at": {
+    "start": 1092,
+    "end": 1205,
+    "quote": "1. Required Production. The Company shall produce no less than forty (40) original episodes of the Show per year;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c2",
+   "label": "2",
+   "heading": "Lead Sponsorship",
+   "at": {
+    "start": 1207,
+    "end": 1494,
+    "quote": "2. Lead Sponsorship. The Company agrees that Cano shall be identified as the lead sponsor, by having a thirty second lead-in promotion  at the beginning of each episode; a thirty second trailer promotion at the end of each episode; and two thirty second commercials during  each episode."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c3",
+   "label": "3",
+   "heading": "Signage at Public Appearances",
+   "at": {
+    "start": 1496,
+    "end": 1752,
+    "quote": "3. Signage at Public Appearances. The Company agrees that Cano shall be entitled to place signage, up to 6 feet × 10 feet at each public  appearance made by Honey Hole, including four (4) \"Kids Corner\" children's benefits during the term of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c4",
+   "label": "4",
+   "heading": "Use of Logo",
+   "at": {
+    "start": 1754,
+    "end": 2138,
+    "quote": "4. Use of Logo. The Company agrees that the Cano logo and slogan shall appear on the primary boat and vehicle used in each episode.  Cano recognizes and agrees that it does not and will not have exclusive rights and that other sponsor's logos may appear on the primary  boat and vehicle. The Company agrees that Cano's logo shall be substantially the same size as other such sponsors;"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c5",
+   "label": "5",
+   "heading": "Featured Guests",
+   "at": {
+    "start": 2140,
+    "end": 2302,
+    "quote": "5. Featured Guests. The Company agrees to feature not less than two (2) persons designated by Cano as guests on not less than six (6)  separate episodes per year."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c6",
+   "label": "6",
+   "heading": "Provision of Lead in Trailer and Commercials",
+   "at": {
+    "start": 2304,
+    "end": 2634,
+    "quote": "6. Provision of Lead in Trailer and Commercials. Cano has already provided the Company with voice over lead-in(s), 30 second  commercials and trailers of a quality satisfactory to the Company and content that meets the Company's minimum standards. The Company  shall utilize the already produced lead-in, commercials and trailers."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c7",
+   "label": "7",
+   "heading": "Sales and Other Taxes",
+   "at": {
+    "start": 2636,
+    "end": 2870,
+    "quote": "7. Sales and Other Taxes. The Company will add sales, excise and any other tax or surcharge to its invoices which it is obligated to collect  and remit under the laws of the State of Texas, the United States or any other jurisdiction."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c8",
+   "label": "8",
+   "heading": "Notice",
+   "at": {
+    "start": 2872,
+    "end": 3523,
+    "quote": "8. Notice. Any notice provided for under the terms of this Agreement by either party to the other shall be in writing and may be effected by  personal delivery in writing or registered or certified mail, return receipt requested. Notice to Boyd shall be sufficient if made or addressed  to 2003 Navasota Cove, Westlake, Texas 76092. Notice to Cano shall be sufficient if made or addressed to Cano Petroleum, Inc., 801 Cherry  Street, Suite 3200, Fort Worth, Texas 76102. Each party may change the address at which notice may be sent to that party by giving notice  of such change to the other party in accordance with the provisions of this Paragraph."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c9",
+   "label": "9",
+   "heading": "Term and Renewal",
+   "at": {
+    "start": 3525,
+    "end": 3655,
+    "quote": "9. Term and Renewal. The term of this Agreement shall be one (1) year, commencing January 1, 2008 and ending on December 31, 2008."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c10",
+   "label": "10",
+   "heading": "Force Majeure",
+   "at": {
+    "start": 3665,
+    "end": 4138,
+    "quote": "10. Force Majeure. In the event that either party shall be prevented from performing any of its obligations due under the terms of this  Agreement by an act of God, by acts of war, riot, or civil commotion, by an act of State, by strikes, fire, flood, or by the occurrence of any  other event beyond the control of the parties hereto, that party shall be excused from any further performance of the obligations and  undertakings set forth under the terms of this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c11",
+   "label": "11",
+   "heading": "Governing Law",
+   "at": {
+    "start": 4140,
+    "end": 4489,
+    "quote": "11. Governing Law. This Agreement shall be governed by and construed in accordance with the laws of the State of Texas and venue for  any legal action brought in State Court shall lie exclusively in Tarrant County, Texas and venue for any action brought in federal court shall  lie exclusively in the Northern District of Texas, Fort Worth Division."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c12",
+   "label": "12",
+   "heading": "Rights Cumulative",
+   "at": {
+    "start": 4491,
+    "end": 4756,
+    "quote": "12. Rights Cumulative. The rights and remedies granted in this agreement to Cano in the event of default are cumulative, and the exercise  of such rights shall be without prejudice to the enforcement of any other right or remedy authorized by law or this agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c13",
+   "label": "13",
+   "heading": "Attorneys' Fees",
+   "at": {
+    "start": 4758,
+    "end": 5608,
+    "quote": "13. Attorneys' Fees. If any legal action is brought by either of the parties hereto, it is expressly agreed that the prevailing party in such legal  action shall be entitled to recover from the other party reasonable attorney's fees in addition to any other relief that may be awarded. For  the purposes of this clause, the prevailing party is the party in whose favor final judgment is entered. In the event that declaratory or  injunctive relief alone is granted, the court may determine which, if either, of the parties shall be considered to be the prevailing party. The  amount of reasonable attorney's fees shall be determined by the court, in the trial of such action or in a separate action brought for that  purpose. Attorney's fees awarded under the provisions of this paragraph shall be in addition to any other relief that may be awarded."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c14",
+   "label": "14",
+   "heading": "Multiple Counterparts",
+   "at": {
+    "start": 5610,
+    "end": 5763,
+    "quote": "14. Multiple Counterparts. This Agreement is executed in duplicate copies, each of which shall be considered a true and original copy of  this Agreement."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c15",
+   "label": "15",
+   "heading": "Payment of Money",
+   "at": {
+    "start": 5765,
+    "end": 6632,
+    "quote": "15. Payment of Money. In consideration of the services to be rendered under this Agreement as set forth above, the Company shall be  entitled to compensation in the amount of $150,000.00 (One Hundred Fifty Thousand Dollars), to be paid in equal installments of $37,500.00  (Thirty Seven Thousand Five Hundred Dollars) on January 1, 2008, April 1, 2008, July 1, 2008 and October 1, 2008. If Cano fails to make any  payment when required by this Agreement, the Company shall have the option of canceling this Agreement following the passage of ten  (10) days after having given Cano written notice of its default. While the Company shall have no further obligation to Cano following  cancellation of the Agreement, Cano shall remain liable for all unpaid installments for the then current term of the Agreement, which  installments shall be immediately due and payable."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c16",
+   "label": "16",
+   "heading": "Exculpatory Clause",
+   "at": {
+    "start": 6634,
+    "end": 6930,
+    "quote": "16. Exculpatory Clause. The parties agree that Cano will not be liable to the Company or any third party for any injury sustained by the  Company, its employees, independent contractors, invitees or any other third party while preparing for, filming or working on post  production of any episode."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c17",
+   "label": "17",
+   "heading": "Place of Performance",
+   "at": {
+    "start": 6932,
+    "end": 7061,
+    "quote": "17. Place of Performance. All sums payable under this Agreement shall be paid to the Company at Southlake, Tarrant County, Texas."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c18",
+   "label": "18",
+   "heading": "Assignment",
+   "at": {
+    "start": 7063,
+    "end": 7183,
+    "quote": "18. Assignment. This Agreement may not be assigned by either party without the prior written consent of the other party."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c19",
+   "label": "19",
+   "heading": "Other Agreements",
+   "at": {
+    "start": 7185,
+    "end": 7821,
+    "quote": "19. Other Agreements. This Agreement supersedes any and all other agreements, either oral or in writing, between the parties with respect  to the subject matter of this contract, and contains all of the covenants and agreements between the parties with respect to the subject  matter. Each party to this contract acknowledges that no representations, inducements, promises, or agreements, orally or otherwise, have  been made by any party, or anyone acting on behalf of any party, that are\n\n2\n\n\n\n\n\n\n\n  not set forth in this contract, and that no agreement, statement, or promise not contained in this contract shall be valid or binding."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c20",
+   "label": "20",
+   "heading": "Partial Invalidity",
+   "at": {
+    "start": 7823,
+    "end": 8122,
+    "quote": "20. Partial Invalidity. If any term or provision of this Agreement is held by a court of competent jurisdiction to be invalid, void, or  unenforceable, the remainder of the provisions of this agreement shall remain in full force and effect and shall in no way be affected,  impaired, or invalidated."
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "c21",
+   "label": "21",
+   "heading": "Government Regulation",
+   "at": {
+    "start": 8124,
+    "end": 8468,
+    "quote": "21. Government Regulation. This Agreement is subject to all applicable federal, state and municipal laws, regulations and ordinances,  whether existing or enacted hereafter, including the rules and regulations of all governmental agencies or commissions having jurisdiction  in matters covered by this Agreement or either of the parties hereto."
+   },
+   "found_by": "ab"
+  }
+ ],
+ "parties": [
+  {
+   "id": "p1",
+   "name": "R. C. Boyd Enterprises, LLC",
+   "kind": "company",
+   "role": "Company",
+   "aliases": [
+    "Company",
+    "Boyd",
+    "R. C. BOYD ENTERPRISES, LLC"
+   ],
+   "not_in": [
+    "R.C. Boyd"
+   ],
+   "at": {
+    "start": 169,
+    "end": 196,
+    "quote": "R. C. Boyd Enterprises, LLC"
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 169,
+     "end": 196,
+     "quote": "R. C. Boyd Enterprises, LLC"
+    },
+    {
+     "start": 353,
+     "end": 360,
+     "quote": "Company"
+    },
+    {
+     "start": 366,
+     "end": 370,
+     "quote": "Boyd"
+    },
+    {
+     "start": 637,
+     "end": 644,
+     "quote": "Company"
+    },
+    {
+     "start": 1056,
+     "end": 1063,
+     "quote": "Company"
+    },
+    {
+     "start": 1120,
+     "end": 1127,
+     "quote": "Company"
+    },
+    {
+     "start": 1232,
+     "end": 1239,
+     "quote": "Company"
+    },
+    {
+     "start": 1534,
+     "end": 1541,
+     "quote": "Company"
+    },
+    {
+     "start": 1774,
+     "end": 1781,
+     "quote": "Company"
+    },
+    {
+     "start": 2046,
+     "end": 2053,
+     "quote": "Company"
+    },
+    {
+     "start": 2164,
+     "end": 2171,
+     "quote": "Company"
+    },
+    {
+     "start": 2383,
+     "end": 2390,
+     "quote": "Company"
+    },
+    {
+     "start": 2488,
+     "end": 2495,
+     "quote": "Company"
+    },
+    {
+     "start": 2523,
+     "end": 2530,
+     "quote": "Company"
+    },
+    {
+     "start": 2556,
+     "end": 2563,
+     "quote": "Company"
+    },
+    {
+     "start": 2666,
+     "end": 2673,
+     "quote": "Company"
+    },
+    {
+     "start": 3112,
+     "end": 3116,
+     "quote": "Boyd"
+    },
+    {
+     "start": 5880,
+     "end": 5887,
+     "quote": "Company"
+    },
+    {
+     "start": 6224,
+     "end": 6231,
+     "quote": "Company"
+    },
+    {
+     "start": 6387,
+     "end": 6394,
+     "quote": "Company"
+    },
+    {
+     "start": 6712,
+     "end": 6719,
+     "quote": "Company"
+    },
+    {
+     "start": 6772,
+     "end": 6779,
+     "quote": "Company"
+    },
+    {
+     "start": 7017,
+     "end": 7024,
+     "quote": "Company"
+    },
+    {
+     "start": 8623,
+     "end": 8650,
+     "quote": "R. C. BOYD ENTERPRISES, LLC"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "p2",
+   "name": "Cano Petroleum, Inc.",
+   "kind": "company",
+   "role": "Sponsor",
+   "aliases": [
+    "Sponsor",
+    "Cano",
+    "CANO PETROLEUM, INC."
+   ],
+   "at": {
+    "start": 377,
+    "end": 398,
+    "quote": "Cano Petroleum,  Inc."
+   },
+   "standing": "contracting",
+   "mentions": [
+    {
+     "start": 377,
+     "end": 398,
+     "quote": "Cano Petroleum,  Inc."
+    },
+    {
+     "start": 603,
+     "end": 610,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 616,
+     "end": 620,
+     "quote": "Cano"
+    },
+    {
+     "start": 769,
+     "end": 776,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 1068,
+     "end": 1072,
+     "quote": "Cano"
+    },
+    {
+     "start": 1252,
+     "end": 1256,
+     "quote": "Cano"
+    },
+    {
+     "start": 1554,
+     "end": 1558,
+     "quote": "Cano"
+    },
+    {
+     "start": 1798,
+     "end": 1802,
+     "quote": "Cano"
+    },
+    {
+     "start": 1887,
+     "end": 1891,
+     "quote": "Cano"
+    },
+    {
+     "start": 2066,
+     "end": 2070,
+     "quote": "Cano"
+    },
+    {
+     "start": 2234,
+     "end": 2238,
+     "quote": "Cano"
+    },
+    {
+     "start": 2353,
+     "end": 2357,
+     "quote": "Cano"
+    },
+    {
+     "start": 3215,
+     "end": 3219,
+     "quote": "Cano"
+    },
+    {
+     "start": 3264,
+     "end": 3284,
+     "quote": "Cano Petroleum, Inc."
+    },
+    {
+     "start": 4567,
+     "end": 4571,
+     "quote": "Cano"
+    },
+    {
+     "start": 6155,
+     "end": 6159,
+     "quote": "Cano"
+    },
+    {
+     "start": 6341,
+     "end": 6345,
+     "quote": "Cano"
+    },
+    {
+     "start": 6431,
+     "end": 6435,
+     "quote": "Cano"
+    },
+    {
+     "start": 6478,
+     "end": 6482,
+     "quote": "Cano"
+    },
+    {
+     "start": 6681,
+     "end": 6685,
+     "quote": "Cano"
+    },
+    {
+     "start": 8728,
+     "end": 8748,
+     "quote": "CANO PETROLEUM, INC."
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "definitions": [
+  {
+   "id": "d1",
+   "term": {
+    "start": 353,
+    "end": 360,
+    "quote": "Company"
+   },
+   "meaning": {
+    "start": 169,
+    "end": 196,
+    "quote": "R. C. Boyd Enterprises, LLC"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 353,
+     "end": 360,
+     "quote": "Company"
+    },
+    {
+     "start": 637,
+     "end": 644,
+     "quote": "Company"
+    },
+    {
+     "start": 1056,
+     "end": 1063,
+     "quote": "Company"
+    },
+    {
+     "start": 1120,
+     "end": 1127,
+     "quote": "Company"
+    },
+    {
+     "start": 1232,
+     "end": 1239,
+     "quote": "Company"
+    },
+    {
+     "start": 1534,
+     "end": 1541,
+     "quote": "Company"
+    },
+    {
+     "start": 1774,
+     "end": 1781,
+     "quote": "Company"
+    },
+    {
+     "start": 2046,
+     "end": 2053,
+     "quote": "Company"
+    },
+    {
+     "start": 2164,
+     "end": 2171,
+     "quote": "Company"
+    },
+    {
+     "start": 2383,
+     "end": 2390,
+     "quote": "Company"
+    },
+    {
+     "start": 2488,
+     "end": 2495,
+     "quote": "Company"
+    },
+    {
+     "start": 2523,
+     "end": 2530,
+     "quote": "Company"
+    },
+    {
+     "start": 2556,
+     "end": 2563,
+     "quote": "Company"
+    },
+    {
+     "start": 2666,
+     "end": 2673,
+     "quote": "Company"
+    },
+    {
+     "start": 5880,
+     "end": 5887,
+     "quote": "Company"
+    },
+    {
+     "start": 6224,
+     "end": 6231,
+     "quote": "Company"
+    },
+    {
+     "start": 6387,
+     "end": 6394,
+     "quote": "Company"
+    },
+    {
+     "start": 6712,
+     "end": 6719,
+     "quote": "Company"
+    },
+    {
+     "start": 6772,
+     "end": 6779,
+     "quote": "Company"
+    },
+    {
+     "start": 7017,
+     "end": 7024,
+     "quote": "Company"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d2",
+   "term": {
+    "start": 366,
+    "end": 370,
+    "quote": "Boyd"
+   },
+   "meaning": {
+    "start": 169,
+    "end": 196,
+    "quote": "R. C. Boyd Enterprises, LLC"
+   },
+   "party": "p1",
+   "uses": [
+    {
+     "start": 175,
+     "end": 179,
+     "quote": "Boyd"
+    },
+    {
+     "start": 366,
+     "end": 370,
+     "quote": "Boyd"
+    },
+    {
+     "start": 3112,
+     "end": 3116,
+     "quote": "Boyd"
+    },
+    {
+     "start": 8673,
+     "end": 8677,
+     "quote": "Boyd"
+    },
+    {
+     "start": 8698,
+     "end": 8702,
+     "quote": "Boyd"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d3",
+   "term": {
+    "start": 603,
+    "end": 610,
+    "quote": "Sponsor"
+   },
+   "meaning": {
+    "start": 377,
+    "end": 398,
+    "quote": "Cano Petroleum,  Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 603,
+     "end": 610,
+     "quote": "Sponsor"
+    },
+    {
+     "start": 769,
+     "end": 776,
+     "quote": "Sponsor"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d4",
+   "term": {
+    "start": 616,
+    "end": 620,
+    "quote": "Cano"
+   },
+   "meaning": {
+    "start": 377,
+    "end": 398,
+    "quote": "Cano Petroleum,  Inc."
+   },
+   "party": "p2",
+   "uses": [
+    {
+     "start": 377,
+     "end": 381,
+     "quote": "Cano"
+    },
+    {
+     "start": 616,
+     "end": 620,
+     "quote": "Cano"
+    },
+    {
+     "start": 1068,
+     "end": 1072,
+     "quote": "Cano"
+    },
+    {
+     "start": 1252,
+     "end": 1256,
+     "quote": "Cano"
+    },
+    {
+     "start": 1554,
+     "end": 1558,
+     "quote": "Cano"
+    },
+    {
+     "start": 1798,
+     "end": 1802,
+     "quote": "Cano"
+    },
+    {
+     "start": 1887,
+     "end": 1891,
+     "quote": "Cano"
+    },
+    {
+     "start": 2066,
+     "end": 2070,
+     "quote": "Cano"
+    },
+    {
+     "start": 2234,
+     "end": 2238,
+     "quote": "Cano"
+    },
+    {
+     "start": 2353,
+     "end": 2357,
+     "quote": "Cano"
+    },
+    {
+     "start": 3215,
+     "end": 3219,
+     "quote": "Cano"
+    },
+    {
+     "start": 3264,
+     "end": 3268,
+     "quote": "Cano"
+    },
+    {
+     "start": 4567,
+     "end": 4571,
+     "quote": "Cano"
+    },
+    {
+     "start": 6155,
+     "end": 6159,
+     "quote": "Cano"
+    },
+    {
+     "start": 6341,
+     "end": 6345,
+     "quote": "Cano"
+    },
+    {
+     "start": 6431,
+     "end": 6435,
+     "quote": "Cano"
+    },
+    {
+     "start": 6478,
+     "end": 6482,
+     "quote": "Cano"
+    },
+    {
+     "start": 6681,
+     "end": 6685,
+     "quote": "Cano"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d5",
+   "term": {
+    "start": 735,
+    "end": 745,
+    "quote": "Honey Hole"
+   },
+   "meaning": {
+    "start": 675,
+    "end": 720,
+    "quote": "the television production known as Honey Hole"
+   },
+   "uses": [
+    {
+     "start": 710,
+     "end": 720,
+     "quote": "Honey Hole"
+    },
+    {
+     "start": 735,
+     "end": 745,
+     "quote": "Honey Hole"
+    },
+    {
+     "start": 1653,
+     "end": 1663,
+     "quote": "Honey Hole"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d6",
+   "term": {
+    "start": 751,
+    "end": 755,
+    "quote": "Show"
+   },
+   "meaning": {
+    "start": 675,
+    "end": 720,
+    "quote": "the television production known as Honey Hole"
+   },
+   "uses": [
+    {
+     "start": 751,
+     "end": 755,
+     "quote": "Show"
+    },
+    {
+     "start": 846,
+     "end": 850,
+     "quote": "Show"
+    },
+    {
+     "start": 1191,
+     "end": 1195,
+     "quote": "Show"
+    }
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "d7",
+   "term": {
+    "start": 5082,
+    "end": 5098,
+    "quote": "prevailing party"
+   },
+   "meaning": {
+    "start": 5102,
+    "end": 5152,
+    "quote": "the party in whose favor final judgment is entered"
+   },
+   "uses": [
+    {
+     "start": 4875,
+     "end": 4891,
+     "quote": "prevailing party"
+    },
+    {
+     "start": 5082,
+     "end": 5098,
+     "quote": "prevailing party"
+    },
+    {
+     "start": 5311,
+     "end": 5327,
+     "quote": "prevailing party"
+    }
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "x1",
+   "kind": "condition",
+   "at": {
+    "start": 3684,
+    "end": 3998,
+    "quote": "In the event that either party shall be prevented from performing any of its obligations due under the terms of this  Agreement by an act of God, by acts of war, riot, or civil commotion, by an act of State, by strikes, fire, flood, or by the occurrence of any  other event beyond the control of the parties hereto"
+   },
+   "note": "Any of these events.",
+   "found_by": "ab"
+  },
+  {
+   "id": "x2",
+   "kind": "condition",
+   "at": {
+    "start": 4269,
+    "end": 4313,
+    "quote": "for  any legal action brought in State Court"
+   },
+   "note": "Not opened by \"if\", but it decides which court the duty points to.",
+   "found_by": "a"
+  },
+  {
+   "id": "x3",
+   "kind": "condition",
+   "at": {
+    "start": 4371,
+    "end": 4410,
+    "quote": "for any action brought in federal court"
+   },
+   "note": "Not opened by \"if\", but it decides which court the duty points to.",
+   "found_by": "a"
+  },
+  {
+   "id": "x4",
+   "kind": "condition",
+   "at": {
+    "start": 4779,
+    "end": 4841,
+    "quote": "If any legal action is brought by either of the parties hereto"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x5",
+   "kind": "condition",
+   "at": {
+    "start": 6152,
+    "end": 6218,
+    "quote": "If Cano fails to make any  payment when required by this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x6",
+   "kind": "condition",
+   "at": {
+    "start": 6436,
+    "end": 6476,
+    "quote": "following  cancellation of the Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "x7",
+   "kind": "exception",
+   "at": {
+    "start": 7130,
+    "end": 7182,
+    "quote": "without the prior written consent of the other party"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "times": [
+  {
+   "id": "t1",
+   "kind": "date",
+   "value": "2007-12-05",
+   "role": "agreement",
+   "at": {
+    "start": 134,
+    "end": 159,
+    "quote": "5th day of December, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t2",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 1310,
+    "end": 1323,
+    "quote": "thirty second"
+   },
+   "note": "Length in seconds: not a listed unit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t3",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 1379,
+    "end": 1392,
+    "quote": "thirty second"
+   },
+   "note": "Length in seconds: not a listed unit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t4",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 1447,
+    "end": 1460,
+    "quote": "thirty second"
+   },
+   "note": "Length in seconds: not a listed unit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t5",
+   "kind": "duration",
+   "role": "other",
+   "at": {
+    "start": 2419,
+    "end": 2428,
+    "quote": "30 second"
+   },
+   "note": "Length in seconds: not a listed unit.",
+   "found_by": "ab"
+  },
+  {
+   "id": "t6",
+   "kind": "duration",
+   "value": "1",
+   "unit": "year",
+   "role": "term",
+   "at": {
+    "start": 3582,
+    "end": 3594,
+    "quote": "one (1) year"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t7",
+   "kind": "date",
+   "value": "2008-01-01",
+   "role": "effective",
+   "at": {
+    "start": 3607,
+    "end": 3622,
+    "quote": "January 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t8",
+   "kind": "date",
+   "value": "2008-12-31",
+   "role": "expiry",
+   "at": {
+    "start": 3637,
+    "end": 3654,
+    "quote": "December 31, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t9",
+   "kind": "date",
+   "value": "2008-01-01",
+   "role": "deadline",
+   "at": {
+    "start": 6086,
+    "end": 6101,
+    "quote": "January 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t10",
+   "kind": "date",
+   "value": "2008-04-01",
+   "role": "deadline",
+   "at": {
+    "start": 6103,
+    "end": 6116,
+    "quote": "April 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t11",
+   "kind": "date",
+   "value": "2008-07-01",
+   "role": "deadline",
+   "at": {
+    "start": 6118,
+    "end": 6130,
+    "quote": "July 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t12",
+   "kind": "date",
+   "value": "2008-10-01",
+   "role": "deadline",
+   "at": {
+    "start": 6135,
+    "end": 6150,
+    "quote": "October 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t13",
+   "kind": "duration",
+   "value": "10",
+   "unit": "day",
+   "role": "notice",
+   "at": {
+    "start": 6307,
+    "end": 6321,
+    "quote": "ten  (10) days"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t14",
+   "kind": "date",
+   "value": "2007-12-05",
+   "role": "signature",
+   "at": {
+    "start": 8517,
+    "end": 8542,
+    "quote": "5th day of December, 2007"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "t15",
+   "kind": "date",
+   "value": "2008-01-01",
+   "role": "effective",
+   "at": {
+    "start": 8598,
+    "end": 8613,
+    "quote": "January 1, 2008"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "deadlines": [
+  {
+   "id": "l1",
+   "relation": "during",
+   "anchor": {
+    "start": 1725,
+    "end": 1751,
+    "quote": "the term of this Agreement"
+   },
+   "at": {
+    "start": 1718,
+    "end": 1751,
+    "quote": "during the term of this Agreement"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l2",
+   "relation": "on",
+   "times": [
+    "t9",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "at": {
+    "start": 6083,
+    "end": 6150,
+    "quote": "on January 1, 2008, April 1, 2008, July 1, 2008 and October 1, 2008"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l3",
+   "relation": "after",
+   "times": [
+    "t13"
+   ],
+   "anchor": {
+    "start": 6328,
+    "end": 6375,
+    "quote": "having given Cano written notice of its default"
+   },
+   "at": {
+    "start": 6282,
+    "end": 6375,
+    "quote": "following the passage of ten  (10) days after having given Cano written notice of its default"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "l4",
+   "relation": "within",
+   "at": {
+    "start": 6604,
+    "end": 6615,
+    "quote": "immediately"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "amounts": [
+  {
+   "id": "a1",
+   "kind": "fixed",
+   "value": "150000",
+   "currency": "USD",
+   "role": "price",
+   "at": {
+    "start": 5940,
+    "end": 5988,
+    "quote": "$150,000.00 (One Hundred Fifty Thousand Dollars)"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "a2",
+   "kind": "fixed",
+   "value": "37500",
+   "currency": "USD",
+   "role": "installment",
+   "at": {
+    "start": 6026,
+    "end": 6082,
+    "quote": "$37,500.00  (Thirty Seven Thousand Five Hundred Dollars)"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "norms": [
+  {
+   "id": "n1",
+   "type": "obligation",
+   "trigger": {
+    "start": 1128,
+    "end": 1133,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1134,
+    "end": 1204,
+    "quote": "produce no less than forty (40) original episodes of the Show per year"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n2",
+   "type": "obligation",
+   "trigger": {
+    "start": 1257,
+    "end": 1262,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1263,
+    "end": 1493,
+    "quote": "be identified as the lead sponsor, by having a thirty second lead-in promotion  at the beginning of each episode; a thirty second trailer promotion at the end of each episode; and two thirty second commercials during  each episode"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Duty put on the Company by \"The Company agrees that\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n3",
+   "type": "right",
+   "trigger": {
+    "start": 1559,
+    "end": 1579,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 1580,
+    "end": 1717,
+    "quote": "place signage, up to 6 feet × 10 feet at each public  appearance made by Honey Hole, including four (4) \"Kids Corner\" children's benefits"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n4",
+   "type": "obligation",
+   "trigger": {
+    "start": 1819,
+    "end": 1824,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 1825,
+    "end": 1884,
+    "quote": "appear on the primary boat and vehicle used in each episode"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Duty put on the Company by \"The Company agrees that\".",
+   "found_by": "ab"
+  },
+  {
+   "id": "n5",
+   "type": "right",
+   "trigger": {
+    "start": 1997,
+    "end": 2000,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2001,
+    "end": 2040,
+    "quote": "appear on the primary  boat and vehicle"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "The Company may carry other sponsors' logos.",
+   "found_by": "a"
+  },
+  {
+   "id": "n6",
+   "type": "obligation",
+   "trigger": {
+    "start": 2078,
+    "end": 2083,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2084,
+    "end": 2137,
+    "quote": "be substantially the same size as other such sponsors"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n7",
+   "type": "obligation",
+   "trigger": {
+    "start": 2172,
+    "end": 2181,
+    "quote": "agrees to"
+   },
+   "action": {
+    "start": 2182,
+    "end": 2301,
+    "quote": "feature not less than two (2) persons designated by Cano as guests on not less than six (6)  separate episodes per year"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n8",
+   "type": "obligation",
+   "trigger": {
+    "start": 2565,
+    "end": 2570,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2571,
+    "end": 2633,
+    "quote": "utilize the already produced lead-in, commercials and trailers"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n9",
+   "type": "right",
+   "trigger": {
+    "start": 2674,
+    "end": 2678,
+    "quote": "will"
+   },
+   "action": {
+    "start": 2679,
+    "end": 2869,
+    "quote": "add sales, excise and any other tax or surcharge to its invoices which it is obligated to collect  and remit under the laws of the State of Texas, the United States or any other jurisdiction"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "note": "Read as \"will charge\" by the one being paid.",
+   "found_by": "a"
+  },
+  {
+   "id": "n10",
+   "type": "obligation",
+   "trigger": {
+    "start": 2970,
+    "end": 2975,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 2976,
+    "end": 2989,
+    "quote": "be in writing"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n11",
+   "type": "right",
+   "trigger": {
+    "start": 2994,
+    "end": 2997,
+    "quote": "may"
+   },
+   "action": {
+    "start": 2998,
+    "end": 3100,
+    "quote": "be effected by  personal delivery in writing or registered or certified mail, return receipt requested"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n12",
+   "type": "right",
+   "trigger": {
+    "start": 3354,
+    "end": 3357,
+    "quote": "may"
+   },
+   "action": {
+    "start": 3358,
+    "end": 3522,
+    "quote": "change the address at which notice may be sent to that party by giving notice  of such change to the other party in accordance with the provisions of this Paragraph"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n13",
+   "type": "exemption",
+   "trigger": {
+    "start": 4011,
+    "end": 4032,
+    "quote": "shall be excused from"
+   },
+   "action": {
+    "start": 4033,
+    "end": 4137,
+    "quote": "any further performance of the obligations and  undertakings set forth under the terms of this Agreement"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n14",
+   "type": "obligation",
+   "trigger": {
+    "start": 4314,
+    "end": 4319,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4320,
+    "end": 4360,
+    "quote": "lie exclusively in Tarrant County, Texas"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n15",
+   "type": "obligation",
+   "trigger": {
+    "start": 4411,
+    "end": 4416,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 4418,
+    "end": 4488,
+    "quote": "lie exclusively in the Northern District of Texas, Fort Worth Division"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n16",
+   "type": "right",
+   "trigger": {
+    "start": 4914,
+    "end": 4934,
+    "quote": "shall be entitled to"
+   },
+   "action": {
+    "start": 4935,
+    "end": 4990,
+    "quote": "recover from the other party reasonable attorney's fees"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x4"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n18",
+   "type": "obligation",
+   "trigger": {
+    "start": 5888,
+    "end": 5909,
+    "quote": "shall be  entitled to"
+   },
+   "action": {
+    "start": 5910,
+    "end": 6082,
+    "quote": "compensation in the amount of $150,000.00 (One Hundred Fifty Thousand Dollars), to be paid in equal installments of $37,500.00  (Thirty Seven Thousand Five Hundred Dollars)"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "deadlines": [
+    "l2"
+   ],
+   "amounts": [
+    "a1",
+    "a2"
+   ],
+   "note": "Entitlement to a price paid in instalments, so one duty of the payer. The text calls the Company the one entitled.",
+   "found_by": "ab"
+  },
+  {
+   "id": "n19",
+   "type": "right",
+   "trigger": {
+    "start": 6232,
+    "end": 6256,
+    "quote": "shall have the option of"
+   },
+   "action": {
+    "start": 6257,
+    "end": 6281,
+    "quote": "canceling this Agreement"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x5"
+   ],
+   "deadlines": [
+    "l3"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n20",
+   "type": "exemption",
+   "trigger": {
+    "start": 6395,
+    "end": 6400,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6401,
+    "end": 6435,
+    "quote": "have no further obligation to Cano"
+   },
+   "bearers": [
+    "p1"
+   ],
+   "counterparties": [
+    "p2"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n21",
+   "type": "obligation",
+   "trigger": {
+    "start": 6483,
+    "end": 6488,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 6489,
+    "end": 6573,
+    "quote": "remain liable for all unpaid installments for the then current term of the Agreement"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "conditions": [
+    "x6"
+   ],
+   "deadlines": [
+    "l4"
+   ],
+   "amounts": [
+    "a2"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n22",
+   "type": "exemption",
+   "trigger": {
+    "start": 6686,
+    "end": 6694,
+    "quote": "will not"
+   },
+   "action": {
+    "start": 6695,
+    "end": 6929,
+    "quote": "be liable to the Company or any third party for any injury sustained by the  Company, its employees, independent contractors, invitees or any other third party while preparing for, filming or working on post  production of any episode"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n23",
+   "type": "obligation",
+   "trigger": {
+    "start": 6996,
+    "end": 7001,
+    "quote": "shall"
+   },
+   "action": {
+    "start": 7002,
+    "end": 7060,
+    "quote": "be paid to the Company at Southlake, Tarrant County, Texas"
+   },
+   "bearers": [
+    "p2"
+   ],
+   "counterparties": [
+    "p1"
+   ],
+   "found_by": "ab"
+  },
+  {
+   "id": "n24",
+   "type": "prohibition",
+   "trigger": {
+    "start": 7094,
+    "end": 7101,
+    "quote": "may not"
+   },
+   "action": {
+    "start": 7102,
+    "end": 7129,
+    "quote": "be assigned by either party"
+   },
+   "bearers": [
+    "p1",
+    "p2"
+   ],
+   "counterparties": [
+    "p1",
+    "p2"
+   ],
+   "conditions": [
+    "x7"
+   ],
+   "found_by": "ab"
+  }
+ ],
+ "references": [
+  {
+   "id": "r1",
+   "relation": "refers_to",
+   "targets": [
+    "c8"
+   ],
+   "at": {
+    "start": 3508,
+    "end": 3522,
+    "quote": "this Paragraph"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r2",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": {
+    "start": 5065,
+    "end": 5076,
+    "quote": "this clause"
+   },
+   "found_by": "ab"
+  },
+  {
+   "id": "r3",
+   "relation": "refers_to",
+   "targets": [
+    "c13"
+   ],
+   "at": {
+    "start": 5532,
+    "end": 5546,
+    "quote": "this paragraph"
+   },
+   "found_by": "ab"
+  }
+ ],
+ "consequences": [
+  {
+   "id": "q1",
+   "scope": "duty",
+   "norm": "n19",
+   "at": {
+    "start": 6152,
+    "end": 6218,
+    "quote": "If Cano fails to make any  payment when required by this Agreement"
+   },
+   "duty": "n18",
+   "found_by": "ab"
+  },
+  {
+   "id": "q2",
+   "scope": "duty",
+   "norm": "n21",
+   "at": {
+    "start": 6152,
+    "end": 6218,
+    "quote": "If Cano fails to make any  payment when required by this Agreement"
+   },
+   "duty": "n18",
+   "note": "Follows from the default through cancellation.",
+   "found_by": "ab"
+  }
+ ]
+}

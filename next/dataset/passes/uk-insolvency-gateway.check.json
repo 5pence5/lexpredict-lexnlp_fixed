@@ -1,0 +1,28 @@
+{
+ "by": "Claude Sonnet 5.6",
+ "guide": "1.4",
+ "shown": 157,
+ "not_shown": [
+  "d22",
+  "l3",
+  "l5",
+  "n13",
+  "n28",
+  "n30",
+  "n53",
+  "n61",
+  "r4",
+  "r7",
+  "x16"
+ ],
+ "disputed": {
+  "n44": {
+   "why": "Later readers split on counterparties: Insolvency Service's promise in the memorandum; the RPBs are the other side / Publication serves government transparency policy; no particular party is owed it",
+   "should": "INSTITUTE OF CHARTERED ACCOUNTANTS IN ENGLAND AND WALES + INSOLVENCY PRACTITIONERS ASSOCIATION + INSTITUTE OF CHARTERED ACCOUNTANTS OF SCOTLAND + INSTITUTE OF CHARTERED ACCOUNTANTS IN IRELAND"
+  },
+  "n61": {
+   "why": "Later readers split on amounts: \"85% of Complaints received\" governs both assessing and completing the actions / 85% is a response service level, not an amount LATER",
+   "should": "\"85%\" [86]"
+  }
+ }
+}

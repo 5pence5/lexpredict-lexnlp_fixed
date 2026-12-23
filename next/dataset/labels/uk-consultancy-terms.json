@@ -1062,6 +1062,7 @@
     "end": 296,
     "quote": "Secretary of State for the Home Department"
    },
+   "standing": "contracting",
    "mentions": [
     {
      "start": 233,
@@ -1442,6 +1443,7 @@
     "quote": "Consultant"
    },
    "note": "Template: name comes from the Purchase Order, and may be a person or firm. 'Contractor' (7.7) and 'Supplier' (14.3) are slips for the Consultant.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 643,

@@ -149,6 +149,7 @@
     "quote": "[NAME OF INDIVIDUAL RECEIVING INFORMATION]"
    },
    "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 365,
@@ -239,6 +240,7 @@
     "quote": "[NAME OF INDIVIDUAL DISCLOSING INFORMATION]"
    },
    "note": "Template: may be an individual or a company, with the name left blank.",
+   "standing": "contracting",
    "mentions": [
     {
      "start": 674,

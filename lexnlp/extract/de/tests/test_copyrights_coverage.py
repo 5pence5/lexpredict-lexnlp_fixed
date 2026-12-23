@@ -39,3 +39,9 @@ class TestGetCopyrightsGenerator(TestCase):
         items = list(get_copyrights(text, return_sources=True))
         self.assertEqual(1, len(items))
         self.assertEqual("Siemens", items[0]["tags"]["Extracted Entity Company"])
+
+    def test_items_of_lists_and_sentences_are_no_notices(self):
+        self.assertEqual([], get_copyright_list("(c) der Vertrag wird beendet"))
+        self.assertEqual([], get_copyright_list("Die Urheberrechte liegen bei der Muster AG."))
+        self.assertEqual(1, len(get_copyright_list("(c) 2019 Muster GmbH")))
+        self.assertEqual(1, len(get_copyright_list("© Muster GmbH")))

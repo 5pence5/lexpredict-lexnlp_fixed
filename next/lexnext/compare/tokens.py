@@ -157,6 +157,18 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     ("url", re.compile(r"\bhttps?://[^\s)>\]]+|\bwww\.[^\s)>\]]+", re.I)),
+    # Points on a map, telephone numbers and codes such as "X-B-3" are names, not amounts.
+    (
+        "code",
+        re.compile(
+            r"\d{1,3}\s?[\u00b0\u00ba]\s?\d{1,2}\s?['\u2019\u2032\u00b0]\s?\d[\d.]*\s?"
+            r"(?:[\"\u201d\u2033]|'')?(?:\s?[NSEW]\b)?"
+            r"|\+\d[\d ()\-]{6,}\d\b|(?<![\w-])\(?\d{3,5}\)?[ \-]\d{3,4}[ \-]\d{3,4}(?![\w-])"
+            r"|(?<![\w-])(?=[\dA-Z/\-]*\d)(?=[\dA-Z/\-]*[A-Z])(?:[A-Z]{1,3}\d*|\d+[A-Z]{0,2})"
+            r"(?:[\-/](?:[A-Z]{1,3}\d*|\d+[A-Z]{0,2}))+(?![\w-])"
+        ),
+    ),
+    ("count", re.compile(rf"(?<!\w){_WORD_NUMBER}\s*\(\s*(?:{_DIGITS})\s*\)", re.I)),
     # A list number inside a paragraph, such as "(ii)". It orders text and means nothing.
     ("list", re.compile(r"\((?:[a-z]|[ivx]{1,5}|\d{1,2})\)|(?<=\s)[ivx]{1,4}\)")),
     ("number", re.compile(rf"(?<!\w){_NUMBER}(?!\w)", re.I)),
@@ -428,7 +440,7 @@ class Tokenizer:
                     continue
                 if kind == "list":
                     continue
-                token = self._token(kind, m, a, b)
+                token = self._token("number" if kind == "count" else kind, m, a, b)
                 if token is None:
                     taken[a - start : b - start] = b"\0" * (b - a)
                 else:
@@ -452,6 +464,8 @@ class Tokenizer:
 
     @staticmethod
     def _token(kind: str, m: re.Match[str], a: int, b: int) -> Token | None:
+        if kind == "code":
+            return Token(a, b, "code:" + re.sub(r"[^\w+.]", "", m[0]).lower(), "code", capital=True)
         if kind == "blank":
             inside = re.sub(r"[\W_]+", " ", m[0]).strip().lower()
             return Token(a, b, f"blank:{inside}", "blank")
