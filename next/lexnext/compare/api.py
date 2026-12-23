@@ -293,7 +293,7 @@ class _Comparer:
         ]
         for text, found in zip((self.old_text, self.new_text), names, strict=True):
             roles = {p.capitalize() for p in self.parties - {"party"}}
-            found |= {r for r in roles if re.search(rf"\b{re.escape(r)}\b", text)}
+            found.update(r for r in roles if re.search(rf"\b{re.escape(r)}\b", text))
         old = Reader(self.old_text, names[0], self.old_facts)
         new = Reader(self.new_text, names[1], self.new_facts)
         self.changes = [assess(c, old, new) for c in self.changes]
