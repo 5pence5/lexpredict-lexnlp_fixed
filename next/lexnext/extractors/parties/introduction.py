@@ -12,7 +12,7 @@ from .legal_forms import ENTITY_TYPE_RE, FORM_RE, GOVERNMENT_RE, strip_form
 from .names import BLANK_RE, PERSON_RE, has_form, looks_organisational, read_name
 from .places import PLACE, place_code
 from .records import Alias, PartyKind, Value
-from .roles import is_role
+from .roles import is_role, only_role
 
 _ENTRY = re.compile(
     r"(?i)\b(?:b\s+e\s+t\s+w\s+e\s+e\s+n|by\s+and\s+(?:between|among|amongst)|by\s+and\s+(?:between|among)\s+and\s+among|(?:between|among|amongst)(?:\s+(?:and\s+among|the\s+following(?:\s+parties)?))?"
@@ -30,7 +30,7 @@ _LABEL = re.compile(
 )
 _NOT_LABEL = re.compile(
     r"(?i)^(?:(?:this\s+|the\s+)?(?:\w+\s+){0,3}(?:agreement|contract|amendment|lease|licen[cs]e|addendum|deed)|effective\s+date|execution\s+date|closing\s+date|commencement\s+date|"
-    r"signing\s+date|.*\bdate|term|products?|services?|program|project|territory|website|site|.*\bact)$"
+    r"signing\s+date|.*\bdate|term|products?|services?|(?:common\s+|preferred\s+)?(?:stock|shares?|units?)|warrants?(?:\s+shares?)?|plans?|committee|performance\s+units?|grant\s+\w+|notes?|officers?|program|project|territory|website|site|.*\bact)$"
 )
 _COLLECTIVE = re.compile(r"(?i)^(?:the\s+)?(?:contracting\s+)?part(?:y|ies)$")
 _BARE_ALIAS = re.compile(
@@ -627,6 +627,8 @@ def add_shared_labels(text: str, drafts: list[Draft]) -> None:
     for draft in drafts:
         if draft.name and not draft.aliases:
             _find_label(text, draft, last)
+        if draft.name and not draft.aliases:
+            _find_label(text, draft, 0)
     for match in _SHARED.finditer(text, min(d.start for d in drafts), min(len(text), last + 3000)):
         label = next(iter(_labels(text, match.end(), min(len(text), match.end() + 60))), None)
         if label is None or _COLLECTIVE.match(label[0]):
@@ -690,11 +692,17 @@ def _sentence_end_of_list(text: str, start: int, end: int) -> int:
 
 
 _NOT_A_NAME = re.compile(
-    r"(?i)(?:the\s+)?(?:(?:titling\s+)?company(?:\s+group)?|restated|amended|second\s+amended|servicing|underwriting|indenture|securities\s+intermediary|trading\s+day|board|parties|undersigned)$"
+    r"(?i:(?:[\w/]+\s+)?(?:board|committee)\s+of\s+(?:the\s+)?(?:board|directors)|directors?\s+of|(?:executive\s+|senior\s+)?vice[\s\-]+president|chair\w*\s+of|(?:compensation|operating\s+company$|no/\d|president\s*(?:&|and)))"
+    r"|.*(?:['’]s$|(?i:\bsignator(?:y|ies)\s+hereto|\bparty\s+hereto|\bmay\s+make\b|\blegal\s+name\b))"
+    r"|(?i:documents?|amendments?|business(?:es)?|assets|on|intellectual\s+property(?:\s+rights)?|restructuring\s+documents)$"
+    r"|(?:[A-Z]{1,2}\d{1,2}[A-Z]?\s+)?\d[A-Z]{2}$"
+    "|"
+    r"(?i:(?:the\s+)?(?:(?:titling\s+)?company(?:\s+group)?|restated|amended|second\s+amended|servicing|underwriting|indenture|securities\s+intermediary|trading\s+day|board|parties|undersigned)$"
     r"|of\s|(?:president|secretary|treasurer|director|officer|chairman|chief\s[\w\s]{3,30}|(?:common\s+)?stock|shares?|board|subsidiary|affiliate|registrar)\s+of\s|depositor\s+and\s|use\s+only"
     r"|(?:amended|restated)\b|(?:employee|executive|company|payee|maker|holder|lender|borrower|purchaser|seller|buyer)s?\s+(?:and|affiliates?|shareholders?|stockholders?)\b"
     r"|(?:purchase\s+price|down\s+payment|mail\s+code|fair\s+market\s+value|secured\s+party|payors?|financial\s+assets|security|securities\s+exchange\s+act|(?:securities\s+and\s+)?exchange\s+commission|(?:human\s+resources|compensation)\s+committee|trust|companies|l\.?p\.?|distribution|separation|appendix\s+\w+)$"
     r"|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d"
+    r")"
 )
 
 
@@ -791,6 +799,6 @@ def _score(text: str, span: tuple[int, int], start: int, end: int, *, first: boo
         name,
     ):
         score -= 4
-    if is_role(name) and not formed:
+    if only_role(name) and not formed:
         score -= 2
     return score

@@ -17,12 +17,14 @@ from .introduction import (
 )
 from .legal_forms import name_key, same_name, strip_form
 from .mentions import find_mentions, find_references, short_names
+from .names import has_form
 from .notices import notice_addresses
 from .openings import first_company, read_openings
 from .places import place_code
 from .records import Party, PartyResult
-from .roles import infer_capacities, role_capacity
+from .roles import infer_capacities, is_role, role_capacity
 from .signatures import parties_from_signatures, read_signatures
+from .signing import signing_parties
 
 
 def contract_title(text: str) -> str:
@@ -52,6 +54,10 @@ def _merge(drafts: list[Draft]) -> list[Draft]:
         same = next(
             (d for d in out if draft.name and d.name and same_name(d.name, draft.name)), None
         )
+        if same is not None and same.name != draft.name and same.aliases and draft.aliases:
+            apart = {a.text for a in same.aliases}.isdisjoint(a.text for a in draft.aliases)
+            if apart and has_form(same.name or "") != has_form(draft.name or ""):
+                same = None  # "Harbor AB (the Provider)" and "Harbor (the Client)"
         if same is None:
             out.append(draft)
             continue
@@ -101,14 +107,22 @@ _PRINT = {
 }
 
 
+# A blank line after every printed line, where a sentence goes on.
+_WRAP = re.compile(r"(?<=[^\n]{45})(?<![.:;])[ \t]*\n(?:[ \t]*\n)+(?=[ \t]*[A-Za-z(\"“])")
+
+
 def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
     """Return one record for each party to the contract in ``text``.
 
     ``title`` is the contract's title when it is known from elsewhere. It only
     helps to work out what each party does when the contract gives no role.
     """
-    text = text.translate(_PRINT)
+    text = _WRAP.sub(
+        lambda m: m[0].replace("\n", " ", m[0].count("\n") - 1), text.translate(_PRINT)
+    )
     drafts = _merge(read_introduction(text))
+    if drafts and all(d.name and is_role(d.name) and not has_form(d.name) for d in drafts):
+        drafts = []  # "by and between Bank and Borrower", named above
     if len(drafts) < 2:
         # Of two readings, keep the one that finds more, and add what only the other has.
         others = read_openings(text)
@@ -132,6 +146,7 @@ def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
         ]
     if not drafts:
         return PartyResult(())
+    drafts += signing_parties(text, drafts)
     _add_unnamed(text, drafts)
     ids = [f"party-{i + 1}" for i in range(len(drafts))]
     taken = {a.text.lower() for d in drafts for a in d.aliases}

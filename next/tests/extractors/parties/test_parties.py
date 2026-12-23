@@ -274,3 +274,38 @@ def test_uk_company_data_processor_and_amended_licence():
         '("Licensee") and amends the Licence Agreement dated 12 January 2022 (the "Licence").'
     )
     assert [a.text for a in amended.parties[1].aliases if a.stated] == ["Licensee"]
+
+
+def test_parties_that_only_the_signature_pages_name():
+    result = extract_parties(S.SIGNATURE_PAGE_LENDERS)
+    assert [(p.name, p.role) for p in result.parties] == [
+        ("Quill Foods Inc.", "Borrower"),
+        ("Tern National Bank", "Administrative Agent"),
+        ("HARBOR SAVINGS BANK", "Lender"),
+        ("ORCHARD CREDIT UNION, LLC", "Lenders"),
+        ("MILL ROAD FUND II, L.P.", "Lenders"),
+    ]
+    assert not result.parties[2].in_introduction
+
+
+def test_name_broken_by_a_blank_line():
+    names = [p.name for p in extract_parties(S.WRAPPED_LINES).parties]
+    assert names == ["Quill Foods Inc.", "Tern National Bank"]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Port Authority of New York and New Jersey",
+        "Harbor Hotels and Resorts, Inc.",
+        "Quill Bottling Co. Consolidated",
+        "Harbor Bank, Dayton, NA",
+        "HARBOR OPERATING LIMITED PARTNERSHIP",
+        "Harbor Auto Receivables 2031-4 Owner Trust",
+        'Priya "Pip" Castellanos',
+        "2quill bio, Inc.",
+    ],
+)
+def test_harder_names(name):
+    text = f"{name}, with an office in Dayton"
+    assert text[slice(*read_name(text, 0, len(text)))] == name

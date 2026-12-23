@@ -120,7 +120,7 @@ _STOP = frozenset(
 )
 _PERSON_TITLE = re.compile(r"(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame|Messrs)\.?\s+")
 _SUFFIX = re.compile(
-    r",?\s{1,6}(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|MBA|DDS|D\.D\.S|D\.O|QC|KC)\b\.?"
+    r",?\s{1,6}(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|MBA|MBBS|DVM|Pharm\.?D|J\.?D|CFA|DDS|D\.D\.S|D\.O|QC|KC)\b\.?"
 )
 PERSON_RE = re.compile(
     r"(?:(?:Mr|Mrs|Ms|Miss|Dr|Prof|Sir|Dame)\.?\s+)?[A-ZÀ-Þ][\w'’.\-]{0,30}(?:\s+(?:[A-ZÀ-Þ][\w'’.\-]{0,30}|\([A-Z][\w.'’\-]*\)|[\"“][A-Z]\w+[\"”]|de|del|la|von|van|der|den|di|da|bin|al)){1,4}"
@@ -134,6 +134,8 @@ BLANK_RE = re.compile(
 
 # "Harbor Auto Lease Trust 2024-A"
 _SERIES = re.compile(r"\s+\d{4}-[A-Z\d]{1,3}\b(?!-)$")
+_CITY_BANK = re.compile(r",\s[A-Z][A-Za-z.]+(?:\s[A-Z][a-z]+)?,\s+(?=N\.?\s?A\b)")
+_NICKNAME = re.compile(r"[\"“][A-Z][a-z]+[\"”]\s+(?=[A-Z][a-z]+)")
 
 
 def _starts_name(token: str) -> bool:
@@ -203,6 +205,14 @@ def _form_ahead(text: str, pos: int, limit: int) -> int | None:
     return None
 
 
+def _form_or_trust(text: str, pos: int, limit: int) -> bool:
+    return bool(
+        re.compile(r"\S+\s+(?:(?:Owner|OWNER|Grantor|GRANTOR)\s+)?(?:Trust|TRUST)\b").match(
+            text, pos, limit
+        )
+    )
+
+
 def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     """Read a party name that starts at ``pos``; return its range, or ``None``."""
     pos = _skip_space(text, pos, limit)
@@ -231,7 +241,15 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         if words and len(gap) >= 4 and not re.fullmatch(r"\s*\n\s*", gap):
             break  # a second column
         char = text[pos : pos + 1]
+        if words and char in '"“' and (nick := _NICKNAME.match(text, pos, limit)):
+            pos = nick.end()  # Timothy "Tim" Reed
+            continue
         if char == ",":
+            if not formed and (city := _CITY_BANK.match(text, pos, limit)):
+                bank = re.compile(r"N\.?\s?A\b\.?").match(text, city.end(), limit)
+                if bank:  # "Harbor Bank, Dayton, NA"
+                    end = bank.end()
+                    break
             after = _skip_space(text, pos + 1, limit)
             form = _form_at(text, after, limit)
             if (
@@ -303,6 +321,10 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         if not char or char in ';:[]"“”)':
             break
         form = _form_at(text, pos, limit) if words else None
+        if form and re.match(r"\s+(?:Consolidated|CONSOLIDATED)\b", text[form : form + 14]):
+            end = pos = _skip_space(text, form, limit) + len("Consolidated")
+            words += 2
+            continue
         if form:
             opened = text[pos:form].lower() in OPEN_FORMS
             end = pos = form
@@ -342,13 +364,17 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             following = _WORD.match(text, after, limit)
             if not following or not _starts_name(following[0]):
                 break
+            if low == "and" and text[pos:limit].startswith(("and New Jersey", "AND NEW JERSEY")):
+                pos = end = pos + len("and New Jersey")
+                words += 2
+                continue
             if low == "and":
                 form_end = _form_ahead(text, after, limit)
                 left = text[start:end]
                 right = text[after : form_end or after]
                 many_left = len(left.split()) >= 2 and not GOVERNMENT_RE.match(left)
                 generic = re.fullmatch(
-                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|systems|exploration|minerals|light|power|electric|engineering)\b.*",
+                    r"(?i)(?:sons|life|trust|savings|loan|co|company|associates|partners|health|science|technology|marketing|sales|services|gas|resorts|systems|exploration|minerals|light|power|electric|engineering)\b.*",
                     right,
                 )
                 if (
@@ -391,10 +417,17 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             "dated",
         }:
             break
+        if words and re.match(r"\d{4}-[A-Z\d]{1,3}$", token) and _form_or_trust(text, pos, limit):
+            pos = word.end()  # "Harbor Receivables 2031-4 Owner Trust"
+            continue
         if not _starts_name(token):
             if words == 0 or (token[0].islower() and re.search(r"\.\w", token)):
                 pass
-            elif words == 1 and _form_ahead(text, pos, limit) and len(token) < 12:
+            elif (
+                words == 1
+                and len(token) < 12
+                and re.match(rf",?\s+(?:{FORM_RE.pattern})", text[word.end() : word.end() + 30])
+            ):
                 pass  # "2seventy bio, Inc."
             elif (
                 text[start].islower()

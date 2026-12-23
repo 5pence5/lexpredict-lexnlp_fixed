@@ -21,7 +21,7 @@ Incorporated|Inc|Corporation|Corp|Company|Co|Limited\s+Liability\s+Company|Limit
 _JOINED = re.sub(r"\n\|?", "|", _FORMS.strip())
 # Forms that are also ordinary words are only read as forms when capitalised.
 FORM_RE = re.compile(
-    rf"(?:{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
+    rf"(?:LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
     r"|LIMITED\s+LIABILITY\s+COMPANY|LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|SDN\.?\s*BHD|NATIONAL\s+ASSOCIATION|(?<=[,\w]\s)(?:inc|llc|ltd|corp|gmbh))(?!\w|-[A-Za-z])\.?"
 )
 

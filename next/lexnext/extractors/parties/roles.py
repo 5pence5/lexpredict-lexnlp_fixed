@@ -129,6 +129,29 @@ def is_role(label: str) -> bool:
     return " " in words and _singular(words.rsplit(" ", 1)[1]) in _HEADS
 
 
+def only_role(name: str) -> bool:
+    """Tell a bare role ("The Company", "Administrative Agent") from a name ("Harbor Bank")."""
+    first = re.sub(r"(?i)^the\s+", "", name).split()
+    return (
+        is_role(name)
+        and bool(first)
+        and (
+            len(first) == 1
+            or is_role(first[0])
+            or first[0].lower()
+            in {
+                "administrative",
+                "collateral",
+                "syndication",
+                "documentation",
+                "initial",
+                "operating",
+                "co-administrative",
+            }
+        )
+    )
+
+
 def role_capacity(label: str) -> str | None:
     """Return the capacity that a role word states, if it states one."""
     words = re.sub(r"\s+", " ", label).strip().lower()

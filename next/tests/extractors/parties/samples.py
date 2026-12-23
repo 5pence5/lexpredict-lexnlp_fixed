@@ -180,3 +180,54 @@ PLAN = """Quill Foods Inc. Executive Bonus Plan
 
 1. Purpose. This plan rewards senior staff.
 """
+
+SIGNATURE_PAGE_LENDERS = """FIRST AMENDMENT TO CREDIT AGREEMENT
+
+This First Amendment is made by and among Quill Foods Inc., a Delaware corporation (the "Borrower"), the lenders party
+hereto (collectively, the "Lenders") and Tern National Bank, as administrative agent (the "Administrative Agent").
+
+WHEREAS, the parties wish to amend the Credit Agreement;
+
+IN WITNESS WHEREOF, the parties have signed.
+
+QUILL FOODS INC.
+
+By: /s/ Mara Lindqvist
+Name: Mara Lindqvist
+Title: President
+
+TERN NATIONAL BANK, as Administrative Agent
+
+By: /s/ Owen Achterberg
+Name: Owen Achterberg
+
+HARBOR SAVINGS BANK, as a Lender
+
+By: /s/ Priya Castellanos
+Name: Priya Castellanos
+
+ORCHARD CREDIT UNION, LLC
+MILL ROAD FUND II, L.P.
+
+By: Orchard Partners LLC, its general partner
+
+By: /s/ Ines Okafor
+Name: Ines Okafor
+
+EXHIBIT A
+
+FORM OF NOTICE
+
+SPECIMEN BANK, N.A.
+
+By: ____________
+"""
+
+WRAPPED_LINES = """LOAN AGREEMENT
+
+This Loan Agreement is entered into by and between Quill Foods Inc., a Delaware corporation, and Tern
+
+National Bank ("Bank").
+
+RECITALS
+"""
