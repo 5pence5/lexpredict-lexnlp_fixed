@@ -20,7 +20,7 @@ from decimal import Decimal
 import regex as re
 
 from lexnlp.extract.common.annotations.ratio_annotation import RatioAnnotation
-from lexnlp.extract.en.amounts import NUM_CORE_PTN, get_amounts
+from lexnlp.extract.en.amounts import _NUMBER_WORDS, NUM_CORE_PTN, get_amounts
 
 # "10 to 15 percent" and "5 to 10 days" are ranges, not ratios
 _RANGE_UNITS = (
@@ -35,7 +35,7 @@ _SLASH_RATIO = (
 RATIO_PTN = rf"""
 (?<![:/]\s?)
 (?P<text>(?P<left>{NUM_CORE_PTN})\s*
-(?P<separator>to|\:|/)\s*
+(?P<separator>to|\:|/|[\s-]for[\s-])\s*
 (?P<right>{NUM_CORE_PTN})|{_SLASH_RATIO})
 (?!\w|\s*[ap]\.?m(?:\W|$)|\s?[:/]\s?\d|\.\.\d|{_RANGE_UNITS})
 """
@@ -45,6 +45,54 @@ RATIO_PTN_RE = re.compile(RATIO_PTN, re.IGNORECASE | re.MULTILINE | re.DOTALL | 
 CLOCK_TIME_RE = re.compile(r"(?:[01]?\d|2[0-3]):[0-5]\d")
 CLOCK_TIME_CONTEXT_RE = re.compile(r"(?:^|\W)(?:at|by|until|till|from|before|after|between)\s+$", re.IGNORECASE)
 CLOCK_TIME_ZONE_RE = re.compile(r"\s*(?:noon|midnight|hours|hrs|o'clock|GMT|UTC|[ECMP][SD]?T)(?!\w)")
+
+# "months 25 to 36" and "ages 60 to 64" are ranges, so any numbers but "x to 1" need a word that tells of a ratio
+RATIO_CONTEXT_RE = re.compile(
+    r"\b(?:ratios?|scales?|leverage|proportions?|odds|splits?|gearing|exchange\s+rate)\b", re.IGNORECASE
+)
+SPLIT_CONTEXT_RE = re.compile(r"\b(?:ratio|splits?|basis|exchange[ds]?|conversion|dividend)\b", re.IGNORECASE)
+ONE_RE = re.compile(r"(?:1(?:\.0+)?|one)", re.IGNORECASE)
+MAP_SCALE_RE = re.compile(r"1\s?:\s?[1-9]\d{0,2}(?:[,. ]?\d00|00)(?:[,. ]?000)?")
+LEADING_ZERO_RE = re.compile(r"0\d")
+_CONTEXT_BEFORE, _CONTEXT_AFTER = 150, 40
+
+# numbers are slow to look for, so they are only looked for around a separator with a number behind it
+SEPARATOR_RE = re.compile(rf"(?:to|\:|/|for)[\s-]*(?=[\d.]|{_NUMBER_WORDS})", re.IGNORECASE)
+_MAX_NUMBER_LENGTH = 100
+
+
+def _find_ratios(text: str) -> Generator[re.Match]:
+    position = 0
+    for separator in SEPARATOR_RE.finditer(text):
+        start = max(position, separator.start() - _MAX_NUMBER_LENGTH)
+        for match in RATIO_PTN_RE.finditer(text, start, min(len(text), separator.end() + _MAX_NUMBER_LENGTH)):
+            if match.start() > separator.start():
+                break
+            position = match.end()
+            yield match
+
+
+def _is_ratio(text: str, match: re.Match) -> bool:
+    start, end = match.span("text")
+    left, right = match.group("left"), match.group("right")
+    separator = (match.group("separator") or "/").strip(" -\n").lower()
+    around = text[max(0, start - _CONTEXT_BEFORE) : start] + "\n" + text[end : end + _CONTEXT_AFTER]
+    if separator == "for":
+        # "at least $1.20 for thirty (30) consecutive trading days"
+        is_price = text[max(0, start - 1) : start].endswith("$") or text[end : end + 3].lstrip().startswith("(")
+        return not is_price and SPLIT_CONTEXT_RE.search(around) is not None
+    if LEADING_ZERO_RE.match(left) or LEADING_ZERO_RE.match(right):
+        return False
+    if RATIO_CONTEXT_RE.search(around):
+        return True
+    if separator == "/":
+        return False
+    if separator == ":" and MAP_SCALE_RE.fullmatch(match.group("text")):
+        return True
+    if not ONE_RE.fullmatch(right):
+        return False
+    # "Article 4: 1. The Company"
+    return not (separator == ":" and match.group("text")[len(left) :].startswith(": ") and "." not in right)
 
 
 def _is_clock_time(text: str, start: int, end: int) -> bool:
@@ -78,8 +126,8 @@ def get_ratio_annotations(
     text: str,
     float_digits: int = 4,
 ) -> Generator[RatioAnnotation]:
-    for match in RATIO_PTN_RE.finditer(text):
-        if _is_clock_time(text, *match.span("text")):
+    for match in _find_ratios(text):
+        if not _is_ratio(text, match) or _is_clock_time(text, *match.span("text")):
             continue
         amount_1: list[Decimal] = list(
             get_amounts(match.group("left"), extended_sources=False, float_digits=float_digits)
