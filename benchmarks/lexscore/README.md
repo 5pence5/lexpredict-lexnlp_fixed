@@ -81,6 +81,8 @@ Pass `--labels file.jsonl`, or a folder of them. Each line is one document:
 ```
 
 - `types` lists what was labelled exhaustively. A type with no spans means "none here", so false alarms count.
+- Optional: `finds_only` lists types where only some of what is there was labelled. Those are scored on finds
+  alone, because an unlabelled find may still be right.
 - `start` and `end` count Unicode characters, and `end` is exclusive.
 - Optional: `group` (related documents), `sha256` of the text, and `ignore: true` on a span that is neither
   right nor wrong.

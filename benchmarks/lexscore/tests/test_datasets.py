@@ -107,6 +107,15 @@ def test_label_file_makes_a_task_per_type_even_when_nothing_is_present(tmp_path)
     assert next(date.load()).answers == []
 
 
+def test_types_labelled_in_part_are_scored_on_finds_only(tmp_path):
+    path = tmp_path / "mine.jsonl"
+    path.write_text(json.dumps(label(finds_only=["money"])), encoding="utf-8")
+    tasks = label_tasks(path)
+    assert not tasks["mine-money-en"].exhaustive
+    assert tasks["mine-money-en"].headline == "exact_recall"
+    assert tasks["mine-date-en"].exhaustive
+
+
 def test_label_file_with_altered_text_is_refused(tmp_path):
     path = tmp_path / "mine.jsonl"
     path.write_text(json.dumps(label(text="Pay $6.00 now.")), encoding="utf-8")

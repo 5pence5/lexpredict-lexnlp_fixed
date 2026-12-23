@@ -513,11 +513,13 @@ def label_tasks(path: Path) -> dict[str, Task]:
     for language, kind in pairs:
         documents: list[Document] = []
         ai_labels = False
+        exhaustive = True
         for row in rows:
             if row["language"] != language or kind not in row["types"]:
                 continue
             text = row["text"]
             ai_labels |= row["labelled_by"] == "ai"
+            exhaustive &= kind not in row.get("finds_only", [])
             if "sha256" in row and hashlib.sha256(text.encode()).hexdigest() != row["sha256"]:
                 raise ValueError(f"{row['id']}: this is not the text that was labelled")
             spans = [s for s in row["spans"] if s["type"] == kind]
@@ -535,8 +537,8 @@ def label_tasks(path: Path) -> dict[str, Task]:
             kind,
             language,
             lambda documents=documents: iter(documents),
-            True,
-            "exact_f1",
+            exhaustive,
+            "exact_f1" if exhaustive else "exact_recall",
             Path(path).name,
             ai_labels=ai_labels,
         )
