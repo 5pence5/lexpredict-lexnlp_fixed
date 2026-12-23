@@ -207,11 +207,13 @@ def test_due_dates_keep_their_doubts_and_the_next_repeat() -> None:
         due = day and SimpleNamespace(date=datetime.date.fromisoformat(day), doubts=doubts)
         fields = {"start": start, "end": start + 1, "trigger": "receipt", "meaning": "latest"}
         certain = bool(due) and not doubts
-        return SimpleNamespace(**fields, due=due, certain=certain, **{"missing": None, **more})
+        return SimpleNamespace(
+            **fields, due=due, certain=certain, **{"missing": None, "missing_code": None, **more}
+        )
 
     entries = [
         entry(0, "2026-03-01", ("a holiday is not known",)),
-        entry(1, None, missing=dates.UNKNOWN_EVENT),
+        entry(1, None, missing="no date", missing_code="event_date"),
         entry(2, "2026-01-30"),
         entry(2, "2026-02-28"),
         entry(2, "2026-03-30"),

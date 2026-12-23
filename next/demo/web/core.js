@@ -408,7 +408,7 @@
   function due(fact, eventDate, timed = fact.timed) {
     if (timed && timed.date) return { date: parseDay(timed.date), fixed: true, timed };
     /* When only the event is unknown, a simple count still helps where the core is not running. */
-    if (timed && !timed.needs_event) return { why: timed.repeats || /^repeats/.test(timed.missing || "") ? "Repeats, so it has a date for each period" : timed.missing ? timed.missing[0].toUpperCase() + timed.missing.slice(1) : "No date" };
+    if (timed && !timed.needs_event) return { why: timed.repeats ? "Repeats, so it has a date for each period" : timed.missing ? timed.missing[0].toUpperCase() + timed.missing.slice(1) : "No date" };
     const value = timeOf(fact.value);
     const own = fullDate(value) || (fact.date && (!value || value.type !== "duration") ? fullDate(fact.date.value) : null);
     if (own) return { date: own, fixed: true };

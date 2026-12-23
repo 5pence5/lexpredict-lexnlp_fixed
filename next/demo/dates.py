@@ -10,7 +10,6 @@ from typing import Any
 
 from reading import CORE
 
-UNKNOWN_EVENT = "the date of the event is not known"
 type Timeline = Callable[[str, str, str], dict[str, Any]]
 
 
@@ -50,8 +49,8 @@ def as_rows(entries: Any, start: str = "") -> list[dict[str, Any]]:
             "certain": entry.certain,
             "doubts": list(due.doubts) if due else [],
             "missing": entry.missing,
-            "needs_event": entry.missing == UNKNOWN_EVENT and entry.trigger is not None,
-            "repeats": False,
+            "needs_event": entry.missing_code == "event_date" and entry.trigger is not None,
+            "repeats": entry.missing_code == "window",
         }
         key = (entry.start, entry.end)
         earlier = rows.get(key)
