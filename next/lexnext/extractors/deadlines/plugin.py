@@ -289,7 +289,9 @@ class TimeExtractor:
                 end=repeat.end,
                 value=RecurrenceValue(repeat.interval, repeat.unit, repeat.times),  # type: ignore[arg-type]
                 rule_id="recurring",
-                attributes=_payment(text, repeat.start, repeat.end)
+                attributes={"role": "name"}
+                if _describes(text, repeat.start, repeat.end)
+                else _payment(text, repeat.start, repeat.end)
                 if _ADVERB.fullmatch(text, repeat.start, repeat.end)
                 else {},
             )
@@ -331,6 +333,26 @@ _ADVERB: Final = re.compile(
 _NAMES_IT: Final = re.compile(
     r"\s+(?!(?:in|on|by|for|to|at|during|and|or|commencing|beginning|starting|as|upon|within|from|after|until|"
     r"through\w*|via|with|of|thereafter|if|unless|subject|based|under|when|following|over|instal\w+|intervals?|pro)\b)\w",
+    re.IGNORECASE,
+)
+
+
+def _describes(text: str, start: int, end: int) -> bool:
+    """Return whether a word such as "annual" only describes the thing after it.
+
+    "The annual funding agreement" sets no time. "Annual payments of $5" does.
+    """
+    word = text[start:end]
+    return (
+        re.fullmatch(r"[\w-]+", word) is not None
+        and _NAMES_IT.match(text, end) is not None
+        and _PAID_OR_SENT.match(text, end) is None
+    )
+
+
+_PAID_OR_SENT: Final = re.compile(
+    r"\s+(?:\w+\s+){0,2}(?:payments?|instal(?:l)?ments?|fees?|rent|premiums?|reports?|statements?|invoices?|"
+    r"returns?|deliver\w+|meetings?|reviews?|audits?|inspections?|accounts|contributions?)\b",
     re.IGNORECASE,
 )
 
