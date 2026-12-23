@@ -93,7 +93,7 @@ Measured with Gemma 4 E4B (4-bit, llama.cpp) on contracts from six countries. Th
 | 35 kept back, scored once: rules | 9 of 17 | 7 | 1 | 13 of 18 | 5 |
 | The same: model | **13** | 1 | 3 | 15 | 3 |
 
-The gain is mostly in fewer wrong dates. The model's one "wrong" date is the right day written in another place. It took 5 to 6 seconds a contract on four processor cores and up to 8 GB of memory.
+The gain is mostly in fewer wrong dates. When the model answers none, do not fall back on the rules: in the first set they still gave a date for four such contracts, and it was wrong each time. The model's one "wrong" date is the right day written in another place. It took 5 to 6 seconds a contract on four processor cores and up to 8 GB of memory.
 
 A date with a blank ("this __ day of May 2021") is not in the list when it has no year, and only the first 6,000 and last 2,500 characters are read.
 

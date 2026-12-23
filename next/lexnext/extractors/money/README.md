@@ -111,7 +111,7 @@ Where both find a cap, the rules' version stays. The model's have the rule id `m
 | Rules (version 1.6.1) | 11 of 21 | 92% |
 | Gemma 4 E4B (4-bit, llama.cpp) | **18 of 21** | 75% |
 
-The model finds more and is wrong more often, mostly on other limits near a liability, such as insurance. The check for "not less than" was added after this measurement. On 35 other contracts with only three caps, both found all three. The model took about 8 seconds a contract on four processor cores and up to 8 GB of memory.
+The model finds more and is wrong more often, mostly on other limits near a liability, such as insurance. So check a cap that only the model found: 7 of those 12 were right, against 11 of the 12 that both found. The check for "not less than" was added after this measurement. On 35 other contracts with only three caps, both found all three. The model took about 8 seconds a contract on four processor cores and up to 8 GB of memory.
 
 Exceptions to a cap ("except for fraud") are not read.
 
