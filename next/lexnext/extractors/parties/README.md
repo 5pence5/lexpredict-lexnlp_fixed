@@ -106,6 +106,21 @@ passing, such as an architect or a regulator, which this extractor mostly leaves
 | Party precision | 0.87 | 0.95 | 0.78 | 0.83 |
 | Mention F1 | 0.63 | 0.83 | 0.54 | 0.69 |
 
+A second set of 35, mostly public contracts from the United Kingdom and the United States, came later:
+23 for tuning and 12 kept back. It was scored once with and once without the rules for lists of
+bodies, appendices and definitions (`bodies.py`). Its labels were made by AI and nobody has checked
+them, so these are rates of agreement.
+
+| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Parties found | 41 of 131 | 98 of 131 | 18 of 85 | 21 of 85 |
+| Party precision | 0.85 | 0.99 | 0.95 | 0.91 |
+| Mention F1 | 0.39 | 0.71 | 0.53 | 0.60 |
+| Every party right | 3 of 23 | 6 of 23 | 2 of 12 | 1 of 12 |
+
+The gain is far smaller on the kept-back contracts, so these rules mostly fit the documents that
+they were written for. Do not expect most parties of an unseen public contract to be found.
+
 This is the weakest kind of document. A form that never names a party gives a record with a role and
 no name.
 
