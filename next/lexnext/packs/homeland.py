@@ -10,6 +10,7 @@ import re
 from typing import Literal
 
 type Home = Literal["us", "gb"]
+type _Country = Literal["us", "gb", "other"]
 
 _STATES = (
     r"Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|"
@@ -19,6 +20,13 @@ _STATES = (
     r"Tennessee|Texas|Utah|Vermont|Virginia|Washington|West\s{1,3}Virginia|Wisconsin|Wyoming|"
     r"District\s{1,3}of\s{1,3}Columbia|Puerto\s{1,3}Rico"
 )
+_THIRD = (
+    r"(?:Northern\s{1,3}Territory|New\s{1,3}South\s{1,3}Wales|Victoria|Queensland|(?:South|Western)\s{1,3}Australia|Australia|"
+    r"Tasmania|New\s{1,3}Zealand|Canada|Ontario|Alberta|British\s{1,3}Columbia|Quebec|(?:the\s{1,3})?(?:Republic\s{1,3}of\s{1,3})?"
+    r"(?:Ireland|India|South\s{1,3}Africa|Singapore|Kenya|Ghana|Liberia|Uganda|Zambia|Cyprus|Malta|Philippines)|Hong\s{1,3}Kong|Malaysia|"
+    r"Nigeria|Pakistan|Jersey|Guernsey|Isle\s{1,3}of\s{1,3}Man|Bermuda|Gibraltar|Cayman\s{1,3}Islands|British\s{1,3}Virgin\s{1,3}Islands|"
+    r"France|Germany|Netherlands|Switzerland|Luxembourg|Belgium|Spain|Italy|Sweden|Israel|Japan|China|Brazil|Mexico)"
+)
 _CLAUSE = re.compile(r"(?i:govern(?:ed|s|ing)|constru(?:ed|ction)|interpreted|subject\sto)\b")
 _CLAUSE_LENGTH = 250
 _BEFORE = 40
@@ -26,6 +34,7 @@ _LAW_OF = re.compile(
     r"\b(?i:laws?)\s{1,3}(?i:(?:and\s{1,3}\w{1,12}|in\s{1,3}force|applicable)\s{1,3}(?:in\s{1,3})?)?(?i:of|in)\s{1,3}(?i:the\s{1,3})?"
     r"(?i:(?:state|commonwealth)\s{1,3}of\s{1,3})?(?:"
     rf"(?P<us>(?i:{_STATES}|United\s{{1,3}}States))"
+    rf"|(?P<other>(?i:{_THIRD}))"
     r"|(?P<gb>(?i:England|Wales|Scotland|Northern\s{1,3}Ireland|United\s{1,3}Kingdom|Great\s{1,3}Britain)|UK))\b"
     rf"|\b(?:(?P<us2>{_STATES}|U\.?S\.?|(?i:federal))|(?P<gb2>English|Scots|Scottish|Northern\s{{1,3}}Irish|UK))"
     r"\s{1,3}(?:[a-z]{2,12}\s{1,3})?(?i:laws?)\b"
@@ -46,14 +55,17 @@ _LONG = 5000
 """A single sign does not settle a document longer than this. It is often a scanning error."""
 
 
-def _governing_law(text: str) -> set[Home]:
-    found: set[Home] = set()
+def _governing_law(text: str) -> set[_Country]:
+    found: set[_Country] = set()
     done = 0
     for anchor in _CLAUSE.finditer(text):
         # Clauses that overlap are read once, so that repeated words cost no more.
         start, end = max(done, anchor.start() - _BEFORE), anchor.end() + _CLAUSE_LENGTH
         for match in _LAW_OF.finditer(text, start, min(end, len(text))):
-            found.add("gb" if match["gb"] or match["gb2"] else "us")
+            if match["other"]:
+                found.add("other")
+            else:
+                found.add("gb" if match["gb"] or match["gb2"] else "us")
         done = max(done, end - 40)
     return found
 
@@ -61,8 +73,11 @@ def _governing_law(text: str) -> set[Home]:
 def home(text: str) -> Home | None:
     """Return ``"us"``, ``"gb"``, or ``None`` when the document does not settle it."""
     governing = _governing_law(text)
+    if governing == {"other"}:
+        return None  # a third country
+    governing.discard("other")
     if len(governing) == 1:
-        return governing.pop()
+        return "us" if "us" in governing else "gb"
     american = british = 0
     for match in _SIGNS.finditer(text):
         if match["us"]:

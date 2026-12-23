@@ -34,6 +34,8 @@ CASES = [
     ("Requests under FOIA shall be passed on within five days.", None),
     ("offices in the United Kingdom and the United States", None),
     ("This Agreement is governed by the laws of Ireland.", None),
+    ("governed by the laws of the Northern Territory. Petroleum Act 1984. England.", None),
+    ("governed by the laws of the Republic of Ireland. The UK and England.", None),
     ("English law governs Part A and governed by New York law is Part B", None),
     ("", None),
     ("un document sans pays " * 300 + "UK", None),
