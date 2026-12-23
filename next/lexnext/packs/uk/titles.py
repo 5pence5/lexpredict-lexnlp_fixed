@@ -31,6 +31,25 @@ def normalise_title(title: str) -> str:
     return " ".join(w for w in words if w)
 
 
+_SMALL_WORDS = frozenset(
+    {"the", "of", "and", "etc", "for", "in", "to", "a", "at", "on", "by", "act"}
+)
+_LEAST_WORDS = 4  # three words and the year
+
+
+def loose_title(norm: str) -> str | None:
+    """Reduce a title further, so that "Right of Third Parties" meets "Rights of Third Parties".
+
+    Short titles give ``None``: too many of them would meet by accident.
+    """
+    words = [
+        w.removesuffix("s").replace("dependent", "dependant")
+        for w in norm.split(" ")
+        if w not in _SMALL_WORDS
+    ]
+    return " ".join(words) if len(words) >= _LEAST_WORDS else None
+
+
 @dataclass(frozen=True, slots=True)
 class Work:
     """One Act or instrument."""
@@ -55,6 +74,7 @@ class TitleTable:
         self._works: dict[str, Work] = {}
         self._by_title: dict[str, str | tuple[str, ...]] = {}
         self._regnal: dict[tuple[str, str, str], tuple[str, ...]] = {}
+        self._loose: dict[str, str | None] = {}
         last_words = set()
         for line in body.splitlines():
             path, year, ended, title = line.split("\t")
@@ -68,6 +88,9 @@ class TitleTable:
             # Welsh instruments give the title in both languages.
             for name in title.split(" / "):
                 norm = normalise_title(name)
+                if " act " in norm and (loose := loose_title(norm)):
+                    # Two Acts under one loose title cancel each other out.
+                    self._loose[loose] = None if loose in self._loose else path
                 known = self._by_title.get(norm)
                 if known is None:
                     self._by_title[norm] = path
@@ -102,6 +125,12 @@ class TitleTable:
             if path.startswith(f"{kind}/")
         }
         return tuple(p for p in dict.fromkeys(found) if p not in shadowed)
+
+    def by_loose_title(self, norm: str) -> tuple[str, ...]:
+        """Return the one Act whose title differs only in small words or a plural."""
+        loose = loose_title(norm)
+        path = self._loose.get(loose) if loose else None
+        return (path,) if path else ()
 
     def by_number(self, kind: str, year: str, number: str) -> tuple[str, ...]:
         """Return the paths for a type, calendar year and number.

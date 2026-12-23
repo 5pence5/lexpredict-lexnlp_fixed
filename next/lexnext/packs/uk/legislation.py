@@ -206,6 +206,8 @@ _OWN_SECTIONS = re.compile(
 _FOLLOWED = re.compile(
     r"\s{0,3}(?:of|to|in|under)\s{1,3}(?:the|this|that|any|each|such|an?|its|[A-Z])\b"
 )
+_SHARED_NICKNAME = re.compile(r"(?<![A-Za-z0-9])FOIA(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})")
+_AMERICAN = re.compile(r"\bU\.?\s?S\.?\s?C\b|\bC\.?F\.?R\b|\bUnited\s{1,2}States\b|\bDelaware\b")
 _OTHER_LAW = re.compile(r"\s(?:of\s(?:the\s)?)?[A-Z][A-Za-z]*[A-Z]{2,6}(?![A-Za-z])")
 _HEADING = re.compile(r"(?:^|\n)\s{0,3}$")
 _ACT_TYPES = frozenset(
@@ -241,6 +243,7 @@ _PRACTICE_DIRECTION = re.compile(
 SCORES = {
     "title-and-number": 1.0,
     "title": 0.95,
+    "title-near": 0.7,
     "number": 0.95,
     "nickname": 0.85,
     "defined": 0.9,
@@ -515,7 +518,11 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
         elif last in _FALLBACK_WORDS and words[-1][1][:1].isupper():
             start = _guess_start(words)
             if start is not None:
-                yield _Mention(start, match.end(), "title-unknown", (), year=year)
+                near: tuple[str, ...] = ()
+                if last == "act" and not _is_foreign(text, start, match):
+                    near = table.by_loose_title(normalise_title(text[start : match.end()]))
+                rule = "title-near" if near else "title-unknown"
+                yield _Mention(start, match.end(), rule, near, year=year)
 
 
 def _is_foreign(text: str, start: int, year: re.Match[str]) -> bool:
@@ -578,6 +585,26 @@ def _merge_number(text: str, title: _Mention, number: _Mention) -> _Mention | No
     return replace(title, end=end, rule="title-and-number", works=works)
 
 
+def _claim_shared(
+    text: str, kept: list[_Mention], table: TitleTable, defined: set[str]
+) -> list[_Mention]:
+    """Add "FOIA" where the document names other UK law and nothing American.
+
+    The United States has an Act of the same name.
+    """
+    if "FOIA" in defined or _AMERICAN.search(text):
+        return kept
+    if not any(m.works and m.rule.startswith(("title", "number")) for m in kept):
+        return kept
+    spans = [(m.start, m.end) for m in kept]
+    paths = table.by_title("freedom of information act 2000")
+    added = [
+        _Mention(m.start(), m.end(), "nickname", paths, "named", year="2000")
+        for m in _SHARED_NICKNAME.finditer(text)
+    ]
+    return sorted((*kept, *(m for m in added if not _overlaps(spans, m))), key=lambda m: m.start)
+
+
 def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
     """Return the mentions that stand on their own, in order and without overlaps."""
     known = [*_titles(text, table), *_numbers(text, table)]
@@ -607,6 +634,7 @@ def _full_mentions(text: str, table: TitleTable) -> list[_Mention]:
                 kept[-1] = merged
                 continue
         kept.append(mention)
+    kept = _claim_shared(text, kept, table, defined)
     named = {w for m in kept if m.rule.startswith("title") and len(m.works) == 1 for w in m.works}
     result = []
     for mention in kept:

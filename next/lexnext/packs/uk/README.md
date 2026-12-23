@@ -65,6 +65,9 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
   several ways.
 - **Foreign law stays out.** Titles shared with other countries need the exact UK year, and "of Bermuda", "(Cth)" and the
   like rule a match out. A court name used in many countries needs a sign of the UK nearby.
+- **Slips in a title.** "Contract (Right of Third Parties) Act 1999" finds the 1999 Act, with a lower score. Only small words
+  and plurals may differ, and the year must be right.
+- **FOIA** counts as the UK Act where the document names other UK law and nothing American.
 - **EU legislation, EU cases, ECLI, IBAN, LEI and ISIN** belong to the EU pack. This pack covers the retained versions, such as UK GDPR.
 
 ## Known gaps

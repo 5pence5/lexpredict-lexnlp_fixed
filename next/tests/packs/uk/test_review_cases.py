@@ -56,6 +56,13 @@ def found(text: str) -> list[str]:
         ),
         ("IN THE HIGH COURT OF JUSTICE\nEngland", ["ukcourt:high-court"]),
         ("Statutory Instruments 2016 No. 12 (W. 5)", ["ukleg:wsi/2016/12"]),
+        ("the Contract (Right of Third Parties) Act 1999", ["ukleg:ukpga/1999/31"]),
+        (
+            "The Procurement Act 2023 and FOIA apply.",
+            ["ukleg:ukpga/2023/54", "ukleg:ukpga/2000/36"],
+        ),
+        ("FOIA exemption 4, 5 U.S.C. 552, and the Procurement Act 2023", ["ukleg:ukpga/2023/54"]),
+        ("a FOIA request", []),
         ("Supreme Court Act 1981, s 37", ["ukleg:ukpga/1981/54/section/37"]),
     ],
 )
