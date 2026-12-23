@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 # SPDX-License-Identifier: MIT
 """Layouts and wordings that once led to a wrong clause or a wrong link. All text is invented."""
 
@@ -392,3 +393,72 @@ def test_a_regulation_number_is_not_a_definition() -> None:
     assert not analyze(
         "1. Law. Regulation (EU) No 1/2013 and Regulation (EU) No 2/2013."
     ).definitions
+
+
+def test_an_exhibit_title_behind_a_few_words() -> None:
+    body = "The buyer pays ten dollars for each box that it takes from the store. " * 6
+    for title in (
+        'THIS IS SCHEDULE "A" TO THE SUPPLY AGREEMENT',
+        "May 3, 2016 SCHEDULE A PRICES",
+        "STATEMENT OF WORK - SCHEDULE A Prices",
+        "Acme Co—Schedule A—Prices",
+    ):
+        text = f"1. Price. It is in Schedule A.\n2. Law. Any.\n\n{title}\n\n{body}\n"
+        assert [found[0][:8].lower() for _, found in linked(text)] == ["schedule"]
+
+
+def test_a_short_appendix_before_a_long_one() -> None:
+    body = "The buyer pays ten dollars for each box that it takes from the store. " * 12
+    text = (
+        "1. Price. It is in Appendix 1.\n2. Law. English law applies.\n\n"
+        f"APPENDIX 1 – PRICES\n\nThe price is ten dollars.\n\nAPPENDIX 2 – TERMS\n\n{body}\n"
+    )
+    assert linked(text) == [("Appendix 1", ["APPENDIX 1 –"])]
+
+
+def test_articles_with_letters_and_numbers_inside() -> None:
+    text = (
+        "Article I—Duties\n\nA. Sales.\n\n1. The agent sells.\n\n2. The agent reports.\n\n"
+        "B. Costs.\n\n1. The agent pays.\n\n2. The owner refunds under Article I, Section A.2.\n\n"
+        "Article II—End\n\nA. See Article I, Sections A and B.\n\n"
+        "B. Article I, section B.1 goes on.\n"
+    )
+    assert [found for label, found in linked(text) if label != "I"] == [
+        ["2. The agent"],
+        ["A. Sales.\n\n1"],
+        ["B. Costs.\n\n1"],
+        ["1. The agent"],
+    ]
+
+
+def test_parts_of_a_document_that_is_a_schedule() -> None:
+    text = (
+        "Call-Off Schedule 14 (Service Levels)\n\n1. Terms\n\n1.1 See paragraph 1.2 of Part B of "
+        "this Schedule.\n\nPart A: Levels\n\n1. Levels\n\n1.1 They are high.\n\n"
+        "Part B: Reports\n\n1. Reports\n\n1.1 They are monthly.\n\n1.2 They are short.\n"
+    )
+    assert ("1.2", ["1.2 They are"]) in linked(text)
+
+
+def test_this_schedule_when_no_title_names_it() -> None:
+    text = (
+        "1. Fees\n\n1.1 See paragraph 2.1 of this Schedule 5.1.\n\n2. Law\n\n2.1 It is English.\n"
+    )
+    assert linked(text)[0] == ("2.1", ["2.1 It is En"])
+
+
+def test_the_foregoing_and_the_following_paragraph() -> None:
+    text = (
+        "1. Books.\n(1) The holder keeps books.\n(2) The books of the foregoing paragraph stay.\n"
+        "(3) They are sent as the following paragraph says.\n(4) By post.\n"
+    )
+    assert [found for _, found in linked(text)] == [["(1) The hold"], ["(4) By post."]]
+
+
+def test_new_wording_speaks_for_the_contract_it_goes_into() -> None:
+    text = (
+        "Amendment to the Supply Agreement\n\n1. Change. After clause 9 insert the words "
+        "“The seller may end this if the buyer is late under this clause or under clause 2.”\n"
+        "2. Law. English law applies to this clause.\n"
+    )
+    assert [r.status for r in analyze(text).references] == [*["external"] * 3, "resolved"]

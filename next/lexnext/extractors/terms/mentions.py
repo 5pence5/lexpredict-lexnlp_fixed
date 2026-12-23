@@ -49,7 +49,7 @@ _WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 NOT_IDS = frozenset({"OF", "TO", "BY", "IN", "OR", "AS", "IS", "AT", "ON", "AN", "NO", "IF"})
 _CLAUSE_LABEL = re.compile(
     # "7.f", "4.1.a" and "II.B.1.b", with full stops where others write brackets
-    r"(?P<dotted>(?:\d{1,2}(?:\.\d{1,2})*\.(?:[a-z]|[A-Z](?=\W))|[IVX]{1,5}\.[A-Z])"
+    r"(?P<dotted>(?:\d{1,2}(?:\.\d{1,2})*\.(?:[a-z]|[A-Z](?=\W))|[A-Z]\.\d{1,2}|[IVX]{1,5}\.[A-Z])"
     r"(?:\.(?:\d{1,2}|[a-z]|[ivx]{2,4}|[A-Z]))*)(?![\w(]|\.\w)"
     rf"|(?P<marks>{_MARK}+)"
     r"|(?P<statute>\d{1,3}-\d{3,5}(?:\.\d+)?)(?!\w)"  # Section 5-1401 of a code
@@ -78,6 +78,12 @@ _ONLY_TITLE = re.compile(
     r"|THE[ \t]+SCHEDULE\b)",
     re.MULTILINE,
 )
+_NEIGHBOUR = re.compile(
+    rf"\bthe{_GAP}(?:(?:last|immediately|next){_GAP})?(?P<way>foregoing|preceding|previous|following"
+    rf"|next){_GAP}(?:sub-?)?(?P<word>paragraph|clause|section)(?!\w)",
+    re.IGNORECASE,
+)
+_IN_ARTICLE = re.compile(r"\bArticle\s+[IVXL\d]+,\s+$")  # "Article II, section E"
 _THE_ONLY = re.compile(
     r"\b(?:in|to|of|under|by|with|at|on)\s+the\s+(?P<word>Schedule|Appendix|Annex(?:ure)?)"
     r"(?![\w’'-])(?!\s+(?:[\dA-Z(]|(?:to|of)\s+(?:the|that|such|an?)\b))"
@@ -166,6 +172,7 @@ class Mention:
     of_term: tuple[int, int] | None = None  # "Plants" in "of the definition of Plants"
     outer: bool = False  # it is the container of another mention
     silent: bool = False  # "the Schedule", with no number: a container and nothing more
+    step: int = 0  # -1 for "the foregoing paragraph", 1 for "the following paragraph"
     main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
 
 
@@ -175,7 +182,9 @@ _LOW_NEXT = re.compile(
     r"\.(?P<sep>[ \t\xa0]*(?:,|-|–|\band\b|\bor\b|\bto\b)[ \t\xa0]*)"
     r"(?P<next>[a-z])(?=\.(?:[\s,;)–-]|$))"
 )
-_DOTTED = re.compile(r"(?P<head>\d+(?:\.\d+)*(?=\.[A-Za-z])|[IVX]+(?=\.[A-Z]))(?P<rest>(?:\.\w+)+)")
+_DOTTED = re.compile(
+    r"(?P<head>\d+(?:\.\d+)*(?=\.[A-Za-z])|[IVX]+(?=\.[A-Z])|[A-Z](?=\.\d))(?P<rest>(?:\.\w+)+)"
+)
 
 
 def _clean(label: str) -> str:
@@ -263,7 +272,11 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
         return (m.start(), m.end(), m[0]) if m else None
     if m["letter"] and (
         keyword not in {"part", "recital", "section", "paragraph", "article"}
-        or not (word[0].isupper() or (keyword == "paragraph" and not _is_plural(word)))
+        or not (
+            word[0].isupper()
+            or (keyword == "paragraph" and not _is_plural(word))
+            or _IN_ARTICLE.search(text[max(0, pos - len(word) - 20) : pos - len(word)])
+        )
     ):
         return None
     if m["word"] and not word[0].isupper():
@@ -314,7 +327,11 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
             m = _CLAUSE_LABEL.match(text, at)
             if m is None:
                 return
-            if m["word"] or (m["letter"] and mention.keyword not in {"recital", "part"}):
+            if m["word"] or (
+                m["letter"]
+                and mention.keyword not in {"recital", "part"}
+                and not (plural and last.label.isalpha())
+            ):
                 return
             span, label = m.span(), m[0]
             if m["marks"]:
@@ -471,6 +488,12 @@ def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
             for item in items
         ):
             out.append(Mention(start, m.end("list"), "clause", items))
+    for m in _NEIGHBOUR.finditer(text):
+        i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
+        if i < 0 or spans[i][1] <= m.start("word"):
+            step = 1 if m["way"].lower() in {"following", "next"} else -1
+            word = m["word"].lower()
+            out.append(Mention(m.start("way"), m.end(), word, bare=True, step=step))
     if _ONLY_TITLE.search(text):
         for m in _THE_ONLY.finditer(text):
             word = m["word"].lower().removesuffix("ure")

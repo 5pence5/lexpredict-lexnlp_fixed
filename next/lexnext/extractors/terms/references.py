@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from itertools import zip_longest
@@ -533,6 +534,9 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         return resolver.attachment(mention.keyword, item.label, at)
     if mention.container is not None:
         outer = _outer(resolver, mention.container, at)
+        if not outer.clauses and mention.container.this and box is None:
+            # The document is itself "this Schedule", and has no title that says so.
+            return resolver.numbered(mention.keyword, item.label, at, None)
         if not outer.clauses:
             return Resolution(
                 outer.status if outer.status in {"listed", "missing"} else "missing",
@@ -543,6 +547,8 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         if mention.keyword == "part":
             return resolver.part(item.label, base, only=True)
         head, marks = split_label(item.label)
+        if base.kind == "article" and head.isalpha():  # "Article III, Section D.3.d"
+            return resolver._descend([base], (head, *marks))
         if not head:
             return resolver.bracketed(marks, at, base)
         if base.kind in {"attachment", "part"}:
@@ -749,8 +755,14 @@ def resolve_mentions(
         )
         if mention.blank:
             out.append(blank)
+        elif mention.bare and scopes[id(mention)][0] == "external":
+            out.append(replace(blank, status="external", scope="external"))
         elif mention.bare:
-            if target := _enclosing(outline, here, mention.keyword):
+            if target := (
+                _neighbour(outline, here, mention.step)
+                if mention.step
+                else _enclosing(outline, here, mention.keyword)
+            ):
                 found = replace(blank, status="resolved", targets=(target.id,), confidence=0.9)
                 out.append(found)
         else:
@@ -774,8 +786,13 @@ def _scopes(
     """Decide for each mention, by ``id``, whether it cites this contract or another text."""
     scopes: dict[int, tuple[ReferenceScope, str]] = {}
     amends = _amends(text)
+    # New wording that an amendment quotes speaks for the contract it goes into.
+    quoted = [m.span() for m in _NEW_WORDING.finditer(text)] if amends else []
     for mention in reversed(mentions):
         scope = _scope(text, mention, own, foreign, amends=amends)
+        i = bisect_right(quoted, (mention.start, len(text))) - 1
+        if i >= 0 and mention.start < quoted[i][1]:
+            scope = ("external", scope[1])
         box = mention.container
         if box is not None and id(box) in scopes and box.start > mention.start:
             outer = scopes[id(box)]
@@ -897,9 +914,24 @@ def _relation(text: str, pos: int) -> ReferenceRelation:
     return "refers_to"
 
 
+_NEW_WORDING = re.compile(r"“[^”]{40,6000}”")
+
+
 def _amends(text: str) -> bool:
     """Whether this document changes another one, whose numbers it then cites."""
     return _AMENDING.search(text, 0, 1500) is not None or len(_ORDERS.findall(text)) > 4
+
+
+def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | None:
+    """Find "the foregoing paragraph": the clause beside the one it is written in."""
+    for clause in outline.chain(here):
+        if clause.kind != "clause":
+            return None
+        beside = [c for c in outline.children.get(clause.parent, []) if c.kind == "clause"]
+        at = beside.index(clause) + step if clause in beside else -1
+        if 0 <= at < len(beside):
+            return beside[at]
+    return None
 
 
 def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | None:

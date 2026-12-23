@@ -139,6 +139,28 @@ def _line_start(text: str, pos: int) -> bool:
     return i >= 7 and text[i] in "-_=*" and len(set(text[i - 7 : i + 1])) == 1  # a ruled line
 
 
+def _after_lead(text: str, m: re.Match[str]) -> bool:
+    """Whether a few words of the title stand before it, as in "THIS IS SCHEDULE A TO THE"."""
+    if m["id"] is None:
+        return False
+    line = max(text.rfind("\n", max(0, m.start() - 60), m.start()) + 1, 0)
+    lead = text[line : m.start()]
+    if (
+        not 3 < len(lead) < 50
+        or (line == 0 and m.start() > 50)
+        or not (line == 0 or _blank_line(text, line))
+        or not re.match(r"[ \t]*(?:[A-Z(–—-]|\r?\n|$)", text[m.end() : m.end() + 6])
+    ):
+        return False
+    return (
+        re.fullmatch(r"\s*(?i:this\s+is)\s+", lead) is not None
+        or (m["word"].isupper() and re.search(r"\b(?:19|20)\d\d\s+$", lead) is not None)
+        or re.fullmatch(r"\s*[A-Z][^.;:]*[\s.]?[-–—]\s*", lead) is not None
+        # "Call-Off Schedule 14 (Performance Levels)", the title of the whole document
+        or (m.start() < 200 and re.fullmatch(r"\s*(?:[A-Z][\w-]*\s+){1,4}", lead) is not None)
+    )
+
+
 def _over_part(text: str, pos: int) -> bool:
     """Whether "PART I" is the next line, so that what stands here is a title."""
     return (
@@ -246,8 +268,12 @@ class _Collector:
             boxed = text[max(0, m.start() - 1) : m.start()] == "[" and _line_start(
                 text, m.start() - 1
             )  # "[Appendix 1]" in a form
-            sure = boxed or (
-                m["id"] is not None and _over_part(text, m.end()) and not self._cited(m.start())
+            sure = (
+                boxed
+                or _after_lead(text, m)
+                or (
+                    m["id"] is not None and _over_part(text, m.end()) and not self._cited(m.start())
+                )
             )
             line = sure or _line_start(text, m.start()) or _after_page_number(text, m)
             upper = m["word"].isupper()
@@ -613,6 +639,10 @@ class _Builder:
             if mark.kind == "decimal":
                 self.decimals.setdefault(mark.number, []).append(i)
         self.names: set[str] = set()  # of the attachments at the top
+        titled = [
+            m for m in marks if m.kind == "part" and re.match(r":\s+[A-Z]", text[m.end :][:4])
+        ]
+        self.parted = len(titled) > 1 and _blank_line(text, titled[0].start)
         self.bounds = [i for i, m in enumerate(marks) if m.kind == "attachment"]
 
     def build(self) -> _Node:
@@ -661,6 +691,7 @@ class _Builder:
             and parent is self.root
             and len(self.stack) > 1
             and self.stack[1].kind != "part"
+            and not self.parted
         ):
             return
         if mark.kind == "attachment" and parent is self.root:
@@ -725,6 +756,11 @@ class _Builder:
             if not runs or n > runs[-1].number:
                 self._push(_Node(mark, "clause", article, number=n, style="decimal"))
             return
+        if n == (1,) and mark.line and article is not None and not runs:
+            letter = next((x for x in self.stack if x.parent is article), None)
+            if letter is not None and letter.style == "A.":
+                self._push(_Node(mark, "clause", letter, number=n, style="decimal"))
+                return  # Article III, C., 1.
         if carried is not None and (_succeeds(carried.number, n) or n in {(1,), (1, 1)}):
             self._push(_Node(mark, "clause", article or box, number=n, style="decimal"))
             return
@@ -1099,6 +1135,17 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
                     or (_new_page(text, marks[where[k]]) and _new_page(text, marks[where[k + 1]]))
                 )
                 here = marks[where[k]]
+                if (
+                    j == i + 1
+                    and k == i
+                    and names[k] not in later
+                    and (marks[where[j + 1]].start if j + 1 < len(where) else len(text))
+                    > marks[where[j]].start + 600
+                    and re.search(
+                        r"\S[^\n]*\n\s*\n\s*\S", text[here.end : here.start + gap[where[k]]]
+                    )
+                ):
+                    continue  # a short one before a long one is no list
                 if names[k] not in later and _SHORT_TEXT.search(
                     text[here.end : here.start + gap[where[k]]]
                 ):
