@@ -401,3 +401,22 @@ def test_a_short_form_line_gets_its_type() -> None:
     result = lexnext.extract("Notice Period 3 Months", extractors=["clauses.linear"], locale="en")
     assert [item.kind for item in result] == ["clause.termination"]
     assert result[0].confidence is not None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "  27\n\t   \t GOVERNING LAW\t \t \t\n\t   \t J",
+        "1. Particulars\n\t  Notice period: 3 months \t\r\n \t Rent: \u00a3500  \n",
+        "\t Governing law:\tEngland\u00a0\t",
+    ],
+)
+def test_tabs_around_a_form_line_do_no_harm(text: str) -> None:
+    for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en"):
+        for span in item.evidence:
+            assert text[span.start : span.end] == text[span.start : span.end].strip()
+
+
+def test_a_heading_followed_by_tabs_is_no_form_line() -> None:
+    text = "27\t GOVERNING LAW\t \t \nThis contract"
+    assert form_lines(text, 0, len(text)) == {}
