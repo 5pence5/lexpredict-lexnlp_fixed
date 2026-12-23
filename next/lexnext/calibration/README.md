@@ -60,7 +60,28 @@ Read these limits before relying on it.
 
 Measured on 227 CUAD contracts and tested once on 283 from other companies. See `tools/calibration/README.md`.
 
-RESULTS
+Average gap between stated confidence and how often it was right:
+
+| Claims | Raw score | Here |
+|---|---|---|
+| Clause model | 0.110 | 0.016 |
+| GLiNER | 0.209 | 0.023 |
+| Rules | no score | 0.020 |
+| All, after settling overlaps | | 0.008 |
+| All, each contract type kept out in turn | | 0.015 |
+
+Accepted without a person, at risk 0.1:
+
+| Error limit | Really wrong | Right claims accepted | Really wrong when the type was kept out | Types above the limit |
+|---|---|---|---|---|
+| 5% | 1.7% | 12% | 2.0% | 2 of 23 |
+| 10% | 5.5% | 27% | 5.0% | 2 of 25 |
+| 15% | 5.7% | 27% | 5.3% | 1 of 25 |
+| 20% | 16.6% | 53% | 13.9% | 4 of 25 |
+
+The two-number correction that is usual (Platt scaling) closes the gap for one model's scores about as well: 0.012 and 0.021. The gain here is in telling right from wrong with rules, agreement and types (GLiNER's Brier score falls from 0.185 to 0.102), in handling rules at all, and in the promises.
+
+The promise is for all types together. A single type can be worse: at a 20% limit, 27% of what was accepted in franchise agreements was wrong. A proven limit for the average *unseen* type was out of reach with 25 types, and a 5% limit for every kind separately with 227 contracts.
 
 ## Sources
 
