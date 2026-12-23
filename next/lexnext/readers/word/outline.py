@@ -7,13 +7,15 @@ the numbers themselves, and the indents. They are used in that order of trust.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Final
+from typing import Final, TypeGuard
 
 from lexnext.readers.word.labels import Reading, Shape
 from lexnext.readers.word.numbering import join_labels, strip_period
 
 _SLACK: Final = 120
 """Indents closer than this, in twentieths of a point, count as equal."""
+MAX_DEPTH: Final = 40
+"""Word has nine list levels, so a deeper tree is a mistake or an attack."""
 
 
 @dataclass(slots=True)
@@ -90,7 +92,7 @@ class Outline:
     def place(self, entry: Entry) -> Placement:
         """Work out the parent of a numbered paragraph. Changes nothing."""
         reading = self._read(entry)
-        keep = self._find(entry, reading)
+        keep = min(self._find(entry, reading), MAX_DEPTH)
         parent = self.stack[keep - 1] if keep else self.context
         own = entry.text.strip()
         if (
@@ -158,13 +160,14 @@ class Outline:
 
     def _find(self, entry: Entry, reading: Reading) -> int:
         floor = self._floor()
+        deeper: int | None = None
         if entry.list_id is not None:
-            found = self._by_list(entry, floor)
+            found, deeper = self._by_list(entry, floor)
             if found is not None:
                 return found
-        found = self._by_number(reading, floor)
-        if found is not None:
-            return found
+        for found in (self._by_number(reading, floor), self._by_count(reading, floor), deeper):
+            if found is not None:
+                return found
         found = self._by_shape(entry, reading, floor)
         if found is not None:
             return found
@@ -178,25 +181,29 @@ class Outline:
             return keep
         return self._by_indent(entry, reading, floor)
 
-    def _by_list(self, entry: Entry, floor: int) -> int | None:
+    def _by_list(self, entry: Entry, floor: int) -> tuple[int | None, int | None]:
+        """Put a list item under the level above it, or beside its own level.
+
+        The second result stands in when only deeper items of the list are open.
+        """
         lowest: int | None = None
         for index in range(len(self.stack) - 1, floor - 1, -1):
             item = self.stack[index]
             if item.list_id != entry.list_id:
                 continue
             if item.level < entry.level:
-                return index + 1
+                return index + 1, None
             lowest = index
             if item.level == entry.level:
-                break
+                return index, None
         if lowest is not None:
-            return lowest
+            return None, lowest
         home = self._homes.get(entry.list_id if entry.list_id is not None else -1)
         if home is not None and home[0] == entry.level and entry.readings[0].value[-1:] != (1,):
             for index in range(floor, len(self.stack)):
                 if self.stack[index].node == home[1]:
-                    return index + 1
-        return None
+                    return index + 1, None
+        return None, None
 
     def _by_number(self, reading: Reading, floor: int) -> int | None:
         """Put 2.1 under 2, and beside 2.2."""
@@ -211,6 +218,23 @@ class Outline:
                 return index + 1
             if size == len(reading.value) and item.value[:-1] == reading.value[:-1]:
                 return index
+        # 13.1 ends clause 12, even when clause 13 has no paragraph of its own.
+        for index in range(floor, len(self.stack)):
+            item = self.stack[index]
+            if _is_main(item.shape) and item.value != reading.value[: len(item.value)]:
+                return index
+        return None
+
+    def _by_count(self, reading: Reading, floor: int) -> int | None:
+        """Put clause 3 beside clause 2, even when another list or hand wrote it."""
+        if not _is_main(reading.shape) or len(reading.value) != 1:
+            return None
+        for index in range(len(self.stack) - 1, floor - 1, -1):
+            item = self.stack[index]
+            if _is_main(item.shape) and item.value == (reading.value[0] - 1,):
+                return index
+        if reading.value == (1,) and all(_is_small(item.shape) for item in self.stack[floor:]):
+            return floor  # Parties (1) and (2) or recitals (A) and (B) never hold clause 1.
         return None
 
     def _by_shape(self, entry: Entry, reading: Reading, floor: int) -> int | None:
@@ -239,9 +263,12 @@ class Outline:
         keep = len(self.stack)
         while keep > floor:
             item = self.stack[keep - 1]
-            if not small and keep - 1 == floor and _is_small(item.shape):
-                keep -= 1  # A list of parties, (1) and (2), never holds clause 1.
-                continue
+            if keep - 1 == floor and _is_small(item.shape):
+                beside = abs(item.number_left - entry.number_left) <= _SLACK
+                recital = reading.shape.numeral == "LETTER" and item.shape.numeral == "decimal"
+                if not small or (recital and beside and reading.value[-1:] == (1,)):
+                    keep -= 1  # Parties, (1) and (2), hold neither clause 1 nor recital (A).
+                    continue
             if item.number_left <= entry.number_left + _SLACK or item.shape is None:
                 break
             if item.shape.rank:
@@ -294,7 +321,17 @@ class Outline:
         return keep
 
 
-def _is_small(shape: Shape | None) -> bool:
+def _is_main(shape: Shape | None) -> bool:
+    """Return whether a number looks like that of a main clause, such as ``2.`` or ``2.1``."""
+    return (
+        shape is not None
+        and shape.numeral == "decimal"
+        and not shape.rank
+        and shape.dress not in {"()", ")"}
+    )
+
+
+def _is_small(shape: Shape | None) -> TypeGuard[Shape]:
     """Return whether a number looks like that of a sub-clause, such as ``(a)``."""
     if shape is None or shape.rank:
         return False

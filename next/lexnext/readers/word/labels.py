@@ -41,10 +41,13 @@ _ORDINALS: Final = {
         1,
     )
 }
-_NOT_AFTER: Final = re.compile(
-    r"\s*(?:%|per\s?cent|million|billion|m\b|bn\b|days?\b|months?\b|years?\b|hours?\b|"
-    r"january|february|march|april|may\s+\d|june|july|august|september|october|november|december|"
-    r"januar|februar|märz|mai\s+\d|juni|juli|oktober|dezember)",
+_UNIT: Final = re.compile(
+    r"\s*(?:%|per\s?cent\b|(?:million|billion|m|bn|days?|months?|years?|hours?)\b)"
+)
+"""What follows a plain amount. A title such as ``Hours of work`` begins with a capital."""
+_DATE: Final = re.compile(
+    r"\s*(?:january|february|march|april|may|june|july|august|september|october|november|december|"
+    r"januar|februar|märz|mai|juni|juli|oktober|dezember)\b,?\s*(?:[0-9]|$)",
     re.IGNORECASE,
 )
 _TYPED: Final = re.compile(
@@ -58,16 +61,18 @@ _TYPED: Final = re.compile(
     )""",
     re.VERBOSE,
 )
+_HEADED: Final = re.compile(r"[0-9]{1,2}(?= [^\W\d_])")
 _DIVISION: Final = re.compile(
     rf"(?P<word>{'|'.join(re.escape(w) for w in sorted(_DIVISIONS, key=len, reverse=True))})"
-    r"\s*(?P<number>[0-9]{1,3}(?:\.[0-9]{1,3}){0,5}|[IVXLC]{1,7}|[A-Z])"
-    r"(?P<dot>\.)?(?=\t|\n|\s{2,}|\s*[:.–—-]\s|\s*$)",
+    r"(?:\s*(?P<number>[0-9]{1,3}(?:\.[0-9]{1,3}){0,5})|\s+(?P<letters>[IVXLC]{1,7}|[A-Z]))"
+    r"(?P<dot>\.)?(?:(?=\t|\n|\s{2,}|\s*[:.–—-]\s|\s*$)|(?P<title>(?=\s[^\W\d_])))",
     re.IGNORECASE,
 )
 _ATTACHMENT: Final = re.compile(
     rf"(?:the\s+)?(?:(?P<ordinal>{'|'.join(_ORDINALS)})\s+(?:schedule)"
     rf"|(?P<word>{ATTACHMENT_WORDS})"
-    r"(?:\s*(?:no\.?|nr\.?)?\s*(?P<number>[0-9]{1,3}(?:[.-][0-9A-Z]{1,3})?[A-Z]?|[IVXLC]{1,7}|[A-Z]{1,2}))?"
+    r"(?:\s*(?:(?:no\.?|nr\.?)\s*)?(?P<number>[0-9]{1,3}(?:[.-][0-9A-Z]{1,3})?[A-Z]?)"
+    r"|\s+(?:(?:no\.?|nr\.?)\s*)?(?P<letters>[IVXLC]{1,7}|([A-Z])\5?))?"
     r")(?![\w])",
     re.IGNORECASE,
 )
@@ -148,30 +153,50 @@ def dress_of(text: str) -> str:
     return "." if text.endswith(".") else ""
 
 
-def read_typed(text: str) -> TypedLabel | None:
-    """Find a hand-typed number at the start of a paragraph."""
-    match = _TYPED.match(text)
+def _word(text: str) -> str:
+    """Return a matched word as the tables spell it, also with a Turkish i."""
+    return text.lower().replace("i\u0307", "i").replace("ı", "i").replace("ſ", "s")
+
+
+def read_typed(text: str, *, strong: bool = False, heading: bool = False) -> TypedLabel | None:
+    """Find a hand-typed number at the start of a paragraph.
+
+    ``strong`` says that the paragraph looks like a title. ``Section 1.1 Scope`` is then a clause
+    and not the beginning of a sentence about one. ``heading`` says that it is one by its style,
+    so that ``1 Definitions`` counts too.
+    """
+    match = _TYPED.match(text) or (_HEADED.match(text) if heading else None)
     if match is None:
-        return _read_division(text)
+        return _read_division(text, strong=strong)
     label = match[0]
-    if match.lastgroup is None or _NOT_AFTER.match(text, match.end()):
+    if _UNIT.match(text, match.end()) or _DATE.match(text, match.end()):
         return None
-    if match["dotted"]:
+    if match.re is _TYPED and match["dotted"]:
         numbers = tuple(int(part) for part in label.strip(".").split("."))
-        if len(numbers) == 3 and (numbers[2] > 99 or label[-1] == "."):
-            return None  # Looks like a date.
+        if len(numbers) == 3 and _is_date(label, numbers):
+            return None
         shape = Shape("decimal", dress_of(label), len(numbers))
         return TypedLabel(match.end(), (Reading(shape, numbers),))
     readings = _single_readings(label.strip("()."), dress_of(label))
     return TypedLabel(match.end(), readings) if readings else None
 
 
-def _read_division(text: str) -> TypedLabel | None:
+def _is_date(label: str, numbers: tuple[int, ...]) -> bool:
+    """Return whether this is ``01.02.24`` or ``31.12.99``, and not a clause such as ``2.1.3``."""
+    padded = any(part[:1] == "0" for part in label.split("."))
+    return padded or (numbers[2] > 60 and numbers[0] <= 31 and numbers[1] <= 12)
+
+
+def _read_division(text: str, *, strong: bool) -> TypedLabel | None:
     match = _DIVISION.match(text)
     if match is None or not (match["word"][0].isupper() or match["word"] == "§"):
         return None
-    rank = _DIVISIONS[match["word"].lower()]
-    number = match["number"]
+    if match["title"] is not None and not strong:
+        return None
+    rank = _DIVISIONS.get(_word(match["word"]))
+    if rank is None:
+        return None
+    number = match["number"] or match["letters"]
     dress = "." if match["dot"] else ""
     if "." in number:
         numbers = tuple(int(part) for part in number.split("."))
@@ -188,7 +213,7 @@ def _read_division(text: str) -> TypedLabel | None:
 def division_rank(label: str) -> int:
     """Return the rank of the word in a number such as ``Article 1``, or 0."""
     word = re.match(r"\s*([^\W\d_]+\.?|§)", label)
-    return _DIVISIONS.get(word[1].lower(), 0) if word else 0
+    return _DIVISIONS.get(_word(word[1]), 0) if word else 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -206,9 +231,10 @@ def read_attachment(text: str) -> AttachmentTitle | None:
     if match is None or not text[match.start()].isupper():
         return None
     if match["ordinal"]:
-        return AttachmentTitle(match.end(), "schedule", (_ORDINALS[match["ordinal"].lower()],))
-    word = match["word"].lower()
-    number = match["number"]
+        place = _ORDINALS.get(_word(match["ordinal"]))
+        return AttachmentTitle(match.end(), "schedule", (place,)) if place else None
+    word = _word(match["word"])
+    number = match["number"] or match["letters"]
     if number is None:
         return AttachmentTitle(match.end(), word, ())
     if number.islower():

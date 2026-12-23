@@ -8,7 +8,7 @@ from typing import Final, Literal
 
 from lexnext.readers.word.numbering import LEVELS, Counters, ListItem, Numbering
 from lexnext.readers.word.numformat import format_number
-from lexnext.readers.word.properties import EMPTY, ParagraphProperties, Styles
+from lexnext.readers.word.properties import EMPTY, PLAIN, ParagraphProperties, Styles
 from lexnext.readers.word.story import (
     BlockItem,
     Cell,
@@ -21,6 +21,9 @@ from lexnext.readers.word.story import (
     Row,
     Table,
     Text,
+    is_range,
+    range_marks,
+    raw_text,
 )
 
 type Revisions = Literal["final", "original", "all"]
@@ -31,6 +34,8 @@ _GONE: Final = {
     "original": frozenset({"insert", "move_to"}),
     "all": frozenset[str](),
 }
+_FILLING: Final = frozenset({"note", "picture", "textbox", "list_number"})
+NOWHERE: Final = Place("", -1, -1, 0)
 _BUILT_IN: Final = {
     "NUMBERDEFAULT": (
         ("decimal", ")"), ("lowerLetter", ")"), ("lowerRoman", ")"), ("decimal", "()"),
@@ -65,15 +70,16 @@ class Line:
     mark_hidden: bool = False
     gone: bool = False
     """Whether the paragraph was deleted. Only happens when all changes are shown."""
+    filled: bool = False
+    """Whether the paragraph holds anything that prints or takes up space."""
+    ghost: bool = False
+    """Whether nothing of the paragraph is left but what must be remembered about it."""
     inline_numbers: dict[int, str] = field(default_factory=dict)
     """Numbers of ``LISTNUM`` and similar fields, by the id of their mark."""
 
     def is_empty(self) -> bool:
         """Return whether the paragraph holds nothing at all."""
-        return not any(
-            isinstance(item, Text) or item.kind in {"note", "picture", "textbox", "list_number"}
-            for item in self.items
-        )
+        return not self.filled
 
     def has_visible_text(self) -> bool:
         """Return whether any text prints."""
@@ -101,6 +107,23 @@ class Grid:
     rows: list[tuple[Row, list[GridCell] | None]]
     """The cells are ``None`` for a row that is not in this view."""
     indent: int = 0
+    lost: dict[int, list[Mark]] = field(default_factory=dict)
+    """For each row, what must be remembered about cells that are not in this view."""
+
+    def is_gone(self) -> bool:
+        """Return whether no row is in this view."""
+        return all(cells is None for _, cells in self.rows)
+
+
+def _remains(items: list[BlockItem], changes: tuple[Change, ...]) -> list[Mark]:
+    """Return marks for content that is not shown. Without changes, it is merely covered."""
+    out = range_marks(items)
+    text = "\n".join(line for line in raw_text(items) if line)
+    if text and changes:
+        out.append(Mark("removed", Text(text, NOWHERE, PLAIN, changes)))
+    elif text:
+        out.append(Mark("hidden", text))
+    return out
 
 
 def is_gone(changes: tuple[Change, ...], revisions: Revisions) -> bool:
@@ -143,12 +166,10 @@ class View:
             if isinstance(item, Table):
                 if waiting is not None:
                     # A deleted paragraph mark cannot join its text to a table.
-                    if not waiting.is_empty():
-                        out.append(waiting)
+                    out.append(waiting)
+                    waiting.ghost = waiting.is_empty()
                     waiting = None
-                grid = self._show_table(item)
-                if any(cells is not None for _, cells in grid.rows):
-                    out.append(grid)
+                out.append(self._show_table(item))
                 continue
             line = self._show_paragraph(item)
             if waiting is not None:
@@ -158,20 +179,21 @@ class View:
                 waiting = line
             else:
                 out.append(line)
-        if waiting is not None and not waiting.is_empty():
+        if waiting is not None:
             out.append(waiting)
+            waiting.ghost = waiting.is_empty()
         return out
 
     def _merge(self, first: Line, second: Line) -> Line:
         """Join two paragraphs whose dividing mark is not in this view."""
         keep_first = not first.is_empty() and self._revisions == "final"
         base = first if keep_first else second
-        return replace(
-            base,
-            items=[*first.items, *second.items],
-            sources=[*first.sources, *second.sources],
-            mark_hidden=second.mark_hidden,
-        )
+        first.items.extend(second.items)  # In place, because redlines can join thousands.
+        first.sources.extend(second.sources)
+        base.items, base.sources = first.items, first.sources
+        base.mark_hidden = second.mark_hidden
+        base.filled = first.filled or second.filled
+        return base
 
     def _show_paragraph(self, item: Paragraph) -> Line:
         direct = item.properties
@@ -180,8 +202,9 @@ class View:
         style = self._styles.get(direct.style) or self._styles.get(self._styles.default_style)
         base = style.paragraph if style else EMPTY
         gone = self._revisions == "all" and is_gone(item.mark_changes, "final")
+        items = self._visible(item.items)
         return Line(
-            items=self._visible(item.items),
+            items=items,
             properties=replace(direct, style=style.id if style else None)
             .over(base)
             .over(self._styles.default_paragraph),
@@ -191,6 +214,7 @@ class View:
             style_id=style.id if style else None,
             mark_hidden=bool(item.mark_look.hidden),
             gone=gone,
+            filled=any(isinstance(i, Text) or i.kind in _FILLING for i in items),
         )
 
     def _visible(self, items: list[Item]) -> list[Item]:
@@ -206,23 +230,38 @@ class View:
                     out.append(item)
             elif isinstance(item, Text):
                 out.append(Mark("removed", item))
+            elif is_range(item):
+                out.append(item)
+            elif item.kind == "note":
+                out.append(Mark("removed_note", item.value, item.changes))
+            elif item.kind == "textbox" and isinstance(item.value, list):
+                out.extend(_remains(item.value, item.changes))
         return out
 
     def _show_table(self, table: Table) -> Grid:
         rows: list[tuple[Row, list[GridCell] | None]] = []
+        grid = Grid(rows, table.indent)
         open_cells: dict[int, GridCell] = {}
         for row in table.rows:
             if is_gone(row.changes, self._revisions):
                 rows.append((row, None))
+                for cell in row.cells:
+                    if cell.merge != "continue":
+                        open_cells.pop(cell.column, None)
                 continue
             cells: list[GridCell] = []
+            lost: list[Mark] = []
             for cell in row.cells:
                 if is_gone(cell.changes, self._revisions):
+                    lost.extend(_remains(cell.items, cell.changes))
+                    if cell.merge != "continue":
+                        open_cells.pop(cell.column, None)
                     continue
                 above = open_cells.get(cell.column)
                 if cell.merge == "continue" and above is not None:
                     above.rows += 1
                     cells.append(GridCell([], cell, 0))
+                    lost.extend(_remains(cell.items, ()))
                     continue
                 shown = GridCell(self._show(cell.items), cell)
                 if cell.merge is None:
@@ -231,7 +270,8 @@ class View:
                     open_cells[cell.column] = shown
                 cells.append(shown)
             rows.append((row, cells))
-        return Grid(rows, table.indent)
+            grid.lost[len(rows) - 1] = lost
+        return grid
 
     def _number(self, shown: list[Shown], counters: StoryCounters) -> None:
         previous: Line | None = None
@@ -241,6 +281,8 @@ class View:
                 for _, cells in item.rows:
                     for cell in cells or ():
                         self._number(cell.lines, counters)
+                continue
+            if item.ghost:
                 continue
             counters.count(item)
             if previous is not None and not item.properties.new_page:
@@ -272,6 +314,8 @@ class StoryCounters:
         num_id = properties.num_id
         level = properties.level or 0
         definition = None
+        if num_id:
+            level = self._numbering.fit(num_id, level)
         if num_id and 0 <= level < LEVELS:
             definition = self._numbering.level(num_id, level)
         self._place(line, direct, definition)
@@ -361,6 +405,6 @@ def _built_in_label(name: str, level: int, value: int) -> str:
 
 
 __all__ = [
-    "Grid", "GridCell", "Line", "Place", "Revisions", "Shown", "StoryCounters", "View",
+    "NOWHERE", "Grid", "GridCell", "Line", "Place", "Revisions", "Shown", "StoryCounters", "View",
      "is_gone",
 ]  # fmt: skip

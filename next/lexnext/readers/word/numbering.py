@@ -88,6 +88,8 @@ class _Abstract:
     levels: dict[int, Level] = field(default_factory=dict)
     style_link: str | None = None
     name: str | None = None
+    single: bool = False
+    """Whether the list has only one level, whatever its paragraphs ask for."""
 
 
 @dataclass(slots=True)
@@ -106,11 +108,11 @@ def _read_level(element: ET.Element) -> Level:
     if declared is not None:
         format_name = declared.get("w_val", "decimal")
         if format_name == "custom":
-            format_name = "custom:" + declared.get("w_format", "")
+            format_name = "custom:" + declared.get("w_format", "")[:100]
     text_element = element.find("w_lvlText")
     text = ""
     if text_element is not None and text_element.get("w_null", "0") in {"0", "false", "off"}:
-        text = text_element.get("w_val", "")
+        text = text_element.get("w_val", "")[:_MAX_LABEL]
     suffix = element.find("w_suff")
     style = element.find("w_pStyle")
     return Level(
@@ -151,7 +153,8 @@ class Numbering:
         self._nums: dict[int, _Num] = {}
         if root is not None:
             self._read(root)
-        self._resolved: dict[int, _Abstract] = {}
+        self._resolved: dict[int, _Abstract | None] = {}
+        self._names: dict[str, int] | None = None
 
     def _read(self, root: ET.Element) -> None:
         for element in root.findall("w_abstractNum"):
@@ -167,6 +170,8 @@ class Numbering:
             abstract.style_link = None if link is None else link.get("w_val")
             name = element.find("w_name")
             abstract.name = None if name is None else name.get("w_val")
+            kind = element.find("w_multiLevelType")
+            abstract.single = kind is not None and kind.get("w_val") == "singleLevel"
             self._abstracts[identifier] = abstract
         for element in root.findall("w_num"):
             identifier = to_int(element.get("w_numId"))
@@ -188,9 +193,8 @@ class Numbering:
 
     def _abstract(self, identifier: int) -> _Abstract | None:
         """Return a list definition, following links to a numbering style."""
-        found = self._resolved.get(identifier)
-        if found is not None:
-            return found
+        if identifier in self._resolved:
+            return self._resolved[identifier]
         seen = {identifier}
         abstract = self._abstracts.get(identifier)
         while abstract is not None and not abstract.levels and abstract.style_link:
@@ -198,10 +202,12 @@ class Numbering:
             num = self._nums.get(style.paragraph.num_id or 0) if style else None
             if num is None or num.abstract in seen:
                 break
+            if num.abstract in self._resolved:
+                abstract = self._resolved[num.abstract]
+                break
             seen.add(num.abstract)
             abstract = self._abstracts.get(num.abstract)
-        if abstract is not None:
-            self._resolved[identifier] = abstract
+        self._resolved.update(dict.fromkeys(seen, abstract))
         return abstract
 
     def list_id(self, num_id: int) -> int | None:
@@ -211,11 +217,24 @@ class Numbering:
 
     def named(self, name: str) -> int | None:
         """Return the first ``numId`` whose list has this name, for ``LISTNUM`` fields."""
-        for num_id, num in self._nums.items():
-            abstract = self._abstracts.get(num.abstract)
-            if abstract is not None and abstract.name and abstract.name.lower() == name.lower():
-                return num_id
-        return None
+        if self._names is None:
+            self._names = {}
+            for num_id, num in self._nums.items():
+                abstract = self._abstracts.get(num.abstract)
+                if abstract is not None and abstract.name:
+                    self._names.setdefault(abstract.name.lower(), num_id)
+        return self._names.get(name.lower())
+
+    def fit(self, num_id: int, index: int) -> int:
+        """Return the level that a paragraph really gets.
+
+        A list made with a single level puts everything there. Word on the Mac printed so.
+        """
+        num = self._nums.get(num_id)
+        abstract = None if num is None else self._abstract(num.abstract)
+        if num is None or abstract is None or not abstract.single:
+            return index
+        return index if index in abstract.levels or index in num.levels else 0
 
     def level(self, num_id: int, index: int) -> Level | None:
         """Return a level as this ``numId`` shows it."""

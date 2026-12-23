@@ -23,6 +23,10 @@ type Source = str | os.PathLike[str] | bytes | bytearray | memoryview | BinaryIO
 
 MAX_PART_BYTES: Final = 256 * 1024 * 1024
 MAX_TOTAL_BYTES: Final = 512 * 1024 * 1024
+MAX_TAGS: Final = 6_000_000
+"""Tags in one part. Each costs far more memory than its bytes in the file."""
+_METHODS: Final = frozenset({zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED})
+"""The only ways to pack that Word uses. The others can unpack without a bound."""
 _CHUNK: Final = 1 << 20
 _OLE_MAGIC: Final = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _RELS: Final = "{http://schemas.openxmlformats.org/package/2006/relationships}"
@@ -31,6 +35,7 @@ _RELS: Final = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 _PREFIXES: Final = {
     "http://schemas.openxmlformats.org/wordprocessingml/2006/main": "w_",
     "http://purl.oclc.org/ooxml/wordprocessingml/main": "w_",
+    "http://schemas.microsoft.com/office/word/2006/wordml": "w_",  # Text boxes of strict files.
     "http://schemas.openxmlformats.org/officeDocument/2006/relationships": "r_",
     "http://purl.oclc.org/ooxml/officeDocument/relationships": "r_",
     "http://schemas.openxmlformats.org/officeDocument/2006/math": "m_",
@@ -72,6 +77,9 @@ class Package:
             raise WordReadError("word.not_a_zip", "the file is not a .docx file") from error
         self._names = {_part_key(info.filename): info for info in self._zip.infolist()}
         self._budget = MAX_TOTAL_BYTES
+        self._links: dict[str, list[Relationship]] = {}
+        self.has_damaged_links = False
+        """Whether the links of some part could not be read, so that content may be missing."""
         self.main = self._find_main()
 
     def _find_main(self) -> str:
@@ -82,6 +90,11 @@ class Package:
             return "word/document.xml"
         raise WordReadError("word.no_document", "the file holds no Word document")
 
+    @staticmethod
+    def key(name: str) -> str:
+        """Return the form of a part name that is the same for all its spellings."""
+        return _part_key(name)
+
     def has(self, name: str) -> bool:
         """Return whether a part exists. Names are compared without regard to case."""
         return _part_key(name) in self._names
@@ -91,6 +104,8 @@ class Package:
         info = self._names.get(_part_key(name))
         if info is None:
             raise WordReadError("word.missing_part", "a part of the file is missing")
+        if info.compress_type not in _METHODS:
+            raise WordReadError("word.unreadable_zip", "the file uses zip features Word does not")
         limit = min(MAX_PART_BYTES, self._budget)
         pieces: list[bytes] = []
         size = 0
@@ -101,11 +116,13 @@ class Package:
                     if size > limit:
                         raise WordReadError("word.too_large", "the file unpacks to too much data")
                     pieces.append(piece)
-        except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as error:
+        except WordReadError:
+            raise
+        except (zipfile.BadZipFile, zlib.error, EOFError, OSError, ValueError) as error:
             raise WordReadError("word.damaged", "a part of the file is damaged") from error
         except (RuntimeError, NotImplementedError) as error:
             raise WordReadError(
-                "word.unreadable_zip", "the file uses zip features that Word does not"
+                "word.unreadable_zip", "the file uses zip features Word does not"
             ) from error
         self._budget -= size
         return b"".join(pieces)
@@ -116,6 +133,19 @@ class Package:
 
     def relationships(self, part: str) -> list[Relationship]:
         """Return the relationships of a part. The empty name means the whole file."""
+        found = self._links.get(part)
+        if found is None:
+            try:
+                found = self._read_links(part)
+            except WordReadError as error:
+                if not part or error.code in {"word.too_large", "word.doctype"}:
+                    raise
+                self.has_damaged_links = True
+                found = []
+            self._links[part] = found
+        return found
+
+    def _read_links(self, part: str) -> list[Relationship]:
         folder, base = posixpath.split(part)
         name = posixpath.join(folder, "_rels", base + ".rels")
         if not self.has(name):
@@ -134,6 +164,8 @@ class Package:
 
 def parse_xml(data: bytes) -> ET.Element:
     """Parse XML that may be hostile."""
+    if data.count(b"<") > MAX_TAGS:
+        raise WordReadError("word.too_large", "the file holds too many elements")
     _refuse_doctype(data)
     try:
         root = ET.fromstring(data)  # noqa: S314 - declarations were refused above

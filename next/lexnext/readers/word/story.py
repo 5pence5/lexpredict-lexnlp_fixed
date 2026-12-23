@@ -51,8 +51,17 @@ _SYMBOL_FONTS: Final = {
         0xDE: "⇒"},
 }  # fmt: skip
 _FIELD_WORDS: Final = re.compile(r'"((?:[^"\\]|\\.)*)"?|(\\[^\s"])|([^\s"\\]\S*)|(\\)')
+_RANGES: Final = {
+    "w_bookmarkStart": "bookmark_start",
+    "w_bookmarkEnd": "bookmark_end",
+    "w_commentRangeStart": "comment_start",
+    "w_commentRangeEnd": "comment_end",
+}
+_RANGE_KINDS: Final = frozenset({*_RANGES.values(), "comment_ref"})
 _CONTENTS: Final = frozenset({"TOC", "TOA", "INDEX"})
 MAX_NESTING: Final = 120
+MAX_OPEN_FIELDS: Final = 100
+_MAX_CODE: Final = 4000
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,6 +107,10 @@ class Field:
     tick: bool | None = None
     choice: str | None = None
     words: tuple[str, ...] = ()
+    simple: bool = False
+    """Whether it is one element, which no separate end mark can close."""
+    source: int = 0
+    """The identity of the element that begins it."""
 
     @property
     def name(self) -> str:
@@ -127,9 +140,14 @@ class Field:
         """Split the code into words once it is complete."""
         self.words = tuple(
             quoted or switch or word or slash
-            for quoted, switch, word, slash in _FIELD_WORDS.findall(self.code[:4000])
+            for quoted, switch, word, slash in _FIELD_WORDS.findall(self.code[:_MAX_CODE])
             if quoted or switch or word or slash
         )
+
+    def add(self, code: str) -> None:
+        """Add to the code. Real ones are short."""
+        if len(self.code) < _MAX_CODE:
+            self.code += code[:_MAX_CODE]
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,15 +216,43 @@ def _control_properties(element: ET.Element) -> tuple[str | None, bool]:
     return next(filter(None, names), None), bool(is_on(properties.find("w_showingPlcHdr")))
 
 
-def _mark_control(element: ET.Element, items: list[BlockItem]) -> None:
-    """Mark where a control around whole paragraphs begins and ends."""
-    if not items or not isinstance(first := items[0], Paragraph):
-        return
-    if not isinstance(last := items[-1], Paragraph):
-        return
-    key = object()
-    first.items.insert(0, Mark("control_start", (key, *_control_properties(element))))
-    last.items.append(Mark("control_end", key))
+def _range_mark(element: ET.Element, changes: tuple[Change, ...]) -> Mark | None:
+    """Read the start or end of a bookmark or comment range."""
+    kind = _RANGES.get(element.tag)
+    if kind is None:
+        return None
+    if kind.startswith("comment"):
+        return Mark(kind, element.get("w_id", ""), changes)
+    return Mark(kind, (element.get("w_id", ""), element.get("w_name", "")), changes)
+
+
+def raw_text(items: list[BlockItem]) -> list[str]:
+    """Return the text of each paragraph, whatever changes it carries."""
+    out: list[str] = []
+    for item in items:
+        if isinstance(item, Table):
+            for row in item.rows:
+                out.extend(line for cell in row.cells for line in raw_text(cell.items))
+        else:
+            out.append("".join(i.text for i in item.items if isinstance(i, Text)))
+    return out
+
+
+def range_marks(items: list[BlockItem]) -> list[Mark]:
+    """Return the marks that must survive when the text around them does not."""
+    out: list[Mark] = []
+    for item in items:
+        if isinstance(item, Table):
+            for row in item.rows:
+                out.extend(mark for cell in row.cells for mark in range_marks(cell.items))
+        else:
+            out.extend(i for i in item.items if isinstance(i, Mark) and is_range(i))
+    return out
+
+
+def is_range(mark: Mark) -> bool:
+    """Return whether a mark belongs to a bookmark or a comment."""
+    return mark.kind in _RANGE_KINDS
 
 
 def _pick(element: ET.Element) -> ET.Element | None:
@@ -243,6 +289,14 @@ class StoryReader:
         self._paragraphs = {id(p): i for i, p in enumerate(root.iter("w_p"))}
         self._runs = {id(r): i for i, r in enumerate(root.iter("w_r"))}
         self._fields: list[Field] = []
+        self._extra_fields = 0
+        """Fields that are not followed, because too many are open around them."""
+        self._broken: set[int] = set()
+        """Fields that begin and never end."""
+        self._held: list[Mark] = []
+        self._last: Paragraph | None = None
+        self._listed = False
+        """Whether text of a table of contents was seen in this paragraph."""
         self._looks: dict[tuple[str | None, str | None, Look], Look] = {}
         self._style: str | None = None
         self._paragraph = 0
@@ -251,10 +305,54 @@ class StoryReader:
     # Blocks
 
     def blocks(self, container: ET.Element) -> list[BlockItem]:
-        """Read the paragraphs and tables in an element."""
+        """Read the paragraphs and tables of a story."""
+        self._broken.clear()
+        out = self._story(container)
+        if self._broken:
+            # A field without an end would hide the rest of the story. Read it as plain text.
+            self._report("word.unclosed_field")
+            out = self._story(container)
+        return out
+
+    def _story(self, container: ET.Element) -> list[BlockItem]:
+        """Read a story, or a text box, with fields and marks of its own."""
+        outer = (self._fields, self._extra_fields, self._held, self._last, self._listed)
+        self._fields, self._extra_fields, self._held, self._last = [], 0, [], None
         out: list[BlockItem] = []
         self._blocks(container, out, ())
+        self._broken.update(found.source for found in self._fields)
+        if self._last is not None:
+            self._last.items.extend(self._held)
+        self._fields, self._extra_fields, self._held, self._last, self._listed = outer
         return out
+
+    # Marks between paragraphs
+
+    def _hold(self, mark: Mark) -> None:
+        """Keep a mark for the start of the next paragraph."""
+        self._held.append(mark)
+
+    def _end(self, mark: Mark) -> None:
+        """Put a mark at the end of the paragraph before it."""
+        if self._last is None or self._held:
+            self._held.append(mark)
+        else:
+            self._last.items.append(mark)
+
+    def _between(self, element: ET.Element, changes: tuple[Change, ...]) -> None:
+        """Keep a bookmark or comment range that begins or ends between paragraphs."""
+        mark = _range_mark(element, changes)
+        if mark is None:
+            return
+        if mark.kind.endswith("_start"):
+            self._hold(mark)
+        else:
+            self._end(mark)
+
+    def _begin_control(self, element: ET.Element) -> Mark:
+        key = object()
+        self._hold(Mark("control_start", (key, *_control_properties(element))))
+        return Mark("control_end", key)
 
     def _enter(self) -> bool:
         """Go one level deeper, unless the file nests deeper than any real one does."""
@@ -280,9 +378,9 @@ class StoryReader:
             elif tag == "w_sdt":
                 content = child.find("w_sdtContent")
                 if content is not None:
-                    begin = len(out)
+                    end = self._begin_control(child)
                     self._blocks(content, out, changes)
-                    _mark_control(child, out[begin:])
+                    self._end(end)
             elif tag in _CHANGES:
                 self._blocks(child, out, (*changes, _change(child)))
             elif tag in _THROUGH:
@@ -291,6 +389,8 @@ class StoryReader:
                 chosen = _pick(child)
                 if chosen is not None:
                     self._blocks(chosen, out, changes)
+            elif tag in _RANGES:
+                self._between(child, changes)
             elif tag == "w_altChunk":
                 self._report("word.embedded_document")
             elif tag == "w_subDoc":
@@ -299,12 +399,14 @@ class StoryReader:
 
     def _read_paragraph(self, element: ET.Element, changes: tuple[Change, ...]) -> Paragraph:
         outer = (self._style, self._paragraph)
+        self._listed = False
         properties = element.find("w_pPr")
         read = read_paragraph_properties(properties)
         self._style = read.style if self._styles.get(read.style) else self._styles.default_style
         self._paragraph = self._paragraphs[id(element)]
         in_contents = self._in_contents()
-        paragraph = Paragraph(self._part, self._paragraph, [], read, in_contents=in_contents)
+        held, self._held = self._held, []
+        paragraph = Paragraph(self._part, self._paragraph, [*held], read)
         if properties is not None:
             mark = properties.find("w_rPr")
             paragraph.mark_look = self._look(mark)
@@ -317,14 +419,9 @@ class StoryReader:
             paragraph.mark_look = self._look(None)
             paragraph.mark_changes = changes
         self._inline(element, paragraph.items, changes)
-        paragraph.in_contents = (
-            in_contents
-            or self._in_contents()
-            or any(
-                isinstance(i, Mark) and isinstance(i.value, Field) and i.value.name in _CONTENTS
-                for i in paragraph.items
-            )
-        )
+        has_text = any(isinstance(item, Text) for item in paragraph.items)
+        paragraph.in_contents = self._listed if has_text else in_contents
+        self._last = paragraph
         self._style, self._paragraph = outer
         return paragraph
 
@@ -355,7 +452,11 @@ class StoryReader:
             elif child.tag == "w_sdt":
                 content = child.find("w_sdtContent")
                 if content is not None:
+                    end = self._begin_control(child)
                     self._rows(content, rows, changes)
+                    self._end(end)
+            elif child.tag in _RANGES:
+                self._between(child, changes)
             elif child.tag in _THROUGH:
                 self._rows(child, rows, changes)
         self._depth -= 1
@@ -367,7 +468,9 @@ class StoryReader:
             if child.tag == "w_tc":
                 properties = child.find("w_tcPr")
                 span = max(1, min(int_child(properties, "w_gridSpan") or 1, 1000))
-                cell = Cell(self.blocks(child), column, span)
+                content: list[BlockItem] = []
+                self._blocks(child, content, ())
+                cell = Cell(content, column, span)
                 if properties is not None:
                     merge = properties.find("w_vMerge")
                     if merge is not None:
@@ -388,11 +491,13 @@ class StoryReader:
                 row.cells.append(cell)
                 column += span
             elif child.tag == "w_sdt":
-                content = child.find("w_sdtContent")
-                if content is not None:
-                    begin = len(row.cells)
-                    column = self._cells(content, row, column)
-                    _mark_control(child, [i for cell in row.cells[begin:] for i in cell.items])
+                inner = child.find("w_sdtContent")
+                if inner is not None:
+                    end = self._begin_control(child)
+                    column = self._cells(inner, row, column)
+                    self._end(end)
+            elif child.tag in _RANGES:
+                self._between(child, ())
             elif child.tag in _THROUGH:
                 column = self._cells(child, row, column)
         self._depth -= 1
@@ -426,12 +531,8 @@ class StoryReader:
                 chosen = _pick(child)
                 if chosen is not None:
                     self._inline(chosen, out, changes)
-            elif tag in {"w_bookmarkStart", "w_bookmarkEnd"}:
-                kind = "bookmark_start" if tag == "w_bookmarkStart" else "bookmark_end"
-                out.append(Mark(kind, (child.get("w_id", ""), child.get("w_name", "")), changes))
-            elif tag in {"w_commentRangeStart", "w_commentRangeEnd"}:
-                kind = "comment_start" if tag == "w_commentRangeStart" else "comment_end"
-                out.append(Mark(kind, child.get("w_id", ""), changes))
+            elif (mark := _range_mark(child, changes)) is not None:
+                out.append(mark)
             elif tag in {"m_oMath", "m_oMathPara"}:
                 self._formula(child, out, changes)
         self._depth -= 1
@@ -455,11 +556,13 @@ class StoryReader:
     def _simple_field(
         self, element: ET.Element, out: list[Item], changes: tuple[Change, ...]
     ) -> None:
-        found = Field(element.get("w_instr", ""), result=True, shown=True)
+        found = Field(element.get("w_instr", ""), result=True, shown=True, simple=True)
         found.settle()
         self._fields.append(found)
         out.append(Mark("field_start", found, changes))
         self._inline(element, out, changes)
+        while self._fields[-1] is not found:  # Fields that begin inside it and do not end there.
+            self._broken.add(self._fields.pop().source)
         self._end_field(out, changes, Place(self._part, self._paragraph, -1, 0), PLAIN)
 
     def _showing(self) -> bool:
@@ -495,6 +598,21 @@ class StoryReader:
         run: int,
         offset: int,
     ) -> int:
+        if not self._enter():
+            return offset
+        offset = self._read_run(element, out, changes, look, run, offset)
+        self._depth -= 1
+        return offset
+
+    def _read_run(
+        self,
+        element: ET.Element,
+        out: list[Item],
+        changes: tuple[Change, ...],
+        look: Look,
+        run: int,
+        offset: int,
+    ) -> int:
         for child in element:
             tag = child.tag
             text = None
@@ -512,7 +630,7 @@ class StoryReader:
                 text = _symbol(child)
             elif tag in {"w_instrText", "w_delInstrText"}:
                 if self._fields and not self._fields[-1].result:
-                    self._fields[-1].code += child.text or ""
+                    self._fields[-1].add(child.text or "")
             elif tag == "w_fldChar":
                 self._field_char(child, out, changes, Place(
                     self._part, self._paragraph, run, offset), look)  # fmt: skip
@@ -548,20 +666,19 @@ class StoryReader:
     def _mark_shown(self) -> None:
         for item in self._fields:
             item.shown = True
+        self._listed = self._listed or self._in_contents()
 
     def _feed_code(self, text: str) -> None:
         """Add the result of a nested field to the code around it."""
         for item in reversed(self._fields):
             if not item.result:
-                item.code += text
+                item.add(text)
                 return
 
     def _drawing(self, element: ET.Element, out: list[Item], changes: tuple[Change, ...]) -> None:
         boxes = _text_boxes(element)
         for box in boxes:
-            fields, self._fields = self._fields, []
-            content = self.blocks(box)
-            self._fields = fields
+            content = self._story(box)
             if content:
                 out.append(Mark("textbox", content, changes))
         if not boxes:
@@ -577,10 +694,17 @@ class StoryReader:
     ) -> None:
         kind = element.get("w_fldCharType")
         if kind == "begin":
-            found = Field()
+            if id(element) in self._broken:
+                return
+            if len(self._fields) >= MAX_OPEN_FIELDS:
+                self._extra_fields += 1
+                return
+            found = Field(source=id(element))
             _read_form(element, found)
             self._fields.append(found)
-        elif not self._fields:
+        elif self._extra_fields:
+            self._extra_fields -= kind == "end"
+        elif not self._fields or self._fields[-1].simple:
             return
         elif kind == "separate":
             found = self._fields[-1]
@@ -678,4 +802,7 @@ __all__ = [
     "StoryReader",
     "Table",
     "Text",
+    "is_range",
+    "range_marks",
+    "raw_text",
 ]

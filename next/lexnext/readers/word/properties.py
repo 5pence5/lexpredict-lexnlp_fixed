@@ -155,8 +155,6 @@ class Style:
     name: str = ""
     paragraph: ParagraphProperties = EMPTY
     look: Look = PLAIN
-    chain: tuple[str, ...] = ()
-    """This style and the styles it is based on, nearest first."""
 
 
 @dataclass(slots=True)
@@ -200,24 +198,22 @@ class Styles:
         found = self._done.get(identifier)
         if found is not None:
             return found
-        chain: list[str] = []
+        chain: dict[str, None] = {}
         current: str | None = identifier
-        while current is not None and current in self._raw and current not in chain:
-            chain.append(current)
+        while current in self._raw and current not in chain and current not in self._done:
+            chain[current] = None
             based = self._raw[current].find("w_basedOn")
             current = None if based is None else based.get("w_val")
-        paragraph, look = EMPTY, PLAIN
+        base = self._done.get(current or "") or Style("")  # A circle begins from nothing.
         for name in reversed(chain):
             element = self._raw[name]
-            paragraph = read_paragraph_properties(element.find("w_pPr")).over(paragraph)
-            look = read_look(element.find("w_rPr")).over(look)
-        title = self._raw[identifier].find("w_name")
-        found = Style(
-            identifier,
-            "" if title is None else title.get("w_val", ""),
-            replace(paragraph, style=identifier),
-            look,
-            tuple(chain),
-        )
-        self._done[identifier] = found
-        return found
+            title = element.find("w_name")
+            own = read_paragraph_properties(element.find("w_pPr"))
+            base = Style(
+                name,
+                "" if title is None else title.get("w_val", ""),
+                replace(own.over(base.paragraph), style=name),
+                read_look(element.find("w_rPr")).over(base.look),
+            )
+            self._done[name] = base
+        return base

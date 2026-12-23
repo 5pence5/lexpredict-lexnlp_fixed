@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 import re
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Final
 from xml.etree import ElementTree as ET
 
 from lexnext import Annotation, Document, Issue
-from lexnext.readers.word.assemble import Assembler, NoteCall, Reference, block_id, plain_text
+from lexnext.readers.word.assemble import Assembler, Reference, block_id, plain_text
 from lexnext.readers.word.errors import WordReadError
 from lexnext.readers.word.numbering import Numbering
 from lexnext.readers.word.numformat import format_number
-from lexnext.readers.word.package import Package, Source
-from lexnext.readers.word.properties import Styles, is_on
-from lexnext.readers.word.story import BlockItem, StoryReader
+from lexnext.readers.word.package import Package, Relationship, Source
+from lexnext.readers.word.properties import Styles, is_on, to_int
+from lexnext.readers.word.story import BlockItem, StoryReader, raw_text
 from lexnext.readers.word.view import Grid, Line, Revisions, Shown, View
 
 _MESSAGES: Final = {
@@ -24,6 +24,9 @@ _MESSAGES: Final = {
     "word.missing_list": "some paragraphs use a list that the file does not define",
     "word.missing_part": "a part of the file is missing or damaged and was left out",
     "word.pictures_only": "the file is nearly all pictures, so its text may be in a scan",
+    "word.unclosed_field": "a field has no end, so its code may show in the text",
+    "word.unplaced_comments": "some comments are not attached to any place and were left out",
+    "word.page_numbered_notes": "notes restart on each page, so their numbers may differ",
     "word.stale_references": "some cross-references show a number their target no longer has",
     "word.broken_references": "some cross-references point to something that is not there",
     "word.unknown_format": "a list uses a number format that is shown as plain digits",
@@ -63,6 +66,7 @@ class _Reader:
         self._revisions = revisions
         self._view = View(self._styles, self._numbering, revisions, self._report)
         self._out = Assembler()
+        self._targets: dict[str, dict[str, Relationship]] = {package.main: self._links}
 
     def _report(self, code: str) -> None:
         self._codes[code] = None
@@ -106,12 +110,15 @@ class _Reader:
             self._number_before(items)
         out.story(self._view.lay_out(items, self._view.counters()))
         settings = self._part("settings")
+        sections = _sections(root)
         for kind in ("footnote", "endnote"):
-            self._notes(kind, root, settings)
-        self._regions(root)
+            self._notes(kind, sections, settings)
+        self._regions(sections)
         self._comments()
         self._references()
         self._external_links()
+        if self._package.has_damaged_links:
+            self._report("word.missing_part")
         text = out.text
         if out.pictures and len(text.strip()) < 200:
             self._report("word.pictures_only")
@@ -130,11 +137,11 @@ class _Reader:
             return
         view = View(self._styles, self._numbering, "original", lambda _: None)
         for line in _lines(view.lay_out(items, view.counters())):
-            source = line.sources[-1]
+            source = line.source
             if line.number is not None:
                 self._out.before[(source.part, source.index)] = line.number.text.strip()
 
-    def _notes(self, kind: str, root: ET.Element, settings: ET.Element | None) -> None:
+    def _notes(self, kind: str, sections: list[ET.Element], settings: ET.Element | None) -> None:
         calls = [call for call in self._out.calls if call.kind == kind]
         name = self._part_name(kind + "s")
         if not calls or name is None:
@@ -144,31 +151,48 @@ class _Reader:
             return
         stories = StoryReader(name, part, self._styles, self._report)
         notes = {note.get("w_id", ""): note for note in part.findall("w_" + kind)}
-        number_format = _note_format(kind, root, settings)
+        rules = [NoteRules.read(kind, section, settings) for section in (*sections, None)]
+        if any(rule.restart == "eachPage" for rule in rules):
+            self._report("word.page_numbered_notes")
         counters = self._view.counters()
-        number = 0
+        written: dict[str, tuple[str | None, int]] = {}
+        number = section = -1
         for call in calls:
             note = notes.get(call.id)
             if note is None:
                 continue
+            if call.change is not None:
+                text = "\n".join(line for line in raw_text(stories.blocks(note)) if line)
+                self._out.lost_note(call, text.strip())
+                continue
+            rule = rules[min(call.section, len(rules) - 1)]
+            if section < 0 or (rule.restart == "eachSect" and call.section != section):
+                number = rule.start - 1
+            section = call.section
+            if call.id in written:
+                self._out.point_to_note(call, *written[call.id])
+                continue
             number += not call.custom
             shown = self._view.lay_out(stories.blocks(note), counters)
-            mark = None if call.custom else format_number(number, number_format)
-            self._out.note(NoteCall(kind, call.id, call.at, call.custom), mark, shown)
+            mark = None if call.custom else format_number(number, rule.format)
+            written[call.id] = (mark, self._out.note(call, mark, shown))
 
-    def _regions(self, root: ET.Element) -> None:
+    def _regions(self, sections: list[ET.Element]) -> None:
         """Write each header and footer once, in the order in which sections use them."""
         seen: set[str] = set()
         counters = self._view.counters()
-        for section, properties in enumerate(root.iter("w_sectPr"), 1):
+        for section, properties in enumerate(sections, 1):
             for reference in properties:
                 kind = {"w_headerReference": "header", "w_footerReference": "footer"}.get(
                     reference.tag
                 )
                 link = self._links.get(reference.get("r_id", ""))
-                if kind is None or link is None or link.external or link.target in seen:
+                if kind is None or link is None or link.external:
                     continue
-                seen.add(link.target)
+                key = self._package.key(link.target)
+                if key in seen:
+                    continue
+                seen.add(key)
                 part = self._xml(link.target)
                 if part is None:
                     continue
@@ -205,6 +229,7 @@ class _Reader:
             if place is None and identifier in parents:
                 place = self._out.comments.get(parents[identifier])
             if place is None:
+                self._report("word.unplaced_comments")
                 continue
             shown = self._view.lay_out(stories.blocks(comment), self._view.counters())
             end = place.start if place.end is None else max(place.start, place.end)
@@ -239,7 +264,7 @@ class _Reader:
                 "bookmark": name,
                 "target": None if node is None else block_id(node),
             }
-            shown = text[reference.start : reference.end]
+            shown = text[reference.start : min(reference.end, reference.start + 300)]
             if _BROKEN.match(shown) or (node is None and not name.startswith("_top")):
                 self._report("word.broken_references")
             elif node is not None:
@@ -261,19 +286,16 @@ class _Reader:
             return None
         seen = _bare(shown)
         full, own = _bare(label.full), _bare(label.text)
-        return not (seen and (seen == own or full.endswith(seen) or seen.endswith(own)))
+        return not (seen and (_ends_with(full, seen) or _ends_with(seen, own)))
 
     def _external_links(self) -> None:
         for start, end, where in self._out.links:
             address = where if isinstance(where, str) else None
             if isinstance(where, tuple):
                 part, identifier, _ = where
-                links = (
-                    self._links
-                    if part == self._package.main
-                    else {r.id: r for r in self._package.relationships(part)}
-                )
-                link = links.get(identifier)
+                if part not in self._targets:
+                    self._targets[part] = {r.id: r for r in self._package.relationships(part)}
+                link = self._targets[part].get(identifier)
                 address = link.target if link is not None and link.external else None
             if address and end > start:
                 self._out.annotations.append(
@@ -311,18 +333,49 @@ def _within(annotations: list[Annotation], size: int) -> list[Annotation]:
     return sorted(kept, key=lambda a: (a.start, a.end))
 
 
-def _note_format(kind: str, root: ET.Element, settings: ET.Element | None) -> str:
-    """Return the number format of the notes. The document's sections beat its settings."""
-    for place in (*root.iter("w_sectPr"), *((settings,) if settings is not None else ())):
-        found = place.find(f"w_{kind}Pr/w_numFmt")
-        if found is not None:
-            return found.get("w_val", "decimal")
-    return "decimal" if kind == "footnote" else "lowerRoman"
+@dataclass(frozen=True, slots=True)
+class NoteRules:
+    """How a section numbers its notes."""
+
+    format: str
+    start: int = 1
+    restart: str = "continuous"
+
+    @classmethod
+    def read(cls, kind: str, section: ET.Element | None, settings: ET.Element | None) -> NoteRules:
+        """Read the rules of a section, which beat those of the settings."""
+        found: dict[str, str] = {}
+        for place in (settings, section):
+            rules = place.find(f"w_{kind}Pr") if place is not None else None
+            for rule in rules if rules is not None else ():
+                found[rule.tag] = rule.get("w_val", "")
+        return cls(
+            found.get("w_numFmt") or ("decimal" if kind == "footnote" else "lowerRoman"),
+            to_int(found.get("w_numStart")) or 1,
+            found.get("w_numRestart", "continuous"),
+        )
+
+
+def _sections(root: ET.Element) -> list[ET.Element]:
+    """Return the properties of each section, without those from before a tracked change."""
+    old = {id(e) for change in root.iter("w_sectPrChange") for e in change.iter("w_sectPr")}
+    return [section for section in root.iter("w_sectPr") if id(section) not in old]
 
 
 def _bare(label: str) -> str:
     """Reduce a number to what two forms of it have in common."""
     return _INVISIBLE.sub("", _LONG_WORD.sub("", label)).rstrip(".:").lower()
+
+
+def _ends_with(label: str, end: str) -> bool:
+    """Return whether a number ends with another, as ``2.1(a)`` does with ``(a)``.
+
+    Whole numbers count, so 12 does not end with 2.
+    """
+    if not end or not label.endswith(end):
+        return False
+    before = label[: -len(end)][-1:]
+    return not (before.isalnum() and end[0].isalnum())
 
 
 def _lines(shown: list[Shown]) -> list[Line]:

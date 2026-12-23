@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field, replace
+from itertools import groupby
 from typing import Final
 
 from lexnext import Annotation, Block, Label, Origin
@@ -25,16 +26,15 @@ from lexnext.readers.word.numbering import ListItem
 from lexnext.readers.word.outline import Entry, Open, Outline
 from lexnext.readers.word.properties import Look
 from lexnext.readers.word.story import (
-    BlockItem,
     Change,
     Field,
     Mark,
-    Place,
     Row,
-    Table,
     Text,
+    range_marks,
+    raw_text,
 )
-from lexnext.readers.word.view import Grid, Line, Shown
+from lexnext.readers.word.view import NOWHERE, Grid, Line, Shown
 
 _NUMERALS: Final[dict[str, Numeral]] = {
     "upperRoman": "ROMAN", "lowerRoman": "roman", "upperLetter": "LETTER",
@@ -48,10 +48,20 @@ _CLOSING: Final = re.compile(
     r" (?:has been|is) (?:entered|executed|signed)|en foi de quoi|zu urkund|en fe de lo cual)",
     re.IGNORECASE,
 )
+_OPENING: Final = re.compile(
+    r"\W*(?:the )?(?:parties|recitals?|background|whereas|preamble|agreed terms|operative "
+    r"(?:provisions|part|terms))\W*",
+    re.IGNORECASE,
+)
+"""Headings of the parts of a contract that come before its clauses."""
+_AGREED: Final = re.compile(
+    r"\W*(?:now,? therefore|it is (?:hereby )?agreed|(?:the parties )?(?:have |hereby )*agreed? as "
+    r"follows)\b.{0,80}$",
+    re.IGNORECASE,
+)
 _SENTENCE_END: Final = re.compile(r"[.;:,]\s*$")
 _ATTACHMENT_LABEL: Final = re.compile(rf"\s*(?:{ATTACHMENT_WORDS})\b", re.IGNORECASE)
 _BREAK_AFTER_TITLE: Final = re.compile(r"\s*(?:$|\n|\t|[:–—(\[-]|\s{2,})")
-_NOWHERE: Final = Place("", -1, -1, 0)
 _DOTTED: Final = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4})+")
 _EMPHASIS: Final = ("bold", "italic", "underline")
 _CROSS_REFERENCES: Final = frozenset({"REF", "PAGEREF", "NOTEREF", "HYPERLINK"})
@@ -103,6 +113,9 @@ class NoteCall:
     id: str
     at: int
     custom: bool
+    section: int = 0
+    change: Change | None = None
+    """Set when the call was deleted, or not yet inserted, in this view."""
 
 
 @dataclass(slots=True)
@@ -131,9 +144,11 @@ class Assembler:
         self.before: dict[tuple[str, int], str] = {}
         """The number each paragraph had before the tracked changes."""
         self._parts: list[str] = []
-        self._fields: dict[int, int] = {}
+        self._fields: dict[int, tuple[Field, int]] = {}
+        """Open fields with their starts. Holding the field keeps its id from being used again."""
         self._targets: dict[int, object] = {}
-        self._controls: dict[int, tuple[int, str | None, bool]] = {}
+        self._controls: dict[int, tuple[object, int, str | None, bool]] = {}
+        self._section = 0
         self._boxes: list[object] = []
         self.position = 0
 
@@ -171,6 +186,7 @@ class Assembler:
         container: int | None = None,
         *,
         in_cell: bool = False,
+        in_margin: bool = False,
         context: Open | None = None,
     ) -> None:
         """Write paragraphs and tables, with their own tree of clauses.
@@ -181,9 +197,14 @@ class Assembler:
         plans = [i if isinstance(i, Grid) else self._plan(i, in_cell) for i in shown]
         if in_cell and len(plans) == 1 and isinstance(only := plans[0], Plan):
             _drop_lone_number(only)
+        for plan in plans if in_margin else ():
+            if isinstance(plan, Plan):
+                _drop_typed_number(plan)  # Headers and footers number pages, not clauses.
         for position, plan in enumerate(plans):
-            if isinstance(plan, Grid):
-                before = plans[position - 1] if position else None
+            if isinstance(plan, Grid) and plan.is_gone():
+                self._gone_rows(plan)
+            elif isinstance(plan, Grid):
+                before = _previous(plans, position)
                 led = isinstance(before, Plan) and before.text.endswith(":")
                 outline.cut(outline.keep_for_table(plan.indent, introduced=led))
                 parent = outline.parent()
@@ -233,7 +254,7 @@ class Assembler:
             ):
                 plan.attachment = found
             else:
-                typed = read_typed(text)
+                typed = read_typed(text, strong=strong, heading=plan.outline is not None)
                 if typed is not None:
                     plan.typed_end = typed.end
                     plan.entry = Entry(
@@ -250,7 +271,7 @@ class Assembler:
             and plan.attachment is None
             and not plan.bullet
             and (plan.outline is not None or not in_cell)
-            and _is_title(plan, text)
+            and (_is_title(plan, text) or bool(_OPENING.fullmatch(text)))
         )
         return plan
 
@@ -264,11 +285,12 @@ class Assembler:
         outline: Outline,
         container: int | None,
     ) -> None:
-        previous = plans[position - 1] if position else None
+        previous = _previous(plans, position)
         continues = isinstance(previous, Plan) and previous.line.joined and bool(previous.text)
         if not plan.text and plan.number is None:
-            self._silent(plan, container)
+            self._silent(plan, container, self._last_parent(outline, container))
             return
+        first = len(self.nodes)
         node: int | None = None
         content = plan.pieces
         if continues:
@@ -293,11 +315,14 @@ class Assembler:
             self._body(content, "contents", parent, plan)
         else:
             titled = self._titled(content, plan, parent, following=_next(plans, position))
-            if plan.entry is not None:
+            if plan.entry is not None and node is not None:
                 outline.stack[-1].bare = titled
             elif not continues and plan.attachment is None and not plan.heading:
                 outline.add_text(plan.line.left)
         self.close(node)
+        if plan.line.gone and node is None and first < len(self.nodes):
+            self._history(plan, first)
+        self._section += plan.line.source.section_end
         if not plan.line.joined or not plan.text:
             self._end_line()
         else:
@@ -354,6 +379,8 @@ class Assembler:
             return everything
         if _CLOSING.match(plan.text):
             return outline.keep_for_heading(None)
+        if _OPENING.fullmatch(plan.text) or _AGREED.match(plan.text):
+            return outline.keep_for_heading(None)
         if plan.heading:
             following = _next(plans, position)
             if following is not None and following.entry is not None:
@@ -364,10 +391,10 @@ class Assembler:
         return outline.keep_for_text(plan.line.left)
 
     def _history(self, plan: Plan, node: int) -> None:
-        source = plan.line.sources[-1]
+        source = plan.line.source
         before = self.before.get((source.part, source.index))
         now = plan.number.text.strip() if plan.number else None
-        if before is not None and now is not None and before != now:
+        if before is not None and before != now and (now is not None or plan.line.gone):
             self.nodes[node].attributes["label_before"] = before
 
     def _write_number(self, plan: Plan, node: int) -> None:
@@ -480,11 +507,12 @@ class Assembler:
             if piece.kind == "bookmark_start" and isinstance(piece.value, tuple):
                 self.bookmarks.setdefault(piece.value[1], (node, number))
 
-    def _silent(self, plan: Plan, container: int | None) -> None:
+    def _silent(self, plan: Plan, container: int | None, parent: int | None) -> None:
         """Handle a paragraph that prints nothing but may hold a picture or a comment."""
         self._bookmarks(plan, container if container is not None else None)
         self._pieces(plan.pieces)
-        self._flush_boxes(container)
+        self._section += plan.line.source.section_end
+        self._flush_boxes(parent)
 
     def _flush_boxes(self, parent: int | None) -> None:
         """Write the text boxes of a paragraph after it."""
@@ -511,8 +539,7 @@ class Assembler:
         outline = Outline()
         for number, (row, cells) in enumerate(grid.rows):
             if cells is None:
-                for change, text in _removed_cells(row):
-                    self._removed(text, (change,))
+                self._gone_row(row)
                 continue
             plan = numbers.get(number)
             if plan is not None and plan.entry is not None:
@@ -531,6 +558,8 @@ class Assembler:
                 outline.cut(0)
             above = outline.parent()
             line = self.open("table.row", table if above is None else above)
+            for mark in grid.lost.get(number, ()):
+                self._mark(mark)
             if row.header:
                 self.nodes[line].attributes["header"] = True
             for index, cell in enumerate(cells):
@@ -548,7 +577,7 @@ class Assembler:
                     attributes["rows"] = cell.rows
                 before = self.position
                 if plan is not None and not index:
-                    self._number_cell(plan, node)
+                    self._number_cell(plan, node, cell.lines)
                 else:
                     context = outline.stack[-1] if outline.stack else None
                     self.story(cell.lines, node, in_cell=True, context=context)
@@ -559,6 +588,18 @@ class Assembler:
                 self.close(node)
             self.close(line)
             self._end_line()
+
+    def _gone_rows(self, grid: Grid) -> None:
+        for row, _ in grid.rows:
+            self._gone_row(row)
+
+    def _gone_row(self, row: Row) -> None:
+        """Remember a row that is not in this view."""
+        for change, text in _removed_cells(row):
+            self._removed(text, (change,))
+        for cell in row.cells:
+            for mark in range_marks(cell.items):
+                self._mark(mark)
 
     def _numbered_rows(self, grid: Grid) -> dict[int, Plan]:
         """Find the clause numbers of a contract laid out as a table.
@@ -574,6 +615,8 @@ class Assembler:
             lines = [line for line in lines if line.has_visible_text() or line.number is not None]
             if len(lines) != 1 or len(cells[0].lines) - len(lines) > 2:
                 continue
+            if any(isinstance(item, Grid) for item in cells[0].lines):
+                continue
             plan = self._plan(lines[0], in_cell=True)
             if plan.entry is None or plan.text[plan.typed_end :].strip():
                 continue
@@ -582,18 +625,28 @@ class Assembler:
             found[number] = plan
         return found if len(found) >= 2 and _is_prose(grid, found) else {}
 
-    def _number_cell(self, plan: Plan, cell: int) -> None:
+    def _number_cell(self, plan: Plan, cell: int, shown: list[Shown]) -> None:
         """Write a cell that holds nothing but the number of its row."""
         node = self.open("paragraph", cell)
         self._bookmarks(plan, node)
         if plan.number is not None:
             self._write_number(plan, node)
         self._pieces(plan.pieces)
+        for item in shown:
+            if isinstance(item, Line) and item is not plan.line:
+                self._pieces(_trim(_visible(item)))
         self.close(node)
         self._end_line()
 
-    def note(self, call: NoteCall, number: str | None, shown: list[Shown]) -> None:
-        """Write a footnote or endnote, and link its mark to it."""
+    def forget_open(self) -> None:
+        """Drop fields and controls that a story left open, before the next one begins."""
+        self._fields.clear()
+        self._targets.clear()
+        self._controls.clear()
+
+    def note(self, call: NoteCall, number: str | None, shown: list[Shown]) -> int:
+        """Write a footnote or endnote, link its mark to it, and return its block."""
+        self.forget_open()
         node = self.open(call.kind, None)
         if number is not None:
             self.nodes[node].label = Label(number, number, (), "automatic")
@@ -606,15 +659,26 @@ class Assembler:
         self._drop_line_end(node)
         self.close(node)
         self._end_line()
+        self.point_to_note(call, number, node)
+        return node
+
+    def point_to_note(self, call: NoteCall, number: str | None, node: int) -> None:
+        """Link a mark in the text to a note."""
         self.annotations.append(
             Annotation(f"{call.kind}.ref", call.at, call.at, number, (("target", block_id(node)),))
         )
 
+    def lost_note(self, call: NoteCall, text: str) -> None:
+        """Remember a note whose mark is not in this view."""
+        if call.change is not None and text:
+            self._change(call.change, call.at, call.at, text, part=call.kind)
+
     def region(self, kind: str, shown: list[Shown], attributes: dict[str, str | int]) -> None:
         """Write a header or footer."""
+        self.forget_open()
         node = self.open(kind, None)
         self.nodes[node].attributes.update(attributes)
-        self.story(shown, node)
+        self.story(shown, node, in_margin=True)
         self._drop_line_end(node)
         self.close(node)
         self._end_line()
@@ -637,22 +701,24 @@ class Assembler:
     # Fields
 
     def _open_field(self, found: Field) -> None:
-        self._fields[id(found)] = self.position
+        self._fields[id(found)] = (found, self.position)
 
     def _close_field(self, found: Field) -> None:
-        start = self._fields.pop(id(found), None)
-        if start is None:
+        opened = self._fields.pop(id(found), None)
+        if opened is None:
             return
+        start = opened[1]
         if found.name == "HYPERLINK" and not found.option("l") and found.argument():
             self.links.append((start, self.position, found.argument()))
         elif found.name in _CROSS_REFERENCES:
             self.references.append(Reference(found, start, self.position))
 
     def _close_link(self, found: Field) -> None:
-        start = self._fields.pop(id(found), None)
+        opened = self._fields.pop(id(found), None)
         where = self._targets.pop(id(found), None)
-        if start is None:
+        if opened is None:
             return
+        start = opened[1]
         if isinstance(where, tuple) and where[1]:
             self.links.append((start, self.position, where))
         elif found.argument():
@@ -662,7 +728,7 @@ class Assembler:
         found = self._controls.pop(id(key), None)
         if found is None:
             return
-        start, name, placeholder = found
+        _, start, name, placeholder = found
         if placeholder and self.position > start:
             self.annotations.append(
                 Annotation("placeholder", start, self.position, None, (("name", name),))
@@ -725,14 +791,23 @@ class Assembler:
     def _emphasis(self, name: str, start: int, end: int) -> None:
         self.annotations.append(Annotation(f"emphasis.{name}", start, end))
 
-    def _change(self, change: Change, start: int, end: int, text: str | None = None) -> None:
+    def _change(
+        self,
+        change: Change,
+        start: int,
+        end: int,
+        text: str | None = None,
+        *,
+        part: str | None = None,
+    ) -> None:
+        extra = () if part is None else (("part", part),)
         self.annotations.append(
             Annotation(
                 f"revision.{change.kind}",
                 start,
                 end,
                 text,
-                (("author", change.author), ("date", change.date), ("id", change.id)),
+                (("author", change.author), ("date", change.date), ("id", change.id), *extra),
             )
         )
 
@@ -744,7 +819,11 @@ class Assembler:
         elif kind == "hidden" and isinstance(value, str):
             self.annotations.append(Annotation("hidden", self.position, self.position, value))
         elif kind == "note" and isinstance(value, tuple):
-            self.calls.append(NoteCall(value[0], value[1], self.position, value[2]))
+            self.calls.append(NoteCall(value[0], value[1], self.position, value[2], self._section))
+        elif kind == "removed_note" and isinstance(value, tuple):
+            self.calls.append(
+                NoteCall(value[0], value[1], self.position, value[2], change=mark.changes[-1])
+            )
         elif kind == "comment_start" and isinstance(value, str):
             self.comments.setdefault(value, CommentRange(value, self.position))
         elif kind == "comment_end" and isinstance(value, str):
@@ -764,7 +843,7 @@ class Assembler:
         elif kind == "link_end" and isinstance(value, Field):
             self._close_link(value)
         elif kind == "control_start" and isinstance(value, tuple):
-            self._controls[id(value[0])] = (self.position, value[1], value[2])
+            self._controls[id(value[0])] = (value[0], self.position, value[1], value[2])
         elif kind == "control_end":
             self._close_control(value)
         elif kind == "picture":
@@ -773,21 +852,9 @@ class Assembler:
             self._boxes.append(value)
 
     def _removed(self, text: str, changes: tuple[Change, ...]) -> None:
-        if not changes:
-            return
-        last = self.annotations[-1] if self.annotations else None
-        change = changes[-1]
-        kind = f"revision.{change.kind}"
-        if (
-            last is not None
-            and last.kind == kind
-            and last.start == last.end == self.position
-            and last.text is not None
-            and dict(last.attributes).get("id") == change.id
-        ):
-            self.annotations[-1] = replace(last, text=last.text + text)
-            return
-        self._change(change, self.position, self.position, text)
+        """Remember text that a change took out of this view."""
+        if changes:
+            self._change(changes[-1], self.position, self.position, text)
 
 
 def block_id(index: int) -> str:
@@ -835,50 +902,63 @@ def _removed_cells(row: Row) -> list[tuple[Change, str]]:
     """Return the text of a deleted row."""
     if not row.changes:
         return []
-    cells = ["\n".join(_raw_text(cell.items)) for cell in row.cells]
+    cells = ["\n".join(raw_text(cell.items)) for cell in row.cells]
     text = "\t".join(cells)
     return [(row.changes[-1], text)] if text.strip() else []
 
 
-def _raw_text(items: list[BlockItem]) -> list[str]:
-    out: list[str] = []
-    for item in items:
-        if isinstance(item, Table):
-            for row in item.rows:
-                out.extend(line for cell in row.cells for line in _raw_text(cell.items))
-        else:
-            out.append("".join(i.text for i in item.items if isinstance(i, Text)))
-    return out
+def _drop_typed_number(plan: Plan) -> None:
+    """Take a typed number as plain text."""
+    if plan.number is None:
+        plan.entry = None
+        plan.typed_end = 0
 
 
 def _drop_lone_number(plan: Plan) -> None:
     """Take a typed number with nothing after it as the plain content of its cell."""
-    if plan.number is None and plan.entry and not plan.text[plan.typed_end :].strip():
-        plan.entry = None
-        plan.typed_end = 0
+    if not plan.text[plan.typed_end :].strip():
+        _drop_typed_number(plan)
+
+
+def _previous(plans: list[Plan | Grid], position: int) -> Plan | Grid | None:
+    """Return what comes before, passing over what is not in this view."""
+    for plan in reversed(plans[max(0, position - 50) : position]):
+        if not (plan.is_gone() if isinstance(plan, Grid) else plan.line.ghost):
+            return plan
+    return None
 
 
 def _visible(line: Line) -> list[Text | Mark]:
     """Settle hidden text, number fields and page breaks."""
     out: list[Text | Mark] = []
-    for item in line.items:
-        if isinstance(item, Text):
-            if not item.look.hidden:
-                out.append(item)
-            elif out and isinstance(last := out[-1], Mark) and last.kind == "hidden":
-                out[-1] = Mark("hidden", str(last.value) + item.text)
+    for (kind, _), group in groupby(line.items, _unseen):
+        if kind == "hidden":
+            out.append(Mark("hidden", "".join(i.text for i in group if isinstance(i, Text))))
+            continue
+        if kind == "removed":
+            texts = [i.value for i in group if isinstance(i, Mark) and isinstance(i.value, Text)]
+            out.append(Mark("removed", replace(texts[0], text="".join(t.text for t in texts))))
+            continue
+        for item in group:
+            if isinstance(item, Mark) and item.kind == "list_number":
+                text = line.inline_numbers.get(id(item), "")
+                if text and isinstance(item.value, tuple):
+                    out.append(Text(text, item.value[1], item.value[2], item.changes, True))
+            elif isinstance(item, Mark) and item.kind == "page_break":
+                place = replace(NOWHERE, part=line.source.part)
+                out.append(Text("\n", place, Look(), item.changes))
             else:
-                out.append(Mark("hidden", item.text))
-        elif item.kind == "list_number" and isinstance(item.value, tuple):
-            text = line.inline_numbers.get(id(item), "")
-            if text:
-                out.append(Text(text, item.value[1], item.value[2], item.changes, True))
-        elif item.kind == "page_break":
-            place = replace(_NOWHERE, part=line.source.part)
-            out.append(Text("\n", place, Look(), item.changes))
-        else:
-            out.append(item)
+                out.append(item)
     return out
+
+
+def _unseen(item: Text | Mark) -> tuple[str, object]:
+    """Group neighbours that become one annotation."""
+    if isinstance(item, Text):
+        return ("hidden" if item.look.hidden else "", None)
+    if item.kind == "removed" and isinstance(item.value, Text):
+        return ("removed", item.value.changes)
+    return ("", None)
 
 
 def _trim(pieces: list[Text | Mark]) -> list[Text | Mark]:
