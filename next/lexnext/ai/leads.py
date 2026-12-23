@@ -21,7 +21,9 @@ from lexnext.core.views import TextView
 type Fact = Extraction[object]
 
 FOCUS_TOKENS: Final = 1500
-"""How much text is shown when looking again. Little enough to read closely."""
+"""The most text shown when looking again. Little enough to read closely."""
+_FOCUS_SHARE: Final = 3
+"""It is also at most one part in this many of the whole, or the closer look would not be one."""
 _MOST_LISTED: Final = 12
 _LONGEST_LISTED: Final = 120
 
@@ -87,9 +89,10 @@ def focus(
     passages: Sequence[Passage],
     query: str,
     useful: Sequence[Lead],
-    budget: int = FOCUS_TOKENS,
 ) -> tuple[Passage, ...]:
     """Choose the passages to look at again, in the order of the document."""
+    sizes = [cost(text, passage) for passage in passages]
+    budget = min(FOCUS_TOKENS, sum(sizes) // _FOCUS_SHARE)
     scores = relevance(text, passages, query)
     best = max(scores, default=0.0) or 1.0
     ranked = []
@@ -101,10 +104,9 @@ def focus(
     chosen: set[int] = set()
     used = 0
     for score, index in sorted(ranked):
-        size = cost(text, passages[index])
-        if score < 0 and (not chosen or used + size <= budget):
+        if score < 0 and (not chosen or used + sizes[index] <= budget):
             chosen.add(index)
-            used += size
+            used += sizes[index]
     return tuple(passages[i] for i in sorted(chosen))
 
 

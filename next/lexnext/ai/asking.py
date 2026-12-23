@@ -45,6 +45,7 @@ type SecondLook = Literal["auto", "always", "never"]
 type HowMuch = Literal["all", "relevant"]
 
 _ANSWER_TOKENS: Final = 1500
+_VERDICT_TOKENS: Final = 500
 _TASK_RESERVE: Final = 1200
 _SMALLEST_WINDOW: Final = 400
 _LARGEST_WINDOW: Final = 100_000
@@ -633,7 +634,7 @@ class Asker:
             prompts.blind_document(claim, session.seal),
             prompts.blind_task(claim),
             prompts.BLIND_SCHEMA,
-            _ANSWER_TOKENS,
+            _VERDICT_TOKENS,
         )
         for _ in range(2):
             try:
@@ -658,7 +659,7 @@ class Asker:
             prompts.judge_document(claims, session.seal),
             prompts.judge_task(len(claims)),
             prompts.JUDGE_SCHEMA,
-            _ANSWER_TOKENS,
+            _VERDICT_TOKENS,
         )
         for _ in range(2):
             try:

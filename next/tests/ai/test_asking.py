@@ -796,7 +796,7 @@ def test_preview_is_what_is_sent_and_sends_nothing() -> None:
     text = long_document(FEE, LAW).replace("discussed", "Acme")
     questions = ["What does Acme pay?", "Which law?"]
     fields = [Field(f"f{i}", f"thing {i} of acme") for i in range(5)]
-    options = {"mask": {"Acme": "Party One"}, "fields_at_once": 2, **SMALL}
+    options = {"mask": {"Acme": "Party One"}, "fields_at_once": 2, "look_again": False, **SMALL}
     model = Fake(lambda r: {name: [] for name in wanted(r)})
     asker = Asker(model, **options)
     shown = asker.preview(text, questions, fields)
