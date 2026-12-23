@@ -350,9 +350,12 @@ def _named(m: re.Match[str], text: str, *, heading: bool) -> Iterator[Reading]:
         value = _digits(number)
         shown = number
         yield Reading("section" if len(value) == 1 else "1.1", value, printed, m.end(), shown, cost)
-    elif spelled or (number.isupper() and roman(number)):
-        yield Reading("section", (spelled or roman(number) or 0,), printed, m.end(), number, cost)
-    if kind == "section" and len(number) == 1 and number.isupper() and not number.isdigit():
+    elif number.isupper() and roman(number):
+        value = (roman(number) or 0,)
+        yield Reading("section A", value, printed, m.end(), printed, cost)
+    elif spelled:
+        yield Reading("section", (spelled,), printed, m.end(), number, cost)
+    if kind == "section" and len(number) == 1 and number in "ABCDEFGHJKLMNOPQRSTUWYZ":
         value = (ord(number) - 64,)
         yield Reading("section A", value, printed, m.end(), printed, cost + 0.1)
 
@@ -549,7 +552,13 @@ def _moves(  # noqa: PLR0915
     # A new list, inside whatever is open
     first = value[-1] == 1 or value == (1,)
     start = 0.4 if first else (3.0 if stack or last else 0.9)
-    holders = [d for d in range(len(stack), 0, -1) if stack[d - 1].style != style]
+    # The same signs can be used inside each other, if the inner list is set in: 9, then 1 to 4.
+    holders = [
+        d
+        for d in range(len(stack), 0, -1)
+        if stack[d - 1].style != style
+        or (value == (1,) and stack[d - 1].value != (1,) and line.x > stack[d - 1].x + 1.5)
+    ]
     for rank, depth in enumerate(holders):
         holder = stack[depth - 1]
         extra = start + 0.6 * rank
@@ -571,7 +580,8 @@ def _moves(  # noqa: PLR0915
         if style == "1" and holder.style == "(1)":
             extra += 1.2  # numbers after a numbered list of parties start again at the top
         if style == "1" and holder.style in {"1.1", "1"}:
-            extra += 1.5  # possible, but rare in contracts
+            # Possible, but rare in contracts unless the numbers are set in.
+            extra += 0.3 if line.introduced and line.x > holder.x + 1.5 else 1.5
         yield go(stack[:depth], extra)
     # 5 after 4.2.3, when clause 4 itself was not seen
     decimal = next((e for e in stack if e.style == "1.1"), None)

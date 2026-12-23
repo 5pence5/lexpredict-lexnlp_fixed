@@ -135,5 +135,18 @@ def test_filing_stamp_is_not_an_exhibit() -> None:
     assert fulls("EXHIBIT 10.21", "1. Term") == ["1"]
 
 
+def test_inner_list_with_the_same_signs() -> None:
+    found = decode(
+        [
+            Hint("9. Pay", starts=1, heading=True),
+            Hint("The certificates are:", starts=1),
+            Hint("1. the first;", starts=1, x=5, introduced=True),
+            Hint("2. the second.", starts=1, x=5),
+            Hint("10. Expenses", starts=1, heading=True),
+        ]
+    )
+    assert [f.full for f in found] == ["9", "9.1", "9.2", "10"]
+
+
 def test_no_lines() -> None:
     assert decode([]) == []
