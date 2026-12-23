@@ -48,13 +48,13 @@ _SUB = r"\((?:[A-Za-z]{1,2}|[ivxlIVXL]{1,6}|\d{1,3})(?:-\d)?\)"
 #: ``(b)(1)(A)``
 SUBS = rf"(?:\s?{_SUB}(?!\s?(?:the|to|any|a|an)\b))*"
 #: The number of a section, with the letters, dots and hyphens that belong to it.
-NUMBER = r"\d{1,5}(?:[A-Za-z]{1,3}(?![A-Za-z]))?(?:[-–‑.:](?:\s(?=\d[a-z]?\())?\d{1,5}(?:[A-Za-z]{1,3}(?![A-Za-z]))?)*"
+NUMBER = r"\d{1,5}(?:[A-Za-z]{1,3}(?:\d{1,2}(?=-\d))?(?![A-Za-z]))?(?:[-–‑.:](?:\s(?=\d[a-z]?\())?\d{1,5}(?:[A-Za-z]{1,3}(?![A-Za-z]))?)*"
 
 _ITEM = re.compile(rf"(?P<num>{NUMBER})(?P<subs>{SUBS})(?![\w$%])")
 _SUB_ITEM = re.compile(rf"(?P<subs>{_SUB}{SUBS})")
 _MARK = r"(?:§§?\s*|[Ss]ec(?:tion|tions|s)?\b\.?\s*|[Rr]ules?\s+|[Ii]tems?\s+)?"
 _NEXT = re.compile(
-    rf"(?P<sep>\s*(?:,\s*(?:and/or|and|or|&)?|;\s*(?:and|or)?|and/or\b|and\b|or\b|&|through\b|thru\b|to\b|[-–—])\s*){_MARK}"
+    rf"(?P<sep>\s*(?:,\s*(?:and/or|and|or|&)?|;\s*(?:and|or)?|and/or\b|and\b|or\b|AND\b|OR\b|&|through\b|thru\b|to\b|[-–—])\s*){_MARK}"
 )
 #: What follows a number that is not a section after all, such as the start of a case citation.
 _NOT_SECTION = re.compile(
@@ -90,6 +90,21 @@ def read_sections(text: str, pos: int, limit: int = 60) -> list[Item]:
         found = _ITEM.match(text, sep.end())
         if found:
             number = found["num"]
+            if (
+                word in ("—", "–")
+                and number.isdigit()
+                and items[-1].number.isdigit()
+                and not items[-1].subs
+                and int(number) < int(items[-1].number)
+            ):  # "sec. 1087 — 15" is one number
+                items[-1] = Item(
+                    items[-1].start,
+                    found.end(),
+                    f"{items[-1].number}-{number}",
+                    tuple(_PARTS.findall(found["subs"])),
+                    items[-1].joined,
+                )
+                continue
             after = _NOT_SECTION.match(text, found.end())
             is_year = (
                 len(number) == 4
