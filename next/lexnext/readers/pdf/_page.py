@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
+
+if TYPE_CHECKING:
+    from ._bent import Unbent
 
 
 class Box(NamedTuple):
@@ -110,7 +113,7 @@ class Page:
     """Words at an angle to the rest, such as watermarks and side stamps."""
     source: str = "digital"
     """``digital``, ``text-layer`` (a scan with hidden text) or ``ocr``."""
-    shown: Affine = field(default_factory=Affine)
+    shown: Affine | Unbent = field(default_factory=Affine)
     label: str | None = None
 
 
