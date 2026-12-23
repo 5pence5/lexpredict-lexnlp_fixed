@@ -3,8 +3,10 @@
 # ruff: noqa: E501  # long rows keep each case on one line
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -12,6 +14,7 @@ import lexnext
 from lexnext.extractors.deadlines.contract import read_contract_time
 from lexnext.extractors.deadlines.events import role_of
 from lexnext.extractors.deadlines.places import match_places
+from lexnext.extractors.deadlines.plugin import DeadlineRule
 from lexnext.extractors.deadlines.scan import scan
 from lexnext.extractors.deadlines.timeline import timeline
 
@@ -334,3 +337,35 @@ def test_windows() -> None:
 def test_spans_never_end_in_spaces(text: str) -> None:
     result = lexnext.extract(text, locale="en")
     assert result.extractions
+
+
+def test_labelled_passages_are_sound() -> None:
+    path = Path(__file__).parent / "data/passages.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert len({row["id"] for row in rows}) == len(rows) == 440
+    contracts = {
+        split: {r["contract"] for r in rows if r["split"] == split} for split in ("dev", "test")
+    }
+    assert not contracts["dev"] & contracts["test"]
+    for row in rows:
+        for item in row["items"]:
+            words = row["text"][item["start"] : item["end"]]
+            assert words == words.strip() != ""
+
+
+def test_readme_example() -> None:
+    text = (
+        "The Licensee shall cure the breach within ten (10) Business Days after receipt of notice."
+    )
+    (deadline,) = lexnext.extract(text, locale="en", kinds={"deadline"}).extractions
+    value = deadline.value
+    assert isinstance(value, DeadlineRule)
+    assert (value.relation, value.limit, value.event, value.role) == (
+        "after",
+        "max",
+        "receipt",
+        "cure",
+    )
+    assert value.offset == lexnext.DurationValue(Decimal(10), "day", True)
+    (trigger,) = deadline.parts_of("trigger")
+    assert text[trigger.start : trigger.end] == "receipt of notice"

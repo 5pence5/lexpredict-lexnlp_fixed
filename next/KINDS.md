@@ -10,7 +10,10 @@ Use a name from this table when one fits. Add a row when you add a kind.
 | `percent` | Percentages | `PercentValue`, `RangeValue` |
 | `date`, `date.effective`, `date.expiry`, `date.signature` | Calendar dates | `DateValue`, `RangeValue` |
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
-| `deadline` | A date or period by which something is due | own type |
+| `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
+| `recurrence` | A time that repeats: "each calendar quarter" | `RecurrenceValue` |
+| `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
+| `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
 | `party`, `mention.party`, `mention.reference`, `person`, `organization` | Who | `TextValue`, own type |
 | `address`, `place` | Where | own type |
 | `term.definition`, `term.use` | Defined terms | `TextValue` |
@@ -25,7 +28,7 @@ Relation kinds have their own names: `term.refers_to`, `mention.refers_to`, `ref
 
 Overlaps are settled within one exact kind. Use sub-kinds for things that should not compete.
 
-Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `trigger`.
+Parts in common use: `actor`, `counterparty`, `action`, `object`, `condition`, `exception`, `trigger`, `offset`.
 
 Layers in common use: `sentences`, `tokens`.
 
