@@ -336,3 +336,34 @@ def test_no_text_is_lost_between_the_blocks_of_a_reader() -> None:
         ("1", f"1. {TERM}"),
         (None, LAW),
     ]
+
+
+def test_letters_after_a_number_and_square_brackets() -> None:
+    text = f"6. GENERAL\n6.A {SECRET}\n6.B {TERM}\n[7. Law\n[7.1 {LAW}]"
+    assert [(c.label, c.caption) for c in split_clauses(text)] == [
+        ("6.A", "GENERAL"),
+        ("6.B", "GENERAL"),
+        ("7.1", "Law"),
+    ]
+
+
+def test_a_heading_on_its_own_belongs_to_the_paragraph_below() -> None:
+    assert split(f"Employment Term:\n\n{TERM}\n\nSalary\n\n{SECRET}") == [
+        (None, "Employment Term", TERM),
+        (None, "Salary", SECRET),
+    ]
+
+
+@pytest.mark.parametrize(("labels", "count"), [(("1.1", "1.2"), 2), (("(a)", "(b)"), 1)])
+def test_numbered_sub_clauses_of_a_reader_are_clauses(labels: tuple[str, str], count: int) -> None:
+    text = f"1 {labels[0]} {SECRET}\n{labels[1]} {TERM}"
+    middle = text.index(labels[1])
+    document = Document(
+        text,
+        blocks=(
+            Block("a", "clause", 0, len(text), label=Label("1")),
+            Block("b", "clause", 2, middle - 1, parent="a", label=Label(labels[0])),
+            Block("c", "clause", middle, len(text), parent="a", label=Label(labels[1])),
+        ),
+    )
+    assert len([c for c in clauses_of(document) if c.end - c.body > 5]) == count

@@ -33,6 +33,7 @@ THRESHOLD: Final = -0.5
 SENTENCE_THRESHOLD: Final = -0.1
 _MOST: Final = 4
 _SENTENCE_END: Final = re.compile(r"(?<=[.;:])\s+")
+_OWN_NUMBER: Final = re.compile(r"[0-9]+\.[0-9A-Z]")
 _SHORTEST_SENTENCE: Final = 60
 _LONGEST_SENTENCE: Final = 1500
 
@@ -119,9 +120,10 @@ def _read_block(document: Document, block: Block, text: str) -> Clause:
 def _from_blocks(document: Document, text: str) -> Iterator[Clause]:
     """Yield the clauses a reader found, at the level that has its own subject.
 
-    A long clause, or one with a sub-clause that has a heading, is split into
-    its sub-clauses and the words between them. Otherwise sub-clauses stay with
-    their parent. Text outside every clause is split like plain text.
+    A clause is split into its sub-clauses and the words between them when it is
+    long, or when a sub-clause has a heading or a number such as 6.2. Otherwise,
+    as with items (a) and (b), they stay with their parent. Text
+    outside every clause is split like plain text.
     """
     below: dict[str | None, list[Block]] = {}
     ids = {block.id for block in document.blocks_of("clause")}
@@ -151,7 +153,8 @@ def _from_blocks(document: Document, text: str) -> Iterator[Clause]:
                 clause = replace(clause, caption=owner.caption)
             inner = below.get(block.id, [])
             headed = any(_read_block(document, b, text).caption is not None for b in inner)
-            if inner and (block.end - block.start > _LONG or headed):
+            numbered = any(b.label and _OWN_NUMBER.match(b.label.text) for b in inner)
+            if inner and (block.end - block.start > _LONG or headed or numbered):
                 yield from walk(inner, clause.body, block.end, clause)
             else:
                 yield clause
