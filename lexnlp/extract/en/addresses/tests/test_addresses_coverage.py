@@ -11,12 +11,14 @@ from lexnlp.extract.en.addresses.addresses import (
     align_tokens,
     get_address_annotations,
     get_address_spans,
+    get_address_spans_by_classifier,
     get_addresses,
     load_classifier,
 )
 
 ADDRESS_TEXT = "Please send mail to 123 Main Street, Los Angeles, CA 90001 for processing of this matter."
-EXPECTED_SPAN_TEXT = "123 Main Street, Los Angeles, CA"
+EXPECTED_SPAN_TEXT = "123 Main Street, Los Angeles, CA 90001"
+CLASSIFIER_SPAN_TEXT = "123 Main Street, Los Angeles, CA"
 
 
 class TestAddressValueObject:
@@ -126,10 +128,37 @@ class TestAddressGenerators:
 
     def test_get_address_spans_yields_text_and_offsets(self) -> None:
         spans = list(get_address_spans(ADDRESS_TEXT))
-        assert spans == [(EXPECTED_SPAN_TEXT, 20, 52)]
+        assert spans == [(EXPECTED_SPAN_TEXT, 20, 58)]
         start, end = spans[0][1], spans[0][2]
         assert ADDRESS_TEXT[start:end] == EXPECTED_SPAN_TEXT
 
     def test_get_address_annotations_describes_the_span(self) -> None:
         annotations = list(get_address_annotations(ADDRESS_TEXT))
-        assert [(a.text, a.coords, a.locale) for a in annotations] == [(EXPECTED_SPAN_TEXT, (20, 52), "en")]
+        assert [(a.text, a.coords, a.locale) for a in annotations] == [(EXPECTED_SPAN_TEXT, (20, 58), "en")]
+        address = annotations[0]
+        assert (
+            address.street,
+            address.city,
+            address.region,
+            address.postcode,
+            address.country,
+            address.country_code,
+        ) == (
+            "123 Main Street",
+            "Los Angeles",
+            "CA",
+            "90001",
+            None,
+            "US",
+        )
+        assert address.get_cite_value_parts() == [EXPECTED_SPAN_TEXT]
+        assert address.to_dictionary()["tags"]["Extracted Entity City"] == "Los Angeles"
+
+    def test_wrapped_lines_are_joined_and_positions_kept(self) -> None:
+        text = "Notices:\n12 Sample Road\nSpringfield, IL 62701\n"
+        ((address, start, end),) = get_address_spans(text)
+        assert address == "12 Sample Road Springfield, IL 62701"
+        assert text[start:end] == "12 Sample Road\nSpringfield, IL 62701"
+
+    def test_earlier_classifier_stays_available(self) -> None:
+        assert list(get_address_spans_by_classifier(ADDRESS_TEXT)) == [(CLASSIFIER_SPAN_TEXT, 20, 52)]

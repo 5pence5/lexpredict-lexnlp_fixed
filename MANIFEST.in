@@ -9,6 +9,7 @@ exclude python-requirements-full.txt
 recursive-include lexnlp *.pickle
 recursive-include lexnlp/extract/en/addresses *.json *.txt *.xml
 recursive-include lexnlp *.csv
+recursive-include lexnlp/extract/common/gazetteer *.gz *.md
 include libs/download_stanford_nlp.sh
 include libs/download_wiki.sh
 recursive-include scripts *.py *.sh

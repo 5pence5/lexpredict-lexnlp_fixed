@@ -35,16 +35,22 @@ import numpy
 #: gensim reads this many known words of a document and ignores the rest.
 MAX_DOCUMENT_WORDS = 10_000
 
-#: Limits the memory for the weights that are looked up in advance.
-_WORDS_AT_ONCE = 1000
+#: How many words are computed together. More words need more rounds, see :func:`_changes`.
+_WORDS_AT_ONCE = 32
 
 # The sigmoid is looked up in a table, and an output beyond its ends teaches the model nothing.
 _SIGMOID_RANGE = 6.0
 _SIGMOID_STEPS = 1000
 _SIGMOID_SCALE = 83  # 1000 / 6 / 2 in whole numbers
 _x = numpy.exp((numpy.arange(_SIGMOID_STEPS) / _SIGMOID_STEPS * 2 - 1) * _SIGMOID_RANGE).astype(numpy.float32)
-_SIGMOID = (_x / (_x + numpy.float32(1))).tolist()
+_x /= _x + numpy.float32(1)
+#: The error for each step of the table: first for a wanted output of 0, then for 1. Both have a 0 added at each end.
+_ERRORS = numpy.concatenate([numpy.pad(wanted - _x[: 12 * _SIGMOID_SCALE], 1) for wanted in (0, 1)])
+_LAST_STEP = len(_ERRORS) // 2 - 1
 del _x
+
+#: ``_BEFORE[i, j]`` is 1 if word j of a block comes before word i.
+_BEFORE = numpy.tri(_WORDS_AT_ONCE, k=-1, dtype=numpy.float32)
 
 # The linear congruential generator of java.util.Random, 48 bits wide.
 _LCG_FACTOR = 25214903917
@@ -158,68 +164,124 @@ class Doc2VecInference(SavedObject):
             words = words[self.wv.expandos["sample_int"][words] >= stream.draw(len(words))]
         words = words[:MAX_DOCUMENT_WORDS]
 
-        context, scale = (None, None) if self.sg else self._context(words, random)
-        targets, wanted = self._negative_samples(words, stream) if self.negative else (None, None)
-        for first in range(0, len(words), _WORDS_AT_ONCE):
-            if targets is not None:
-                compared = self.syn1neg[targets[first : first + _WORDS_AT_ONCE]]
-            for index, word in enumerate(words[first : first + _WORDS_AT_ONCE].tolist()):
-                position = first + index
-                inputs, factor = vector, None
-                if context is not None:
-                    inputs, factor = context[position] + vector, scale[position]
-                    if self.cbow_mean:
-                        inputs, factor = inputs * factor, None
-                changes = []
-                if self.hs:
-                    rows = self.syn1[self.wv.expandos["point"][word]]
-                    answers = [1 - code for code in self.wv.expandos["code"][word].tolist()]
-                    changes.append(_gradient(rows, inputs, answers, alpha))
-                    if context is None:
-                        # Without a context, gensim applies the first method before it computes the second.
-                        vector += changes.pop()
-                if targets is not None:
-                    changes.append(_gradient(compared[index], inputs, wanted[position], alpha))
-                for change in changes:
-                    vector += change if factor is None else change * factor
+        # gensim draws these in the same order.
+        windows = None if self.sg else self._windows(len(words), random)
+        methods = []
+        if self.hs:
+            methods.append((self.syn1, *self._path_samples(words)))
+        if self.negative:
+            methods.append((self.syn1neg, *self._negative_samples(words, stream)))
 
-    def _context(self, words: numpy.ndarray, random: numpy.random.RandomState) -> tuple[numpy.ndarray, numpy.ndarray]:
-        """Return the sum of the vectors around each word, and one over how many there are with the document's own."""
-        count = len(words)
-        # Each word gets a window of a random size up to the largest.
+        if self.sg and len(methods) > 1:
+            # Here gensim applies the first method before it computes the second, one word at a time.
+            blocks = [(slice(i, i + 1), [method]) for i in range(len(words)) for method in methods]
+        else:
+            blocks = [(slice(i, i + _WORDS_AT_ONCE), methods) for i in range(0, len(words), _WORDS_AT_ONCE)]
+        for block, used in blocks:
+            rows = numpy.concatenate([weights.take(samples[block], axis=0) for weights, samples, _, _ in used], axis=1)
+            wanted = numpy.concatenate([answers[block] for _, _, answers, _ in used], axis=1)
+            rates = numpy.concatenate([counted[block] for _, _, _, counted in used], axis=1) * numpy.float32(alpha)
+            fixed, scale = numpy.float32(0), numpy.float32(1)
+            if windows is not None:
+                around, scale = self._context(words, windows, block)
+                fixed = numpy.matvec(rows, around)
+            if self.sg or self.cbow_mean:
+                # The model reads the mean of the context and the document's own vector.
+                changes = _changes(rows, fixed * scale, scale, wanted, rates, vector)
+            else:
+                # It reads their sum, and each gets an equal share of the change.
+                changes = _changes(rows, fixed, numpy.float32(1), wanted, rates * scale, vector)
+            vector += changes.sum(axis=0)
+
+    def _windows(self, count: int, random: numpy.random.RandomState) -> numpy.ndarray:
+        """Return how far the context of each word reaches: a random distance up to the largest."""
         windows = numpy.full(count, self.window)
         if self.shrink_windows:
             windows -= random.randint(0, self.window, count)
-        vectors = self.wv.vectors[words]
-        # The sum of any stretch of words is the difference of two running totals.
-        totals = numpy.zeros((count + 1, vectors.shape[1]))
-        numpy.cumsum(vectors, axis=0, out=totals[1:])
-        first = numpy.maximum(numpy.arange(count) - windows, 0)
-        last = numpy.minimum(numpy.arange(count) + windows + 1, count)
-        around = (totals[last] - totals[first] - vectors).astype(numpy.float32)
-        # The word itself is left out and the document's own vector added, so the number stays the same.
-        return around, (1 / (last - first)).astype(numpy.float32)
+        return windows
 
-    def _negative_samples(self, words: numpy.ndarray, stream: _RandomStream) -> tuple[numpy.ndarray, list]:
-        """Return, for each word, the words to compare it with (itself first) and what the model should answer."""
+    def _context(
+        self, words: numpy.ndarray, windows: numpy.ndarray, block: slice
+    ) -> tuple[numpy.ndarray, numpy.ndarray]:
+        """Return the sum of the vectors around each word of a block, and one over their number."""
+        windows = windows[block, None]
+        positions = numpy.arange(block.start, block.start + len(windows))[:, None]
+        first = max(block.start - self.window, 0)
+        nearby = words[first : block.stop + self.window]
+        distances = numpy.abs(numpy.arange(first, first + len(nearby)) - positions)
+        inside = (distances <= windows).astype(numpy.float32)
+        # The word itself is left out and the document's own vector added, so the number stays the same.
+        scale = 1 / inside.sum(axis=1, keepdims=True)
+        inside[distances == 0] = 0
+        return inside @ self.wv.vectors.take(nearby, axis=0), scale
+
+    def _path_samples(self, words: numpy.ndarray) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+        """Return the path to each word in the tree of all words, in the form of :meth:`_negative_samples`."""
+        points, codes = self.wv.expandos["point"], self.wv.expandos["code"]
+        shape = len(words), max((len(points[word]) for word in words), default=0)
+        samples = numpy.zeros(shape, dtype=numpy.int64)
+        answers = numpy.zeros(shape, dtype=numpy.float32)
+        counted = numpy.zeros(shape, dtype=numpy.float32)
+        for index, word in enumerate(words):
+            length = len(points[word])
+            samples[index, :length] = points[word]
+            answers[index, :length] = 1 - codes[word].astype(numpy.float32)
+            counted[index, :length] = 1
+        return samples, answers, counted
+
+    def _negative_samples(
+        self, words: numpy.ndarray, stream: _RandomStream
+    ) -> tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray]:
+        """Return the words to compare each word with (itself first), the right answers, and 0 for each to ignore."""
         cumulative = self.cum_table
         draws = stream.draw(len(words) * self.negative) % numpy.uint64(cumulative[-1])
         others = numpy.searchsorted(cumulative, draws).reshape(len(words), self.negative)
+        samples = numpy.column_stack([words, others])
+        answers = numpy.zeros(samples.shape, dtype=numpy.float32)
+        answers[:, 0] = 1
         # The word itself is no negative example, so it is skipped when it is drawn.
-        wanted = numpy.where(others == words[:, None], None, 0).tolist()
-        return numpy.column_stack([words, others]), [[1, *answers] for answers in wanted]
+        counted = numpy.ones(samples.shape, dtype=numpy.float32)
+        counted[:, 1:] = others != words[:, None]
+        return samples, answers, counted
 
 
-def _gradient(rows: numpy.ndarray, inputs: numpy.ndarray, wanted: list[int | None], alpha: float) -> numpy.ndarray:
-    """Return the change to *inputs* that brings the outputs of *rows* closer to *wanted*, ignoring those of None."""
-    # There are few rows, and for few numbers plain Python is faster than numpy.
-    weights = [
-        (answer - _SIGMOID[int((output + _SIGMOID_RANGE) * _SIGMOID_SCALE)]) * alpha
-        if answer is not None and -_SIGMOID_RANGE < output < _SIGMOID_RANGE
-        else 0.0
-        for output, answer in zip((rows @ inputs).tolist(), wanted, strict=True)
-    ]
-    return numpy.array(weights, dtype=numpy.float32) @ rows
+def _changes(
+    rows: numpy.ndarray,
+    fixed: numpy.ndarray,
+    scale: numpy.ndarray,
+    wanted: numpy.ndarray,
+    rates: numpy.ndarray,
+    vector: numpy.ndarray,
+) -> numpy.ndarray:
+    """Return how each word of a block changes *vector*, each word starting from the changes of those before it.
+
+    Done word by word, this is slow in Python. So all words are computed at once with a guess for the
+    changes before them, at first none, and again with the changes that gives, until nothing moves. Each
+    change is small, so that takes three or four rounds. The outcome is the one of going word by word: the
+    first word never depends on a guess, so after one round the second does not either, and so on.
+
+    Args:
+        rows: The weights to compare with, for each word.
+        fixed: The part of the outputs that does not depend on *vector*.
+        scale: The factor of *vector* in the outputs.
+        wanted: The right answers.
+        rates: The learning rate of each output, 0 to ignore it.
+        vector: The vector before the block.
+    """
+    before = _BEFORE[: len(rows), : len(rows)]
+    middle = numpy.float32(_SIGMOID_RANGE * _SIGMOID_SCALE + 1)
+    offsets = wanted.astype(numpy.int32) * (_LAST_STEP + 1)
+    outputs = fixed + (rows @ vector) * scale
+    previous = changes = None
+    while True:
+        steps = numpy.clip(outputs * _SIGMOID_SCALE + middle, 0, _LAST_STEP).astype(numpy.int32)
+        if previous is not None and steps.tobytes() == previous.tobytes():
+            return changes
+        previous = steps
+        changes = numpy.vecmat(_ERRORS.take(steps + offsets) * rates, rows)
+        outputs = numpy.matvec(rows, before @ changes + vector)
+        outputs *= scale
+        outputs += fixed
 
 
 class _Unpickler(pickle.Unpickler):

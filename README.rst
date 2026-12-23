@@ -186,7 +186,7 @@ in that script's ``SETUP`` block.
    >>> list(get_companies("Acme Corp. and Globex LLC entered into"))
    [('Acme Corp. and Globex', 'LLC')]
    >>> list(get_persons("executed by John Smith and Jane Doe"))
-   ['John Smith and Jane Doe']
+   ['John Smith', 'Jane Doe']
    >>> list(get_geopolitical("incorporated in Delaware, United States"))
    ['Delaware, United States']
    >>> spacy_is_available()

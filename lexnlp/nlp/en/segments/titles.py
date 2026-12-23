@@ -24,6 +24,7 @@ import requests
 
 # Project
 from lexnlp.ml.model_io import lazy_bundled_model
+from lexnlp.nlp.en.segments.outline import get_outline
 from lexnlp.nlp.en.segments.utils import build_document_line_distribution, normalize_line_endings
 from lexnlp.utils.decorators import safe_failure
 from lexnlp.utils.unicode.unicode_lookup import UNICODE_CHAR_TOP_CATEGORY_MAPPING
@@ -231,10 +232,9 @@ def build_model(training_file_path):
     joblib.dump(model, "title_locator.pickle")
 
 
-@safe_failure
-def get_titles(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generator:
+def _get_model_titles(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generator:
     """
-    Get titles from text.
+    Titles which the bundled line model finds.
     :param text:
     :param window_pre:
     :param window_post:
@@ -270,3 +270,31 @@ def get_titles(text, window_pre=3, window_post=3, score_threshold=0.5) -> Genera
 
         if len(title) > 0:
             yield title.strip()
+
+
+@safe_failure
+def get_titles(text, window_pre=3, window_post=3, score_threshold=0.5) -> Generator:
+    """
+    Get titles from text.
+
+    The name of the document comes first, as get_outline finds it. The bundled line model
+    adds other lines which look like a title.
+    :param text:
+    :param window_pre:
+    :param window_post:
+    :param score_threshold:
+    :return:
+    """
+    titles = list(_get_model_titles(text, window_pre, window_post, score_threshold))
+    region = get_outline(text).title
+    if region:
+        name = " ".join(text[region.start : region.end].split())
+        # The same title may stand on the cover and above the contract; keep the model's spelling
+        titles.insert(0, next((t for t in titles if " ".join(t.split()).casefold() == name.casefold()), name))
+    found: list[str] = []
+    for title in titles:
+        plain = " ".join(title.split()).casefold()
+        # The same title again, or a part of it
+        if not any(plain in known or known in plain for known in found):
+            found.append(plain)
+            yield title

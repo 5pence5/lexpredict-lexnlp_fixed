@@ -36,7 +36,7 @@ class _RecordingModel:
     ("owner", "model_name", "function"),
     [
         (sections.SectionSegmenterModel, "SECTION_SEGMENTER_MODEL", sections.get_sections),
-        (pages, "PAGE_SEGMENTER_MODEL", pages.get_pages),
+        (pages, "PAGE_SEGMENTER_MODEL", pages.get_model_pages),
         (titles, "SECTION_SEGMENTER_MODEL", titles.get_titles),
     ],
     ids=["sections", "pages", "titles"],
@@ -50,12 +50,12 @@ def test_width_does_not_depend_on_length(monkeypatch: pytest.MonkeyPatch, owner,
     assert len(set(model.widths)) == 1
 
 
-@pytest.mark.parametrize("function", [sections.get_sections, pages.get_pages])
+@pytest.mark.parametrize("function", [sections.get_sections, pages.get_pages, pages.get_model_pages])
 def test_empty_text(function) -> None:
     assert list(function("")) == []
 
 
-@pytest.mark.parametrize("function", [sections.get_sections, pages.get_pages, titles.get_titles])
+@pytest.mark.parametrize("function", [sections.get_sections, pages.get_pages, pages.get_model_pages, titles.get_titles])
 def test_text_without_latin_characters(function) -> None:
     list(function("договор\nаренды\nпомещения"))
 
