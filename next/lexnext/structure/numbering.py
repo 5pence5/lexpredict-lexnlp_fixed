@@ -660,12 +660,18 @@ class _Builder:
             and n[0] <= 40
         ):
             self._push(
-                _Node(mark, "clause", self.stack[-1], number=n, style="decimal", confidence=0.6)
+                # Not inside the last lettered item, such as "(2)" in the list of parties.
+                _Node(mark, "clause", box, number=n, style="decimal", confidence=0.6)
             )
 
     def _resume(self, i: int, mark: _Mark) -> None:
         """Take up the count again after a gap, or after a stray number that broke it."""
         n = mark.number
+        if len(n) == 1 and self._titles_a_count(i, mark):
+            self.sections.clear()
+            box = self._container()
+            self._push(_Node(mark, "clause", box, number=n, style="decimal", confidence=0.6))
+            return
         if (
             len(n) not in {2, 3}
             or not mark.line
@@ -676,7 +682,7 @@ class _Builder:
             return
         highest = max((node.number for node in self.sections), default=(0,))
         near = [m.number for m in self.marks[i + 1 : i + 60] if m.kind == "decimal" and m.line]
-        if n <= highest or any(highest < k < n for k in near):
+        if n <= highest or any(len(k) > 1 and highest < k < n for k in near):
             return
         same = n[0] == highest[0]
         alone = not {(*n[:-1], n[-1] + 1), (n[0] + 1, 1), (n[0] + 1,)} & set(near)
@@ -688,10 +694,22 @@ class _Builder:
         parent = self._reopen(parent)
         self._push(_Node(mark, "clause", parent, number=n, style="decimal", confidence=0.6))
 
+    def _titles_a_count(self, i: int, mark: _Mark) -> bool:
+        """Whether this is a title such as "2 Security" with 2.1 as the next number."""
+        after = next((m for m in self.marks[i + 1 :] if m.kind == "decimal" and m.line), None)
+        return (
+            mark.line
+            and after is not None
+            and after.number == (*mark.number, 1)
+            and _blank_line(self.text, mark.start)
+            and _is_title_like(self.text, mark.end)
+        )
+
     def _opens_paragraph(self, mark: _Mark) -> bool:
-        """Whether a blank line stands before the number and a line of prose after it."""
+        """Whether a blank line stands before the number and prose, or the title of "5.0", after."""
         rest = self.text[mark.end : mark.end + 200].strip().split("\n", 1)[0]
-        return _blank_line(self.text, mark.start) and bool(_PROSE.match(rest))
+        prose = mark.number[-1] == 0 or _PROSE.match(rest)
+        return _blank_line(self.text, mark.start) and bool(prose)
 
     def _reopen(self, node: _Node) -> _Node:
         """Make a node the open one again, and return it, or what it is in if it is long closed.

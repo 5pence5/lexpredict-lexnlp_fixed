@@ -151,6 +151,17 @@ def test_a_wrapped_citation_does_not_go_on_with_the_count():
     assert numbers(text)[-1] == ("1.2", "1")
 
 
+def test_clauses_do_not_belong_to_the_last_party():
+    text = f"BETWEEN\n\n(1) A Ltd; and\n\n(2) B Ltd.\n\n3.1 {DUTY}\n\n(a) Costs.\n\n3.2 {DUTY}"
+    assert numbers(text)[2:] == [("3.1", None), ("3.1(a)", "3.1"), ("3.2", None)]
+
+
+def test_a_titled_count_may_start_again():
+    text = f"15. Law\n\n15.1 {DUTY}\n\n15.2 {DUTY}\n\n2 Secrecy\n\n2.1 {DUTY}\n\n2.2 {DUTY}"
+    text = "".join(f"{n}. T\n\n" for n in range(1, 15)) + text
+    assert numbers(text)[-3:] == [("2", None), ("2.1", "2"), ("2.2", "2")]
+
+
 def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
     text = f"1. Terms\n\n1.1 {DUTY}\n\n14.5 {DUTY}\n\nThe rate is\n30.5 per cent of the price."
     assert numbers(text) == [("1", None), ("1.1", "1"), ("14.5", None)]
