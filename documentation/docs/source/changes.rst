@@ -33,6 +33,31 @@ Added
   held-out SOTA evidence; representative legal, layout and multilingual
   evaluation remains a promotion gate.
 
+* Both contract models now ship inside the package, so ``is_contract`` and
+  ``detect_contract_type`` work without a download, a training run or gensim.
+  ``is_contract(..., scan_whole_document=True)`` also finds a contract that
+  starts later in the text.
+* ``scripts/contract_benchmark.py`` scores the contract models on contracts,
+  court opinions and government notices they were not trained on.  CI fails when
+  a score drops below its limit.  Only labels, links and checksums are stored.
+* ``detect_contract_type`` answers "OTHER CONTRACT" when a contract fits none of
+  the types the model knows.  The model also knows more types, including UK
+  tenancies, grants, frameworks and data sharing agreements.
+* ``scripts/train_bundled_contract_models.py`` rebuilds the bundled models from
+  openly licensed documents.  ``data/CREDITS.md`` beside the models lists them.
+
+Changed
+~~~~~~~
+
+* Contract-type probabilities are calibrated.  The previous default model was so
+  unsure of right answers that ``detect_contract_type`` almost never answered on
+  full documents.  The default ``min_probability`` moves from 0.15 to 0.4 to
+  match the new probabilities.
+* The contract-type model has no "NOT A CONTRACT" type any more.  Use
+  ``is_contract`` first.
+* The contract-type predictor no longer trains a model on first use when the
+  released one cannot be loaded.
+
 Security
 ~~~~~~~~
 
