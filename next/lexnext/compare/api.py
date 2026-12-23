@@ -73,6 +73,7 @@ def compare(
     new_facts: Iterable[Extraction[object]] = (),
     same: Iterable[Stretch] = (),
     judge: Callable[[Change], bool | None] | None = None,
+    second_look: Callable[[Comparison], Comparison] | None = None,
 ) -> Comparison:
     """Compare two versions of a contract by meaning.
 
@@ -95,11 +96,15 @@ def compare(
         judge: Asked about each difference that no rule could explain, for
             example by a language model. ``True`` means it alters meaning,
             ``False`` that it does not, and ``None`` leaves it unexplained.
+        second_look: Usually a :class:`~lexnext.compare.SecondLook`, which has
+            a language model read each change of substance again.
     """
     first = old if isinstance(old, Document) else Document(old)
     second = new if isinstance(new, Document) else Document(new)
     result = _Comparer(first, second, template, list(old_facts), list(new_facts), same).run()
-    return _judged(result, judge) if judge else result
+    if judge:
+        result = _judged(result, judge)
+    return second_look(result) if second_look else result
 
 
 def _letters(text: str) -> str:

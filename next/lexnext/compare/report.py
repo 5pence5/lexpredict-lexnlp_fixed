@@ -59,6 +59,9 @@ def _effect(change: Change) -> str:
 
 def _said(change: Change) -> str:
     effect = _effect(change)
+    if change.in_practice:
+        effect = effect and f" ({effect[0].upper()}{effect[1:]}.)"
+        return f"{change.in_practice.rstrip('.')}.{effect} {change.summary}"
     return f"{change.summary} ({effect[0].upper()}{effect[1:]}.)" if effect else change.summary
 
 
@@ -71,13 +74,19 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
     lines = ["# What changed", ""]
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
+    aside = [c for c in ranked if c.set_aside]
+    ranked = tuple(c for c in ranked if not c.set_aside)
     known = [c for c in ranked if c.explained]
     lines += [f"- **{_where(c)}** · {title(c.kind)}. {_said(c)}" for c in known]
-    if comparison.unexplained:
+    if any(not c.explained for c in ranked):
         lines += ["", "## Different wording to check", ""]
         lines.append("No rule could tell whether these alter the meaning.")
         lines.append("")
         lines += [f"- **{_where(c)}** · {_said(c)}" for c in ranked if not c.explained]
+    if aside:
+        lines += ["", "## Probably only wording", ""]
+        lines += [_ASIDE, ""]
+        lines += [f"- **{_where(c)}** · {_said(c)}" for c in aside]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
@@ -93,6 +102,7 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
 
 
 _MANY = 5
+_ASIDE = "A language model takes these for mere wording. It can be wrong."
 _STYLE = """
 :root{--ink:#1d2126;--soft:#5d6570;--line:#dfe2e6;--page:#fff;--band:#f5f6f8;
 --gone:#fbdcd8;--came:#d3eedb;--calm:#e8ebf0;--link:#1f4e9c}
@@ -207,6 +217,8 @@ def to_html(
         )
 
     ranked = comparison.ranked(party)
+    aside = [c for c in ranked if c.set_aside]
+    ranked = tuple(c for c in ranked if not c.set_aside)
     real = [c for c in ranked if c.explained]
     check, calm = [c for c in ranked if not c.explained], comparison.neutral
     parts = [
@@ -216,7 +228,8 @@ def to_html(
         f"<title>{escape(title_text)}</title><style>{_STYLE}</style></head><body>",
         f"<h1>{escape(title_text)}</h1>",
         f'<p class="soft">{len(real)} changes of substance, {len(check)} passages to check, '
-        f"{len(calm)} differences that keep the meaning.</p>",
+        + (f"{len(aside)} that are probably only wording, " if aside else "")
+        + f"{len(calm)} differences that keep the meaning.</p>",
         '<ol class="changes">',
         *map(item, real),
         "</ol>",
@@ -228,6 +241,15 @@ def to_html(
             '<ol class="changes">',
             *map(item, check),
             "</ol>",
+        ]
+    if aside:
+        parts += [
+            f"<details><summary><h2 style='display:inline'>Probably only wording ({len(aside)})"
+            "</h2></summary>",
+            f'<p class="soft">{_ASIDE}</p>',
+            '<ol class="changes">',
+            *map(item, aside),
+            "</ol></details>",
         ]
     if comparison.impacts:
         parts.append("<h2>Definitions that reach other clauses</h2>")

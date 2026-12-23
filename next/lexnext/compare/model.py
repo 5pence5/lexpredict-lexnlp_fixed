@@ -114,6 +114,13 @@ class Change:
     """0 to 1, to sort by. An estimate from the kind of change, not a legal opinion."""
     effects: tuple[tuple[str, Effect], ...] = ()
     """Parties that are better or worse off, where the words make that plain."""
+    in_practice: str = ""
+    """What the change does, in one sentence written by a language model. Empty without one."""
+    rating: int | None = None
+    """How likely the model finds it that the deal changes, 0 to 9. Not a probability."""
+    set_aside: bool = False
+    """``True`` when the model takes the change for mere wording. It can be wrong, so the change
+    is still ``substantive`` and is listed last."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,9 +157,17 @@ class Comparison:
 
         def order(change: Change) -> float:
             effect = {name.lower(): e for name, e in change.effects}.get((party or "").lower())
-            return change.importance + {"worse": 0.3, "better": 0.1}.get(effect or "", 0.0)
+            weight = change.importance + {"worse": 0.3, "better": 0.1}.get(effect or "", 0.0)
+            if change.rating is None:
+                return weight
+            return change.rating / 9 + weight - 10 * change.set_aside
 
         return tuple(sorted(self.substantive, key=order, reverse=True))
+
+    @property
+    def set_aside(self) -> tuple[Change, ...]:
+        """The part of ``substantive`` that a language model takes for mere wording."""
+        return tuple(c for c in self.changes if c.substantive and c.set_aside)
 
     @property
     def unexplained(self) -> tuple[Change, ...]:
@@ -199,6 +214,9 @@ class Comparison:
                 "about": c.about or None,
                 "importance": c.importance,
                 "effects": dict(c.effects),
+                "in_practice": c.in_practice or None,
+                "rating": c.rating,
+                "set_aside": c.set_aside,
             }
 
         return {
