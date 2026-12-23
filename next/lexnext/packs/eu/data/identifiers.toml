@@ -1,0 +1,794 @@
+# Numbers that can be told in a text of any language. README.md describes the fields,
+# SOURCES-identifiers.md says where the shapes and check digits come from.
+#
+# Patterns here are plain Python regular expressions: a space is one space.
+# <s> is one optional space, <p> one optional space, dot or hyphen, <no> the
+# words for "number" that may follow a label, <vat> the words for a VAT number.
+# British numbers (gb.*) belong to the UK pack.
+
+[macros]
+s = '[ \u00a0\u202f\u2009]?'
+p = '[ \u00a0\u202f\u2009.\-‑–]?'
+no = '(?:[ \u00a0\-‑]{0,2}(?:(?:no|nr|nº|n°|n|n\.? ?º|n\.? ?°|№|αρ|č|čís|br|št|sz|nro|num|núm)(?![^\W\d_])\.?|numbers?|numero|número|numéro|nummer|numărul|numer|número|číslo|broj|številka|numeris|numurs|szám|numru|номер|αριθμός|code|kood|kodas))?(?: ?\([^()\n]{1,20}\))?[ \u00a0]?[:=#\-–]?'
+vat = '(?:(?:EU|EC|EG|intra-?community)[ -])?(?:VAT|USt|Umsatzsteuer|MwSt|MWST|BTW|TVA|T\.V\.A\.|IVA|I\.V\.A\.|moms|mva|ALV|ДДС|ЗДДС|ΦΠΑ|Φ\.Π\.Α\.|PVN|PVM|KMKR|KMKN|KMD|DPH|PDV|DDV|ÁFA|UID|CBAA|VIES)(?:[-‑. ]{0,2}(?:id\.?|ident\.?|identification|identifikations?|identifikační|registration|registrerings?|registered|reg\.?|intracommunautaires?|intracomunitario|intracommunautair|comunitaria|identificatie|identificación|mokėtojo|maksātāja|tunniste|payer|taxpayer|under|with|the|number|nummer|n[ro°º]\.?|№|št\.?|szám|kood|kodas|numurs|reģ\.)){0,4}<no>'
+
+# -------------------- bank and securities
+
+# Every country's length is in the pattern, so a word after the IBAN is not swallowed.
+[[identifier]]
+scheme = "iban"
+what = "bank"
+label = 'IBAN(?:[- ]?(?:no|nr|code|number|nummer|numéro|numero|número|kód|szám)\.?)?(?: ?\([^()\n]{1,20}\))?[ \u00a0]?[:=\-–]?'
+pattern = '(?:(?=[A-Z]{2}[ \u00a0]?\d)(?:(?:NO)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){11}|(?:BE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){12}|(?:DK|FI|FK|FO|GL|NL|SD)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){14}|(?:MK|SI)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){15}|(?:AT|BA|EE|KZ|LT|LU|MN|XK)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){16}|(?:CH|HR|LI|LV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){17}|(?:BG|BH|CR|DE|GB|GE|IE|ME|RS|VA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){18}|(?:AE|GI|IL|IQ|OM|SO|TL)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){19}|(?:AD|CZ|ES|MD|PK|RO|SA|SE|SK|TN|VG)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){20}|(?:LY|PT|ST)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){21}|(?:IS|TR)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){22}|(?:BI|DJ|FR|GR|IT|MC|MR|SM)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){23}|(?:AL|AZ|BY|CY|DO|GT|HN|HU|LB|NI|PL|SV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){24}|(?:BR|EG|PS|QA|UA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){25}|(?:JO|KW|MU|YE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){26}|(?:MT|SC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){27}|(?:LC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){28}|(?:RU)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){29})(?!\w)|[A-Z]{2}\d{2}(?:[ \u00a0]?[A-Z0-9]{4}){2,7}(?:[ \u00a0]?[A-Z0-9]{1,3})?)'
+bare = '(?=[A-Z]{2}[ \u00a0]?\d)(?:(?:NO)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){11}|(?:BE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){12}|(?:DK|FI|FK|FO|GL|NL|SD)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){14}|(?:MK|SI)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){15}|(?:AT|BA|EE|KZ|LT|LU|MN|XK)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){16}|(?:CH|HR|LI|LV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){17}|(?:BG|BH|CR|DE|GB|GE|IE|ME|RS|VA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){18}|(?:AE|GI|IL|IQ|OM|SO|TL)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){19}|(?:AD|CZ|ES|MD|PK|RO|SA|SE|SK|TN|VG)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){20}|(?:LY|PT|ST)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){21}|(?:IS|TR)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){22}|(?:BI|DJ|FR|GR|IT|MC|MR|SM)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){23}|(?:AL|AZ|BY|CY|DO|GT|HN|HU|LB|NI|PL|SV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){24}|(?:BR|EG|PS|QA|UA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){25}|(?:JO|KW|MU|YE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){26}|(?:MT|SC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){27}|(?:LC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){28}|(?:RU)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){29})'
+check = "iban_country"
+
+# Polish account numbers are usually written without PL. The value has it.
+[[identifier]]
+scheme = "iban"
+what = "bank"
+label = '(?:NRB|(?:nr|numer|numeru) (?:rachunku|konta)(?: bankowego)?)<no>'
+pattern = '\d{2}(?:[ \u00a0]?\d{4}){6}'
+bare = '\d{2}(?:[ \u00a0]\d{4}){6}'
+check = "iban_country"
+prefix = 'PL'
+strict = true
+
+# No check digit, so only with its label or right after an IBAN.
+[[identifier]]
+scheme = "bic"
+what = "bank"
+label = [
+  '\bBIC(?:[ ]?[/-]?[ ]?SWIFT)?(?:[- ](?:code|kod|kód|nr|no|numéro|number|nummer)\.?)?(?: ?\([^()\n]{1,20}\))?[ \u00a0]?[:=\-–]?',
+  '(?:SWIFT|S\.W\.I\.F\.T\.)(?:[ ]?[/-]?[ ]?BIC(?:[- ]?code)?|[- ](?:code|kod|kód|number|nummer|address|adresse|kodas|kods)|(?=[ ]?:))(?: ?\([^()\n]{1,20}\))?[ \u00a0]?[:=\-–]?',
+  'code[ ](?:BIC|SWIFT)(?:[ /-]{1,3}(?:BIC|SWIFT))?[ \u00a0]?[:=\-–]?',
+  '(?-i:(?=[A-Z]{2}[ \u00a0]?\d)(?:(?:NO)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){11}|(?:BE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){12}|(?:DK|FI|FK|FO|GL|NL|SD)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){14}|(?:MK|SI)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){15}|(?:AT|BA|EE|KZ|LT|LU|MN|XK)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){16}|(?:CH|HR|LI|LV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){17}|(?:BG|BH|CR|DE|GB|GE|IE|ME|RS|VA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){18}|(?:AE|GI|IL|IQ|OM|SO|TL)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){19}|(?:AD|CZ|ES|MD|PK|RO|SA|SE|SK|TN|VG)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){20}|(?:LY|PT|ST)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){21}|(?:IS|TR)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){22}|(?:BI|DJ|FR|GR|IT|MC|MR|SM)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){23}|(?:AL|AZ|BY|CY|DO|GT|HN|HU|LB|NI|PL|SV)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){24}|(?:BR|EG|PS|QA|UA)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){25}|(?:JO|KW|MU|YE)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){26}|(?:MT|SC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){27}|(?:LC)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){28}|(?:RU)<s>\d<s>\d(?:(?:[ \u00a0\u202f\u2009.\-]|\r?\n)?[A-Z0-9]){29}))(?!\w)[ \u00a0]{0,2}[,;/(\-–|]?[ \u00a0]{0,2}',
+]
+pattern = '[A-Z]{4}[ ]?[A-Z]{2}[ ]?[A-Z0-9]{2}(?:[ ]?(?:[A-Z]{2}\d|[A-Z]\d{2}|\d{3}|XXX|(?<![ ])[A-Z0-9]{3}))?'
+check = "bic"
+strict = true
+
+[[identifier]]
+scheme = "lei"
+what = "company"
+label = '(?:LEI|(?:Global )?Legal Entity Identifier)(?:[- ]?(?:code|number|nummer|nr|no|kood|kodas|kods|kod|kód|koodi|kode)\.?)?(?: ?\((?:LEI|[^()\n]{1,20})\))?[ \u00a0]?[:=\-–]?'
+pattern = '[A-Z0-9]{18}\d{2}'
+bare = '(?=\d{0,17}[A-Z])(?=[A-Z]{0,17}\d)[A-Z0-9]{18}\d{2}'
+check = "mod97"
+
+[[identifier]]
+scheme = "isin"
+what = "security"
+label = 'ISIN(?:[- ]?(?:code|kod|kód|nr|no|number|nummer|numéro)\.?)?(?: ?\([^()\n]{1,20}\))?[ \u00a0]?[:=\-–]?'
+pattern = '[A-Z]{2}[A-Z0-9]{9}\d'
+bare = '[A-Z]{2}(?=[A-Z]{0,6}\d)[A-Z0-9]{9}\d'
+check = "isin_country"
+
+# ISO 20275 code of a legal form.
+[[identifier]]
+scheme = "elf"
+what = "other"
+label = '(?:ELF(?:[- ]?code)|Entity Legal Form(?:[- ]?code)?(?: ?\(ELF\))?|ISO 20275)[ \u00a0]?[:=\-–]?'
+pattern = '[A-Z0-9]{4}'
+
+# -------------------- European Union
+
+# Country, register, dot, number. The registers of each country are listed for the unlabelled form.
+[[identifier]]
+scheme = "euid"
+what = "company"
+label = '(?:EUID|European Unique Identifier|Europäische(?:n|r)? (?:einheitliche(?:n|r)? )?(?:Identifikationsnummer|Kennung)|identifiant unique européen|identificador único europeo|identificador único europeu|identificativo unico europeo)<no>'
+pattern = '(?:(?:ATBRA\.\d{6}-[01]{3}|BEKBOBCE\.[01]\d{3}\.?\d{3}\.?\d{3}|BGCOMREG\.\d{9}|CYDRCOR\.(?:AE|HE)\d{1,10}|CZVROR\.\d{8}|DE[A-Z][1-9]\d{3}[A-Z]?(?:_[A-Z][1-9]\d{3}[A-Z]?)?\.(?:G[ns]R|HR[AB]|[PV]R)\d{1,7}[A-Z]{0,3}|DKCVR\.\d{8}|EEARIREG\.\d{8}|ELGEMI\.\d{12}|ES[0-5]\d{4}\.\d{9}|FIFPRO\.\d{7}-\d|FR\d{4}\.\d{9}|HRSR\.\d{9}|HUOCCSZ\.\d{2}-\d{2}-\d{6}|IECRO\.\d{5,7}|ISREI\.\d{6}-\d{4}|ITRI\.\d{11}|LIFL\.FL-\d{4}\.\d{3}\.\d{3}-\d|LTJAR\.\d{9}|LURCSL\.B\d{1,6}|LVUR\.\d{9}(?:\d\d)?|MTROC\.C\d{1,6}|NLNHR\.\d{8}|NOFOR\.\d{9}|PLKRS\.\d{10}|PTIRNMJ\.\d{9}|ROONRC\.[CFJ](?:\d{1,2}/\d{1,6}/\d{4}|\d{13})|SEBOLREG\.\d{10}|SIPRS\.\d{10}|SKORSR\.\d{1,18})|(?:AT|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IS|IT|LI|LT|LU|LV|MT|NL|NO|PL|PT|RO|SE|SI|SK)[A-Z0-9_]{1,20}\.[A-Z0-9][A-Z0-9/.\-]{0,24}[A-Z0-9])'
+bare = '(?:ATBRA\.\d{6}-[01]{3}|BEKBOBCE\.[01]\d{3}\.?\d{3}\.?\d{3}|BGCOMREG\.\d{9}|CYDRCOR\.(?:AE|HE)\d{1,10}|CZVROR\.\d{8}|DE[A-Z][1-9]\d{3}[A-Z]?(?:_[A-Z][1-9]\d{3}[A-Z]?)?\.(?:G[ns]R|HR[AB]|[PV]R)\d{1,7}[A-Z]{0,3}|DKCVR\.\d{8}|EEARIREG\.\d{8}|ELGEMI\.\d{12}|ES[0-5]\d{4}\.\d{9}|FIFPRO\.\d{7}-\d|FR\d{4}\.\d{9}|HRSR\.\d{9}|HUOCCSZ\.\d{2}-\d{2}-\d{6}|IECRO\.\d{5,7}|ISREI\.\d{6}-\d{4}|ITRI\.\d{11}|LIFL\.FL-\d{4}\.\d{3}\.\d{3}-\d|LTJAR\.\d{9}|LURCSL\.B\d{1,6}|LVUR\.\d{9}(?:\d\d)?|MTROC\.C\d{1,6}|NLNHR\.\d{8}|NOFOR\.\d{9}|PLKRS\.\d{10}|PTIRNMJ\.\d{9}|ROONRC\.[CFJ](?:\d{1,2}/\d{1,6}/\d{4}|\d{13})|SEBOLREG\.\d{10}|SIPRS\.\d{10}|SKORSR\.\d{1,18})'
+squeeze = false
+
+[[identifier]]
+scheme = "eori"
+what = "tax"
+label = [
+  'EORI(?:[- ](?:registration|identification))?<no>',
+  'Economic Operators?.{0,3} Registration and Identification<no>',
+]
+pattern = '(?:AT|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IS|IT|LI|LT|LU|LV|MT|NL|NO|PL|PT|RO|SE|SI|SK|CH|XI)<s>[A-Z0-9](?:<p>[A-Z0-9]){4,14}'
+bare = false
+
+# -------------------- VAT numbers. Without a label the check digit decides
+
+[[identifier]]
+scheme = "at.vat"
+what = "tax"
+jurisdiction = "at"
+label = '<vat>'
+pattern = 'AT<s>U<s>\d{2,3}<p>\d{3}<p>\d{2,3}'
+bare = '(?:AT<s>U<s>\d{2,3}<p>\d{3}<p>\d{2,3})(?![ \u00a0]?(?:€|EUR))'
+check = "at_uid"
+
+[[identifier]]
+scheme = "be.vat"
+what = "tax"
+jurisdiction = "be"
+label = '<vat>'
+pattern = '(?:BE<p>[01]<p>\d{3}<p>\d{3}<p>\d{3}|BE<p>[4-9]\d{2}<p>\d{3}<p>\d{3})'
+bare = '(?:(?:BE<p>[01]<p>\d{3}<p>\d{3}<p>\d{3}|BE<p>[4-9]\d{2}<p>\d{3}<p>\d{3}))(?![ \u00a0]?(?:€|EUR))'
+check = "be_kbo"
+
+[[identifier]]
+scheme = "bg.vat"
+what = "tax"
+jurisdiction = "bg"
+label = '<vat>'
+pattern = 'BG<s>\d{3}<s>\d{3}<s>\d{3}\d?'
+bare = '(?:BG<s>\d{3}<s>\d{3}<s>\d{3}\d?)(?![ \u00a0]?(?:€|EUR))'
+check = "bg_vat"
+
+[[identifier]]
+scheme = "cy.vat"
+what = "tax"
+jurisdiction = "cy"
+label = '<vat>'
+pattern = 'CY<s>\d{8}<s>[A-Z]'
+bare = '(?:CY<s>\d{8}<s>[A-Z])(?![ \u00a0]?(?:€|EUR))'
+check = "cy_vat"
+
+[[identifier]]
+scheme = "cz.vat"
+what = "tax"
+jurisdiction = "cz"
+label = '<vat>'
+pattern = '(?:CZ<s>(?:\d{3}<s>\d{2}<s>\d{3}|\d{8,10}))'
+bare = '(?:(?:CZ<s>(?:\d{3}<s>\d{2}<s>\d{3}|\d{8,10})))(?![ \u00a0]?(?:€|EUR))'
+check = "cz_vat"
+
+[[identifier]]
+scheme = "de.vat"
+what = "tax"
+jurisdiction = "de"
+label = '<vat>'
+pattern = '(?:DE<s>\d{3}<s>\d{3}<s>\d{3}|DE<s>\d(?:<s>\d\d){4})'
+bare = '(?:(?:DE<s>\d{3}<s>\d{3}<s>\d{3}|DE<s>\d(?:<s>\d\d){4}))(?![ \u00a0]?(?:€|EUR))'
+check = "mod11_10"
+
+[[identifier]]
+scheme = "dk.vat"
+what = "tax"
+jurisdiction = "dk"
+label = '<vat>'
+pattern = 'DK<p>\d{2}<s>\d{2}<s>\d{2}<s>\d{2}'
+bare = '(?:DK<p>\d{2}<s>\d{2}<s>\d{2}<s>\d{2})(?![ \u00a0]?(?:€|EUR))'
+check = "dk_cvr"
+
+[[identifier]]
+scheme = "ee.vat"
+what = "tax"
+jurisdiction = "ee"
+label = '<vat>'
+pattern = 'EE<s>\d{3}<s>\d{3}<s>\d{3}'
+bare = '(?:EE<s>\d{3}<s>\d{3}<s>\d{3})(?![ \u00a0]?(?:€|EUR))'
+check = "ee_vat"
+
+[[identifier]]
+scheme = "el.vat"
+what = "tax"
+jurisdiction = "gr"
+label = '<vat>'
+pattern = '(?:(?:EL|GR)<s>\d{3}<s>\d{3}<s>\d{3})'
+bare = '(?:(?:(?:EL|GR)<s>\d{3}<s>\d{3}<s>\d{3}))(?![ \u00a0]?(?:€|EUR))'
+check = "el_afm"
+strip = '^(?:EL|GR)'
+prefix = 'EL'
+
+[[identifier]]
+scheme = "es.vat"
+what = "tax"
+jurisdiction = "es"
+label = '<vat>'
+pattern = '(?:ES<p>(?:[A-Z]<p>\d{2}<p>\d{3}<p>\d{2}<p>[A-Z0-9]|\d{2}<p>\d{3}<p>\d{3}<p>[A-Z]))'
+bare = '(?:(?:ES<p>(?:[A-Z]<p>\d{2}<p>\d{3}<p>\d{2}<p>[A-Z0-9]|\d{2}<p>\d{3}<p>\d{3}<p>[A-Z])))(?![ \u00a0]?(?:€|EUR))'
+check = "es_nif"
+
+[[identifier]]
+scheme = "fi.vat"
+what = "tax"
+jurisdiction = "fi"
+label = '<vat>'
+pattern = 'FI<s>\d{7}[-‑–]?\d'
+bare = '(?:FI<s>\d{7}[-‑–]?\d)(?![ \u00a0]?(?:€|EUR))'
+check = "fi_ytunnus"
+
+[[identifier]]
+scheme = "fr.vat"
+what = "tax"
+jurisdiction = "fr"
+label = '<vat>'
+pattern = 'FR<s>[A-HJ-NP-Z0-9]{2}<s>\d{3}<s>\d{3}<s>\d{3}'
+bare = '(?:FR<s>[A-HJ-NP-Z0-9]{2}<s>\d{3}<s>\d{3}<s>\d{3})(?![ \u00a0]?(?:€|EUR))'
+check = "fr_vat"
+
+[[identifier]]
+scheme = "hr.vat"
+what = "tax"
+jurisdiction = "hr"
+label = '<vat>'
+pattern = 'HR<s>\d{11}'
+bare = '(?:HR<s>\d{11})(?![ \u00a0]?(?:€|EUR))'
+check = "mod11_10"
+
+[[identifier]]
+scheme = "hu.vat"
+what = "tax"
+jurisdiction = "hu"
+label = '<vat>'
+pattern = 'HU<s>\d{8}'
+bare = '(?:HU<s>\d{8})(?![ \u00a0]?(?:€|EUR))'
+check = "hu_tax"
+
+[[identifier]]
+scheme = "ie.vat"
+what = "tax"
+jurisdiction = "ie"
+label = '<vat>'
+pattern = 'IE<s>\d[A-Z0-9+*]<s>\d{5}<s>[A-W][A-IW]?'
+bare = '(?:IE<s>\d[A-Z0-9+*]<s>\d{5}<s>[A-W][A-IW]?)(?![ \u00a0]?(?:€|EUR))'
+check = "ie_vat"
+
+[[identifier]]
+scheme = "it.vat"
+what = "tax"
+jurisdiction = "it"
+label = '<vat>'
+pattern = '(?:IT<s>\d{3}<s>\d{4}<s>\d{4}|IT<s>\d{5}<s>\d{3}<s>\d{3})'
+bare = '(?:(?:IT<s>\d{3}<s>\d{4}<s>\d{4}|IT<s>\d{5}<s>\d{3}<s>\d{3}))(?![ \u00a0]?(?:€|EUR))'
+check = "it_piva"
+
+[[identifier]]
+scheme = "lt.vat"
+what = "tax"
+jurisdiction = "lt"
+label = '<vat>'
+pattern = 'LT<s>\d{9}(?:\d{3})?'
+bare = '(?:LT<s>\d{9}(?:\d{3})?)(?![ \u00a0]?(?:€|EUR))'
+check = "lt_vat"
+
+[[identifier]]
+scheme = "lu.vat"
+what = "tax"
+jurisdiction = "lu"
+label = '<vat>'
+pattern = '(?:LU<s>\d{3}<s>\d{3}<s>\d{2}|LU<s>\d{4}<s>\d{4})'
+bare = '(?:(?:LU<s>\d{3}<s>\d{3}<s>\d{2}|LU<s>\d{4}<s>\d{4}))(?![ \u00a0]?(?:€|EUR))'
+check = "lu_vat"
+
+[[identifier]]
+scheme = "lv.vat"
+what = "tax"
+jurisdiction = "lv"
+label = '<vat>'
+pattern = '(?:LV<s>\d{4}<s>\d{3}<s>\d{4}|LV<s>\d{3}<s>\d{4}<s>\d{4})'
+bare = '(?:(?:LV<s>\d{4}<s>\d{3}<s>\d{4}|LV<s>\d{3}<s>\d{4}<s>\d{4}))(?![ \u00a0]?(?:€|EUR))'
+check = "lv_reg"
+
+[[identifier]]
+scheme = "mt.vat"
+what = "tax"
+jurisdiction = "mt"
+label = '<vat>'
+pattern = 'MT<s>\d{4}<s>\d{4}'
+bare = '(?:MT<s>\d{4}<s>\d{4})(?![ \u00a0]?(?:€|EUR))'
+check = "mt_vat"
+
+[[identifier]]
+scheme = "nl.vat"
+what = "tax"
+jurisdiction = "nl"
+label = '<vat>'
+pattern = '(?:NL<s>\d{3,4}<p>\d{2,3}<p>\d{3}<p>B<p>\d{2}|NL<s>\d{2}(?:<p>\d{2}){2}<p>\d{3}<p>B<p>\d{2})'
+bare = '(?:(?:NL<s>\d{3,4}<p>\d{2,3}<p>\d{3}<p>B<p>\d{2}|NL<s>\d{2}(?:<p>\d{2}){2}<p>\d{3}<p>B<p>\d{2}))(?![ \u00a0]?(?:€|EUR))'
+check = "nl_vat"
+
+[[identifier]]
+scheme = "pl.vat"
+what = "tax"
+jurisdiction = "pl"
+label = '<vat>'
+pattern = '(?:PL<s>\d{3}[ \-]?(?:\d{3}[ \-]?\d{2}[ \-]?\d{2}|\d{2}[ \-]?\d{2}[ \-]?\d{3}))'
+bare = '(?:(?:PL<s>\d{3}[ \-]?(?:\d{3}[ \-]?\d{2}[ \-]?\d{2}|\d{2}[ \-]?\d{2}[ \-]?\d{3})))(?![ \u00a0]?(?:€|EUR))'
+check = "pl_nip"
+
+[[identifier]]
+scheme = "pt.vat"
+what = "tax"
+jurisdiction = "pt"
+label = '<vat>'
+pattern = 'PT<s>\d{3}<s>\d{3}<s>\d{3}'
+bare = '(?:PT<s>\d{3}<s>\d{3}<s>\d{3})(?![ \u00a0]?(?:€|EUR))'
+check = "pt_nif"
+
+[[identifier]]
+scheme = "ro.vat"
+what = "tax"
+jurisdiction = "ro"
+label = '<vat>'
+pattern = 'RO<s>\d{2,10}'
+bare = 'RO<s>\d{6,10}(?![ \u00a0]?(?:€|EUR))'
+check = "ro_cui"
+
+[[identifier]]
+scheme = "se.vat"
+what = "tax"
+jurisdiction = "se"
+label = '<vat>'
+pattern = 'SE<s>\d{6}[ \-]?\d{4}[ \-]?\d{2}'
+bare = '(?:SE<s>\d{6}[ \-]?\d{4}[ \-]?\d{2})(?![ \u00a0]?(?:€|EUR))'
+check = "se_vat"
+
+[[identifier]]
+scheme = "si.vat"
+what = "tax"
+jurisdiction = "si"
+label = '<vat>'
+pattern = 'SI<s>\d{8}'
+bare = '(?:SI<s>\d{8})(?![ \u00a0]?(?:€|EUR))'
+check = "si_tax"
+
+[[identifier]]
+scheme = "sk.vat"
+what = "tax"
+jurisdiction = "sk"
+label = '<vat>'
+pattern = '(?:SK<s>\d{10}|SK<s>\d{3}<s>\d{3}<s>\d{4})'
+bare = '(?:(?:SK<s>\d{10}|SK<s>\d{3}<s>\d{3}<s>\d{4}))(?![ \u00a0]?(?:€|EUR))'
+check = "sk_vat"
+
+[[identifier]]
+scheme = "xi.vat"
+what = "tax"
+jurisdiction = "gb-nir"
+label = '<vat>'
+pattern = '(?:XI<s>\d{3}<s>\d{4}<s>\d{2}(?:<s>\d{3})?|XI<s>\d{3}<s>\d{3}<s>\d{3}|XI<s>(?:GD[0-4]|HA[5-9])\d{2})'
+bare = '(?:(?:XI<s>\d{3}<s>\d{4}<s>\d{2}(?:<s>\d{3})?|XI<s>\d{3}<s>\d{3}<s>\d{3}|XI<s>(?:GD[0-4]|HA[5-9])\d{2}))(?![ \u00a0]?(?:€|EUR))'
+check = "xi_vat"
+
+# The value is the UID alone: the ending depends on the language.
+[[identifier]]
+scheme = "ch.vat"
+what = "tax"
+jurisdiction = "ch"
+label = '<vat>'
+pattern = 'CH(?:E)?<p>\d{3}<p>\d{3}<p>\d{3}[ \u00a0]?(?:MWST|TVA|IVA|VAT|HR/MWST|RC/TVA)'
+bare = 'CHE<p>\d{3}<p>\d{3}<p>\d{3}[ \u00a0]?(?:MWST|TVA|IVA|VAT)'
+check = "ch_uid"
+strip = '(?:HR/|RC/)?(?:MWST|TVA|IVA|VAT)$'
+
+# Without MVA, "NO 123456785" would be English for "number".
+[[identifier]]
+scheme = "no.vat"
+what = "tax"
+jurisdiction = "no"
+label = '<vat>'
+pattern = '(?:NO<s>)?\d{3}<s>\d{3}<s>\d{3}<s>MVA'
+bare = true
+check = "no_orgnr"
+strip = '^NO|MVA$'
+
+# -------------------- company registers and tax offices, by country
+
+[[identifier]]
+scheme = "at.fn"
+what = "company"
+jurisdiction = "at"
+label = [
+  '(?:Firmenbuch|FB)(?:nummer)?<no>',
+  'Firmenbuch[^.;\n\d]{0,60}?unter',
+]
+pattern = '(?:FN<s>)?\d{1,6}<s>[a-zA-Z]'
+bare = 'FN<s>\d{5,6}<s>[a-z]'
+check = "at_fn"
+prefix = 'FN'
+
+[[identifier]]
+scheme = "be.kbo"
+what = "company"
+jurisdiction = "be"
+label = [
+  '(?:KBO|BCE|K\.B\.O\.|B\.C\.E\.|CBE|ZDU)(?:[-/ ](?:KBO|BCE|CBE|BTW|TVA))?<no>',
+  '(?:ondernemings|vestigingseenheids)nummer<no>',
+  'numéro d.entreprise<no>',
+  'Banque[- ]Carrefour des Entreprises[^.;\n\d]{0,60}?(?:numéro|n°|nr\.?)',
+  'Kruispuntbank (?:van|der) (?:de )?Ondernemingen[^.;\n\d]{0,60}?(?:nummer|nr\.?)',
+  'RPM [A-ZÉ][\w\-]{2,20}(?: \([^()\n]{1,20}\))?',
+  'RPR [A-Z][\w\-]{2,20}(?: \([^()\n]{1,20}\))?',
+]
+pattern = '(?:BE<s>)?[01]\d{3}<p>\d{3}<p>\d{3}|\d{3}<p>\d{3}<p>\d{3}'
+bare = false
+check = "be_kbo"
+strip = '^BE'
+
+# Belgian notices often leave out BE.
+[[identifier]]
+scheme = "be.vat"
+what = "tax"
+jurisdiction = "be"
+label = '(?:BTW|TVA|T\.V\.A\.|B\.T\.W\.)<no>'
+pattern = '[01]\d{3}<p>\d{3}<p>\d{3}'
+check = "be_kbo"
+strict = true
+prefix = 'BE'
+
+[[identifier]]
+scheme = "bg.eik"
+what = "company"
+jurisdiction = "bg"
+label = [
+  '(?:ЕИК|ЕИК по БУЛСТАТ|ЕИК/ПИК|БУЛСТАТ|EIK|BULSTAT|UIC)(?:[ /](?:БУЛСТАТ|BULSTAT|ПИК))?<no>',
+  'Единен идентификационен код<no>',
+]
+pattern = '\d{9}(?:\d{4})?'
+check = "bg_eik"
+
+[[identifier]]
+scheme = "ch.uid"
+what = "company"
+jurisdiction = "ch"
+label = '(?:UID|IDE|IDI|Unternehmens-Identifikationsnummer|numéro d.identification des entreprises|numero d.identificazione delle imprese)<no>'
+pattern = 'CH(?:E)?<p>\d{3}<p>\d{3}<p>\d{3}'
+bare = 'CHE<p>\d{3}<p>\d{3}<p>\d{3}(?![ \u00a0]?(?:MWST|TVA|IVA|VAT)\b)'
+check = "ch_uid"
+
+# The Swiss register number used until 2013.
+[[identifier]]
+scheme = "ch.regnr"
+what = "company"
+jurisdiction = "ch"
+label = '(?:Firmennummer|CH-Nummer|CH-ID|Handelsregisternummer|numéro fédéral|numero federale)<no>'
+pattern = 'CH-\d{3}(?:\.\d\.\d{3}\.\d{3}-\d|-\d{7}-\d)'
+bare = true
+
+[[identifier]]
+scheme = "li.reg"
+what = "company"
+jurisdiction = "li"
+label = '(?:Registernummer|Register-Nr\.?|FL-Nummer|Öffentlichkeitsregister)<no>'
+pattern = 'FL-?\d{4}\.\d{3}\.\d{3}-\d'
+bare = true
+
+[[identifier]]
+scheme = "cy.he"
+what = "company"
+jurisdiction = "cy"
+label = [
+  '(?:registration|company|εγγραφής|εταιρείας)<no>',
+  '(?:αριθμό|αριθμός) εγγραφής<no>',
+]
+pattern = '(?:HE|ΗΕ|H\.E\.|Η\.Ε\.)<s>\d{1,7}'
+bare = '(?:HE|ΗΕ|Η\.Ε\.|H\.E\.)<s>\d{4,7}(?![ \u00a0]?[%€])'
+strip = '^(?:ΗΕ|HE)'
+prefix = 'HE'
+
+[[identifier]]
+scheme = "cz.ico"
+what = "company"
+jurisdiction = "cz"
+label = [
+  '(?:IČ|I\.Č\.)<no>',
+  'identifikační(?:m|ho|mu)? čísl(?:o|em|a|u)<no>',
+]
+pattern = '\d{3}<s>\d{2}<s>\d{3}|\d{2}<s>\d{2}<s>\d{2}<s>\d{2}'
+check = "cz_ico"
+
+# Czech and Slovak companies share the word and the check digit, so no country is given.
+[[identifier]]
+scheme = "ico"
+what = "company"
+label = '(?:IČO|I\.Č\.O\.|ICO)<no>'
+pattern = '\d{3}<s>\d{2}<s>\d{3}|\d{2}<s>\d{3}<s>\d{3}|\d{2}<s>\d{2}<s>\d{2}<s>\d{2}'
+check = "cz_ico"
+
+[[identifier]]
+scheme = "sk.ico"
+what = "company"
+jurisdiction = "sk"
+label = 'identifikačn(?:é|ého|ým) čísl(?:o|a|om)<no>'
+pattern = '\d{2}<s>\d{3}<s>\d{3}'
+check = "cz_ico"
+
+[[identifier]]
+scheme = "sk.dic"
+what = "tax"
+jurisdiction = "sk"
+label = '(?:DIČ|daňové identifikačné číslo)<no>'
+pattern = '\d{10}'
+check = "sk_vat"
+strict = true
+
+# Czech register file: section and entry.
+[[identifier]]
+scheme = "cz.or"
+what = "company"
+jurisdiction = "cz"
+label = '(?:obchodní(?:m|ho)? rejstřík(?:u)?)[^;\n]{0,120}?'
+pattern = '(?:oddíl|odd\.|sp\. zn\.|spisová značka|spisovou značkou) (?:[A-Z][a-z]?)(?:,? (?:vložka|vl\.|č\. vložky))? \d{1,6}'
+squeeze = false
+
+[[identifier]]
+scheme = "dk.cvr"
+what = "company"
+jurisdiction = "dk"
+label = '(?:CVR|SE)(?:[-/. ]{0,2}(?:reg\.?|SE))?[-. ]{0,2}(?:no|nr|nummer|number)\.?[ \u00a0]?[:=\-–]?|CVR|Centrale Virksomhedsregister[^.;\n\d]{0,60}?(?:nr\.?|nummer)'
+pattern = '(?:DK<s>)?\d{2}<s>\d{2}<s>\d{2}<s>\d{2}'
+check = "dk_cvr"
+strip = '^DK'
+
+[[identifier]]
+scheme = "ee.reg"
+what = "company"
+jurisdiction = "ee"
+label = [
+  '(?:registrikood|reg\. ?kood|äriregistri kood|registry code|rg-kood)(?:iga)?<no>',
+  'Estonian (?:Commercial|Business) Register[^.;\n\d]{0,60}?(?:code|number|no\.?)',
+]
+pattern = '[1-9]\d{7}'
+check = "ee_reg"
+
+[[identifier]]
+scheme = "fi.ytunnus"
+what = "company"
+jurisdiction = "fi"
+label = [
+  '(?:Y-tunnus|yritystunnus|FO-nummer|FO-nr|Business ID|Business Identity Code|företags- och organisationsnummer)<no>',
+]
+pattern = '\d{6,7}[-‑–]\d'
+check = "fi_ytunnus"
+
+[[identifier]]
+scheme = "gr.gemi"
+what = "company"
+jurisdiction = "gr"
+label = [
+  '(?:ΓΕΜΗ|Γ\.Ε\.ΜΗ\.|Γ\.Ε\.Μ\.Η\.|GEMI|G\.E\.MI\.)<no>',
+  '(?:αριθμ?(?:ό|ός)?\.?|αρ\.) ?(?:ΓΕΜΗ|Γ\.Ε\.ΜΗ\.|Γ\.Ε\.Μ\.Η\.)<no>',
+  'General Commercial Registry[^.;\n\d]{0,60}?(?:number|no\.?)',
+]
+pattern = '\d{12}|\d{9}'
+
+[[identifier]]
+scheme = "gr.afm"
+what = "tax"
+jurisdiction = "gr"
+label = '(?:ΑΦΜ|Α\.Φ\.Μ\.|AFM|αριθμ(?:ός|ό) φορολογικού μητρώου)<no>'
+pattern = '\d{3}<s>\d{3}<s>\d{3}'
+check = "el_afm"
+
+[[identifier]]
+scheme = "hr.oib"
+what = "tax"
+jurisdiction = "hr"
+label = '(?:OIB|osobni identifikacijski broj)<no>'
+pattern = '(?:HR<s>)?\d{11}'
+check = "mod11_10"
+strip = '^HR'
+
+[[identifier]]
+scheme = "hr.mbs"
+what = "company"
+jurisdiction = "hr"
+label = '(?:MBS|matični broj subjekta)<no>'
+pattern = '\d{9}'
+
+[[identifier]]
+scheme = "hu.ceg"
+what = "company"
+jurisdiction = "hu"
+label = '(?:Cg\.|cégjegyzékszám(?:a|ú)?|cégjegyzék ?szám(?:a)?|company registration|registration number|cégnyilvántartási szám(?:a)?|registration no\.)<no>'
+pattern = '\d{2}[- ]?\d{2}[- ]?\d{6}'
+
+[[identifier]]
+scheme = "hu.tax"
+what = "tax"
+jurisdiction = "hu"
+label = '(?:adószám(?:a)?|adóigazgatási szám(?:a)?|közösségi adószám(?:a)?)<no>'
+pattern = '\d{8}[- ]\d[- ]{1,2}\d{2}|\d{11}|\d{8}'
+check = "hu_tax"
+
+[[identifier]]
+scheme = "ie.cro"
+what = "company"
+jurisdiction = "ie"
+label = [
+  '(?:CRO|C\.R\.O\.)<no>',
+  'registered in Ireland[^.;\n\d]{0,60}?(?:no\.?|number|under)<no>',
+  '(?:Irish|Ireland)[^.;\n\d]{0,30}(?:company|registration|registered)<no>',
+  'Companies Registration Office[^.;\n\d]{0,60}?(?:no\.?|number)',
+]
+pattern = '\d{5,6}'
+
+[[identifier]]
+scheme = "is.kt"
+what = "company"
+jurisdiction = "is"
+label = '(?:kennitala|kennitölu|kt\.|ID-No\.|Reg\. ID)<no>'
+pattern = '\d{6}<p>\d{4}'
+check = "is_kt"
+strict = true
+
+[[identifier]]
+scheme = "it.piva"
+what = "tax"
+jurisdiction = "it"
+label = [
+  '(?:P\.? ?IVA|P\. ?I\.|Partita I\.?V\.?A\.?|Part\. ?IVA)(?:[ ]?(?:e|/|-|–|,)[ ]?(?:C\.? ?F\.?|cod(?:ice|\.) ?fisc(?:ale|\.)))?<no>',
+  '(?:C\.? ?F\.?|cod(?:ice|\.) ?fisc(?:ale|\.))[ ]?(?:e|/|-|–|,)[ ]?(?:di |la )?(?:P\.? ?IVA|P\. ?I\.|Partita I\.?V\.?A\.?|Part\. ?IVA)<no>',
+]
+pattern = '(?:IT<s>)?\d{11}|(?:IT<s>)?\d{5}<s>\d{3}<s>\d{3}|\d{3}<s>\d{4}<s>\d{4}'
+check = "it_piva"
+strip = '^IT'
+
+# A person's codice fiscale has a shape of its own, a company's needs its label.
+[[identifier]]
+scheme = "it.cf"
+what = "tax"
+jurisdiction = "it"
+label = [
+  'C\.F\.<no>',
+  'cod(?:ice|\.) ?fisc(?:ale|\.)(?: e (?:numero di )?(?:iscrizione|registrazione)[^.;\n\d]{0,60}?(?:n\.|numero))?<no>',
+  'Registro (?:delle )?Imprese[^.;\n\d]{0,60}?(?:n\.|numero|al n\.)',
+]
+pattern = '\d{11}|[A-Z]{6}<s>[0-9L-NP-V]{2}[A-EHLMPR-T][0-9L-NP-V]{2}<s>[A-Z][0-9L-NP-V]{3}[A-Z]'
+bare = '[A-Z]{6}\d{2}[A-EHLMPR-T]\d{2}[A-Z]\d{3}[A-Z]'
+check = "it_cf"
+
+[[identifier]]
+scheme = "it.rea"
+what = "company"
+jurisdiction = "it"
+label = '(?:REA|R\.E\.A\.|Repertorio Economico(?: e)? Amministrativo)(?: (?:di |presso (?:la )?C\.?C\.?I\.?A\.?A\.? di )?[A-Z][a-zà-ù]{2,20})?<no>'
+pattern = '(?:[A-Z]{2}[ \-–./]{1,3})?\d{3,7}'
+squeeze = false
+
+[[identifier]]
+scheme = "lt.code"
+what = "company"
+jurisdiction = "lt"
+label = [
+  '(?:įmonės|juridinio asmens|legal entity|jur\. ?asm\.|įm\.) ?(?:kodas|kodo|code|k\.)<no>',
+]
+pattern = '\d{9}|\d{7}'
+check = "lt_code"
+
+[[identifier]]
+scheme = "lu.rcs"
+what = "company"
+jurisdiction = "lu"
+label = [
+  'R\.?<s>C\.?<s>S\.?(?:<s>L\.?)?(?:,? ?(?:de |à )?Luxembourg)?(?: (?:sous le |under )?(?:numéro|number|section))?<no>',
+  '(?:Registre de Commerce et des Sociétés|Trade and Companies Register|Handels- und Gesellschaftsregister)[^;\n\d]{0,60}?(?:numéro|number|Nummer|n°|no\.?|section|under)<no>',
+]
+pattern = '[ABCDEFGHIJ]<s>\d{1,3}[.,]?\d{0,3}'
+
+[[identifier]]
+scheme = "lv.reg"
+what = "company"
+jurisdiction = "lv"
+label = [
+  '(?:reģistrācijas|vienotais reģistrācijas|reģ\.) ?(?:numurs|nr\.?|Nr\.?)<no>',
+  'Latvian? (?:Commercial|Enterprise)[^.;\n\d]{0,30}(?:number|no\.?|Nr\.?)',
+]
+pattern = '\d{4}<s>\d{3}<s>\d{4}|\d{11}'
+check = "lv_reg"
+
+[[identifier]]
+scheme = "mt.crn"
+what = "company"
+jurisdiction = "mt"
+label = [
+  '(?:company registration|registration|registered in Malta[^.;\n\d]{0,60}?|Malta[^.;\n\d]{0,40})<no>',
+  'numru ta(?:.|l-) ?(?:reġistrazzjoni|kumpanija)<no>',
+]
+pattern = 'C<s>\d{1,6}'
+bare = '(?:(?<=Ltd \()|(?<=LTD \()|(?<=Limited \()|(?<=LIMITED \()|(?<=p\.l\.c\. \())C<s>\d{3,6}(?=\))'   # "Alfa Ltd (C 12345)"
+
+[[identifier]]
+scheme = "nl.kvk"
+what = "company"
+jurisdiction = "nl"
+label = [
+  '(?:KvK|K\.v\.K\.|KVK)(?:[- ](?:nummer|nr\.?|te [A-Z][\w\- ]{2,20}))?(?:onder )?<no>',
+  '(?:Kamer(?:s)? van Koophandel|Dutch (?:Trade|Commercial) Register|Dutch Chamber of Commerce|Chamber of Commerce|Netherlands Chamber of Commerce|handelsregister)[^.;\n\d]{0,80}?(?:nummer|nr\.?|number|no\.?|under)<no>',
+]
+pattern = '\d{2}[ .]?\d{3}[ .]?\d{3}|\d{4}[ .]\d{4}'
+
+[[identifier]]
+scheme = "nl.rsin"
+what = "tax"
+jurisdiction = "nl"
+label = '(?:RSIN|fiscaal nummer)<no>'
+pattern = '\d{9}'
+check = "nl_rsin"
+
+[[identifier]]
+scheme = "no.orgnr"
+what = "company"
+jurisdiction = "no"
+label = '(?:org(?:anisasjons?|\.)?[-. ]{0,2}(?:nummer|nr)\.?|foretaksnummer|foretaksregisteret(?:[^.;\n\d]{0,60}?(?:nr\.?|nummer))?|Norwegian Register of Business Enterprises[^.;\n\d]{0,60}?(?:number|no\.?))<no>'
+pattern = '(?:NO<s>)?\d{3}<s>\d{3}<s>\d{3}(?![ ]?MVA)'
+check = "no_orgnr"
+strict = true
+strip = '^NO'
+
+[[identifier]]
+scheme = "se.orgnr"
+what = "company"
+jurisdiction = "se"
+label = '(?:org(?:anisations?|\.)?[-. ]{0,2}(?:nummer|nr)\.?|corporate (?:identity|registration)|Swedish Companies Registration Office[^.;\n\d]{0,60}?(?:number|no\.?))<no>'
+pattern = '\d{6}[-‑– ]?\d{4}'
+check = "se_orgnr"
+strict = true
+
+[[identifier]]
+scheme = "pl.krs"
+what = "company"
+jurisdiction = "pl"
+label = [
+  '(?:KRS|Krajow(?:y|ego|ym) Rejestr(?:u|ze)? Sądow(?:y|ego|ym)(?:[^.;\n\d]{0,60}?(?:nr|numerem|numer|number))?)<no>',
+  'National Court Register[^.;\n\d]{0,60}?(?:number|no\.?|KRS)<no>',
+]
+pattern = '\d{10}'
+
+[[identifier]]
+scheme = "pl.nip"
+what = "tax"
+jurisdiction = "pl"
+label = '(?:NIP|N\.I\.P\.|numer identyfikacji podatkowej)<no>'
+pattern = '(?:PL<s>)?\d{3}[ \-]?(?:\d{3}[ \-]?\d{2}[ \-]?\d{2}|\d{2}[ \-]?\d{2}[ \-]?\d{3})'
+check = "pl_nip"
+strip = '^PL'
+
+[[identifier]]
+scheme = "pl.regon"
+what = "company"
+jurisdiction = "pl"
+label = '(?:REGON|R\.E\.G\.O\.N\.)<no>'
+pattern = '\d{3}<s>\d{3}<s>\d{3}|\d{14}'
+check = "pl_regon"
+
+# CIF is also a Spanish word, so the check digit must fit.
+[[identifier]]
+scheme = "ro.cui"
+what = "tax"
+jurisdiction = "ro"
+label = [
+  '(?:CUI|C\.U\.I\.|cod(?:ul)? unic de (?:înregistrare|identificare)|cod(?:ul)? (?:de )?(?:identificare|înregistrare) fiscal(?:ă|a)|cod(?:ul)? fiscal|cod unic)(?: \(CUI\))?<no>',
+  '(?:CIF|C\.I\.F\.)<no>',
+]
+pattern = '(?:RO<s>)?\d{2,10}'
+check = "ro_cui"
+strict = true
+strip = '^RO'
+
+[[identifier]]
+scheme = "ro.reg"
+what = "company"
+jurisdiction = "ro"
+label = [
+  '(?:Registrul(?:ui)? Comer(?:ț|ţ|t)ului|O\.?R\.?C\.?|ORC|Reg\. ?Com\.?|R\.C\.)[^.;\n\d]{0,60}?(?:nr\.?|număr(?:ul)?|sub)?<no>',
+  '(?:trade register|număr de ordine)[^.;\n\d]{0,40}<no>',
+]
+pattern = '[JFC]\d{1,2}/\d{1,6}/(?:\d{2}[./])?(?:\d{2}[./])?(?:19|20)\d{2}|[JFC](?:19|20)\d{2}\d{9}'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "si.reg"
+what = "company"
+jurisdiction = "si"
+label = '(?:matičn(?:a|o|e) številk(?:a|o|e)|mat\. ?št\.?)<no>'
+pattern = '\d{7}(?:000|\d{3})?'
+check = "si_reg"
+
+[[identifier]]
+scheme = "si.tax"
+what = "tax"
+jurisdiction = "si"
+label = '(?:davčn(?:a|o|e) številk(?:a|o|e)|ID za DDV|ident\. ?št\.? (?:za )?DDV)<no>'
+pattern = '(?:SI<s>)?\d{8}'
+check = "si_tax"
+strip = '^SI'

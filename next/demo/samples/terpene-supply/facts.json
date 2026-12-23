@@ -1,0 +1,3306 @@
+{
+ "title": "Terpene supply agreement",
+ "summary": "Florida Chemical Company supplies citrus terpene to Flotek at cost plus a fixed margin through 2023, with an option to extend to 2024.",
+ "source": "Exhibit 10.1 to a public company filing; parts marked [***] were left out of the public version",
+ "clauses": [
+  {
+   "number": "1",
+   "title": "Definitions",
+   "quote": "1. Definitions."
+  },
+  {
+   "number": "2",
+   "title": "Purchase and Sale",
+   "quote": "2. Purchase and Sale."
+  },
+  {
+   "number": "3",
+   "title": "Term",
+   "quote": "3. Term."
+  },
+  {
+   "number": "4",
+   "title": "Price",
+   "quote": "4. Price."
+  },
+  {
+   "number": "5",
+   "title": "Forecasts; Terpene Cost Information",
+   "quote": "5. Forecasts; Terpene Cost Information."
+  },
+  {
+   "number": "5(a)",
+   "title": "Order forecasts",
+   "quote": "(a)",
+   "within": "(a) Flotek shall provide"
+  },
+  {
+   "number": "5(b)",
+   "title": "Terpene cost reports",
+   "quote": "(b)",
+   "within": "(b) Within fifteen"
+  },
+  {
+   "number": "6",
+   "title": "Orders; Delivery",
+   "quote": "6. Orders; Delivery."
+  },
+  {
+   "number": "6(a)",
+   "title": "Purchase orders and acceptance",
+   "quote": "(a)",
+   "within": "(a) Flotek shall order"
+  },
+  {
+   "number": "6(b)",
+   "title": "Shipment and delivery terms",
+   "quote": "(b)",
+   "within": "(b) Shipments"
+  },
+  {
+   "number": "6(c)",
+   "title": "Invoices and payment",
+   "quote": "(c)",
+   "within": "(c) FCC shall invoice"
+  },
+  {
+   "number": "6(d)",
+   "title": "Minimum Quantity shortfall",
+   "quote": "(d)",
+   "within": "(d) In the event"
+  },
+  {
+   "number": "7",
+   "title": "Adjustments",
+   "quote": "7. Adjustments."
+  },
+  {
+   "number": "8",
+   "title": "Inspection and Audit",
+   "quote": "8. Inspection and Audit."
+  },
+  {
+   "number": "9",
+   "title": "Capacity",
+   "quote": "9. Capacity."
+  },
+  {
+   "number": "10",
+   "title": "Force Majeure",
+   "quote": "10. Force Majeure."
+  },
+  {
+   "number": "11",
+   "title": "Intellectual Property",
+   "quote": "11. Intellectual Property."
+  },
+  {
+   "number": "12",
+   "title": "Confidentiality",
+   "quote": "12. Confidentiality."
+  },
+  {
+   "number": "13",
+   "title": "Fulfilling Production Requirement",
+   "quote": "13. Fulfilling Production Requirement."
+  },
+  {
+   "number": "14",
+   "title": "Rework and Product Liability Indemnification",
+   "quote": "14. Rework and Product Liability Indemnification."
+  },
+  {
+   "number": "15",
+   "title": "Personal Injury and Property Damage Liability Indemnification",
+   "quote": "15. Personal Injury and Property Damage Liability Indemnification."
+  },
+  {
+   "number": "16",
+   "title": "Environmental Indemnity",
+   "quote": "16. Environmental Indemnity."
+  },
+  {
+   "number": "17",
+   "title": "Other Sales and Purchases",
+   "quote": "17. Other Sales and Purchases."
+  },
+  {
+   "number": "18",
+   "title": "Termination",
+   "quote": "18. Termination."
+  },
+  {
+   "number": "18(a)",
+   "title": "Events allowing termination",
+   "quote": "(a)",
+   "within": "(a) Either Flotek"
+  },
+  {
+   "number": "18(a)(i)",
+   "title": "Uncured material violation",
+   "quote": "(i)",
+   "within": "(i) When the other"
+  },
+  {
+   "number": "18(a)(ii)",
+   "title": "Bankruptcy",
+   "quote": "(ii)",
+   "within": "(ii) When one"
+  },
+  {
+   "number": "19",
+   "title": "Warranties",
+   "quote": "19. Warranties."
+  },
+  {
+   "number": "19(a)",
+   "title": "Product warranties",
+   "quote": "(a)",
+   "within": "(a) all of the"
+  },
+  {
+   "number": "19(a)(i)",
+   "title": "Meets specifications",
+   "quote": "(i)",
+   "within": "(i) conform"
+  },
+  {
+   "number": "19(a)(ii)",
+   "title": "Complies with laws",
+   "quote": "(ii)",
+   "within": "(ii) comply"
+  },
+  {
+   "number": "19(a)(iii)",
+   "title": "Good condition on delivery",
+   "quote": "(iii)",
+   "within": "(iii) be in"
+  },
+  {
+   "number": "19(a)(iv)",
+   "title": "Free from defects",
+   "quote": "(iv)",
+   "within": "(iv) be free"
+  },
+  {
+   "number": "19(b)",
+   "title": "Good title",
+   "quote": "(b)",
+   "within": "(b) it shall"
+  },
+  {
+   "number": "20",
+   "title": "Independent Contractor",
+   "quote": "20. Independent Contractor."
+  },
+  {
+   "number": "21",
+   "title": "Remedies",
+   "quote": "21. Remedies."
+  },
+  {
+   "number": "22",
+   "title": "Notices",
+   "quote": "22. Notices."
+  },
+  {
+   "number": "23",
+   "title": "Successors",
+   "quote": "23. Successors."
+  },
+  {
+   "number": "24",
+   "title": "Severability",
+   "quote": "24. Severability."
+  },
+  {
+   "number": "25",
+   "title": "Paragraph Headings",
+   "quote": "25. Paragraph Headings."
+  },
+  {
+   "number": "26",
+   "title": "Gender",
+   "quote": "26. Gender."
+  },
+  {
+   "number": "27",
+   "title": "Governing Law",
+   "quote": "27. Governing Law."
+  },
+  {
+   "number": "28",
+   "title": "No Presumption Against Any Party",
+   "quote": "28. No Presumption Against Any Party."
+  },
+  {
+   "number": "29",
+   "title": "Multiple Counterparts",
+   "quote": "29. Multiple Counterparts."
+  },
+  {
+   "number": "30",
+   "title": "Waiver",
+   "quote": "30. Waiver."
+  },
+  {
+   "number": "31",
+   "title": "Cross References",
+   "quote": "31. Cross References."
+  },
+  {
+   "number": "32",
+   "title": "Entire Agreement",
+   "quote": "32. Entire Agreement."
+  },
+  {
+   "number": "Signature",
+   "title": "Signature block",
+   "quote": "IN WITNESS WHEREOF"
+  }
+ ],
+ "facts": [
+  {
+   "key": "fcc",
+   "kind": "party",
+   "quote": "Florida Chemical Company, LLC",
+   "within": "between Florida Chemical Company, LLC",
+   "value": {
+    "type": "text",
+    "normalized": "Florida Chemical Company, LLC"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "short": "FCC",
+    "role": "Supplier",
+    "entity_type": "limited liability company",
+    "jurisdiction": "Delaware"
+   }
+  },
+  {
+   "key": "flotek",
+   "kind": "party",
+   "quote": "Flotek Chemistry, LLC",
+   "within": "and Flotek Chemistry, LLC",
+   "value": {
+    "type": "text",
+    "normalized": "Flotek Chemistry, LLC"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "short": "Flotek",
+    "role": "Buyer",
+    "entity_type": "limited liability company",
+    "jurisdiction": "Oklahoma"
+   }
+  },
+  {
+   "key": "def.agreement",
+   "kind": "term.definition",
+   "quote": "(the \"Agreement\")",
+   "value": {
+    "type": "text",
+    "normalized": "Agreement"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Agreement",
+    "meaning": "This supply agreement between FCC and Flotek."
+   }
+  },
+  {
+   "key": "date.agreement",
+   "kind": "date",
+   "quote": "February 28, 2019",
+   "value": {
+    "type": "date",
+    "year": 2019,
+    "month": 2,
+    "day": 28
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Agreement date"
+   }
+  },
+  {
+   "key": "def.affiliate",
+   "kind": "term.definition",
+   "quote": "\"Affiliate\" means any party controlled by, controlling under common control with, the party to whom the reference is made.",
+   "value": {
+    "type": "text",
+    "normalized": "Affiliate"
+   },
+   "confidence": 0.93,
+   "attributes": {
+    "term": "Affiliate",
+    "meaning": "Any party that controls, is controlled by or shares control with a party."
+   }
+  },
+  {
+   "key": "chk.affiliate",
+   "kind": "finding.inconsistent",
+   "quote": "controlled by, controlling under common control with",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "message": "Words are missing from this list. It probably should read \"controlled by, controlling, or under common control with\"."
+   }
+  },
+  {
+   "key": "def.margin",
+   "kind": "term.definition",
+   "quote": "\"Margin\" means $[***] per pound of Terpene Product.",
+   "value": {
+    "type": "text",
+    "normalized": "Margin"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Margin",
+    "meaning": "A fixed dollar amount per pound, blacked out in the public filing."
+   }
+  },
+  {
+   "key": "usd.margin",
+   "kind": "money",
+   "quote": "$[***]",
+   "within": "\"Margin\" means $[***]",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Margin per pound of Terpene Product",
+    "redacted": true
+   }
+  },
+  {
+   "key": "def.max",
+   "kind": "term.definition",
+   "quote": "\"Maximum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+   "value": {
+    "type": "text",
+    "normalized": "Maximum Quantity"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Maximum Quantity",
+    "meaning": "The yearly pounds above which FCC need not accept orders. The figure is blacked out."
+   }
+  },
+  {
+   "key": "form.max",
+   "kind": "formula",
+   "quote": "prorated for any partial Year included in the Term",
+   "within": "\"Maximum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "label": "Maximum Quantity in a part Year",
+    "expression": "Yearly Maximum Quantity × share of the Year that falls in the Term"
+   }
+  },
+  {
+   "key": "def.min",
+   "kind": "term.definition",
+   "quote": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+   "value": {
+    "type": "text",
+    "normalized": "Minimum Quantity"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Minimum Quantity",
+    "meaning": "The yearly pounds below which FCC may ship the shortfall anyway. The figure is blacked out."
+   }
+  },
+  {
+   "key": "form.min",
+   "kind": "formula",
+   "quote": "prorated for any partial Year included in the Term",
+   "within": "\"Minimum Quantity\" means [***] pounds of Terpene Product per Year, prorated for any partial Year included in the Term.",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "label": "Minimum Quantity in a part Year",
+    "expression": "Yearly Minimum Quantity × share of the Year that falls in the Term"
+   }
+  },
+  {
+   "key": "def.price",
+   "kind": "term.definition",
+   "quote": "\"Product Price\" means with respect to a pound of Terpene Product the Terpene Cost of that Terpene Product, plus the Margin.",
+   "value": {
+    "type": "text",
+    "normalized": "Product Price"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Product Price",
+    "meaning": "The price of one pound: Terpene Cost plus Margin."
+   }
+  },
+  {
+   "key": "form.price",
+   "kind": "formula",
+   "quote": "the Terpene Cost of that Terpene Product, plus the Margin",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Product Price per pound",
+    "expression": "Terpene Cost + Margin"
+   }
+  },
+  {
+   "key": "def.cost",
+   "kind": "term.definition",
+   "quote": "\"Terpene Cost\" means the cost per pound to FCC of the raw materials incorporated by FCC into Terpene Product, computed based on the methodology used by FCC to account for its inventory (e.g. LIFO, FIFO) (provided that such method is in accordance with Generally Accepted Accounting Principles, consistently applied), plus a deemed allocation of other manufacturing costs of FCC of $[***] per pound.",
+   "value": {
+    "type": "text",
+    "normalized": "Terpene Cost"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Terpene Cost",
+    "meaning": "FCC's raw material cost per pound, plus a fixed amount for other manufacturing costs."
+   }
+  },
+  {
+   "key": "form.cost",
+   "kind": "formula",
+   "quote": "the cost per pound to FCC of the raw materials incorporated by FCC into Terpene Product, computed based on the methodology used by FCC to account for its inventory (e.g. LIFO, FIFO) (provided that such method is in accordance with Generally Accepted Accounting Principles, consistently applied), plus a deemed allocation of other manufacturing costs of FCC of $[***] per pound",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Terpene Cost per pound",
+    "expression": "Raw material cost per pound + $[***] for other manufacturing costs"
+   }
+  },
+  {
+   "key": "usd.alloc",
+   "kind": "money",
+   "quote": "$[***]",
+   "within": "manufacturing costs of FCC of $[***]",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "label": "Other manufacturing costs per pound",
+    "redacted": true
+   }
+  },
+  {
+   "key": "ob.gaap",
+   "kind": "obligation",
+   "quote": "provided that such method is in accordance with Generally Accepted Accounting Principles, consistently applied",
+   "value": null,
+   "confidence": 0.74,
+   "attributes": {
+    "action": "Use a consistent, GAAP-compliant inventory method for Terpene Cost"
+   }
+  },
+  {
+   "key": "def.product",
+   "kind": "term.definition",
+   "quote": "\"Terpene Product\" means terpene from citrus with a minimum d-limonene content of 94%, with the specifications set forth in Exhibit A to this Agreement.",
+   "value": {
+    "type": "text",
+    "normalized": "Terpene Product"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Terpene Product",
+    "meaning": "Citrus terpene with at least 94% d-limonene that meets Exhibit A."
+   }
+  },
+  {
+   "key": "pct.limonene",
+   "kind": "percent",
+   "quote": "94%",
+   "value": {
+    "type": "percent",
+    "percent": "94"
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Minimum d-limonene content"
+   }
+  },
+  {
+   "key": "ref.exA1",
+   "kind": "reference.clause",
+   "quote": "Exhibit A",
+   "within": "set forth in Exhibit A",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Exhibit A (specifications)"
+   }
+  },
+  {
+   "key": "def.year",
+   "kind": "term.definition",
+   "quote": "\"Year\" means a calendar year.",
+   "value": {
+    "type": "text",
+    "normalized": "Year"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Year",
+    "meaning": "January 1 to December 31."
+   }
+  },
+  {
+   "key": "ob.buy",
+   "kind": "obligation",
+   "quote": "Flotek will from time to time during the Term purchase from FCC",
+   "value": null,
+   "confidence": 0.9,
+   "attributes": {
+    "action": "Buy Terpene Product from FCC from time to time",
+    "condition": "During the Term"
+   }
+  },
+  {
+   "key": "ob.sell",
+   "kind": "obligation",
+   "quote": "FCC will sell to Flotek, Terpene Product",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Sell Terpene Product to Flotek",
+    "condition": "During the Term"
+   }
+  },
+  {
+   "key": "def.term",
+   "kind": "term.definition",
+   "quote": "The \"Term\" shall begin on the date hereof and shall expire December 31, 2023, subject to early termination pursuant to the terms of Section 19.",
+   "value": {
+    "type": "text",
+    "normalized": "Term"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Term",
+    "meaning": "From February 28, 2019 to December 31, 2023, unless extended or ended early."
+   }
+  },
+  {
+   "key": "date.start",
+   "kind": "date",
+   "quote": "the date hereof",
+   "value": {
+    "type": "date",
+    "year": 2019,
+    "month": 2,
+    "day": 28
+   },
+   "confidence": 0.92,
+   "attributes": {
+    "label": "Term starts"
+   }
+  },
+  {
+   "key": "date.end",
+   "kind": "date",
+   "quote": "December 31, 2023",
+   "value": {
+    "type": "date",
+    "year": 2023,
+    "month": 12,
+    "day": 31
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Term ends"
+   }
+  },
+  {
+   "key": "date.ext",
+   "kind": "date",
+   "quote": "December 31, 2024",
+   "value": {
+    "type": "date",
+    "year": 2024,
+    "month": 12,
+    "day": 31
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Term ends if Flotek extends"
+   }
+  },
+  {
+   "key": "ref.3-19",
+   "kind": "reference.clause",
+   "quote": "Section 19",
+   "within": "terms of Section 19",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Section 19"
+   }
+  },
+  {
+   "key": "chk.3",
+   "kind": "finding.wrong_reference",
+   "quote": "early termination pursuant to the terms of Section 19",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "message": "This points to Section 19 for early termination, but Section 19 is Warranties. Termination is Section 18."
+   }
+  },
+  {
+   "key": "rt.extend",
+   "kind": "permission",
+   "quote": "Flotek, may, by written notice given to FCC on or before September 30, 2023, elect for the Term to be extended to December 31, 2024",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Extend the Term by one year, to December 31, 2024",
+    "condition": "By written notice to FCC"
+   }
+  },
+  {
+   "key": "dl.extend",
+   "kind": "deadline",
+   "quote": "on or before September 30, 2023",
+   "value": {
+    "type": "date",
+    "year": 2023,
+    "month": 9,
+    "day": 30
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Give written notice to extend the Term",
+    "direction": "before",
+    "anchor": "fixed date"
+   }
+  },
+  {
+   "key": "ob.price",
+   "kind": "obligation",
+   "quote": "The price per pound payable by Flotek to FCC for Terpene Product shall be the Product Price of that Terpene Product.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Pay the Product Price for each pound of Terpene Product"
+   }
+  },
+  {
+   "key": "ob.forecast",
+   "kind": "obligation",
+   "quote": "Flotek shall provide non-binding forecasts of orders of Terpene Product for each calendar quarter during the Term",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Send FCC a non-binding order forecast for each quarter"
+   }
+  },
+  {
+   "key": "dl.forecast",
+   "kind": "deadline",
+   "quote": "at least ten (10) days prior to the commencement of such quarter",
+   "value": {
+    "type": "duration",
+    "count": "10",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Send the quarterly order forecast",
+    "direction": "before",
+    "anchor": "start of the calendar quarter"
+   }
+  },
+  {
+   "key": "ob.report",
+   "kind": "obligation",
+   "quote": "FCC shall provide to Flotek a written report providing reasonable detail regarding the cost of citrus terpene inventory",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Report citrus terpene inventory cost to Flotek in writing"
+   }
+  },
+  {
+   "key": "dl.report",
+   "kind": "deadline",
+   "quote": "Within fifteen (15) days of the end of each calendar quarter",
+   "value": {
+    "type": "duration",
+    "count": "15",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Send the written cost report",
+    "direction": "within",
+    "anchor": "end of the calendar quarter"
+   }
+  },
+  {
+   "key": "ob.order",
+   "kind": "obligation",
+   "quote": "Flotek shall order Terpene Product by sending to FCC written purchase orders in the form attached hereto as Exhibit A",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Order by sending FCC written purchase orders on the attached form"
+   }
+  },
+  {
+   "key": "ref.exA2",
+   "kind": "reference.clause",
+   "quote": "Exhibit A",
+   "within": "attached hereto as Exhibit A",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Exhibit A (purchase order form)"
+   }
+  },
+  {
+   "key": "chk.exA",
+   "kind": "finding.inconsistent",
+   "quote": "in the form attached hereto as Exhibit A",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "message": "Exhibit A is the purchase order form here, but Section 1 says Exhibit A holds the product specifications."
+   }
+  },
+  {
+   "key": "ob.confirm",
+   "kind": "obligation",
+   "quote": "FCC shall promptly, but in no event later than three (3) days after the date of such purchase order, confirm its acceptance or rejection of such purchase order by written notice to Flotek",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Accept or reject each purchase order by written notice",
+    "condition": "After receiving a purchase order"
+   }
+  },
+  {
+   "key": "dl.confirm",
+   "kind": "deadline",
+   "quote": "promptly, but in no event later than three (3) days after the date of such purchase order",
+   "value": {
+    "type": "duration",
+    "count": "3",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Accept or reject the purchase order",
+    "direction": "within",
+    "anchor": "purchase order date"
+   }
+  },
+  {
+   "key": "ob.accept",
+   "kind": "obligation",
+   "quote": "FCC shall be obligated to accept all such purchase orders",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Accept every purchase order within the agreed limits",
+    "condition": "Unless the order exceeds the yearly, quarterly or forecast limit"
+   }
+  },
+  {
+   "key": "rt.reject",
+   "kind": "permission",
+   "quote": "unless the amount ordered for a Year exceeds the Maximum Quantity, or orders for a particular quarter exceed [***] pounds or exceed the Flotek forecast for that quarter by more than 25%",
+   "value": null,
+   "confidence": 0.68,
+   "attributes": {
+    "action": "Decline to fill oversized orders on the normal timetable",
+    "condition": "If the order exceeds the yearly, quarterly or forecast limit"
+   }
+  },
+  {
+   "key": "pct.over",
+   "kind": "percent",
+   "quote": "25%",
+   "value": {
+    "type": "percent",
+    "percent": "25"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Allowed excess over the quarterly forecast"
+   }
+  },
+  {
+   "key": "ob.revised",
+   "kind": "obligation",
+   "quote": "in such event, FCC shall communicate Flotek of the time period that will be required to satisfy such order assuming FCC endeavors to satisfy such order as soon as practicable",
+   "value": null,
+   "confidence": 0.92,
+   "attributes": {
+    "action": "Tell Flotek how long the oversized order will take",
+    "condition": "If an order exceeds the limits"
+   }
+  },
+  {
+   "key": "ob.decide",
+   "kind": "obligation",
+   "quote": "Flotek shall inform FCC within ten (10) days of such communication whether it will order such Terpene Product pursuant to the revised delivery terms",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Tell FCC whether it accepts the revised delivery terms",
+    "condition": "After FCC gives the revised delivery time"
+   }
+  },
+  {
+   "key": "dl.decide",
+   "kind": "deadline",
+   "quote": "within ten (10) days of such communication",
+   "value": {
+    "type": "duration",
+    "count": "10",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Accept or decline the revised delivery terms",
+    "direction": "within",
+    "anchor": "FCC's message giving the revised delivery time"
+   }
+  },
+  {
+   "key": "ob.ship",
+   "kind": "obligation",
+   "quote": "Shipments of Terpene Product to Flotek must be made by FCC from FCC's facility within three (3) days of the date of the applicable purchase order.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Ship each order from FCC's facility"
+   }
+  },
+  {
+   "key": "dl.ship",
+   "kind": "deadline",
+   "quote": "within three (3) days of the date of the applicable purchase order",
+   "value": {
+    "type": "duration",
+    "count": "3",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Ship the order",
+    "direction": "within",
+    "anchor": "purchase order date"
+   }
+  },
+  {
+   "key": "chk.clock",
+   "kind": "finding.inconsistent",
+   "quote": "within three (3) days of the date of the applicable purchase order",
+   "value": null,
+   "confidence": 0.72,
+   "attributes": {
+    "message": "Shipping is due 3 days from the order date, the same limit Section 6(a) gives FCC just to accept or reject. An order accepted on the last day must ship that day."
+   }
+  },
+  {
+   "key": "ob.fob",
+   "kind": "obligation",
+   "quote": "Delivery terms shall be FOB Winter Haven, Florida.",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Deliver Terpene Product FOB Winter Haven, Florida"
+   }
+  },
+  {
+   "key": "ob.transport",
+   "kind": "obligation",
+   "quote": "Transportation shall be arranged by Flotek.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Arrange transportation of Terpene Product"
+   }
+  },
+  {
+   "key": "ob.exB",
+   "kind": "obligation",
+   "quote": "All sales of Terpene Product subject to this Agreement shall be pursuant to the terms and conditions attached hereto as Exhibit B.",
+   "value": null,
+   "confidence": 0.92,
+   "attributes": {
+    "action": "Follow the Exhibit B terms on every sale"
+   }
+  },
+  {
+   "key": "ref.exB",
+   "kind": "reference.clause",
+   "quote": "Exhibit B",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Exhibit B (terms and conditions of sale)"
+   }
+  },
+  {
+   "key": "ob.invoice",
+   "kind": "obligation",
+   "quote": "FCC shall invoice Flotek for Terpene Product at the time of shipment.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Invoice Flotek for each shipment"
+   }
+  },
+  {
+   "key": "dl.invoice",
+   "kind": "deadline",
+   "quote": "at the time of shipment",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Send the invoice",
+    "direction": "within",
+    "anchor": "shipment"
+   }
+  },
+  {
+   "key": "ob.pay",
+   "kind": "obligation",
+   "quote": "Payment of FCC invoices shall be due within sixty (60) days of the respective invoice date.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Pay each FCC invoice"
+   }
+  },
+  {
+   "key": "dl.pay",
+   "kind": "deadline",
+   "quote": "within sixty (60) days of the respective invoice date",
+   "value": {
+    "type": "duration",
+    "count": "60",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.98,
+   "attributes": {
+    "action": "Pay the invoice",
+    "direction": "within",
+    "anchor": "invoice date"
+   }
+  },
+  {
+   "key": "rt.short",
+   "kind": "permission",
+   "quote": "FCC may ship to Flotek the remaining quantity of Terpene Product prior to the end of such Year, and invoice Flotek as described in Section 6(c)",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Ship the Minimum Quantity shortfall and invoice Flotek",
+    "condition": "If Flotek does not order the Minimum Quantity in a Year"
+   }
+  },
+  {
+   "key": "dl.short",
+   "kind": "deadline",
+   "quote": "prior to the end of such Year",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Ship the shortfall",
+    "direction": "before",
+    "anchor": "end of the Year"
+   }
+  },
+  {
+   "key": "ref.6d-6c",
+   "kind": "reference.clause",
+   "quote": "Section 6(c)",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Section 6(c)"
+   }
+  },
+  {
+   "key": "chk.short",
+   "kind": "finding.inconsistent",
+   "quote": "prior to the end of such Year",
+   "value": null,
+   "confidence": 0.62,
+   "attributes": {
+    "message": "Any shortfall shipment must go out before the Year ends, but Flotek can still order until then. The text does not say when the shortfall is measured."
+   }
+  },
+  {
+   "key": "ob.consult",
+   "kind": "obligation",
+   "quote": "Representatives of Flotek and FCC shall consult with each other from time to time during the Term to discuss and resolve any issues arising from the performance of this Agreement.",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Consult each other from time to time to resolve performance issues",
+    "condition": "During the Term"
+   }
+  },
+  {
+   "key": "rt.revise",
+   "kind": "permission",
+   "quote": "The parties may, by written agreement, revise the Maximum Quantity, the Margin, the Target Margin, or the Product Price.",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Change the Maximum Quantity, margins or price together",
+    "condition": "By written agreement"
+   }
+  },
+  {
+   "key": "rt.extra",
+   "kind": "permission",
+   "quote": "Flotek and FCC may agree in writing from time to time that quantities of Terpene Product over the Maximum Quantity shall be purchased by Flotek pursuant to this Agreement.",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Agree that Flotek buys more than the Maximum Quantity",
+    "condition": "By written agreement"
+   }
+  },
+  {
+   "key": "chk.target",
+   "kind": "finding.undefined_term",
+   "quote": "Target Margin",
+   "within": "the Target Margin, or the Product Price",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "message": "\"Target Margin\" is used here and in Section 10 but never defined. Section 1 defines only \"Margin\"."
+   }
+  },
+  {
+   "key": "rt.inspect",
+   "kind": "permission",
+   "quote": "inspect the facility of FCC in Winter Haven, Florida (the \"Facility\") and any other facility of FCC involved in the production of the Terpene Product",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Inspect the Facility and FCC's other Terpene Product plants",
+    "condition": "On reasonable notice"
+   }
+  },
+  {
+   "key": "rt.audit",
+   "kind": "permission",
+   "quote": "audit the books and records of FCC",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Audit FCC's books and records",
+    "condition": "On reasonable notice"
+   }
+  },
+  {
+   "key": "def.facility",
+   "kind": "term.definition",
+   "quote": "(the \"Facility\")",
+   "value": {
+    "type": "text",
+    "normalized": "Facility"
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "term": "Facility",
+    "meaning": "FCC's plant in Winter Haven, Florida."
+   }
+  },
+  {
+   "key": "ob.notice",
+   "kind": "obligation",
+   "quote": "Any such inspection or audit shall be upon reasonable notice",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Give FCC reasonable notice before inspecting or auditing"
+   }
+  },
+  {
+   "key": "no.disrupt",
+   "kind": "prohibition",
+   "quote": "shall not unreasonably interfere with the operations of FCC",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Unreasonably disrupt FCC's operations during an inspection or audit"
+   }
+  },
+  {
+   "key": "ob.capacity",
+   "kind": "obligation",
+   "quote": "FCC will throughout the Term maintain adequate manufacturing capacity and staffing to manufacture the Terpene Product pursuant to the terms hereof at the Facility.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Keep enough capacity and staff at the Facility",
+    "condition": "Throughout the Term"
+   }
+  },
+  {
+   "key": "rt.fm",
+   "kind": "permission",
+   "quote": "Fire, flood, strikes, lock-out, epidemic, or other acts of God beyond the reasonable control of the parties, which prevent FCC from delivering or Flotek from receiving and/or using the Terpene Product, shall operate to reduce or suspend deliveries during the period required to remove such cause.",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Reduce or suspend deliveries during a force majeure event",
+    "condition": "If the event prevents delivery, receipt or use"
+   }
+  },
+  {
+   "key": "dur.fm",
+   "kind": "duration",
+   "quote": "during the period required to remove such cause",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "label": "How long deliveries stay reduced or suspended"
+   }
+  },
+  {
+   "key": "rt.fmcancel",
+   "kind": "permission",
+   "quote": "Any deliveries suspended under this paragraph shall be canceled without liability",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Treat suspended deliveries as canceled, with no liability",
+    "condition": "If deliveries were suspended for force majeure"
+   }
+  },
+  {
+   "key": "ref.10self",
+   "kind": "reference.clause",
+   "quote": "this paragraph",
+   "within": "under this paragraph",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "label": "This paragraph (Section 10)"
+   }
+  },
+  {
+   "key": "no.fm",
+   "kind": "prohibition",
+   "quote": "An event of Force Majeure shall not include (a) financial distress nor the inability of either party to make a profit or avoid a financial loss, (b) changes in the market prices or conditions, or (c) a party's financial inability to perform its obligations hereunder.",
+   "value": null,
+   "confidence": 0.82,
+   "attributes": {
+    "action": "Claim force majeure for money trouble or market changes"
+   }
+  },
+  {
+   "key": "chk.fm",
+   "kind": "finding.undefined_term",
+   "quote": "Force Majeure",
+   "within": "An event of Force Majeure",
+   "value": null,
+   "confidence": 0.6,
+   "attributes": {
+    "message": "\"Force Majeure\" is capitalised like a defined term but never defined. It matches only the heading, and Section 25 gives headings no legal effect."
+   }
+  },
+  {
+   "key": "ob.ipdefend",
+   "kind": "obligation",
+   "quote": "it will defend any suit that may arise against Flotek or any Affiliate thereof for alleged infringement of any patents, copyrights or similar intellectual property rights relating to the Terpene Product",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Defend Flotek and Affiliates against IP suits over Terpene Product",
+    "condition": "If sued for alleged infringement"
+   }
+  },
+  {
+   "key": "ob.ipindem",
+   "kind": "obligation",
+   "quote": "the FCC will indemnify and save harmless Flotek and any Affiliate thereof, against any loss, damages, costs and expenses including reasonable attorneys' fees, which may be incurred by Flotek or Affiliate by reason of the assertion of any such rights by other persons",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Cover Flotek's and Affiliates' losses from those IP claims",
+    "condition": "If others assert IP rights in the Terpene Product"
+   }
+  },
+  {
+   "key": "rt.ipcarve",
+   "kind": "permission",
+   "quote": "Nothing in this Agreement shall obligate FCC to indemnify or save harmless Flotek or its Affiliates against third party claim alleging a violation of any patents, copyrights or similar intellectual property rights owned by Flotek or its Affiliates.",
+   "value": null,
+   "confidence": 0.84,
+   "attributes": {
+    "action": "Refuse to indemnify claims about Flotek's or its Affiliates' own IP"
+   }
+  },
+  {
+   "key": "ref.11self",
+   "kind": "reference.clause",
+   "quote": "this clause",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "label": "This clause (Section 11)"
+   }
+  },
+  {
+   "key": "ob.conf1",
+   "kind": "obligation",
+   "quote": "The recipient party agrees to take all reasonable precaution to prevent disclosure of such information to third parties.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Take reasonable precautions against disclosing the other's information",
+    "condition": "When receiving the other party's information"
+   }
+  },
+  {
+   "key": "ob.conf2",
+   "kind": "obligation",
+   "quote": "The recipient party shall hold in confidence any technical or business information the recipient party may learn, observe or otherwise obtain concerning the other party hereto, or of its Affiliates, incident to the recipient party's performance under the terms of this Agreement.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Keep the other party's and its Affiliates' information confidential",
+    "condition": "When learned while performing the Agreement"
+   }
+  },
+  {
+   "key": "rt.public",
+   "kind": "permission",
+   "quote": "These restrictions upon disclosure shall cease to apply as to any specific portion of said information which is or becomes available to the public generally, not due to the fault of the recipient party.",
+   "value": null,
+   "confidence": 0.92,
+   "attributes": {
+    "action": "Disclose information that has become public",
+    "condition": "If it became public through no fault of the recipient"
+   }
+  },
+  {
+   "key": "ob.catchup",
+   "kind": "obligation",
+   "quote": "FCC shall be required (without limiting any other remedy of Flotek) to take all reasonable steps, including but not limited to working extra hours, shifts, or days to without otherwise limiting the remedies of Flotek, to fulfill FCC's obligations hereunder",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Take all reasonable steps to catch up on missed orders",
+    "condition": "If FCC misses orders due to causes within its control"
+   }
+  },
+  {
+   "key": "ob.catchcost",
+   "kind": "obligation",
+   "quote": "All costs for such effort will be at FCC's expense.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Pay all costs of the catch-up effort"
+   }
+  },
+  {
+   "key": "rt.altship",
+   "kind": "permission",
+   "quote": "FCC may use alternate shipping methods to expedite delivery to Flotek to meet schedules to which both parties agree",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Use faster shipping methods to meet agreed schedules"
+   }
+  },
+  {
+   "key": "ob.shipcost",
+   "kind": "obligation",
+   "quote": "shipping costs resulting from expedited deliveries or use of alternate carriers due to causes within the FCC's control will be at FCC's expense",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Pay extra shipping costs for expedited deliveries",
+    "condition": "If the cause is within FCC's control"
+   }
+  },
+  {
+   "key": "chk.13",
+   "kind": "finding.inconsistent",
+   "quote": "to without otherwise limiting the remedies of Flotek, to fulfill",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "message": "The sentence is garbled here and repeats that Flotek keeps its other remedies, which it already said a few words earlier."
+   }
+  },
+  {
+   "key": "ob.replace",
+   "kind": "obligation",
+   "quote": "FCC will (without limiting any other remedy of Flotek), upon Flotek's request, replace any defective Terpene Product at the expense of FCC",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Replace defective Terpene Product at FCC's expense",
+    "condition": "If Flotek asks"
+   }
+  },
+  {
+   "key": "ob.plclaims",
+   "kind": "obligation",
+   "quote": "FCC shall be responsible for claims by third parties against Flotek for loss or damage based on personal injury or destruction of property due solely to defects in Terpene Product.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Take responsibility for third-party injury and property damage claims",
+    "condition": "If due solely to defects in Terpene Product"
+   }
+  },
+  {
+   "key": "ob.pldefend",
+   "kind": "obligation",
+   "quote": "FCC shall be responsible for the defense, settlement or other final disposition of such claims",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Defend, settle or otherwise resolve those claims"
+   }
+  },
+  {
+   "key": "ob.plhold",
+   "kind": "obligation",
+   "quote": "agrees to hold Flotek harmless from any expenses or liability arising out of such claims",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Cover Flotek's expenses and liability from those claims"
+   }
+  },
+  {
+   "key": "rt.counsel",
+   "kind": "permission",
+   "quote": "Flotek may, at its option and expense, retain counsel to participate in the investigation and handling of such claims",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Hire its own lawyers to take part in those claims",
+    "condition": "At Flotek's expense"
+   }
+  },
+  {
+   "key": "rt.control",
+   "kind": "permission",
+   "quote": "FCC shall have control of all such claims",
+   "value": null,
+   "confidence": 0.94,
+   "attributes": {
+    "action": "Control how those claims are handled"
+   }
+  },
+  {
+   "key": "no.settle",
+   "kind": "prohibition",
+   "quote": "the Flotek shall not settle or otherwise dispose of any such claims without the written consent of the FCC",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Settle or dispose of those claims",
+    "condition": "Without FCC's written consent"
+   }
+  },
+  {
+   "key": "ob.safety",
+   "kind": "obligation",
+   "quote": "FCC assumes sole responsibility for taking all necessary health and safety precautions, including compliance with all applicable local, state, provincial and federal regulations, in producing Terpene Product under this Agreement.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Take all health and safety precautions when producing Terpene Product"
+   }
+  },
+  {
+   "key": "ob.safety2",
+   "kind": "obligation",
+   "quote": "These precautions shall include, but not be limited to, such things as proper control of ventilation, the wearing of adequate protective clothing, and installation and proper utilization of appropriate environmental control equipment.",
+   "value": null,
+   "confidence": 0.92,
+   "attributes": {
+    "action": "Provide proper ventilation, protective clothing and environmental controls"
+   }
+  },
+  {
+   "key": "ob.sds",
+   "kind": "obligation",
+   "quote": "FCC will supply Flotek with its Materials Safety Data Sheets with respect to the Terpene Product.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Give Flotek the safety data sheets for Terpene Product"
+   }
+  },
+  {
+   "key": "ob.injury",
+   "kind": "obligation",
+   "quote": "FCC will defend, indemnify and hold harmless Flotek, its Affiliates, and their respective officers and employees from all claims, actions, losses, damages and expenses resulting from any injury to persons, damage to property or action by any regulatory agency, arising out of or in any way associated with the operation of the Facility or any other facility of FCC, including, without limitation, injuries to FCC's employees involved in these operations REGARDLESS OF THE NEGLIGENCE OF ANY OF THE INDEMNIFIED PARTIES.",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Defend and indemnify Flotek's group against claims from FCC's facilities",
+    "condition": "Even if an indemnified party was negligent"
+   }
+  },
+  {
+   "key": "ob.insure",
+   "kind": "obligation",
+   "quote": "FCC agrees to provide $5,000,000 of commercial liability insurance in support of this indemnity",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Carry $5,000,000 of commercial liability insurance"
+   }
+  },
+  {
+   "key": "usd.insure",
+   "kind": "money",
+   "quote": "$5,000,000",
+   "value": {
+    "type": "money",
+    "amount": "5000000",
+    "currency": "USD"
+   },
+   "confidence": 0.99,
+   "attributes": {
+    "label": "Commercial liability insurance",
+    "redacted": false
+   }
+  },
+  {
+   "key": "ob.insured",
+   "kind": "obligation",
+   "quote": "names Flotek as additional insured, with waiver of subrogation",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Name Flotek as additional insured, with waiver of subrogation"
+   }
+  },
+  {
+   "key": "ob.env",
+   "kind": "obligation",
+   "quote": "Each party hereto agrees to comply with all applicable federal, state provincial and or local environmental law, ordinances, codes, rules, regulations and permits",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Comply with all applicable environmental laws and permits"
+   }
+  },
+  {
+   "key": "ob.waste",
+   "kind": "obligation",
+   "quote": "to handle all raw materials, off specification product, excess or scrap materials, waste, and finished products in an environmentally safe manner so as to prevent any contamination of the structure, soil or ground water in, on, or adjacent to its premises",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Handle materials and waste safely to prevent contamination"
+   }
+  },
+  {
+   "key": "ob.envindem",
+   "kind": "obligation",
+   "quote": "Each party hereto agrees to indemnify the other party hereto, its Affiliates, subsidiaries, successors, assigns and their respective directors, officers, shareholders and employees and defend and save and hold each of them harmless from all liabilities, losses, claims, demands, assessments, fines, costs or expenses (including, without limitation, reasonable attorneys' and consultants' fees and expenses) of every kind, nature or description arising under common law or any applicable environmental law resulting from, arising out of or relating to any conditions or activities at or involving the premises of the indemnifying party REGARDLESS OF THE NEGLIGENCE OF ANY OF THE INDEMNIFIED PARTIES.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Indemnify the other's group against environmental claims from own premises",
+    "condition": "Even if an indemnified party was negligent"
+   }
+  },
+  {
+   "key": "rt.sellother",
+   "kind": "permission",
+   "quote": "FCC will be permitted during the Term to sell terpene to other parties who will utilize or resale such terpene for oilfield solvent applications.",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Sell terpene to others for oilfield solvent uses",
+    "condition": "During the Term"
+   }
+  },
+  {
+   "key": "rt.buyother",
+   "kind": "permission",
+   "quote": "Flotek shall not be restricted from purchasing any terpene-based product, including but not limited to, Terpene Product, from sources other than FCC",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Buy Terpene Product and other terpene products from other suppliers"
+   }
+  },
+  {
+   "key": "rt.terminate",
+   "kind": "permission",
+   "quote": "Either Flotek or FCC may terminate the Term immediately, upon a written notice to the other such party, when one of the following events occurs",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "End the Term immediately by written notice",
+    "condition": "After an uncured material violation, or bankruptcy"
+   }
+  },
+  {
+   "key": "rt.cure",
+   "kind": "permission",
+   "quote": "does not remedy such violation within 30 days from receiving the written notice from the other party of such fact",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "action": "Fix a violation before the other party can terminate",
+    "condition": "After written notice of the violation"
+   }
+  },
+  {
+   "key": "dl.cure",
+   "kind": "deadline",
+   "quote": "within 30 days from receiving the written notice from the other party of such fact",
+   "value": {
+    "type": "duration",
+    "count": "30",
+    "unit": "day",
+    "business": false
+   },
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Fix the violation",
+    "direction": "within",
+    "anchor": "receipt of written notice of the violation"
+   }
+  },
+  {
+   "key": "def.cure",
+   "kind": "term.definition",
+   "quote": "(\"Cure Period\")",
+   "value": {
+    "type": "text",
+    "normalized": "Cure Period"
+   },
+   "confidence": 0.95,
+   "attributes": {
+    "term": "Cure Period",
+    "meaning": "The 30 days a party has to fix a violation after written notice."
+   }
+  },
+  {
+   "key": "chk.cure",
+   "kind": "finding.inconsistent",
+   "quote": "Cure Period",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "message": "\"Cure Period\" is defined here but never used anywhere else in the text."
+   }
+  },
+  {
+   "key": "chk.party",
+   "kind": "finding.undefined_term",
+   "quote": "Party",
+   "within": "When the other Party",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "message": "\"Party\" and \"Parties\" are capitalised in Section 18(a)(i) and (ii) like defined terms, but never defined. Other sentences use \"party\" and \"parties\"."
+   }
+  },
+  {
+   "key": "no.postpone",
+   "kind": "prohibition",
+   "quote": "the postponing of the delivery of the Terpene Product pursuant to Section 11 of this Agreement, shall not be a cause for termination of the Term",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Terminate because delivery was postponed as this Agreement allows"
+   }
+  },
+  {
+   "key": "ref.18-11",
+   "kind": "reference.clause",
+   "quote": "Section 11",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Section 11"
+   }
+  },
+  {
+   "key": "chk.18",
+   "kind": "finding.wrong_reference",
+   "quote": "postponing of the delivery of the Terpene Product pursuant to Section 11",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "message": "This points to Section 11 for postponed deliveries, but Section 11 is Intellectual Property. Suspending deliveries is covered by Section 10, Force Majeure."
+   }
+  },
+  {
+   "key": "chk.bankr",
+   "kind": "finding.inconsistent",
+   "quote": "voluntary and involuntary bankruptcy",
+   "value": null,
+   "confidence": 0.8,
+   "attributes": {
+    "message": "One request cannot be both voluntary and involuntary. \"And\" probably should be \"or\"."
+   }
+  },
+  {
+   "key": "ob.survive",
+   "kind": "obligation",
+   "quote": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.9,
+   "attributes": {
+    "action": "Keep honoring Sections 12, 13, 15, 16, 18 and 19",
+    "condition": "After the Term ends"
+   }
+  },
+  {
+   "key": "ref.surv12",
+   "kind": "reference.clause",
+   "quote": "Sections 12",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 12"
+   }
+  },
+  {
+   "key": "ref.surv13",
+   "kind": "reference.clause",
+   "quote": "13",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 13"
+   }
+  },
+  {
+   "key": "ref.surv15",
+   "kind": "reference.clause",
+   "quote": "15",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 15"
+   }
+  },
+  {
+   "key": "ref.surv16",
+   "kind": "reference.clause",
+   "quote": "16",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 16"
+   }
+  },
+  {
+   "key": "ref.surv18",
+   "kind": "reference.clause",
+   "quote": "18",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 18"
+   }
+  },
+  {
+   "key": "ref.surv19",
+   "kind": "reference.clause",
+   "quote": "19",
+   "within": "The rights and obligations of the parties hereto pursuant to Sections 12, 13, 15, 16, 18, and 19 shall survive the Term.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "label": "Section 19"
+   }
+  },
+  {
+   "key": "chk.survive",
+   "kind": "finding.inconsistent",
+   "quote": "Sections 12, 13, 15, 16, 18, and 19",
+   "value": null,
+   "confidence": 0.62,
+   "attributes": {
+    "message": "This list keeps the indemnities in Sections 15 and 16 alive but leaves out those in Sections 11 and 14. It includes Section 13, which is about catching up on orders."
+   }
+  },
+  {
+   "key": "chk.18num",
+   "kind": "finding.numbering",
+   "quote": "(a)",
+   "within": "(a) Either Flotek",
+   "value": null,
+   "confidence": 0.65,
+   "attributes": {
+    "message": "Section 18 has a paragraph (a) but no (b). The survival paragraph that follows has no number."
+   }
+  },
+  {
+   "key": "ob.wspec",
+   "kind": "obligation",
+   "quote": "conform to the specifications set forth in Section 1",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Supply Terpene Product that meets the specifications"
+   }
+  },
+  {
+   "key": "ref.19-1",
+   "kind": "reference.clause",
+   "quote": "Section 1",
+   "within": "set forth in Section 1;",
+   "value": null,
+   "confidence": 0.98,
+   "attributes": {
+    "label": "Section 1"
+   }
+  },
+  {
+   "key": "ob.wlaw",
+   "kind": "obligation",
+   "quote": "comply with all relevant laws and regulations including, without limitation, laws and regulations of each of the jurisdictions in which the Terpene Product are either manufactured or to be sold or used concerning purity, sanitation, safety, security, and packaging and labeling of food and beverage",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Supply Terpene Product that complies with all relevant laws"
+   }
+  },
+  {
+   "key": "ob.wcond",
+   "kind": "obligation",
+   "quote": "be in good condition at the time of delivery in all respects",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Supply Terpene Product in good condition",
+    "condition": "At the time of delivery"
+   }
+  },
+  {
+   "key": "ob.wdefect",
+   "kind": "obligation",
+   "quote": "be free from any defect in design, workmanship, materials and packaging",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Supply Terpene Product free from defects"
+   }
+  },
+  {
+   "key": "ob.wtitle",
+   "kind": "obligation",
+   "quote": "it shall convey to Flotek good title to the Terpene Product free of any encumbrance, lien or security interest",
+   "value": null,
+   "confidence": 0.96,
+   "attributes": {
+    "action": "Give Flotek clear title, free of liens"
+   }
+  },
+  {
+   "key": "no.agent",
+   "kind": "prohibition",
+   "quote": "nothing herein contained shall create any relationship of master and servant, partner, principal and agent between the parties hereto, or their respective employees, servants or agents",
+   "value": null,
+   "confidence": 0.72,
+   "attributes": {
+    "action": "Treat this Agreement as creating a partnership, agency or employment"
+   }
+  },
+  {
+   "key": "rt.fees",
+   "kind": "permission",
+   "quote": "the successful or prevailing party or parties shall be entitled to recover reasonable attorneys' fees and other costs incurred in that action or proceeding in addition to any other relief to which it or he may be entitled at law or equity",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Recover reasonable attorneys' fees and costs",
+    "condition": "If it wins a dispute over this Agreement"
+   }
+  },
+  {
+   "key": "ob.notices",
+   "kind": "obligation",
+   "quote": "All notices, consents, demands or other communications required or permitted to be given pursuant to this Agreement shall be deemed sufficiently given when delivered personally during business days to the appropriate location described below",
+   "value": null,
+   "confidence": 0.84,
+   "attributes": {
+    "action": "Send notices in person, by mail or by email as listed"
+   }
+  },
+  {
+   "key": "dl.mail",
+   "kind": "deadline",
+   "quote": "three (3) business days after the posting thereof",
+   "value": {
+    "type": "duration",
+    "count": "3",
+    "unit": "day",
+    "business": true
+   },
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Mailed notice counts as given",
+    "direction": "after",
+    "anchor": "mailing by first class, registered or certified mail"
+   }
+  },
+  {
+   "key": "dl.email",
+   "kind": "deadline",
+   "quote": "four hours after transmitted",
+   "value": {
+    "type": "duration",
+    "count": "4",
+    "unit": "hour",
+    "business": false
+   },
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Emailed notice counts as given",
+    "direction": "after",
+    "anchor": "sending the email"
+   }
+  },
+  {
+   "key": "no.assign",
+   "kind": "prohibition",
+   "quote": "FCC may not assign or delegate its rights or obligations pursuant to this Agreement.",
+   "value": null,
+   "confidence": 0.97,
+   "attributes": {
+    "action": "Assign or delegate its rights or obligations"
+   }
+  },
+  {
+   "key": "ob.bind",
+   "kind": "obligation",
+   "quote": "this Agreement shall be binding upon each of the parties upon their execution, and inure to the benefit of the parties hereto and their successors and assigns",
+   "value": null,
+   "confidence": 0.84,
+   "attributes": {
+    "action": "Honor this Agreement once signed"
+   }
+  },
+  {
+   "key": "ob.assignee",
+   "kind": "obligation",
+   "quote": "Any assignee whatsoever will be bound by the obligations of the assigning party under this Agreement",
+   "value": null,
+   "confidence": 0.85,
+   "attributes": {
+    "action": "Perform the assigning party's obligations (any assignee)",
+    "condition": "If the Agreement is assigned"
+   }
+  },
+  {
+   "key": "ob.assignor",
+   "kind": "obligation",
+   "quote": "any assignment shall not diminish the liability or obligation of the assignor under the terms of this Agreement unless otherwise agreed",
+   "value": null,
+   "confidence": 0.86,
+   "attributes": {
+    "action": "Stay liable after assigning the Agreement",
+    "condition": "Unless otherwise agreed"
+   }
+  },
+  {
+   "key": "ob.sever",
+   "kind": "obligation",
+   "quote": "such invalidity, illegality, or unenforceability shall not affect any other provision of this Agreement or any such other instrument",
+   "value": null,
+   "confidence": 0.7,
+   "attributes": {
+    "action": "Keep following the remaining provisions",
+    "condition": "If a provision is held invalid, illegal or unenforceable"
+   }
+  },
+  {
+   "key": "no.headings",
+   "kind": "prohibition",
+   "quote": "The paragraph headings used herein are descriptive only and shall have no legal force or effect whatsoever.",
+   "value": null,
+   "confidence": 0.74,
+   "attributes": {
+    "action": "Give paragraph headings any legal effect"
+   }
+  },
+  {
+   "key": "law",
+   "kind": "governing_law",
+   "quote": "state of Delaware",
+   "value": {
+    "type": "text",
+    "normalized": "Delaware"
+   },
+   "confidence": 0.99,
+   "attributes": {}
+  },
+  {
+   "key": "no.presume",
+   "kind": "prohibition",
+   "quote": "Neither this Agreement nor any uncertainty or ambiguity in this Agreement shall be construed or resolved against any party, whether under any rule of construction or otherwise.",
+   "value": null,
+   "confidence": 0.86,
+   "attributes": {
+    "action": "Read unclear wording against either party"
+   }
+  },
+  {
+   "key": "ob.interpret",
+   "kind": "obligation",
+   "quote": "shall be construed and interpreted according to the ordinary meaning of the words used so as to fairly accomplish the purposes and intentions of all parties",
+   "value": null,
+   "confidence": 0.78,
+   "attributes": {
+    "action": "Read the words in their ordinary meaning"
+   }
+  },
+  {
+   "key": "rt.counterparts",
+   "kind": "permission",
+   "quote": "This Agreement may be executed in multiple counterparts, each of which shall be deemed an original.",
+   "value": null,
+   "confidence": 0.93,
+   "attributes": {
+    "action": "Sign separate copies, each counting as an original"
+   }
+  },
+  {
+   "key": "ob.waiver",
+   "kind": "obligation",
+   "quote": "Any waiver by either party to be enforceable must be in writing",
+   "value": null,
+   "confidence": 0.95,
+   "attributes": {
+    "action": "Put any waiver in writing"
+   }
+  },
+  {
+   "key": "no.waiver",
+   "kind": "prohibition",
+   "quote": "no waiver by either party shall constitute a continuing waiver",
+   "value": null,
+   "confidence": 0.88,
+   "attributes": {
+    "action": "Treat one waiver as a continuing waiver"
+   }
+  },
+  {
+   "key": "no.prior",
+   "kind": "prohibition",
+   "quote": "supersede all prior agreements and understandings among or between any of the parties relating to the subject matter hereof and thereof",
+   "value": null,
+   "confidence": 0.84,
+   "attributes": {
+    "action": "Rely on earlier agreements or understandings on this subject"
+   }
+  },
+  {
+   "key": "date.sig",
+   "kind": "date",
+   "quote": "the date and year first set forth above",
+   "value": {
+    "type": "date",
+    "year": 2019,
+    "month": 2,
+    "day": 28
+   },
+   "confidence": 0.9,
+   "attributes": {
+    "label": "Signed as of"
+   }
+  }
+ ],
+ "relations": [
+  [
+   "chk.affiliate",
+   "finding.about",
+   "def.affiliate"
+  ],
+  [
+   "def.margin",
+   "has_amount",
+   "usd.margin"
+  ],
+  [
+   "def.max",
+   "has_amount",
+   "form.max"
+  ],
+  [
+   "def.min",
+   "has_amount",
+   "form.min"
+  ],
+  [
+   "def.cost",
+   "has_amount",
+   "form.cost"
+  ],
+  [
+   "form.cost",
+   "has_amount",
+   "usd.alloc"
+  ],
+  [
+   "def.price",
+   "has_amount",
+   "form.price"
+  ],
+  [
+   "form.price",
+   "has_amount",
+   "form.cost"
+  ],
+  [
+   "form.price",
+   "has_amount",
+   "usd.margin"
+  ],
+  [
+   "ob.gaap",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.gaap",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "def.product",
+   "has_amount",
+   "pct.limonene"
+  ],
+  [
+   "ob.buy",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.buy",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.sell",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.sell",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ref.3-19",
+   "reference.points_to",
+   "clause:19"
+  ],
+  [
+   "chk.3",
+   "finding.about",
+   "ref.3-19"
+  ],
+  [
+   "chk.3",
+   "finding.about",
+   "clause:18"
+  ],
+  [
+   "rt.extend",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.extend",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "rt.extend",
+   "has_deadline",
+   "dl.extend"
+  ],
+  [
+   "date.ext",
+   "depends_on",
+   "rt.extend"
+  ],
+  [
+   "ob.price",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.price",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.price",
+   "has_amount",
+   "form.price"
+  ],
+  [
+   "ob.forecast",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.forecast",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.forecast",
+   "has_deadline",
+   "dl.forecast"
+  ],
+  [
+   "ob.report",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.report",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.report",
+   "has_deadline",
+   "dl.report"
+  ],
+  [
+   "ob.order",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.order",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "chk.exA",
+   "finding.about",
+   "ref.exA2"
+  ],
+  [
+   "chk.exA",
+   "finding.about",
+   "ref.exA1"
+  ],
+  [
+   "ob.confirm",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.confirm",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.confirm",
+   "has_deadline",
+   "dl.confirm"
+  ],
+  [
+   "dl.confirm",
+   "anchored_to",
+   "ob.order"
+  ],
+  [
+   "ob.confirm",
+   "depends_on",
+   "ob.order"
+  ],
+  [
+   "ob.accept",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.accept",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.reject",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.reject",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.reject",
+   "has_amount",
+   "pct.over"
+  ],
+  [
+   "ob.accept",
+   "has_amount",
+   "pct.over"
+  ],
+  [
+   "ob.revised",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.revised",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.decide",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.decide",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.revised",
+   "depends_on",
+   "rt.reject"
+  ],
+  [
+   "ob.decide",
+   "depends_on",
+   "ob.revised"
+  ],
+  [
+   "ob.decide",
+   "has_deadline",
+   "dl.decide"
+  ],
+  [
+   "dl.decide",
+   "anchored_to",
+   "ob.revised"
+  ],
+  [
+   "ob.ship",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.ship",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.ship",
+   "has_deadline",
+   "dl.ship"
+  ],
+  [
+   "dl.ship",
+   "anchored_to",
+   "ob.order"
+  ],
+  [
+   "ob.ship",
+   "depends_on",
+   "ob.order"
+  ],
+  [
+   "chk.clock",
+   "finding.about",
+   "dl.ship"
+  ],
+  [
+   "chk.clock",
+   "finding.about",
+   "dl.confirm"
+  ],
+  [
+   "ob.fob",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.fob",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.transport",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.transport",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.exB",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.exB",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.invoice",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.invoice",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.pay",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.pay",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.invoice",
+   "has_deadline",
+   "dl.invoice"
+  ],
+  [
+   "dl.invoice",
+   "anchored_to",
+   "ob.ship"
+  ],
+  [
+   "ob.pay",
+   "has_deadline",
+   "dl.pay"
+  ],
+  [
+   "dl.pay",
+   "anchored_to",
+   "ob.invoice"
+  ],
+  [
+   "ob.pay",
+   "depends_on",
+   "ob.invoice"
+  ],
+  [
+   "ob.pay",
+   "has_amount",
+   "form.price"
+  ],
+  [
+   "rt.short",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.short",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.short",
+   "has_deadline",
+   "dl.short"
+  ],
+  [
+   "rt.short",
+   "depends_on",
+   "def.min"
+  ],
+  [
+   "ref.6d-6c",
+   "reference.points_to",
+   "clause:6(c)"
+  ],
+  [
+   "chk.short",
+   "finding.about",
+   "rt.short"
+  ],
+  [
+   "ob.consult",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.consult",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.revise",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.revise",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.extra",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.extra",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "chk.target",
+   "finding.about",
+   "rt.revise"
+  ],
+  [
+   "chk.target",
+   "finding.about",
+   "rt.fmcancel"
+  ],
+  [
+   "chk.target",
+   "finding.about",
+   "def.margin"
+  ],
+  [
+   "rt.inspect",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.inspect",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "rt.audit",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.audit",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.notice",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.notice",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "no.disrupt",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.disrupt",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "rt.inspect",
+   "depends_on",
+   "ob.notice"
+  ],
+  [
+   "rt.audit",
+   "depends_on",
+   "ob.notice"
+  ],
+  [
+   "ob.capacity",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.capacity",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.fm",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.fm",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.fmcancel",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.fmcancel",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.fmcancel",
+   "depends_on",
+   "rt.fm"
+  ],
+  [
+   "ref.10self",
+   "reference.points_to",
+   "clause:10"
+  ],
+  [
+   "no.fm",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.fm",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "chk.fm",
+   "finding.about",
+   "no.fm"
+  ],
+  [
+   "chk.fm",
+   "finding.about",
+   "clause:10"
+  ],
+  [
+   "chk.fm",
+   "finding.about",
+   "clause:25"
+  ],
+  [
+   "ob.ipdefend",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.ipdefend",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.ipindem",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.ipindem",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.ipcarve",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.ipcarve",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ref.11self",
+   "reference.points_to",
+   "clause:11"
+  ],
+  [
+   "ob.conf1",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.conf1",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.conf2",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.conf2",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.public",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.public",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.catchup",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.catchup",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.catchcost",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.catchcost",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.altship",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.altship",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.shipcost",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.shipcost",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.catchcost",
+   "depends_on",
+   "ob.catchup"
+  ],
+  [
+   "ob.shipcost",
+   "depends_on",
+   "rt.altship"
+  ],
+  [
+   "chk.13",
+   "finding.about",
+   "ob.catchup"
+  ],
+  [
+   "ob.replace",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.replace",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.plclaims",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.plclaims",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.pldefend",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.pldefend",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.plhold",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.plhold",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.counsel",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.counsel",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "rt.control",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.control",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "no.settle",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.settle",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "ob.pldefend",
+   "depends_on",
+   "ob.plclaims"
+  ],
+  [
+   "ob.plhold",
+   "depends_on",
+   "ob.plclaims"
+  ],
+  [
+   "rt.counsel",
+   "depends_on",
+   "ob.plclaims"
+  ],
+  [
+   "rt.control",
+   "depends_on",
+   "ob.plclaims"
+  ],
+  [
+   "ob.safety",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.safety",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.safety2",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.safety2",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.sds",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.sds",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.injury",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.injury",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.insure",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.insure",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.insure",
+   "has_amount",
+   "usd.insure"
+  ],
+  [
+   "ob.insured",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.insured",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.env",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.env",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.waste",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.waste",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.envindem",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.envindem",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.sellother",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.sellother",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "rt.buyother",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.buyother",
+   "obligation.counterparty",
+   "fcc"
+  ],
+  [
+   "rt.terminate",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.terminate",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.terminate",
+   "depends_on",
+   "clause:18(a)(i)"
+  ],
+  [
+   "rt.terminate",
+   "depends_on",
+   "clause:18(a)(ii)"
+  ],
+  [
+   "rt.cure",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.cure",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.cure",
+   "has_deadline",
+   "dl.cure"
+  ],
+  [
+   "chk.cure",
+   "finding.about",
+   "def.cure"
+  ],
+  [
+   "chk.party",
+   "finding.about",
+   "clause:18(a)(i)"
+  ],
+  [
+   "chk.party",
+   "finding.about",
+   "clause:18(a)(ii)"
+  ],
+  [
+   "no.postpone",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.postpone",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ref.18-11",
+   "reference.points_to",
+   "clause:11"
+  ],
+  [
+   "chk.18",
+   "finding.about",
+   "ref.18-11"
+  ],
+  [
+   "chk.18",
+   "finding.about",
+   "clause:10"
+  ],
+  [
+   "chk.bankr",
+   "finding.about",
+   "clause:18(a)(ii)"
+  ],
+  [
+   "ob.survive",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.survive",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ref.surv12",
+   "reference.points_to",
+   "clause:12"
+  ],
+  [
+   "ref.surv13",
+   "reference.points_to",
+   "clause:13"
+  ],
+  [
+   "ref.surv15",
+   "reference.points_to",
+   "clause:15"
+  ],
+  [
+   "ref.surv16",
+   "reference.points_to",
+   "clause:16"
+  ],
+  [
+   "ref.surv18",
+   "reference.points_to",
+   "clause:18"
+  ],
+  [
+   "ref.surv19",
+   "reference.points_to",
+   "clause:19"
+  ],
+  [
+   "chk.survive",
+   "finding.about",
+   "ob.survive"
+  ],
+  [
+   "chk.survive",
+   "finding.about",
+   "clause:11"
+  ],
+  [
+   "chk.survive",
+   "finding.about",
+   "clause:13"
+  ],
+  [
+   "chk.survive",
+   "finding.about",
+   "clause:14"
+  ],
+  [
+   "chk.18num",
+   "finding.about",
+   "clause:18(a)"
+  ],
+  [
+   "chk.18num",
+   "finding.about",
+   "ob.survive"
+  ],
+  [
+   "ob.wspec",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.wspec",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ref.19-1",
+   "reference.points_to",
+   "clause:1"
+  ],
+  [
+   "ob.wlaw",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.wlaw",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.wcond",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.wcond",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.wdefect",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.wdefect",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.wtitle",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.wtitle",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "no.agent",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.agent",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.fees",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.fees",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.notices",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.notices",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.notices",
+   "has_deadline",
+   "dl.mail"
+  ],
+  [
+   "ob.notices",
+   "has_deadline",
+   "dl.email"
+  ],
+  [
+   "no.assign",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.assign",
+   "obligation.counterparty",
+   "flotek"
+  ],
+  [
+   "ob.bind",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.bind",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.assignor",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.assignor",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.sever",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.sever",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.headings",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.headings",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.presume",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.presume",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.interpret",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.interpret",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "rt.counterparts",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "rt.counterparts",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "ob.waiver",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "ob.waiver",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.waiver",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.waiver",
+   "obligation.bearer",
+   "flotek"
+  ],
+  [
+   "no.prior",
+   "obligation.bearer",
+   "fcc"
+  ],
+  [
+   "no.prior",
+   "obligation.bearer",
+   "flotek"
+  ]
+ ],
+ "not_uses": [
+  "Target Margin"
+ ]
+}

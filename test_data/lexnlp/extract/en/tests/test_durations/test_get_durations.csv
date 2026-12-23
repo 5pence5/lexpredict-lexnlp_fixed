@@ -4,13 +4,13 @@ no more than twenty-four-day duration,day,24.0,24.0
 no more than five days thereafter,day,5.0,5.0
 without at least thirty days of delay,day,30.0,30.0
 at most 90 days shall,day,90.0,90.0
-at most 90 business days shall,day,90.0,90.0
+at most 90 business days shall,business day,90.0,126.0
 at most 90 calendar days shall,day,90.0,90.0
 at most ninety days shall,day,90.0,90.0
 at most ninety calendar days shall,day,90.0,90.0
 at most ninety actual days shall,day,90.0,90.0
-at most ninety business days shall,day,90.0,90.0
-at most forty-five business days shall,day,45.0,45.0
+at most ninety business days shall,business day,90.0,126.0
+at most forty-five business days shall,business day,45.0,63.0
 within a period of one month after,month,1.0,30.0
 before two months pass,month,2.0,60.0
 no more than thirty (30) days,day,30.0,30.0

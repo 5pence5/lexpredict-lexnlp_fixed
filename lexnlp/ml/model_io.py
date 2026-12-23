@@ -22,13 +22,10 @@ from __future__ import annotations
 import logging
 import pickle
 import threading
+from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
-
-from skops.io import dump as _skops_dump
-from skops.io import get_untrusted_types
-from skops.io import load as _skops_load
 
 LOGGER = logging.getLogger(__name__)
 
@@ -87,6 +84,8 @@ DEFAULT_TRUSTED_ALLOWLIST: frozenset[str] = frozenset(
         # definition/term detector artifacts. Trusting our own class is safe
         # and keeps the skops gate closed to everything else.
         "lexnlp.extract.ml.classifier.token_sequence_model.TokenSequenceClassifierModel",
+        # Embedded in contract-type models trained by this version.
+        "lexnlp.ml.document_windows.HeadText",
     }
 )
 
@@ -97,6 +96,78 @@ DEFAULT_TRUSTED_ALLOWLIST: frozenset[str] = frozenset(
 #: ``extra_trusted``. It stays out of :data:`DEFAULT_TRUSTED_ALLOWLIST` so that
 #: loading somebody else's file remains an explicit decision.
 OWN_ARTIFACT_EXTRA_TRUSTED: tuple[str, ...] = ("sklearn.tree._tree.Tree",)
+
+
+# ``skops.io`` imports the whole of scikit-learn and takes over a second, so it is
+# imported when a model is first read or written, not when LexNLP is imported.
+
+
+def _skops_dump(obj: Any, path: Path) -> None:
+    from skops.io import dump
+
+    dump(obj, path)
+
+
+def _skops_load(path: Path, trusted: list[str]) -> Any:
+    from skops.io import load
+
+    return load(path, trusted=trusted)
+
+
+def get_untrusted_types(*, file: Path) -> list[str]:
+    from skops.io import get_untrusted_types as skops_get_untrusted_types
+
+    return skops_get_untrusted_types(file=file)
+
+
+class LazyModel:
+    """A stand-in for a model that is read from disk on first use.
+
+    Importing an extractor should not cost the time and memory of models the
+    caller may never need. The stand-in forwards every attribute to the real
+    model, which it loads once, even when several threads ask for it together.
+    A failed load is raised to the caller and tried again on the next use.
+    """
+
+    def __init__(self, loader: Callable[[], Any]) -> None:
+        self.__dict__["_lazy_loader"] = loader
+        self.__dict__["_lazy_lock"] = threading.RLock()
+
+    def _lazy_resolve(self) -> Any:
+        state = self.__dict__
+        if "_lazy_model" not in state:
+            with state["_lazy_lock"]:
+                if "_lazy_model" not in state:
+                    state["_lazy_model"] = state["_lazy_loader"]()
+        return state["_lazy_model"]
+
+    def __getattr__(self, name: str) -> Any:
+        # Protocol probes such as ``__deepcopy__`` must not trigger a load, and
+        # must not recurse while ``copy`` or ``pickle`` rebuilds an instance.
+        if name.startswith(("__", "_lazy_")):
+            raise AttributeError(name)
+        return getattr(self._lazy_resolve(), name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        setattr(self._lazy_resolve(), name, value)
+
+    def __repr__(self) -> str:
+        return f"<LazyModel {self.__dict__.get('_lazy_model', 'not loaded')!r}>"
+
+
+def lazy_bundled_model(legacy_path: str | Path, prepare: Callable[[Any], None] | None = None) -> Any:
+    """Return a :class:`LazyModel` for :func:`load_bundled_model`.
+
+    ``prepare`` receives the loaded model once, before anyone else can use it.
+    """
+
+    def load() -> Any:
+        model = load_bundled_model(legacy_path)
+        if prepare is not None:
+            prepare(model)
+        return model
+
+    return LazyModel(load)
 
 
 def is_skops_path(path: Path) -> bool:

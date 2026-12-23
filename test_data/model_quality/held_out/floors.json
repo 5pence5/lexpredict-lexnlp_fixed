@@ -1,0 +1,33 @@
+{
+  "contract-type/contraxsuite-samples": {
+    "accuracy_top1": 0.87,
+    "accuracy_top3": 0.945,
+    "accuracy_when_answered": 0.91,
+    "answered": 0.81,
+    "calibration_error": 0.17
+  },
+  "contract-type/cuad": {
+    "accuracy_top1": 0.9,
+    "accuracy_top3": 0.955,
+    "accuracy_when_answered": 0.935,
+    "answered": 0.815,
+    "calibration_error": 0.17
+  },
+  "contract-type/gov.uk": {
+    "accuracy_top1": 0.72,
+    "accuracy_when_answered": 0.92,
+    "answered": 0.57,
+    "calibration_error": 0.18
+  },
+  "is-contract": {
+    "f1": 0.98,
+    "precision": 0.99,
+    "recall": 0.965,
+    "roc_auc": 0.975
+  },
+  "is-contract/gov.uk": {
+    "f1": 0.73,
+    "precision": 0.8,
+    "recall": 0.66
+  }
+}

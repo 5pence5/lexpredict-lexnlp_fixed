@@ -196,6 +196,7 @@ class DeDateParser(DateParser):
                         continue
 
                     location_end = self.trim_end(location_start, location_end)
+                    location_start = self.trim_start(location_start, location_end)
                     ant = DateAnnotation(
                         coords=(location_start, location_end),
                         date=date,
