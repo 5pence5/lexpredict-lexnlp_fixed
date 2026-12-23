@@ -439,3 +439,24 @@ def test_a_time_set_by_an_event_alone_is_a_deadline():
     assert [(d.relation, facts.text[slice(*d.trigger)]) for d in facts.deadlines] == [
         ("during", "the Closing")
     ]
+
+
+@pytest.mark.parametrize(
+    ("named", "kept"), [("the Lease Commencement Date", True), ("the Lease", False)]
+)
+def test_a_term_inside_a_longer_name_does_not_hide_a_deadline(named, kept):
+    meaning = '"Lease" means the lease made on 1 May 2026'
+    b = Builder(f"{meaning}. The Buyer shall pay by {named}.")
+    term = b.add("term.definition", "Lease", Named("Lease"), meaning=meaning)
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    b.link("term.refers_to", b.add("term.use", "the Lease"), term)
+    b.add("deadline", f"by {named}", DeadlineRule("by", "max", None), trigger=named)
+    b.add("obligation", f"The Buyer shall pay by {named}", action="pay")
+    assert (f"by {named}" in [b.text[d.start : d.end] for d in b.facts().deadlines]) is kept
+
+
+def test_an_event_just_before_a_duty_is_kept():
+    b = Builder("Until the Closing, the Seller shall insure the goods.")
+    b.add("obligation", "the Seller shall insure the goods", action="insure the goods")
+    b.add("period.event", "Until the Closing", EventTime("until"), trigger="the Closing")
+    assert only(b.facts().deadlines).relation == "during"

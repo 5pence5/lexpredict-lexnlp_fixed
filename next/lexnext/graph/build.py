@@ -500,7 +500,7 @@ class _Builder:
                 continue
             duty = min(after, key=lambda d: (d.norm.start, d.norm.end))
             between = self.text[deadline.end : duty.norm.start]
-            if duty.timed or not _OPENS.fullmatch(between):
+            if self.has_own_time(duty) or not _OPENS.fullmatch(between):
                 continue
             duty.timed = True
             self.link(
