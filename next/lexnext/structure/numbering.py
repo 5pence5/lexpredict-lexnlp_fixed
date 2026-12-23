@@ -1263,7 +1263,8 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
                 base is not None and base.kind == "clause" and base.style not in {"decimal", "root"}
             ):
                 base = base.parent
-            stem = printed.get(id(base), "") if base is not None and base.style == "decimal" else ""
+            numbered = base is not None and (base.style == "decimal" or base.kind == "article")
+            stem = printed.get(id(base), "") if numbered else ""
             full = _full(stem, node.marks)
         printed[id(node)] = full
         first = node.children[0].mark.start if node.children else node.end

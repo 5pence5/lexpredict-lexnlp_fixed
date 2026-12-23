@@ -181,6 +181,13 @@ def test_a_page_footer_does_not_hide_a_section():
     assert [n for n, _ in numbers(text)] == ["1", "2", "2(a)", "2(b)", "3"]
 
 
+def test_paragraphs_of_an_article_carry_its_number():
+    text = (
+        f"Article 1\nTerm\n\n(1) {DUTY}\n\n(2) {DUTY}\n\nArticle 2\nLaw\n\n(1) {DUTY}\n\n(2) {DUTY}"
+    )
+    assert numbers(text)[-2:] == [("Article 2(1)", "Article 2"), ("Article 2(2)", "Article 2")]
+
+
 def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
     text = f"1. Terms\n\n1.1 {DUTY}\n\n14.5 {DUTY}\n\nThe rate is\n30.5 per cent of the price."
     assert numbers(text) == [("1", None), ("1.1", "1"), ("14.5", None)]
