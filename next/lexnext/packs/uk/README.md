@@ -111,7 +111,7 @@ python lexnext/packs/uk/tools/fetch_legislation_titles.py CACHE
 python lexnext/packs/uk/tools/build_titles.py CACHE
 ```
 
-The site asks for five seconds between requests, so a full download takes about two hours. It can be stopped and resumed.
+The site asks for five seconds between requests, so a full download takes about three hours. It can be stopped and resumed. The build stops if a year is missing or a list ends too early. The file holds 178,000 titles.
 
 ## Tests
 
