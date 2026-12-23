@@ -110,6 +110,7 @@ The rules were changed a little after the first run on this set, using other con
 What this means in practice:
 
 - On real contracts, treat a breach link as a pointer to read, not as an answer. Most are missed.
+- A later, more careful draft of these rules was run from raw text on 200 real contracts. AI judges read a sample of its breach links: about 27% were right and another 17% arguable. Expect no better here. The answer therefore asks the reader to check each consequence in the text.
 - "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 

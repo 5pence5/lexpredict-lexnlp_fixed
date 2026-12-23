@@ -39,6 +39,9 @@ def _glimpse(quote: Quote) -> str:
     return f'"{text}" ({where})'
 
 
+_READ_IT = "Read each consequence in the text before you rely on it. These links are often wrong."
+
+
 def to_markdown(answer: Answer) -> str:
     """Return the answer as text, each statement followed by its words and clause."""
     lines: list[str] = []
@@ -63,6 +66,8 @@ def to_markdown(answer: Answer) -> str:
     for quote, duties in general.values():
         reach = "any of these" if len(duties) == total else f"{len(duties)} of these {total}"
         lines.append(f"- After a serious breach of {reach}: {_cite(quote)}")
+    if any(m.consequences for m in (*answer.matches, *answer.unnamed)):
+        lines.append(_READ_IT)
     if answer.check:
         lines.append(
             "The contract also states these remedies, which could not be tied to one duty:"

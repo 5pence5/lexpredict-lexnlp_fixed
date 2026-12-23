@@ -441,3 +441,12 @@ def test_a_long_passage_is_cut_only_in_what_people_read():
     answer = find(build_graph(facts), Query(consequences=True))
     assert answer.matches[0].look_at[0].text == f"{long}."
     assert 'very a ..." (' in to_markdown(answer)
+
+
+def test_a_consequence_comes_with_a_warning_to_read_it(services):
+    warning = "Read each consequence in the text"
+    question = "What must the Supplier do within 30 days, and what does it cost if they do not?"
+    answer = ask(services, question)
+    assert any(match.consequences for match in answer.matches)
+    assert warning in to_markdown(answer)
+    assert warning not in to_markdown(ask(services, "What must the Supplier do within 30 days?"))
