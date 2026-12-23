@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: MIT
+"""Tokens, noise, sentences and list labels, all with offsets into the source."""
+
+from __future__ import annotations
+
+import itertools
+import re
+from dataclasses import dataclass
+
+from . import lexicon as lx
+
+_TOKEN = re.compile(
+    r"\d+(?:[.,]\d+)*"  # 5.2, 1,000.00
+    r"|[A-Za-z](?:\.[A-Za-z])+\b\.?"  # U.S., e.g.
+    r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com  # noqa: RUF001
+    r"|[^\W\d_][^\W_]*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*)?"  # words, hyphens, 's  # noqa: RUF001
+    r"|\w+|[^\w\s]"
+)
+# Page furniture left behind by filings: footers and lone page numbers.
+_NOISE = re.compile(
+    r"^[ \t]*(?:Source:[^\n]*\d{4}"
+    r"|(?:Page\s+)?-?\s?\d{1,3}\s?-?(?:\s+of\s+\d{1,3})?|[A-Z]-\d{1,3})[ \t]*$"
+    r"|Source:\s[^\n]{3,90}?\b\d{1,2}/\d{1,2}/\d{4}",
+    re.M,
+)
+_LABEL = re.compile(
+    r"\((?:[a-z]{1,2}|[ivx]{1,6}|[A-Z]|\d{1,2})\)|(?<![\w(.])(?:[a-zA-Z]|[ivx]{1,5}|\d{1,2})\)"
+)
+_CITES = frozenset(
+    [
+        "section",
+        "sections",
+        "clause",
+        "clauses",
+        "paragraph",
+        "paragraphs",
+        "subsection",
+        "subsections",
+        "subparagraph",
+        "subparagraphs",
+        "article",
+        "articles",
+        "sub-section",
+        "sub-clause",
+        "item",
+        "items",
+        "exhibit",
+        "schedule",
+        "subclause",
+        "subclauses",
+        "sec",
+    ]
+)
+_ROMAN = {"i": 1, "v": 5, "x": 10}
+
+
+@dataclass(slots=True)
+class Token:
+    """A word, number, mark or list label."""
+
+    start: int
+    end: int
+    text: str
+    low: str
+    gap: str
+    """White space before the token."""
+    label: str | None = None
+    """Set on the single token that stands for a list label."""
+
+    @property
+    def word(self) -> bool:
+        """Whether this is a word or number."""
+        return self.text[0].isalnum() and self.label is None
+
+    @property
+    def cap(self) -> bool:
+        """Whether it has a capital letter anywhere, as "eShop" does."""
+        return any(c.isupper() for c in self.text)
+
+
+def tokenize(text: str) -> list[Token]:
+    """Split a text into tokens, leaving out page furniture."""
+    dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
+    labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
+    out: list[Token] = []
+    pos, last, d = 0, 0, 0
+    while m := _TOKEN.search(text, pos):
+        s, e = m.span()
+        while d < len(dead) and dead[d][1] <= s:
+            d += 1
+        if d < len(dead) and dead[d][0] <= s:
+            pos = last = dead[d][1]
+            continue
+        label = None
+        if s in labels and not _is_reference(text, s, out):
+            e = labels[s]
+            label = text[s:e].strip("()")
+        tok = text[s:e]
+        out.append(Token(s, e, tok, tok.lower().replace("’", "'"), text[last:s], label))  # noqa: RUF001
+        pos = last = e
+    return out
+
+
+def _is_reference(text: str, s: int, out: list[Token]) -> bool:
+    """Return True for "(a)" in "Section 2(a)", "clause (b)" and "clauses (a) or (b)"."""
+    if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
+        return True
+    if re.match(
+        r"\([a-z]+\)\s+(?:above|below|hereof|of (?:this|the|such) (?:section|clause|paragraph))\b",
+        text[s : s + 40],
+        re.I,
+    ):
+        return True
+    i = len(out) - 1
+    if (
+        i >= 0
+        and text[s : s + 1] == "("
+        and re.fullmatch(r"\d+", text[s + 1 : text.find(")", s)] or "")
+        and out[i].text[0].isalnum()
+        and not out[i].cap
+    ):
+        # "thirty (30) days" is a number and not a label
+        return True
+    while i >= 0 and (
+        out[i].low in ("and", "or", ",", "to", "through", "(", ")") or len(out[i].low) <= 2
+    ):
+        i -= 1
+        if len(out) - i > 9:
+            return False
+    return i >= 0 and (
+        out[i].low in _CITES
+        or (bool(re.fullmatch(r"\d+(\.\d+)+", out[i].low)) and i == len(out) - 1)
+    )
+
+
+def blocks(toks: list[Token]) -> list[tuple[int, int]]:
+    """Split into sentences. A labelled list stays with the words that introduce it."""
+    cuts = [0]
+    open_list = False
+    for i in range(1, len(toks)):
+        p, t = toks[i - 1], toks[i]
+        cut = False
+        if ends_sentence(toks, i):
+            cut = not (t.label and open_list)
+        elif "\n" in t.gap and t.gap.count("\n") >= 2:
+            starts = t.cap or t.label is not None or t.text[0].isdigit()
+            ends = p.text in ".:;" or (p.word and p.cap)
+            cut = starts and ends and not (p.text in ":;" or (t.label and open_list))
+        if p.text == ":":
+            open_list = True
+        if t.label:
+            open_list = True
+        if cut:
+            cuts.append(i)
+            open_list = False
+    cuts.append(len(toks))
+    return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
+
+
+def ends_sentence(toks: list[Token], i: int) -> bool:
+    """Return whether a sentence ends right before token ``i``, a closing quote allowed."""
+    p = toks[i - 1]
+    if p.text == ".":
+        return _sentence_end(toks, i)
+    return (
+        p.text in '"”)' and i >= 3 and toks[i - 2].text == "." and bool(toks[i].gap) and toks[i].cap
+    )
+
+
+def _sentence_end(toks: list[Token], i: int) -> bool:
+    t = toks[i]
+    if not t.gap or not (t.cap or t.label or t.text[0].isdigit() or t.text in "\"“'("):
+        return False
+    prev = toks[i - 2] if i >= 2 else None
+    if prev is None:
+        return False
+    if prev.text.isdigit() and (i < 3 or toks[i - 3].text in ".;" or "\n" in prev.gap):
+        return False  # "10. Notices"
+    if prev.low in lx.ABBREVIATIONS or (len(prev.text) == 1 and prev.cap):
+        return t.low in lx.SENTENCE_STARTERS and t.cap
+    return True
+
+
+def label_style(label: str, previous: str | None) -> str:
+    """Name the numbering a label belongs to, so that "(i)" after "(h)" is a letter."""
+    if label.isdigit():
+        return "1"
+    if label.isupper():
+        return "A"
+    if set(label) <= set("ivx"):
+        if len(label) == 1 and previous and len(previous) == 1 and ord(previous) + 1 == ord(label):
+            return "a"
+        return "i"
+    return "a"
+
+
+@dataclass(slots=True)
+class Item:
+    """One labelled list item: tokens ``start`` (the label) up to ``end``."""
+
+    start: int
+    end: int
+    group: int
+    depth: int
+
+
+def items(toks: list[Token], a: int, b: int) -> list[Item]:
+    """Labelled items in one block, nested by label style."""
+    out: list[Item] = []
+    stack: list[tuple[str, int, str]] = []  # style, group, last label
+    groups = 0
+    for i in range(a, b):
+        lab = toks[i].label
+        if not lab:
+            continue
+        style = label_style(lab, next((s[2] for s in reversed(stack) if s[0] == "a"), None))
+        styles = [s[0] for s in stack]
+        first = lab.lower() in ("a", "i", "1")
+        if style in styles and not (first and styles[-1] != style):
+            while stack[-1][0] != style:
+                stack.pop()
+            if first:
+                groups += 1
+                stack[-1] = (style, groups, lab)
+            else:
+                stack[-1] = (style, stack[-1][1], lab)
+        else:
+            groups += 1
+            stack.append((style, groups, lab))
+        out.append(Item(i, b, stack[-1][1], len(stack)))
+    for k, it in enumerate(out):
+        for nx in out[k + 1 :]:
+            if nx.depth <= it.depth:
+                it.end = nx.start
+                break
+    return out
