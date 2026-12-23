@@ -85,6 +85,8 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 
+A breach link also says whether it is `certain`. When only shared words join a remedy to a duty, `certain` is usually false and the answer says "May apply if not done, check the text". On real contracts most of those guesses were wrong.
+
 When a remedy cannot be tied to a duty it is marked `unlinked` and answers show it as such. Pass `judge=` to `build_graph` to have your own function, such as a language model, choose among the candidate duties.
 
 ## How good it is
@@ -101,6 +103,17 @@ All labels were made by an AI and no lawyer has checked them. F1 combines how mu
 | What follows a breach of one duty | .18 (4 of 28 found, 12 wrong) | .05 |
 
 The rules were changed a little after the first run on this set, using other contracts. The first run gave .76, .85, .62 and .18.
+
+**Breach links on 14 more real contracts, held back and run once.** They were picked at random from CUAD and labelled by AI for this test, with duties and parties given.
+
+| | Before `certain` | Now, stated links only |
+|---|---|---|
+| Links to one duty that are right | 65% | 79% (65 of 82) |
+| Remedies tied to a right duty | 11 of 22 | 8 of 22 |
+| Remedies tied to a wrong duty | 17 | 6 |
+| Remedies for any breach found | 8 of 25 | 8 of 25 |
+
+Stated links are wrong less often, and most remedies are still missed. Counting the links marked for checking, 11 of 22 are tied to a right duty. On the 14 contracts used to write these rules 98% of stated links were right, so expect new wording to do worse. The other scores on this page were measured before this change.
 
 **Invented contracts, held back.** Six contracts written for this test, given facts, on their first run: who is bound .96, deadline .96, amount 1.00, breach of one duty .51 (precision .94, recall .35). Plainly worded questions were fully answered three times in four; loosely worded ones about one time in sixteen. The misses were then used to improve the rules, so today's higher scores on these files prove nothing.
 
