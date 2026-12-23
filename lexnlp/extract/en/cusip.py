@@ -24,10 +24,11 @@ import regex as re
 
 from lexnlp.extract.common.annotations.cusip_annotation import CusipAnnotation
 
+# CINS codes, for issuers outside North America, begin with a letter other than I, O and Z.
 CUSIP_PTN = r"""
 (?<!\w)
 (?P<code>
-    (?P<issuer_id>\d{2}[\dA-Z]{1}[\dA-Z]{2}[\dA-Z\@\#\*]{1})
+    (?P<issuer_id>(?:\d{2}[\dA-Z]|[A-HJ-NP-Y]\d{2})[\dA-Z]{2}[\dA-Z\@\#\*]{1})
     (?P<issue_id>[\dA-Z\@\#\*]{2})
     (?P<checksum>\d{1})
 )
