@@ -1,0 +1,389 @@
+"""Attacks on the quote check: a quote must be there, be whole, and leave nothing out."""
+
+import re
+import time
+import unicodedata
+from itertools import pairwise
+
+import pytest
+from hypothesis import example, given
+from hypothesis import strategies as st
+
+from lexnext.ai.quotes import (
+    MAX_SENTENCE,
+    Failure,
+    QuoteFinder,
+    merge_spans,
+    near,
+    omits_a_condition,
+    sentence_around,
+)
+from lexnext.core.model import Span
+
+
+def found(document: str, quote: str) -> list[str] | str:
+    """What the source says at each place of the quote, or the code of the refusal."""
+    result = QuoteFinder(document).find(quote)
+    if isinstance(result, Failure):
+        return result.code
+    return [document[m.span.start : m.span.end] for m in result]
+
+
+def shown(document: str, quote: str) -> str:
+    """What a reader gets to see: the quote, or its sentence when it leaves out a condition."""
+    result = QuoteFinder(document).find(quote)
+    assert not isinstance(result, Failure), result
+    span = result[0].span
+    sentence = sentence_around(document, span)
+    if omits_a_condition(document, span, sentence):
+        span = sentence
+    return document[span.start : span.end]
+
+
+# Words that are not there
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("The Buyer shall pay.", "The Seller shall pay."),
+        ("The Buyer shall pay.", "the Buyer shall pay."),
+        ("The Buyer shall pay. The Seller shall sign.", "The Buyer shall pay ... shall sign."),
+        ("The Buyer shall pay. It is due.", "The Buyer shall pay. The Buyer shall pay."),
+        ("The Buyer shall not pay.", "The Buyer shall pay."),
+        ("The Buyer shall pay.", "The B\u0443yer shall pay."),  # a Cyrillic letter
+        ("The Buyer shall pay.", "The Buyer shall pay\u0301."),
+        ("The Buyer shall pay.", "The Buyer shall p\x00ay."),
+        ("The Buyer shall pay.", "The Buyer\ud800 shall pay."),
+        ("The resign date", "The re-sign date"),
+        ("They re-\nsign it", "They resign it"),
+        ("thirty business days", "thirty days"),
+    ],
+)
+def test_other_words_are_not_in_the_text(document: str, quote: str) -> None:
+    assert found(document, quote) == "not_in_text"
+
+
+@pytest.mark.parametrize("quote", ["", " ", "5", "$5", "\u200b\u200b", "...", '""', "\ud800"])
+def test_a_quote_needs_two_letters_or_digits(quote: str) -> None:
+    assert found('a "" $5 ...', quote) == "too_short"
+
+
+# Cut words and figures
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("a non-exclusive licence", "exclusive licence"),
+        ("a non\u2013exclusive licence", "exclusive licence"),
+        ("a non-\n   exclusive licence", "exclusive licence"),
+        ("a non exclusive licence", "exclusive licence"),
+        ("the indemni-\nfication clause", "the indemni"),
+        ("the indemni-\nfication clause", "fication clause"),
+        ("they can't sell", "they can"),
+        ("they can\u02bct sell", "they can"),
+        ("they can`t sell", "they can"),
+        ("they cannot sell", "they can"),
+        ("by AT&T Inc", "by AT"),
+        ("ex\u200bclusive right", "clusive right"),
+        ("ex\u200bclusive right", "\u200bclusive right"),
+        ("ex\u202cclusive right", "clusive right"),
+        ("the cafe\u0301 is", "the cafe"),
+        ("the caf\u00e9 is", "the cafe"),
+        ("where AB =\u0338 CD", "where AB ="),
+        ("the speci\x00c case", "the speci"),
+    ],
+)
+def test_a_cut_word_is_refused(document: str, quote: str) -> None:
+    assert found(document, quote) in ("cuts_a_word", "not_in_text")
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("within 130 days", "30 days"),
+        ("a fee of $15,000", "5,000"),
+        ("a fee of $5,000", "a fee of $5"),
+        ("a fee of $5,000", "a fee of $5,"),
+        ("a fee of $5,000", "5,000"),
+        ("a fee of $ 5,000", "5,000"),
+        ("a fee of C$5,000", "$5,000"),
+        ("a fee of 5,000\u20ac", "a fee of 5,000"),
+        ("a loss of -$5,000", "$5,000"),
+        ("a loss of -5,000", "5,000"),
+        ("a fee of $5 million", "a fee of $5"),
+        ("a fee of $5\u00a0\nMillion", "a fee of $5"),
+        ("a fee of $5\u200b million", "a fee of $5"),
+        ("a fee of $5-million", "a fee of $5"),
+        ("a fee of five (5) million", "a fee of five (5)"),
+        ("a fee of five (5) million", "a fee of five"),
+        ("a fee of $5 million dollars", "million dollars"),
+        ("a fee of $5 to $7 million", "a fee of $5"),
+        ("a fee of $1 000 000", "a fee of $1"),
+        ("a fee of $1 000 000", "000 000"),
+        ("a rate of 5.25%", "a rate of 5"),
+        ("a rate of 5.25%", "a rate of 5."),
+        ("a rate of 5.25%", ".25%"),
+        ("a rate of .25%", "25%"),
+        ("a share of 25 per cent", "a share of 25"),
+        ("a share of 25%", "a share of 25"),
+        ("a term of 5 1/2 years", "a term of 5"),
+        ("a term of 5 1/2 years", "1/2 years"),
+        ("a term of 5\u00bd years", "a term of 5"),
+        ("a term of thirty five days", "five days"),
+        ("a term of thirty five days", "a term of thirty"),
+        ("a term of one hundred and five days", "five days"),
+        ("within 5\u201310 days", "10 days"),
+        ("within 5 to 10 days", "10 days"),
+        ("within five to ten days", "within five"),
+        ("on 01/12/2024", "12/2024"),
+        ("at 10:30 sharp", "30 sharp"),
+        ("a fee of 15\x00000", "a fee of 15"),
+    ],
+)
+def test_a_cut_figure_is_refused(document: str, quote: str) -> None:
+    assert found(document, quote) == "cuts_a_word"
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("the Buyer's duty", "the Buyer"),
+        ("Services\u2014The Seller shall", "The Seller shall"),
+        ("Fees- The Buyer shall pay", "The Buyer shall pay"),
+        ("within thirty (30) days", "thirty (30) days"),
+        ("Section 5(a) applies", "Section 5"),
+        ("Name: __John Smith__", "John Smith"),
+        ("due in 2023 2022", "due in 2023"),
+        ("between one and five days", "five days"),
+        ("Section 5 Percentage Rent", "Section 5"),
+    ],
+)
+def test_a_whole_word_or_figure_is_accepted(document: str, quote: str) -> None:
+    assert found(document, quote) == [quote]
+
+
+# The same words in another form
+
+
+@pytest.mark.parametrize(
+    ("document", "quote", "source"),
+    [
+        ("The  Buyer\n     shall\tpay.", "The Buyer shall pay.", "The  Buyer\n     shall\tpay."),
+        ("the ``Buyer'' pays", "the \u201cBuyer\u201d pays", "the ``Buyer'' pays"),
+        ("called the ``Buyer''", 'the "Buyer"', "the ``Buyer''"),
+        ("called the ''Buyer`\u00b4", 'the "Buyer"', "the ''Buyer`\u00b4"),
+        ("the Buyer\u2019s duty", "the Buyer's duty", "the Buyer\u2019s duty"),
+        ("the term -- if any", "the term \u2014 if any", "the term -- if any"),
+        ("a non-\n  exclusive right", "a non-exclusive right", "a non-\n  exclusive right"),
+        ("a non-\n  exclusive right", "a non- exclusive right", "a non-\n  exclusive right"),
+        ("Rent   $    5,000", "Rent $5,000", "Rent   $    5,000"),
+        ("Loss $ (5,000 )", "Loss $(5,000)", "Loss $ (5,000 )"),
+        ("a rate of 5 %", "a rate of 5%", "a rate of 5 %"),
+        ("the o\ufb03ce", "the office", "the o\ufb03ce"),
+        ("the ex\u00adclusive right", "the exclusive right", "the ex\u00adclusive right"),
+        ("the \uff22uyer", "the Buyer", "the \uff22uyer"),
+        ("the cafe\u0301", "the caf\u00e9", "the cafe\u0301"),
+        ("The Buyer pays", '"The Buyer pays"', "The Buyer pays"),
+        ("\u2612\ufe0e Yes, it is", "\u2612 Yes, it is", "\u2612\ufe0e Yes, it is"),
+    ],
+)
+def test_spacing_and_glyphs_may_differ(document: str, quote: str, source: str) -> None:
+    assert found(document, quote) == [source]
+
+
+def test_every_place_is_given_also_when_places_overlap() -> None:
+    assert len(found("ab ab ab", "ab ab")) == 2
+    assert found("xab ab ab", "ab ab") == ["ab ab"]
+
+
+def test_a_quote_must_be_in_the_part_that_was_shown() -> None:
+    finder = QuoteFinder("The Buyer pays. The Seller signs.")
+    assert finder.find("The Seller signs.", within=[Span(0, 16)]) == Failure("not_in_text")
+    assert finder.find("pays. The", within=[Span(0, 16), Span(16, 33)]) != Failure("not_in_text")
+    assert finder.find("pays. The", within=[Span(0, 15), Span(16, 33)]) == Failure("not_in_text")
+
+
+# What a quote leaves out
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("The Buyer shall not, without consent, sell the Goods.", "sell the Goods"),
+        ("The Buyer may sell the Goods, but only with consent.", "The Buyer may sell the Goods"),
+        ("The Buyer may sell the Goods; provided that it pays.", "The Buyer may sell the Goods"),
+        ("The Buyer may sell the Goods subject to Section 5.", "sell the Goods subject"),
+        ("The Buyer may sell. However, it must ask first.", "The Buyer may sell."),
+        ("The Buyer may sell.\n\nNotwithstanding this, it must ask.", "The Buyer may sell."),
+        ("Neither Acme Inc. nor Beta Corp. shall sell the Goods.", "shall sell the Goods"),
+        ("Acme Inc. The Buyer shall not sell the Goods.", "sell the Goods"),
+        ("They do no\u00adt sell the Goods.", "sell the Goods"),
+        ("They sell the Goods with-\nout delay.", "They sell the Goods"),
+        ("They sell the Goods \uff45\uff58\uff43\uff45\uff50\uff54 toys.", "They sell the Goods"),
+        ("They don\u02bct sell the Goods.", "sell the Goods"),
+        ("The Buyer may sell\n\n     12\n\n<PAGE>\n\nunless told not to.", "The Buyer may sell"),
+        ("The Buyer may sell\n\n- 12 -\n\nunless told not to.", "The Buyer may sell"),
+        ("The Seller shall not:\n\n(a) sell the Goods;\n\n(b) lend them.", "sell the Goods"),
+        ("The Seller shall not:\n\n(a) lend them;\n\n(b) sell the Goods.", "sell the Goods"),
+        ("The Seller shall not:\n\n(a) Lend them.\n\n(b) Sell the Goods.", "Sell the Goods"),
+        ("The Seller shall not: 1. Lend them. 2. Sell the Goods.", "Sell the Goods"),
+        ("It does not include:\n\n(i) Loans.\n\n(ii) Gifts.\n\n(iii) The Goods.", "The Goods"),
+    ],
+)
+def test_a_quote_without_its_condition_is_widened(document: str, quote: str) -> None:
+    text = shown(document, quote)
+    assert text != quote
+    assert re.search(
+        r"n.t\b|only|provided|subject to|However|Notwithstanding|Neither|no\u00adt|with-|unless"
+        r"|\uff45",
+        text,
+    )
+
+
+@pytest.mark.parametrize(
+    ("document", "quote"),
+    [
+        ("It shall not sell. The Buyer shall pay. It shall not lend.", "The Buyer shall pay."),
+        ("NO WARRANTY\n\nThe Buyer shall pay.\n\nIt shall not sell.", "The Buyer shall pay."),
+        ("Under Section No. 5 the Buyer shall pay.", "the Buyer shall pay"),
+        ("The Seller may:\n\n(a) sell;\n\n(b) lend.", "lend"),
+        ("It shall not:\n\n(a) Sell.\n\n(b) Lend.\n\nThe Buyer shall pay.", "The Buyer shall pay."),
+        ("It shall not:\n\n(a) Sell.\n\n2. The Buyer shall pay.", "The Buyer shall pay."),
+    ],
+)
+def test_a_condition_elsewhere_changes_nothing(document: str, quote: str) -> None:
+    assert shown(document, quote) == quote
+
+
+def test_a_very_long_sentence_is_cut_between_words() -> None:
+    words = "word " * MAX_SENTENCE
+    document = f"{words}not here {words}"
+    start = document.index("here")
+    sentence = sentence_around(document, Span(start, start + 4))
+    assert set(document[sentence.start : sentence.end].split()) == {"word", "not", "here"}
+
+
+# Properties
+
+FOLDS = str.maketrans(
+    {
+        **dict.fromkeys("\u2018\u2019`\u00b4\uff07", "'"),
+        **dict.fromkeys("\u201c\u201d\uff02", '"'),
+        **dict.fromkeys("\u2010\u2011\u2013\u2014\u2212\uff0d", "-"),
+        **dict.fromkeys("\u200b\u00ad\u202e\ufeff\ufe0f"),
+        "\u2026": "...",
+        "\uff15": "5",
+        "\uff0c": ",",
+        "\ufb01": "fi",
+    }
+)
+
+
+def folded(text: str) -> str:
+    """The text without white space and glyph variants. Written apart from the package."""
+    text = unicodedata.normalize("NFD", text.translate(FOLDS).replace("''", '"'))
+    return re.sub("-+", "-", "".join(text.split()))
+
+
+pieces = st.sampled_from(
+    [
+        *("a", "b", "5", "0", "not", "The", "Inc", "fi", "e", "million", "$", "%", "(a)", "(", ")"),
+        *(" ", " ", " ", "\n", "\n\n", ".", ",", ";", ":", "-", "'", '"', "`", "_", "&", "/"),
+        *"\u2018\u2019\u00b4\u201c\u201d\u2010\u2013\u2014\u2212\u2026\ufb01\u00e9\u0301\u0338",
+        *"\u200b\u00ad\u202e\ufeff\ufe0f\u00a0\uff15\uff0c\uff07\u0430\u00bd\x00\ud800",
+    ]
+)
+texts = st.lists(pieces, max_size=30).map("".join)
+
+
+@st.composite
+def documents_with_quotes(draw: st.DrawFn) -> tuple[str, str]:
+    """A text and a quote that is often in it, sometimes in other glyphs."""
+    parts = draw(st.lists(pieces, min_size=1, max_size=30))
+    low = draw(st.integers(0, len(parts)))
+    high = draw(st.integers(low, len(parts)))
+    quote = "".join(parts[low:high])
+    if draw(st.booleans()):
+        quote = " ".join(quote.translate(FOLDS).split())
+    return "".join(parts), quote
+
+
+@given(st.one_of(documents_with_quotes(), st.tuples(texts, texts), st.tuples(st.text(), st.text())))
+@example(("cafe\u0301 ab", "cafe"))
+@example(("ab''' ab", "ab''"))
+def test_an_accepted_quote_is_in_the_source(case: tuple[str, str]) -> None:
+    document, quote = case
+    result = QuoteFinder(document).find(quote)
+    if isinstance(result, Failure):
+        return
+    plain = quote.strip()
+    allowed = {folded(plain), folded(plain[1:-1])}
+    for match in result:
+        text = document[match.span.start : match.span.end]
+        assert folded(text) in allowed
+        if match.exact:
+            assert text in (plain, plain[1:-1].strip())
+        for left, right in (
+            (document[: match.span.start][-1:], text[0]),
+            (text[-1], document[match.span.end :][:1]),
+        ):
+            assert not (left.isalnum() and right.isalnum())
+
+
+@given(texts, st.data())
+def test_a_sentence_holds_its_quote(document: str, data: st.DataObject) -> None:
+    start = data.draw(st.integers(0, len(document)))
+    span = Span(start, data.draw(st.integers(start, len(document))))
+    sentence = sentence_around(document, span)
+    assert sentence.contains(span)
+    assert near(document, span).contains(span)
+    omits_a_condition(document, span, sentence)
+
+
+@given(st.lists(st.tuples(st.integers(0, 30), st.integers(0, 9)).map(lambda p: Span(p[0], sum(p)))))
+def test_merged_spans_cover_the_same(spans: list[Span]) -> None:
+    merged = merge_spans(spans)
+    assert {i for s in merged for i in range(s.start, s.end)} == {
+        i for s in spans for i in range(s.start, s.end)
+    }
+    assert all(a.end < b.start for a, b in pairwise(merged))
+
+
+# Time
+
+
+@pytest.mark.parametrize(
+    ("unit", "quote"),
+    [
+        ("a ", "a " * 25_000 + "a"),
+        ("a ", "a a"),
+        ("a", "a" * 50_000 + "b"),
+        ("'", "'" * 50_000 + "ab"),
+        ("5,", "5,5"),
+        ("5, ", "5, 5"),
+        ("\n", "ab cd"),
+        ("\u200b", "\u200b" * 50_000 + "ab"),
+        ("5\u200b", "5" * 25_000),
+        ("a-\n", "ab cd"),
+        ("a\u0301", "a\u0301" * 25_000),
+        (". ", ". " * 25_000 + "ab"),
+        (".\n\n(a) ", "(a) .\n\n(a)"),
+        ("not: (a) ", "not: (a)"),
+        ("(", "((ab"),
+        ("- ", "ab cd"),
+        ("$ ", "ab cd"),
+    ],
+)
+def test_long_repeated_text_takes_no_longer_than_its_length(unit: str, quote: str) -> None:
+    half = unit * (50_000 // len(unit))
+    document = f"{half} ab cd {half}"
+    started = time.perf_counter()
+    result = QuoteFinder(document).find(quote)
+    places = [] if isinstance(result, Failure) else [m.span for m in result[:20]]
+    middle = document.index("ab cd")
+    for span in [*places, Span(middle, middle + 5)]:
+        omits_a_condition(document, span, sentence_around(document, span))
+        near(document, span)
+    assert time.perf_counter() - started < 5
