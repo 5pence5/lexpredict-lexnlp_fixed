@@ -189,7 +189,8 @@ class TokenSequenceClassifierModel(BaseTokenSequenceClassifierModel):
         num_tokens = len(tokens)
 
         # Setup return structure
-        feature_data = numpy.zeros((num_tokens, len(self.feature_list)), dtype=numpy.int8)
+        # counted in a wide type: positions and lengths over 127 do not fit into the int8 which is returned
+        feature_data = numpy.zeros((num_tokens, len(self.feature_list)), dtype=numpy.int32)
 
         for i in range(num_tokens):
             o = str(0)
@@ -275,4 +276,4 @@ class TokenSequenceClassifierModel(BaseTokenSequenceClassifierModel):
                             j, self._feature_index_map["0_" + f]
                         ]
 
-        return feature_data, tokens
+        return numpy.minimum(feature_data, 127).astype(numpy.int8), tokens
