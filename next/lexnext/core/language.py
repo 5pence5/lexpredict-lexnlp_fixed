@@ -25,7 +25,7 @@ _WORDS: Final = {
     "it": "il lo la gli di e in del della che per una con si al non è sono da dei delle nel "
     "nella ed un alla",
     "nl": "de het een en van in is dat op te voor met zijn niet aan door als of bij wordt "
-    "worden deze dit naar",
+    "worden deze dit naar na ook er dan",
 }
 _SETS: Final = {language: frozenset(words.split()) for language, words in _WORDS.items()}
 _TOKEN: Final = re.compile(r"[^\W\d_]+")

@@ -16,11 +16,12 @@ from typing import Final
 
 from lexnext.core.document import Document
 from lexnext.core.engine import Engine
+from lexnext.core.errors import ExtractorError
 from lexnext.core.plugins import Extractor
 from lexnext.core.registry import Registry
 from lexnext.core.result import ExtractionResult
 
-__all__ = ["check_extractor", "check_hostile", "check_scaling", "engine_for"]
+__all__ = ["check_extractor", "check_fragments", "check_hostile", "check_scaling", "engine_for"]
 
 _THREADS: Final = 8
 _HOSTILE: Final = {
@@ -98,6 +99,34 @@ def check_extractor(
         results = pool.map(lambda index: run(engine, documents[index]), order)
         for index, result in zip(order, results, strict=True):
             assert result == expected[index], f"sample {index}: differs when run on several threads"
+
+
+def check_fragments(
+    extractor: Extractor,
+    samples: Iterable[str],
+    *,
+    locale: str | None = None,
+    setup: Callable[[Registry], None] | None = None,
+    cuts: int = 200,
+) -> None:
+    """Raise ``AssertionError`` when an extractor fails on text that is cut off.
+
+    Real documents have headings, table cells and broken pages, so a sentence
+    can stop anywhere. This runs on the start and the end of each sample, cut
+    at up to ``cuts`` places.
+    """
+    engine = engine_for(extractor, setup)
+    where = _locale_of(extractor, locale)
+    for number, sample in enumerate(samples):
+        step = max(1, len(sample) // cuts)
+        for cut in range(0, len(sample) + 1, step):
+            for name, piece in (("before", sample[:cut]), ("after", sample[cut:])):
+                try:
+                    engine.extract(piece, locale=where, extractors=[extractor.spec.id])
+                except ExtractorError as error:
+                    raise AssertionError(
+                        f"sample {number}: fails on the text {name} position {cut}: {error}"
+                    ) from error
 
 
 def _seconds(engine: Engine, extractor: Extractor, text: str, locale: str) -> float:

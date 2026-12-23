@@ -13,7 +13,7 @@ import pytest
 
 import lexnext
 from lexnext import LazyResource, PluginLoadError, Registry, default_engine, extract
-from lexnext.testing import check_extractor, check_hostile, check_scaling
+from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 from .fakes import Fake, finder, spec
 
@@ -102,6 +102,17 @@ def test_kit_accepts_a_good_extractor():
     check_extractor(good, ["REF-1 REF-22", "none"], "en")
     check_scaling(good, "REF-1 and some words")
     check_hostile(good, extra=["REF-"])
+    check_fragments(good, ["REF-1 REF-22"])
+
+
+def test_kit_rejects_extractors_that_need_whole_sentences():
+    def run(view, context):
+        if view.text.endswith("the"):
+            raise IndexError
+        return []
+
+    with pytest.raises(AssertionError, match="before position 7"):
+        check_fragments(Fake(spec("t.x"), run), ["Pay the fee."])
 
 
 def stateful():
