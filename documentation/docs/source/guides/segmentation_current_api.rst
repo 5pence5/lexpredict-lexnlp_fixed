@@ -34,8 +34,8 @@ Capability matrix
    * - Paragraph
      - `get_paragraph_spans`
      - `(start, end, text)`
-     - Bundled line-window classifier
-     - A recognised short-document feature mismatch falls back to one span.
+     - Rules for blank lines, indents, clause numbers and short lines
+     - Without blank lines or indents, only clause numbers and short lines show a new paragraph.
    * - Section
      - `get_section_spans`
      - `DocumentSection`
@@ -43,10 +43,10 @@ Capability matrix
      - Some coordinates are recovered from segmented strings, not the separate
        lossless-tree contract.
    * - Page
-     - `get_pages`
-     - Text only
-     - Bundled line-window classifier
-     - Input lines are rejoined with `\n`.
+     - `get_page_spans`, `get_pages`
+     - `(start, end, text)`, text only
+     - Rules for form feeds, `<PAGE>` tags, ruled lines and page numbers
+     - A text without such marks is one page.
    * - Title
      - `get_titles`
      - Text only
@@ -114,11 +114,10 @@ Paragraph spans
     for start, end, paragraph in get_paragraph_spans(text):
         assert paragraph == text[start:end]
 
-Original line endings within each returned slice are retained.  A document
-with no predicted break is returned as one span.  The same result is used as a
-compatibility fallback for a recognised feature-count mismatch, so the return
-type cannot distinguish a confident one-paragraph prediction from that
-fallback.
+Original line endings within each returned slice are retained, and the slices
+together are the whole text.  Page numbers between two paragraphs are returned
+as paragraphs of their own.  `get_model_paragraph_spans` is the classifier
+used before, which returns a text without blank lines as one paragraph.
 
 Sections
 --------
@@ -134,15 +133,15 @@ Sections
 scan-time hint and `abs_level` identifies the first matching parser rule; they
 are not a validated clause hierarchy.
 
-The page and machine-learning section paths split lines and rejoin with `\n`,
-so they can normalise CRLF and other endings.  Section spans then locate those
+The machine-learning section path splits lines and rejoins them with `\n`,
+so it can normalise CRLF and other endings.  Section spans then locate those
 pieces sequentially in the original input.  Do not use these coordinates as a
 universal provenance layer for mixed line endings, repeated text, PDF layout
 or OCR.
 
-Unlike paragraph segmentation, `get_pages` and the machine-learning
-`get_sections` path can yield no result when no break is predicted.  Callers
-must decide whether that means one unsplit unit in their application.
+Unlike paragraph and page segmentation, the machine-learning `get_sections`
+path can yield no result when no break is predicted.  Callers must decide
+whether that means one unsplit unit in their application.
 
 Failure behaviour
 -----------------

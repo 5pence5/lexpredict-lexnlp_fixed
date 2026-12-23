@@ -1,10 +1,8 @@
 """Paragraph segmentation for English.
 
-This module implements paragraph segmentation in English using simple
-machine learning classifiers.
-
-Todo:
-  * Standardize model (re-)generation
+``get_paragraph_spans`` reads the layout: blank lines, indents, clause numbers, and lines
+which end long before the margin. ``get_model_paragraph_spans`` is the classifier of
+LexNLP 2.3 and earlier, which needs blank lines and still joins many paragraphs.
 """
 
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
@@ -17,6 +15,7 @@ __email__ = "support@contraxsuite.com"
 
 # standard library imports
 import os
+import re
 import string
 import unicodedata
 from collections.abc import Generator
@@ -204,14 +203,16 @@ def _split_short_text_on_blank_lines(
             yield maybe_paragraph
 
 
-def get_paragraph_spans(
+def get_model_paragraph_spans(
     text: str,
     window_pre=3,
     window_post=3,
     score_threshold=0.5,
 ) -> Generator[tuple[int, int, str]]:
     """
-    Get paragraph spans (start, end, paragraph) from text.
+    Get paragraph spans (start, end, paragraph) with the classifier of LexNLP 2.3 and earlier.
+
+    Kept to reproduce earlier results; ``get_paragraph_spans`` is more accurate.
 
     Args:
         text (str):
@@ -298,11 +299,151 @@ def get_paragraph_spans(
             raise e
 
 
+_MARGIN_LIMIT: Final = 200
+_PAGE_FURNITURE: Final = re.compile(
+    r"\s*(?:[-–—]?\s*(?:[A-Z]-)?\d{1,4}\s*[-–—]?|[ivxl]{1,6}|page\s+\d+(?:\s+of\s+\d+)?|<page>|[-_=*]{8,})\s*",
+    re.IGNORECASE,
+)
+_NUMBER: Final = (
+    r"(?:\(?[a-z]{1,4}\)|\(?\d{1,3}\)|\d{1,3}(?:\.\d{1,3})*\.|\d{1,3}(?:\.\d{1,3})+|[A-Za-z]\.|[ivxlIVXL]+\."
+    r"|(?:section|article|SECTION|ARTICLE|Section|Article)\s+(?:\d[\d.]*|[IVXL]+)[.:]?)"
+)
+_NUMBER_ONLY: Final = re.compile(rf"\s*{_NUMBER}\s*")
+_NUMBERED: Final = re.compile(rf"\s*(?:{_NUMBER}|[•·●▪■◦○*–—-])\s*(?=[\w\"“(\[$]|$)")
+_FIRST_WORD: Final = re.compile(r"\S+")
+_CLOSED: Final = re.compile(r"[.;:!?][\"”’')\]]*\s*$|[;,]\s*(?:and|or|and/or)\s*$|\.{4,}\s*\d+\s*$")
+_CLAUSE_CLOSED: Final = re.compile(r"[.;:!?,][\"”’')\]]*\s*$|[;,]\s*(?:and|or|and/or)\s*$")
+
+
+def _indent(line: str) -> int:
+    line = line.expandtabs(8)
+    return len(line) - len(line.lstrip())
+
+
+def _right_margin(lines: list[str]) -> int | None:
+    """
+    The column at which the lines are wrapped, or None if every line is a paragraph.
+
+    A few lines, such as rows of a table, may stick out.
+    """
+    lengths = sorted(len(line.expandtabs(8).rstrip()) for line in lines)
+    margin = lengths[int(0.95 * (len(lengths) - 1))] if len(lengths) > 20 else lengths[-1]
+    return margin if margin <= _MARGIN_LIMIT else None
+
+
+def _is_full(line: str, following: str, margin: int) -> bool:
+    """Whether the first word of the next line would not have fitted on this one."""
+    word = _FIRST_WORD.search(following)
+    return len(line.expandtabs(8).rstrip()) + 1 + (len(word.group()) if word else 0) > margin
+
+
+def _continues_over_gap(line: str, following: str, margin: int | None, page_break: bool) -> bool:
+    """Whether a paragraph runs over blank lines, as it does at the end of a page."""
+    if _NUMBERED.match(following):
+        return False
+    if _NUMBER_ONLY.fullmatch(line):
+        return True
+    if _CLAUSE_CLOSED.search(line):
+        return False
+    if following.lstrip()[0].islower():
+        return True
+    return page_break and margin is not None and _is_full(line, following, margin)
+
+
+def _continues_on_next_line(line: str, following: str, after: str, margin: int | None) -> bool:
+    """Whether two lines without a blank line between them are in the same paragraph."""
+    numbered = _NUMBERED.match(following) is not None
+    if not numbered and (_NUMBER_ONLY.fullmatch(line) or following.lstrip()[0].islower()):
+        return True
+    if margin is None:
+        return False
+    # If the next word fits, the writer ended the line. A line without closing punctuation gets
+    # more room for doubt.
+    closed = _CLOSED.search(line) is not None
+    if not _is_full(line, following, margin - 2 if closed else int(0.85 * margin)):
+        return False
+    if _indent(following) >= _indent(line) + 2:
+        # A first line is indented by itself; a hanging indent goes on.
+        return not closed and (not after.strip() or _indent(after) > _indent(line))
+    return not (closed and numbered)
+
+
+def _paragraph_starts(lines: list[str]) -> list[int]:
+    visible = [i for i, line in enumerate(lines) if line.strip()]
+    if not visible:
+        return []
+    margin = _right_margin([lines[i] for i in visible])
+    starts = [visible[0]]
+    # The last line which is not page furniture, and the furniture after it
+    last: int | None = None
+    furniture: list[int] = []
+    for position, i in enumerate(visible):
+        line = lines[i]
+        alone = (position == 0 or visible[position - 1] < i - 1 or bool(furniture)) and (
+            position + 1 == len(visible) or visible[position + 1] > i + 1 or bool(furniture)
+        )
+        if _PAGE_FURNITURE.fullmatch(line) and (alone or line.strip()[0] in "-–—_=*<"):
+            furniture.append(i)
+            continue
+        if last is not None:
+            if not furniture and i == last + 1:
+                after = lines[i + 1] if i + 1 < len(lines) else ""
+                joined = _continues_on_next_line(lines[last], line, after, margin)
+            else:
+                joined = _continues_over_gap(lines[last], line, margin, page_break=bool(furniture))
+            if not joined:
+                starts.extend([*furniture, i])
+        elif furniture:
+            starts.extend([*furniture[1:], i])
+        furniture = []
+        last = i
+    starts.extend(furniture if last is not None else furniture[1:])
+    return starts
+
+
+def get_paragraph_spans(
+    text: str,
+    window_pre: int | None = None,
+    window_post: int | None = None,
+    score_threshold: float | None = None,
+) -> Generator[tuple[int, int, str]]:
+    """
+    Get paragraph spans (start, end, paragraph) from text.
+
+    A paragraph ends at a blank line, unless the text goes on in the middle of a sentence, as
+    it does at the end of a page. Without blank lines, it ends before a clause number or an
+    indented line, and where the first word of the next line would still have fitted. Page
+    numbers between paragraphs are paragraphs of their own.
+
+    Args:
+        text (str):
+            Input text whence to extract paragraphs.
+
+        window_pre, window_post, score_threshold:
+            Settings of the earlier classifier. If any is given, the result is that of
+            ``get_model_paragraph_spans``.
+    """
+    if window_pre is not None or window_post is not None or score_threshold is not None:
+        yield from get_model_paragraph_spans(
+            text,
+            window_pre=3 if window_pre is None else window_pre,
+            window_post=3 if window_post is None else window_post,
+            score_threshold=0.5 if score_threshold is None else score_threshold,
+        )
+        return
+    lines, line_spans = splitlines_with_spans(text)
+    starts = [line_spans[i][0] for i in _paragraph_starts(lines)]
+    if starts:
+        starts[0] = 0
+    for start, end in pairwise([*starts, len(text)]):
+        yield start, end, text[start:end]
+
+
 def get_paragraph_span_list(
     text: str,
-    window_pre=3,
-    window_post=3,
-    score_threshold=0.5,
+    window_pre: int | None = None,
+    window_post: int | None = None,
+    score_threshold: float | None = None,
 ) -> list[tuple[int, int, str]]:
     """
     Get a list of paragraph spans (start, end, paragraph) from text.
@@ -311,15 +452,8 @@ def get_paragraph_span_list(
         text (str):
             Input text whence to extract paragraphs.
 
-        window_pre (int=3):
-            The left-side line window distance.
-
-        window_post (int=3):
-            The right-side line window distance.
-
-        score_threshold (float=0.5):
-            The minimum probability a predicted paragraph break must meet in order
-            to be considered a valid paragraph break.
+        window_pre, window_post, score_threshold:
+            See ``get_paragraph_spans``.
     """
     return list(
         get_paragraph_spans(
@@ -333,9 +467,9 @@ def get_paragraph_span_list(
 
 def get_paragraphs(
     text: str,
-    window_pre=3,
-    window_post=3,
-    score_threshold=0.5,
+    window_pre: int | None = None,
+    window_post: int | None = None,
+    score_threshold: float | None = None,
 ) -> Generator[str]:
     """
     Get paragraphs from text.
@@ -344,15 +478,8 @@ def get_paragraphs(
         text (str):
             Input text whence to extract paragraphs.
 
-        window_pre (int=3):
-            The left-side line window distance.
-
-        window_post (int=3):
-            The right-side line window distance.
-
-        score_threshold (float=0.5):
-            The minimum probability a predicted paragraph break must meet in order
-            to be considered a valid paragraph break.
+        window_pre, window_post, score_threshold:
+            See ``get_paragraph_spans``.
     """
     for _, _, paragraph in get_paragraph_spans(
         text=text,
@@ -365,9 +492,9 @@ def get_paragraphs(
 
 def get_paragraph_list(
     text: str,
-    window_pre=3,
-    window_post=3,
-    score_threshold=0.5,
+    window_pre: int | None = None,
+    window_post: int | None = None,
+    score_threshold: float | None = None,
 ) -> list[str]:
     """
     Get a list of paragraphs from text.
@@ -376,15 +503,8 @@ def get_paragraph_list(
         text (str):
             Input text whence to extract paragraphs.
 
-        window_pre (int=3):
-            The left-side line window distance.
-
-        window_post (int=3):
-            The right-side line window distance.
-
-        score_threshold (float=0.5):
-            The minimum probability a predicted paragraph break must meet in order
-            to be considered a valid paragraph break.
+        window_pre, window_post, score_threshold:
+            See ``get_paragraph_spans``.
     """
     return list(
         get_paragraphs(
