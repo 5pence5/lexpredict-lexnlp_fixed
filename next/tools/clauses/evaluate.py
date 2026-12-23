@@ -22,7 +22,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cuad", type=Path, required=True)
     parser.add_argument("--split", choices=("dev", "test"), default="test")
-    parser.add_argument("--set", type=int, default=3, help="which sample: 1, 2 or 3")
+    parser.add_argument("--set", type=int, default=4, help="which sample: 1 to 4")
     options = parser.parse_args()
     gold = [json.loads(s) for s in Path(__file__).with_name("labels.jsonl").open(encoding="utf-8")]
     wanted = defaultdict(list)
