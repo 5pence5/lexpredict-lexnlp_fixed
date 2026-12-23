@@ -50,6 +50,26 @@ result = compare(versions.old, versions.new, same=versions.same)
 
 `unexplained` is part of `substantive`. Pass `judge=` to have a person or a language model settle those.
 
+## A second look by a language model
+
+About half of what the rules report is only other wording. A language model can read each reported change again, say in one sentence what it does in practice, and rate from 0 to 9 how likely it alters the deal:
+
+```python
+from lexnext.ai.ollama import Ollama
+from lexnext.compare import SecondLook, compare
+
+result = compare(old_text, new_text, second_look=SecondLook(Ollama("your-model")))
+for change in result.ranked():
+    print(change.rating, change.in_practice, change.summary)
+```
+
+On the command line: `--second-look your-model`. Any model of `lexnext.ai` works. With Ollama on your own machine, no text leaves it.
+
+- Changes rated 2 or lower are **set aside**, not removed. They stay in `substantive`, come last in `ranked()`, are listed by `result.set_aside`, and have their own part in the reports. Set the limit with `SecondLook(model, aside=...)`.
+- What the rules call `neutral` is not looked at again.
+- When a model gives no usable answer, the change stays as the rules reported it. A sentence with a figure that neither text holds is dropped.
+- The sentence is the model's reading. Check it against the words, which are always shown with it.
+
 ## Plugging in
 
 - **Readers:** clauses and labels are taken from `Document.blocks`. Plain text is split by numbering and layout.
