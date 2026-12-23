@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from bisect import bisect_left
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
 from functools import cache
 from typing import Final
 
-from .eu_tables import act_exists, case_by_ecli, cases_by_number, eli_for, eurlex_url
+from .eu_tables import CaseRecord, act_exists, case_by_ecli, cases_by_number, eli_for, eurlex_url
 from .rules import Law, Rules, any_of, rules
 
 HYPHEN: Final = r"[-‑\u2010–]"
@@ -21,6 +22,8 @@ _ELI: Final = re.compile(
     r"(?:https?://)?data\.europa\.eu/eli/(?P<type>[a-z_]+)/(?P<year>\d{4})/(?P<number>\d+)"
     r"(?:/oj(?:/[a-z]{3})?)?"
 )
+_NAME_REACH: Final = 200
+_LEAD_REACH: Final = 320
 _ELI_LETTER: Final = {"reg": "R", "dir": "L", "dec": "D", "reco": "H"}
 
 
@@ -35,6 +38,8 @@ class Instrument:
     rule: str = ""
     score: float = 1.0
     candidates: tuple[str, ...] = ()
+    choices: tuple[Law, ...] = ()
+    """Laws the words may also mean. The rest of the text may tell which."""
     antecedent: int | None = None
     """For ``the same Regulation``: the place in the text of the law it points at."""
 
@@ -92,9 +97,10 @@ class EuReader:
         issuer = eu.get("issuer", "(?!)")
         body = (
             rf"(?:(?P<group>{group})\s{{0,4}})?(?:(?P<nr>{number})\s{{0,4}})?"
-            rf"(?P<a>\d{{1,4}})\s?/\s?(?P<b>\d{{1,4}})(?!\d)"
-            rf"(?:\s?/\s?(?P<suffix>{community})(?:\s?,\s?{community})?)?(?!\s?/\s?\d)"
+            rf"(?P<open>\[)?(?P<a>\d{{1,4}})\s?/\s?(?P<b>\d{{1,4}})(?!\d)"
+            rf"(?:\s?/\s?(?P<suffix>{community})(?:\s?,\s?{community})?)?(?(open)\]|(?!\s?/\s?\d))"
         )
+        self._bare: str = eu.get("bare", "")
         self._act = language.compile(
             rf"(?<!\w)(?P<word>{every})\s{{1,6}}(?:{issuer}\s{{1,6}})?{body}", ignore_case=True
         )
@@ -109,9 +115,24 @@ class EuReader:
             r"(?:\s(?:P|PPU|RENV|REV|DEP|RX|R|SA|OP|AJ)(?:\(R\))?(?!\w)){0,3}"
         )
         self._link = language.compile(rf"\s{{0,3}}(?:,|;|{eu['and']}|\()\s{{0,4}}", ignore_case=True)
+        self._lead = self._optional(language, cases, "lead", r"\Z")
+        self._later = self._optional(language, cases, "lead_next", r"\Z")
+        self._tail = self._optional(language, cases, "tail")
+        self._joined = self._optional(language, cases, "joined")
+        self._until = self._optional(language, cases, "range")
+        opinion = cases.get("opinion", "(?!)")
+        self._opinion = language.compile(rf"(?<!\w)(?:{opinion}) (?P<number>\d{{1,2}}/\d\d)(?![\d/])")
         self._point = language.compile(
             rf"\s{{0,3}}\)?\s{{0,3}},?\s{{0,3}}(?:{cases['pinpoint']})\s{{0,4}}(?P<n>\d{{1,4}})", ignore_case=True
         )
+
+    @staticmethod
+    def _optional(language: Rules, data: dict[str, str], key: str, end: str = "") -> re.Pattern[str] | None:
+        return language.compile(f"(?:{data[key]}){end}", ignore_case=True) if key in data else None
+
+    def letter(self, word: str) -> str | None:
+        """Return the CELEX letter of a word for an act, such as ``L`` for a directive."""
+        return next((k for k, p in self._words.items() if p.fullmatch(word)), None)
 
     # ------------------------------------------------------------ acts
 
@@ -156,7 +177,7 @@ class EuReader:
         if not options:
             return None
         known = [c for c in options if act_exists(c)]
-        if not (marked or (letter == "L" and known) or (letter == "R" and match["nr"] and known)):
+        if not (marked or (known and (letter == "L" or (letter == "R" and match["nr"]) or self._plain(letter, a, b)))):
             return None
         celex = known[0] if known else options[0]
         begin = start if start is not None else match.start("group" if match["group"] else "a")
@@ -167,40 +188,118 @@ class EuReader:
         # Written like an EU act, but there is no such number.
         return Instrument(begin, match.end(), law, "full", "eu.act.unknown", 0.4)
 
+    def _plain(self, letter: str, a: str, b: str) -> bool:
+        """Say whether numbers alone show an EU act: ``Regulation 2016/679``."""
+        if letter not in self._bare:
+            return False
+        return len(a) == 4 or (letter == "R" and (len(b) == 4 or len(a) == 3))
+
     # ------------------------------------------------------------ cases
 
     def cases(self, text: str) -> Iterator[EuCase]:
         """Yield cases of the EU courts, and decisions of any court given by ECLI."""
         eclis = {m.start(): m for m in _ECLI.finditer(text)}
+        starts = sorted(eclis)
         used: set[int] = set()
-        previous_end, listed = -1, False
-        for match in self._case.finditer(text):
-            near = previous_end >= 0 and self._link.fullmatch(text, previous_end, match.start())
-            if not (match["court"] or match["prefix"] or (listed and near)):
-                continue
-            old = 50 < int(match["year"]) < 90
-            if not match["court"] and not old:
-                continue
-            listed, previous_end = True, match.end()
-            court = match["court"] or "C"
-            number = f"{court}-{int(match['number'])}/{match['year']}"
-            end, ecli = match.end(), None
-            link = self._link.match(text, end)
-            if link and link.end() in eclis:
-                found = eclis[link.end()]
-                used.add(link.end())
-                ecli, end = _ecli(found), found.end()
-            yield self._case_at(text, match.start(), end, number, ecli)
+        previous = 0
+        for group in self._groups(text, eclis):
+            numbers = [_number(m) for m in group]
+            joined = len(group) > 1 and self._are_joined(group[0], numbers)
+            for i, match in enumerate(group[:1] if joined else group):
+                start, end = match.start(), (group[-1] if joined else match).end()
+                last = joined or i == len(group) - 1
+                at = self._ecli_after(text, end, numbers if joined else numbers[i : i + 1], eclis, starts)
+                ecli = None
+                if at is not None:
+                    used.add(at)
+                    ecli, end = _ecli(eclis[at]), eclis[at].end()
+                elif last and self._tail and (tail := self._tail.match(text, end)):
+                    end = tail.end()
+                if i == 0 and self._lead:
+                    start = self._lead_start(text, start, previous)
+                previous = end
+                yield self._case_at(text, start, end, numbers[i], ecli, tuple(numbers[1:]) if joined else ())
         for start, found in eclis.items():
             if start not in used:
                 yield self._by_ecli(text, start, found)
+        for match in self._opinion.finditer(text):
+            if cases_by_number(f"Opinion {match['number']}"):
+                yield self._case_at(text, match.start(), match.end(), f"Opinion {match['number']}", None)
 
-    def _case_at(self, text: str, start: int, end: int, number: str, ecli: str | None) -> EuCase:
-        old = number.removeprefix("C-") if number.startswith("C-") else number
-        records = cases_by_number(number) or cases_by_number(old)
+    def _groups(self, text: str, eclis: Mapping[int, re.Match[str]]) -> Iterator[list[re.Match[str]]]:
+        """Yield case numbers, with those of one list together."""
+        group: list[re.Match[str]] = []
+        for match in self._case.finditer(text):
+            near = bool(group) and self._near(text, group[-1].end(), match.start())
+            if not match["court"]:
+                if not 50 < int(match["year"]) < 90 or len(match["number"]) > 3:
+                    continue
+                if not (match["prefix"] or near or self._is_old_case(text, match, eclis)):
+                    continue
+            if group and not (near and not match["prefix"]):
+                yield group
+                group = []
+            group.append(match)
+        if group:
+            yield group
+
+    def _is_old_case(self, text: str, match: re.Match[str], eclis: Mapping[int, re.Match[str]]) -> bool:
+        """Tell ``311/84`` for a case from other numbers by the ECLI after it or the words before it."""
+        link = self._link.match(text, match.end())
+        if link and link.end() in eclis:
+            return True
+        return self._lead is not None and self._lead_start(text, match.start(), 0) != match.start()
+
+    def _near(self, text: str, end: int, start: int) -> bool:
+        if start - end > 24:
+            return False
+        return bool(self._link.fullmatch(text, end, start) or (self._until and self._until.fullmatch(text[end:start].strip())))
+
+    def _are_joined(self, first: re.Match[str], numbers: list[str]) -> bool:
+        """Say whether a list of numbers is one judgment in joined cases."""
+        if self._joined is None:
+            return False
+        records = _records(numbers[0])
+        others = {n.removeprefix("C-") for r in records for n in r.joined}
+        if any(n.removeprefix("C-") in others for n in numbers[1:]):
+            return True
+        return bool(first["prefix"] and self._joined.search(first["prefix"]))
+
+    def _ecli_after(
+        self, text: str, end: int, numbers: list[str], eclis: Mapping[int, re.Match[str]], starts: list[int]
+    ) -> int | None:
+        """Find the ECLI that belongs to a number, right after it or after the name of the case."""
+        link = self._link.match(text, end)
+        if link and link.end() in eclis:
+            return link.end()
+        i = bisect_left(starts, end)
+        if i == len(starts) or starts[i] - end > _NAME_REACH or ";" in text[end : starts[i]]:
+            return None
+        record = case_by_ecli(_ecli(eclis[starts[i]]))
+        names = {n.removeprefix("C-") for n in (record.number, *record.joined)} if record else set()
+        return starts[i] if any(n.removeprefix("C-") in names for n in numbers) else None
+
+    def _lead_start(self, text: str, start: int, floor: int) -> int:
+        """Find where a citation begins: ``judgment of 13 May 2014, Google Spain, C-131/12``."""
+        begin = max(floor, start - _LEAD_REACH)
+        window = text[begin:start]
+        for lead in (self._lead, self._later):
+            at = found = -1
+            while lead and (match := lead.search(window, at + 1)):
+                at = found = match.start()
+            if found >= 0:
+                return begin + found
+        return start
+
+    def _case_at(
+        self, text: str, start: int, end: int, number: str, ecli: str | None, joined: tuple[str, ...] = ()
+    ) -> EuCase:
+        records = _records(number)
         record = next((r for r in records if ecli and r.ecli == "ECLI:" + ecli), None)
         record = record or (records[0] if records else None)
         fields = [("docket", number)]
+        if joined:
+            fields.append(("joined", ", ".join(joined)))
         if ecli or (record and record.ecli):
             fields.append(("ecli", "ECLI:" + ecli if ecli else str(record and record.ecli)))
         if record:
@@ -208,12 +307,12 @@ class EuReader:
         return EuCase(
             start,
             end,
-            f"cjeu:{number}",
+            f"cjeu:{number.replace('Opinion ', 'opinion-')}",
             "eu",
             "eu.case",
             self._pinpoint(text, end),
             title=record.name if record else None,
-            court={"C": "cjeu", "T": "eugc", "F": "eucst"}[number[0]],
+            court={"T": "eugc", "F": "eucst"}.get(number[0], "cjeu"),
             date=record.date if record else None,
             url=_page(record.celex, self._lang) if record else None,
             fields=tuple(fields),
@@ -248,6 +347,14 @@ class EuReader:
     def _pinpoint(self, text: str, end: int) -> tuple[tuple[str, str], ...]:
         match = self._point.match(text, end)
         return (("paragraph", match["n"]),) if match else ()
+
+
+def _number(match: re.Match[str]) -> str:
+    return f"{(match['court'] or 'C').upper()}-{int(match['number'])}/{match['year']}"
+
+
+def _records(number: str) -> tuple[CaseRecord, ...]:
+    return cases_by_number(number) or cases_by_number(number.removeprefix("C-"))
 
 
 def _ecli(match: re.Match[str]) -> str:

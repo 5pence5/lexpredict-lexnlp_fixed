@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 import tomllib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -10,10 +9,9 @@ from pathlib import Path
 
 import pytest
 
-PACK = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PACK))
+from lexnext.packs.eu import eu_tables as eu
 
-import eu_tables as eu  # noqa: E402
+PACK = Path(eu.__file__).resolve().parent
 
 
 @pytest.mark.parametrize(

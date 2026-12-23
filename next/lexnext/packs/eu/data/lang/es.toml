@@ -1,0 +1,2383 @@
+# Spanish as written in Spain. README.md in the pack explains every field, SOURCES-es.md the sources.
+# data/laws/es.tsv has the other laws; tools/build_es.py makes it and leaves out the names given here.
+
+[language]
+name = "Spanish"
+country = "es"
+slug = { "ñ" = "n", "Ñ" = "N" }
+
+[macros]
+nro = '(?:(?:núms?|nums?|núm|num|nos|ns?)\.?(?: ?[ºo°]\.?|\.[ºo°])?s?|números?|n\.[ºo°]s?|nº|n°|Nº)'
+sala = '(?:Sala (?:de lo (?:Civil y (?:de lo )?Penal|Civil|Penal|Contencioso(?:-|–|\x20)Administrativo|Social|Militar)|(?:Primera|Segunda|Tercera|Cuarta|Quinta|Especial|Coordinadora|Civil|Penal|Social)(?!\w)(?: de lo (?:Civil|Penal|Contencioso(?:-|–|\x20)Administrativo|Social|Militar))?|\d ?\.?ª|[IVX]{1,3}(?!\w)|C\.?A\.?)|\d ?\.?ª)'
+seccion = '(?:(?:Sección|Secc\.|Sec\.|Secc|Sec) ?(?:\d{1,2} ?\.?ª?|(?:Primera|Segunda|Tercera|Cuarta|Quinta|Sexta|Séptima|Octava|Novena|Décima|Única|Und[eé]cima|Duod[eé]cima|Decimo\w{3,8}|Vig[eé]sim\w{1,10}(?:\x20\w{4,8}a)?)(?!\w)))'
+dia = '(?:uno|primero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiún|veintidós|veintidos|veintitrés|veintitres|veinticuatro|veinticinco|veintiséis|veintiseis|veintisiete|veintiocho|veintinueve|treinta y uno|treinta)'
+anno = '(?:dos mil(?: (?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|diec\w{3,9}|veint\w{1,9}|treinta(?: y \w{2,6})?))?(?!\w)|mil (?:novecientos|ochocientos)(?: \w{2,12}(?: y \w{2,6})?)?(?!\w))'
+place = '(?!(?:Registro|Secc|Sala|Don|Doña|Ilm|Procedimiento|Auto|Sentencia|NIG|Magistrad|Letrad|Que|En|Por|Con|Se)(?!\w))<capital>[\w’\x27-]*(?:(?:\x20|-|\x20(?:de|del|de\x20la|de\x20las|de\x20los|de\x20El|de\x20l’|de\x20l\x27|la|el|las|los|i|y)\x20)(?!(?:Registro|Secc|Sección|Sala|Don|Doña|Ilm|Procedimiento|Auto|Autos|Sentencia|NIG|Magistrad|Letrad|Tribunal|Audiencia|Juzgado|Ministerio)(?!\w))<capital>[\w’\x27-]*){0,4}'
+provincia = '(?:A Coruña|La Coruña|Coruña|Álava|Araba(?:/Álava)?|Albacete|Alicante(?:/Alacant)?|Alacant|Almería|Asturias|Oviedo|Ávila|Badajoz|Barcelona|Bizkaia|Vizcaya|Bilbao|Burgos|Cáceres|Cádiz|Cantabria|Santander|Castellón(?: de la Plana)?|Castelló(?: de la Plana)?|Ceuta|Ciudad Real|Córdoba|Cuenca|Gipuzkoa|Guipúzcoa|San Sebastián|Girona|Gerona|Granada|Guadalajara|Huelva|Huesca|(?:las )?Illes Balears|(?:las )?Islas Baleares|Baleares|Palma(?: de Mallorca)?|Jaén|La Rioja|Logroño|Las Palmas(?: de Gran Canaria)?|León|Lleida|Lérida|Lugo|Madrid|Málaga|Melilla|Murcia|Navarra|Pamplona|Ourense|Orense|Palencia|Pontevedra|Vigo|Salamanca|Santa Cruz de Tenerife|Tenerife|Segovia|Sevilla|Soria|Tarragona|Teruel|Toledo|Valencia|València|Valladolid|Zamora|Zaragoza)(?!\w)'
+region = '(?:Andalucía|Aragón|(?:el )?(?:Principado de )?Asturias|Canarias|Cantabria|Castilla y León|Castilla(?: ?[-–] ?| )La Mancha|Cataluña|Catalunya|(?:la )?(?:Comunitat|Comunidad) Valenciana|Valencia|Extremadura|Galicia|(?:las )?Illes Balears|(?:las )?Islas Baleares|Baleares|La Rioja|(?:la Comunidad de )?Madrid|(?:la )?(?:Región de )?Murcia|(?:la Comunidad Foral de )?Navarra|(?:el )?País Vasco|Euskadi)(?!\w)'
+fj = '(?P<point_part>,? ?\(?(?:FF ?\.?JJ\.?|F\. ?J\. ?|FJ|FF ?\.?DD\.?|F\. ?D\. ?|FD|fundamentos? (?:jurídicos?|de derecho)|fundamentos?|ff\. ?jj\.|f\. ?j\.) ?(?P<point>\d{1,2}|único|primero|segundo|tercero|cuarto|quinto|sexto|séptimo|octavo|noveno|décimo)(?!\w))?'
+nyear = '(?P<docket>(?P<number>\d{1,5})/(?P<year>(?:19|20)\d{2}|\d{2}))(?![\d/])'
+dfecha = '(?:,? ?\(?(?:de )?(?:fecha )?(?P<date>\d{1,2}(?: ?\.?º)?(?: de)? <month>(?:,? (?:del? )?(?:19|20)\d{2})?|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\)?)?'
+fecha = '(?P<date>\d{1,2}(?: ?\.?º)?(?: de)? <month>(?:,? (?:del?(?: año)?)?)? (?:19|20)\d{2}|\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)?\d{2}(?!\d)|<dia> de <month> (?:de|del)(?: año)? (?:<anno>|\d{4}))'
+rec = '(?:,? ?\(?(?:(?:rec(?:urso)?s?\.?|rcud\.?|RCUD|REC\.?|RC|rco\.?|R\. ?|proced\.|procedimiento|asunto|autos)(?: (?:de )?(?:casación|cas\.|ordinario|unificación de doctrina|apelación|suplicación|ud|núm\.))?(?: ?<nro>)? ?(?P<rec>\d{1,5}/\d{2,4}))\)?)?'
+
+[ordinals]
+0 = ["única", "único"]
+1 = ["primera", "primero", "primer", "primeras", "primeros"]
+2 = ["segunda", "segundo", "segundas", "segundos"]
+3 = ["tercera", "tercero", "tercer", "terceras", "terceros"]
+4 = ["cuarta", "cuarto"]
+5 = ["quinta", "quinto"]
+6 = ["sexta", "sexto"]
+7 = ["séptima", "séptimo", "septima", "septimo", "sétima", "sétimo"]
+8 = ["octava", "octavo"]
+9 = ["novena", "noveno", "nona", "nono"]
+10 = ["décima", "décimo", "decima", "decimo"]
+11 = ["undécima", "undécimo", "decimoprimera", "decimoprimero", "décima primera", "décimo primero", "undecima", "undecimo"]
+12 = ["duodécima", "duodécimo", "decimosegunda", "decimosegundo", "décima segunda", "décimo segundo", "duodecima", "duodecimo"]
+13 = ["decimotercera", "decimotercero", "décima tercera", "décimo tercero", "decimatercera"]
+14 = ["decimocuarta", "decimocuarto", "décima cuarta", "décimo cuarto", "decimacuarta"]
+15 = ["decimoquinta", "decimoquinto", "décima quinta", "décimo quinto", "decimaquinta"]
+16 = ["decimosexta", "decimosexto", "décima sexta", "décimo sexto", "decimasexta"]
+17 = ["decimoséptima", "decimoséptimo", "décima séptima", "décimo séptimo", "decimaséptima", "decimoseptima", "decimoseptimo"]
+18 = ["decimoctava", "decimoctavo", "décima octava", "décimo octavo", "decimoctava"]
+19 = ["decimonovena", "decimonoveno", "décima novena", "décimo noveno", "decimanovena"]
+20 = ["vigésima", "vigésimo", "vigesima", "vigesimo"]
+21 = ["vigésima primera", "vigésimo primero", "vigesimoprimera", "vigesimoprimero", "vigesima primera"]
+22 = ["vigésima segunda", "vigésimo segundo", "vigesimosegunda", "vigesimosegundo", "vigesima segunda"]
+23 = ["vigésima tercera", "vigésimo tercero", "vigesimotercera", "vigesimotercero", "vigesima tercera"]
+24 = ["vigésima cuarta", "vigésimo cuarto", "vigesimocuarta", "vigesimocuarto", "vigesima cuarta"]
+25 = ["vigésima quinta", "vigésimo quinto", "vigesimoquinta", "vigesimoquinto", "vigesima quinta"]
+26 = ["vigésima sexta", "vigésimo sexto", "vigesimosexta", "vigesimosexto", "vigesima sexta"]
+27 = ["vigésima séptima", "vigésimo séptimo", "vigesimoséptima", "vigesimoséptimo", "vigesima séptima"]
+28 = ["vigésima octava", "vigésimo octavo", "vigesimooctava", "vigesimooctavo", "vigesima octava"]
+29 = ["vigésima novena", "vigésimo noveno", "vigesimonovena", "vigesimonoveno", "vigesima novena"]
+30 = ["trigésima", "trigésimo", "trigesima", "trigesimo"]
+31 = ["trigésima primera", "trigésimo primero", "trigesimoprimera", "trigesimoprimero", "trigesima primera"]
+32 = ["trigésima segunda", "trigésimo segundo", "trigesimosegunda", "trigesimosegundo", "trigesima segunda"]
+33 = ["trigésima tercera", "trigésimo tercero", "trigesimotercera", "trigesimotercero", "trigesima tercera"]
+34 = ["trigésima cuarta", "trigésimo cuarto", "trigesimocuarta", "trigesimocuarto", "trigesima cuarta"]
+35 = ["trigésima quinta", "trigésimo quinto", "trigesimoquinta", "trigesimoquinto", "trigesima quinta"]
+36 = ["trigésima sexta", "trigésimo sexto", "trigesimosexta", "trigesimosexto", "trigesima sexta"]
+37 = ["trigésima séptima", "trigésimo séptimo", "trigesimoséptima", "trigesimoséptimo", "trigesima séptima"]
+38 = ["trigésima octava", "trigésimo octavo", "trigesimooctava", "trigesimooctavo", "trigesima octava"]
+39 = ["trigésima novena", "trigésimo noveno", "trigesimonovena", "trigesimonoveno", "trigesima novena"]
+40 = ["cuadragésima", "cuadragésimo", "cuadragesima", "cuadragesimo"]
+41 = ["cuadragésima primera", "cuadragésimo primero", "cuadragesimoprimera", "cuadragesimoprimero", "cuadragesima primera"]
+42 = ["cuadragésima segunda", "cuadragésimo segundo", "cuadragesimosegunda", "cuadragesimosegundo", "cuadragesima segunda"]
+43 = ["cuadragésima tercera", "cuadragésimo tercero", "cuadragesimotercera", "cuadragesimotercero", "cuadragesima tercera"]
+44 = ["cuadragésima cuarta", "cuadragésimo cuarto", "cuadragesimocuarta", "cuadragesimocuarto", "cuadragesima cuarta"]
+45 = ["cuadragésima quinta", "cuadragésimo quinto", "cuadragesimoquinta", "cuadragesimoquinto", "cuadragesima quinta"]
+46 = ["cuadragésima sexta", "cuadragésimo sexto", "cuadragesimosexta", "cuadragesimosexto", "cuadragesima sexta"]
+47 = ["cuadragésima séptima", "cuadragésimo séptimo", "cuadragesimoséptima", "cuadragesimoséptimo", "cuadragesima séptima"]
+48 = ["cuadragésima octava", "cuadragésimo octavo", "cuadragesimooctava", "cuadragesimooctavo", "cuadragesima octava"]
+49 = ["cuadragésima novena", "cuadragésimo noveno", "cuadragesimonovena", "cuadragesimonoveno", "cuadragesima novena"]
+50 = ["quincuagésima", "quincuagésimo", "quincuagesima", "quincuagesimo"]
+51 = ["quincuagésima primera", "quincuagésimo primero", "quincuagesimoprimera", "quincuagesimoprimero", "quincuagesima primera"]
+52 = ["quincuagésima segunda", "quincuagésimo segundo", "quincuagesimosegunda", "quincuagesimosegundo", "quincuagesima segunda"]
+53 = ["quincuagésima tercera", "quincuagésimo tercero", "quincuagesimotercera", "quincuagesimotercero", "quincuagesima tercera"]
+54 = ["quincuagésima cuarta", "quincuagésimo cuarto", "quincuagesimocuarta", "quincuagesimocuarto", "quincuagesima cuarta"]
+55 = ["quincuagésima quinta", "quincuagésimo quinto", "quincuagesimoquinta", "quincuagesimoquinto", "quincuagesima quinta"]
+56 = ["quincuagésima sexta", "quincuagésimo sexto", "quincuagesimosexta", "quincuagesimosexto", "quincuagesima sexta"]
+57 = ["quincuagésima séptima", "quincuagésimo séptimo", "quincuagesimoséptima", "quincuagesimoséptimo", "quincuagesima séptima"]
+58 = ["quincuagésima octava", "quincuagésimo octavo", "quincuagesimooctava", "quincuagesimooctavo", "quincuagesima octava"]
+59 = ["quincuagésima novena", "quincuagésimo noveno", "quincuagesimonovena", "quincuagesimonoveno", "quincuagesima novena"]
+60 = ["sexagésima", "sexagésimo", "sexagesima", "sexagesimo"]
+61 = ["sexagésima primera", "sexagésimo primero", "sexagesimoprimera", "sexagesimoprimero", "sexagesima primera"]
+62 = ["sexagésima segunda", "sexagésimo segundo", "sexagesimosegunda", "sexagesimosegundo", "sexagesima segunda"]
+63 = ["sexagésima tercera", "sexagésimo tercero", "sexagesimotercera", "sexagesimotercero", "sexagesima tercera"]
+64 = ["sexagésima cuarta", "sexagésimo cuarto", "sexagesimocuarta", "sexagesimocuarto", "sexagesima cuarta"]
+65 = ["sexagésima quinta", "sexagésimo quinto", "sexagesimoquinta", "sexagesimoquinto", "sexagesima quinta"]
+66 = ["sexagésima sexta", "sexagésimo sexto", "sexagesimosexta", "sexagesimosexto", "sexagesima sexta"]
+67 = ["sexagésima séptima", "sexagésimo séptimo", "sexagesimoséptima", "sexagesimoséptimo", "sexagesima séptima"]
+68 = ["sexagésima octava", "sexagésimo octavo", "sexagesimooctava", "sexagesimooctavo", "sexagesima octava"]
+69 = ["sexagésima novena", "sexagésimo noveno", "sexagesimonovena", "sexagesimonoveno", "sexagesima novena"]
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " ", "'", "’"]
+links = ["y"]
+articles = ["un", "una", "uno"]
+
+[numbers.words]
+0 = ["cero"]
+1 = ["un", "uno", "una"]
+2 = ["dos"]
+3 = ["tres"]
+4 = ["cuatro"]
+5 = ["cinco"]
+6 = ["seis"]
+7 = ["siete"]
+8 = ["ocho"]
+9 = ["nueve"]
+10 = ["diez"]
+11 = ["once"]
+12 = ["doce"]
+13 = ["trece"]
+14 = ["catorce"]
+15 = ["quince"]
+16 = ["dieciséis", "dieciseis"]
+17 = ["diecisiete"]
+18 = ["dieciocho"]
+19 = ["diecinueve"]
+20 = ["veinte"]
+21 = ["veintiuno", "veintiún", "veintiun", "veintiuna"]
+22 = ["veintidós", "veintidos"]
+23 = ["veintitrés", "veintitres"]
+24 = ["veinticuatro"]
+25 = ["veinticinco"]
+26 = ["veintiséis", "veintiseis"]
+27 = ["veintisiete"]
+28 = ["veintiocho"]
+29 = ["veintinueve"]
+30 = ["treinta"]
+40 = ["cuarenta"]
+50 = ["cincuenta"]
+60 = ["sesenta"]
+70 = ["setenta"]
+80 = ["ochenta"]
+90 = ["noventa"]
+100 = ["cien", "ciento"]
+200 = ["doscient(os|as)"]
+300 = ["trescient(os|as)"]
+400 = ["cuatrocient(os|as)"]
+500 = ["quinient(os|as)"]
+600 = ["seiscient(os|as)"]
+700 = ["setecient(os|as)", "sietecient(os|as)"]
+800 = ["ochocient(os|as)"]
+900 = ["novecient(os|as)", "nuevecient(os|as)"]
+
+[numbers.multipliers]
+1000 = ["mil"]
+1000000 = ["mill(ón|on|ones)"]
+1000000000000 = ["bill(ón|on|ones)"]
+
+[money]
+of = ["de"]
+cents = ["céntimo(|s)", "centimo(|s)", "cént.", "cts."]
+cents_link = ["con", "y"]
+
+[money.currencies]
+EUR = ["(|.- |.-|,- |,-|'- |- )(euro(|s)|€|EUR)", "eur.", "euros (€)"]
+ESP = ["(|.- |.-|,- )(peseta(|s)|ptas.|pts.|pta.|ptas|pts|Ptas|Pts|Pta|PTA|PTAS|PTS|ESP)"]
+USD = ["dólar(|es)(| estadounidense(|s)| americano(|s)| de los Estados Unidos(| de América)| USA)", "dólares norteamericanos", "USD", "US$", "$"]
+GBP = ["libra(|s) esterlina(|s)", "libras", "GBP", "£"]
+CHF = ["franco(|s) suizo(|s)", "CHF"]
+FRF = ["franco(|s) francés", "francos franceses", "FRF"]
+DEM = ["marco(|s) alem(án|anes)", "DM", "DEM"]
+JPY = ["yen(|es)(| japon(és|eses))", "JPY", "¥"]
+PTE = ["escudo(|s)(| portugués| portugueses)"]
+SEK = ["corona(|s) sueca(|s)", "SEK"]
+DKK = ["corona(|s) danesa(|s)", "DKK"]
+NOK = ["corona(|s) noruega(|s)", "NOK"]
+MXN = ["peso(|s) mexicano(|s)", "MXN"]
+CAD = ["dólar(|es) canadiense(|s)", "CAD"]
+PLN = ["zloty(|s)", "eslotis", "PLN"]
+
+[money.scales]
+3 = ["mil", "miles"]
+6 = ["mill(ón|on|ones)", "mill.", "MM", "M"]
+9 = ["mil millones", "miles de millones"]
+
+[percent]
+words = ["por ciento", "por cien", "por 100", "p. 100", "p.100", "p. ciento"]
+
+[dates]
+months = [
+  ["enero", "ene."], ["febrero", "feb."], ["marzo", "mar."], ["abril", "abr."], ["mayo", "may."], ["junio", "jun."],
+  ["julio", "jul."], ["agosto", "ago."], ["septiembre", "setiembre", "sept.", "sep."], ["octubre", "oct."],
+  ["noviembre", "nov."], ["diciembre", "dic."],
+]
+written = [
+  '\d{1,2}(?: ?\.?º)?(?: de)? <month>(?:,? del?(?: año)?)? \d{4}',
+  '(?i:(?:uno|primero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintiún|veintidós|veintidos|veintitrés|veintitres|veinticuatro|veinticinco|veintiséis|veintiseis|veintisiete|veintiocho|veintinueve|treinta y uno|treinta) de <month> (?:de|del)(?: año)? (?:(?:dos mil(?: (?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|diec\w{3,9}|veint\w{1,9}|treinta(?: y \w{2,6})?))?(?!\w)|mil (?:novecientos|ochocientos)(?: \w{2,12}(?: y \w{2,6})?)?(?!\w))|\d{4}))',
+]
+patterns = [
+  '(?<![\w./])(?P<day>\d{1,2})(?: ?\.?[ºª°])?(?: días?)?,?(?: de(?:l mes de)?)? (?P<month><month>),?(?: del?)?(?: año)? (?P<year>\d{4}|[12]\.\d{3})(?![\w/]|[.,]\d)',
+  '(?<!\w)(?P<month><month>),? (?:de|del|de este|/)? ?(?:año )?(?P<year>(?:19|20)\d{2})(?![\w/]|[.,]\d)',
+  '(?<!\w)(?P<day><dia>)(?: días?)?(?: de(?:l mes de)?)? (?P<month><month>) (?:de|del)(?: año)? (?P<year_words><anno>)',
+  '(?<!\w)(?P<day><dia>)(?: días?)?(?: de(?:l mes de)?)? (?P<month><month>) (?:de|del)(?: año)? (?P<year>\d{4})(?!\w)',
+  '(?<![\w./])(?P<day>\d{1,2})(?: ?\.?[ºª°])? de (?P<month><month>) (?:de|del)(?: año)? (?P<year_words><anno>)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+suffixes = ["bis", "ter", "quáter", "quater", "quinquies", "quinques", "sexies", "septies", "octies", "nonies", "decies", "undecies", "duodecies", "terdecies", "quaterdecies", "quindecies"]
+strip = ".ºª°"
+separator = '(?:,? ?(?:y/o|así como|y|e|o|u|ni)(?!\w)(?: también)?(?: (?:en|con|a|por|de) (?=el|la|los))?(?: (?:el|la|los|las|del|al)(?!\w))?|,(?: (?:el|la|los|las) (?=art|p|d|a))?|;)'
+weak_separator = ','
+range = '(?:hasta el|hasta|al|a|-|–)(?!\w)|[-–]'
+joiner = '(?:,? ?(?:en (?:relación|conexión|concordancia|consonancia)|relacionad[oa]s?|puest[oa]s? en relación) (?:con|al)(?: (?:el|la|los|las)(?!\w))?)'
+following = '(?:y (?:siguientes|sigs?\.|ss\.?|sgtes\.|concordantes|conc\.|cc\.)(?!\w)|et seq\.|ss\.)'
+outward = '(?:,? ?(?:de los|de las|de la|del|de|en el|en la)(?!\w)(?: (?:citad[oa]|mism[oa]|referid[oa]|propi[oa]))?)'
+link = '(?:(?: ?[.,)])? ?(?:,? ?(?:todos ellos|ambos|todos|y concordantes|y siguientes|y ss\.),? )?(?:de los|de las|de la|del|de|en la|en el|a la|al|la|el)(?!\w)(?: (?:nuestr[oa]|vigente|actual|todavía vigente|entonces vigente|citad[oa]|mencionad[oa]|referid[oa]|precitad[oa]|antecitad[oa]|expresad[oa]|indicad[oa]|invocad[oa]|repetid[oa]|dich[oa]|propi[oa]|nuev[oa]|antigu[oa]|anterior|derogad[oa]|hoy derogad[oa]|también citad[oa]))?)?'
+link_back = '[\s,:(]{1,4}(?:(?:en )?(?:su|sus|el|los|la|las) )?'
+unknown_law = '(?:(?:TR|R)?L(?:O)?[A-Z][A-Za-z]{1,9}|TR[A-Z]{2,9}|RD[A-Z]{1,6}|CEDH|DUDH|PIDCP|EA[A-Z]{1,5}|LF[A-Z]{1,6}|N[FC][A-Z]{2,6}|CDC|CDCE|CISG|NOFCAC|PGC|CTE|(?:Ley|Reglamento|Código|Estatutos?|Convenio|Convención|Normas?|Plan General|Ordenanza|Decreto|Orden|Pacto|Acuerdo|Protocolo|Tratado|Texto Refundido|Bases|Ordenanzas|Instrucción|Circular)(?: (?:(?:de|del|de la|de las|de los|sobre|para|y|e|la|las|los|el) ){0,3}(?:(?:de|del|la|las|los|y|e) )?(?:General|Orgánic[oa]|[A-ZÁÉÍÓÚÑ][\wáéíóúñ-]{2,30})){1,8})(?!\w)'
+
+[[provisions.unit]]
+name = "annex"
+words = ["anexo(|s)", "anejo(|s)"]
+plural = ["anexos", "anejos"]
+patterns = ['[IVXLCDM]{1,7}(?![\w])(?:\.[A-Z\d]{1,2}(?!\w))?', '\d{1,3}(?!\w)', '[A-Z](?![\w\x27’.])', 'único(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "other"
+words = ["disposición adicional", "disposiciones adicionales", "disp. ad.", "disp. adic.", "disp. adicional", "D. A.", "D.A.", "DA", "D. Ad.", "D.Ad.", "DD.AA.", "DDAA", "adicional"]
+plural = ["disposiciones adicionales", "DD.AA.", "DDAA"]
+value = "disposición adicional {}"
+shapes = ["ordinal"]
+patterns = ['\d{1,3}(?: ?\.?[ªº°])?(?!\w)']
+opens = true
+
+[[provisions.unit]]
+name = "other"
+words = ["disposición transitoria", "disposiciones transitorias", "disp. trans.", "disp. transitoria", "D. T.", "D.T.", "DT", "DD.TT.", "DDTT", "transitoria"]
+plural = ["disposiciones transitorias", "DD.TT.", "DDTT"]
+value = "disposición transitoria {}"
+shapes = ["ordinal"]
+patterns = ['\d{1,3}(?: ?\.?[ªº°])?(?!\w)']
+opens = true
+rank = 1
+
+[[provisions.unit]]
+name = "other"
+words = ["disposición final", "disposiciones finales", "disp. fin.", "disp. final", "D. F.", "D.F.", "DF", "DD.FF."]
+plural = ["disposiciones finales", "DD.FF."]
+value = "disposición final {}"
+shapes = ["ordinal"]
+patterns = ['\d{1,3}(?: ?\.?[ªº°])?(?!\w)']
+opens = true
+rank = 1
+
+[[provisions.unit]]
+name = "other"
+words = ["disposición derogatoria", "disposiciones derogatorias", "disp. der.", "disp. derog.", "D. D.", "D.D."]
+plural = ["disposiciones derogatorias"]
+value = "disposición derogatoria {}"
+shapes = ["ordinal"]
+patterns = ['\d{1,3}(?: ?\.?[ªº°])?(?!\w)']
+opens = true
+rank = 1
+
+[[provisions.unit]]
+name = "book"
+words = ["Libro(|s)"]
+plural = ["Libros"]
+shapes = ["roman", "ordinal"]
+rank = 2
+
+[[provisions.unit]]
+name = "title"
+words = ["Título(|s)", "Titulo(|s)"]
+plural = ["Títulos"]
+shapes = ["ordinal"]
+patterns = ['[IVXL]{1,7}(?!\w)(?: (?:bis|ter)(?!\w))?', 'preliminar(?!\w)', 'Preliminar(?!\w)']
+opens = true
+rank = 3
+
+[[provisions.unit]]
+name = "chapter"
+words = ["Capítulo(|s)", "Capitulo(|s)"]
+plural = ["Capítulos"]
+shapes = ["roman", "ordinal"]
+opens = true
+rank = 4
+
+[[provisions.unit]]
+name = "section"
+words = ["sección", "secciones"]
+plural = ["secciones"]
+shapes = ["ordinal"]
+patterns = ['\d{1,2} ?\.?[ªº]?(?!\w)', '[IVX]{1,5}(?!\w)']
+rank = 5
+
+[[provisions.unit]]
+name = "article"
+words = ["artículo(|s)", "articulo(|s)", "art.", "arts.", "art", "arts", "artº", "artº.", "art.º", "arts.º", "artículo n.º"]
+plural = ["artículos", "articulos", "arts.", "arts"]
+shapes = ["ordinal"]
+patterns = ['1\.\d{3}(?!\d)(?: ?[.]?[ºª°])?', '\d{1,4}(?!\d)(?!\.\d{3}(?!\d))(?!-\d{4})(?: ?\.?[ºª°])?(?:-\d{1,2}(?![\d/]))?']
+opens = true
+rank = 7
+
+[[provisions.unit]]
+name = "paragraph"
+words = ["apartado(|s)", "aptdo.", "apdo.", "apdos.", "apart.", "ap.", "aps.", "§", "§§", "núm.", "números", "número(|s)", "núms.", "n.º"]
+plural = ["apartados", "apdos.", "números", "núms.", "aps."]
+shapes = ["ordinal"]
+patterns = ['\d{1,3}(?!\d)(?!/)(?: ?\.?[ºª°])?']
+rank = 8
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["párrafo(|s)", "parrafo(|s)", "párr.", "pfo."]
+plural = ["párrafos"]
+ordinal_before = true
+shapes = ["ordinal"]
+patterns = ['\d{1,2}(?!\d)(?: ?\.?[ºª°])?', 'último(?!\w)', 'penúltimo(?!\w)']
+rank = 9
+
+[[provisions.unit]]
+name = "letter"
+words = ["letra(|s)", "apartado(|s)", "subapartado(|s)", "epígrafe(|s)", "párrafo(|s)", "supuesto(|s)", "let.", "lets.", "apdo."]
+plural = ["letras", "apartados", "párrafos"]
+shapes = []
+patterns = ['[a-zñA-ZÑ]{1,2}\)', '[«“"\x27][a-zñ][»”"\x27]\)?', '[b-df-hj-np-tv-xzñ](?![\w\x27’.])', '[aeiou](?=,? (?:del?|y|e|párrafo|apartado)(?!\w))']
+rank = 10
+
+[[provisions.unit]]
+name = "point"
+words = ["regla(|s)", "punto(|s)", "ordinal(|es)", "inciso(|s)", "causa(|s)", "epígrafe(|s)"]
+plural = ["reglas", "puntos", "ordinales", "incisos", "causas"]
+shapes = ["ordinal"]
+patterns = ['\d{1,2}(?!\d)(?!/)(?: ?\.?[ºª°])?', '[ivx]{1,5}\)', '(?:último|final)(?!\w)']
+rank = 11
+
+[[provisions.unit]]
+name = "sentence"
+words = ["frase(|s)"]
+ordinal_before = true
+shapes = ["ordinal"]
+patterns = ['(?:última)(?!\w)']
+rank = 12
+
+# Article 45.I.B.3 of the transfer tax act
+[[provisions.tight]]
+after = "article"
+unit = "point"
+pattern = '[.,]\s?([IVX]{1,4}\.?\s?(?:[A-C]\)?)?[.\s]{0,2}\d{1,2})(?![\d/])'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '(?:\.\s?|,|\.?[ºª°]\.?)(\d{1,2})(?!\d|\.\d{3}|/)(?:\s?\.?[ºª°])?'
+
+[[provisions.tight]]
+after = "article"
+unit = "letter"
+pattern = '[.,]?\s{0,2}([a-zñ])\)'
+
+[[provisions.tight]]
+after = "article"
+unit = "letter"
+pattern = '\.([a-zñ])(?![\w)])'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "letter"
+pattern = '[.,]?\s{0,2}([a-zñ])\)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "letter"
+pattern = '\.([a-zñ])(?![\w)])'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "point"
+pattern = '\.(\d{1,2})(?!\d|/)(?:\s?\.?[ºª°])?'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "point"
+pattern = ',?\s{0,2}(\d{1,2})\s?\.?[ºª]'
+
+[[provisions.tight]]
+after = "letter"
+unit = "point"
+pattern = '[.,]?\s{0,2}(\d{1,2})(?:\s?\.?[ºª°]|\))'
+
+[pointing]
+alias_form = '(?:R?D?-?LO?|TRL?|TR|LL|RD|RG|RR|RI|RP|EB|ET|OM|OI|CP|CC|PG|CT)[A-Z][A-Za-z/-]{0,12}|L[A-Za-z]{2,12}|R[A-DF-Z][A-Z]{0,8}|ET|CE|CP|CC|EA[A-Z]{1,5}|CEDH|RGPD|EOMF'
+own = '(?:presentes?|est[ae]) (?:Ley(?: Orgánica| Foral)?|Real Decreto(?:-ley| Ley| Legislativo)?|Decreto(?:-ley| Legislativo)?|Reglamento|Código|Orden(?: Ministerial)?|Directiva|Decisión|Estatutos?|Constitución|Texto Refundido|norma|Convenio|Acuerdo|Protocolo|Tratado|Instrucción|Circular|Resolución|Contrato|Norma Foral|Plan|Ordenanza)(?!\w)'
+same = '''(?:citad|mencionad|referid|expresad|antedich|precitad|antecitad|meritad|indicad|repetid|invocad|aludid|reseñad|dich|mism|susodich|señalad|propi)[oa] (?P<what>Ley Orgánica|Ley|Real Decreto(?:-ley| Ley| Legislativo)?|Decreto|Reglamento|Código|Directiva|Decisión|Estatuto|Orden|Convenio)(?!\w)|(?:citad|mencionad|referid|expresad|antedich|precitad|antecitad|indicad|repetid|dich|mism|propi)[oa] (?:(?:texto|cuerpo) (?:legal|normativo|refundido)|norma(?: legal)?|disposición legal|ley procesal)(?!\w)|(?:aquella|aquel|esa|ese|es[ea] mism[oa]) (?P<what2>Ley Orgánica|Ley|Real Decreto(?:-ley| Ley| Legislativo)?|Decreto|Reglamento|Código|Directiva|Estatuto|Orden|Convenio)(?!\w)'''
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["UE", "CE", "CEE", "CECA", "Euratom", "EURATOM", "CEEA", "JAI", "PESC"]
+number = '(?:<nro>)'
+and = '(?:y|e|o|así como)'
+bare = "RD"
+issuer = '(?:(?:de la Comisión|del Consejo|del Parlamento Europeo y del Consejo|del Banco Central Europeo|del BCE))'
+
+[eu.words]
+R = ["Reglamento(|s)(| de Ejecución| Delegado| Delegados)", "Rgto."]
+L = ["Directiva(|s)(| de Ejecución| Delegada| Delegadas| Marco)"]
+D = ["Decisión(| de Ejecución| Delegada| Marco)", "Decisiones(| de Ejecución| Delegadas| Marco| marco)"]
+H = ["Recomendación", "Recomendaciones"]
+
+[eu_cases]
+prefix = '(?:en (?:el|los) )?(?:asuntos?(?: acumulados?)?|as\.|Asuntos?(?: acumulados?)?)(?: <nro>)?'
+pinpoint = 'apartados?|apdos?\.|aps?\.|§§?|punto'
+lead = '(?:sentencias?|autos?|dictamen|STJUE|SSTJUE|STJCE|SSTJCE|STG|ATJUE)(?: (?:del Tribunal(?: (?:de Justicia|General))?(?: de la Unión Europea| de las Comunidades Europeas)?|del TJUE|del TJCE)(?: \([^()\n]{1,40}\))?)?,?(?: (?:de|del))?(?: fecha)? <date>,?(?: (?:en|dictada en))?(?: [^;\n]{0,160}?)?[ ,(]{0,3}(?:en )?'
+joined = 'acumulado'
+range = 'a|al|[-–]'
+
+# ---------------------------------------------------------------- courts
+
+[chambers]
+before = '(?P<chamber>(?:Pleno (?:jurisdiccional )?(?:de la )?)?(?:<seccion>,? (?:\([^()\n]{1,40}\) )?(?:de la )?)?<sala>(?:,? \(?<seccion>\)?)?|<seccion>(?: (?:Civil|Penal|Mercantil))?|Pleno)(?: \([^()\n]{1,40}\))?,? (?:del|de la|de este|de el|de)(?: Excmo\.| Ilma\.)? '
+after = '(?P<chamber>(?:,? ?[(-]? ?(?:<sala>|<seccion>|Pleno|<nro> ?\d{1,3}(?![\d/.-]))\)?){1,3})'
+
+[[court]]
+id = "ts"
+name = "Tribunal Supremo"
+names = ["Tribunal Supremo", "Alto Tribunal", "Pleno de la Sala de lo Civil(| del Tribunal Supremo)"]
+abbr = ["TS", "T.S."]
+
+[[court]]
+id = "tc"
+name = "Tribunal Constitucional"
+names = ["Tribunal Constitucional"]
+abbr = ["TC", "T.C."]
+
+[[court]]
+id = "an"
+name = "Audiencia Nacional"
+names = ["Audiencia Nacional"]
+
+[[court]]
+id = "tsj"
+name = "Tribunal Superior de Justicia de {place}"
+names = ["Tribunal Superior de Justicia", "Tribunal de Justicia"]
+abbr = ["TSJ", "T.S.J."]
+place = true
+link = 'de|del|en'
+places = '<region>'
+
+[[court]]
+id = "tsj"
+name = "Tribunal Superior de Justicia"
+names = ["Tribunal Superior de Justicia", "Tribunales Superiores de Justicia"]
+
+[[court]]
+id = "ap"
+name = "Audiencia Provincial de {place}"
+names = ["Audiencia Provincial"]
+abbr = ["AP", "A.P."]
+place = true
+link = 'de|en'
+places = '<provincia>'
+
+[[court]]
+id = "ap"
+name = "Audiencia Provincial"
+names = ["Audiencia Provincial", "Audiencias Provinciales"]
+
+[[court]]
+id = "jpii"
+name = "Juzgado de Primera Instancia e Instrucción núm. {number} de {place}"
+names = ["Juzgado de Primera Instancia e Instrucción", "Juzgado de 1.ª Instancia e Instrucción", "Juzgado de 1ª Instancia e Instrucción"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jpii"
+name = "Juzgado de Primera Instancia e Instrucción"
+names = ["Juzgado de Primera Instancia e Instrucción", "Juzgados de Primera Instancia e Instrucción"]
+
+[[court]]
+id = "jpi"
+name = "Juzgado de Primera Instancia núm. {number} de {place}"
+names = ["Juzgado de Primera Instancia", "Juzgado de 1.ª Instancia", "Juzgado de 1ª Instancia", "Juzgado de lo Civil"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jpi"
+name = "Juzgado de Primera Instancia"
+names = ["Juzgado de Primera Instancia", "Juzgados de Primera Instancia"]
+
+[[court]]
+id = "ji"
+name = "Juzgado de Instrucción núm. {number} de {place}"
+names = ["Juzgado de Instrucción"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "ji"
+name = "Juzgado de Instrucción"
+names = ["Juzgado de Instrucción", "Juzgados de Instrucción"]
+
+[[court]]
+id = "jm"
+name = "Juzgado de lo Mercantil núm. {number} de {place}"
+names = ["Juzgado de lo Mercantil", "Juzgado Mercantil"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jm"
+name = "Juzgado de lo Mercantil"
+names = ["Juzgado de lo Mercantil", "Juzgados de lo Mercantil"]
+
+[[court]]
+id = "js"
+name = "Juzgado de lo Social núm. {number} de {place}"
+names = ["Juzgado de lo Social", "Juzgado Social"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "js"
+name = "Juzgado de lo Social"
+names = ["Juzgado de lo Social", "Juzgados de lo Social"]
+
+[[court]]
+id = "jp"
+name = "Juzgado de lo Penal núm. {number} de {place}"
+names = ["Juzgado de lo Penal", "Juzgado Penal"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jp"
+name = "Juzgado de lo Penal"
+names = ["Juzgado de lo Penal", "Juzgados de lo Penal"]
+
+[[court]]
+id = "jca"
+name = "Juzgado de lo Contencioso-Administrativo núm. {number} de {place}"
+names = ["Juzgado de lo Contencioso-Administrativo", "Juzgado de lo Contencioso Administrativo", "Juzgado Contencioso-Administrativo", "Juzgado Contencioso Administrativo"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jca"
+name = "Juzgado de lo Contencioso-Administrativo"
+names = ["Juzgado de lo Contencioso-Administrativo", "Juzgados de lo Contencioso-Administrativo"]
+
+[[court]]
+id = "jvm"
+name = "Juzgado de Violencia sobre la Mujer núm. {number} de {place}"
+names = ["Juzgado de Violencia sobre la Mujer"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jvm"
+name = "Juzgado de Violencia sobre la Mujer"
+names = ["Juzgado de Violencia sobre la Mujer", "Juzgados de Violencia sobre la Mujer"]
+
+[[court]]
+id = "jme"
+name = "Juzgado de Menores núm. {number} de {place}"
+names = ["Juzgado de Menores"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jme"
+name = "Juzgado de Menores"
+names = ["Juzgado de Menores", "Juzgados de Menores"]
+
+[[court]]
+id = "jvp"
+name = "Juzgado de Vigilancia Penitenciaria núm. {number} de {place}"
+names = ["Juzgado de Vigilancia Penitenciaria"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jvp"
+name = "Juzgado de Vigilancia Penitenciaria"
+names = ["Juzgado de Vigilancia Penitenciaria", "Juzgados de Vigilancia Penitenciaria"]
+
+[[court]]
+id = "jf"
+name = "Juzgado de Familia núm. {number} de {place}"
+names = ["Juzgado de Familia"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jf"
+name = "Juzgado de Familia"
+names = ["Juzgado de Familia", "Juzgados de Familia"]
+
+[[court]]
+id = "jpaz"
+name = "Juzgado de Paz núm. {number} de {place}"
+names = ["Juzgado de Paz"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jpaz"
+name = "Juzgado de Paz"
+names = ["Juzgado de Paz", "Juzgados de Paz"]
+
+[[court]]
+id = "jtm"
+name = "Juzgado Togado Militar núm. {number} de {place}"
+names = ["Juzgado Togado Militar", "Juzgado Togado Militar Territorial"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "jtm"
+name = "Juzgado Togado Militar"
+names = ["Juzgado Togado Militar", "Juzgados Togado Militar"]
+
+[[court]]
+id = "tins"
+name = "Tribunal de Instancia núm. {number} de {place}"
+names = ["Tribunal de Instancia"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "tins"
+name = "Tribunal de Instancia"
+names = ["Tribunal de Instancia", "Tribunales de Instancia"]
+
+[[court]]
+id = "decanato"
+name = "Juzgado Decano núm. {number} de {place}"
+names = ["Juzgado Decano"]
+place = true
+link = '(?:(?:<nro> ?(?P<number>\d{1,3}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?: ?bis)?(?!\w)|único(?!\w))(?: \([^()\n]{1,30}\))?,? ?)?(?:de los de|de la|de|en)?'
+
+[[court]]
+id = "decanato"
+name = "Juzgado Decano"
+names = ["Juzgado Decano", "Juzgados Decano"]
+
+[[court]]
+id = "jcca"
+name = "Juzgado Central de lo Contencioso-Administrativo"
+names = ["Juzgado Central de lo Contencioso-Administrativo", "Juzgado Central de lo Contencioso Administrativo", "Juzgados Centrales de lo Contencioso-Administrativo"]
+
+[[court]]
+id = "jci"
+name = "Juzgado Central de Instrucción"
+names = ["Juzgado Central de Instrucción", "Juzgados Centrales de Instrucción"]
+
+[[court]]
+id = "jcp"
+name = "Juzgado Central de lo Penal"
+names = ["Juzgado Central de lo Penal"]
+
+[[court]]
+id = "jcm"
+name = "Juzgado Central de Menores"
+names = ["Juzgado Central de Menores"]
+
+[[court]]
+id = "jcvp"
+name = "Juzgado Central de Vigilancia Penitenciaria"
+names = ["Juzgado Central de Vigilancia Penitenciaria"]
+
+[[court]]
+id = "jtmc"
+name = "Juzgado Togado Militar Central"
+names = ["Juzgado Togado Militar Central"]
+
+[[court]]
+id = "tcu"
+name = "Tribunal de Cuentas"
+names = ["Tribunal de Cuentas"]
+
+[[court]]
+id = "tmc"
+name = "Tribunal Militar Central"
+names = ["Tribunal Militar Central"]
+
+[[court]]
+id = "tmt"
+name = "Tribunal Militar Territorial"
+names = ["Tribunal Militar Territorial(| Primero| Segundo| Tercero| Cuarto| Quinto)"]
+
+[[court]]
+id = "tci"
+name = "Tribunal Central de Instancia"
+names = ["Tribunal Central de Instancia"]
+
+[[court]]
+id = "tcj"
+name = "Tribunal de Conflictos de Jurisdicción"
+names = ["Tribunal de Conflictos de Jurisdicción"]
+
+[[court]]
+id = "echr"
+name = "Tribunal Europeo de Derechos Humanos"
+names = ["Tribunal Europeo de Derechos Humanos", "Tribunal de Estrasburgo"]
+abbr = ["TEDH"]
+
+[[court]]
+id = "cjeu"
+name = "Tribunal de Justicia de la Unión Europea"
+names = ["Tribunal de Justicia de la(| Unión Europea)", "Tribunal de Justicia de la Unión Europea", "Tribunal de Justicia de las Comunidades Europeas", "Tribunal de Luxemburgo", "Tribunal de Justicia"]
+abbr = ["TJUE", "TJCE"]
+
+[[court]]
+id = "eugc"
+name = "Tribunal General de la Unión Europea"
+names = ["Tribunal General de la Unión Europea", "Tribunal de Primera Instancia de las Comunidades Europeas"]
+abbr = ["TGUE"]
+
+# ---------------------------------------------------------------- cases
+
+# The Constitutional Court numbers judgments and orders apart.
+[[case]]
+name = "es.stc"
+court = "tc"
+ignore_case = false
+pattern = '(?<!\w)(?:S?S\.?T\.?C\.?|(?i:sentencias?(?: (?:del?|de este|de la(?: Sala \w+ del?)?))?(?: (?:Pleno del ))?(?: ?(?:Tribunal Constitucional|TC))))(?: \([^()\n]{1,30}\))?(?:,? <nro>)? <nyear><dfecha>(?i:<fj>)'
+more = '(?:,|;|,? [ye])(?: también)?(?: (?:la|las|en la|de la|STC|SSTC))? <nyear><dfecha>(?i:<fj>)'
+id = "escase:tc/{number}/{year}"
+
+[[case]]
+name = "es.atc"
+court = "tc"
+ignore_case = false
+pattern = '(?<!\w)(?:A?A\.?T\.?C\.?|(?i:autos? del? (?:Tribunal Constitucional|TC)))(?:,? <nro>)? <nyear><dfecha>(?i:<fj>)'
+more = '(?:,|;|,? [ye])(?: (?:el|los|ATC|AATC))? <nyear><dfecha>(?i:<fj>)'
+id = "escase:tc/auto/{number}/{year}"
+
+[[case]]
+name = "es.stc.after"
+court = "tc"
+pattern = '(?<!\w)sentencia(?: <nro>)? <nyear><dfecha>(?=,? (?:del|de este) (?:Pleno del )?Tribunal Constitucional)'
+id = "escase:tc/{number}/{year}"
+
+[[case]]
+name = "es.roj.ts"
+court = "ts"
+ignore_case = false
+pattern = '(?<!\w)(?:Roj|ROJ|roj)(?: ?:)? ?(?:STS) ?<nyear>'
+id = "ecli:ES:TS:{year}:{number}"
+
+[[case]]
+name = "es.roj.ats"
+court = "ts"
+ignore_case = false
+pattern = '(?<!\w)(?:Roj|ROJ|roj)(?: ?:)? ?(?:ATS) ?<nyear>'
+id = "ecli:ES:TS:{year}:{number}A"
+
+[[case]]
+name = "es.roj.an"
+court = "an"
+ignore_case = false
+pattern = '(?<!\w)(?:Roj|ROJ|roj)(?: ?:)? ?(?:SAN) ?<nyear>'
+id = "ecli:ES:AN:{year}:{number}"
+
+[[case]]
+name = "es.roj.ap"
+court = "ap"
+ignore_case = false
+pattern = '(?<!\w)(?:Roj|ROJ|roj)(?: ?:)? ?(?:SAP) (?P<code>[A-Z]{1,3}) ?<nyear>'
+id = "ecli:ES:AP{code}:{year}:{number}"
+
+[[case]]
+name = "es.roj.tsj"
+court = "tsj"
+ignore_case = false
+pattern = '(?<!\w)(?:Roj|ROJ|roj)(?: ?:)? ?(?:STSJ) (?P<code>[A-Z]{1,3}) ?<nyear>'
+id = "ecli:ES:TSJ{code}:{year}:{number}"
+
+# Supreme Court by its own number. Each chamber numbers its judgments, so the chamber is kept as a field when given.
+[[case]]
+name = "es.sts"
+court = "ts"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?S\.?T\.?S\.?|(?i:sentencias?(?: (?:del?|de este))? (?:Pleno (?:de la |del ))?(?:TS|Tribunal Supremo)))(?:,? \(?(?i:(?P<chamber>(?:Pleno de la )?<sala>(?:,? \(?<seccion>\)?)?))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>(?i:<fj>)'
+more = '(?:,|;|,? [ye])(?: (?:la|las|STS|SSTS|núm\.))? <nyear><dfecha><rec>(?i:<fj>)'
+id = "escase:ts/{number}/{year}"
+
+[[case]]
+name = "es.ats"
+court = "ts"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:A?A\.?T\.?S\.?)(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>'
+id = "escase:ts/auto/{number}/{year}"
+
+[[case]]
+name = "es.sts.chamber"
+court = "ts"
+pattern = '(?<!\w)sentencias?(?: (?:del?|de la|de esta))+ (?P<chamber>(?:Pleno de la )?(?:Sala (?:de lo Civil(?! y)|Primera(?! del Tribunal Const)(?: de lo Civil)?|de lo Militar)|<sala>(?= del? (?:Tribunal Supremo|TS))))(?: del (?:Tribunal Supremo|TS))?,?(?: \([^()\n]{1,30}\))?(?: <nro>)? <nyear><dfecha>'
+more = '(?:,|;|,? [ye])(?: (?:la|las))? <nyear><dfecha>'
+id = "escase:ts/{number}/{year}"
+
+[[case]]
+name = "es.sts.after"
+court = "ts"
+pattern = '(?<!\w)sentencia(?: <nro>)? <nyear><dfecha>(?=,? (?:dictada por |de )(?:el |la )?(?P<chamber>(?:Pleno de la )?(?:<seccion>,? de la )?<sala>(?:,? \(?<seccion>\)?)?)?,? ?(?:del |de este )?Tribunal Supremo)'
+id = "escase:ts/{number}/{year}"
+
+# Known only by court and date, or from a court whose numbers do not settle which court it was.
+[[case]]
+name = "es.sts.date"
+court = "ts"
+ignore_case = false
+pattern = '(?<!\w)(?:S?S\.?T\.?S\.?|A\.?T\.?S\.?|(?i:(?:sentencias?|autos?)(?: (?:del?|de este|de la|de esta) )(?:(?P<chamber>(?:Pleno de la )?(?:<seccion>,? de la )?<sala>(?:,? \(?<seccion>\)?)?),? del? )?(?:TS|Tribunal Supremo)))(?:,? \(?(?i:<sala>(?:,? \(?<seccion>\)?)?)\)?)?,?(?: (?:de|del))?(?: fechas?)? (?i:<fecha>)<rec>'
+more = '(?:,|;|,? [ye])(?: (?:la|las|de|del))* (?P<item>(?i:<fecha>))<rec>'
+
+[[case]]
+name = "es.lower"
+court = "an"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?SAN|AAN)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>'
+
+[[case]]
+name = "es.lower"
+court = "tsj"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?STSJ|ATSJ)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>'
+
+[[case]]
+name = "es.lower"
+court = "ap"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?SAP|A?AAP)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>'
+
+[[case]]
+name = "es.lower"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:SJPII|SJPI|SJM|SJS|SJCA|SJP|SJI)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)? <nyear><dfecha><rec>'
+
+[[case]]
+name = "es.lower.date"
+court = "an"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?SAN|AAN)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)?(?:(?: de| del)?(?: fecha)? (?i:<fecha>)| \d{1,2}[-/]\d{1,3})<rec>'
+
+[[case]]
+name = "es.lower.date"
+court = "tsj"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?STSJ|ATSJ)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)?(?:(?: de| del)?(?: fecha)? (?i:<fecha>)| \d{1,2}[-/]\d{1,3})<rec>'
+
+[[case]]
+name = "es.lower.date"
+court = "ap"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:S?SAP|A?AAP)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)?(?:(?: de| del)?(?: fecha)? (?i:<fecha>)| \d{1,2}[-/]\d{1,3})<rec>'
+
+[[case]]
+name = "es.lower.date"
+ignore_case = false
+pattern = '(?<!\w)(?<!Roj:\s)(?<!ROJ:\s)(?:SJPII|SJPI|SJM|SJS|SJCA|SJP|SJI)(?!\w)(?: (?:de |del )?(?:<region>|<provincia>|<capital>{1,3}(?!\w)))?(?:,? \(?(?i:(?P<chamber><sala>(?:,? \(?<seccion>\)?)?|<seccion>))\)?)?,?(?: <nro>)?(?:(?: de| del)?(?: fecha)? (?i:<fecha>)| \d{1,2}[-/]\d{1,3})<rec>'
+
+[[case]]
+name = "es.judgment.date"
+pattern = '(?<!\w)(?:sentencias?|autos?) (?:(?:definitiv[ao]|firme|dictad[ao]|estimatori[ao]|desestimatori[ao]|núm\. \d{1,5}/\d{2,4}),? )?(?:(?:por|del?|de la|de esta) (?P<place>[^.;:\n()]{3,120}?),? )?(?:de|con|el)(?: fecha)?(?: de)? <fecha>'
+
+[[case]]
+name = "es.judgment.dates"
+pattern = '(?<!\w)(?:sentencias|autos) (?:(?:del?|de la|de esta) (?P<place>[^.;:\n()]{3,120}?),? )?(?:de|con)(?: fechas?)?(?: de)? <fecha>'
+more = '(?:,|;|,? [ye])(?: (?:la|las|de|del|la de|las de))? (?P<item><fecha>)'
+
+[[case]]
+name = "es.judgment.number"
+pattern = '(?<!\w)sentencia(?: <nro>)? <nyear>,? de (?:fecha )?(?P<date>\d{1,2} de <month>(?: de \d{4})?)'
+
+[[case]]
+name = "es.stedh"
+court = "echr"
+pattern = '(?<!\w)(?:S?STEDH|sentencias? del (?:TEDH|Tribunal Europeo de Derechos Humanos))(?: \([^()\n]{1,30}\))?,?(?: de)?(?: fecha)? <fecha>(?:,? ?[^;\n()]{0,140}?(?:<nro>|demanda|asunto) (?P<docket>\d{1,5}/\d{2})(?![\d/]))?'
+id = "echr:{docket}"
+
+# ---------------------------------------------------------------- laws by number
+
+[ranks]
+ley = ["Ley", "Leyes", "L."]
+lo = ["Ley Orgánica", "Leyes Orgánicas", "Ley Organica", "LO", "L.O.", "LLOO"]
+rd = ["Real Decreto", "Reales Decretos", "RD", "R.D.", "R. D.", "RRDD"]
+rdl = ["Real Decreto-ley", "Real Decreto Ley", "Real Decreto - ley", "Reales Decretos-leyes", "Reales Decretos-ley", "Reales Decretos Leyes", "RD-ley", "RD-l", "RD ley", "RDLey", "R.D.-ley", "R.D. ley", "R.D.-L.", "RD-L"]
+rdleg = ["Real Decreto Legislativo", "Reales Decretos Legislativos", "Real Decreto-legislativo", "RD Legislativo", "R.D. Legislativo", "RD Leg.", "RDLeg", "RDLeg.", "RDLg", "RD Leg", "R.D.Leg.", "R.D. Leg.", "RD Lg."]
+dl = ["Decreto-ley", "Decreto Ley", "Decretos-leyes", "Decretos-ley", "Decreto - ley"]
+dleg = ["Decreto Legislativo", "Decretos Legislativos"]
+decreto = ["Decreto", "Decretos"]
+ley-foral = ["Ley Foral", "Leyes Forales", "LF"]
+dleg-foral = ["Decreto Foral Legislativo"]
+dl-foral = ["Decreto-ley Foral", "Decreto Ley Foral"]
+
+[[act]]
+name = "es.act"
+ignore_case = false
+pattern = '(?<![\w-])(?P<rank>(?i:Leyes Orgánicas|Ley Org[áa]nica|Reales Decretos(?:[ -]leyes|[ -]ley| Legislativos)?|Real Decreto(?: ?[-–] ?ley| Ley|[ -]Legislativo)?|Leyes(?! Foral| Org)|Ley(?! Foral| Org))|LO|L\.O\.|LLOO|RD ?-? ?(?:[Ll]ey|Legislativo|Leg\.?|Lg\.?)|RD-[Ll]|R\. ?D\.(?: ?-? ?(?:[Ll]ey|Legislativo|Leg\.?|L\.))?|RD|RRDD|RDLeg\.?|RDLg|RDLey)(?:,?(?: (?:de|del|la|las|los|el|y|e|en|sobre|para|General|general|[A-ZÁÉÍÓÚÑ][\wáéíóúñü-]{2,30})){1,14},?)?(?:,? <nro>)? ?(?P<number>\d{1,4})/(?P<year>(?:18|19|20)\d{2}|\d{2})(?![\d/])(?:,? ?\(?de(?:l)? (?P<date>\d{1,2}(?: ?\.?º)?(?: de)? <month>(?: del? (?:19|20)\d{2})?)\)?)?'
+more = '(?:,|;|,? [ye])(?: (?:la|las|el|los|a la))? (?P<number>\d{1,4})/(?P<year>(?:18|19|20)\d{2}|\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+id = "esleg:{rank}/{number}/{year}"
+
+# RDL may be a Real Decreto-ley or a Real Decreto Legislativo. The list of laws and the date tell.
+[[act]]
+name = "es.rdl"
+ignore_case = false
+pattern = '(?<![\w-])(?:RDL|R\.D\.L\.|RD\.L\.)(?: <nro>)? ?(?P<number>\d{1,3})/(?P<year>(?:19|20)\d{2}|\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+id = "esleg:rdl/{number}/{year}"
+cited = "esleg:rdl-rdleg/{number}/{year}"
+
+[[act]]
+name = "es.order"
+ignore_case = false
+pattern = '(?<!\w)(?i:Orden(?: Ministerial| Comunicada)?|Órdenes(?: Ministeriales)?)(?: <nro>)? (?P<rank>[A-Z]{2,4})/ ?(?P<number>\d{1,5})/(?P<year>(?:19|20)\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: ?\.?º)? de <month>(?: de (?:19|20)\d{2})?))?'
+more = '(?:,|;|,? [ye])(?: (?:la|las|Orden))? (?P<rank>[A-Z]{2,4})/(?P<number>\d{1,5})/(?P<year>(?:19|20)\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+id = "esleg:orden/{rank}/{number}/{year}"
+
+# Only Navarre has these.
+[[act]]
+name = "es.foral"
+pattern = '(?<!\w)(?P<rank>Leyes Forales|Ley Foral|Decreto Foral Legislativo|Decreto(?:-| )Ley Foral)(?:,?(?: (?:de|del|la|las|los|y)| [\wáéíóúñü-]{3,20}){1,8})?(?: <nro>)? (?P<number>\d{1,3})/(?P<year>(?:19|20)\d{2}|\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+id = "esleg:nc/{rank}/{number}/{year}"
+
+# Decrees of the State ended in 1977. Later ones are regional, so the number alone does not settle which law it is.
+[[act]]
+name = "es.decree.state"
+pattern = '(?<!\w)(?<!Real\s)(?P<rank>Decreto(?:(?:-| )Ley)?)(?: <nro>)? (?P<number>\d{1,5})/(?P<year>19[3-7]\d|[4-7]\d)(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+id = "esleg:{rank}/{number}/{year}"
+
+[[act]]
+name = "es.decree"
+pattern = '(?<!\w)(?<!Real\s)(?P<rank>Decretos?(?:(?:-| )Ley(?:es)?| Legislativos?)?)(?: <nro>)? (?P<number>\d{1,4})/(?P<year>(?:19[89]|20\d)\d|[089]\d)(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+cited = "esleg:{rank}/{number}/{year}"
+
+[[act]]
+name = "es.dated"
+pattern = '(?<!\w)(?P<rank>Ley|Real Decreto(?:-Ley)?|Decreto(?:-Ley)?),? de (?P<date>\d{1,2}(?: de)? <month> (?:de|del) (?:18\d\d|19[0-7]\d))(?!\w)'
+cited = "esleg:{rank}/{date}"
+id = "esleg:{rank}/{date}"
+
+[[act]]
+name = "es.order.dated"
+pattern = '(?<!\w)Orden(?: Ministerial)?(?: (?:del Ministerio|de la Consejería|del Ministro|del Conseller) [^.;,\d\n]{3,90}?)?,? de (?P<date>\d{1,2}(?: de)? <month> (?:de|del) (?:19|20)\d\d)(?!\w)'
+
+[[act]]
+name = "es.circular"
+pattern = '(?<!\w)(?:Circular|Instrucción|Norma Foral|Decreto Foral)(?: <nro>)? (?P<number>\d{1,3})/(?P<year>(?:19|20)\d{2})(?![\d/])(?:,? de(?:l)? (?P<date>\d{1,2}(?: de)? <month>(?: de (?:19|20)\d{2})?))?'
+
+[[act]]
+name = "es.boe.id"
+ignore_case = false
+pattern = '(?<!\w)(?P<number>BOE-A-\d{4}-\d{1,6})(?!\w)'
+cited = "boe:{number}"
+
+[regions]
+an = ["Andalucía", "Junta de Andalucía", "andaluz(|a)"]
+ar = ["Aragón", "Cortes de Aragón", "aragonesa"]
+as = ["Asturias", "Principado de Asturias", "asturiana"]
+cb = ["Cantabria", "Parlamento de Cantabria", "cántabra"]
+cl = ["Castilla y León", "castellano y leonesa"]
+cm = ["Castilla-La Mancha", "Castilla La Mancha", "castellano-manchega"]
+cn = ["Canarias", "Parlamento de Canarias", "canaria"]
+ct = ["Cataluña", "Catalunya", "Parlamento de Cataluña", "catalana"]
+ex = ["Extremadura", "extremeña"]
+ga = ["Galicia", "gallega"]
+ib = ["Illes Balears", "Islas Baleares", "Parlament de les Illes Balears", "balear"]
+mc = ["Región de Murcia", "Asamblea Regional de Murcia", "murciana"]
+md = ["Comunidad de Madrid", "Asamblea de Madrid", "madrileña"]
+nc = ["Navarra", "Comunidad Foral de Navarra", "navarra"]
+pv = ["País Vasco", "Euskadi", "Parlamento Vasco", "vasca"]
+ri = ["La Rioja", "riojana"]
+vc = ["Comunitat Valenciana", "Comunidad Valenciana", "Generalitat Valenciana", "Corts Valencianes", "Cortes Valencianas", "valenciana"]
+
+# ---------------------------------------------------------------- gazettes, reports, resolutions
+
+[[other]]
+name = "es.boe"
+ignore_case = false
+pattern = '(?<!\w)(?:«?(?i:Boletín Oficial del Estado)»?|«?BOE»?|«?B\.O\.E\.»?)(?:,? <nro>)? ?(?P<number>\d{1,3})(?![\d/]),?(?: de)?(?: fecha)?(?: (?P<date>\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2} de <month>(?: de \d{4})?))?(?:,? (?:págs?\.|páginas?|pp?\.) ?(?P<page>\d[\d.]{0,6}))?'
+id = "esboe:{year}/{number}"
+
+[[other]]
+name = "es.gazette"
+ignore_case = false
+pattern = '(?<!\w)«?(?:BORME|BOJA|DOGC|DOGV|DOCV|BOCM|BOPV|BOPB|BOJA|BOCYL|BOCL|DOCM|DOE|DOG|BOC|BOIB|BORM|BON|BOR|BOA|BOPA|BOP|DOUE|DOCE)»?(?: (?:de \w+))?(?:,? (?:<nro>|[LC]))? ?(?P<number>\d{1,3})(?![\d/]),?(?: de)?(?: (?P<date>\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2} de <month>(?: de \d{4})?))?(?:,? (?:págs?\.|páginas?|pp?\.) ?(?P<page>\d[\d.]{0,6}))?'
+
+[[other]]
+name = "eu.oj"
+ignore_case = false
+pattern = '(?<!\w)(?:DO|DOUE|DOCE)(?: ?(?:serie )?(?P<series>[LC]))(?: ?<nro>)? ?(?P<number>\d{1,4})(?: ?[A-Z])?(?:,? de |,? )(?P<date>\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2} de <month> de \d{4})(?:,? (?:págs?\.|páginas?|pp?\.) ?(?P<page>\d{1,5}))?'
+id = "oj:{series}/{year}/{number}"
+jurisdiction = "eu"
+
+[[other]]
+name = "es.aranzadi"
+ignore_case = false
+pattern = '(?<![\w/])(?P<series>RJCA|RJ|RTC|JUR|ARP|AC|RTEDH|TJCE|AS)(?: ?/ ?|,? )(?P<year>(?:19|20)\d{2})(?: ?[,/\\] ?)(?P<number>\d{1,6})(?!\w)'
+id = "aranzadi:{series}/{year}/{number}"
+
+[[other]]
+name = "es.resolution"
+pattern = '(?<!\w)(?:Resoluci(?:ón|ones)|RR?DGRN|RR?DGSJFP|RR?DGSJyFP)(?: (?:de (?:esta|la|este)|del?) (?:DGRN|DGSJFP|DGSJyFP|DGT|TEAC|TEAR|TEDC|CNMC|CNMV|AEPD|INSS|SEPE|FROB|ICAC|OEPM|(?:Dirección General|Subsecretaría|Secretaría|Presidencia|Consejo|Comisión|Agencia|Tribunal|Instituto|Ministerio|Rectorado|Universidad|Centro Directivo|Consejería|Delegación|Subdirección)(?: [^.;,\d\n]{3,110}?)?))?(?: \([^()\n]{2,30}\))?,?(?: de(?:l)?)?(?: fechas?(?: de)?)? (?P<date>\d{1,2} de <month>(?: (?:de|del) \d{4})?(?!\w)|\d{1,2}(?=(?:,| y(?: de)?) \d{1,2}(?:,| y| de)))'
+more = ',?(?:,|;| y| e)(?: (?:de|del|la de|las de))? (?P<item>(?P<date>\d{1,2}(?!\d)(?![/.]\d)(?: de <month>(?: (?:de|del) \d{4})?(?!\w)|(?=(?:,| y) \d{1,2}(?:,| y| de)))))'
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+inside_name = ["de", "del", "la", "las", "los", "el", "y", "e", "i", "en", "para", "a", "por", "d'", "of", "and", "&", "da", "do", "dos", "al", "con", "sin"]
+not_in_name = ["Administración", "Estatal", "Compromisos", "Administrador", "Administradora", "LA", "EL", "Convenio", "Consejera", "Consejero", "Delegada", "Delegado", "Única", "Único", "Consejo", "Junta", "Presidente", "Presidenta", "Director", "Directora", "Apoderado", "Representante", "Secretario", "Notario", "Mercantil", "Sociedad", "Entidad", "Empresa", "Sociedades", "Contra", "Que", "Don", "Doña", "D.", "Dña.", "Dª", "Para", "Por", "En", "Con", "De", "Entre", "Y", "Son", "Imponer", "Registro", "Se", "Como", "Según", "Al", "A", "Ante", "Denominación", "Adjudicatario", "Nombre", "Contratista", "Demandado", "Demandada", "Demandante", "Recurrente", "Deudor", "Concursada", "No", "Resolución", "CIF", "NIF", "Desde", "Procedimiento"]
+
+[[companies.form]]
+short = "SA"
+names = ["S.A.", "S. A.", "S/A", "Sociedad Anónima", "Sociedad Anonima"]
+elf = "5RDO"
+
+[[companies.form]]
+short = "SAU"
+names = ["S.A.U.", "S. A. U.", "S.A. Unipersonal", "SA Unipersonal", "S.A. (Sociedad Unipersonal)", "S.A. Sociedad Unipersonal", "S.A.(U)", "Sociedad Anónima Unipersonal"]
+elf = "5RDO"
+
+[[companies.form]]
+short = "SL"
+names = ["S.L.", "S. L.", "S/L", "Sociedad Limitada"]
+elf = "DP3Q"
+
+[[companies.form]]
+short = "SRL"
+names = ["S.R.L.", "S. R. L.", "Sociedad de Responsabilidad Limitada"]
+elf = "DP3Q"
+
+[[companies.form]]
+short = "SLU"
+names = ["S.L.U.", "S. L. U.", "S.L. Unipersonal", "SL Unipersonal", "S.L. (Sociedad Unipersonal)", "S.L. Sociedad Unipersonal", "S.L.(U)", "S.R.L.U.", "SRLU", "Sociedad Limitada Unipersonal"]
+elf = "R6UT"
+
+[[companies.form]]
+short = "SLP"
+names = ["S.L.P.", "S. L. P.", "S.L. Profesional", "S.L.P.U.", "SLPU", "S.R.L.P.", "Sociedad Limitada Profesional"]
+elf = "JB2M"
+
+[[companies.form]]
+short = "S.A.P."
+names = ["Sociedad Anónima Profesional"]
+elf = "AJ9U"
+
+[[companies.form]]
+short = "SLNE"
+names = ["S.L.N.E.", "Sociedad Limitada Nueva Empresa"]
+elf = "956I"
+
+[[companies.form]]
+short = "SLL"
+names = ["S.L.L.", "S. L. L.", "Sociedad Limitada Laboral", "Sociedad de Responsabilidad Limitada Laboral"]
+elf = "1G29"
+
+[[companies.form]]
+short = "SAL"
+names = ["S.A.L.", "S. A. L.", "Sociedad Anónima Laboral"]
+elf = "R2L8"
+
+[[companies.form]]
+short = "SAD"
+names = ["S.A.D.", "S. A. D.", "Sociedad Anónima Deportiva"]
+
+[[companies.form]]
+short = "SAE"
+names = ["S.A.E.", "Sociedad Anónima Española"]
+
+[[companies.form]]
+short = "SME"
+names = ["S.M.E.", "S.A., M.P.", "SA, M.P.", "S.A. M.P.", "S.A.U., M.P.", "S.L., M.P.", "S.A., S.M.E.", "S.A. S.M.E.", "S.M.E., S.A.", "S.M.E. S.A.", "S.A.U., S.M.E.", "S.M.E., S.A.U.", "SME, SA", "S.M.E., M.P.", "SA SME", "S.A. SME", "S.M.E. M.P., S.A.", "S.M.E., S.L.", "Sociedad Mercantil Estatal"]
+
+[[companies.form]]
+short = "S.E."
+names = ["Sociedad Europea", "Sociedad Anónima Europea"]
+elf = "9FPZ"
+
+[[companies.form]]
+short = "S. Coop."
+names = ["S.Coop.", "S. Coop", "S.Coop", "Sdad. Coop.", "Soc. Coop.", "Soc. Cooperativa", "Sociedad Cooperativa", "Societat Cooperativa"]
+elf = "1QU8"
+
+[[companies.form]]
+short = "S. Coop. And."
+names = ["S.Coop.And.", "S. Coop. Andaluza", "S.C.A.", "Soc. Coop. And.", "Sociedad Cooperativa Andaluza", "Sdad. Coop. And."]
+elf = "1QU8"
+
+[[companies.form]]
+short = "SCCL"
+names = ["S.C.C.L.", "Societat Cooperativa Catalana Limitada"]
+elf = "1QU8"
+
+[[companies.form]]
+short = "SCL"
+names = ["S.C.L.", "S. Coop. Ltda.", "S.Coop.Ltda.", "Sociedad Cooperativa Limitada", "S. Coop. Limitada"]
+elf = "1QU8"
+
+[[companies.form]]
+short = "S. Coop. V."
+names = ["S.Coop.V.", "Coop. V.", "Coop.V.", "Sociedad Cooperativa Valenciana", "Cooperativa Valenciana"]
+elf = "1QU8"
+
+[[companies.form]]
+short = "S. Coop. Galega"
+names = ["S.Coop.Galega", "Sociedade Cooperativa Galega", "S. Coop. Gal."]
+elf = "1QU8"
+
+[[companies.form]]
+short = "S. Coop. Mad."
+names = ["S.Coop.Mad.", "Sociedad Cooperativa Madrileña", "S. Coop. M."]
+elf = "1QU8"
+
+[[companies.form]]
+short = "S. Coop. de C-LM"
+names = ["S. Coop. de Castilla-La Mancha", "S. Coop. de CLM"]
+elf = "1QU8"
+
+[[companies.form]]
+short = "SCP"
+names = ["S.C.P.", "Sociedad Civil Particular"]
+elf = "2W1A"
+
+[[companies.form]]
+short = "S.C."
+names = ["S. C.", "Sociedad Civil"]
+elf = "2W1A"
+
+[[companies.form]]
+short = "C.B."
+names = ["C. B.", "Comunidad de Bienes"]
+elf = "UFBW"
+
+[[companies.form]]
+short = "S. Com."
+names = ["S.Com.", "S. en C.", "S.en C.", "Sociedad Comanditaria", "Sociedad en Comandita"]
+elf = "TDD5"
+
+[[companies.form]]
+short = "S. Com. por A."
+names = ["S.Com. por A.", "S.C.p.A.", "S. Com. p. A.", "S.Com.p.A.", "Sociedad Comanditaria por Acciones"]
+elf = "GJL1"
+
+[[companies.form]]
+short = "SRC"
+names = ["S.R.C.", "S.C.R.C.", "Sociedad Regular Colectiva", "Sociedad Colectiva"]
+elf = "S6X7"
+
+[[companies.form]]
+short = "SICAV"
+names = ["S.I.C.A.V.", "SICAV, S.A.", "SICAV, SA", "SICAV SA", "S.A., SICAV", "S.A. SICAV", "SA, SICAV", "S.I.C.A.V., S.A.", "S.A., S.I.C.A.V.", "Sociedad de Inversión de Capital Variable"]
+elf = "8EHB"
+
+[[companies.form]]
+short = "SGIIC"
+names = ["S.G.I.I.C.", "S.G.I.I.C., S.A.", "S.G.I.I.C., S.A.U.", "S.G.I.I.C. S.A.", "S.A., S.G.I.I.C.", "S.A., SGIIC", "SA, SGIIC", "S.A. SGIIC", "SA SGIIC", "S.A.U., S.G.I.I.C.", "S.A.U., SGIIC", "SAU, SGIIC", "S.L., SGIIC", "Sociedad Gestora de Instituciones de Inversión Colectiva"]
+
+[[companies.form]]
+short = "SGEIC"
+names = ["S.G.E.I.C.", "S.G.E.I.C., S.A.", "SGEIC, S.A.", "S.A., S.G.E.I.C.", "S.A., SGEIC", "SA, SGEIC", "S.A.U., SGEIC", "S.G.E.C.R.", "SGECR", "S.A., SGECR"]
+
+[[companies.form]]
+short = "SCR"
+names = ["S.C.R.", "S.A., S.C.R.", "S.A., SCR", "SA, SCR", "SCR, S.A.", "S.C.R., S.A.", "Sociedad de Capital Riesgo", "Sociedad de Capital-Riesgo"]
+elf = "AXS5"
+
+[[companies.form]]
+short = "SGFT"
+names = ["S.G.F.T.", "S.A., S.G.F.T.", "S.A., SGFT", "SGFT, S.A.", "S.G.F.T., S.A.", "S.A.U., S.G.F.T.", "S.A.U., SGFT"]
+
+[[companies.form]]
+short = "SOCIMI"
+names = ["S.O.C.I.M.I.", "SOCIMI, S.A.", "SOCIMI, SA", "SOCIMI S.A.", "SOCIMI, S.A.U.", "S.A., SOCIMI"]
+
+[[companies.form]]
+short = "S.V."
+names = ["S.A., S.V.", "S.A., SV", "SV, S.A.", "S.V., S.A.", "S.V., S.A.U.", "SV, S.A.U.", "S.A., A.V.", "A.V., S.A.", "AV, S.A.", "Sociedad de Valores", "Agencia de Valores"]
+
+[[companies.form]]
+short = "EFC"
+names = ["E.F.C.", "S.A., E.F.C.", "S.A., EFC", "SA, EFC", "E.F.C., S.A.", "EFC, S.A.", "EFC, SA", "E.F.C., S.A.U.", "S.A.U., E.F.C.", "S.A.U., EFC", "S.A. E.F.C.", "Establecimiento Financiero de Crédito"]
+
+[[companies.form]]
+short = "SGR"
+names = ["S.G.R.", "Sociedad de Garantía Recíproca"]
+elf = "IAS6"
+
+[[companies.form]]
+short = "SAT"
+names = ["S.A.T.", "Sociedad Agraria de Transformación"]
+elf = "4SJR"
+
+[[companies.form]]
+short = "AIE"
+names = ["A.I.E.", "Agrupación de Interés Económico"]
+elf = "I2WU"
+
+[[companies.form]]
+short = "AEIE"
+names = ["A.E.I.E.", "Agrupación Europea de Interés Económico"]
+elf = "BI3B"
+
+[[companies.form]]
+short = "FCR"
+names = ["F.C.R.", "F.C.R.E.", "FCRE", "Fondo de Capital Riesgo", "Fondo de Capital-Riesgo"]
+elf = "JTV5"
+
+[[companies.form]]
+short = "F.I."
+names = ["F.I.M.", "FIM", "Fondo de Inversión"]
+elf = "S0Z5"
+
+[[companies.form]]
+short = "FTA"
+names = ["F.T.A.", "Fondo de Titulización de Activos", "Fondo de Titulización", "F.T.", "F.T.H.", "FTH"]
+
+[[companies.form]]
+short = "F.P."
+names = ["Fondo de Pensiones"]
+elf = "FH4R"
+
+[[companies.form]]
+short = "UTE"
+names = ["U.T.E.", "Unión Temporal de Empresas"]
+
+[[companies.form]]
+short = "EPE"
+names = ["E.P.E."]
+
+[[companies.form]]
+short = "MPS"
+names = ["M.P.S.", "Mutualidad de Previsión Social"]
+elf = "A97B"
+
+[[companies.form]]
+short = "ESFL"
+names = ["E.S.F.L."]
+
+[[companies.form]]
+short = "GmbH"
+names = ["GmbH & Co. KG", "GmbH & Co KG"]
+
+[[companies.form]]
+short = "AG"
+names = []
+
+[[companies.form]]
+short = "KG"
+names = []
+
+[[companies.form]]
+short = "Ltd"
+names = ["Ltd.", "Limited"]
+
+[[companies.form]]
+short = "LLC"
+names = ["L.L.C."]
+
+[[companies.form]]
+short = "LLP"
+names = ["L.L.P."]
+
+[[companies.form]]
+short = "L.P."
+names = []
+
+[[companies.form]]
+short = "PLC"
+names = ["plc", "p.l.c.", "P.L.C."]
+
+[[companies.form]]
+short = "Inc."
+names = ["Inc", "Incorporated", "INC.", "INC"]
+
+[[companies.form]]
+short = "Corp."
+names = ["Corporation", "CORP."]
+
+[[companies.form]]
+short = "BV"
+names = ["B.V.", "B. V."]
+
+[[companies.form]]
+short = "NV"
+names = ["N.V."]
+
+[[companies.form]]
+short = "SARL"
+names = ["S.à r.l.", "S.A.R.L.", "S.à.r.l.", "Sàrl", "S.a.r.l."]
+
+[[companies.form]]
+short = "SAS"
+names = ["S.A.S."]
+
+[[companies.form]]
+short = "SpA"
+names = ["S.p.A.", "S.P.A.", "SPA"]
+
+[[companies.form]]
+short = "Srl"
+names = ["S.r.l.", "S.r.L."]
+
+[[companies.form]]
+short = "Lda."
+names = ["Ldª", "Limitada", "LDA"]
+
+[[companies.form]]
+short = "S.A. de C.V."
+names = ["S. A. de C. V.", "SA de CV"]
+
+[[companies.form]]
+short = "SCA"
+names = []
+
+[[companies.form]]
+short = "ApS"
+names = []
+
+[[companies.form]]
+short = "A/S"
+names = []
+
+# ---------------------------------------------------------------- numbers of people, companies, courts
+
+# DNI, NIE and the NIF of companies, once called CIF, share one check.
+[[identifier]]
+scheme = "es.nif"
+what = "tax"
+jurisdiction = "es"
+pattern = '(?:ES[- ]?)?(?:[A-HJ-NP-SUVW][-. /]{0,2}\d{2}[. ]?\d{3}[. ]?\d{2}[-. ]?[0-9A-J]|[XYZKLM][-. ]?\d[. ]?\d{3}[. ]?\d{3}[-. ]{0,2}[A-Z]|\d{1,2}[. ]?\d{3}[. ]?\d{3}[-. ]{0,2}[A-HJ-NP-TV-Z])'
+label = '''(?:N\. ?I\. ?F\.?(?: ?/ ?C\. ?I\. ?F\.?)?|C\. ?I\. ?F\.?|D\. ?N\. ?I\.?|N\. ?I\. ?E\.?|[NC]IF(?:[-/ ](?:IVA|VIES|CIF|NIF|NIE|DNI))?|DNI(?:[-/ ]?(?:NIF|NIE))?|NIE|VAT|cédula|(?:código|número|tarjeta) de identificación fiscal|documento nacional de identidad|número de identidad de extranjero|número de operador intracomunitario)(?: ?\([^()\n]{1,20}\))?(?:,? (?:<nro>|de la (?:sociedad|empresa|entidad)|es))?'''
+check = "es_nif"
+bare = true
+
+[[identifier]]
+scheme = "es.hoja"
+what = "company"
+jurisdiction = "es"
+pattern = '[A-Z]{1,3} ?[-–.]? ?\d{1,3}(?:\.?\d{3}){0,2}|\d{1,3}(?:\.\d{3})|\d{3,7}'
+label = '(?:tomo (?:general )?(?P<volume>\d[\d.]{0,7})(?=(?:[^;\n]{0,70}?(?<!\w)libro (?P<book>\d[\d.]{0,7}))?)(?=(?:[^;\n]{0,70}?(?<!\w)folio (?P<sheet>\d{1,4}))?)[^;\n]{1,110}?)?(?<!\w)(?:hoja)(?: (?:registral|social|personal|<nro>)){0,2}'
+squeeze = true
+
+[[identifier]]
+scheme = "es.euid"
+what = "company"
+jurisdiction = "es"
+pattern = 'ES\d{5}\.\d{9,12}'
+label = 'EUID'
+bare = true
+squeeze = false
+
+[[identifier]]
+scheme = "es.irus"
+what = "company"
+jurisdiction = "es"
+pattern = '\d{13}'
+label = 'IRUS(?: ?<nro>)?'
+
+[[identifier]]
+scheme = "es.nig"
+what = "other"
+jurisdiction = "es"
+pattern = '\d{2}[. ]?\d{3}[-. ]?\d{2}[-. /]{0,3}\d[-. /]{0,3}\d{4}[-. /]{0,3}\d{7}'
+label = 'N\.?I\.?G\.?(?: ?<nro>)?|número de identificación general'
+
+[[identifier]]
+scheme = "es.catastro"
+what = "other"
+jurisdiction = "es"
+pattern = '\d{7}[ -]?[A-Z]{2}\d{4}[A-Z][ -]?\d{4}[ -]?[A-Z]{2}|\d{5}[A-Z]\d{3}[ ]?\d{5}[ ]?\d{4}[ ]?[A-Z]{2}'
+label = 'referencias? catastral(?:es)?(?: ?<nro>)?'
+bare = true
+
+[[identifier]]
+scheme = "es.cru"
+what = "other"
+jurisdiction = "es"
+pattern = '\d{14}'
+label = '(?:C\.?R\.?U\.?|IDUFIR|código registral único|código único de finca registral)(?: ?\([^()\n]{1,40}\))?(?: ?<nro>)?'
+
+[[identifier]]
+scheme = "es.ccc"
+what = "bank"
+jurisdiction = "es"
+pattern = '\d{4}[- ]?\d{4}[- ]?\d{2}[- ]?(?:\d{10}|\d{4}[- ]\d{4}[- ]\d{2}|\d{2}[- ]\d{4}[- ]\d{4})'
+label = '(?:C\.?C\.?C\.?|cuenta(?: (?:corriente|bancaria|de consignaciones))?)(?: ?<nro>)?'
+check = "es_ccc"
+
+[[identifier]]
+scheme = "bic"
+what = "bank"
+pattern = '[A-Z]{4} ?[A-Z]{2} ?[A-Z0-9]{2}(?: ?[A-Z0-9]{3})?'
+label = '(?:código )?(?:BIC(?: ?/ ?SWIFT)?|SWIFT(?: ?/ ?BIC)?)(?: ?<nro>)?'
+
+# ---------------------------------------------------------------- laws by name
+# ids, titles and dates are those of the BOE list (boe = its id where the law has no number).
+
+[[law]]
+id = "esleg:ce"
+title = "Constitución Española"
+boe = "BOE-A-1978-31229"
+names = ["Constitución Española(| de 1978)", "Constitución de 1978", "Constitución", "Carta Magna", "Norma Fundamental", "C.E."]
+ambiguous = ["CE", "Const."]
+
+[[law]]
+id = "esleg:cc"
+title = "Código Civil"
+boe = "BOE-A-1889-4763"
+names = ["Código Civil(| español)", "C.Civil", "C. Civil", "Cciv", "CCiv"]
+ambiguous = ["CC", "C.C.", "Código civil", "C.c."]
+
+[[law]]
+id = "esleg:ccom"
+title = "Código de Comercio"
+boe = "BOE-A-1885-6627"
+names = ["Código de Comercio", "CCom", "C. Com.", "C.Com.", "CdC", "Cco"]
+ambiguous = ["CCo", "C.Co.", "CCO"]
+
+[[law]]
+id = "esleg:lecrim"
+title = "Ley de Enjuiciamiento Criminal"
+boe = "BOE-A-1882-6036"
+names = ["Ley de Enjuiciamiento Criminal", "LECrim", "LECr", "LECRIM", "L.E.Crim.", "L.E.Cr.", "LECrim."]
+
+[[law]]
+id = "esleg:lh"
+title = "Ley Hipotecaria"
+boe = "BOE-A-1946-2453"
+names = ["Ley Hipotecaria"]
+ambiguous = ["LH", "L.H."]
+
+[[law]]
+id = "esleg:rh"
+title = "Reglamento Hipotecario"
+boe = "BOE-A-1947-3843"
+names = ["Reglamento Hipotecario"]
+ambiguous = ["RH", "R.H."]
+
+[[law]]
+id = "esleg:ln"
+title = "Ley del Notariado"
+boe = "BOE-A-1862-4073"
+names = ["Ley del Notariado", "Ley Orgánica del Notariado", "Ley Notarial"]
+ambiguous = ["LN", "LON"]
+
+[[law]]
+id = "esleg:rn"
+title = "Reglamento de la organización y régimen del Notariado"
+boe = "BOE-A-1944-6578"
+names = ["Reglamento Notarial", "Reglamento del Notariado", "Reglamento de la organización y régimen del Notariado"]
+ambiguous = ["RN", "RON"]
+
+[[law]]
+id = "esleg:lef"
+title = "Ley de Expropiación Forzosa"
+boe = "BOE-A-1954-15431"
+names = ["Ley de Expropiación Forzosa", "LEF", "L.E.F."]
+
+[[law]]
+id = "esleg:ref"
+title = "Reglamento de la Ley de Expropiación Forzosa"
+boe = "BOE-A-1957-7998"
+names = ["Reglamento de Expropiación Forzosa", "Reglamento de la Ley de Expropiación Forzosa", "REF"]
+
+[[law]]
+id = "esleg:rrc"
+title = "Reglamento del Registro Civil"
+boe = "BOE-A-1958-18486"
+names = ["Reglamento del Registro Civil", "Reglamento de la Ley del Registro Civil", "RRC"]
+
+[[law]]
+id = "esleg:lhmpsd"
+title = "Ley de hipoteca mobiliaria y prenda sin desplazamiento"
+boe = "BOE-A-1954-15448"
+names = ["Ley de Hipoteca Mobiliaria(| y Prenda sin Desplazamiento(| de Posesión))", "LHMPSD", "LHMyPSD", "LHM"]
+
+[[law]]
+id = "esleg:rscl"
+title = "Reglamento de Servicios de las Corporaciones Locales"
+boe = "BOE-A-1955-10057"
+names = ["Reglamento de Servicios de las Corporaciones Locales", "RSCL"]
+
+[[law]]
+id = "esleg:lo/10/1995"
+title = "Código Penal"
+names = ["Código Penal(| de 1995)", "C.Penal", "C. Penal"]
+ambiguous = ["CP", "C.P.", "CPen"]
+same_as = ["esleg:cp"]
+
+[[law]]
+id = "esleg:lo/6/1985"
+title = "Ley Orgánica del Poder Judicial"
+names = ["Ley Orgánica del Poder Judicial", "LOPJ", "L.O.P.J."]
+same_as = ["esleg:lopj"]
+
+[[law]]
+id = "esleg:lo/2/1979"
+title = "Ley Orgánica del Tribunal Constitucional"
+names = ["Ley Orgánica del Tribunal Constitucional", "LOTC", "L.O.T.C."]
+same_as = ["esleg:lotc"]
+
+[[law]]
+id = "esleg:ley/1/2000"
+title = "Ley de Enjuiciamiento Civil"
+names = ["Ley de Enjuiciamiento Civil", "Ley Procesal Civil", "LEC", "L.E.C.", "LECiv", "L.E.Civ.", "LEC 2000", "LEC/2000"]
+same_as = ["esleg:lec"]
+
+[[law]]
+id = "esleg:rdleg/1/2010"
+title = "Ley de Sociedades de Capital"
+names = ["(|Texto Refundido de la )Ley de Sociedades de Capital", "LSC", "TRLSC", "L.S.C.", "LSCap"]
+same_as = ["esleg:lsc"]
+
+[[law]]
+id = "esleg:rdleg/2/2015"
+title = "Ley del Estatuto de los Trabajadores"
+names = ["(|Texto Refundido (|de la Ley )del )Estatuto de los Trabajadores", "Ley del Estatuto de los Trabajadores", "TRET", "TRLET", "LET"]
+ambiguous = ["ET", "E.T."]
+same_as = ["esleg:et"]
+older = ["esleg:rdleg/1/1995", "esleg:ley/8/1980"]
+
+[[law]]
+id = "esleg:ley/58/2003"
+title = "Ley General Tributaria"
+names = ["Ley General Tributaria", "LGT", "L.G.T."]
+same_as = ["esleg:lgt"]
+older = ["esleg:ley/230/1963"]
+
+[[law]]
+id = "esleg:rdleg/8/2015"
+title = "Ley General de la Seguridad Social"
+names = ["(|Texto Refundido de la )Ley General de la Seguridad Social", "LGSS", "TRLGSS", "L.G.S.S."]
+same_as = ["esleg:lgss"]
+older = ["esleg:rdleg/1/1994", "esleg:decreto/2065/1974"]
+
+[[law]]
+id = "esleg:rdleg/5/2000"
+title = "Ley sobre Infracciones y Sanciones en el Orden Social"
+names = ["(|Texto Refundido de la )Ley (de|sobre) Infracciones y Sanciones en el Orden Social", "LISOS", "TRLISOS"]
+same_as = ["esleg:lisos"]
+
+[[law]]
+id = "esleg:ley/31/1995"
+title = "Ley de Prevención de Riesgos Laborales"
+names = ["Ley de Prevención de Riesgos Laborales", "LPRL"]
+same_as = ["esleg:lprl"]
+
+[[law]]
+id = "esleg:ley/36/2011"
+title = "Ley reguladora de la jurisdicción social"
+names = ["Ley (R|r)eguladora de la Jurisdicción Social", "Ley de la Jurisdicción Social", "LRJS"]
+same_as = ["esleg:lrjs"]
+
+[[law]]
+id = "esleg:ley/29/1998"
+title = "Ley reguladora de la Jurisdicción Contencioso-administrativa"
+names = ["Ley (R|r)eguladora de la Jurisdicción Contencioso(-| )(A|a)dministrativa", "Ley de la Jurisdicción Contencioso(-| )(A|a)dministrativa", "Ley de la Jurisdicción", "Ley Jurisdiccional", "LJCA", "LRJCA", "L.J.C.A."]
+ambiguous = ["LJ"]
+same_as = ["esleg:ljca"]
+
+[[law]]
+id = "esleg:ley/40/2015"
+title = "Ley de Régimen Jurídico del Sector Público"
+names = ["Ley de(|l) Régimen Jurídico del Sector Público", "LRJSP", "L.R.J.S.P."]
+same_as = ["esleg:lrjsp"]
+
+[[law]]
+id = "esleg:ley/39/2015"
+title = "Ley del Procedimiento Administrativo Común de las Administraciones Públicas"
+names = ["Ley de(|l) Procedimiento Administrativo Común(| de las Administraciones Públicas)", "LPAC", "LPACAP", "LPACA"]
+ambiguous = ["LPA"]
+same_as = ["esleg:lpac"]
+
+[[law]]
+id = "esleg:ley/30/1992"
+title = "Ley de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común"
+names = ["Ley de Régimen Jurídico de las Administraciones Públicas(| y del Procedimiento Administrativo Común| y Procedimiento Administrativo Común)", "LRJPAC", "LRJ-PAC", "LRJAP", "LRJAPPAC", "LRJAP-PAC", "LRJAPAC", "LRJAP y PAC"]
+same_as = ["esleg:lrjpac"]
+
+[[law]]
+id = "esleg:ley/9/2017"
+title = "Ley de Contratos del Sector Público"
+names = ["(|Texto Refundido de la )Ley de Contratos del Sector Público", "LCSP"]
+same_as = ["esleg:lcsp"]
+older = ["esleg:rdleg/3/2011", "esleg:ley/30/2007"]
+
+[[law]]
+id = "esleg:rdleg/3/2011"
+title = "Texto refundido de la Ley de Contratos del Sector Público (2011)"
+names = ["TRLCSP"]
+
+[[law]]
+id = "esleg:rd/1098/2001"
+title = "Reglamento general de la Ley de Contratos de las Administraciones Públicas"
+names = ["Reglamento (G|g)eneral de la Ley de Contratos de las Administraciones Públicas", "RGLCAP", "RGCAP"]
+
+[[law]]
+id = "esleg:ley/7/1985"
+title = "Ley reguladora de las Bases del Régimen Local"
+names = ["Ley (R|r)eguladora de las Bases del Régimen Local", "Ley de Bases (del|de) Régimen Local", "LBRL", "LRBRL"]
+same_as = ["esleg:lbrl"]
+
+[[law]]
+id = "esleg:rdleg/2/2004"
+title = "Ley reguladora de las Haciendas Locales"
+names = ["(|Texto Refundido de la )Ley (R|r)eguladora de las Haciendas Locales", "Ley de Haciendas Locales", "TRLRHL", "TRLHL", "LRHL"]
+ambiguous = ["LHL"]
+same_as = ["esleg:trlrhl"]
+older = ["esleg:ley/39/1988"]
+
+[[law]]
+id = "esleg:rdleg/1/2007"
+title = "Ley General para la Defensa de los Consumidores y Usuarios"
+names = ["(|Texto Refundido de la )Ley General (para|de) la Defensa de (|los )Consumidores y Usuarios(| y otras leyes complementarias)", "(|Texto Refundido de la )Ley General para la Defensa de los Consumidores", "LGDCU", "TRLGDCU", "TRLGCU", "TRLCU", "TRDCU", "LGCU"]
+same_as = ["esleg:lgdcu"]
+older = ["esleg:ley/26/1984"]
+
+[[law]]
+id = "esleg:ley/7/1998"
+title = "Ley sobre condiciones generales de la contratación"
+names = ["Ley (de|sobre) Condiciones Generales de la Contratación", "LCGC"]
+same_as = ["esleg:lcgc"]
+
+[[law]]
+id = "esleg:ley/34/2002"
+title = "Ley de servicios de la sociedad de la información y de comercio electrónico"
+names = ["Ley de Servicios de la Sociedad de la Información(| y (|de )Comercio Electrónico)", "LSSI", "LSSICE", "LSSI-CE", "LSSIyCE"]
+same_as = ["esleg:lssi"]
+
+[[law]]
+id = "esleg:lo/3/2018"
+title = "Ley Orgánica de Protección de Datos Personales y garantía de los derechos digitales"
+names = ["Ley Orgánica de Protección de Datos Personales(| y (de |)(G|g)arantía de (|los )(D|d)erechos (D|d)igitales)", "LOPDGDD", "LOPDyGDD", "LOPD-GDD", "LOPDPGDD"]
+same_as = ["esleg:lopdgdd"]
+
+[[law]]
+id = "esleg:lo/15/1999"
+title = "Ley Orgánica de Protección de Datos de Carácter Personal"
+names = ["Ley Orgánica de Protección de Datos de Carácter Personal", "LOPD", "LOPDCP"]
+same_as = ["esleg:lopd"]
+
+[[law]]
+id = "esleg:rd/1720/2007"
+title = "Reglamento de desarrollo de la Ley Orgánica 15/1999, de protección de datos"
+names = ["RLOPD", "RDLOPD"]
+
+[[law]]
+id = "esleg:rdleg/1/2020"
+title = "Ley Concursal"
+names = ["(|Texto Refundido de la )Ley Concursal", "TRLC", "TRLCon", "TRLConc"]
+ambiguous = ["LC", "L.C.", "LCon"]
+same_as = ["esleg:lc", "esleg:trlc"]
+older = ["esleg:ley/22/2003"]
+
+[[law]]
+id = "esleg:ley/35/2006"
+title = "Ley del Impuesto sobre la Renta de las Personas Físicas"
+names = ["Ley del Impuesto sobre la Renta de las Personas Físicas", "Ley del I(RPF|.R.P.F.)", "LIRPF", "L.I.R.P.F."]
+same_as = ["esleg:lirpf"]
+older = ["esleg:rdleg/3/2004", "esleg:ley/40/1998", "esleg:ley/18/1991"]
+
+[[law]]
+id = "esleg:rd/439/2007"
+title = "Reglamento del Impuesto sobre la Renta de las Personas Físicas"
+names = ["Reglamento del Impuesto sobre la Renta de las Personas Físicas", "Reglamento del IRPF", "RIRPF"]
+
+[[law]]
+id = "esleg:ley/27/2014"
+title = "Ley del Impuesto sobre Sociedades"
+names = ["Ley del Impuesto (sobre|de) Sociedades", "TRLIS", "LIS"]
+same_as = ["esleg:lis"]
+older = ["esleg:rdleg/4/2004", "esleg:ley/43/1995"]
+
+[[law]]
+id = "esleg:rd/634/2015"
+title = "Reglamento del Impuesto sobre Sociedades"
+names = ["Reglamento del Impuesto sobre Sociedades", "RIS"]
+older = ["esleg:rd/1777/2004"]
+
+[[law]]
+id = "esleg:ley/37/1992"
+title = "Ley del Impuesto sobre el Valor Añadido"
+names = ["Ley del Impuesto sobre el Valor Añadido", "Ley del IVA", "LIVA"]
+same_as = ["esleg:liva"]
+
+[[law]]
+id = "esleg:rd/1624/1992"
+title = "Reglamento del Impuesto sobre el Valor Añadido"
+names = ["Reglamento del Impuesto sobre el Valor Añadido", "Reglamento del IVA", "RIVA"]
+
+[[law]]
+id = "esleg:rdleg/1/1993"
+title = "Ley del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados"
+names = ["(|Texto Refundido de la )Ley (del|reguladora del) Impuesto (sobre|de) Transmisiones Patrimoniales(| y Actos Jurídicos Documentados)", "TRLITPAJD", "LITPAJD", "TRLITP", "LITP", "LITPyAJD", "TRITPAJD", "LITP y AJD"]
+same_as = ["esleg:litpajd"]
+
+[[law]]
+id = "esleg:rd/828/1995"
+title = "Reglamento del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados"
+names = ["Reglamento del Impuesto (sobre|de) Transmisiones Patrimoniales(| y Actos Jurídicos Documentados)", "RITPAJD", "RITP", "RITPyAJD"]
+same_as = ["esleg:ritpajd"]
+
+[[law]]
+id = "esleg:ley/29/1987"
+title = "Ley del Impuesto sobre Sucesiones y Donaciones"
+names = ["Ley del Impuesto (sobre|de) Sucesiones y Donaciones", "LISD", "LISyD"]
+same_as = ["esleg:lisd"]
+
+[[law]]
+id = "esleg:rd/1629/1991"
+title = "Reglamento del Impuesto sobre Sucesiones y Donaciones"
+names = ["Reglamento del Impuesto (sobre|de) Sucesiones y Donaciones", "RISD"]
+
+[[law]]
+id = "esleg:ley/19/1991"
+title = "Ley del Impuesto sobre el Patrimonio"
+names = ["Ley del Impuesto sobre el Patrimonio"]
+ambiguous = ["LIP"]
+
+[[law]]
+id = "esleg:rdleg/5/2004"
+title = "Ley del Impuesto sobre la Renta de no Residentes"
+names = ["(|Texto Refundido de la )Ley del Impuesto sobre la Renta de (n|N)o Residentes", "TRLIRNR", "LIRNR"]
+
+[[law]]
+id = "esleg:rd/1776/2004"
+title = "Reglamento del Impuesto sobre la Renta de no Residentes"
+names = ["Reglamento del Impuesto sobre la Renta de (n|N)o Residentes", "RIRNR"]
+
+[[law]]
+id = "esleg:ley/38/1992"
+title = "Ley de Impuestos Especiales"
+names = ["Ley de Impuestos Especiales"]
+ambiguous = ["LIE", "LIIEE"]
+
+[[law]]
+id = "esleg:rdleg/1/2004"
+title = "Ley del Catastro Inmobiliario"
+names = ["(|Texto Refundido de la )Ley del Catastro(| Inmobiliario)", "TRLCI"]
+
+[[law]]
+id = "esleg:rd/939/2005"
+title = "Reglamento General de Recaudación"
+names = ["Reglamento General de Recaudación", "RGR"]
+
+[[law]]
+id = "esleg:rd/1065/2007"
+title = "Reglamento General de las actuaciones y los procedimientos de gestión e inspección tributaria"
+names = ["Reglamento General de Aplicación de los Tributos", "RGAT", "RGGI", "RGGIT"]
+
+[[law]]
+id = "esleg:rd/2063/2004"
+title = "Reglamento general del régimen sancionador tributario"
+names = ["Reglamento (G|g)eneral del (R|r)égimen (S|s)ancionador (T|t)ributario", "RGRST"]
+
+[[law]]
+id = "esleg:rd/520/2005"
+title = "Reglamento general de desarrollo de la Ley General Tributaria en materia de revisión en vía administrativa"
+names = ["RGRVA"]
+
+[[law]]
+id = "esleg:rd/1619/2012"
+title = "Reglamento por el que se regulan las obligaciones de facturación"
+names = ["Reglamento de (F|f)acturación"]
+
+[[law]]
+id = "esleg:rdleg/1/1996"
+title = "Ley de Propiedad Intelectual"
+names = ["(|Texto Refundido de la )Ley de Propiedad Intelectual", "TRLPI"]
+ambiguous = ["LPI"]
+
+[[law]]
+id = "esleg:ley/17/2001"
+title = "Ley de Marcas"
+names = ["Ley de Marcas"]
+ambiguous = ["LM"]
+
+[[law]]
+id = "esleg:ley/24/2015"
+title = "Ley de Patentes"
+names = ["Ley de Patentes"]
+ambiguous = ["LP"]
+
+[[law]]
+id = "esleg:ley/20/2003"
+title = "Ley de Protección Jurídica del Diseño Industrial"
+names = ["Ley de(| Protección Jurídica del) Diseño Industrial", "LPJDI", "LDI"]
+
+[[law]]
+id = "esleg:ley/3/1991"
+title = "Ley de Competencia Desleal"
+names = ["Ley de Competencia Desleal", "LCD"]
+
+[[law]]
+id = "esleg:ley/15/2007"
+title = "Ley de Defensa de la Competencia"
+names = ["Ley de Defensa de la Competencia", "LDC"]
+older = ["esleg:ley/16/1989"]
+
+[[law]]
+id = "esleg:ley/1/2019"
+title = "Ley de Secretos Empresariales"
+names = ["Ley de Secretos Empresariales", "LSE."]
+
+[[law]]
+id = "esleg:ley/6/2023"
+title = "Ley de los Mercados de Valores y de los Servicios de Inversión"
+names = ["Ley de(|l| los) Mercado(|s) de Valores(| y de los Servicios de Inversión)", "LMV", "LMVSI", "TRLMV"]
+older = ["esleg:rdleg/4/2015", "esleg:ley/24/1988"]
+
+[[law]]
+id = "esleg:ley/10/2014"
+title = "Ley de ordenación, supervisión y solvencia de entidades de crédito"
+names = ["LOSSEC"]
+
+[[law]]
+id = "esleg:ley/20/2015"
+title = "Ley de ordenación, supervisión y solvencia de las entidades aseguradoras y reaseguradoras"
+names = ["LOSSEAR"]
+
+[[law]]
+id = "esleg:ley/50/1980"
+title = "Ley de Contrato de Seguro"
+names = ["Ley de(|l) Contrato de Seguro", "LCS"]
+same_as = ["esleg:lcs"]
+
+[[law]]
+id = "esleg:ley/29/1994"
+title = "Ley de Arrendamientos Urbanos"
+names = ["Ley de Arrendamientos Urbanos", "LAU", "L.A.U."]
+same_as = ["esleg:lau"]
+older = ["esleg:decreto/4104/1964"]
+
+[[law]]
+id = "esleg:ley/49/2003"
+title = "Ley de Arrendamientos Rústicos"
+names = ["Ley de Arrendamientos Rústicos"]
+ambiguous = ["LAR"]
+
+[[law]]
+id = "esleg:ley/49/1960"
+title = "Ley sobre propiedad horizontal"
+names = ["Ley (de|sobre) Propiedad Horizontal", "LPH", "L.P.H."]
+same_as = ["esleg:lph"]
+
+[[law]]
+id = "esleg:ley/38/1999"
+title = "Ley de Ordenación de la Edificación"
+names = ["Ley de Ordenación de la Edificación"]
+ambiguous = ["LOE"]
+
+[[law]]
+id = "esleg:ley/19/1985"
+title = "Ley Cambiaria y del Cheque"
+names = ["Ley Cambiaria y del Cheque", "Ley Cambiaria", "LCCH", "LCCh", "LCyCH", "LCyCh"]
+
+[[law]]
+id = "esleg:ley/28/1998"
+title = "Ley de Venta a Plazos de Bienes Muebles"
+names = ["Ley de Venta a Plazos(| de Bienes Muebles)", "LVPBM", "LVPM", "LVPBBMM"]
+
+[[law]]
+id = "esleg:ley/5/2019"
+title = "Ley reguladora de los contratos de crédito inmobiliario"
+names = ["Ley (R|r)eguladora de los (C|c)ontratos de (C|c)rédito (I|i)nmobiliario", "Ley de (|Contratos de )Crédito Inmobiliario", "LCCI", "LRCCI"]
+
+[[law]]
+id = "esleg:ley/16/2011"
+title = "Ley de contratos de crédito al consumo"
+names = ["Ley de (|C|c)ontratos de (C|c)rédito al (C|c)onsumo", "Ley de Crédito al Consumo", "LCCC"]
+older = ["esleg:ley/7/1995"]
+
+[[law]]
+id = "esleg:ley/12/1992"
+title = "Ley sobre Contrato de Agencia"
+names = ["Ley (de|del|sobre) Contrato de Agencia", "LCA."]
+
+[[law]]
+id = "esleg:ley/34/1988"
+title = "Ley General de Publicidad"
+names = ["Ley General de Publicidad"]
+ambiguous = ["LGP"]
+
+[[law]]
+id = "esleg:ley/7/1996"
+title = "Ley de Ordenación del Comercio Minorista"
+names = ["Ley de Ordenación del Comercio Minorista", "LOCM"]
+
+[[law]]
+id = "esleg:ley/3/2004"
+title = "Ley por la que se establecen medidas de lucha contra la morosidad en las operaciones comerciales"
+names = ["Ley de (M|m)edidas de (L|l)ucha contra la (M|m)orosidad(| en las operaciones comerciales)", "Ley de (M|m)orosidad", "Ley de lucha contra la morosidad"]
+
+[[law]]
+id = "esleg:ley/38/2003"
+title = "Ley General de Subvenciones"
+names = ["Ley General de Subvenciones"]
+ambiguous = ["LGS"]
+
+[[law]]
+id = "esleg:rd/887/2006"
+title = "Reglamento de la Ley General de Subvenciones"
+names = ["Reglamento (de la Ley |)General de Subvenciones", "RLGS", "RGS"]
+
+[[law]]
+id = "esleg:ley/47/2003"
+title = "Ley General Presupuestaria"
+names = ["Ley General Presupuestaria"]
+ambiguous = ["LGP"]
+
+[[law]]
+id = "esleg:ley/33/2003"
+title = "Ley del Patrimonio de las Administraciones Públicas"
+names = ["Ley de(|l) Patrimonio de las Administraciones Públicas", "LPAP"]
+
+[[law]]
+id = "esleg:rdleg/5/2015"
+title = "Ley del Estatuto Básico del Empleado Público"
+names = ["(|Texto Refundido (|de la Ley )del )Estatuto Básico del Empleado Público", "Ley del Estatuto Básico del Empleado Público", "TREBEP", "TRLEBEP", "EBEP"]
+older = ["esleg:ley/7/2007"]
+
+[[law]]
+id = "esleg:rd/364/1995"
+title = "Reglamento General de Ingreso del Personal al servicio de la Administración general del Estado"
+names = ["RGI"]
+
+[[law]]
+id = "esleg:rdleg/7/2015"
+title = "Ley de Suelo y Rehabilitación Urbana"
+names = ["(|Texto Refundido de la )Ley de(|l) Suelo y (|de )Rehabilitación Urbana", "(|Texto Refundido de la )Ley de(|l) Suelo", "TRLSRU", "TRLS"]
+older = ["esleg:rdleg/2/2008", "esleg:ley/8/2007", "esleg:ley/6/1998"]
+
+[[law]]
+id = "esleg:ley/22/1988"
+title = "Ley de Costas"
+names = ["Ley de Costas"]
+
+[[law]]
+id = "esleg:rdleg/1/2001"
+title = "Ley de Aguas"
+names = ["(|Texto Refundido de la )Ley de Aguas", "TRLA"]
+older = ["esleg:ley/29/1985"]
+
+[[law]]
+id = "esleg:rd/849/1986"
+title = "Reglamento del Dominio Público Hidráulico"
+names = ["Reglamento del Dominio Público Hidráulico", "RDPH"]
+
+[[law]]
+id = "esleg:rd/1784/1996"
+title = "Reglamento del Registro Mercantil"
+names = ["Reglamento del Registro Mercantil", "Reglamento de Registro Mercantil", "RRM", "R.R.M."]
+same_as = ["esleg:rrm"]
+older = ["esleg:rd/1597/1989"]
+
+[[law]]
+id = "esleg:ley/20/2011"
+title = "Ley del Registro Civil"
+names = ["Ley del Registro Civil", "LRC"]
+
+[[law]]
+id = "esleg:ley/15/2015"
+title = "Ley de la Jurisdicción Voluntaria"
+names = ["Ley de (|la )Jurisdicción Voluntaria", "LJV"]
+
+[[law]]
+id = "esleg:ley/60/2003"
+title = "Ley de Arbitraje"
+names = ["Ley de Arbitraje"]
+ambiguous = ["LA", "LArb"]
+older = ["esleg:ley/36/1988"]
+
+[[law]]
+id = "esleg:ley/5/2012"
+title = "Ley de mediación en asuntos civiles y mercantiles"
+names = ["Ley de (M|m)ediación en (A|a)suntos (C|c)iviles y (M|m)ercantiles"]
+
+[[law]]
+id = "esleg:ley/1/1996"
+title = "Ley de asistencia jurídica gratuita"
+names = ["Ley de (A|a)sistencia (J|j)urídica (G|g)ratuita", "LAJG"]
+
+[[law]]
+id = "esleg:ley/19/2013"
+title = "Ley de transparencia, acceso a la información pública y buen gobierno"
+names = ["Ley de (T|t)ransparencia(|, (a|A)cceso a la (I|i)nformación (P|p)ública y (B|b)uen (G|g)obierno)", "LTAIBG", "LTAIPBG", "LTBG"]
+
+[[law]]
+id = "esleg:lo/4/2000"
+title = "Ley Orgánica sobre derechos y libertades de los extranjeros en España y su integración social"
+names = ["Ley (|Orgánica )de Extranjería", "LOEX", "LOEx", "LODYLE"]
+
+[[law]]
+id = "esleg:lo/5/1985"
+title = "Ley Orgánica del Régimen Electoral General"
+names = ["Ley (|Orgánica )de(|l) Régimen Electoral General", "Ley Electoral General", "LOREG"]
+
+[[law]]
+id = "esleg:lo/8/1980"
+title = "Ley Orgánica de Financiación de las Comunidades Autónomas"
+names = ["Ley Orgánica de Financiación de las Comunidades Autónomas", "LOFCA"]
+
+[[law]]
+id = "esleg:lo/5/1995"
+title = "Ley Orgánica del Tribunal del Jurado"
+names = ["Ley (|Orgánica )del (Tribunal del |)Jurado", "LOTJ"]
+
+[[law]]
+id = "esleg:lo/5/2000"
+title = "Ley Orgánica reguladora de la responsabilidad penal de los menores"
+names = ["Ley Orgánica (R|r)eguladora de la (R|r)esponsabilidad (P|p)enal de(| los) (M|m)enores", "LORPM", "LRPM"]
+
+[[law]]
+id = "esleg:lo/1/2004"
+title = "Ley Orgánica de Medidas de Protección Integral contra la Violencia de Género"
+names = ["Ley Orgánica de (M|m)edidas de (P|p)rotección (I|i)ntegral contra la (V|v)iolencia de (G|g)énero", "LOMPIVG", "LOVG"]
+
+[[law]]
+id = "esleg:lo/3/2007"
+title = "Ley Orgánica para la igualdad efectiva de mujeres y hombres"
+names = ["Ley Orgánica (para|de) la (I|i)gualdad (E|e)fectiva (de|entre) (M|m)ujeres y (H|h)ombres", "Ley de Igualdad", "LOIEMH", "LOIMH", "LOI"]
+
+[[law]]
+id = "esleg:lo/1/1996"
+title = "Ley Orgánica de Protección Jurídica del Menor"
+names = ["Ley Orgánica de Protección Jurídica del Menor", "LOPJM"]
+
+[[law]]
+id = "esleg:lo/8/1985"
+title = "Ley Orgánica reguladora del Derecho a la Educación"
+names = ["LODE"]
+
+[[law]]
+id = "esleg:lo/2/2006"
+title = "Ley Orgánica de Educación"
+names = ["Ley Orgánica de Educación"]
+ambiguous = ["LOE"]
+
+[[law]]
+id = "esleg:lo/3/2020"
+title = "Ley Orgánica por la que se modifica la Ley Orgánica de Educación"
+names = ["LOMLOE"]
+
+[[law]]
+id = "esleg:lo/2/2023"
+title = "Ley Orgánica del Sistema Universitario"
+names = ["Ley Orgánica del Sistema Universitario", "LOSU"]
+
+[[law]]
+id = "esleg:lo/6/2001"
+title = "Ley Orgánica de Universidades"
+names = ["Ley Orgánica de Universidades"]
+ambiguous = ["LOU"]
+
+[[law]]
+id = "esleg:lo/1/2002"
+title = "Ley Orgánica reguladora del Derecho de Asociación"
+names = ["LODA"]
+
+[[law]]
+id = "esleg:lo/9/1983"
+title = "Ley Orgánica reguladora del derecho de reunión"
+names = ["LODR"]
+
+[[law]]
+id = "esleg:lo/11/1985"
+title = "Ley Orgánica de Libertad Sindical"
+names = ["Ley Orgánica de Libertad Sindical", "LOLS"]
+
+[[law]]
+id = "esleg:lo/4/2015"
+title = "Ley Orgánica de protección de la seguridad ciudadana"
+names = ["Ley (|Orgánica )de (P|p)rotección de la (S|s)eguridad (C|c)iudadana", "LOPSC", "LOSC"]
+older = ["esleg:lo/1/1992"]
+
+[[law]]
+id = "esleg:lo/1/1979"
+title = "Ley Orgánica General Penitenciaria"
+names = ["Ley Orgánica General Penitenciaria", "LOGP"]
+
+[[law]]
+id = "esleg:rd/190/1996"
+title = "Reglamento Penitenciario"
+names = ["Reglamento Penitenciario"]
+ambiguous = ["RP"]
+
+[[law]]
+id = "esleg:lo/2/2012"
+title = "Ley Orgánica de Estabilidad Presupuestaria y Sostenibilidad Financiera"
+names = ["Ley Orgánica de Estabilidad Presupuestaria(| y Sostenibilidad Financiera)", "LOEPSF"]
+
+[[law]]
+id = "esleg:lo/14/2015"
+title = "Código Penal Militar"
+names = ["Código Penal Militar"]
+ambiguous = ["CPM"]
+
+[[law]]
+id = "esleg:lo/2/1989"
+title = "Ley Orgánica Procesal Militar"
+names = ["Ley (|Orgánica )Procesal Militar", "LOPM", "LPM"]
+
+[[law]]
+id = "esleg:lo/3/1981"
+title = "Ley Orgánica del Defensor del Pueblo"
+names = ["Ley Orgánica del Defensor del Pueblo", "LODP"]
+
+[[law]]
+id = "esleg:ley/50/1981"
+title = "Estatuto Orgánico del Ministerio Fiscal"
+names = ["Estatuto Orgánico del Ministerio Fiscal", "EOMF"]
+
+[[law]]
+id = "esleg:ley/50/1997"
+title = "Ley del Gobierno"
+names = ["Ley del Gobierno", "LGob"]
+
+[[law]]
+id = "esleg:ley/3/2009"
+title = "Ley sobre modificaciones estructurales de las sociedades mercantiles"
+names = ["Ley (de|sobre) (M|m)odificaciones (E|e)structurales(| de las (S|s)ociedades (M|m)ercantiles)", "LMESM"]
+ambiguous = ["LME"]
+
+[[law]]
+id = "esleg:ley/10/2010"
+title = "Ley de prevención del blanqueo de capitales y de la financiación del terrorismo"
+names = ["Ley de (P|p)revención del (B|b)lanqueo de (C|c)apitales(| y (|de )(|la )(F|f)inanciación del (T|t)errorismo)", "LPBC", "LPBCFT", "LPBCyFT"]
+
+[[law]]
+id = "esleg:rdleg/6/2015"
+title = "Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial"
+names = ["(|Texto Refundido de la )Ley sobre Tráfico, Circulación de Vehículos a Motor y Seguridad Vial", "Ley de (Tráfico|Seguridad Vial)", "LTSV", "TRLTSV", "LTCVMSV"]
+older = ["esleg:rdleg/339/1990"]
+
+[[law]]
+id = "esleg:rdleg/8/2004"
+title = "Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor"
+names = ["(|Texto Refundido de la )Ley (sobre|de) (R|r)esponsabilidad (C|c)ivil y (S|s)eguro en la (C|c)irculación de (V|v)ehículos a (M|m)otor", "LRCSCVM", "TRLRCSCVM", "LRCSVM"]
+
+[[law]]
+id = "esleg:rd/1428/2003"
+title = "Reglamento General de Circulación"
+names = ["Reglamento General de Circulación", "RGCir", "RGC."]
+
+[[law]]
+id = "esleg:ley/11/2022"
+title = "Ley General de Telecomunicaciones"
+names = ["Ley General de Telecomunicaciones", "LGTel", "LGTEL", "LGTTel"]
+same_as = ["esleg:lgtel"]
+older = ["esleg:ley/9/2014", "esleg:ley/32/2003", "esleg:ley/11/1998"]
+
+[[law]]
+id = "esleg:ley/14/1986"
+title = "Ley General de Sanidad"
+names = ["Ley General de Sanidad"]
+ambiguous = ["LGS"]
+
+[[law]]
+id = "esleg:ley/41/2002"
+title = "Ley básica reguladora de la autonomía del paciente"
+names = ["Ley de (|la )(A|a)utonomía del (P|p)aciente", "LAP.", "LBAP"]
+
+[[law]]
+id = "esleg:ley/14/1994"
+title = "Ley por la que se regulan las empresas de trabajo temporal"
+names = ["Ley de (E|e)mpresas de (T|t)rabajo (T|t)emporal", "LETT"]
+
+[[law]]
+id = "esleg:ley/20/2007"
+title = "Ley del Estatuto del trabajo autónomo"
+names = ["(|Ley del )Estatuto del (T|t)rabajo (A|a)utónomo", "LETA"]
+
+[[law]]
+id = "esleg:ley/35/2003"
+title = "Ley de Instituciones de Inversión Colectiva"
+names = ["Ley de Instituciones de Inversión Colectiva", "LIIC", "L.I.I.C."]
+
+[[law]]
+id = "esleg:ley/22/2014"
+title = "Ley de entidades de capital-riesgo y otras entidades de inversión colectiva de tipo cerrado"
+names = ["LECR"]
+
+[[law]]
+id = "esleg:ley/24/2013"
+title = "Ley del Sector Eléctrico"
+names = ["Ley del Sector Eléctrico", "LSE"]
+older = ["esleg:ley/54/1997"]
+
+[[law]]
+id = "esleg:ley/34/1998"
+title = "Ley del sector de hidrocarburos"
+names = ["Ley del (S|s)ector de (H|h)idrocarburos", "Ley de Hidrocarburos", "LSH"]
+
+[[law]]
+id = "esleg:ley/16/1987"
+title = "Ley de Ordenación de los Transportes Terrestres"
+names = ["Ley de Ordenación de(| los) Transportes Terrestres", "LOTT"]
+
+[[law]]
+id = "esleg:rd/1211/1990"
+title = "Reglamento de la Ley de Ordenación de los Transportes Terrestres"
+names = ["Reglamento de (|la Ley de )Ordenación de(| los) Transportes Terrestres", "ROTT"]
+
+[[law]]
+id = "esleg:ley/15/2009"
+title = "Ley del contrato de transporte terrestre de mercancías"
+names = ["Ley del (C|c)ontrato de (T|t)ransporte (T|t)errestre(| de (M|m)ercancías)", "LCTTM"]
+
+[[law]]
+id = "esleg:ley/14/2014"
+title = "Ley de Navegación Marítima"
+names = ["Ley de Navegación Marítima", "LNM"]
+
+[[law]]
+id = "esleg:ley/48/1960"
+title = "Ley sobre Navegación Aérea"
+names = ["Ley (de|sobre) Navegación Aérea", "LNA"]
+
+[[law]]
+id = "esleg:ley/2/2007"
+title = "Ley de sociedades profesionales"
+names = ["Ley de (S|s)ociedades (P|p)rofesionales"]
+ambiguous = ["LSP"]
+
+[[law]]
+id = "esleg:ley/27/1999"
+title = "Ley de Cooperativas"
+names = ["Ley de Cooperativas"]
+ambiguous = ["LCoop"]
+
+[[law]]
+id = "esleg:ley/50/2002"
+title = "Ley de Fundaciones"
+names = ["Ley de Fundaciones"]
+ambiguous = ["LF"]
+
+[[law]]
+id = "esleg:ley/22/2015"
+title = "Ley de Auditoría de Cuentas"
+names = ["Ley de Auditoría de Cuentas", "LAC"]
+older = ["esleg:rdleg/1/2011", "esleg:ley/19/1988"]
+
+[[law]]
+id = "esleg:ley/13/2022"
+title = "Ley General de Comunicación Audiovisual"
+names = ["Ley General de (|la )Comunicación Audiovisual", "LGCA"]
+older = ["esleg:ley/7/2010"]
+
+[[law]]
+id = "esleg:ley/5/2014"
+title = "Ley de Seguridad Privada"
+names = ["Ley de Seguridad Privada"]
+
+[[law]]
+id = "esleg:ley/14/2013"
+title = "Ley de apoyo a los emprendedores y su internacionalización"
+names = ["Ley de (A|a)poyo a los (E|e)mprendedores(| y su (I|i)nternacionalización)", "Ley de Emprendedores"]
+
+[[law]]
+id = "esleg:ley/12/2023"
+title = "Ley por el derecho a la vivienda"
+names = ["Ley por el (D|d)erecho a la (V|v)ivienda", "Ley de Vivienda"]
+
+[[law]]
+id = "esleg:ley/16/1985"
+title = "Ley del Patrimonio Histórico Español"
+names = ["Ley de(|l) Patrimonio Histórico Español", "LPHE"]
+
+[[law]]
+id = "esleg:ley/43/2003"
+title = "Ley de Montes"
+names = ["Ley de Montes"]
+
+[[law]]
+id = "esleg:ley/42/2007"
+title = "Ley del Patrimonio Natural y de la Biodiversidad"
+names = ["Ley de(|l) Patrimonio Natural y (|de la )Biodiversidad", "LPNB"]
+
+[[law]]
+id = "esleg:ley/21/2013"
+title = "Ley de evaluación ambiental"
+names = ["Ley de (E|e)valuación (A|a)mbiental", "LEA"]
+
+[[law]]
+id = "esleg:ley/26/2007"
+title = "Ley de Responsabilidad Medioambiental"
+names = ["Ley de Responsabilidad Medioambiental"]
+
+[[law]]
+id = "esleg:ley/7/2022"
+title = "Ley de residuos y suelos contaminados para una economía circular"
+names = ["Ley de (R|r)esiduos y (S|s)uelos (C|c)ontaminados(| para una (E|e)conomía (C|c)ircular)"]
+older = ["esleg:ley/22/2011"]
+
+[[law]]
+id = "esleg:rdleg/1/2002"
+title = "Ley de Regulación de los Planes y Fondos de Pensiones"
+names = ["(|Texto Refundido de la )Ley de (|Regulación de los )Planes y Fondos de Pensiones", "TRLPFP"]
+
+[[law]]
+id = "esleg:rdleg/1/1994"
+title = "Texto refundido de la Ley General de la Seguridad Social (1994)"
+names = ["LGSS/1994", "LGSS 1994"]
+
+[[law]]
+id = "esleg:ley/11/2007"
+title = "Ley de acceso electrónico de los ciudadanos a los Servicios Públicos"
+names = ["Ley de (A|a)cceso (E|e)lectrónico de los (C|c)iudadanos a los (S|s)ervicios (P|p)úblicos", "LAECSP"]
+
+[[law]]
+id = "esleg:ley/39/2006"
+title = "Ley de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia"
+names = ["Ley de (D|d)ependencia", "Ley de Promoción de la Autonomía Personal(| y Atención a las (P|p)ersonas en (S|s)ituación de (D|d)ependencia)", "LAPAD"]
+
+[[law]]
+id = "esleg:rd/1514/2007"
+title = "Plan General de Contabilidad"
+names = ["Plan General de Contabilidad"]
+ambiguous = ["PGC"]
+
+[[law]]
+id = "esleg:rd/314/2006"
+title = "Código Técnico de la Edificación"
+names = ["Código Técnico de la Edificación", "CTE"]
+
+[[law]]
+id = "esleg:rd/2568/1986"
+title = "Reglamento de Organización, Funcionamiento y Régimen Jurídico de las Entidades Locales"
+names = ["ROFRJEL", "Reglamento de Organización, Funcionamiento y Régimen Jurídico de las (Entidades|Corporaciones) Locales"]
+ambiguous = ["ROF"]
+
+[[law]]
+id = "esleg:rd/1372/1986"
+title = "Reglamento de Bienes de las Entidades Locales"
+names = ["Reglamento de Bienes de las (Entidades|Corporaciones) Locales", "RBEL"]
+
+[[law]]
+id = "esleg:rdleg/781/1986"
+title = "Texto refundido de las disposiciones legales vigentes en materia de Régimen Local"
+names = ["TRRL"]
+
+[[law]]
+id = "esleg:rdleg/1564/1989"
+title = "Ley de Sociedades Anónimas"
+names = ["(|Texto Refundido de la )Ley de Sociedades Anónimas", "TRLSA", "LSA"]
+
+[[law]]
+id = "esleg:ley/2/1995"
+title = "Ley de Sociedades de Responsabilidad Limitada"
+names = ["Ley de Sociedades de Responsabilidad Limitada", "LSRL"]
+
+[[law]]
+id = "esleg:ley/12/2009"
+title = "Ley reguladora del derecho de asilo y de la protección subsidiaria"
+names = ["Ley de (A|a)silo"]
+
+[[law]]
+id = "esleg:ley/14/2006"
+title = "Ley sobre técnicas de reproducción humana asistida"
+names = ["LTRHA"]
+
+[[law]]
+id = "esleg:ley/11/2023"
+title = "Ley de trasposición de Directivas en materia de accesibilidad, migración y digitalización"
+names = []
+
+[[law]]
+id = "esleg:ley/18/2022"
+title = "Ley de creación y crecimiento de empresas"
+names = ["Ley Crea y Crece", "Ley de (C|c)reación y (C|c)recimiento de (E|e)mpresas"]
+
+[[law]]
+id = "int:echr"
+title = "Convenio Europeo de Derechos Humanos"
+names = ["Convenio Europeo de (|los )Derechos Humanos", "(Convenio|Convención) (e|E)uropeo para la (p|P)rotección de los (D|d)erechos (H|h)umanos(| y de las (L|l)ibertades (F|f)undamentales)", "Convenio (Europeo |)para la Protección de los Derechos Humanos(| y de las Libertades Fundamentales)", "CEDH", "Convenio de Roma de 1950"]
+jurisdiction = "int"
+kind = "treaty"

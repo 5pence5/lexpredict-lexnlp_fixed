@@ -15,8 +15,8 @@ from importlib.resources import files
 from typing import Any, Final
 
 _TOKEN: Final = re.compile(r"\w+|[^\w\s]")
-_MACRO: Final = re.compile(r"(?<!\?P)<([a-z_]+)>")
-_GROUP: Final = re.compile(r"\(([^()]*)\)")
+MACRO: Final = re.compile(r"(?<!\?P)<([a-z_]+)>")
+_GROUP: Final = re.compile(r"\(([^()|]*\|[^()]*)\)")  # "(Oder)" without a bar is part of the name
 _QUOTES: Final = str.maketrans({"’": "'", "ʼ": "'", "‑": "-", "\u2010": "-", "–": "-"})
 _SPACE: Final = r"\s{1,8}"
 
@@ -55,38 +55,48 @@ def literal(word: str) -> str:
     for char in word:
         if char.isspace():
             out.append(_SPACE)
-        elif char in "'’":
-            out.append("['’]")
-        elif char == "-":
-            out.append("[-‑\u2010]")
+        elif char in "'’ʼ":
+            out.append("['’ʼ]")
+        elif char in "-‑\u2010–":
+            out.append("[-‑\u2010–]")
         else:
             out.append(re.escape(char))
-    tail = r"(?!\w)" if word and word[-1].isalnum() else ""
+    # "nº2": digits may follow an ordinal sign directly.
+    tail = r"(?!\w)" if word and word[-1].isalnum() and word[-1] not in "ºª" else ""
     return "".join(out) + tail
 
 
 @dataclass(slots=True)
 class _Node:
     next: dict[str, _Node] = field(default_factory=dict)
-    entries: list[tuple[tuple[str, ...] | None, Any]] = field(default_factory=list)
+    entries: list[tuple[tuple[str, ...] | None, tuple[str, ...], Any]] = field(default_factory=list)
 
 
 class Names[T]:
     """Finds many fixed names in one pass over the text."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, capitals: bool = False) -> None:
+        """With ``capitals``, a word listed with a capital needs one in the text as well."""
         self._root = _Node()
+        self._capitals = capitals
 
     def add(self, name: str, entry: T, *, exact: bool | None = None) -> None:
         """Add a name. Abbreviations must match in case, longer names need not."""
         for spelling in expand(name):
-            tokens = tuple(_TOKEN.findall(spelling.translate(_QUOTES)))
-            if exact is None:
-                exact = sum(c.isupper() for c in tokens[0]) > 1 or len(tokens) == 1
-            node = self._root
-            for token in tokens:
-                node = node.next.setdefault(token.casefold(), _Node())
-            node.entries.append((tokens if exact else None, entry))
+            self._put(spelling, entry, exact=exact)
+
+    def add_found(self, name: str, entry: T) -> None:
+        """Add a name taken from a text, letter by letter. In it ``(a|b)`` means nothing special."""
+        self._put(name, entry, exact=True)
+
+    def _put(self, spelling: str, entry: T, *, exact: bool | None) -> None:
+        tokens = tuple(_TOKEN.findall(spelling.translate(_QUOTES)))
+        if exact is None:
+            exact = sum(c.isupper() for c in tokens[0]) > 1 or len(tokens) == 1
+        node = self._root
+        for token in tokens:
+            node = node.next.setdefault(token.casefold(), _Node())
+        node.entries.append((tokens if exact else None, tokens, entry))
 
     def find(self, text: str) -> Iterator[tuple[int, int, list[T]]]:
         """Yield the longest name at each place, with everything it can mean."""
@@ -102,7 +112,11 @@ class Names[T]:
                 node, j = following, j + 1
                 if node.entries:
                     seen = tuple(t for _, _, t in tokens[i:j])
-                    hits = [e for exact, e in node.entries if exact is None or exact == seen]
+                    hits = [
+                        e
+                        for exact, listed, e in node.entries
+                        if (exact is None or exact == seen) and (not self._capitals or _as_capital(listed, seen))
+                    ]
                     if hits:
                         best = j, hits
             if best is None:
@@ -110,6 +124,10 @@ class Names[T]:
             else:
                 yield tokens[i][0], tokens[best[0] - 1][1], best[1]
                 i = best[0]
+
+
+def _as_capital(listed: tuple[str, ...], seen: tuple[str, ...]) -> bool:
+    return all(s[0].isupper() or not n[0].isupper() for n, s in zip(listed, seen, strict=True))
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +140,9 @@ class Law:
     kind: str = "legislation"
     url: str | None = None
     ambiguous: bool = False
+    date: str | None = None
+    older: tuple[str, ...] = ()
+    """Laws that had the same name before this one."""
     fields: tuple[tuple[str, str], ...] = ()
 
 
@@ -149,27 +170,31 @@ class Rules:
 
     def compile(self, pattern: str, *, ignore_case: bool = False) -> re.Pattern[str]:
         """Compile a pattern from the data file, filling in ``<macros>`` and flexible spaces."""
-        filled = _MACRO.sub(lambda m: self.macros.get(m[1], m[0]), pattern.strip())
-        filled = filled.replace(" ?", r"\s{0,8}").replace(" ", _SPACE)
-        return re.compile(filled, re.IGNORECASE if ignore_case else 0)
+        return re.compile(self.fill(pattern.strip()), re.IGNORECASE if ignore_case else 0)
+
+    def fill(self, pattern: str) -> str:
+        """Write out the ``<macros>`` and flexible spaces of a pattern."""
+        filled = MACRO.sub(lambda m: self.macros.get(m[1], m[0]), pattern)
+        return filled.replace(" ?", r"\s{0,8}").replace(" ", _SPACE)
 
     def _macros(self) -> dict[str, str]:
         dates = self.data["dates"]
         month = "(?i:" + any_of([n for names in dates["months"] for n in names]) + ")"
-        capital = r"[^\W\d_a-zß-öø-ÿ]"
+        capital = r"(?-i:[^\W\d_a-zß-öø-ÿ])"
         macros = {
             "month": month,
             "capital": capital,
             "place": rf"{capital}[\w'’-]*(?:(?: |-)(?:{dates.get('place_words', '(?!)')} )?"
             rf"{capital}[\w'’-]*){{0,3}}",
         }
-        written = "|".join(f"(?:{_MACRO.sub(lambda m: macros[m[1]], p)})" for p in dates["written"])
+        written = "|".join(f"(?:{MACRO.sub(lambda m: macros[m[1]], p)})" for p in dates["written"])
         macros["date"] = (
             rf"(?:{written}|\d{{1,2}}\. ?\d{{1,2}}\. ?(?:\d{{4}}|\d{{2}})(?!\d)"
             r"|\d{1,2}([/-])\d{1,2}(?:[/-])(?:\d{4}|\d{2})(?!\d)|\d{4}-\d{2}-\d{2}(?!\d))"
         ).replace("([/-])", "[/-]")
         for name, value in self.data.get("macros", {}).items():
-            macros[name] = _MACRO.sub(lambda m: macros.get(m[1], m[0]), value)
+            pattern = any_of(value) if isinstance(value, list) else value
+            macros[name] = MACRO.sub(lambda m: macros.get(m[1], m[0]), pattern)
         return macros
 
 

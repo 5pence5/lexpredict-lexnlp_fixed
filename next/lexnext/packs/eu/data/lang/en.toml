@@ -1,0 +1,450 @@
+# English, for EU law only. README.md in the pack explains every field.
+# English money, companies and the law of the UK, Ireland and the US belong to other packs.
+
+[language]
+name = "English"
+country = "eu"
+capital_names = true   # "data act as" is not the Data Act
+
+[ordinals]
+1 = ["first", "1st"]
+2 = ["second", "2nd"]
+3 = ["third", "3rd"]
+4 = ["fourth", "4th"]
+5 = ["fifth", "5th"]
+6 = ["sixth", "6th"]
+7 = ["seventh", "7th"]
+8 = ["eighth", "8th"]
+9 = ["ninth", "9th"]
+10 = ["tenth", "10th"]
+
+# ---------------------------------------------------------------- the minimum of numbers, money, dates
+
+[numbers]
+decimal = "."
+groups = [",", " "]
+links = ["and"]
+articles = ["a", "one"]
+
+[numbers.words]
+1 = ["one"]
+2 = ["two"]
+3 = ["three"]
+4 = ["four"]
+5 = ["five"]
+6 = ["six"]
+7 = ["seven"]
+8 = ["eight"]
+9 = ["nine"]
+10 = ["ten"]
+
+[numbers.multipliers]
+100 = ["hundred"]
+1000 = ["thousand"]
+1000000 = ["million"]
+1000000000 = ["billion"]
+
+[money.currencies]
+EUR = ["euro(|s)", "EUR", "€"]
+
+[money.scales]
+6 = ["million"]
+9 = ["billion"]
+
+[percent]
+words = ["per cent", "percent"]
+
+[dates]
+months = [
+  ["January", "Jan.", "Jan"], ["February", "Feb.", "Feb"], ["March", "Mar.", "Mar"], ["April", "Apr.", "Apr"], ["May"],
+  ["June", "Jun.", "Jun"], ["July", "Jul.", "Jul"], ["August", "Aug.", "Aug"], ["September", "Sept.", "Sep.", "Sept", "Sep"],
+  ["October", "Oct.", "Oct"], ["November", "Nov.", "Nov"], ["December", "Dec.", "Dec"],
+]
+written = ['\d{1,2}(?:st|nd|rd|th)? <month>,? \d{4}', '<month> \d{1,2}(?:st|nd|rd|th)?,? \d{4}']
+patterns = [
+  '(?<!\w)(?P<day>\d{1,2})(?:st|nd|rd|th)? (?:of )?(?P<month><month>),? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<month><month>) (?P<day>\d{1,2})(?:st|nd|rd|th)?,? (?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<month><month>) (?P<year>\d{4})(?!\w)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[macros]
+party = '(?:<capital>[\w\x27’.-]{0,30}|and|of|for|in|the|de|du|la|van|den|der|&|\([Nn]o\. ?\d{1,2}\))'
+# "UK GDPR", "retained Regulation (EU) No 600/2014"
+foreign_eu = '(?:UK|U\.K\.|United Kingdom|British|Swiss|Turkish|Brazilian|Chinese|retained|assimilated|onshored|applied)(?: EU)?(?: version of(?: the)?)? (?:GDPR|General Data Protection Regulation|MAR|EMIR|MiFIR|MiFID(?: II)?|CRR|Prospectus Regulation|SFTR|Benchmarks? Regulation|BMR|PRIIPs(?: Regulation)?|Securitisation Regulation|CSDR|SSR|REACH|Market Abuse Regulation|(?:(?:Council|Commission|Implementing|Delegated) ){0,2}(?:Regulation|Directive|Decision) (?:\((?:EU|EC|EEC)\) )?(?:No\.? )?\d{1,4}/\d{1,4})(?!\w)'
+# "Companies Act 2006", "Cybersecurity Act 2018", "Act of 2017"
+dated_act = '[A-Z][\w\x27’-]{0,30}(?: (?:[A-Z][\w\x27’-]{0,30}|\([^()\n]{1,40}\)|and|of|for|the|&|etc\.?|on|in|to)){0,10} (?:Act|Code|Order|Rules|Regulations|Ordinance|Bill|Statute|Law|Measure),? (?:of )?(?:1[5-9]|20)\d\d(?!\d)|(?:Act|Law|Code|Ordinance|Constitution) (?:No\.? \d{1,5} )?of (?:\d{1,2} [A-Z][a-z]{2,8} )?(?:1[5-9]|20)\d\d(?!\d)'
+# "Civil Code", "Estonian Criminal Code"
+national_act = '(?:[A-Z][a-z]{2,14}(?:an|ish|ch|ese|ek) )?(?:Data Protection|Companies|Employment Rights|Civil|Criminal|Commercial|Penal|Labour|Tax|Uniform Commercial|Internal Revenue|(?:Civil|Criminal) Procedure|Constitutional|Banking|Insolvency|Competition) (?:Act|Code|Law)(?!\w)|(?:[A-Z][a-z]{2,14}(?:an|ish|ch|ese|ek)|Basic|Federal) (?:[A-Z][a-z]{2,14} ){0,4}(?:Act|Code|Law|Constitution)(?!\w)'
+
+[provisions]
+separator = '(?:[,;] ?)?(?:and/or|and|or|as well as)(?!\w)|,|;|&'
+range = '(?:to|through|until)(?!\w)|[-–—]'
+joiner = '(?:,? ?\(?(?:read |taken )?(?:in conjunction|in combination|together|in connection) with)(?!\w)'
+following = '(?:f{1,2}\.?(?!\w)|et seq\.?)'
+outward = '(?:of|to|in|under)(?: the)?(?!\w)'
+link = '''(?:,? ?et seq\.?(?!\w))?(?:(?:,? ?(?:of|to|in|under|from)(?: the)?(?: (?:(?:preamble|recitals|annex(?:es)?) (?:of|to)(?: the)?|said|aforementioned|abovementioned|above-mentioned|amended|repealed))?(?!\w)|,(?= ?(?:TFEU|TEU|EC|TEC|EEC|GDPR|Regulation|Directive|Council|Commission)(?!\w)))?)(?:,? ?\[)?'''
+link_back = '''[^\S\n]?[(:–-][^\S\n]?|,?[^\S\n](?=(?:Arts?\.?|recitals?) )|[^\S\n](?=Article)|,[^\S\n](?=(?:Articles?|Annex) [\dIVX]{1,4}(?:\(\w{1,3}\)){0,3}(?:[.;)]|$))'''
+# Laws of a country, and laws of the EU as another country has taken them over. A provision of one is never EU law.
+foreign_law = '(?:<foreign_eu>|<dated_act>|<national_act>|(?<=the\s)(?:EU|EC)(?= \w)|(?:EU|EC)(?= (?!(?:and|or|in|to|is|as|which|does|do|provides?|must|shall|may|have|has|are|was|were|that|on|by|with|for|the|because|when|not)(?!\w))[A-Za-z])|(?:EU |UK )?(?:GDPR|SCCs?|MiFID II|DORA|Data Act|AI Act)(?: [Dd]ata [Pp]rocessing| [Cc]ompliance)? (?:[Aa]ddendum|[Aa]greement|[Pp]olicy|[Nn]otice|[Ss]chedule|[Tt]erms|[Rr]ider)(?!\w)|Protocol (?:\(No\.? \d{1,2}\)|No\.? \d{1,2})(?!\w))'
+
+[[provisions.unit]]
+name = "annex"
+words = ["Annex(|es)", "Annexe"]
+plural = ["Annexes"]
+patterns = ['[IVXLCDM]{1,7}[a-zA-Z]?(?!\w)', '\d{1,3}(?!\w)', '[A-Z](?![\w])']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "title"
+words = ["Title"]
+patterns = ['[IVXLCDM]{1,7}(?!\w)']
+shapes = []
+
+[[provisions.unit]]
+name = "chapter"
+words = ["Chapter(|s)"]
+plural = ["Chapters"]
+patterns = ['[IVXLCDM]{1,7}[a-z]?(?!\w)', '\d{1,3}(?!\w)']
+shapes = []
+opens = true
+contract = true
+
+[[provisions.unit]]
+name = "part"
+words = ["Part(|s)"]
+plural = ["Parts"]
+patterns = ['[IVXLCDM]{1,7}(?!\w)', '\d{1,3}(?!\w)', '[A-H](?!\w)']
+shapes = []
+ignore_case = false
+
+[[provisions.unit]]
+name = "section"
+words = ["Section(|s)", "Sec.", "Clause(|s)"]
+plural = ["Sections", "Clauses"]
+patterns = ['\d{1,4}[A-Za-z]{0,3}(?:\.\d{1,3}){0,4}(?!\w)', '[IVXLCDM]{1,7}(?!\w)', '[A-H](?!\w)']
+shapes = []
+opens = true
+contract = true
+
+[[provisions.unit]]
+name = "article"
+words = ["Article(|s)", "Art.", "Arts.", "Art", "Arts"]
+plural = ["Articles", "Arts.", "Arts"]
+patterns = ['\d{1,4}[a-z]{0,3}(?!\w)', '[IVXLCDM]{1,7}(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["Recital(|s)"]
+plural = ["Recitals"]
+patterns = ['\d{1,3}(?!\w)', '\(\d{1,3}\)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "paragraph"
+words = ["paragraph(|s)", "§", "§§", "para.", "paras.", "para", "paras", "par."]
+plural = ["§§", "paragraphs", "paras.", "paras"]
+patterns = ['\d{1,3}[a-z]{0,2}(?!\w)', '\(\d{1,3}[a-z]{0,2}\)']
+shapes = ["ordinal"]
+ordinal_before = true
+
+[[provisions.unit]]
+name = "subsection"
+words = ["subsection(|s)", "sub-section(|s)"]
+plural = ["subsections", "sub-sections"]
+patterns = ['\(?\d{1,3}[A-Z]{0,2}\)?(?!\w)']
+shapes = []
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["subparagraph(|s)", "sub-paragraph(|s)", "subpara."]
+plural = ["subparagraphs", "sub-paragraphs"]
+patterns = ['\(?\d{1,2}\)?(?!\w)']
+shapes = []
+ordinal_before = true
+
+[[provisions.unit]]
+name = "sentence"
+words = ["sentence(|s)", "sent."]
+plural = ["sentences"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = []
+ordinal_before = true
+
+[[provisions.unit]]
+name = "number"
+words = ["No.", "No", "Nos.", "Nr.", "number"]
+plural = ["Nos."]
+patterns = ['\d{1,3}(?![\w/]|[.,]\d)']
+shapes = []
+
+[[provisions.unit]]
+name = "point"
+words = ["point(|s)", "letter(|s)", "lit.", "lit", "item(|s)", "subparagraph(|s)", "sub-paragraph(|s)", "subpoint(|s)", "sub-point(|s)"]
+plural = ["points", "letters", "items", "subparagraphs", "sub-paragraphs", "subpoints", "sub-points"]
+patterns = ['\([a-z]{1,5}\)', '\(\d{1,3}[a-z]?\)', '\d{1,3}(?:\.\d{1,3}){0,3}[a-z]?(?!\w)', '[a-z]{1,2}\)', '[b-z](?![\w\x27’])', 'a(?= (?:GDPR|and|or|to|of|in|EU|TFEU)(?!\w)|[,;.)])']
+shapes = []
+
+[[provisions.unit]]
+name = "indent"
+words = ["indent(|s)"]
+plural = ["indents"]
+patterns = ['\d{1,2}(?!\w)']
+shapes = []
+ordinal_before = true
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '[^\S\n]?\([^\S\n]?(\d{1,3}[a-z]{0,2})[^\S\n]?\)'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '\.(\d{1,2})(?![\w/])'
+
+[[provisions.tight]]
+after = "article"
+unit = "point"
+pattern = '[^\S\n]?\([^\S\n]?([a-z]{1,2})[^\S\n]?\)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "point"
+pattern = '[^\S\n]?\.?\([^\S\n]?([a-z]{1,5})[^\S\n]?\)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "point"
+pattern = '[^\S\n]?([a-z])\)?(?= (?:GDPR|EU|DSGVO)(?!\w))'
+
+[[provisions.tight]]
+after = "point"
+unit = "point"
+pattern = '\(([a-z]{1,5}|\d{1,2})\)'
+
+[[provisions.tight]]
+after = "section"
+unit = "subsection"
+pattern = '[^\S\n]?\((\d{1,3}[A-Z]{0,2})\)'
+
+[[provisions.tight]]
+after = "section"
+unit = "point"
+pattern = '[^\S\n]?\(([a-z]{1,5})\)'
+
+[[provisions.tight]]
+after = "subsection"
+unit = "point"
+pattern = '[^\S\n]?\(([a-z]{1,5})\)'
+
+[[provisions.tight]]
+after = "annex"
+unit = "section"
+pattern = '\.([A-Z0-9]{1,3})(?!\w)'
+
+[pointing]
+own = '''(?:this|the present) (?:(?:Implementing |Delegated |Framework )?(?:Regulation|Directive|Decision|Recommendation)|Treaty|Agreement|Contract|Addendum|DPA|Policy|Notice|Annex|Appendix|Schedule|Exhibit|Article|Section|Clause|Chapter)(?!\w)|the (?:Agreement|Contract|DPA|Principal Agreement|Main Agreement|Services Agreement|Terms|Clauses|Addendum)(?!\w)|(?:hereof|herein|hereunder|hereto|above|below)(?!\w)'''
+same = '''(?:that|the same|the said|said|the aforementioned|the abovementioned|the above-mentioned|the latter) (?P<what>regulation|directive|(?:framework |implementing )?decision|recommendation|treaty|convention)(?!\w)|the (?P<what2>regulation|directive|(?:framework )?decision)(?!\w)|thereof(?!\w)'''
+
+alias = '''\(\x20?(?:(?:hereinafter|hereafter|henceforth|collectively|together|also|referred to as|known as|called|or|each|as amended|,|:)[ ,:]{0,3}){0,4}(?:the )?["“”‘’\x27](?:the |The )?(?P<alias>(?:[A-Z][\w’-]{1,24} (?:(?:[A-Z][\w’-]{0,24}|of|on|and|the|for) ){0,4})?(?:Regulations?|Directives?|Decisions?|Recommendation|Code|Act|Law|Treaty|Convention|Charter|Clauses|Shield|Framework|GDPR))["“”‘’\x27][^()\n"“”‘’]{0,30}\)'''
+defines = '''["“”‘’\x27](?P<alias>[A-Z]{2,}[\w-]{0,12}|(?:[A-Z][\w-]{1,24} ){0,4}(?:GDPR|Regulation|Directive|Decision|Treaty|Act|Code|Clauses))["“”‘’\x27],? (?:means|shall mean|refers to|shall refer to|is)(?: the)? ?'''
+law_word = 'Act|Code|Treaty|Convention|Law|Charter|Framework|Rules|Instruments'
+founding = '(?:established|set up|created|founded|appointed) (?:by|under|pursuant to|in accordance with)(?: the| Article \d{1,3}(?:\(\d{1,2}\))? of)? ?'
+amending = '(?:amended|supplemented|corrected|replaced|modified|recast|repealed)(?: (?:in particular|most recently|last))? by(?: the)? ?'
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["EU", "EC", "EEC", "ECSC", "Euratom", "EURATOM", "EAEC", "CFSP", "JHA"]
+number = '(?:Nos?\.?|Nr\.?|number)'
+and = '(?:and|or|&|as well as)'
+bare = "RD"   # letters of acts that need no "(EU)" beside a year of four digits
+issuer = '''(?:of the (?:European Parliament and of the Council|Council|Commission|European Commission))'''
+
+[eu.words]
+R = ["(|Council |Commission |ECB |European Parliament and Council )(|Implementing |Delegated )Regulation(|s)", "Reg."]
+L = ["(|Council |Commission |European Parliament and Council )(|Implementing |Delegated |Framework )Directive(|s)", "Dir."]
+D = ["(|Council |[Council] |Commission |ECB |European Parliament and Council )(|Implementing |Delegated |Framework )Decision(|s)"]
+E = ["(|Council )Joint Action(|s)", "(|Council )Common Position(|s)"]
+H = ["(|Council |Commission )Recommendation(|s)"]
+O = ["(|ECB )Guideline(|s)"]
+
+[eu_cases]
+prefix = '''(?:in )?(?:joined )?cases?(?: nos?\.?)?'''
+pinpoint = '''paragraphs?|paras?\.?|at paragraphs?|at paras?\.?|at \[|\[|points?|recitals?|§§?'''
+lead = '''(?:judgments?|orders?|opinion|ruling|decision)(?: of the (?:Court|General Court|Court of Justice)(?: of (?:Justice|First Instance))?(?: \([^()\n]{1,40}\))?)?(?: of|,)? <date>,?(?: in| in the)?(?: [^;\n]{0,200}?)?[ ,(]{0,3}(?:in )?'''
+lead_next = '(?<=of\s)<date>,(?: [^;\n]{0,200}?)?[ ,(]{0,3}'
+opinion = '(?:Opinion|Ruling)(?: No\.?)?'
+joined = 'joined'
+range = 'to|and to|[-–]'
+tail = '''(?:,? [^;()\[\]\n]{1,120}?)?,? ?\[(?:19|20)\d\d\] ECR(?: ?(?:I|II|FP|SC)(?:-[A-Z]{1,2})?)?(?: ?[-–] ?| )?(?:\d{1,5}|0000)?'''
+
+# ---------------------------------------------------------------- courts
+
+[[court]]
+id = "cjeu"
+name = "Court of Justice of the European Union"
+names = ["Court of Justice of the European Union", "Court of Justice of the European Communities", "European Court of Justice", "Court of Justice of the EU", "EU Court of Justice", "Court of Justice"]
+abbr = ["CJEU", "ECJ"]
+
+[[court]]
+id = "eugc"
+name = "General Court"
+names = ["General Court of the European Union", "EU General Court", "General Court", "Court of First Instance of the European Communities", "Court of First Instance"]
+
+[[court]]
+id = "eucst"
+name = "European Union Civil Service Tribunal"
+names = ["European Union Civil Service Tribunal", "Civil Service Tribunal"]
+
+[[court]]
+id = "ecthr"
+name = "European Court of Human Rights"
+names = ["European Court of Human Rights"]
+abbr = ["ECtHR", "ECHR Court"]
+
+[[court]]
+id = "efta-court"
+name = "EFTA Court"
+names = ["EFTA Court"]
+
+[[court]]
+id = "upc"
+name = "Unified Patent Court"
+names = ["Unified Patent Court"]
+abbr = ["UPC"]
+
+# A court of a member state with its name put into English: "the Riigikohus (Supreme Court, Estonia)"
+[[court]]
+id = ""
+name = ""
+pattern = '(?<=[Tt]he\s)(?P<name><capital>(?:(?!\s[Tt]he\s)[^()\n,;]){1,80}) \([^()\n]{0,60}(?:Court|Tribunal|Council of State|Judge|Chamber)(?!\w)[^()\n]{0,80}\)'
+
+# ---------------------------------------------------------------- the European Court of Human Rights
+
+[[case]]
+name = "echr.case"
+jurisdiction = "int"
+court = "ecthr"
+pattern = '''(?<!\w)(?:application|appl?|requ[eê]te)s?\.? ?(?:nos?|numbers?|n°)\.? ?(?P<docket>\d{1,5}/(?:[5-9]\d|[0-4]\d))(?![\d/])(?P<point_part>,? ?(?:§§?|at §|paras?\.?|paragraphs?) ?(?P<point>\d{1,4}))?'''
+more = '''(?:,|;| and|, and| &) ?(?:nos?\.? ?)?(?P<docket>\d{1,5}/\d\d)(?![\d/])(?P<point_part>,? ?(?:§§?|at §|paras?\.?|paragraphs?) ?(?P<point>\d{1,4}))?'''
+id = "echr:{docket}"
+
+[[case]]
+name = "echr.party"
+jurisdiction = "int"
+court = "ecthr"
+ignore_case = false
+pattern = '''(?<![\w-])(?!(?:In|See|The|Cf|Also|Case) )(?P<name><capital>[\w\x27’.-]{0,30}(?: <party>){0,9} v\.? (?:the )?<capital>[\w\x27’-]{1,30}(?: <party>){0,5}),?(?: ?(?:\[GC\]|\((?:dec|merits|just satisfaction)\.?\)),?)? ?\(?(?:(?:[Aa]pp(?:lication|l)?s?\.? )?[Nn]os?\.? ?)(?P<docket>\d{1,5}/\d\d)(?![\d/])(?P<point_part>,? ?(?:§§?|at §|paras?\.?|paragraphs?) ?(?P<point>\d{1,4}))?'''
+more = '''(?:,|;| and|, and| &) ?(?:nos?\.? ?)?(?P<docket>\d{1,5}/\d\d)(?![\d/])(?P<point_part>,? ?(?:§§?|at §|paras?\.?|paragraphs?) ?(?P<point>\d{1,4}))?'''
+id = "echr:{docket}"
+
+# "nos. 58170/13, 62322/14": two or more such numbers, and not those of regulations
+[[case]]
+name = "echr.numbers"
+jurisdiction = "int"
+court = "ecthr"
+ignore_case = false
+score = 0.6
+pattern = '''(?<!\w)(?<!Regulations\s)(?<!Regulation\s)(?<!Decisions\s)(?<!Directives\s)(?<!\)\s)(?<![Cc]ases\s)nos\.? (?P<docket>\d{4,5}/\d\d)(?![\d/])(?=(?:,|;| and) ?\d{3,5}/\d\d(?![\d/]))'''
+more = '''(?:,|;| and|, and| &) ?(?:nos?\.? ?)?(?P<docket>\d{3,5}/\d\d)(?![\d/])(?P<point_part>,? ?(?:§§?|at §|paras?\.?|paragraphs?) ?(?P<point>\d{1,4}))?'''
+id = "echr:{docket}"
+
+# ---------------------------------------------------------------- Official Journal and Commission documents
+
+[[other]]
+name = "eu.oj"
+pattern = '(?<!\w)OJ,? (?:\(?(?P<year>\d{4})\)?,? )?(?:No\.? )?(?P<series>[LC])(?: ?[-–] ?|\.? ?)?(?P<number>\d{1,3} ?[AEI]?)(?!\w)(?:,? ?(?P<date><date>))?(?:,? (?:p|pp)\.? ?(?P<page>\d{1,4}))?'
+id = "oj:{series}/{year}/{number}"
+
+[[other]]
+name = "eu.oj.new"
+pattern = '(?<!\w)OJ (?P<series>[LC]),? ?(?P<year>20\d\d)/(?P<number>\d{1,5}),? ?(?P<date><date>)'
+id = "oj:{series}/{year}/{number}"
+
+[[other]]
+name = "eu.com"
+ignore_case = false
+pattern = '(?<!\w)(?P<rank>COM|SEC|SWD|JOIN|C) ?[(\[](?P<year>(?:19|20)\d\d)[)\]] ?(?P<number>\d{1,5})(?: ?(?P<state>final|fin\.))?(?!\w)'
+id = "eudoc:{rank}/{year}/{number}"
+
+[[other]]
+name = "eu.com.old"
+ignore_case = false
+pattern = '(?<!\w)(?P<rank>COM|SEC|SWD|JOIN)/(?P<year>(?:19|20)\d\d)/(?P<number>\d{1,5})(?: ?(?P<state>final))?(?!\w)'
+id = "eudoc:{rank}/{year}/{number}"
+
+# ---------------------------------------------------------------- treaties by the short names of the courts
+
+[[law]]
+id = "celex:12002E"
+title = "Treaty establishing the European Community"
+kind = "treaty"
+names = []
+ambiguous = ["EC"]
+
+[[law]]
+id = "celex:11957E"
+title = "Treaty establishing the European Economic Community"
+kind = "treaty"
+names = []
+ambiguous = ["EEC"]
+
+[[law]]
+id = "celex:12016M"
+title = "Treaty on European Union"
+kind = "treaty"
+names = []
+ambiguous = ["EU"]
+
+[[law]]
+id = "celex:32016R0679"
+title = "GDPR"
+names = ["EU GDPR", "EU General Data Protection Regulation"]
+
+[[law]]
+id = "celex:32021D0914"
+title = "Standard Contractual Clauses"
+names = ["EU Standard Contractual Clauses", "2021 Standard Contractual Clauses"]
+ambiguous = ["EU SCCs", "EEA SCCs", "2021 SCCs", "New SCCs"]
+
+[[law]]
+id = "int:echr"
+title = "European Convention on Human Rights"
+jurisdiction = "int"
+kind = "treaty"
+names = ["European Convention on Human Rights", "European Convention for the Protection of Human Rights and Fundamental Freedoms", "Convention for the Protection of Human Rights and Fundamental Freedoms"]
+ambiguous = ["ECHR"]
+
+# "Protocol (No 7) on the privileges and immunities", "Article 1 of Protocol No 1 to the Convention"
+[[act]]
+name = "eu.protocol"
+jurisdiction = "eu"
+kind = "treaty"
+pattern = '(?<!\w)Protocol \(?No\.? (?P<short>\d)\)? (?:on (?:the )?(?:privileges|statute|role|application|excessive|convergence|location)|annexed to the (?:Treaty|Treaties|TFEU|TEU|EU|FEU)|to the (?:TFEU|TEU|Treaties))(?!\w)'
+id = "celex:12016E/PRO/0{short}"
+
+[[act]]
+name = "eu.protocol"
+jurisdiction = "eu"
+kind = "treaty"
+pattern = '(?<!\w)Protocol \(?No\.? (?P<number>[1-3]\d)(?:\)|(?= (?:on|annexed|to the T)))'
+id = "celex:12016E/PRO/{number}"
+
+[[act]]
+name = "echr.protocol"
+jurisdiction = "int"
+kind = "treaty"
+pattern = '(?<!\w)(?:Additional )?Protocol No\.? (?P<number>\d{1,2}) (?:to the (?:ECHR|European Convention(?: on Human Rights)?|Convention(?: for the Protection of Human Rights)?)|(?:to|of) the ECHR|ECHR)(?!\w)'
+id = "int:echr/protocol-{number}"
+
+[companies]
+[[companies.form]]
+short = "SE"
+names = ["Societas Europaea"]

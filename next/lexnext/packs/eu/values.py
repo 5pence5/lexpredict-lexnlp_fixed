@@ -17,9 +17,12 @@ from ... import DateValue, MoneyValue, NumberValue, PercentValue
 from .rules import Rules, any_of, expand, fold, rules
 
 _BLANK: Final = " \u00a0\u202f\u2009"
+_NAME_GOES_ON: Final = re.compile(r"-[^\W\d_a-zß-ÿ][a-zß-ÿ]")
 _WORD: Final = re.compile(r"[^\W\d_]+")
 _HUNDRED: Final = 100
 _THOUSAND: Final = 1000
+_MAX_DIGITS: Final = 24
+_MAX_WORDS: Final = 40
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +65,8 @@ class ValueReader:
             for spelling in expand(word)
         }
         self._links = {fold(w) for w in numbers.get("links", [])}
+        self._link_next = {fold(w) for w in numbers.get("link_next", [])}
+        self._twenties: bool = numbers.get("twenties", False)
         self._articles = {fold(w) for w in numbers.get("articles", [])}
         self._longest = max(map(len, [*self._morphemes, *self._multipliers, *self._links, ""]))
         self._compound: bool = numbers.get("compound", False)
@@ -103,6 +108,8 @@ class ValueReader:
         else:
             mark = self._decimal if text.count(self._decimal) == 1 else "\0"
         whole = "".join("." if c == mark else c for c in text if c.isdigit() or c == mark)
+        if len(whole) > _MAX_DIGITS:  # longer than Decimal keeps exactly, and no amount of anything
+            return None
         return Decimal(whole) if re.fullmatch(r"\d+(?:\.\d+)?", whole) else None
 
     def _split(self, word: str) -> list[tuple[str, int]] | None:
@@ -122,7 +129,7 @@ class ValueReader:
                 break
             else:
                 return None
-            if not self._compound and at < len(word):
+            if (not self._compound and at < len(word)) or len(parts) > _MAX_WORDS:
                 return None
         return parts
 
@@ -136,7 +143,13 @@ class ValueReader:
             gap = text[end : match.start()]
             near = bool(run) and (not gap.strip(" -‑\u00a0\u202f\n") and len(gap) <= 4)
             parts = self._split(word)
-            if parts and near:
+            if parts and _NAME_GOES_ON.match(text, match.end()) and not match[0].isupper():
+                parts = None  # "Deux-Sèvres" is a place
+            if parts and near and waiting and self._link_next and word not in self._link_next:
+                yield from self._finish(run, start, end, count)
+                run, waiting = list(parts), False
+                start, end, count = match.start(), match.end(), 1
+            elif parts and near:
                 run += parts
                 end, count, waiting = match.end(), count + 1, False
             elif near and word in self._links and not waiting:
@@ -151,15 +164,18 @@ class ValueReader:
                 start, end, count = match.start(), match.end(), 1
         yield from self._finish(run, start, end, count)
 
-    @staticmethod
     def _finish(
-        run: list[tuple[str, int]], start: int, end: int, count: int
+        self, run: list[tuple[str, int]], start: int, end: int, count: int
     ) -> Iterator[_Words]:
         if run and run[-1][0] == "link":
             end = run.pop()[1]
         parts = [p for p in run if p[0] != "link"]
-        if parts:
-            yield _Words(start, end, _compose(parts), count)
+        if self._twenties:
+            for i in range(1, len(parts)):
+                if parts[i] == ("plus", 20) and parts[i - 1] == ("plus", 4):
+                    parts[i - 1 : i + 1] = [("plus", 80), ("plus", 0)]  # four times twenty
+        if parts and len(parts) <= _MAX_WORDS and (amount := _compose(parts)) < 10**_MAX_DIGITS:
+            yield _Words(start, end, amount, count)
 
     # ------------------------------------------------------------ money
 
@@ -172,6 +188,14 @@ class ValueReader:
             for spelling in expand(word)
         }
         plain = [w for words in money["currencies"].values() for w in words]
+        # Words for many units of a currency at once: "500 contos" are 500 000 escudos.
+        self._times: dict[str, int] = {}
+        for code, larger in money.get("larger", {}).items():
+            for word, times in larger.items():
+                plain.append(word)
+                for spelling in expand(word):
+                    self._currencies[fold(spelling)] = code
+                    self._times[fold(spelling)] = times
         self._scales = {
             fold(spelling): int(power)
             for power, words in money.get("scales", {}).items()
@@ -187,15 +211,17 @@ class ValueReader:
         loose = [w for w in plain if len(w) > 3]
         either = rf"(?:{any_of(exact)}|(?i:{any_of(loose)}))"
         self._after = re.compile(rf"(?:\s{{1,4}}(?i:{of}))?\s{{0,4}}({either})")
-        self._before = re.compile(rf"(?<!\w)({any_of(exact)}|(?i:{any_of(loose)}))\s{{0,3}}\Z")
+        self._before = re.compile(rf"(?<![\w.])({any_of(exact)}|(?i:{any_of(loose)}))\s{{0,3}}\Z")
         self._cents = re.compile(
             rf"(?:\s{{1,4}}(?:{link}))?\s{{1,4}}(\d{{1,2}}|[^\W\d_]+)\s{{1,4}}(?:{cents})", re.I
         )
+        self._not_before = self._language.compile(money.get("not_before", "(?!)"))
+        self._not_after = self._language.compile(money.get("not_after", "(?!)"))
         self._bare_cents = re.compile(rf"\s{{1,4}}(?:{cents})", re.IGNORECASE)
         self._infix = {fold(k): v for k, v in money.get("infix", {}).items()}
         marks = "".join(re.escape(k) for k in self._infix)
         self._infixed = (
-            re.compile(rf"(?<![\w.,])(\d{{1,3}}(?:[. ]\d{{3}})*|\d+)\s?([{marks}])\s?(\d\d)(?!\d)")
+            re.compile(rf"(?<![\w.,])(\d{{1,3}}(?:[. ]\d{{3}}){{0,6}}|\d{{1,18}})\s?([{marks}])\s?(\d\d)(?!\d)")
             if marks
             else None
         )
@@ -230,7 +256,10 @@ class ValueReader:
             end = scale.end()
         if after := self._after.match(text, end):
             code = self._currencies[fold(after[1])]
+            amount *= self._times.get(fold(after[1]), 1)
             end = after.end()
+            if self._not_after.match(text, end) or self._not_before.search(text, max(0, start - 12), start):
+                return  # "Arrêt n° 459 FS-B" is no sum in Swiss francs
             if cents := self._cents.match(text, end):
                 part = self._small(cents[1])
                 if part is not None:

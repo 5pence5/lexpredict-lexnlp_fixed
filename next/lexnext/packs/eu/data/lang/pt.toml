@@ -1,0 +1,1727 @@
+# European Portuguese. README.md in the pack explains every field.
+# Spellings from before and after the reform of 1990 are both listed.
+# Brazilian text would need its own file: see the end of SOURCES-pt.md.
+
+[language]
+name = "Portuguese"
+country = "pt"
+
+[macros]
+no = '(?:n\.? ?[º°ª]\.?s?\.?|n\.?os?\.?(?!\w)|n\.ºs|n\.(?!\w)|números?(?!\w)|nr\.?(?!\w))'
+daymonth = '(?:\d{1,2} ?[/.-] ?\d{1,2}(?:[/.-](?:\d{4}|\d{2}))?(?!\d)|\d{1,2}(?:\.?[º°])? (?:de )?<month>(?: (?:de |do ano de )?\d{4})?)'
+actnumber = '(?P<number>\d{1,4}(?:-[A-Z]{1,2})?)/(?P<year>(?P<recent>199[1-9]|20\d\d|9[1-9]|[0-3]\d(?!\d))|1[89]\d\d|\d\d)(?![\d/]|[.-]\w)'
+regionnumber = '(?P<number>\d{1,4}(?:-[A-Z]{1,2})?)/(?P<year>(?P<recent>199[1-9]|20\d\d|9[1-9]|[0-3]\d(?!\d))|19\d\d|\d\d)/(?P<region>[AM])(?!\w)'
+dated = '(?:,? ?(?:de|em) (?P<date><daymonth>))?'
+acordao = '(?:ac[óo]rd[ãa]os?|acs?\.|acs?(?!\w)|aresto|sentenças?|decis(?:ão|ões)(?: (?:sumárias?|singular))?)'
+section = '(?:,? ?[(-]? ?\d{1,2}\.? ?[ªº°a]?\.? ?Sec(?:ção|\.)(?: (?:cível|criminal|social))?\)?)?'
+proc = '(?:proc(?:essos?|\.?s?[º°.]|s?)(?!\w)\.?|p\.|rec(?:ursos?|\.)|revistas?|apelaç(?:ão|ões)|agravo|incidente)(?: (?:de revista|de apelação|JP))?'
+docket = '(?:\d{1,7}/\d{2,4}(?!\d)(?:\.\d{1,2} ?[A-Z][A-Z0-9]{2,9}(?!\w))?(?:[.-][A-Z0-9]{1,12}(?![\wª])){0,6}|\d{2}[A-Z]\d{3,5}(?!\w)|\d{4,7}(?![\w/]|\.\d)|\d{2,3} \d{3}(?![\w/]))'
+when = '[\s,:–—-]{1,5}(?:\(?(?:proferid[oa]s?|datad[oa]s?|prolatad[oa]s?|publicad[oa]s?) )?(?:(?:em|de|do dia|no dia|a|aos|dos dias) )?(?:dia )?\(?(?P<date><date>)\)?<section>'
+tail = '(?:(?:[^\d;]{0,110}?(?<!\w)<proc>(?: ?<no>)?:?\s{0,3}|[,\s(–—-]{1,5})(?P<docket><docket>))?'
+which = '(?P<what>Código|Constituição|Regulamento|Estatuto|Portaria|Diretiva|Directiva|Regime|Tratado|Convenção|Carta)'
+plainact = '(?:diploma(?: legal)?|lei|decreto[- ]lei|decreto|DL|compêndio normativo)'
+said = '(?:mesm|referid|citad|aludid|mencionad|supracitad|supra citad|indicad|sobredit|dit|mencionad)[oa]s?'
+place = '<capital>[\w\x27’-]*(?:(?:[\x20-]|\s{1,2}(?:de|do|da|dos|das)\s{1,2})<capital>[\w\x27’-]*){0,3}'
+
+[ordinals]
+1 = ["primeir(a|o)", "1.ª", "1ª", "1.º", "1º", "1.°", "1°", "1.a"]
+2 = ["segund(a|o)", "2.ª", "2ª", "2.º", "2º", "2.°", "2°", "2.a"]
+3 = ["terceir(a|o)", "3.ª", "3ª", "3.º", "3º", "3.°", "3°", "3.a"]
+4 = ["quart(a|o)", "4.ª", "4ª", "4.º", "4º", "4.°", "4°"]
+5 = ["quint(a|o)", "5.ª", "5ª", "5.º", "5º", "5.°", "5°"]
+6 = ["sext(a|o)", "6.ª", "6ª", "6.º", "6º", "6.°", "6°"]
+7 = ["sétim(a|o)", "7.ª", "7ª", "7.º", "7º"]
+8 = ["oitav(a|o)", "8.ª", "8ª", "8.º", "8º"]
+9 = ["non(a|o)", "9.ª", "9ª", "9.º", "9º"]
+10 = ["décim(a|o)", "10.ª", "10ª", "10.º", "10º"]
+
+# ---------------------------------------------------------------- numbers, money, dates
+
+[numbers]
+decimal = ","
+groups = [".", " "]
+links = ["e"]
+articles = ["um", "uma", "uns", "umas"]
+
+[numbers.words]
+0 = ["zero"]
+1 = ["um", "uma"]
+2 = ["dois", "duas"]
+3 = ["três", "tres"]
+4 = ["quatro"]
+5 = ["cinco"]
+6 = ["seis"]
+7 = ["sete"]
+8 = ["oito"]
+9 = ["nove"]
+10 = ["dez"]
+11 = ["onze"]
+12 = ["doze"]
+13 = ["treze"]
+14 = ["catorze", "quatorze"]
+15 = ["quinze"]
+16 = ["dezasseis", "dezesseis"]
+17 = ["dezassete", "dezessete"]
+18 = ["dezoito"]
+19 = ["dezanove", "dezenove"]
+20 = ["vinte"]
+30 = ["trinta"]
+40 = ["quarenta"]
+50 = ["cinquenta", "cinqüenta"]
+60 = ["sessenta"]
+70 = ["setenta"]
+80 = ["oitenta"]
+90 = ["noventa"]
+100 = ["cem", "cento"]
+200 = ["duzent(o|a)s"]
+300 = ["trezent(o|a)s"]
+400 = ["quatrocent(o|a)s"]
+500 = ["quinhent(o|a)s"]
+600 = ["seiscent(o|a)s"]
+700 = ["setecent(o|a)s"]
+800 = ["oitocent(o|a)s"]
+900 = ["novecent(o|a)s"]
+
+[numbers.multipliers]
+1000 = ["mil"]
+1000000 = ["milhão", "milhões"]
+1000000000000 = ["bilião", "biliões"]
+
+[money]
+of = ["de"]
+cents = ["cêntimo(|s)", "cent(|s)", "centavo(|s)"]
+cents_link = ["e"]
+infix = { "$" = "PTE" }
+
+[money.larger]
+PTE = { "conto(|s)" = 1000, "conto(|s) de réis" = 1000 }
+
+[money.currencies]
+EUR = ["euro(|s)", "EUR", "€", "Eur", "Euros", "eur"]
+PTE = ["escudo(|s)", "PTE", "Esc.", "esc.", "ESC."]
+USD = ["USD", "US$", "$", "dólar(|es)", "dólar(|es) norte-americano(|s)", "dólar(|es) americano(|s)", "dólar(|es) dos Estados Unidos"]
+GBP = ["GBP", "£", "libra(|s) esterlina(|s)", "libra(|s)"]
+CHF = ["CHF", "franco(|s) suíço(|s)"]
+FRF = ["FRF", "franco(|s) francês", "franco(|s) franceses"]
+DEM = ["DEM", "marco(|s) alem(ão|ães)"]
+ESP = ["ESP", "peseta(|s)"]
+BRL = ["BRL", "R$", "rea(l|is)( brasileiro| brasileiros)"]
+MOP = ["MOP", "pataca(|s)"]
+AOA = ["AOA", "kwanza(|s)"]
+MZN = ["MZN", "metica(l|is)"]
+CVE = ["CVE", "escudo(|s) cabo-verdiano(|s)"]
+JPY = ["JPY", "iene(|s)"]
+SEK = ["SEK"]
+DKK = ["DKK"]
+NOK = ["NOK"]
+PLN = ["PLN", "zloty(|s)"]
+
+[money.scales]
+3 = ["mil", "milhar(|es) de"]
+6 = ["milhão", "milhões", "M"]
+9 = ["mil milhões", "MM"]
+12 = ["bilião", "biliões"]
+
+[percent]
+words = ["por cento", "p. cento", "pontos percentuais", "p.p."]
+
+[dates]
+place_words = "de|do|da|dos|das"
+months = [
+  ["janeiro", "jan.", "jan"], ["fevereiro", "fev.", "fev"], ["março", "marco", "mar.", "mar"], ["abril", "abr.", "abr"],
+  ["maio", "mai.", "mai"], ["junho", "jun.", "jun"], ["julho", "jul.", "jul"], ["agosto", "ago.", "ago"],
+  ["setembro", "set.", "set"], ["outubro", "out.", "out"], ["novembro", "nov.", "nov"], ["dezembro", "dez.", "dez"],
+]
+written = [
+  '\d{1,2}(?:\.?[º°])?(?: de)? <month>(?: de| do ano de)? ?\d{4}',
+  '\d{1,2}(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\d{4}',
+]
+patterns = [
+  '(?<![\w.,/-])(?P<day>\d{1,2})(?:\.?[º°])?(?: (?:dias )?(?:de|do mês de))? (?P<month><month>)(?:,? (?:de|do ano de|do ano))? (?P<year>\d{4})(?![\w$€]|[.,]\d)',
+  '(?<![\w/])(?P<day>\d{1,2})(?P<month>jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(?P<year>\d{4})(?!\w)',
+  '(?<!\w)(?P<day>um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quinze|dezasseis|dezassete|dezoito|dezanove|vinte(?: e (?:um|dois|três|quatro|cinco|seis|sete|oito|nove))?|trinta(?: e um)?|primeiro)(?: dias?)?(?: do mês)? de (?P<month><month>)(?: de| do ano de) (?P<year_words>dois mil(?!\w)|mil,? (?:e )?(?:nove|oito|sete)centos)',
+  '(?<![\w/-])(?P<month>janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?: de| do ano de)? (?P<year>(?:1[6-9]|20)\d\d)(?![\w$€]|[.,]\d)',
+]
+
+# ---------------------------------------------------------------- provisions
+
+[provisions]
+strip = '.:º°ª"«»“”‘’'
+trim = '''^(?i:n)[^\d]{1,5}(?=\d)|(?<=\d)\.?o(?!\w)'''
+separator = '(?:\[\d{1,3}\] ?)?(?:(?:,|;)? ?(?:e ainda|bem como|assim como|e|ou|quer|nem)(?!\w)(?: (?:ainda|também|n[oa]s?|d[oa]s?|[oa]s?|pel[oa]s?|aos?)(?!\w)(?! ?\)))?|\.?[,;](?: (?:n[oa]s?|d[oa]s?|os?|as|pel[oa]s?|aos?)(?!\w)(?! ?\)))?|/)'
+weak_separator = ','
+range = '(?:até ao?|até|a|ao|à)(?![\w)])|[-–—]'
+joiner = '(?:,? ?(?:conjugad[oa]s?|em conjugação|combinad[oa]s?|em articulação|articulad[oa]s?|em combinação) com)(?: (?:o disposto )?(?:n?[oa]s?|d[oa]s?)(?!\w))?'
+following = '(?:(?:e|a) )?(?:ss\.?|segs?\.?|seguintes?)(?!\w)|,? ?a contr[áa]rio(?: sensu)?(?!\w)'
+outward = '(?:,? ?(?:d[oae]s?|dest[ea]|dess[ea]|daquel[ea])(?!\w)(?: <said>(?!\w))?|)'
+link = '(?:,? ?(?:(?:e|a) )?(?:ss\.?|segs?\.?|seguintes?)(?!\w)|,? ?a contr[áa]rio(?: sensu)?(?!\w))?(?:,? ?(?:anex[oa]s?|constantes?)(?!\w))?(?:,? ?(?:todos|todas|ambos|ambas)(?!\w))?(?: ?\(?corpo\)?)?(?:,? ?\(?(?:d[oae]s?|n[oa]s?|a[os]{0,2}|à|pel[oa]|dest[ea]|dess[ea]|daquel[ea])(?!\w))?(?: (?:então|nov[oa]|antig[oa]|a[c]?tual|anterior|velh[oa]|vigente|revogad[oa]|<said>|respe[c]?tiv[oa]|já|supra|próprio)(?!\w)){0,3}(?: (?:Regime|Regulamento|Estatuto|Lei|Diploma|Anexo)s?(?!\w)[^.;()\d]{0,130}?,? (?:aprovad|anex|constante|publicad|instituíd|estabelecid|previst)[oa]?s? (?:em anexo )?(?:pel[oa]|à|ao|d[oa]|n[oa])(?!\w))?'
+link_back = '[\s,:()\[\]–—-]{1,8}'
+not_law_after = '(?:,? ?(?:d[oae]s?|n[oa]s?|daquel[ea]|dess[ea]|dest[ea]) (?:<said> |douta |su[ao]s? |seus? |mesm[oa] )?(?:petição(?: inicial)?|p\.? ?i\.?(?!\w)|contestaç(?:ão|ões)|contesta(?!\w)|réplica|tréplica|requerimentos?(?: inicial| executivo| inicial executivo| de .{1,30})?|r\.? ?i\.?(?!\w)|articulados?|base instrutória|b\.? ?i\.?(?!\w)|matriz|oposição|reconvenção|douto articulado|acusação|questionário|alegações|embargos|factos provados|matéria (?:de facto|dada|assente|provada)|motivação|conclusões|resposta)(?!\w))'
+not_law_before = '(?:matri(?:z|zes|cial|ciais)(?!\w)[^.;\n]{0,60}|inscrit[oa]s?(?!\w)[^.;\n]{0,60}(?:sob|com)(?!\w)[^.;\n]{0,8}|descrit[oa]s?(?!\w)[^.;\n]{0,40}sob(?!\w)[^.;\n]{0,8})'
+unknown_law = '(?:[A-Z]{3,9}|(?:[A-Z]\.){3,7})(?![\w-])(?<!III)(?<!VII)(?<!VIII)(?<!XII)(?<!XIII)'
+foreign_law = '(?i:(?:c[óo]digo|constituição|lei)(?: [a-zà-ÿ]{2,14}){1,4} (?:espanhol|italian[oa]|alem(?:ão|ã)|frances|francês|francesa|suíç[oa]|brasileir[oa]|belga|holand[êe]sa?|ingl[êe]sa?|angolan[oa]|moçambican[oa]))(?!\w)'
+
+[[provisions.unit]]
+name = "annex"
+words = ["anexo(|s)", "tabela(|s)"]
+plural = ["anexos", "tabelas"]
+patterns = ['(?:<no> ?)?[IVXLC]{1,7}(?:-[A-Z])?(?![\w’\x27])', '\d{1,2}(?![\w/.])', '[A-H](?![\w\x27’.])']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "book"
+words = ["livro(|s)"]
+plural = ["livros"]
+patterns = ['[IVXLC]{1,7}(?!\w)', 'primeiro(?!\w)', 'segundo(?!\w)', 'terceiro(?!\w)', 'quarto(?!\w)', 'quinto(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "title"
+words = ["título(|s)"]
+plural = ["títulos"]
+patterns = ['[IVXLC]{1,7}(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "chapter"
+words = ["capítulo(|s)"]
+plural = ["capítulos"]
+patterns = ['[IVXLC]{1,7}(?!\w)', '\d{1,2}(?:\.?[º°])?(?![\w.])']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "section"
+words = ["secção", "secções", "seção"]
+plural = ["secções"]
+patterns = ['[IVXLC]{1,7}(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "subsection"
+words = ["subsecção", "subsecções"]
+plural = ["subsecções"]
+patterns = ['[IVXLC]{1,7}(?!\w)']
+shapes = []
+
+[[provisions.unit]]
+name = "article"
+words = ["artigo(|s)", "art.", "arts.", "art.º(|s)", "art.°(|s)", "art.os", "artº(|s)", "art°(|s)", "arts.º", "arts.°", "artsº", "arts°", "artº.", "artºs.", "art°.", "art", "arts", "artgs.", "artg.", "artgº", "artgºs", "artigº", "artigos."]
+plural = ["artigos", "arts.", "arts", "art.ºs", "art.°s", "art.os", "artºs", "art°s", "arts.º", "arts.°", "artsº", "arts°", "artºs.", "artgs.", "artgºs", "artigos."]
+patterns = ['(?:: ?)?(?:<no> ?)?(?:\d{1,2}\.\d{3}|\d{1,4})(?!\d)(?:\.? ?[º°ª]|\.o(?!\w)|o(?!\w))?(?:-[A-Z]{1,2}(?!\w))?', '(?:único|unico|ÚNICO)(?!\w)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "recital"
+words = ["considerando(|s)"]
+plural = ["considerandos"]
+patterns = ['(?:<no> ?)?\d{1,3}(?:\.?[º°])?(?![\w.])', '\(\d{1,3}\)']
+shapes = []
+opens = true
+
+[[provisions.unit]]
+name = "paragraph"
+words = ["n.º", "n.°", "nº", "n°", "n.o", "n.ª", "n.", "n º", "n. º", "nº.", "n°.", "nr.", "número", "n.ºs", "n.°s", "n.os", "nºs", "n°s", "nos.", "nºs.", "nºs .", "números", "ns.º", "nsº", "n.s", "§", "§§", "parágrafo(|s)"]
+plural = ["n.ºs", "n.°s", "n.os", "nºs", "n°s", "nos.", "nºs.", "números", "ns.º", "nsº", "n.s", "§§", "parágrafos"]
+patterns = ['\d{1,3}(?!\d|/\d|[.,]\d|\.?[º°])(?:-[A-Z](?!\w))?', 'único(?!\w)', '[IVX]{1,4}(?![\w.\x27’])']
+shapes = []
+
+[[provisions.unit]]
+name = "letter"
+words = ["alínea(|s)", "alinea(|s)", "al.", "als.", "alín.", "al.ª", "al.(ª|s)", "al", "als", "alª", "alªs"]
+plural = ["alíneas", "alineas", "als.", "als"]
+patterns = ['["“«\x27‘]?[a-z]{1,2} ?["”»\x27’]?\)', '[A-Z]{1,2}\)', '["“«\x27‘][a-z]{1,2}["”»\x27’]', '[a-z]{1,2}(?![\w\x27’]|\.\w)', '[A-Z](?![\w\x27’.])']
+shapes = []
+
+[[provisions.unit]]
+name = "indent"
+words = ["subalínea(|s)", "subalinea(|s)", "subal.", "sub-alínea(|s)", "ponto(|s)", "travessão"]
+plural = ["subalíneas", "subalineas", "sub-alíneas", "pontos"]
+patterns = ['["“«]?[ivx]{1,6}["”»]?\)', '[ivx]{1,6}(?![\w\x27’])', '[a-z]\)', '\d{1,2}(?:\.\d{1,2}){0,3}\)?(?![\w/])', '\d{1,2}\.?[º°]']
+shapes = ["roman"]
+
+[[provisions.unit]]
+name = "subparagraph"
+words = ["parte", "segmento", "parágrafo"]
+patterns = ['(?!)']
+shapes = []
+ordinal_before = true
+value = "{} parte"
+
+[[provisions.unit]]
+name = "sentence"
+words = ["período", "frase"]
+patterns = ['(?!)']
+shapes = []
+ordinal_before = true
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '[\x20]?/[\x20]?(\d{1,2})(?:\.?[º°])?(?![\d/])'
+
+[[provisions.tight]]
+after = "article"
+unit = "paragraph"
+pattern = '(?<=[º°])-(\d{1,2})(?![\w/.º°-])'
+
+[[provisions.tight]]
+after = "article"
+unit = "letter"
+pattern = '[\x20]?[,/]?[\x20]?([a-z]{1,2})\)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "letter"
+pattern = '[\x20]?[,/]?[\x20]?([a-z]{1,2})\)'
+
+[[provisions.tight]]
+after = "paragraph"
+unit = "letter"
+pattern = '/([a-z])(?!\w)'
+
+[pointing]
+own = '(?:d?[oae]s? |n[oa] |dest[ea] )?(?:presente(?: <plainact>| <which>| contrato| acordo| anexo)|(?:dest[ea]|nest[ea]) (?:contrato|acordo|protocolo))(?!\w)'
+same = '(?:(?:d?[oae]s?|n?[oa]s?|a[os]|à|pel[oa]) )?<said> (?:<which>|<plainact>)(?!\w)(?! ?(?:<no>|\d|<capital>|(?:de|do|da|dos|das) <capital>))|(?:d|n)?(?:est|ess|aquel)[ea] (?:(?:último|mesmo) )?(?:(?P<what_b>Código|Regulamento|Estatuto|Portaria|Diretiva|Directiva|Regime)|<plainact>)(?!\w)(?! ?(?:<no>|\d|(?:de|do|da|dos|das) <capital>))|(?:d?[oa]|n[oa]) (?:(?P<what_c>Código|Regulamento|Estatuto|Portaria|Diretiva|Directiva)|<plainact>) (?:<said>|em (?:causa|apreço|referência))(?!\w)'
+law_word = '(?i:Código|Lei|Regime|Regulamento|Regimento|Estatuto|Decreto|Tratado|Convenção|Constituição|Carta|Novo|Nova|Diretiva|Directiva)'
+alias_form = '(?!(?:CE|CEE|EUA|TC|TCAN|TCAS|TR[LPCGE]|CSM|DR|DGCI|RAM|RAA|NATO|OE|RL|EPE|CRL|EM|ACE|DGRSP|CTT|CGD|CGA|DRE|CEJ|CGTP|EDP)$)(?:N?[CLREDT]|OE)[\w./-]*'
+alias_reach = 120
+alias = '''\((?:(?:a seguir|doravante|de ora em diante|adiante|abreviadamente|também|designad[oa]|denominad[oa]|por|apenas|simplesmente|referid[oa]|como|ou|,|:)[\s,:]{0,3}){0,6}(?:[oa] )?["“”«](?:[oa] )?(?P<alias>[A-Z][\w-]{1,15})["“”»]'''
+amending = '(?:alterad[oa]|modificad[oa]|revogad[oa]|republicad[oa]|na reda[c]?ção (?:que lhe foi )?dada)s? (?:por último )?pel[oa] '
+
+# ---------------------------------------------------------------- EU law
+
+[eu]
+communities = ["UE", "CE", "CEE", "CECA", "Euratom", "EURATOM", "CEEA", "JAI", "PESC"]
+number = '(?:<no>)'
+and = '(?:e|ou|bem como|assim como)'
+issuer = '(?:do Conselho|do Parlamento Europeu e do Conselho|da Comissão|do Banco Central Europeu|do BCE)'
+
+[eu.words]
+R = ["Regulamento(|s)(| de Execução| Delegado| Delegados)", "Reg."]
+L = ["Dire(|c)tiva(|s)(| de Execução| Delegada| Delegadas| Quadro|-Quadro)", "Dir."]
+D = ["Decisão(| de Execução| Delegada| Quadro|-Quadro)", "Decisões(| de Execução| Delegadas| Quadro|-Quadro)"]
+H = ["Recomendação", "Recomendações"]
+
+[eu_cases]
+prefix = '(?:n[oa]s? )?(?:proc(?:essos?|s?\.)(?: apensos)?|processos? apensos?)(?: <no>)?'
+pinpoint = 'n\.? ?[º°o]s?\.?|n\.ºs|pontos?|considerandos?|§§?'
+lead = '<acordao>(?: (?:do Tribunal(?: (?:de Justiça|Geral|de Primeira Instância))?(?: da União Europeia| das Comunidades Europeias)?|d[oe] TJUE|d[oe] TJCE|TJUE|TJCE|TJ)(?: \([^()\n]{1,40}\))?)?,?(?: (?:de|proferido em|datado de))? <date>,?(?: [^;\n]{0,160}?)?[ ,(]{0,3}(?:n[oa]s? )?'
+joined = 'apensos'
+range = 'a|[-–]'
+
+# ---------------------------------------------------------------- courts and cases
+
+[chambers]
+before = '(?P<chamber>\d{1,2}\.?[ªº°] ?(?:Sec(?:ção|\.)|Subsecção|Juízo|Vara)(?: (?:Cível|Criminal|Social|do Contencioso Administrativo|do Contencioso Tributário|de Competência (?:Genérica|Especializada(?: Cível| Criminal)?)|do Trabalho|de Execução))?|Plenário|Pleno(?: da Secção(?: do (?:CA|Contencioso Administrativo|CT|Contencioso Tributário))?)?) (?:d[oa]|deste|desta) '
+after = '(?P<chamber>(?:,| -| –)? ?\(?(?:\d{1,2}\.?[ªº°] ?(?:Sec(?:ção|\.)|Subsecção|Juízo|Vara|Unidade Orgânica)|Juízo (?:Local|Central|de Competência Genérica|do Trabalho|do Comércio|de Família e Menores|de Execução))(?: (?:Cível|Criminal|Social|Genérica|do Trabalho))?(?: de <place>)?\)?)'
+
+[[court]]
+id = "stj"
+name = "Supremo Tribunal de Justiça"
+names = ["Supremo Tribunal de Justiça", "Sup. Trib. de Justiça", "Supremo Tribunal Justiça"]
+abbr = ["STJ", "S.T.J.", "S.T.J"]
+
+[[court]]
+id = "sta"
+name = "Supremo Tribunal Administrativo"
+names = ["Supremo Tribunal Administrativo"]
+abbr = ["STA", "S.T.A.", "S.T.A"]
+
+[[court]]
+id = "tc"
+name = "Tribunal Constitucional"
+names = ["Tribunal Constitucional", "Trib. Constitucional", "Trib. Const."]
+abbr = ["TC", "T.C.", "T. C.", "T. Constitucional"]
+
+[[court]]
+id = "tcontas"
+name = "Tribunal de Contas"
+names = ["Tribunal de Contas"]
+abbr = ["TdC"]
+
+[[court]]
+id = "tconflitos"
+name = "Tribunal dos Conflitos"
+names = ["Tribunal dos Conflitos", "Tribunal de Conflitos"]
+abbr = []
+
+[[court]]
+id = "stm"
+name = "Supremo Tribunal Militar"
+names = ["Supremo Tribunal Militar"]
+abbr = []
+
+[[court]]
+id = "trl"
+name = "Tribunal da Relação de Lisboa"
+names = ["Tribunal da Relação de Lisboa", "Tribunal Relação de Lisboa", "Trib. da Relação de Lisboa", "Relação de Lisboa", "Rel. de Lisboa", "Rel. Lisboa", "Rel.Lisboa", "R. Lisboa", "R.Lisboa", "T.R. Lisboa", "T.R.Lisboa", "T. R. Lisboa", "TR Lisboa", "Trib. Rel. Lisboa", "Trib. Rel. de Lisboa"]
+abbr = ["TRL", "T.R.L.", "T.R.L", "T. R. L."]
+
+[[court]]
+id = "trp"
+name = "Tribunal da Relação do Porto"
+names = ["Tribunal da Relação do Porto", "Tribunal da Relação de Porto", "Trib. da Relação do Porto", "Relação do Porto", "Rel. do Porto", "Rel. Porto", "Rel.Porto", "R. Porto", "R.Porto", "T.R. Porto", "T.R.Porto", "T. R. Porto", "TR Porto", "Trib. Rel. Porto", "Trib. Rel. do Porto"]
+abbr = ["TRP", "T.R.P.", "T.R.P", "T. R. P."]
+
+[[court]]
+id = "trc"
+name = "Tribunal da Relação de Coimbra"
+names = ["Tribunal da Relação de Coimbra", "Tribunal Relação de Coimbra", "Trib. da Relação de Coimbra", "Relação de Coimbra", "Rel. de Coimbra", "Rel. Coimbra", "Rel.Coimbra", "R. Coimbra", "R.Coimbra", "T.R. Coimbra", "T.R.Coimbra", "T. R. Coimbra", "TR Coimbra", "Trib. Rel. Coimbra", "Trib. Rel. de Coimbra"]
+abbr = ["TRC", "T.R.C.", "T.R.C", "T. R. C."]
+
+[[court]]
+id = "trg"
+name = "Tribunal da Relação de Guimarães"
+names = ["Tribunal da Relação de Guimarães", "Tribunal Relação de Guimarães", "Trib. da Relação de Guimarães", "Relação de Guimarães", "Rel. de Guimarães", "Rel. Guimarães", "Rel.Guimarães", "R. Guimarães", "R.Guimarães", "T.R. Guimarães", "T.R.Guimarães", "T. R. Guimarães", "TR Guimarães", "Trib. Rel. Guimarães", "Trib. Rel. de Guimarães"]
+abbr = ["TRG", "T.R.G.", "T.R.G", "T. R. G."]
+
+[[court]]
+id = "tre"
+name = "Tribunal da Relação de Évora"
+names = ["Tribunal da Relação de Évora", "Tribunal Relação de Évora", "Trib. da Relação de Évora", "Relação de Évora", "Rel. de Évora", "Rel. Évora", "Rel.Évora", "R. Évora", "R.Évora", "T.R. Évora", "T.R.Évora", "T. R. Évora", "TR Évora", "Trib. Rel. Évora", "Trib. Rel. de Évora", "Tribunal da Relação de Evora", "Tribunal Relação de Evora", "Trib. da Relação de Evora", "Relação de Evora", "Rel. de Evora", "Rel. Evora", "Rel.Evora", "R. Evora", "R.Evora", "T.R. Evora", "T.R.Evora", "T. R. Evora", "TR Evora", "Trib. Rel. Evora", "Trib. Rel. de Evora"]
+abbr = ["TRE", "T.R.E.", "T.R.E", "T. R. E."]
+
+[[court]]
+id = "tcas"
+name = "Tribunal Central Administrativo Sul"
+names = ["Tribunal Central Administrativo Sul", "Tribunal Central Administrativo do Sul", "Tribunal Central Administrativo - Sul"]
+abbr = ["TCAS", "TCA Sul", "TCA-Sul", "TCA do Sul", "T.C.A. Sul", "T.C.A.S."]
+
+[[court]]
+id = "tcan"
+name = "Tribunal Central Administrativo Norte"
+names = ["Tribunal Central Administrativo Norte", "Tribunal Central Administrativo do Norte", "Tribunal Central Administrativo - Norte"]
+abbr = ["TCAN", "TCA Norte", "TCA-Norte", "TCA do Norte", "T.C.A. Norte", "T.C.A.N."]
+
+[[court]]
+id = "tca"
+name = "Tribunal Central Administrativo"
+names = ["Tribunal Central Administrativo"]
+abbr = ["TCA"]
+
+[[court]]
+id = "tcrs"
+name = "Tribunal da Concorrência, Regulação e Supervisão"
+names = ["Tribunal da Concorrência, Regulação e Supervisão"]
+abbr = ["TCRS"]
+
+[[court]]
+id = "tpi"
+name = "Tribunal da Propriedade Intelectual"
+names = ["Tribunal da Propriedade Intelectual"]
+abbr = []
+
+[[court]]
+id = "tcic"
+name = "Tribunal Central de Instrução Criminal"
+names = ["Tribunal Central de Instrução Criminal"]
+abbr = ["TCIC"]
+
+[[court]]
+id = "tmaritimo-lisboa"
+name = "Tribunal Marítimo de Lisboa"
+names = ["Tribunal Marítimo de Lisboa"]
+abbr = []
+
+[[court]]
+id = "caad"
+name = "Centro de Arbitragem Administrativa"
+names = ["Centro de Arbitragem Administrativa", "Tribunal Arbitral do CAAD"]
+abbr = ["CAAD"]
+
+[[court]]
+id = "tad"
+name = "Tribunal Arbitral do Desporto"
+names = ["Tribunal Arbitral do Desporto"]
+abbr = []
+
+[[court]]
+id = "cjeu"
+name = "Tribunal de Justiça da União Europeia"
+names = ["Tribunal de Justiça da União Europeia", "Tribunal de Justiça das Comunidades Europeias", "Tribunal de Justiça das Comunidades", "Tribunal de Justiça da UE", "Tribunal de Justiça"]
+abbr = ["TJUE", "TJCE", "T.J.U.E.", "T.J.C.E."]
+
+[[court]]
+id = "eugc"
+name = "Tribunal Geral da União Europeia"
+names = ["Tribunal Geral da União Europeia", "Tribunal de Primeira Instância das Comunidades Europeias", "Tribunal Geral da UE"]
+abbr = ["TGUE"]
+
+[[court]]
+id = "ecthr"
+name = "Tribunal Europeu dos Direitos do Homem"
+names = ["Tribunal Europeu dos Direitos do Homem", "Tribunal Europeu dos Direitos Humanos"]
+abbr = ["TEDH", "T.E.D.H."]
+
+[[court]]
+id = "tj"
+name = "Tribunal Judicial"
+names = ["Tribunal Judicial", "Tribunal da Comarca", "Tribunal de Comarca", "Tribunal da comarca", "Trib. Jud.", "T.J.", "TJ", "Tribunal Cível da Comarca", "Tribunal Criminal da Comarca", "Tribunal Cível", "Tribunal Criminal"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tcirculo"
+name = "Tribunal de Círculo"
+names = ["Tribunal de Círculo", "Tribunal do Círculo", "Tribunal Judicial do Círculo"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tt"
+name = "Tribunal do Trabalho"
+names = ["Tribunal do Trabalho", "Tribunal de Trabalho"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tfm"
+name = "Tribunal de Família e Menores"
+names = ["Tribunal de Família e Menores", "Tribunal de Família e de Menores", "Tribunal de Família", "Tribunal de Menores"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tcom"
+name = "Tribunal de Comércio"
+names = ["Tribunal de Comércio", "Tribunal do Comércio"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tep"
+name = "Tribunal de Execução das Penas"
+names = ["Tribunal de Execução das Penas", "Tribunal de Execução de Penas", "TEP"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tic"
+name = "Tribunal de Instrução Criminal"
+names = ["Tribunal de Instrução Criminal", "TIC"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "taf"
+name = "Tribunal Administrativo e Fiscal"
+names = ["Tribunal Administrativo e Fiscal", "Tribunal Administrativo e Tributário", "TAF"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "tac"
+name = "Tribunal Administrativo de Círculo"
+names = ["Tribunal Administrativo de Círculo", "Tribunal Administrativo do Círculo", "TAC"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "ttrib"
+name = "Tribunal Tributário"
+names = ["Tribunal Tributário", "Tribunal Tributário de 1.ª Instância", "Tribunal Tributário de 1ª Instância"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "jp"
+name = "Julgado de Paz"
+names = ["Julgado de Paz", "Julgado de Paz do Agrupamento de Concelhos", "Julgado de Paz do Concelho", "JP"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "varas"
+name = "Varas"
+names = ["Varas Cíveis", "Varas Criminais", "Juízos Cíveis", "Juízos Criminais", "Juízos de Execução", "Juízos do Trabalho", "Varas Mistas", "Juízos de Pequena Instância Cível", "Juízos de Pequena Instância Criminal"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "juizo"
+name = "Juízo"
+names = ["Juízo (Central|Local) (Cível|Criminal)", "Juízo Central Cível e Criminal", "Juízo de Família e Menores", "Juízo do Trabalho", "Juízo de Comércio", "Juízo do Comércio", "Juízo de Execução", "Juízo de Instrução Criminal", "Juízo de Competência Genérica", "Juízo Local de Pequena Criminalidade", "Juízo de Proximidade"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[court]]
+id = "relacao"
+name = "Tribunal da Relação"
+names = ["Tribunal da Relação"]
+place = true
+link = '(?:da Comarca |da comarca )?(?:de|do|da|dos|das)'
+
+[[case]]
+name = "pt.tc"
+court = "tc"
+pattern = '(?<!\w)<acordao>(?: d[oe]s?| deste)?(?: Plenário do)? (?:T\.? ?C\.?(?!\w)|(?:Tribunal|Trib\.|T\.) Constitucional),?(?: (?:sob o )?<no>)? ?(?P<number>\d{1,4})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>'
+more = '(?:,|;|,? e)(?: (?:os?|dos?|de|n[oa]s?))?(?: ?<no>)? ?(?P<item>(?P<number>\d{1,4})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>)'
+id = "ptcase:tc/{number}/{year}"
+
+[[case]]
+name = "pt.tc.after"
+court = "tc"
+pattern = '(?<!\w)<acordao>(?: ?<no>)? ?(?P<number>\d{1,4})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>,? (?:do|deste) (?:T\.? ?C\.?(?!\w)|(?:Tribunal|Trib\.|T\.) Constitucional)'
+id = "ptcase:tc/{number}/{year}"
+
+[[case]]
+name = "pt.auj"
+court = "stj"
+pattern = '(?<!\w)(?:<acordao>(?: (?:d[oe]|n[oa]) (?:STJ|Supremo Tribunal de Justiça))?(?:,? (?:de |para )?(?:uniformiza(?:ção|dor(?:es)?)(?: de|da)? jurisprudência|fixa(?:ção|dor(?:es)?) de jurisprudência))|A\.?U\.?J\.?)(?: do (?:STJ|Supremo Tribunal de Justiça))?,?(?: <no>)? ?(?P<number>\d{1,2})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>'
+more = '(?:,|;|,? e)(?: ?<no>)? ?(?P<item>(?P<number>\d{1,2})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>)'
+id = "ptcase:stj/auj/{number}/{year}"
+
+[[case]]
+name = "pt.assento"
+court = "stj"
+pattern = '(?<!\w)Assento(?: do (?:STJ|Supremo Tribunal de Justiça))?(?: <no>)? ?(?P<number>\d{1,2})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>'
+id = "ptcase:stj/assento/{number}/{year}"
+
+[[case]]
+name = "pt.case"
+pattern = '(?<!\w)(?:<acordao>,?(?: (?:d[aeo]s?|dest[ea]|dess[ea]|n[oa]|pel[oa]|proferid[oa] pel[oa]))?(?: (?:mesm[oa]|douto|Venerando|Colendo|já citado|citado))?(?: Tribunal)?,? |(?!<court>,? (?:em|aos?) ))(?P<court><court>)(?:,? citado)?<section><when><tail>'
+more = '(?:,? ?\(?(?:in|publicad[oa]|disponível|BMJ|CJ)(?!\w)[^;\n]{0,90}[;.]?)?\s{0,3}(?:[,;—–-]{1,2}|e(?!\w)|,? ?bem como|,? ?e ainda|[,—–-]{0,2} ?e(?!\w))\s{0,3}(?:[-—–] ?)?(?:(?:os?|dos?|aos?) )?(?:(?:de|em)(?!\w))? ?(?P<item>(?P<date><date>)<section><tail>)'
+id = "ptcase:{court}/{docket}"
+docket_court = { '\.S\d' = "stj" }
+
+[[case]]
+name = "pt.case.docket"
+pattern = '(?<!\w)<acordao>,?(?: (?:d[aeo]s?|dest[ea]|dess[ea]|n[oa]|pel[oa]|proferid[oa] pel[oa]))?(?: (?:mesm[oa]|douto|já citado|citado))? (?P<court><court>)<section>,?(?: ?[(-]?(?:proferid[oa] )?(?:n[oa] )?<proc>:?)?(?: ?<no>)?:? ?(?P<docket><docket>)(?:(?:,| -| –)? ?\(?(?:proferid[oa] |datad[oa] )?(?:de|em)? ?(?P<date><date>))?'
+more = '(?:,|;|,? e)(?: (?:do|no))?(?: ?<proc>)?(?: ?<no>)? ?(?P<item>(?P<docket>\d{1,7}/\d{2,4}(?!\d)(?:\.\d{1,2} ?[A-Z][A-Z0-9]{2,9}(?!\w))?(?:[.-][A-Z0-9]{1,12}(?![\wª])){0,6})(?:,? de (?P<date><date>))?)'
+id = "ptcase:{court}/{docket}"
+
+[[case]]
+name = "pt.case.date"
+pattern = '(?<!\w)<acordao>(?! ?:)<when><tail>(?:,? (?:d[oa]|deste|desta) (?P<court><court>))?'
+more = '(?:,? ?\(?(?:in|publicad[oa]|disponível)(?!\w)[^;\n]{0,90}[;.]?)?\s{0,3}(?:[,;—–-]{1,2}|e(?!\w)|,? ?bem como|,? ?e ainda|[,—–-]{0,2} ?e(?!\w))\s{0,3}(?:[-—–] ?)?(?:(?:os?|dos?|aos?) )?(?:(?:de|em)(?!\w))? ?(?P<item>(?P<date><date>)<section><tail>)'
+id = "ptcase:{court}/{docket}"
+docket_court = { '\.S\d' = "stj", '\.L\d(?:[-.][A-Z0-9]{1,3})?$' = "trl", '\.P\d(?:[-.][A-Z0-9]{1,3})?$' = "trp", '\.C\d(?:[-.][A-Z0-9]{1,3})?$' = "trc", '\.G\d(?:[-.][A-Z0-9]{1,3})?$' = "trg", '\.E\d(?:[-.][A-Z0-9]{1,3})?$' = "tre" }
+score = 0.6
+
+[[case]]
+name = "pt.revista"
+court = "stj"
+pattern = '(?<!\w)Revistas?(?: (?:excepcional|excecional))? ?<no> ?(?P<docket><docket>)(?:<section>,? de (?P<date><date>))?'
+more = '(?:,|;|,? e) ?(?P<item>(?P<docket><docket>)<section>,? de (?P<date><date>))'
+id = "ptcase:stj/{docket}"
+
+[[case]]
+name = "pt.number"
+pattern = '(?<!\w)ac[óo]rd[ãa]os?(?: ?<no>) ?(?P<number>\d{1,4})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>(?:,? d[oa] (?P<court><court>))?'
+more = '(?:,|;|,? e)(?: ?<no>)? ?(?P<item>(?P<number>\d{1,4})/(?P<year>\d{4}|\d{2})(?![\d/]|[.-]\w)<dated>)'
+id = "ptcase:{court}/{number}/{year}"
+score = 0.5
+
+[[case]]
+name = "pt.case.trl"
+court = "trl"
+pattern = '(?<!\w)<acordao>(?: d[ao])? R\.?L\.?(?!\w)<section><when><tail>'
+id = "ptcase:trl/{docket}"
+
+[[case]]
+name = "pt.case.trp"
+court = "trp"
+pattern = '(?<!\w)<acordao>(?: d[ao])? R\.?P\.?(?!\w)<section><when><tail>'
+id = "ptcase:trp/{docket}"
+
+[[case]]
+name = "pt.case.trc"
+court = "trc"
+pattern = '(?<!\w)<acordao>(?: d[ao])? R\.?C\.?(?!\w)<section><when><tail>'
+id = "ptcase:trc/{docket}"
+
+[[case]]
+name = "pt.case.trg"
+court = "trg"
+pattern = '(?<!\w)<acordao>(?: d[ao])? R\.?G\.?(?!\w)<section><when><tail>'
+id = "ptcase:trg/{docket}"
+
+[[case]]
+name = "pt.case.tre"
+court = "tre"
+pattern = '(?<!\w)<acordao>(?: d[ao])? R\.?E\.?(?!\w)<section><when><tail>'
+id = "ptcase:tre/{docket}"
+
+# ---------------------------------------------------------------- laws
+
+# "Decreto-Lei n.º 446/85, de 25 de outubro". The journal has ELI addresses for acts since 1991.
+
+[[act]]
+name = "pt.lei-constitucional"
+rank = "lei-constitucional"
+pattern = '(?<![\w-])(?:Leis? Constituciona(?:l|is)),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:lei-constitucional/{number}/{year}"
+
+[[act]]
+name = "pt.lei-organica"
+rank = "lei-organica"
+pattern = '(?<![\w-])(?:Leis? Orgânicas?),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:lei-organica/{number}/{year}"
+url = "https://data.dre.pt/eli/leiorg/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.lei"
+rank = "lei"
+pattern = '(?<![\w-])(?:Leis?(?:[ -]Quadro)?),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:lei/{number}/{year}"
+url = "https://data.dre.pt/eli/lei/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.dl"
+rank = "dl"
+pattern = '(?<![\w-])(?:(?:Decretos?|Dec\.?|D\.)[- ]{0,2}Leis?|DD?\.? ?L\.?s?(?!\w)|Dec\. ?-? ?L\.),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:dl/{number}/{year}"
+url = "https://data.dre.pt/eli/dec-lei/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.decreto-regional"
+rank = "decreto-regional"
+pattern = '(?<![\w-])(?:(?:Decretos? Legislativos? Regiona(?:l|is)|DLR|Decretos? Regiona(?:l|is))),?(?: ?<no>)? ?<regionnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <regionnumber><dated>'
+id = "ptleg:decreto-regional/{number}/{year}/{region}"
+url = "https://data.dre.pt/eli/declegreg/{number}/{year}/{month}/{day}/{region}/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.decreto-regulamentar-regional"
+rank = "decreto-regulamentar-regional"
+pattern = '(?<![\w-])(?:(?:Decretos? Regulamentar(?:es)? Regiona(?:l|is)|DRR)),?(?: ?<no>)? ?<regionnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <regionnumber><dated>'
+id = "ptleg:decreto-regulamentar-regional/{number}/{year}/{region}"
+url = "https://data.dre.pt/eli/decregulreg/{number}/{year}/{month}/{day}/{region}/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.decreto-regulamentar"
+rank = "decreto-regulamentar"
+pattern = '(?<![\w-])(?:(?:Decretos?|Dec\.) ?(?:Regulamentar(?:es)?|Reg\.)(?! Regional)),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:decreto-regulamentar/{number}/{year}"
+url = "https://data.dre.pt/eli/decregul/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.decreto-pr"
+rank = "decreto-pr"
+pattern = '(?<![\w-])(?:Decretos? do Presidente da República),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:decreto-pr/{number}/{year}"
+
+[[act]]
+name = "pt.decreto"
+rank = "decreto"
+pattern = '(?<![\w-])(?:(?:Decretos?|Dec\.)(?: do Governo)?),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:decreto/{number}/{year}"
+url = "https://data.dre.pt/eli/dec/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.portaria"
+rank = "portaria"
+pattern = '(?<![\w-])(?:Portarias?|Port\.),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:portaria/{number}/{year}"
+url = "https://data.dre.pt/eli/port/{number}/{year}/{month}/{day}/p/dre/pt/html"
+url_if = "recent"
+
+[[act]]
+name = "pt.resolucao-cm"
+rank = "resolucao-cm"
+pattern = '(?<![\w-])(?:Resoluç(?:ão|ões) do Conselho de Ministros|RCM),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:resolucao-cm/{number}/{year}"
+
+[[act]]
+name = "pt.resolucao-ar"
+rank = "resolucao-ar"
+pattern = '(?<![\w-])(?:Resoluç(?:ão|ões) da Assembleia da República|RAR),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:resolucao-ar/{number}/{year}"
+
+[[act]]
+name = "pt.declaracao-retificacao"
+rank = "declaracao-retificacao"
+pattern = '(?<![\w-])(?:Declaraç(?:ão|ões) de Re[c]?tificação),?(?: ?<no>)? ?<actnumber><dated>'
+more = '(?:,|;|,? e|,? ?bem como|,? ou)(?: (?:os?|as?|pel[oa]s?|d[oa]s?|n[oa]s?))?(?: ?<no>)? <actnumber><dated>'
+id = "ptleg:declaracao-retificacao/{number}/{year}"
+
+# Before 1970 acts had running numbers and no year: "Decreto-Lei n.º 47 344, de 25 de Novembro de 1966".
+[[act]]
+name = "pt.dl.old"
+rank = "dl"
+pattern = '(?<![\w-])(?:(?:Decretos?|Dec\.?|D\.)[- ]{0,2}Leis?|DD?\.? ?L\.?s?(?!\w)|Dec\. ?-? ?L\.),?(?: ?<no>)? ?(?P<number>\d{2}[.\x20\xa0]?\d{3})(?![\d/]|[.,]\d)<dated>'
+id = "ptleg:dl/{number}"
+
+[[act]]
+name = "pt.decreto.old"
+rank = "decreto"
+pattern = '(?<![\w-])(?:Decretos?|Dec\.)(?: ?<no>) ?(?P<number>\d{1,2}[.\x20\xa0]?\d{3})(?![\d/]|[.,]\d)<dated>'
+id = "ptleg:decreto/{number}"
+
+[[act]]
+name = "pt.portaria.old"
+rank = "portaria"
+pattern = '(?<![\w-])Portarias?(?: ?<no>) ?(?P<number>\d{1,2}[.\x20\xa0]?\d{3})(?![\d/]|[.,]\d)<dated>'
+id = "ptleg:portaria/{number}"
+
+[[act]]
+name = "pt.lei.old"
+rank = "lei"
+pattern = '(?<![\w-])Lei(?: ?<no>) ?(?P<number>\d{1}[.\x20\xa0]?\d{3})(?![\d/]|[.,]\d)(?:,? ?(?:de|em) (?P<date><daymonth>))'
+id = "ptleg:lei/{number}"
+
+[[law]]
+id = "ptleg:crp"
+title = "Constituição da República Portuguesa"
+names = ["Constituição da República( Portuguesa|)", "Constituição( Política|) Portuguesa", "Lei Fundamental", "C.R.P.", "C.R.P", "C. R. P.", "CRPort", "CRP76", "CRPortuguesa"]
+ambiguous = ["CRP", "Constituição", "Const.", "CONST", "CONST76", "Constituição da Republica"]
+url = "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-aprovacao-constituicao/1976-34520775"
+
+[[law]]
+id = "ptleg:cc"
+title = "Código Civil"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) Civil", "(Código|Cód.|C.|Cod.|Codigo|Cód) Civ.", "CCiv", "C.Civil", "C.Civ.", "CCivil", "CCiv.", "C. C."]
+ambiguous = ["CC", "C.C.", "C.C", "CCIV", "CCIV66"]
+same_as = ["ptleg:dl/47344"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/47344-1966-477358"
+date = "1966-11-25"
+
+[[law]]
+id = "ptleg:cp"
+title = "Código Penal"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) Penal", "(Código|Cód.|C.|Cod.|Codigo|Cód) Pen.", "CPenal", "C.Penal", "C.Pen."]
+ambiguous = ["CP", "C.P.", "C.P", "C. P.", "CP82", "CP95"]
+same_as = ["ptleg:dl/48/1995", "ptleg:dl/400/1982"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-1995-185720"
+date = "1995-03-15"
+
+[[law]]
+id = "ptleg:cpc"
+title = "Código de Processo Civil"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (de|do) (Processo|Proc.|Pr.) (Civil|Civ.)", "(Código|Cód.|C.|Cod.|Codigo|Cód) (Processo|Proc.|Pr.) (Civil|Civ.)", "Novo Código de Processo Civil", "CPCivil", "C.P.Civil", "CPC", "C.P.C.", "C.P.C", "C. P. C.", "NCPC", "N.C.P.C.", "nCPC", "CPCiv", "CPC(/| de )(2013|1961|95|67)", "CPC67", "CPC13"]
+ambiguous = ["CPC61"]
+same_as = ["ptleg:lei/41/2013", "ptleg:dl/44129"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/41-2013-497406"
+date = "2013-06-26"
+
+[[law]]
+id = "ptleg:cpp"
+title = "Código de Processo Penal"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (de|do) (Processo|Proc.|Pr.) (Penal|Pen.)", "(Código|Cód.|C.|Cod.|Codigo|Cód) (Processo|Proc.|Pr.) (Penal|Pen.)", "CPPenal", "C.P.Penal", "CPP", "C.P.P.", "C.P.P", "C. P. P.", "CPP87"]
+same_as = ["ptleg:dl/78/1987"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/78-1987-662562"
+date = "1987-02-17"
+
+[[law]]
+id = "ptleg:ccom"
+title = "Código Comercial"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) Comercial", "(Código|Cód.|C.|Cod.|Codigo|Cód) Com.", "CCom", "C.Com.", "CComercial", "C.Comercial", "CCom."]
+ambiguous = ["CCOM888"]
+
+[[law]]
+id = "ptleg:crc"
+title = "Código do Registo Civil"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Registo|Reg.) (Civil|Civ.)", "CRCiv", "CRCIV", "C.R.Civil", "CRCivil", "C.R.Civ.", "C.R. Civil"]
+ambiguous = ["CRC"]
+same_as = ["ptleg:dl/131/1995"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/131-1995-521238"
+date = "1995-06-06"
+
+[[law]]
+id = "ptleg:ct"
+title = "Código do Trabalho"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Trabalho|Trab.)", "CT(/| de )2009", "CTrab", "CT2009"]
+ambiguous = ["CT", "C.T.", "C.T", "CT09"]
+same_as = ["ptleg:lei/7/2009"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/7-2009-602073"
+date = "2009-02-12"
+
+[[law]]
+id = "ptleg:lei/99/2003"
+title = "Código do Trabalho de 2003"
+names = ["Código do Trabalho de 2003", "CT(/| de )2003", "CT2003"]
+ambiguous = ["CT03"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/99-2003-632906"
+date = "2003-08-27"
+
+[[law]]
+id = "ptleg:cpt"
+title = "Código de Processo do Trabalho"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (de|do) (Processo|Proc.|Pr.) (do|de) (Trabalho|Trab.)", "(Código|Cód.|C.|Cod.|Codigo|Cód) (Processo|Proc.|Pr.) Trabalho", "CPTrab", "CPTrabalho", "CPT", "C.P.T.", "C.P.T"]
+same_as = ["ptleg:dl/480/1999"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/480-1999-683065"
+date = "1999-11-09"
+
+[[law]]
+id = "ptleg:ccj"
+title = "Código das Custas Judiciais"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (das|de) Custas( Judiciais|)", "CCJ", "C.C.J.", "C.C.J"]
+ambiguous = ["C. Custas"]
+same_as = ["ptleg:dl/224-A/1996"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/224-a-1996-553668"
+date = "1996-11-26"
+
+[[law]]
+id = "ptleg:rcp"
+title = "Regulamento das Custas Processuais"
+names = ["(Regulamento|Reg.) das Custas( Processuais| Judiciais|)", "R.C.P.", "R.C.P"]
+ambiguous = ["RCP"]
+same_as = ["ptleg:dl/34/2008"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/34-2008-247448"
+date = "2008-02-26"
+
+[[law]]
+id = "ptleg:cire"
+title = "Código da Insolvência e da Recuperação de Empresas"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (da|de) Insolvência( e| e da| e de) Recuperação( de| da) (Empresas|Empresa)", "(Código|Cód.|C.|Cod.|Codigo|Cód) da Insolvência", "CIRE", "C.I.R.E.", "C.I.R.E"]
+same_as = ["ptleg:dl/53/2004"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/53-2004-538423"
+date = "2004-03-18"
+
+[[law]]
+id = "ptleg:dl/132/1993"
+title = "Código dos Processos Especiais de Recuperação da Empresa e de Falência"
+names = ["Código dos Processos Especiais de Recuperação (da Empresa|de Empresas) e( de|) Falência", "CPEREF", "C.P.E.R.E.F."]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/132-1993-666341"
+date = "1993-04-23"
+
+[[law]]
+id = "ptleg:ltc"
+title = "Lei de Organização, Funcionamento e Processo do Tribunal Constitucional"
+names = ["Lei (de|da) Organização, Funcionamento e Processo do Tribunal Constitucional", "Lei do Tribunal Constitucional", "LTC", "L.T.C.", "LOFPTC", "LOTC"]
+same_as = ["ptleg:lei/28/1982"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/28-1982-377508"
+date = "1982-11-15"
+
+[[law]]
+id = "ptleg:ea"
+title = "Estatuto da Aposentação"
+names = ["Estatuto da Aposentação"]
+ambiguous = ["EA", "E.A."]
+same_as = ["ptleg:dl/498/1972"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/498-1972-685188"
+date = "1972-12-09"
+
+[[law]]
+id = "ptleg:ebf"
+title = "Estatuto dos Benefícios Fiscais"
+names = ["Estatuto dos Benefícios Fiscais", "EBF", "E.B.F."]
+same_as = ["ptleg:dl/215/1989"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/215-1989-620928"
+date = "1989-07-01"
+
+[[law]]
+id = "ptleg:eparaa"
+title = "Estatuto Político-Administrativo da Região Autónoma dos Açores"
+names = ["Estatuto Político-Administrativo da Região Autónoma dos Açores", "EPARAA"]
+same_as = ["ptleg:lei/39/1980"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/39-1980-470204"
+date = "1980-08-05"
+
+[[law]]
+id = "ptleg:lei/13/1991"
+title = "Estatuto Político-Administrativo da Região Autónoma da Madeira"
+names = ["Estatuto Político-Administrativo da Região Autónoma da Madeira", "EPARAM", "EPRAM"]
+same_as = ["ptleg:epram"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/13-1991-629666"
+date = "1991-06-05"
+
+[[law]]
+id = "ptleg:csc"
+title = "Código das Sociedades Comerciais"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (das|de) (Sociedades|Soc.)( Comerciais| Com.|)", "CSC", "C.S.C.", "C.S.C", "CSComerciais"]
+same_as = ["ptleg:dl/262/1986"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/262-1986-220107"
+date = "1986-09-02"
+
+[[law]]
+id = "ptleg:crcom"
+title = "Código do Registo Comercial"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Registo|Reg.) (Comercial|Com.)", "CRCom", "CRComercial", "C.R.Com.", "C.R.Comercial", "CRCOM", "C.R. Comercial"]
+same_as = ["ptleg:dl/403/1986"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/403-1986-221517"
+date = "1986-12-03"
+
+[[law]]
+id = "ptleg:crpred"
+title = "Código do Registo Predial"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Registo|Reg.) (Predial|Pred.)", "(Código|Cód.|C.|Cod.|Codigo|Cód) Registo Predial", "CRPredial", "CRPred", "CRPred.", "C.R.Predial", "C.R. Predial", "C.R.Pred.", "C. R. Predial", "C.Reg.Predial", "C.Registo Predial", "CRegP", "CRgP"]
+ambiguous = ["CRP84"]
+same_as = ["ptleg:dl/224/1984"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/224-1984-591313"
+date = "1984-07-06"
+
+[[law]]
+id = "ptleg:cn"
+title = "Código do Notariado"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Notariado|Not.)", "CNot", "C.Not.", "CNotariado"]
+ambiguous = ["CN", "C.N."]
+same_as = ["ptleg:dl/207/1995"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/207-1995-478043"
+date = "1995-08-14"
+
+[[law]]
+id = "ptleg:cppt"
+title = "Código de Procedimento e de Processo Tributário"
+names = ["Código (de|do) Procedimento e( de|) Processo Tributário", "CPPT", "C.P.P.T.", "C.P.P.T"]
+same_as = ["ptleg:dl/433/1999"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/433-1999-692261"
+date = "1999-10-26"
+
+[[law]]
+id = "ptleg:lgt"
+title = "Lei Geral Tributária"
+names = ["Lei Geral Tributária", "L.G.T.", "L.G.T"]
+ambiguous = ["LGT"]
+same_as = ["ptleg:dl/398/1998"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/398-1998-191558"
+date = "1998-12-17"
+
+[[law]]
+id = "ptleg:rgit"
+title = "Regime Geral das Infrações Tributárias"
+names = ["Regime Geral das (Infracções|Infrações) Tributárias", "RGIT", "R.G.I.T."]
+same_as = ["ptleg:lei/15/2001"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/15-2001-322110"
+date = "2001-06-05"
+
+[[law]]
+id = "ptleg:cpa"
+title = "Código do Procedimento Administrativo"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) (Procedimento|Proc.) (Administrativo|Adm.)", "CPA", "C.P.A.", "C.P.A", "NCPA", "CPA91", "novo CPA"]
+same_as = ["ptleg:dl/4/2015", "ptleg:dl/442/1991"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/4-2015-66041468"
+date = "2015-01-07"
+
+[[law]]
+id = "ptleg:ccp"
+title = "Código dos Contratos Públicos"
+names = ["(Código|Cód.) dos Contratos Públicos", "CCP", "C.C.P."]
+same_as = ["ptleg:dl/18/2008"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/18-2008-248178"
+date = "2008-01-29"
+
+[[law]]
+id = "ptleg:cpta"
+title = "Código de Processo nos Tribunais Administrativos"
+names = ["Código (de|do) Processo (nos|dos) Tribunais Administrativos( e Fiscais|)", "CPTA", "C.P.T.A.", "C.P.T.A"]
+same_as = ["ptleg:lei/15/2002"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/15-2002-280920"
+date = "2002-02-22"
+
+[[law]]
+id = "ptleg:etaf"
+title = "Estatuto dos Tribunais Administrativos e Fiscais"
+names = ["Estatuto dos Tribunais Administrativos e Fiscais", "ETAF", "E.T.A.F."]
+same_as = ["ptleg:lei/13/2002"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/13-2002-278029"
+date = "2002-02-19"
+
+[[law]]
+id = "ptleg:cvm"
+title = "Código dos Valores Mobiliários"
+names = ["Código dos Valores Mobiliários", "CdVM", "CVM", "Cód. VM", "C.V.M."]
+same_as = ["ptleg:dl/486/1999"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/486-1999-682983"
+date = "1999-11-13"
+
+[[law]]
+id = "ptleg:cpi"
+title = "Código da Propriedade Industrial"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (da|de) (Propriedade|Prop.) (Industrial|Ind.)", "C.P.I."]
+ambiguous = ["CPI"]
+same_as = ["ptleg:dl/110/2018", "ptleg:dl/36/2003"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/110-2018-117279933"
+date = "2018-12-10"
+
+[[law]]
+id = "ptleg:cdadc"
+title = "Código do Direito de Autor e dos Direitos Conexos"
+names = ["Código (do Direito|dos Direitos) de Autor( e dos Direitos Conexos| e Direitos Conexos|)", "CDADC", "C.D.A.D.C.", "CDA", "C.D.A."]
+same_as = ["ptleg:dl/63/1985"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/63-1985-326921"
+date = "1985-03-14"
+
+[[law]]
+id = "ptleg:cexp"
+title = "Código das Expropriações"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (das|de) (Expropriações|Exp.|Exprop.)", "CExp", "C.Exp.", "CExpr"]
+ambiguous = ["CE99"]
+same_as = ["ptleg:lei/168/1999"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/168-1999-569885"
+date = "1999-09-18"
+
+[[law]]
+id = "ptleg:cjm"
+title = "Código de Justiça Militar"
+names = ["Código de Justiça Militar"]
+ambiguous = ["CJM", "C.J.M."]
+same_as = ["ptleg:lei/100/2003"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/100-2003-446475"
+date = "2003-11-15"
+
+[[law]]
+id = "ptleg:cepmpl"
+title = "Código da Execução das Penas e Medidas Privativas da Liberdade"
+names = ["Código da Execução das Penas e( das|) Medidas Privativas (da|de) Liberdade", "CEPMPL", "C.E.P.M.P.L.", "CEP"]
+same_as = ["ptleg:lei/115/2009"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/115-2009-491690"
+date = "2009-10-12"
+
+[[law]]
+id = "ptleg:cestr"
+title = "Código da Estrada"
+names = ["(Código|Cód.|C.|Cod.|Codigo|Cód) (da|de) Estrada", "CEstrada", "CEst", "C.Est.", "C.E.Estrada"]
+ambiguous = ["CE", "C.E.", "C.E"]
+same_as = ["ptleg:dl/114/1994", "ptleg:lei/72/2013"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/114-1994-250659"
+date = "1994-05-03"
+
+[[law]]
+id = "ptleg:cpub"
+title = "Código da Publicidade"
+names = ["Código da Publicidade"]
+same_as = ["ptleg:dl/330/1990"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/330-1990-565417"
+date = "1990-10-23"
+
+[[law]]
+id = "ptleg:cirs"
+title = "Código do Imposto sobre o Rendimento das Pessoas Singulares"
+names = ["Código do Imposto sobre o Rendimento das Pessoas Singulares", "(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) I(RS|.R.S.)", "CIRS", "C.I.R.S.", "C.I.R.S"]
+same_as = ["ptleg:dl/442-A/1988", "ptleg:lei/82-E/2014"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/442-a-1988-518992"
+date = "1988-11-30"
+
+[[law]]
+id = "ptleg:circ"
+title = "Código do Imposto sobre o Rendimento das Pessoas Coletivas"
+names = ["Código do Imposto sobre o Rendimento das Pessoas (Colectivas|Coletivas)", "(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) I(RC|.R.C.)", "CIRC", "C.I.R.C.", "C.I.R.C"]
+same_as = ["ptleg:dl/442-B/1988", "ptleg:lei/2/2014"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/442-b-1988-519003"
+date = "1988-11-30"
+
+[[law]]
+id = "ptleg:civa"
+title = "Código do Imposto sobre o Valor Acrescentado"
+names = ["Código do Imposto sobre o Valor Acrescentado", "(Código|Cód.|C.|Cod.|Codigo|Cód) (do|de) I(VA|.V.A.)", "CIVA", "C.I.V.A.", "C.I.V.A"]
+same_as = ["ptleg:dl/394-B/1984"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/394-b-1984-605547"
+date = "1984-12-26"
+
+[[law]]
+id = "ptleg:cimi"
+title = "Código do Imposto Municipal sobre Imóveis"
+names = ["Código do Imposto Municipal sobre( os|) Imóveis", "(Código|Cód.|C.|Cod.|Codigo|Cód) do IMI", "CIMI", "C.I.M.I."]
+same_as = ["ptleg:dl/287/2003"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/287-2003-447325"
+date = "2003-11-12"
+
+[[law]]
+id = "ptleg:cimt"
+title = "Código do Imposto Municipal sobre as Transmissões Onerosas de Imóveis"
+names = ["Código do Imposto Municipal sobre( as|) Transmissões Onerosas de Imóveis", "(Código|Cód.|C.|Cod.|Codigo|Cód) do IMT", "CIMT", "C.I.M.T."]
+
+[[law]]
+id = "ptleg:cis"
+title = "Código do Imposto do Selo"
+names = ["Código do Imposto( do| de) Selo", "CISelo"]
+ambiguous = ["CIS", "C.I.S."]
+same_as = ["ptleg:lei/150/1999"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/150-1999-571194"
+date = "1999-09-11"
+
+[[law]]
+id = "ptleg:ciec"
+title = "Código dos Impostos Especiais de Consumo"
+names = ["Código dos Impostos Especiais( de| sobre o) Consumo", "CIEC"]
+same_as = ["ptleg:dl/73/2010"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/73-2010-335474"
+date = "2010-06-21"
+
+[[law]]
+id = "ptleg:lei/6/2006"
+title = "Novo Regime do Arrendamento Urbano"
+names = ["Novo Regime( do| de) Arrendamento Urbano", "NRAU", "N.R.A.U."]
+same_as = ["ptleg:nrau"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/6-2006-693853"
+date = "2006-02-27"
+
+[[law]]
+id = "ptleg:dl/321-B/1990"
+title = "Regime do Arrendamento Urbano"
+names = ["Regime( do| de) Arrendamento Urbano", "RAU", "R.A.U.", "R.A.U"]
+same_as = ["ptleg:rau"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/321-b-1990-667147"
+date = "1990-10-15"
+
+[[law]]
+id = "ptleg:dl/555/1999"
+title = "Regime Jurídico da Urbanização e da Edificação"
+names = ["Regime Jurídico da Urbanização e( da|) Edificação", "RJUE", "R.J.U.E."]
+same_as = ["ptleg:rjue"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/555-1999-655682"
+date = "1999-12-16"
+
+[[law]]
+id = "ptleg:dl/38382"
+title = "Regulamento Geral das Edificações Urbanas"
+names = ["Regulamento Geral das Edificações Urbanas", "RGEU", "R.G.E.U."]
+same_as = ["ptleg:rgeu"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/38382-1951-289214"
+date = "1951-08-07"
+
+[[law]]
+id = "ptleg:dl/298/1992"
+title = "Regime Geral das Instituições de Crédito e Sociedades Financeiras"
+names = ["Regime Geral das Instituições de Crédito e( das|) Sociedades Financeiras", "RGICSF", "R.G.I.C.S.F."]
+same_as = ["ptleg:rgicsf"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/298-1992-448953"
+date = "1992-12-31"
+
+[[law]]
+id = "ptleg:dl/433/1982"
+title = "Regime Geral das Contraordenações"
+names = ["Regime Geral das (Contra-Ordenações|Contraordenações)( e Coimas|)", "RGCO", "R.G.C.O.", "RGCOC"]
+ambiguous = ["RGC", "RGCC"]
+same_as = ["ptleg:rgco"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/433-1982-376273"
+date = "1982-10-27"
+
+[[law]]
+id = "ptleg:dl/446/1985"
+title = "Regime Jurídico das Cláusulas Contratuais Gerais"
+names = ["Regime Jurídico das Cláusulas Contratuais Gerais", "Lei das Cláusulas Contratuais Gerais", "LCCG", "L.C.C.G.", "RJCCG", "RCCG"]
+same_as = ["ptleg:lccg"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/446-1985-177869"
+date = "1985-10-25"
+
+[[law]]
+id = "ptleg:lei/24/1996"
+title = "Lei de Defesa do Consumidor"
+names = ["Lei de Defesa (do Consumidor|dos Consumidores)", "L.D.C."]
+ambiguous = ["LDC"]
+same_as = ["ptleg:ldc"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/24-1996-406882"
+date = "1996-07-31"
+
+[[law]]
+id = "ptleg:dl/72/2008"
+title = "Regime Jurídico do Contrato de Seguro"
+names = ["Lei do Contrato de Seguro", "RJCS", "L.C.S."]
+ambiguous = ["LCS"]
+same_as = ["ptleg:lcs"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/72-2008-249804"
+date = "2008-04-16"
+
+[[law]]
+id = "ptleg:lei/63/2011"
+title = "Lei da Arbitragem Voluntária"
+names = ["Lei (da|de) Arbitragem Voluntária", "NLAV"]
+ambiguous = ["LAV", "L.A.V."]
+same_as = ["ptleg:lav"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/63-2011-145578"
+date = "2011-12-14"
+
+[[law]]
+id = "ptleg:lei/62/2013"
+title = "Lei da Organização do Sistema Judiciário"
+names = ["Lei (da|de) Organização do Sistema Judiciário", "LOSJ", "L.O.S.J."]
+same_as = ["ptleg:losj"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/62-2013-499514"
+date = "2013-08-26"
+
+[[law]]
+id = "ptleg:lei/3/1999"
+title = "Lei de Organização e Funcionamento dos Tribunais Judiciais"
+names = ["Lei (de|da) Organização e Funcionamento dos Tribunais Judiciais", "LOFTJ", "L.O.F.T.J."]
+ambiguous = ["LOTJ"]
+same_as = ["ptleg:lei/52/2008", "ptleg:loftj"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/3-1999-196220"
+date = "1999-01-13"
+
+[[law]]
+id = "ptleg:lei/21/1985"
+title = "Estatuto dos Magistrados Judiciais"
+names = ["Estatuto dos Magistrados Judiciais"]
+ambiguous = ["EMJ", "E.M.J."]
+same_as = ["ptleg:emj"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/21-1985-393601"
+date = "1985-07-30"
+
+[[law]]
+id = "ptleg:lei/68/2019"
+title = "Estatuto do Ministério Público"
+names = ["Estatuto do Ministério Público"]
+ambiguous = ["EMP", "E.M.P."]
+same_as = ["ptleg:emp"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/68-2019-124220738"
+date = "2019-08-27"
+
+[[law]]
+id = "ptleg:lei/145/2015"
+title = "Estatuto da Ordem dos Advogados"
+names = ["Estatuto da Ordem dos Advogados", "E.O.A."]
+ambiguous = ["EOA"]
+same_as = ["ptleg:eoa"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/145-2015-70236273"
+date = "2015-09-09"
+
+[[law]]
+id = "ptleg:lei/67/1998"
+title = "Lei da Proteção de Dados Pessoais"
+names = ["Lei (da|de) (Protecção|Proteção) de Dados Pessoais", "LPDP"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/67-1998-239857"
+date = "1998-10-26"
+
+[[law]]
+id = "ptleg:lei/78/2001"
+title = "Lei dos Julgados de Paz"
+names = ["Lei dos Julgados de Paz", "LJP", "L.J.P."]
+same_as = ["ptleg:ljp"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/78-2001-388220"
+date = "2001-07-13"
+
+[[law]]
+id = "ptleg:lei/141/2015"
+title = "Regime Geral do Processo Tutelar Cível"
+names = ["Regime Geral do Processo Tutelar Cível", "RGPTC", "R.G.P.T.C."]
+same_as = ["ptleg:rgptc"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/141-2015-70215245"
+date = "2015-09-08"
+
+[[law]]
+id = "ptleg:lei/147/1999"
+title = "Lei de Proteção de Crianças e Jovens em Perigo"
+names = ["Lei de (Protecção|Proteção) de Crianças e Jovens em Perigo", "LPCJP", "L.P.C.J.P."]
+ambiguous = ["LPCJ", "LPP"]
+same_as = ["ptleg:lpcjp"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/147-1999-581619"
+date = "1999-09-01"
+
+[[law]]
+id = "ptleg:lei/166/1999"
+title = "Lei Tutelar Educativa"
+names = ["Lei Tutelar Educativa"]
+ambiguous = ["LTE", "L.T.E."]
+same_as = ["ptleg:lte"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/166-1999-570567"
+date = "1999-09-14"
+
+[[law]]
+id = "ptleg:dl/314/1978"
+title = "Organização Tutelar de Menores"
+names = ["Organização Tutelar de Menores", "O.T.M."]
+ambiguous = ["OTM"]
+same_as = ["ptleg:otm"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/314-1978-327823"
+date = "1978-10-27"
+
+[[law]]
+id = "ptleg:lei/34/2004"
+title = "Lei do Acesso ao Direito e aos Tribunais"
+names = ["Lei (do|de) Acesso ao Direito( e aos Tribunais|)", "Lei do Apoio Judiciário", "LADT"]
+ambiguous = ["LAJ", "LAD"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/34-2004-502394"
+date = "2004-07-29"
+
+[[law]]
+id = "ptleg:lei/37/1981"
+title = "Lei da Nacionalidade"
+names = ["Lei da Nacionalidade( Portuguesa|)"]
+ambiguous = ["LN"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/37-1981-564050"
+date = "1981-10-03"
+
+[[law]]
+id = "ptleg:lei/35/2014"
+title = "Lei Geral do Trabalho em Funções Públicas"
+names = ["Lei Geral do Trabalho em Funções Públicas", "LTFP", "LGTFP", "L.T.F.P."]
+same_as = ["ptleg:ltfp"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/35-2014-25676932"
+date = "2014-06-20"
+
+[[law]]
+id = "ptleg:lei/19/2012"
+title = "Regime Jurídico da Concorrência"
+names = ["Lei da Concorrência", "Regime Jurídico da Concorrência", "NRJC", "RJC", "LdC"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/19-2012-553391"
+date = "2012-05-08"
+
+[[law]]
+id = "ptleg:lei/16/2022"
+title = "Lei das Comunicações Eletrónicas"
+names = ["Lei das Comunicações (Electrónicas|Eletrónicas)"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/16-2022-187481298"
+date = "2022-08-16"
+
+[[law]]
+id = "ptleg:lei/67/2007"
+title = "Regime da Responsabilidade Civil Extracontratual do Estado e Demais Entidades Públicas"
+names = ["Regime da Responsabilidade Civil Extracontratual do Estado( e Demais Entidades Públicas| e demais Pessoas Colectivas de Direito Público|)", "RRCEE", "RRCEEEP", "RCEEP", "RRCEC"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/67-2007-628004"
+date = "2007-12-31"
+
+[[law]]
+id = "ptleg:lei/98/2009"
+title = "Regime de Reparação de Acidentes de Trabalho e de Doenças Profissionais"
+names = ["Regime (de|da) Reparação( de| dos) Acidentes de Trabalho e( de| das|) Doenças Profissionais", "NLAT", "Lei dos Acidentes de Trabalho"]
+ambiguous = ["LAT", "L.A.T."]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/98-2009-489505"
+date = "2009-09-04"
+
+[[law]]
+id = "ptleg:lei/110/2009"
+title = "Código dos Regimes Contributivos do Sistema Previdencial de Segurança Social"
+names = ["Código dos Regimes Contributivos( do Sistema Previdencial de Segurança Social|)", "CRCSPSS", "Código Contributivo"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/110-2009-490249"
+date = "2009-09-16"
+
+[[law]]
+id = "ptleg:lei/95/2019"
+title = "Lei de Bases da Saúde"
+names = ["Lei de Bases da Saúde"]
+ambiguous = ["LBS"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/95-2019-124417108"
+date = "2019-09-04"
+
+[[law]]
+id = "ptleg:lei/75/2013"
+title = "Regime Jurídico das Autarquias Locais"
+names = ["Regime Jurídico das Autarquias Locais", "RJAL"]
+same_as = ["ptleg:rjal"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/75-2013-500023"
+date = "2013-09-12"
+
+[[law]]
+id = "ptleg:dl/15/1993"
+title = "Lei de Combate à Droga"
+names = ["Lei de Combate à Droga", "Lei da Droga"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-1993-585178"
+date = "1993-01-22"
+
+[[law]]
+id = "ptleg:ccoop"
+title = "Código Cooperativo"
+names = ["(Código|Cód.) Cooperativo", "CCoop", "C.Coop."]
+same_as = ["ptleg:lei/119/2015"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+date = "2015-08-31"
+
+[[law]]
+id = "ptleg:dl/291/2007"
+title = "Regime do Sistema do Seguro Obrigatório de Responsabilidade Civil Automóvel"
+names = ["Regime do Sistema do Seguro Obrigatório de Responsabilidade Civil Automóvel", "SORCA", "RSSORCA"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/291-2007-640637"
+date = "2007-08-21"
+
+[[law]]
+id = "ptleg:dl/49408"
+title = "Regime Jurídico do Contrato Individual de Trabalho"
+names = ["Lei do Contrato( Individual|) de Trabalho", "LCT", "L.C.T.", "L.C.T"]
+same_as = ["ptleg:lct"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/49408-1969-176289"
+date = "1969-11-24"
+
+[[law]]
+id = "ptleg:dl/64-A/1989"
+title = "Regime Jurídico da Cessação do Contrato Individual de Trabalho"
+names = ["LCCT", "L.C.C.T.", "RJCCT", "NLDesp"]
+same_as = ["ptleg:lcct"]
+url = "https://diariodarepublica.pt/dr/detalhe/decreto-lei/64-a-1989-621302"
+date = "1989-02-27"
+
+[[law]]
+id = "ptleg:lei/98/1997"
+title = "Lei de Organização e Processo do Tribunal de Contas"
+names = ["Lei de Organização e Processo do Tribunal de Contas", "LOPTC"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/98-1997-193663"
+date = "1997-08-26"
+
+[[law]]
+id = "ptleg:lei/58/2005"
+title = "Lei da Água"
+names = ["Lei da Água"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/58-2005-469068"
+date = "2005-12-29"
+
+[[law]]
+id = "ptleg:lei/4/2007"
+title = "Bases gerais do sistema de segurança social"
+names = ["Lei de Bases (da|do Sistema de) Segurança Social", "LBSS"]
+url = "https://diariodarepublica.pt/dr/detalhe/lei/4-2007-522781"
+date = "2007-01-16"
+# ---------------------------------------------------------------- treaties cited by name
+
+[[law]]
+id = "int:echr"
+title = "Convenção Europeia dos Direitos do Homem"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Convenção Europeia (dos|de) Direitos (do Homem|Humanos)", "Convenção para a (Protecção|Proteção|Salvaguarda) dos Direitos do Homem( e das Liberdades Fundamentais|)", "Convenção Europeia para a (Protecção|Proteção|Salvaguarda) dos Direitos do Homem( e das Liberdades Fundamentais|)", "CEDH", "C.E.D.H."]
+
+[[law]]
+id = "int:udhr"
+title = "Declaração Universal dos Direitos do Homem"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Declaração Universal (dos|de) Direitos (do Homem|Humanos)", "DUDH", "D.U.D.H."]
+
+[[law]]
+id = "int:iccpr"
+title = "Pacto Internacional sobre os Direitos Civis e Políticos"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Pacto Internacional (sobre os|dos|de|sobre) Direitos Civis e Políticos", "PIDCP"]
+
+[[law]]
+id = "int:crc"
+title = "Convenção sobre os Direitos da Criança"
+jurisdiction = "int"
+kind = "treaty"
+names = ["Convenção (das Nações Unidas |)sobre os Direitos da Criança"]
+
+
+# ---------------------------------------------------------------- gazettes, reports, treaties
+
+[[other]]
+name = "pt.dr"
+pattern = '(?<!\w)(?:Diário da República|D\. ?R\.|DR|Diário do Governo),? ?(?:(?:<no> ?[\w./-]{1,12},? ?)?(?:I{1,3}|[1-3]\.?ª)(?:[- ]?[A-C](?!\w))?(?:[ -]?(?:S[ée]rie|S\.)(?:[- ][A-C](?!\w))?)?|<no> ?\d{1,3}(?:/\d{2,4})?|Série I{1,3}(?:-[A-C])?|\(?Ap\.?\)?)(?:[,\s–—-]{1,4}(?:<no> ?\d{1,3}(?:[-/]\w{1,4})?|\d{1,2}\.?º Suplemento|Supl(?:emento|\.)|Série I{0,3}(?:-[A-C])?|Parte [A-L])){0,4}(?:,? ?(?:de|[–—-]) (?P<date><date>))?(?:,? (?:p[áa]gs?\.|p\.|pp\.|páginas?) ?(?P<page>\d{1,5}(?: ?\d{3})?))?'
+
+[[other]]
+name = "pt.jo"
+jurisdiction = "eu"
+pattern = '(?<!\w)(?:JO|J\. ?O\.|JOUE|JOCE|Jornal Oficial(?: d[ae]s? (?:União Europeia|Comunidades Europeias|UE|CE))?),? ?(?:<no> ?)?(?:série )?[LC](?: ?<no>)? ?\d{1,4}(?:[ /]?(?-i:[A-Z]{1,2})(?!\w))?(?:/\d{2,4})?(?:,? (?:de|em) (?P<date><date>))?(?:,? ?p(?:ágs?|\.|p|gs?)?\.? ?(?P<page>\d{1,4}))?'
+
+[[other]]
+name = "pt.report"
+pattern = '(?<!\w)(?:B\.? ?M\.? ?J\.?|C\.? ?J\.?(?:[- ,/(]{0,2}(?:STJ|S\.T\.J\.|Acs?\. do STJ|Supremo)\)?)?|CJSTJ|CJASTJ|Colect(?:\.|ânea) de Jur(?:\.|isprudência)|Coletânea de Jurisprudência|R\.? ?L\.? ?J\.?|R\.? ?O\.? ?A\.?|Boletim do Ministério da Justiça|Acs?\. Dout\.|Acórdãos Doutrinais),? ?(?:<no> ?)?(?:(?:Ano |ano )?(?:\d{1,4}\.?[º°ª]?|[IVXL]{1,7})(?!\w))(?:[ ,;:/–—-]{1,3}(?:(?:tomo|tomos|t\.|T\.|Tomo|ano|Ano|p[áa]gs?\.?|pp?\.|pgs?\.|<no>)? ?(?:\d{1,4}(?!/)|[IVX]{1,5})(?!\w)(?:\.?[º°])?)){1,5}'
+ignore_case = false
+
+[[other]]
+name = "pt.despacho"
+pattern = '(?<![\w-])(?:Despachos?(?: Normativos?| Conjuntos?)?|Desp\.)(?: ?<no>) ?\d{1,5}(?:-[A-Z]{1,2})?/\d{2,4}(?!\d)(?:/[AM](?!\w))?(?:,? de (?P<date><daymonth>))?'
+
+[[other]]
+name = "pt.treaty"
+kind = "treaty"
+jurisdiction = "int"
+pattern = '(?<!\w)Convenç(?:ão|ões)(?: Internaciona(?:l|is))? (?:de|da|do) (?:Haia|Montreal|Varsóvia|Genebra|Nova Iorque|Viena|Berna|Paris|Lanzarote|Istambul|Mérida|Palermo|Estrasburgo|Atenas|Londres|Hamburgo|Washington|Oviedo|Budapeste)(?! ?\w*,? e )(?:,? (?:de|celebrada em|assinada em) (?P<date><date>))?'
+
+# ---------------------------------------------------------------- companies
+
+[companies]
+doubtful = ["EM", "SE", "SC", "ACE", "SCE"]
+doubtful_before = '(?![,;.)”»"]| ?\(NI)'
+inside_name = ["de", "do", "da", "dos", "das", "e", "em", "para", "por", "no", "na", "com", "—", "–", "-"]
+not_in_name = ["A", "As", "O", "Os", "Ré", "Rés", "Réu", "Réus", "Autora", "Autor", "Autoras", "Autores", "Firma", "Duração", "Responsabilidade", "Velocidade", "Circulação", "Edição", "Quantidade", "Requerida", "Requerente", "Executada", "Executado", "Exequente", "Recorrente", "Recorrida", "Recorrido", "Apelante", "Apelada", "Apelado", "Demandada", "Demandante", "Demandado", "Interveniente", "Chamada", "Insolvente", "Devedora", "Credora", "Arguida", "Arguido", "Embargante", "Embargada", "Embargado", "Opoente", "Oponente", "Co-ré", "Contra", "Entre", "Que", "Pela", "Pelo", "Ao", "À", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro", "Massa", "Falida", "Fica", "Ficam", "Condena", "Condenar", "Absolver", "Absolve", "Mais", "Como", "Se", "Um", "Uma", "Requerido", "Liquidatário", "Gerente", "Administrador", "Segurada", "Mandatária", "Entidade", "Denominação", "Representante", "Credor", "R", "R.", "RR.", "AA.", "A."]
+
+[[companies.form]]
+short = "Lda"
+names = ["Lda.", "LDA", "LDA.", "L.da", "L.DA", "L.ª", "Ldª", "Ld.ª", "Ldª.", "LDª", "Limitada", "LIMITADA", "Lda.ª", "L.dª", "Ltda.", "Ltda", "Lª"]
+elf = "USOG"
+
+[[companies.form]]
+short = "Unipessoal Lda"
+names = ["(,|) (Sociedade |)(Unipessoal|UNIPESSOAL)(,|) (Lda.|LDA.|Lda|LDA|L.da|Ldª|Ld.ª|Limitada)", "(Unipessoal|UNIPESSOAL)(,|) (Lda.|LDA.|Lda|LDA|L.da|Ldª|Ld.ª|Limitada)", "Sociedade Unipessoal(,|) (Lda.|LDA.|Lda|LDA|L.da|Ldª|Limitada)"]
+elf = "VF4C"
+
+[[companies.form]]
+short = "SA"
+names = ["S.A.", "S. A.", "S.A", "S A", "S/A", "Sociedade Anónima"]
+elf = "DFE5"
+
+[[companies.form]]
+short = "SGPS SA"
+names = ["(SGPS|S.G.P.S.|S. G. P. S.|Sociedade Gestora de Participações Sociais)(,|) (S.A.|SA|S. A.|S.A)", "(SGPS|S.G.P.S.|S. G. P. S.)(,|) (Lda.|LDA|Lda|L.da)", "SGPS"]
+elf = "DFE5"
+
+[[companies.form]]
+short = "SAD"
+names = ["(Futebol|FUTEBOL)(,|) (SAD|S.A.D.)", "S.A.D.", "Sociedade Anónima Desportiva"]
+elf = "W9W3"
+
+[[companies.form]]
+short = "SDUQ"
+names = ["SDUQ, Lda.", "SDUQ, Lda", "S.D.U.Q., Lda."]
+elf = "VF4C"
+
+[[companies.form]]
+short = "SNC"
+names = ["S.N.C.", "Sociedade em Nome Colectivo", "Sociedade em Nome Coletivo", "& C.ª", "& Cª", "& Cia.", "& Cia", "& Companhia", "& C.ia"]
+elf = "N66B"
+
+[[companies.form]]
+short = "Lda (& Ca)"
+names = ["& (C.ª|Cª|Cia.|Cia|Companhia)(,|) (Lda.|LDA|Lda|L.da|Ldª|Limitada)", "& Filhos(,|) (Lda.|LDA|Lda|L.da|Ldª|Limitada)"]
+elf = "USOG"
+
+[[companies.form]]
+short = "SC"
+names = ["Sociedade em Comandita", "Sociedade em Comandita por Acções", "Sociedade em Comandita por Ações", "S.C.A."]
+elf = "OXUC"
+
+[[companies.form]]
+short = "ACE"
+names = ["A.C.E.", "A. C. E.", "Agrupamento Complementar de Empresas"]
+elf = "YMLD"
+
+[[companies.form]]
+short = "AEIE"
+names = ["A.E.I.E.", "Agrupamento Europeu de Interesse Económico"]
+elf = "99JD"
+
+[[companies.form]]
+short = "EPE"
+names = ["E.P.E.", "E. P. E.", "Entidade Pública Empresarial"]
+elf = "A8CT"
+
+[[companies.form]]
+short = "EM"
+names = ["E.M.", "E. M.", "(EM|E.M.|E. M.)(,|) (S.A.|SA|S. A.|Unipessoal, Lda.)", "Empresa Municipal"]
+elf = "PIDC"
+
+[[companies.form]]
+short = "EEM"
+names = ["E.E.M.", "E. E. M.", "Entidade Empresarial Municipal"]
+elf = "D7OA"
+
+[[companies.form]]
+short = "EIM"
+names = ["E.I.M.", "E. I. M.", "(EIM|E.I.M.|E. I. M.)(,|) (S.A.|SA|S. A.)", "Empresa Intermunicipal"]
+elf = "IX01"
+
+[[companies.form]]
+short = "CRL"
+names = ["C.R.L.", "C. R. L.", "Crl", "Cooperativa de Responsabilidade Limitada"]
+elf = "1HGD"
+
+[[companies.form]]
+short = "SE"
+names = ["Sociedade Anónima Europeia"]
+elf = "MFHR"
+
+[[companies.form]]
+short = "SCE"
+elf = "V6YL"
+
+[[companies.form]]
+short = "EIRL"
+names = ["E.I.R.L.", "Estabelecimento Individual de Responsabilidade Limitada"]
+elf = "ZILA"
+
+[[companies.form]]
+short = "SP RL"
+names = ["(SP|S.P.)(,|) (RL|R.L.)", "Sociedade de Advogados(,|) (SP(,|) |)(RL|R.L.)", "& Associados(,|) (SP(,|) |)(RL|R.L.)"]
+
+[[companies.form]]
+short = "SCR SA"
+names = ["(SCR|S.C.R.)(,|) (S.A.|SA|S. A.)", "SGOIC(,|) (S.A.|SA)", "SGFTC(,|) (S.A.|SA)", "SGFII(,|) (S.A.|SA)"]
+elf = "DFE5"
+
+[[companies.form]]
+short = "Sucursal"
+names = ["(S.A.|SA|S. A.|Ltd.|Ltd|Limited|SE|N.V.|NV|GmbH|AG|S.p.A.|SARL|S.A.R.L.|S.L.|S.A.U.|SAS|DAC|plc|PLC)(,|)( -| –|) Sucursal( em Portugal|)", "Sucursal em Portugal"]
+
+# Foreign forms that Portuguese texts often name.
+[[companies.form]]
+short = "GmbH"
+
+[[companies.form]]
+short = "Ltd"
+names = ["Ltd.", "Limited"]
+
+[[companies.form]]
+short = "SL"
+names = ["S.L.", "S.L.U.", "S.L"]
+
+[[companies.form]]
+short = "SARL"
+names = ["S.A.R.L.", "S.à r.l.", "Sàrl", "S.a.r.l."]
+
+[[companies.form]]
+short = "SpA"
+names = ["S.p.A."]
+
+[[companies.form]]
+short = "NV"
+names = ["N.V.", "B.V.", "BV"]
+
+[[companies.form]]
+short = "Inc"
+names = ["Inc."]
+
+[[companies.form]]
+short = "SAU"
+names = ["S.A.U."]
+
+# ---------------------------------------------------------------- numbers in registers
+
+[[identifier]]
+scheme = "pt.nipc"
+what = "company"
+jurisdiction = "pt"
+label = 'N\.? ?I\.? ?P\.? ?C\.?(?: ?/ ?matrícula)?(?: ?(?:<no>|[—–-]))?|pessoa colectiva(?: de direito público)?(?: ?<no>)?|pessoa coletiva(?: de direito público)?(?: ?<no>)?|n[úu]mero (?:único )?(?:de (?:matrícula e (?:de )?(?:identificação )?(?:de )?)?)?pessoa cole[c]?tiva(?: <no>)?|(?:<no> )?(?:único )?de (?:matrícula|registo) e (?:de )?(?:identificação (?:fiscal|de pessoa cole[c]?tiva)|pessoa cole[c]?tiva)'
+pattern = '[5-9]\d{2}[ .\xa0]?\d{3}[ .\xa0]?\d{3}'
+check = "pt_nif"
+
+[[identifier]]
+scheme = "pt.nif"
+what = "tax"
+jurisdiction = "pt"
+label = 'N\.? ?I\.? ?F\.?(?: ?(?:<no>|[—–-]))?|(?:<no> (?:de )?)?contribuinte(?: fiscal)?(?: ?<no>)?|n[úu]mero de identificação fiscal(?: <no>)?|(?:<no> )?de identificação fiscal'
+pattern = '\d{3}[ .\xa0]?\d{3}[ .\xa0]?\d{3}'
+check = "pt_nif"
+
+[[identifier]]
+scheme = "pt.vat"
+what = "tax"
+jurisdiction = "pt"
+label = '(?:<no> (?:de )?)?IVA(?: <no>)?'
+bare = true
+pattern = 'PT ?\d{3} ?\d{3} ?\d{3}'
+check = "pt_nif"
+
+[[identifier]]
+scheme = "pt.crcom"
+what = "company"
+jurisdiction = "pt"
+label = '(?:matriculad[oa]s?|registad[oa]s?|inscrit[oa]s?|matrícula)[^.;\n\d]{0,20}? (?:C\. ?R\. ?C\. ?|CRC|Conservatória(?:s)? do Registo Comercial)(?: (?:de|do|da) <place>)?,?(?: ?[^.;\n\d]{0,30}?)?(?: <no>)'
+pattern = '\d{1,3}(?:[ .]?\d{3}){0,2}(?:/\d{2,8}){0,2}'
+squeeze = false
+
+[[identifier]]
+scheme = "pt.crpred"
+what = "other"
+jurisdiction = "pt"
+label = '(?:descrit[oa]s?|inscrit[oa]s?|registad[oa]s?)[^.;\n\d]{0,20}? (?:C\. ?R\. ?P\. ?|CRP|(?:\d{1,2}\.?ª )?Conservatória(?:s)? do Registo Predial)(?: (?:de|do|da) <place>)?,?(?: ?[^.;\n\d]{0,40}?)?(?: <no>)'
+pattern = '\d{1,3}(?:[ .]?\d{3})?(?:/\d{2,8}){0,2}(?:-[A-Z]{1,3}(?!\w))?'
+squeeze = false
+
+[[identifier]]
+scheme = "pt.niss"
+what = "person"
+jurisdiction = "pt"
+label = 'N\.?I\.?S\.?S\.?(?: <no>)?|(?:beneficiári[oa]|contribuinte) (?:da Segurança Social )(?:com o )?<no>'
+pattern = '[12]\d{2} ?\d{3} ?\d{3} ?\d{2}'
+
+[[identifier]]
+scheme = "pt.cc"
+what = "person"
+jurisdiction = "pt"
+label = '(?:cartão de cidadão|C\.C\.|bilhete de identidade|B\.I\.|BI)(?: ?<no>)'
+pattern = '\d{7,8}(?:[ -]?\d ?[A-Z0-9]{2}\d)?'
