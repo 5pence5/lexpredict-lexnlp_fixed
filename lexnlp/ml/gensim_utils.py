@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 __author__ = "ContraxSuite, LLC; LexPredict, LLC"
 __copyright__ = "Copyright 2015-2021, ContraxSuite, LLC"
 __license__ = "https://github.com/LexPredict/lexpredict-lexnlp/blob/2.3.0/LICENSE"
@@ -6,10 +8,20 @@ __maintainer__ = "LexPredict, LLC"
 __email__ = "support@contraxsuite.com"
 
 
-# Gensim
-from gensim import __version__ as version_gensim
-from gensim.models import Doc2Vec
-from gensim.models.callbacks import CallbackAny2Vec
+import sys
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from gensim.models import Doc2Vec
+
+try:
+    from gensim.models import callbacks
+except ImportError:
+    # gensim is needed for training only. Saved models mention the classes below, so they must exist without it.
+    callbacks = None
+
+version_gensim: str = getattr(sys.modules.get("gensim"), "__version__", "not installed")
+CallbackAny2Vec: type = getattr(callbacks, "CallbackAny2Vec", object)
 
 
 class DummyGensimKeyedVectors:

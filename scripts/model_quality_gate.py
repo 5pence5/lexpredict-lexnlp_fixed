@@ -132,11 +132,11 @@ def ensure_tag_downloaded(tag: str) -> Path:
 
 
 def load_pipeline_for_tag(tag: str):
-    from cloudpickle import load
+    from lexnlp.ml.doc2vec import load_pickle
 
     model_path = ensure_tag_downloaded(tag)
     with model_path.open("rb") as model_file:
-        return load(model_file)
+        return load_pickle(model_file)
 
 
 def score_pipeline(pipeline, texts: list[str], labels: list[bool], min_probability: float) -> dict[str, float]:

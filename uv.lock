@@ -1008,7 +1008,6 @@ dependencies = [
     { name = "courts-db" },
     { name = "dateparser" },
     { name = "elasticsearch" },
-    { name = "gensim", marker = "python_full_version < '3.14'" },
     { name = "joblib" },
     { name = "lxml" },
     { name = "nltk" },
@@ -1054,6 +1053,9 @@ dev = [
     { name = "sphinx" },
     { name = "twine" },
     { name = "ty" },
+]
+doc2vec-training = [
+    { name = "gensim", marker = "python_full_version < '3.14'" },
 ]
 docs = [
     { name = "sphinx" },
@@ -1114,7 +1116,7 @@ requires-dist = [
     { name = "elasticsearch", specifier = ">=8.17,<10" },
     { name = "eyecite", marker = "extra == 'citations'", specifier = ">=2.7.8,<3" },
     { name = "eyecite", marker = "extra == 'test'", specifier = ">=2.7.8,<3" },
-    { name = "gensim", marker = "python_full_version < '3.14'", specifier = ">=4.3.3,<5" },
+    { name = "gensim", marker = "python_full_version < '3.14' and extra == 'doc2vec-training'", specifier = ">=4.3.3,<5" },
     { name = "gliner2", extras = ["local"], marker = "extra == 'gliner'", specifier = ">=2.2,<3" },
     { name = "huggingface-hub", marker = "extra == 'hub'", specifier = ">=0.25" },
     { name = "joblib", specifier = ">=1.5,<2" },
@@ -1159,7 +1161,7 @@ requires-dist = [
     { name = "us", specifier = ">=2.0.2,<4" },
     { name = "zahlwort2num", specifier = ">=0.4.3,<1" },
 ]
-provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "tika", "hub", "arrow", "ner", "gliner"]
+provides-extras = ["test", "dev", "docs", "audit", "stanford", "citations", "doc2vec-training", "tika", "hub", "arrow", "ner", "gliner"]
 
 [package.metadata.requires-dev]
 dev = [
