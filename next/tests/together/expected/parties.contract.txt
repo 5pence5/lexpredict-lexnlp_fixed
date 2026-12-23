@@ -1,4 +1,4 @@
-version 1.0.0
+version 1.1.0
 ## amendment-one-line
 1:113 mention.party 'Tarn Software Ltd' null
 1:113 party 'Tarn Software Ltd' {"address": null, "aliases": ["Licensor"], "capacity": "licensor", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Tarn Software Ltd", "registration_number": null, "role": "Licensor", "short_names": [], "signatories": [], "type": "party.record"}
@@ -35,16 +35,30 @@ version 1.0.0
     name='Fenwick Cloud GmbH'
     role='Processor'
 12:50 mention.party 'Processor' null
+12:107 mention.party 'Controller' null
+12:107 party 'Controller' {"address": null, "aliases": ["Controller"], "capacity": null, "capacity_source": null, "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "other", "name": null, "registration_number": null, "role": "Controller", "short_names": [], "signatories": [], "type": "party.record"}
+    role='Controller'
 16:5 mention.party 'Processor' null
+18:37 mention.party 'Controller' null
 22:5 mention.party 'Processor' null
+22:61 mention.party 'Controller' null
+22:93 mention.party 'Controller' null
 30:9 mention.party 'Processor' null
+30:36 mention.party 'Controller' null
 32:12 mention.party 'Processor' null
+32:63 mention.party 'Controller' null
 12:25 mention.party --mention.refers_to--> 12:25 party
 12:50 mention.party --mention.refers_to--> 12:25 party
+12:107 mention.party --mention.refers_to--> 12:107 party
 16:5 mention.party --mention.refers_to--> 12:25 party
+18:37 mention.party --mention.refers_to--> 12:107 party
 22:5 mention.party --mention.refers_to--> 12:25 party
+22:61 mention.party --mention.refers_to--> 12:107 party
+22:93 mention.party --mention.refers_to--> 12:107 party
 30:9 mention.party --mention.refers_to--> 12:25 party
+30:36 mention.party --mention.refers_to--> 12:107 party
 32:12 mention.party --mention.refers_to--> 12:25 party
+32:63 mention.party --mention.refers_to--> 12:107 party
 
 ## uk-services
 7:5 mention.party 'HARTWELL ANALYTICS LIMITED' null
@@ -94,12 +108,12 @@ version 1.0.0
 34:12 mention.party --mention.refers_to--> 8:5 party
 34:47 mention.party --mention.refers_to--> 7:5 party
 42:32 mention.party --mention.refers_to--> 7:5 party
-48:5 mention.reference --mention.refers_to--> 8:5 party
 48:5 mention.reference --mention.refers_to--> 7:5 party
+48:5 mention.reference --mention.refers_to--> 8:5 party
 50:9 mention.party --mention.refers_to--> 8:5 party
 50:51 mention.party --mention.refers_to--> 7:5 party
-54:1 mention.reference --mention.refers_to--> 8:5 party
 54:1 mention.reference --mention.refers_to--> 7:5 party
+54:1 mention.reference --mention.refers_to--> 8:5 party
 70:43 mention.party --mention.refers_to--> 7:5 party
 71:43 mention.party --mention.refers_to--> 8:5 party
 
