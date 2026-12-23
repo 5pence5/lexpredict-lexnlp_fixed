@@ -167,6 +167,11 @@ def _after_lead(text: str, m: re.Match[str]) -> bool:
         re.fullmatch(r"\s*(?i:this\s+is)\s+", lead) is not None
         or (m["word"].isupper() and re.search(r"\b(?:19|20)\d\d\s+$", lead) is not None)
         or re.fullmatch(r"\s*[A-Z][^.;:]*[\s.]?[-–—]\s*", lead) is not None
+        # "Acme Co., Schedule C—Depositories"
+        or (
+            re.fullmatch(r"\s*(?:[A-Z][\w&]*[.,]*\s+){1,4}", lead) is not None
+            and re.match(r"\s?[–—]\s?[A-Z]", text[m.end() : m.end() + 4]) is not None
+        )
         # "Call-Off Schedule 14 (Performance Levels)", the title of the whole document
         or (m.start() < 200 and re.fullmatch(r"\s*(?:[A-Z][\w-]*\s+){1,4}", lead) is not None)
     )
@@ -464,7 +469,9 @@ class _Collector:
                 heads.append(m)
         firsts = [m.start() for m in lines if m["id"] == "A"]
         inside = sum(any(a.start() < at < b.start() for at in firsts) for a, b in pairwise(heads))
-        if len(heads) < 3 or inside < 2:
+        # "I. SERVICE REQUIREMENT", with titles in capitals
+        loud = all(re.match(r"[ \t\xa0]+[A-Z]{3}[A-Z ,&-]{3}", text[m.end() :][:9]) for m in heads)
+        if len(heads) < 3 or not (inside >= 2 or loud):
             return []
         return [
             _Mark(m.start("id"), m.end(), "article", m["id"], number(m["id"]) or (), line=True)

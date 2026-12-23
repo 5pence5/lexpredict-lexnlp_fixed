@@ -17,6 +17,7 @@ Table of Contents
    lexnlp
    guides/segmentation_current_api
    guides/lossless_segmentation_api
+   guides/migrating_to_3
    development/segmentation_v2_design
    changes
    license

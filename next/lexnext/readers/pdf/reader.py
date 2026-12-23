@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 import re
 import threading
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, Literal
 
@@ -42,6 +42,8 @@ _PASSWORD_ERROR: Final = 4
 _PDFIUM: Final = threading.Lock()
 """PDFium must not be called by two threads at once. OCR runs without this lock."""
 
+_LIMITS: Final = Limits()
+
 type OcrMode = Literal["auto", "never", "always"]
 
 _LABEL_LIKE: Final = re.compile(
@@ -58,7 +60,7 @@ def read_pdf(
     ocr: OcrMode = "auto",
     engine: OcrEngine | None = None,
     pages: Sequence[int] | None = None,
-    limits: Limits | None = None,
+    limits: Limits | None = _LIMITS,
 ) -> Document:
     """Read a contract from a PDF file.
 
@@ -75,12 +77,17 @@ def read_pdf(
             reads every page from its picture.
         engine: What reads pictures. The default is RapidOCR, if it is installed.
         pages: Page numbers to read, from 1, each once. The default is all of them.
-        limits: Set this for files from strangers. The file is then read in a
-            process of its own, which is stopped when it uses too much time or
-            memory. It cannot be combined with ``engine``.
+        limits: A file can be made to freeze or crash what reads it. So each file is
+            read in a process of its own, which is stopped when it uses too much
+            time or memory. With an ``engine`` of your own, the file is first tried
+            out in such a process without OCR. ``None`` turns this off, for files
+            that you trust. It saves a fraction of a second a file, and more for scans.
+
+    Raises:
+        PdfReadError: The file is damaged, needs a password, or went over a limit.
     """
     try:
-        import pypdfium2  # noqa: PLC0415
+        import pypdfium2  # noqa: F401, PLC0415
     except ImportError as error:
         raise PdfMissingError("install the extra 'pdf' to read PDF files") from error
 
@@ -90,11 +97,32 @@ def read_pdf(
         raise ValueError("ocr must be 'auto', 'never' or 'always'")
     if pages is not None and len(set(pages)) < len(pages):
         raise ValueError("a page number is given twice")
+    options: dict[str, Any] = {
+        "password": password,
+        "ocr": ocr,
+        "pages": None if pages is None else [*pages],
+    }
     if limits is not None:
-        if engine is not None:
-            raise ValueError("limits and engine cannot be used together")
-        options = {"password": password, "ocr": ocr, "pages": None if pages is None else [*pages]}
-        return _checked(read_apart(data, options, limits), name)
+        answer = read_apart(data, {**options, "only_try": engine is not None}, limits)
+        document = _checked(answer, name)
+        if document is not None:
+            return document
+    return read_here(data, **options, engine=engine, name=name)
+
+
+def read_here(
+    data: bytes,
+    *,
+    password: str | None,
+    ocr: OcrMode,
+    pages: Sequence[int] | None,
+    engine: OcrEngine | None,
+    name: str | None = None,
+    page_done: Callable[[], None] = lambda: None,
+) -> Document:
+    """Read a file in this process, without limits."""
+    import pypdfium2  # noqa: PLC0415
+
     with _PDFIUM:
         try:
             document = pypdfium2.PdfDocument(data, password=password)
@@ -109,7 +137,11 @@ def read_pdf(
         if any(not 0 <= n < count for n in wanted):
             raise ValueError(f"page numbers must be from 1 to {count}")
         issues: list[Issue] = []
-        read = [_read_page(document, n, ocr, engine, issues) for n in wanted]
+        page_done()
+        read = []
+        for n in wanted:
+            read.append(_read_page(document, n, ocr, engine, issues))
+            page_done()
     finally:
         with _PDFIUM:
             document.close()
@@ -122,16 +154,22 @@ _FAILURES: Final = {
 }
 
 
-def _checked(answer: dict[str, Any], name: str | None) -> Document:
-    """Turn the answer of the other process into a document or an error."""
+def _checked(answer: dict[str, Any], name: str | None) -> Document | None:
+    """Turn the answer of the other process into a document, an error, or nothing to report."""
+    if "tried" in answer:
+        return None
     if "document" in answer:
         return document_from(answer["document"], name)
     code = answer["error"]
     message = answer.get("message") or _FAILURES[code]
     if code == "ValueError":
         raise ValueError(message)
-    if code in {"PdfMissingError", "OcrMissingError"}:
+    if code == "PdfMissingError":
         raise PdfMissingError(message)
+    if code == "OcrMissingError":
+        from .ocr import OcrMissingError  # noqa: PLC0415
+
+        raise OcrMissingError(message)
     raise PdfReadError(code, message)
 
 

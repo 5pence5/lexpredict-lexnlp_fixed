@@ -11,14 +11,28 @@ from lexnext.ai.fields import FieldValue
 from lexnext.core.model import Issue, Span
 from lexnext.core.values import ValueCodec
 
-SCHEMA: Final = "answers/1"
+SCHEMA: Final = "answers/2"
 
 type Status = Literal[
-    "answered", "not_found", "not_found_in_part_read", "conflict", "withheld", "failed"
+    "answered",
+    "check_the_text",
+    "left_blank",
+    "not_found",
+    "not_found_in_part_read",
+    "conflict",
+    "withheld",
+    "failed",
 ]
 """``answered``
     There is an answer, and all of its quotes are in the document. Look at ``read_all``
     and at the issue ``withheld_in_part`` to see whether it may be incomplete.
+``check_the_text``
+    There is an answer and all of its quotes are in the document, but the two checks of
+    whether they support it disagree. Read the quotes before you use it. An answer with
+    this status is false in ``if answer:``.
+``left_blank``
+    The document has a place for it, but the place is empty, as in a form or template:
+    "[insert date]". The quotes show where. Also false in ``if answer:``.
 ``not_found``
     The whole document was read and nothing was found.
 ``not_found_in_part_read``
@@ -31,13 +45,21 @@ type Status = Literal[
     The model could not be used or its replies could not be read. ``issues`` says why.
 """
 
-type Support = Literal["stated", "judged", "unchecked"]
+type Purpose = Literal["read", "correct", "again", "complete", "combine", "judge", "blind"]
+"""Why a request was sent. ``complete`` asks what an answer left out.
+``judge`` and ``blind`` are the two checks of support."""
+
+type Support = Literal["stated", "judged", "doubtful", "unchecked"]
 """How it was checked that the quotes say what the answer says.
 
 ``stated``
     By code: the quote itself states the value.
 ``judged``
-    By a model, in a second request that saw only the quotes.
+    By a model, twice. Once it compared the answer with the quotes. Once it answered the
+    question from the clause alone, without seeing the answer. Both times it agreed.
+    Or by the ``check`` that was passed in.
+``doubtful``
+    Only one of those two agreed, or the ``check`` was not sure.
 ``unchecked``
     Not checked. Only the quotes were.
 """
@@ -56,6 +78,12 @@ class Quote:
     """True when the model left out part of the sentence that could change the meaning."""
     places: int
     """How often these words occur in what the model was shown. The first place is given."""
+    over_page_break: bool = False
+    """True when a page number, running header or ruled line stands in the middle of
+    ``text``, and the model left it out."""
+    clause: str | None = None
+    """The number of the clause it stands in, such as ``12.3``, read from the layout of the
+    document by code. ``None`` when no number was found. It can be wrong in an odd layout."""
 
     @property
     def span(self) -> Span:
@@ -71,6 +99,8 @@ class Quote:
             "exact": self.exact,
             "widened": self.widened,
             "places": self.places,
+            "over_page_break": self.over_page_break,
+            "clause": self.clause,
         }
 
 
@@ -95,7 +125,7 @@ class Statement:
 class Call:
     """A record of one request, for an audit trail. Holds no document text."""
 
-    purpose: Literal["read", "correct", "combine", "judge"]
+    purpose: Purpose
     model: str
     host: str
     left_this_machine: bool
@@ -198,13 +228,14 @@ class FieldResult:
 
     @property
     def value(self) -> FieldValue | None:
-        """The value of a single field, or ``None``."""
-        return self.found[0].value if len(self.found) == 1 else None
+        """The value of a single field, or ``None``. Doubtful values are only in ``found``."""
+        values = self.values
+        return values[0] if len(self.found) == 1 and values else None
 
     @property
     def values(self) -> tuple[FieldValue, ...]:
-        """All values."""
-        return tuple(f.value for f in self.found)
+        """All values that are not doubtful."""
+        return tuple(f.value for f in self.found if f.support != "doubtful")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a form for JSON."""

@@ -78,7 +78,7 @@ llama-server -m PaddleOCR-VL-1.8-GGUF.gguf --mmproj PaddleOCR-VL-1.8-GGUF-mmproj
     --chat-template-file chat_template.jinja --special --temp 0 --port 8080
 ```
 
-It needs no graphics card, about 2.5 GB of memory, and about a minute for a page on 4 processor cores. Pages that are easy to read are not sent to it. If it does not answer, `SecondReaderError` is raised. `SecondOpinion` cannot be combined with `limits=`. Any object with a `name` and a `transcribe(picture)` method can take the place of `LocalModel`.
+It needs no graphics card, about 2.5 GB of memory, and about a minute for a page on 4 processor cores. Pages that are easy to read are not sent to it. If it does not answer, `SecondReaderError` is raised. Any object with a `name` and a `transcribe(picture)` method can take the place of `LocalModel`.
 
 Two other small models were tried on some of the practice pages. LightOnOCR-3 0.8B did as well on running text and skipped every page with a table. GLM-OCR did about as well and took longer.
 
@@ -99,20 +99,26 @@ Without the second row, digital PDFs work and scanned pages are reported in `doc
 
 To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. The reader does the rest: straightening, bold type, rules, columns, tables and numbering.
 
-PDFium cannot be used by two threads at once, so threads take turns when they open pages. Only OCR runs side by side. Use processes to read many files.
+PDFium cannot be used by two threads at once, so with `limits=None` threads take turns when they open pages, and only OCR runs side by side. With the usual limits each file has its own process, so threads can read many files at once.
 
-**Files from strangers.** A PDF can be made to use up all memory or to end the process, inside PDFium, where Python cannot catch it. Set limits for such files, and each is read in a process of its own:
+**Files from strangers.** A PDF can be made to freeze the program that reads it, to use up all memory or to end the process, inside PDFium, where Python cannot catch it. So each file is read in a process of its own, which is stopped when it goes over a limit. A bad file gives an error instead:
 
 ```python
 from lexnext.readers.pdf import Limits, PdfReadError, read_pdf
 
 try:
-    doc = read_pdf(upload, limits=Limits(seconds=60, memory=2_000_000_000))
+    doc = read_pdf(upload)
 except PdfReadError as error:
     print(error.code)  # "pdf.too_slow", "pdf.crashed", "pdf.password" or "pdf.damaged"
+
+doc = read_pdf(upload, limits=Limits(page_seconds=20, memory=2_000_000_000))  # stricter
+doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 ```
 
-The memory limit works on Linux only.
+- The usual limits are 120 seconds for a page, an hour for a file and 4 GB of memory. The memory limit works on Linux only. Elsewhere, a file may use much memory until its time is up.
+- It costs about 0.1 seconds a file, and up to 2 seconds for a scan, because the OCR engine is loaded for each file. On 12 digital contracts and 2 scans the documents were exactly the same as with `limits=None`.
+- With an `engine=` of your own, the file is first tried out in a process of its own without OCR, and then read in yours.
+- Where no process can be started, `read_pdf` raises `RuntimeError` and does not go on without limits by itself.
 
 ## What you get
 
@@ -141,7 +147,7 @@ The memory limit works on Linux only.
 | `pdf.stamp_removed` | A stamp was moved to the end |
 | `pdf.line_number_removed`, `pdf.typed_rule_removed` | Line numbers in the margin, or rows of typed dashes, were left out |
 
-Issues never contain text of the document. A file that cannot be opened raises `PdfReadError`, with the code `pdf.password` or `pdf.damaged`. If `pypdfium2` is missing, it raises `PdfMissingError`.
+Issues never contain text of the document. A file that cannot be opened raises `PdfReadError`, with the code `pdf.password`, `pdf.damaged`, `pdf.too_slow` or `pdf.crashed`. If `pypdfium2` is missing, it raises `PdfMissingError`.
 
 ## Accuracy
 

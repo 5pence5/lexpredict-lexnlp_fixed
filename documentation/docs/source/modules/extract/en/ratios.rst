@@ -19,8 +19,8 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.ratios
 
 
-Extracting conditions
----------------------
+Extracting ratios
+-----------------
 .. autofunction:: get_ratios
 
 Example ::
@@ -28,9 +28,7 @@ Example ::
     >>> import lexnlp.extract.en.ratios
     >>> text = "At a leverage ratio of no more than ten to one."
     >>> print(list(lexnlp.extract.en.ratios.get_ratios(text)))
-    [(10, 1, 10.0)]
+    [(Decimal('10.0'), Decimal('1.0'), Decimal('10.0'))]
     >>> text = "At a leverage ratio of no more than 2.5:1."
     >>> print(list(lexnlp.extract.en.ratios.get_ratios(text)))
-    [(2.5, 1.0, 2.5)]
-
-
+    [(Decimal('2.5'), Decimal('1.0'), Decimal('2.5'))]

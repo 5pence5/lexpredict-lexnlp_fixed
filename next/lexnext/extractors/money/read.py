@@ -47,9 +47,9 @@ class Mention:
     """One quantity in the text. ``text[start:end]`` covers words and figures together.
 
     ``quantity`` is ``None`` when the number is redacted or left blank. ``currency_basis`` says
-    how the currency is
-    known: "stated" next to the amount, "document" from a statement elsewhere, "table" from the
-    rest of the table the figure is in, or "assumed" from the locale or the default.
+    how the currency is known: "stated" next to the amount, "document" from a statement elsewhere,
+    "table" from the rest of the table the figure is in, "country" from the locale, "law" from the
+    governing law, or "assumed" when nothing says.
     ``alternatives`` holds other valid readings, best first.
     """
 
@@ -349,10 +349,10 @@ _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
 class Reader:
     """Reads the quantities of one document."""
 
-    def __init__(self, text: str, *, dollar: str = "USD") -> None:
+    def __init__(self, text: str, *, dollar: str = "USD", dollar_basis: str = "assumed") -> None:
         self.text = text
         self.tokens = tokenize(text)
-        self.dollar, self.dollar_basis = dollar, "assumed"
+        self.dollar, self.dollar_basis = dollar, dollar_basis
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
         if not self.has_pounds and "$" not in text:
             # "two thousand pounds" is money unless the document weighs something

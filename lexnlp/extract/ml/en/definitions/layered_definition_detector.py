@@ -182,8 +182,7 @@ class LayeredDefinitionDetector:
         temp_folder = os.path.join(file_folder, "def_model_temp")
         try:
             shutil.rmtree(temp_folder)
-        # pylint: disable=bare-except
-        except:
+        except Exception:
             pass
         os.mkdir(temp_folder)
 
@@ -203,8 +202,7 @@ class LayeredDefinitionDetector:
             zipObj2.write(file_definitions, "definition.pickle")
         try:
             shutil.rmtree(temp_folder)
-        # pylint: disable=bare-except
-        except:
+        except Exception:
             pass
 
     @staticmethod

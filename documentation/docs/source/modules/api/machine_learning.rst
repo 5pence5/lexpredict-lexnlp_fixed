@@ -12,6 +12,17 @@ Model catalog
    :members:
    :show-inheritance:
 
+.. automodule:: lexnlp.ml.catalog.hub
+   :members:
+   :show-inheritance:
+
+Reading and writing models
+--------------------------
+
+.. automodule:: lexnlp.ml.model_io
+   :members:
+   :show-inheritance:
+
 Prediction, normalization, and vectorization
 --------------------------------------------
 

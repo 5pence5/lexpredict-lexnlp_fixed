@@ -94,26 +94,35 @@ def describe(field: Field, hide: Any = str) -> str:
     return f"- {field.name}: {hide(field.description)} ({several}; value: {hint})"
 
 
+# A small model can get stuck and repeat one character for as long as it is allowed to.
+# A pattern keeps it to figures. It may still give an empty text, which is then refused.
+_FIGURE_TEXT: Final = {"type": "string", "pattern": r"^(-?[0-9][0-9,]{0,24}(\.[0-9]{1,12})?)?$"}
+_DATE_TEXT: Final = {"type": "string", "pattern": r"^([0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$"}
+
+
 def value_schema(field: Field) -> dict[str, Any]:
     """Return the JSON Schema of one value."""
-    text = {"type": "string"}
     match field.type:
         case "yes_no":
             return {"type": "boolean"}
         case "choice":
             return {"type": "string", "enum": list(field.choices)}
         case "money":
-            return _object({"amount": text, "currency": {"type": ["string", "null"]}})
+            return _object({"amount": _FIGURE_TEXT, "currency": {"type": ["string", "null"]}})
         case "duration":
             return _object(
                 {
-                    "count": text,
+                    "count": _FIGURE_TEXT,
                     "unit": {"type": "string", "enum": list(DURATION_UNITS)},
                     "business_days": {"type": "boolean"},
                 }
             )
+        case "number" | "percent":
+            return dict(_FIGURE_TEXT)
+        case "date":
+            return dict(_DATE_TEXT)
         case _:
-            return text
+            return {"type": "string"}
 
 
 def _object(properties: dict[str, Any]) -> dict[str, Any]:

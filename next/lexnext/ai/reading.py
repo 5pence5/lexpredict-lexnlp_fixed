@@ -315,23 +315,29 @@ def _stem(word: str) -> str:
     return word
 
 
-def most_relevant(
-    text: str, passages: Sequence[Passage], query: str, budget: int
-) -> tuple[Passage, ...]:
-    """Choose the passages that share most with the query (BM25), up to a token budget."""
+def relevance(text: str, passages: Sequence[Passage], query: str) -> tuple[float, ...]:
+    """Return how much each passage shares with the query (BM25)."""
     counts = [Counter(_terms(text[p.span.start : p.span.end])) for p in passages]
     sizes = [sum(c.values()) for c in counts]
     average = (sum(sizes) / len(sizes) if sizes else 0) or 1.0
     wanted = set(_terms(query))
     present = {term: sum(term in c for c in counts) for term in wanted}
-    scores: list[tuple[float, int]] = []
-    for index, (count, size) in enumerate(zip(counts, sizes, strict=True)):
+    scores = []
+    for count, size in zip(counts, sizes, strict=True):
         score = 0.0
         for term in sorted(wanted & count.keys()):  # a set would add up in another order each run
             rarity = math.log(1 + (len(counts) - present[term] + 0.5) / (present[term] + 0.5))
             often = count[term]
             score += rarity * often * 2.2 / (often + 1.2 * (0.25 + 0.75 * size / average))
-        scores.append((-score, index))
+        scores.append(score)
+    return tuple(scores)
+
+
+def most_relevant(
+    text: str, passages: Sequence[Passage], query: str, budget: int
+) -> tuple[Passage, ...]:
+    """Choose the passages that share most with the query, up to a token budget."""
+    scores = [(-score, index) for index, score in enumerate(relevance(text, passages, query))]
     chosen: set[int] = set()
     used = 0
     for _, index in sorted(scores):

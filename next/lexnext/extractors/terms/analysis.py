@@ -6,16 +6,18 @@ from __future__ import annotations
 
 import dataclasses
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from typing import Any
 
 from .borrowed import asides, blankets, source_in
 from .definitions import Found, find_definitions, sentence_end, sentence_start
+from .described import Describer
 from .findings import find_faults
 from .labels import number
-from .mentions import find_mentions
+from .mentions import Mention, find_mentions, mention_in
 from .model import Analysis, Clause, Definition, Import, Range, Reference, Use
 from .outline import Outline, outline_document, outline_text
+from .reader import Reader, Settings, Sighting, touching
 from .references import resolve_mentions
 from .uses import find_uses, key, tokens
 
@@ -25,6 +27,7 @@ _DOCUMENT = re.compile(
     r"|articles|confirmation|terms|conditions|definitions|order)s?$",
     re.IGNORECASE,
 )
+_MARKS = tuple("\"“”„‘’'`")
 _INTRODUCED = re.compile(
     r"\b(?P<how>this|that\s+certain|the|an?|certain|such|existing|original|prior|each"
     r"|any)\s+(?:[\w’'&,-]+\s+){0,12}?(?:agreement|contract|lease|licen[cs]e|deed|indenture"
@@ -40,20 +43,30 @@ _OWN_TITLE = re.compile(
 )
 
 
-def analyze(source: Any) -> Analysis:
+def analyze(
+    source: Any, reader: Reader | None = None, settings: Settings | None = None
+) -> Analysis:
     """Find and link the clauses, defined terms and references of one contract.
 
     ``source`` is a string, or a document from a reader: anything with ``text``
     and ``blocks``. With a document, clause numbers come from the file itself
     and bold type is used as evidence. With a string, both are worked out.
+
+    ``reader`` is an optional small model, such as :class:`.reader.OnnxReader`,
+    that also points out terms and references that the rules miss.
     """
     text: str = source if isinstance(source, str) else source.text
     mentions = find_mentions(text)
     outline = None if isinstance(source, str) else outline_document(source)
     if outline is None:
         outline = outline_text(text, mentions)
+    seen = reader.read(text) if reader else []
+    limits = settings or Settings()
+    described = _with_references(text, mentions, seen, limits)
     emphasis = [] if isinstance(source, str) else _emphasis(source)
     found = find_definitions(text, outline, emphasis)
+    if reader:
+        found = _with_terms(text, found, seen, limits)
     own, foreign = _documents(text, found)
     found = _with_asides(text, found, own)
     definitions = _number(text, found, outline)
@@ -90,6 +103,8 @@ def analyze(source: Any) -> Analysis:
                 confidence=r.confidence,
             )
         )
+    references += _described(described, outline, len(references))
+    references.sort(key=lambda r: (r.start, r.end))
     definitions = _sources(text, definitions, references, own)
     imports = _imports(text, outline, own)
     words = tokens(text)
@@ -116,6 +131,74 @@ def analyze(source: Any) -> Analysis:
         findings=tuple(dataclasses.replace(f, id=f"f{i}") for i, f in enumerate(faults, 1)),
         imports=tuple(imports),
     )
+
+
+def _with_terms(
+    text: str, found: list[Found], seen: Sequence[Sighting], limits: Settings
+) -> list[Found]:
+    """Drop doubtful terms that the model does not see, and add those it is sure of."""
+    terms = [s for s in seen if s.kind == "term"]
+    out = [
+        d
+        for d in found
+        if text[max(0, d.start - 1) : d.start] in _MARKS
+        or any(s.score >= limits.keep for s in touching(terms, d.start, d.end))
+    ]
+    known = [Sighting(d.start, d.end, "term", 1.0) for d in out]
+    for s in terms:
+        if s.score >= limits.add and not touching(known, s.start, s.end):
+            term = " ".join(text[s.start : s.end].split())
+            body = (sentence_start(text, s.start), sentence_end(text, s.end, len(text)))
+            out.append(Found(term, s.start, s.end, "inline", body, "model", (1 << 26) + s.start))
+    out.sort(key=lambda d: (d.start, d.end))
+    return out
+
+
+def _with_references(
+    text: str, mentions: list[Mention], seen: Sequence[Sighting], limits: Settings
+) -> list[Sighting]:
+    """Add the references that the model is sure of. Return those described in words."""
+    known = [Sighting(m.start, m.end, "reference", 1.0) for m in mentions]
+    sure = [s for s in seen if s.kind != "term" and s.score >= limits.add]
+    for mention in mentions:
+        if kinds := {s.kind for s in touching(sure, mention.start, mention.end)}:
+            mention.foreign = kinds == {"outside"}
+    described = []
+    for s in seen:
+        if s.kind == "term" or s.score < limits.add or touching(known, s.start, s.end):
+            continue
+        if found := mention_in(text, s.start, s.end):
+            found.foreign = s.kind == "outside"
+            mentions.append(found)
+        else:
+            described.append(s)
+    mentions.sort(key=lambda m: m.start)
+    return described
+
+
+def _described(seen: Sequence[Sighting], outline: Outline, count: int) -> list[Reference]:
+    describer = Describer(outline)
+    out = []
+    for i, s in enumerate(seen, count + 1):
+        outside = s.kind == "outside"
+        targets = () if outside else describer.find(s.start, s.end)
+        here = outline.at(s.start)
+        out.append(
+            Reference(
+                id=f"r{i}",
+                start=s.start,
+                end=s.end,
+                mention=(s.start, s.end),
+                keyword="provision",
+                label=" ".join(outline.text[s.start : s.end].split()),
+                scope="external" if outside else "internal" if targets else "unknown",
+                status="external" if outside else "resolved" if targets else "ambiguous",
+                targets=tuple(c.id for c in targets),
+                clause=here.id if here else None,
+                confidence=round(s.score * 0.8, 3),
+            )
+        )
+    return out
 
 
 def _with_asides(text: str, found: list[Found], own: frozenset[str]) -> list[Found]:
