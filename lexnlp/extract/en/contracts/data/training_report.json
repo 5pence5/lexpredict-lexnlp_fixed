@@ -1,0 +1,13 @@
+{
+  "contract_type": {
+    "cross_validated_accuracy": 0.8422982885085575,
+    "cross_validated_calibration_error": 0.06991362494344246,
+    "documents": 2454,
+    "score_scale": 7.29498862149667,
+    "types": 55
+  },
+  "is_contract": {
+    "contracts": 2499,
+    "not_contracts": 4578
+  }
+}

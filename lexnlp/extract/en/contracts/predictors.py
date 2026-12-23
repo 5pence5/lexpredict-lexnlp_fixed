@@ -11,16 +11,26 @@ __email__ = "support@contraxsuite.com"
 # standard library
 import logging
 import pickle
-from collections.abc import Iterable
+from pathlib import Path
+from types import MappingProxyType
 
 # third-party imports
 from numpy import ndarray
 from pandas import Series
+from sklearn.pipeline import Pipeline
 
 # LexNLP
+from lexnlp.extract.en.contracts.runtime_model import RUNTIME_CONTRACT_TYPE_TAG, correct_released_pipeline
+from lexnlp.ml.document_windows import text_windows
 from lexnlp.ml.predictor import ProbabilityPredictor
 
 LOGGER = logging.getLogger(__name__)
+
+#: Chosen on development documents: below this, most answers for types the model
+#: was never taught are wrong. Raise it for fewer, surer answers.
+MIN_CONTRACT_TYPE_PROBABILITY = 0.4
+
+BUNDLED_MODELS = Path(__file__).with_name("data")
 
 
 class ProbabilityPredictorIsContract(ProbabilityPredictor):
@@ -28,8 +38,9 @@ class ProbabilityPredictorIsContract(ProbabilityPredictor):
     Uses a Scikit-Learn Pipeline to classify textual input as is/is-not a contract.
     """
 
-    _DEFAULT_PIPELINE: str = "pipeline/is-contract/0.2"
+    _DEFAULT_PIPELINE: str = "pipeline/is-contract/0.3"
     _DEFAULT_PIPELINE_ENV_VAR: str = "LEXNLP_IS_CONTRACT_MODEL_TAG"
+    _BUNDLED_PIPELINES = MappingProxyType({_DEFAULT_PIPELINE: BUNDLED_MODELS / "is_contract.npz"})
     _LEGACY_FALLBACK_PIPELINE: str = "pipeline/is-contract/0.1"
 
     @classmethod
@@ -84,6 +95,7 @@ class ProbabilityPredictorIsContract(ProbabilityPredictor):
         text: str,
         min_probability: float = 0.5,
         return_probability: bool = False,
+        scan_whole_document: bool = False,
     ) -> bool | tuple[bool, float]:
         """
         Determines whether text is a contract.
@@ -100,10 +112,21 @@ class ProbabilityPredictorIsContract(ProbabilityPredictor):
                 Whether to return the predicted probability alongside the
                 classification.
 
+            scan_whole_document (bool=False):
+                The model normally reads the start of the text only, so it
+                answers "is this document a contract?". Set this to answer
+                "does this document contain a contract?" instead, for example
+                behind a cover letter. It reads the whole text and flags more
+                documents that only quote or attach a contract.
+
         Returns:
             Whether the text is a contract; optionally with a probability score.
         """
-        predicted_probability: float = self.pipeline.predict_proba(X=(text,))[0, 1]
+        if text.strip():
+            windows: list[str] = text_windows(text) if scan_whole_document else [text]
+            predicted_probability = float(max(self.pipeline.predict_proba(X=windows)[:, 1]))
+        else:
+            predicted_probability = 0.0
         classification: bool = predicted_probability >= min_probability
 
         if return_probability:
@@ -114,11 +137,15 @@ class ProbabilityPredictorIsContract(ProbabilityPredictor):
 class ProbabilityPredictorContractType(ProbabilityPredictor):
     """
     Uses a Scikit-Learn Pipeline to classify textual input as a type of contract.
+
+    The default model ships inside the package. Its probabilities are
+    calibrated: of the answers given with a probability near 0.8, about 80% are
+    right. It reads the start of the document only, however long the text is.
     """
 
-    _DEFAULT_PIPELINE: str = "pipeline/contract-type/0.1"
+    _DEFAULT_PIPELINE: str = "pipeline/contract-type/0.3"
     _DEFAULT_PIPELINE_ENV_VAR: str = "LEXNLP_CONTRACT_TYPE_MODEL_TAG"
-    _RUNTIME_FALLBACK_PIPELINE: str = "pipeline/contract-type/0.2-runtime"
+    _BUNDLED_PIPELINES = MappingProxyType({_DEFAULT_PIPELINE: BUNDLED_MODELS / "contract_type.npz"})
 
     def _sanity_check(self) -> None:
         """
@@ -126,48 +153,18 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
         """
 
     @classmethod
-    def get_default_pipeline(cls):
-        try:
-            return super().get_default_pipeline()
-        except (
-            FileNotFoundError,
-            EOFError,
-            ImportError,
-            AttributeError,
-            TypeError,
-            ValueError,
-            pickle.UnpicklingError,
-        ) as exc:
-            # Respect explicit env override failures and only auto-fallback for
-            # the legacy default model tag.
-            if cls.get_default_pipeline_tag() != cls._DEFAULT_PIPELINE:
-                raise
-
-            LOGGER.warning(
-                "Failed to load legacy contract-type model tag=%s; falling back to runtime tag=%s. error=%s",
-                cls._DEFAULT_PIPELINE,
-                cls._RUNTIME_FALLBACK_PIPELINE,
-                exc,
-                exc_info=True,
-            )
-
-            from lexnlp.extract.en.contracts.runtime_model import (
-                ensure_runtime_contract_type_model,
-                load_pipeline_for_tag,
-            )
-
-            ensure_runtime_contract_type_model(target_tag=cls._RUNTIME_FALLBACK_PIPELINE)
-            try:
-                return load_pipeline_for_tag(cls._RUNTIME_FALLBACK_PIPELINE)
-            except Exception as fallback_error:
-                raise RuntimeError(
-                    "Failed to load legacy contract-type model and runtime fallback model. "
-                    "Run `python scripts/bootstrap_assets.py --contract-type-model` and retry."
-                ) from fallback_error
+    def get_default_pipeline(cls) -> Pipeline:
+        """
+        Loads the bundled model, or the one named by LEXNLP_CONTRACT_TYPE_MODEL_TAG.
+        """
+        pipeline = super().get_default_pipeline()
+        if cls.get_default_pipeline_tag() == RUNTIME_CONTRACT_TYPE_TAG:
+            return correct_released_pipeline(pipeline)
+        return pipeline
 
     def make_predictions(
         self,
-        text: str | Iterable[str],
+        text: str,
         top_n: int = 2,
     ) -> Series:
         """
@@ -196,7 +193,7 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
     @staticmethod
     def infer_classification(
         predictions: Series,
-        min_probability: float = 0.15,
+        min_probability: float = MIN_CONTRACT_TYPE_PROBABILITY,
         max_closest_probability: float = 0.75,
         unknown_classification: str = "",
     ) -> str:
@@ -206,7 +203,7 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
                 A descendingly-sorted Pandas Series containing with contract
                 classes and the predicted probability for each respective class.
 
-            min_probability (float=0.15):
+            min_probability (float=0.4):
                 The minimum predicted probability required to be considered a
                 positive sample.
 
@@ -238,8 +235,8 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
 
     def detect_contract_type(
         self,
-        text: str | Iterable[str],
-        min_probability: float = 0.15,
+        text: str,
+        min_probability: float = MIN_CONTRACT_TYPE_PROBABILITY,
         max_closest_probability: float = 0.75,
         unknown_classification: str = "",
     ) -> str:
@@ -250,7 +247,7 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
             text (str):
                 The contract text to classify.
 
-            min_probability (float=0.15):
+            min_probability (float=0.4):
                 The minimum predicted probability required to be considered a
                 positive sample.
 
@@ -268,6 +265,8 @@ class ProbabilityPredictorContractType(ProbabilityPredictor):
         Returns:
             The string name of a contract type classification.
         """
+        if not text.strip():
+            return unknown_classification
         predictions: Series = self.make_predictions(text, top_n=2)
         prediction: str = self.infer_classification(
             predictions=predictions,

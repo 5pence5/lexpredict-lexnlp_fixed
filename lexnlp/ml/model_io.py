@@ -87,6 +87,8 @@ DEFAULT_TRUSTED_ALLOWLIST: frozenset[str] = frozenset(
         # definition/term detector artifacts. Trusting our own class is safe
         # and keeps the skops gate closed to everything else.
         "lexnlp.extract.ml.classifier.token_sequence_model.TokenSequenceClassifierModel",
+        # Embedded in contract-type models trained by this version.
+        "lexnlp.ml.document_windows.HeadText",
     }
 )
 
