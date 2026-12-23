@@ -18,12 +18,14 @@ from lexnext import DurationValue, MoneyValue, NumberValue, PercentValue
 from lexnext.compare.hunks import Hunk
 from lexnext.compare.lexicon import (
     CONDITION_WORDS,
+    DIRECTIONS,
     EFFORTS,
     EXCEPTION_WORDS,
     LAW_WORDS,
     LIABILITY_WORDS,
     NEGATIONS,
     PREAMBLE,
+    PRONOUNS,
     ROLES,
     SOFTENERS,
     STANDARD_WORDS,
@@ -45,9 +47,15 @@ _LAW = frozenset(stem(w) for w in LAW_WORDS)
 _LIABILITY = frozenset(stem(w) for w in LIABILITY_WORDS)
 _COMPARE = {"lesser": -1, "lower": -1, "least": 0, "greater": 1, "higher": 1}
 _PARTY_SCOPE = {"either": 2, "each": 2, "neither": 2, "both": 2}
-CATCH_ALL = frozenset({"words.changed", "scope.words"})
+CATCH_ALL = frozenset(
+    {"words.changed", "words.direction", "words.party", "scope.words", "term.replaced"}
+)
 """Rules that report a difference without knowing what it means."""
-_IDLE = ({"shall"}, {"period"}, {"both"})
+_OPENERS = PREAMBLE | {stem(w) for w in PREAMBLE}
+_IDLE = ({"shall"}, {"period"})
+_SPOKEN = frozenset({"oral", "orally"})
+_WHO = frozenset(PRONOUNS.values())
+_MARKS = ("blank:", "sign:")
 _FORM = frozenset({"written", "writ", "instrument", "document", "not", "and", "oral", "orally"})
 _TIME = frozenset(stem(w) for w in "long period term termination during perpetual while".split())
 _WIDE = frozenset(
@@ -177,16 +185,21 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
         for a, b in zip(olds, news, strict=False):
             if a.value is None or b.value is None:
                 continue
+            shown = [show_value(a.value), show_value(b.value)]
+            alike = shown[0] == shown[1]
+            if alike:
+                # "sixty (30) days" or "30 consecutive days": the words around the value differ.
+                shown = [setting.old_text[a.start : a.end], setting.new_text[b.start : b.end]]
             findings.append(
                 Finding(
                     kind,
-                    _compare(a.value, b.value),
+                    "changed" if alike else _compare(a.value, b.value),
                     True,
                     f"value.{kind}",
                     [a],
                     [b],
-                    show_value(a.value),
-                    show_value(b.value),
+                    shown[0],
+                    shown[1],
                     about=role([a], setting.old_text, setting.old_unit)
                     or role([b], setting.new_text, setting.new_unit),
                 )
@@ -220,12 +233,23 @@ def _values(hunk: Hunk, setting: Setting) -> tuple[list[Finding], list[Token], l
 
 def classify(hunk: Hunk, setting: Setting) -> list[Finding]:
     """Return what a difference means. The list is empty only if nothing differs."""
-    if setting.template and hunk.before and _is_filled(hunk.before):
+    if setting.template and _is_filled(hunk):
         return [
             Finding("filled_blank", "changed", False, "template.blank", hunk.before, hunk.after)
         ]
     findings, old, new = _values(hunk, setting)
-    findings.extend(_references(old, new, setting))
+    paired, lone = _references(old, new, setting)
+    findings.extend(paired)
+    meanings = _wording(hunk, old, new, findings, setting)
+    if lone and not any(f.substantive for f in meanings):
+        meanings = [f for f in meanings if f.rule != "words.light"] + lone
+    return meanings
+
+
+def _wording(
+    hunk: Hunk, old: list[Token], new: list[Token], findings: list[Finding], setting: Setting
+) -> list[Finding]:
+    """Add what the words mean to what the values and references of a passage already say."""
     refs = {id(t) for t in (*old, *new) if t.kind == "reference"}
     old = [t for t in old if id(t) not in refs]
     new = [t for t in new if id(t) not in refs]
@@ -233,8 +257,10 @@ def classify(hunk: Hunk, setting: Setting) -> list[Finding]:
     # A content word on both sides did not change, only its place did.
     left, right = Counter(t.key for t in a), Counter(t.key for t in b)
     gone, came = left - right, right - left
-    if _spelled(old, setting.old_text) == _spelled(new, setting.new_text) or (
-        _singles(gone) == _singles(came)
+    marked = any(k.startswith(_MARKS) for k in (*gone, *came))
+    if not marked and (
+        _spelled(old, setting.old_text) == _spelled(new, setting.new_text)
+        or _singles(gone) == _singles(came)
     ):
         # Only capitals, spacing or word division differ.
         gone = came = Counter()
@@ -245,13 +271,16 @@ def classify(hunk: Hunk, setting: Setting) -> list[Finding]:
         crossed = _parties(a, setting) != _parties(b, setting)
         if order and crossed:
             return [Finding("party", "changed", True, "party.swapped", hunk.before, hunk.after)]
+        if _turned(old, new):
+            return [Finding("other", "changed", True, "words.direction", hunk.before, hunk.after)]
         return [Finding("wording", "changed", False, "words.light", hunk.before, hunk.after)]
     rest = _rest(old, new, gone, came, setting)
     if rest is None:
         return findings or [
             Finding("wording", "changed", False, "words.light", hunk.before, hunk.after)
         ]
-    if findings and rest.kind in {"other", "scope", "number"} and gone.total() + came.total() <= 2:
+    one_word = gone.total() + came.total() == 1
+    if findings and rest.kind in {"other", "scope", "number"} and one_word:
         return findings
     if not rest.old and not rest.new:
         rest.old, rest.new = hunk.before, hunk.after
@@ -270,9 +299,30 @@ def _singles(keys: Counter[str]) -> Counter[str]:
     return found
 
 
-def _is_filled(tokens: Sequence[Token]) -> bool:
-    blanks = sum(1 for t in tokens if t.kind == "blank")
-    return blanks > 0 and len(_content(tokens)) - blanks <= blanks
+def _turned(old: Sequence[Token], new: Sequence[Token]) -> bool:
+    """Return whether light words changed who gives, who gets or who acts."""
+    a, b = {t.key for t in old}, {t.key for t in new}
+    if a & _WHO != b & _WHO:
+        return True
+    lost, gained = (a - b) & DIRECTIONS, (b - a) & DIRECTIONS
+    return bool(lost and gained) or ("by" in lost | gained and "be" in a ^ b)
+
+
+def _is_filled(hunk: Hunk) -> bool:
+    """Return whether a blank was filled in with no more than a name, a value or a place."""
+    blanks = sum(1 for t in hunk.before if t.kind == "blank")
+    if not blanks or len(_content(hunk.before)) - blanks > blanks:
+        return False
+    filled = _content(hunk.after)
+    if len(filled) > 12 * blanks:
+        return False
+    return not _loaded(hunk.before, hunk.after)
+
+
+def _loaded(old: Sequence[Token], new: Sequence[Token]) -> bool:
+    """Return whether the new words bring a condition, a duty or a denial of their own."""
+    heavy = NEGATIONS | set(_MODALS) | _CONDITION | _EXCEPTION | {"all", "nothing", "none"}
+    return bool((_words(new) - _words(old)) & heavy)
 
 
 def label_shift(old: str | None, new: str | None) -> tuple[str, int] | None:
@@ -285,10 +335,14 @@ def label_shift(old: str | None, new: str | None) -> tuple[str, int] | None:
     return (f"{a[0]}>{b[0]}", int(b[2]) - int(a[2]))
 
 
-def _references(old: Sequence[Token], new: Sequence[Token], setting: Setting) -> list[Finding]:
+def _references(
+    old: Sequence[Token], new: Sequence[Token], setting: Setting
+) -> tuple[list[Finding], list[Finding]]:
+    """Return what became of paired references, and those only one side has."""
     olds = [t for t in old if t.kind == "reference"]
     news = [t for t in new if t.kind == "reference"]
-    found = []
+    found: list[Finding] = []
+    lone: list[Finding] = []
     for a, b in zip(olds, news, strict=False):
         same = a.key == b.key or (a.refs == b.refs and "?" in a.key)
         if not same and len(a.refs) == len(b.refs) and "?" in a.key + b.key:
@@ -316,13 +370,11 @@ def _references(old: Sequence[Token], new: Sequence[Token], setting: Setting) ->
             found.append(Finding("reference", "changed", True, rule, [a], [b], *printed))
     for a in olds[len(news) :]:
         text = setting.old_text[a.start : a.end]
-        if len(_content(old)) == 1:
-            found.append(Finding("reference", "removed", True, "reference.only", [a], [], text))
+        lone.append(Finding("reference", "removed", True, "reference.only", [a], [], text))
     for b in news[len(olds) :]:
         text = setting.new_text[b.start : b.end]
-        if len(_content(new)) == 1:
-            found.append(Finding("reference", "added", True, "reference.only", [], [b], None, text))
-    return found
+        lone.append(Finding("reference", "added", True, "reference.only", [], [b], None, text))
+    return found, lone
 
 
 def _one_sided(old: object, new: object) -> Direction:
@@ -358,22 +410,28 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
     def make(kind: str, direction: Direction, rule: str, note: str = "") -> Finding:
         return Finding(kind, direction, True, rule, old, new, note=note)
 
-    if setting.template and "blank" in out and size_out == gone["blank"]:
+    filled = out and into and all(k.startswith("blank:") for k in out)
+    if setting.template and filled and size_in <= 12 and not _loaded(old, new):
         return Finding("filled_blank", "changed", False, "template.blank", old, new)
 
     # Differences that carry nothing
-    if not valued and not ({k for k in out | into if k.startswith("term:")} - {"term:party"}):
-        if keys <= {"any", "all", "each"} or (way != "changed" and keys and keys <= {"and", "or"}):
+    marked = any(k.startswith(_MARKS) for k in out | into)
+    if (
+        not valued
+        and not marked
+        and not ({k for k in out | into if k.startswith("term:")} - {"term:party"})
+    ):
+        if (keys <= {"any", "all", "each"} and (way == "changed" or "all" not in keys)) or (
+            way != "changed" and keys and keys <= {"and", "or"}
+        ):
             return None
-        if way != "changed" and keys <= PREAMBLE and len(keys) >= 2:
+        if way != "changed" and keys <= _OPENERS and len(keys) >= 2:
             return None
         if (
             keys == {"two"}
             or (way != "changed" and keys in _IDLE)
-            or (out and into and keys <= _FORM)
+            or (out and into and keys <= _FORM and _in_writing(words_out) and _in_writing(words_in))
         ):
-            return None
-        if keys and all("/" in k or k.startswith("www") for k in keys):
             return None
 
     # Who
@@ -386,7 +444,7 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
             if not pronouns and len(who) == 1 and size_out + size_in == 1:
                 lone = [t for t in (*old, *new) if t.key in who]
                 if not _changes_actor(lone[0], old, setting):
-                    return None
+                    return _party_detail(lone[0], old, new, way)
             return make("party", way, "party.named")
         both_was = "party" in was
         both_now = "party" in now
@@ -400,9 +458,10 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
         a, b = min(modal_out), min(modal_in)
         stronger = (_MODALS[b] == 2) or (_MODALS[a] == 1 and _MODALS[b] == 0)
         note = {"shall": "a duty", "may": "a right or option", "may not": "a ban"}
+        opposite = {_MODALS[a], _MODALS[b]} == {0, 2}
         return Finding(
             "modality",
-            "strengthened" if stronger else "weakened",
+            "changed" if opposite else "strengthened" if stronger else "weakened",
             True,
             "modality.swap",
             old,
@@ -462,7 +521,11 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
         a_rank = max(effort_out, default=4)
         b_rank = max(effort_in, default=4)
         direction = "changed"
-        if a_rank != b_rank:
+        unranked = words_in if effort_out and not effort_in else words_out
+        vague = not (effort_out and effort_in) and re.search(
+            r"\b(?:effort|endeavou?r)", " ".join(unranked) + behind.lower()
+        )
+        if a_rank != b_rank and not vague:
             direction = "strengthened" if b_rank > a_rank else "weakened"
         return make("standard", direction, "standard.efforts")
     comparison_out = [_COMPARE[w] for w in words_out if w in _COMPARE]
@@ -526,6 +589,23 @@ def _rest(  # noqa: PLR0915 - one ordered list of rules reads best in one place
     if who and small:
         return make("party", "changed", "party.phrase")
     return make("other", "changed", "words.changed")
+
+
+def _in_writing(words: set[str]) -> bool:
+    """Return whether "written" or "not oral" is what the words ask for."""
+    return bool(words & _SPOKEN) == ("not" in words)
+
+
+def _party_detail(
+    token: Token, old: Sequence[Token], new: Sequence[Token], way: Direction
+) -> Finding | None:
+    """Report a party that came or went, unless "its" or "their" stands in for the name."""
+    other = new if token in old else old
+    if {t.key for t in other} & {"its", "their", "it", "they"} and not any(
+        t.key == "own" for t in other
+    ):
+        return None
+    return Finding("party", way, True, "words.party", old, new)
 
 
 def _lone_value(

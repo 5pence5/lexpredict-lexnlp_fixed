@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 
@@ -56,12 +56,77 @@ def _slide(tokens: Sequence[Token], start: int, end: int, low: int, text: str) -
         steps += 1
 
 
+_COSTLY = 2_000_000
+"""Pairs of equal tokens above which a passage is compared by sentence first."""
+
+
+def _changed(
+    old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str
+) -> Iterator[list[int]]:
+    """Yield the ranges that differ as ``[i1, i2, j1, j2]``.
+
+    The matcher takes time in proportion to the pairs of equal tokens, so very
+    repetitive text is first compared sentence by sentence.
+    """
+    a, b = [t.key for t in old], [t.key for t in new]
+    if _cost(a, b) <= _COSTLY:
+        yield from _ranges(a, b)
+        return
+    size = min(len(a), len(b))
+    head = next((n for n in range(size) if a[n] != b[n]), size)
+    left = size - head
+    tail = next((n for n in range(left) if a[-1 - n] != b[-1 - n]), left)
+    middle = a[head : len(a) - tail], b[head : len(b) - tail]
+    if _cost(*middle) <= _COSTLY:
+        yield from ([i1 + head, i2 + head, j1 + head, j2 + head]
+                    for i1, i2, j1, j2 in _ranges(*middle))  # fmt: skip
+        return
+    parts_old = _sentences(old, old_text, head, len(a) - tail)
+    parts_new = _sentences(new, new_text, head, len(b) - tail)
+    whole_old = [tuple(a[x:y]) for x, y in parts_old]
+    whole_new = [tuple(b[x:y]) for x, y in parts_new]
+    ends = (len(a) - tail, len(b) - tail)
+    for i1, i2, j1, j2 in _ranges(whole_old, whole_new):
+        x1, y1 = (p[n][0] if n < len(p) else e
+                  for p, n, e in ((parts_old, i1, ends[0]), (parts_new, j1, ends[1])))  # fmt: skip
+        x2 = parts_old[i2 - 1][1] if i2 > i1 else x1
+        y2 = parts_new[j2 - 1][1] if j2 > j1 else y1
+        if _cost(a[x1:x2], b[y1:y2]) > _COSTLY:
+            yield [x1, x2, y1, y2]
+            continue
+        for p1, p2, q1, q2 in _ranges(a[x1:x2], b[y1:y2]):
+            yield [x1 + p1, x1 + p2, y1 + q1, y1 + q2]
+
+
+def _cost(a: Sequence[str], b: Sequence[str]) -> int:
+    count = Counter(b)
+    return sum(count[key] for key in a)
+
+
+def _ranges[T: (str, tuple[str, ...])](a: Sequence[T], b: Sequence[T]) -> Iterator[list[int]]:
+    matcher = SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag != "equal":
+            yield [i1, i2, j1, j2]
+
+
+def _sentences(tokens: Sequence[Token], text: str, start: int, end: int) -> list[tuple[int, int]]:
+    """Split a range of tokens where a full stop or semicolon stands between two of them."""
+    found = []
+    first = start
+    for n in range(start, end):
+        last = n + 1 == end
+        if last or set(".;") & set(text[tokens[n].end : tokens[n + 1].start]):
+            found.append((first, n + 1))
+            first = n + 1
+    return found
+
+
 def diff(
-    old: Sequence[Token], new: Sequence[Token], old_text: str | None = None, new_text: str = ""
+    old: Sequence[Token], new: Sequence[Token], old_text: str, new_text: str, *, slide: bool = True
 ) -> list[Hunk]:
     """Return the differing passages, joining those split by chance matches."""
-    matcher = SequenceMatcher(None, [t.key for t in old], [t.key for t in new], autojunk=False)
-    raw = [[i1, i2, j1, j2] for tag, i1, i2, j1, j2 in matcher.get_opcodes() if tag != "equal"]
+    raw = _changed(old, new, old_text, new_text)
     joined: list[list[int]] = []
     for item in raw:
         if joined:
@@ -77,7 +142,7 @@ def diff(
                 last[1], last[3] = item[1], item[3]
                 continue
         joined.append(list(item))
-    if old_text is not None:
+    if slide:
         low_old = low_new = 0
         for item in joined:
             i1, i2, j1, j2 = item

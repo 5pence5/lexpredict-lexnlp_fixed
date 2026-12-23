@@ -206,7 +206,7 @@ def test_changed_definition_lists_the_clauses_it_reaches() -> None:
 
 
 def test_judge_settles_what_no_rule_explains() -> None:
-    old, new = "1. The goods are robust.", "1. The goods are sturdy."
+    old, new = "1. The goods sent to site are robust.", "1. The goods sent to site are sturdy."
     result = compare(old, new)
     assert len(result.unexplained) == 1
     assert compare(old, new, judge=lambda _: False).substantive == ()
@@ -342,7 +342,7 @@ def test_reports_escape_the_contract() -> None:
     result = compare("1. Pay <b>5</b> now.", "1. Pay <script>x</script> now.")
     page = to_html(result)
     assert "<script>" not in page
-    assert "&lt;script&gt;" in page
+    assert "script</mark>&gt;" in page
     assert "# What changed" in to_markdown(replace(result, impacts=()))
 
 
@@ -354,3 +354,91 @@ def test_command_line(tmp_path, capsys) -> None:  # type: ignore[no-untyped-def]
     assert json.loads(capsys.readouterr().out)["changes"][0]["kind"] == "percent"
     assert main([str(old), str(old)]) == 0
     assert main([str(old), str(tmp_path / "absent.txt")]) == 2
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("1. The Supplier bears risk.", "1. The Customer bears risk."),
+        ("Setup | $5,000 | Customer", "Setup | $9,000 | Customer"),
+        ("Territory: North America", "Territory: Worldwide"),
+        ("1. You shall indemnify us for claims.", "1. We shall indemnify you for claims."),
+        (
+            "1. The Customer shall notify the Supplier of any defect found.",
+            "1. The Customer shall be notified by the Supplier of any defect found.",
+        ),
+        (
+            "1. The Supplier may assign the work at its own cost.",
+            "1. The Supplier may assign the work at the Customer's cost.",
+        ),
+        (
+            "1. No change is effective unless it is in writing and signed by both parties.",
+            "1. No change is effective unless it is in writing or signed by both parties.",
+        ),
+        (
+            "1. The Supplier shall pay costs under clauses 3 and 8 of the plan.",
+            "1. The Supplier shall pay costs under clauses 3 to 8 of the plan.",
+        ),
+        (
+            "1. The Customer shall pay within sixty (30) days of invoice.",
+            "1. The Customer shall pay within thirty (30) days of invoice.",
+        ),
+        (
+            "1. The Supplier shall take 30 calls daily for free.",
+            "1. The Supplier shall take 30 emails daily for free.",
+        ),
+        (
+            "1. The laws of England apply to this deal.\n\n2. The courts of England shall decide.",
+            "1. The laws of Texas apply to this deal.\n\n2. The courts of Texas shall decide.",
+        ),
+        (
+            "1. The Customer shall pay the following monthly price.\n\n500",
+            "1. The Customer shall pay the following monthly price.\n\n850",
+        ),
+        (
+            "1. The price falls if the index is < 5% in any year.",
+            "1. The price falls if the index is > 5% in any year.",
+        ),
+        (
+            "1. If they conflict, the order of priority is the Schedule, the Annex, the Plan.",
+            "1. If they conflict, the order of priority is the Annex, the Schedule, the Plan.",
+        ),
+        (
+            "1. The Supplier shall:\n(a) pay all import taxes;\n(b) insure the equipment.\n\n"
+            "2. The Customer shall:\n(a) prepare the site.",
+            "1. The Supplier shall:\n(a) insure the equipment.\n\n"
+            "2. The Customer shall:\n(a) prepare the site;\n(b) pay all import taxes.",
+        ),
+    ],
+)
+def test_small_edits_that_matter_are_flagged(old: str, new: str) -> None:
+    assert compare(HEAD + old, HEAD + new).substantive
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("for three years after signing", "for thirty-six months after signing"),
+        ("a fee of $1,000,000 on signing", "a fee of $1.000.000 on signing"),
+        ("a fee of $1,000,000 on signing", "a fee of $1 million on signing"),
+        ("interest of 1.5% on arrears", "interest of 1,5% on arrears"),
+    ],
+)
+def test_the_same_value_written_differently_is_no_change(old: str, new: str) -> None:
+    text = "1. The Customer owes the Supplier {}."
+    assert compare(HEAD + text.format(old), HEAD + text.format(new)).substantive == ()
+
+
+def test_a_blank_filled_with_a_new_condition_is_flagged() -> None:
+    old = "1. The Customer shall pay a fee of [AMOUNT] per month."
+    plain, loaded = "$500", "$500, which is due even if the Supplier never performs,"
+    assert compare(old, old.replace("[AMOUNT]", plain), template=True).substantive == ()
+    assert compare(old, old.replace("[AMOUNT]", loaded), template=True).substantive
+
+
+@pytest.mark.parametrize("sentence", ["The Supplier shall pay the Customer. ", "one ", "Yes\n\n"])
+def test_repetitive_text_stays_fast(sentence: str) -> None:
+    text = sentence * 2000
+    start = time.perf_counter()
+    compare("1. " + text, "1. " + text + "The Supplier may pay.")
+    assert time.perf_counter() - start < 10

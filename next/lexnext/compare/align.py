@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 import math
 from bisect import bisect_left
 from collections import Counter, defaultdict
@@ -14,6 +15,8 @@ from lexnext.compare.tokens import Token
 
 _KEEP = 8
 """Candidates considered per clause."""
+_COMMON = 200
+"""Clauses a word may occur in before it stops helping to find candidates."""
 _ROUNDS = 3
 _GOOD = 0.42
 _POSSIBLE = 0.18
@@ -73,7 +76,40 @@ def _vectors(bags: list[Counter[str]], weight: dict[str, float]) -> list[dict[st
     return result
 
 
+def _dot(a: dict[str, float], b: dict[str, float]) -> float:
+    if len(b) < len(a):
+        a, b = b, a
+    return sum(value * b[key] for key, value in a.items() if key in b)
+
+
 def _candidates(
+    old: list[dict[str, float]], new: list[dict[str, float]]
+) -> dict[tuple[int, int], float]:
+    """Return the likely pairs with their similarity.
+
+    Clauses with equal content are compared once, and paired in order: the
+    third "Yes" in a table goes with the third "Yes" of the other version.
+    """
+    groups: list[dict[tuple[tuple[str, float], ...], list[int]]] = [defaultdict(list) for _ in "ab"]
+    for side, table in zip((old, new), groups, strict=True):
+        for n, vector in enumerate(side):
+            table[tuple(sorted(vector.items()))].append(n)
+    members = [list(table.values()) for table in groups]
+    firsts = [[side[m[0]] for m in own] for side, own in zip((old, new), members, strict=True)]
+    found: dict[tuple[int, int], float] = {}
+    for (a, b), score in _similar(*firsts).items():
+        ours, theirs = members[0][a], members[1][b]
+        if len(ours) * len(theirs) <= _KEEP * _KEEP:
+            found.update({(i, j): score for i in ours for j in theirs})
+            continue
+        for rank, i in enumerate(ours):
+            for near in (rank, len(theirs) - len(ours) + rank):
+                for j in theirs[max(0, near - 3) : max(0, near + 4)]:
+                    found[i, j] = score
+    return found
+
+
+def _similar(
     old: list[dict[str, float]], new: list[dict[str, float]]
 ) -> dict[tuple[int, int], float]:
     index: dict[str, list[tuple[int, float]]] = defaultdict(list)
@@ -85,8 +121,15 @@ def _candidates(
     for i, vector in enumerate(old):
         scores: dict[int, float] = defaultdict(float)
         for key, value in vector.items():
-            for j, other in index.get(key, ()):
-                scores[j] += value * other
+            places = index.get(key, ())
+            if len(places) <= _COMMON:
+                for j, other in places:
+                    scores[j] += value * other
+        if len(new) > _COMMON:
+            # Words found nearly everywhere were left out above. The best few get a full score.
+            near = range(i * len(new) // len(old) - _KEEP, i * len(new) // len(old) + _KEEP)
+            best = heapq.nlargest(3 * _KEEP, scores, key=scores.__getitem__)
+            scores = {j: _dot(vector, new[j]) for j in (*best, *near) if 0 <= j < len(new)}
         ranked = sorted(scores.items(), key=lambda item: (-item[1], abs(item[0] - i)))
         for rank, (j, score) in enumerate(ranked):
             if score < _POSSIBLE / 2:
@@ -258,7 +301,7 @@ def _attach_pieces(
         store: dict[int, list[int]],
         matched: dict[int, int],
     ) -> None:
-        missing = {k: other[k] - bags[p] for k, p in partner.items()}
+        missing = {k: rest for k, p in partner.items() if (rest := other[k] - bags[p]).total() > 3}
         for unit in units:
             bag = bags[unit.index]
             if unit.index in matched or sum(bag.values()) < 7 or unit.title_only:

@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from functools import lru_cache
 
 from lexnext import DateValue, DurationValue, Extraction, MoneyValue, NumberValue, PercentValue
-from lexnext.compare.lexicon import BRITISH, FUNCTION_WORDS, OPERATORS, SYNONYMS
+from lexnext.compare.layout import page_numbers
+from lexnext.compare.lexicon import BRITISH, FUNCTION_WORDS, OPERATORS, PRONOUNS, SYNONYMS
 
 type Value = MoneyValue | PercentValue | DurationValue | DateValue | NumberValue
 
@@ -57,7 +58,12 @@ _CURRENCIES = {
     "gbp": "GBP",
     "\u20ac": "EUR",
     "eur": "EUR",
-    "\u00a5": None,
+    "\u00a5": "JPY",
+    "\u20b9": "INR",
+    "s$": "SGD",
+    "hk$": "HKD",
+    "nz$": "NZD",
+    "r$": "BRL",
     "chf": "CHF",
     "dollar": None,
     "pound": "GBP",
@@ -67,13 +73,19 @@ _CURRENCIES = {
 _WORD_NUMBER = (
     r"(?:(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen"
     r"|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty"
-    r"|ninety|hundred|thousand|million|billion)(?:[\s-]+(?:and\s+)?(?=[a-z])|\b))+"
+    r"|ninety|hundred|thousand|million|billion)(?:[\s-]+(?:and\s+)?(?=[a-z])|\b)){1,14}+"
 )
-_DIGITS = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+_DIGITS = (
+    r"(?:\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?|\d{1,3}(?:[ \u00a0]\d{3}){2,}"
+    r"|\d{1,3}(?:,\d{2,3})+(?:\.\d+)?"
+    r"|\d+,\d{1,2}(?![\d,])|\d+(?:\.\d+)?|(?<![\d.])\.\d+)"
+)
 _MONTH = r"(?:" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\b\.?"
 _NUMBER = rf"(?:{_WORD_NUMBER}\s*\(\s*(?:{_DIGITS})\s*\)|(?:{_DIGITS})|{_WORD_NUMBER})"
 _SCALE = r"(?:\s*(?:million|billion|thousand|bn|mm|[mk])\b)?"
-_SYMBOL = r"(?:(?:US|C|A)?\$|[\u00a3\u20ac\u00a5]|\b(?:USD|GBP|EUR|CAD|AUD|CHF)\b)"
+_SYMBOL = (
+    r"(?:\b(?:US|C|A|S|HK|NZ|R)\$|\$|[\u00a3\u20ac\u00a5\u20b9]|\b(?:USD|GBP|EUR|CAD|AUD|CHF)\b)"
+)
 
 _LABEL_REF = (
     r"(?:\d{1,3}(?:\.\d{1,3})*(?:\s?\([a-zA-Z0-9]{1,5}\))*|\([a-zA-Z0-9]{1,5}\)(?:\([a-zA-Z0-9]{1,5}\))*"
@@ -112,7 +124,7 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             rf"(?:{_WORD_NUMBER}\s*(?:U\.?S\.?\s+)?(?:dollars?|pounds?|euros?)?\s*\(\s*)?"
             rf"(?P<symbol>{_SYMBOL})\s*(?P<amount>{_DIGITS})(?P<scale>{_SCALE})(?:\s*\))?"
-            rf"|(?P<amount2>{_NUMBER})(?P<scale2>{_SCALE})\s+(?:U\.?S\.?\s+)?"
+            rf"|(?P<amount2>{_NUMBER})(?P<scale2>{_SCALE})\s*(?:U\.?S\.?\s+)?"
             r"(?P<name>dollars?|pounds?(?:\s+sterling)?|euros?|USD|GBP|EUR)\b",
             re.I,
         ),
@@ -130,8 +142,8 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "duration",
         re.compile(
-            rf"\b(?P<count>{_NUMBER}|(?<!once\s)(?<!twice\s)(?<!times\s)an?(?=\s+(?:period\s+of\s+)?(?:year|month|week|fortnight)\b))[\s-]*"
-            r"(?:(?:full|further|additional|successive|clear)\s+)?"
+            rf"(?<!\w)(?P<count>half\s+(?:an?\s+)?(?=[a-z])|{_NUMBER}|(?<!once\s)(?<!twice\s)(?<!times\s)an?(?=\s+(?:period\s+of\s+)?(?:year|month|week|fortnight)\b))[\s-]*"
+            r"(?:(?P<how>full|further|additional|successive|clear)\s+)?"
             r"(?:(?P<adj>consecutive|calendar|business|working|banking)[\s-]+)?"
             r"(?P<unit>minute|hour|day|week|fortnight|month|quarter|year)(?:\(s\)|s)?['\u2019]?(?![\w])",
             re.I,
@@ -147,12 +159,17 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("url", re.compile(r"\bhttps?://[^\s)>\]]+|\bwww\.[^\s)>\]]+", re.I)),
     # A list number inside a paragraph, such as "(ii)". It orders text and means nothing.
     ("list", re.compile(r"\((?:[a-z]|[ivx]{1,5}|\d{1,2})\)|(?<=\s)[ivx]{1,4}\)")),
-    ("number", re.compile(rf"\b{_NUMBER}(?!\w)", re.I)),
+    ("number", re.compile(rf"(?<!\w){_NUMBER}(?!\w)", re.I)),
+    # Signs that can turn a statement round: comparisons, ticked boxes, a minus before money.
+    (
+        "sign",
+        re.compile(
+            r"[<>\u2264\u2265\u00b1\u2260\u2610-\u2612\u2713\u2714\u2717\u2718]"
+            r"|-(?=(?:US|C|A)?[$\u00a3\u20ac])|\((?=[$\u00a3\u20ac][\d,.]+\))"
+        ),
+    ),
     ("word", re.compile(r"(?:[Nn]on-)?[^\W_]+(?:['\u2019][^\W_]+)*")),
 )
-
-
-_PAGE_LINE = re.compile(r"(?<=\n)[ \t]*(?:-+\s?|page\s)?\d{1,4}(?:\s?-+)?[ \t]*(?=\n)", re.I)
 
 
 @dataclass(frozen=True, slots=True)
@@ -178,8 +195,21 @@ class Token:
 def _number(text: str) -> Decimal | None:
     inner = re.search(r"\(\s*([\d,.]+)\s*\)", text)
     raw = inner[1] if inner else text.strip()
-    if raw[0].isdigit():
-        return Decimal(raw.replace(",", ""))
+    if raw[0].isdigit() or raw[0] == ".":
+        return _digits(raw)
+    return _spelled_number(raw)
+
+
+def _digits(raw: str) -> Decimal:
+    raw = re.sub(r"\s", "", raw)
+    if raw.count(".") > 1:
+        raw = raw.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d+,\d{1,2}", raw):
+        raw = raw.replace(",", ".")
+    return Decimal(raw.replace(",", ""))
+
+
+def _spelled_number(raw: str) -> Decimal | None:
     total = current = 0
     for word in re.findall(r"[a-z]+", raw.lower()):
         if word in _NUMBER_WORDS:
@@ -192,6 +222,22 @@ def _number(text: str) -> Decimal | None:
         elif word != "and":
             return None
     return Decimal(total + current)
+
+
+_BOTH = re.compile(
+    rf"(?P<words>{_WORD_NUMBER})[^()\d]{{0,20}}\([^\d)]{{0,6}}(?P<digits>{_DIGITS})", re.I
+)
+
+
+def _contradiction(text: str) -> str:
+    """Return a mark for "sixty (30) days", where words and figures disagree."""
+    both = _BOTH.match(text)
+    if both is None:
+        return ""
+    words, figures = _spelled_number(both["words"]), _digits(both["digits"])
+    if words is None or words == figures or words in {figures * 1000, figures * 10**6}:
+        return ""
+    return f"!{words}"
 
 
 def _scaled(number: str, scale: str | None) -> Decimal | None:
@@ -236,7 +282,8 @@ def _value(kind: str, m: re.Match[str]) -> Value | None:
         return None if amount is None else PercentValue(amount)
     if kind == "duration":
         raw = m["count"].lower()
-        amount = Decimal(1) if raw in {"a", "an"} else _number(m["count"])
+        fixed = {"a": Decimal(1), "an": Decimal(1), "half": Decimal("0.5")}
+        amount = fixed.get(raw.split()[0]) or _number(m["count"])
         unit = m["unit"].lower()
         if amount is None:
             return None
@@ -355,8 +402,9 @@ class Tokenizer:
         """Return the tokens of ``text[start:end]``, with positions in ``text``."""
         found: list[Token] = []
         taken = bytearray(end - start)
-        for m in _PAGE_LINE.finditer(text, start, end):
-            taken[m.start() - start : m.end() - start] = b"\1" * (m.end() - m.start())
+        for a, b in page_numbers(text):
+            if start <= a and b <= end:
+                taken[a - start : b - start] = b"\1" * (b - a)
 
         def claim(a: int, b: int) -> bool:
             if any(taken[a - start : b - start]):
@@ -405,7 +453,10 @@ class Tokenizer:
     @staticmethod
     def _token(kind: str, m: re.Match[str], a: int, b: int) -> Token | None:
         if kind == "blank":
-            return Token(a, b, "blank", "blank")
+            inside = re.sub(r"[\W_]+", " ", m[0]).strip().lower()
+            return Token(a, b, f"blank:{inside}", "blank")
+        if kind == "sign":
+            return Token(a, b, f"sign:{m[0]}", "word")
         if kind == "url":
             return Token(a, b, re.sub(r"^https?://|^www\.|[/.,;]+$", "", m[0].lower()), "word")
         if kind == "word":
@@ -428,7 +479,9 @@ class Tokenizer:
             part = word in {"schedule", "exhibit", "annex", "appendix", "attachment", "part"}
             if not part and re.fullmatch(r"[A-Z]", m["labels"], re.I):
                 return None
-            labels = re.findall(_LABEL_REF, re.sub(_REF_TITLE, "", m["labels"]))
+            plain = re.sub(_REF_TITLE, "", m["labels"])
+            labels = re.findall(rf"{_LABEL_REF}|\bto\b|\bthrough\b|[-\u2013]", plain)
+            labels = ["to" if x in {"to", "through", "-", "\u2013"} else x for x in labels]
             clean = tuple(re.sub(r"\s", "", label) for label in labels)
             family = "schedule" if part else "clause"
             if part and len(clean) > 1 and any(c.startswith("(") for c in clean[1:]):
@@ -441,7 +494,20 @@ class Tokenizer:
         if kind == "number" and re.search(r"(?i)version\s$", m.string[max(0, a - 9) : a]):
             return Token(a, b, "version", "word")
         value = _value(kind, m)
-        return None if value is None else _valued(a, b, value)
+        if value is None:
+            return None
+        token = _valued(a, b, value)
+        extra = _contradiction(m[0])
+        if kind == "duration":
+            extra += "".join(
+                f"+{word.lower()}"
+                for word in (m["how"], m["adj"])
+                if word and word.lower() in {"clear", "consecutive", "successive"}
+            )
+        return replace(token, key=token.key + extra) if extra else token
+
+
+_SAME_LENGTH = {"year": (12, "month"), "quarter": (3, "month"), "week": (7, "day")}
 
 
 def _valued(a: int, b: int, value: Value) -> Token:
@@ -450,7 +516,9 @@ def _valued(a: int, b: int, value: Value) -> Token:
     if isinstance(value, PercentValue):
         return Token(a, b, f"percent:{value.percent.normalize():f}", "percent", value)
     if isinstance(value, DurationValue):
-        key = f"duration:{value.count.normalize():f}:{value.unit}:{value.business}"
+        # A year is twelve months and a week seven days. A month is never a number of days.
+        factor, unit = _SAME_LENGTH.get(value.unit, (1, value.unit))
+        key = f"duration:{(value.count * factor).normalize():f}:{unit}:{value.business}"
         return Token(a, b, key, "duration", value)
     if isinstance(value, DateValue):
         return Token(a, b, f"date:{value.year}-{value.month}-{value.day}", "date", value)
@@ -476,7 +544,7 @@ def _fold_phrases(tokens: list[Token]) -> list[Token]:
                 i += len(words)
                 break
         else:
-            root = stem(token.key)
+            root = PRONOUNS.get(token.key) or stem(token.key)
             key = STEMMED.get(root, root)
             result.append(Token(token.start, token.end, key, "word", capital=token.capital))
             i += 1

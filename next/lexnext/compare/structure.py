@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from statistics import median
 
 from lexnext import Document
+from lexnext.compare.layout import page_numbers
 
 ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
 SCHEDULE_WORDS = frozenset({"schedule", "exhibit", "annex", "appendix", "attachment", "part"})
@@ -29,7 +30,6 @@ _LABEL = re.compile(
     """,
     re.VERBOSE,
 )
-_PAGE = re.compile(r"\s*(?:-+\s*)?(?:page\s+)?\d{1,4}(?:\s+of\s+\d{1,4})?(?:\s*-+)?\s*", re.I)
 _TITLE_END = re.compile(r"[.:](?=\s|$)|\s[\u2013\u2014-]\s|\n")
 _SMALL = frozenset("a an and at by for from in of on or the to with & / not no".split())
 _DEFINED_HEAD = re.compile(
@@ -78,6 +78,7 @@ def roman(text: str) -> int | None:
 
 def _paragraphs(text: str) -> list[tuple[int, int]]:
     """Return paragraph spans, joining hard-wrapped lines and dropping page numbers."""
+    pages = page_numbers(text)
     lines: list[tuple[int, int]] = []
     position = 0
     for line in text.split("\n"):
@@ -95,7 +96,7 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
         if not line.strip():
             fresh = True
             continue
-        if _PAGE.fullmatch(line) and (fresh or wrapped):
+        if (first, last) in pages:
             # A page number may fall in the middle of a sentence.
             resume = bool(found) and text[found[-1][0] : found[-1][1]].rstrip()[-1:] not in ".;:"
             fresh = True
@@ -125,9 +126,11 @@ def _is_title(text: str) -> bool:
     words = re.findall(r"[^\W\d_][\w'\u2019\-]*|&|/", text)
     if not 0 < len(words) <= 14:
         return False
+    if re.search(r"(?i)\b(?:shall|will|may not|must|agrees?)\b", text):
+        return False
     if text.isupper():
         return True
-    if re.search(r"\b(?:shall|will|may|must|is|are|means|agrees?)\b", text):
+    if re.search(r"\b(?:may|is|are|means)\b", text):
         return False
     big = sum(1 for w in words if w[0].isupper() or w.lower() in _SMALL)
     return words[0][0].isupper() and (big == len(words) or (len(words) <= 5 and big > 0))

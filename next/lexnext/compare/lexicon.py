@@ -17,8 +17,8 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("under", "pursuant to", "in accordance with", "according to", "in terms of"),
     ("about", "regarding", "concerning", "with respect to", "in respect of", "with regard to",
      "relating to", "in relation to", "in connection with", "related to"),
-    ("because of", "due to", "as a result of", "by reason of", "on account of", "arising from",
-     "arising out of", "resulting from"),
+    ("because of", "due to", "as a result of", "by reason of", "on account of"),
+    ("arising from", "arising out of", "resulting from"),
     ("shall", "will", "must", "is required to", "are required to", "is obliged to",
      "is obligated to", "agrees to", "agree to", "undertakes to", "covenants to",
      "is to", "are to", "hereby agrees to", "hereby agree to"),
@@ -53,9 +53,9 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("this agreement", "hereof", "herein", "hereunder", "hereto", "hereby", "under this agreement",
      "of this agreement", "to this agreement", "in this agreement", "the agreement"),
     ("written", "in writing"),
-    ("promptly", "without undue delay", "without delay", "as soon as reasonably practicable",
-     "as soon as is reasonably practicable",
-     "as soon as practicable"),
+    ("without undue delay", "without delay"),
+    ("as soon as reasonably practicable", "as soon as practicable",
+     "as soon as is reasonably practicable"),
     ("yearly", "annual", "annually", "per annum", "per year", "each year",
      "a year"),
     ("monthly", "per month", "each month"),
@@ -67,7 +67,6 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("all reasonable efforts", "all reasonable endeavours", "all reasonable endeavors",
      "reasonable best efforts"),
     ("null and void", "void"),
-    ("employee", "staff", "personnel"),
     ("two", "both"),
     ("own", "respective"),
     ("cure", "remedy", "rectify"),
@@ -76,7 +75,6 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
      "undertakes not to"),
     ("law", "applicable law", "laws"),
     ("lawyer", "attorney", "counsel"),
-    ("fee", "charge"),
     ("nothing", "none"),
     ("other", "remaining"),
     ("govern", "is subject to", "are subject to", "governed by"),
@@ -84,12 +82,11 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("perform", "carry out", "fulfil", "discharge"),
     ("breach", "violation", "contravention"),
     ("consider", "regard", "treat"),
-    ("claim", "action", "proceeding", "suit"),
     ("prevent", "preclude", "stop"),
     ("supersede", "replace"),
     ("explain", "describe", "set out", "set forth", "specify", "state", "detail"),
     ("inspect", "examine"),
-    ("share", "disclose", "reveal", "divulge"),
+    ("disclose", "reveal", "divulge"),
     ("same", "identical"),
     ("available", "accessible"),
     ("exceeding", "more than", "in excess of", "greater than", "over"),
@@ -97,7 +94,7 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("whenever", "each time", "every time"),
     ("less than", "fewer than", "under the amount of"),
     ("from the outset", "ab initio", "from the beginning"),
-    ("found", "held", "determined", "deemed", "adjudged"),
+    ("found", "held", "determined", "adjudged"),
     ("wrong", "incorrect"),
     ("part", "portion"),
     ("allow", "permit"),
@@ -122,6 +119,13 @@ FUNCTION_WORDS = frozenset(
     agreement contract""".split()
 ) | {"this agreement"}
 
+# Light words that say who gives and who gets. Swapping one for another is not harmless.
+DIRECTIONS = frozenset({"to", "from", "by", "for", "with", "against"})
+PRONOUNS = {
+    "we": "we", "us": "we", "our": "we", "i": "we", "my": "we",
+    "you": "you", "your": "you",
+}  # fmt: skip
+
 # Words that change meaning even when they are the only difference.
 OPERATORS = frozenset(
     """not no nor never neither either and or if unless except only any all each some may
@@ -138,6 +142,14 @@ GATE_FRAME = frozenset(
     require any every consent approval permission prior
     party under this agreement oral orally provision term have effect give""".split()
 ) | {"may not", "take effect"}
+ACKNOWLEDGING = frozenset(
+    "acknowledge agree understand understood confirm avoidance doubt example".split()
+)
+COUNTERPARTS = frozenset(
+    """counterpart original instrument document same one single two together constitute number
+    separate execute any each all or and which this agreement party deem duly part when
+    effect entire form copy signature sign""".split()
+)
 # Openers that add nothing: "the parties expressly acknowledge and agree that".
 PREAMBLE = frozenset(
     """party parties hereto expressly understand understood acknowledge acknowledges agree agrees

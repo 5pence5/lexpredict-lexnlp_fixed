@@ -9,12 +9,15 @@ from itertools import groupby
 
 from lexnext.compare.classify import Finding
 from lexnext.compare.hunks import Hunk
-from lexnext.compare.lexicon import GATE_FRAME, PREAMBLE
+from lexnext.compare.lexicon import ACKNOWLEDGING, COUNTERPARTS, GATE_FRAME, PREAMBLE
 from lexnext.compare.tokens import Token, stem
 
 _MODALS = frozenset({"shall", "may", "may not"})
 _FRAME = frozenset(GATE_FRAME | {stem(w) for w in GATE_FRAME})
 _OPENERS = frozenset(PREAMBLE | {stem(w) for w in PREAMBLE} | {"this agreement"})
+_AGREES = frozenset(ACKNOWLEDGING | {stem(w) for w in ACKNOWLEDGING})
+_SIGNING = frozenset(COUNTERPARTS | {stem(w) for w in COUNTERPARTS})
+_RANKED = re.compile(r"(?i)\b(?:order|priorit|preced|prevail|first|sequence|applied|respectively)")
 _STOP = re.compile(r"[.;](?=\s)")
 
 
@@ -60,7 +63,8 @@ def _anchor(hunk: Hunk) -> int:
 
 def _root(token: Token) -> str:
     key = token.key.removeprefix("term:")
-    return key if token.value or token.refs or token.kind == "term" else key[:5]
+    whole = token.value or token.refs or token.kind == "term" or ":" in key
+    return key if whole else key[:5]
 
 
 def _runs(items: list[Hunk]) -> Iterator[list[Hunk]]:
@@ -128,13 +132,16 @@ def _subjects(tokens: Sequence[Token], parties: Set[str]) -> set[str]:
 def _gate(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> list[Hunk] | None:
     """Both forbid something unless a step is taken, in different words."""
 
-    def gated(tokens: Sequence[Token]) -> bool:
-        keys = {t.key for t in tokens}
-        denies = bool(keys & {"not", "no", "neither", "may not", "nor"})
-        opens = bool(keys & {"unless", "except", "without"})
-        demands = "written" in keys and "shall" in keys and "change" in keys
-        needs = "requir" in keys or "need" in keys
-        return (denies and opens) or (not denies and ("only" in keys or demands or needs))
+    def denied(keys: Set[str]) -> bool:
+        return bool(keys & {"not", "no", "neither", "may not", "nor"})
+
+    def gated(changed: Set[str], around: Set[str]) -> bool:
+        if denied(changed):
+            return bool(changed & {"unless", "except", "without"})
+        if denied(around):
+            return False
+        demands = {"written", "shall", "change"} <= around
+        return demands or bool(changed & {"only", "requir", "need"})
 
     def bare(tokens: Sequence[Token]) -> Counter[str]:
         return Counter(_root(t) for t in tokens if not t.light and t.key not in _FRAME)
@@ -149,7 +156,14 @@ def _gate(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> list[H
     old, new = items[0].old, items[0].new
     a = old[max(0, items[0].i1 - 12) : items[-1].i2 + 12]
     b = new[max(0, items[0].j1 - 12) : items[-1].j2 + 12]
-    return items if gated(a) and gated(b) else None
+    out = {t.key for h in items for t in h.before}
+    into = {t.key for h in items for t in h.after}
+    steps = {"or", "oral", "orally", "consent", "approval", "unreasonably", "withhold"}
+    if (out ^ into) & steps:
+        return None
+    if not gated(out, {t.key for t in a}) or not gated(into, {t.key for t in b}):
+        return None
+    return items if denied(out) or denied(into) else None
 
 
 def _counterparts(items: list[Hunk], _old: str, _new: str, parties: Set[str]) -> list[Hunk] | None:
@@ -161,7 +175,9 @@ def _counterparts(items: list[Hunk], _old: str, _new: str, parties: Set[str]) ->
     plain = not any(t.value or t.refs or t.key in {"not", "no", "may not"} for t in changed)
     named = any(_named(t, parties) and t.key != "party" for t in changed)
     both = all(any(t.key == "counterpart" for t in side) for side in (a, b))
-    return items if both and plain and not named else None
+    known = all(t.light or t.key.removeprefix("term:") in _SIGNING for t in changed)
+    heavy = {t.key for t in changed if not t.light} - {"any", "all", "each", "one", "number:1"}
+    return items if both and plain and known and heavy and not named else None
 
 
 _LEADS = frozenset({"on", "upon", "after", "before", "during", "within", "in", "at", "if", "for"})
@@ -177,7 +193,7 @@ def _preamble(items: list[Hunk], _old: str, _new: str, _parties: Set[str]) -> li
     """Find openers such as "the parties acknowledge and agree that"."""
     for run in _runs(items[:4]):
         keys = {t.key for h in run for t in (*h.before, *h.after)}
-        if len(keys) >= 3 and keys <= _OPENERS:
+        if len(keys) >= 3 and keys <= _OPENERS and keys & _AGREES:
             return run
     return None
 
@@ -196,6 +212,9 @@ def _reordered(
         )
         return bool(re.search(r",|\b(?:and|or)\b", around))
 
+    start = items[0].old[max(0, items[0].i1 - 30) : items[-1].i2 + 30]
+    if start and _RANKED.search(old_text[start[0].start : start[-1].end]):
+        return None
     for run in _runs(items[:8]):
         gone, came = _bags(run)
         joins = {"and", "or"}

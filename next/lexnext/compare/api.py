@@ -14,6 +14,7 @@ from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
 from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.hunks import Hunk, diff, overlap
+from lexnext.compare.lexicon import NEGATIONS
 from lexnext.compare.model import (
     Change,
     ClauseMatch,
@@ -27,6 +28,9 @@ from lexnext.compare.structure import Unit, roman, split
 from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
 from lexnext.compare.tokens import Token, Tokenizer, term_key
 
+_LABELLED = re.compile(r"[^:\n]{2,40}(?::| [-\u2013\u2014])\s+\S")
+_SENTENCE = re.compile(r"(?:The|Each|Either|Any|All|No|Both|An?)\s+(?:\w+\s+){1,4}?[a-z]{4,}\b")
+"""Lines such as "Territory: Europe" and "The Customer waives any claim" are not mere headings."""
 _LONG = 6
 """Content words from which a passage may have moved from elsewhere."""
 
@@ -63,6 +67,23 @@ def compare(
     second = new if isinstance(new, Document) else Document(new)
     result = _Comparer(first, second, template, list(old_facts), list(new_facts)).run()
     return _judged(result, judge) if judge else result
+
+
+def _join_passive(hunks: list[Hunk]) -> list[Hunk]:
+    """Join the "be" and the "by" that turn "shall notify X" into "shall be notified by X"."""
+    result: list[Hunk] = []
+    for hunk in hunks:
+        last = result[-1] if result else None
+        if last and hunk.i1 - last.i2 <= 5 and hunk.j1 - last.j2 <= 5:
+            for one, two in ((last.before, hunk.before), (last.after, hunk.after)):
+                if any(t.key == "be" for t in one) and any(t.key == "by" for t in two):
+                    result[-1] = Hunk(hunk.old, hunk.new, last.i1, hunk.i2, last.j1, hunk.j2)
+                    break
+            else:
+                result.append(hunk)
+            continue
+        result.append(hunk)
+    return result
 
 
 def _judged(result: Comparison, judge: Callable[[Change], bool | None]) -> Comparison:
@@ -154,6 +175,7 @@ class _Comparer:
         self._collect_unmatched()
         self._settle_residues()
         self._settle_knock_on()
+        self._settle_repeats()
         self._join_neighbours()
         self.changes.sort(key=self._order)
         return Comparison(
@@ -183,7 +205,9 @@ class _Comparer:
         hunks = [
             h
             for i, j in self.match.pairs.items()
-            for h in diff(self.old.tokens[i], self.new.tokens[j])
+            for h in diff(
+                self.old.tokens[i], self.new.tokens[j], self.old_text, self.new_text, slide=False
+            )
         ]
         phrases = phrase_renames(hunks, self.old.tokens, self.new.tokens)
         shown_old = {term_key(t): t for t in sorted(self.old_terms)}
@@ -203,11 +227,13 @@ class _Comparer:
         for pair in pairs_found:
             self.renamed.append(pair)
             places = [self._find(self.old_text, pair[0]), self._find(self.new_text, pair[1])]
+            # Both names are defined, or one of them could mean somebody or something else.
+            defined = pair[0] in self.old_terms and pair[1] in self.new_terms
             self.changes.append(
                 Change(
                     kind="renamed",
                     direction="changed",
-                    substantive=False,
+                    substantive=not defined,
                     old=places[0],
                     new=places[1],
                     old_text=pair[0],
@@ -216,8 +242,11 @@ class _Comparer:
                     new_value=None,
                     old_clause=None,
                     new_clause=None,
-                    summary=f"“{pair[0]}” is called “{pair[1]}” throughout.",
-                    rule="term.renamed",
+                    summary=f"“{pair[0]}” is called “{pair[1]}” throughout."
+                    if defined
+                    else f"“{pair[1]}” replaces “{pair[0]}” throughout.",
+                    rule="term.renamed" if defined else "term.replaced",
+                    explained=defined,
                 )
             )
         return True
@@ -267,6 +296,9 @@ class _Comparer:
         found = []
         base = ""
         for raw in labels:
+            if raw == "to":
+                found.append("to")
+                continue
             label = _plain(raw)
             if label.startswith("(") and base:
                 label = base + label
@@ -293,18 +325,48 @@ class _Comparer:
     def _compare_pair(self, i: int, j: int) -> None:
         olds = sorted([i, *self.match.merges.get(j, ())])
         news = sorted([j, *self.match.splits.get(i, ())])
-        self._compare_heading(i, j)
+        whole = self._operative_heading(i, j)
+        if not whole:
+            self._compare_heading(i, j)
         self._compare_place(i, j)
-        old = [t for n in olds for t in self._body(self.old, n)]
-        new = [t for n in news for t in self._body(self.new, n)]
+        old = [t for n in olds for t in self._body(self.old, n, whole)]
+        new = [t for n in news for t in self._body(self.new, n, whole)]
         self._note_references(old, new)
         self._report_pair(
             diff(old, new, self.old_text, self.new_text), self.old.units[i], self.new.units[j]
         )
 
-    def _body(self, side: Side, n: int) -> list[Token]:
+    def _operative_heading(self, i: int, j: int) -> bool:
+        """Return whether a changed heading has to be read like any other text.
+
+        "NO WARRANTIES" or a table row that was taken for a heading says something itself.
+        """
+        if self.old.headings[i] == self.new.headings[j]:
+            return False
+        parts = []
+        for side, n in ((self.old, i), (self.new, j)):
+            heading = side.units[n].heading
+            parts.append([t for t in side.tokens[n] if heading and t.start < heading[1]])
+        shown = [side.text[slice(*u.heading)] if (u := side.units[n]).heading else ""
+                 for side, n in ((self.old, i), (self.new, j))]  # fmt: skip
+        if all(_LABELLED.match(text) for text in shown) or all(_SENTENCE.match(t) for t in shown):
+            return True
+        a, b = (Counter(t.key for t in part) for part in parts)
+        changed = (a - b) + (b - a)
+        return any(self._operative(t) for part in parts for t in part if t.key in changed)
+
+    def _operative(self, token: Token) -> bool:
+        return (
+            token.value is not None
+            or token.key in NEGATIONS
+            or token.key in {"shall", "may", "may not"}
+            or token.key.startswith("sign:")
+            or (token.key.removeprefix("term:") in self.parties and token.key != "party")
+        )
+
+    def _body(self, side: Side, n: int, whole: bool = False) -> list[Token]:
         unit = side.units[n]
-        if unit.heading is None:
+        if unit.heading is None or whole:
             return side.tokens[n]
         return [t for t in side.tokens[n] if t.start >= unit.heading[1]]
 
@@ -360,15 +422,52 @@ class _Comparer:
                 b,
                 f"{a.full or 'No number'} is now {b.full or 'unnumbered'}.",
             )
+        self._compare_lead_in(a, b, old, new)
+
+    def _compare_lead_in(self, a: Unit, b: Unit, old: Span, new: Span) -> None:
+        """Report an item that now follows other opening words, such as "The Customer shall:"."""
+        if a.parent is None or b.parent is None:
+            return
+        above = a.parent, b.parent
+        if self.forward.get(above[0].index) == above[1].index:
+            return
+        if self.backward.get(above[1].index) == above[0].index:
+            return
+        leads = [
+            text[u.body : u.end].rstrip()
+            for text, u in zip((self.old_text, self.new_text), above, strict=True)
+        ]
+        if not all(lead.endswith(":") for lead in leads):
+            return
+        keys = [[t.key for t in side.tokens[u.index]]
+                for side, u in zip((self.old, self.new), above, strict=True)]  # fmt: skip
+        if keys[0] == keys[1]:
+            return
+        self._append(
+            "moved",
+            old,
+            new,
+            a,
+            b,
+            f"{self._ref(a).name} now follows “{shorten(leads[1])}”, not “{shorten(leads[0])}”.",
+            rule="place.lead_in",
+        )
 
     def _append(
-        self, kind: str, old: Span | None, new: Span | None, a: Unit, b: Unit, summary: str
+        self,
+        kind: str,
+        old: Span | None,
+        new: Span | None,
+        a: Unit,
+        b: Unit,
+        summary: str,
+        rule: str = "",
     ) -> None:
         self.changes.append(
             Change(
                 kind=kind,
                 direction="changed",
-                substantive=False,
+                substantive=bool(rule),
                 old=old,
                 new=new,
                 old_text=self.old_text[old.start : old.end] if old else "",
@@ -378,7 +477,7 @@ class _Comparer:
                 old_clause=self._ref(a),
                 new_clause=self._ref(b),
                 summary=summary,
-                rule=f"layout.{kind}",
+                rule=rule or f"layout.{kind}",
             )
         )
 
@@ -423,7 +522,9 @@ class _Comparer:
             done_new.add(id(b))
             moved = Finding("moved", "changed", False, "text.moved", a.hunk.before, b.hunk.after)
             self._add(moved, a.old_unit, b.new_unit)
-            for hunk in diff(list(a.hunk.before), list(b.hunk.after)):
+            for hunk in diff(
+                a.hunk.before, b.hunk.after, self.old_text, self.new_text, slide=False
+            ):
                 self._report(_Residue(hunk, a.old_unit, b.new_unit))
         for residue in self.residues:
             hunk = residue.hunk
@@ -477,6 +578,26 @@ class _Comparer:
                 self.changes = [c for c in self.changes if not any(c is r for r in run)]
                 self.changes.append(merged)
 
+    def _settle_repeats(self) -> None:
+        """Report "Product" that became "Developer Product" in many places only once."""
+        places: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+        for n, c in enumerate(self.changes):
+            span = c.new or c.old
+            if c.rule != "words.party" or span is None:
+                continue
+            text = self.new_text if c.new else self.old_text
+            following = re.match(r"\s+([A-Z]\w+)", text[span.end : span.end + 40])
+            if following:
+                places[c.old_text.lower(), c.new_text.lower(), following[1].lower()].append(n)
+        for found in places.values():
+            for count, n in enumerate(found):
+                if count:
+                    self.changes[n] = replace(self.changes[n], substantive=False, explained=True)
+                elif len(found) > 1:
+                    first = self.changes[n]
+                    more = f"{first.summary} The same in {len(found) - 1} more places."
+                    self.changes[n] = replace(first, summary=more)
+
     def _settle_knock_on(self) -> None:
         """Set aside wording that only follows from a clause having become mutual."""
         mutual = {
@@ -518,6 +639,7 @@ class _Comparer:
         for group, finding in rephrased(hunks, self.old_text, self.new_text, self.parties):
             self._add(finding, a, b)
             rest = [h for h in rest if h not in group]
+        rest = _join_passive(rest)
         for hunk in rest:
             residue = _Residue(hunk, a, b)
             if self._could_have_moved(hunk):
@@ -550,7 +672,7 @@ class _Comparer:
             kind, substantive = "filled_blank", False
         if not substantive or (unit.children and _whole(unit, matched)):
             pass
-        elif unit.title_only or not words:
+        elif not words or (unit.title_only and not self._speaks(side, unit)):
             kind, substantive = "heading", False
         elif unit.defines:
             kind = "definition"
@@ -576,6 +698,15 @@ class _Comparer:
                 rule="clause.unmatched",
             )
         )
+
+    def _speaks(self, side: Side, unit: Unit) -> bool:
+        """Return whether a line that looks like a heading says something of its own."""
+        tokens = side.tokens[unit.index]
+        ends = side.text[unit.start : unit.end].rstrip().endswith(".")
+        return any(self._operative(t) and (ends or not self._is_party(t)) for t in tokens)
+
+    def _is_party(self, token: Token) -> bool:
+        return token.key.removeprefix("term:") in self.parties
 
     def _add(self, finding: Finding, a: Unit | None, b: Unit | None) -> None:
         old, a = self._place(finding.old, self.old, a)
