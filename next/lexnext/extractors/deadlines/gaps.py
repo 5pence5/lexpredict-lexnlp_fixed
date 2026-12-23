@@ -2,7 +2,8 @@
 
 Text taken from PDF files can hold thousands of spaces or line breaks in a row. Many
 patterns here allow white space in several places, and each of them would try every
-way to share out such a gap. No rule needs more than a few characters of it.
+way to share out such a gap. No rule needs more than a few characters of it, and "thirty",
+a wide gap, "(30) days" is still one amount.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Final
 
-_LONGEST: Final = 16
+_LONGEST: Final = 3
 _LONG_GAP: Final = re.compile(rf"\s{{{_LONGEST + 1},}}")
 _MOST_LINES: Final = 3
 """Rules tell a wrapped line, a blank line and a page gap apart, and nothing longer."""

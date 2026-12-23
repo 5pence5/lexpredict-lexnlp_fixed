@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import time
+from decimal import Decimal
 
 import pytest
 
 import lexnext
-from lexnext.core.values import DateValue
+from lexnext.core.values import DateValue, DurationValue
 from lexnext.extractors.deadlines.gaps import shorten
 from lexnext.extractors.deadlines.scan import scan
 from lexnext.extractors.deadlines.timeline import timeline
@@ -62,3 +63,31 @@ def test_shorten_maps_every_position_back() -> None:
 def test_a_page_number_is_no_day(text: str, expected: DateValue) -> None:
     (mention,) = scan(text).dates
     assert mention.value == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Pay within thirty                   (30) days after the Closing.",
+        "Pay within thirty (30)          days after the Closing.",
+        "Pay within thirty\n\n\n\n\n          (30) days after the Closing.",
+    ],
+)
+def test_wide_layout_gaps_do_not_split_an_amount(text: str) -> None:
+    (item,) = lexnext.extract(text, locale="en", kinds={"duration"}).extractions
+    assert item.value == DurationValue(Decimal(30), "day")
+    assert text[item.start : item.end].endswith("days")
+    assert len(lexnext.extract(text, locale="en", kinds={"deadline"}).extractions) == 1
+
+
+@pytest.mark.parametrize(
+    "text", ["the Regulations 2010 Business Day means", "1\n\n\n\nbusiness day"]
+)
+def test_years_and_page_numbers_are_no_amounts(text: str) -> None:
+    assert not lexnext.extract(text, locale="en", kinds={"duration"}).extractions
+
+
+def test_a_blank_amount_keeps_its_unit() -> None:
+    (item,) = lexnext.extract("within [***] days", locale="en", kinds={"duration"}).extractions
+    assert item.value is None
+    assert dict(item.attributes)["unit"] == "day"

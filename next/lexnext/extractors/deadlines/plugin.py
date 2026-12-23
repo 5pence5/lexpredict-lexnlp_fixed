@@ -149,7 +149,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.0.0",
+        version="1.0.1",
         kinds=frozenset(
             {
                 "date",
@@ -185,6 +185,8 @@ class TimeExtractor:
             if low is not None and isinstance(value, DurationValue):
                 value = RangeValue(low, value)
             attributes: dict[str, str | int | bool | None] = {}
+            if value is None:
+                attributes["unit"] = quantity.unit  # "[***] days": the number is blank
             if quantity.calendar:
                 attributes["calendar_days"] = True
             if quantity.conflict is not None:

@@ -220,6 +220,10 @@ def find_quantities(text: str) -> list[Quantity]:
         ):
             # "10 and 5 days" is not a range: keep the amount next to the unit.
             start, low = match.start("count"), None
+        if _YEAR_BEFORE.fullmatch(written) and match["unit"][-1] not in "sS":
+            continue  # "the Building Regulations 2010 Business Day means"
+        if written == "1" and "\n\n" in match[0]:
+            continue  # a page number above "business day"
         unit = match["unit"].lower()
         if unit == "fortnight":
             unit, count = "week", None if count is None else count * 2
@@ -252,6 +256,7 @@ def find_quantities(text: str) -> list[Quantity]:
     return _joined(text, found)
 
 
+_YEAR_BEFORE: Final = re.compile(r"(?:19|20)\d\d")
 _PLUS: Final = re.compile(r"\s*,?\s*(?:and|plus)\s+|\s*,\s*", re.IGNORECASE)
 _IN_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
 _IN_DAYS: Final = {"week": 7, "day": 1}
