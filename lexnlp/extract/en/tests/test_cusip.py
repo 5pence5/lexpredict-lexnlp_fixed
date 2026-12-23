@@ -19,7 +19,7 @@ class TestGetCUSIP(AssertionMixin):
 
         Asserts correct extraction for: a standard numeric CUSIP, a CUSIP with letters in the issue identifier, detection of `internal` CUSIPs, detection of `ppn` when `#` is present, and a TBA-formatted CUSIP that yields a populated `tba` dictionary with product, mortgage type, coupon, maturity, settlement month, checksum, and settlement month name.
         """
-        text = "This is 837649128"
+        text = "CUSIP : 837649128"
         res = get_cusip_list(text)
         self.assertEqual(
             res,
@@ -131,3 +131,17 @@ class TestGetCUSIP(AssertionMixin):
         tester.test_and_raise_errors(
             get_cusip_annotations, "lexnlp/typed_annotations/en/cusip/cusips.txt", CusipAnnotation
         )
+
+
+def test_numbers_which_only_look_like_a_cusip():
+    for text in ("100.000000000 %", "ACCT #: 630373751", "Company number 513699538", "000032334    European Union"):
+        assert list(get_cusip_annotations(text)) == [], text
+    # 10.000000000 near the word: a fraction, not a code
+    assert list(get_cusip_annotations("CUSIP rate 10.000000000 %")) == []
+
+
+def test_cusip_in_groups():
+    (spaced, dashed) = get_cusip_annotations("CUSIP NUMBER: 75525X 105 and 27890G-AA-8")
+    assert (spaced.code, spaced.coords) == ("75525X105", (14, 24))
+    assert dashed.code == "27890GAA8"
+    assert list(get_cusip_annotations("lots 75525X 105")) == []

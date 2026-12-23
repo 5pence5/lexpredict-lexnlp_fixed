@@ -38,6 +38,7 @@ English documentation covers:
 * :ref:`relative dates <extract_en_relative_dates>`
 * :ref:`times of day <extract_en_times>`
 * :ref:`geographic entities <extract_en_geoentities>`
+* :ref:`identifiers and personal data <extract_en_identifiers>`
 * :ref:`money <extract_en_money>`
 * :ref:`percentages <extract_en_percents>`
 * :ref:`personally identifiable information <extract_en_pii>`

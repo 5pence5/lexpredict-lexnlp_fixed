@@ -41,6 +41,7 @@ classifiers = [
 dependencies = [
   "beautifulsoup4>=4.12,<5",
   "cloudpickle>=3.0,<4",
+  "courts-db>=0.10.29,<1",
   "dateparser>=1.2,<2",
   "elasticsearch>=8.17,<10",
   # gensim has no wheels for Python 3.14 and its sdist does not compile there.
@@ -53,9 +54,11 @@ dependencies = [
   "num2words>=0.5.13,<1",
   "numpy>=2.3,<3",
   "pandas>=2.2.0,<3",
+  "phonenumbers>=9.0,<10",
   "psutil>=6,<8",
   "pycountry>=24.6.1,<27",
   "python-dateutil>=2.9,<3",
+  "python-stdnum>=2.2,<3",
   "regex>=2024.0",
   "reporters-db>=3.2.61,<4",
   "requests>=2.32,<3",
@@ -85,6 +88,8 @@ test = [
   # Exercises the pyarrow dtype-backend path in lexnlp.utils.pandas_config,
   # which was otherwise skipped for want of the optional dependency.
   "pyarrow>=17",
+  # Both citation engines are tested.
+  "eyecite>=2.7.8,<3",
 ]
 dev = [
   "pytest>=8.3.0",
@@ -106,6 +111,10 @@ audit = [
   "pip-audit>=2.7",
 ]
 stanford = []
+# Case citations through Free Law Project's eyecite: case names, short forms,
+# supra and id. An extra because its dependency ``fast-diff-match-patch`` has
+# no wheel for Python 3.13+, so installing it needs a C++ compiler.
+citations = ["eyecite>=2.7.8,<3"]
 tika = ["tika>=2.6.0"]
 hub = ["huggingface_hub>=0.25"]
 arrow = ["pyarrow>=17"]
@@ -131,6 +140,7 @@ test = [
   "pytest>=8.3.0",
   "pytest-cov>=5.0.0",
   "pytest-xdist>=3.6.0",
+  "eyecite>=2.7.8,<3",
 ]
 lint = [
   "ruff>=0.15.0",
