@@ -20,7 +20,7 @@ from lexnext import (
 
 from .captions import types_of
 from .model import ClauseModel
-from .segment import Clause, find_caption, split_clauses
+from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
 
 UNKNOWN: Final = "unknown"
@@ -34,6 +34,7 @@ SENTENCE_THRESHOLD: Final = -0.1
 _MOST: Final = 4
 _SENTENCE_END: Final = re.compile(r"(?<=[.;:])\s+")
 _SHORTEST_SENTENCE: Final = 60
+_LONGEST_SENTENCE: Final = 1500
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,70 +71,107 @@ def judge(scores: dict[str, float], heading: str | None) -> Judgement:
 
 
 def _sentences(text: str, start: int, end: int) -> Iterator[Span]:
-    """Yield the sentences and list items of a clause, joined where they are short."""
+    """Yield the sentences and list items of a clause.
+
+    Short ones are joined, and very long ones are cut between words.
+    """
     low = start
-    for gap in _SENTENCE_END.finditer(text, start, end):
-        if gap.start() - low >= _SHORTEST_SENTENCE:
-            yield Span(low, gap.start())
-            low = gap.end()
-    if low < end:
-        yield Span(low, end)
+    for stop in (*(gap.start() for gap in _SENTENCE_END.finditer(text, start, end)), end):
+        while stop - low > _LONGEST_SENTENCE:
+            cut = text.rfind(" ", low + _SHORTEST_SENTENCE, low + _LONGEST_SENTENCE)
+            if cut == -1:
+                cut = low + _LONGEST_SENTENCE
+            yield from _span(text, low, cut)
+            low = cut
+        if stop - low >= _SHORTEST_SENTENCE or stop == end:
+            yield from _span(text, low, stop)
+            low = stop
 
 
-def _read_block(document: Document, block: Block) -> Clause:
-    text, start = document.text, block.start
+def _span(text: str, start: int, end: int) -> Iterator[Span]:
+    while start < end and text[start].isspace():
+        start += 1
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    if start < end:
+        yield Span(start, end)
+
+
+def _read_block(document: Document, block: Block, text: str) -> Clause:
+    """Return a clause block with its number and heading. ``text`` is the plain text."""
+    start = block.start
     label = block.label.text if block.label else None
     if label and text.startswith(label, start):
-        start += len(label)
+        after = text[start + len(label) : start + len(label) + 2]
+        # In "A party shall", "A" is a word even when the clause is lettered A.
+        if not (label.isalpha() and after[:1] == " " and after[1:].islower()):
+            start += len(label)
     while start < block.end and (text[start].isspace() or text[start] in ".):"):
         start += 1
     for child in document.children(block.id):
-        if child.kind == "heading":
+        if child.kind == "heading" and child.start <= start < child.end:
             heading = " ".join(text[child.start : child.end].split())
-            return Clause(block.start, block.end, max(start, child.end), label, heading or None)
+            return Clause(block.start, block.end, child.end, label, heading or None)
     heading_found, body = find_caption(text, start, block.end)
     return Clause(block.start, block.end, body, label, heading_found)
 
 
-def _from_blocks(document: Document) -> Iterator[Clause]:
+def _from_blocks(document: Document, text: str) -> Iterator[Clause]:
     """Yield the clauses a reader found, at the level that has its own subject.
 
     A long clause, or one with a sub-clause that has a heading, is split into
-    its sub-clauses. Otherwise sub-clauses stay with their parent.
+    its sub-clauses and the words between them. Otherwise sub-clauses stay with
+    their parent. Text outside every clause is split like plain text.
     """
-    known = {block.id for block in document.blocks_of("clause")}
-    waiting = [b for b in document.blocks_of("clause") if b.parent not in known]
-    waiting.reverse()
-    while waiting:
-        block = waiting.pop()
-        below = [b for b in document.children(block.id) if b.id in known]
-        if below and (
-            block.end - block.start > _LONG
-            or any(_read_block(document, b).caption is not None for b in below)
-        ):
-            waiting.extend(reversed(below))
-            # Words before the first sub-clause can be a clause of their own.
-            opening = replace(_read_block(document, block), end=below[0].start)
-            if opening.body < opening.end:
-                yield opening
-        else:
-            yield _read_block(document, block)
+    below: dict[str | None, list[Block]] = {}
+    ids = {block.id for block in document.blocks_of("clause")}
+    for block in document.blocks_of("clause"):
+        parent = block.parent
+        while parent is not None and parent not in ids:
+            parent = document.block(parent).parent
+        below.setdefault(parent, []).append(block)
+    for blocks in below.values():
+        blocks.sort(key=lambda b: (b.start, -b.end))
+
+    def between(start: int, end: int, owner: Clause | None) -> Iterator[Clause]:
+        for piece in split_unnumbered(text, start, end):
+            if owner is None:
+                yield piece
+            else:
+                heading = piece.caption or owner.caption
+                yield replace(piece, label=owner.label, caption=heading)
+
+    def walk(blocks: list[Block], start: int, end: int, owner: Clause | None) -> Iterator[Clause]:
+        position = start
+        for block in blocks:
+            if block.start > position:
+                yield from between(position, block.start, owner)
+            clause = _read_block(document, block, text)
+            if owner is not None and clause.caption is None:
+                clause = replace(clause, caption=owner.caption)
+            inner = below.get(block.id, [])
+            headed = any(_read_block(document, b, text).caption is not None for b in inner)
+            if inner and (block.end - block.start > _LONG or headed):
+                yield from walk(inner, clause.body, block.end, clause)
+            else:
+                yield clause
+            position = max(position, block.end)
+        if end > position:
+            yield from between(position, end, owner)
+
+    yield from walk(below.get(None, []), 0, len(text), None)
 
 
 def clauses_of(document: Document) -> Iterator[Clause]:
     """Yield the clauses of a document, from its structure or else from its text."""
-    found = _from_blocks(document) if document.blocks_of("clause") else split_clauses(document.text)
+    text = plain(document.text)
+    found = _from_blocks(document, text) if document.blocks_of("clause") else split_clauses(text)
     for clause in found:
-        start, end = clause.start, clause.end
-        while start < end and document.text[start].isspace():
-            start += 1
-        while end > start and document.text[end - 1].isspace():
-            end -= 1
-        body = min(clause.body, end)
-        while body < end and document.text[body].isspace():
-            body += 1
-        if start < end:
-            yield replace(clause, start=start, end=end, body=body)
+        for span in _span(text, clause.start, clause.end):
+            body = min(max(clause.body, span.start), span.end)
+            while body < span.end and text[body].isspace():
+                body += 1
+            yield replace(clause, start=span.start, end=span.end, body=body)
 
 
 class ClauseExtractor:
@@ -166,8 +204,9 @@ class ClauseExtractor:
     def _label(self, view: TextView, clause: Clause) -> Iterator[Candidate]:
         model = self._model.get()
         scored = model.score(view.text, clause.body, clause.end)
-        if len(scored.words) < _SHORTEST:
-            return
+        short = len(scored.words) < _SHORTEST
+        if short and clause.label is None and not types_of(clause.caption or ""):
+            return  # a page number, a stray word or a line of a form
         scores = dict(zip(model.types, scored.scores, strict=True))
         result = judge(scores, clause.caption)
 
@@ -175,6 +214,21 @@ class ClauseExtractor:
             title = TYPES[kind][0] if kind in TYPES else "Unknown"
             return ClauseValue(kind, title, clause.label, clause.caption)
 
+        if short and result.from_heading:
+            # Too few words to judge, so the heading decides.
+            for kind in sorted(result.from_heading):
+                yield Candidate(
+                    kind=f"clause.{kind}",
+                    start=clause.start,
+                    end=clause.end,
+                    value=value(kind),
+                    rule_id="heading",
+                )
+            return
+        if short:
+            result = Judgement(
+                (), tuple(sorted(scores.items(), key=lambda s: -s[1])[:3]), result.from_heading
+            )
         nearest = tuple(value(kind) for kind, _ in result.runners_up)
         for kind, score in result.chosen:
             reasons = model.reasons(scored, model.types.index(kind))
@@ -188,7 +242,9 @@ class ClauseExtractor:
                 rule_id="text+heading" if kind in result.from_heading else "text",
                 evidence=tuple(Span(start, end) for start, end in reasons),
             )
-        inside = self._inside(view.text, clause, {kind for kind, _ in result.chosen})
+        inside = (
+            {} if short else self._inside(view.text, clause, {kind for kind, _ in result.chosen})
+        )
         for kind, (score, sentence) in inside.items():
             yield Candidate(
                 kind=f"clause.{kind}",
@@ -206,7 +262,7 @@ class ClauseExtractor:
                 end=clause.end,
                 value=value(UNKNOWN),
                 alternatives=nearest,
-                raw_score=-result.runners_up[0][1],
+                raw_score=max(-result.runners_up[0][1], -THRESHOLD),
                 rule_id="text",
             )
 

@@ -1,8 +1,9 @@
 # ruff: noqa: E501
 """Maps the caption a drafter gave a clause to clause types.
 
-Used only to build training and test labels. The classifier never sees captions
-when it is measured. Written by hand from counts of captions in public filings.
+Used to label training clauses, and at run time to take a clause's own heading
+into account. The model itself is trained on text without headings. Written by
+hand from counts of headings in public filings.
 """
 
 from __future__ import annotations
@@ -17,12 +18,12 @@ _NO: Final = r"(?:no |non )?"
 
 # type -> regular expressions matched against a whole normalised caption part
 ALIASES: Final[dict[str, str]] = {
-    "governing_law": r"(?:governing|applicable|controlling|choice of|proper) laws?|laws? governing|governed by|governing law and construction",
+    "governing_law": r"(?:governing|applicable|controlling|choice of|proper) laws?|laws? governing|governed by|governing law and construction|laws?|conflicts? of laws?(?: .*)?",
     "jurisdiction": r"(?:consent|submission|submit)? ?(?:to )?(?:exclusive )?(?:personal )?jurisdictions?(?: of courts)?|venues?|(?:choice of )?forum(?: selection)?|service of process|(?:exclusive )?(?:jurisdiction|venue)|consent to service(?: of process)?|courts",
     "arbitration": r"(?:binding |mandatory )?arbitrations?|agreement to arbitrate|arbitration (?:of disputes|procedures?|agreement)",
     "dispute_resolution": r"(?:informal )?(?:disputes?|dispute resolutions?|resolution of disputes|settlement of disputes|mediation|escalation)(?: procedures?| process)?",
     "jury_waiver": r"(?:mutual )?waiver of (?:right to )?(?:a )?(?:trial by jury|jury trials?)|jury(?: trial)?(?: waiver)?|jury trial",
-    "assignment": rf"{_NO}(?:assignments?|assignability|assignable|nonassignability|nonassignment)(?: by .*)?{_AGR}|restrictions? on assignment|prohibition (?:on|of|against) assignment|assignment (?:or|and) (?:delegation|transfer|subletting|sublease)|sub ?letting|subleasing|delegation",
+    "assignment": rf"{_NO}(?:assignments?|assignability|assignable|nonassignability|nonassignment)(?: by .*)?{_AGR}|restrictions? on assignment|prohibition (?:on|of|against) assignment|assignment (?:or|and) (?:delegation|transfer|subletting|sublease)|sub ?letting|subleasing|delegation(?: of duties)?|assignment of (?:rights|agreement|contract)(?: .*)?|sub ?contract(?:ing|ors?)",
     "successors": r"(?:permitted )?(?:successors?|heirs)(?: and| or)?(?: permitted)? ?(?:assigns|assignees|assignment|legal representatives)?|successors? and assigns(?: bound)?|binding (?:effect|agreement|nature)|benefits? of (?:the )?(?:agreement|parties)|parties bound|binding on successors|inurement|persons bound|successors bound",
     "change_of_control": r"(?:definition of |effect of )?change (?:in|of) control(?: .*)?|fundamental (?:changes?|transactions?)|corporate transactions?",
     "term": rf"(?:initial )?(?:term|duration)(?: and (?:renewal|duration))?{_AGR}|term of employment|(?:automatic )?renewals?(?: terms?| options?)?|extensions?(?: of term| options?)?|options? to (?:renew|extend)|commencement(?: and duration)?|employment (?:term|period)|expiration(?: date)?|term of (?:the )?plan",
@@ -38,7 +39,7 @@ ALIASES: Final[dict[str, str]] = {
     "confidentiality": r"(?:confidentiality|confidential (?:information|treatment|materials?)|non ?disclosure|nondisclosure|confidential|proprietary information|trade secrets|protection of confidential information|return of confidential information|non ?disclosure of confidential information)(?: (?:agreement|obligations?|undertaking|of .*))?",
     "publicity": r"(?:no )?(?:publicity|public (?:announcements?|statements?|disclosures?)|press releases?|use of names?|announcements|publications?|advertising)(?: .*)?",
     "data_protection": r"data (?:privacy|protection|security|processing)(?: .*)?|(?:personal data|privacy|information security|personal information|gdpr)(?: .*)?|hipaa(?: compliance)?",
-    "ip_ownership": r"(?:ownership(?: of (?:intellectual property|work product|inventions|developments|materials|data|rights|documents|proprietary rights).*)?|(?:intellectual property|proprietary)(?: rights)?(?: ownership)?|inventions?(?: assignment)?|assignment of (?:inventions|intellectual property|rights|developments).*|work(?:s)? (?:product|made for hire|for hire)|reservation of rights|patents|copyrights?|trademarks?|ownership rights|patent rights|title to intellectual property)",
+    "ip_ownership": r"(?:ownership(?: of (?:intellectual property|work product|inventions|developments|materials|data|rights|documents|proprietary rights).*)?|(?:intellectual property|proprietary)(?: rights)?(?: ownership)?|inventions?(?: assignment)?|assignment of (?:inventions|intellectual property|developments).*|work(?:s)? (?:product|made for hire|for hire)|reservation of rights|patents|copyrights?|trademarks?|ownership rights|patent rights|title to intellectual property)",
     "license_grant": r"(?:grants? of (?:the )?(?:licen[sc]es?|rights?|sublicenses?)|licen[sc]es?(?: grants?)?|licen[sc]e to .*|sub ?licen[sc](?:es?|ing)(?: rights)?|trademark licen[sc]e|licen[sc]e (?:rights|restrictions)|patent licen[sc]e|grant of licen[sc]e to .*)",
     "non_compete": r"(?:covenants? )?(?:not to compete|non ?compet(?:e|ition)|noncompet(?:e|ition))(?: (?:agreement|covenants?|provisions?))?|(?:agreement|covenant) not to compete|competition|competitive (?:activity|activities|business)",
     "non_solicit": r"(?:non ?solicitation|nonsolicitation|no solicitation|non ?solicit|no hire|no raid|non ?interference|covenant not to solicit)(?: of (?:employees|customers|clients).*)?|solicitation of employees",
@@ -82,9 +83,9 @@ ALIASES: Final[dict[str, str]] = {
     "prepayment": r"(?:optional |voluntary |mandatory )?(?:prepayments?|redemptions?)(?: .*)?|optional redemption",
     "financial_reporting": r"(?:delivery of |annual |quarterly )?financial (?:statements?|information|reports?|reporting)(?: .*)?|reports?|reporting(?: requirements)?|compliance certificates?|sec reports.*",
     "litigation": r"(?:no |absence of |pending )?(?:material )?(?:litigations?|legal proceedings|actions|proceedings)(?: .*)?|no litigation",
-    "no_conflicts": r"(?:no |non ?|absence of )?(?:conflicts?|contravention|violations?|conflicting agreements|breach or violation)(?: .*)?|noncontravention|no defaults?",
+    "no_conflicts": r"(?:no |non ?|absence of )?(?:conflicts?|contravention|violations?|conflicting agreements|breach or violation)(?: (?!of (?:interests?|laws?)\b).*)?|noncontravention|no defaults?",
     "authority": r"(?:(?:corporate |due )?(?:power|authority|authorization|authorizations)(?: .*)?|due (?:authorization|execution).*|binding obligations?|enforceability|enforceable obligations?|authorization enforce(?:ment|ability)|power and authority.*|valid and binding.*)",
-    "organization": r"(?:due |corporate )?(?:organization|existence|incorporation|good standing|formation|qualification)(?: .*)?|(?:maintenance|preservation) of (?:corporate )?existence.*|corporate (?:existence|status).*",
+    "organization": r"(?:due |corporate )?(?:organization(?: .*)?|existence(?: (?:and|of (?:the )?company).*)?|incorporation|good standing(?: .*)?|formation(?: of (?:the )?(?:company|partnership|trust).*)?|qualification(?: .*)?)|(?:maintenance|preservation) of (?:corporate )?existence.*|corporate (?:existence|status).*",
     "consents_approvals": r"(?:governmental |required |third party |no )?(?:consents?|approvals?|consents and approvals|governmental (?:approvals?|authorizations?|consents?))(?: (?:required|of .*|and (?:approvals|filings).*))?|regulatory approvals?|permits(?: .*)?|licenses and permits",
     "capitalization": r"(?:capitalization|capital stock|authorized (?:shares|stock)|common stock|outstanding shares)(?: .*)?",
     "subsidiaries": r"(?:formation of |additional )?subsidiaries(?: .*)?",
@@ -105,8 +106,8 @@ ALIASES: Final[dict[str, str]] = {
     "vesting": r"(?:accelerated )?vesting(?: .*)?|acceleration of vesting",
     "forfeiture": r"(?:forfeitures?|claw ?backs?|recoupment|compensation recovery)(?: .*)?",
     "section_409a": r"(?:compliance with )?(?:internal revenue )?(?:code )?(?:section )?409a(?: .*)?|deferred compensation",
-    "equity_exercise": r"(?:exercise|(?:method|manner) of exercise)(?: (?:of .*|price|period))?|(?:option|exercise|conversion) price|exercise of (?:options?|warrants?)|conversion(?: .*)?",
-    "transfer_restrictions": r"(?:restrictions? on |limitations? on )?(?:transfers?|transferability|resales?)(?: .*)?|non ?transferability(?: .*)?|nontransferability(?: .*)?|transfer restrictions|legends?|restrictive legends?|restricted securities|lock ?up(?: .*)?|market stand ?off.*",
+    "equity_exercise": r"(?:(?:method|manner) of exercise(?: .*)?|exercise|exercise (?:price|period)(?: .*)?|(?:option|exercise|conversion) price|exercise of (?:the )?(?:options?|warrants?|stock options?|awards?|conversion)(?: .*)?|conversion(?: .*)?)",
+    "transfer_restrictions": r"(?:restrictions? on |limitations? on )(?:transfers?|transferability|resales?)(?: .*)?|transfers?(?: of (?:the )?(?:shares?|securities|stock|options?|awards?|interests?|warrants?|notes?|units?)(?: .*)?)?|transferability(?: .*)?|non ?transferability(?: .*)?|nontransferability(?: .*)?|transfer restrictions(?: .*)?|legends?|restrictive legends?|restricted securities|lock ?up(?: .*)?|market stand ?off.*",
     "stockholder_rights": r"(?:no )?(?:rights as (?:a )?(?:stock|share)holders?|(?:voting|dividend|stockholder|shareholder) rights|no rights as (?:a )?(?:stock|share)holders?|dividends?|voting)(?: .*)?",
     "adjustments": r"(?:adjustments?|anti ?dilution)(?: .*)?",
     "no_employment_right": r"(?:no (?:right|guarantee|contract) (?:to|of|for) (?:continued )?(?:employment|service)|at will(?: employment)?|employment at will|no employment (?:rights|contract)|no right to continued .*)(?: .*)?",
@@ -120,9 +121,9 @@ ALIASES: Final[dict[str, str]] = {
     "rent": r"(?:base |additional |minimum |annual |monthly )*rent(?:al|als)?(?: .*)?|operating (?:expenses|costs)",
     "security_deposit": r"security deposits?|deposits?",
     "premises": r"(?:use of |leased |the )*premises(?: .*)?|quiet enjoyment|parking|utilities(?: .*)?|signs|signage|permitted uses?|holding over|holdover|surrender(?: of .*)?|landlord s? ?access|common areas?",
-    "repairs_alterations": r"(?:maintenance(?: and repairs?.*)?|repairs?(?: .*)?|alterations(?: .*)?|improvements|tenant improvements|repairs and maintenance)",
-    "casualty_condemnation": r"(?:casualty|condemnation|eminent domain|damage (?:or|and) destruction|destruction|fire or other casualty|takings?)(?: .*)?",
-    "agent_provisions": r"(?:(?:successor|resignation of|appointment of|rights as a lender|reliance by|delegation of duties|exculpatory provisions|non ?reliance on) ?(?:the )?(?:administrative |collateral )?(?:agent|agents|trustee|lender)?(?: .*)?)",
+    "repairs_alterations": r"(?:maintenance and repairs?.*|maintenance of (?:the )?(?:premises|property|properties|building).*|repairs?(?: .*)?|alterations(?: .*)?|tenant improvements|repairs and maintenance)",
+    "casualty_condemnation": r"(?:casualty|condemnation|eminent domain|damage (?:or|and) destruction|destruction(?: (?!of confidential|of information|of records|of documents).*)?|fire or other casualty|takings?)(?: .*)?",
+    "agent_provisions": r"(?:(?:successor|resignation of|removal of|appointment of|reliance by|duties of|rights of|exculpation of|indemnification of|replacement of|non ?reliance on)(?: \w+)* (?:agents?|trustees?|lenders?|servicer|custodian)(?: .*)?|(?:the )?(?:administrative |collateral |paying |escrow |warrant |rights |depositary )*(?:agent|trustee)(?: .*)?|rights as a lender(?: .*)?|exculpatory provisions|defaulting lenders?|appointment and authority)",
     "increased_costs": r"(?:increased costs|yield protection|capital (?:adequacy|requirements)|illegality|inability to determine .*rates?|breakage|funding losses|compensation for losses)(?: .*)?",
 }
 
@@ -159,6 +160,13 @@ def _single(part: str) -> str | None:
     return None
 
 
+# Headings with "and" that name one subject, not two.
+_ONE_SUBJECT: Final = re.compile(
+    r"representations? and warrant(?:y|ies).*|(?:costs|fees) and expenses.*|successors? and assigns.*|"
+    r"books and records.*|power and authority.*|headings and .*|.* and similar .*"
+)
+
+
 def types_of(caption: str) -> frozenset[str] | None:
     """Return the types a caption names.
 
@@ -169,15 +177,19 @@ def types_of(caption: str) -> frozenset[str] | None:
     text = re.sub(r"^(?:section|article)? ?[0-9ivx]{1,4} (?=[a-z]{3})", "", text)
     if not text or _EMPTY.fullmatch(text):
         return None
+    if not _ONE_SUBJECT.fullmatch(text):
+        found = {_single(p) for p in re.split(r" and ", text)}
+        if len(found) > 1 and None not in found:
+            return frozenset(k for k in found if k)
     # A list of topics joined by ";" or "," is split first, then a pair joined by "and".
     for pieces in (
         [text] if not re.search("[;,/&]", caption) else [],
         [normalise(p) for p in re.split(r"\s*[;,/&]\s*(?:and\s+)?", caption)],
         list(re.split(r" (?:and|or) ", text)),
     ):
-        found = {_single(p) for p in pieces if p}
-        if pieces and found and None not in found:
-            return frozenset(k for k in found if k)
+        named = {_single(p) for p in pieces if p}
+        if named and None not in named:
+            return frozenset(k for k in named if k)
     whole = _single(text)
     if whole:
         return frozenset({whole})

@@ -33,13 +33,20 @@ def main() -> None:
         items = wanted.get(contract["title"])
         if not items:
             continue
-        found = defaultdict(list)
         text = contract["paragraphs"][0]["context"]
-        for item in lexnext.extract(text, kinds=["clause"], locale="en"):
-            if item.kind != "clause.unknown" and item.confidence is not None:
-                place = (item.start, item.end)
-                found[place].append((item.kind.removeprefix("clause."), item.confidence))
-        pairs += [(item, found[item["start"], item["end"]]) for item in items]
+        result = lexnext.extract(text, kinds=["clause"], locale="en")
+        for item in items:
+            found: dict[str, float] = {}
+            for e in result:
+                shared = min(e.end, item["end"]) - max(e.start, item["start"])
+                # The splitter has changed since the labels were made, so a labelled
+                # clause can now be several, or part of a longer one.
+                if shared * 2 < min(e.end - e.start, item["end"] - item["start"]):
+                    continue
+                if e.kind != "clause.unknown" and e.confidence is not None:
+                    kind = e.kind.removeprefix("clause.")
+                    found[kind] = max(found.get(kind, 0.0), e.confidence)
+            pairs.append((item, list(found.items())))
     for number in range(len(pairs[0][0]["readers"])):
         for least in (0.0, 0.7, 0.9):
             answers, right, wanted_types, bins = 0, 0, 0, defaultdict(list)

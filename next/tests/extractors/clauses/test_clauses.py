@@ -6,7 +6,14 @@ import pytest
 import lexnext
 from lexnext import Block, Document, Label
 from lexnext.extractors.clauses.captions import ALIASES, types_of
-from lexnext.extractors.clauses.extractor import ClauseExtractor, clauses_of
+from lexnext.extractors.clauses.extractor import (
+    HEADING_BONUS,
+    THRESHOLD,
+    ClauseExtractor,
+    ClauseValue,
+    clauses_of,
+    judge,
+)
 from lexnext.extractors.clauses.features import features_of, words_of
 from lexnext.extractors.clauses.model import ClauseModel
 from lexnext.extractors.clauses.plugin import register
@@ -50,6 +57,16 @@ UNTITLED = {
 NONSENSE = (
     "Purple bicycles sing quietly under the seventh moon while nine otters paint the harbour."
 )
+
+
+TERM = "This Agreement begins on the Effective Date and continues for two years."
+SECRET = "Each party shall keep the information of the other party secret."
+LAW = "This Agreement is governed by the laws of the State of New York."
+
+
+def split(text: str) -> list[tuple[str | None, str | None, str]]:
+    """Return number, heading and own words of each clause."""
+    return [(c.label, c.caption, text[c.body : c.end]) for c in split_clauses(text)]
 
 
 def kinds(text: str | Document) -> list[str]:
@@ -168,3 +185,152 @@ def test_features() -> None:
 def test_rejects_a_damaged_model() -> None:
     with pytest.raises(ValueError, match="format"):
         ClauseModel(lzma.compress(json.dumps({"format": "x"}).encode() + b"\n\n\n"))
+
+
+def test_values_carry_number_heading_and_title() -> None:
+    (law,) = lexnext.extract(CONTRACT, kinds=["clause.governing_law"], locale="en")
+    assert law.value == ClauseValue("governing_law", "Governing law", "6", "Governing Law")
+    assert law.provenance.rule_id == "text+heading"
+    assert law.text.startswith("6. Governing Law. This Agreement")
+    assert law.text.endswith("conflict of laws principles.")
+    words = " ".join(CONTRACT[span.start : span.end] for span in law.evidence)
+    assert law.evidence
+    assert "laws" in words or "governed" in words
+
+
+def test_a_heading_adds_to_the_score_but_does_not_decide() -> None:
+    scores = {"term": THRESHOLD - HEADING_BONUS / 2, "notices": THRESHOLD - 0.01, "taxes": -2.0}
+    assert judge(scores, None).chosen == ()
+    helped = judge(scores, "Term")
+    assert [kind for kind, _ in helped.chosen] == ["term"]
+    assert helped.from_heading == {"term"}
+    assert [kind for kind, _ in helped.runners_up] == ["notices", "taxes"]
+    assert judge(scores, "Taxes").chosen == ()
+
+
+def test_one_clause_can_have_several_types() -> None:
+    text = f"1. General. {UNTITLED['severability']} {UNTITLED['entire_agreement']} {LAW}"
+    result = lexnext.extract(text, kinds=["clause"], locale="en")
+    assert {"clause.severability", "clause.entire_agreement", "clause.governing_law"} <= {
+        e.kind for e in result
+    }
+    assert {(e.start, e.end) for e in result} == {(0, len(text))}
+
+
+def test_finds_a_type_that_only_one_sentence_is_about() -> None:
+    filler = (
+        "The Supplier shall deliver the Goods to the warehouse named in each purchase order and "
+        "shall pack them for sea freight. The Buyer shall inspect the Goods on arrival and report "
+        "any shortage or damage to the Supplier. The Supplier shall replace damaged Goods in ten days. "
+    )
+    text = filler * 3 + LAW + " " + filler * 3
+    (law,) = lexnext.extract(text, kinds=["clause.governing_law"], locale="en")
+    assert law.provenance.rule_id == "sentence"
+    assert [(s.start, s.end) for s in law.evidence] == [
+        (text.index(LAW), text.index(LAW) + len(LAW))
+    ]
+
+
+def test_unknown_words_weaken_every_score() -> None:
+    model = ClauseModel.bundled()
+    kind = model.types.index("governing_law")
+    strange = " ".join(f"zq{chr(97 + i)}x" for i in range(20))
+    assert model.score(LAW + " " + strange).scores[kind] < model.score(LAW).scores[kind] - 0.3
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "rule"),
+    [
+        ("1. Notices. See Schedule 3.\n2. Term. " + TERM, "clause.notices", "heading"),
+        ("1. Widgets. See Schedule 3.\n2. Term. " + TERM, "clause.unknown", "text"),
+    ],
+)
+def test_a_very_short_clause_goes_by_its_heading(text: str, kind: str, rule: str) -> None:
+    first = lexnext.extract(text, kinds=["clause"], locale="en").extractions[0]
+    assert (first.kind, first.provenance.rule_id) == (kind, rule)
+    assert first.confidence is not None
+
+
+def test_stray_words_are_not_clauses() -> None:
+    assert kinds("Page 7") == []
+
+
+def test_paragraphs_are_clauses_when_nothing_is_numbered() -> None:
+    assert split(f"{TERM}\n\n{SECRET}\n\n{LAW}") == [
+        (None, None, TERM),
+        (None, None, SECRET),
+        (None, None, LAW),
+    ]
+
+
+def test_one_numbered_clause_on_its_own() -> None:
+    assert split(f"6. Governing Law. {LAW}") == [("6", "Governing Law", LAW)]
+
+
+def test_text_before_the_first_number_is_kept() -> None:
+    found = split(f"This is an agreement between A and B.\n\n1. Term. {TERM}\n2. Law. {LAW}")
+    assert found[0] == (None, None, "This is an agreement between A and B.")
+    assert found[1:] == [("1", "Term", TERM), ("2", "Law", LAW)]
+
+
+@pytest.mark.parametrize("word", ["Section", "ARTICLE", "Clause"])
+def test_numbers_with_a_word(word: str) -> None:
+    text = f"{word} 1. Term. {TERM}\n\n{word} 2. Law. {LAW}"
+    assert split(text) == [(f"{word} 1", "Term", TERM), (f"{word} 2", "Law", LAW)]
+
+
+def test_references_are_not_clauses() -> None:
+    text = (
+        f"9. Term. {TERM} Except for a breach of\nSection 5 (Confidentiality), it ends in December"
+        f"\n31. The Customer may renew it.\n10. Law. {LAW}"
+    )
+    assert [c.label for c in split_clauses(text)] == ["9", "10"]
+
+
+def test_a_heading_passes_down_to_sub_clauses() -> None:
+    text = f"5. NON-COMPETITION\n5.1 {SECRET}\n5.2 {TERM}\n6. LAW\n6.1 {LAW}"
+    assert split(text) == [
+        ("5.1", "NON-COMPETITION", SECRET),
+        ("5.2", "NON-COMPETITION", TERM),
+        ("6.1", "LAW", LAW),
+    ]
+
+
+@pytest.mark.parametrize("line_end", ["\n", "\r\n"])
+@pytest.mark.parametrize("space", [" ", "\u00a0"])
+def test_line_ends_and_spaces_do_not_matter(line_end: str, space: str) -> None:
+    text = f"1. Term\n{TERM}\n2. Governing Law\n{LAW}".replace(" ", space)
+    text = text.replace("\n", line_end)
+    found = [(c.label, c.caption) for c in split_clauses(text)]
+    assert found == [("1", "Term"), ("2", "Governing Law")]
+    assert {"clause.term", "clause.governing_law"} <= set(kinds(text))
+
+
+def test_a_contents_page_is_left_out() -> None:
+    text = (
+        "CONTENTS\n1. Term ........ 1\n2. Secrecy ...... 2\n3. Governing Law 4\n\n"
+        f"1. Term. {TERM}\n2. Secrecy. {SECRET}\n3. Governing Law. {LAW}"
+    )
+    found = split(text)[-3:]
+    assert found == [("1", "Term", TERM), ("2", "Secrecy", SECRET), ("3", "Governing Law", LAW)]
+    assert [c.label for c in split_clauses(text)].count("1") == 1
+
+
+def test_schedules_and_signatures_do_not_join_the_last_clause() -> None:
+    text = f"1. Term. {TERM}\n2. Law. {LAW}\n\nSCHEDULE 1\n\n{SECRET}\n\nSIGNED by the parties"
+    found = split(text)
+    assert found[1] == ("2", "Law", LAW)
+    assert ("SCHEDULE 1", SECRET) in {(label, words[-len(SECRET) :]) for label, _, words in found}
+    assert all("SIGNED" not in words or words.startswith("SIGNED") for _, _, words in found)
+
+
+def test_no_text_is_lost_between_the_blocks_of_a_reader() -> None:
+    text = f"{SECRET}\n1. {TERM}\n{LAW}"
+    start = text.index("1.")
+    end = text.index(LAW)
+    document = Document(text, blocks=(Block("a", "clause", start, end - 1, label=Label("1")),))
+    assert [(c.label, text[c.start : c.end]) for c in clauses_of(document)] == [
+        (None, SECRET),
+        ("1", f"1. {TERM}"),
+        (None, LAW),
+    ]
