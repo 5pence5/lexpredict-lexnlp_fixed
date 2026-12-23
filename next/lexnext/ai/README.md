@@ -9,7 +9,7 @@ Nothing here runs unless you build a model and pass it in. A model on another ma
 ```python
 from lexnext.ai import Ollama, ask
 
-model = Ollama("qwen3:4b-instruct")  # runs on this machine
+model = Ollama("gemma4:e4b-it-qat")  # runs on this machine
 answer = ask(text, "Can the supplier end the agreement early?", model=model)
 
 if answer:
@@ -38,9 +38,10 @@ Use `ask_many` for several questions about one document.
 ## How a question is answered
 
 1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
-2. **Read.** The model sees those passages with a number before each sentence. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
-3. **Check.** The answer is checked against its sentences, see below.
-4. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
+3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
+4. **Check.** The answer is checked against its sentences, see below.
+5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
 `search=` takes a better search: any object with `scores(text, spans, query)`. It must run on this machine.
 
@@ -130,7 +131,7 @@ Anything with `name`, `destination`, `allow_send_to`, `context_tokens` and `gene
 
 From the command line:
 
-    python -m lexnext.ai contract.txt "Which law governs?" --ollama qwen3:4b-instruct
+    python -m lexnext.ai contract.txt "Which law governs?" --ollama gemma4:e4b-it-qat
 
 ## Long documents
 
@@ -140,40 +141,20 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 ## How well it works
 
-One small local model, `qwen3:4b-instruct` in Ollama on four CPU cores, was asked
-132 questions about 22 public contracts from the development half of CUAD. The plan
-was 144 questions over 24 contracts; the model server reached a time limit before the
-last two, which were cut by file order and not by result.
+An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-| | Answered | Withheld | Not found |
-|---|---|---|---|
-| CUAD marks a passage that answers it (78) | 53 | 17 | 8 |
-| CUAD marks nothing (54) | 3 | 7 | 44 |
+36 questions about whole contracts, two or three of each of 14 kinds, `gemma4:e4b-it-qat` in Ollama on four CPU cores, about 46 seconds a question:
 
-- All 58 quotes returned are in the contract word for word.
-- 51 of the 53 answers quote text that overlaps the passage CUAD marks. That shows
-  the right place was found, not that every answer is right.
-- A question took about 41 seconds.
+| | The contract answers it (28) | It is silent or blank (8) |
+|---|---|---|
+| Right | 19 | 7 |
+| Partly right | 5 | |
+| Wrong, or an answer where there is none | 3 | 1 |
+| No answer | 1 | |
 
-An exact quote does not make an answer right. All 56 answers were read against their
-quotes by an AI reviewer, not a lawyer, and these did not hold up:
+These contracts were used to improve the steps, so expect less on yours. Of the 26 results marked `answered`, 20 were handled right, 3 were incomplete and 3 were wrong. Read the quotes before you rely on one.
 
-- "Yes, a party can end this without giving a reason", over a quote that lists the
-  reasons needed. The second look let it through.
-- A notice period for ending the contract given as the notice period for stopping a
-  renewal.
-- An appointment that is exclusive at first described as not exclusive.
-- Arguable: two exclusions of consequential loss given as a limit on liability.
-
-The 17 withheld answers are the main cost. The commonest causes were a quote that is
-not in the text, often because a page number or a ruled line splits the sentence, and
-a second look that did not agree.
-
-Read these numbers with care. The set is small, favours short contracts and rare
-clauses, and is not a random sample. In a check of 15 questions, 6 of the "marks
-nothing" labels were wrong or arguable. Not measured: larger or hosted models, and
-`fill()` with typed fields on real contracts. `tools/cuad_build.py` and
-`tools/cuad_run.py` repeat the run.
+`fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
 
 ## What it does not do
 

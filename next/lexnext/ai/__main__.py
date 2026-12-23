@@ -1,6 +1,6 @@
 r"""Ask about a text file from the command line.
 
-python -m lexnext.ai lease.txt "Who pays for repairs?" --ollama qwen3:4b-instruct
+python -m lexnext.ai lease.txt "Who pays for repairs?" --ollama gemma4:e4b-it-qat
 python -m lexnext.ai lease.txt "Who pays for repairs?" --claude claude-opus-5-6 \
         --allow-send-to api.anthropic.com
 """
