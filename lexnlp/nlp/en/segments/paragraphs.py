@@ -301,7 +301,7 @@ def get_model_paragraph_spans(
 
 _MARGIN_LIMIT: Final = 200
 _PAGE_FURNITURE: Final = re.compile(
-    r"\s*(?:[-–—]?\s*(?:[A-Z]-)?\d{1,4}\s*[-–—]?|[ivxl]{1,6}|page\s+\d+(?:\s+of\s+\d+)?|<page>|[-_=*]{8,})\s*",
+    r"[-–—]?\s*(?:[A-Z]-)?\d{1,4}(?:\s*[-–—])?|[ivxl]{1,6}|page\s+\d+(?:\s+of\s+\d+)?|<page>|[-_=*]{8,}",
     re.IGNORECASE,
 )
 _NUMBER: Final = (
@@ -382,7 +382,7 @@ def _paragraph_starts(lines: list[str]) -> list[int]:
         alone = (position == 0 or visible[position - 1] < i - 1 or bool(furniture)) and (
             position + 1 == len(visible) or visible[position + 1] > i + 1 or bool(furniture)
         )
-        if _PAGE_FURNITURE.fullmatch(line) and (alone or line.strip()[0] in "-–—_=*<"):
+        if _PAGE_FURNITURE.fullmatch(line.strip()) and (alone or line.strip()[0] in "-–—_=*<"):
             furniture.append(i)
             continue
         if last is not None:

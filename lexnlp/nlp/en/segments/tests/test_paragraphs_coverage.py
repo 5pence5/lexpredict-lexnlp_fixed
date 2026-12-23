@@ -1,5 +1,7 @@
 """Coverage tests for :mod:`lexnlp.nlp.en.segments.paragraphs` missing lines."""
 
+import time
+
 import pytest
 
 import lexnlp.nlp.en.segments.paragraphs as paragraphs
@@ -121,3 +123,12 @@ def test_layout(text: str, expected: list[str] | None, line_end: str) -> None:
 def test_settings_of_the_model_select_the_model() -> None:
     text = "One.\n\nTwo.\n\nThree.\n\nFour.\n\nFive."
     assert list(get_paragraph_spans(text, window_pre=3)) == list(get_model_paragraph_spans(text))
+
+
+@pytest.mark.parametrize("unit", ["word ", " ", "- ", "7 ", "\n", "(a)\n", "1.\n\n"])
+def test_time_is_linear(unit: str) -> None:
+    text = unit * (60_000 // len(unit)) + "x"
+    start = time.perf_counter()
+    assert "".join(get_paragraph_list(text)) == text
+    assert "".join(get_paragraph_list(f"- {text}\nend")) == f"- {text}\nend"
+    assert time.perf_counter() - start < 5
