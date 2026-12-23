@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -147,6 +149,20 @@ def test_stray_numbers_do_not_end_a_count():
 def test_a_wrapped_citation_does_not_go_on_with_the_count():
     text = f"1. Terms\n\n1.1 {DUTY}\n\n1.2 This does not limit clauses 1.1 and\n1.9 The end."
     assert numbers(text)[-1] == ("1.2", "1")
+
+
+def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
+    text = f"1. Terms\n\n1.1 {DUTY}\n\n14.5 {DUTY}\n\nThe rate is\n30.5 per cent of the price."
+    assert numbers(text) == [("1", None), ("1.1", "1"), ("14.5", None)]
+
+
+@pytest.mark.parametrize("unit", [" ", "\t", "\n", "\n ", ".", ". ", "(", "1.", "-"])
+@pytest.mark.parametrize("start", ["as set out in clause 5.2(a)", "Schedule 1 Fees", "1.\nTitle"])
+def test_long_runs_of_filler_are_fast(start, unit):
+    document = Document(start + unit * (10_000 // len(unit)) + " x")
+    begin = time.perf_counter()
+    sentences(document)
+    assert time.perf_counter() - begin < 1
 
 
 def test_a_price_list_is_not_a_table_of_contents():

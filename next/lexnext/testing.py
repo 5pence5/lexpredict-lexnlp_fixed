@@ -179,11 +179,14 @@ def check_hostile(
     characters: int = 20_000,
     seconds: float = 1.0,
     extra: Iterable[str] = (),
+    samples: Iterable[str] = (),
 ) -> None:
     """Raise ``AssertionError`` when repetitive text makes an extractor very slow.
 
     This finds regular expressions that backtrack without end. ``extra`` adds
-    more strings to repeat, such as words your patterns look for.
+    more strings to repeat, such as words your patterns look for. ``samples`` are short
+    texts with a match. The repeated text also follows each of them, because
+    some patterns are slow only after a real start, as in "within 30 days" and many spaces.
     """
     engine = engine_for(extractor, setup, triggers=False)
     where = _locale_of(extractor, locale)
@@ -198,3 +201,14 @@ def check_hostile(
             engine.extract(text, locale=where, extractors=[extractor.spec.id])
             taken = time.perf_counter() - begin
             assert taken < seconds, f"{size} characters of {name} took {taken:.1f} s"
+    for sample in samples:
+        start = sample.rstrip()[:-1]
+        for name, unit in patterns.items():
+            for size in (100, 1000, characters // 4, characters):
+                text = start + unit * (size // len(unit)) + " x"
+                begin = time.perf_counter()
+                engine.extract(text, locale=where, extractors=[extractor.spec.id])
+                taken = time.perf_counter() - begin
+                assert taken < seconds, (
+                    f"{size} characters of {name} after {start[-40:]!r} took {taken:.1f} s"
+                )

@@ -61,7 +61,7 @@ from lexnext.testing import check_extractor, check_hostile, check_scaling
 
 check_extractor(NoticePeriod(), [document, "Give 2 weeks' prior notice."], "en")
 check_scaling(NoticePeriod(), text)
-check_hostile(NoticePeriod(), extra=["30 days "])
+check_hostile(NoticePeriod(), extra=["30 days "], samples=["within 30 days."])
 ```
 
 The checks fail with a plain sentence when the extractor gives different answers on different runs, hides results with a wrong trigger, breaks on several threads, or slows down on long or repetitive text.

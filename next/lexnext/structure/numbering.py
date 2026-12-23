@@ -497,6 +497,7 @@ def _own_paragraph(text: str, pos: int) -> bool:
     return _blank_line(text, pos) and not re.search(r"(?:[;,:]|\b(?:and|or))$", before)
 
 
+_PROSE = re.compile(r"[\"“']?[A-Z][\w’'-]*(?:[ ,]+[(\w’')-]+){5}")
 _UNFINISHED = re.compile(
     r"(?:,|\b(?:and|or|to|of|in|the|by|with|under|from|per|than|clauses?|sections?|articles?|"
     r"paragraphs?|items?|rules?|regulations?|schedules?|versions?))\s*$",
@@ -678,13 +679,19 @@ class _Builder:
         if n <= highest or any(highest < k < n for k in near):
             return
         same = n[0] == highest[0]
-        if not same and not {(*n[:-1], n[-1] + 1), (n[0] + 1, 1), (n[0] + 1,)} & set(near):
-            return  # one large number alone is more likely a citation or a figure
+        alone = not {(*n[:-1], n[-1] + 1), (n[0] + 1, 1), (n[0] + 1,)} & set(near)
+        if not same and alone and not self._opens_paragraph(mark):
+            return  # more likely a citation or a figure
         sibling = next((x for x in reversed(self.sections) if x.number[:-1] == n[:-1]), None)
         above = next((x for x in reversed(self.sections) if x.number == n[:-1]), None)
         parent = above or (sibling and sibling.parent) or self._container()
         parent = self._reopen(parent)
         self._push(_Node(mark, "clause", parent, number=n, style="decimal", confidence=0.6))
+
+    def _opens_paragraph(self, mark: _Mark) -> bool:
+        """Whether a blank line stands before the number and a line of prose after it."""
+        rest = self.text[mark.end : mark.end + 200].strip().split("\n", 1)[0]
+        return _blank_line(self.text, mark.start) and bool(_PROSE.match(rest))
 
     def _reopen(self, node: _Node) -> _Node:
         """Make a node the open one again, and return it, or what it is in if it is long closed.

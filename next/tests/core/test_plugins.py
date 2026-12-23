@@ -146,6 +146,10 @@ def test_kit_rejects_slow_extractors():
     backtracking = finder("t.slow", r"(?:a+)+$")
     with pytest.raises(AssertionError, match="took"):
         check_hostile(backtracking, characters=2600, seconds=0.2)
+    after_a_match = finder("t.slow", r"within \d+ days *,? *of")
+    check_hostile(after_a_match, characters=40_000, seconds=0.2)
+    with pytest.raises(AssertionError, match=r"after 'within 30 days' took"):
+        check_hostile(after_a_match, samples=["within 30 days."], characters=40_000, seconds=0.2)
 
 
 def test_lazy_resource_loads_once_and_retries():

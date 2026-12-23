@@ -93,6 +93,6 @@ from lexnext.testing import check_extractor, check_fragments, check_hostile, che
 
 check_extractor(RefExtractor(), SAMPLES, "en")  # deterministic, thread-safe, survives JSON
 check_scaling(RefExtractor(), SAMPLES[0])  # cost grows with length, not its square
-check_hostile(RefExtractor())  # no endless regular expressions
+check_hostile(RefExtractor(), samples=SAMPLES)  # no endless regular expressions
 check_fragments(RefExtractor(), SAMPLES)  # works on text that is cut off
 ```

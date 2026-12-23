@@ -33,7 +33,7 @@ _KEYWORD = re.compile(
     re.IGNORECASE,
 )
 
-_GAP = r"[ \t\xa0]*(?:\r?\n[ \t\xa0]*)?"  # spaces, and at most one line break
+_GAP = r"[ \t\xa0]*+(?:\r?\n[ \t\xa0]*+)?+"  # spaces, and at most one line break
 _MARK = r"(?:[ \xa0]?\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
@@ -57,7 +57,7 @@ _ATTACHMENT_LABEL = re.compile(
     rf"|[A-Z]{{1,2}}(?:[.-]?\d{{1,3}})*(?:-[A-Z](?![a-z]))?{_MARK}*)(?![\w])[\"”']?"
 )
 _TITLE = re.compile(
-    r"[ \t\xa0]*\r?\n?[ \t\xa0]*[(\[]"
+    r"[ \t\xa0]*+\r?\n?[ \t\xa0]*+[(\[]"
     r"(?P<title>[\"“]?[A-Z][^()\[\]\n]{2,90}(?:\([^()\n]{1,40}\)[^()\n]{0,40})?)[)\]]"
 )
 _SEPARATOR = re.compile(

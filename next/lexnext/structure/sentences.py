@@ -19,7 +19,7 @@ from lexnext.core.model import Span
 from lexnext.structure.outline import is_one_of, outline
 
 _END: Final = re.compile(
-    r"(?P<mark>[.?!]+)[\"”’')\]]*(?P<gap>\s+)(?=[\"“‘'(\[]*(?P<next>[^\W_]))", re.UNICODE
+    r"(?<![.?!])(?P<mark>[.?!]++)[\"”’')\]]*(?P<gap>\s+)(?=[\"“‘'(\[]*(?P<next>[^\W_]))", re.UNICODE
 )
 _CLOSED: Final = re.compile(r"[.?!][\"”’')\]]*$")
 _LAST_WORD: Final = re.compile(r"[^\s(\[\"“‘]+$")
