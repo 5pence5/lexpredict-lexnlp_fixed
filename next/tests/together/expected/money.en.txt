@@ -1,4 +1,4 @@
-version 1.9.0
+version 1.10.0
 ## amendment-one-line
 1:448 payment.term 'the higher of (a) 6% of Net Sales and (b) €15,000 per quarter' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.06"}, {"end": 480, "name": "Net Sales", "op": "var", "start": 471, "text": "Net Sales"}], "op": "mul"}, {"currency": "EUR", "form": "money", "op": "const", "per": "quarter", "value": "15000"}], "op": "max"}, "issues": [], "purpose": "royalty", "reading": "royalty: max(6% × [Net Sales], EUR 15,000 per quarter)", "type": "payment.term_value"}
     input='Net Sales'
