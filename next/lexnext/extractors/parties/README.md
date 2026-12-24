@@ -25,23 +25,35 @@ and signatories. Values carry their position in the text. Through the engine the
 
 ## Choose how to find the parties
 
-If you can run a 5 GB language model on your own machine, use `read_parties` with Gemma 4 E4B. It finds
-far more parties than the rules, and more of what it returns is right.
+If you can run a language model on your own machine, use `read_parties`. It finds far more parties than
+the rules, and more of what it returns is right. Gemma 4 E4B is the best choice you can download today. A
+smaller model, trained for this one task, comes close to it at under half the size. It is not published yet.
 
-| On 110 public contracts not used for tuning | Parties found | Right of those returned | Every party right | Needs |
+| On 122 public contracts, tested once | Parties found | Right of those returned | Every party right | Needs |
 | --- | --: | --: | --: | --- |
-| `read_parties` with **Gemma 4 E4B** | 276 of 304 (91%) | 93% | 84 of 110 | 5 GB file, 6 to 8 GB of memory, 25 to 50 seconds a contract |
-| Rules plus the [contract facts model](../facts/README.md) (not published yet) | 207 of 304 (68%) | 86% | 59 of 110 | 37 MB file, under a second a contract |
-| `extract_parties`, rules alone | 172 of 304 (57%) | 86% | 48 of 110 | nothing |
+| `read_parties` with **Gemma 4 E4B** | 315 of 391 (81%) | 94% | 96 of 122 | 5 GB file, 6 to 8 GB of memory, about 40 seconds a contract |
+| `read_parties` with the small party model 1.0.0 (not published yet) | 297 of 391 (76%) | 91% | 90 of 122 | 1.8 GB file, about 3.5 GB of memory, about 23 seconds a contract |
+| Rules plus the [contract facts model](../facts/README.md) (not published yet) | 197 of 391 (50%) | 77% | 43 of 122 | 37 MB file, under a second a contract |
+| `extract_parties`, rules alone | 138 of 391 (35%) | 77% | 33 of 122 | nothing |
+
+Times are for 4 cores of a server with fast matrix instructions (AMX). On one without them the small
+model took about 60 seconds a contract. Five of the contracts have nine or more parties and hold 90 of the
+391. The small model found 24 of those 90, so check long lists yourself.
 
 The labels were made by AI and no person has checked them, so this is agreement, not accuracy. The rules
 do much better on US company contracts, the kind they were written for (see below), and much worse on
 forms, templates and agreements between public bodies.
 
-Other small models did not close the gap. Taggers of 32 and 150 million weights that learned from
-parties Gemma had listed in about 150 and 250 other public contracts came out level with the contract
-facts model on tuning contracts. The 32 million one was also scored on the 110: with the rules it got 54
-contracts fully right. So without Gemma, expect about half of such contracts to have a party missing or wrong.
+The small party model is Qwen3 1.7B, trained further on 670 contracts: 437 public ones with lists that Gemma
+wrote, 138 from CUAD with the parties that people marked, and 95 labelled by Claude. None of the 122 shares
+more than a fifth of its wording with any of them. It learned a shorter request, so pass `trained=True`:
+`read_parties(text, model=model, trained=True)`. With any other model, leave that out.
+
+Small tagging models of 32 and 150 million weights did not close the gap, even when they learned from
+parties that Gemma had listed.
+
+An earlier test on 110 other public contracts gave Gemma 276 of 304 parties (91%) with 84 contracts fully
+right, the rules with the contract facts model 207 and 59, and the rules alone 172 and 48.
 
 ```python
 from lexnext.ai import Ollama

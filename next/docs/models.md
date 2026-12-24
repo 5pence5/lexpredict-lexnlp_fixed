@@ -39,7 +39,7 @@ If it says that the model server could not be reached, start Ollama first. The m
 
 ## Find more parties
 
-The rules miss many parties in forms, templates and public contracts. The same kind of model finds far more: 91% against 57% on 110 public contracts, compared with labels that AI made and no person has checked. [How to use it](recipes.md#find-the-parties-with-a-model-on-your-own-machine). For liability caps, see [money terms](../lexnext/extractors/money/README.md#more-caps-with-a-local-model).
+The rules miss many parties in forms, templates and public contracts. The same kind of model finds far more: 81% against 35% on 122 public contracts, compared with labels that AI made and no person has checked. [How to use it](recipes.md#find-the-parties-with-a-model-on-your-own-machine). For liability caps, see [money terms](../lexnext/extractors/money/README.md#more-caps-with-a-local-model).
 
 ## Use a hosted model
 
