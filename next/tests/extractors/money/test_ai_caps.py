@@ -201,3 +201,17 @@ def test_plug_in_checks():
     check_extractor(extractor, [ODD, "", "Liability"], "en", setup=_values)
     check_scaling(extractor, ODD, setup=_values)
     check_hostile(extractor, setup=_values)
+
+
+def test_two_models_on_a_long_text():
+    model = Fake(answer(cap=CAP))
+    check_scaling(WithModelCaps(MoneyExtractor(), model, model), ODD, setup=_values)
+
+
+def test_a_formula_points_at_its_own_words():
+    words = "the greater of $100 and the fees paid by the Customer"
+    text = "x" * 500 + f" Liability is limited to {words}."
+    [found] = CapReader(Fake(answer(cap=words))).read(text)
+    assert text[found.start : found.end] == words
+    [fees] = found.term.inputs
+    assert text[fees.start : fees.end] == fees.text

@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, replace
-from typing import TYPE_CHECKING, Any, Final
+from bisect import bisect_right
+from dataclasses import dataclass, fields, is_dataclass, replace
+from typing import TYPE_CHECKING, Any, Final, cast
 
 from lexnext import Candidate, Context, ExtractorSpec, Part, Registry
 from lexnext.ai.errors import ModelError
@@ -111,10 +112,13 @@ class CapReader:
 
         Use it for a second opinion on a cap that another model found.
         """
-        for passage in _passages(text):
-            if passage.start <= start < passage.end:
-                return any(a < end and start < b for a, b in self._ask(text, [passage]))
-        return False
+        return self._agrees(text, _passages(text), start, end)
+
+    def _agrees(self, text: str, passages: Sequence[_Passage], start: int, end: int) -> bool:
+        i = bisect_right(passages, start, key=lambda p: p.start) - 1
+        if i < 0 or start >= passages[i].end:
+            return False
+        return any(a < end and start < b for a, b in self._ask(text, [passages[i]]))
 
     def _ask(self, text: str, batch: Sequence[_Passage]) -> list[tuple[int, int]]:
         """Return the places of the caps that the model finds in these passages."""
@@ -158,6 +162,7 @@ class WithModelCaps:
                 known.append((candidate.start, candidate.end))
             yield candidate
         dollar, _ = dollar_for(context.locale, view.text)
+        passages = _passages(view.text) if self._second else []
         for item in self._reader.read(view.text, dollar=dollar):
             if any(start < item.end and item.start < end for start, end in known):
                 continue
@@ -169,7 +174,7 @@ class WithModelCaps:
                 "model": self._reader.model_name,
             }
             if self._second:
-                same = self._second.agrees(view.text, item.start, item.end)
+                same = self._second._agrees(view.text, passages, item.start, item.end)
                 attributes["second_opinion"] = "agrees" if same else "differs"
             yield Candidate(
                 kind="payment.cap",
@@ -290,17 +295,37 @@ def _find(text: str, words: str, passage: _Passage) -> tuple[int, int] | None:
     return (passage.start + match.start(), passage.start + match.end()) if match else None
 
 
+def _moved[T](value: T, by: int) -> T:
+    """Move every place in a formula by so many characters."""
+    if isinstance(value, Var):
+        return replace(value, start=value.start + by, end=value.end + by)
+    if isinstance(value, tuple):
+        return cast("T", tuple(_moved(item, by) for item in value))
+    if is_dataclass(value) and not isinstance(value, type):
+        return replace(value, **{f.name: _moved(getattr(value, f.name), by) for f in fields(value)})
+    return value
+
+
+def _moved_span(span: tuple[int, int] | None, by: int) -> tuple[int, int] | None:
+    return (span[0] + by, span[1] + by) if span else None
+
+
 def _term(text: str, start: int, end: int, dollar: str) -> FoundTerm:
     """Read the words of a limit as a formula, or keep them as a name when that fails."""
     words = text[start:end]
     if start >= len(_LEAD):
-        # The same words at the same position, after a plain sentence the reader knows.
-        page = f"{_LEAD:>{start}}{words}."
-        for item in analyse(page, dollar=dollar).terms:
-            if item.term.is_cap and item.term.purpose == "liability" and item.start >= start:
+        # The same words after a plain sentence the reader knows.
+        by = start - len(_LEAD)
+        for item in analyse(f"{_LEAD}{words}.", dollar=dollar).terms:
+            here = item.term.is_cap and item.term.purpose == "liability"
+            if here and item.start + by >= start:
                 return replace(
                     item,
-                    end=min(item.end, end),
+                    start=item.start + by,
+                    end=min(item.end + by, end),
+                    term=replace(item.term, formula=_moved(item.term.formula, by)),
+                    name_words=_moved_span(item.name_words, by),
+                    scope=_moved_span(item.scope, by),
                     bound_words=None,
                     purpose_words=None,
                     liable=None,
