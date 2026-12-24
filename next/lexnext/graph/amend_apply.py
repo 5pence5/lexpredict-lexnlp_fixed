@@ -134,6 +134,31 @@ class Consolidated:
         sources = self._sources.get(doc)
         return sources.find(start, end) if sources and start < end else []
 
+    def find(self, label: str | None, term: str | None = None) -> Range | None:
+        """Where a clause, or the definition of a term in it, stands now.
+
+        For "9.2(c)" with no such paragraph this gives clause 9.2. ``None`` means that
+        nothing fits, or that several places fit equally well.
+        """
+        work = _Work(Facts(doc=self.doc, text=self.text, clauses=self.clauses))
+        found: _Mark | None = None
+        wanted = label or ""
+        while wanted:
+            marks = _look_up(work, wanted)
+            if len(marks) > 1:
+                return None
+            if marks:
+                found = marks[0]
+                break
+            shorter = re.sub(r"\s*\([^()]*\)$", "", wanted)
+            wanted = shorter if shorter != wanted else ""
+        if term:
+            try:
+                return _definition(work, term, found)
+            except _NotApplied:
+                pass
+        return (found.start, found.end) if found else None
+
 
 class _Sources:
     """The segments of one document in source order."""
@@ -391,7 +416,9 @@ def _look_up(work: _Work, label: str) -> list[_Mark]:
 
 
 def _clause(work: _Work, label: str) -> _Mark:
-    found = _look_up(work, label) or _look_up(work, re.sub(r"^(\d[\d.]*)([a-z])$", r"\1(\2)", label))
+    found = _look_up(work, label) or _look_up(
+        work, re.sub(r"^(\d[\d.]*)([a-z])$", r"\1(\2)", label)
+    )
     if not found:
         if label.startswith("Amendment"):
             raise _NotApplied("clause_not_found", f"{label} is part of an earlier amendment")
@@ -564,6 +591,7 @@ _WHY_NOT = {
     "unclear_change": "It is unclear which words or which clause the change means",
     "other_document": "It changes another document and not this contract",
     "marked_copy": "The changes are only marked, as underlined and struck-out words, in a copy",
+    "not_read": "It seems to change this clause, but in words that were not understood",
     "renumbered_rest": "Other clauses are renumbered, which was not done here",
 }
 _SINCE_RENUMBERED = (
@@ -740,7 +768,7 @@ class _Applier:
             kept = number
             notes.append("The new wording has no clause number, so the old number was kept")
             if number < body and not _has_heading(new):
-                kept = body
+                kept = min(body, end)
                 notes.append("The new wording has no heading, so the old heading was kept")
         if whole:
             self.work.drop_below(m)
@@ -757,10 +785,14 @@ class _Applier:
         work = self.work
         if label is None:
             raise _NotApplied("place_unclear", "The new clause has no number and no stated place")
-        if _look_up(work, label):
-            raise _NotApplied("clause_exists", f"The contract already has a clause {label}")
         notes: list[str] = []
         side, _, beside = (i.position or "").partition(" ")
+        if _look_up(work, label):
+            if side != "before" or beside != label:
+                raise _NotApplied("clause_exists", f"The contract already has a clause {label}")
+            notes.append(f"The old clause {label} follows it and still shows its old number")
+        elif side == "before" and beside == label:
+            side = ""
         next_to: _Mark | None
         if side in {"after", "before"} and beside:
             next_to = _clause(work, beside)
@@ -860,7 +892,12 @@ class _Applier:
         except _NotApplied:
             holder = re.sub(r"\([^()]*\)$", "", i.target)
             words = self.facts.text[slice(*quoted)].strip() if quoted else ""
-            if holder == i.target or not holder or len(words.split()) < _ENOUGH_WORDS or i.position == "end":
+            if (
+                holder == i.target
+                or not holder
+                or len(words.split()) < _ENOUGH_WORDS
+                or i.position == "end"
+            ):
                 raise
             around = _look_up(self.work, holder)
             if len(around) != 1:
