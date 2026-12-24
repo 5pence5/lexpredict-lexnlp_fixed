@@ -1,20 +1,26 @@
 """A readable overview of one contract, made from what the extractors found.
 
-It adds nothing of its own: every line stands for one extraction, which it keeps.
+It adds nothing of its own: every line stands for one extraction, or for one point of
+the review, and keeps it.
 """
 
 from __future__ import annotations
 
+import textwrap
 from bisect import bisect_left
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
-from typing import Final
+from datetime import date
+from typing import TYPE_CHECKING, Final
 
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
-from lexnext.core.values import DateValue
+from lexnext.core.values import DateValue, DurationValue
 from lexnext.structure.outline import is_one_of, outline
 from lexnext.structure.sentences import sentences
+
+if TYPE_CHECKING:
+    from lexnext.review.model import Point, Review
 
 _DATES: Final = {
     "date.agreement": "date of the contract",
@@ -29,6 +35,7 @@ _DUTIES: Final = (
     ("Not obliged, or liability limited", "exemption"),
 )
 _EXPECTED: Final = ("Parties", "Dates", "Money", "Time limits", "Must")
+_ANSWERS: Final = (("contract.law", "Governing law"), ("contract.end", "When it ends"))
 _MONTHS: Final = (
     "January",
     "February",
@@ -44,19 +51,30 @@ _MONTHS: Final = (
     "December",
 )
 _LAWS: Final = ("citation.legislation", "citation.case", "citation.rule", "citation.treaty")
+# Without any of these a review would call things missing that were never looked for.
+_REVIEW_NEEDS: Final = (("clauses",), ("terms",), ("parties", "facts"), ("deadlines", "facts"))
+_REVIEW_NOTE: Final = (
+    "Rules found these, and some will be wrong. It is no legal advice, and a short list "
+    "does not mean that the contract is fine."
+)
 _LIMITS: Final = ("condition", "exception", "timing")
+_GLANCE: Final = "At a glance"
+_CLOSER: Final = "Worth a closer look"
+_WHOLE: Final = frozenset({_GLANCE, _CLOSER})
+"""Sections whose lines are wrapped and not cut, because half of one would mislead."""
 _LONG: Final = 160  # characters of a duty that is still shown whole
 _WIDTH: Final = 300  # characters of one line in ``str(summary)``
 
 
 @dataclass(frozen=True, slots=True)
 class SummaryLine:
-    """One line of a summary, and the extraction that it stands for."""
+    """One line of a summary, and what it stands for."""
 
     text: str
     clause: str | None
     """The number of the clause it stands in, such as "5.2"."""
-    source: Extraction[object]
+    source: Extraction[object] | Point
+    """An extraction, or a :class:`~lexnext.review.Point` under "Worth a closer look"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,6 +83,8 @@ class SummarySection:
 
     title: str
     lines: tuple[SummaryLine, ...]
+    note: str = ""
+    """What to know about these lines. ``to_text`` writes it below them."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,15 +104,18 @@ class Summary:
         """Write the summary as plain text.
 
         Args:
-            limit: The most lines for each section. ``None`` shows all.
-            width: Longer lines are cut to this many characters.
+            limit: The most lines for each section, and twice as many for
+                "At a glance". ``None`` shows all.
+            width: Longer lines are cut to this many characters, and wrapped where half of
+                a line would mislead.
 
         """
         if not self.sections:
             return "Nothing was found. That does not mean that the contract is empty of it."
         text = "\n\n".join("\n".join(_written(s, limit, width)) for s in self.sections)
         if self.not_found:
-            text += f"\n\nNothing found, so look for yourself: {', '.join(self.not_found)}"
+            missing = f"Nothing found, so look for yourself: {', '.join(self.not_found)}"
+            text += "\n\n" + "\n".join(textwrap.wrap(missing, max(20, width)))
         return text
 
     def __str__(self) -> str:
@@ -101,15 +124,27 @@ class Summary:
 
 def _written(section: SummarySection, limit: int | None, width: int) -> Iterator[str]:
     yield section.title
+    if limit is not None and section.title == _GLANCE:
+        limit *= 2  # each line answers another question
     shown = section.lines if limit is None else section.lines[:limit]
     margin = max(len(line.clause or "") for line in shown)
     for line in shown:
         start = f"  {line.clause or '':<{margin}}  " if margin else "  "
         room = max(20, width - len(start))
+        if section.title in _WHOLE:
+            yield from _wrapped(line.text, start, room)
+            continue
         text = line.text if len(line.text) <= room else line.text[: room - 1].rstrip() + "…"
         yield start + text
     if more := len(section.lines) - len(shown):
         yield f"  … and {more} more"
+    if section.note:
+        yield from _wrapped(section.note, "  ", max(20, width - 2))
+
+
+def _wrapped(text: str, start: str, room: int) -> Iterator[str]:
+    for number, piece in enumerate(textwrap.wrap(text, room)):
+        yield (" " * len(start) if number else start) + piece
 
 
 def summarize(result: ExtractionResult) -> Summary:
@@ -148,7 +183,12 @@ def summarize(result: ExtractionResult) -> Summary:
         for e in result.of_kind("duration")
         if not any(o.start <= e.start and e.end <= o.end for o in limits)
     ]
+    glance: dict[str, SummaryLine] = {}  # two rules that read alike are shown once
+    for write in (_title, _law, _end, _renewal, _notice, *_RULES):
+        for e, words in write(result):
+            glance.setdefault(_flat(words), SummaryLine(_flat(words), clause(e.start), e))
     sections = [
+        SummarySection(_GLANCE, tuple(glance.values())),
         SummarySection("Parties", lines(result.of_kind("party"), _party)),
         SummarySection("Dates", lines(_dates(result), _date)),
         SummarySection("Money", lines(_money(result), _amount)),
@@ -159,10 +199,11 @@ def summarize(result: ExtractionResult) -> Summary:
             for title, kind in _DUTIES
         ),
         SummarySection("Laws and cases named", lines(laws, _words)),
-        SummarySection("Worth checking", lines(_likely_first(result), _finding)),
+        *_to_check(result, clause),
     ]
-    missing = tuple(s.title for s in sections if not s.lines and s.title in _EXPECTED)
-    return Summary(tuple(s for s in sections if s.lines), missing)
+    missing = [s.title for s in sections if not s.lines and s.title in _EXPECTED]
+    missing += [name for kind, name in _ANSWERS if not result.of_kind(kind)]
+    return Summary(tuple(s for s in sections if s.lines), tuple(missing))
 
 
 def _clause_finder(result: ExtractionResult) -> Callable[[int], str | None]:
@@ -324,10 +365,195 @@ def _time_limit(
     return f"{e.text} ({title.lower()}): {write(norm)}"
 
 
-def _likely_first(result: ExtractionResult) -> list[Extraction[object]]:
-    return sorted(
-        result.of_kind("finding"), key=lambda e: getattr(e.value, "likely", True) is not True
+type _Written = Iterator[tuple[Extraction[object], str]]
+
+
+def _title(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.title"):
+        yield e, f"Title: {e.text}"
+
+
+def _law(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.law"):
+        yield e, f"Governing law: {getattr(e.value, 'name', None) or 'left blank'}"
+
+
+def _end(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.end"):
+        until, length = getattr(e.value, "date", None), getattr(e.value, "length", None)
+        match getattr(e.value, "outcome", None):
+            case "date" if until is not None:
+                line = _day(until)
+                if e.attribute("worked_out"):
+                    start = getattr(e.value, "start", None)
+                    line += f", counted as {_long(length)} from {_day(start)}"
+                if doubt := e.attribute("doubt"):
+                    line += f" ({doubt})"
+            case "open":
+                line = "runs until somebody ends it"
+            case "length" if length is not None:
+                line = f"after {_long(length)}, but the day it starts was not found"
+            case "blank":
+                line = "left blank"
+            case _:
+                line = textwrap.shorten(e.text, _LONG, placeholder="…")
+        yield e, f"Ends: {line}"
+
+
+def _renewal(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.renewal"):
+        length = getattr(e.value, "length", None)
+        how = {
+            "automatic": "by itself, unless somebody stops it",
+            "optional": "if a party chooses to",
+            "agreed": "only if both sides agree",
+            "none": "no",
+        }.get(getattr(e.value, "how", ""), e.text)
+        if length is not None:
+            how += f", for {_long(length)}"
+            how += " each time" if getattr(e.value, "repeats", False) else ""
+        yield e, f"Renews: {how}"
+
+
+def _notice(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.renewal_notice"):
+        line = f"Notice against renewal: {_long(e.value)} before the end"
+        if isinstance(last := e.attribute("last_day"), str):
+            day = date.fromisoformat(last)
+            line += f", so by {day.day} {_MONTHS[day.month - 1]} {day.year} (check how it is given)"
+        yield e, line
+
+
+def _ending(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.termination"):
+        notice = getattr(e.value, "notice", None)
+        line = f"Ending it without a reason: {_whose(e, 'any side may', 'one side may')}"
+        yield e, line + (f", with {_long(notice)} of notice" if notice is not None else "")
+
+
+def _transfer(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.assignment"):
+        rule = {"consent": "only with consent", "free": "allowed", "barred": "not allowed"}.get(
+            getattr(e.value, "rule", ""), e.text
+        )
+        line = f"Passing it on: {rule}, {_whose(e, 'for every side', 'in a rule for one side')}"
+        change = {
+            "allowed": "a sale of the business is an exception",
+            "counts": "a change of control counts too",
+        }.get(getattr(e.value, "change_of_control", None) or "")
+        yield e, f"{line} ({change})" if change else line
+
+
+def _only(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.exclusivity"):
+        what = {
+            "rights": "somebody gets an exclusive right or role",
+            "purchase": "something must come from one source",
+            "others": "no dealing with anybody else",
+        }.get(getattr(e.value, "form", ""), e.text)
+        yield e, f"Exclusive: {what}"
+
+
+def _rival(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.non_compete"):
+        line = f"Ban on competing: {_whose(e, 'binds every side', 'binds one side')}"
+        length = getattr(e.value, "length", None)
+        after = getattr(e.value, "after_end", False)
+        if length is not None:
+            line += f", for {_long(length)}"
+        yield e, line + (" after the end" if length is not None else ", also after the end") * after
+
+
+def _audit(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("contract.audit"):
+        covers = " and ".join(getattr(e.value, "covers", ())) or "not said what"
+        line = f"Right to inspect: {covers}, {_whose(e, 'for every side', 'for one side')}"
+        if (notice := getattr(e.value, "notice", None)) is not None:
+            line += f", with {_long(notice)} of notice"
+        if times := getattr(e.value, "per_year", None):
+            line += ", once a year" if times == 1 else f", {times} times a year"
+        yield e, line
+
+
+def _lost(result: ExtractionResult) -> _Written:
+    for e in result.of_kind("liability.exclusion"):
+        losses = [str(loss).replace("_", " ") for loss in getattr(e.value, "losses", ())]
+        whom = _whose(e, "for every side", "protects one side")
+        yield e, f"Losses that cannot be claimed: {', '.join(losses) or e.text} ({whom})"
+
+
+_RULES: Final = (_ending, _transfer, _only, _rival, _audit, _lost)
+
+
+def _whose(e: Extraction[object], both: str, one: str) -> str:
+    return one if getattr(e.value, "scope", None) == "one" else both
+
+
+def _long(value: object) -> str:
+    if not isinstance(value, DurationValue):
+        return str(value)
+    count = f"{value.count.normalize():f}"
+    unit = f"business {value.unit}" if value.business else value.unit
+    return f"{count} {unit}{'' if value.count == 1 else 's'}"
+
+
+def _to_check(
+    result: ExtractionResult, clause: Callable[[int], str | None]
+) -> Iterator[SummarySection]:
+    """Yield the points of a review, and the drafting faults that it does not cover."""
+    findings = _likely_first(result)
+    title = "Worth checking"
+    if found := _review(result):
+        yield SummarySection(
+            _CLOSER,
+            tuple(
+                SummaryLine(
+                    _flat(f"{p.title} {p.why}"),
+                    clause(p.quotes[0].start) if p.quotes else None,
+                    p,
+                )
+                for p in found.points
+            ),
+            _more(len(found.doubtful)) + _REVIEW_NOTE,
+        )
+        told = {p.check for p in found} | {"missing_attachment"}
+        findings = [
+            e for e in findings if not (_is_likely(e) and getattr(e.value, "fault", None) in told)
+        ]
+        title = "Drafting that may be wrong"
+    yield SummarySection(
+        title, tuple(SummaryLine(_flat(_finding(e)), clause(e.start), e) for e in findings)
     )
+
+
+def _more(doubtful: int) -> str:
+    if not doubtful:
+        return ""
+    return f"{doubtful} more may be nothing: python -m lexnext.review shows them. "
+
+
+def _review(result: ExtractionResult) -> Review | None:
+    """Review a contract in English, if everything that a review reads was looked for."""
+    settings = result.settings
+    if settings is None or settings.min_confidence is not None:
+        return None
+    if (result.locale or "").split("-")[0] != "en":
+        return None
+    failed = {issue.extractor_id for issue in result.issues}
+    ran = {name.split(".")[0] for name in settings.extractors if name not in failed}
+    if not all(ran.intersection(names) for names in _REVIEW_NEEDS):
+        return None
+    from lexnext.review import review  # noqa: PLC0415  # it loads the contract graph
+
+    return review(result)
+
+
+def _likely_first(result: ExtractionResult) -> list[Extraction[object]]:
+    return sorted(result.of_kind("finding"), key=lambda e: not _is_likely(e))
+
+
+def _is_likely(e: Extraction[object]) -> bool:
+    return getattr(e.value, "likely", True) is True
 
 
 def _finding(e: Extraction[object]) -> str:

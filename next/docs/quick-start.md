@@ -31,6 +31,13 @@ No contract at hand? Save [this made-up one](../examples/supply-agreement.txt) a
 <!-- output of the command -->
 ```console
 $ lexnext supply-agreement.txt --locale en-GB --format summary
+At a glance
+       Title: SUPPLY AGREEMENT
+  6.1  Governing law: England and Wales
+  5.1  Ends: 31 March 2030
+  5.2  Ending it without a reason: any side may, with 90 days of notice
+  5.3  Passing it on: only with consent, in a rule for one side
+
 Parties
   (1)  Harbour Mills Limited (Supplier), number 01234567
   (2)  Northgate Bakeries plc (Buyer)
@@ -68,12 +75,23 @@ Not obliged, or liability limited
 Laws and cases named
   4.2  Unfair Contract Terms Act 1977
 
-Worth checking
-  1.3  Schedule 1 is referred to but is not included in this document.
+Worth a closer look
+  4.1  Only Supplier’s liability is limited. No limit was found for the other side, so its liability
+       may have no ceiling.
+  5.3  Only Supplier may not pass the contract on without consent. No such limit was found for the
+       other side, so Supplier could find itself dealing with someone it did not choose.
+  1.3  Not in this text: Schedule 1. The contract relies on it. Ask for it if it was not sent. It
+       may hold terms.
+  Rules found these, and some will be wrong. It is no legal advice, and a short list does not mean
+  that the contract is fine.
+
+Drafting that may be wrong
   6.2  Clause 7.4 does not exist in this document.
 ```
 
 The number in front of a line is its clause. Where a sentence binds two people or holds a list, a line names who, then what they do, then the conditions in brackets. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
+
+"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
 
 **Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 
@@ -154,6 +172,7 @@ So check parties, time limits and duties in the text. [Optional models](models.m
 
 ## Where next
 
-- [Worked examples](examples.md): who must do what, due dates, liability caps, two versions compared.
-- [Recipes](recipes.md): short answers to common tasks.
+- **Many contracts?** `python -m lexnext.portfolio contracts/ -o contracts.xlsx` puts a folder in [one spreadsheet](../lexnext/portfolio/README.md), with a calendar of what is due.
+- [Everything you can do](README.md), on one page.
+- [Worked examples](examples.md) for Python: who must do what, due dates, liability caps, two versions compared.
 - [Coming from LexNLP 2.x](migrating-from-2.md)
