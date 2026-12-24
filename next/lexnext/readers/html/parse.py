@@ -67,6 +67,7 @@ class _Open:
     hidden: bool
     keeps_space: bool
     event: bool  # it has an ``end`` to write
+    gap_after: bool = False
     list_type: str = ""
     number: int = 1
 
@@ -138,7 +139,10 @@ class PageParser(HTMLParser):
             keeps = True
         look = style.on(top.look)
         event = self._event_of(tag, style, given)
-        opened = _Open(tag, look, hidden, keeps, event is not None)
+        gap = tag in INLINE and event is None and not hidden
+        opened = _Open(tag, look, hidden, keeps, event is not None, gap and style.gap_after)
+        if gap and style.gap_before:
+            self._add(Event("text", " ", top.look))
         if tag in _LISTS:
             usual = "decimal" if tag == "ol" else "disc"
             opened.list_type = style.list_type or given.get("type", "") or usual
@@ -253,6 +257,8 @@ class PageParser(HTMLParser):
             later.look = _without(later.look, entry.look, self._stack[index - 1].look)
 
     def _end(self, entry: _Open) -> None:
+        if entry.gap_after:
+            self._add(Event("text", " ", PLAIN))
         if not entry.event:
             return
         self._add(Event("end"), always=True)

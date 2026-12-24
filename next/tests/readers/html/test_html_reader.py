@@ -100,6 +100,22 @@ def test_list_numbers_are_written_out() -> None:
     assert [w.strip("().") for w in words[::2]] == ["a", "b", "4"]
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<p><font style="padding-right:41px">6.6</font><u>Primary</u> bank</p>',
+        '<p><font>6.6</font><font style="padding-left:27pt">Primary</font> bank</p>',
+        '<p>6.6<font style="margin-left:108pt;"></font>Primary bank</p>',
+    ],
+)
+def test_room_between_words_is_a_space(page: str) -> None:
+    assert read(page).text == "6.6 Primary bank"
+
+
+def test_a_little_room_inside_a_word_is_no_space() -> None:
+    assert read('<p>P<font style="margin-left:1px">rimary</font></p>').text == "Primary"
+
+
 def test_hidden_words_and_programs_are_left_out() -> None:
     d = read(
         "<style>p{}</style><script>if (a<b) { pay() }</script>"
