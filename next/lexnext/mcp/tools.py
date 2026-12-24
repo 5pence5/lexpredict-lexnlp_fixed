@@ -429,9 +429,9 @@ class Toolbox:
                 "not_checked": [one_line(words) for words in c.review.not_checked],
             } | lean(
                 next_offset=shown.get("next_offset"),
-                note="This is no legal advice. Some points will be wrong, also sure ones, so read the "
-                "clause first. It misses a lot, so an empty list does not mean that the contract "
-                "is fine. Doubtful points may well be nothing.",
+                note="This is no legal advice. Some points will be wrong, also sure ones, so "
+                "read the clause first. It misses a lot, so an empty list does not mean that the "
+                "contract is fine. Doubtful points may well be nothing.",
             )
 
     def compare_versions(

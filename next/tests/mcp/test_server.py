@@ -147,3 +147,4 @@ def test_the_file_for_claude_desktop(tmp_path):
     assert {"pyproject.toml", "uv.lock", "LICENSE", manifest["server"]["entry_point"]} <= names
     assert not any("tests/" in n or "__pycache__" in n for n in names)
     assert len(manifest["tools"]) == 11
+    assert (tmp_path / "x.mcpb").stat().st_size < 25_000_000
