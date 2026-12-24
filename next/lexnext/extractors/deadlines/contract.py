@@ -245,6 +245,7 @@ _AGREED_AS_OF: Final = re.compile(
     r"\b(?:dated|made|entered\s+into|executed|effective|is\s+between|restated|agreement|contract)\b"
     r"[^.;]{0,60}?\b(?:as\s+of|effective(?:\s+as\s+(?:of|from)|\s+on|\s+from)?|with\s+effect\s+from)"
     r"\s+(?:the\s+|this\s+)?$"
+    r"|\b(?:made|entered\s+into)\s+as\s+(?:the\s+)?$"  # "entered into as May 5, 2014"
     r"|\b(?:become|becomes|is|be|are)\s+effective\s+(?:on|as\s+of|from)\s+(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -255,12 +256,13 @@ _AFTER_NAMES: Final = re.compile(
 )
 _PAPER: Final = (
     r"(?:agreement|contract|deed|lease|licen[cs]e|letter|amendment|note|guarantee|guaranty|indenture|"
-    r"undertaking|charge|warrant|plan|debenture|mandate|instrument)"
+    r"undertaking|charge|warrant|plan|debenture|mandate|instrument|release|waiver|assignment|addendum|"
+    r"term\s+sheet|stipulation)"
 )
 # "THIS DEED is made on 17 December 2004", "Dated 10 June 2009", or a date on a line of its own.
 _AGREED_ON: Final = re.compile(
     rf"\b{_PAPER}\b[^.;]{{0,140}}?\b(?:made|entered\s+into(?!\s+force)|executed|signed|dated)\b[^.;]{{0,30}}?"
-    r"(?:\b(?:on|this|dated|made|into|from|reference)\s+)(?:the\s+|this\s+)?$"
+    r"(?:\b(?:on|this|dated|made|into|from|reference)\s+)(?:the\s+|this\s+)?(?:\d{1,2}\s+day\s+of\s+)?$"
     rf"|\b{_PAPER}\b[^.;]{{0,140}}?\b(?:dated|made|executed)\s+(?:the\s+|this\s+)?$",
     re.IGNORECASE,
 )
@@ -282,6 +284,22 @@ _ANOTHER_NAMED: Final = re.compile(
     rf"\b(?:the|to|in|under|a|an)\s+(?:[A-Z][\w&-]+\s+(?:(?:and|of|for)\s+)?){{1,5}}(?i:{_PAPER})\b(?:\s+of\s+[A-Z]\w+){{0,3}}(?:\s*\([^)]*\))?"
     r"(?:\s+(?:between|among|with)\b[^;]{0,90}?)?,?\s*(?:dated|entered\s+into|made)?"
     r"\s*(?:as\s+of|on)?\s*(?:the\s*)?$"
+)
+# 'Addendum to the Supply Agreement (this "Addendum"), dated as of': the contract itself
+_OWN_NAMED: Final = re.compile(
+    r"\(this\s+[\"“][^\"”()]{3,40}[\"”]\)\s*,?\s*(?:is\s+)?(?:dated|made|entered\s+into)\s+"
+    r"(?P<effective>(?:effective\s+)?as\s+of\s+|effective\s+)?(?:the\s+|this\s+)?$",
+    re.IGNORECASE,
+)
+# "(d) Lease: Agreement of Lease, dated", "By Agreement of Lease, dated as of": an older one
+_ANOTHER_OLDER: Final = re.compile(
+    rf"(?::|(?-i:\bBy))\s+(?:that\s+certain\s+)?(?:[\w-]+\s+){{0,4}}?{_PAPER}\b(?:\s+of\s+\w+)?\s*,?\s*dated"
+    r"\s*(?:as\s+of)?\s*(?:the\s*)?$",
+    re.IGNORECASE,
+)
+_THEN_BETWEEN: Final = re.compile(
+    r"\s*,?\s*(?:\([^)]{3,40}\)\s*,?\s*)?(?:is\s+)?(?:by\s+and\s+)?(?:between|among)\b",
+    re.IGNORECASE,
 )
 _LINE_END: Final = re.compile(r"[ \t]*(?:\r?\n|$)")
 _TOP: Final = 1500
@@ -306,6 +324,7 @@ _SIGNED_ON: Final = re.compile(
     r"|\bin\s+witness\s+(?:whereof|of\s+which)\b)[^.;]{0,170}?"
     r"\b(?:this|on|of|dated|date|executed|signed)[\s:]+(?:the\s+|this\s+)?$"
     r"|[.\u201d\"]\s+(?-i:Dated|DATED)\s*:\s*$"
+    rf"|(?:^|\n)[^\S\n]*This\s+{_PAPER}\s+(?:is\s+)?(?:dated|executed|signed)\s+(?:on\s+|as\s+of\s+)?(?:the\s+)?$"
     r"|\bhereby\s+execut\w+\s+this\s+\w+\s+as\s+of\s+(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -327,6 +346,10 @@ _SIGNATURE: Final = re.compile(
     r"/s/|\b(?:By|BY|Name|NAME|Title|TITLE|Its|ITS|Signature|SIGNATURE)\s*:"
 )
 _BESIDE: Final = re.compile(r"\b(?:Date|DATE|Dated|DATED|Date\s+[Ss]igned)\s*[:.]?[\s_/-]*$")
+# "8/20/14", and "Date" on the line under it
+_DATE_UNDER: Final = re.compile(
+    r"(?:[^\S\n]+[\d/.-]{6,10})?[^\S\n]*\n[^\S\n]*Date(?:[^\S\n]+Date)?[^\S\n]*(?:\n|$)"
+)
 _SIGNING: Final = 1500
 """How far a date may stand from the signature it belongs to."""
 
@@ -359,7 +382,7 @@ _STARTS_ON: Final = re.compile(
     rf"|(?:^|[.\n])\s*It\s+(?:shall|will)\s+(?:be\s+effective|commence|start|begin|take\s+effect)\s+(?:on|from|as\s+of|upon)\s+(?:the\s+)?$"
     rf"|\bterm\s+of\s+(?:this|the)\s+(?:[\w-]+\s+){{0,2}}?{_PAPER}\b[^.;]{{0,60}}?\b(?:shall|will)\s+(?:commence|begin|start)\s+upon\s+$"
     r"|[\"“](?:Effective|Commencement|Start)\s+Date[\"”]\s+(?:shall\s+)?(?:means?|be)\s+(?:the\s+)?(?:[\d:]{1,5}\s*[ap]\.?m\.?,?\s+(?:[\w']+\s+){0,4}on\s+)?$"
-    r"|(?:^|\n|[^\S\n]{3})[^\S\n]*(?-i:Effective\s+Date|EFFECTIVE\s+DATE|Commencement\s+Date|Start\s+Date|Contract\s+[Ss]tart)\s*:\s*$",
+    r"|(?:^|\n|[^\S\n]{3})[^\S\n]*(?:\([a-z\d]\)\s*)?(?-i:Effective\s+Date|EFFECTIVE\s+DATE|Commencement\s+Date|Start\s+Date|Contract\s+[Ss]tart)\s*:\s*$",
     re.IGNORECASE,
 )
 
@@ -400,11 +423,17 @@ def _agreement_date(text: str, dates: Sequence[DateMention]) -> AgreementDate | 
         near = before[own[-1].start() :] if own else before[-160:]
         if _MASTER.search(near) and _UNDER_A_MASTER.search(text, 0, _TOP):
             continue
-        if _ANOTHER_ONE.search(near) or _ANOTHER_NAMED.search(near):
+        if mention.start < _TOP and (named := _OWN_NAMED.search(before)):
+            return AgreementDate(mention, effective=named["effective"] is not None)
+        if _ANOTHER_ONE.search(near) or _ANOTHER_NAMED.search(near) or _ANOTHER_OLDER.search(near):
             continue
         if _AGREED_AS_OF.search(near):
-            made = _MADE.search(near) or _EXECUTING.search(before)
-            return AgreementDate(mention, effective=True, made=made is not None)
+            made = (  # "effective as of 1 July 2005 between A and B" is the date it gives itself
+                _MADE.search(near)
+                or _EXECUTING.search(before)
+                or (mention.start < _TOP and _THEN_BETWEEN.match(text, mention.end))
+            )
+            return AgreementDate(mention, effective=True, made=bool(made))
         if mention.start < _TOP and (names := _AFTER_NAMES.search(before)):
             return AgreementDate(mention, effective=names["effective"] is not None)
         top = mention.start < _TOP
@@ -446,7 +475,9 @@ def _last_signed(text: str, dates: Sequence[DateMention]) -> AgreementDate | Non
         day = plain_date(mention.value) if mention.value else None
         if day is None or (signed and mention.start - signed[-1][1].end > _SIGNING):
             continue
-        beside = _BESIDE.search(text, max(0, mention.start - 90), mention.start)
+        beside = _BESIDE.search(
+            text, max(0, mention.start - 90), mention.start
+        ) or _DATE_UNDER.match(text, mention.end)
         # the second column of a table: "7/14/11   7/18/11"
         second = signed and not text[signed[-1][1].end : mention.start].strip()
         if (beside or second) and _SIGNATURE.search(

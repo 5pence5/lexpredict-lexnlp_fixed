@@ -174,7 +174,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.10.0",
+        version="1.11.0",
         kinds=frozenset(
             {
                 "date",
