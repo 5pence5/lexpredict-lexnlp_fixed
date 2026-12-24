@@ -30,7 +30,7 @@ from lexnext.core.engine import Engine
 from lexnext.core.errors import WorkerStartError
 from lexnext.core.language import guess_language
 from lexnext.files import open_document
-from lexnext.review import NEEDS
+from lexnext.review import CHECKS, NEEDS
 from lexnext.review import review as review_contract
 
 from .cells import Row, row_from_json, row_to_json
@@ -115,7 +115,8 @@ def _settings(locale: str, review: bool) -> str:
     engine = default_engine()
     plan = engine.plan(locale, _kinds(review), None)
     versions = sorted(f"{step.spec.id} {step.spec.version}" for step in plan.steps)
-    text = json.dumps([lexnext.__version__, READING_VERSION, locale, review, versions])
+    asked = [*_kinds(review), *(sorted(CHECKS) if review else ())]
+    text = json.dumps([lexnext.__version__, READING_VERSION, locale, review, asked, versions])
     return hashlib.sha256(text.encode()).hexdigest()
 
 
