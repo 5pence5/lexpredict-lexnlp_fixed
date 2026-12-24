@@ -165,10 +165,20 @@ POINTING_SCHEMA: Final = _object(
 )
 
 
-def pointing_task(question: str) -> str:
+def hint_note(hints: Sequence[str]) -> str:
+    """Return what to say before a question about facts that another program found."""
+    lines = "\n".join(f"- {hint}" for hint in hints) or "(it found nothing)"
+    return (
+        "Notes from a program that searched the whole contract. They can be wrong or "
+        "incomplete. Use them as a hint, but answer only from the numbered pieces.\n"
+        f"{lines}\n\n"
+    )
+
+
+def pointing_task(question: str, note: str = "") -> str:
     """Return the instructions for an open question about numbered pieces."""
     return (
-        f"Question: {question}\n\n"
+        f"{note}Question: {question}\n\n"
         "First go through all the pieces and list the numbers of those that a complete answer "
         "needs: the main rule, every item of a list, every person, amount and date, exceptions, "
         "and other clauses that add to it. Then answer every part of the question from them. Use "

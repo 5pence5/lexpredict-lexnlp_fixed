@@ -143,6 +143,32 @@ class Call:
 
 
 @dataclass(frozen=True, slots=True)
+class Unconfirmed:
+    """A fact that another program found and no model confirmed.
+
+    It can be wrong or beside the point, so say so wherever you show it.
+    """
+
+    kind: str
+    start: int
+    end: int
+    text: str
+    """Its words, as they stand in the document."""
+    says: str | None = None
+    """What it means, in the words of the program that found it."""
+    clause: str | None = None
+
+    @property
+    def span(self) -> Span:
+        """The position."""
+        return Span(self.start, self.end)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a form for JSON."""
+        return {name: getattr(self, name) for name in self.__slots__}
+
+
+@dataclass(frozen=True, slots=True)
 class Answer:
     """The answer to an open question."""
 
@@ -156,6 +182,9 @@ class Answer:
     calls: tuple[Call, ...]
     document_sha256: str
     prompt_version: str
+    unconfirmed: tuple[Unconfirmed, ...] = ()
+    """The facts given as ``hints``, the best first, when there is no firm answer. Empty
+    when the status is ``answered`` or ``left_blank``."""
 
     def __bool__(self) -> bool:
         return self.status == "answered"
@@ -181,6 +210,7 @@ class Answer:
             "status": self.status,
             "text": self.text,
             "statements": [s.to_dict() for s in self.statements],
+            "unconfirmed": [u.to_dict() for u in self.unconfirmed],
             **_coverage(self),
         }
 
