@@ -200,6 +200,11 @@ class Contract:
         """The parties that were found."""
         return self.who.ids
 
+    def _named(self, start: int, end: int) -> list[tuple[int, int, str]]:
+        """Return the names in a range. A document that was taken for a party is nobody."""
+        named = self.who.named_in(start, end)
+        return [n for n in named if self.name(n[2]).casefold() not in _DOCUMENTS]
+
     def meant(self, start: int, end: int) -> frozenset[str]:
         """Return the parties a range names. ``EVERYONE`` is in it when it means them all.
 
@@ -207,7 +212,7 @@ class Contract:
         """
         if start >= end:
             return frozenset()
-        found = {party for _, _, party in self.who.named_in(start, end)}
+        found = {party for _, _, party in self._named(start, end)}
         if _EVERYONE.search(self.text, start, end):
             found.add(EVERYONE)
         return frozenset(found)
@@ -217,7 +222,7 @@ class Contract:
 
         Several joined names, as in "neither the Buyer nor the Seller", are all returned.
         """
-        named = self.who.named_in(start, end)
+        named = self._named(start, end)
         shared = _EVERYONE.search(self.text, start, end)
         if not named or (shared and shared.start() <= named[0][0]):
             return frozenset({EVERYONE}) if shared else frozenset()
@@ -225,7 +230,7 @@ class Contract:
 
     def last_meant(self, start: int, end: int) -> frozenset[str]:
         """Return who is named last in a range: the likely subject of the verb after it."""
-        named = self.who.named_in(start, end)
+        named = self._named(start, end)
         shared = list(_EVERYONE.finditer(self.text, start, end))
         if not named or (shared and shared[-1].end() >= named[-1][1]):
             return frozenset({EVERYONE}) if shared else frozenset()
@@ -252,4 +257,5 @@ class Contract:
         return frozenset(out)
 
 
+_DOCUMENTS: Final = frozenset({"agreement", "contract", "merger", "plan", "employment agreement"})
 _ATTACHMENT: Final = re.compile(r"(?:schedule|exhibit|annex|appendix|attachment)\b", re.I)
