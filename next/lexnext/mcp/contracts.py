@@ -1,0 +1,221 @@
+"""One contract in memory: its text, its clauses, and what was found in it."""
+
+from __future__ import annotations
+
+import re
+from collections import OrderedDict
+from dataclasses import dataclass
+from functools import cached_property
+from pathlib import Path
+from typing import Final, final
+
+from lexnext import Document, ExtractionResult, extract, open_document
+from lexnext.compare import Comparison, compare
+from lexnext.extractors.terms import Analysis, analyze
+from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
+from lexnext.search import ClauseSearch
+from lexnext.structure.outline import is_one_of, outline
+
+from .folders import MOST_BYTES, Folders, RefusedError
+from .show import Item, cut, lean, one_line
+
+MOST_CHARACTERS: Final = 3_000_000
+_KEPT: Final = 8
+_WORD: Final = re.compile(
+    r"^(?:the\s+)?(?:clauses?|sections?|articles?|paragraphs?|paras?\.?|§+|no\.?)\s*", re.IGNORECASE
+)
+_PAGE: Final = re.compile(r"\bpage=(\d+)")
+
+
+@dataclass(frozen=True, slots=True)
+class Place:
+    """A clause or attachment."""
+
+    start: int
+    end: int
+    label: str
+    """Its number with its parents, such as ``4.2(a)`` or ``Schedule 1, 3``."""
+    heading: str
+    depth: int
+
+
+def _key(label: str) -> str:
+    """Return a clause number without the ways to write it that make no difference."""
+    parts = [_WORD.sub("", part.strip()) for part in label.split(",")]
+    return ",".join(re.sub(r"\s+|\.$", "", part).casefold() for part in parts)
+
+
+@final
+class Contract:
+    """A contract that was read once. Everything else is worked out when first needed."""
+
+    def __init__(self, name: str, document: Document, locale: str | None = None) -> None:
+        """Take a document and the name to call it by."""
+        self.name: Final = name
+        self.document: Final = document
+        self.text: Final = document.text
+        self._locale: Final = locale
+
+    @property
+    def version(self) -> str:
+        """A short mark of the text, which changes when the file does."""
+        return self.document.sha256[:8]
+
+    @cached_property
+    def result(self) -> ExtractionResult:
+        """Everything the extractors found."""
+        return extract(self.document, locale=self._locale, on_error="collect")
+
+    @cached_property
+    def graph(self) -> ContractGraph:
+        """Who must do what, by when."""
+        return build_graph(facts_from_result(self.result))
+
+    @cached_property
+    def picker(self) -> FactPicker:
+        """Finds facts for a question."""
+        return FactPicker(self.result)
+
+    @cached_property
+    def terms(self) -> Analysis:
+        """Defined terms and references."""
+        return analyze(self.document)
+
+    @cached_property
+    def search(self) -> ClauseSearch:
+        """Finds clauses by their words."""
+        return ClauseSearch(keep=1)
+
+    @cached_property
+    def places(self) -> tuple[Place, ...]:
+        """The clauses and attachments, in order, each before its own sub-clauses."""
+        found = outline(self.document)
+        out: list[Place] = []
+        depths: dict[str, int] = {}
+        homes: dict[str, str] = {}  # the attachment that each block stands in
+        blocks = [
+            b for b in found.blocks if b.label and is_one_of(b.kind, ("clause", "attachment"))
+        ]
+        for block in sorted(blocks, key=lambda b: (b.start, -b.end)):
+            assert block.label is not None  # noqa: S101 - for the type checker
+            label = one_line(block.label.full or block.label.text)
+            above = block.parent or ""
+            home = homes.get(above, "")
+            depths[block.id] = depths.get(above, -1) + 1
+            if block.kind.startswith("attachment"):
+                homes[block.id] = label
+            elif home:
+                homes[block.id] = home
+                if not label.casefold().startswith(home.casefold()):
+                    label = f"{home}, {label}"
+            heads = (c for c in found.children(block.id) if c.kind == "heading")
+            head = next((self.text[c.start : c.end] for c in heads), "")
+            out.append(
+                Place(block.start, block.end, label, cut(one_line(head), 120)[0], depths[block.id])
+            )
+        return tuple(out)
+
+    def place_of(self, start: int, end: int) -> Place | None:
+        """Return the smallest clause that holds a passage."""
+        holding = [p for p in self.places if p.start <= start and end <= p.end]
+        return min(holding, key=lambda p: p.end - p.start, default=None)
+
+    def places_named(self, label: str) -> tuple[Place, ...]:
+        """Return the clauses with a number, or with a heading of those words."""
+        wanted = _key(label)
+        found = tuple(p for p in self.places if _key(p.label) == wanted)
+        words = one_line(label).casefold()
+        return found or tuple(p for p in self.places if p.heading.casefold().rstrip(".") == words)
+
+    def quote(self, start: int, end: int, *, longest: int | None = None) -> Item:
+        """Return a passage with its position, its clause and, in a PDF, its page."""
+        whole = one_line(self.text[start:end])
+        words, left_out = cut(whole, longest) if longest else cut(whole)
+        place = self.place_of(start, end)
+        return lean(
+            quote=words,
+            cut=True if left_out else None,
+            at=[start, end],
+            clause=place.label if place else None,
+            page=self.page(start, end),
+        )
+
+    def page(self, start: int, end: int) -> int | None:
+        """Return the page of a PDF on which a passage starts."""
+        if not any(o.locator.startswith("pdf:") for o in self.document.origins[:1]):
+            return None
+        for origin in self.document.origins_of(start, end):
+            if match := _PAGE.search(origin.locator):
+                return int(match[1])
+        return None
+
+
+@final
+class Shelf:
+    """Opens contracts from the allowed folders, and keeps the last few in memory.
+
+    Not for several threads at once. :class:`~lexnext.mcp.Toolbox` sees to that.
+    """
+
+    def __init__(self, folders: Folders, locale: str | None = None) -> None:
+        """Take the allowed folders, and the language and country when they are known."""
+        self.folders: Final = folders
+        self.locale: Final = locale
+        self._kept: Final[OrderedDict[tuple[Path, int, int], Contract]] = OrderedDict()
+
+    def get(self, name: str) -> Contract:
+        """Return a contract, read again when the file has changed."""
+        path = self.folders.find(name)
+        state = path.stat()
+        key = (path, state.st_mtime_ns, state.st_size)
+        if key not in self._kept:
+            self._check_size(state.st_size)
+            document = self._fit(open_document(path))
+            self._keep(key, Contract(self.folders.name(path), document, self.locale))
+        self._kept.move_to_end(key)
+        return self._kept[key]
+
+    def compare(self, old: str, new: str) -> tuple[Contract, Contract, Comparison]:
+        """Compare two files."""
+        first, second = self.get(old), self.get(new)
+        return first, second, compare(first.document, second.document)
+
+    def redline(self, name: str) -> tuple[Contract, Contract, Comparison]:
+        """Compare a Word file before its tracked changes with the same file after them."""
+        from lexnext.readers.word import read_versions  # noqa: PLC0415 - only for this
+
+        path = self.folders.find(name)
+        if path.suffix.lower() != ".docx":
+            raise RefusedError(
+                "only a Word file can hold tracked changes; name the older version in old"
+            )
+        self._check_size(path.stat().st_size)
+        versions = read_versions(path)
+        shown = self.folders.name(path)
+        first = Contract(shown, self._fit(versions.old), self.locale)
+        second = Contract(shown, self._fit(versions.new), self.locale)
+        if first.text == second.text:
+            raise RefusedError(
+                "this file has no tracked changes to the text; name the older version in old"
+            )
+        return first, second, compare(versions.old, versions.new, same=versions.same)
+
+    def _keep(self, key: tuple[Path, int, int], contract: Contract) -> None:
+        for known in [k for k in self._kept if k[0] == key[0]]:
+            del self._kept[known]
+        self._kept[key] = contract
+        while len(self._kept) > _KEPT:
+            self._kept.popitem(last=False)
+
+    @staticmethod
+    def _check_size(size: int) -> None:
+        if size > MOST_BYTES:
+            raise RefusedError(f"the file is larger than {MOST_BYTES // 1_000_000} MB")
+
+    @staticmethod
+    def _fit(document: Document) -> Document:
+        if len(document.text) > MOST_CHARACTERS:
+            raise RefusedError(f"the text is longer than {MOST_CHARACTERS:,} characters")
+        if not document.text.strip():
+            raise RefusedError("no text could be read from this file; it may be a scan")
+        return document

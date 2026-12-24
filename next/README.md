@@ -21,6 +21,8 @@ for e in result:
 
 Or without Python: `lexnext contract.docx`.
 
+Or ask Claude about the contracts on your computer: [set it up](docs/assistants.md).
+
 Start with the [quick start](docs/README.md).
 
 The core finds nothing by itself. Extractors, law packs and file readers plug in: see [CONTRIBUTING.md](CONTRIBUTING.md) and [KINDS.md](KINDS.md).
