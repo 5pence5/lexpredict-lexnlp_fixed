@@ -467,3 +467,39 @@ def test_a_number_that_repeats_a_word_is_not_a_clause():
     assert [n for n, _ in numbers(text)] == ["3", "4"]
     words = [text[s.start : s.end] for s in sentences(Document(text))]
     assert any("four\n(4) years from May 1, 2020" in s and "weeks" in s for s in words)
+
+
+def test_a_section_sign_heads_a_clause() -> None:
+    text = (
+        "ARTICLE 2 FUNDING\n\n§ 2.1 Funding: The Plan has no fund. See\n§ 2.2 for more.\n\n"
+        "§ 2.2 Costs: The Company pays them.\n\n§ 457.139 Tomatoes are insured.\n"
+    )
+    clauses = outline_text(text, find_mentions(text)).clauses
+    assert [(c.full, c.number) for c in clauses] == [
+        ("Article 2", (2,)),
+        ("2.1", (2, 1)),
+        ("2.2", (2, 2)),
+    ]
+
+
+def test_a_roman_number_before_the_dot() -> None:
+    text = (
+        "ARTICLE II TRUST\n\nSECTION II.1 Creation. It is created.\n\n"
+        "SECTION II.2 Acceptance. The Trustee accepts, as Section II.1 says.\n"
+    )
+    clauses = outline_text(text, find_mentions(text)).clauses
+    assert [c.number for c in clauses] == [(2,), (2, 1), (2, 2)]
+
+
+def test_a_list_inside_a_section_does_not_end_the_count() -> None:
+    text = "".join(
+        f"Section 2.0{n}{dot} Title {n}. {n + 1}. The Bank may ask for note {n} at any time.\n\n"
+        for n, dot in ((1, "."), (2, " ."), (3, "."), (4, "."), (5, "."))
+    )
+    found = {c.number for c in outline_text(text, find_mentions(text)).clauses}
+    assert {(2, n) for n in range(1, 6)} <= found
+
+
+def test_a_title_that_starts_with_a_year() -> None:
+    text = "SECTION 8.1. Notices. By post.\n\nSECTION 8.2. 2004 Indenture. It stays in force.\n"
+    assert [c.number for c in outline_text(text, find_mentions(text)).clauses] == [(8, 1), (8, 2)]

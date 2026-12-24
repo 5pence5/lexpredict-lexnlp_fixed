@@ -233,7 +233,10 @@ class _Writer:
 
     def _join_cells(self) -> None:
         """Go on with the paragraph: the cell before this one held its number."""
-        if self._start < 0 and self._blocks and self._blocks[-1].end == self.position:
+        last = self._blocks[-1] if self._blocks else None
+        if self._start < 0 and last is not None and last.end == self.position:
+            if last.kind.startswith("table"):
+                return  # a whole table stands before this one, and stays as it is
             self._start = self._blocks.pop().start
         self._gap = "\t"
         self._joined = True
