@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import requests
 
 from scripts import asset_drift_check as drift
 
@@ -257,3 +258,28 @@ class TestMainGuard:
         assert "asset-drift: ERROR pipeline/does-not-exist/0.0" in captured.err
         assert "missing/unreadable" in captured.err
         assert "FileNotFoundError" in captured.err
+
+
+class TestUnpublished:
+    TAG = "pipeline/x/0.2"
+
+    def _run(self, monkeypatch, tmp_path, status: int, *arguments: str) -> int:
+        def download(tag: str, prompt_user: bool = False):
+            response = requests.Response()
+            response.status_code = status
+            raise requests.HTTPError(f"{status} Error", response=response)
+
+        monkeypatch.setattr("lexnlp.ml.catalog.download.download_github_release", download)
+        manifest = tmp_path / "manifest.json"
+        _write_manifest(manifest, [{"tag": self.TAG, "filename": "model.pkl", "sha256": _sha(b"payload")}])
+        return drift.main(["--manifest", str(manifest), "--force-download", *arguments])
+
+    def test_missing_release_passes_if_named(self, monkeypatch, tmp_path, capsys):
+        assert self._run(monkeypatch, tmp_path, 404, "--unpublished", self.TAG) == 0
+        assert f"NOT PUBLISHED {self.TAG}" in capsys.readouterr().out
+
+    def test_missing_release_fails_otherwise(self, monkeypatch, tmp_path):
+        assert self._run(monkeypatch, tmp_path, 404, "--unpublished", "pipeline/y/0.1") == 1
+
+    def test_other_errors_fail(self, monkeypatch, tmp_path):
+        assert self._run(monkeypatch, tmp_path, 503, "--unpublished", self.TAG) == 1

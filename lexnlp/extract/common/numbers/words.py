@@ -15,6 +15,7 @@ import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
+from functools import cached_property
 
 import regex as re
 
@@ -57,16 +58,14 @@ class NumberLanguage:
     #: Splits compound words: "zweihundertfünfzigtausend"
     compound: re.Pattern | None = None
 
-    def starts_number(self, word: str) -> bool:
-        return (
-            word in self.small
-            or word in self.hundreds
-            or word in self.scales
-            or word in self.mixed
-            or word in self.articles
-            or word in self.halves
-            or word in self.denominators
+    @cached_property
+    def _starters(self) -> frozenset[str]:
+        return frozenset().union(
+            self.small, self.hundreds, self.scales, self.mixed, self.articles, self.halves, self.denominators
         )
+
+    def starts_number(self, word: str) -> bool:
+        return word in self._starters
 
 
 def _numbered(words: str, start: int = 0, step: int = 1) -> dict[str, int]:

@@ -4,18 +4,21 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Final, Literal
 
 from lexnext import Candidate, ExtractorSpec, Registry, TextValue
+from lexnext.ai.models import Model
 from lexnext.core.model import Part, Span
 from lexnext.core.plugins import Context, Link
 from lexnext.core.views import TextView
 
+from .ai_reader import PROMPT_VERSION, read_parties
 from .extract import extract_parties
-from .records import Party, PartyKind
+from .records import Party, PartyKind, PartyResult
 
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.1.0"
+_MODEL_VERSION: Final = "1.1.1"
 REFERS_TO: Final = "mention.refers_to"
 
 
@@ -107,36 +110,67 @@ class PartyExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
         """Yield one ``party`` for each record, then its mentions, linked to it."""
-        found = extract_parties(view.text)
-        for party in found.parties:
-            yield Candidate(
-                kind="party",
-                start=party.start,
-                end=party.end,
-                value=to_record(party),
-                raw_score=party.score,
-                rule_id="introduction" if party.in_introduction else "signature",
-                evidence=tuple(Span(s.start, s.end) for s in party.signatories),
-                parts=_parts(party),
-                key=party.id,
-            )
-        for mention in found.mentions:
-            yield Candidate(
-                kind="mention.party",
-                start=mention.start,
-                end=mention.end,
-                rule_id=mention.kind,
-                links=tuple(Link(kind=REFERS_TO, key=i) for i in mention.party_ids),
-            )
-        for reference in found.references:
-            yield Candidate(
-                kind="mention.reference",
-                start=reference.start,
-                end=reference.end,
-                raw_score=reference.score,
-                rule_id=reference.kind,
-                links=tuple(Link(kind=REFERS_TO, key=i) for i in reference.party_ids),
-            )
+        yield from _candidates(self._read(view.text))
+
+    def _read(self, text: str) -> PartyResult:
+        return extract_parties(text)
+
+
+class ModelPartyExtractor(PartyExtractor):
+    """The same, where a language model gives the list of parties. See :mod:`.ai_reader`.
+
+    It is never registered for you. Build it with a model and add it to a registry
+    in the place of :class:`PartyExtractor`.
+    """
+
+    spec = replace(
+        PartyExtractor.spec, id="parties.model", version=f"{_MODEL_VERSION}+prompt.{PROMPT_VERSION}"
+    )
+
+    def __init__(self, model: Model) -> None:
+        self._model: Final = model
+
+    def _read(self, text: str) -> PartyResult:
+        return read_parties(text, model=self._model)
+
+
+def _rule_of(party: Party) -> str:
+    """Say which reading found a party."""
+    if party.rules_agree is not None:
+        return "model_and_rules" if party.rules_agree else "model_only"
+    return "introduction" if party.in_introduction else "signature"
+
+
+def _candidates(found: PartyResult) -> Iterator[Candidate]:
+    for party in found.parties:
+        yield Candidate(
+            kind="party",
+            start=party.start,
+            end=party.end,
+            value=to_record(party),
+            raw_score=party.score,
+            rule_id=_rule_of(party),
+            evidence=tuple(Span(s.start, s.end) for s in party.signatories),
+            parts=_parts(party),
+            key=party.id,
+        )
+    for mention in found.mentions:
+        yield Candidate(
+            kind="mention.party",
+            start=mention.start,
+            end=mention.end,
+            rule_id=mention.kind,
+            links=tuple(Link(kind=REFERS_TO, key=i) for i in mention.party_ids),
+        )
+    for reference in found.references:
+        yield Candidate(
+            kind="mention.reference",
+            start=reference.start,
+            end=reference.end,
+            raw_score=reference.score,
+            rule_id=reference.kind,
+            links=tuple(Link(kind=REFERS_TO, key=i) for i in reference.party_ids),
+        )
 
 
 def register(registry: Registry) -> None:

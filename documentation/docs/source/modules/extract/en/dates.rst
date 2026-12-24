@@ -34,6 +34,11 @@ Example ::
     >>> print(list(lexnlp.extract.en.dates.get_dates(text)))
     [datetime.date(2030, 4, 2)]
 
+.. function:: get_date_annotations(text, strict=None, locale="", base_date=None, threshold=0.50)
+
+    Yields a ``DateAnnotation`` for each date, with its position in ``coords``. The parameters are those of
+    :func:`get_dates`.
+
 .. note::
     English dates are read by the grammar in :mod:`lexnlp.extract.en.date_grammar`.  Where the
     text leaves out the day or the year, it is filled in, and ``DateAnnotation.implied_parts``
@@ -48,7 +53,7 @@ Example ::
 
 Advanced usage and customization
 --------------------------------
-For the languages without date rules of their own, LexNLP uses a cross-validated logistic classifier whose inputs are
+For other locales than English, this module uses a cross-validated logistic classifier whose inputs are
 the one-character and two-character sequence distributions within a 5-character window
 of the potential date match.  The training and assessment data used can be found
 in `train_default_model` and unit tests.

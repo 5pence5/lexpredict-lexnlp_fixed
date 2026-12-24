@@ -157,7 +157,9 @@ _UPPER_REFERENCE_RE = re.compile(r"(?:UNDER|OF|BY|WITH|TO|IN)\s+(?:THE|SAID|SUCH
 # "a wrongful Act", "ANY NEGLIGENT ACT OR OMISSION"
 _DEED_RE = re.compile(
     r"(?:^|\W)(?:Voluntary|Negligent|Wrongful|Willful|Wilful|Intentional|Criminal|Fraudulent|Unlawful|Illegal|Tortious|Overt|"
-    r"Corporate|Other|Further|Omission|Any|Transaction|Conduct|Dealing|Relationship),?\s+Act$",
+    r"Corporate|Other|Further|Omission|Any|Conduct|Dealing|Relationship),?\s+Act$"
+    # "any Transaction Act", but not "the Uniform Computer Information Transaction Act"
+    r"|(?:^|Any\s+)Transaction\s+Act$|(?:^|\W)Transaction,\s+Act$",
     re.IGNORECASE,
 )
 

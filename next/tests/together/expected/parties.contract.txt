@@ -1,0 +1,192 @@
+version 1.1.0
+## amendment-one-line
+1:113 mention.party 'Tarn Software Ltd' null
+1:113 party 'Tarn Software Ltd' {"address": null, "aliases": ["Licensor"], "capacity": "licensor", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Tarn Software Ltd", "registration_number": null, "role": "Licensor", "short_names": [], "signatories": [], "type": "party.record"}
+    name='Tarn Software Ltd'
+    role='Licensor'
+1:133 mention.party 'Licensor' null
+1:148 mention.party 'Oakfield Publishing Ltd' null
+1:148 party 'Oakfield Publishing Ltd' {"address": null, "aliases": ["Licensee"], "capacity": "licensee", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Oakfield Publishing Ltd", "registration_number": null, "role": "Licensee", "short_names": [], "signatories": [], "type": "party.record"}
+    name='Oakfield Publishing Ltd'
+    role='Licensee'
+1:174 mention.party 'Licensee' null
+1:407 mention.party 'Licensee' null
+1:426 mention.party 'Licensor' null
+1:584 mention.party 'Licensee' null
+1:604 mention.reference 'it' null
+1:723 mention.party 'Licensor' null
+1:761 mention.party 'Licensee' null
+1:814 mention.party 'Licensee' null
+1:113 mention.party --mention.refers_to--> 1:113 party
+1:133 mention.party --mention.refers_to--> 1:113 party
+1:148 mention.party --mention.refers_to--> 1:148 party
+1:174 mention.party --mention.refers_to--> 1:148 party
+1:407 mention.party --mention.refers_to--> 1:148 party
+1:426 mention.party --mention.refers_to--> 1:113 party
+1:584 mention.party --mention.refers_to--> 1:148 party
+1:604 mention.reference --mention.refers_to--> 1:148 party
+1:723 mention.party --mention.refers_to--> 1:113 party
+1:761 mention.party --mention.refers_to--> 1:148 party
+1:814 mention.party --mention.refers_to--> 1:148 party
+
+## data-terms
+12:25 mention.party 'Fenwick Cloud GmbH' null
+12:25 party 'Fenwick Cloud GmbH' {"address": null, "aliases": ["Processor"], "capacity": null, "capacity_source": null, "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Fenwick Cloud GmbH", "registration_number": null, "role": "Processor", "short_names": [], "signatories": [], "type": "party.record"}
+    name='Fenwick Cloud GmbH'
+    role='Processor'
+12:50 mention.party 'Processor' null
+12:107 mention.party 'Controller' null
+12:107 party 'Controller' {"address": null, "aliases": ["Controller"], "capacity": null, "capacity_source": null, "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "other", "name": null, "registration_number": null, "role": "Controller", "short_names": [], "signatories": [], "type": "party.record"}
+    role='Controller'
+16:5 mention.party 'Processor' null
+18:37 mention.party 'Controller' null
+22:5 mention.party 'Processor' null
+22:61 mention.party 'Controller' null
+22:93 mention.party 'Controller' null
+30:9 mention.party 'Processor' null
+30:36 mention.party 'Controller' null
+32:12 mention.party 'Processor' null
+32:63 mention.party 'Controller' null
+12:25 mention.party --mention.refers_to--> 12:25 party
+12:50 mention.party --mention.refers_to--> 12:25 party
+12:107 mention.party --mention.refers_to--> 12:107 party
+16:5 mention.party --mention.refers_to--> 12:25 party
+18:37 mention.party --mention.refers_to--> 12:107 party
+22:5 mention.party --mention.refers_to--> 12:25 party
+22:61 mention.party --mention.refers_to--> 12:107 party
+22:93 mention.party --mention.refers_to--> 12:107 party
+30:9 mention.party --mention.refers_to--> 12:25 party
+30:36 mention.party --mention.refers_to--> 12:107 party
+32:12 mention.party --mention.refers_to--> 12:25 party
+32:63 mention.party --mention.refers_to--> 12:107 party
+
+## uk-services
+7:5 mention.party 'HARTWELL ANALYTICS LIMITED' null
+7:5 party 'HARTWELL ANALYTICS LIMITED' {"address": "1 Example Street, Leeds LS1 1AA", "aliases": ["Supplier"], "capacity": "supplier", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "England and Wales", "jurisdiction_code": "GB-EAW", "kind": "company", "name": "HARTWELL ANALYTICS LIMITED", "registration_number": "09999991", "role": "Supplier", "short_names": ["HARTWELL"], "signatories": [], "type": "party.record"}
+    name='HARTWELL ANALYTICS LIMITED'
+    role='Supplier'
+    entity_type='company'
+    jurisdiction='England and Wales'
+    address='1 Example Street, Leeds LS1 1AA'
+    registration_number='09999991'
+7:173 mention.party 'Supplier' null
+8:5 mention.party 'Northmoor Foods plc' null
+8:5 party 'Northmoor Foods plc' {"address": null, "aliases": ["Customer"], "capacity": "customer", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "Scotland", "jurisdiction_code": "GB-SCT", "kind": "company", "name": "Northmoor Foods plc", "registration_number": "SC999992", "role": "Customer", "short_names": ["Northmoor"], "signatories": [], "type": "party.record"}
+    name='Northmoor Foods plc'
+    role='Customer'
+    entity_type='company'
+    jurisdiction='Scotland'
+    registration_number='SC999992'
+8:94 mention.party 'Customer' null
+21:9 mention.party 'Supplier' null
+24:14 mention.party 'Customer' null
+26:9 mention.party 'Supplier' null
+26:56 mention.party 'Customer' null
+28:9 mention.party 'Supplier' null
+28:61 mention.party 'Customer' null
+32:9 mention.party 'Customer' null
+34:12 mention.party 'Customer' null
+34:47 mention.party 'Supplier' null
+42:32 mention.party 'Supplier' null
+48:5 mention.reference 'Either party' null
+50:9 mention.party 'Customer' null
+50:51 mention.party 'Supplier' null
+54:1 mention.reference 'Each party' null
+70:43 mention.party 'HARTWELL ANALYTICS LIMITED' null
+71:43 mention.party 'Northmoor Foods plc' null
+7:5 mention.party --mention.refers_to--> 7:5 party
+7:173 mention.party --mention.refers_to--> 7:5 party
+8:5 mention.party --mention.refers_to--> 8:5 party
+8:94 mention.party --mention.refers_to--> 8:5 party
+21:9 mention.party --mention.refers_to--> 7:5 party
+24:14 mention.party --mention.refers_to--> 8:5 party
+26:9 mention.party --mention.refers_to--> 7:5 party
+26:56 mention.party --mention.refers_to--> 8:5 party
+28:9 mention.party --mention.refers_to--> 7:5 party
+28:61 mention.party --mention.refers_to--> 8:5 party
+32:9 mention.party --mention.refers_to--> 8:5 party
+34:12 mention.party --mention.refers_to--> 8:5 party
+34:47 mention.party --mention.refers_to--> 7:5 party
+42:32 mention.party --mention.refers_to--> 7:5 party
+48:5 mention.reference --mention.refers_to--> 7:5 party
+48:5 mention.reference --mention.refers_to--> 8:5 party
+50:9 mention.party --mention.refers_to--> 8:5 party
+50:51 mention.party --mention.refers_to--> 7:5 party
+54:1 mention.reference --mention.refers_to--> 7:5 party
+54:1 mention.reference --mention.refers_to--> 8:5 party
+70:43 mention.party --mention.refers_to--> 7:5 party
+71:43 mention.party --mention.refers_to--> 8:5 party
+
+## us-supply
+4:45 mention.party 'Redwood Valley Components, Inc.' null
+4:45 party 'Redwood Valley Components, Inc.' {"address": null, "aliases": ["Seller"], "capacity": "supplier", "capacity_source": "role", "entity_type": "corporation", "former_names": [], "jurisdiction": "Delaware", "jurisdiction_code": "US-DE", "kind": "company", "name": "Redwood Valley Components, Inc.", "registration_number": null, "role": "Seller", "short_names": ["REDWOOD VALLEY", "REDWOOD"], "signatories": [{"name": "C. Example", "title": "President"}], "type": "party.record"}
+    name='Redwood Valley Components, Inc.'
+    role='Seller'
+    entity_type='corporation'
+    jurisdiction='Delaware'
+    signatory='C. Example'
+5:26 mention.party 'Seller' null
+5:40 mention.party 'Lakeshore Medical Devices LLC' null
+5:40 party 'Lakeshore Medical Devices LLC' {"address": null, "aliases": ["Buyer"], "capacity": "customer", "capacity_source": "role", "entity_type": "limited liability company", "former_names": [], "jurisdiction": "Minnesota", "jurisdiction_code": "US-MN", "kind": "company", "name": "Lakeshore Medical Devices LLC", "registration_number": null, "role": "Buyer", "short_names": ["LAKESHORE MEDICAL", "LAKESHORE"], "signatories": [{"name": "D. Example", "title": "Chief Executive Officer"}], "type": "party.record"}
+    name='Lakeshore Medical Devices LLC'
+    role='Buyer'
+    entity_type='limited liability company'
+    jurisdiction='Minnesota'
+    signatory='D. Example'
+6:39 mention.party 'Buyer' null
+6:48 mention.party 'Seller' null
+6:59 mention.party 'Buyer' null
+11:15 mention.party 'Buyer' null
+11:64 mention.party 'Seller' null
+13:15 mention.party 'Seller' null
+15:22 mention.reference 'the Parties' null
+20:27 mention.party 'Buyer' null
+21:52 mention.party 'Seller' null
+24:29 mention.party 'Seller' null
+25:15 mention.party 'Seller' null
+25:48 mention.party 'Buyer' null
+32:65 mention.party 'Seller' null
+36:37 mention.party 'Buyer' null
+45:29 mention.party 'Seller' null
+48:36 mention.party 'Seller' null
+49:10 mention.party 'Buyer' null
+50:21 mention.party 'Buyer' null
+50:36 mention.party 'Seller' null
+50:53 mention.party 'Buyer' null
+60:21 mention.reference 'The Parties' null
+67:32 mention.reference 'Either Party' null
+70:26 mention.reference 'the Parties' null
+73:1 mention.party 'REDWOOD VALLEY COMPONENTS, INC.' null
+73:40 mention.party 'LAKESHORE MEDICAL DEVICES LLC' null
+4:45 mention.party --mention.refers_to--> 4:45 party
+5:26 mention.party --mention.refers_to--> 4:45 party
+5:40 mention.party --mention.refers_to--> 5:40 party
+6:39 mention.party --mention.refers_to--> 5:40 party
+6:48 mention.party --mention.refers_to--> 4:45 party
+6:59 mention.party --mention.refers_to--> 5:40 party
+11:15 mention.party --mention.refers_to--> 5:40 party
+11:64 mention.party --mention.refers_to--> 4:45 party
+13:15 mention.party --mention.refers_to--> 4:45 party
+15:22 mention.reference --mention.refers_to--> 5:40 party
+15:22 mention.reference --mention.refers_to--> 4:45 party
+20:27 mention.party --mention.refers_to--> 5:40 party
+21:52 mention.party --mention.refers_to--> 4:45 party
+24:29 mention.party --mention.refers_to--> 4:45 party
+25:15 mention.party --mention.refers_to--> 4:45 party
+25:48 mention.party --mention.refers_to--> 5:40 party
+32:65 mention.party --mention.refers_to--> 4:45 party
+36:37 mention.party --mention.refers_to--> 5:40 party
+45:29 mention.party --mention.refers_to--> 4:45 party
+48:36 mention.party --mention.refers_to--> 4:45 party
+49:10 mention.party --mention.refers_to--> 5:40 party
+50:21 mention.party --mention.refers_to--> 5:40 party
+50:36 mention.party --mention.refers_to--> 4:45 party
+50:53 mention.party --mention.refers_to--> 5:40 party
+60:21 mention.reference --mention.refers_to--> 5:40 party
+60:21 mention.reference --mention.refers_to--> 4:45 party
+67:32 mention.reference --mention.refers_to--> 5:40 party
+67:32 mention.reference --mention.refers_to--> 4:45 party
+70:26 mention.reference --mention.refers_to--> 5:40 party
+70:26 mention.reference --mention.refers_to--> 4:45 party
+73:1 mention.party --mention.refers_to--> 4:45 party
+73:40 mention.party --mention.refers_to--> 5:40 party

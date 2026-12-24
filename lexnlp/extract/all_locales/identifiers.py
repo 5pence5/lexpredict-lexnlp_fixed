@@ -8,13 +8,15 @@ __email__ = "support@contraxsuite.com"
 
 from collections.abc import Generator
 
-from lexnlp.extract.all_locales.languages import LANG_DE, LANG_ES, LANG_PT, Locale, select_routine
+from lexnlp.extract.all_locales.languages import LANG_DE, LANG_EN, LANG_ES, LANG_PT, Locale, select_routine
 from lexnlp.extract.common.annotations.text_annotation import TextAnnotation
 from lexnlp.extract.de.identifiers import get_identifier_annotations as get_identifier_annotations_de
+from lexnlp.extract.en.identifiers import get_identifier_annotations as get_identifier_annotations_en
 from lexnlp.extract.es.identifiers import get_identifier_annotations as get_identifier_annotations_es
 from lexnlp.extract.pt.identifiers import get_identifier_annotations as get_identifier_annotations_pt
 
 ROUTINE_BY_LOCALE = {
+    LANG_EN.code: get_identifier_annotations_en,
     LANG_DE.code: get_identifier_annotations_de,
     LANG_ES.code: get_identifier_annotations_es,
     LANG_PT.code: get_identifier_annotations_pt,

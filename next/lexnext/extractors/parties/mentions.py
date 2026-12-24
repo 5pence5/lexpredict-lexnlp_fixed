@@ -89,7 +89,9 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             options.append(words[-1])
     else:
         words = core.split()
-        for size in range(len(words) - 1, 0, -1):
+        # "Wire" is the trade of the Wire Makers Union, and not a name for it.
+        least = 1 if words[-1:] and words[-1].lower() in {"union", "federation"} else 0
+        for size in range(len(words) - 1, least, -1):
             options.append(" ".join(words[:size]).rstrip(",&"))
         initials = "".join(
             w[0]
@@ -118,7 +120,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low in _COMMON
             or place_code(low)
             or is_role(option)
-            or low.split()[-1] in {"of", "and", "the", "&"}
+            or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
             continue
         pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")
@@ -149,6 +151,8 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
 
 _COMMON = frozenset(
     [
+        "homes",
+        "the united",
         "general",
         "national",
         "american",
@@ -191,6 +195,12 @@ _COMMON = frozenset(
         "best",
     ]
 )
+
+
+_OFFICE = re.compile(
+    r"(?i)department|ministry|office|agency|commission|minister|secretary(?:\s+of\s+state)?"
+)
+_OF_ANOTHER = re.compile(r"\s+(?:of|for)\s+(?:the\s+)?[A-Z]\w*")
 
 
 def find_mentions(
@@ -244,6 +254,7 @@ def find_mentions(
         rf"(?<![\w@/])(?<!\w[.\-])(?:{'|'.join(_flex(s) for s in order)})(?!\w)(?!\.(?:com|net|org)\b)(?![\-@]\w)"
     )
     lookup = {re.sub(r"\s+", " ", s): v for s, v in surfaces.items()}
+    own_names = " | ".join((d.name or "").lower() for d in drafts)
     blocked = _blocked_terms(text, lookup)
     out = []
     for match in pattern.finditer(text):
@@ -254,6 +265,12 @@ def find_mentions(
             for b, back in blocked.get(surface, ())
         ):
             continue
+        if (
+            _OFFICE.fullmatch(surface)
+            and (other := _OF_ANOTHER.match(text, match.end()))
+            and re.sub(r"\s+", " ", surface + other[0]).lower() not in own_names
+        ):
+            continue  # "the Department of Energy" is not "the Department"
         if role and not _is_reference(text, match.start(), match.end()):
             continue
         if not role and _longer_name(text, match.end(), surface):

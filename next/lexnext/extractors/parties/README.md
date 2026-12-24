@@ -30,6 +30,14 @@ legal entity identifiers or at UK Companies House. Nothing uses the network unle
 the company's name is sent, and individuals are never looked up. A match needs the same name and
 ending and other agreeing facts, listed in `reasons`. Similar names come back as candidates.
 
+`registers.Edgar(lines)` looks companies up in the list of filers that the US Securities and Exchange
+Commission publishes (`cik-lookup-data.txt`). You download the file once and it uses no network.
+
+## Parties named only on signature pages
+
+A loan may say "the lenders party hereto" and name them only where they sign. `signing.py` reads those
+blocks and adds the companies as parties. They have `in_introduction` set to false.
+
 ## How well it works
 
 "Agreement" below means agreement with labels made by AI models, which no person has checked. It is
@@ -42,7 +50,7 @@ once before the rules for letters and notes were written, and once after, on thi
 guided the work, apart from two error lines printed by accident with the last totals, after which no
 rule changed.
 
-F1, this version:
+F1. The kept-back columns were measured before signature pages were read:
 
 | | Tuned on (118) | Kept back A (80) | Kept back B (79) |
 | --- | --- | --- | --- |
@@ -56,15 +64,79 @@ F1, this version:
 | Signatory | 0.85 | 0.73 | 0.66 |
 | Mention | 0.93 | 0.86 | 0.79 |
 | Capacity | 0.56 | 0.46 | 0.50 |
-| Contracts with every party right | 87% | 65% | 63% |
-
-Later fixes for faults found on other contracts (roles after "as", job titles, press releases) were
-checked on the tuning group only.
+| Contracts with every party right | 88% | 65% | 63% |
 
 The first runs gave party F1 of 0.80 (A) and 0.74 (B).
 
 References, on contracts kept back (first run; precision / coverage): "both parties" 0.73 / 0.67,
 "such party" 0.66 / 0.56, pronouns 0.81 / 0.23.
+
+### Long and varied SEC contracts (our labels)
+
+380 contracts of many kinds, among them loans with long lists of lenders. 280 were used for tuning
+(256 of them have parties). Of these, 120 were first kept back and scored twice, then opened to find
+the causes of the mistakes. A new group of 100 (85 with parties), from other companies, was labelled
+for the final measurement and scored once before and once after that work. Two labellers agreed on all
+46 parties of the 20 contracts that both read.
+
+| | Tuned on, group 1 | Tuned on, group 2 | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Party F1 | 0.93 | 0.90 | 0.74 | 0.83 |
+| Party recall over all parties | 0.89 | 0.85 | 0.65 | 0.77 |
+| Party precision | 0.98 | 0.96 | 0.88 | 0.91 |
+| Contracts with every party right | 83% | 76% | 61% | 65% |
+
+The kept-back contracts with every party right rose by three of 85, which chance could explain. The
+gain in parties found is larger.
+
+A small open tagging model (Ettin, 32M parameters) was tried as a helper, twice. Alone it reached a
+party F1 of 0.64 and 0.59 on the two tuning groups. Combined with the rules it changed the share of
+contracts with every party right by two of 111 at best and by none of 145, so it is not included.
+
+### Forms, templates and public contracts
+
+33 government forms, templates and other contracts from this project's linked dataset, 23 for tuning
+and 10 kept back. The kept-back group was scored once with and once without the rules for forms
+(`forms.py`) and public bodies. The labels also count bodies that only have duties or rights in
+passing, such as an architect or a regulator, which this extractor mostly leaves out.
+
+| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Parties found | 27 of 83 | 38 of 83 | 7 of 35 | 10 of 35 |
+| Party precision | 0.87 | 0.95 | 0.78 | 0.83 |
+| Mention F1 | 0.63 | 0.83 | 0.54 | 0.69 |
+
+A second set of 35, mostly public contracts from the United Kingdom and the United States, came later:
+23 for tuning and 12 kept back. It was scored once with and once without the rules for lists of
+bodies, appendices and definitions (`bodies.py`). Its labels were made by AI and nobody has checked
+them, so these are rates of agreement.
+
+| | Tuned on, before | Tuned on, after | Kept back, before | Kept back, after |
+| --- | --- | --- | --- | --- |
+| Parties found | 41 of 131 | 98 of 131 | 18 of 85 | 21 of 85 |
+| Party precision | 0.85 | 0.99 | 0.95 | 0.91 |
+| Mention F1 | 0.39 | 0.71 | 0.53 | 0.60 |
+| Every party right | 3 of 23 | 6 of 23 | 2 of 12 | 1 of 12 |
+
+The gain is far smaller on the kept-back contracts, so these rules mostly fit the documents that
+they were written for. Do not expect most parties of an unseen public contract to be found.
+
+The labels now tell the parties that make the contract from bodies that only have duties in passing.
+Counting only the first kind, on groups kept back from tuning. The version before is the first one,
+without signature pages, forms or public bodies. The third group was new; the first two had been
+scored before.
+
+| | Parties found, before | Parties found, after | Precision, after | Every party right, after |
+| --- | --- | --- | --- | --- |
+| First set, 10 contracts | 7 of 22 | 10 of 22 | 0.83 | 4 of 10 |
+| Second set, 12 contracts | 13 of 70 | 20 of 70 | 0.91 | 4 of 12 |
+| Third set, 10 contracts | 14 of 30 | 18 of 30 | 0.95 | 5 of 10 |
+
+On the matching tuning contracts 87% to 95% are found, so the rules still fit those far better. In the
+third set mention F1 fell from 0.71 to 0.67: more mentions are returned and fewer of them are right.
+
+This is the weakest kind of document. A form that never names a party gives a record with a role and
+no name.
 
 ### Newer SEC exhibits (letters, notes, awards, employment and loan agreements)
 
@@ -76,8 +148,78 @@ as "Purchasers", so 100% is not possible. Extra parties are not measured here.
 ### Known gaps
 
 - Recall is much lower on unseen contracts than on the ones used for tuning.
-- Contracts with long lists of parties, or parties named only in a schedule, often lose some.
+- Contracts with long lists of parties, or parties named only in a schedule, often lose some. About
+  a quarter of the parties are missed in the long, varied set above.
 - `capacity` is right about half the time unless the role word gives it.
 - Only English is read. Scanned text with broken words is not repaired.
 
 To repeat the measurements, see `tests/extractors/parties/evaluation/`.
+
+### Forms, clauses, letters and lists of public bodies
+
+72 more short public contracts from 59 publishers (28 for tuning, 44 kept back; AI labels, not
+checked by a person; not published here). Contracting parties only. The kept-back half was
+scored once, after the rules were finished, so it is spent for parties.
+
+| Kept-back half, 106 parties | Found | Returned | Right of those returned | Every party right |
+| --- | --: | --: | --: | --: |
+| First release | 19 | 27 | 70% | 4 of 44 |
+| Before this step | 39 | 49 | 80% | 10 of 44 |
+| Now | 63 (59%) | 75 | 84% | 13 of 44 |
+
+On the tuning half it finds 60 of 69 (87%), so the rules still fit the contracts they were
+written on better than new ones. Company contracts score the same as before. The new reading
+(`actors.py`) runs only when nothing else gives two parties. In 1,300 company contracts and
+other documents nothing crashed. A pension or share plan can still show an extra side such
+as "Participant".
+
+### Whole contracts, from the file to the answer
+
+Another part of the project asked questions of 32 whole contracts and traced each wrong answer to
+its first mistake. 36 of 231 began with a party. The causes that were fixed: blank names on
+numbered lines (`template.py`), every seller in "A, B, C and D (each a "Seller")", labels broken over a line or
+after a dash, names cut at "Re" or "All", an authority named only in a definitions table, and
+headings read as names. These contracts were used to write the rules, so they show no score for
+new ones. The other tuning scores stayed the same or changed by one party.
+
+A second set of 24 contracts, new to both sides, gave a truer picture: every party was right in 11,
+against 8 with the version before these fixes. Its mistakes were then fixed too, so it is spent as well.
+
+A sixth set of public contracts showed most plainly how little such fixes carry over. Half of it was
+used to fix causes and half set aside. On the first half the rules went from 60 to 80 of 89 parties; on
+the half set aside, from 50 to 51 of 76. Over 110 public contracts that were never used for tuning,
+the rules find 172 of 304 parties (57%), and 86% of what they return is right. All labels are AI-made.
+
+## Letting a small model list the parties
+
+Optional. For contracts in shapes the rules do not know, a language model on your own machine reads the
+list of parties far better. `read_parties` asks it, finds every name it gives in the text, drops those
+that are not there, and lets the rules add addresses, legal forms, signatories and mentions.
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.parties import read_parties
+
+found = read_parties(text, model=Ollama("gemma4:e4b"))
+```
+
+In `extract()`, add `ModelPartyExtractor(model)` to a registry in the place of the usual extractor. Its
+results say `parties.model`. Nothing is sent to another machine unless the model names that machine in
+`allow_send_to`. The model sees the first 14,000 and the last 4,000 characters.
+
+Gemma 4 E4B (Apache-2.0, 5 GB, 4-bit), with no training, on 110 public contracts that neither the
+rules nor the question had been tuned on:
+
+| | Parties found | Right of those returned | Every party right |
+| --- | --: | --: | --: |
+| Rules alone (1.1.0) | 172 of 304 (57%) | 86% | 48 of 110 |
+| `read_parties` with Gemma 4 | 276 of 304 (91%) | 93% | 84 of 110 |
+
+It took 49 seconds a contract on four processor cores. All labels are AI-made and no person has
+checked them. The model answered once. A fault in this code first lost some of the names it gave (241
+found, 67 contracts right). It was found on other contracts and fixed, and the same answers were then
+scored again.
+
+`party.rules_agree` says whether the rules found a party too. Of those both found, 134 of 138 were
+right, and of those only the model found, 136 of 168. So check the second kind first. Parties that
+only the rules find are left out, because few of them are right.

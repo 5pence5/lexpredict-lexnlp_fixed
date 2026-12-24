@@ -200,6 +200,24 @@ _SYMBOLS = currencies.SYMBOLS
 _SYMBOL_CLASS = "".join(re.escape(symbol) for symbol in _SYMBOLS)
 
 _GAP = r"[^\S\n]{0,3}\n?[^\S\n]{0,12}"
+_OPENING_RE = re.compile(r"\s*[(\[]\s*")
+_CLOSING_RE = re.compile(r"\s?[%％¢c]?\s*[)\]]")
+_ARTICLE_RE = re.compile(r"\s+an?\s+")
+_PERCENT_GAP_RE = re.compile(r"[\s\-‑)]{0,6}")
+_PERCENT_ENDING_RE = re.compile(r"ige[nmrs]?(?!\w)")
+_LETTERS_RE = re.compile(r"[^\W\d_]+")
+_GAP_RE = re.compile(_GAP)
+_CURRENCY_GAP_RE = re.compile(rf"{_GAP}[-‑)\]]?\s{{0,2}}")
+_NUMBER_BEHIND_RE = re.compile(r"\s{0,2}[(\[]?\.?\d")
+_COUNTRY_SYMBOL_RE = re.compile(r"(?:US|R|MX|HK|NZ|AU?|CA?|S)\$(?!\s?\d)|zł|Kč|лв|DM\b|Kčs\b")
+_UNIDAD_DE_FOMENTO_RE = re.compile(r"UF(?!\w)")
+_THREE_LETTERS_RE = re.compile(r"[^\W\d_]{3}(?![\w$])")
+_AMOUNT_BEHIND_RE = re.compile(r"\s{0,2}[$€£¥]?\s?\d")
+_MINOR_GAP_RE = re.compile(r"[\s\-‑]{0,3}")
+_UNIT_SYMBOL_RE = re.compile(r"[^\W\d_]+(?:[²³23](?!\d))?|[㎡㎥]")
+_THOUSANDTHS_RE = re.compile(r"\s+(cent|mil)[ée]simos?\b", re.IGNORECASE)
+_CLOSING_BRACKET_RE = re.compile(r"\s*[)\]]")
+_UNIT_GAP_RE = re.compile(rf"(?:[-‑]|{_GAP})")
 # "US$", "U.S. $", "Cdn. $", "USD $", "R$", "HK $", "AUS $"
 _PREFIX_RE = re.compile(
     rf"(?<![^\W_])(?P<word>[^\W\d_](?:[^\W\d_]|\.(?=[^\W\d_]|\s?[{_SYMBOL_CLASS}])){{0,5}}\.?)?(?P<space>\s{{0,2}})"
@@ -385,9 +403,9 @@ class QuantityReader:
             return number, number.end
         other = self.numbers[index + 1]
         between = self.text[number.end : other.start]
-        if len(between) > 8 or not re.fullmatch(r"\s*[(\[]\s*", between):
+        if len(between) > 8 or not _OPENING_RE.fullmatch(between):
             return number, number.end
-        closing = re.compile(r"\s?[%％¢c]?\s*[)\]]").match(self.text, other.end)
+        closing = _CLOSING_RE.match(self.text, other.end)
         if not closing or not _same(number.value, other.value):
             return number, number.end
         return (other if other.in_digits else number), closing.end()
@@ -428,7 +446,7 @@ class QuantityReader:
                     return replace(whole, start=start, value=whole.value * number.value, number=number)
         # "half a percent"
         if number.is_fraction and self.language == "en":
-            article = re.compile(r"\s+an?\s+").match(self.text, number.end)
+            article = _ARTICLE_RE.match(self.text, number.end)
             unit = self._percent_unit(article.end()) if article else None
             if unit:
                 return Quantity(PERCENT, start, unit[1], value * unit[0], "percent", sign=unit[2], number=number)
@@ -436,12 +454,12 @@ class QuantityReader:
 
     def _percent_unit(self, position: int) -> tuple[Decimal, int, str] | None:
         text = self.text
-        gap = re.compile(r"[\s\-‑)]{0,6}").match(text, position).end()
+        gap = _PERCENT_GAP_RE.match(text, position).end()
         if gap >= len(text):
             return None
         char = text[gap]
         if char in "%％‰":
-            ending = re.compile(r"ige[nmrs]?(?!\w)").match(text, gap + 1) if self.language == "de" else None
+            ending = _PERCENT_ENDING_RE.match(text, gap + 1) if self.language == "de" else None
             return self.phrases.percent[char], ending.end() if ending else gap + 1, char
         if not char.isalpha() or (gap == position and self.language != "de" and char not in "bBp"):
             return None
@@ -449,7 +467,7 @@ class QuantityReader:
             if name in self.phrases.percent:
                 return self.phrases.percent[name], end, name
         if self.language == "de":
-            word = re.compile(r"[^\W\d_]+").match(text, gap)
+            word = _LETTERS_RE.match(text, gap)
             if word and re.match(r"prozentig(?:e[nmrs]?)?$", word.group(), re.IGNORECASE):
                 return _PERCENT, word.end(), "prozent"
             if word and word.group().lower().endswith("prozent"):
@@ -470,7 +488,7 @@ class QuantityReader:
                 words.append((name, match.end()))
                 if name.endswith("."):
                     words.append((name[:-1], match.end() - 1))
-            space = re.compile(_GAP).match(self.text, match.end())
+            space = _GAP_RE.match(self.text, match.end())
             self._space_before = space.end() > space.start()
             hyphen = self.text[match.end() : match.end() + 1] in ("-", "‑")
             if hyphen:
@@ -665,7 +683,7 @@ class QuantityReader:
 
     def _currency_after(self, position: int, number: Number, behind_amount: bool = False) -> _Currency | None:
         text = self.text
-        gap = re.compile(rf"{_GAP}[-‑)\]]?\s{{0,2}}").match(text, position).end()
+        gap = _CURRENCY_GAP_RE.match(text, position).end()
         if gap >= len(text):
             return None
         char = text[gap]
@@ -675,7 +693,7 @@ class QuantityReader:
             if behind_amount:
                 return None
             # The symbol in "5 $500" belongs to the second number
-            behind = re.compile(r"\s{0,2}[(\[]?\.?\d").match(text, gap + 1)
+            behind = _NUMBER_BEHIND_RE.match(text, gap + 1)
             if behind and (self.language == "en" or not behind.group()[0].isspace()):
                 return None
             if char == "$":
@@ -692,11 +710,11 @@ class QuantityReader:
     def _currency_name(self, position: int, number: Number) -> _Currency | None:
         if not self.text[position : position + 1].isalpha():
             return None
-        symbol = re.compile(r"(?:US|R|MX|HK|NZ|AU?|CA?|S)\$(?!\s?\d)|zł|Kč|лв|DM\b|Kčs\b").match(self.text, position)
+        symbol = _COUNTRY_SYMBOL_RE.match(self.text, position)
         if symbol:
             code = "DEM" if symbol.group() == "DM" else currencies.PREFIXES.get(symbol.group().lower())
             return _Currency(code, STATED, symbol.end()) if code else None
-        if self.language == "es" and re.compile(r"UF(?!\w)").match(self.text, position):
+        if self.language == "es" and _UNIDAD_DE_FOMENTO_RE.match(self.text, position):
             return _Currency("CLF", STATED, position + 2)  # the Chilean unidad de fomento
         names, longest = _names(self.language)
         for name, end in self._word_runs(position, min(longest, 7)):
@@ -713,11 +731,11 @@ class QuantityReader:
                 shared, basis = self._shared_currency(name)
                 return _Currency(shared, basis, end)
             return _Currency(code, STATED, end)
-        word = re.compile(r"[^\W\d_]{3}(?![\w$])").match(self.text, position)
+        word = _THREE_LETTERS_RE.match(self.text, position)
         if word and word.group() == "RMB":
             return _Currency("CNY", STATED, word.end())
         if word:
-            following = re.compile(r"\s{0,2}[$€£¥]?\s?\d").match(self.text, word.end())
+            following = _AMOUNT_BEHIND_RE.match(self.text, word.end())
             code = self._code(word.group(), number)
             # In "500 CAD 600" the code belongs to the second number, unless the text puts codes behind
             if code and not (following and self.language == "en"):
@@ -805,7 +823,7 @@ class QuantityReader:
             if re.match(r"0\d\d/", self.text[number.start : number.end]):
                 number = replace(number, value=number.value / 10)  # "024/100" for .024
             return number.value, local.end() if local else number.end, "MXN" if is_mexican else None
-        thousandths = re.compile(r"\s+(cent|mil)[ée]simos?\b", re.IGNORECASE).match(self.text, number.end)
+        thousandths = _THOUSANDTHS_RE.match(self.text, number.end)
         if thousandths and number.value < 1000:
             return number.value / (100 if thousandths.group(1).lower() == "cent" else 1000), thousandths.end(), None
         if number.value >= 100:
@@ -816,7 +834,7 @@ class QuantityReader:
         return None
 
     def _minor_name(self, position: int) -> tuple[str | None, Decimal, int] | None:
-        gap = re.compile(r"[\s\-‑]{0,3}").match(self.text, position).end()
+        gap = _MINOR_GAP_RE.match(self.text, position).end()
         symbol = currencies.MINOR_SYMBOLS.get(self.text[gap : gap + 1])
         if symbol:
             return symbol[0], symbol[1], gap + 1
@@ -1163,7 +1181,7 @@ class QuantityReader:
 
     def _unit(self, position: int, number: Number) -> tuple[str, str, int] | None:
         text = self.text
-        gap = re.compile(rf"(?:[-‑]|{_GAP})").match(text, position).end()
+        gap = _UNIT_GAP_RE.match(text, position).end()
         if gap >= len(text):
             return None
         char = text[gap]
@@ -1173,7 +1191,7 @@ class QuantityReader:
             return None
         filler = re.compile(r"de\s+", re.IGNORECASE).match(text, gap) if self.language in ("es", "pt") else None
         for start in {filler.end() if filler else gap: None, gap: None}:
-            symbol = re.compile(r"[^\W\d_]+(?:[²³23](?!\d))?|[㎡㎥]").match(text, start)
+            symbol = _UNIT_SYMBOL_RE.match(text, start)
             if (
                 symbol
                 and not text[symbol.end() : symbol.end() + 1].isalnum()
@@ -1351,7 +1369,7 @@ class QuantityReader:
             self.text, first.end, second.start
         ):
             return None
-        closing = re.compile(r"\s*[)\]]").match(self.text, second.end)
+        closing = _CLOSING_BRACKET_RE.match(self.text, second.end)
         if not closing or all(first.value % part != second.value for part in (10, 100, 1000)):
             return None
         return replace(first, end=closing.end())
@@ -1367,7 +1385,7 @@ class QuantityReader:
         if index >= len(self.numbers) or self.numbers[index].start != opening.end():
             return item
         number = self.numbers[index]
-        closing = re.compile(r"\s*[)\]]").match(self.text, number.end)
+        closing = _CLOSING_BRACKET_RE.match(self.text, number.end)
         if item.kind in MEASURES:
             # "five thousand hectares (5,000 has.)", "mil pies cúbicos (1.000 PC)": the short form need not be known
             closing = closing or re.compile(r"\s*[^\W\d_]{1,4}\.?\s*[)\]]").match(self.text, number.end)
@@ -1389,7 +1407,7 @@ class QuantityReader:
         between = self.text[number.end : item.start]
         if not (1 <= len(between) <= 6 and _PAREN_BETWEEN_RE.fullmatch(between)) or not _same(number.value, item.value):
             return item
-        closing = re.compile(r"\s*[)\]]").match(self.text, item.end)
+        closing = _CLOSING_BRACKET_RE.match(self.text, item.end)
         if not closing or not number.is_formatted:
             return item
         return replace(item, start=number.start, end=closing.end())

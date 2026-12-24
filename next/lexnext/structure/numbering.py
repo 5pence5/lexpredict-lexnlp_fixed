@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import bisect
 import re
+from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
@@ -83,6 +84,11 @@ _INLINE_CLOSED = re.compile(
     r"(?:(?<=[.:;,]\s)|(?<=\w\s)(?=[b-z]\) (?:[A-Z][\w’'-]*[ ,]*){1,6}\.))"  # or after a footer
     r"(?P<id>[a-z])\)(?=[ \xa0]{1,4}[\w\"“])"
 )
+# "in the event that: a. the Term expires;" where "b." follows.
+_INLINE_DOTTED = re.compile(
+    r"(?:(?<=[.:;]\s)|(?<=; or )|(?<=; and ))(?P<id>[a-h])\.(?=[ \xa0]{1,4}[A-Za-z][\w’']*[ ,])"
+)
+_DOTTED_REACH = 4000  # characters from one such letter to the next
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
@@ -238,7 +244,13 @@ class _Collector:
                 or m["id"] in NOT_IDS
             ):
                 continue
-            line = _line_start(text, m.start()) or _after_page_number(text, m)
+            named = _after_owner(text, m)
+            line = (
+                _line_start(text, m.start())
+                or _after_page_number(text, m)
+                or named
+                or _in_square_brackets(text, m.start())
+            )
             upper = m["word"].isupper()
             rest = text[m.end() : m.end() + 60]
             if m["id"] is None:
@@ -264,6 +276,8 @@ class _Collector:
                     not upper
                     and _before(text, m.start()) not in _STOPS | {""}
                     and not _after_page_number(text, m)
+                    and not named
+                    and not _in_square_brackets(text, m.start())
                     and not _blank_line(text, m.start())
                 ):
                     continue
@@ -355,8 +369,10 @@ class _Collector:
             line = _line_start(text, m.start())
             weak = False
             value = number(m["id"]) or (0,)
-            if len(value) > 1 and m["close"]:
+            if len(value) > 1 and m["close"] and not (line and _blank_line(text, m.start())):
                 continue
+            if line and re.match(r"[;,][ \t\r]*(?:\n|$)", text[m.end() : m.end() + 20]):
+                continue  # the end of "as set out in paragraph\n5.1;"
             if not line:
                 strength = _inline_decimal(text, m, value)
                 if strength is None:
@@ -452,6 +468,37 @@ class _Collector:
                 if not self._cited(m.start()) and not _line_start(text, m.start()):
                     tag = [(style + close, value) for style, value in readings(m["id"])]
                     self.marks.append(_Mark(m.start(), m.end(), "letter", m["id"], readings=tag))
+        self._dotted_letters()
+
+    def _dotted_letters(self) -> None:
+        """Find "a." and what follows it inside a line, if at least "a." and "b." are there."""
+        text = self.text
+        places = [(m.start("id"), m["id"], True) for m in _INLINE_DOTTED.finditer(text)]
+        inline = {at for at, _, _ in places if not _line_start(text, at)}
+        if not inline:
+            return
+        for m in _LETTERED.finditer(text):
+            if m["close"] == "." and m["id"] in "bcdefgh":
+                places.append((m.start("id"), m["id"], False))
+        places.sort()
+        seen: dict[str, int] = {}  # where each letter stood last
+        firsts: list[int] = []
+        for at, letter, _ in places:
+            if letter == "a":
+                seen = {"a": at}
+                continue
+            before = seen.get(chr(ord(letter) - 1))
+            if before is None or at - before > _DOTTED_REACH:
+                continue
+            seen[letter] = at
+            if letter == "b":
+                firsts.append(before)
+            if at in inline:
+                firsts.append(at)
+        for at in firsts:
+            if at in inline and not self._cited(at):
+                tag = [(style + ".", value) for style, value in readings(text[at])]
+                self.marks.append(_Mark(at, at + 2, "letter", text[at], readings=tag))
 
 
 def _inline_decimal(
@@ -975,11 +1022,53 @@ def _finish(node: _Node, end: int) -> None:
             stack.append((kid, after.mark.start if after else stop))
 
 
+def _after_owner(text: str, m: re.Match[str]) -> bool:
+    """Whether only a name stands before it: "Acme Co., Schedule C—Depositories"."""
+    at = text.rfind("\n", 0, m.start()) + 1
+    return (
+        m.start() - at < 80
+        and re.fullmatch(r"[ \t\xa0]*(?:[A-Z][\w&]*[.,]*[ \t\xa0]+){1,4}", text[at : m.start()])
+        is not None
+        and re.match(r"[ \xa0]?[–—][ \xa0]?[A-Z]", text[m.end() : m.end() + 4]) is not None
+        and _blank_line(text, at)
+    )
+
+
+def _in_square_brackets(text: str, pos: int) -> bool:
+    """Whether a paragraph such as "[Schedule 1: Variations]" starts here."""
+    return (
+        text[pos - 1 : pos] == "["
+        and _line_start(text, pos - 1)
+        and _blank_line(text, pos - 1)
+        and re.match(r"[^\[\]\n]{1,120}\]?[ \t\r]*(?:\n|$)", text[pos : pos + 140]) is not None
+    )
+
+
 def _attachment_name(mark: _Mark) -> str:
     word = mark.word
     m = _ATTACHMENT.match(mark.text) or _PART.match(mark.text)
     ident = m["id"] if m and m["id"] else ""
     return f"{word.capitalize()} {ident}".strip()
+
+
+def _drop_page_headers(text: str, marks: list[_Mark]) -> list[_Mark]:
+    """Drop "Schedule 16: Invoicing" where it is printed again on a page and the count goes on."""
+    lines: dict[int, str] = {}
+    for i, mark in enumerate(marks):
+        if mark.kind == "attachment" and mark.line:
+            end = text.find("\n", mark.end)
+            lines[i] = text[mark.start : end if end >= 0 else len(text)][:200].strip()
+    often = {line for line, n in Counter(lines.values()).items() if n > 1 and len(line) > 14}
+    if not often:
+        return marks
+    after: int | None = None  # the first part of the next number
+    drop = set()
+    for i in range(len(marks) - 1, -1, -1):
+        if marks[i].kind == "decimal" and marks[i].line:
+            after = marks[i].number[0]
+        elif lines.get(i) in often and after is not None and after > 1:
+            drop.add(i)
+    return [mark for i, mark in enumerate(marks) if i not in drop]
 
 
 def _drop_filing_header(text: str, marks: list[_Mark]) -> list[_Mark]:
@@ -1235,7 +1324,7 @@ def _full(number_text: str, marks: Iterable[str]) -> str:
 def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
     """Work out the clauses of a plain text contract."""
     every = _Collector(text, mentions).collect()
-    marks, listed = _drop_contents(text, _drop_filing_header(text, every))
+    marks, listed = _drop_contents(text, _drop_page_headers(text, _drop_filing_header(text, every)))
     root = _Builder(text, marks).build()
     _finish(root, len(text))
     clauses: list[Clause] = []

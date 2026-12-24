@@ -8,7 +8,7 @@ from .evidence import units_needed
 from .fit import Claim, ConfidenceModel, Estimate, fit
 from .metrics import Bin, Quality, Scored, interval, quality, reliability
 from .monitor import AuditMonitor, MixChange, mix_change
-from .observations import Observation, Source, observe, split_units
+from .observations import Observation, Opinion, Source, observe, split_units
 from .review import (
     Decision,
     Review,
@@ -17,6 +17,7 @@ from .review import (
     build_reviewer,
     leave_one_type_out,
 )
+from .second import SecondOpinion, fit_second
 
 __all__ = [
     "AuditMonitor",
@@ -30,16 +31,19 @@ __all__ = [
     "MissLimit",
     "MixChange",
     "Observation",
+    "Opinion",
     "Policy",
     "Quality",
     "Review",
     "Reviewer",
     "Scored",
+    "SecondOpinion",
     "Source",
     "TypeResult",
     "build_reviewer",
     "certify",
     "fit",
+    "fit_second",
     "interval",
     "leave_one_type_out",
     "limit_missed",

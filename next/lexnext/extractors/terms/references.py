@@ -860,8 +860,10 @@ def _scopes(
     for mention in reversed(mentions):
         scope = _scope(text, mention, own, foreign, amends=amends)
         i = bisect_right(quoted, (mention.start, len(text))) - 1
-        if i >= 0 and mention.start < quoted[i][1]:
+        if mention.foreign or (i >= 0 and mention.start < quoted[i][1]):
             scope = ("external", scope[1])
+        elif mention.foreign is False and scope[0] == "external":
+            scope = ("unknown", "")
         box = mention.container
         if box is not None and id(box) in scopes and box.start > mention.start:
             outer = scopes[id(box)]

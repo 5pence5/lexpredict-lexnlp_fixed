@@ -1,6 +1,6 @@
 r"""Ask about a text file from the command line.
 
-python -m lexnext.ai lease.txt "Who pays for repairs?" --ollama qwen3:4b-instruct
+python -m lexnext.ai lease.txt "Who pays for repairs?" --ollama gemma4:e4b-it-qat
 python -m lexnext.ai lease.txt "Who pays for repairs?" --claude claude-opus-5-6 \
         --allow-send-to api.anthropic.com
 """
@@ -67,7 +67,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 
 def _show(answer: Answer) -> str:
-    lines = [f"Q: {answer.question}", f"A: {answer.text or answer.status.replace('_', ' ')}"]
+    said = answer.text or answer.status.replace("_", " ")
+    label = "A (check the text)" if answer.status == "check_the_text" else "A"
+    lines = [f"Q: {answer.question}", f"{label}: {said}"]
     lines += [f'   "{" ".join(q.text.split())}" ({q.start}-{q.end})' for q in answer.quotes]
     lines += [f"   note: {issue.message}" for issue in answer.issues]
     return "\n".join(lines)
