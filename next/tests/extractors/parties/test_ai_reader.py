@@ -12,7 +12,7 @@ from lexnext import Engine, Registry, extract
 from lexnext.ai import Destination, ModelError, Reply, Request, SendingNotAllowedError
 from lexnext.extractors.parties import extract_parties, read_parties
 from lexnext.extractors.parties.ai_reader import request_for, view_of
-from lexnext.extractors.parties.plugin import ModelPartyExtractor, PartyRecord
+from lexnext.extractors.parties.plugin import register_with_model
 
 
 @dataclass
@@ -114,8 +114,7 @@ def test_long_text_is_sent_as_its_two_ends():
 
 def test_as_an_extractor():
     registry = Registry()
-    registry.add_value("party.record", PartyRecord)
-    registry.add(ModelPartyExtractor(_Fake([_said("the hirer")])))
+    register_with_model(registry, _Fake([_said("the hirer")]))
     (party,) = extract(_TERMS, locale="en", kinds={"party"}, engine=Engine(registry))
     assert party.provenance.extractor_id == "parties.model"
     assert party.provenance.rule_id == "model_only"

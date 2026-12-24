@@ -100,3 +100,25 @@ assert len(sure) == 0  # Nobody has measured this extractor yet.
 ```
 
 Without `on_uncalibrated`, this raises an error, because filtering on a number that does not exist would hide things.
+
+## Find the parties with a model on your own machine
+
+The rules miss many parties in forms, templates and agreements between public bodies. Gemma 4 E4B, a free model of 5 GB, finds far more: 91% against 57% on 110 public contracts. Nothing leaves your machine.
+
+<!-- no-run: needs Ollama and the model -->
+```python
+from lexnext import Engine, Registry
+from lexnext.ai import Ollama
+from lexnext.core.api import load_plugins
+from lexnext.extractors.parties.plugin import register_with_model
+
+registry = Registry()
+load_plugins(registry, skip={"extractors.parties"})
+register_with_model(registry, Ollama("gemma4:e4b"))
+result = Engine(registry).extract(text, locale="en")
+check_first = [
+    party for party in result.of_kind("party") if party.provenance.rule_id == "model_only"
+]
+```
+
+[How well each way works, and faster settings](../lexnext/extractors/parties/README.md#choose-how-to-find-the-parties).
