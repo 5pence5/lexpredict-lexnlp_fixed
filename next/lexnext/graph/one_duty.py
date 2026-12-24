@@ -13,9 +13,12 @@ away instead of giving one.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass, field
+from functools import cached_property
+from itertools import accumulate
 from math import log
 from typing import Final
 
@@ -325,6 +328,8 @@ class _Duty:
     said: str
     act: str
     home: tuple[str, ...]
+    place: int = field(default=0)
+    """Its number in the list of duties, which is in the order of the text."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -340,7 +345,8 @@ class _Failure:
     """The stem of what was not done: "submit" in "failed to submit a report"."""
 
 
-type _Found = tuple[Iterable[_Duty], float]
+type _Found = tuple[Sequence[_Duty], float]
+type _Fits = Callable[[_Duty], bool]
 
 
 def read_named(facts: Facts, parties: Parties, bound: Mapping[str, Iterable[str]]) -> list[Named]:
@@ -351,11 +357,36 @@ def read_named(facts: Facts, parties: Parties, bound: Mapping[str, Iterable[str]
     return _Reader(facts, parties, bound).read()
 
 
+class _Homes:
+    """Tells which clauses hold a place, without a look at every clause."""
+
+    def __init__(self, facts: Facts) -> None:
+        self._cuts = sorted({at for c in facts.clauses for at in (c.start, c.end)})
+        opened: defaultdict[int, list[tuple[int, int, str]]] = defaultdict(list)
+        closed: defaultdict[int, list[tuple[int, int, str]]] = defaultdict(list)
+        for order, c in enumerate(facts.clauses):
+            if c.start < c.end:
+                clause = (c.start - c.end, order, c.id)
+                opened[c.start].append(clause)
+                closed[c.end].append(clause)
+        self._held: list[tuple[str, ...]] = []
+        holding: set[tuple[int, int, str]] = set()
+        for cut in self._cuts:
+            holding.difference_update(closed[cut])
+            holding.update(opened[cut])
+            self._held.append(tuple(name for _, _, name in sorted(holding)))
+
+    def at(self, position: int) -> tuple[str, ...]:
+        """Return the clauses that hold a position, the largest first."""
+        k = bisect_right(self._cuts, position) - 1
+        return self._held[k] if k >= 0 else ()
+
+
 class _Reader:
     def __init__(self, facts: Facts, parties: Parties, bound: Mapping[str, Iterable[str]]) -> None:
         self.facts, self.parties, self.text = facts, parties, facts.text
         self.names = {w for name in parties.names for w in content(name)}
-        self.homes = sorted(facts.clauses, key=lambda c: c.start - c.end)
+        self.homes = _Homes(facts)
         self.duties = [
             _Duty(
                 norm,
@@ -369,17 +400,27 @@ class _Reader:
             if can_fail(norm.kind, self.says(norm.range), self.says(norm.action or norm.range))
             and not self.follows(norm)
         ]
+        for place, d in enumerate(self.duties):
+            d.place = place
+        self.starts = [d.norm.start for d in self.duties]
+        self.reach = [*accumulate((d.norm.end for d in self.duties), max)]
+        """How far the duties up to each one reach."""
+        self.inside: defaultdict[str, list[_Duty]] = defaultdict(list)
+        """The duties in each clause."""
+        for d in self.duties:
+            for home in d.home:
+                self.inside[home].append(d)
         self.bearers = {
             w for d in self.duties if d.norm.bearer for w in content(self.says(d.norm.bearer))
         }
         self.counts: Counter[str] = Counter(w for d in self.duties for w in d.words)
         self.weights = {w: self.weight(w) for w in self.counts}
-        self.sizes = {d.norm.id: sum(self.weights[w] for w in d.words) for d in self.duties}
-        self.using: defaultdict[str, set[str]] = defaultdict(set)
-        """The ids of the duties that use each word."""
+        self.sizes = [sum(self.weights[w] for w in d.words) for d in self.duties]
+        self.using: defaultdict[str, set[int]] = defaultdict(set)
+        """The places of the duties that use each word."""
         for d in self.duties:
             for w in d.words:
-                self.using[w].add(d.norm.id)
+                self.using[w].add(d.place)
 
     def says(self, where: Range) -> str:
         return self.text[where[0] : where[1]]
@@ -402,7 +443,7 @@ class _Reader:
 
     def home(self, position: int) -> tuple[str, ...]:
         """Return the clauses that hold a position, the largest first."""
-        return tuple(c.id for c in self.homes if c.start <= position < c.end)
+        return self.homes.at(position)
 
     def weight(self, word: str) -> float:
         """How much a word tells one duty of this contract from another."""
@@ -518,36 +559,61 @@ class _Reader:
         blamed = set(who.parties) if not who.generic else set()
         if one.how == "same":
             return self.just_stated(blamed, a, b)
-        fits = [
-            d for d in self.duties
-            if not d.norm.start <= a < d.norm.end
-            and (not blamed or blamed & set(d.who) or (not d.who and self.unnamed(d, blamed, a, b)))
-        ]  # fmt: skip
+
+        def fits(d: _Duty) -> bool:
+            """Whether this can be a failure of a duty, going by who and where."""
+            if d.norm.start <= a < d.norm.end:
+                return False
+            if blamed and not (
+                self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)
+            ):
+                return False
+            if one.how == "not_done" and not blamed:
+                return self.may_be(d, sentence, a, b)
+            if one.how == "banned":
+                return d.norm.kind == "prohibition" or _ONLY.search(d.act) is not None
+            return True
+
         if one.how == "unpaid":
             return self.unpaid(fits, a, one.what)
-        if one.how == "not_done" and not blamed:
-            fits = [d for d in fits if self.may_be(d, sentence, a, b)]
+        among: list[_Duty] | None = None  # the duties of a clause that is named
         if one.how == "banned":
-            bans = [d for d in self.duties if d.norm.kind == "prohibition"]
-            if any(d.norm.start <= a < d.norm.end for d in bans):
+            if any(d.norm.kind == "prohibition" for d in self.around(a)):
                 return None  # it says what is banned, not what follows
-            fits = [d for d in fits if d in bans or re.search(r"\bonly\b", d.act)]
         else:
             named = self.in_named_clause(fits, a, b, sentence[1])
             if named is not None:
-                fits, plain = named
+                among, plain = named
                 if plain:
-                    return (fits, 0.85) if 0 < len(fits) <= _MOST_NAMED else None
+                    return (among, 0.85) if 0 < len(among) <= _MOST_NAMED else None
             elif one.how == "broken" and _CITED.search(one.what):
                 return None
-        return self.by_words(fits, bool(blamed), a, one)
+        return self.by_words(fits, among, bool(blamed), a, one)
+
+    def around(self, at: int) -> Iterator[_Duty]:
+        """Yield the duties whose words hold a place, the last first."""
+        for place in range(bisect_right(self.starts, at) - 1, -1, -1):
+            if self.reach[place] <= at:
+                return
+            if self.duties[place].norm.end > at:
+                yield self.duties[place]
+
+    def last_before(self, at: int, fits: _Fits) -> _Duty | None:
+        """Return the last duty that fits and ends shortly before a place."""
+        for place in range(bisect_right(self.starts, at) - 1, -1, -1):
+            if at - self.reach[place] >= _SHORTLY:
+                return None
+            duty = self.duties[place]
+            if 0 <= at - duty.norm.end < _SHORTLY and fits(duty):
+                return duty
+        return None
 
     def just_stated(self, blamed: set[str], a: int, b: int) -> _Found | None:
         """Return the duty that "failure to do so" is about: the last one before it."""
-        before = [d for d in self.duties if d.norm.start < a - 20 and not self.fails(d, a)]
-        if not before:
+        before = range(bisect_left(self.starts, a - 20) - 1, -1, -1)
+        last = next((d for k in before if not self.fails(d := self.duties[k], a)), None)
+        if last is None:
             return None
-        last = before[-1]
         gap = self.text[min(last.norm.end, a) : a]  # a duty may run on past the failure
         stops = len(re.findall(r"[.;](?=\s)", gap))
         if _OR_ELSE.match(self.text, a, b):
@@ -564,7 +630,7 @@ class _Reader:
         return told is not None and duty.norm.end > at
 
     def in_named_clause(
-        self, fits: list[_Duty], a: int, b: int, end: int
+        self, fits: _Fits, a: int, b: int, end: int
     ) -> tuple[list[_Duty], bool] | None:
         """Return the duties of a clause that is named, and whether nothing else is said."""
         cited = _CITED.search(self.text, a, min(end, b + 60))
@@ -573,17 +639,22 @@ class _Reader:
             if not home or not _THIS_PART.search(self.text, a, min(end, b + 20)):
                 return None
             inner = {home[-1], home[-2]} if len(home) > 2 else {home[-1]}
-            return [d for d in fits if inner & set(d.home)], True
+            return self.of_clauses(inner, fits), True
         lead = self.text[a : cited.start()]
         if not _UNDER.search(lead):
             return None
         first, last = cited.start() - 2, cited.end() + 6
         places = {t for r in self.facts.references if first <= r.start < last for t in r.targets}
-        named = [d for d in fits if places & set(d.home)]
+        named = self.of_clauses(places, fits)
         if not named:
             return None
         plain = not content(lead, self.names) - _LOOSE and len(named) <= _MOST_NAMED
         return named, plain
+
+    def of_clauses(self, clauses: Iterable[str], fits: _Fits) -> list[_Duty]:
+        """Return the duties in some clauses that fit, in the order of the text."""
+        found = {d.place for c in clauses for d in self.inside.get(c, ())}
+        return [d for k in sorted(found) if fits(d := self.duties[k])]
 
     def unnamed(self, duty: _Duty, blamed: set[str], a: int, b: int) -> bool:
         """Whether nothing shows that a duty with no known party is another's than who failed."""
@@ -608,8 +679,13 @@ class _Reader:
             return False  # it is said of somebody else who has duties
         return not subject or bool(subject & (bearer | duty.words))
 
-    def by_words(self, fits: list[_Duty], blames: bool, at: int, one: _Failure) -> _Found | None:
-        """Find the duties that share the words for what was not done."""
+    def by_words(
+        self, fits: _Fits, among: list[_Duty] | None, blames: bool, at: int, one: _Failure
+    ) -> _Found | None:
+        """Find the duties that share the words for what was not done.
+
+        ``among`` holds the only duties to look at, or ``None`` for all.
+        """
         words = content(one.what, self.names)
         firm = words - _LOOSE
         if not firm:
@@ -617,18 +693,24 @@ class _Reader:
         weights = {w: self.weights.get(w) or self.weight(w) for w in words}
         total = sum(weights.values())
         home = self.home(at)
-        last = next((d for d in reversed(fits) if 0 <= at - d.norm.end < 300), None)
         likely = self.sharing(weights, _SHARE * total)
+        if among is None:
+            last = self.last_before(at, fits)
+        else:
+            last = next((d for d in reversed(among) if 0 <= at - d.norm.end < _SHORTLY), None)
+            likely &= {d.place for d in among}
+        if last is not None:
+            likely.add(last.place)
         scored: list[tuple[float, _Duty]] = []
-        for duty in fits:
-            if (duty.norm.id not in likely and duty is not last) or not firm & duty.words:
+        for duty in map(self.duties.__getitem__, sorted(likely)):
+            if firm.isdisjoint(duty.words) or (among is None and not fits(duty)):
                 continue
             got = sum(weights[w] for w in words & duty.words) + sum(
                 0.6 * weights[w] for w in words - duty.words if duty.words & NEAR.get(w, _NONE)
             )
             if one.verb and not self.same_act(one.verb, duty) and got < 0.8 * total:
                 continue
-            size = self.sizes[duty.norm.id] or 1.0
+            size = self.sizes[duty.place] or 1.0
             score = got / total + 0.25 * min(1.0, got / size)
             score += 0.2 if duty is last and got > 0.3 * total else 0.0
             if self.together(duty.home, home):
@@ -642,13 +724,13 @@ class _Reader:
         chosen = [d for s, d in scored if s >= best - 0.05]
         return chosen[:4], round(min(best, 1.5) / 1.5, 3)
 
-    def sharing(self, weights: Mapping[str, float], least: float) -> set[str]:
-        """Return the ids of all duties whose shared words can weigh ``least``, and maybe others.
+    def sharing(self, weights: Mapping[str, float], least: float) -> set[int]:
+        """Return the places of all duties whose shared words can weigh ``least``, and maybe others.
 
         Words that most duties use weigh little. A duty that shares only the lightest words, up
         to that weight, is out, so a long contract needs no look at every duty for every failure.
         """
-        passed, out = 0.0, set[str]()
+        passed, out = 0.0, set[int]()
         for word in sorted(weights, key=lambda w: (weights[w], w)):
             passed += weights[word]
             if passed >= least:
@@ -661,15 +743,21 @@ class _Reader:
             return True
         return verb in _GIVING and bool(_GIVING & duty.words)
 
-    def unpaid(self, fits: list[_Duty], at: int, what: str) -> _Found | None:
-        """Find the payments that a failure to pay is about."""
-        pays = [
-            d for d in fits
+    @cached_property
+    def payments(self) -> list[_Duty]:
+        """The duties to pay that "any late payment" can mean."""
+        return [
+            d
+            for d in self.duties
             if d.norm.kind == "obligation"
             and (PAYS.search(d.act) or _TO_BE_PAID.search(d.said))
             and not _OTHER_SUM.search(d.said)
             and not _UNPAID.search(self.text, max(0, d.norm.start - 120), d.norm.end)
-        ]  # fmt: skip
+        ]
+
+    def unpaid(self, fits: _Fits, at: int, what: str) -> _Found | None:
+        """Find the payments that a failure to pay is about."""
+        pays = [d for d in self.payments if fits(d)]
         home = self.home(at)
         goods = _GOODS.search(what)
         firm = content(goods[0], self.names) - _LOOSE - _PAY_WORDS if goods else set()
@@ -720,6 +808,8 @@ _TOO_LONG: Final = 6000  # characters; what is longer is a table or a list, not 
 _MOST_NAMED: Final = 30  # duties; a longer clause is a whole contract, not a set of duties
 _NEXT: Final = 250
 _NEAR: Final = 80
+_SHORTLY: Final = 300
+_ONLY: Final = re.compile(r"\bonly\b")
 _VERB: Final = re.compile(r"\W*(?:\w+ly\s+)?([a-z]+)", re.I)
 _SUM_FOLLOWS: Final = re.compile(r"\b(?:pay|remit|make|payments?|paid)$", re.I)
 _CHOICE: Final = re.compile(r"\b(?:if|when|where|unless)\b", re.I)

@@ -133,7 +133,8 @@ class Parties:
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
         out: list[tuple[int, int, str]] = []
-        for s, e, party in self._mentions[bisect_left(self._mentions, (start,)) :]:
+        for k in range(bisect_left(self._mentions, (start,)), len(self._mentions)):
+            s, e, party = self._mentions[k]
             if s >= end:
                 break
             if e <= end and not self._possessive(e, end) and not self._part(e, end):

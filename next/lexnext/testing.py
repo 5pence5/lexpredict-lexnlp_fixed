@@ -9,9 +9,11 @@ Example:
 
 from __future__ import annotations
 
+import gc
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from functools import partial
 from typing import Final
 
@@ -138,13 +140,30 @@ def _now() -> float:
     return time.process_time()
 
 
+@contextmanager
+def _no_collection() -> Iterator[None]:
+    """Keep the garbage collector out of a timed run.
+
+    It looks through all that the process holds. After many tests that takes longer than a
+    short run, and it falls into the runs on long texts.
+    """
+    was_on = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was_on:
+            gc.enable()
+
+
 def _seconds(engine: Engine, extractor: Extractor, text: str, locale: str) -> float:
     best = float("inf")
     for _ in range(3):
         document = Document(text)
-        begin = _now()
-        engine.extract(document, locale=locale, extractors=[extractor.spec.id])
-        best = min(best, _now() - begin)
+        with _no_collection():
+            begin = _now()
+            engine.extract(document, locale=locale, extractors=[extractor.spec.id])
+            best = min(best, _now() - begin)
         if best > 1:
             break
     return best
@@ -225,9 +244,10 @@ def check_hostile(
     patterns = {**_HOSTILE, **{f"extra pattern {i}": text for i, text in enumerate(extra)}}
 
     def timed(text: str) -> float:
-        begin = _now()
-        engine.extract(text, locale=where, extractors=[extractor.spec.id])
-        return _now() - begin
+        with _no_collection():
+            begin = _now()
+            engine.extract(text, locale=where, extractors=[extractor.spec.id])
+            return _now() - begin
 
     def repeated(start: str, unit: str, length: int) -> float:
         return timed(start + unit * (length // len(unit)) + " x")
