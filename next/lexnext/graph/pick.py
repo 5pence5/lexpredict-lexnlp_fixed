@@ -38,6 +38,7 @@ from .wants import (
     DEFINED,
     FAILS,
     FORBIDS,
+    FREE_EXIT,
     REMEDY,
     SUBJECTS,
     WANTS,
@@ -67,11 +68,12 @@ _IN_TITLE: Final = 0.6
 _NEAR_TITLE: Final = 0.4
 _OFF_SUBJECT: Final = 0.7
 _WHERE_SUBJECT: Final = 1.8
-_LEAST: Final = 0.6
+_LEAST: Final = 0.55
 _LEAST_BESIDE: Final = 0.34
 _NEAR_BEST: Final = 0.45
 _LONG: Final = 700
 _HEADING: Final = 60
+_BESIDE: Final = 0.25
 _FITS: Final = 0.5
 _EARLY: Final = frozenset({"parties", "date"})
 _CAN_END: Final = re.compile(r"\b(?:notice|warning|who can|can (?:we|i|he|she|they))\b", re.I)
@@ -199,8 +201,10 @@ class FactPicker:
             if score < _NEAR_BEST * best or len(out) >= most:
                 break
             s = self._sentences[index]
-            span = self._whole(index)
-            if any(p.start <= span.start and span.end <= p.end for p in out):
+            span = self._whole(index, any_line=kind == "parties")
+            if not ask.wants and not ask.terms:
+                span = self._around(index, span)
+            if any(p.start < span.end and span.start < p.end for p in out):
                 continue
             out.append(
                 PickedFact(
@@ -208,17 +212,19 @@ class FactPicker:
                     start=span.start,
                     end=span.end,
                     text=self._text[span.start : span.end],
-                    says=_says(self._text[span.start : span.end], self._facts(index, span)),
+                    says=_says(self._text[span.start : span.end], self._facts(span)),
                     clause=s.clause,
                     score=round(score, 4),
                 )
             )
         return tuple(out)
 
-    def _facts(self, index: int, span: Span) -> list[Fact]:
+    def _facts(self, span: Span) -> list[Fact]:
         """The facts of a sentence and of the lines that finish it, each once."""  # noqa: D401
         found: dict[tuple[str, int, int], Fact] = {}
-        for s in self._sentences[index:]:
+        for s in self._sentences:
+            if s.span.end <= span.start:
+                continue
             if s.span.start >= span.end:
                 break
             for f in s.facts:
@@ -228,7 +234,7 @@ class FactPicker:
                     found[f.kind, f.start, f.end] = f
         return list(found.values())
 
-    def _whole(self, index: int) -> Span:
+    def _whole(self, index: int, *, any_line: bool = False) -> Span:
         """The sentence with the lines that finish it, such as the items after a colon."""  # noqa: D401
         first = self._sentences[index].span
         end = first.end
@@ -237,11 +243,22 @@ class FactPicker:
             if s.first or s.span.end - first.start > _LONG:
                 break
             last = self._text[first.start : end].rstrip()[-1:]
-            follows = s.text[:1].islower() or (opened and _ITEM.match(s.text))
+            follows = s.text[:1].islower() or (opened and (any_line or _ITEM.match(s.text)))
             if not (follows if last not in ".?!" or opened else False):
                 break
             end = s.span.end
         return Span(first.start, end)
+
+    def _around(self, index: int, span: Span) -> Span:
+        """Return the whole paragraph: exceptions and limits often stand beside the answer."""
+        piece = self._sentences[index].piece
+        first = last = index
+        while first and self._sentences[first - 1].piece == piece:
+            first -= 1
+        while last + 1 < len(self._sentences) and self._sentences[last + 1].piece == piece:
+            last += 1
+        end = max(span.end, self._sentences[last].span.end)
+        return Span(self._sentences[first].span.start, end)
 
     # -- scoring ---------------------------------------------------------------
 
@@ -254,10 +271,15 @@ class FactPicker:
         near = self._search.scores(self._text, spans, ask.text)
         top = max(near, default=0.0) or 1.0
         shared = [self._shared(ask, s) for s in self._sentences]
+        beside: dict[int, float] = {}
+        for value, s in zip(shared, self._sentences, strict=True):
+            beside[s.piece] = max(beside.get(s.piece, 0.0), value)
         out: list[tuple[float, int, str]] = []
         for index, s in enumerate(self._sentences):
             searched = near[index] / top
-            score, kind = self._score(ask, s, shared[index], searched)
+            score, kind = self._score(
+                ask, s, (1 - _BESIDE) * shared[index] + _BESIDE * beside[s.piece], searched
+            )
             if score >= _LEAST_BESIDE:
                 out.append((score, index, kind))
         return sorted(out, key=lambda x: (-x[0], x[1]))
@@ -331,7 +353,9 @@ class FactPicker:
         if want.titles.search(s.path):
             score += 0.1
         if want.wrong.search(s.plain):
-            score -= 0.25
+            # A right to end for breach is no right to end without a reason.
+            free = want.name != "notice" or FREE_EXIT.search(s.plain)
+            score -= 0.25 if free else 0.45
         if want.name in _EARLY:
             score += 0.3 * max(0.0, 1 - s.span.start / max(6000, 0.2 * len(self._text)))
         return score if score >= _FITS else 0.0

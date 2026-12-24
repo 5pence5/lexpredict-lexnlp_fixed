@@ -55,6 +55,7 @@ WANTS: Final = (
             |\bon\s+(?:each|either)\s+side\s+of\b
             |\bwho\s+(?:signed|issued|are\s+we\s+dealing)\b|\bwho(?:'s|\s+is|\s+are)\s+signing\b
             |\b(?:which|what)\s+(?:\w+\s+){0,3}(?:compan(?:y|ies)|organi[sz]ations?|bod(?:y|ies)|sides|people|parties)\b.{0,40}\b(?:signed|in\s+this|between|with|called|part\s+of)\b
+            |\b(?:who|which)\b.{0,90}\b(?:called|abbreviations?|nicknames?|names\s+(?:are|do|does|is))\b
             |\bnames?\s+of\s+(?:both|the|each|all|everyone|\w+er\b)|\b(?:short|defined)\s+names?\b
             |\bwho(?:'s|\s+is)\s+\w+ing\b.{0,60}\band\s+who(?:'s|\s+is)?\b
             |\bwho(?:'s|\s+is)\s+the\s+\w+\s+and\s+who(?:'s|\s+is)\s+the\b|\bwho\s+are\s+they\b|\btwo\s+sides\b|\bnames?\s+(?:of|\+)\s+(?:everyone|defined)
@@ -74,7 +75,7 @@ WANTS: Final = (
     Want(
         "date",
         _pattern(
-            r"""\bdates?\b.{0,20}\b(?:of|on|for)\s+(?:the\s+|this\s+)?(?:contract|agreement|lease|deed|document|warrant|licen[cs]e|deal)\b
+            r"""\bdates?\b.{0,20}\b(?:of|on|for)\s+(?:the\s+|this\s+)?(?:\w+\s+){0,2}(?:contract|agreement|lease|deed|document|warrant|licen[cs]e|deal)\b
             |\b(?:start|effective|commencement|signing|signature|contract|agreement|issue)\s+dates?\b|\beffective\s+(?:from|when|as\s+of)\b
             |\bwhen\s+(?:was|were|is)\s+(?:this|the|it)\b.{0,40}\b(?:signed|dated|made|entered|agreed|issued|drawn)\b
             |\bwhen\s+(?:does|did|do|is|will)\s+(?:this|the|it|our|my)\b.{0,40}\b(?:start|begin|kick|take\s+effect|come\s+into|commence|effective|in\s+force|date\s+from)\b
@@ -89,7 +90,7 @@ WANTS: Final = (
             r"""\b(?:made|dated|entered\s+into|executed)\s+(?:and\s+\w+\s+(?:into\s+)?)?(?:on|as\s+of|this|the|effective|\[|\d|_)
             |\b(?:shall|will|does)\s+(?:take\s+effect|come\s+into\s+(?:force|effect))\b
             |["“](?:the\s+)?(?:effective|commencement|start)\s+date["”]\s*(?:\)|(?:shall\s+)?means?|is\b)|\b(?:effective|commencement|start|issue|exercise)\s+date\s*:
-            |^\W*date\s*:|\bAGREEMENT\s+\d{1,2}[./]\d{1,2}[./]\d{2}|\bwith\s+effect\s+from\b|\bis\s+dated\b"""
+            |^\W*date\s*:|\bdated\b.{0,40}\bas\s+of\b|\bAGREEMENT\s+\d{1,2}[./]\d{1,2}[./]\d{2}|\bwith\s+effect\s+from\b|\bis\s+dated\b"""
         ),
         unless=_pattern(
             r"""\b(?:pay|paid|payment|rent|premium|notice\s+(?:given|served)|what\s+must|do\s+within|within\s+\w+\s+(?:days|months?|weeks?)\s+of|after\s+the\s+date)\b"""
@@ -122,7 +123,7 @@ WANTS: Final = (
         ),
         sure=_pattern(
             r"""\bgoverned\s+(?:by|in|under)\b.{0,160}\blaws?\b|\bgoverning\s+law\b|\b(?:exclusive|submits?\b.{0,40}|courts?\b.{0,60})\s*\bjurisdiction\b
-            |\b(?:referred|submitted|settled|resolved|determined)\b.{0,60}\barbitrat\w+|\bdeals?\s+with\b.{0,30}\bdisputes?\b|^\W*the\s+tribunal\s*:|\blaws?\s+of\s+(?:the\s+)?(?:State|England|Scotland)\b.{0,60}\b(?:govern|apply)"""
+            |\b(?:referred|submitted|settled|resolved|determined)\b.{0,60}\barbitrat\w+|\bdeals?\s+with\b.{0,30}\bdisputes?\b|^\W*the\s+tribunal\s*:|\blaws?\s+of\s+(?:the\s+)?(?:State|England|Scotland)\b.{0,60}\b(?:govern|apply)|\b(?:construed|interpreted)\b.{0,40}\b(?:under|by|with)\s+the\s+laws?\s+of\b"""
         ),
         unless=_pattern(
             r"\b(?:break|breaks|comply|complies|obey|legal\s+fees|court\s+order|settle\s+a|how\s+long|up\s+to\s+what|without\s+asking|enforce|make\s+them)\b"
@@ -149,22 +150,22 @@ WANTS: Final = (
         ),
         _pattern(
             r"""\binterest\b.{0,200}\b(?:rate|per\s*cent|accrue\w*|overdue|late|unpaid|due|payable|annum|compounded|charged?|base)\b
-            |\b(?:rate|per\s*cent|late|overdue)\b.{0,120}\binterest\b|\binterest\b.{0,80}%|\b(?:late|overdue|unpaid)\b.{0,100}\b(?:charge|fee|penalty)\b
+            |\b(?:rate|per\s*cent|late|overdue)\b.{0,120}\binterest\b|\binterest\b.{0,80}%|\b(?:late|overdue|unpaid)\b.{0,100}\b(?:charges?|fees?|penalt\w+)\b
             |\bLate\s+Payment\s+of\s+Commercial\s+Debts|\bfails?\s+to\s+(?:pay|make)\b.{0,260}\b(?:daily\s+rate|base\s+rate|per\s*cent)"""
         ),
         sure=_pattern(
-            r"""\b(?:pay|charge|claim|bear|accrue|payable|entitled\s+to)\b.{0,60}\binterest\b|\binterest\s+(?:rate|shall|will|at|on|accru\w+|payable|is)\b|\bLate\s+Payment\s+of\s+Commercial\s+Debts"""
+            r"""\b(?:pay|charge|claim|bear|accrue|payable|entitled\s+to)\b.{0,60}\binterest\b|\binterest\s+(?:rate|shall|will|at|on|accru\w+|payable|is)\b|\blate\s+(?:payment\s+)?(?:charges?|fees?)\b|\bLate\s+Payment\s+of\s+Commercial\s+Debts"""
         ),
         kinds=("clause.interest", "percent"),
         titles=_pattern(r"\b(?:interest|late|payment)\b"),
         wrong=_pattern(
-            r"\b(?:right,?\s+title|title\s+(?:and|or)\s+interest|security\s+interest|interests?\s+(?:in|of)\b|best\s+interests?|conflicts?\s+of)\b"
+            r"\b(?:right,?\s+title|title\s+(?:and|or)\s+interest|security\s+interest|interests?\s+(?:in|of)\b|best\s+interests?|conflicts?\s+of|no\s+interest|swap|currency)\b"
         ),
     ),
     Want(
         "cap",
         _pattern(
-            r"""\b(?:cap|limit|ceiling|maximum|upper|most|max|worst-case)\w*\b.{0,90}\b(?:liab\w+|damages|owe|pay\s*(?:ing\s*)?out|have\s+to\s+pay|claim|compensation|on\s+the\s+hook|lose|exposure|responsib\w+|sued)\b
+            r"""\b(?:cap|limit|ceiling|maximum|upper|most|max|worst-case)\w*\b.{0,90}\b(?:liab\w+|damages|owe|pay\s*(?:ing\s*)?out|have\s+to\s+pay|claim|compensation|on\s+the\s+hook|lose|exposure|responsib\w+|sued|get\s+back)\b
             |\b(?:liab\w+|damages|exposure|compensation)\b.{0,40}\b(?:cap(?:ped)?|limit\w*|ceiling|maximum)\b"""
         ),
         _pattern(
@@ -173,7 +174,7 @@ WANTS: Final = (
         ),
         sure=_pattern(
             r"""\b(?:aggregate|total|maximum|entire|cumulative|overall|limit\s+(?:of|on))\s+(?:\w+\s+){0,3}(?:liab\w+|damages)\b
-            |\bliab\w+\b.{0,160}\b(?:not|no\s+event|never)\b.{0,20}\bexceed\b|\bliab\w+\b.{0,60}(?<!not\s)(?<!without\s)\b(?:limited\s+to|capped)\b"""
+            |\bliab\w+\b.{0,160}\b(?:not|no\s+event|never)\b.{0,20}\bexceed\b|\bliab\w+\b.{0,60}(?<!not\s)(?<!without\s)\b(?:limited\s+to|capped)\b|\bliability\b.{0,120}\bstrictly\s+limited\b"""
         ),
         kinds=("payment.cap", "clause.limitation_of_liability"),
         titles=_pattern(r"\b(?:liabilit\w+|limitation)\b"),
@@ -186,7 +187,7 @@ WANTS: Final = (
         _pattern(
             r"""\b(?:end|cancel|terminat\w+|leave|quit|move\s+out|let\s+(?:me|us|him|her|them)\s+go|walk\s+away|pull\s+(?:out|the\s+plug)|back\s+out|get\s+out|drop|stop|exit|give\s+up|bring\b.{0,20}\bend|change\s+(?:his|her|my|our|their)\s+mind)\b
               .{0,90}\b(?:without|no\s+(?:reason|fault|cause)|nobody|no\s+one|nothing\s+wrong|done\s+(?:any|some)thing\s+wrong|convenience|any\s*time|whenever|notice|warning|weeks'|months'|early|just|reason|fault|how\s+long)\b
-            |\b(?:without|no)[\s-](?:cause|fault)\b|\b(?:no-fault|convenience)\b|\bbreak\s+(?:clause|right|option)\b|\bwalk-?\s?away\s+right
+            |\b(?:without|no)[\s-](?:cause|fault)\b|\b(?:no-fault|convenience)\b|\b(?:nobody|no\s+one|neither)\b.{0,30}\b(?:wrong|fault)\b.{0,60}\b(?:out|end|leave|cancel|stop)\b|\b(?:way\s+out|out)\b.{0,60}\b(?:nobody|no\s+one|nothing\s+wrong)\b|\bbreak\s+(?:clause|right|option)\b|\bwalk-?\s?away\s+right
             |\bhow\s+much\s+(?:notice|warning)\b.{0,60}\b(?:end|cancel|leave|move\s+out|terminat\w+|quit|drop|stop)\b
             |\bnotice\b.{0,30}\b(?:to\s+|for\s+)?(?:end|ending|cancel|leave|terminat\w+|quit)\b
             |\bwho\s+can\s+(?:end|cancel|terminate|stop)\b|\bcan\s+(?:we|i|he|she|they|either|you|the\s+\w+)\s+(?:\w+\s+){0,2}(?:end|cancel|terminate|walk)\b"""
@@ -197,13 +198,13 @@ WANTS: Final = (
         ),
         sure=_pattern(
             r"""\b(?:may|entitled\s+to|right\s+to|can|be)\b.{0,40}\b(?:terminate[ds]?|cancel(?:led)?|withdraw|revoke|end)\b.{0,200}\b(?:notice|without\s+cause|any\s+time|convenience|any\s+reason)\b
-            |\b(?:notice|any\s+time)\b.{0,60}\b(?:terminate|cancel)\b|\b(?:expiry|termination)\b.{0,60}\bnotice\s+(?:given\s+)?(?:by|to)\b|\bfor\s+convenience\b|\bat\s+any\s+time\s+upon\s+notice\b|\bbreak\s+notice\b|\bnotice\b.{0,40}\bto\s+(?:terminate|end|leave)\b|\bat[\s-]will\b"""
+            |\b(?:notice|any\s+time)\b.{0,60}\b(?:terminate|cancel)\b|\b(?:expiry|termination)\b.{0,60}\bnotice\s+(?:given\s+)?(?:by|to)\b|\bfor\s+convenience\b|\bunless\s+(?:sooner\s+)?cancell?ed\b|\bat\s+any\s+time\s+upon\s+notice\b|\bbreak\s+notice\b|\bnotice\b.{0,40}\bto\s+(?:terminate|end|leave)\b|\bat[\s-]will\b"""
         ),
         kinds=("clause.termination", "permission", "deadline"),
         titles=_pattern(r"\b(?:terminat\w+|cancel\w*|break|withdraw\w*|expiry)\b"),
         wrong=_pattern(
             r"""\b(?:breach|default|insolven\w*|bankrupt\w*|fails?|failure|winding|for\s+cause|liquidat\w*|misconduct|material\s+adverse)\b
-            |\bautomatically\b|\b(?:following|upon|on|after)\s+(?:the\s+)?(?:expiry|termination)\s+(?:or|of|for)\b|\bexercise\s+of\s+the\s+purchase|\bgrounds\b|\bincrease\b|\bcaptions\b|\bheadings\b|\bseverance\b"""
+            |\bautomatically\b|\b(?:following|upon|on|after)\s+(?:the\s+)?(?:expiry|termination)\s+(?:or|of|for)\b|\bexercise\s+of\s+the\s+purchase|\bif\s+(?:the\s+other|either|any|such|a)\s+party\b|\bin\s+the\s+event\s+(?:that|of)\b|\bforce\s+majeure\b|\bdissol\w*|\bgrounds\b|\bincrease\b|\bcaptions\b|\bheadings\b|\bseverance\b"""
         ),
     ),
     Want(
@@ -213,7 +214,7 @@ WANTS: Final = (
             |\bhow\s+long\s+(?:is|does|do|are|will|have)\b.{0,30}\b(?:agreement|contract|lease|licen[cs]e|deal|use\s+it)\b
             |\b(?:end|expiry|expiration|finish)\s+date\b|\bdoes\b.{0,30}\b(?:expire|run\s+out|lapse)\b
             |\bwhen\s+(?:does|do|is|will|did)\b.{0,50}\b(?:end|ends|expire|run\s+out|finish(?:ed)?|stop|lapse|over)\b
-            |\b(?:length|duration|term)\s+(?:of|\?)|\bjust\s+keep\s+(?:going|running)\b|\bcontract\s+(?:length|term|duration)\b|^\W*(?:term|duration)\W*$|\bset\s+number\s+of\s+years\b|\bfor\s+\d+\s+months\b.{0,20}\bor\b"""
+            |\b(?:length|duration|term)\s+(?:of|\?)|\buntil\s+when\b|\bhow\s+many\s+(?:years|months)\s+(?:does|do|is|will)\b|\bjust\s+keep\s+(?:going|running)\b|\bcontract\s+(?:length|term|duration)\b|^\W*(?:term|duration)\W*$|\bset\s+number\s+of\s+years\b|\bfor\s+\d+\s+months\b.{0,20}\bor\b"""
         ),
         _pattern(
             rf"""\b{_AGREEMENT}\b.{{0,100}}?\b(?:expires?|expiry|terminates?|continues?|remains?\s+in|in\s+(?:full\s+)?force|commences?|commencing|ends?|ending|for\s+a\s+(?:term|period)|be\s+(?:from|for))\b
@@ -223,7 +224,7 @@ WANTS: Final = (
             rf"""\b(?:this|the)\s+(?:\w+\s+){{0,2}}{_AGREEMENT}\s+(?:\w+\s+){{0,3}}(?:shall|will|is|are)\s+(?:\w+\s+){{0,3}}(?:commenced?|expire|continue|remain(?!\s+the\s+property)|terminate|end|be\s+(?:from|for)|last|deemed\s+to\s+have\s+commenced)\b(?!.{{0,30}}\bnotice\b)
             |["“](?:the\s+)?(?:\w+\s+)?(?:term|licen[cs]e\s+period|contract\s+period|initial\s+period|expiry\s+date|termination\s+date|end\s+date)["”]\s*(?:\)|:|(?:shall\s+)?means?|is\b)
             |\b(?:contractual\s+term|term|duration|expiry\s+date|termination\s+date|completion\s+date|end\s+date|period)\s*:|\bfor\s+the\s+period\s+commencing\b|\bfor\s+a\s+(?:fixed\s+|initial\s+)?term\s+of\b
-            |\bopen-ended\b|\bduration\s+(?:is|will|shall)\b|\bfor\s+up\s+to\b.{{0,20}}\b(?:months?|years?)\s+from\b|\bemployment\b.{{0,40}}\bat\s+will\b|\bperiod\s+from\s+(?:and\s+including\s+)?(?:the\s+)?(?:date|commencement|effective)\b"""
+            |\bterm\s+of\s+(?:the|this)\s+\w+\s+(?:will|shall|is)\b|\binitial\s+(?:period|term)\s+of\b|\bopen-ended\b|\bduration\s+(?:is|will|shall)\b|\bfor\s+up\s+to\b.{{0,20}}\b(?:months?|years?)\s+from\b|\bemployment\b.{{0,40}}\bat\s+will\b|\bperiod\s+from\s+(?:and\s+including\s+)?(?:the\s+)?(?:date|commencement|effective)\b"""
         ),
         unless=_pattern(
             r"\b(?:confidential\w*|records?|insurance|warrant(?:y|ies)|keep\s+(?!going|running)|after|survive|restrict\w*|to\s+(?:pay|fix|tell|respond)|window|grace)\b"
@@ -246,7 +247,7 @@ WANTS: Final = (
         ),
         sure=_pattern(
             rf"""\b(?:shall|will|must|agrees?\s+to|is|be|are)\s+(?:\w+\s+){{0,3}}{_MONEY_IN}\b.{{0,260}}\b(?:within|monthly|quarterly|annually|in\s+advance|arrears|on\s+or\s+before|no\s+later|forthwith|instal\w+|upon|lump\s+sum|day)\b
-            |\bpayment\s+dates?\s*:|\bpayment\s+date\s+means\b|\bintervals\s+of\b|\b(?:payable|paid)\s+(?:in\s+)?(?:semi-?\s?|bi-?)?(?:monthly|quarterly|weekly|annually|in|on|within|upon|by|no\s+later)\b|\bwithin\b.{{0,60}}\b(?:invoice|receipt)\b
+            |\bpayment\s+dates?\s*:|\b(?:payments?|invoices?|fees?|royalt(?:y|ies))\b.{{0,100}}\b(?:due|made|payable)\s+(?:and\s+payable\s+)?(?:no\s+later|within|on\s+or\s+before|by|upon|on\s+the)\b|\bpayment\s+date\s+means\b|\bintervals\s+of\b|\b(?:payable|paid)\s+(?:in\s+)?(?:semi-?\s?|bi-?)?(?:monthly|quarterly|weekly|annually|in|on|within|upon|by|no\s+later)\b|\bwithin\b.{{0,60}}\b(?:invoice|receipt)\b
             |\b(?:deliver|pay|received\s+payment)\b.{{0,120}}\b(?:purchase\s+price|exercise\s+price)\b"""
         ),
         unless=_pattern(r"\b(?:late|interest|overdue|how\s+much|decides?)\b"),
@@ -269,7 +270,7 @@ WANTS: Final = (
 
 DEFINED: Final = _pattern(
     r"""\bmean(?:s|t|ing)?\b|\bdefin\w+|\bcount(?:s|ed)?\s+as\b|\bwhat\s+(?:is|are|'s)\s+(?:an?\s+|the\s+)?["“'‘]
-    |\bfalls?\s+under\b|\bis\s+covered\s+by\s+["“']|\bincluded\s+in\b|\bworked\s+out\b|\bwhat\s+counts\b
+    |"[^"]{2,40}".{0,30}\bwhat\b|\bfalls?\s+under\b|\bis\s+covered\s+by\s+["“']|\bincluded\s+in\b|\bworked\s+out\b|\bwhat\s+counts\b
     |\bwould\b.{0,80}\bcount\b|\bqualif(?:y|ies)\s+as\b|\bclassed\s+as\b"""  # noqa: RUF001
 )
 WHERE: Final = _pattern(
@@ -369,4 +370,8 @@ REMEDY: Final = _pattern(
 )
 FORBIDS: Final = _pattern(
     r"""\b(?:not|neither|nor|no|never|without\s+(?:the\s+)?(?:\w+\s+){0,4}(?:consent|approval|permission|agreement)|prohibit\w*|refrain|subject\s+to\s+(?:\w+\s+){0,3}(?:consent|approval)|(?:consent|approval)\s+of)\b"""
+)
+
+FREE_EXIT: Final = _pattern(
+    r"""\bwithout\s+(?:cause|reason|fault)\b|\bconvenience\b|\b(?:any|no|whatever)\s+reason\b|\bwith\s+or\s+without\b|\bat\s+any\s+time\s+(?:by|on|upon)\b"""
 )
