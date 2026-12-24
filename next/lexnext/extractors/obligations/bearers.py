@@ -128,7 +128,7 @@ def _phrase(norm: Norm) -> str:
 
 
 def _choose(scores: Scores) -> list[int]:
-    """Take every party that is more likely than not, or else the likeliest if it is not too unsure."""
+    """Take every party that is more likely than not, or else the likeliest if that is not poor."""
     if not scores:
         return []
     if sure := [k for k, score in sorted(scores.items()) if score > SURE]:

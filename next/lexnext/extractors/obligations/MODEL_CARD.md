@@ -21,7 +21,7 @@ The first network:
 The second network:
 
 1. **Warm-up:** 9,000 passages of about 1,600 KL3M agreements, one pass. There are no labels from an AI here: the rules in this package found the parties and the norms, and only norms whose words name one known party, or "each party" of two, were used. In half of them those words were blanked out or changed to "it", "you" or "we", so that the network has to work out who is meant.
-2. **Main training,** three passes over @@N3@@ from the same linked contracts, with their labelled parties. Some words that name a party were hidden here too.
+2. **Main training,** three passes over 1,853 passages with 8,585 norms from the same linked contracts, with their labelled parties. Some words that name a party were hidden here too.
 
 No person has checked these labels.
 
