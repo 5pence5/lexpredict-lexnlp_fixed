@@ -7,6 +7,7 @@ from html import escape
 
 from lexnext import Span
 from lexnext.compare.model import Change, ClauseMatch, ClauseRef, Comparison
+from lexnext.markdown import plain
 
 _TITLES = {
     "amount": "Money",
@@ -103,29 +104,28 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
     known, check, aside = _parts(groups)
-    lines += [f"- **{_places(g)}** · {title(g[0].kind)}. {_summed(g)}" for g in known]
+    lines += [f"- **{plain(_places(g))}** · {title(g[0].kind)}. {plain(_summed(g))}" for g in known]
     if check:
         lines += ["", "## Different wording to check", ""]
         lines.append("No rule could tell whether these alter the meaning.")
         lines.append("")
-        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in check]
+        lines += [f"- **{plain(_places(g))}** · {plain(_summed(g))}" for g in check]
     if aside:
         lines += ["", "## Probably only wording", ""]
         lines += [_ASIDE, ""]
-        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in aside]
+        lines += [f"- **{plain(_places(g))}** · {plain(_summed(g))}" for g in aside]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
             names = ", ".join(dict.fromkeys(ref.name for ref in impact.clauses))
-            lines.append(f"- **{impact.term}** is used in {names}.")
+            lines.append(f"- **{plain(impact.term)}** is used in {plain(names)}.")
     if comparison.neutral:
         lines += ["", "## Different wording, same meaning", ""]
         counts: dict[str, int] = {}
         for change in comparison.neutral:
             counts[change.kind] = counts.get(change.kind, 0) + 1
         lines += [f"- {title(kind)}: {count}" for kind, count in sorted(counts.items())]
-    # The words of a contract must not become HTML, pictures or links where this is shown.
-    return "\n".join(lines).replace("<", "&lt;").replace("](", "]\\(") + "\n"
+    return "\n".join(lines) + "\n"
 
 
 _MANY = 5

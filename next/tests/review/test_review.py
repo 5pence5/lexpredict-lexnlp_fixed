@@ -515,7 +515,7 @@ def test_markdown_shows_everything_and_hides_nothing_as_markup():
     text = HEAD + "1. The *Buyer* shall pay <b>sixty</b> (30) sixty (30) days after delivery.\n"
     page = to_markdown(review(text), "a_b.txt")
     assert page.startswith("# Worth a look: a\\_b.txt\n")
-    assert "\\<b\\>" in page
+    assert "&lt;b\\>" in page
     assert "no legal advice" in page
     assert "Nothing was found" in to_markdown(review("Hello."))
 
