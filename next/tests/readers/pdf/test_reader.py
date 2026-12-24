@@ -663,3 +663,33 @@ def test_text_that_a_person_cannot_see_is_reported() -> None:
     assert "pdf.unseen_text" not in codes(ground + "1 1 1 rg " + words + "0 0 0 rg ")
     assert "pdf.unseen_text" in codes(words.replace("Tf", "Tf 3 Tr"))
     assert "pdf.unseen_text" in codes(text(72, 300, "The Buyer pays nothing", size=0.4))
+
+
+_LINES = (
+    "The Buyer shall pay the price of the goods",
+    "within ten days of the notice that the Seller",
+    "sends to the address given in the Schedule and",
+    "bears the cost of any transfer to the account.",
+)
+
+
+@pytest.mark.parametrize("rotate", [0, 90, 180, 270])
+def test_a_font_that_states_a_wrong_height_does_not_mix_lines(rotate: int) -> None:
+    document = read_pdf(pdf(paragraph(72, 100, *_LINES), rotate=rotate, ascent=6800))
+    assert document.text.split() == " ".join(_LINES).split()
+    assert not document.issues
+
+
+def test_lines_that_are_mixed_are_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("lexnext.readers.pdf._digital._TALLEST", 100)
+    document = read_pdf(pdf(paragraph(72, 100, *_LINES), ascent=6800), limits=None)
+    assert document.text.split() != " ".join(_LINES).split()
+    assert [i.code for i in document.issues] == ["pdf.mixed_lines"]
+
+
+def test_raised_note_marks_are_not_mixed_lines() -> None:
+    marks = "".join(
+        text(72, 100 + 14 * i, "Signature of the witness") + text(190, 95 + 14 * i, "12", size=6)
+        for i in range(12)
+    )
+    assert not read_pdf(pdf(marks)).issues

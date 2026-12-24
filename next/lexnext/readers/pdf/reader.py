@@ -6,7 +6,9 @@ from __future__ import annotations
 import os
 import re
 import threading
+from collections import Counter
 from collections.abc import Callable, Sequence
+from itertools import chain, pairwise
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, Literal
 
@@ -276,6 +278,23 @@ def _trusted(page: Page, facts: PageFacts) -> bool:
     return not (facts.image_share > 0.4 and facts.characters < _STAMP)
 
 
+_STEP: Final = 4.0
+"""Words of one line stand on one height, in points."""
+
+
+def _mixed_pages(pages: Sequence[Page], regions: Sequence[Sequence[Line | Table]]) -> list[int]:
+    """Return the pages where many words stand higher or lower than the next one in their line."""
+    pairs: Counter[int] = Counter()
+    steps: Counter[int] = Counter()
+    for item in chain.from_iterable(regions):
+        if isinstance(item, Line):
+            words = [w for w in item.words if not w.raised]
+            pairs[item.page] += max(0, len(words) - 1)
+            steps[item.page] += sum(abs(a.base - b.base) > _STEP for a, b in pairwise(words))
+    own = {page.number for page in pages if page.source != "ocr"}
+    return sorted(n for n in own if pairs[n] >= 20 and steps[n] > 0.2 * pairs[n])
+
+
 def assemble(
     pages: Sequence[Page],
     issues: Sequence[Issue] = (),
@@ -291,6 +310,10 @@ def assemble(
     for page in pages:
         tables = ruled_tables(page)
         regions += [open_tables(r.items, _LABEL_LIKE) for r in read_regions(page.words, tables)]
+    notes += [
+        Issue("pdf.mixed_lines", f"page {n} may have the words of different lines mixed together")
+        for n in _mixed_pages(pages, regions)
+    ]
     flow = read_flow(regions)
     left_out = {
         k: sorted({f.page for f in furniture if f.kind == k})
