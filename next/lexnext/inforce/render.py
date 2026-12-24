@@ -9,6 +9,8 @@ from collections import Counter
 from collections.abc import Iterable, Sequence
 from html import escape
 
+from lexnext.markdown import plain_lines as _md
+
 from .history import AppliedChange, ClauseVersion, History, OpenPoint, Version
 from .marked import mark
 
@@ -62,13 +64,6 @@ def summary(version: Version) -> str:
 
 
 # ---------------------------------------------------------------------- Markdown
-
-
-def _md(text: str) -> str:
-    text = re.sub(r"([\\`*_<>\[\]|])", r"\\\1", text)
-    text = re.sub(r"(?m)^([^\S\n]*)([#+-])", r"\1\\\2", text)
-    text = re.sub(r"(?m)^([^\S\n]*\d+)([.)])(?=\s)", r"\1\\\2", text)
-    return re.sub(r"(?m)^[^\S\n]{4,}", "   ", text)  # four spaces would make it code
 
 
 def _md_points(points: Iterable[OpenPoint]) -> list[str]:

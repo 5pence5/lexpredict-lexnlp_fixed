@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -797,4 +798,4 @@ def test_a_report_shows_the_words_of_a_contract_and_never_runs_them() -> None:
     new = "1. Fee. The Buyer shall pay $9 <img src=x> ![a](http://x.test/) to the Seller."
     report = to_markdown(compare(old, new))
     assert "<" not in report
-    assert "](" not in report
+    assert not re.search(r"(?<!\\)\]\(", report)  # "\\](" makes no link
