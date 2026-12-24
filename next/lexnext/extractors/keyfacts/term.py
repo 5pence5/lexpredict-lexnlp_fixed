@@ -401,7 +401,7 @@ def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
         if _VERB.match(words, subject.end()) is None:
             continue
         strength = 4 if subject["first"] else 3 if subject["whole"] or subject["term"] else 1
-        said = _read(text, words, start, subject.span(), strength, times)
+        said = read_after(text, words, start, subject.span(), strength, times)
         if said is not None and said.value.outcome == "event":
             if subject["job"]:
                 continue  # "Your employment shall end upon your death"
@@ -411,7 +411,7 @@ def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
             found = said
     called = _CALLED.search(text, start, end)
     if called and (found is None or found.value.outcome in ("event", "open")):
-        said = _read(text, words[: called.start() - start], start, (0, 0), 4, times)
+        said = read_after(text, words[: called.start() - start], start, (0, 0), 4, times)
         if said is not None and said.value.outcome != "event":
             return said
         found = found or said
@@ -561,7 +561,7 @@ def _loosely(text: str, words: str, start: int, times: Times) -> EndFind | None:
     if period := _PERIOD_CALLED.search(text, start, start + len(words)):
         at = period.end() - start
         if (
-            said := _read(text, words, start, (at, at), 0, times)
+            said := read_after(text, words, start, (at, at), 0, times)
         ) and said.value.outcome != "event":
             return said
     for item in times.lengths:
@@ -584,7 +584,9 @@ def _without_subject(text: str, words: str, start: int, end: int, times: Times) 
     for given in _GIVEN_FOR.finditer(text, start, min(end, start + 900)):
         if _GIVES.search(text, start, given.start()) is None:
             continue
-        said = _read(text, words, start, (given.start() - start, given.end() - start), 1, times)
+        said = read_after(
+            text, words, start, (given.start() - start, given.end() - start), 1, times
+        )
         if said is not None and said.value.outcome in ("date", "length"):
             return said
     inside = _dates_in(times, start, end)
@@ -640,7 +642,7 @@ _CALLED: Final = re.compile(
 )
 
 
-def _read(
+def read_after(
     text: str, words: str, start: int, subject: tuple[int, int], strength: int, times: Times
 ) -> EndFind | None:
     """Read the words after one subject."""

@@ -84,6 +84,7 @@ It uses whichever of these it finds, and the rules for the rest. With none, or w
 | `contract-facts` | Parties | 45 (30 to 57) | 59 (49 to 67) |
 | | Time limits | 58 (50 to 63) | 69 (62 to 74) |
 | `terms` | Defined terms | 83 (72 to 88) | 87 (79 to 92) |
+| `contract-end` | When the contract ends | not scored yet | not scored yet |
 | `clause-types` | What each clause is about, main types found | 68% (63 to 73) | 76% (72 to 80) |
 | | The same, share of labels right | 73% (69 to 78) | 78% (74 to 82) |
 | `money-purpose` | What an amount is for, share right | 35% (21 to 60) | 48% (34 to 71) |

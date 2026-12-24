@@ -289,6 +289,13 @@ def test_a_day_that_is_the_start_is_not_the_end() -> None:
     assert one(MADE + text, "contract.end").value.date != DateValue(2024, 6, 1)
 
 
+def test_an_end_told_in_a_recital_loses_to_a_later_one() -> None:
+    old = "\n\nWHEREAS, the term of the Lease shall expire on 30 June 2021."
+    new = "\n\nThe term of the Lease shall end on 31 May 2024."
+    assert one(MADE + old, "contract.end").value.date == DateValue(2021, 6, 30)
+    assert one(MADE + old + new, "contract.end").value.date == DateValue(2024, 5, 31)
+
+
 def test_a_loan_ends_when_it_falls_due() -> None:
     text = (
         "PROMISSORY NOTE\n\nThe Borrower owes this Note to the Lender under the Loan Agreement."
