@@ -143,14 +143,16 @@ Measured from raw text, with labels and readings made by an AI. No lawyer has ch
 | All labelled remedies that were found, those for one duty or one clause included | 15 of 105 | 43 of 105 |
 | Passages given as a remedy that match a labelled one | 14 of 19 | 41 of 50 |
 
+Small fixes came after that run. On the same contracts, no longer new, the code as it is now finds 25 of 37 and 42 of 105, and 40 of 47 passages match.
+
 Finding a remedy is easier than tying it to the right duties. The AI that wrote the rules read samples of 52 stated links, a few from each contract that had any:
 
 | | Right | Arguable | Wrong |
 |---|---|---|---|
-| The same 32 contracts (14 had such links), first run | 25 | 13 | 14 |
-| 10 other contracts, after fixing patterns seen in that sample | 36 | 11 | 5 |
+| The same 32 contracts (14 had such links), first run | about 25 | 13 | 14 |
+| 10 other contracts, after fixing patterns seen in that sample | 32 | 14 | 6 |
 
-A further fix, for remedies that cover only broken warranties, came after the second sample and takes out four of its five wrong links. It has not been measured on new contracts. **So expect between one link in ten and one in four to be wrong.** The usual causes are a "duty" that is only a statement, a duty tied to the wrong party, and long lists of events. Most remedies for one particular duty are still missed: 12 of 58 were found.
+A further fix, for remedies that cover only broken warranties, came after the second sample and takes out five of its six wrong links, all from one contract. It has not been measured on new contracts. **So expect between one link in ten and one in four to be wrong.** The usual causes are a "duty" that is only a statement, a duty tied to the wrong party, and long lists of events. Most remedies for one particular duty are still missed: 12 of 58 were found.
 
 ### Ask a model too
 
