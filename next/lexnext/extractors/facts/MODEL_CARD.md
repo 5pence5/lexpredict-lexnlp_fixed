@@ -8,13 +8,19 @@ An optional token model that finds parties, time limits and what dates are for. 
 
 ## Training
 
+Version 2.0.0, 24 December 2026:
+
 1. 1,540 passages from 411 agreements filed with the SEC, labelled by the rules of this library.
-2. Then four passes over all of these together:
-   - 138 whole contracts of the linked dataset, its tuning half only
-   - 819 passages chosen because a time limit in them is hard to find
+2. Then three passes over all of these together:
+   - 308 whole contracts: the 138 that version 1 read, 49 older test contracts of the linked dataset (batches 1 to 4) and 121 newer ones
+   - 105 passages of CUAD's development half, with people's answers on what a date is for
+   - 691 passages of other public contracts, marked by an earlier model of this kind. Places where it was unsure are left out of the lesson
+   - 817 passages chosen because a time limit in them is hard to find
    - 99 made-up contracts, each written in three versions, of which one is read in each pass
 
-AI made all the labels, from written guidelines. A second AI pass corrected part of them. No person has checked them.
+Of the 49 older test contracts, 20 come from CUAD's test half. **Never score this model on the contracts it read.** Contracts close to a closed test set were left out first. An encoder twice as large (68M) gave no clear gain. Version 1.0.0 read the 138 contracts, 819 hard passages and the made-up ones, in four passes.
+
+Except where said above, AI made all the labels, from written guidelines. A second AI pass corrected part of them. No person has checked them.
 
 | Source | Terms |
 | --- | --- |
@@ -22,14 +28,27 @@ AI made all the labels, from written guidelines. A second AI pass corrected part
 | US government agreements | Public domain (US government work) |
 | Contracts of other public bodies in the dataset | As listed in `next/dataset/` |
 | CUAD, The Atticus Project | CC BY 4.0 |
-| KL3M EDGAR agreements, ALEA Institute | CC BY 4.0 |
+| KL3M agreements from EDGAR and US government sites, ALEA Institute | CC BY 4.0 |
 | Made-up contracts | Written for this project |
 
 If the weights are published, the list of contracts has to go with them, because some licences ask for credit. The training passages are not published. Not used: datasets with non-commercial or share-alike terms, or the UK Lambert toolkit agreements, whose text is not free to reuse for everything.
 
 ## Figures
 
-Agreement with AI labels, with the finished plug-in and the 7-bit model. "Found" is the share of labelled facts found, "right" the share of returned facts that are labelled.
+**Version 2.0.0 against 1.0.0**, both with plug-in 1.3.0, on 57 training contracts, each scored by a model trained without it by the same recipe. The rules had been tuned on these. Agreement with AI labels, found / right:
+
+| | Labels | Rules alone | With version 1 | With version 2 |
+| --- | --: | --: | --: | --: |
+| Time limits, `time_limits(result)` | 493 | 42% / 85% | 81% / 76% | 82% / 77% |
+| Time limits, as `deadline` | 493 | 42% / 85% | 65% / 82% | 64% / 81% |
+| `date.signature` | 22 | 0 | 95% / 62% | 95% / 91% |
+| `date.expiry` | 10 | 0 | 30% / 100% | 60% / 100% |
+| `date.effective` | 9 | 22% / 100% | 33% / 75% | 67% / 86% |
+| `date.agreement` | 22 | 77% / 65% | 82% / 60% | 86% / 59% |
+
+What a date is for is clearly better, time limits are about level. A score on contracts new to the rules and to both models is still to come.
+
+**Version 1.0.0:** agreement with AI labels, with the finished plug-in and the 7-bit model. "Found" is the share of labelled facts found, "right" the share of returned facts that are labelled.
 
 **35 contracts kept apart**, scored once with the final model, which saw none of them:
 
@@ -63,5 +82,5 @@ Agreement with AI labels, with the finished plug-in and the 7-bit model. "Found"
 ## Limits
 
 - English contracts only.
-- It learned from AI labels, so it repeats their mistakes. Figures are agreement with AI labels, not accuracy.
+- It learned mostly from AI labels, so it repeats their mistakes. Figures are agreement with AI labels, not accuracy.
 - Trained and measured mostly on contracts from the UK and the US.

@@ -1,0 +1,225 @@
+{
+ "fingerprint": "ac280d82be71bc7b0142f4c8c407df81162b5d1812e50377b505376da638c4b8",
+ "shared": {
+  "schema": "calibration/1",
+  "extractor_id": "clauses.model",
+  "locale": "en",
+  "fitted_on": {
+   "dataset": "1,273 clauses from the CUAD development half and 542 from 67 UK public contracts, labelled by AI readers and scored by models that had not seen the contract",
+   "examples": 1815,
+   "date": "2026-12-24"
+  }
+ },
+ "kinds": [
+  "clause.governing_law",
+  "clause.jurisdiction",
+  "clause.arbitration",
+  "clause.dispute_resolution",
+  "clause.jury_waiver",
+  "clause.assignment",
+  "clause.successors",
+  "clause.change_of_control",
+  "clause.term",
+  "clause.termination",
+  "clause.effect_of_termination",
+  "clause.survival",
+  "clause.indemnification",
+  "clause.limitation_of_liability",
+  "clause.warranty",
+  "clause.warranty_disclaimer",
+  "clause.representations",
+  "clause.insurance",
+  "clause.confidentiality",
+  "clause.publicity",
+  "clause.data_protection",
+  "clause.ip_ownership",
+  "clause.license_grant",
+  "clause.non_compete",
+  "clause.non_solicit",
+  "clause.exclusivity",
+  "clause.non_disparagement",
+  "clause.first_refusal",
+  "clause.payment",
+  "clause.interest",
+  "clause.fees",
+  "clause.expenses",
+  "clause.taxes",
+  "clause.tax_withholding",
+  "clause.audit_records",
+  "clause.force_majeure",
+  "clause.notices",
+  "clause.severability",
+  "clause.entire_agreement",
+  "clause.amendments",
+  "clause.waiver",
+  "clause.remedies",
+  "clause.equitable_relief",
+  "clause.setoff",
+  "clause.counterparts",
+  "clause.headings",
+  "clause.interpretation",
+  "clause.definitions",
+  "clause.further_assurances",
+  "clause.third_party_beneficiaries",
+  "clause.relationship",
+  "clause.time_of_essence",
+  "clause.effectiveness",
+  "clause.conditions",
+  "clause.closing",
+  "clause.use_of_proceeds",
+  "clause.events_of_default",
+  "clause.liens",
+  "clause.indebtedness",
+  "clause.subordination",
+  "clause.guaranty",
+  "clause.security_interest",
+  "clause.prepayment",
+  "clause.financial_reporting",
+  "clause.litigation",
+  "clause.no_conflicts",
+  "clause.authority",
+  "clause.organization",
+  "clause.consents_approvals",
+  "clause.capitalization",
+  "clause.subsidiaries",
+  "clause.solvency",
+  "clause.compliance_with_laws",
+  "clause.anti_corruption",
+  "clause.environmental",
+  "clause.erisa",
+  "clause.affiliate_transactions",
+  "clause.brokers",
+  "clause.duties",
+  "clause.salary",
+  "clause.bonus",
+  "clause.benefits",
+  "clause.vacation",
+  "clause.severance",
+  "clause.death_disability",
+  "clause.vesting",
+  "clause.forfeiture",
+  "clause.section_409a",
+  "clause.equity_exercise",
+  "clause.transfer_restrictions",
+  "clause.stockholder_rights",
+  "clause.adjustments",
+  "clause.no_employment_right",
+  "clause.registration_rights",
+  "clause.plan_administration",
+  "clause.release",
+  "clause.cooperation",
+  "clause.recitals",
+  "clause.delivery",
+  "clause.acceptance_testing",
+  "clause.rent",
+  "clause.security_deposit",
+  "clause.premises",
+  "clause.repairs_alterations",
+  "clause.casualty_condemnation",
+  "clause.agent_provisions",
+  "clause.increased_costs",
+  "clause.grant_funding",
+  "clause.staff_transfer",
+  "clause.freedom_of_information",
+  "clause.equality",
+  "clause.service_levels",
+  "clause.order_of_precedence",
+  "clause.exit_management",
+  "clause.business_continuity",
+  "clause.change_control",
+  "clause.minimum_purchase",
+  "clause.governance",
+  "clause.conflicts_of_interest",
+  "clause.health_safety"
+ ],
+ "groups": {
+  "*": {
+   "knots": [
+    [
+     -1,
+     0.5
+    ],
+    [
+     -0.4,
+     0.58
+    ],
+    [
+     0.2,
+     0.64
+    ],
+    [
+     0.9,
+     0.78
+    ],
+    [
+     1.5,
+     0.85
+    ],
+    [
+     2.2,
+     0.92
+    ],
+    [
+     3,
+     0.955
+    ],
+    [
+     4.3,
+     0.975
+    ],
+    [
+     6.5,
+     0.995
+    ]
+   ]
+  },
+  "sentence": {
+   "knots": [
+    [
+     2.5,
+     0.45
+    ],
+    [
+     3.3,
+     0.58
+    ],
+    [
+     5,
+     0.65
+    ]
+   ]
+  },
+  "heading": {
+   "constant": 0.89
+  },
+  "line": {
+   "constant": 0.7
+  }
+ },
+ "unknown": {
+  "*": {
+   "knots": [
+    [
+     1,
+     0.32
+    ],
+    [
+     1.75,
+     0.47
+    ],
+    [
+     2.5,
+     0.63
+    ],
+    [
+     3.5,
+     0.75
+    ],
+    [
+     4.7,
+     0.93
+    ]
+   ]
+  }
+ }
+}
