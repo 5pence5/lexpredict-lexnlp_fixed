@@ -20,8 +20,8 @@ It points at words worth reading and gives the exact quote. **It is no legal adv
 | Group | Checks |
 |---|---|
 | Contradictions | Words and figures that differ, two governing laws, a period that does not fit its dates, two times to pay an invoice, one term with two meanings, courts and arbitration for the same disputes |
-| One-sided terms | Only one side has a limit on liability, gives an indemnity, can leave without a reason, can change the price or the terms, or can pass the contract on |
-| Money at risk | Liability without a limit, an indemnity for the other side's own negligence, high interest on late payment, failures with only one remedy |
+| One-sided terms | Only one side has a limit on liability, gives an indemnity, can leave without a reason, can change the price or the terms, or can pass the contract on. Who promises to deal with nobody else, gets an exclusive right, accepts limits on competing, may be inspected without notice, or gives up what it makes |
+| Money at risk | Liability without a limit, an indemnity for the other side's own negligence, high interest on late payment, failures with only one remedy, insurance that one side must hold |
 | Time traps | Renewal by itself and the last day to stop it, silence that counts as a yes, a short time to sue, bans on competing or hiring after the end |
 | Gaps | Blanks, attachments that are not there, wrong clause numbers, usual clauses that are missing |
 
@@ -41,6 +41,7 @@ If you extract first, `lexnext.review.NEEDS` lists the kinds a review reads. `ex
 A false alarm costs more than a missed point, so most checks give up when in doubt:
 
 - A one-sided point needs every sentence on the subject to name the same single party. One sentence about "either party", or about someone who was not recognised, and nothing is said.
+- Exclusive deals, competing, audits, insurance and ownership of work rest on the [key facts](../extractors/keyfacts/README.md), which miss some clauses and see others where there are none. A point is only made when the sentence also says plainly who is bound, and nothing is ever said to be missing.
 - A usual clause is only called missing when neither its type nor any of its usual words are in the text.
 
 So it misses a lot. It does not judge whether a term is fair or allowed by law.

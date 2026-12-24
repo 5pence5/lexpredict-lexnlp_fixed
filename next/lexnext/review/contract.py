@@ -47,6 +47,11 @@ _AND_ONE_MORE: Final = re.compile(
 _ONE_BEFORE: Final = re.compile(r"\b[A-Z][\w’'.-]+\s+(?:and|or|nor|and/or)\s+(?:the\s+)?$")
 
 
+_ASIDE: Final = re.compile(
+    r"""\s*(?:\([^()]{0,120}\)\s*)?[“”"')]*\s*(?:,[^.;]{0,160},\s*)?(?:(?:also|further|hereby|expressly|and\s+its\s+affiliates)\s+)?"""
+)
+
+
 _NAME_LAST: Final = re.compile(r"(?:^|[\s,(])[A-Z][a-z]{2,}(?:['’]s?)?\s*$")
 
 
@@ -237,6 +242,21 @@ class Contract:
         if _NAME_LAST.search(self.text[max(named[-1][1], end - 60) : end]):
             return frozenset()  # someone else comes right before the verb
         return self._joined(named, len(named) - 1, -1)
+
+    def subject_of(self, start: int, verb: int) -> str | None:
+        """Return the one party right before a verb, ``EVERYONE``, or ``None`` when unclear.
+
+        Stricter than :meth:`last_meant`: only an aside may stand between the name and the verb.
+        """
+        who = self.last_meant(start, verb)
+        if len(who) != 1:
+            return None
+        party = next(iter(who))
+        if party != EVERYONE:
+            between = self.text[self._named(start, verb)[-1][1] : verb]
+            if not _ASIDE.fullmatch(between):
+                return None
+        return party
 
     def _joined(self, named: Sequence[tuple[int, int, str]], at: int, step: int) -> frozenset[str]:
         out = {named[at][2]}
