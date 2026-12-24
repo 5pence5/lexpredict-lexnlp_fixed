@@ -50,6 +50,20 @@ marks = [
 assert marks == [(11, 15), (35, 39)]
 ```
 
+## See what in a contract is worth a second look
+
+<!-- no-run: needs a whole contract -->
+```python
+from lexnext.review import review, to_markdown
+
+result = review(Path("contract.txt").read_text(encoding="utf-8"))
+for point in result.points:
+    print(point.title, [quote.text for quote in point.quotes])
+print(to_markdown(result))
+```
+
+It finds contradictions, one-sided terms, time traps and gaps, each with the exact words. Points that may be nothing are in `result.doubtful`. It is no legal advice. [More](../lexnext/review/README.md)
+
 ## Save results and load them later
 
 Results do not contain the document. Loading checks that you have the same text.
@@ -103,7 +117,7 @@ Without `on_uncalibrated`, this raises an error, because filtering on a number t
 
 ## Find the parties with a model on your own machine
 
-The rules miss many parties in forms, templates and agreements between public bodies. Gemma 4 E4B, a free model of 5 GB, finds far more: 91% against 57% on 110 public contracts. Nothing leaves your machine.
+The rules miss many parties in forms, templates and agreements between public bodies. Gemma 4 E4B, a free model of 5 GB, finds far more: 91% against 57% on 110 public contracts, compared with labels that AI made and no person has checked. Nothing leaves your machine. Fetch it once with `ollama pull gemma4:e4b`. These figures are for that version. The guide to [optional models](models.md) uses `gemma4:e4b-it-qat`, which was measured on questions.
 
 <!-- no-run: needs Ollama and the model -->
 ```python
