@@ -2,7 +2,7 @@
 
 Typed facts from legal text, each with an exact position, a record of what found it, and an honest confidence.
 
-This is the MIT core of LexNLP 3.0. It shares no code with the AGPL package in the folder above. The name is a placeholder.
+This is the MIT core of LexNLP 3.0. It shares no code with the AGPL package in the folder above. One model in it, for clause search, is under Apache 2.0: see [its notes](lexnext/search/model/NOTICE.md). The name is a placeholder.
 
 ```python
 from lexnext import extract
