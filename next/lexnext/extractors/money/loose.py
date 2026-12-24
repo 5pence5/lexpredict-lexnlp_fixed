@@ -75,6 +75,12 @@ def _stacked(run: list[_Line], only: Currency | None) -> Iterator[tuple[int, int
         return
     i = 0
     while i < len(run):
+        grid = _captioned(run, figures, i)
+        if grid:
+            end, inside = grid
+            yield run[i].start, run[end - 1].start + len(run[end - 1].text), inside
+            i = end
+            continue
         priced = None if figures[i] else _money_heading(run[i].text, only)
         best = _best_shape(run, figures, i) if priced else None
         if best is None:
@@ -108,6 +114,51 @@ def _stacked(run: list[_Line], only: Currency | None) -> Iterator[tuple[int, int
                 cells.append(Cell(sign, end, None, code, heading[1]))
         i = body + size * rows
         yield run[first].start, run[i - 1].start + len(run[i - 1].text), cells
+
+
+_CAPTION = re.compile(
+    rf"\(?(?:all figures |amounts )?(?:in )?(?:{UNIT})[ \t]*[a-z'\u20190]*\)?$", re.I
+)
+_YEAR = re.compile(r"(?:19|20)\d\d(?:[-/\u2013](?:\d\d|\d{4}))?$")
+
+
+def _captioned(
+    run: list[_Line], figures: Sequence[re.Match[str] | None], i: int
+) -> tuple[int, list[Cell]] | None:
+    """Read a table under the one line "($ million)", with a year or "Total" over each column.
+
+    Return the line after the table, and its money. Every row is a name and as many figures as
+    there are headings.
+    """
+    unit = HEADING_UNIT.search(run[i].text)
+    if not unit or unit["share"] or not _CAPTION.match(run[i].text):
+        return None
+    body = i + 1
+    while body < len(run) and (figures[body] is None or _YEAR.match(run[body].text)):
+        body += 1
+    body -= 1  # the name of the first row
+    if body <= i or body >= len(run) or _YEAR.match(run[body].text):
+        return None
+    headings = [line.text for line in run[i + 1 : body]]
+    code, scale = CODES.get(heading_unit(unit)), scale_of(run[i].text)
+    for size in (len(headings), len(headings) - 1):  # the names may have a heading too
+        if not 1 < size <= _MOST_COLUMNS or any(NOT_MONEY.search(h) for h in headings[-size:]):
+            continue
+        cells: list[Cell] = []
+        place = body
+        while place + size < len(run) and figures[place] is None:
+            row = range(place + 1, place + size + 1)
+            if any(figures[k] is None and not _DASH.match(run[k].text) for k in row):
+                break
+            cells += [
+                _cell(run[k].start, found, code, scale)
+                for k in row
+                if (found := figures[k]) and not found["sign"]
+            ]
+            place += size + 1
+        if place >= body + 2 * (size + 1):
+            return place, cells
+    return None
 
 
 def _money_heading(words: str, only: Currency | None) -> tuple[str | None, int] | None:
@@ -154,7 +205,9 @@ def _best_shape(
             if any(figures[k] for k in range(first, min(body, len(run)))):
                 continue
             rows = _rows(run, figures, body, size, i - first)
-            if rows >= 2 and rows * size >= most:
+            # Two rows of a two-column table also look like one row of four columns.
+            doubled = best is not None and size > best[1] and size % best[1] == 0
+            if rows >= 2 and rows * size >= most + doubled:
                 best, most = (first, size, rows), rows * size
     return best
 
@@ -232,6 +285,8 @@ _WORD_AFTER = re.compile(rf"[ \t]+(?!(?:{_AFTER})\b)[a-z]{{3,}}")
 def line_runs(text: str, only: Currency | None) -> Iterator[Cell]:
     """Yield figures that share a currency named earlier on the same line."""
     yield from _flattened(text)
+    yield from _two_currencies(text)
+    yield from _slashed(text)
     for signed in _SIGNED.finditer(text):
         code = CODES.get(signed["sign"].lower())
         yield from _after(text, signed.end(), code)
@@ -246,6 +301,54 @@ def line_runs(text: str, only: Currency | None) -> Iterator[Cell]:
                 continue
             if not _WORD_AFTER.match(text, found.end()):
                 yield _plain_cell(start, text[start : found.end()], only.code)
+
+
+_SLASHES = re.compile(r"^.*(?://[^/\n]*){12,}$", re.MULTILINE)
+_SLASHED = re.compile(r"(?<=// )\d{1,3}(?: \d{3})+(?= //|$)")
+_SLASHED_UNIT = re.compile(rf"\((?P<unit>ECU|{UNIT})\)")
+
+
+def _slashed(text: str) -> Iterator[Cell]:
+    """Read "(ECU) // 1985 // 1986 // - staff // 1 152 // 24 002", as older EU laws print tables."""
+    for line in _SLASHES.finditer(text) if " // " in text else ():
+        units = {m["unit"].lower() for m in _SLASHED_UNIT.finditer(line[0])}
+        if len(units) == 1:
+            unit = units.pop()
+            code = "XEU" if unit == "ecu" else CODES.get(unit)
+            for found in _SLASHED.finditer(line[0]):
+                start = line.start() + found.start()
+                value = Decimal(found[0].replace(" ", ""))
+                yield Cell(start, start + len(found[0]), value, code)
+
+
+_MARK = rf"\((?P<unit>{UNIT})\)"
+_FOOTNOTE = r"(?:\[\d\]|\d|\*)?"
+_HEADINGS = re.compile(
+    rf"^[^\n\d]{{0,120}}\((?:{UNIT})\){_FOOTNOTE}(?:[ \t][^\n\d]{{0,60}}\((?:{UNIT})\){_FOOTNOTE})*"
+    r"[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_ROW_END = re.compile(rf"(?:(?<=\s)(?:{_BIG})[ \t]+)*(?<=\s)(?:{_BIG})[ \t]*$")
+
+
+def _two_currencies(text: str) -> Iterator[Cell]:
+    """Read rows that end in figures, under a line such as "Date Amount (USD)1 Amount (GBP)2"."""
+    for headings in _HEADINGS.finditer(text):
+        units = [CODES.get(m["unit"].lower()) for m in re.finditer(_MARK, headings[0], re.I)]
+        at = headings.end()
+        while at < len(text):
+            line_end = text.find("\n", at + 1)
+            line_end = len(text) if line_end < 0 else line_end
+            line = text[at:line_end]
+            if line.strip():
+                ending = _ROW_END.search(line[-200:])
+                numbers = list(_NUMBER.finditer(ending[0])) if ending else []
+                if not ending or len(numbers) != len(units):
+                    break
+                base = at + max(0, len(line) - 200) + ending.start()
+                for number, code in zip(numbers, units, strict=True):
+                    yield _plain_cell(base + number.start(), number[0], code)
+            at = line_end
 
 
 def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
