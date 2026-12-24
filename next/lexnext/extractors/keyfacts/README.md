@@ -81,6 +81,8 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - Version 1.2.1 looks for the same words as 1.2.0 for exclusivity, bans and audits, but faster. On 16,232 public texts, 8 of about 1,170 results differ. The test half was not scored again for it.
 - An end date counts as right within one day, because people wrote the anniversary and this library gives the day before.
 - For 30 more of the 130 end dates a sentence about the end was found, but no day was worked out.
+- Version 1.4.0 reads more ends: when something happens ("terminated upon completion of the Works"), "unless terminated", leases and employment "for a term of", and the day that a loan falls due, which counts only when the opening words are those of a loan. The faults came from contracts outside CUAD. On CUAD's 146 tuning contracts the counts for end dates did not change, and on the 81 kept back they went from 29 to 30 right, with 2 dates instead of 1 given where people gave none. The test half was not scored again for it.
+- A death, an illness, a breach or a notice that cuts a contract short is not given as its end.
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.
 
