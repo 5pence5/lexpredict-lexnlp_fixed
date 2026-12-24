@@ -171,7 +171,7 @@ So check parties, time limits and duties in the text. [Optional models](models.m
 | How long before the end to give notice | 19 | 15 | 0 | 0 | 4 | 1 |
 | Last day to give that notice | 16 | 9 | 0 | 0 | 7 | 1 |
 
-"Partly" is a title cut short, or a detail that is missing or wrong, such as the length of a renewal. The end is the line to look up yourself. On two earlier sets of the same kind, versions much like this one got it right in only 28 and 29 of 56 contracts, so expect about half. **Never rely on the last day for notice without reading the clause.**
+"Partly" is a title cut short, or a detail that is missing or wrong, such as the length of a renewal. The end is the line to look up yourself. On two earlier sets of the same kind, slightly older versions got it right in only 28 and 29 of 56 contracts, so expect somewhere between half and two thirds. **Never rely on the last day for notice without reading the clause.**
 
 ## If something goes wrong
 
