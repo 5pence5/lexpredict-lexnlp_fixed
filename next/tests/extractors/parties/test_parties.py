@@ -785,3 +785,24 @@ def test_end_of_a_name_on_the_next_line_is_not_a_party():
         "Ann Reed",
         "TERNCO Pharmaceuticals, Inc.",
     ]
+
+
+def test_a_name_before_as_the_representative_ends_cleanly():
+    """Signature blocks set in columns pad every line with spaces."""
+    lines = (
+        "ALDER ACQUISITION CORP.",
+        "By:        /s/ Dana Example",
+        "           Title:   Chief Executive Officer",
+        "BIRCH CAPITAL MARKETS, LLC,",
+        "",
+        "AS THE REPRESENTATIVE OF THE",
+        "UNDERWRITERS",
+        "",
+        "By:        /s/ Robin Example",
+    )
+    text = "\n".join(f"  {line:75}" for line in lines)
+    found = lexnext.extract(text, kinds=["party"]).of_kind("party")
+    assert [e.value.name for e in found] == [
+        "ALDER ACQUISITION CORP.",
+        "BIRCH CAPITAL MARKETS, LLC",
+    ]

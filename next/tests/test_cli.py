@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from lexnext.cli import main
+from lexnext.cli import _safe_cell, main
 
 from .core.fakes import engine, finder
 from .readers.pdf.makepdf import paragraph, pdf
@@ -75,6 +75,15 @@ def test_csv_cannot_run_formulas(cli, tmp_path):
     rows = list(csv.DictReader(io.StringIO(cli("a.txt", "-f", "csv")[1])))
     assert [row["text"] for row in rows] == ["REF-1", "'=REF()"]
     assert rows[0]["start"] == str(ENGLISH.index("REF"))
+
+
+@pytest.mark.parametrize("before", ["a;", "a; ", 'a;"', "a\t", "a\n", "a|", " ", "\u200b", ""])
+@pytest.mark.parametrize("split", ";\t|,")
+def test_a_formula_in_the_middle_of_a_cell_stays_text(before, split):
+    out = io.StringIO()
+    csv.writer(out).writerow(["x", _safe_cell(f"{before}=1+1"), "y"])
+    cells = [c for row in csv.reader(io.StringIO(out.getvalue()), delimiter=split) for c in row]
+    assert not any(c.strip(' "\u200b').startswith("=") for c in cells)
 
 
 def test_a_document_cannot_steer_the_terminal(cli, tmp_path):

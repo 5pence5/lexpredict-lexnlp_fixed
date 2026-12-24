@@ -118,6 +118,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 - The usual limits are 120 seconds for a page, an hour for a file and 4 GB of memory. The memory limit works on Linux only. Elsewhere, a file may use much memory until its time is up.
 - It costs about 0.1 seconds a file, and up to 2 seconds for a scan, because the OCR engine is loaded for each file. On 12 digital contracts and 2 scans the documents were exactly the same as with `limits=None`.
 - With an `engine=` of your own, the file is first tried out in a process of its own without OCR, and then read in yours.
+- This guards against files that freeze, crash or use up memory. It is no sandbox: a file that takes over PDFium itself could do what your program may do. For files from anybody, also run your program in a container.
 - Where no process can be started, `read_pdf` raises `RuntimeError` and does not go on without limits by itself.
 
 ## What you get
@@ -142,6 +143,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
+| `pdf.unseen_text` | A page has text that a person cannot see, such as white letters on white paper. It is in the result all the same, so look at it before you trust what was found on that page: it may be there to mislead a program. Text behind a picture or a box is not noticed |
 | `pdf.right_to_left` | Text such as Arabic or Hebrew may be in the wrong order |
 | `pdf.too_complex` | A page has so many drawings that some lines of tables may be missed |
 | `pdf.stamp_removed` | A stamp was moved to the end |

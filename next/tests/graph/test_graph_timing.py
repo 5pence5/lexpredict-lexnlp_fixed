@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
-import time
 
 import pytest
 
 from lexnext.graph import Length
 from lexnext.graph.timing import read_length
+from tests.clock import least_seconds
 
 
 @pytest.mark.parametrize(
@@ -36,6 +36,4 @@ def test_years_and_months_compare_exactly():
 
 @pytest.mark.parametrize("text", ["one" + " " * 60_000, "one " * 20_000, "1,000," * 15_000])
 def test_odd_text_is_read_quickly(text):
-    start = time.perf_counter()
-    read_length(text)
-    assert time.perf_counter() - start < 1
+    assert least_seconds(lambda: read_length(text), 1) < 1

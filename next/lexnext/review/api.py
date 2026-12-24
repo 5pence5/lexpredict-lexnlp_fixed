@@ -11,7 +11,7 @@ from lexnext.core.document import Document
 from lexnext.core.engine import Engine
 from lexnext.core.result import ExtractionResult
 
-from . import conflicts, ending, gaps, liability, rights
+from . import conflicts, dealings, ending, gaps, liability, rights
 from .contract import Contract
 from .model import Point, Review
 
@@ -36,12 +36,29 @@ _CHECKS: Final[tuple[Check, ...]] = (
     ending.bans_after_the_end,
     rights.changes_alone,
     rights.transfer_by_one,
+    dealings.exclusivity,
+    dealings.competing_now,
+    dealings.audit_without_limits,
+    dealings.insurance,
+    dealings.ownership,
     gaps.blanks,
     gaps.drafting,
 )
 
-NEEDS: Final = ("party", "clause", "finding.drafting", "date", "duration", "deadline")
-"""The kinds a review reads. Extracting only these takes about half the time of all."""
+NEEDS: Final = (
+    "party",
+    "clause",
+    "finding.drafting",
+    "date",
+    "duration",
+    "deadline",
+    "contract.exclusivity",
+    "contract.non_compete",
+    "contract.audit",
+    "contract.insurance",
+    "contract.ip_ownership",
+)
+"""The kinds a review reads. Extracting only these takes about 60% of the time of all."""
 
 CHECKS: Final = MappingProxyType(
     {
@@ -64,6 +81,11 @@ CHECKS: Final = MappingProxyType(
         "silence": "silence that counts as a yes within a month",
         "claims_cut_off": "a time of two years or less after which claims are lost",
         "ban_after_end": "a ban on competing or hiring for a year or more after the end",
+        "exclusivity": "a promise to deal with nobody else, or an exclusive right",
+        "competing": "a ban on competing while the contract runs, or for less than a year after",
+        "audit_unlimited": "a right to inspect records or premises with no notice or limit",
+        "insurance": "a duty of one side to hold named types of insurance",
+        "work_ownership": "a rule that what one side makes belongs to the other",
         "blanks": "places that nobody filled in",
         "missing_attachment": "a schedule or exhibit that is not in the text",
         "broken_reference": "a reference to a clause that does not exist",

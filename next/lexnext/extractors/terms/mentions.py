@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from itertools import zip_longest
 
+from lexnext.scanning import Scanner
+
 from .labels import NUMBER_WORDS, ORDINALS, readings
 
 _KEYWORDS = {
@@ -72,7 +74,7 @@ _INTO_BREAK = re.compile(
     r"\b(?:to|under|with|in|at|per|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
     re.IGNORECASE,
 )
-_ORDINAL = re.compile(
+_ORDINAL = Scanner(
     rf"\b(?P<id>{'|'.join(w.capitalize() for w in ORDINALS)})[ \t\xa0]+"
     r"(?P<word>Schedule|Appendix|Annex(?:ure)?)(?![\w’'-])"
 )
@@ -378,7 +380,7 @@ def _more(text: str, mention: Mention, plural: bool) -> None:
         mention.end = span[1]
 
 
-_FOOTER = re.compile(
+_FOOTER = Scanner(
     r"\b(?:exhibit|schedule|annex|appendix)[ \t]+(?P<name>[A-Z0-9]{1,3})-(?P<page>\d{1,3})\b"
     r"(?P<alone>[ \t\r]*(?:\n|$))?",
     re.IGNORECASE,

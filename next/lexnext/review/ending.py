@@ -88,6 +88,9 @@ _AGAIN: Final = rx(
 )
 
 
+_ONCE: Final = rx(r"\ban?\s+(?:(?:single|one-time)\s+)?(?:additional|further)\s+(?:term|period)\b")
+
+
 def renewal(contract: Contract) -> Iterator[Point]:
     """Find a contract that renews by itself, and how early someone must say no."""
     for sentence, match in contract.having(_RENEWS):
@@ -111,10 +114,15 @@ def renewal(contract: Contract) -> Iterator[Point]:
             notice = _notice(contract, following)
             used = (sentence, following) if notice else used
         size = _again(contract, sentence, sentence.start + match.start(), notice)
-        each = f" for {said(size)} at a time" if size else ""
+        once = _ONCE.search(text) is not None
+        each = (
+            (f" once, for {said(size)}," if once else f" for {said(size)} at a time")
+            if size
+            else ""
+        )
         conditional = re.search(
             r"\b(?:provided|if|in\s+the\s+event)\b[^.;]{0,60}\b(?:achiev\w+|receiv\w+"
-            r"|exceeds?|meets?|met|satisf\w+|complied|complies)\b",
+            r"|exceeds?|meets?|met|satisf\w+|complied|complies|at\s+least\s+\W?\d)\b",
             text,
             re.I,
         )
@@ -129,7 +137,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
             why = "Put the last day for notice in a calendar. After it, the contract runs on."
             weight = 78 if early >= 60 or (size and days(size) > 370) else 68
         else:
-            title = f"Renews by itself{each}."
+            title = f"Renews by itself{each.rstrip(',')}."
             why = "No last day for saying no was found beside it. Look for how to stop the renewal."
             weight = 72
         yield Point(
@@ -198,6 +206,7 @@ _WITH_REASON: Final = rx(
         |for\s+(?!any\b|no\b)[\w,\s]{3,80}?\breasons|any\s+of\s+the\s+following
         |following\s+reasons|in\s+the\s+event|upon\s+(?:the\s+)?(?:occurrence|failure|sale
         |change)|fails?|failure|force\s+majeure|change\s+(?:of|in)\s+control|because
+        |on\s+the\s+(?:basis|grounds?)
         |should\s+(?:the|either|any)|following\s+(?:a|any|the)|after\s+(?:a
         |any)\s+(?:material|breach)|as\s+a\s+result|condemn\w*|destroy\w*|damage\w*
         |unless)\b"""
@@ -264,6 +273,12 @@ def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
     )
 
 
+_TELLS_THE_END: Final = rx(
+    r"""\b(?:shall|will|may|must)\s+(?:\w+\s+)?(?:give|provide|send|serve|deliver)\b[^.;]{0,60}?
+        \bnotice\s+of\s+(?:the\s+|such\s+|its\s+|any\s+)?termination\b"""
+)
+
+
 def ending_for_one(contract: Contract) -> Iterator[Point]:
     """Find a right to end the contract without a reason that only one side has."""
     found: list[tuple[Sentence, re.Match[str], frozenset[str], bool]] = []
@@ -282,6 +297,9 @@ def ending_for_one(contract: Contract) -> Iterator[Point]:
     whom = frozenset[str]().union(*(who for _, _, who, _ in found))
     if len(whom) != 1 or len(contract.party_ids) < 2 or _MAY_RESIGN.search(contract.text):
         return
+    for sentence, match in contract.having(_TELLS_THE_END):
+        if contract.meant(sentence.start, sentence.start + match.start()) - whom:
+            return  # the other side gives notice of an end too, so it has a way out
     best = next((f for f in found if f[3]), None)
     if best is None:
         return
@@ -352,7 +370,7 @@ _WHAT: Final = {
 
 def silence(contract: Contract) -> Iterator[Point]:
     """Find a few days of silence that count as a yes."""
-    best: tuple[float, Sentence, re.Match[str], DurationValue] | None = None
+    best: tuple[float, Sentence, re.Match[str], DurationValue | None] | None = None
     for sentence, match in contract.having(_DEEMED):
         if not _SILENT.search(sentence.text):
             continue
@@ -368,7 +386,8 @@ def silence(contract: Contract) -> Iterator[Point]:
             and not re.match(r"['’]?s?\W+(?:\w+\W+){0,3}notice", contract.text[e : e + 30], re.I)
         ]
         if near and (best is None or days(near[0]) < best[0]):
-            best = (days(near[0]), sentence, match, near[0])
+            # With two lengths in one sentence, it is not clear which one counts.
+            best = (days(near[0]), sentence, match, near[0] if len(set(near)) == 1 else None)
     if best is None:
         return
     size, sentence, match, value = best
@@ -376,7 +395,9 @@ def silence(contract: Contract) -> Iterator[Point]:
     yield Point(
         check="silence",
         group="time",
-        title=f"Saying nothing for {said(value)} counts as {means}.",
+        title=f"Saying nothing for {said(value)} counts as {means}."
+        if value
+        else f"Missing a deadline counts as {means}.",
         why="Make sure that whoever receives such documents knows how little time there is.",
         quotes=(contract.quote_around(sentence, *match.span()),),
         weight=72 if size <= 10 else 60,

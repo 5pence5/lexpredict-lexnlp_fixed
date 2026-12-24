@@ -30,6 +30,11 @@ from worth import core_review, with_review
 HERE = Path(__file__).resolve().parent
 ORDER = ("terpene-supply", "storefront-hosting", "content-licence")
 MAX_BODY = 40_000_000
+# The page is one file, may only talk to this server, and no other page may frame it.
+POLICY = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; "
+    "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]"}
 
 
@@ -135,6 +140,8 @@ def make_handler(
     """Return a request handler for one run."""
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = 60  # seconds without a byte, so that a stuck sender does not hold a thread
+
         def reply(self, body: str, kind: str, status: HTTPStatus = HTTPStatus.OK) -> None:
             data = body.encode("utf-8", "surrogatepass")
             self.send_response(status)
@@ -142,6 +149,8 @@ def make_handler(
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", POLICY)
+            self.send_header("Referrer-Policy", "no-referrer")
             self.end_headers()
             self.wfile.write(data)
 
@@ -188,7 +197,7 @@ def make_handler(
             # A web page elsewhere cannot send this content type without permission.
             elif not self.is_local() or self.headers.get_content_type() != "application/json":
                 self.reply_json({"error": "Refused"}, HTTPStatus.FORBIDDEN)
-            elif not length.isdigit() or int(length) > MAX_BODY:
+            elif not length.isdecimal() or not length.isascii() or int(length) > MAX_BODY:
                 self.reply_json(
                     {"error": "The contract is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE
                 )
@@ -202,7 +211,7 @@ def make_handler(
                 texts = [body[name] for name in names]
                 if not all(isinstance(text, str) for text in texts):
                     raise TypeError
-            except (ValueError, KeyError, TypeError):
+            except (ValueError, KeyError, TypeError, RecursionError):
                 self.reply_json(
                     {"error": "Expected a JSON object with the contract text."},
                     HTTPStatus.BAD_REQUEST,

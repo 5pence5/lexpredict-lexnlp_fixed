@@ -28,7 +28,8 @@ type Status = Literal[
     and at the issue ``withheld_in_part`` to see whether it may be incomplete.
 ``check_the_text``
     There is an answer and all of its quotes are in the document, but the two checks of
-    whether they support it disagree. Read the quotes before you use it. An answer with
+    whether they support it disagree, or a quote stands beside words that seem meant for an
+    AI (issue ``speaks_to_ai``). Read the quotes before you use it. An answer with
     this status is false in ``if answer:``.
 ``left_blank``
     The document has a place for it, but the place is empty, as in a form or template:
@@ -59,7 +60,8 @@ type Support = Literal["stated", "judged", "doubtful", "unchecked"]
     question from the clause alone, without seeing the answer. Both times it agreed.
     Or by the ``check`` that was passed in.
 ``doubtful``
-    Only one of those two agreed, or the ``check`` was not sure.
+    Only one of those two agreed, or the ``check`` was not sure, or a quote stands beside
+    words that seem meant for an AI.
 ``unchecked``
     Not checked. Only the quotes were.
 """

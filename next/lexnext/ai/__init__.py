@@ -20,6 +20,7 @@ from lexnext.ai.hints import ChooseHints, Hint
 from lexnext.ai.models import Destination, Model, Reply, Request
 from lexnext.ai.ollama import Ollama
 from lexnext.ai.openai_compatible import OpenAICompatible
+from lexnext.ai.planted import words_for_ai
 from lexnext.ai.prompts import Claim
 from lexnext.ai.quotes import QuoteFinder
 from lexnext.ai.reading import Mask
@@ -74,4 +75,5 @@ __all__ = [
     "ask",
     "ask_many",
     "fill",
+    "words_for_ai",
 ]

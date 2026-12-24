@@ -127,7 +127,7 @@ _WITHOUT: Final = rx(
     r"|\bat\s+any\s+time\b|\bsole\s+discretion\b"
 )
 _LIMITED: Final = rx(
-    r"\b(?:affiliates?|subsidiar\w+|merger|successor|acqui\w+|substantially\s+all"
+    r"\b(?:affiliate[sd]?|subsidiar\w+|merger|successor|acqui\w+|substantially\s+all"
     r"|lenders?|financing|securit\w+|provided)\b"
 )
 

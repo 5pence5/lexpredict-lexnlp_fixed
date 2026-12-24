@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from bisect import bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
@@ -11,7 +10,7 @@ from typing import Protocol
 
 from lexnext import Annotation, Document
 from lexnext.readers.word.package import Source
-from lexnext.readers.word.reader import read_docx
+from lexnext.readers.word.reader import LIMITS, Limits, read_all
 
 
 class Stretch(Protocol):
@@ -98,11 +97,12 @@ class _Index:
         return near[::-1]
 
 
-def read_versions(source: Source) -> Versions:
-    """Read a ``.docx`` with tracked changes as the contract before them and the one after."""
-    if not isinstance(source, str | os.PathLike | bytes | bytearray | memoryview):
-        source = source.read()  # A stream can be read only once.
-    old, new = read_docx(source, revisions="original"), read_docx(source)
+def read_versions(source: Source, *, limits: Limits | None = LIMITS) -> Versions:
+    """Read a ``.docx`` with tracked changes as the contract before them and the one after.
+
+    ``limits`` are those of :func:`~lexnext.readers.word.read_docx`, for both together.
+    """
+    old, new = read_all(source, ("original", "final"), limits)
     return Versions(old, new, tuple(_shared(old, new)), (_Index(old), _Index(new)))
 
 

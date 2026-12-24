@@ -11,8 +11,9 @@ from dataclasses import dataclass
 from importlib.resources import files
 
 from lexnext import Candidate, Context, ExtractorSpec, LazyResource, ReferenceValue, TextView
+from lexnext.scanning import Scanner
 
-from .layout import Closed
+from .layout import Closed, closed_up
 from .legislation import BRITISH
 
 
@@ -107,7 +108,7 @@ _CHAMBER = re.compile(
     r"\s{1,2}(?P<chamber>(?:[A-Z][A-Za-z&]+,?\s{1,2}){1,6}(?:Chamber|CHAMBER))\b(?:\s{1,2}\((?P<list>[A-Z][A-Za-z ]{2,40})\))?"
 )
 _A_JUDGE = re.compile(r"\s{1,2}(?:Judges?|JUDGES?|Rules?)\b")
-_COURTS_OF = re.compile(
+_COURTS_OF = Scanner(
     r"\b(?:(?P<adjective>English|Scottish|Welsh|Northern Irish)\s{1,3}[Cc]ourts?|"
     r"[Cc]ourts?\s{1,3}of\s{1,3}(?P<place>England(?:\s{1,3}(?:and|&)\s{1,3}Wales)?|Scotland|Northern\s{1,3}Ireland|"
     r"Wales|the\s{1,3}United\s{1,3}Kingdom))\b"
@@ -239,7 +240,7 @@ class UKCourts:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each named court."""
-        closed = Closed(view.text)
+        closed = closed_up(view.text)
         return closed.restore(self._find(closed, context))
 
     def _find(self, closed: Closed, context: Context) -> Iterator[Candidate]:

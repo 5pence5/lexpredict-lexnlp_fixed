@@ -28,6 +28,7 @@ from lexnext.ai.fields import Field, FieldValue, check_fields
 from lexnext.ai.hints import ChooseHints, brought_forward, chosen, described
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
+from lexnext.ai.planted import is_beside, words_for_ai
 from lexnext.ai.prompts import Claim, Item
 from lexnext.ai.quotes import heading_before, merge_spans, sentences
 from lexnext.ai.reading import Mask, Window, make_windows, most_relevant, split_passages
@@ -85,6 +86,8 @@ _MESSAGES: Final[Mapping[str, str]] = {
     "read_in_part": "only the most relevant part of the document was read",
     "not_combined": "answers from different parts are listed side by side, not combined",
     "refused": "the model declined to answer",
+    "speaks_to_ai": "the document holds words that seem meant for an AI, not for people, and that "
+    "may be there to mislead it",
     "second_look_failed": "the check of quotes against the answer could not be made",
 }
 
@@ -123,6 +126,8 @@ class _Session:
     seal: str
     leads: tuple[Lead, ...] = ()
     hints: tuple[Unconfirmed, ...] = ()
+    planted: tuple[Span, ...] = ()
+    """Where the document seems to speak to an AI, in source positions."""
     task: str = ""
     """What is asked about the closest passages, with the hints."""
     calls: list[Call] = field(default_factory=list)
@@ -385,6 +390,7 @@ class Asker:
             budget=self._budget,
             seal=seal,
             leads=leads(view, facts),
+            planted=words_for_ai(document.text),
         )
 
     def _open_closest(
@@ -620,7 +626,10 @@ class Asker:
         planned = {p for window in session.windows for p in window.passages}
         read_all = read_all and session.complete and planned <= done
         status = _status(outcomes, bool(kept), refused and not kept, read_all)
-        if kept and all(is_empty_field(s.text) for s in kept):
+        blank = bool(kept) and all(is_empty_field(s.text) for s in kept)
+        if not blank:
+            kept = tuple(_with_doubt(session, s) for s in kept)
+        if blank:
             status = "left_blank"
             codes.append("left_blank")
         elif any(s.support == "doubtful" for s in kept):
@@ -629,6 +638,8 @@ class Asker:
         elif kept:
             codes = [c for c in codes if c != "not_supported"]
         codes = _codes(outcomes) + codes
+        if session.planted:
+            codes.append("speaks_to_ai")
         if not read_all and not any(o.failure for o in outcomes):
             codes.append("read_in_part")
         return Answer(
@@ -783,7 +794,7 @@ class Asker:
         kept: tuple[Statement, ...] = ()
         if verdicts is not None:
             kept = tuple(
-                replace(s.result, support=v or s.result.support)
+                _with_doubt(session, replace(s.result, support=v or s.result.support))
                 for s, v in zip(statements, verdicts, strict=True)
             )
         else:
@@ -795,6 +806,8 @@ class Asker:
             codes.append("check_the_text")
         if kept and not again and any(o.problems for o in outcomes):
             codes.append("withheld_in_part")
+        if session.planted:
+            codes.append("speaks_to_ai")
         if self.read == "relevant" and not session.complete:
             codes.append("read_in_part")
         return Answer(
@@ -1115,9 +1128,8 @@ class Asker:
             # Doubt counts even when code has read the value in the quote.
             changes = item.result.support == "unchecked" or verdict[0] == "doubtful"
             support = verdict[0] if changes else None
-            judged.append(
-                replace(item, result=replace(item.result, support=support or item.result.support))
-            )
+            result = replace(item.result, support=support or item.result.support)
+            judged.append(replace(item, result=_with_doubt(session, result)))
         read, read_all = _coverage(session, outcomes)
         refused = bool(found) and not judged
         status = _status(outcomes, bool(judged), refused, read_all)
@@ -1130,6 +1142,8 @@ class Asker:
             len(judged) < len(found) or any(o.problems for o in outcomes)
         ):
             codes.append("withheld_in_part")
+        if session.planted:
+            codes.append("speaks_to_ai")
         if self.read == "relevant" and not session.complete:
             codes.append("read_in_part")
         return FieldResult(
@@ -1175,6 +1189,14 @@ class Asker:
 
 
 # Helpers
+
+
+def _with_doubt[R: (Statement, Found)](session: _Session, result: R) -> R:
+    """Never call an answer sure when a quote stands beside words meant for an AI."""
+    if any(is_beside(q.start, q.end, session.planted) for q in result.quotes):
+        return replace(result, support="doubtful")
+    return result
+
 
 _LEAD_WEIGHT: Final = 0.5
 """A fact of the right kind counts as half of the best score. A second kind counts once more."""
