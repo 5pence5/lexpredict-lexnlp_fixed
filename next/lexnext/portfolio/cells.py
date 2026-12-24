@@ -50,6 +50,18 @@ COLUMNS: Final = (
     Column("notice", "Notice to stop renewal", 24, "How long before the end notice must be given."),
     Column("exit", "Ending it without a reason", 32, "Who may end it early, and the notice."),
     Column("law", "Governing law", 22, "The law that governs the contract."),
+    Column("assignment", "Passing it on", 30, "Whether it can be passed to somebody else."),
+    Column("exclusivity", "Exclusivity", 26, "Promises that somebody will be the only one."),
+    Column("compete", "Ban on competing", 26, "Whom a ban binds, and for how long."),
+    Column("audit", "Audit rights", 30, "Who may look at the other's records or premises."),
+    Column("excluded", "Losses not covered", 34, "Types of loss that nobody can claim."),
+    Column("insurance", "Insurance", 34, "Who must hold insurance, and of which types."),
+    Column("ownership", "Who owns the work", 28, "Whether inventions and works pass to somebody."),
+    Column("refusal", "First refusal", 26, "A right to be asked before anybody else."),
+    Column("solicit", "Ban on poaching", 32, "Who may not hire away staff or take customers."),
+    Column(
+        "warranty", "Warranty period", 18, "How long goods, software or work are under warranty."
+    ),
     Column("payment", "Time to pay", 34, "When invoices or fees must be paid."),
     Column("cap", "Limit on liability", 34, "The most a party can have to pay."),
     Column("largest", "Largest amount", 17, "The largest sum of money, leaving out insurance."),

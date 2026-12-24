@@ -89,6 +89,98 @@ def test_an_absurd_renewal_costs_only_its_own_date(tmp_path: Path, words: str) -
     assert "for how long was not understood" in event.why[-1]
 
 
+@pytest.mark.parametrize(
+    ("words", "key", "shown", "state"),
+    [
+        (
+            "Neither party may assign this Agreement without the prior written consent of the "
+            "other party.",
+            "assignment",
+            "Both sides: only with consent",
+            "found",
+        ),
+        (
+            "The Landlord grants the Tenant the exclusive right to sell books in the building.",
+            "exclusivity",
+            "Exclusive rights or role",
+            "check",
+        ),
+        (
+            "The Tenant shall not compete with the Landlord for two (2) years after the "
+            "termination of this Lease.",
+            "compete",
+            "One side, 2 years after the end",
+            "check",
+        ),
+        (
+            "The Landlord may audit the books and records of the Tenant once per year upon ten "
+            "(10) days' notice.",
+            "audit",
+            "One side, records, 10 days' notice, once a year",
+            "found",
+        ),
+        (
+            "In no event shall either party be liable for any indirect or consequential damages.",
+            "excluded",
+            "For both sides: indirect, consequential",
+            "found",
+        ),
+        (
+            "The Tenant shall maintain commercial general liability and workers' compensation "
+            "insurance.",
+            "insurance",
+            "One side, general liability, workers' compensation",
+            "found",
+        ),
+        (
+            "The Tenant hereby assigns to the Landlord all right, title and interest in any "
+            "inventions made under this Lease.",
+            "ownership",
+            "Passes at once",
+            "check",
+        ),
+        (
+            "The Tenant shall have a right of first refusal to purchase the building.",
+            "refusal",
+            "Right of first refusal",
+            "found",
+        ),
+        (
+            "The Tenant shall not solicit any employee of the Landlord for one (1) year after the "
+            "termination of this Lease.",
+            "solicit",
+            "One side, staff, 1 year after the end",
+            "found",
+        ),
+        (
+            "The Landlord warrants the goods for a warranty period of twelve (12) months from "
+            "delivery.",
+            "warranty",
+            "12 months",
+            "check",
+        ),
+    ],
+)
+def test_rules_in_a_few_words(tmp_path: Path, words: str, key: str, shown: str, state: str) -> None:
+    path = tmp_path / "x.txt"
+    path.write_text(f"{LEASE}\n3. {words}\n", encoding="utf-8", newline="\n")
+    cell = read_file(path, "x.txt", locale="en-US", review=False).cell(key)
+    assert (cell.shown, cell.state) == (shown, state)
+    assert words in cell.sources[0].quote
+
+
+def test_a_vague_rule_gives_way_to_a_full_one(tmp_path: Path) -> None:
+    path = tmp_path / "x.txt"
+    rules = (
+        "3. The Tenant shall not compete with the Landlord.\n\n4. The Tenant shall not compete "
+        "with the Landlord for two (2) years after the termination of this Lease."
+    )
+    path.write_text(f"{LEASE}\n{rules}\n", encoding="utf-8", newline="\n")
+    cell = read_file(path, "x.txt", locale="en-US", review=False).cell("compete")
+    assert cell.shown == "One side, 2 years after the end"
+    assert len(cell.sources) == 2
+
+
 def test_risks_come_with_their_words_unless_nobody_asks(tmp_path: Path) -> None:
     path = tmp_path / "renewing.txt"
     path.write_text(RENEWING, encoding="utf-8", newline="\n")

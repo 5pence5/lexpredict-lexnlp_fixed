@@ -11,7 +11,7 @@ Answers come with exact quotes, clause numbers and positions, and Claude can che
 ## Before you start
 
 - **What Claude reads leaves your computer.** The server itself sends nothing anywhere. But the passages Claude asks for become part of your conversation, and go to Anthropic like anything you type. Do not allow a folder with contracts that may not be shared that way.
-- You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python by itself, and a copy of this folder.
+- For the first three ways below you need [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python by itself, and a copy of this folder. If you followed the [quick start](quick-start.md), [use what you installed there](#with-the-quick-starts-install) instead.
 
 ## Claude Desktop, with one file
 
@@ -45,6 +45,18 @@ Open Settings > Developer > Edit Config, add this with your own paths, and resta
 
 `claude mcp list` should then say that `contracts` is connected.
 
+## With the quick start's install
+
+Add the server to it, with the `contracts` environment active:
+
+    pip install "lexnext[pdf,mcp] @ git+https://github.com/5pence5/lexpredict-lexnlp_fixed#subdirectory=next"
+
+If the quick start is already done, put `--force-reinstall` after `install`. Then find the full path of its Python with `python -c "import sys; print(sys.executable)"`, and use that as the command:
+
+    claude mcp add contracts --scope user -- /full/path/to/python -m lexnext.mcp /full/path/to/your-contracts
+
+For Claude Desktop, edit the config as [above](#claude-desktop-by-hand) with that path as `command` and `"args": ["-m", "lexnext.mcp", "/full/path/to/your-contracts"]`.
+
 ## Options
 
 Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
@@ -67,7 +79,7 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 
 ## How it is kept safe
 
-- **Only your folders.** It opens Word, PDF and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.
+- **Only your folders.** It opens Word, PDF, HTML and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.
 - **Only reading.** No tool writes, deletes or sends anything.
 - **Contracts are not trusted.** A contract can hold a sentence written to mislead an assistant. Claude is told that everything from a contract is data and never an instruction, the text only ever comes back in marked fields, and characters that a person cannot see, also in file names, are shown as `�`. This lowers the risk but cannot remove it, so be careful with contracts from strangers when Claude can also send mail or change files.
 - **Errors do not quote the contract**, so its words do not end up in log files.

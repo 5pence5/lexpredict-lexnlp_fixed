@@ -95,6 +95,7 @@ _NEAR: Final = 40
 """How many paragraphs away the neighbour of an unsure number may be."""
 _DOTTED: Final = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4})+")
 _EMPHASIS: Final = ("bold", "italic", "underline")
+_MARKS: Final = (*_EMPHASIS, "double_underline", "strike")
 _CROSS_REFERENCES: Final = frozenset({"REF", "PAGEREF", "NOTEREF", "HYPERLINK"})
 
 
@@ -890,7 +891,7 @@ class Assembler:
             start = self.position
             self._write(piece.text)
             self._origin(piece, start)
-            for name in _EMPHASIS:
+            for name in _MARKS:
                 on = bool(getattr(piece.look, name))
                 if on and name not in emphasis:
                     emphasis[name] = start

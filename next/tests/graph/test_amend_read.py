@@ -398,10 +398,15 @@ def test_running_headers_are_not_part_of_the_wording() -> None:
     "piece", [" ", "\n", " \n", "\t", ". ", "“ ", "(a) ", "Section 5, ", "a, "]
 )
 def test_time_does_not_explode_on_repeated_marks(piece: str) -> None:
-    text = US.format("1. Section 4 is hereby deleted." + piece * (100_000 // len(piece)))
-    start = time.perf_counter()
-    read_amendments(text)
-    assert time.perf_counter() - start < 3
+    def took(characters: int) -> float:
+        text = US.format("1. Section 4 is hereby deleted." + piece * (characters // len(piece)))
+        start = time.perf_counter()
+        read_amendments(text)
+        return time.perf_counter() - start
+
+    # A slow machine is no fault. Four times the text may take four times as long, not sixteen.
+    taken = took(100_000)
+    assert taken < 3 or min(taken, took(100_000)) < 8 * min(took(25_000), took(25_000))
 
 
 @pytest.mark.parametrize(
@@ -678,9 +683,12 @@ def test_repeated_text_takes_linear_time(unit):
     times = []
     for size in (15_000, 60_000):
         text = UK.format(unit * (size // len(unit)))
-        start = time.perf_counter()
-        read_amendments(text)
-        times.append(time.perf_counter() - start)
+        best = float("inf")
+        for _ in range(3):  # a busy machine can only make a run slower, so the best one counts
+            start = time.perf_counter()
+            read_amendments(text)
+            best = min(best, time.perf_counter() - start)
+        times.append(best)
     assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise
 
 

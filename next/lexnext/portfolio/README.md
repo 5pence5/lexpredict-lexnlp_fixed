@@ -2,7 +2,7 @@
 
     python -m lexnext.portfolio contracts/ -o contracts.xlsx -l en-GB
 
-This reads every Word, PDF and text file below `contracts/` and writes:
+This reads every Word, PDF, HTML and text file below `contracts/` and writes:
 
 - `contracts.xlsx`, with one row for each contract
 - `contracts.ics`, a calendar file with the days still to come, which Outlook, Google Calendar and Apple Calendar can open
@@ -73,4 +73,7 @@ The column "Ending it without a reason" was tested once on 110 CUAD contracts th
 
 - It reads each file by itself. An amendment gets its own row and does not change the row of its contract.
 - "Time to pay" and "Main amounts" choose among many candidates. Look at the quote before you rely on them.
+- "Exclusivity", "Ban on competing", "Who owns the work" and "Warranty period" are always marked to be checked. In the [test against people's answers](../extractors/keyfacts/README.md), between a quarter and a third of each stood in contracts where people had marked none.
+- "First refusal" and "Warranty period" are often missed. In the same test, half or fewer of those that people marked were found.
+- "One side" does not say which. The quote does.
 - Dates that depend on something else, such as "30 days after delivery", are not in the calendar.

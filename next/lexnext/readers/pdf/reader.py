@@ -12,8 +12,9 @@ from typing import TYPE_CHECKING, Any, Final, Literal
 
 from lexnext.core.document import DocScalar, Document
 from lexnext.core.model import Issue
+from lexnext.readers._apart import CRASHED, TOO_SLOW, document_from
 
-from ._apart import Limits, document_from, read_apart
+from ._apart import Limits, read_pdf_apart
 from ._build import build
 from ._columns import read_regions
 from ._digital import PageFacts, read_digital
@@ -108,7 +109,7 @@ def read_pdf(
         "pages": None if pages is None else [*pages],
     }
     if limits is not None:
-        answer = read_apart(data, {**options, "only_try": engine is not None}, limits)
+        answer = read_pdf_apart(data, {**options, "only_try": engine is not None}, limits)
         document = _checked(answer, name)
         if document is not None:
             return document
@@ -154,8 +155,8 @@ def read_here(
 
 
 _FAILURES: Final = {
-    "pdf.too_slow": "reading the file took longer than the limit",
-    "pdf.crashed": "the file broke the PDF library, or needed more memory than the limit",
+    TOO_SLOW: "reading the file took longer than the limit",
+    CRASHED: "the file broke the PDF library, or needed more memory than the limit",
 }
 
 
@@ -166,7 +167,9 @@ def _checked(answer: dict[str, Any], name: str | None) -> Document | None:
     if "document" in answer:
         return document_from(answer["document"], name)
     code = answer["error"]
-    message = answer.get("message") or _FAILURES[code]
+    if code in _FAILURES:
+        raise PdfReadError(f"pdf.{code}", _FAILURES[code])
+    message = answer["message"]
     if code == "ValueError":
         raise ValueError(message)
     if code == "PdfMissingError":

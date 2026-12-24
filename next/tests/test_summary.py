@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from lexnext import extract, summarize
+from lexnext.review import review
 
 TEXT = """This Agreement is made on 1 March 2027 between:
 (1) Harbour Mills Limited, company number 01234567 (the "Supplier"); and
@@ -36,7 +37,7 @@ def test_overview_of_a_contract():
     ]
     for section in summary.sections:
         for line in section.lines:
-            assert line.source in result.extractions
+            assert line.source in (*result.extractions, *review(result))
 
 
 def test_items_of_a_list_are_told_apart():
@@ -90,3 +91,78 @@ def test_only_what_was_asked_for():
     # A subject that was not asked for is left out, and nothing breaks.
     summary = summarize(extract(TEXT, locale="en-GB", kinds=["money"]))
     assert [s.title for s in summary.sections] == ["Money"]
+
+
+KEY_FACTS = """LICENCE AGREEMENT
+
+This Agreement is made on 15 March 2027 between Alder Limited (the "Licensor") and Birch plc
+(the "Customer").
+
+1. Term
+1.1 This Agreement starts on 15 March 2027 and continues for three years. It renews automatically
+for successive periods of one year unless either party gives notice of non-renewal at least 90 days
+before the end of the then-current term.
+1.2 Either party may terminate this Agreement without cause by giving 60 days' written notice.
+2. General
+2.1 Neither party may assign this Agreement without the prior written consent of the other party.
+2.2 Neither party shall be liable for any indirect or consequential loss or for loss of profits.
+2.3 This Agreement is governed by the laws of England and Wales.
+2.4 The Licensor grants the Customer an exclusive licence to use the Software in Ireland.
+2.5 The Customer shall not compete with the Licensor for two years after the end of this Agreement.
+2.6 The Licensor may audit the Customer's books and records once a year on 10 days' notice.
+"""
+
+
+def test_key_facts_come_first():
+    summary = summarize(extract(KEY_FACTS, locale="en-GB"))
+    assert summary.sections[0].title == "At a glance"
+    found = dict(text.split(": ", 1) for _, text in lines(summary, "At a glance"))
+    assert found["Title"] == "LICENCE AGREEMENT"
+    assert found["Governing law"] == "England and Wales"
+    assert found["Ends"].startswith("14 March 2030, counted as 3 years from 15 March 2027")
+    assert found["Renews"] == "by itself, unless somebody stops it, for 1 year each time"
+    assert found["Notice against renewal"].startswith("90 days before the end, so by ")
+    assert found["Ending it without a reason"] == "any side may, with 60 days of notice"
+    assert found["Passing it on"] == "only with consent, for every side"
+    assert found["Exclusive"] == "somebody gets an exclusive right or role"
+    assert found["Ban on competing"] == "binds one side, for 2 years after the end"
+    assert found["Right to inspect"] == "records, for one side, with 10 days of notice, once a year"
+    assert "consequential" in found["Losses that cannot be claimed"]
+    assert "Governing law" not in summary.not_found
+
+
+def test_missing_key_facts_are_named():
+    summary = summarize(extract("The Buyer shall pay £500.", locale="en-GB"))
+    assert {"Governing law", "When it ends"} <= set(summary.not_found)
+
+
+def test_review_points_are_shown_whole_with_a_warning():
+    result = extract(KEY_FACTS + "2.7 The Customer shall follow Schedule 4.\n", locale="en-GB")
+    summary = summarize(result)
+    section = summary.section("Worth a closer look")
+    expected = review(result).points
+    assert [line.source for line in section.lines] == list(expected)
+    assert "no legal advice" in section.note
+    text = " ".join(summary.to_text(width=60).split())
+    for point in expected:
+        assert f"{point.title} {' '.join(point.why.split())}" in text
+
+
+def test_drafting_faults_that_a_review_leaves_out_stay():
+    text = KEY_FACTS + '2.7 "Widget" means a small part.\n'
+    result = extract(text, locale="en-GB")
+    shown = {
+        line.source.id
+        for s in summarize(result).sections
+        for line in s.lines
+        if s.title == "Drafting that may be wrong"
+    }
+    unused = {e.id for e in result.of_kind("finding") if e.value.fault == "unused_term"}
+    assert unused
+    assert unused <= shown
+
+
+def test_no_review_without_the_kinds_it_reads():
+    # With clauses not looked for, a review would call them missing.
+    result = extract(KEY_FACTS, locale="en-GB", kinds=["finding", "party", "deadline"])
+    assert summarize(result).section("Worth a closer look") is None

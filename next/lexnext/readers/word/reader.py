@@ -3,16 +3,25 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
-from typing import Final
+from typing import Any, Final
 from xml.etree import ElementTree as ET
 
 from lexnext import Annotation, Document, Issue
+from lexnext.readers._apart import (
+    CRASHED,
+    TOO_SLOW,
+    Answer,
+    as_json,
+    document_from,
+    read_apart,
+)
 from lexnext.readers.word.assemble import Assembler, Reference, block_id, plain_text, printed_text
 from lexnext.readers.word.errors import WordReadError
 from lexnext.readers.word.numbering import Numbering
 from lexnext.readers.word.numformat import format_number
-from lexnext.readers.word.package import Package, Relationship, Source
+from lexnext.readers.word.package import Package, Relationship, Source, read_source
 from lexnext.readers.word.properties import Styles, int_child, is_on, to_int
 from lexnext.readers.word.story import BlockItem, StoryReader
 from lexnext.readers.word.view import Grid, Line, Revisions, Shown, View
@@ -31,6 +40,7 @@ _MESSAGES: Final = {
     "word.page_numbered_notes": "notes restart on each page, so their numbers may differ",
     "word.stale_references": "some cross-references show a number their target no longer has",
     "word.broken_references": "some cross-references point to something that is not there",
+    "word.struck_text": "some words are struck out; they are in the text, marked emphasis.strike",
     "word.unknown_format": "a list uses a number format that is shown as plain digits",
 }
 _CORE_PROPERTIES: Final = {
@@ -41,6 +51,21 @@ _INVISIBLE: Final = re.compile(r"[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069]+")
 _LONG_WORD: Final = re.compile(r"[^\W\d_]{3,}\.?")
 _BROKEN: Final = re.compile(r"\s*(?:error!|fehler!|erreur|¡error!|errore|fout!)", re.IGNORECASE)
 
+
+@dataclass(frozen=True, slots=True)
+class Limits:
+    """What reading one file may use, at most."""
+
+    seconds: float = 120
+    memory: int = 2_000_000_000
+    """In bytes. It has no effect on Windows and macOS, which offer no such limit."""
+
+
+LIMITS: Final = Limits()
+_FAILURES: Final = {
+    TOO_SLOW: "reading the file took longer than the limit",
+    CRASHED: "reading the file failed, or needed more memory than the limit",
+}
 
 _SMALLEST: Final = 4
 """Half points. Letters of this size or less cannot be read on paper."""
@@ -87,7 +112,9 @@ def _is_shaded(look: ET.Element | None) -> bool:
     return shade.get("w_fill", "").lower() not in _PAPER or shade.get("w_themeFill") is not None
 
 
-def read_docx(source: Source, *, revisions: Revisions = "final") -> Document:
+def read_docx(
+    source: Source, *, revisions: Revisions = "final", limits: Limits | None = LIMITS
+) -> Document:
     """Read a ``.docx`` file.
 
     ``source`` is a path, the bytes of the file, or a file opened in binary mode.
@@ -95,12 +122,47 @@ def read_docx(source: Source, *, revisions: Revisions = "final") -> Document:
     accepted, ``original`` is the contract before them, and ``all`` holds both. Changes that are
     not in the text are still there as annotations.
 
+    A file can be made to use up time and memory, so each is read in a process of its own, which
+    is stopped at the ``limits``. ``None`` turns this off, for files that you trust. That saves
+    a fraction of a second a file.
+
     Raises ``WordReadError`` when the file is not a Word document that can be read. Smaller
     problems do not stop the reading. They are listed in ``Document.issues``.
     """
     if revisions not in {"final", "original", "all"}:
         raise ValueError("revisions must be 'final', 'original' or 'all'")
-    return _Reader(Package(source), revisions).read()
+    return read_all(source, (revisions,), limits)[0]
+
+
+def read_all(
+    source: Source, revisions: Sequence[Revisions], limits: Limits | None
+) -> list[Document]:
+    """Read one file in several ways."""
+    data = read_source(source)
+    if limits is None:
+        return [_Reader(Package(data), r).read() for r in revisions]
+    answer = read_apart(
+        f"{__name__}:work",
+        data,
+        {"revisions": list(revisions)},
+        seconds=limits.seconds,
+        memory=limits.memory,
+    )
+    if "documents" in answer:
+        return [document_from(d, None) for d in answer["documents"]]
+    code = answer["error"]
+    if code in _FAILURES:
+        raise WordReadError(f"word.{code}", _FAILURES[code])
+    raise WordReadError(code, answer["message"])
+
+
+def work(data: bytes, options: dict[str, Any], alive: Callable[[], None]) -> Answer:  # noqa: ARG001
+    """Read the file, in the other process."""
+    try:
+        found = read_all(data, options["revisions"], None)
+    except WordReadError as error:
+        return {"error": error.code, "message": error.message}
+    return {"documents": [as_json(d) for d in found]}
 
 
 class _Reader:
@@ -171,6 +233,8 @@ class _Reader:
         text = out.text
         if out.pictures and len(text.strip()) < 200:
             self._report("word.pictures_only")
+        if any(a.kind == "emphasis.strike" for a in out.annotations):
+            self._report("word.struck_text")
         return Document(
             text,
             blocks=tuple(out.blocks()),
