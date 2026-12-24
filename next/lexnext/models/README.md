@@ -46,6 +46,12 @@ The checksums show that a model is whole and is the one described. They do not s
 
 `tools/shrink.py` turns a trained ModernBERT-type encoder (safetensors, such as Ettin) into a small, fast ONNX file. `tools/pack.py` writes `model.json`. Both explain themselves with `--help`.
 
+The first output of the file that `shrink.py` makes is always `hidden`, the encoder's last layer. The heads follow in the order you gave them, and `run` returns them in that order:
+
+```python
+hidden, verbs = model.run("encoder", ids=[piece.ids])
+```
+
 **Never use plain 8-bit rounding.** On processors without VNNI instructions, which includes many laptops, it overflows without an error and the answers are wrong. `shrink.py` rounds to 7 bits, which is the same size and safe everywhere, and leaves the most sensitive layers alone.
 
 ## Figures
@@ -63,3 +69,5 @@ The obligations model (Ettin 32M, not published) on 35 contracts it was not trai
 | The same, older chip, one thread | 78.9% | 77.6% | 3.5 s | 270 MB |
 
 Differences of a point or less are a handful of finds and mean nothing. The model folder is 39.5 MB, and the three packages take about 140 MB on disk. Not measured: Macs, Windows, and processors from AMD or ARM.
+
+A larger obligations model (Ettin 68M, not published) goes from 278 MB to 77 MB. The small file agrees with the full one on 99.2% of the verbs it guesses in the same 35 contracts, and on 99.3% on the older chip. It takes 1.2 to 1.7 s for 50,000 characters, or 2.6 s on the older chip, and the process uses about 470 MB.

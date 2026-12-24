@@ -1,0 +1,134 @@
+"""An engine that asks a second reader about pages that are hard to read.
+
+The second reader is a small model that looks at the whole page. It runs in a
+server on the same computer, such as ``llama-server`` of llama.cpp, and needs no
+graphics card, but it takes about a minute a page without one.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import math
+import struct
+import urllib.request
+import zlib
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any, Final, Protocol
+
+from ._second import said_words, settle
+from .doubt import DOUBTFUL, word_risk
+from .ocr import OcrEngine, OcrWord, default_engine
+
+if TYPE_CHECKING:
+    from .ocr import Picture
+
+_HARD: Final = 0.02
+"""A page is read twice when more than this share of its words is doubtful."""
+
+
+class SecondReaderError(RuntimeError):
+    """The second reader did not answer, or not in a way that can be used."""
+
+
+class PageModel(Protocol):
+    """Writes down what is on the picture of a page."""
+
+    name: str
+
+    def transcribe(self, picture: Picture) -> Sequence[tuple[str, float]]:
+        """Return the text of an RGB picture in pieces, each with a probability."""
+        ...
+
+
+class LocalModel:
+    """A model behind a server with the chat interface of OpenAI, such as ``llama-server``.
+
+    The page is sent to ``url`` and nowhere else.
+    """
+
+    def __init__(
+        self,
+        url: str = "http://127.0.0.1:8080",
+        *,
+        prompt: str = "OCR:",
+        seconds: float = 600,
+        most_tokens: int = 4000,
+    ) -> None:
+        if not url.startswith(("http://", "https://")):
+            raise ValueError("url must start with http:// or https://")
+        self.name = f"model at {url}"
+        self._url = url.rstrip("/") + "/v1/chat/completions"
+        self._prompt = prompt
+        self._seconds = seconds
+        self._most = most_tokens
+
+    def transcribe(self, picture: Picture) -> list[tuple[str, float]]:
+        """Send the picture to the server and return its tokens.
+
+        Raises:
+            SecondReaderError: The server cannot be reached, or gives no probabilities.
+        """
+        image = "data:image/png;base64," + base64.b64encode(_png(picture)).decode()
+        content = [
+            {"type": "image_url", "image_url": {"url": image}},
+            {"type": "text", "text": self._prompt},
+        ]
+        question = {
+            "messages": [{"role": "user", "content": content}],
+            "temperature": 0,
+            "max_tokens": self._most,
+            "logprobs": True,
+        }
+        request = urllib.request.Request(  # noqa: S310 - the scheme is checked above
+            self._url, json.dumps(question).encode(), {"Content-Type": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self._seconds) as reply:  # noqa: S310
+                answer: Any = json.load(reply)
+            tokens = answer["choices"][0]["logprobs"]["content"]
+            return [(t["token"], math.exp(t["logprob"])) for t in tokens]
+        except (OSError, ValueError, LookupError, TypeError) as error:
+            raise SecondReaderError(f"no usable answer from the {self.name}: {error}") from error
+
+
+class SecondOpinion:
+    """Reads with one engine, and lets a model check the pages that are hard to read.
+
+    The model never adds a word where the engine saw none. Where both agree, a word
+    counts as sure. Where they differ, the better reading is taken, and the other one is
+    kept in the attribute ``other_reading`` of the word's origin.
+    """
+
+    def __init__(
+        self, model: PageModel, engine: OcrEngine | None = None, *, always: bool = False
+    ) -> None:
+        self._model = model
+        self._engine = engine or default_engine()
+        self._always = always
+        self.name = f"{self._engine.name} and {model.name}"
+
+    def read(self, picture: Picture) -> list[OcrWord]:
+        """Return the words of a picture, as the engine alone reads them."""
+        return self._engine.read(picture)
+
+    def review(self, picture: Picture, words: Sequence[OcrWord]) -> Sequence[OcrWord]:
+        """Let the model check the words of a picture that is the right way up."""
+        doubtful = sum(word_risk(w.confidence) >= DOUBTFUL for w in words)
+        if not words or (not self._always and doubtful <= _HARD * len(words)):
+            return words
+        return settle(words, said_words(self._model.transcribe(picture)))
+
+
+def _png(picture: Picture) -> bytes:
+    """Write an RGB picture as a PNG file."""
+    high, wide = picture.shape[:2]
+    rows = b"".join(b"\0" + picture[y, :, :3].tobytes() for y in range(high))
+    parts = (
+        (b"IHDR", struct.pack(">IIBBBBB", wide, high, 8, 2, 0, 0, 0)),
+        (b"IDAT", zlib.compress(rows, 1)),
+        (b"IEND", b""),
+    )
+    return b"\x89PNG\r\n\x1a\n" + b"".join(
+        struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d)) for k, d in parts
+    )

@@ -11,6 +11,8 @@ from hypothesis import strategies as st
 from lexnext import Candidate, Document, Engine, ExtractorSpec, Registry
 from lexnext.core.document import Block, Label
 from lexnext.structure import outline, segments, sentences
+from lexnext.structure.mentions import find_mentions
+from lexnext.structure.numbering import outline_text
 from lexnext.structure.plugin import register
 
 CONTRACT = """SERVICES AGREEMENT
@@ -385,3 +387,53 @@ def test_long_text_takes_time_in_proportion():
     seconds(5)
     # Linear cost gives 4, quadratic gives 16.
     assert min(seconds(400) for _ in range(3)) < 9 * min(seconds(100) for _ in range(3))
+
+
+def _clauses(text: str) -> list[tuple[str, str | None]]:
+    found = outline_text(text, find_mentions(text))
+    return [(c.full, found.by_id[c.parent].full if c.parent else None) for c in found.clauses]
+
+
+def test_roman_titles_over_numbered_clauses():
+    text = (
+        "I. BACKGROUND\n\nThe parties disagree.\n\n"
+        "II. TERMS\n\n1. The Buyer shall pay.\n\n2. The Seller shall deliver.\n\n"
+        "III. GENERAL\n\n3. This Agreement is governed by the laws of Ohio.\n\n"
+        "A. It is binding.\n\nB. It is final.\n"
+    )
+    assert _clauses(text) == [
+        ("(I)", None),
+        ("(II)", None),
+        ("1", "(II)"),
+        ("2", "(II)"),
+        ("(III)", None),
+        ("3", "(III)"),
+        ("3(A)", "3"),
+        ("3(B)", "3"),
+    ]
+    kinds = {c.kind for c in outline_text(text, find_mentions(text)).clauses}
+    assert kinds == {"clause"}
+
+
+def test_roman_titles_whose_clauses_start_again():
+    text = (
+        "I. Sale\n\nA. Price\n\n1. Buyer pays.\n\n2. The Seller shall deliver.\n\nB. Time\n\n"
+        "II. Lease\n\nA. Rent\n\n1. Tenant pays.\n\n2. The Landlord shall repair.\n\nB. Term\n"
+    )
+    assert [full for full, _ in _clauses(text)] == [
+        "(I)", "(I)(A)", "1", "2", "(I)(B)", "(II)", "(II)(A)", "1", "2", "(II)(B)",
+    ]  # fmt: skip
+    assert _clauses(text)[7] == ("1", "(II)(A)")
+
+
+def test_added_clauses_with_one_bracket():
+    text = "1) The Buyer shall pay.\n\n1A) The Seller shall wait.\n\n2) The end.\n"
+    assert [full for full, _ in _clauses(text)] == ["1)", "1A", "2)"]
+
+
+def test_footnotes_of_a_web_page_are_no_clauses():
+    text = (
+        "1. The Buyer shall pay.\n\n2. The Seller shall deliver.\n\n"
+        "1. See the guide. \u21a9\n\n2. See the Act. \u21a9\n"
+    )
+    assert [full for full, _ in _clauses(text)] == ["1", "2"]

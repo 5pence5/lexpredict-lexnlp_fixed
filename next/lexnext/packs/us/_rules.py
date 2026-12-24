@@ -126,8 +126,11 @@ _COURT = re.compile(
     r"(?P<court>Sup(?:reme|r?\.)\s*(?:Ct\.|Court)|S\.\s?Ct\.|Super(?:ior|\.)\s*(?:Ct\.|Court)|Ch(?:ancery|\.)\s*(?:Ct\.|Court)|Dist(?:rict|\.)\s*(?:Ct\.|Court)|Ct\.|Trial|Appellate|Court|(?=R))\s*"
     r"(?:(?P<kind>Civ|Crim|App|Prac)(?:il|inal|ellate|\.)?\s*)?R(?:ules?|\.)\s*(?=\d|[A-Z]\d)"
 )
+#: What each match of the two above holds. Most contracts name no court rules at all.
+_LONG_SIGN = re.compile(rf"R(?:ules?|\.)\s*(?:of\s+(?:the\s+)?)?(?:{_SET})(?!\w)")
+_COURT_SIGN = re.compile(r"R(?:ules?|\.)\s*(?=\d|[A-Z]\d)")
 _CAPS = re.compile(
-    r"(?<![\w.])(?:"
+    r"(?=[A-Z])(?<![\w.])(?:"
     + "|".join(
         r"\.?\s?".join(re.findall(r"[A-Z][a-z]*", word)) + r"(?:\b\.?|(?<=\.))"
         for word in sorted(_LETTERS, key=len, reverse=True)
@@ -165,8 +168,8 @@ def rule_forms(text: str, state: Callable[[str], str | None], *, opinion: bool) 
     for m in _SHORT.finditer(text) if opinion else ():
         which, places = _WORDS[m["word"]]
         found.append(RuleForm(m.start(), m.end(), tuple(places.split()), which, True))
-    for pattern in (_LONG, _COURT):
-        for m in pattern.finditer(text):
+    for pattern, sign in ((_LONG, _LONG_SIGN), (_COURT, _COURT_SIGN)):
+        for m in pattern.finditer(text) if sign.search(text) else ():
             words = m["where"].split()
             place = start = None
             for i in range(len(words)):

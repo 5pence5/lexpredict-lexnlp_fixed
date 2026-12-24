@@ -10,11 +10,13 @@ import pytest
 
 from lexnext import default_engine
 from tests.together.snapshot import (
+    CONTRACTS,
     DATASET,
     EXPECTED,
     dataset_summary,
     has_new_version,
     kept_its_version,
+    read,
     snapshots,
 )
 
@@ -49,6 +51,21 @@ def test_results_have_not_changed(current):
             diff = [*difflib.unified_diff(before.split("\n"), after.split("\n"), lineterm="", n=0)]
             changes.append(f"{path.stem}: {len(diff)} lines differ\n" + "\n".join(diff[2:42]))
     assert not changes, "\n\n".join([*changes, ACCEPT])
+
+
+@pytest.mark.parametrize("path", sorted(CONTRACTS.glob("*.txt")), ids=lambda path: path.stem)
+def test_a_kind_asked_for_alone_gives_the_same_results(path):
+    """Extractors leave out work for kinds nobody wants. That must not change the others."""
+    engine, text = default_engine(), read(path)
+    everything = engine.extract(text, locale="en").to_dict()["extractions"]
+    kinds = sorted({x["kind"] for x in everything})
+    assert len(kinds) > 10
+    different = []
+    for kind in kinds:
+        alone = engine.extract(text, kinds=[kind], locale="en").to_dict()["extractions"]
+        if [x for x in alone if x["kind"] == kind] != [x for x in everything if x["kind"] == kind]:
+            different.append(kind)
+    assert different == []
 
 
 def test_changed_results_need_a_new_version():

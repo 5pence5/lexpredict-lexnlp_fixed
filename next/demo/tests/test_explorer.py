@@ -166,6 +166,30 @@ def test_the_server_reads_files_and_says_what_is_not_in_the_text(server: int) ->
     assert read("a.pdf", b"x")[0] == 422
 
 
+def test_doubtful_words_of_a_scan_and_time_limits_reach_the_reader() -> None:
+    given: dict[str, Any] = {}
+
+    def read_pdf(data: bytes, limits: Any = None) -> Any:
+        given["limits"] = limits
+        if data == b"slow":
+            raise PdfReadError("pdf.too_slow")
+        marks = [
+            SimpleNamespace(kind="reading.doubtful", start=4, end=7),
+            SimpleNamespace(kind="comment", start=0, end=3),
+        ]
+        return SimpleNamespace(text=data.decode(), annotations=marks, issues=[])
+
+    module = SimpleNamespace(Limits=dict)
+    library = reading.Library()
+    library.missing = {}
+    library.readers = {".pdf": reading.with_limits(read_pdf, module)}
+    assert library.open("a.pdf", b"One Two")["doubtful"] == [[4, 7]]
+    assert given["limits"] == reading.LIMITS
+    with pytest.raises(reading.ReadError, match="took too long"):
+        library.open("a.pdf", b"slow")
+    assert reading.with_limits(read_pdf, SimpleNamespace()) is read_pdf
+
+
 def test_the_extractor_gets_the_whole_document() -> None:
     library = reading.Library()
     library.readers = {".docx": fake_reader}

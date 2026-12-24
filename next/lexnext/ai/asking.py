@@ -25,6 +25,7 @@ from lexnext.ai.evidence import (
     says_absent,
 )
 from lexnext.ai.fields import Field, FieldValue, check_fields
+from lexnext.ai.hints import ChooseHints, brought_forward, chosen, described
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
 from lexnext.ai.prompts import Claim, Item
@@ -40,6 +41,7 @@ from lexnext.ai.results import (
     Statement,
     Status,
     Support,
+    Unconfirmed,
 )
 from lexnext.ai.searching import ClauseSearch, WordSearch, in_rounds
 from lexnext.core.document import Document
@@ -56,6 +58,7 @@ _LARGEST_WINDOW: Final = 100_000
 _FIRST_ROUND: Final = 2000
 """Tokens read first. A small model reads this much well, and quickly."""
 _LATER_ROUND: Final = 3000
+_MOST_UNUSED: Final = 12
 _MOST_ADDED: Final = 8
 
 _MESSAGES: Final[Mapping[str, str]] = {
@@ -101,6 +104,8 @@ class _Outcome[T]:
     notes: tuple[str, ...] = ()
     failure: str | None = None
     """Why there is no usable reply. The window then counts as not read."""
+    unused: tuple[int, ...] = ()
+    """Pieces that were called relevant and are not used in what was said."""
 
 
 type _Read = Callable[[str], Any]
@@ -117,6 +122,9 @@ class _Session:
     budget: int
     seal: str
     leads: tuple[Lead, ...] = ()
+    hints: tuple[Unconfirmed, ...] = ()
+    task: str = ""
+    """What is asked about the closest passages, with the hints."""
     calls: list[Call] = field(default_factory=list)
 
 
@@ -205,26 +213,46 @@ class Asker:
 
     # What callers use
 
-    def ask(self, document: str | Document, question: str, *, facts: Iterable[Fact] = ()) -> Answer:
-        """Answer one open question. See :meth:`ask_many` for ``facts``."""
-        return self.ask_many(document, [question], facts=facts)[0]
+    def ask(
+        self,
+        document: str | Document,
+        question: str,
+        *,
+        facts: Iterable[Fact] = (),
+        hints: ChooseHints | None = None,
+    ) -> Answer:
+        """Answer one open question. See :meth:`ask_many` for ``facts`` and ``hints``."""
+        return self.ask_many(document, [question], facts=facts, hints=hints)[0]
 
     def ask_many(
-        self, document: str | Document, questions: Iterable[str], *, facts: Iterable[Fact] = ()
+        self,
+        document: str | Document,
+        questions: Iterable[str],
+        *,
+        facts: Iterable[Fact] = (),
+        hints: ChooseHints | None = None,
     ) -> tuple[Answer, ...]:
         """Answer several questions about one document.
 
         ``facts`` are results of ``extract()`` for the same document. They show where
         to look again. The model is told what they say, but still has to quote the
         document, so a wrong fact cannot become an answer by itself.
+
+        ``hints`` is called with each question and returns the facts that bear on it, the
+        best first. At most five are used, and only with ``read="closest"``. Their passages
+        are read first, and the model is told what they say, as something that can be
+        wrong. The checks do not see them. When there is no firm answer, they are in
+        :attr:`Answer.unconfirmed`.
         """
         asked = _questions(questions)
         document = _document(document)
         found = tuple(facts)
         if self.read == "closest":
-            sessions = [self._open_closest(document, question, found) for question in asked]
-            self._check_plan(sessions, [prompts.pointing_task(self.mask.hide(q)) for q in asked])
+            sessions = [self._open_closest(document, question, found, hints) for question in asked]
+            self._check_plan(sessions, [session.task for session in sessions])
             return self._each(self._step_through, list(zip(sessions, asked, strict=True)))
+        if hints is not None:
+            raise ValueError("hints need read='closest'")
         sessions = [self._open(document, question, found) for question in asked]
         self._check_plan(sessions, [prompts.answer_task(self.mask.hide(q)) for q in asked])
         outcomes = self._read_all(sessions, asked, self._read_question)
@@ -254,20 +282,28 @@ class Asker:
         )
 
     def preview(
-        self, document: str | Document, questions: Iterable[str] = (), fields: Iterable[Field] = ()
+        self,
+        document: str | Document,
+        questions: Iterable[str] = (),
+        fields: Iterable[Field] = (),
+        *,
+        hints: ChooseHints | None = None,
     ) -> tuple[Request, ...]:
         """Return the first requests exactly as they would be sent, without sending them.
 
         With ``closest`` some of them may turn out not to be needed. Later requests, for
         corrections and the second look, hold only text that is already in these.
         """
+        if hints is not None and self.read != "closest":
+            raise ValueError("hints need read='closest'")
         document = _document(document)
         requests = []
         for question in _questions(questions):
             if self.read == "closest":
-                session = self._open_closest(document, question)
-                task = prompts.pointing_task(self.mask.hide(question))
-                requests += [self._pointing_request(session, w, task) for w in session.windows]
+                session = self._open_closest(document, question, hints=hints)
+                requests += [
+                    self._pointing_request(session, w, session.task) for w in session.windows
+                ]
                 continue
             session = self._open(document, question)
             task = prompts.answer_task(self.mask.hide(question))
@@ -352,7 +388,11 @@ class Asker:
         )
 
     def _open_closest(
-        self, document: Document, question: str, facts: tuple[Fact, ...] = ()
+        self,
+        document: Document,
+        question: str,
+        facts: tuple[Fact, ...] = (),
+        hints: ChooseHints | None = None,
     ) -> _Session:
         """Open a document with its passages in the order in which they are to be read."""
         session = self._open(document, question, facts)
@@ -365,11 +405,22 @@ class Asker:
             best = max(scores, default=0.0) or 1.0
             for index, passage in enumerate(passages):
                 scores[index] += best * _LEAD_WEIGHT * _kinds_in(passage.span, useful)
+        given = chosen(document, hints(question)) if hints else ()
+        if given and len(scores) == len(passages):
+            places = [p.span for p in passages]
+            scores = brought_forward(scores, places, session.checker.view, given)
+        note = prompts.hint_note(described(given, self.mask)) if hints else ""
         most = len(passages) if self.rounds is None else self.rounds
         first, later = min(_FIRST_ROUND, self._budget), min(_LATER_ROUND, self._budget)
         windows = in_rounds(text, passages, scores, [first] + [later] * (most - 1))
         read = sum(len(window.passages) for window in windows)
-        return replace(session, windows=windows, complete=read == len(passages))
+        return replace(
+            session,
+            windows=windows,
+            complete=read == len(passages),
+            hints=given,
+            task=prompts.pointing_task(query, note),
+        )
 
     def _check_plan(
         self,
@@ -526,7 +577,8 @@ class Asker:
                 good.append(checked)
             else:
                 problems += checked
-        return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
+        unused = tuple(n for n in prompts.read_unused(text) if 1 <= n <= len(pieces))
+        return _Outcome(window, tuple(good), tuple(problems), tuple(notes), unused=unused)
 
     def _step_through(self, session: _Session, question: str) -> Answer:
         """Read one round after the other until there is an answer that is not refused."""
@@ -539,18 +591,19 @@ class Asker:
             now = self._read_window(
                 session,
                 window,
-                prompts.pointing_task(hidden),
+                session.task,
                 prompts.POINTING_SCHEMA,
                 partial(self._examine_pointed, session, hidden),
                 "again" if number else "read",
                 self._pointing_request,
             )
             outcomes += now
-            found = _once(s for o in now if not o.problems for s in o.good)
+            found = _said_once(s for o in now if not o.problems for s in o.good)
             if not found:
                 continue
             # Asked before anything else, while the server still has the passages in mind.
-            more = self._left_out(session, hidden, window, found) if self.complete else ()
+            unused = now[0].unused if len(now) == 1 else ()
+            more = self._left_out(session, hidden, window, found, unused) if self.complete else ()
             notes: list[str] = []
             settled = self._settle_statements(session, hidden, found, notes)
             if settled is None:
@@ -588,6 +641,7 @@ class Asker:
             calls=tuple(session.calls),
             document_sha256=session.document.sha256,
             prompt_version=prompts.PROMPT_VERSION,
+            unconfirmed=() if status in ("answered", "left_blank") else session.hints,
         )
 
     def _left_out(
@@ -596,12 +650,16 @@ class Asker:
         hidden: str,
         window: Window,
         found: Sequence[Verified[Statement]],
+        unused: Sequence[int],
     ) -> tuple[Verified[Statement], ...]:
         """Ask what an answer left out."""
         if all(is_empty_field(s.said) for s in found):
             return ()
         said = [self.mask.hide(s.said) for s in found]
-        request = self._pointing_request(session, window, prompts.completing_task(hidden, said))
+        # A long list says nothing about what matters.
+        told = unused if len(unused) <= _MOST_UNUSED else ()
+        task = prompts.completing_task(hidden, said, told)
+        request = self._pointing_request(session, window, task)
         try:
             reply = self._send(session, self.model, request, "complete")
             if reply.finish != "done":
@@ -1227,6 +1285,24 @@ def _once[T](items: Iterable[Verified[T]]) -> tuple[Verified[T], ...]:
     return tuple(kept.values())
 
 
+def _said_once(items: Iterable[Verified[Statement]]) -> tuple[Verified[Statement], ...]:
+    """Merge statements that say the same, and keep the quotes of all of them."""
+    kept: list[Verified[Statement]] = []
+    for item in items:
+        for place, old in enumerate(kept):
+            if _repeats(item.said, old.said):
+                quotes = dict.fromkeys((*old.result.quotes, *item.result.quotes))
+                kept[place] = replace(
+                    old,
+                    result=replace(old.result, quotes=tuple(quotes)),
+                    proofs=tuple(dict.fromkeys((*old.proofs, *item.proofs))),
+                )
+                break
+        else:
+            kept.append(item)
+    return tuple(kept)
+
+
 def _same_values(items: Iterable[Verified[Found]]) -> tuple[Verified[Found], ...]:
     """Merge results with the same value and keep all of their quotes."""
     kept: dict[tuple[type, FieldValue], Verified[Found]] = {}
@@ -1286,10 +1362,11 @@ def ask(
     *,
     model: Model,
     facts: Iterable[Fact] = (),
+    hints: ChooseHints | None = None,
     **options: Any,
 ) -> Answer:
     """Answer one question about a document. Options are those of :class:`Asker`."""
-    return Asker(model, **options).ask(document, question, facts=facts)
+    return Asker(model, **options).ask(document, question, facts=facts, hints=hints)
 
 
 def ask_many(
@@ -1298,10 +1375,11 @@ def ask_many(
     *,
     model: Model,
     facts: Iterable[Fact] = (),
+    hints: ChooseHints | None = None,
     **options: Any,
 ) -> tuple[Answer, ...]:
     """Answer several questions about a document. Options are those of :class:`Asker`."""
-    return Asker(model, **options).ask_many(document, questions, facts=facts)
+    return Asker(model, **options).ask_many(document, questions, facts=facts, hints=hints)
 
 
 def fill(

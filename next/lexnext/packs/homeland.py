@@ -27,7 +27,9 @@ _THIRD = (
     r"Nigeria|Pakistan|Jersey|Guernsey|Isle\s{1,3}of\s{1,3}Man|Bermuda|Gibraltar|Cayman\s{1,3}Islands|British\s{1,3}Virgin\s{1,3}Islands|"
     r"France|Germany|Netherlands|Switzerland|Luxembourg|Belgium|Spain|Italy|Sweden|Israel|Japan|China|Brazil|Mexico)"
 )
-_CLAUSE = re.compile(r"(?i:govern(?:ed|s|ing)|constru(?:ed|ction)|interpreted|subject\sto)\b")
+_CLAUSE = re.compile(
+    r"(?=[cgisCGIS\u0130\u0131\u017f])(?i:govern(?:ed|s|ing)|constru(?:ed|ction)|interpreted|subject\sto)\b"
+)
 _CLAUSE_LENGTH = 250
 _BEFORE = 40
 _LAW_OF = re.compile(
@@ -41,13 +43,13 @@ _LAW_OF = re.compile(
     rf"|\b(?i:state\s{{1,3}}of)\s{{1,3}}(?P<us3>(?i:{_STATES}))\b"
 )
 _SIGNS = re.compile(
-    r"(?P<us>\bU\.\s?S\.|\bUSA?\b|\bUnited\s{1,3}States\b|\bC\.?F\.?R\b|\bF\.\s?(?:[23]d|4th|Supp)|\bS\.\s?Ct\."
+    r"(?=[ACDEFHIMNOPRSTUW\u00a3])(?:(?P<us>\bU\.\s?S\.|\bUSA?\b|\bUnited\s{1,3}States\b|\bC\.?F\.?R\b|\bF\.\s?(?:[23]d|4th|Supp)|\bS\.\s?Ct\."
     r"|\b(?:Delaware|New\s{1,3}York|California|Texas|Illinois|Massachusetts|Pennsylvania|Florida|Nevada)\b"
     r"|\bSEC\b|\bSecurities\s{1,3}and\s{1,3}Exchange\s{1,3}Commission\b|\bForm\s{1,3}(?:10-?[KQ]|8-?K|S-[1-8]|20-F)\b"
     r"|\bInternal\s{1,3}Revenue\b|\bIRS\b|\bAct\s{1,3}of\s{1,3}(?:18|19|20)[0-9]{2}\b|\bUniform\s{1,3}Commercial\s{1,3}Code\b)"
     r"|(?P<gb>\b(?:England|Wales|Scotland|Northern\s{1,3}Ireland|United\s{1,3}Kingdom|UK|English|Scots|Scottish)\b"
     r"|\b(?:EWHC|EWCA|UKSC|UKHL|UKUT|CSOH|CSIH|HMRC|HM\s{1,3}Revenue)\b|\bAct,?\s{1,3}(?:18|19|20)[0-9]{2}\b"
-    r"|\b(?:Regulations|Order|Rules)\s{1,3}(?:19|20)[0-9]{2}\b|\u00a3\s?[0-9])"
+    r"|\b(?:Regulations|Order|Rules)\s{1,3}(?:19|20)[0-9]{2}\b|\u00a3\s?[0-9]))"
 )
 _CLEAR = 3
 """One country needs this many times the signs of the other."""

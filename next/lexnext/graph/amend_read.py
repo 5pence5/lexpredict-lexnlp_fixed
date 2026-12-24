@@ -1275,6 +1275,13 @@ _UNREAD_PART = re.compile(
 _OF_AMENDMENT = re.compile(
     r"\s+(?:\([^()]*\)\s+)?(?:of|to|in)\s+the\s+(?:\w+\s+)?(?:Amendment|Addendum)\b(?!\s+(?:No|Number|\d))"
 )
+_EVERY_REFERENCE_TO = re.compile(
+    r"\b(?:all|any|each|every)\s+(?:such\s+)?references?\s+(?:therein\s+)?to\s+(?:the\s+)?$",
+    re.IGNORECASE,
+)
+_OF_THE_CONTRACT = re.compile(  # "Section 7 of the Lease and Section 8 of the Lease"
+    r"^\s*of\s+the\s+(?:[A-Z][\w-]*\s+){0,3}(?:Agreement|Amendment|Contract|Deed|Indenture|Lease|Note|Plan)\b"
+)
 _REFERENCE_TO = re.compile(r"\breferences?\s+(?:therein\s+)?to\s+(?:the\s+)?$", re.IGNORECASE)
 # "deleting the grid set forth in such Section"
 _PART_GONE = re.compile(
@@ -2240,6 +2247,8 @@ class _Reader:
             if re.search(r"(?i)\bfor\b", lead) and not (passive and had_old):
                 return "old"
             return "new"
+        if kind == "rep" and not had_old and _EVERY_REFERENCE_TO.search(lead):
+            return "old"  # 'replace all references to "X" with "Y"'
         if kind == "rep":
             return "new" if had_old or _NEW_BEFORE.search(lead) else "old"
         if kind == "del":
@@ -2307,7 +2316,10 @@ class _Reader:
             self.outer = ahead[0].labels
             return inner, fresh, position
         for t in (ahead or named)[1:]:
-            if not _ALSO.fullmatch(_ASIDE.sub("", masked[run[-1].end : t.start])):
+            gap = _ASIDE.sub("", masked[run[-1].end : t.start])
+            if ahead:
+                gap = _OF_THE_CONTRACT.sub("", gap)
+            if not _ALSO.fullmatch(gap):
                 break
             run.append(t)
         return run, fresh, position

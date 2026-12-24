@@ -249,7 +249,8 @@ _IN_CONTEXT = (
 _PHONE = re.compile(r"(?i:\b(?:tel|telephone|phone|fax|mobile|call|ring)\b)[^\n]{0,25}$")
 _CHARITY_ROW = re.compile(r"\b(?i:charity|charitable)\b|\bS?CIO\b")
 _NUMBER_COLUMN = re.compile(r"(?i:\b(?:ref|reference|no|number|registration|register)\b)")
-_ROW = re.compile(r"[^\n]{0,1000}[|\t][^\n]{0,1000}")
+_BAR = re.compile(r"[|\t]")
+_REACH = 1000  # how far a row goes on each side of a bar
 _CELL = re.compile(r"[^|\t\n]{1,120}")
 
 # Order numbers and the like are not registrations, even next to words such as "VAT" or "company".
@@ -330,19 +331,32 @@ def _in_context(text: str) -> list[_Hit]:
     return found
 
 
+def _rows(text: str) -> Iterator[tuple[int, int]]:
+    """Yield each line with a bar or tab in it. A very long line is cut around its bars."""
+    at = 0
+    while bar := _BAR.search(text, at):
+        line_end = text.find("\n", bar.start())
+        line_end = len(text) if line_end < 0 else line_end
+        start = max(at, text.rfind("\n", at, bar.start()) + 1, bar.start() - _REACH)
+        stop = min(line_end, start + _REACH + 1)
+        last = max(text.rfind("|", start, stop), text.rfind("\t", start, stop))
+        at = min(line_end, last + 1 + _REACH)
+        yield start, at
+
+
 def _in_tables(text: str) -> list[_Hit]:
     """Read each cell of a table as if the heading of its column stood before it."""
     found: list[_Hit] = []
     heads: list[str] = []
     last = -2
-    for row in _ROW.finditer(text):
-        cells = list(_CELL.finditer(text, row.start(), row.end()))
-        if row.start() != last + 1 or not heads:
+    for start_of_row, end_of_row in _rows(text):
+        cells = list(_CELL.finditer(text, start_of_row, end_of_row))
+        if start_of_row != last + 1 or not heads:
             heads = [cell[0].strip() for cell in cells]
-            last = row.end()
+            last = end_of_row
             continue
-        last = row.end()
-        charity = _CHARITY_ROW.search(row[0]) is not None
+        last = end_of_row
+        charity = _CHARITY_ROW.search(text[start_of_row:end_of_row]) is not None
         for head, cell in zip(heads, cells, strict=False):
             value = cell[0].strip()
             if not any(c.isdigit() for c in value):

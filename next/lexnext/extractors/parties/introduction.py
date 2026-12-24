@@ -16,13 +16,13 @@ from .records import Alias, PartyKind, Value
 from .roles import is_role, only_role
 
 _ENTRY = re.compile(
-    r"(?i)\b(?:b\s+e\s+t\s+w\s+e\s+e\s+n|by\s+and\s+(?:between|among|amongst)|by\s+and\s+(?:between|among)\s+and\s+among|(?:between|among|amongst)(?:\s+(?:and\s+among|the\s+following(?:\s+parties)?))?"
+    r"(?i)(?=[\t abeimtp])\b(?:b\s+e\s+t\s+w\s+e\s+e\s+n|by\s+and\s+(?:between|among|amongst)|by\s+and\s+(?:between|among)\s+and\s+among|(?:between|among|amongst)(?:\s+(?:and\s+among|the\s+following(?:\s+parties)?))?"
     r"|entered\s+into\s+by|is\s+made\s+by|made\s+by|(?:the\s+)?parties\s+to\s+(?:this|the)\s+(?:[\w\-]+\s+){0,4}(?:agreement|contract)(?:\s+are)?|(?m:^[ \t]*parties[ \t]*$)|the\s+parties\s*:?|parties\s*:|parties(?=\s*\(?1[).]))(?!\s+(?:the\s+)?parties\b)(?:\s+and\s+between)?(?!\w)\s*:?"
 )
 _STOP = re.compile(
-    r"\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPRELIMINARY\s+STATEMENTS?\b|\bPremises\b"
+    r"(?=[\t 1ABDFINPRSWafi\u0130\u0131])(?:\bWHEREAS\b|\bWhereas\b|\bW\s*I\s*T\s*N\s*E\s*S\s*S\s*E\s*T\s*H\b|\bRECITALS?\b|\bRecitals?\b|\bBACKGROUND\b|\bBackground\b(?=\s*[:\n])|\bPREAMBLE\b|\bPRELIMINARY\s+STATEMENTS?\b|\bPremises\b"
     r"|\bNOW,?\s+THEREFORE|\bNow,?\s+therefore|\b(?i:in\s+consideration\s+of|for\s+the\s+purposes?\s+of\s+(?:ensuring|establishing|setting))|\b(?i:it\s+is\s+(?:hereby\s+)?(?:agreed|mutually))|\b(?i:agree(?:s)?\s+as\s+follows)"
-    r"|(?<=\n)[ \t]*(?:ARTICLE|Article|SECTION|Section)\s+[1I]\b|(?<=\n)[ \t]*(?:1|I|A)\.?\s+[A-Z][A-Za-z ]{3,40}[.:\n]|\b1\.\s+[A-Z][A-Z]{3,}|\bDEFINITIONS\b"
+    r"|(?<=\n)[ \t]*(?:ARTICLE|Article|SECTION|Section)\s+[1I]\b|(?<=\n)[ \t]*(?:1|I|A)\.?\s+[A-Z][A-Za-z ]{3,40}[.:\n]|\b1\.\s+[A-Z][A-Z]{3,}|\bDEFINITIONS\b)"
 )
 _QUOTE_OPEN = r"(?:\"|“|”|''|``|‘|’’|(?<![\w])['’])"
 _QUOTE_CLOSE = r"(?:\"|”|“|''|’’|’(?!\w)|'(?!\w)|‘)"
@@ -100,6 +100,7 @@ class Draft:
     former_names: list[str] = field(default_factory=list)
     source: str = "introduction"
     score: float = 0.0
+    rules_agree: bool | None = None  # set only when a model gave the list
     sure: bool = False  # the text says who it is, so no later check drops it
 
 

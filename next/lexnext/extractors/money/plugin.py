@@ -10,6 +10,7 @@ from typing import Any
 from lexnext import (
     Candidate,
     Context,
+    Extractor,
     ExtractorSpec,
     Link,
     MoneyValue,
@@ -21,7 +22,7 @@ from lexnext import (
     ValueType,
 )
 
-from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, analyse
+from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, amounts, analyse
 from .dollars import dollar_for
 from .encoder import PurposeEncoder
 from .expr import (
@@ -39,6 +40,7 @@ from .words import word_set
 __all__ = ["MoneyExtractor", "register", "register_with_model"]
 
 _SIMPLE_KINDS = {"money": "money", "percent": "percent", "bps": "percent", "ratio": "ratio"}
+_QUANTITIES = frozenset({*_SIMPLE_KINDS.values(), "number.multiple"})
 _NOT_MONEY = frozenset({"ownership", "performance", "other"})
 
 
@@ -67,6 +69,9 @@ class MoneyExtractor:
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every quantity, then every term, then every schedule."""
         dollar, basis = dollar_for(context.locale, view.text)
+        if context.wanted <= _QUANTITIES:
+            yield from map(_quantity, amounts(view.text, dollar=dollar, dollar_basis=basis))
+            return
         found = analyse(view.text, dollar=dollar, dollar_basis=basis, purposes=self.purposes)
         for mention in found.mentions:
             yield _quantity(mention)
@@ -239,7 +244,7 @@ def register_with_model(registry: Registry, folder: str | Path | None = None) ->
     _register(registry, MoneyExtractor(PurposeEncoder(folder)))
 
 
-def _register(registry: Registry, extractor: MoneyExtractor) -> None:
+def _register(registry: Registry, extractor: Extractor) -> None:
     registry.add(extractor)
     registry.add_value_type(
         ValueType("payment.term_value", MoneyTerm, _term_to_json, _term_from_json)

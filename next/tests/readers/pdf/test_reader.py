@@ -467,6 +467,165 @@ def test_file_that_uses_up_the_memory() -> None:
     assert caught.value.code in {"pdf.crashed", "pdf.too_slow"}
 
 
+def test_clause_one_is_not_inside_the_parties_or_recitals() -> None:
+    page = paragraph(
+        72,
+        90,
+        "This agreement dated 15 November 2013 is made between:",
+        "(1) Alpha Limited, a company registered in England; and",
+        "(2) Beta Limited, a company registered in England.",
+    )
+    page += text(72, 140, "BACKGROUND", font="F2")
+    page += paragraph(72, 160, "(A) Alpha makes pumps.", "(B) Beta wishes to buy pumps.")
+    page += text(72, 200, "1. DEFINITIONS", font="F2")
+    page += text(72, 220, "1.1 In this agreement the following words have these meanings.")
+    page += text(72, 240, "2. LIABILITY", font="F2")
+    page += text(72, 260, "2.1 Alpha warrants that it may enter into this agreement.")
+    page += text(72, 280, "OR", font="F2")
+    page += text(72, 300, "2.1 Neither party gives any warranty about its powers.")
+    page += text(72, 320, "3. TERM", font="F2")
+    doc = read_pdf(pdf(page))
+    assert [b.label.full for b in doc.blocks if b.label] == [
+        "(1)", "(2)", "(A)", "(B)", "1", "1.1", "2", "2.1", "2.1", "3",
+    ]  # fmt: skip
+
+
+def test_date_is_not_a_clause() -> None:
+    page = text(200, 90, "15 November 2013", font="F2") + text(72, 120, "1. The Seller sells.")
+    assert [b.label.full for b in read_pdf(pdf(page)).blocks if b.label] == ["1"]
+
+
+def test_numbers_with_a_letter() -> None:
+    page = text(72, 90, "2. RUNNING OF THE ACADEMY", font="F2")
+    page += text(72, 110, "2.A     The Trust must run the Academy.")
+    page += text(72, 130, "2.B     If the Trust receives a notice, it must:")
+    page += text(108, 150, "a)      send a copy of it to the Secretary of State;")
+    page += text(108, 170, "b)      promptly give the information asked for.")
+    page += text(72, 190, "2.B.1  This applies to free schools only.")
+    doc = read_pdf(pdf(page))
+    assert [b.label.full for b in doc.blocks if b.label] == [
+        "2", "2.A", "2.B", "2.B(a)", "2.B(b)", "2.B.1",
+    ]  # fmt: skip
+
+
+_FILLER = (
+    "Deliveries arrive before noon.", "Invoices list every order.", "Goods must match samples.",
+    "Risk passes on collection.", "Notices go by courier.", "Interest runs at four percent.",
+    "Auditors may inspect records.", "Insurance covers fire damage.", "Staff wear badges on site.",
+    "Tools remain with their owner.", "Waste leaves in sealed bins.", "Keys return at expiry.",
+)  # fmt: skip
+
+
+def test_footer_that_names_the_annex() -> None:
+    pages = [
+        text(72, 90, f"{n}. {_FILLER[n]}")
+        + text(72, 110, _FILLER[n + 6])
+        + text(72, 760, f"Annex 2 (Terms and Conditions) {40 + n}")
+        for n in range(1, 6)
+    ]
+    doc = read_pdf(pdf(*pages))
+    assert len([b for b in doc.blocks if b.kind == "footer"]) == 5
+    assert not [b for b in doc.blocks if b.kind == "attachment"]
+
+
+def test_clause_at_the_top_of_distant_pages_is_not_a_header() -> None:
+    clause = "If the Trust receives a Property Notice, it must tell the Secretary of State."
+
+    def page(n: int) -> str:
+        filler = [f"{_FILLER[(n + i) % 12]} {_FILLER[(5 * n + 7 * i) % 12]}" for i in range(7)]
+        return paragraph(72, 60, *([clause] if n % 5 == 0 else []), *filler)
+
+    doc = read_pdf(pdf(*map(page, range(12))))
+    headers = [doc.text[b.start : b.end] for b in doc.blocks if b.kind == "header"]
+    assert doc.text.count("Property Notice") == 3
+    assert not [h for h in headers if "Property" in h]
+
+
+@pytest.mark.parametrize("space", [1, 2.5, 4])
+def test_letters_set_wide_apart(space: float) -> None:
+    lines = ("COLLABORATION AGREEMENT", "THIS AGREEMENT is dated 21 May 2018", "NAME")
+    page = f"{space} Tc " + "".join(text(72, 90 + 30 * i, t) for i, t in enumerate(lines))
+    assert read_pdf(pdf(page)).text.split() == " ".join(lines).split()
+
+
+def _full_numbers(page: str) -> list[str]:
+    return [b.label.full for b in read_pdf(pdf(page)).blocks if b.label]
+
+
+def test_numbered_notes_on_the_cover_do_not_hold_the_contract() -> None:
+    page = text(72, 60, "Notes:", font="F2")
+    page += text(72, 80, "1. This form is intended for use by lawyers.")
+    page += text(72, 100, "2. Please check the website for changes before using it.")
+    page += text(72, 130, "10 Queen Street Place")
+    page += text(72, 160, "BETWEEN", font="F2")
+    page += text(72, 180, "(1) Alpha Limited; and") + text(72, 200, "(2) Beta Limited.")
+    page += text(72, 220, "WHEREAS", font="F2")
+    page += text(72, 240, "A   The Seller makes pumps.") + text(
+        72, 260, "B   [The Buyer needs them.]"
+    )
+    page += text(72, 280, "IT IS AGREED as follows:", font="F2")
+    page += text(72, 300, "1. DEFINITIONS", font="F2") + text(72, 320, "1.1 Words have a meaning.")
+    assert _full_numbers(page) == ["1", "2", "(1)", "(2)", "A", "B", "1", "1.1"]
+
+
+def test_section_that_holds_clauses_is_not_part_of_their_number() -> None:
+    page = text(72, 60, "Section 1: Notes", font="F2") + text(72, 80, "Read these with care.")
+    page += text(72, 100, "Section 2: Model Tenancy", font="F2")
+    page += text(72, 120, "1. RENT", font="F2") + text(72, 140, "The tenant pays the rent.")
+    page += text(72, 160, "2. REPAIRS", font="F2") + text(72, 180, "The landlord repairs.")
+    assert _full_numbers(page) == ["1", "2", "1", "2"]
+
+
+def test_section_with_a_few_points_is_a_clause() -> None:
+    page = "".join(text(72, 60 + 40 * n, f"SECTION {n}. WORK", font="F2") for n in range(1, 5))
+    page += text(72, 240, "1. Notices go by post.") + text(72, 260, "2. Oregon law applies.")
+    assert _full_numbers(page) == ["1", "2", "3", "4", "4.1", "4.2"]
+
+
+def test_title_right_after_the_contents_is_a_clause() -> None:
+    rows = ["1. Definitions", "2. Term", "3. Price", "4. Delivery", "5. Notices", "6. Law"]
+    page = text(72, 60, "CONTENTS", font="F2")
+    page += "".join(text(72, 80 + 14 * i, f"{t} {'.' * 40} {i + 2}") for i, t in enumerate(rows))
+    page += "".join(
+        text(72, 190 + 40 * i, t, font="F2")
+        + text(72, 210 + 40 * i, f"{_FILLER[i]} {_FILLER[i + 6]}")
+        for i, t in enumerate(rows)
+    )
+    assert _full_numbers(page) == ["1", "2", "3", "4", "5", "6"]
+
+
+def test_gap_for_the_date_does_not_make_a_table() -> None:
+    page = text(72, 60, "THIS AGREEMENT is made on") + text(400, 60, "2013")
+    page += text(72, 74, "BETWEEN:")
+    page += text(72, 88, "(1) Alpha Limited, whose office is in Leeds;") + text(400, 88, "and")
+    page += text(72, 102, "(2) Beta Limited, whose registered office") + text(400, 102, "is at")
+    page += text(72, 116, "Hull.")
+    doc = read_pdf(pdf(page))
+    assert not [b for b in doc.blocks if b.kind == "table"]
+    assert _full_numbers(page) == ["(1)", "(2)"]
+
+
+def test_letters_stored_out_of_order() -> None:
+    # Helvetica: N and A are 7.22 and 6.67 wide at size 10, M is 8.33.
+    page = text(72, 90, "N") + text(94.22, 90, "E") + text(79.22, 90, "A") + text(85.89, 90, "M")
+    assert read_pdf(pdf(page)).text.strip() == "NAME"
+
+
+@pytest.mark.parametrize("size", [6, 6.8])
+def test_high_mark_of_a_footnote(size: float) -> None:
+    page = text(
+        72, 90, "1.1 The Buyer pays the price in full on the first day of every month.", size=12
+    )
+    page += text(108, 110, "(a) any person who visits the school;", size=12)
+    page += text(72, 696, "7", size=size) + text(
+        78, 700, "Income under the agreement is meant.", size=8.5
+    )
+    page += text(72, 716, "8", size=size) + text(78, 720, "Funding bodies may differ.", size=8.5)
+    doc = read_pdf(pdf(page))
+    notes = [b.label.text for b in doc.blocks if b.kind == "footnote" and b.label]
+    assert notes == ["7", "8"]
+
+
 def test_file_is_tried_out_before_an_engine_of_the_caller_sees_it() -> None:
     engine = _Seen()
     limits = Limits(page_seconds=60 if sys.platform == "linux" else 3, memory=700_000_000)

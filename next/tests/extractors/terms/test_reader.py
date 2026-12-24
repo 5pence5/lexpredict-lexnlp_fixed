@@ -13,6 +13,7 @@ from lexnext.extractors.terms import analyze, reader
 from lexnext.extractors.terms.plugin import TermsExtractor
 from lexnext.extractors.terms.reader import OnnxReader, Sighting, SightingKind
 from lexnext.models import ModelUnavailableError, Tokens
+from lexnext.models.tools.pack import write_manifest
 
 
 class Pointer:
@@ -100,7 +101,21 @@ def test_the_extractor_says_when_a_model_took_part() -> None:
 
 def test_a_missing_model_is_an_error(tmp_path: Path) -> None:
     with pytest.raises(ModelUnavailableError):
-        TermsExtractor(tmp_path).load()
+        TermsExtractor(tmp_path)
+
+
+def test_each_model_gives_its_own_version(tmp_path: Path) -> None:
+    versions = set()
+    for name, data in (("one", b"first"), ("two", b"second")):
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "tokenizer.json").write_bytes(data)
+        write_manifest(
+            folder, name="terms", version="1.0.0", max_tokens=8, licence="MIT", base="", labels={}
+        )
+        versions.add(TermsExtractor(folder).spec.version)
+    assert len(versions) == 2
+    assert all(v.startswith(f"{TermsExtractor.spec.version}+") for v in versions)
 
 
 class Network:

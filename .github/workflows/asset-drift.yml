@@ -37,7 +37,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          .venv/bin/python scripts/asset_drift_check.py --force-download
+          # The two models have pinned hashes, but their releases were never made
+          .venv/bin/python scripts/asset_drift_check.py --force-download \
+            --unpublished pipeline/is-contract/0.2 \
+            --unpublished pipeline/contract-type/0.2-runtime
 
       - name: Install the PDF reader for the UK documents
         run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils

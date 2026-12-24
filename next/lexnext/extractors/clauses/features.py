@@ -47,6 +47,17 @@ def phrases_of(words: list[str]) -> Iterator[tuple[str, int, int]]:
         yield f"{pair} {word}", i, i + 2
 
 
+def phrases(words: list[str]) -> list[str]:
+    """Return the features alone, in the order of :func:`phrases_of`. Much faster."""
+    pairs = [f"{a} {b}" for a, b in itertools.pairwise(words)]
+    found = [phrase for word in words[:_OPENING] for phrase in (word, f"^{word}")]
+    found += words[_OPENING:]
+    found += [phrase for pair in pairs[: _OPENING - 1] for phrase in (pair, f"^{pair}")]
+    found += pairs[_OPENING - 1 :]
+    found += [f"{pair} {word}" for pair, word in zip(pairs, words[2:], strict=False)]
+    return found
+
+
 def features_of(text: str) -> Counter[str]:
     """Count the features of a text."""
     return Counter(phrase for phrase, _, _ in phrases_of([w for w, _, _ in words_of(text)]))

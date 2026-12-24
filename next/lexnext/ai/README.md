@@ -40,12 +40,12 @@ Use `ask_many` for several questions about one document.
 ## How a question is answered
 
 1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
-2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It answers and names the numbers. The program cuts the quotes from the contract, so a quote is always genuine.
-3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
+2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It first lists the numbers of every sentence a full answer needs, then answers and names the numbers each statement rests on. The program cuts the quotes from the contract, so a quote is always genuine.
+3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
 4. **Check.** The answer is checked against its sentences, see below.
 5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
-`search=` takes a better search: any object with `scores(text, spans, query)`. It must run on this machine.
+`search=` takes a better search: any object with `scores(text, spans, query)`, such as `lexnext.search.ClauseSearch` with a ranking model. It must run on this machine.
 
 ## Fill in fields
 
@@ -81,6 +81,26 @@ answer = ask(text, "When does the agreement end?", model=model, facts=facts)
 Passages with a fact of the right kind are then read earlier, such as those with dates for "when".
 
 Fields are read from the whole contract. When nothing sound is found, the model takes one closer look at the likeliest passages, and is told which facts are in them. It still has to quote the contract. Such a value has the issue `found_on_second_reading`. `look_again=False` turns this off.
+
+### Facts as hints
+
+`hints` goes further. It is a function that gets the question and returns the facts that bear on it, the best first:
+
+```python
+answer = ask(text, question, model=model, hints=choose)
+
+if answer or answer.status == "left_blank":
+    print(answer.text)
+else:
+    for fact in answer.unconfirmed:
+        print("Not confirmed:", fact.says or fact.text, fact.clause)
+```
+
+A fact needs `kind`, `start`, `end`, `text` (its words as they stand in the document), `says` (what it means, or `None`) and `clause` (or `None`). At most five are used. Their passages are read first, and the model is told what they say and that they can be wrong. It still has to point at the document, and the checks do not see the hints.
+
+When there is no firm answer, the same facts are in `answer.unconfirmed`. No model confirmed them, so say that wherever you show them. For any status but `answered` and `left_blank` they are there, also beside a doubtful answer with `check_the_text`.
+
+In a test on 100 questions about contracts, with AI judges and an earlier version set up the same way outside the library, hints did not give more right answers (47 against 48 of 75). Of the answers marked `answered`, 1 of 58 was wrong with hints and 6 of 60 without. That is a sign, not a proof.
 
 ## What is checked
 
@@ -156,6 +176,8 @@ The final test was 42 questions about ten whole contracts that were not used to 
 - 28 of the 42 were marked `answered`: 18 of those were right, 9 incomplete and 1 wrong. So an answer that stands is seldom wrong but often leaves something out. Read the clause before you rely on it.
 - On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
 - Three of the incomplete answers named no clause number when asked for one. Code adds it now; that came after this test.
+- Listing the sentences first came after this test. On 42 other questions, about 30 longer US and UK contracts, it handled 30 right, against 28 without it. That is too small a gain to be sure of. Those contracts were in use while the search was built, but not the questions. On the 42 questions of the final test, which it was designed from, one judge gave it 35 and the version before 30.
+- It can answer from a clause that only comes close, and both checks may agree. A termination payment was given as the most a party can be liable for, and ending for breach as ending without fault.
 - The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
 `fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.

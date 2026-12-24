@@ -292,6 +292,7 @@ def complete(text: str, drafts: list[Draft], *, title: str | None = None) -> Par
                 signatories=people,
                 in_introduction=draft.source == "introduction",
                 score=_party_score(draft, bool(people)),
+                rules_agree=draft.rules_agree,
             )
         )
     return PartyResult(tuple(parties), tuple(mentions), tuple(references))

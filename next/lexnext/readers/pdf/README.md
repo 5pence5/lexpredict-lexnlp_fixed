@@ -25,6 +25,69 @@ for e in result:
 - **Scans.** Pages without text that can be trusted are read from their picture. Slanted and sideways pages are put straight first. Each word then also has a confidence.
 - **Honesty.** What was left out or is in doubt is listed in `doc.issues`.
 
+## Doubtful readings
+
+```python
+from lexnext.readers.pdf import reading_risk
+
+for e in result:
+    print(e.text, e.confidence, reading_risk(doc, e.start, e.end))
+```
+
+`reading_risk` gives the chance that a scan was read wrongly somewhere in that text, or `None` for digital pages. It was measured on pages made to look like poor scans and bad faxes. Words with a risk of 0.19 or more also carry the annotation `reading.doubtful`.
+
+What reading errors cost when the engine works alone and before amounts were mended (see below), on 65 such pages and with the amounts and dates of the digital originals as the right answers:
+
+| | Poor scan | Bad fax, about 110 dots per inch |
+|---|---|---|
+| Amounts of money found | 98% | 47% |
+| Dates found | 100% | 47% |
+| Percentages found | 95% | 64% |
+
+A dollar or pound sign read as a digit is the worst kind: `$18,644.04` became `518,644.04` on a fax. Of the 22 wrong amounts, 17 had a word marked as doubtful, against 35 of the 156 right ones.
+
+## A second reader for bad scans
+
+Newer models read a whole page from its picture. They are better than the usual OCR on bad faxes, but they can write text that is not there. So here such a model only checks the usual reading, on pages that are hard to read:
+
+```python
+from lexnext.readers.pdf import LocalModel, SecondOpinion, read_pdf
+
+doc = read_pdf("fax.pdf", engine=SecondOpinion(LocalModel("http://127.0.0.1:8080")))
+```
+
+- **It never adds a word** where the usual engine saw none, and a number that looks nothing like what the engine saw is not taken over.
+- **Where both agree**, a word counts as sure: 0.2% of 11,600 such words were wrong.
+- **Where they differ**, the better reading is taken. The other one is in the attribute `other_reading` of the word's origin. A number whose digits differ is always marked as doubtful.
+
+The share of amounts, dates and percentages that came out right, and in brackets how many wrong ones were in the text **without a mark**:
+
+| Pages | Values | Engine alone, before | Engine alone, now | With the second reader |
+|---|---|---|---|---|
+| Fresh pages, made up: 8 faxes | 213 | 77% | 83% | 95%, later 97% (0) |
+| Fresh pages, made up: 8 tables without rules, 5 of them faxed | 320 | 80% | 88% | 98%, later 97% (0) |
+| Fresh pages, made up: 8 faint typescripts | 214 | 94% | 94% | 100% (0) |
+| 16 pages of real contracts, made to look like bad faxes | 132 | 41% | 59% | 75%, later 84% (0) |
+
+The first figure in the last column was scored before any change that these pages led to, and "later" is after those changes, so expect the first on new files. Four of the 16 real pages, with 17 of the values, are so broken that a person cannot read them either. The values in the made-up pages are random, so no model could guess them. Real faxes have not been tried.
+
+The model used is [PaddleOCR-VL 1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) (Apache-2.0, 1.8 GB), in `llama-server` of [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT):
+
+```
+llama-server -m PaddleOCR-VL-1.8-GGUF.gguf --mmproj PaddleOCR-VL-1.8-GGUF-mmproj.gguf \
+    --chat-template-file chat_template.jinja --special --temp 0 --port 8080
+```
+
+It needs no graphics card, about 2.5 GB of memory, and about a minute for a page on 4 processor cores. Pages that are easy to read are not sent to it. If it does not answer, `SecondReaderError` is raised. Any object with a `name` and a `transcribe(picture)` method can take the place of `LocalModel`.
+
+Two other small models were tried on some of the practice pages. LightOnOCR-3 0.8B did as well on running text and skipped every page with a table. GLM-OCR did about as well and took longer.
+
+On its own the model is not safe: on one unreadable page it wrote a story about people entering a city, and on another it wrote nothing.
+
+## Mended amounts
+
+On a fax a comma looks like a full stop and `$` like `S`. Where an amount as read cannot exist, it is put right without any model: `S31.218.60` becomes `$31,218.60`. What could be right, such as `$1.125`, stays.
+
 ## What to install
 
 | For | Packages |
@@ -32,7 +95,7 @@ for e in result:
 | Digital PDFs | `pypdfium2` |
 | Scans as well | `rapidocr`, `onnxruntime`, `opencv-python-headless`, `numpy` |
 
-Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network.
+Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network, unless you set up a second reader.
 
 To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. The reader does the rest: straightening, bold type, rules, columns, tables and numbering.
 
@@ -75,6 +138,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 | `pdf.picture_not_read` | A large picture stands beside the text of a page, and was not read |
 | `pdf.ocr_missing`, `pdf.old_text_layer` | A page is a scan and could not be read from its picture. In the second case the text that the file itself has was used, often left there by an earlier OCR |
 | `pdf.poor_scan`, `pdf.doubtful_words`, `pdf.unread_marks` | A page, some words or some marks could not be read well |
+| `pdf.page_flattened` | The paper was bent, and the lines were made straight before reading |
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
@@ -120,12 +184,31 @@ Read these with care:
 - Twelve contracts are few. One contract moves an average by up to 0.08.
 - The contracts are not in this repository, because some show people's details or do not say that they may be republished.
 
+### Against Word's own numbers
+
+Public contracts and forms from UK government sites, saved as PDF by LibreOffice 24.2 and compared with what the Word reader gives
+for the original. The two sets share a few files.
+
+| Same full number | First look | Now |
+|---|---|---|
+| 30 files, 7,985 clauses | 91% | 98.6% |
+| 23 files, 5,710 clauses | 95.5% | 98.1% |
+
+The first look at the second set came after the fixes for the first. Both sets have now been used for fixing, so expect less on new
+files. Not all differences are faults here: in one lease, for example, the Word reading takes the 33 lines of the contents for clauses.
+These PDFs are clean: they say little about scans or about PDFs from other programs.
+
 ## Weak spots
 
 - One wrong decision about nesting near the start of a contract can give many later clauses the wrong full number. The printed number stays right.
 - Lists of definitions in two columns are kept as paragraphs, not as tables, also when they have rules.
-- Tables without rules in scans are often read as paragraphs.
-- Faint, bent typescripts lose text. `pdf.unread_marks` says so when it is noticed.
+- Tables without rules in scans are found from how their columns line up. On 75 generated scans, which were
+  also used to tune this, 99% of cells came out right. No real contract with labelled tables of this kind has been tried.
+  Two-column lists of definitions may be read either as a table or as paragraphs.
+- Lettered points inside a definition that has no number get the number of the clause around it, such as `1.1(a)`. The same number can then
+  occur more than once in that clause.
+- Bad faxes: broken letters are misread, and cleaning up the picture did not help. See "A second reader for bad scans".
+  `pdf.unread_marks` says when ink was left unread.
 - Handwriting is not read reliably, and signatures are not recognised as such.
 - Titles that stand alone, such as those on a cover page, are the least certain part.
 - Text turned by 90 degrees on an upright page goes to the end as a `stamp`, even if it is the head of a table column.

@@ -33,7 +33,7 @@ _S = r"[\s\xa0]"
 _MARKS = rf"(?:(?:§{{1,2}}|[Ss]ec(?:tion|tions|s)?\b\.?|SECTIONS?|SEC\.|[Pp]arts?\b|[Pp]t\.|¶|\(S\)){_S}*){{0,2}}"
 
 _CODE = re.compile(
-    rf"(?<![\w.$§-])(?:[Tt]itle\s+)?(?P<title>\d{{1,2}}(?:\s?[Aa](?:pp?\.)?)?),?{_S}{{1,3}}(?:of\s+the\s+)?(?:"
+    rf"(?=[Tt\d])(?<![\w.$§-])(?:[Tt]itle\s+)?(?P<title>\d{{1,2}}(?:\s?[Aa](?:pp?\.)?)?),?{_S}{{1,3}}(?:of\s+the\s+)?(?:"
     rf"(?P<usc>U\.?\s?S\.?\s?C(?:\.\s?[AS]|[AS])?\b\.?(?:\s?(?:Ann|App)\.)?|United\s+States\s+Code(?:\s+Annotated)?|U\.\s?S\.\s+Code|US\s+Code)"
     rf"|(?P<cfr>C\.?\s?F\.?\s?R\b\.?|Code\s+of\s+Federal\s+Regulations))"
     rf",?{_S}*(?P<mark>{_MARKS})(?=\d)"
@@ -59,9 +59,11 @@ _GUIDELINES = re.compile(
     r"\b(?:U\.?\s?S\.?\s?S\.?\s?G\.?|(?:U(?:nited\s+States|\.\s?S\.)\s+)?Sentencing\s+Guidelines(?:\s+Manual)?)\s*(?:§§?|[Ss]ections?)\s*"
     r"(?P<number>\d[A-Z]\d{1,2}\.\d{1,2})(?P<subs>(?:\([A-Za-z0-9]{1,3}\))*)"
 )
+#: What every session law holds: "ch. 27", "c. 12".
+_SESSION_CHAPTER = re.compile(r"(?=[Cc])(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*\d")
 _SESSION = re.compile(
-    r"(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
-    r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b"
+    r"(?=[A-Zc])(?:(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
+    r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b)"
 )
 _ROMAN = "X{0,2}(?:IX|IV|V?I{0,3})"
 _ORDINALS = [
@@ -140,7 +142,7 @@ _MORE_LETTERS = re.compile(
 _OF_REGULATION = re.compile(
     r"\s+(?:of|under)\s+(?:the\s+SEC['’]s\s+)?(?P<name>Regulation\s+[A-Z]{1,2}(?:[-‑–][A-Z])?)\b"
 )
-_BARE_CFR = re.compile(r"(?<![\w.§$/-])(?:§\s?)?(?=2[3-7]\d\.\d{1,3}[a-z]{1,2}\d?-\d)")
+_BARE_CFR = re.compile(r"(?=[§2])(?<![\w.§$/-])(?:§\s?)?(?=2[3-7]\d\.\d{1,3}[a-z]{1,2}\d?-\d)")
 _SCHEDULE_ITEM = re.compile(
     r"\bItems?\s+(?P<item>\d{1,2})(?P<subs>(?:\([a-z0-9]{1,3}\))*)\s+(?:of|to|in)\s+(?:the\s+)?Schedule\s+(?P<name>14A|14C|13D|13G|TO|13E-3|14D-9)\b"
 )
@@ -176,7 +178,7 @@ _FAR_START = {
 }
 
 _ANCHOR = re.compile(
-    r"§§?[\s\xa0]*|\b(?:[Ss]ections?|[Ss]ecs?\.|SECTIONS?|SEC\.)[\s\xa0]+(?=\d)|\b[Ss]ections?(?=\d{1,5}[A-Za-z]{0,3}\()|\b(?:[Aa]rt(?:icles?|s?\.))\s+(?=\d)"
+    r"(?=[ASas§])(?:§§?[\s\xa0]*|\b(?:[Ss]ections?|[Ss]ecs?\.|SECTIONS?|SEC\.)[\s\xa0]+(?=\d)|\b[Ss]ections?(?=\d{1,5}[A-Za-z]{0,3}\()|\b(?:[Aa]rt(?:icles?|s?\.))\s+(?=\d))"
 )
 _OF = re.compile(
     r"\s*(?:,?\s*as\s+amended,?|,?\s*respectively,?)?\s*(?:,\s*)?(?:of\s+(?:[Tt]itle|[Ss]ubtitle|[Pp]art|[Cc]hapter)\s+(?:[IVXLC]+|[A-Z]|\d{1,3})\s+)?(?:(?:of|under|to|in|promulgated\s+under|or\s+any\s+successor\s+provision\s+of)\s+)?(?:the\s+|said\s+|such\s+|that\s+)?(?P<extra>(?:United\s+States|U\.S\.|[Ff]ederal|amended|applicable|current)\s+)?",
@@ -613,7 +615,7 @@ class Laws:
             ref.pinpoint = section_pinpoint(m["number"], subs)
             ref.title = "United States Sentencing Guidelines"
             self._put(ref)
-        for m in _SESSION.finditer(text):
+        for m in _SESSION.finditer(text) if _SESSION_CHAPTER.search(text) else ():
             year = m["year"] or m["year2"]
             chapter = m["chapter"] or m["chapter2"]
             words = (m["words"] or m["words2"] or "").split()
@@ -2079,7 +2081,7 @@ _MIDDLE = re.compile(
     r",?\s*(?:[Tt]it(?:le|\.)|[Cc]h(?:apter|ap\.|\.)|[Cc]\.|[Aa]rt(?:icle|\.))\s*(?P<title>\d{1,3}[A-Z]{0,2}(?:\.\d+)?|[IVXLC]+),?\s*$"
 )
 _INNER_NUMBER = re.compile(
-    r"(?<=[A-Za-z.\s])(?<!\$)\b(?:(?:(?<=CPLR\s)|(?<=C\.P\.L\.R\.\s)|(?<=SCPA\s))\d{3,4}\b(?!-)|\d{1,4}[A-Z]?(?:\.\d{1,2})?[-.:/]\d[\w.:/-]*\w)"
+    r"(?=[\d])(?<=[A-Za-z.\s])(?<!\$)\b(?:(?:(?<=CPLR\s)|(?<=C\.P\.L\.R\.\s)|(?<=SCPA\s))\d{3,4}\b(?!-)|\d{1,4}[A-Z]?(?:\.\d{1,2})?[-.:/]\d[\w.:/-]*\w)"
 )
 
 
