@@ -1,6 +1,6 @@
 # Small models
 
-One shared way to find, check and run small models on an ordinary processor. It is for plug-ins that want a trained model beside their rules. No model comes with the package, and nothing is ever downloaded.
+One shared way to find, check and run small models on an ordinary processor. It is for plug-ins that want a trained model beside their rules. Nothing is ever downloaded. One model comes with the package, for [clause search](../search/README.md).
 
     pip install onnxruntime numpy "tokenizers<1"
 
