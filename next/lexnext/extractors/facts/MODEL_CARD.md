@@ -11,7 +11,7 @@ An optional token model that finds parties, time limits and what dates are for. 
 1. 1,540 passages from 411 agreements filed with the SEC, labelled by the rules of this library.
 2. Then four passes over all of these together:
    - 138 whole contracts of the linked dataset, its tuning half only
-   - 832 passages chosen because a time limit in them is hard to find
+   - 819 passages chosen because a time limit in them is hard to find
    - 99 made-up contracts, each written in three versions, of which one is read in each pass
 
 AI made all the labels, from written guidelines. A second AI pass corrected part of them. No person has checked them.
@@ -25,24 +25,31 @@ AI made all the labels, from written guidelines. A second AI pass corrected part
 | KL3M EDGAR agreements, ALEA Institute | CC BY 4.0 |
 | Made-up contracts | Written for this project |
 
-If the weights are published, the list of contracts has to go with them, because some licences ask for credit. The training passages are not published. Not used: datasets with non-commercial or share-alike terms.
+If the weights are published, the list of contracts has to go with them, because some licences ask for credit. The training passages are not published. Not used: datasets with non-commercial or share-alike terms, or the UK Lambert toolkit agreements, whose text is not free to reuse for everything.
 
 ## Figures
 
-First figures, on the 28 contracts of one of five groups, with a model trained on the other four. The party rules and the time rules were tuned on these contracts, the model was not, so the comparison favours the rules.
+Agreement with AI labels, with the finished plug-in and the 7-bit model. "Found" is the share of labelled facts found, "right" the share of returned facts that are labelled.
 
-| | Rules alone | Rules and model |
-| --- | --: | --: |
-| Contracting parties found, of 99 | 86 | 93 |
-| Parties returned that are right | 91% | 86% |
-| Time limits found, of 215, as `deadline` | 45% | 67% |
-| Deadlines returned that are in the labels | 88% | 85% |
-| Signature dates found, of 10 | 0 | 9 |
+**35 contracts kept apart**, scored once with the final model, which saw none of them:
 
-Too few contract, start and end dates to say anything: 21 in all.
+| | Labels | Rules alone: found / right | Rules and model: found / right |
+| --- | --: | --: | --: |
+| Contracting parties | 86 | 79% / 93% | 90% / 80% |
+| Of these, 14 contracts the party rules were not tuned on | 33 | 58% / 79% | 85% / 72% |
+| Time limits, as `deadline` | 421 | 43% / 83% | 61% / 79% |
+| Time limits, with event periods and repeating times | 421 | 64% / 53% | 84% / 57% |
+| `date.agreement` | 8 | 88% / 50% | 100% / 40% |
+| `date.effective` | 26 | 12% / 100% | 42% / 73% |
+| `date.expiry` | 7 | 0 | 57% / 57% |
+| `date.signature` | 19 | 0 | 84% / 89% |
+
+- **Parties:** the model helps on kinds of contract that the rules do not know, and costs precision on those they do. On the 21 contracts from the party rules' tuning data it found no further party and added eight wrong ones.
+- **Time limits:** the labels leave out some real ones. Two AI readers who did not know the source called 94 to 96% of the limits a model of this recipe adds real, and 97 to 98% of the rules' deadlines. Some of the model's limits are cut short after the first word.
+- **138 training contracts**, each scored by a model trained without it: time limits as `deadline` 44% to 64% found, contracting parties 86% to 92% found but 95% to 87% right. The rules had been tuned on these.
 
 ## Limits
 
 - English contracts only.
 - It learned from AI labels, so it repeats their mistakes. Figures are agreement with AI labels, not accuracy.
-- The labels leave out some real time limits, so some of its "wrong" finds are right.
+- Trained and measured mostly on contracts from the UK and the US.
