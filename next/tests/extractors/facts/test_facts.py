@@ -155,6 +155,16 @@ def test_doubtful_parties_and_blanks_are_left_out() -> None:
         assert len(run(text, facts)) == len(run(text, Facts()))
 
 
+def test_a_word_in_a_name_does_not_block_a_limit() -> None:
+    text = "The Council shall report in advance of the annual funding agreement."
+    at, end = text.index("in advance"), len(text) - 1
+    result = run(text, Facts(times=(TimeFind(at, end, "before", (at + 14, end), 0.8),)))
+    assert [i.kind for i in result if str(i.provenance.rule_id).startswith("model-")] == [
+        "deadline"
+    ]
+    assert result.of_kind("recurrence")
+
+
 def test_a_date_gets_its_purpose() -> None:
     text = "This Agreement ends on 5 May 2030. The survey was done on 6 June 2020."
     at = text.index("5 May")

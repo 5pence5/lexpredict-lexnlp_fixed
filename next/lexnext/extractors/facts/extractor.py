@@ -66,7 +66,8 @@ class FactExtractor:
         for found in known:
             yield _with_purpose(found, facts.dates) if found.kind == "date" else found
         yield from _new_parties(facts.parties, known)
-        limits = [c for c in known if c.kind in LIMITS]
+        # "Annual" in "the annual funding agreement" is part of a name, not a limit.
+        limits = [c for c in known if c.kind in LIMITS and dict(c.attributes).get("role") != "name"]
         for found in read_finds(view.text, facts.times):
             if not any(c.start < found.end and found.start < c.end for c in limits):
                 yield found
