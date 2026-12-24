@@ -597,8 +597,8 @@ def test_a_renewal_that_happens_once():
 
 def test_two_lengths_in_one_sentence_leave_the_time_open():
     (point,) = found(
-        "If the Buyer does not reply within ten (10) days of the first copy, or five (5) days "
-        "of a second copy, the Buyer shall be deemed to have accepted the goods.",
+        "If the Buyer does not reply within ten (10) days of the first copy, or within five "
+        "(5) days of a second copy, the Buyer shall be deemed to have accepted the goods.",
         "silence",
     )
     assert point.title == "Missing a deadline counts as acceptance."
