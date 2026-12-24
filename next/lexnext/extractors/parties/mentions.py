@@ -216,9 +216,9 @@ def find_mentions(
     surfaces: dict[str, tuple[set[str], MentionKind, bool]] = {}
 
     def add(form: str, party: str, kind: MentionKind, role: bool) -> None:
-        if len(form) < 2:
+        key = re.sub(r"\s+", " ", form).strip()
+        if len(key) < 2:
             return
-        key = re.sub(r"\s+", " ", form)
         entry = surfaces.setdefault(key, (set(), kind, role))
         entry[0].add(party)
 

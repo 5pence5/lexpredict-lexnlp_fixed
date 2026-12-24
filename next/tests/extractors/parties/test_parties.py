@@ -9,10 +9,13 @@ import pytest
 
 import lexnext
 from lexnext.extractors.parties import extract_parties
+from lexnext.extractors.parties.introduction import Draft
 from lexnext.extractors.parties.legal_forms import strip_form
+from lexnext.extractors.parties.mentions import find_mentions
 from lexnext.extractors.parties.names import read_name
 from lexnext.extractors.parties.places import place_code
 from lexnext.extractors.parties.plugin import PartyExtractor, PartyRecord, register
+from lexnext.extractors.parties.records import Alias
 from lexnext.testing import check_extractor, check_hostile, check_scaling
 
 _spec = importlib.util.spec_from_file_location("samples", Path(__file__).with_name("samples.py"))
@@ -806,3 +809,11 @@ def test_a_name_before_as_the_representative_ends_cleanly():
         "ALDER ACQUISITION CORP.",
         "BIRCH CAPITAL MARKETS, LLC",
     ]
+
+
+def test_a_short_form_that_ends_in_a_space_is_still_found():
+    text = "Alder Stock Transfer shall keep the register."
+    form = Alias("Alder Stock Transfer ", 0, 21, is_role=False)
+    draft = Draft("Alder Stock Transfer & Trust Company", 0, 20)
+    (mention,) = find_mentions(text, [draft], ["party-1"], [[form]])
+    assert text[mention.start : mention.end] == "Alder Stock Transfer"

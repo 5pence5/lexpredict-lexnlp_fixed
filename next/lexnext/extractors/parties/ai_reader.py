@@ -43,6 +43,9 @@ For each party give:
 - role: its role in one or two words (such as Supplier, Tenant, Licensor), or ""
 
 Answer in JSON: {"parties": [{"name": "...", "called": ["..."], "role": "..."}]}"""  # noqa: E501
+_SHORT_TASK: Final = """List the parties to this contract: everyone who is bound by it or signs it as a party. If a party is not named, use the word the text uses for it. Leave out people who only sign for a party and anyone who is only mentioned.
+
+Answer in JSON: {"parties": [{"name": "...", "called": ["..."], "role": "..."}]}"""  # noqa: E501
 _WORDS: Final[Mapping[str, Any]] = {"type": "string"}
 _SCHEMA: Final[Mapping[str, Any]] = {
     "type": "object",
@@ -66,6 +69,9 @@ _SCHEMA: Final[Mapping[str, Any]] = {
 }
 _HEAD: Final = 14_000
 _TAIL: Final = 4_000
+# What the party model was trained on. Other lengths or words would make it worse.
+_SHORT_HEAD: Final = 5_500
+_SHORT_TAIL: Final = 2_000
 _MOST: Final = 40
 
 
@@ -77,20 +83,24 @@ class _Said:
     called: tuple[str, ...] = field(default=())
 
 
-def view_of(text: str) -> str:
+def view_of(text: str, *, trained: bool = False) -> str:
     """Return the opening and the end of a contract, which name the parties and are signed."""
+    head, tail = (_SHORT_HEAD, _SHORT_TAIL) if trained else (_HEAD, _TAIL)
     text = re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t]+", " ", text))
-    if len(text) <= _HEAD + _TAIL + 200:
+    if len(text) <= head + tail + 200:
         return text
-    return f"{text[:_HEAD]}\n\n[...]\n\n{text[-_TAIL:]}"
+    return f"{text[:head]}\n\n[...]\n\n{text[-tail:]}"
 
 
-def request_for(text: str) -> Request:
-    """Return exactly what is sent to the model."""
+def request_for(text: str, *, trained: bool = False) -> Request:
+    """Return exactly what is sent to the model.
+
+    ``trained`` gives the shorter request that the small party model learned from.
+    """
     return Request(
         system=_SYSTEM,
-        document=f'CONTRACT:\n"""\n{view_of(text)}\n"""',
-        task=_TASK,
+        document=f'CONTRACT:\n"""\n{view_of(text, trained=trained)}\n"""',
+        task=_SHORT_TASK if trained else _TASK,
         schema=_SCHEMA,
         max_output_tokens=1200,
     )
@@ -205,18 +215,23 @@ def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
     return sorted(out, key=lambda d: d.start)
 
 
-def read_parties(text: str, *, model: Model, title: str | None = None) -> PartyResult:
+def read_parties(
+    text: str, *, model: Model, trained: bool = False, title: str | None = None
+) -> PartyResult:
     """Return the parties that ``model`` finds, checked against the text and completed by rules.
 
     ``rules_agree`` tells for each party whether the rules found it too. Those they did not
     find are the ones to check first.
+
+    Set ``trained`` when ``model`` is the small party model, which was trained on a
+    shorter request. Leave it out for a general model such as Gemma.
 
     Raises :class:`~lexnext.ai.ModelError` when the model fails, and
     :class:`~lexnext.ai.SendingNotAllowedError` when it runs on another machine that the
     caller has not named.
     """
     check_allowed(model.destination, model.allow_send_to)
-    reply = model.generate(request_for(text))
+    reply = model.generate(request_for(text, trained=trained))
     if reply.finish != "done":
         raise ModelError("bad_reply", "the model did not finish its list of parties")
     text = prepare(text)
