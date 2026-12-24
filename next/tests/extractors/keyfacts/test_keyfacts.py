@@ -438,6 +438,12 @@ def test_speed() -> None:
         setup=_needs,
         extra=[
             "this agreement ",
+            "at the election not to extend the ",
+            "the period of a b, ",
+            "terminated, the merger of the ",
+            "This Agreement is terminated by a change in control of the ",
+            "amended, modified, ",
+            "unless a b c, ",
             "the initial term ",
             "unless subject to ",
             "renew successive ",
@@ -954,6 +960,10 @@ def test_change_of_control(text: str, value: ChangeOfControlValue) -> None:
     [
         "Alder shall change the control system of the plant and test it within thirty days.",
         "Alder may assign this Agreement in a merger without the consent of Birch.",
+        # only the name of a paper, or the end of something else
+        "Alder and Birch end their earlier Change in Control Severance Agreement on this day.",
+        "This letter terminates by itself if the Merger Agreement is terminated under its terms.",
+        "The Consultant receives 1,000 shares on closing of the Merger unless terminated earlier.",
     ],
 )
 def test_no_change_of_control(text: str) -> None:
@@ -996,3 +1006,89 @@ def test_no_challenge(text: str, value: NoChallengeValue) -> None:
 )
 def test_nothing_is_given_up(text: str) -> None:
     assert find(text, "contract.no_challenge") == []
+
+
+DATED = "This Agreement is dated as of June 2, 2006 between Alder Limited and Birch Inc.\n\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "how", "count", "unit"),
+    [
+        (
+            "Unless otherwise terminated, the Agreement shall be automatically renewed for "
+            "additional one year terms.",
+            "automatic",
+            1,
+            "year",
+        ),
+        (
+            "After the Initial Term, this Agreement shall, unless ended under Section 9, continue "
+            "in force and be automatically extended for three (3) successive five (5)-year terms.",
+            "automatic",
+            5,
+            "year",
+        ),
+        (
+            "Upon the end of the Term, this Agreement shall continue in effect for an additional "
+            'term of six (6) months ("Renewal Term").',
+            "automatic",
+            6,
+            "month",
+        ),
+        (
+            "The Tenant has an option for one five (5) year renewal of this Lease.",
+            "optional",
+            5,
+            "year",
+        ),
+    ],
+)
+def test_more_renewals(text: str, how: str, count: int, unit: str) -> None:
+    value = one(DATED + text, "contract.renewal").value
+    assert isinstance(value, RenewalValue)
+    assert (value.how, value.length) == (how, DurationValue(Decimal(count), unit))
+
+
+def test_a_choice_not_to_extend_is_no_option() -> None:
+    text = (
+        "Thereafter, the Term shall be continued on an at-will basis unless either party gives "
+        "notice of its election not to extend the Term at least thirty (30) days prior to the date "
+        "on which such extension would otherwise become effective."
+    )
+    value = one(DATED + text, "contract.renewal").value
+    assert isinstance(value, RenewalValue)
+    assert value.how == "automatic"
+    assert one(DATED + text, "contract.renewal_notice").value == DurationValue(Decimal(30), "day")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This Agreement may be amended, modified, renewed or extended only by a signed paper.",
+        "Headings in no way define, extend, limit or decide the scope of this Agreement.",
+    ],
+)
+def test_changes_are_no_renewal(text: str) -> None:
+    assert find(DATED + text, "contract.renewal") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "day"),
+    [
+        (
+            'The period during which services are provided (the "Consulting Period") shall '
+            "commence on June 1, 2006 and continue for three consecutive twelve (12)-month terms.",
+            DateValue(2009, 5, 31),
+        ),
+        ("(l) Extended Expiration Date: April 30, 2018.", DateValue(2018, 4, 30)),
+    ],
+)
+def test_more_ends(text: str, day: DateValue) -> None:
+    value = one(DATED + text, "contract.end").value
+    assert isinstance(value, EndValue)
+    assert value.date == day
+
+
+def test_an_amended_agreement_with_a_date_has_not_ended() -> None:
+    text = "This Amendment is an amendment to the December 15, 2010 Merchant Agreement."
+    assert find(DATED + text, "contract.end") == []

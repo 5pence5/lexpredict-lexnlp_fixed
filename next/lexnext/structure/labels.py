@@ -89,3 +89,24 @@ def number(text: str) -> tuple[int, ...] | None:
     ) is not None:
         return (value, *(int(part) for part in m[2][1:].split(".")))
     return None
+
+
+_REPEATED = re.compile(r"\((\d{1,2})\)")
+_WORD_BEFORE = re.compile(
+    r"(?<![\w-])(?:(?P<ten>[a-z]+ty)[- ]?)?(?P<unit>[a-z]+)?\s+$", re.IGNORECASE
+)
+_TENS = ("twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+
+
+def repeats_a_word(text: str, start: int) -> bool:
+    """Tell whether a number in brackets says the word before it again: "four (4) years"."""
+    digits = _REPEATED.match(text, start)
+    word = _WORD_BEFORE.search(text, max(0, start - 30), start) if digits else None
+    if digits is None or word is None:
+        return False
+    ten, unit = (word["ten"] or "").lower(), (word["unit"] or "").lower()
+    if (ten and ten not in _TENS) or not (ten or unit):
+        return False
+    ones = NUMBER_WORDS.get(unit) if unit else 0
+    tens = 10 * (_TENS.index(ten) + 2) if ten else 0
+    return ones is not None and tens + ones == int(digits[1])
