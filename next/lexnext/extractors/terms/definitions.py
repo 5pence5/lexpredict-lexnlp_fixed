@@ -11,6 +11,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import pairwise, zip_longest
+from typing import Final
 
 from lexnext.scanning import Scanner
 
@@ -473,6 +474,10 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
     return out
 
 
+_FEW: Final = 40
+_IN_WORD: Final = re.compile(r"(?<=\w)")
+
+
 class Occurrences:
     """Counts how often a term is written, without reading the text again each time."""
 
@@ -489,14 +494,28 @@ class Occurrences:
         found = self._known[term]
         return len(found) - bisect_left(found, after)
 
-    def _find(self, term: str) -> list[int]:
+    def _starts(self, term: str) -> Iterable[int]:
+        """Return where the first word of a term stands, as a whole word."""
+        head = re.match(r"\w+", term)
+        if head is None:
+            return
+        if len(self._known) < _FEW:
+            at = self._text.find(term)
+            while at >= 0:
+                if not _IN_WORD.match(self._text, at):
+                    yield at
+                at = self._text.find(term, at + 1)
+            return
+        # With many terms it is faster to list all words once.
         if self._places is None:
             self._places = {}
             for m in re.finditer(r"\w+", self._text):
                 self._places.setdefault(m[0], []).append(m.start())
-        head = re.match(r"\w+", term)
+        yield from self._places.get(head[0], [])
+
+    def _find(self, term: str) -> list[int]:
         found = []
-        for start in self._places.get(head[0], []) if head else []:
+        for start in self._starts(term):
             end = start + len(term)
             behind = self._text[end : end + 1]
             if (

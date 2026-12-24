@@ -133,7 +133,8 @@ class ClauseModel:
         for length in lengths:
             total += length
             self._starts.append(total)
-        self._which, position = _read(raw, "B", total, position)
+        which, position = _read(raw, "B", total, position)
+        self._which = which.tobytes()
         self._weights, position = _read(raw, "b", total, position)
         if position != len(raw):
             raise ValueError("the clause model file is damaged")
@@ -193,10 +194,10 @@ class ClauseModel:
         for feature, count in part.counts.items():
             if feature is None:
                 continue
-            between = self._which[self._starts[feature] : self._starts[feature + 1]]
-            if kind not in between:
+            at = self._which.find(kind, self._starts[feature], self._starts[feature + 1])
+            if at < 0:
                 continue
-            weight = self._weights[self._starts[feature] + between.index(kind)]
+            weight = self._weights[at]
             if weight > 0:
                 value = (1.0 + math.log(count)) * self._rarity[feature]
                 place = place_of(part.features.index(feature), len(part.words))

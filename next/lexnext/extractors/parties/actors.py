@@ -279,8 +279,8 @@ def acting_parties(text: str, drafts: list[Draft]) -> list[Draft]:  # noqa: PLR0
         if key in known or any(k.endswith(" " + key) for k in known):
             continue
         acts = counts.get(key, 0)
-        uses = len(re.findall(rf"(?i)(?<!\w){re.escape(key)}(?!\w)", text))
         enough = acts >= 3 and acts >= top / 6
+        uses = 0 if enough else len(re.findall(rf"(?i)(?<!\w){re.escape(key)}(?!\w)", text))
         partner = is_role(key) and acts >= 1 and uses >= 5 and top >= 3
         clause = key == "contractor" and officer and uses >= 3
         if not (enough or partner or clause or (key in labels and uses >= 3) or key in spoken_for):

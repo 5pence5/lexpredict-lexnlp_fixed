@@ -100,13 +100,15 @@ def tokenize(text: str) -> list[Token]:
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
     bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
     out: list[Token] = []
-    pos, last, d = 0, 0, 0
-    while m := _TOKEN.search(text, pos):
+    last, d = 0, 0
+    found = _TOKEN.finditer(text)
+    while m := next(found, None):
         s, e = m.span()
         while d < len(dead) and dead[d][1] <= s:
             d += 1
         if d < len(dead) and dead[d][0] <= s:
-            pos = last = dead[d][1]
+            last = dead[d][1]
+            found = _TOKEN.finditer(text, last)
             continue
         label = None
         if s in labels and not _is_reference(text, s, out):
@@ -125,7 +127,9 @@ def tokenize(text: str) -> list[Token]:
             out.append(Token(cut, e, text[cut:e], _FULL[short[2]], ""))
         else:
             out.append(Token(s, e, tok, low, text[last:s], label))
-        pos = last = e
+        last = e
+        if e != m.end():
+            found = _TOKEN.finditer(text, e)
     return out
 
 

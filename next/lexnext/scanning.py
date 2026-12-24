@@ -34,6 +34,25 @@ _ZERO_WIDTH: Final = frozenset({"AT", "ASSERT", "ASSERT_NOT"})
 _REPEATS: Final = frozenset({"MAX_REPEAT", "MIN_REPEAT", "POSSESSIVE_REPEAT"})
 
 
+def has_words(text: str, words: Iterable[str]) -> bool:
+    """Return whether every one of these words, or parts of words, is somewhere in a text.
+
+    A pattern with a word that the text lacks need not be compiled, let alone tried.
+    """
+    return all(word in text for word in words)
+
+
+def may_have_words(text: str, words: Iterable[str], start: int = 0, end: int | None = None) -> bool:
+    """Like :func:`has_words`, for a pattern that ignores case and for a part of a text.
+
+    When in doubt, return ``True``.
+    """
+    lowered = _lower(text)
+    return lowered is None or all(
+        lowered.find(word.lower(), start, end) >= 0 for word in words if word.isascii()
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class _Words:
     """Words of which every match holds one, and how far into the match it begins."""
@@ -347,8 +366,10 @@ class Scanner:
                 if allowed < 0:
                     self._useless += 1
                     return None
-                first = max(start, int(at - most))
-                found.update(range(first, at - least + 1))
+                if each > 1:
+                    found.update(range(max(start, int(at - most)), at - least + 1))
+                elif at - least >= start:
+                    found.add(at - least)
                 at = where.find(word, at + 1)
         self._useless = max(self._useless - 1, 0)
         return sorted(found)

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import calendar
 import re
+from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -312,8 +313,10 @@ _IF: Final = re.compile(
 def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
     """Return what a sentence says about when the contract ends."""
     end = min(end, start + 1500)
-    for d in times.dates:
-        if start < d.start < end and _FORM_END.search(text, max(start, d.start - 60), d.start):
+    for d in times.dates[bisect_right(times.dates, start, key=lambda d: d.start) :]:
+        if d.start >= end:
+            break
+        if _FORM_END.search(text, max(start, d.start - 60), d.start):
             return EndFind(EndValue("date", d.value), 6, part=(d.start, d.end))
     words = _mask(text[start:end])
     found: EndFind | None = None

@@ -16,7 +16,10 @@ from bisect import bisect_left, bisect_right, insort
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
+from functools import lru_cache
 from itertools import accumulate
+
+from lexnext.scanning import may_have_words
 
 from .introduction import Draft, clean
 from .legal_forms import FORM_RE, name_key, strip_form
@@ -68,13 +71,22 @@ class _Head:
     slips: list[_Slip] = field(default_factory=list)
 
 
+@lru_cache(2)
+def _cues(text: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """Return where phrases that come with signatures begin, and each "/s/"."""
+    return (
+        tuple(m.start() for m in _ZONE.finditer(text)),
+        tuple(m.start() for m in re.finditer(r"/[sS]/", text)),
+    )
+
+
 def find_zones(text: str, drafts: list[Draft]) -> list[tuple[int, int]]:
     """Find the passages where the parties sign."""
     floor = max((d.end for d in drafts if d.source == "introduction"), default=0)
     zones: list[tuple[int, int]] = []
-    cues = [m.start() for m in _ZONE.finditer(text) if m.start() >= floor]
-    for match in re.finditer(r"/[sS]/", text):
-        at = match.start()
+    phrases, slashes = _cues(text)
+    cues = [at for at in phrases if at >= floor]
+    for at in slashes:
         near = bisect_left(cues, at - 900) < bisect_right(cues, at)
         if at >= floor + 250 and not near:
             insort(cues, at - 250)
@@ -101,7 +113,7 @@ def find_zones(text: str, drafts: list[Draft]) -> list[tuple[int, int]]:
     return zones
 
 
-def _surface_patterns(drafts: list[Draft]) -> list[tuple[re.Pattern[str], int]]:
+def _surface_patterns(text: str, drafts: list[Draft]) -> list[tuple[re.Pattern[str], int]]:
     shared = Counter(a.text for d in drafts for a in d.aliases)
     out = []
     for i, draft in enumerate(drafts):
@@ -112,10 +124,10 @@ def _surface_patterns(drafts: list[Draft]) -> list[tuple[re.Pattern[str], int]]:
         for form in sorted(set(forms), key=len, reverse=True):
             if len(form) < 2:
                 continue
-            words = [re.escape(w) for w in re.findall(r"[\w&'’\-]+", form)]
-            if not words:
+            words = re.findall(r"[\w&'’\-]+", form)
+            if not words or not may_have_words(text, words):
                 continue
-            core = r"[\s,.()/]+".join(words)
+            core = r"[\s,.()/]+".join(map(re.escape, words))
             flags = re.I if draft.name and len(form) > 3 else 0
             out.append((re.compile(rf"(?<![\w]){core}(?![\w])", flags), i))
     return out
@@ -123,7 +135,7 @@ def _surface_patterns(drafts: list[Draft]) -> list[tuple[re.Pattern[str], int]]:
 
 def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
     found: list[_Head] = []
-    for pattern, party in _surface_patterns(drafts):
+    for pattern, party in _surface_patterns(text, drafts):
         for match in pattern.finditer(text, start, end):
             a, b = match.span()
             found.append(_Head(party, a, b))
@@ -191,6 +203,16 @@ def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
     return sorted([*kept, *_other_heads(text, start, end, drafts, kept)], key=lambda h: h.start)
 
 
+def _resemble(a: str, b: str) -> bool:
+    """Return whether two names differ by a few letters at most."""
+    if a == b:
+        return bool(a)
+    # The ratio is twice the letters in common for all letters of both, so length settles most.
+    if 2.0 * min(len(a), len(b)) / (len(a) + len(b)) < 0.86:
+        return False
+    return SequenceMatcher(None, a, b).ratio() >= 0.86
+
+
 def _other_heads(
     text: str, start: int, end: int, drafts: list[Draft], known: list[_Head]
 ) -> list[_Head]:
@@ -238,7 +260,7 @@ def _other_heads(
         party = -1
         for i, draft in enumerate(drafts):
             core = re.sub(r"\W", "", strip_form(draft.name or "")).lower()
-            if core and SequenceMatcher(None, core, squashed).ratio() >= 0.86:
+            if _resemble(core, squashed):
                 party = i
         out.append(_Head(party, a, b, full=True))
     return out
