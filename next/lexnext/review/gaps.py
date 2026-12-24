@@ -178,6 +178,11 @@ def _no_fault(contract: Contract, fault: str, start: int, evidence: Sequence[Spa
     """Tell a finding that is right about the words and still no fault."""
     text = contract.text
     if fault == "missing_attachment":
+        if re.match(
+            r"(?:\w+\s+)?\w+\s+(?:to|of)\s+the\s+(?!Agreement\b|Contract\b)[A-Z]",
+            text[start : start + 60],
+        ):
+            return True  # "Exhibit A to the Debenture" belongs to another document
         return re.match(r"[\w.]*-\d", text[start : start + 12]) is not None  # "Schedule K-1"
     if fault == "duplicate_number":  # "7. A. Representations" and "7. B. Covenants"
         return any(
@@ -350,7 +355,7 @@ KINDS: Final = (
     Kind(
         "sale of a company or assets",
         rx(
-            r"\b(?:merger|share\s+(?:purchase|sale)|stock\s+purchase|asset\s+purchase"
+            r"\b(?:merger|share\s+(?:purchase|sale)|(?:stock|securities|unit)\s+purchase|asset\s+purchase"
             r"|purchase\s+and\s+sale|subscription|acquisition)\b"
         ),
         ("governing law",),
@@ -397,8 +402,17 @@ def kind_of(contract: Contract) -> Kind | None:
 
 _TITLE: Final = rx(
     r"\b(?:agreement|contract|lease|licen[cs]e|deed|note|guaranty|guarantee|terms"
-    r"|undertaking|amendment|addendum|memorandum|statement\s+of\s+work|order)\b"
+    r"|undertaking|option|award|warrant|amendment|addendum|memorandum|statement\s+of\s+work|order)\b"
 )
+
+
+def _looks_like_a_title(line: str) -> bool:
+    """Tell a title from a line of running text that has the word "Agreement" in it."""
+    long = re.findall(r"[^\W\d_]{4,}", line)
+    small = sum(word[0].islower() for word in long)
+    if line[0].islower() or line[-1] in ",;":
+        return False
+    return small == 0 or (len(long) <= 5 and line[0].isupper() and line[-1].isalpha())
 
 
 def _titles(text: str) -> Iterator[str]:
@@ -408,6 +422,7 @@ def _titles(text: str) -> Iterator[str]:
         if (
             _TITLE.search(line)
             and len(line) <= 90
+            and _looks_like_a_title(line)
             and not re.search(r"\b(?:this|dated|between)\b.{20}", line, re.I)
         ):
             alone = len(line.split()) <= 2
