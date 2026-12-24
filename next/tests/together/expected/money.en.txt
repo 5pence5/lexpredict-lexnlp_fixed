@@ -1,4 +1,4 @@
-version 1.7.0
+version 1.8.0
 ## amendment-one-line
 1:448 payment.term 'the higher of (a) 6% of Net Sales and (b) €15,000 per quarter' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.06"}, {"end": 480, "name": "Net Sales", "op": "var", "start": 471, "text": "Net Sales"}], "op": "mul"}, {"currency": "EUR", "form": "money", "op": "const", "per": "quarter", "value": "15000"}], "op": "max"}, "issues": [], "purpose": "royalty", "reading": "royalty: max(6% × [Net Sales], EUR 15,000 per quarter)", "type": "payment.term_value"}
     input='Net Sales'
@@ -10,7 +10,9 @@ version 1.7.0
     purpose_probability_percent=98
 1:466 percent '6%' {"percent": "6", "type": "percent"}
 1:490 money '€15,000' {"amount": "15000", "currency": "EUR", "type": "money"}
+    rate='€15,000 per quarter'
     currency_basis=stated
+    per=quarter
 
 ## data-terms
 32:74 money '€25,000' {"amount": "25000", "currency": "EUR", "type": "money"}
@@ -43,6 +45,8 @@ version 1.7.0
     purpose=interest
     purpose_probability_percent=62
 34:79 percent '4%' {"percent": "4", "type": "percent"}
+    rate='4% a year'
+    per=year
 36:30 money '£120,000 (one hundred and twenty thousand pounds)' {"amount": "120000", "currency": "GBP", "type": "money"}
     currency_basis=stated
 36:30 payment.cap '£120,000 (one hundred and twenty thousand pounds)' {"bound": "at_most", "defined_as": null, "formula": {"currency": "GBP", "form": "money", "op": "const", "value": "120000"}, "issues": [], "purpose": "fee", "reading": "fee: ≤ GBP 120,000", "type": "payment.term_value"}
@@ -74,7 +78,9 @@ version 1.7.0
     purpose=fee
     purpose_probability_percent=52
 63:1 money '£10,000' {"amount": "10000", "currency": "GBP", "type": "money"}
+    rate='£10,000 per month'
     currency_basis=stated
+    per=month
 
 ## us-supply
 26:11 payment.term '1.5% of the price of the late Products for each week of delay, up to a maximum of 10%' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.015"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}, {"counts": "week", "end": 1147, "name": "weeks of delay", "op": "var", "start": 1134, "text": "week of delay"}], "op": "mul"}, {"items": [{"form": "percent", "op": "const", "value": "0.10"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}], "op": "mul"}], "op": "min"}, "issues": [], "purpose": "discount", "reading": "discount: min(1.5% × [price of the late Products] × [weeks of delay], 10% × [price of the late Products])", "type": "payment.term_value"}
