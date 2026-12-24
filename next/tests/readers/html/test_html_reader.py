@@ -209,3 +209,10 @@ def test_time_grows_with_the_size_only(piece: str) -> None:
 
     seconds(20_000)
     assert seconds(400_000) < 8 * seconds(100_000) + 0.5
+
+
+def test_a_table_beside_other_text_keeps_its_rows() -> None:
+    table = "<table><tr><td>Rate</td><td>5%</td></tr><tr><td>Fee</td><td>2%</td></tr></table>"
+    document = read(f"<table><tr><td>{table}</td><td>Beside it</td></tr></table>")
+    assert document.text == "Rate\t5%\nFee\t2%\n\nBeside it"
+    assert len(document.blocks_of("table.row")) == 2

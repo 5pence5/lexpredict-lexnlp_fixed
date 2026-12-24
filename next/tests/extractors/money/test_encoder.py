@@ -82,6 +82,21 @@ def test_long_text_is_cut_as_in_training(fake: FakeModel) -> None:
     assert ">>$5<<" in fake.seen[0]
 
 
+def test_a_model_can_ask_for_what_stands_above(fake: FakeModel) -> None:
+    fake.manifest.labels["context"] = ("title", "headings", "lead")
+    rows = "\n".join(f"Row {n} | 1,00{n}" for n in range(9))
+    lead = "The Supplier pays these sums to the Buyer each year."
+    text = f"Supply Agreement\n\nRebates\n{lead}\n{rows}\nLast | £5"
+    start = text.index("£5")
+    PurposeEncoder()(text, [(start, start + 2)])
+    words = fake.seen[0]
+    parts = " ".join(words).split("[end]")
+    assert parts[0].startswith("[start] Supply Agreement Rebates")  # the title: how it begins
+    assert parts[1:3] == [" Supply Agreement ", " Rebates "]
+    assert parts[3].startswith(" Supply Agreement")  # the passage, which already has the sentence
+    assert ">>£5<<" in parts[3]
+
+
 def test_nothing_to_ask() -> None:
     assert analyse("No amounts here.", purposes=lambda *_: []).terms == ()
 

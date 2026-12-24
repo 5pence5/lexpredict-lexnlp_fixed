@@ -24,8 +24,20 @@ def paragraph(x: float, y: float, *lines: str, size: float = 10, font: str = "F1
     return "".join(text(x, y + 12 * i, t, size=size, font=font) for i, t in enumerate(lines))
 
 
-def pdf(*pages: str, rotate: int = 0, box: Sequence[int] = (0, 0, 612, 792)) -> bytes:
-    """Return a PDF file with the given page contents."""
+def pdf(
+    *pages: str, rotate: int = 0, box: Sequence[int] = (0, 0, 612, 792), ascent: int | None = None
+) -> bytes:
+    """Return a PDF file with the given page contents.
+
+    With ``ascent``, the fonts state that height, in thousandths of the font size.
+    """
+    about = (
+        ""
+        if ascent is None
+        else f"/FirstChar 32 /LastChar 126 /Widths [{'500 ' * 95}] /FontDescriptor "
+        f"<< /Type /FontDescriptor /FontName /Odd /Flags 32 /Ascent {ascent} /Descent -210 "
+        f"/ItalicAngle 0 /StemV 80 /CapHeight 700 /FontBBox [-100 -210 1000 {ascent}] >> "
+    )
     fonts = " ".join(f"/{k} {i + 3} 0 R" for i, k in enumerate(_FONTS))
     first = 3 + len(_FONTS)
     kids = " ".join(f"{first + 2 * i} 0 R" for i in range(len(pages)))
@@ -33,7 +45,8 @@ def pdf(*pages: str, rotate: int = 0, box: Sequence[int] = (0, 0, 612, 792)) -> 
         "<< /Type /Catalog /Pages 2 0 R >>",
         f"<< /Type /Pages /Kids [{kids}] /Count {len(pages)} >>",
         *(
-            f"<< /Type /Font /Subtype /Type1 /BaseFont /{name} /Encoding /WinAnsiEncoding >>"
+            f"<< /Type /Font /Subtype /{'TrueType' if about else 'Type1'} "
+            f"/BaseFont /{'Odd' if about else name} {about}/Encoding /WinAnsiEncoding >>"
             for name in _FONTS.values()
         ),
     ]

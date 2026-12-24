@@ -8,7 +8,7 @@ Everything in the [quick start](quick-start.md) works without a model you have t
 | More parties and liability caps | The same | Yes, free | The same |
 | Better answers | A hosted model such as Claude | Yes, paid | Internet. **The contract leaves your computer** |
 | A second look at each fact | pplx-decider, through llama.cpp | Yes, free | 3.8 GB file, patience: 6 to 8 seconds a fact |
-| More duties, time limits and terms | Four small models made for this package | **Not published yet** | 40 to 80 MB each, an ordinary processor |
+| More duties, time limits, terms and clause types | Five small models made for this package | **Not published yet** | 40 to 80 MB each, an ordinary processor |
 
 ## Ask questions in your own words
 
@@ -84,9 +84,12 @@ It uses whichever of these it finds, and the rules for the rest. With none, or w
 | `contract-facts` | Parties | 45 (30 to 57) | 59 (49 to 67) |
 | | Time limits | 58 (50 to 63) | 69 (62 to 74) |
 | `terms` | Defined terms | 83 (72 to 88) | 87 (79 to 92) |
+| `contract-end` | When the contract ends, right for contracts that say so | 35 of 56 | 42 of 56 |
+| `clause-types` | What each clause is about, main types found | 68% (63 to 73) | 76% (72 to 80) |
+| | The same, share of labels right | 73% (69 to 78) | 78% (74 to 82) |
 | `money-purpose` | What an amount is for, share right | 35% (21 to 60) | 48% (34 to 71) |
 
-These are scores (F1) from one final run on 31 contracts that had been kept back, 30 for `money-purpose`. In brackets is the range that 95% of resamples by contract fall in. **AI made the labels and no person has checked them, so this is agreement, not accuracy.**
+These are scores (F1) from one final run on 31 contracts that had been kept back, 30 for `money-purpose`. `clause-types` was scored once on 800 clauses from 215 other contracts. `contract-end` was scored once on 90 US filings that nobody had read, and gave an end in 7 instead of 4 of the 34 that state none. In brackets is the range that 95% of resamples by contract fall in. **AI made the labels and no person has checked them, so this is agreement, not accuracy.**
 
 For many documents, each process loads its own copy:
 

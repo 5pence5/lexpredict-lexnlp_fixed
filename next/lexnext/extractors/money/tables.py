@@ -64,6 +64,11 @@ _DECLARED = re.compile(
     rf"(?:US[ \t]+|U\.S\.[ \t]+)?(?P<unit>{UNIT}|dollars|pounds|euros?)",
     re.IGNORECASE,
 )
+_GOES_ON = re.compile(
+    r"\b(?:the|in|of|by|for|from|since|until|during|january|february|march|april|may|june|july|"
+    r"august|september|october|november|december)$|\b[A-Z][a-z]{2,8} \d{1,2},$",
+    re.IGNORECASE,
+)
 _MOST_ROWS = 400
 _HEADING_LINES = 10
 _SHORT_LINE = 40  # a line between rows, such as "Later payments"
@@ -217,6 +222,9 @@ def _row(line: str, begin: int) -> _Row | None:
     label = line[:label_end].strip()
     if not any(f.text != "-" for f in figures) or SENTENCE.search(label):
         return None
+    lone_year = len(figures) == 1 and _YEAR.match(figures[0].text) and not figures[0].sign
+    if lone_year and (not label or _GOES_ON.search(label)):
+        return None  # "October 2015", or "a report for the 2015"
     return _Row(begin, label, figures, bool(rate))
 
 
@@ -283,6 +291,11 @@ def _without_notes(figures: list[_Figure]) -> list[_Figure]:
     return [f for k, f in enumerate(figures) if not _is_note(figures, k)]
 
 
+def _marks(line: str) -> list[re.Match[str]]:
+    """Return the currencies a heading names. "In cents" may be about one column of several."""
+    return [mark for mark in HEADING_UNIT.finditer(line) if not mark["minor"]]
+
+
 def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Cell]:
     """Use a currency in the heading or the caption when no figure has its own."""
     lines = list(heading)
@@ -291,7 +304,7 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
     marks: list[re.Match[str]] = []
     columns = 0
     for line in reversed(lines):
-        marks = [] if SENTENCE.search(line) else list(HEADING_UNIT.finditer(line))
+        marks = [] if SENTENCE.search(line) else _marks(line)
         if marks:
             at_end = line is lines[-1] and not line[marks[-1].end() :].strip(" |)")
             columns = len(marks) if at_end else 0

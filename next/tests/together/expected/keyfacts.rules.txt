@@ -1,4 +1,4 @@
-version 1.6.0
+version 1.7.0
 ## amendment-one-line
 1:1 contract.title 'AMENDMENT NO. 2' {"normalized": "AMENDMENT NO. 2", "type": "text"}
 1:526 contract.end 'The term of the Licence is extended until 31 August 2028.' {"date": {"day": 31, "month": 8, "type": "date", "year": 2028}, "length": null, "outcome": "date", "start": null, "type": "keyfacts.end"}

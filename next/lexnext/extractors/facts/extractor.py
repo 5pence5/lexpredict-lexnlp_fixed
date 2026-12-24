@@ -62,7 +62,7 @@ class FactExtractor:
         self.spec: ExtractorSpec = replace(
             people,
             id="facts.model",
-            version=f"1.2.0+parties.{people.version}.times.{times.version}",
+            version=f"1.3.0+parties.{people.version}.times.{times.version}",
             kinds=people.kinds | times.kinds | DATES,
             relations=people.relations | times.relations,
             uses=people.uses | times.uses,
@@ -92,6 +92,11 @@ class FactExtractor:
         for found in known:
             named = _with_purpose(found, facts.dates) if found.kind == "date" else found
             yield _limited(named) if any(found is c for c in marked) else named
+            if found.kind == "date.agreement":
+                # The day of the last signature is often the only date that a contract has.
+                named = _with_purpose(found, facts.dates)
+                if named.kind == "date.signature":
+                    yield replace(named, key=None, links=(), attributes={})
         yield from _new_parties(facts.parties, known)
         for found in new:
             yield found if found.kind == "deadline" else _limited(found)

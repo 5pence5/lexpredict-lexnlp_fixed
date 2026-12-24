@@ -21,8 +21,8 @@ The rules were tuned on passages from two collections, both CC BY 4.0. No text f
 
 ## The optional purpose model
 
-- **What it is.** `jhu-clsp/ettin-encoder-68m` (MIT) with one added layer, trained for this package. The weights are not included or published.
-- **Labels.** About 6,700 amounts labelled by AI readers (Claude). No person has checked them.
-- **Where the text came from.** CUAD and `alea-institute/kl3m-data-edgar-agreements`, both CC BY 4.0, as above. UK government agreements and templates under the Open Government Licence v3.0. US government agreements in the public domain.
-- **Not used.** Text with non-commercial or share-alike terms. An earlier trial version, whose figures stood here before, was partly trained on such text and will not be released.
-- **Kept apart.** The contracts in the comparison were not trained on, and no passage in it shares more than 30% of its wording with a training passage.
+- **What it is.** `jhu-clsp/ettin-encoder-150m` (MIT) with one added layer, trained for this package. This is version 3.0.0. Version 2.0.0 was built on `jhu-clsp/ettin-encoder-68m`. The weights are not included.
+- **Labels.** About 7,500 amounts labelled by AI readers (Claude). No person has checked them. Another 926 amounts were labelled by an earlier version together with Gemma 4 E4B (Apache 2.0).
+- **Where the text came from.** CUAD and `alea-institute/kl3m-data-edgar-agreements`, both CC BY 4.0, as above. Public agreements and templates from the UK under the Open Government Licence v3.0, and from other countries under CC BY or similar open terms. US government agreements in the public domain. Part of it is a private set of labelled contracts.
+- **Not used.** Text with non-commercial or share-alike terms.
+- **Kept apart.** The contracts in the comparisons were not trained on, and none of the 76 shares more than 30% of its wording with the training passages.

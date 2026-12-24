@@ -217,6 +217,14 @@ def test_a_date_gets_its_purpose() -> None:
     assert all(i.value == before[i.start].value for i in result)
 
 
+def test_the_last_signature_date_is_also_the_date_of_the_contract() -> None:
+    text = "They agree to share the hall.\n\nSigned: J. Smith\nName: Jo Smith\nDate: 5 May 2030\n"
+    at = text.index("5 May")
+    assert [i.text for i in run(text, Facts()).of_kind("date.agreement")] == ["5 May 2030"]
+    result = run(text, Facts(dates=(DateFind(at, at + 10, "signature", 0.9),)))
+    assert [i.kind for i in result] == ["date.agreement", "date.signature"]
+
+
 def test_dates_without_a_purpose_are_left_alone() -> None:
     text = "Ends 5 May"
     where = places(text)

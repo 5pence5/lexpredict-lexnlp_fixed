@@ -3,7 +3,12 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
+from dataclasses import replace
+from math import exp
+from pathlib import Path
+from typing import Protocol
 
 from lexnext import (
     Candidate,
@@ -11,6 +16,7 @@ from lexnext import (
     DateValue,
     DurationValue,
     ExtractorSpec,
+    LazyResource,
     Part,
     RangeValue,
     Registry,
@@ -18,6 +24,7 @@ from lexnext import (
     TextValue,
     TextView,
 )
+from lexnext.models import read_manifest
 
 from .audit import find_audit
 from .challenge import find_no_challenge
@@ -27,6 +34,8 @@ from .insurance import find_insurance
 from .law import find_laws, is_wider
 from .liability import find_exclusion
 from .ownership import find_ownership
+from .pointed import read_pointed_end
+from .pointer import EndPointer, Pointed
 from .refusal import find_first_refusal
 from .rights import find_assignment, find_termination
 from .solicit import find_non_solicit
@@ -105,6 +114,20 @@ from .warranty import find_warranty
 )
 _PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
 _OWNERS = frozenset({CONTROL, NO_CHALLENGE})
+_RECITAL = re.compile(r"\s*(?:\(?[A-Z0-9]{1,2}[.)]\s*)?WHEREAS\b", re.IGNORECASE)
+
+
+MODEL_VERSION = "1.0.0"
+OVERRULES = 4.0
+"""How much better a sentence must score than the one the rules chose, to take its place."""
+
+
+class Pointer(Protocol):
+    """Whatever can say which sentences look like the one that states the end."""
+
+    def point(self, text: str, sentences: tuple[Span, ...], also: tuple[int, ...]) -> list[Pointed]:
+        """Return likely sentences with their scores, best first, and those in ``also``."""
+        ...
 
 
 class KeyFactsExtractor:
@@ -112,7 +135,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.6.0",
+        version="1.7.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -153,7 +176,37 @@ class KeyFactsExtractor:
         if not wanted.isdisjoint(_OWNERS):
             yield from _owners(view.text, sentences, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
-            yield from _term(view.text, sentences, _times(view.text, context), wanted)
+            times = _times(view.text, context)
+            yield from _term(view.text, sentences, times, wanted, self._pointer())
+
+    def _pointer(self) -> Pointer | None:
+        return None
+
+
+class PointedKeyFactsExtractor(KeyFactsExtractor):
+    """Finds the same facts, with a small model that helps to find the end.
+
+    The model points at the sentence that states the end, and the rules read it.
+    What the rules find alone stays, unless the model is much surer of another
+    sentence. Register it instead of ``KeyFactsExtractor``, or every fact is
+    reported twice.
+    """
+
+    def __init__(self, folder: str | Path) -> None:
+        rules = KeyFactsExtractor.spec
+        self.spec = replace(
+            rules,
+            id="keyfacts.model",
+            version=f"{MODEL_VERSION}+{rules.version}.{read_manifest(folder).fingerprint[:8]}",
+        )
+        self._model: LazyResource[EndPointer] = LazyResource(lambda: EndPointer(folder))
+
+    def load(self) -> None:
+        """Load the model now instead of on first use."""
+        self._model.get()
+
+    def _pointer(self) -> Pointer:
+        return self._model.get()
 
 
 def _rules(
@@ -309,7 +362,11 @@ def _laws(text: str, sentences: tuple[Span, ...]) -> Iterator[Candidate]:
 
 
 def _term(
-    text: str, sentences: tuple[Span, ...], times: Times, wanted: frozenset[str]
+    text: str,
+    sentences: tuple[Span, ...],
+    times: Times,
+    wanted: frozenset[str],
+    pointer: Pointer | None,
 ) -> Iterator[Candidate]:
     ends: list[tuple[EndFind, Span]] = []
     renewals: list[tuple[RenewalFind, int, int]] = []
@@ -320,15 +377,29 @@ def _term(
             more = read_notice(text, s.start, s.end, times, own=True) is not None
             renewals.append((renews, renews.score + more, index))
     until: DateValue | None = None
-    best = max(ends, key=lambda item: (item[0].score, -item[1].start), default=None)
+    best = max(
+        ends,
+        # "WHEREAS, the term is to expire on 1 May" tells what was agreed before this contract.
+        key=lambda item: (
+            not _RECITAL.match(text, item[1].start),
+            item[0].score,
+            -item[1].start,
+        ),
+        default=None,
+    )
+    pointed: Pointed | None = None
+    if pointer is not None and not wanted.isdisjoint((END, NOTICE)):
+        best, pointed = _join(text, sentences, times, best, pointer)
     if best is not None and END in wanted:
         find, s = best
+        rule = "counted" if find.worked_out else find.value.outcome
         yield Candidate(
             kind=END,
             start=s.start,
             end=s.end,
             value=find.value,
-            rule_id="counted" if find.worked_out else find.value.outcome,
+            rule_id=f"model-{rule}" if pointed else rule,
+            raw_score=1 / (1 + exp(-pointed.score)) if pointed else None,
             parts=(Part("time", *find.part),) if find.part else (),
             attributes={
                 **({"worked_out": True} if find.worked_out else {}),
@@ -365,6 +436,36 @@ def _term(
             parts=(part,),
             attributes={by: day.isoformat()} if day else {},
         )
+
+
+def _join(
+    text: str,
+    sentences: tuple[Span, ...],
+    times: Times,
+    ruled: tuple[EndFind, Span] | None,
+    pointer: Pointer,
+) -> tuple[tuple[EndFind, Span] | None, Pointed | None]:
+    """Choose between the end that the rules found and the sentence the model points at.
+
+    The second value is there when the model decided.
+    """
+    also = (sentences.index(ruled[1]),) if ruled else ()
+    order = pointer.point(text, sentences, also)
+    if not order or order[0].score <= 0:
+        return ruled, None
+    top = order[0]
+    if ruled is not None:
+        find, chosen = ruled
+        same = top.span == chosen
+        if same and find.value.outcome != "event":
+            return ruled, None
+        own = next(p.score for p in order if p.span == chosen)
+        if not same and top.score <= own + OVERRULES:
+            return ruled, None
+    read = read_pointed_end(text, top.span.start, top.span.end, times)
+    if read is None or (ruled is not None and read.value == ruled[0].value):
+        return ruled, None
+    return (read, top.span), top
 
 
 def _notice(
@@ -411,6 +512,17 @@ def _times(text: str, context: Context) -> Times:
 
 def register(registry: Registry) -> None:
     """Add the extractor and its values."""
+    _add_values(registry)
+    registry.add(KeyFactsExtractor())
+
+
+def register_with(registry: Registry, folder: str | Path) -> None:
+    """Add the extractor that has a model, to a registry without the one that has none."""
+    _add_values(registry)
+    registry.add(PointedKeyFactsExtractor(folder))
+
+
+def _add_values(registry: Registry) -> None:
     registry.add_value("keyfacts.law", LawValue)
     registry.add_value("keyfacts.end", EndValue)
     registry.add_value("keyfacts.renewal", RenewalValue)
@@ -426,4 +538,3 @@ def register(registry: Registry) -> None:
     registry.add_value("keyfacts.non_solicit", NonSolicitValue)
     registry.add_value("keyfacts.change_of_control", ChangeOfControlValue)
     registry.add_value("keyfacts.no_challenge", NoChallengeValue)
-    registry.add(KeyFactsExtractor())

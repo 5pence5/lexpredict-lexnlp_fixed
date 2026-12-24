@@ -31,7 +31,7 @@ for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en", mi
 
 So this version finds more, and slightly less of it is right. Confidence is off by 3 to 6 points on average (expected calibration error 0.031 against the first reader, 0.059 against the second). Earlier versions were scored on other clauses of the same contracts. None of these contracts was used for training or tuning.
 
-**UK contracts.** 224 clauses from 47 public contracts that were never used for training or tuning. AI readers labelled them from the text alone. They were scored once, with version 1.2. This version has not been scored on unseen UK contracts. On clauses held out of its training it finds as many main types as 1.2 (62% and 61%), and 72% of its labels are right, against 70%.
+**UK contracts.** 224 clauses from 47 public contracts that were never used for training or tuning. AI readers labelled them from the text alone. They were scored once, with version 1.2. This version read 400 other clauses from 34 unseen UK contracts: 67.8% of 292 labels are right and 61.1% of the main types are found. With a confidence of 0.7 or more, 87.9% are right and 48.3% are found.
 
 | Labels with confidence of | Labels | Right | Main types found |
 |---|---|---|---|
@@ -61,6 +61,19 @@ CUAD's "covenant not to sue" is mostly about not contesting intellectual propert
 
 **Text that is no contract.** Of 2,000 paragraphs from ten public domain books, 4.1% got a type and 0.9% got one with a confidence of 0.7 or more.
 
+## With a neural network, optional
+
+`clauses.model` joins the word model with a small neural network. On 800 fresh clauses from US and UK contracts it finds 76% of the main types, against 68% for the word model alone, and 78% of its labels are right, against 73%. It needs the extra `models` and a model folder, which does not come with the package. `MODEL_CARD.md` says how it was trained and tested, and what it needs.
+
+```python
+from lexnext.with_models import engine_with_models
+
+engine = engine_with_models("path/to/models")  # the model folder is inside this one
+found = engine.extract(text, extractors=["clauses.model"], locale="en")
+```
+
+It returns the same types and values. Confidence was measured for one model file, so with another file it stays empty. Nothing is sent anywhere: the network runs on your own processor.
+
 ## Limits
 
 - Most training text is from US filings. UK private contracts, such as company deals and private leases, were not tested, because few are openly licensed.
@@ -70,4 +83,4 @@ CUAD's "covenant not to sue" is mostly about not contesting intellectual propert
 
 ## Training it again
 
-The scripts are in `tools/clauses/`. Run `collect.py`, `cuad.py` and `train.py` in that order. Before `train.py`, run `teach.py`: it trains a small neural network on the same labels, which then labels 124,000 more clauses for the word model to learn from. The network is not shipped. These steps made the bundled model (`teach.py` is a tidied copy of the script used), together with 8,986 clauses that AI readers labelled (`--readers`). Those clauses are not in the repository, because they hold contract text. Training takes about 20 minutes on four cores and needs 8 GB of memory. `evaluate.py` makes the first table above from `labels.jsonl`, which holds positions and types but no text.
+The scripts are in `tools/clauses/`. Run `collect.py`, `cuad.py` and `train.py` in that order. Before `train.py`, run `teach.py`: it trains a small neural network on the same labels, which then labels 124,000 more clauses for the word model to learn from. The network is not shipped. These steps made the bundled model (`teach.py` is a tidied copy of the script used), together with 8,986 clauses that AI readers labelled (`--readers`). Those clauses are not in the repository, because they hold contract text. Training takes about 20 minutes on four cores and needs 8 GB of memory. `network.py` trains the network of the optional extra and writes its model folder. `evaluate.py` makes the first table above from `labels.jsonl`, which holds positions and types but no text.

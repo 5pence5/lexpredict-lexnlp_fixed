@@ -50,6 +50,7 @@ HEADING_UNIT = re.compile(
     rf"|(?P<open>{UNIT})(?=[\s:)]|$)(?![ \t]*[\d(.])"
     r"|\bin[ \t]+(?:(?:thousands|millions|billions)[ \t]+of[ \t]+)?(?:U\.?S\.?[ \t]+)?"
     rf"(?P<word>{_WORDS})"
+    r"|\bin[ \t]+(?P<minor>pence|cents)\b"
     r"|\((?:in[ \t]+)?(?P<hundredth>pence|cents)\b[^()]{0,30}\)"
     r"|(?P<share>\((?:%|percent|per cent)[^()]{0,40}\))",
     re.IGNORECASE,
@@ -94,7 +95,7 @@ class Cell:
 
 def scale_of(caption: str) -> int:
     """Return the power of ten that "in thousands" or "£m" stands for, or 0."""
-    if (unit := HEADING_UNIT.search(caption)) and unit["hundredth"]:
+    if (unit := HEADING_UNIT.search(caption)) and (unit["hundredth"] or unit["minor"]):
         return -2
     found = SCALE_WORDS.search(caption)
     if not found:
@@ -105,6 +106,5 @@ def scale_of(caption: str) -> int:
 
 def heading_unit(mark: re.Match[str]) -> str:
     """Return the currency sign, code or name that :data:`HEADING_UNIT` found."""
-    return (
-        mark["inside"] or mark["short"] or mark["open"] or mark["word"] or mark["hundredth"]
-    ).lower()
+    kinds = ("inside", "short", "open", "word", "minor", "hundredth")
+    return next(mark[kind] for kind in kinds if mark[kind]).lower()

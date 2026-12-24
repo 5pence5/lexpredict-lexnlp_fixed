@@ -1,4 +1,4 @@
-version 1.1.1
+version 1.1.2
 ## amendment-one-line
 1:113 mention.party 'Tarn Software Ltd' null
 1:113 party 'Tarn Software Ltd' {"address": null, "aliases": ["Licensor"], "capacity": "licensor", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Tarn Software Ltd", "registration_number": null, "role": "Licensor", "short_names": [], "signatories": [], "type": "party.record"}
@@ -108,12 +108,12 @@ version 1.1.1
 34:12 mention.party --mention.refers_to--> 8:5 party
 34:47 mention.party --mention.refers_to--> 7:5 party
 42:32 mention.party --mention.refers_to--> 7:5 party
-48:5 mention.reference --mention.refers_to--> 7:5 party
 48:5 mention.reference --mention.refers_to--> 8:5 party
+48:5 mention.reference --mention.refers_to--> 7:5 party
 50:9 mention.party --mention.refers_to--> 8:5 party
 50:51 mention.party --mention.refers_to--> 7:5 party
-54:1 mention.reference --mention.refers_to--> 7:5 party
 54:1 mention.reference --mention.refers_to--> 8:5 party
+54:1 mention.reference --mention.refers_to--> 7:5 party
 70:43 mention.party --mention.refers_to--> 7:5 party
 71:43 mention.party --mention.refers_to--> 8:5 party
 
@@ -167,8 +167,8 @@ version 1.1.1
 11:15 mention.party --mention.refers_to--> 5:40 party
 11:64 mention.party --mention.refers_to--> 4:45 party
 13:15 mention.party --mention.refers_to--> 4:45 party
-15:22 mention.reference --mention.refers_to--> 5:40 party
 15:22 mention.reference --mention.refers_to--> 4:45 party
+15:22 mention.reference --mention.refers_to--> 5:40 party
 20:27 mention.party --mention.refers_to--> 5:40 party
 21:52 mention.party --mention.refers_to--> 4:45 party
 24:29 mention.party --mention.refers_to--> 4:45 party
@@ -182,11 +182,11 @@ version 1.1.1
 50:21 mention.party --mention.refers_to--> 5:40 party
 50:36 mention.party --mention.refers_to--> 4:45 party
 50:53 mention.party --mention.refers_to--> 5:40 party
-60:21 mention.reference --mention.refers_to--> 5:40 party
 60:21 mention.reference --mention.refers_to--> 4:45 party
-67:32 mention.reference --mention.refers_to--> 5:40 party
+60:21 mention.reference --mention.refers_to--> 5:40 party
 67:32 mention.reference --mention.refers_to--> 4:45 party
-70:26 mention.reference --mention.refers_to--> 5:40 party
+67:32 mention.reference --mention.refers_to--> 5:40 party
 70:26 mention.reference --mention.refers_to--> 4:45 party
+70:26 mention.reference --mention.refers_to--> 5:40 party
 73:1 mention.party --mention.refers_to--> 4:45 party
 73:40 mention.party --mention.refers_to--> 5:40 party
