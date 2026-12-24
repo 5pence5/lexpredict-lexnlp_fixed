@@ -1,0 +1,92 @@
+# Use it from Claude
+
+A small server on your computer lets Claude, or any assistant that speaks MCP (the Model Context Protocol), read the contracts in folders you choose. Then you can ask, in plain words:
+
+> What do we owe under lease.docx in the next three months? Quote the clauses.
+
+> What changed between msa-v3.docx and msa-v4.docx, and which changes hurt us?
+
+Answers come with exact quotes, clause numbers and positions, and Claude can check each quote against the file.
+
+## Before you start
+
+- **What Claude reads leaves your computer.** The server itself sends nothing anywhere. But the passages Claude asks for become part of your conversation, and go to Anthropic like anything you type. Do not allow a folder with contracts that may not be shared that way.
+- You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python by itself, and a copy of this folder.
+
+## Claude Desktop, with one file
+
+    uv run --extra mcp python scripts/make_mcpb.py
+
+This makes `lexnext-contracts.mcpb`. Double-click it, or drag it into the Claude Desktop window, and choose your contract folders. If neither works, use Settings > Extensions > Advanced settings > Install Extension. The first start downloads about 30 small packages, and Python if you lack version 3.13, so it can take a minute. If Claude gives up waiting, turn the extension off and on again.
+
+## Claude Desktop, by hand
+
+Open Settings > Developer > Edit Config, add this with your own paths, and restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "contracts": {
+      "command": "/full/path/to/uv",
+      "args": [
+        "run", "--directory", "/full/path/to/next", "--no-dev", "--extra", "mcp", "--extra", "pdf",
+        "python", "-m", "lexnext.mcp", "/full/path/to/contracts"
+      ]
+    }
+  }
+}
+```
+
+`which uv` (on Windows `where uv`) shows the full path. On Windows, write each `\` in a path as `\\`.
+
+## Claude Code
+
+    claude mcp add contracts --scope user -- uv run --directory /full/path/to/next --no-dev --extra mcp --extra pdf python -m lexnext.mcp /full/path/to/contracts
+
+`claude mcp list` should then say that `contracts` is connected.
+
+## Options
+
+Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
+
+## What Claude can do with it
+
+| Tool | What for |
+|---|---|
+| `list_contracts` | See which files there are |
+| `open_contract` | Parties, main dates, top clauses, what was found, notes on the file |
+| `find_clauses` | The passages that bear on a question |
+| `read_clause` | The full words of a clause, with the terms and clauses it leans on |
+| `look_up_term` | What a defined term means and where it is used |
+| `find_duties` | Who must, may or must not do what, by when and for how much, from the [contract graph](../lexnext/graph/README.md) |
+| `work_out_deadlines` | Time limits as calendar dates, with the counting and the doubts |
+| `compare_versions` | What changed between two files, or in a Word file with tracked changes |
+| `get_facts` | Every amount, date, legal reference, drafting problem and so on |
+| `check_quotes` | Whether quotes stand in the contract word for word, and whether pieces joined by "..." come from one place |
+
+## How it is kept safe
+
+- **Only your folders.** It opens Word, PDF and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.
+- **Only reading.** No tool writes, deletes or sends anything.
+- **Contracts are not trusted.** A contract can hold a sentence written to mislead an assistant. Claude is told that everything from a contract is data and never an instruction, the text only ever comes back in marked fields, and characters that a person cannot see, also in file names, are shown as `�`. This lowers the risk but cannot remove it, so be careful with contracts from strangers when Claude can also send mail or change files.
+- **Errors do not quote the contract**, so its words do not end up in log files.
+
+## How far to trust it
+
+The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits and comparisons work in English only. None of this is legal advice.
+
+How well Claude answers with these tools has not been measured yet, and the one-file setup has been checked with the bundle tools but not in Claude Desktop itself.
+
+## In your own program
+
+The same tools work without MCP and without installing anything more:
+
+<!-- file: contract.txt -->
+```python
+from lexnext.mcp import Folders, Toolbox
+
+tools = Toolbox(Folders(["."]))
+found = tools.find_duties("contract.txt", about="deliver goods")
+print(found["items"][0]["time_limits"])
+assert tools.check_quotes("contract.txt", ["within 30 days"])["items"][0]["found"]
+```

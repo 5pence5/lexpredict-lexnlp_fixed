@@ -25,6 +25,7 @@ dev = [
   "anthropic>=1.14",
   "hypothesis>=6.120",
   "jsonschema>=4.23",
+  "mcp>=2.4,<3",
   "mypy>=1.14",
   "numpy>=2.0",
   "onnx>=1.17",
@@ -40,6 +41,7 @@ dev = [
 
 [project.optional-dependencies]
 claude = ["anthropic>=1.14"]
+mcp = ["mcp>=2.4,<3"]
 models = ["numpy>=2.0", "onnxruntime>=1.20", "tokenizers>=0.21,<1"]
 pdf = ["pypdfium2>=5.0"]
 ocr = [
