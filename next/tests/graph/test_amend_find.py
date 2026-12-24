@@ -191,3 +191,44 @@ def test_words_that_change(body: str, there: str) -> None:
     result = run(body)
     assert not result.problems, result.problems
     assert there in result.text
+
+
+CREDIT = LEASE.replace("LEASE\n", "CREDIT AGREEMENT\n", 1)
+
+
+def filed(title: str, body: str, contract: str = CREDIT) -> Consolidated:
+    text = f"{title}\n\nThis paper is made on 3 March 2021 between A and B.\n\n{body}\n"
+    pair = Facts(doc="a1", text=text, clauses=()), read_amendment(text)
+    return consolidate(lease(contract), [pair], None)
+
+
+def test_an_amendment_to_another_agreement_changes_nothing() -> None:
+    result = filed("FIRST AMENDMENT TO SECURITY AGREEMENT", "Section 4 is deleted.")
+    assert result.text == CREDIT
+    (problem,) = result.problems
+    assert problem.code == "other_document"
+    assert "Security Agreement" in problem.reason
+    assert "Credit Agreement" in problem.reason
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "FIRST AMENDMENT TO CREDIT AGREEMENT",
+        "FIRST AMENDMENT TO SECOND AMENDED AND RESTATED CREDIT AGREEMENT",
+        "SECOND AMENDMENT TO AGREEMENT",
+        "SECOND AMENDMENT TO SECURITY AGREEMENT AND CREDIT AGREEMENT",
+        "SECOND AMENDMENT",
+    ],
+)
+def test_a_title_that_may_be_this_agreement_is_no_reason_to_refuse(title: str) -> None:
+    result = filed(title, "Section 4 is deleted.")
+    assert not result.problems, result.problems
+    assert "may enter" not in result.text
+
+
+def test_another_agreement_does_not_replace_this_one() -> None:
+    body = "This Agreement is amended and restated in its entirety as follows.\n\n" + CREDIT[20:]
+    result = filed("AMENDED AND RESTATED GUARANTEE AND COLLATERAL AGREEMENT", body)
+    assert result.text == CREDIT
+    assert result.problems

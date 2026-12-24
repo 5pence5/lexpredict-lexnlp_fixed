@@ -26,6 +26,7 @@ from typing import Any, Literal
 from .amend_ask import Helper, Puzzle
 from .amend_find import in_contents, numbered, part
 from .amend_read import Amendment, Instruction, Op, dates_in, labels_in, normal_label
+from .amend_title import amended_title, clash, own_title
 from .facts import Clause, Fact, Facts, Party, Range, Reference, Term
 from .marked import Edit, find_edits
 
@@ -789,6 +790,11 @@ _SINCE_RENUMBERED = (
 )
 
 
+def _capitals(title: str) -> str:
+    """Write "CREDIT AGREEMENT" as "Credit Agreement"."""
+    return re.sub(r"\b(And|Of|To|For|The)\b", lambda m: m[0].lower(), title.title())
+
+
 @dataclass(slots=True)
 class _Done:
     clause: _Mark | None
@@ -808,8 +814,18 @@ class _Applier:
         self.facts = facts
         self.amendment = amendment
         self.open: list[tuple[Instruction, Code, str]] = []  # parts that were not carried out
+        said = facts.text[slice(*amendment.range)]
+        self.other = amended_title(said)  # the agreement that its title names
+        self.title = clash(work.text, self.other)
+        self.new_title = own_title(said)
 
     def apply(self, i: Instruction) -> list[_Done]:
+        if self.title and i.rule != "marked_copy":
+            raise _NotApplied(
+                "other_document",
+                f"The amendment is to the {_capitals(self.other or '')}, and this contract is "
+                f"called {_capitals(self.title)}",
+            )
         if i.op == "restate_agreement":
             if i.attached and i.new is None:
                 raise _NotApplied(
@@ -1570,6 +1586,13 @@ class _Applier:
         whole = len(work.text)
         if not sure:
             self._check_name(i)
+            ours = clash(work.text, self.new_title) if i.new is None else None
+            if ours:
+                raise _NotApplied(
+                    "other_document",
+                    f"It restates the {_capitals(self.new_title or '')}, and this contract is "
+                    f"called {_capitals(ours)}",
+                )
         end = self._kept_attachments(i)
         if (high - low) * _LEAST_OF_WHOLE < end:
             # often a page that only says "[See attached]"
