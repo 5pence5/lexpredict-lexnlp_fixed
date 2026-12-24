@@ -19,6 +19,8 @@ from lexnext import (
 )
 
 from .law import find_laws, is_wider
+from .liability import find_exclusion
+from .rights import find_assignment, find_termination
 from .term import (
     Dated,
     EndFind,
@@ -33,14 +35,24 @@ from .term import (
     read_renewal,
 )
 from .title import find_title
-from .values import EndValue, LawValue, RenewalValue
+from .values import (
+    AssignmentValue,
+    EndValue,
+    LawValue,
+    LiabilityExclusion,
+    RenewalValue,
+    TerminationValue,
+)
 
-TITLE, LAW, END, RENEWAL, NOTICE = (
+TITLE, LAW, END, RENEWAL, NOTICE, ASSIGNMENT, TERMINATION, EXCLUSION = (
     "contract.title",
     "contract.law",
     "contract.end",
     "contract.renewal",
     "contract.renewal_notice",
+    "contract.assignment",
+    "contract.termination",
+    "liability.exclusion",
 )
 
 
@@ -49,8 +61,8 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.0.0",
-        kinds=frozenset({TITLE, LAW, END, RENEWAL, NOTICE}),
+        version="1.1.0",
+        kinds=frozenset({TITLE, LAW, END, RENEWAL, NOTICE, ASSIGNMENT, TERMINATION, EXCLUSION}),
         locales=frozenset({"en"}),
         layers=frozenset({"sentences"}),
         uses=frozenset({"date", "duration"}),
@@ -66,8 +78,53 @@ class KeyFactsExtractor:
         sentences = context.layer("sentences")
         if LAW in wanted:
             yield from _laws(view.text, sentences)
+        yield from _rules(view.text, sentences, context, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
             yield from _term(view.text, sentences, _times(view.text, context), wanted)
+
+
+def _rules(
+    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+) -> Iterator[Candidate]:
+    """Yield each sentence on transfer, on ending without a reason, and on types of loss."""
+    lengths = _lengths(context) if TERMINATION in wanted else []
+    for s in sentences:
+        if ASSIGNMENT in wanted and (moved := find_assignment(text, s.start, s.end)):
+            yield Candidate(
+                kind=ASSIGNMENT,
+                start=s.start,
+                end=s.end,
+                value=moved.value,
+                rule_id=moved.value.rule,
+                parts=(Part("action", moved.start, moved.end),),
+            )
+        if TERMINATION in wanted and (ended := find_termination(text, s.start, s.end, lengths)):
+            yield Candidate(
+                kind=TERMINATION,
+                start=s.start,
+                end=s.end,
+                value=ended.value,
+                rule_id="without_reason",
+                parts=(Part("time", *ended.part),) if ended.part else (),
+            )
+        if EXCLUSION in wanted and (excluded := find_exclusion(text, s.start, s.end)):
+            yield Candidate(
+                kind=EXCLUSION,
+                start=s.start,
+                end=s.end,
+                value=excluded.value,
+                rule_id="types_of_loss",
+                parts=(Part("losses", excluded.start, excluded.end),),
+            )
+
+
+def _lengths(context: Context) -> list[Lasting]:
+    return [
+        Lasting(at.start, at.end, d.value)
+        for d in sorted(context.results("duration"), key=lambda e: e.start)
+        if (at := context.to_view(d.span))
+        and (d.value is None or isinstance(d.value, DurationValue))
+    ]
 
 
 def _laws(text: str, sentences: tuple[Span, ...]) -> Iterator[Candidate]:
@@ -164,7 +221,7 @@ def _notice(
 
 
 def _times(text: str, context: Context) -> Times:
-    dates, lengths = [], []
+    dates: list[Dated] = []
     made = starts = both = None
     for e in sorted(context.results("date"), key=lambda e: e.start):
         if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
@@ -175,11 +232,7 @@ def _times(text: str, context: Context) -> Times:
                     both = both or e.value
             elif e.kind == "date.effective":
                 starts = starts or e.value
-    for d in sorted(context.results("duration"), key=lambda e: e.start):
-        if (at := context.to_view(d.span)) and (
-            d.value is None or isinstance(d.value, DurationValue)
-        ):
-            lengths.append(Lasting(at.start, at.end, d.value))
+    lengths = _lengths(context)
     lengths.extend(own_lengths(text))
     lengths.sort(key=lambda item: item.start)
     return Times(dates, lengths, made, starts or both)
@@ -190,4 +243,7 @@ def register(registry: Registry) -> None:
     registry.add_value("keyfacts.law", LawValue)
     registry.add_value("keyfacts.end", EndValue)
     registry.add_value("keyfacts.renewal", RenewalValue)
+    registry.add_value("keyfacts.assignment", AssignmentValue)
+    registry.add_value("keyfacts.termination", TerminationValue)
+    registry.add_value("keyfacts.exclusion", LiabilityExclusion)
     registry.add(KeyFactsExtractor())

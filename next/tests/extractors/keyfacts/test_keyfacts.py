@@ -9,7 +9,15 @@ import pytest
 
 from lexnext import DateValue, DurationValue, Extraction, Registry, extract
 from lexnext.core.api import load_plugins
-from lexnext.extractors.keyfacts import EndValue, KeyFactsExtractor, LawValue, RenewalValue
+from lexnext.extractors.keyfacts import (
+    AssignmentValue,
+    EndValue,
+    KeyFactsExtractor,
+    LawValue,
+    LiabilityExclusion,
+    RenewalValue,
+    TerminationValue,
+)
 from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 CONTRACT = """EXHIBIT 10.4
@@ -203,6 +211,9 @@ def _needs(registry: Registry) -> None:
     registry.add_value("keyfacts.law", LawValue)
     registry.add_value("keyfacts.end", EndValue)
     registry.add_value("keyfacts.renewal", RenewalValue)
+    registry.add_value("keyfacts.assignment", AssignmentValue)
+    registry.add_value("keyfacts.termination", TerminationValue)
+    registry.add_value("keyfacts.exclusion", LiabilityExclusion)
 
 
 def test_plugin_rules() -> None:
@@ -225,6 +236,121 @@ def test_speed() -> None:
             "AGREEMENT AND ",
             "until the end of the ",
             "effective upon the ",
+            "assign transfer or ",
+            "this agreement may be ",
+            "may terminate, ",
+            "neither party ",
+            "not liable loss of ",
+            "without the consent of ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Neither party may assign this Agreement without the written consent of the other.",
+            AssignmentValue("consent", "both"),
+        ),
+        (
+            "Alder may assign its rights and obligations under this Agreement without the consent "
+            "of Birch.",
+            AssignmentValue("free", "one"),
+        ),
+        (
+            "This Agreement may be assigned without Birch's consent by Alder in a merger.",
+            AssignmentValue("free", "one", "allowed"),
+        ),
+        ("This Agreement may not be assigned.", AssignmentValue("barred", "both")),
+        ("This Agreement may not be assigned by Birch.", AssignmentValue("barred", "one")),
+        (
+            "Neither party may assign this Agreement without the other party's consent, except to "
+            "its successor in a merger.",
+            AssignmentValue("consent", "both", "allowed"),
+        ),
+    ],
+)
+def test_assignment(text: str, value: AssignmentValue) -> None:
+    assert one(text, "contract.assignment").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Terms have the meanings assigned to them in this Agreement.",
+        "Either party may end this Agreement if the other makes an assignment for the benefit of "
+        "creditors.",
+        "Birch hereby assigns to Alder all its rights in the inventions.",
+        "Alder grants a non-exclusive, non-transferable licence during the term of this Agreement.",
+    ],
+)
+def test_not_an_assignment_rule(text: str) -> None:
+    assert find(text, "contract.assignment") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Either party may terminate this Agreement at any time upon thirty (30) days' written "
+            "notice.",
+            TerminationValue("both", days(30)),
+        ),
+        ("Alder may terminate this Agreement for convenience.", TerminationValue("one")),
+        (
+            "This Agreement may be terminated by either party for any reason on 60 days' notice.",
+            TerminationValue("both", days(60)),
+        ),
+    ],
+)
+def test_termination(text: str, value: TerminationValue) -> None:
+    assert one(text, "contract.termination").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Either party may terminate this Agreement upon thirty (30) days' notice if the other "
+        "party breaches it.",
+        "Upon termination of this Agreement for any reason, Birch shall return the goods.",
+        "If Birch fails to pay, Alder may terminate this Agreement by giving 10 days' notice.",
+    ],
+)
+def test_ending_for_a_reason(text: str) -> None:
+    assert find(text, "contract.termination") == []
+
+
+def test_exclusion_of_types_of_loss() -> None:
+    found = one(
+        "In no event shall either party be liable for indirect or consequential damages or lost "
+        "profits.",
+        "liability.exclusion",
+    )
+    assert found.value == LiabilityExclusion(("indirect", "consequential", "lost_profits"), "both")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Birch is liable for all damages, including consequential damages.",
+        "No party may assign this Agreement to a direct or indirect subsidiary.",
+        "Alder shall not be liable for delay in delivery of special equipment.",
+    ],
+)
+def test_not_an_exclusion(text: str) -> None:
+    assert find(text, "liability.exclusion") == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Before the end of this Agreement, the parties will determine whether this Agreement will "
+        "be renewed.",
+        "Any records kept under this Agreement shall be extended the same protections.",
+        "Automatic renewals of term-limited agreements",
+    ],
+)
+def test_nothing_renews(text: str) -> None:
+    assert find(text, "contract.renewal") == []

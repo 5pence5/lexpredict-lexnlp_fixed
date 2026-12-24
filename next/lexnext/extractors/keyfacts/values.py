@@ -43,3 +43,39 @@ class RenewalValue:
     length: DurationValue | None = None
     repeats: bool = False
     """Whether it can renew more than once."""
+
+
+@dataclass(frozen=True, slots=True)
+class LiabilityExclusion:
+    """Types of loss that cannot be claimed, whatever the amount."""
+
+    losses: tuple[str, ...]
+    """Any of ``consequential``, ``indirect``, ``incidental``, ``special``, ``punitive``,
+    ``exemplary``, ``multiplied``, ``lost_profits``, ``lost_revenue``, ``lost_business``,
+    ``lost_data``, ``lost_goodwill`` and ``other_than_direct``, in the order of the text."""
+    scope: Literal["both", "one"]
+    """``both``: it protects every party. ``one``: it names only one side."""
+
+
+@dataclass(frozen=True, slots=True)
+class AssignmentValue:
+    """Whether the contract, or rights under it, can be passed to somebody else."""
+
+    rule: Literal["consent", "free", "barred"]
+    """``consent``: only if the other side agrees. ``free``: without asking. ``barred``: not at
+    all, or the sentence names no way to allow it."""
+    scope: Literal["both", "one"]
+    """``both``: the rule is for every party. ``one``: it names only one side."""
+    change_of_control: Literal["allowed", "counts"] | None = None
+    """``allowed``: a merger or a sale of the business is an exception. ``counts``: it is treated
+    as a transfer. ``None``: the sentence does not speak of it."""
+
+
+@dataclass(frozen=True, slots=True)
+class TerminationValue:
+    """A right to end the contract without giving a reason."""
+
+    scope: Literal["both", "one"]
+    """``both``: any party has it. ``one``: only one side."""
+    notice: DurationValue | None = None
+    """How long before the end notice must be given."""
