@@ -2,7 +2,7 @@
 
     python -m lexnext.portfolio contracts/ -o contracts.xlsx -l en-GB
 
-This reads every Word, PDF and text file below `contracts/` and writes:
+This reads every Word, PDF, HTML and text file below `contracts/` and writes:
 
 - `contracts.xlsx`, with one row for each contract
 - `contracts.ics`, a calendar file with the days still to come, which Outlook, Google Calendar and Apple Calendar can open

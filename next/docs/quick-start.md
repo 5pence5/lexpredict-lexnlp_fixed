@@ -22,7 +22,7 @@ Windows (PowerShell):
 
 ## 2. Read a contract
 
-Give it a Word (.docx), PDF or text file:
+Give it a Word (.docx), PDF, web page (.html) or text file:
 
     lexnext your-contract.docx --format summary
 

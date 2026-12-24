@@ -34,6 +34,8 @@ Word does not store the number of an automatically numbered clause. The reader w
 | Links, form fields, blanks to fill in | Annotations `link`, `control`, `placeholder` |
 | Hidden text | Annotation `hidden`. It is not in the text |
 | Bold, italic, underline | Annotations `emphasis.bold`, `emphasis.italic`, `emphasis.underline` |
+| Underlined twice | `emphasis.double_underline`, as well as `emphasis.underline` |
+| Struck out by hand | `emphasis.strike`. The words **stay in the text**, so an extractor reads them as if they still applied. The issue `word.struck_text` says that there are some |
 
 ## Tracked changes
 

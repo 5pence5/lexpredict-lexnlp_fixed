@@ -21,7 +21,7 @@ from .tools import Toolbox
 
 NAME: Final = "lexnext-contracts"
 INSTRUCTIONS: Final = """\
-Reads contracts (Word, PDF, text) in folders the person chose on their own computer. Use it for \
+Reads contracts (Word, PDF, HTML, text) in folders the person chose on their computer. Use it for \
 any question about those contracts: parties, dates, money, duties, deadlines, defined terms, \
 risks and gaps, differences between versions. It only reads, and only in those folders.
 
@@ -110,7 +110,7 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         name_contains: Annotated[Words, Field(description="Only names with these letters.")] = "",
         offset: Offset = 0,
     ) -> Item:
-        """List the contracts (Word, PDF, text files) in the folders the person allowed."""
+        """List the contracts (Word, PDF, HTML and text files) in the folders the person allowed."""
         return tools.list_contracts(name_contains, offset)
 
     @tool("Open a contract")

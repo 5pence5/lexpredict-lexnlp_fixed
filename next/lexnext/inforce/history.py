@@ -19,6 +19,7 @@ from lexnext.files import open_document
 from lexnext.graph.amend_apply import Change, Consolidated, Origin, Problem, consolidate
 from lexnext.graph.amend_read import Amendment, dates_in, read_amendments
 from lexnext.graph.facts import Facts
+from lexnext.graph.marked import Marks, without_struck
 from lexnext.graph.read_result import facts_from_result
 
 type Range = tuple[int, int]
@@ -343,9 +344,8 @@ class _Views:
 # ----------------------------------------------------------------- reading files
 
 
-def _read(source: Source, name: str, locale: str) -> Facts:
-    if isinstance(source, Facts):
-        return source
+def _open(source: Source, name: str) -> tuple[Source, str, Marks]:
+    """Open a file, take out the words that are struck out, and return where they were."""
     if isinstance(source, Path):
         document = open_document(source)
         name = source.name
@@ -353,7 +353,15 @@ def _read(source: Source, name: str, locale: str) -> Facts:
         document = source
         name = source.source_id or name
     else:
-        document = Document(source)
+        return source, name, Marks()
+    clean, marks = without_struck(document)
+    return clean, name, marks
+
+
+def _read(source: Source, name: str, locale: str) -> Facts:
+    if isinstance(source, Facts):
+        return source
+    document = source if isinstance(source, Document) else Document(str(source))
     return facts_from_result(extract(document, locale=locale, kinds=list(KINDS)), doc=name)
 
 
@@ -367,23 +375,25 @@ def read_history(
 ) -> History:
     """Read a contract and its amendments, oldest amendment first.
 
-    A ``str`` is the text itself and a ``Path`` is a text, Word or PDF file. Texts are
+    A ``str`` is the text itself and a ``Path`` is a text, Word, PDF or HTML file. Texts are
     named "contract", "amendment 1" and so on, files by their name. ``dates`` gives the
     date an amendment takes effect, by that name, and goes before the date found in it.
     """
     reader = read or (lambda source, name: _read(source, name, locale))
-    base = reader(contract, "contract")
+    opened, name, struck = _open(contract, "contract")
+    base = reader(opened, name)
     taken = {base.doc}
     pairs: list[tuple[Facts, Amendment]] = []
     given = {k: _day(v) for k, v in (dates or {}).items()}
     names: list[str] = []
     for n, source in enumerate(amendments, 1):
-        facts = reader(source, f"amendment {n}")
+        opened, name, marks = _open(source, f"amendment {n}")
+        facts = reader(opened, name)
         if facts.doc in taken:
             facts = dataclasses.replace(facts, doc=f"{facts.doc} ({n})")
         taken.add(facts.doc)
         names.append(facts.doc)
-        parts = read_amendments(facts.text)
+        parts = read_amendments(facts.text, marks)
         if facts.doc in given:
             day = given[facts.doc]
             parts = tuple(dataclasses.replace(p, effective_date=day) for p in parts)
@@ -391,7 +401,12 @@ def read_history(
     unknown = set(given) - set(names)
     if unknown:
         raise ValueError(f"no amendment is named {sorted(unknown)[0]!r}; there are {names}")
-    return History(base, tuple(pairs), tuple(_warnings(base, pairs, set(given))))
+    warnings = _warnings(base, pairs, set(given))
+    if struck.struck:
+        warnings.append(
+            f"{base.doc} has words that are struck out. They are left out as if they were deleted."
+        )
+    return History(base, tuple(pairs), tuple(warnings))
 
 
 def _day(value: datetime.date | str) -> str:
