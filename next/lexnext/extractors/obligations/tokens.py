@@ -33,6 +33,7 @@ _BARE_LABEL = re.compile(
     r"(\d{1,2}(?:\.\d{1,2}){2,3}\.?|(?:[a-zA-Z]|[IVX]{2,4})\.)(?=\s)"
     r"|([•●▪◦])(?=\s)"
 )
+_PLURAL = re.compile(r"[(\[]e?s[)\]]$")
 _SHORT = re.compile(r"(\w+?)(n't|'ll|'re|'ve)")
 _EITHER = {"is/are": "are", "has/have": "have", "his/her": "his", "he/she": "he"}
 _FULL = {"n't": "not", "'ll": "will", "'re": "are", "'ve": "have"}
@@ -85,7 +86,10 @@ class Token:
     @property
     def cap(self) -> bool:
         """Whether it is written like a name: a capital anywhere ("eShop") or "plan_b"."""
-        return any(c.isupper() or c == "_" for c in self.text)
+        text = self.text
+        if text.islower() and "_" not in text:
+            return False  # most words, and quick to tell
+        return any(c.isupper() or c == "_" for c in text)
 
 
 def tokenize(text: str) -> list[Token]:
@@ -111,8 +115,8 @@ def tokenize(text: str) -> list[Token]:
             label = text[s:e].rstrip(".")
         tok = text[s:e]
         low = tok.lower().replace("’", "'")
-        low = _EITHER.get(low, re.sub(r"[(\[]e?s[)\]]$", "", low))
-        if label is None and (short := _SHORT.fullmatch(low)):  # "we'll", "won't"
+        low = _EITHER.get(low, _PLURAL.sub("", low) if low[-1] in ")]" else low)
+        if label is None and "'" in low and (short := _SHORT.fullmatch(low)):  # "we'll", "won't"
             cut = s + short.end(1)
             first = {"wo": "will", "sha": "shall", "ca": "can"}.get(short[1], short[1])
             out.append(Token(s, cut, text[s:cut], first, text[last:s]))

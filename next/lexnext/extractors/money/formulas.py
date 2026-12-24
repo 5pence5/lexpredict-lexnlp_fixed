@@ -89,6 +89,7 @@ from .phrases import (
     VERBS_BEFORE_CHANGE,
 )
 from .read import Mention, Reader, Token
+from .words import word_set
 
 __all__ = ["Formula", "FormulaReader"]
 
@@ -124,6 +125,19 @@ class Parsed:
 def is_computed(expr: Expr) -> bool:
     """Tell whether this needs any working out."""
     return not isinstance(expr, Const | Var)
+
+
+# Every word that _named_share, _comparison, _combination and _operator look for.
+_FORMULA_WORDS = (
+    SHARE_NAMES
+    | SIDES
+    | CHANGES
+    | word_set(
+        "lessor sum product excess quotient remainder average multiplying dividing aggregate "
+        "difference amount extent plus minus less together net multiplied divided times x"
+    )
+    | {"+", "−", "×"}  # noqa: RUF001
+)
 
 
 class FormulaReader:
@@ -242,6 +256,8 @@ class FormulaReader:
         """Return where a formula triggered by token ``i`` begins, or ``None``."""
         if i in self.by_first:
             return self._alternative_before(i, floor)
+        if self.low(i) not in _FORMULA_WORDS:
+            return None
         if self._named_share(i):
             k = i
             while k - 1 >= floor and self.tokens[k - 1].kind == "word" and self._is_capital(k - 1):

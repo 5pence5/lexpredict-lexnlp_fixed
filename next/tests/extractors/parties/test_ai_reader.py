@@ -10,7 +10,7 @@ import pytest
 
 from lexnext import Engine, Registry, extract
 from lexnext.ai import Destination, ModelError, Reply, Request, SendingNotAllowedError
-from lexnext.extractors.parties import read_parties
+from lexnext.extractors.parties import extract_parties, read_parties
 from lexnext.extractors.parties.ai_reader import request_for, view_of
 from lexnext.extractors.parties.plugin import ModelPartyExtractor, PartyRecord
 
@@ -118,3 +118,38 @@ def test_as_an_extractor():
     registry.add(ModelPartyExtractor(_Fake([_said("the hirer")])))
     (party,) = extract(_TERMS, locale="en", kinds={"party"}, engine=Engine(registry))
     assert party.provenance.extractor_id == "parties.model"
+    assert party.provenance.rule_id == "model_only"
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "CRA LIMITED",
+        "Waka Kotahi Alder Agency",
+        "Government of the Birch Islands",
+        "THE ALDER COMPANY OF AUSTRALIA LIMITED",
+    ],
+)
+def test_small_words_inside_a_name_are_kept(name: str):
+    text = f"The parties below agree as follows.\n\nSigned for {name} on the day above.\n"
+    (party,) = read_parties(text, model=_Fake([_said(name)])).parties
+    assert party.name == text[party.start : party.end]
+    assert party.name.removeprefix("THE ") == name.removeprefix("THE ")
+
+
+def test_marks_may_have_another_shape():
+    text = "This note is from Reed’s Boats – Alder.\n"  # noqa: RUF001
+    (party,) = read_parties(text, model=_Fake([_said("Reed's Boats - Alder")])).parties
+    assert party.name == "Reed’s Boats – Alder"  # noqa: RUF001
+
+
+def test_says_whether_the_rules_found_a_party_too():
+    text = (
+        "This agreement is made between Alder Oil, Inc., a Delaware corporation (the “Seller”), "
+        "and Birch Capital LLC, a Nevada limited liability company (the “Buyer”). Cedar Parks "
+        "Service is bound as well.\n"
+    )
+    said = [_said("Alder Oil, Inc."), _said("Birch Capital LLC"), _said("Cedar Parks Service")]
+    parties = read_parties(text, model=_Fake(said)).parties
+    assert [p.rules_agree for p in parties] == [True, True, False]
+    assert [p.rules_agree for p in extract_parties(text).parties] == [None, None]

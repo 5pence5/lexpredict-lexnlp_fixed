@@ -60,3 +60,15 @@ Readers and `lexnext.structure.outline()` describe every document with these.
 | `paragraph` | Running text. A clause's own words are a paragraph inside it, next to its heading |
 | `table`, `table.row`, `table.cell` | Tables |
 | `header`, `footer`, `footnote`, `endnote`, `textbox`, `contents`, `signature`, `stamp` | Text outside the body. `stamp` is sideways text or a watermark. `contents` is a table of contents |
+
+## Annotations
+
+Readers mark what a file says about its text with these. The README of each reader lists the attributes.
+
+| Annotation | What it marks | Reader |
+| --- | --- | --- |
+| `revision.insert`, `revision.delete`, `revision.move_from`, `revision.move_to` | Tracked changes | Word |
+| `comment`, `ref`, `link`, `control`, `placeholder`, `hidden` | Comments, cross-references, links, form fields, blanks and hidden text | Word |
+| `emphasis.bold`, `emphasis.italic`, `emphasis.underline` | How words are printed | Word |
+| `footnote.ref` | A note's number in the running text | PDF |
+| `reading.doubtful` | Words of a scan that were probably misread | PDF |

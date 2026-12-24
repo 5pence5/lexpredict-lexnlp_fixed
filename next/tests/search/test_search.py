@@ -1,0 +1,200 @@
+import random
+import time
+
+import pytest
+
+from lexnext import Document, Span
+from lexnext.search import ClauseSearch
+from lexnext.search.words import WordIndex, legal_words, terms
+
+CONTRACT = """SERVICES AGREEMENT
+
+1. Definitions
+"Fees" means the sums set out in Schedule 1.
+"Cause" means fraud, or a failure to pay for more than 60 days.
+
+2. Payment
+2.1 The Client shall pay the Fees within 30 days of the date of each invoice.
+2.2 Overdue sums bear interest at 4% a year.
+
+3. Ending this agreement
+3.1 Subject to clause 5.2, either party may terminate this agreement on 90 days' written notice.
+3.2 The Supplier may terminate this agreement at once for Cause.
+
+4. Secrecy
+The parties shall keep each other's confidential information secret for five years.
+
+5. General
+5.1 This agreement is governed by the laws of England.
+5.2 No notice may be given in the first year.
+
+SCHEDULE 1
+The Client pays 500 pounds for each day worked.
+"""
+
+
+def shown(hits):
+    return [CONTRACT[h.span.start : h.span.end] for h in hits]
+
+
+def test_everyday_words_reach_legal_ones():
+    hits = shown(ClauseSearch().search(CONTRACT, "How do we get out of this early?", limit=3))
+    assert any("either party may terminate" in text for text in hits)
+
+
+def test_what_a_clause_leans_on_scores_higher():
+    linked = (
+        "1. Ending. A party may give notice under clause 3.\n\n2. Pets. No dogs or cats live here."
+    )
+    text = linked + "\n\n3. Form. Letters go by post to the office."
+    apart = text.replace("under clause 3", "under this deed")
+    question = "Who may give notice?"
+
+    def score(contract):
+        hits = ClauseSearch().search(contract, question, limit=None)
+        return next((h.score for h in hits if contract[h.span.start :].startswith("3.")), 0)
+
+    assert score(text) > score(apart)
+
+
+def test_a_definition_says_which_term_brought_it():
+    text = (
+        "1. Rent. The Tenant pays the Rental Sum.\n\n2. Pets. No dogs or cats live here.\n\n"
+        '3. Words. "Rental Sum" means ten pounds each week.'
+    )
+    hits = ClauseSearch().search(text, "tenant", limit=None)
+    third = next(h for h in hits if "ten pounds" in text[h.span.start : h.span.end])
+    assert (third.reason, third.detail) == ("definition", "Rental Sum")
+
+
+def test_a_link_is_the_reason_when_no_word_is_shared():
+    text = (
+        "1. Rent. The Tenant pays the Rent under clause 2.\n\n"
+        "2. Sums. Ten pounds each week.\n\n3. Pets. No dogs or other animals are kept here."
+    )
+    hits = ClauseSearch().search(text, "tenant", limit=None)
+    second = next(h for h in hits if text[h.span.start :].startswith("2."))
+    assert second.reason in {"reference", "nearby"}
+
+
+def test_hits_are_exact_and_in_order():
+    hits = ClauseSearch().search(CONTRACT, "When must we pay the fees?", limit=None)
+    assert [h.score for h in hits] == sorted((h.score for h in hits), reverse=True)
+    assert all(CONTRACT[h.span.start : h.span.end].strip() for h in hits)
+    assert any("within 30 days" in text for text in shown(hits[:2]))
+
+
+def test_character_budget():
+    hits = ClauseSearch().search(CONTRACT, "pay fees notice", limit=None, characters=200)
+    assert hits
+    assert sum(len(h.span) for h in hits) <= 200
+
+
+def test_nothing_shared_gives_nothing():
+    assert ClauseSearch().search(CONTRACT, "zebra xylophone") == []
+    assert ClauseSearch().search("", "anything") == []
+    assert ClauseSearch().search(CONTRACT, "") == []
+
+
+def test_scores_for_other_pieces():
+    half = CONTRACT.index("3. Ending")
+    spans = [Span(half, len(CONTRACT)), Span(0, half), Span(5, 5)]
+    end, start, empty = ClauseSearch().scores(CONTRACT, spans, "terminate on notice")
+    assert end > start >= 0
+    assert empty == 0
+    assert ClauseSearch().scores(CONTRACT, [], "notice") == []
+
+
+class Last:
+    """Prefers the passage about secrets."""
+
+    def __init__(self):
+        self.read = 0
+
+    def scores(self, question, passages):
+        self.read += len(passages)
+        return [9.0 * ("secret" in p) for p in passages]
+
+
+def test_a_ranker_decides():
+    ranker = Last()
+    hit = ClauseSearch(ranker).search(CONTRACT, "Who pays?", limit=1)[0]
+    assert "secret" in CONTRACT[hit.span.start : hit.span.end]
+    assert hit.reason == "model"
+
+
+def test_a_ranker_reads_no_more_than_allowed():
+    ranker = Last()
+    ClauseSearch(ranker, most=3).search(CONTRACT, "Who pays?")
+    assert ranker.read == 3
+
+
+def test_a_ranker_with_the_wrong_count_is_refused():
+    class Broken:
+        def scores(self, question, passages):
+            return [1.0]
+
+    with pytest.raises(ValueError, match="one score"):
+        ClauseSearch(Broken()).search(CONTRACT, "Who pays?")
+
+
+def test_same_text_with_a_reader_document():
+    question = "When must we pay?"
+    plain = ClauseSearch().search(CONTRACT, question)
+    assert ClauseSearch().search(Document(CONTRACT), question)[0].span == plain[0].span
+
+
+def test_repeat_questions_give_the_same_answer():
+    search = ClauseSearch(keep=1)
+    first = search.search(CONTRACT, "interest on overdue sums")
+    search.search("1. Other. Another contract entirely.", "contract")
+    assert search.search(CONTRACT, "interest on overdue sums") == first
+
+
+@pytest.mark.parametrize("bad", [{"keep": 0}, {"most": 0}])
+def test_settings_are_checked(bad):
+    with pytest.raises(ValueError, match="at least 1"):
+        ClauseSearch(**bad)
+
+
+def test_words():
+    assert terms("The payments and the paying") == ["payment", "paying"]
+    assert "terminate" in legal_words("get out early")
+    assert legal_words("zebra") == []
+    index = WordIndex(["notice of default", "rent"])
+    first, second = index.scores(terms("default notice"))
+    assert first > second == 0
+    assert WordIndex([]).scores(["notice"]) == []
+
+
+def test_awkward_text_does_not_break_it():
+    rnd = random.Random(7)
+    marks = [
+        "\r",
+        "\n\n",
+        "\u2028",
+        "1.",
+        "(a)",
+        '"',
+        "Section 2",
+        " ",
+        "\x00",
+        "Fees",
+        "means",
+        "é",
+    ]
+    for _ in range(60):
+        text = "".join(rnd.choice(marks) for _ in range(rnd.randrange(200)))
+        for hit in ClauseSearch().search(text, "fees section", limit=None):
+            assert text[hit.span.start : hit.span.end].strip()
+
+
+def test_cost_grows_with_length():
+    def took(times):
+        text = CONTRACT * times
+        start = time.perf_counter()
+        ClauseSearch().search(text, "When must we pay?")
+        return time.perf_counter() - start
+
+    took(5)
+    assert took(80) < 25 * max(took(10), 0.005)

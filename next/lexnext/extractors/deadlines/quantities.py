@@ -134,6 +134,7 @@ _NEXT: Final = (
 )
 
 QUANTITY: Final = re.compile(
+    r"(?=[\dtsfenohax(*.\[_●…½])"  # the first characters possible, which is quick to check
     rf"(?:(?<![\w$£€.,/%-])|(?<=\b[Ww]ithin))(?:"
     rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
     rf"(?P<count>{COUNT}{RESTATED}|\(\s*\d{{1,3}}\s*\)|half\s+an?|an?)"

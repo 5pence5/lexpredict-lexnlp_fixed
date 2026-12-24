@@ -178,6 +178,7 @@ _NAMED_DAY: Final = re.compile(
 
 _BD: Final = r"(?:business|working|banking)\s+day"
 _ROLL_IF: Final = re.compile(
+    r"(?=[foiaberdgsm])"  # the first letters possible, which is quick to check
     r"(?:(?:falls?|falling|occurs?|due|is|are|be|ends?|expires?|day|received|delivered|given|sent|made)\s+(?:due\s+)?(?:on\s+)?(?:a\s+day\s+)?(?:(?:that|which)\s+)?"
     rf"(?:is\s+|on\s+)?(?:(?:not\s+(?:on\s+)?a|other\s+than\s+a|not\s+be\s+a)\s+{_BD}|a\s+non-{_BD})"
     r"|(?:on|is)\s+(?:a\s+)?(?:weekend|saturday)[^.;]{0,80}?(?:holiday|sunday|business\s+day))",

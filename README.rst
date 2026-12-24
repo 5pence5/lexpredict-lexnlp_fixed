@@ -614,9 +614,9 @@ LICENSE file; however, organizations can request a release from the AGPL
 terms or a non-GPL evaluation license by contacting ContraxSuite Licensing at
 <license@contraxsuite.com>.
 
-.. |CI| image:: https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml/badge.svg
-   :target: https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml
+.. |CI| image:: https://github.com/5pence5/lexpredict-lexnlp_fixed/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/5pence5/lexpredict-lexnlp_fixed/actions/workflows/ci.yml
 .. |Python| image:: https://img.shields.io/badge/python-3.13%20%7C%203.14-blue
-   :target: https://github.com/cicero-im/lexpredict-lexnlp
+   :target: https://github.com/5pence5/lexpredict-lexnlp_fixed
 .. |Docs| image:: https://readthedocs.org/projects/lexpredict-lexnlp/badge/?version=latest
    :target: https://lexpredict-lexnlp.readthedocs.io/en/latest/

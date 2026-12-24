@@ -60,8 +60,8 @@ _GUIDELINES = re.compile(
     r"(?P<number>\d[A-Z]\d{1,2}\.\d{1,2})(?P<subs>(?:\([A-Za-z0-9]{1,3}\))*)"
 )
 _SESSION = re.compile(
-    r"(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
-    r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b"
+    r"(?=[A-Zc])(?:(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
+    r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b)"
 )
 _ROMAN = "X{0,2}(?:IX|IV|V?I{0,3})"
 _ORDINALS = [

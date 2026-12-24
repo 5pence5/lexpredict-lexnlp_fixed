@@ -127,7 +127,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
         hits = [
             m
             for m in pattern.finditer(text, draft.end)
-            if not text[: m.start()].rstrip().endswith("http://")
+            if not text[max(0, m.start() - 80) : m.start()].rstrip().endswith("http://")
         ]
         if not hits:
             alternatives = [option.title(), option.upper()]

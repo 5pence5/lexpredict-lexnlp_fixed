@@ -11,6 +11,7 @@ import pytest
 from lexnext.cli import main
 
 from .core.fakes import engine, finder
+from .readers.pdf.makepdf import paragraph, pdf
 
 
 @pytest.fixture
@@ -103,3 +104,17 @@ def test_as_a_module(tmp_path):
     )
     assert json.loads(done.stdout)["locale"] == "en"
     assert done.returncode == 0
+
+
+def test_a_pdf_in_a_folder(cli, tmp_path):
+    folder = tmp_path / "in"
+    folder.mkdir()
+    page = paragraph(72, 72, "This is the text of the contract.", "It refers to REF-1 in it.")
+    (folder / "a.pdf").write_bytes(pdf(page))
+    (folder / "b.pdf").write_bytes(b"no pdf")
+    status, out, err = cli("in", "--format", "jsonl", "-w", "1")
+    assert status == 1
+    found = json.loads(out)
+    assert found["document"]["source_id"] == "in/a.pdf"
+    assert [e["text"] for e in found["extractions"]] == ["REF-1"]
+    assert "b.pdf: the file is damaged or is not a PDF" in err

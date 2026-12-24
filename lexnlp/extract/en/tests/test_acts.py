@@ -151,6 +151,12 @@ class TestGetActs(AssertionMixin):
         res = get_act_list(text)
         self.assertEqual(res, [])
 
+    def test_transaction_act(self):
+        text = "The Uniform Computer Information Transaction Act does not apply to this Agreement."
+        assert [act["act_name"] for act in get_act_list(text)] == ["Uniform Computer Information Transaction Act"]
+        assert get_act_list("The Seller shall not do any Transaction, Act or thing.") == []
+        assert get_act_list("Any Transaction Act by the Seller is void.") == []
+
     def test_file_samples(self):
         tester = TypedAnnotationsTester()
         tester.test_and_raise_errors(get_acts_annotations, "lexnlp/typed_annotations/en/act/acts.txt", ActAnnotation)

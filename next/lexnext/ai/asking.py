@@ -56,6 +56,7 @@ _LARGEST_WINDOW: Final = 100_000
 _FIRST_ROUND: Final = 2000
 """Tokens read first. A small model reads this much well, and quickly."""
 _LATER_ROUND: Final = 3000
+_MOST_UNUSED: Final = 12
 _MOST_ADDED: Final = 8
 
 _MESSAGES: Final[Mapping[str, str]] = {
@@ -101,6 +102,8 @@ class _Outcome[T]:
     notes: tuple[str, ...] = ()
     failure: str | None = None
     """Why there is no usable reply. The window then counts as not read."""
+    unused: tuple[int, ...] = ()
+    """Pieces that were called relevant and are not used in what was said."""
 
 
 type _Read = Callable[[str], Any]
@@ -526,7 +529,8 @@ class Asker:
                 good.append(checked)
             else:
                 problems += checked
-        return _Outcome(window, tuple(good), tuple(problems), tuple(notes))
+        unused = tuple(n for n in prompts.read_unused(text) if 1 <= n <= len(pieces))
+        return _Outcome(window, tuple(good), tuple(problems), tuple(notes), unused=unused)
 
     def _step_through(self, session: _Session, question: str) -> Answer:
         """Read one round after the other until there is an answer that is not refused."""
@@ -546,11 +550,12 @@ class Asker:
                 self._pointing_request,
             )
             outcomes += now
-            found = _once(s for o in now if not o.problems for s in o.good)
+            found = _said_once(s for o in now if not o.problems for s in o.good)
             if not found:
                 continue
             # Asked before anything else, while the server still has the passages in mind.
-            more = self._left_out(session, hidden, window, found) if self.complete else ()
+            unused = now[0].unused if len(now) == 1 else ()
+            more = self._left_out(session, hidden, window, found, unused) if self.complete else ()
             notes: list[str] = []
             settled = self._settle_statements(session, hidden, found, notes)
             if settled is None:
@@ -596,12 +601,16 @@ class Asker:
         hidden: str,
         window: Window,
         found: Sequence[Verified[Statement]],
+        unused: Sequence[int],
     ) -> tuple[Verified[Statement], ...]:
         """Ask what an answer left out."""
         if all(is_empty_field(s.said) for s in found):
             return ()
         said = [self.mask.hide(s.said) for s in found]
-        request = self._pointing_request(session, window, prompts.completing_task(hidden, said))
+        # A long list says nothing about what matters.
+        told = unused if len(unused) <= _MOST_UNUSED else ()
+        task = prompts.completing_task(hidden, said, told)
+        request = self._pointing_request(session, window, task)
         try:
             reply = self._send(session, self.model, request, "complete")
             if reply.finish != "done":
@@ -1225,6 +1234,24 @@ def _once[T](items: Iterable[Verified[T]]) -> tuple[Verified[T], ...]:
         spans = tuple(sorted(p.quote.span for p in item.proofs))
         kept.setdefault((item.said, spans), item)
     return tuple(kept.values())
+
+
+def _said_once(items: Iterable[Verified[Statement]]) -> tuple[Verified[Statement], ...]:
+    """Merge statements that say the same, and keep the quotes of all of them."""
+    kept: list[Verified[Statement]] = []
+    for item in items:
+        for place, old in enumerate(kept):
+            if _repeats(item.said, old.said):
+                quotes = dict.fromkeys((*old.result.quotes, *item.result.quotes))
+                kept[place] = replace(
+                    old,
+                    result=replace(old.result, quotes=tuple(quotes)),
+                    proofs=tuple(dict.fromkeys((*old.proofs, *item.proofs))),
+                )
+                break
+        else:
+            kept.append(item)
+    return tuple(kept)
 
 
 def _same_values(items: Iterable[Verified[Found]]) -> tuple[Verified[Found], ...]:

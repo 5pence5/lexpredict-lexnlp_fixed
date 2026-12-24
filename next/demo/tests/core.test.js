@@ -271,3 +271,20 @@ test("changes are ranked, and a party's losses go first", () => {
   assert.deepEqual(order("Buyer"), ["small", "big", "plain", "wording"]);
   assert.deepEqual(changes[1].effects, [["Buyer", "worse"]]);
 });
+
+test("a clause's type is a fact about the clause, not another section", () => {
+  const text = "1. Term. This lasts a year.\n\n2. Other. Words.";
+  const fact = (id, kind, words, value) => ({ id, kind, start: text.indexOf(words), end: text.indexOf(words) + words.length, text: words, value });
+  const first = "1. Term. This lasts a year.", second = "2. Other. Words.";
+  const label = (name, title, number) => ({ type: "clause.label", name, title, number, heading: title });
+  const doc = X.load(text, { extractions: [
+    fact("s1", "clause.numbered", first, { type: "terms.clause", label: "1", number: [1], marks: [] }), fact("t1", "clause.term", first, label("term", "Term and renewal", "1")),
+    fact("s2", "clause.numbered", second, { type: "terms.clause", label: "2", number: [2], marks: [] }), fact("t2", "clause.unknown", second, label("unknown", "Unknown", "2")),
+  ] });
+  assert.deepEqual(doc.clauses.map((c) => c.id), ["s1", "s2"]);
+  const topic = doc.byId.get("t1");
+  assert.equal(X.titleOf(topic), "Term and renewal");
+  assert.equal(topic.clause.id, "s1");
+  assert.equal(doc.byId.has("t2"), false);
+  assert.equal(doc.refused.length, 0);
+});

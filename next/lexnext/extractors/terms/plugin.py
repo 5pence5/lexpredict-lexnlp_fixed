@@ -19,6 +19,7 @@ from lexnext import (
     TextView,
 )
 from lexnext.core.plugins import LazyResource
+from lexnext.models import read_manifest
 
 from .analysis import analyze
 from .model import Analysis, Clause, Definition, Finding, Range, Reference, Use
@@ -79,7 +80,8 @@ class TermsExtractor:
     reference needs the clauses, and a definition may hold only in its clause.
 
     By default this uses the rules alone. Give it the folder of the trained
-    model, or anything with a ``read`` method, to use both together.
+    model, or anything with a ``read`` method, to use both together. The version then
+    ends in the first eight signs of the model's fingerprint.
     """
 
     spec = ExtractorSpec(
@@ -95,11 +97,14 @@ class TermsExtractor:
         self._reader: LazyResource[Reader] | None = None
         if reader is None:
             return
-        self.spec = replace(self.spec, id="terms.model")
+        version = self.spec.version
         if isinstance(reader, (str, Path)):
+            # Confidence tables go by version, and each model needs its own.
+            version += f"+{read_manifest(reader).fingerprint[:8]}"
             self._reader = LazyResource(lambda: OnnxReader(reader))
         else:
             self._reader = LazyResource(lambda: reader)
+        self.spec = replace(self.spec, id="terms.model", version=version)
 
     def load(self) -> None:
         """Load the model now, if there is one, instead of on first use."""
@@ -108,7 +113,13 @@ class TermsExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Analyse the document and return every record as a candidate."""
-        analysis = analyze(context.document, self._reader.get() if self._reader else None)
+        faults = FINDING in context.wanted
+        analysis = analyze(
+            context.document,
+            self._reader.get() if self._reader else None,
+            uses=faults or USE in context.wanted,
+            faults=faults,
+        )
         text = context.document.text
         for c in _candidates(analysis):
             if text[c.start : c.end].strip():

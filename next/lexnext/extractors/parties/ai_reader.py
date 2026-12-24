@@ -115,16 +115,26 @@ def _parse(reply: str) -> list[_Said]:
     ]
 
 
-_ARTICLE: Final = re.compile(r"(?:[Tt]he|[Aa]n?|[Aa]ny|[Ee]ach)\s+(?=\S)")
+_ARTICLE: Final = re.compile(r"^(?:[Tt]he|[Aa]n?|[Aa]ny|[Ee]ach)\s+(?=\S)")
+
+
+# Models often type a plain quotation mark or hyphen for a printed one.
+_MARKS: Final = ("'’‘`´", '"“”', "-‐‑–—")  # noqa: RUF001
+
+
+def _loose(word: str) -> str:
+    """Return a pattern for a word that takes any shape of its marks."""
+    shapes = {mark: f"[{re.escape(group)}]" for group in _MARKS for mark in group}
+    return "".join(shapes.get(letter) or re.escape(letter) for letter in word)
 
 
 def _place(text: str, words: str) -> tuple[int, int] | None:
-    """Find words in the text. Only spacing may differ, and then capitals."""
+    """Find words in the text. Only spacing and marks may differ, and then capitals."""
     words = _ARTICLE.sub("", words.strip())
     parts = words.strip(" \t\n\"'“”‘’()[]<>,;:").split()  # noqa: RUF001
     if not parts or len(words) > 300:
         return None
-    pattern = r"(?<!\w)" + r"\s+".join(map(re.escape, parts)) + r"(?!\w)"
+    pattern = r"(?<!\w)" + r"\s+".join(map(_loose, parts)) + r"(?!\w)"
     match = re.search(pattern, text) or re.search(pattern, text, re.IGNORECASE)
     return match.span() if match else None
 
@@ -158,10 +168,14 @@ def _draft(text: str, said: _Said) -> Draft | None:
     )
 
 
+def _labels(draft: Draft) -> set[str]:
+    return {a.text.lower() for a in draft.aliases}
+
+
 def _same(a: Draft, b: Draft) -> bool:
     if a.name and b.name:
         return same_name(a.name, b.name)
-    return bool({x.text.lower() for x in a.aliases} & {x.text.lower() for x in b.aliases})
+    return bool(_labels(a) & _labels(b))
 
 
 def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
@@ -171,7 +185,12 @@ def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
     for draft in said:
         if any(_same(draft, d) for d in out):
             continue
-        known = next((d for d in left if _same(draft, d)), None)
+        known = next((d for d in left if _same(draft, d)), None) or next(
+            # The model names the minister, and the text says that the State is bound.
+            (d for d in left if d.sure and _labels(d) & _labels(draft)),
+            None,
+        )
+        draft.rules_agree = known is not None
         if known is None:
             out.append(draft)
             continue
@@ -181,13 +200,16 @@ def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
         if known.name is None and draft.name:
             known.name, known.start, known.end = draft.name, draft.start, draft.end
             known.kind = draft.kind
-        known.sure = True
+        known.sure = known.rules_agree = True
         out.append(known)
     return sorted(out, key=lambda d: d.start)
 
 
 def read_parties(text: str, *, model: Model, title: str | None = None) -> PartyResult:
     """Return the parties that ``model`` finds, checked against the text and completed by rules.
+
+    ``rules_agree`` tells for each party whether the rules found it too. Those they did not
+    find are the ones to check first.
 
     Raises :class:`~lexnext.ai.ModelError` when the model fails, and
     :class:`~lexnext.ai.SendingNotAllowedError` when it runs on another machine that the

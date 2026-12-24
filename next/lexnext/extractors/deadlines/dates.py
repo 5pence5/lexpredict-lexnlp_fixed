@@ -83,6 +83,7 @@ _PAGE_BREAK: Final = r"[^\S\n]*\n[^\S\n]*\n"
 _MONTH_FIRST: Final = rf"{_MONTH}\s+{_DAY}{_SUFFIX}\s*,?\s*{_YEAR}"
 
 _DATE: Final = re.compile(
+    r"(?=[\dJFMASONDtsfenTE\[_●*\u017f])"  # the first characters possible, which is quick to check
     rf"(?:(?<![\w/.])|(?<=\bthe)(?=\d)|(?<=__))(?<![\w/.]-)(?:"
     # "the 5th day of March, 1999", "____ day of June, 2001"
     rf"(?:(?P<d1>{_DAY}){_SUFFIX}|(?P<w1>(?i:{_WORD_DAY}))(?:\s*\(\d+[a-z ]*\))?"
@@ -150,10 +151,10 @@ def _full_year(year: int) -> int:
     return year + (1900 if year >= _TWO_DIGIT_PIVOT else 2000)
 
 
-def _day_leads(text: str) -> bool | None:
+def _day_leads(written: list[re.Match[str]]) -> bool | None:
     """Return whether the text writes the day first, if a date like 25/12/2019 shows it."""
     leads = set()
-    for match in _DATE.finditer(text):
+    for match in written:
         if match["n1"] and match["sep"] != ".":
             first, second = int(match["n1"]), int(match["n2"])
             if (first > 12) != (second > 12):
@@ -167,10 +168,11 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
     "03/04/2020" is read as the other numeric dates in the text show. When they
     show nothing, ``day_first`` decides. The other reading is kept as an alternative.
     """
-    shown = _day_leads(text)
+    written = list(_DATE.finditer(text))
+    shown = _day_leads(written)
     day_leads = day_first if shown is None else shown
     found: list[DateMention] = []
-    for match in _DATE.finditer(text):
+    for match in written:
         if _FOOTER.search(text, max(0, match.start() - 24), match.start()):
             continue
         value: DateValue | None = None
@@ -291,6 +293,7 @@ _ONE_OFF: Final = re.compile(
     re.IGNORECASE,
 )
 _RECURRING: Final = re.compile(
+    r"(?=[\dtafslneopmywbhdq(])(?:(?=\d)|(?<![^\W_]))(?:"  # quick to check, and most places fail it
     # "the first day of each month", "the 15th of the month"
     rf"(?:(?:the|a)\s+)?(?:\(?{_NTH}\)?\s+)(?:(?:business|working|calendar|trading)\s+)?(?:days?\s+)?of\s+"
     rf"(?:(?:the\s+)?(?:last|first|second)\s+(?:month|week)\s+(?:of|in)\s+)?"
@@ -307,7 +310,7 @@ _RECURRING: Final = re.compile(
     # "five days a week"
     rf"|(?<=hours\s)a\s+(?P<unit4>day|week)\b|(?<=days\s)a\s+(?P<unit5>week|month|year)\b|(?<=times\s)an?\s+(?P<unit6>day|week|month|year)\b|once\s+an?\s+(?P<unit7>day|week|month|year)\b"
     rf"|\b(?P<onto>month|year|week)(?:-|\s)to(?:-|\s)(?:month|year|week)\b"
-    rf"|(?<![\w-])(?P<adjective>per\s+annum|(?:(?:semi|bi|half)[\s-]?)?(?:annual(?:ly)?|monthly|weekly|yearly)|hourly|daily|quarterly|quarter-annual(?:ly)?|fortnightly)\b(?![\w-])",
+    rf"|(?<![\w-])(?P<adjective>per\s+annum|(?:(?:semi|bi|half)[\s-]?)?(?:annual(?:ly)?|monthly|weekly|yearly)|hourly|daily|quarterly|quarter-annual(?:ly)?|fortnightly)\b(?![\w-]))",
     re.IGNORECASE,
 )
 _NAME_FOLLOWS: Final = re.compile(r"\s+(?:[A-Z][\w&]*)")
