@@ -98,3 +98,23 @@ def test_figures_that_are_not_money(text: str) -> None:
 def test_a_rare_code_needs_a_reason(text: str, code: str | None) -> None:
     found = [m.currency for m in Reader(text).mentions() if m.form == "money"]
     assert found == ([code] if code else [])
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "insured for [$ insert amount] per claim",
+        "insured for $ .......... per claim",
+        "insured for $<Amount> per claim",
+        "insured for [£      ] per claim",
+        "insured for £XX,XXX per claim",
+    ],
+)
+def test_an_amount_still_to_be_filled_in(text: str) -> None:
+    (found,) = Reader(text).mentions()
+    assert found.form == "money"
+    assert found.quantity is None
+
+
+def test_dots_that_lead_to_a_figure_are_not_a_blank() -> None:
+    assert money("Labourer ........ £12.50\n") == [Decimal("12.50")]

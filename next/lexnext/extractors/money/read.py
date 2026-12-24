@@ -91,7 +91,8 @@ _FRACTIONS = {
 }
 _TOKEN = re.compile(
     r"""
-      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\])
+      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\]
+         |(?:(?<=[$£€])|(?<=[$£€][ ]))(?:\.{4,}|…+|<[^\W\d_][^<>\n]{0,40}>|[Xx]{1,3}(?:,[Xx]{3})+))
     | (?P<abbr>(?:[^\W\d_]\.){2,})
     | (?P<num>\d+(?:[.,'’]\d+)*|\.\d+)
     | (?P<frac>[½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])
@@ -894,7 +895,9 @@ class Reader:
                 return self._make(i, drafted.end + 1, "money", drafted, currency)
             closing = self._placeholder_end(j)  # "£[insert amount]"
             return self._make(i, closing, "money", None, currency) if closing else None
-        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and self._adjacent(j):
+        if self.low(i - 1) == "[" and self.low(j) == "]":
+            return self._make(i, j, "money", None, currency)  # "[£    ]"
+        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and not self._new_paragraph(j):
             closing = self._placeholder_end(i - 1)  # "[£insert figure]"
             return self._make(i, closing - 1, "money", None, currency) if closing else None
         blank = self.tokens[j].kind == "blank"
