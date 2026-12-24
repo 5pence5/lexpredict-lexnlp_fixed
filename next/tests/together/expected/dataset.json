@@ -189,7 +189,7 @@
  "us-cuad-precheck-distributor": {
   "clauses.linear": "28 d507faf98334",
   "deadlines.time": "6 e5bde2ff3e6d",
-  "keyfacts.rules": "4 9733562146b8",
+  "keyfacts.rules": "4 04b0acc88606",
   "obligations.rules": "22 9ce27a37754e",
   "parties.contract": "83 46598d52b527",
   "terms.contract": "92 559571890da9"
@@ -279,7 +279,7 @@
  "us-nist-consortium-crada": {
   "clauses.linear": "43 b20f916305c4",
   "deadlines.time": "11 0a0414e016e2",
-  "keyfacts.rules": "3 dbc3aaec0674",
+  "keyfacts.rules": "4 fea5181b82db",
   "obligations.rules": "49 e6811f49eb4d",
   "parties.contract": "146 79aa0194b102",
   "terms.contract": "333 1b04e812e51e",

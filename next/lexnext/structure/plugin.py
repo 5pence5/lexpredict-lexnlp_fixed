@@ -18,7 +18,7 @@ class StructureLayer:
 
     layer: str
     find: Callable[[Document], tuple[Span, ...]]
-    version: str = "1.0.0"
+    version: str = "1.1.0"
     locales: frozenset[str] = frozenset({"en"})
     priority: int = 0
 

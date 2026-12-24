@@ -457,3 +457,13 @@ def test_a_ratio_is_not_a_clause():
         "7.60 to 1.00 at any time.\n\n7.2 Reports. The Borrower shall report.\n"
     )
     assert [n for n, _ in numbers(text)] == ["7.1", "7.2"]
+
+
+def test_a_number_that_repeats_a_word_is_not_a_clause():
+    text = (
+        "3. Term. The term of this lease shall be for four\n(4) years from May 1, 2020, and notice"
+        " takes ninety\n(90) days or thirty-six\n(36) weeks.\n\n4. Rent. The Tenant pays rent.\n"
+    )
+    assert [n for n, _ in numbers(text)] == ["3", "4"]
+    words = [text[s.start : s.end] for s in sentences(Document(text))]
+    assert any("four\n(4) years from May 1, 2020" in s and "weeks" in s for s in words)

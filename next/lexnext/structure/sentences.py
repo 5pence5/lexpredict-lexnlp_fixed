@@ -16,6 +16,7 @@ from typing import Final
 
 from lexnext.core.document import Block, Document
 from lexnext.core.model import Span
+from lexnext.structure.labels import repeats_a_word
 from lexnext.structure.outline import is_one_of, outline
 
 _END: Final = re.compile(
@@ -285,7 +286,7 @@ def _ends_paragraph(
     before = text[max(start, position - 40) : position].rstrip()
     if not before:
         return False
-    if text[after].islower() or _RUNS_ON.search(before):
+    if text[after].islower() or _RUNS_ON.search(before) or repeats_a_word(text, after):
         return False
     if blank or not wrap:
         return True
