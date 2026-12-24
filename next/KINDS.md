@@ -24,6 +24,12 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `contract.end` | When its first term ends: on a day, on an event, or only when somebody ends it | `keyfacts.end` |
 | `contract.renewal` | Whether and how it goes on after that | `keyfacts.renewal` |
 | `contract.renewal_notice` | How long before the end a party must say that it does not want a renewal | `DurationValue` |
+| `contract.assignment` | Whether it can be passed to somebody else | `keyfacts.assignment` |
+| `contract.termination` | A right to end it without giving a reason | `keyfacts.termination` |
+| `contract.exclusivity` | A promise that somebody is the only supplier, buyer or licensee | `keyfacts.exclusivity` |
+| `contract.non_compete` | A ban on competing | `keyfacts.non_compete` |
+| `contract.audit` | A right to look at the other side's records or premises | `keyfacts.audit` |
+| `liability.exclusion` | Types of loss that cannot be claimed, without an amount. A limit with an amount is `payment.cap` | `keyfacts.exclusion` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
 | `party`, `mention.party`, `mention.reference`, `person`, `organization` | Who | `TextValue`, own type |

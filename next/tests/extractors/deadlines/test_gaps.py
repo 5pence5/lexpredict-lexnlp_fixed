@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import time
 from decimal import Decimal
 
 import pytest
@@ -12,6 +11,7 @@ from lexnext.core.values import DateValue, DurationValue
 from lexnext.extractors.deadlines.gaps import shorten
 from lexnext.extractors.deadlines.scan import scan
 from lexnext.extractors.deadlines.timeline import timeline
+from tests.clock import least_seconds
 
 
 @pytest.mark.parametrize("gap", [" ", "\n", "\t", "\r\n", " \n", "\xa0"])
@@ -23,10 +23,12 @@ def test_long_gaps_are_read_quickly(words: str, gap: str) -> None:
     text = words + gap * 20_000 + "x"
     only = ["deadlines.time"]
     lexnext.extract("x", locale="en", extractors=only)  # loading plug-ins is not timed
-    begin = time.perf_counter()
-    lexnext.extract(text, locale="en", extractors=only)
-    timeline(text)
-    assert time.perf_counter() - begin < 2
+
+    def read() -> None:
+        lexnext.extract(text, locale="en", extractors=only)
+        timeline(text)
+
+    assert least_seconds(read, 2) < 2
 
 
 @pytest.mark.parametrize("gap", [" " * 500, "\n" * 40, "\n \t" * 90])

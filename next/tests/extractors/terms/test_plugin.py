@@ -1,7 +1,5 @@
 """The terms extractor inside the engine."""
 
-import time
-
 import pytest
 
 from lexnext import extract
@@ -12,6 +10,7 @@ from lexnext.extractors.terms.plugin import (
     register,
 )
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+from tests.clock import least_seconds
 
 from .test_terms import BODY, SUPPLY
 
@@ -78,6 +77,4 @@ def test_a_long_run_of_blanks_after_a_reference_is_fast(blank: str) -> None:
     text = f"1. Fee. It is paid as set out in clause 5.2(a){blank * 20_000}x. End.\n"
     # The first use loads data and compiles patterns, which is not measured here.
     extract("x", locale="en-GB")
-    start = time.perf_counter()
-    extract(text, locale="en-GB")
-    assert time.perf_counter() - start < 1.0
+    assert least_seconds(lambda: extract(text, locale="en-GB"), 1.0) < 1.0

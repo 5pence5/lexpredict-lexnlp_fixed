@@ -1,4 +1,4 @@
-version 1.7.0
+version 1.7.1
 ## amendment-one-line
 1:407 obligation 'Licensee shall pay Licensor a royalty of the higher of  ... es and (b) €15,000 per quarter' {"actor": "Licensee", "label": null, "trigger": "shall", "type": "obligation.norm", "verb": "pay"}
     actor='Licensee'
