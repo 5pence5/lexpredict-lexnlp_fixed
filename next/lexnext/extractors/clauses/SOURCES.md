@@ -24,6 +24,17 @@ The UK contracts come from GOV.UK and from Northern Ireland departments. Each wa
 
 Versions 1.1 and 1.2 also used one book that is still in copyright, David Wyllie's translation of "Metamorphosis" (Project Gutenberg 5200), as 53 of about 535,000 training texts. This version was trained again without it.
 
+## The optional network
+
+The network is not in the package or in this repository. `MODEL_CARD.md` describes it. It learned from the sources above and from these:
+
+| Used for | Source | Licence, and where it is stated | Date |
+|---|---|---|---|
+| Starting point | [Ettin-encoder-68m](https://huggingface.co/jhu-clsp/ettin-encoder-68m), Johns Hopkins University | MIT, model card | 2026-12-24 |
+| Training: 7,257 more clauses labelled by AI readers | The CUAD development half, the KL3M files and the UK contracts listed above | As above. Labels are ours, MIT | 2026-12-24 |
+| Test: 400 clauses | 181 agreements of KL3M files 00055 and 00265 | CC BY 4.0 | 2026-12-24 |
+| Test: 400 clauses | 34 contracts published on GOV.UK, not used for training | Open Government Licence v3.0 | 2026-12-24 |
+
 ## Tables
 
 The clause types in `taxonomy.py` and the heading patterns in `captions.py` were written by hand from counts of headings in the filings above.
