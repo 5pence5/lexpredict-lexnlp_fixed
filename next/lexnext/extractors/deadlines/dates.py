@@ -39,7 +39,9 @@ _MONTH: Final = (
 )
 _BLANK: Final = r"\[[\s*_●•·.X-]{0,12}\]|_{2,40}|●|\*{2,6}"
 _DAY: Final = r"(?:3[01]|[12]\d|0?[1-9])"
-_SUFFIX: Final = r"(?:\s{0,3}(?:s\s?t|n\s?d|r\s?d|t\s?h)\b)?"
+# Raised letters come out as "14^(th)", "14/th/" or "14th^" when a web page is made plain text.
+_RAISED: Final = r"\s?(?:\^\(?|/|\()(?i:st|nd|rd|th)(?:\)|/|\^|(?![^\W_]))"
+_SUFFIX: Final = rf"(?:\s{{0,3}}(?:s\s?t|n\s?d|r\s?d|t\s?h)\b\^?|(?:ST|ND|RD|TH)\b|{_RAISED})?"
 _YEAR: Final = r"(?:1[89]\d\d|20\d\d|21\d\d)(?!\d)"
 _YEAR_IN_WORDS: Final = rf"(?i:{YEAR_WORDS})"
 _WORD_DAYS: Final = [
@@ -85,7 +87,7 @@ _MONTH_FIRST: Final = rf"{_MONTH}\s+{_DAY}{_SUFFIX}\s*,?\s*{_YEAR}"
 
 _DATE: Final = re.compile(
     r"(?=[\dJFMASONDtsfenTE\[_●*\u017f])"  # the first characters possible, which is quick to check
-    rf"(?:(?<![\w/.])|(?<=\bthe)(?=\d)|(?<=__))(?<![\w/.]-)(?:"
+    rf"(?:(?<![\w/.])|(?<=\bthe)(?=\d)|(?<=__)|(?<=\s_)(?=[A-Z]))(?<![\w/.]-)(?:"
     # "the 5th day of March, 1999", "____ day of June, 2001"
     rf"(?:(?P<d1>{_DAY}){_SUFFIX}|(?P<w1>(?i:{_WORD_DAY}))(?:\s*\(\d+[a-z ]*\))?"
     rf"|(?P<b1>{_BLANK}))"
@@ -96,7 +98,7 @@ _DATE: Final = re.compile(
     rf"(?!\s*(?:,|and\b|or\b)\s*(?:(?:and|or)\s+)?{_MONTH})(?!\s*,?\s*(?:\d|{_BLANK}))"
     # "March 5, 1999", "March 5", "March [●], 2018"
     rf"|(?P<m2>{_MONTH})\s+(?:(?P<d2>{_DAY}){_SUFFIX}(?![\d%:])|(?P<b2>{_BLANK}))"
-    rf"(?:\s*,?\s*(?P<y2>{_YEAR}|{_YEAR_IN_WORDS}))?"
+    rf"(?:_?\s*,?\s*(?P<y2>{_YEAR}|{_YEAR_IN_WORDS}))?"
     # "5 March 1999", "5th of March 1999"
     rf"|(?P<d3>{_DAY}){_SUFFIX}(?!{_PAGE_BREAK})\s+(?!{_MONTH_FIRST})(?:of\s+)?(?P<m3>{_MONTH})(?:\s*,?\s*(?:of\s+)?(?P<y3>{_YEAR}|{_YEAR_IN_WORDS}))?"
     # "1July 2015"

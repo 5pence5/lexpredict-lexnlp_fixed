@@ -318,6 +318,7 @@ def _term(
         if renews := read_renewal(text, s.start, s.end, times):
             more = read_notice(text, s.start, s.end, times, own=True) is not None
             renewals.append((renews, renews.score + more, index))
+    until: DateValue | None = None
     best = max(ends, key=lambda item: (item[0].score, -item[1].start), default=None)
     if best is not None and END in wanted:
         find, s = best
@@ -333,6 +334,8 @@ def _term(
                 **({"doubt": find.doubt} if find.doubt else {}),
             },
         )
+    if best is not None:
+        until = best[0].value.date
     if not renewals:
         return
     renewal, _, index = max(renewals, key=lambda item: (item[1], -item[2]))
@@ -348,10 +351,10 @@ def _term(
         )
     if NOTICE not in wanted or renewal.value.how == "none":
         return
-    until = best[0].value.date if best else None
     if notice := _notice(text, sentences, index, times):
         value, span, part = notice
-        day = last_day(until, value) if renewal.value.how == "automatic" else None
+        day = last_day(until, value)
+        by = "last_day" if renewal.value.how == "automatic" else "last_day_to_renew"
         yield Candidate(
             kind=NOTICE,
             start=span.start,
@@ -359,7 +362,7 @@ def _term(
             value=value,
             rule_id="notice",
             parts=(part,),
-            attributes={"last_day": day.isoformat()} if day else {},
+            attributes={by: day.isoformat()} if day else {},
         )
 
 

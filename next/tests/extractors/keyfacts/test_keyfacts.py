@@ -217,6 +217,78 @@ def test_not_the_end(text: str) -> None:
     assert find(text, "contract.end") == []
 
 
+MADE = "This Agreement is made on 1 March 2021 between Alder Ltd and Birch Ltd.\n\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "This MOU shall remain in effect until May 13, 2027.",
+            EndValue("date", DateValue(2027, 5, 13)),
+        ),
+        ("This MOU shall remain in effect until cancelled by either side.", EndValue("open")),
+        (
+            "This MOU shall continue, with any changes, unless it is terminated under clause 30.",
+            EndValue("open"),
+        ),
+        (
+            "Alder leases the premises to Birch, commencing on August 1, 2021, and ending on "
+            "July 31, 2026.",
+            EndValue("date", DateValue(2026, 7, 31)),
+        ),
+        (
+            "This Agreement shall terminate on the earlier of the closing and April 30, 2023.",
+            EndValue("date", DateValue(2023, 4, 30)),
+        ),
+        (
+            "The term of the Lease is hereby extended through November 15, 2024.",
+            EndValue("date", DateValue(2024, 11, 15)),
+        ),
+        (
+            "All obligations of the Company contained herein shall continue during the period "
+            "that the Director serves the Company.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement will be automatically terminated in the event that no closing occurs.",
+            EndValue("event"),
+        ),
+        ("This Agreement shall expire on ____________.", EndValue("blank")),
+        (
+            "The term of this Agreement is one (1) year, unless ended earlier as set forth herein "
+            "or in accordance with the terms of the Main Agreement.",
+            EndValue("date", DateValue(2022, 2, 28), years(1), DateValue(2021, 3, 1)),
+        ),
+    ],
+)
+def test_more_ways_to_end(text: str, value: EndValue) -> None:
+    assert one(MADE + text, "contract.end").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The plan will describe the services to be given until the work is complete.",
+        "Birch may elect for the Term to be extended to December 31, 2024.",
+        "The shares vest if earnings are positive in the period beginning January 1, 2021, "
+        "and ending December 31, 2023.",
+        "This Agreement shall be terminated in the event that a party is in breach.",
+        "Sections 11 and 18 of the Management Agreement shall survive indefinitely.",
+    ],
+)
+def test_no_end_of_this_contract(text: str) -> None:
+    assert find(MADE + text, "contract.end") == []
+
+
+def test_a_day_that_is_the_start_is_not_the_end() -> None:
+    text = (
+        "The term of this Lease will be five (5) years commencing on the date of the permit but "
+        "no later than June 1, 2024 (“Commencement Date”)."
+    )
+    assert one(MADE + text, "contract.end").value.date != DateValue(2024, 6, 1)
+
+
 def test_a_loan_ends_when_it_falls_due() -> None:
     text = (
         "PROMISSORY NOTE\n\nThe Borrower owes this Note to the Lender under the Loan Agreement."
@@ -247,6 +319,20 @@ def test_the_start_can_be_the_date_above() -> None:
         ),
         ("The Term may be extended with the unanimous consent of all members.", ("agreed", None)),
         ("This Agreement shall not be renewed.", ("none", None)),
+        (
+            "The Term may be automatically extended for further periods of one (1) year, if "
+            "neither party objects.",
+            ("automatic", years(1)),
+        ),
+        (
+            "The Buyer shall have the option of renewing this Agreement for one (1) year.",
+            ("optional", years(1)),
+        ),
+        (
+            "This Agreement ends in May, subject to any extension of the Term agreed in writing "
+            "by the parties.",
+            ("agreed", None),
+        ),
     ],
 )
 def test_renewal(text: str, value: tuple[str, DurationValue | None]) -> None:
@@ -255,9 +341,27 @@ def test_renewal(text: str, value: tuple[str, DurationValue | None]) -> None:
     assert (found.how, found.length) == value
 
 
-def test_other_things_that_renew() -> None:
-    text = "Alder shall renew the insurance policy required by this Agreement each year."
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall renew the insurance policy required by this Agreement each year.",
+        "WHEREAS, the Agreement may be extended if counsel agrees in writing;",
+        "It is an Event of Default if Birch, having the option to renew this Lease, pays late.",
+    ],
+)
+def test_other_things_that_renew(text: str) -> None:
     assert find(text, "contract.renewal") == []
+
+
+def test_last_day_to_ask_for_a_renewal() -> None:
+    text = (
+        "This Lease ends on July 31, 2025. The Tenant may renew this Lease for one (1) year. "
+        "The Tenant shall exercise the renewal option no later than nine (9) months prior to "
+        "the expiration of the initial term."
+    )
+    notice = one(text, "contract.renewal_notice")
+    assert notice.attribute("last_day_to_renew") == "2024-10-31"
+    assert notice.attribute("last_day") is None
 
 
 def test_notice_to_end_at_any_time_is_not_a_renewal_notice() -> None:

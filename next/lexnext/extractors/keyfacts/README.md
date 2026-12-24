@@ -8,7 +8,7 @@ Short answers that people ask of every contract. English only.
 | `contract.law` | `LawValue(name, code)` | The governing law, with its ISO 3166 code (`US-NY`). One result for each law. `name` is `None` when it is left blank |
 | `contract.end` | `EndValue(outcome, date, length, start)` | When the first term ends |
 | `contract.renewal` | `RenewalValue(how, length, repeats)` | Whether and how it goes on after that |
-| `contract.renewal_notice` | `DurationValue` | How long before the end of a term a party must say that it does not want a renewal |
+| `contract.renewal_notice` | `DurationValue` | How long before the end of a term a party must say that it does not want a renewal, or, where the renewal is `optional`, that it wants one |
 | `contract.assignment` | `AssignmentValue(rule, scope, change_of_control)` | Whether it can be passed to somebody else: `consent`, `free` or `barred` |
 | `contract.termination` | `TerminationValue(scope, notice)` | A right to end it without giving a reason, and the notice it takes |
 | `contract.exclusivity` | `ExclusivityValue(form)` | A promise that somebody is the only one: `rights` (an exclusive right, licence or role), `purchase` (goods must come from one source) or `others` (no dealing with anybody else) |
@@ -40,7 +40,7 @@ The start of the contract is `date.agreement` and `date.effective`, from the [de
 - **The span** is the whole sentence. The part `place` or `time` marks the words that hold the answer.
 - **`EndValue.outcome`** keeps apart what a missing date would hide: `date`; `open` (it runs until somebody ends it); `event` (when something happens); `length` (the length is known, but not the day it starts); `blank` (a gap in a draft). No result means that nothing was found, not that the contract has no end.
 - **`worked_out`** is true when the date was counted from a length. `doubt` then says what is uncertain. "Three years from 1 March 2020" gives 28 February 2023, and the doubt says that it can also be read as 1 March 2023.
-- **`last_day`** on a renewal notice is the last day to give it, for an automatic renewal whose first term has a known end. Check it against the contract: notice clauses often say when a notice counts as received.
+- **`last_day`** on a renewal notice is the last day to give it, for an automatic renewal whose first term has a known end. Where a party has to ask for the renewal instead, it is called **`last_day_to_renew`**: the last day to ask. Check it against the contract: notice clauses often say when a notice counts as received.
 - **`RenewalValue.how`** is `automatic`, `optional` (a party may choose it), `agreed` (both must want it) or `none` (the contract rules it out).
 
 An amendment is read as a paper of its own. Its answers do not replace those of the contract that it changes.
@@ -88,6 +88,8 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - New owners and promises not to contest are the least reliable of these rules after warranty periods and first refusal. On the 81 contracts kept back they were found in 8 of 14 and 16 of 22. An exception for a merger inside a rule on transfer is given by `contract.assignment`, not again here, though people sometimes marked it.
 - A rule for promises of the best price or terms was written, found 4 of the 16 marked in the test half with 6 of its 10 results wrong, and was left out.
 - Version 1.4.0 reads more ends: when something happens ("terminated upon completion of the Works"), "unless terminated", leases and employment "for a term of", and the day that a loan falls due, which counts only when the opening words are those of a loan. The faults came from contracts outside CUAD. On CUAD's 146 tuning contracts the counts for end dates did not change, and on the 81 kept back they went from 29 to 30 right, with 2 dates instead of 1 given where people gave none. The test half was not scored again for it. On 68 other contracts that its author did not see, with answers written by an AI reader, 13 ends were right instead of 11 and 13 were missed instead of 15, with 6 wrong before and after.
+- Version 1.5.0 reads more ends, renewals and notice days from faults on 133 public contracts outside CUAD, with answers written by an AI reader, and from US clauses about the term. On those 133, which are now practice and no test, the ends that are right went from 35 to 55, renewals from 19 to 23, notice periods from 14 to 16 and last days for notice from 4 to 9. Expect less on new contracts: 1.4.0 gained 9 on the contracts its faults came from and 2 on others. On CUAD's 146 tuning contracts 58 end dates are right instead of 57, and on the 81 kept back 31 instead of 30, with 3 dates instead of 2 given where people gave none. The test half was not scored again.
+- A small model that marks the dates on which contracts end was tried where the wording finds nothing. On the 133 contracts it added no right end and two wrong ones, so it is not used here.
 - A death, an illness, a breach or a notice that cuts a contract short is not given as its end.
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.

@@ -237,6 +237,10 @@ def test_not_cues(text: str) -> None:
         ("2020-02-29", DateValue(2020, 2, 29)),
         ("12/31/98", DateValue(1998, 12, 31)),
         ("Sept. 3, 2015", DateValue(2015, 9, 3)),
+        ("14^(th) day of October, 2014", DateValue(2014, 10, 14)),
+        ("13/th/ day of March, 1987", DateValue(1987, 3, 13)),
+        ("December 1^(st), 2005", DateValue(2005, 12, 1)),
+        ("4TH day of MARCH, 1987", DateValue(1987, 3, 4)),
         ("____ day of June, 2001", None),
         ("March [●], 2018", None),
         ("February 30, 2020", None),
@@ -257,6 +261,7 @@ def test_dates(text: str, value: DateValue | None) -> None:
         ("made the 5th day of March, 1999.", "5th day of March, 1999"),
         ("made the7th day of October, 1983.", "7th day of October, 1983"),
         ("_____June 16, 2023_____", "June 16, 2023"),
+        ("dated as of _April 20_, 2009", "April 20_, 2009"),
     ],
 )
 def test_a_date_starts_after_its_article(text: str, words: str) -> None:
