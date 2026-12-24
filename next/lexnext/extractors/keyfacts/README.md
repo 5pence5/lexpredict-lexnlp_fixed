@@ -54,6 +54,18 @@ Rules need to know the words in which an end is told, and new contracts keep usi
 - The last day for a renewal notice follows from the end, so it can change too. All other facts come from the rules alone.
 - The extractor is called `keyfacts.model` then, instead of `keyfacts.rules`.
 
+Scored once, on 90 US filings that nobody who worked on this had read, with answers written by an AI reader. So this is agreement, not accuracy. Half of the filings were picked because they speak of renewal.
+
+| End of the contract | 1.6.0 | 1.7.0, rules alone | 1.7.0 with the model |
+|---|--:|--:|--:|
+| Right, of 56 that state one | 35 | 35 | 42 |
+| Partly right | 5 | 6 | 7 |
+| Wrong | 6 | 5 | 4 |
+| Missing | 10 | 10 | 3 |
+| Given, of 34 that state none | 4 | 4 | 7 |
+
+So the model finds most of the ends that the rules miss, and gives a few more where there is none. It lost no end that the rules had right.
+
 **The model file is not published.** With a copy, or one made with `tools/keyfacts/train_pointer.py`, use [one folder for all models](../../../docs/models.md). It is 37 MB and adds about 0.12 seconds for a contract of 35,000 characters on four cores.
 
 ## How good it is
