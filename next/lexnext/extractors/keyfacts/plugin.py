@@ -81,7 +81,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.2.0",
+        version="1.2.1",
         kinds=frozenset(
             {
                 TITLE,
