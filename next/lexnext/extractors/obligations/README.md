@@ -86,7 +86,7 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 Version 2.0 lets the model lead. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `2.0.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+The version ends in the first eight signs of the model's fingerprint, such as `2.0.1+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
 ### Agreement with AI labels
 
