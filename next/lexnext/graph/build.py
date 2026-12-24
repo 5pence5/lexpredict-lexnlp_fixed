@@ -1472,7 +1472,9 @@ class _Builder:
         # A word that no duty uses says little about which duty is meant.
         total = sum(1 / weights[w] if w in weights else 0.3 for w in words)
         scored: list[tuple[float, _Duty]] = []
-        alike = {d for w in words for d in self.with_word.get(w, ()) if d in targets}
+        least = 0.75 if POINTS_BACK.search(said) else self.o.minimum_topic_overlap
+        telling = self.telling(words, weights, 0.8 * least * total)
+        alike = {d for w in telling for d in self.with_word.get(w, ()) if d in targets}
         for duty in sorted(alike, key=self.order.__getitem__):
             shared = words & duty.words
             score = sum(1 / weights.get(w, 1) for w in shared) / total
@@ -1486,7 +1488,7 @@ class _Builder:
         scored.sort(key=lambda s: (-s[0], abs(s[1].norm.start - remedy.norm.start)))
         best = scored[0][0] if scored else 0.0
         back = SAME_THING.search(said)
-        if best >= (0.75 if POINTS_BACK.search(said) else self.o.minimum_topic_overlap):
+        if best >= least:
             if back:
                 scored = scored[:1]  # "that time" is the time of one duty
             for score, duty in scored:
@@ -1518,6 +1520,22 @@ class _Builder:
                         certain=self.is_plain(duty, remedy, place, at_fault),
                     )
                     return
+
+    @staticmethod
+    def telling(words: set[str], weights: Mapping[str, int], enough: float) -> set[str]:
+        """Return the words without which no duty can score enough.
+
+        Hundreds of duties may share "deliver" or "pay". A duty that shares only such words
+        with the failure scores too little to matter, so it need not be looked at.
+        """
+        telling = {w for w in words if w in weights}
+        spent = 0.0
+        for word in sorted(telling, key=lambda w: (-weights[w], w)):
+            spent += 1.5 / weights[word]  # the most a word adds, in the same clause
+            if spent >= 0.999 * enough:
+                break
+            telling.discard(word)
+        return telling
 
     def is_plain(self, duty: _Duty, remedy: _Duty, place: Range, at_fault: Who) -> bool:
         """Whether shared words are enough to say that a remedy is for this duty.
