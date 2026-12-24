@@ -246,8 +246,9 @@ only the rules find are left out, because few of them are right.
 
 ### Faster with llama.cpp
 
-A smaller file and a helper model that guesses the next words cut the time from 49 to about 32 seconds
-a contract on the same four cores. Both files are in unsloth's GGUF release of Gemma 4 E4B.
+A file in another format and a helper model that guesses the next words cut the time from about 50 to 32
+seconds a contract on the same four cores. Both files are in unsloth's GGUF release of Gemma 4 E4B. On 12
+tuning contracts the setup below found 32 of 34 parties, against 31 with the slower one, so quality is about level.
 
 ```sh
 llama-server -m gemma-4-E4B-it-Q4_0.gguf -md mtp-gemma-4-E4B-it.gguf --spec-type draft-mtp \
