@@ -212,6 +212,17 @@ def test_a_missing_amendment_is_noticed() -> None:
     assert not read_history(CONTRACT, [FIRST, SECOND]).warnings
 
 
+def test_missing_numbers_are_written_as_ranges() -> None:
+    text = SECOND.replace("SECOND", "SIXTH").replace("Second", "Sixth")
+    (said,) = read_history(CONTRACT, [FIRST, text]).warnings
+    assert "no amendment number 2 to 5 here" in said
+
+
+def test_an_amendment_to_another_contract_is_noticed() -> None:
+    history = read_history(CONTRACT, [FIRST.replace("January 10, 2022", "June 4, 2015")])
+    assert any("a contract dated 2015-06-04" in w for w in history.warnings)
+
+
 def test_conditions_are_noticed() -> None:
     text = (
         FIRST + "\n4. This First Amendment shall become effective upon receipt of all consents.\n"

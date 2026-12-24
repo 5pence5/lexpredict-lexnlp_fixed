@@ -11,6 +11,7 @@ the change then says so. Any other difference is a problem.
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import datetime
 import functools
@@ -529,7 +530,20 @@ def _unit(work: _Work, m: _Mark, unit: str) -> Range:
 
 
 def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
-    """Find the whole definition of a term."""
+    """Find the whole definition of a term, also if it is defined in the singular or plural."""
+    try:
+        return _definition_as_spelt(work, term, within)
+    except _NotApplied as missing:
+        if missing.code != "term_not_found":
+            raise
+        other = term[:-1] if term.endswith("s") else f"{term}s"
+        if len(term) >= _LEAST_TERM:
+            with contextlib.suppress(_NotApplied):
+                return _definition_as_spelt(work, other, within)
+        raise
+
+
+def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
     text = work.text
     low, high = (within.start, within.end) if within else (0, len(text))
     wanted = " ".join(term.split()).casefold()
@@ -564,6 +578,7 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
     return known.pop()
 
 
+_LEAST_TERM = 4
 _LISTED = re.compile(r"(?m)^[^\S\n]*[\"“][A-Z0-9]")
 _GOES_ON = re.compile(r"\s*(?:\(\w{1,5}\)|[a-z]|\d{1,3}(?:\.\d+)?\s?%|[,;:])")
 
@@ -889,7 +904,10 @@ class _Applier:
             return None
         try:
             return _clause(self.work, i.target)
-        except _NotApplied:
+        except _NotApplied as missing:
+            if i.term and missing.code == "clause_not_found" and not _ATTACHMENT.match(i.target):
+                _definition(self.work, i.term, None)
+                return None  # the term is defined once, so the number is not needed
             holder = re.sub(r"\([^()]*\)$", "", i.target)
             words = self.facts.text[slice(*quoted)].strip() if quoted else ""
             if (
@@ -997,6 +1015,8 @@ class _Applier:
             done = self._beside(start, end, i, new, m)
             done.loose = text[start:end] != quoted
             return done
+        if m is None and i.term and i.position == "end":
+            m = self._around(_definition(self.work, i.term, None)[0])
         if m is None:
             raise _NotApplied("place_unclear", "No clause is named")
         side, _, unit = (i.position or "end").partition(" ")
@@ -1041,7 +1061,7 @@ class _Applier:
 
     def _replace_definition(self, i: Instruction) -> _Done:
         assert i.new is not None and i.term is not None  # noqa: S101, PT018
-        m = _clause(self.work, i.target) if i.target else None
+        m, elsewhere = self._holder(i)
         try:
             start, end = _definition(self.work, i.term, m)
         except _NotApplied as missing:
@@ -1059,6 +1079,7 @@ class _Applier:
             start = text.rindex(own[0].strip(), 0, start)
         done = self._put(start, end, i.new, m)
         done.clause = m or self._around(start)
+        done.notes += elsewhere
         assert done.spot is not None  # noqa: S101
         self.work.terms = [
             t
@@ -1067,6 +1088,21 @@ class _Applier:
         ]
         self.work.terms.append(_Mark(done.spot.start, done.spot.end, term=i.term))
         return done
+
+    def _holder(self, i: Instruction) -> tuple[_Mark | None, list[str]]:
+        """Return the clause that should hold a definition, if the contract has one by that number.
+
+        The numbers of a contract cannot always be read. A term is defined once, and the
+        definitions stand together, so the place is known without the number.
+        """
+        if not i.target:
+            return None, []
+        try:
+            return _clause(self.work, i.target), []
+        except _NotApplied as missing:
+            if missing.code != "clause_not_found" or _ATTACHMENT.match(i.target):
+                raise
+            return None, [f"{missing.reason}, so the place is that of its other definitions"]
 
     def _add_definition(self, i: Instruction) -> _Done:
         assert i.new is not None and i.term is not None  # noqa: S101, PT018
@@ -1077,7 +1113,9 @@ class _Applier:
         if i.target and holder and i.target != holder:
             done = self._insert_clause(i, i.target)
         else:
-            m = _clause(work, i.target) if i.target else self._home_of_definitions()
+            m, elsewhere = self._holder(i)
+            if m is None:
+                m = self._home_of_definitions(numbered=not elsewhere)
             try:
                 _definition(work, i.term, m)
             except _NotApplied as missing:
@@ -1086,13 +1124,16 @@ class _Applier:
             else:
                 raise _NotApplied("term_exists", f'"{i.term}" is already defined there')
             at, note = self._alphabetical(m, i.term)
+            if at is None and m.clause is None:
+                raise _NotApplied("clause_not_found", f"The contract has no clause {i.target}")
             if at is None:
                 end = _tight(work.text, m.start, m.end)[1]
                 done = self._put(end, end, i.new, m, before="\n\n")
             else:
-                done = self._put(at, at, i.new, m, after="\n\n")
-                done.clause = m
-            done.notes.append(note)
+                holder_of_it = m if m.clause else None
+                done = self._put(at, at, i.new, holder_of_it, after="\n\n")
+                done.clause = holder_of_it
+            done.notes += [note, *elsewhere]
         assert done.spot is not None  # noqa: S101
         work.terms.append(_Mark(done.spot.start, done.spot.end, term=i.term))
         return done
@@ -1141,8 +1182,8 @@ class _Applier:
         }
         return sorted(found.items())
 
-    def _home_of_definitions(self) -> _Mark:
-        """Find the one clause that holds nearly all definitions."""
+    def _home_of_definitions(self, *, numbered: bool = True) -> _Mark:
+        """Find the one clause that holds nearly all definitions, or else the list itself."""
         spots = [start for start, _ in self._listed_terms()]
         homes = [
             m
@@ -1150,6 +1191,8 @@ class _Applier:
             if len(spots) >= _A_LIST
             and sum(m.start <= x < m.end for x in spots) >= _MOSTLY * len(spots)
         ]
+        if not homes and not numbered and len(spots) >= _A_LIST:
+            return _Mark(spots[0], len(self.work.text))
         if not homes:
             raise _NotApplied(
                 "place_unclear", "The amendment does not say where the definition goes"
@@ -1163,9 +1206,19 @@ class _Applier:
         if low >= high:
             low, high = 0, len(self.facts.text)
         work = self.work
-        work.clauses.clear()
-        work.terms.clear()
-        done = self._put(0, len(work.text), (low, high), None)
+        whole = len(work.text)
+        end = self._kept_attachments(i)
+        if (high - low) * _LEAST_OF_WHOLE < end:
+            # often a page that only says "[See attached]"
+            raise _NotApplied(
+                "wording_elsewhere",
+                "What should take the place of the whole contract is far shorter than it",
+            )
+        work.clauses = [m for m in work.clauses if m.start >= end]
+        for m in work.clauses:
+            m.parent = m.parent if m.parent in work.clauses else None
+        work.terms = [m for m in work.terms if m.start >= end]
+        done = self._put(0, end, (low, high), None, after="\n\n" if end < whole else "")
         self._bring_clauses((low, high), 0, None, None)
         work.terms.extend(
             _Mark(t.start - low, t.end - low, term=t.term)
@@ -1173,8 +1226,27 @@ class _Applier:
             if low <= t.start and t.end <= high
         )
         what = "A copy attached to the amendment" if i.new else "The amending document"
-        done.notes.append(f"{what} takes the place of the whole contract")
+        kept = ", except the attachments that the instruction leaves alone"
+        done.notes.append(
+            f"{what} takes the place of the whole contract{kept if end < whole else ''}"
+        )
         return done
+
+    def _kept_attachments(self, i: Instruction) -> int:
+        """Return where the attachments start that a new contract does not replace."""
+        text = self.work.text
+        if not _NOT_THE_ATTACHMENTS.search(self.facts.text, *i.range):
+            return len(text)
+        starts = [
+            m.start
+            for m in self.work.clauses
+            if m.parent is None and m.clause and _ATTACHMENT.match(m.clause.label)
+        ]
+        if not starts:
+            raise _NotApplied(
+                "place_unclear", "The attachments stay as they are, but none was found"
+            )
+        return min(starts)
 
 
 def _has_heading(new: str) -> bool:
@@ -1186,6 +1258,11 @@ def _has_heading(new: str) -> bool:
     return 0 < len(words) <= _HEADING_WORDS and sum(w[0].isupper() for w in words) * 2 >= len(words)
 
 
+_LEAST_OF_WHOLE = 5  # a new contract is at least a fifth as long as the old one
+_NOT_THE_ATTACHMENTS = re.compile(
+    r"(?i)\b(?:excluding|other\s+than|except(?:ing)?(?:\s+for)?|but\s+not)\s+(?:any\s+of\s+)?"
+    r"(?:the\s+|its\s+|any\s+)?(?:schedules?|exhibits?|annex(?:es)?|appendi(?:x|ces)|attachments?)\b"
+)
 _HEADING_WORDS = 12
 _ENOUGH_WORDS = 3  # so that words found once are the ones that are meant
 _MOSTLY = 0.8

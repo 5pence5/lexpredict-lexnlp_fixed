@@ -17,7 +17,7 @@ from lexnext import extract
 from lexnext.core.document import Document
 from lexnext.files import open_document
 from lexnext.graph.amend_apply import Change, Consolidated, Origin, Problem, consolidate
-from lexnext.graph.amend_read import Amendment, read_amendments
+from lexnext.graph.amend_read import Amendment, dates_in, read_amendments
 from lexnext.graph.facts import Facts
 from lexnext.graph.read_result import facts_from_result
 
@@ -391,7 +391,7 @@ def read_history(
     unknown = set(given) - set(names)
     if unknown:
         raise ValueError(f"no amendment is named {sorted(unknown)[0]!r}; there are {names}")
-    return History(base, tuple(pairs), tuple(_warnings(pairs, set(given))))
+    return History(base, tuple(pairs), tuple(_warnings(base, pairs, set(given))))
 
 
 def _day(value: datetime.date | str) -> str:
@@ -435,6 +435,19 @@ _ON_CONDITIONS = re.compile(
     re.IGNORECASE,
 )
 _HEAD = 700
+_OPENING = 5000
+
+
+def _ranges(numbers: Sequence[int]) -> str:
+    """Write 1, 2, 3 and 5 as "1 to 3 or 5"."""
+    runs: list[list[int]] = []
+    for n in numbers:
+        if runs and runs[-1][-1] == n - 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    said = [str(r[0]) if len(r) == 1 else f"{r[0]} to {r[-1]}" for r in runs]
+    return " or ".join(said)
 
 
 def _own_number(text: str) -> int | None:
@@ -445,7 +458,7 @@ def _own_number(text: str) -> int | None:
     return int(said) if said.isdigit() else _NUMBERS.get(said)
 
 
-def _warnings(pairs: Sequence[tuple[Facts, Amendment]], dated: set[str]) -> list[str]:
+def _warnings(base: Facts, pairs: Sequence[tuple[Facts, Amendment]], dated: set[str]) -> list[str]:
     """Say what may be missing or wrong in the set of documents."""
     out: list[str] = []
     numbers: dict[int, str] = {}
@@ -455,15 +468,21 @@ def _warnings(pairs: Sequence[tuple[Facts, Amendment]], dated: set[str]) -> list
             numbers.setdefault(number, facts.doc)
     if numbers:
         top = max(numbers)
-        missing = [str(n) for n in range(1, top) if n not in numbers]
+        missing = [n for n in range(1, top) if n not in numbers]
         if missing:
             out.append(
                 f"{numbers[top]} calls itself number {top}, but there is no amendment number "
-                f"{' or '.join(missing)} here. Its changes would be missing below."
+                f"{_ranges(missing)} here. Its changes would be missing below."
             )
     seen: set[str] = set()
+    known = set(dates_in(base.text[:_OPENING]))
     for facts, a in pairs:
         name = facts.doc
+        if a.base_date and known and a.base_date not in known and a.base_date != base.date:
+            out.append(
+                f"{name} says that it changes a contract dated {a.base_date}, and {base.doc} does "
+                "not start with that date. Check that they belong together."
+            )
         said = facts.text[slice(*a.range)]
         date = a.effective_date or facts.date
         if not date:

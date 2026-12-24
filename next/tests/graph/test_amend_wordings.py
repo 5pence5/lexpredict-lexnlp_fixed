@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
+import dataclasses
+import re
+
 import pytest
 
 from lexnext.graph.amend_apply import consolidate
 from lexnext.graph.amend_read import Amendment, Instruction, read_amendment, read_amendments
+from lexnext.graph.facts import Facts, Term
 
 from .test_amend_apply import facts
 
@@ -163,6 +167,102 @@ def test_a_schedule_attached_to_the_amendment_is_brought_in() -> None:
     result = consolidate(BASE, pair(FORM.format(order) + "\n\nSCHEDULE 2\n\n[See file]\n"))  # type: ignore[arg-type]
     assert [p.code for p in result.problems] == ["wording_elsewhere"]
     assert result.text == BASE.text
+
+
+CLAUSE = "The Borrower shall keep the mill in York in good repair at all times. " * 4
+LONG = f"CREDIT AGREEMENT\n\n1. Mill. {CLAUSE}\n\n2. Term. One year.\n\nSchedule 2\n\nMills.\n"
+
+
+def test_a_page_that_says_see_attached_never_replaces_the_contract() -> None:
+    base = facts("base", LONG)
+    text = (
+        FORM.format(
+            "1. The Agreement is hereby amended and restated in its entirety to read as "
+            "set forth in Annex I."
+        )
+        + "\n\nAnnex I\n\n[See Attached]\n\nAnnex I to Second Amendment to Credit Agreement\n"
+    )
+    result = consolidate(base, pair(text))  # type: ignore[arg-type]
+    assert result.text == base.text
+    assert [p.code for p in result.problems] == ["wording_elsewhere"]
+
+
+def test_attachments_that_are_left_out_stay() -> None:
+    base = facts("base", LONG)
+    order = (
+        "1. The Agreement (excluding the Schedules and Exhibits thereto) is hereby amended and "
+        "restated in its entirety to read as set forth in Annex A."
+    )
+    copy = LONG.partition("Schedule 2")[0].replace("One year", "Two years")
+    result = consolidate(base, pair(FORM.format(order) + f"\n\nANNEX A\n\n{copy}"))  # type: ignore[arg-type]
+    assert not result.problems
+    assert "Two years." in result.text
+    assert "One year." not in result.text
+    assert result.text.endswith("Schedule 2\n\nMills.\n")
+    # the same order without a schedule to keep is left to a person
+    bare = facts("base", LONG.partition("Schedule 2")[0])
+    result = consolidate(bare, pair(FORM.format(order) + f"\n\nANNEX A\n\n{copy}"))  # type: ignore[arg-type]
+    assert result.text == bare.text
+    assert [p.code for p in result.problems] == ["place_unclear"]
+
+
+def test_a_contract_restated_long_ago_is_not_restated_again() -> None:
+    text = (
+        "SECOND AMENDMENT (2012-2) TO THE\n\nPENSION PLAN OF ALPHA\n"
+        "AS AMENDED AND RESTATED EFFECTIVE JANUARY 1, 2011\n\n"
+        "Pursuant to Section 12.1 of the Plan, the Plan is amended as follows:\n\n"
+        "1. Section 2 is deleted.\n"
+    )
+    assert "restate_agreement" not in [i.op for a in read_amendments(text) for i in a.instructions]
+
+
+def test_the_amendments_own_number_is_not_the_clause() -> None:
+    _, (found,) = read(
+        'Section 2.1 Section 5.4 of the Agreement is hereby amended by replacing "A" with "B".'
+    )
+    assert (found.op, found.target) == ("replace_text", "5.4")
+
+
+TERMS = "\n\n".join(
+    f"“{x}” means the {x.lower()}." for x in ("Bank", "Fee", "Loans", "Mill", "Rent")
+)
+
+
+@pytest.mark.parametrize(
+    ("order", "wanted"),
+    [
+        (
+            "adding in alphabetical order: “Oven” means an oven.",
+            "mill.\n\n“Oven” means an oven.\n\n“Rent",
+        ),
+        (
+            "restating the definition of “Fee” as follows: “Fee” means $5.",
+            "bank.\n\n“Fee” means $5.\n\n“Loans",
+        ),
+    ],
+)
+def test_a_definition_is_placed_without_the_number_of_its_clause(order: str, wanted: str) -> None:
+    base = facts("base", f"CREDIT AGREEMENT\n\nDefined terms\n\n{TERMS}\n\n2. Pay\n\nPay it.\n")
+    text = FORM.format(f"1. Section 1.01 of the Agreement is hereby amended by {order}")
+    result = consolidate(with_terms(base), pair(text))  # type: ignore[arg-type]
+    assert not result.problems
+    assert wanted in result.text
+    assert "no clause 1.01" in " ".join(result.changes[0].notes)
+
+
+def with_terms(base: Facts) -> Facts:
+    found = re.finditer(r"“(\w+)” means [^\n]*", base.text)
+    terms = (Term(id=f"t{n}", start=m.start(), end=m.end(), term=m[1]) for n, m in enumerate(found))
+    return dataclasses.replace(base, terms=tuple(terms))
+
+
+def test_a_term_defined_in_the_plural_is_found_by_its_singular() -> None:
+    base = with_terms(facts("base", f"CREDIT AGREEMENT\n\n1. Terms\n\n{TERMS}\n"))
+    body = (
+        "1. The definition of “Loan” in Section 1 is amended by replacing “the loans” with “all”."
+    )
+    result = consolidate(base, pair(FORM.format(body)))  # type: ignore[arg-type]
+    assert "“Loans” means all." in result.text
 
 
 def test_find_a_clause_or_a_definition() -> None:

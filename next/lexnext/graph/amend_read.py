@@ -353,6 +353,12 @@ _HEADING_REF = re.compile(
 )
 
 
+_OWN_NUMBER = re.compile(
+    r"\.?\s+(?:the\s+definition\b|definitions?\s+of\b|(?:Section|Clause|Article|Paragraph|Schedule|Exhibit)"
+    r"\s+[\dA-Z])"
+)
+
+
 def _refs(masked: str, start: int, end: int, text: str | None = None) -> list[_Ref]:
     out: list[_Ref] = []
     if text is not None:
@@ -377,6 +383,10 @@ def _refs(masked: str, start: int, end: int, text: str | None = None) -> list[_R
             ):
                 out.append(_Ref(m.start(), m.end(), "amendment", (" ".join(m[0].split()),)))
         else:
+            if _OWN_NUMBER.match(masked, m.end()) and not masked[
+                masked.rfind("\n", 0, m.start()) + 1 : m.start()
+            ].strip(" \t"):
+                continue  # "Section 2.1 Section 5.4 is amended": the amendment's own number
             word = (m["nkind"] or m["skind"]).lower()
             labels = _labels(m["nlist"] or m["slist"])
             if word.startswith("article") and _ARTICLE_THEN_SECTION.match(m["nlist"]):
@@ -2960,6 +2970,11 @@ class _Reader:
         target = s.labels[0] if s.labels else None
         defined = list(self._definitions(s.new, loose=True)) if s.new else []
         found = {t.lower(): span for _, t, span in defined}
+        wanted = {t.lower() for t in terms}
+        for name in list(found):  # the definitions of "Loans" ... "Loan" means
+            other = name[:-1] if name.endswith("s") else f"{name}s"
+            if name not in wanted and other in wanted and other not in found:
+                found[other] = found.pop(name)
         made = s.make("replace_definition", "replace_definition", 0.85, target)
         if len(found) > 1:
             more = {t.lower() for t in terms}
@@ -2969,7 +2984,7 @@ class _Reader:
             ] + [
                 replace(made, op="add_definition", term=t, new=span)
                 for _, t, span in defined
-                if t.lower() not in more
+                if t.lower() not in more and t.lower() in found
             ]
         if len(terms) > 1 and s.new is not None:
             return [_unsure(replace(made, term=t), "unclear_change") for t in terms]
@@ -4218,6 +4233,8 @@ def _restated(text: str, start: int, end: int) -> Instruction | None:
     amends = _TITLE.search(head, 0, 1500)
     if title is None or amends is not None or _CHANGES_SOMETHING.search(title[0]):
         return None
+    if _CHANGES_SOMETHING.search(head, 0, title.start()) or re.match(r"(?i)\s*as\s", title[0]):
+        return None  # "SECOND AMENDMENT (2012-2) TO THE PLAN AS AMENDED AND RESTATED IN 2011"
     if _NAMES_ITSELF.search(head):
         return None
     a, b = (_RESTATES.search(head) or title).span()
