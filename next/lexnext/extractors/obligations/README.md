@@ -107,7 +107,17 @@ norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Othe
 
 No person has checked these labels, so none of this is accuracy.
 
-**Which party.** @@PARTY@@
+**Which party.** Two fifths of 138 public contracts, each read by a copy of the network that had not been trained on it. These are the 1,600 norms that were found and whose labels name a party. The settings were chosen on these contracts too.
+
+| Exactly the labelled parties | |
+| --- | --: |
+| The rules' words alone, matched to the labelled party names | 64.5% |
+| Rules and network, with the labelled list of parties | 84.9% |
+| Rules and network, with the list that the party rules find | 78.7% |
+
+With the found list, 93% are right where the text names the party, and 63% where it had to be worked out. For 11% of the norms every party given is wrong, and for 5% none is given. The norms that were not found at all are not in these figures.
+
+**Norms, version 3.0.** The network that finds the norms was trained again with 124 more contracts. On one fifth of the 138 contracts the gain was small: F1 with the right kind went from 78.8 to 79.6, and exemptions did not improve. So the figures for version 2.0 below still say what to expect.
 
 **Norms, version 2.0.** 35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
 
@@ -125,7 +135,7 @@ No person has checked these labels, so none of this is accuracy.
 
 The older model had been trained on text that some of these contracts share, so its column is a little flattering. The new one had not.
 
-"Same action words" means at least half in common. "You" and "we" count as a wrong actor here, because they are not matched to a party.
+"Same action words" means at least half in common. "You" and "we" count as a wrong actor here, because version 2.0 did not match them to a party.
 
 By kind, version 2.0 finds and names correctly 80% of duties, 74% of permissions, 84% of prohibitions and 45% of exemptions.
 
