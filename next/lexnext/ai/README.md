@@ -200,7 +200,9 @@ An earlier test was 42 questions about ten whole contracts, three of each of 14 
 - It can answer from a clause that only comes close, and both checks may agree. A termination payment was given as the most a party can be liable for.
 - This set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
-`fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
+A larger free model did better on a small sample. `gemma4:26b-a4b-it-qat` and `gemma4:e4b-it-qat` got the same 22 questions about used contracts, most of them questions that an earlier version had failed. The larger model handled 14 right and the smaller 9. Two of its answers were wrong or made up, against 4. It took about four minutes a question on four CPU cores, against about one. The file is 14 GB, so use a computer with at least 24 GB of memory. With 16 GB it ran only by reading the model from disk as it went. The sample is too small to say how much better it is.
+
+`fill()` with typed fields has not been measured on real contracts, nor have hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
 
 ## Words planted for an AI
 
