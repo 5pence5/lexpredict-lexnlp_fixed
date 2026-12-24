@@ -6,8 +6,8 @@ import time
 from collections.abc import Callable
 
 
-def least_seconds(run: Callable[[], object], limit: float) -> float:
-    """Return the processor time of a run: the least of up to three, or the first in the limit.
+def least_seconds(run: Callable[[], object], limit: float = 0.0) -> float:
+    """Return the processor time of a run: the least of three, or the first below ``limit``.
 
     Other work on the machine does not count. ``run`` has to start afresh each time, so
     make a new ``Document`` inside it: a document remembers what was worked out for it.
