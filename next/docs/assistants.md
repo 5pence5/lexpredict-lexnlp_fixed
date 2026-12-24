@@ -11,7 +11,7 @@ Answers come with exact quotes, clause numbers and positions, and Claude can che
 ## Before you start
 
 - **What Claude reads leaves your computer.** The server itself sends nothing anywhere. But the passages Claude asks for become part of your conversation, and go to Anthropic like anything you type. Do not allow a folder with contracts that may not be shared that way.
-- You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python by itself, and a copy of this folder.
+- For the first three ways below you need [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches the right Python by itself, and a copy of this folder. If you followed the [quick start](quick-start.md), [use what you installed there](#with-the-quick-starts-install) instead.
 
 ## Claude Desktop, with one file
 
@@ -44,6 +44,18 @@ Open Settings > Developer > Edit Config, add this with your own paths, and resta
     claude mcp add contracts --scope user -- uv run --directory /full/path/to/next --no-dev --extra mcp --extra pdf python -m lexnext.mcp /full/path/to/contracts
 
 `claude mcp list` should then say that `contracts` is connected.
+
+## With the quick start's install
+
+Add the server to it, with the `contracts` environment active:
+
+    pip install "lexnext[pdf,mcp] @ git+https://github.com/5pence5/lexpredict-lexnlp_fixed#subdirectory=next"
+
+If the quick start is already done, put `--force-reinstall` after `install`. Then find the full path of its Python with `python -c "import sys; print(sys.executable)"`, and use that as the command:
+
+    claude mcp add contracts --scope user -- /full/path/to/python -m lexnext.mcp /full/path/to/your-contracts
+
+For Claude Desktop, edit the config as [above](#claude-desktop-by-hand) with that path as `command` and `"args": ["-m", "lexnext.mcp", "/full/path/to/your-contracts"]`.
 
 ## Options
 
