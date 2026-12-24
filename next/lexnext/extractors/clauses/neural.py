@@ -53,8 +53,10 @@ class _Text:
 class ClauseNetwork:
     """The network in a model folder. Safe to use from several threads."""
 
-    def __init__(self, folder: str | Path) -> None:
-        self._model: Final[LocalModel] = open_model(folder)
+    def __init__(self, folder: str | Path, *, expected_fingerprint: str | None = None) -> None:
+        self._model: Final[LocalModel] = open_model(
+            folder, expected_fingerprint=expected_fingerprint
+        )
         self.types: Final = tuple(self._model.manifest.labels.get("types", ()))
         if not self.types or not {"encoder", "types", "tokenizer"} <= {*self._model.manifest.files}:
             raise ModelFileError(f"{Path(folder)} does not hold a clause model")
@@ -93,13 +95,16 @@ class NeuralClauseExtractor(ClauseExtractor):
 
     def __init__(self, folder: str | Path) -> None:
         super().__init__()
-        manifest = read_manifest(folder)
+        fingerprint = read_manifest(folder).fingerprint
+        self.fingerprint: Final = fingerprint
         self.spec = replace(
             ClauseExtractor.spec,
             id="clauses.model",
-            version=f"{VERSION}+{manifest.fingerprint[:8]}",
+            version=f"{VERSION}+{fingerprint[:8]}",
         )
-        self._network = LazyResource(lambda: ClauseNetwork(folder))
+        self._network = LazyResource(
+            lambda: ClauseNetwork(folder, expected_fingerprint=fingerprint)
+        )
 
     def load(self) -> None:
         """Load both models now instead of on first use."""
@@ -153,5 +158,5 @@ def register_with(registry: Registry, folder: str | Path) -> None:
     registry.add_value("clause.label", ClauseValue)
     registry.add(extractor)
     table = json.loads(files(__package__).joinpath("calibration_neural.json").read_text("utf-8"))
-    if table["fingerprint"] == read_manifest(folder).fingerprint:
+    if table["fingerprint"] == extractor.fingerprint:
         add_confidence(registry, table, extractor.spec.version)

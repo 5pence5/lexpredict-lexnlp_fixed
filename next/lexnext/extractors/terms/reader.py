@@ -65,8 +65,14 @@ class Settings:
 class OnnxReader:
     """Runs the trained model from its folder, which ``lexnext.models`` checks first."""
 
-    def __init__(self, folder: str | Path, threads: int | None = None) -> None:
-        self._model = open_model(folder, threads=threads)
+    def __init__(
+        self,
+        folder: str | Path,
+        threads: int | None = None,
+        *,
+        expected_fingerprint: str | None = None,
+    ) -> None:
+        self._model = open_model(folder, threads=threads, expected_fingerprint=expected_fingerprint)
 
     def read(self, text: str) -> list[Sighting]:
         """Return every term and reference that the model considers possible."""

@@ -194,12 +194,15 @@ class PointedKeyFactsExtractor(KeyFactsExtractor):
 
     def __init__(self, folder: str | Path) -> None:
         rules = KeyFactsExtractor.spec
+        fingerprint = read_manifest(folder).fingerprint
         self.spec = replace(
             rules,
             id="keyfacts.model",
-            version=f"{MODEL_VERSION}+{rules.version}.{read_manifest(folder).fingerprint[:8]}",
+            version=f"{MODEL_VERSION}+{rules.version}.{fingerprint[:8]}",
         )
-        self._model: LazyResource[EndPointer] = LazyResource(lambda: EndPointer(folder))
+        self._model: LazyResource[EndPointer] = LazyResource(
+            lambda: EndPointer(folder, expected_fingerprint=fingerprint)
+        )
 
     def load(self) -> None:
         """Load the model now instead of on first use."""

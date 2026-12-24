@@ -6,7 +6,7 @@ import pytest
 
 from lexnext import with_models
 from lexnext.cli import main
-from lexnext.models import ModelUnavailableError
+from lexnext.models import ModelFileError, ModelUnavailableError
 from lexnext.with_models import engine_with_models, models_in
 
 from .core.fakes import finder
@@ -72,6 +72,26 @@ def test_two_of_one_kind(folder, tmp_path):
     folder("second", "terms")
     with pytest.raises(ModelUnavailableError, match="keep one"):
         models_in(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("name", "extractor"),
+    [
+        ("clause-types", "clauses.model"),
+        ("contract-end", "keyfacts.model"),
+        ("obligations", "obligations.model"),
+        ("terms", "terms.model"),
+    ],
+)
+def test_replacing_a_model_after_registration_is_detected(folder, tmp_path, name, extractor):
+    if name != "terms":
+        folder(name, name)
+    engine = engine_with_models(tmp_path)
+    path = tmp_path / ("my-terms-model" if name == "terms" else name) / "model.json"
+    data = json.loads(path.read_text())
+    path.write_text(json.dumps({**data, "version": "2.0.0"}))
+    with pytest.raises(ModelFileError, match="changed"):
+        engine.load(engine.plan("en", extractors=[extractor]))
 
 
 def test_command_line(folder, tmp_path, fake_terms, capsys):

@@ -110,10 +110,14 @@ def test_line_breaks_do_not_change_the_answer(folder: Path):
 
 
 def test_every_model_has_its_own_version(folder: Path):
-    first = NeuralClauseExtractor(folder).spec
+    first = NeuralClauseExtractor(folder)
     describe(folder, [*KINDS[1:], KINDS[0]])
-    assert first.id == "clauses.model"
-    assert NeuralClauseExtractor(folder).spec.version != first.version
+    assert first.spec.id == "clauses.model"
+    assert NeuralClauseExtractor(folder).spec.version != first.spec.version
+    with pytest.raises(ModelFileError, match="changed"):
+        first.load()
+    describe(folder, KINDS)
+    first.load()
 
 
 def test_no_text_and_no_clauses(folder: Path):

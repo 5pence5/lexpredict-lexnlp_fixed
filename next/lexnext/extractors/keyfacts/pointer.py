@@ -92,8 +92,10 @@ def windows(
 class EndPointer:
     """The model in a folder. Safe to use from several threads."""
 
-    def __init__(self, folder: str | Path) -> None:
-        self._model: Final[LocalModel] = open_model(folder)
+    def __init__(self, folder: str | Path, *, expected_fingerprint: str | None = None) -> None:
+        self._model: Final[LocalModel] = open_model(
+            folder, expected_fingerprint=expected_fingerprint
+        )
         if not {"words", "encoder", "points", "tokenizer"} <= {*self._model.manifest.files}:
             raise ModelFileError(f"{Path(folder)} does not hold a model for contract ends")
         self._numpy: Final[Any] = import_module("numpy")  # open_model has checked that it is there

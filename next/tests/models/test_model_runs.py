@@ -64,6 +64,13 @@ def test_a_copy_for_another_process_works(model: LocalModel):
     assert copy.run("same", ids=[[7]])[0].tolist() == [[7]]
 
 
+def test_a_worker_cannot_reopen_a_replacement_model(model: LocalModel):
+    saved = pickle.dumps(model)
+    folder(model.folder, most=16)
+    with pytest.raises(ModelFileError, match="changed"):
+        pickle.loads(saved)
+
+
 @pytest.mark.parametrize("name", ["same.onnx", "tokenizer.json"])
 def test_a_changed_file_is_refused(tmp_path: Path, name: str):
     path = folder(tmp_path) / name
