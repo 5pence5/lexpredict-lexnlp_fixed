@@ -32,7 +32,9 @@
 
   const words = (s) => { const t = String(s).replace(/[._]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
   const isKind = (kind, parent) => kind === parent || kind.startsWith(parent + ".");
-  const isClause = (fact) => isKind(fact.kind, "clause");
+  /* What a clause is about. It covers the same words as the clause itself, which has its own fact. */
+  const isTopic = (fact) => Boolean(fact.value) && fact.value.type === "clause.label";
+  const isClause = (fact) => isKind(fact.kind, "clause") && !isTopic(fact);
   const isMention = (fact) => fact.kind === "term.use" || fact.kind === "party.mention" || isKind(fact.kind, "mention");
   const groupOf = (kind) => (GROUPS.find((g) => g.kinds.some((k) => isKind(kind, k))) || GROUPS[GROUPS.length - 1]).id;
   const linkName = (kind, outward) => {
@@ -202,6 +204,7 @@
   function titleOf(fact) {
     const a = fact.attributes || {};
     if (isClause(fact)) return [a.number, a.title].filter(Boolean).join(" ") || clip(clean(fact.text), 60);
+    if (isTopic(fact)) return a.title || words(fact.kind);
     if (a.blank && !(fact.value && fact.value.formula)) return "Amount left blank";
     if (a.redacted && !fact.value) return "Amount removed from the public copy";
     if (isKind(fact.kind, "finding")) return { "finding.undefined_term": `“${clip(clean(fact.text), 50)}” is not defined`, "finding.wrong_reference": "Points to the wrong section", "finding.numbering": "Numbering problem", "finding.inconsistent": "Unclear or inconsistent wording" }[fact.kind] || a.title || words(fact.kind);
@@ -219,8 +222,8 @@
   const kindName = (kind) => ({
     obligation: "Must", prohibition: "Must not", permission: "May", right: "May", "term.definition": "Defined term",
     "term.use": "Use of a defined term", "party.mention": "Mention of a party", "mention.party": "Mention of a party", "mention.reference": "Mention of a party", exemption: "Need not", consequence: "Consequence", governing_law: "Governing law",
-    percent: "Percentage", "date.effective": "Effective date", recurrence: "How often", "payment.term": "Payment term", "payment.cap": "Cap", "payment.floor": "Minimum", "payment.schedule": "Payment plan", "measure.term": "Measure", "clause.numbered": "Section", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
-  }[kind] || (isKind(kind, "finding") ? "Drafting check" : words(kind)));
+    percent: "Percentage", "date.effective": "Effective date", "date.agreement": "Date of the contract", "period.event": "Time set by an event", "period.lookback": "Look-back period", recurrence: "How often", "payment.term": "Payment term", "payment.cap": "Cap", "payment.floor": "Minimum", "payment.schedule": "Payment plan", "measure.term": "Measure", "clause.numbered": "Section", "money.term": "Money term", "money.cap": "Cap", "money.floor": "Minimum", "money.schedule": "Payment plan", "percent.term": "Percentage term", clause: "Section", "citation.case": "Case", "citation.legislation": "Legislation", "reference.clause": "Reference",
+  }[kind] || (isKind(kind, "finding") ? "Drafting check" : isKind(kind, "clause") ? "Clause type" : words(kind)));
 
   function partyDetails(v) {
     const list = (x) => (Array.isArray(x) ? x.filter((n) => typeof n === "string") : []);
@@ -236,6 +239,7 @@
     const take = (role) => { const text = part(fact, role); fact.parts = fact.parts.filter((p) => p.role !== role); return text; };
     switch (v.type) {
       case "party.record": return partyDetails(v);
+      case "clause.label": return { title: v.title, label: v.heading };
       case "terms.clause": return { number: v.label, title: take("heading"), depth: (v.number || []).length + (v.marks || []).length };
       case "terms.reference": return { term: v.label ? (/^\d/.test(v.label) ? words(v.keyword) + " " : "") + v.label : null, message: v.status === "missing" ? "This document does not contain it." : null, mention: take("mention") };
       case "terms.fault": {
@@ -260,6 +264,8 @@
       const good = raw && typeof raw.id === "string" && typeof raw.kind === "string" && Number.isInteger(raw.start) && Number.isInteger(raw.end)
         && raw.start >= 0 && raw.start < raw.end && raw.end <= units.length && text.slice(units.at(raw.start), units.at(raw.end)) === raw.text;
       if (!good || byId.has(raw.id)) { refused.push(raw); continue; }
+      /* "Unknown" says nothing about a clause. */
+      if (raw.kind === "clause.unknown") continue;
       const fact = { ...raw, n: 0, attributes: raw.attributes || {}, from: units.at(raw.start), to: units.at(raw.end), group: groupOf(raw.kind), out: [], in: [] };
       /* Named pieces, such as who acts and when. They may lie outside the fact itself. */
       fact.parts = (Array.isArray(raw.parts) ? raw.parts : []).filter((p) => p && Number.isInteger(p.start) && Number.isInteger(p.end) && p.start >= 0 && p.start < p.end && p.end <= units.length)
@@ -284,7 +290,7 @@
     const clauses = facts.filter(isClause);
     /* Some extractors mark a clause's heading, others the whole clause. A heading governs what follows it. */
     const lengths = clauses.map((f) => f.to - f.from).sort((a, b) => a - b);
-    const filled = (c) => { for (let i = c.n + 1; i < facts.length && facts[i].from < c.to; i += 1) if (facts[i].to <= c.to && ["clause", "duty", "time", "money"].includes(facts[i].group)) return true; return false; };
+    const filled = (c) => { for (let i = c.n + 1; i < facts.length && facts[i].from < c.to; i += 1) if (facts[i].to <= c.to && !isTopic(facts[i]) && ["clause", "duty", "time", "money"].includes(facts[i].group)) return true; return false; };
     const headings = lengths.length > 0 && lengths[lengths.length >> 1] < 120 && !clauses.some(filled);
     let last = null, open = [], next = 0;
     const clauseAt = (position) => {
@@ -427,7 +433,7 @@
   /* Set real output beside the sample facts, for the kinds that were run. */
   function compare(real, sample, kinds) {
     const covered = new Set(kinds.map(groupOf));
-    const usable = (doc) => doc.facts.filter((f) => covered.has(f.group) && !isClause(f) && !isMention(f));
+    const usable = (doc) => doc.facts.filter((f) => covered.has(f.group) && !isClause(f) && !isTopic(f) && !isMention(f));
     const ours = usable(real), theirs = usable(sample);
     const shared = (a, b) => (a.group === b.group ? Math.max(0, Math.min(a.to, b.to) - Math.max(a.from, b.from)) : 0);
     const size = (f) => f.to - f.from;
@@ -480,7 +486,7 @@
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges, rankChanges };
+  const Explorer = { GROUPS, words, isKind, isClause, isTopic, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges, rankChanges };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }
