@@ -118,6 +118,25 @@ That server's processor has special instructions for this work (AMX), which most
         --spec-draft-n-max 6 --swa-full --load-mode none -t 4 -c 8192 -np 1 --jinja \
         --reasoning-budget 0 --cache-ram 0
 
+### A second opinion
+
+In the tests below, no cap that both the rules and Gemma found was clearly wrong, so the ones to check are those that only the model finds. A second model can sort them. It is shown the sentence of each such cap, without being told what the first model found, and the attribute `second_opinion` says `agrees` or `differs`. Nothing is dropped, so you decide.
+
+```python
+register_with_caps(registry, Ollama("gemma4:e4b"), second=Ollama("qwen3.5:4b"))
+```
+
+Caps that only Gemma 4 E4B found, checked by Qwen3.5 4B. An AI judged each cap before either check was run, and no person has checked it. Doubtful caps are left out: 3 in practice and 2 in the final test.
+
+| | Wrong caps marked `differs` | Right caps marked `agrees` |
+| --- | --: | --: |
+| 103 practice contracts, used to choose the method | 9 of 9 | 7 of 9 |
+| 116 other CUAD contracts, once | **3 of 4** | **6 of 8** |
+
+The numbers are small, so read this as a guide to what to check first. The two right caps it doubted in the final test were both blanks (`[*]`). On the same 116 contracts, 22 more caps were found by both the rules and Gemma, all 22 right. Asking Gemma itself again caught all 4 wrong ones but kept only 4 of the 8 right ones.
+
+It took about 7 seconds for each cap checked, or under a second a contract on average, on the server described above. The second model needs about 6 GB more memory while both are loaded.
+
 Exceptions to a cap ("except for fraud") are not read.
 
 ## When there is no formula
