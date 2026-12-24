@@ -64,6 +64,8 @@ class Mention:
     first: int = 0  # token positions, for the other modules
     last: int = 0
     range_end: str | None = None  # "low" or "high" when it is one end of a range
+    per: str | None = None  # "month" in "£500 per month"
+    rate_end: int = 0  # where "per month" ends
 
 
 # ------------------------------------------------------------------------------------------------
@@ -534,6 +536,8 @@ class Reader:
                 and with_currency
             ):
                 text, end = f"{text},{self.tokens[end + 1].text}", end + 2
+        if with_currency and text.isdecimal() and end == i + 1:
+            text, end = self._mend(i)
         if text.isdecimal() and len(text) <= 3 and end == i + 1:
             joined = text
             while (
@@ -586,6 +590,20 @@ class Reader:
         return _Number(
             value, end, fraction=fraction, scaled=bool(scale), issues=issues, alternatives=others
         )
+
+    def _mend(self, i: int) -> tuple[str, int]:
+        """Join a figure that a scanner split: "£71 .8 million" and "$1 ,250"."""
+        text, end = self.tokens[i].text, i + 1
+        if end >= len(self.tokens) or self.text[self.tokens[i].end : self.tokens[end].start] != " ":
+            return text, end
+        after = self.tokens[end].text
+        if after.startswith(".") and after[1:].isdecimal() and self.low(end + 1) in _SCALES:
+            return text + after, end + 1
+        if after == "," and len(text) <= 3 and self._adjacent(end + 1):
+            groups = self.tokens[end + 1].text
+            if re.fullmatch(r"\d{3}(?:,\d{3})*(?:\.\d+)?", groups):
+                return f"{text},{groups}", end + 2
+        return text, end
 
     def _simple_fraction(self, i: int) -> Decimal | None:
         if (
@@ -830,6 +848,15 @@ class Reader:
         ):
             # A currency name before a number is rare, and "dollars 5" is usually a table row.
             return None
+        if self.tokens[i].kind == "word" and (
+            self._new_paragraph(j)
+            or (
+                self.tokens[j - 1].kind == "word"
+                and j > i + 1
+                and "\n" in self.text[self.tokens[j - 1].end : self.tokens[j].start]
+            )
+        ):
+            return None  # "in pounds sterling", and then a row that starts with a year
         if self.low(j) == "[" and self._adjacent(j):
             drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
             if drafted and not drafted.words and self.low(drafted.end) == "]":
@@ -842,18 +869,76 @@ class Reader:
         blank = self.tokens[j].kind == "blank"
         spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"
         number = None if blank else self.number_at(j, with_currency=True, spaced=spaced)
-        if not blank and (number is None or number.words):
+        if number is not None and number.words:
             return None
         end = j + 1 if number is None else number.end
+        if number and currency.code == "GBP" and self.tokens[i].kind == "sym":
+            number = self._old_money(number)
+            end = number.end
+        nil = number is None and not blank
+        if nil and not self._nil_dash(j):
+            return None
+        if nil:
+            number = _Number(Decimal(0), j + 1)
         if blank and self._scale(end, True):
             end += 1
         after = self.currency_at(end, before_number=False)
         if after and (after.basis == "stated" or after.code == currency.code):
             clash = currency.basis == "stated" and after.code != currency.code
+            # In "$5 $6" and "$ - $ -" the second sign belongs to the next figure.
+            signs = self.tokens[currency.end - 1].kind == self.tokens[end].kind == "sym"
+            clash = clash or signs or self._new_paragraph(end)
             following = self.number_at(after.end) if after.end < len(self.tokens) else None
+            if following and self._new_paragraph(after.end):
+                following = None  # "$3,500 USD", and then "16." opens the next clause
             if not clash and not (following and after.end == end + 1 and not self._adjacent(end)):
                 currency, end = replace(after, basis=after.basis), after.end
+        elif self.tokens[i].low == "$" and self._country_after(end):
+            currency = _Currency(DOLLAR_PREFIXES[self.tokens[end].text], end + 1, "stated")
+            end += 1
         return self._make(i, end, "money", number, currency)
+
+    def _new_paragraph(self, i: int) -> bool:
+        """Tell whether a blank line stands before token ``i``."""
+        if not 0 < i < len(self.tokens):
+            return False
+        return self.text.count("\n", self.tokens[i - 1].end, self.tokens[i].start) >= 2
+
+    def _country_after(self, i: int) -> bool:
+        """Tell whether token ``i`` is the country in "$100 US.", and not the start of a name."""
+        if i >= len(self.tokens) or self.tokens[i].text not in DOLLAR_PREFIXES:
+            return False
+        if self._adjacent(i) or "\n" in self.text[self.tokens[i - 1].end : self.tokens[i].start]:
+            return False
+        return i + 1 == len(self.tokens) or self.tokens[i + 1].low in {".", ",", ";", ")"}
+
+    def _nil_dash(self, i: int) -> bool:
+        """Tell whether token ``i`` is the dash that means nothing in an account: "$ -"."""
+        if self.low(i) not in {"-", "–", "—"} or self._adjacent(i + 1):
+            return False
+        if self._new_paragraph(i):
+            return False
+        if i + 1 >= len(self.tokens):
+            return True
+        after = self.tokens[i + 1]
+        between = self.text[self.tokens[i].end : after.start]
+        return "\n" in between or after.low in {"|", "$", "£", "€"} or after.kind == "num"
+
+    def _old_money(self, pounds: _Number) -> _Number:
+        """Read the shillings and pence of "£3 10s. 6d."."""
+        if pounds.scaled or pounds.fraction or pounds.value != int(pounds.value):
+            return pounds
+        value, i = pounds.value, pounds.end
+        for letter, most, parts in (("s", 20, 20), ("d", 12, 240)):
+            k = i + (self.low(i) == ",")
+            if k >= len(self.tokens) or not self.tokens[k].text.isdecimal():
+                break
+            figure = int(self.tokens[k].text)
+            if figure >= most or self.low(k + 1) != letter:
+                break
+            value, i = value + Decimal(figure) / parts, k + 2
+            i += self.low(i) == "." and self._adjacent(i)
+        return pounds if i == pounds.end else replace(pounds, value=value, end=i, alternatives=())
 
     def _placeholder_end(self, i: int) -> int | None:
         """Return the end of a note such as "[insert amount]" that stands for a figure."""
@@ -896,6 +981,11 @@ class Reader:
             if small and small.value < 100 and self.low(small.end) in SUBUNITS:
                 cents = small.value * Decimal("0.01")
                 number, last = replace(number, value=number.value + cents), small.end + 1
+            elif self.low(last + 1) in {"no", "00", "xx"} and self._says(last + 2, "/", "100"):
+                last += 4  # "Eighty Thousand Dollars and No/100's"
+                if self.low(last) in {"'", "’"} and self.low(last + 1) == "s":
+                    last += 2
+                last += self._adjacent(last) and self.low(last) in {"s", "ths"}
         return self._make(i, last, form, number, currency, issues)
 
     def bracketed_number(self, i: int) -> tuple[_Number | None, int] | None:
@@ -1087,8 +1177,10 @@ class Reader:
             and self.low(j + 2) == ")"
         ):
             return self._extend(found, found.quantity, (), j + 3)  # a scanned "(1%)"
+        old = found.currency == "GBP" and self.low(j) == "l" and self._adjacent(j + 1)
         second = self.quantity_at(j, nested=True)
         if second is None:
+            j += old  # "Pounds (L2,500)", as a typewriter had no pound sign
             number = self.number_at(j)
             if number and self.low(number.end) == ")" and found.quantity and found.form != "bps":
                 shown = found.quantity.value * (100 if found.form == "percent" else 1)

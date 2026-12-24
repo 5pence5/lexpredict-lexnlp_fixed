@@ -120,3 +120,34 @@ def test_the_rule_says_what_the_currency_rests_on(locale: str, text: str, rule: 
     engine = engine_for(MoneyExtractor(), _values)
     [found] = engine.extract(text, locale=locale, kinds={"money"})
     assert found.provenance.rule_id == rule
+
+
+@pytest.mark.parametrize(
+    ("text", "per", "rate"),
+    [
+        ("The fee is £70/hr.", "hour", "£70/hr"),
+        ("The rent is $500 per month.", "month", "$500 per month"),
+        ("Interest runs at 5% per annum.", "year", "5% per annum"),
+        ("Power costs 6.39 mills per kilowatt-hour.", "kilowatt-hour", None),
+        ("Sugar costs EUR 52,37 per 100 kilograms.", "100 kilogram", None),
+        ("Access costs £170 per 24 hour period.", "24 hour", "£170 per 24 hour period"),
+    ],
+)
+def test_a_rate_says_what_it_is_per(text: str, per: str, rate: str | None) -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    # Asking for amounts alone takes a shorter way, which must give the same answer.
+    (alone,) = engine.extract(text, locale="en", kinds={"money", "percent"})
+    (among,) = (e for e in engine.extract(text, locale="en") if e.kind in {"money", "percent"})
+    assert dict(alone.attributes)["per"] == per
+    assert dict(alone.attributes) == dict(among.attributes)
+    assert alone.parts == among.parts
+    (part,) = alone.parts
+    assert part.role == "rate"
+    assert rate is None or text[part.start : part.end] == rate
+
+
+def test_a_single_sum_has_no_rate() -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    (found,) = engine.extract("The price is $500.", locale="en", kinds={"money"})
+    assert "per" not in dict(found.attributes)
+    assert not found.parts

@@ -49,7 +49,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.7.0",
+        version="1.8.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -99,6 +99,10 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["issues"] = " ".join(mention.issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
+    parts: tuple[Part, ...] = ()
+    if mention.per:
+        attributes["per"] = mention.per
+        parts = (Part("rate", mention.start, mention.rate_end),)
     # How often a currency is right depends on where it came from, so confidence is measured apart.
     basis = mention.currency_basis
     rule = basis if basis in {"assumed", "country", "law", "table"} else mention.form
@@ -110,6 +114,7 @@ def _quantity(mention: Mention) -> Candidate:
         alternatives=tuple(_core_value(q) for q in mention.alternatives),
         rule_id="blank" if mention.quantity is None else rule,
         attributes=attributes,
+        parts=parts,
     )
 
 

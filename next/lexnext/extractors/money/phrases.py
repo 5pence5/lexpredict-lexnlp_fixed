@@ -64,6 +64,8 @@ TIME_UNITS = {
     "daily": "day",
     "hour": "hour",
     "hourly": "hour",
+    "hr": "hour",
+    "yr": "year",
 }
 PERIODS = frozenset(TIME_UNITS.values())
 ADVERBS = word_set("annually monthly quarterly weekly daily yearly pcm p.a.")

@@ -56,6 +56,10 @@ These rules were written while reading contracts, so their accuracy on unseen on
 
 In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". Rows must be on lines of their own.
 
+When bars or tabs mark the columns, each column is judged on its own. A price is then found although words follow it ("45.00 | per hour"), and a quantity between two prices is left alone. If neither the column nor a figure in it names a currency, a heading such as "Price" or "Fee" is enough when a line just above the table says which currency is used ("All prices are in US dollars").
+
+An amount or a percentage that is a rate has the attribute `per`, such as `month` in "£500 per month", and a part `rate` that covers the whole phrase. The result itself covers only "£500". Not read: a unit of several words ("per series of survey"), "for each item sold", and "in any month".
+
 ## Which dollar
 
 A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. When the document does not name the currency, `currency_basis` and the rule id say what it rests on: `country` (the locale), `law` (the governing law) or `assumed` (nothing says, so check it). Confidence can then be measured for each. When calling `analyse` directly, pass `dollar="AUD"`.
@@ -168,3 +172,5 @@ Agreement with labels made by AI readers, on 140 passages from contracts that we
 Two AI readers gave the same purpose 90.5% of the time, so about 90 is the most to expect there.
 
 On 76 whole contracts kept unseen and scored once, amounts printed with a figure reached 98% precision and 86% recall (F1 91, 81 to 99). The table reading described above changed nothing there: it was built on a few layouts, and tables set out in other ways are still missed.
+
+One score on 31 contracts that nobody had tuned on gave amounts an F1 of 69 (40 to 91), for version 1.7.0. It is lower than the other figures here for two reasons. Its labels take "per month" as part of an amount, and this reader does not, so a rate counts as one miss and one false find. And one contract held almost half of all the errors. On the 162 contracts open for tuning, 1.7.0 scores 90 with the labels as they are and 98 when "per month" is left out of them. Version 1.8.0 scores 91 and 99 there. It was improved on those same contracts, so that gain is not evidence for new ones.

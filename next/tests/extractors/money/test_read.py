@@ -170,3 +170,37 @@ def test_a_fraction_of_a_percent_in_a_rounding_rule() -> None:
     (found,) = analyse("The rate is rounded to the nearest 1/100 of 1%.").mentions
     assert found.quantity is not None
     assert found.quantity.value == Decimal("0.0001")
+
+
+@pytest.mark.parametrize(
+    ("text", "shown", "value", "currency"),
+    [
+        ("The grant is £71 .8 million now.", "£71 .8 million", "71800000", "GBP"),
+        ("The fee is $30 ,000 now.", "$30 ,000", "30000", "USD"),
+        ("A fee of $100 US.", "$100 US", "100", "USD"),
+        ("A fee of $900 USD\n\n16. The parties agree.", "$900 USD", "900", "USD"),
+        ("A rent of £3 10s. 6d. falls due.", "£3 10s. 6d.", "3.525", "GBP"),
+        (
+            "Pay Eighty Thousand Dollars and No/100's ($80,000.00) now.",
+            "Eighty Thousand Dollars and No/100's ($80,000.00)",
+            "80000",
+            "USD",
+        ),
+        (
+            "Pay Two Thousand Pounds (L2,000) now.",
+            "Two Thousand Pounds (L2,000)",
+            "2000",
+            "GBP",
+        ),
+    ],
+)
+def test_the_whole_amount_is_covered(text: str, shown: str, value: str, currency: str) -> None:
+    found = only(text)
+    assert text[found.start : found.end] == shown
+    assert found.quantity is not None
+    assert (found.quantity.value, found.quantity.currency) == (Decimal(value), currency)
+
+
+@pytest.mark.parametrize("text", ["The $ - the lawful currency - is used.", "In USD\n\n8 days."])
+def test_a_sign_without_a_figure(text: str) -> None:
+    assert not analyse(text).mentions

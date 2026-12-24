@@ -24,6 +24,7 @@ from .expr import (
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
 from .named import LiabilityReader, note_places, statutory_interest
+from .phrases import ADVERBS
 from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
@@ -177,7 +178,24 @@ def amounts(
 ) -> tuple[Mention, ...]:
     """Return only the quantities, as in :attr:`MoneyAnalysis.mentions`, without what they mean."""
     with localcontext(CONTEXT):
-        return tuple(Reader(text, dollar=dollar, dollar_basis=dollar_basis).mentions())
+        reader = Reader(text, dollar=dollar, dollar_basis=dollar_basis)
+        mentions = tuple(reader.mentions())
+        if any(reader.low(m.last) in _RATE_WORDS for m in mentions):
+            return _with_rates(FormulaReader(reader, mentions), mentions)
+        return mentions
+
+
+_RATE_WORDS = ADVERBS | {"per", "a", "an", "each", "every", "/", "."}
+
+
+def _with_rates(grammar: FormulaReader, mentions: tuple[Mention, ...]) -> tuple[Mention, ...]:
+    """Say what each figure is per, as in "£500 per month"."""
+    found: list[Mention] = []
+    for m in mentions:
+        last, per = grammar.period_at(m.last) if m.form != "ratio" else (m.last, None)
+        end = grammar.tokens[last - 1].end
+        found.append(replace(m, per=per, rate_end=end) if per else m)
+    return tuple(found)
 
 
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
@@ -213,7 +231,7 @@ def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
         FoundSchedule(reader.tokens[f.first].start, reader.tokens[f.last - 1].end, f.schedule)
         for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
     )
-    return MoneyAnalysis(text, mentions, tuple(terms), schedules)
+    return MoneyAnalysis(text, _with_rates(grammar, mentions), tuple(terms), schedules)
 
 
 def _ask(text: str, purposes: PurposeReader, terms: list[FoundTerm]) -> None:
