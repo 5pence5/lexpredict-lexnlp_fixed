@@ -398,10 +398,15 @@ def test_running_headers_are_not_part_of_the_wording() -> None:
     "piece", [" ", "\n", " \n", "\t", ". ", "“ ", "(a) ", "Section 5, ", "a, "]
 )
 def test_time_does_not_explode_on_repeated_marks(piece: str) -> None:
-    text = US.format("1. Section 4 is hereby deleted." + piece * (100_000 // len(piece)))
-    start = time.perf_counter()
-    read_amendments(text)
-    assert time.perf_counter() - start < 3
+    def took(characters: int) -> float:
+        text = US.format("1. Section 4 is hereby deleted." + piece * (characters // len(piece)))
+        start = time.perf_counter()
+        read_amendments(text)
+        return time.perf_counter() - start
+
+    # A slow machine is no fault. Four times the text may take four times as long, not sixteen.
+    taken = took(100_000)
+    assert taken < 3 or min(taken, took(100_000)) < 8 * min(took(25_000), took(25_000))
 
 
 @pytest.mark.parametrize(
