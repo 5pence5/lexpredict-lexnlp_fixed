@@ -192,9 +192,12 @@ def test_awkward_text_does_not_break_it():
 def test_cost_grows_with_length():
     def took(times):
         text = CONTRACT * times
-        start = time.perf_counter()
-        ClauseSearch().search(text, "When must we pay?")
-        return time.perf_counter() - start
+        runs = []
+        for _ in range(3):  # one run can be slow only because the machine is busy
+            start = time.process_time()
+            ClauseSearch().search(text, "When must we pay?")
+            runs.append(time.process_time() - start)
+        return min(runs)
 
     took(5)
     assert took(80) < 25 * max(took(10), 0.005)
