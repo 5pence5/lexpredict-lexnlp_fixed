@@ -374,6 +374,67 @@ def test_missing_clauses_only_in_a_contract_that_should_have_them():
     assert "No governing law was found." not in {p.title for p in complete}
 
 
+EMPLOYED = (
+    "EMPLOYMENT AGREEMENT\n\n"
+    'This Agreement is made on 3 March 2025 between Alder Mills Limited (the "Company") and '
+    'Robin Vale (the "Executive").\n\n'
+    "1. The Company may terminate the Executive’s employment at any time without cause.\n\n"
+)
+
+
+@pytest.mark.parametrize(
+    "leaving",
+    [
+        "The Executive may resign on 90 days’ notice.",
+        "The Executive may end this Agreement without Good Reason on 90 days’ notice.",
+        "On a voluntary resignation no bonus is due.",
+    ],
+)
+def test_an_employee_who_may_resign_can_leave_too(leaving):
+    assert review(EMPLOYED).of("termination_one_sided")
+    assert not review(f"{EMPLOYED}2. {leaving}\n").of("termination_one_sided")
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "Both you and the Supplier may terminate this Agreement at any time for any reason.",
+        "The Supplier may terminate this Agreement at any time, with “Cause”.",
+        "This Agreement gives no right to continued employment, nor does it limit the right of "
+        "the Supplier to terminate the employment of the Buyer at any time.",
+    ],
+)
+def test_not_a_right_that_only_one_side_has(clause):
+    assert not found(clause, "termination_one_sided")
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "The Buyer may meet its withholding liability with goods having a value equal to such "
+        "withholding liability, and its liability shall be limited to that amount.",
+        "The Supplier shall not be liable for the Buyer’s delivery costs that exceed $5,000.",
+    ],
+)
+def test_a_tax_or_a_share_of_costs_is_no_limit_on_liability(clause):
+    assert not found(clause, "limit_one_sided")
+
+
+def test_an_attachment_of_another_document_is_not_missing():
+    assert found("Notice is given in the form attached as Exhibit A.", "missing_attachment")
+    clause = "Notice is given in the form attached as Exhibit A to the Debenture."
+    assert not found(clause, "missing_attachment")
+
+
+def test_running_text_is_not_a_title():
+    filler = "The holder keeps the shares in good order. " * 200
+    running = "service conditions and the other terms set forth in this Award\nAgreement apply.\n"
+    assert not review(f"Dear Robin\n\n{running}{filler}").of("missing_clause")
+    form = "Form of Nonstatutory Stock Option\n\nThe holder may purchase on these terms\n"
+    assert not review(form + filler).of("missing_clause")
+    assert review(f"SERVICES AGREEMENT\n\n{filler}").of("missing_clause")
+
+
 def test_says_what_was_not_checked():
     short = review(HEAD + "1. The Supplier shall deliver.\n")
     assert not short.of("missing_clause")

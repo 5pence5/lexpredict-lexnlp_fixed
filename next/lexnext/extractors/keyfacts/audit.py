@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final, Literal
 
+from .chain import Step, find_chain
 from .rights import EITHER, notice_near
 from .term import Lasting
 from .values import AuditValue
@@ -25,7 +26,6 @@ class AuditFind:
 
 
 _LONGEST: Final = 2500
-_LOOK: Final = r"(?:audit(?:ed|ing)?|inspect(?:ed|ing)?|examin(?:e|ed|ing)|review(?:ed|ing)?)"
 _LOOKS: Final = r"(?:audits?|inspections?|examinations?|reviews?)"
 _RECORDS: Final = (
     r"(?:(?:books?|records?|accounts?|ledgers?|documentation|documents|receipts|invoices|"
@@ -36,28 +36,70 @@ _PREMISES: Final = (
     r"places?\s+of\s+business|propert(?:y|ies)|restaurants?|stores?|factor(?:y|ies)|collateral|business\s+operations?|quality\s+(?:control\s+)?systems?|manufacturing\s+(?:site|process(?:es)?))\b)"
 )
 _THING: Final = rf"(?:{_RECORDS}|{_PREMISES})"
-_POWER: Final = (
-    r"\b(?:may|can|shall|will|must|rights?|entitled|permit(?:s|ted)?|allow(?:s|ed)?|authori[sz]ed?|afford|"
-    r"opportunity|agrees?|cause)\b"
+_POWER: Final = re.compile(
+    r"\b(?:may|can|shall|will|must|rights?|entitled|permit(?:s|ted)?|allow(?:s|ed)?|"
+    r"authori[sz]ed?|afford|opportunity|agrees?|cause)\b",
+    re.IGNORECASE,
 )
 # Any character inside a sentence, with the dot in "example.com"
 _IN: Final = r"(?:[^.;]|\.(?=\w))"
-_GRANTS: Final = re.compile(
+_ANY_THING: Final = re.compile(rf"\b{_THING}", re.IGNORECASE)
+_GRANTS: Final = (
     # "Alder may audit Birch's compliance", "the right to have its accountants audit"
-    rf"{_POWER}{_IN}{{0,330}}?(?:\b(?:to|may|can|shall|will|and|or|and/or|also|periodically|accountants?|firm|auditors?|representatives?)|,)\s+audit\s+"
-    r"(?!(?:and|or|committee|report|firm|trail|fees?|opinion|standards|results?|procedures?|rights?|costs?|shall|will|is|of|by|reveals?|discloses?)\b)(?:\w|\()"
-    r"|\b(?:may|can|shall|will)\s+(?:\w+\s+)?audit\s+(?:the|such|any|all|\w+['’]s?)\b"
-    rf"|{_POWER}{_IN}{{0,330}}?\b(?:conduct|perform|make|undertake|carry\s+out|request|have|appoint)\s+{_IN}{{0,80}}?\b(?:audits?\b(?!\s+committee)|(?:on-?site\s+)?inspections?\s+(?:of|at)\b{_IN}{{0,120}}?{_THING}|on-?site\s+inspections?\b)"
-    # "may inspect the books and records", "to enter the premises for the purpose of inspecting"
-    rf"|{_POWER}{_IN}{{0,330}}?\b(?:inspect|examin(?:e|ing)|review|inspecting)\b{_IN}{{0,200}}?\b{_THING}"
+    (
+        Step(_POWER),
+        Step(
+            re.compile(
+                r"(?:\b(?:to|may|can|shall|will|and|or|and/or|also|periodically|accountants?|firm|"
+                r"auditors?|representatives?)|,)\s+audit\s+"
+                r"(?!(?:and|or|committee|report|firm|trail|fees?|opinion|standards|results?|"
+                r"procedures?|rights?|costs?|shall|will|is|of|by|reveals?|discloses?)\b)(?:\w|\()",
+                re.IGNORECASE,
+            ),
+            330,
+        ),
+    ),
+    (
+        Step(_POWER),
+        Step(
+            re.compile(
+                r"\b(?:conduct|perform|make|undertake|carry\s+out|request|have|appoint)\b",
+                re.IGNORECASE,
+            ),
+            330,
+        ),
+        Step(
+            re.compile(
+                r"\b(?:audits?\b(?!\s+committee)|(?:on-?site\s+)?inspections?\s+(?:of|at)\b"
+                rf"{_IN}{{0,120}}?{_THING}|on-?site\s+inspections?\b)",
+                re.IGNORECASE,
+            ),
+            82,
+        ),
+    ),
+    # "may inspect the books and records"
+    (
+        Step(_POWER),
+        Step(re.compile(r"\b(?:inspect|examin(?:e|ing)|review|inspecting)\b", re.IGNORECASE), 330),
+        Step(_ANY_THING, 200),
+    ),
+    # "shall give Alder access to its records"
+    (
+        Step(_POWER),
+        Step(re.compile(r"\baccess\b", re.IGNORECASE), 260),
+        Step(re.compile(r"\bto\b", re.IGNORECASE), 160),
+        Step(re.compile(r"\b(?:books|records|accounts)\b", re.IGNORECASE), 120),
+    ),
+)
+_OPENS: Final = re.compile(
+    r"\b(?:may|can|shall|will)\s+(?:\w+\s+)?audit\s+(?:the|such|any|all|\w+['’]s?)\b"
+    # "to enter the premises for the purpose of inspecting"
     rf"|\benter\b{_IN}{{0,120}}?\b{_PREMISES}{_IN}{{0,120}}?\b(?:inspect(?:ing|ion)?|audit(?:ing)?)\b"
     # "the records shall be open to inspection"
     rf"|\b{_THING}{_IN}{{0,330}}?\b(?:open|available|accessible)\b{_IN}{{0,220}}?\b(?:to|for)\s+{_IN}{{0,80}}?\b{_LOOKS}\b"
     rf"|\b{_THING}{_IN}{{0,120}}?\bto\s+be\s+(?:inspected|examined|audited)\b|\bavailable\b{_IN}{{0,140}}?\bfor\s+(?:\w+\s+){{0,2}}?(?:audit|inspection|examination)\b"
     r"|\b(?:open|available|accessible|subject)\s+(?:to|for)\s+(?:\w+\s+){0,2}?(?:audit|inspection|examination)\b"
     r"|\bbe\s+audited\s+by\b"
-    # "shall give Alder access to its records"
-    rf"|{_POWER}{_IN}{{0,260}}?\baccess\b{_IN}{{0,160}}?\bto\b{_IN}{{0,120}}?\b(?:books|records|accounts)\b"
     rf"|\b{_RECORDS}{_IN}{{0,80}}?\bavailable\s+to\b{_IN}{{0,160}}?\bauditors?\b"
     # "no such audit may be made more than once a year"
     rf"|\b(?:such|any|each|the)\s+{_LOOKS}\s+(?:\w+\s+){{0,6}}?(?:shall|will|may)\s+(?:not\s+)?(?:\w+\s+){{0,2}}?be\s+(?:\w+\s+){{0,2}}?(?:made|conducted|performed|carried\s+out)\b",
@@ -91,10 +133,15 @@ _PER_YEAR: Final = re.compile(
 def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> AuditFind | None:
     """Return the right to audit or inspect that a sentence gives."""
     end = min(end, start + _LONGEST)
-    grant = _GRANTS.search(text, start, end)
-    if grant is None or _NOT_THIS.search(text, start, grant.end()):
+    runs = [run for steps in _GRANTS if (run := find_chain(text, start, end, steps))]
+    if opens := _OPENS.search(text, start, end):
+        runs.append(opens.span())
+    if not runs:
         return None
-    low, high = max(start, grant.start() - 260), min(end, grant.end() + 420)
+    grant = min(runs)
+    if _NOT_THIS.search(text, start, grant[1]):
+        return None
+    low, high = max(start, grant[0] - 260), min(end, grant[1] + 420)
     covers: tuple[Literal["records", "premises"], ...] = tuple(
         dict.fromkeys(
             "records" if m["records"] else "premises" for m in _COVERS.finditer(text, low, high)
@@ -104,7 +151,7 @@ def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> A
     often = _PER_YEAR.search(text, start, end)
     scope: Literal["both", "one"] = (
         "both"
-        if EITHER.search(text, low, grant.end()) or _ANY_MEMBER.search(text, low, high)
+        if EITHER.search(text, low, grant[1]) or _ANY_MEMBER.search(text, low, high)
         else "one"
     )
     value = AuditValue(
@@ -114,4 +161,4 @@ def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> A
         _NUMBER[often["times"].lower()] if often else None,
     )
     part = (notice.start, notice.end) if notice else None
-    return AuditFind(value, grant.start(), grant.end(), part)
+    return AuditFind(value, grant[0], grant[1], part)

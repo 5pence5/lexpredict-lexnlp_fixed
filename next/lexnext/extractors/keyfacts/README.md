@@ -65,6 +65,7 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - People marked liability caps and exclusions together. The last row counts the marked passages that name a type of loss, chosen by a word search. Some of the 29 are real exclusions that nobody marked, such as what an arbitrator may award.
 - Bans on competing are the weakest of these. On 81 more contracts that were kept back, the rules found them in only 7 of the 21 where people marked one. No result does not mean that there is no ban.
 - The wording for bans and audits was widened with 122,572 clauses from public SEC filings (KL3M, CC BY 4.0), after leaving out those that share text with CUAD.
+- Version 1.2.1 looks for the same words as 1.2.0 for exclusivity, bans and audits, but faster. On 16,232 public texts, 8 of about 1,170 results differ. The test half was not scored again for it.
 - An end date counts as right within one day, because people wrote the anniversary and this library gives the day before.
 - For 30 more of the 130 end dates a sentence about the end was found, but no day was worked out.
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
