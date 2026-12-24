@@ -45,7 +45,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.7.0",
+        version="1.7.1",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
@@ -55,7 +55,7 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
-        self.spec = replace(self.spec, id="obligations.model", version=_version("2.0.0", model))
+        self.spec = replace(self.spec, id="obligations.model", version=_version("2.0.1", model))
         self._model = _lazy(model)
 
     def load(self) -> None:

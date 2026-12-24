@@ -581,6 +581,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         label: str | None,
     ) -> Norm:
         toks = self.toks
+        if not toks[verb].word:
+            # "(and the Supplier shall have no liability for)," says nothing after the trigger
+            verb = act = self._last_word(d.trig.a, verb)
+            end = act + 1
         k = act - 1
         while k > d.trig.a and is_adverb(toks[k]):
             k -= 1
@@ -590,7 +594,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         for a, b in d.trig.mid:
             found += phrases(toks, a, b, True)
         inside = phrases(toks, max(verb + 1, act), end) if verb + 1 < end else []
-        found += [p for p in inside if p.b > p.a]
+        found = [p for p in (*found, *inside) if p.b > p.a]
         stop = self._without_tail(inside, verb, act, end)
         action = self._span(act, max(stop, verb + 1))
         groups: dict[str, list[Span]] = {"condition": [], "exception": [], "timing": []}
@@ -633,6 +637,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             rule=d.trig.rule,
             confidence=round(d.score, 2),
         )
+
+    def _last_word(self, a: int, b: int) -> int:
+        """Return the last word that can stand alone: "liability" in "no liability for"."""
+        words = [k for k in range(a, b) if self.toks[k].word]
+        firm = [k for k in words if self._low(k) not in DANGLING]
+        return (firm or words or [a])[-1]
 
     def _without_tail(self, inside: list[Phrase], verb: int, act: int, end: int) -> int:
         """Return where the action stops once conditions and timing after it are cut off."""
