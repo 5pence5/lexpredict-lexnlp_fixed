@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+import gc
 import json
 import time
 from dataclasses import replace
@@ -1460,10 +1461,16 @@ def test_many_duties_and_failures_take_time_in_line_with_their_number():
         lead = 'Between Acme Limited (the "Supplier") and Beta Limited (the "Customer").\n\n'
         found = lexnext.extract(lead + "".join(parts), locale="en-GB")
         facts = facts_from_result(found)
-        start = time.process_time()
-        build_graph(facts)
-        return time.process_time() - start
+        times = []
+        gc.disable()  # it falls into some runs and not into others
+        try:
+            for _ in range(3):
+                start = time.process_time()
+                build_graph(facts)
+                times.append(time.process_time() - start)
+        finally:
+            gc.enable()
+        return min(times)
 
     built(20)
-    small = min(built(100) for _ in range(3))
-    assert built(600) < 16 * small  # six times as many; the square would be 36 times
+    assert built(600) < 12 * built(100)  # six times as many; the square would be 36 times
