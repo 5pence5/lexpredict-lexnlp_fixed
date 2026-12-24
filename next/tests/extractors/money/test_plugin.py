@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 from lexnext import Registry
 from lexnext.extractors.money import MoneyTerm, analyse, from_dict, to_dict
 from lexnext.extractors.money.plugin import MoneyExtractor, register
 from lexnext.testing import check_extractor, check_hostile, check_scaling, engine_for
+from tests.clock import least_seconds
 
 SAMPLES = [
     'The Buyer shall pay $5,000,000 (the "Price"). Liability is capped at 10% of the Price.',
@@ -69,11 +68,10 @@ def test_shares_of_votes_are_not_payments() -> None:
     ids=lambda text: repr(text[:20]),
 )
 def test_hostile_text(text: str) -> None:
-    began = time.perf_counter()
     for found in analyse(text).terms:
         assert text[found.start : found.end].strip() == text[found.start : found.end]
         assert from_dict(to_dict(found.term.formula)) == found.term.formula
-    assert time.perf_counter() - began < 5  # each takes well under a second
+    assert least_seconds(lambda: analyse(text), 5) < 5
 
 
 def test_terms_never_overlap() -> None:

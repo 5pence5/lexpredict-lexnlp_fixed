@@ -201,6 +201,9 @@ def _read_page(
         if facts.foreign:
             message = f"{where} has text written from right to left, and its order may be wrong"
             issues.append(Issue("pdf.right_to_left", message))
+        if facts.unseen >= _UNSEEN and page.source == "digital":
+            message = f"{where} has text that a person cannot see, and it is in the result"
+            issues.append(Issue("pdf.unseen_text", message))
         if facts.cut_short:
             issues.append(Issue("pdf.too_complex", f"{where} has too many drawings to look at"))
     if not page.words and not page.stray and _has_marks(facts):
@@ -246,6 +249,8 @@ def _read_picture(
     return scan
 
 
+_UNSEEN: Final = 4
+"""Fewer letters than this that cannot be seen are left without a word."""
 _BROKEN: Final = 0.1
 _STAMP: Final = 200
 """Fewer characters than this on a page with a large picture are only a stamp on a scan."""

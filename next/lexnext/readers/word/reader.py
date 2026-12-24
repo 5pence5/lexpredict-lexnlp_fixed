@@ -13,7 +13,7 @@ from lexnext.readers.word.errors import WordReadError
 from lexnext.readers.word.numbering import Numbering
 from lexnext.readers.word.numformat import format_number
 from lexnext.readers.word.package import Package, Relationship, Source
-from lexnext.readers.word.properties import Styles, is_on, to_int
+from lexnext.readers.word.properties import Styles, int_child, is_on, to_int
 from lexnext.readers.word.story import BlockItem, StoryReader
 from lexnext.readers.word.view import Grid, Line, Revisions, Shown, View
 
@@ -25,6 +25,7 @@ _MESSAGES: Final = {
     "word.missing_list": "some paragraphs use a list that the file does not define",
     "word.missing_part": "a part of the file is missing or damaged and was left out",
     "word.pictures_only": "the file is nearly all pictures, so its text may be in a scan",
+    "word.unseen_text": "some text in the result is white or tiny, so a person may not see it",
     "word.unclosed_field": "a field has no end, so its code may show in the text",
     "word.unplaced_comments": "some comments are not attached to any place and were left out",
     "word.page_numbered_notes": "notes restart on each page, so their numbers may differ",
@@ -39,6 +40,51 @@ _CORE_PROPERTIES: Final = {
 _INVISIBLE: Final = re.compile(r"[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069]+")
 _LONG_WORD: Final = re.compile(r"[^\W\d_]{3,}\.?")
 _BROKEN: Final = re.compile(r"\s*(?:error!|fehler!|erreur|¡error!|errore|fout!)", re.IGNORECASE)
+
+
+_SMALLEST: Final = 4
+"""Half points. Letters of this size or less cannot be read on paper."""
+_PAPER: Final = frozenset({"", "auto", "ffffff"})
+
+
+def _has_unseen_text(body: ET.Element) -> bool:
+    """Return whether a run is white on white paper, or tiny. Such text may be there for programs.
+
+    Only what a run itself says is looked at. White text in a table, or under a shade or
+    highlight, is usually a heading on a dark ground, so it is left alone.
+    """
+    todo = [(body, False)]
+    while todo:
+        parent, dark = todo.pop()
+        for element in parent:
+            if element.tag != "w_r":
+                looks = element.find("w_pPr") if element.tag == "w_p" else None
+                shaded = element.tag in {"w_tbl", "w_txbxContent"} or _is_shaded(looks)
+                todo.append((element, dark or shaded))
+                continue
+            look = element.find("w_rPr")
+            if look is None:
+                todo.append((element, dark))
+                continue
+            size = int_child(look, "w_sz")
+            color = look.find("w_color")
+            white = color is not None and color.get("w_val", "").lower() == "ffffff"
+            pale = white and not dark and not _is_shaded(look)
+            tiny = size is not None and 0 < size <= _SMALLEST
+            if (pale or tiny) and any((t.text or "").strip() for t in element.iter("w_t")):
+                return True
+    return False
+
+
+def _is_shaded(look: ET.Element | None) -> bool:
+    if look is None:
+        return False
+    if look.find("w_highlight") is not None or look.find("w_pStyle") is not None:
+        return True  # a style may bring a shade of its own
+    shade = look.find("w_shd")
+    if shade is None:
+        return False
+    return shade.get("w_fill", "").lower() not in _PAPER or shade.get("w_themeFill") is not None
 
 
 def read_docx(source: Source, *, revisions: Revisions = "final") -> Document:
@@ -104,6 +150,8 @@ class _Reader:
         body = root.find("w_body")
         if body is None:
             raise WordReadError("word.no_document", "the file holds no Word document")
+        if _has_unseen_text(body):
+            self._report("word.unseen_text")
         stories = StoryReader(main, root, self._styles, self._report)
         items = stories.blocks(body)
         out = self._out

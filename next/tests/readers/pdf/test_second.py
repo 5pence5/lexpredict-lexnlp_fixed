@@ -6,7 +6,7 @@ import json
 import threading
 from collections.abc import Iterator, Sequence
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 
@@ -248,3 +248,43 @@ def test_formula_marks_are_taken_out() -> None:
 def test_neighbour_of_a_word_is_not_pulled_in() -> None:
     out = read(page('as amended. "Minimum wage'), "as amended. Minimum wage")
     assert [w.text for w in out] == ["as", "amended.", "Minimum", "wage"]
+
+
+class _Elsewhere(_Server):
+    paths: ClassVar[list[str]] = []
+
+    def do_POST(self) -> None:
+        self.paths.append(self.path)
+        self.rfile.read(int(self.headers["Content-Length"]))
+        self.send_response(302)
+        self.send_header("Location", "/stolen")
+        self.end_headers()
+
+    def do_GET(self) -> None:
+        self.do_POST()
+
+
+def test_the_page_goes_to_no_proxy_and_follows_no_redirect(monkeypatch: Any) -> None:
+    np = pytest.importorskip("numpy")
+    from lexnext.readers.pdf import LocalModel, SecondReaderError
+
+    monkeypatch.setattr(_Elsewhere, "paths", [])
+    http = HTTPServer(("127.0.0.1", 0), _Elsewhere)
+    thread = threading.Thread(target=http.serve_forever)
+    thread.start()
+    here = f"http://127.0.0.1:{http.server_port}"
+    picture = np.zeros((4, 4, 3), np.uint8)
+    try:
+        with pytest.raises(SecondReaderError):
+            LocalModel(here).transcribe(picture)
+        assert _Elsewhere.paths == ["/v1/chat/completions"]  # and not /stolen
+        for name in ("no_proxy", "NO_PROXY"):
+            monkeypatch.delenv(name, raising=False)
+        monkeypatch.setenv("http_proxy", here)
+        with pytest.raises(SecondReaderError):
+            LocalModel("http://127.0.0.1:1").transcribe(picture)
+        assert len(_Elsewhere.paths) == 1
+    finally:
+        http.shutdown()
+        thread.join()
+        http.server_close()

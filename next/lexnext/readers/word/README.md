@@ -81,6 +81,8 @@ A file that cannot be read raises `WordReadError`, whose `code` says why: `word.
 
 Files may come from strangers. The reader limits size and depth, refuses XML entities, and never follows an address in the file.
 
+The issue `word.unseen_text` means that some text in the body is white on white or tiny. It may be there to mislead a program, so look at it before you trust the results. Only what a piece of text itself says about its colour and size is checked. A colour that comes from a style, white text in a table, and text behind a picture are not.
+
 ## Limits
 
 - A header or footer that Word never prints, such as one for a first page that is not set apart, is not in the text. It is a `hidden` annotation with the attribute `part`.
