@@ -50,6 +50,27 @@ def test_the_term_its_renewal_and_the_days_still_to_come(tmp_path: Path) -> None
     ]
 
 
+def test_the_last_day_to_ask_for_a_renewal(tmp_path: Path) -> None:
+    path = tmp_path / "asking.txt"
+    path.write_text(
+        "LEASE\n\nThis Lease is made on 1 March 2026 between Alder Ltd and Birch Ltd.\n\n"
+        "1. Term. This Lease ends on 28 February 2028.\n\n"
+        "2. Option. The Tenant may renew this Lease for one further term of two (2) years by "
+        "giving the Landlord written notice at least ninety (90) days before the end of the "
+        "term.\n",
+        encoding="utf-8",
+    )
+    row = read_file(path, "asking.txt", locale="en-GB")
+    assert row.cell("notice").shown == "90 days before the end, to ask for a renewal"
+    found = events([row], date(2026, 12, 24))
+    assert [(e.day, e.what, e.certain) for e in found] == [
+        (date(2027, 11, 30), "Last day to ask for a renewal", False),
+        (date(2028, 2, 28), "The term ends", True),
+    ]
+    # Once it is past, nobody knows whether the contract was renewed, so it isn't moved on.
+    assert events([row], date(2027, 12, 24))[0].day == date(2027, 11, 30)
+
+
 @pytest.mark.parametrize(
     ("words", "key", "shown", "state"),
     [
@@ -157,6 +178,18 @@ def test_an_absurd_renewal_costs_only_its_own_date(tmp_path: Path, words: str) -
             "delivery.",
             "warranty",
             "12 months",
+            "check",
+        ),
+        (
+            "The Landlord may terminate this Lease upon a change of control of the Tenant.",
+            "control",
+            "One side: it can end the contract",
+            "check",
+        ),
+        (
+            "The Tenant shall not contest the validity of the Landlord's trademarks.",
+            "challenge",
+            "One side: not to contest rights",
             "check",
         ),
     ],

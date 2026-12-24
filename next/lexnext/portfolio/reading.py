@@ -25,12 +25,14 @@ from lexnext.extractors.deadlines.timeline import timeline
 from lexnext.extractors.keyfacts import (
     AssignmentValue,
     AuditValue,
+    ChangeOfControlValue,
     EndValue,
     ExclusivityValue,
     FirstRefusalValue,
     InsuranceValue,
     LawValue,
     LiabilityExclusion,
+    NoChallengeValue,
     NonCompeteValue,
     NonSolicitValue,
     OwnershipValue,
@@ -70,11 +72,13 @@ KINDS: Final = (
     "contract.first_refusal",
     "contract.non_solicit",
     "contract.warranty_period",
+    "contract.change_of_control",
+    "contract.no_challenge",
     "liability.exclusion",
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 6
+READING_VERSION: Final = 7
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -164,6 +168,7 @@ class _Reader:
             "assignment": self._rules("contract.assignment", _assignment),
             "exclusivity": self._rules("contract.exclusivity", _exclusivity, _OFTEN_WRONG),
             "compete": self._rules("contract.non_compete", _ban, _OFTEN_WRONG),
+            "control": self._rules("contract.change_of_control", _new_owner, _OFTEN_WRONG),
             "audit": self._rules("contract.audit", _audit),
             "excluded": self._rules("liability.exclusion", _exclusion),
             "insurance": self._rules("contract.insurance", _insurance),
@@ -171,6 +176,7 @@ class _Reader:
             "refusal": self._rules("contract.first_refusal", _refusal),
             "solicit": self._rules("contract.non_solicit", _solicit),
             "warranty": self._rules("contract.warranty_period", _warranty, _OFTEN_WRONG),
+            "challenge": self._rules("contract.no_challenge", _no_challenge, _OFTEN_WRONG),
             "payment": self.payment(),
             "cap": self.cap(),
             **self.amounts(),
@@ -327,7 +333,10 @@ class _Reader:
         fact = self._notice_to_stop
         if fact is None or not isinstance(fact.value, DurationValue):
             return Cell()
-        return self._cell(f"{show_length(fact.value)} before the end", [fact])
+        renewal = self._renewal.value if self._renewal else None
+        asked = isinstance(renewal, RenewalValue) and renewal.how in _ASKED
+        purpose = ", to ask for a renewal" if asked else ""
+        return self._cell(f"{show_length(fact.value)} before the end{purpose}", [fact])
 
     @property
     def _end(self) -> Fact | None:
@@ -622,7 +631,7 @@ class _Reader:
         return self.source(fact.start, fact.end)
 
     def _term_dates(self) -> list[KeyDate]:
-        """Return the end of the term and the last day to stop its renewal."""
+        """Return the end of the term, and the last day to stop its renewal or to ask for one."""
         fact = self._end
         cell = self.end()
         if fact is None or cell.day is None:
@@ -649,6 +658,11 @@ class _Reader:
             source = self._sentence(notice)
             stop = "Last day to stop the renewal"
             found.append(KeyDate(stop, last, False, why, source, repeats, cell.day))
+        ask = notice.attribute("last_day_to_renew") if notice else None
+        if notice and isinstance(ask, str):
+            why = (*cell.why, _WHEN_GIVEN)
+            source = self._sentence(notice)
+            found.append(KeyDate("Last day to ask for a renewal", ask, False, why, source))
         return found
 
 
@@ -661,6 +675,7 @@ _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed
 _MOST_MONTHS: Final = 12 * 100
 _NEXT_UNKNOWN: Final = "it may have been renewed; for how long was not understood"
 _WHEN_GIVEN: Final = "see how and when a notice counts as given"
+_ASKED: Final = frozenset({"optional", "agreed"})
 _RENEWS: Final = {
     "automatic": "Automatic unless stopped",
     "optional": "If a party chooses to",
@@ -687,6 +702,20 @@ def show_length(value: DurationValue) -> str:
 # The people who marked the test contracts saw no such rule in many of these places.
 _OFTEN_WRONG: Final = "this is often found where there is no such promise; read the quote"
 _SIDES: Final = {"both": "Both sides", "one": "One side"}
+_NEW_OWNER: Final = {
+    "ends": "it can end the contract",
+    "transfer": "counts as a transfer or needs consent",
+    "allowed": "allowed without consent",
+    "notice": "the other side must be told",
+    "payment": "something falls due",
+    "defined": "only says what it means",
+    "other": "see the quote",
+}
+_PEACE: Final = {
+    "contest": "not to contest rights",
+    "sue": "not to sue",
+    "release": "claims given up",
+}
 _OWNED: Final = {
     "assigned": "Passes at once",
     "promised": "Must be passed on later",
@@ -748,6 +777,19 @@ def _solicit(value: object) -> str | None:
         return None
     whom = f", {' and '.join(value.whom)}" if value.whom else ""
     return f"{_SIDES[value.scope]}{whom}{_lasting(value)}"
+
+
+def _new_owner(value: object) -> str | None:
+    if not isinstance(value, ChangeOfControlValue):
+        return None
+    return f"{_SIDES[value.scope]}: {_NEW_OWNER[value.effect]}"
+
+
+def _no_challenge(value: object) -> str | None:
+    if not isinstance(value, NoChallengeValue):
+        return None
+    after = ", also after the end" if value.after_end else ""
+    return f"{_SIDES[value.scope]}: {_PEACE[value.form]}{after}"
 
 
 def _insurance(value: object) -> str | None:
