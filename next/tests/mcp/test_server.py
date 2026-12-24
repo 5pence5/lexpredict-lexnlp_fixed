@@ -4,7 +4,6 @@ import asyncio
 import importlib.util
 import json
 import logging
-import os
 import shutil
 import sys
 import zipfile
@@ -51,7 +50,7 @@ def test_over_standard_input_and_output(folder):
             return tools, opened, found, refused, wrong
 
     tools, opened, found, refused, wrong = asyncio.run(asyncio.wait_for(talk(), 60))
-    assert len(tools) == 10
+    assert len(tools) == 11
     for tool in tools:
         assert tool.annotations.read_only_hint
         assert not tool.annotations.open_world_hint
@@ -65,10 +64,10 @@ def test_over_standard_input_and_output(folder):
 
 def test_a_file_name_that_is_not_utf8_does_not_stop_the_server(folder):
     try:
-        with open(os.fsencode(folder) + b"/bad\xff.txt", "w") as file:
-            file.write("1. The Buyer shall pay $5 within 30 days.")
+        # On Linux this is the byte FF, on Windows half of a surrogate pair.
+        (folder / "bad\udcff.txt").write_text("1. The Buyer shall pay $5 within 30 days.")
     except OSError:
-        return  # macOS and Windows do not allow such a name
+        return  # macOS does not allow such a name
 
     async def talk():
         server = StdioServerParameters(
@@ -146,4 +145,5 @@ def test_the_file_for_claude_desktop(tmp_path):
         manifest = json.loads(bundle.read("manifest.json"))
     assert {"pyproject.toml", "uv.lock", "LICENSE", manifest["server"]["entry_point"]} <= names
     assert not any("tests/" in n or "__pycache__" in n for n in names)
-    assert len(manifest["tools"]) == 10
+    assert len(manifest["tools"]) == 11
+    assert (tmp_path / "x.mcpb").stat().st_size < 25_000_000

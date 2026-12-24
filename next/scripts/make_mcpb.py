@@ -23,6 +23,7 @@ from lexnext.mcp.server import NAME, build_server
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("LICENSE", "README.md", "pyproject.toml", "uv.lock")
 ENTRY = "lexnext/mcp/__main__.py"
+UNUSED = ROOT / "lexnext" / "search" / "model"  # 27 MB, and the server searches without it
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # so that the same code gives the same file
 
 
@@ -42,9 +43,9 @@ def manifest() -> dict[str, Any]:
         "description": "Lets Claude read the contracts in folders you choose, with exact quotes.",
         "long_description": (
             "Finds parties, dates, money, duties, deadlines and defined terms in Word, PDF and "
-            "text contracts, and compares versions. It only reads, only in the folders you "
-            "choose, and connects to nothing itself. What Claude asks for from a contract does "
-            "become part of your conversation with Claude."
+            "text contracts, compares versions, and points out risks and gaps. It only reads, "
+            "only in the folders you choose, and connects to nothing itself. What Claude asks "
+            "for from a contract does become part of your conversation with Claude."
         ),
         "author": {"name": "The authors of the package"},
         "license": "MIT",
@@ -97,7 +98,7 @@ def manifest() -> dict[str, Any]:
 def make(output: Path) -> None:
     """Write the bundle."""
     package = (p for p in (ROOT / "lexnext").rglob("*") if p.is_file())
-    files = sorted(p for p in package if "__pycache__" not in p.parts)
+    files = sorted(p for p in package if "__pycache__" not in p.parts and UNUSED not in p.parents)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
 
         def add(name: str, data: bytes) -> None:

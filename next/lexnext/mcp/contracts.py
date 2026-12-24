@@ -13,6 +13,7 @@ from lexnext import Document, ExtractionResult, extract, open_document
 from lexnext.compare import Comparison, compare
 from lexnext.extractors.terms import Analysis, analyze
 from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
+from lexnext.review import Review, review
 from lexnext.search import ClauseSearch
 from lexnext.structure.outline import is_one_of, outline
 
@@ -83,6 +84,11 @@ class Contract:
     def terms(self) -> Analysis:
         """Defined terms and references."""
         return analyze(self.document)
+
+    @cached_property
+    def review(self) -> Review:
+        """What is worth a second look."""
+        return review(self.result)
 
     @cached_property
     def search(self) -> ClauseSearch:

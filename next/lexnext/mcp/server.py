@@ -23,7 +23,7 @@ NAME: Final = "lexnext-contracts"
 INSTRUCTIONS: Final = """\
 Reads contracts (Word, PDF, text) in folders the person chose on their own computer. Use it for \
 any question about those contracts: parties, dates, money, duties, deadlines, defined terms, \
-differences between versions. It only reads, and only in those folders.
+risks and gaps, differences between versions. It only reads, and only in those folders.
 
 How to work: list_contracts, then open_contract for an overview. For a question, find_clauses or \
 find_duties, then read_clause for the full words. Before you answer, pass the words you quote to \
@@ -261,6 +261,16 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
             offset,
             limit,
         )
+
+    @tool("Review a contract")
+    def review_contract(contract: Name, offset: Offset = 0, limit: Limit = 40) -> Item:
+        """Point out what is worth a second look: contradictions, one-sided terms, traps, gaps.
+
+        "points" is what to read first. "doubtful" may well be nothing, so keep the two apart, and
+        read the clause before you rely on either. "not_checked" says what was left out. This is no
+        legal advice, and an empty list does not mean that the contract is fine: say so.
+        """
+        return tools.review_contract(contract, offset, limit)
 
     @tool("Compare two versions")
     def compare_versions(
