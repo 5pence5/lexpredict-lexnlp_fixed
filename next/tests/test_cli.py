@@ -92,7 +92,7 @@ def test_wrong_arguments(cli, tmp_path):
 
 
 def test_list(cli):
-    assert cli("--list")[1].split() == ["ref", "en", "t.ref"]
+    assert cli("--list")[1].split() == ["ref", "en"]
 
 
 def test_as_a_module(tmp_path):
@@ -104,6 +104,70 @@ def test_as_a_module(tmp_path):
     )
     assert json.loads(done.stdout)["locale"] == "en"
     assert done.returncode == 0
+
+
+def test_many_sub_kinds_take_one_entry(monkeypatch, capsys):
+    names = [f"clause.type{number}" for number in range(20)]
+    fake = engine(*(finder(f"t.{name}", "x", kind=name, locale="en") for name in names))
+    monkeypatch.setattr("lexnext.core.api._default", fake)
+    assert main(["--list"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("clause.<type>")
+    assert "type19" in out
+    assert len(out.splitlines()) < 5
+
+
+def test_summary(cli, tmp_path, monkeypatch):
+    monkeypatch.setattr("lexnext.core.api._default", None)
+    (tmp_path / "a.txt").write_text("The Buyer shall pay the Supplier £500.", encoding="utf-8")
+    status, out, err = cli("a.txt", "-f", "summary", "-l", "en-GB")
+    assert (status, err) == (0, "")
+    assert "Must\n  The Buyer shall pay the Supplier £500" in out
+
+
+def test_a_missing_pdf_package_stops_only_that_file(cli, tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "pypdfium2", None)
+    (tmp_path / "a.pdf").write_bytes(b"%PDF-")
+    (tmp_path / "b.txt").write_text(ENGLISH)
+    status, out, err = cli("a.pdf", "b.txt", "-w", "1")
+    assert status == 1
+    assert "REF-1" in out
+    assert 'pip install "pypdfium2' in err
+
+
+def test_text_in_an_older_encoding(cli, tmp_path):
+    (tmp_path / "a.txt").write_bytes((ENGLISH + "It is “£5”.").encode("cp1252"))
+    assert "try the encoding 'cp1252'" in cli("a.txt")[2]
+    assert cli("a.txt", "--encoding", "cp1252")[0] == 0
+    (tmp_path / "b.txt").write_text(ENGLISH, encoding="utf-16")
+    assert "try the encoding 'utf-16'" in cli("b.txt")[2]
+    assert "REF-1" in cli("b.txt", "--encoding", "utf-16")[1]
+    assert "unknown encoding" in cli("b.txt", "--encoding", "nonsense")[2]
+
+
+def test_old_word_files_get_advice(cli, tmp_path):
+    (tmp_path / "a.doc").write_bytes(b"old")
+    assert "save it as .docx" in cli("a.doc")[2]
+
+
+def test_a_csv_file_opens_in_excel(cli, tmp_path):
+    (tmp_path / "a.txt").write_text(ENGLISH + "£REF", encoding="utf-8")
+    cli("a.txt", "-f", "csv", "-o", "out.csv")
+    data = (tmp_path / "out.csv").read_bytes()
+    assert data.startswith(b"\xef\xbb\xbf")
+    assert "£REF" in data.decode("utf-8-sig")
+    assert not cli("a.txt", "-f", "csv")[1].startswith("\ufeff")
+
+
+def test_a_file_in_another_language_does_not_stop_the_folder(cli, tmp_path):
+    folder = tmp_path / "in"
+    folder.mkdir()
+    (folder / "a.txt").write_text("Le prix de la vente est et le lieu est sur le plan.")
+    (folder / "b.txt").write_text(ENGLISH)
+    status, out, err = cli("in", "-k", "ref", "-w", "1")
+    assert status == 1
+    assert "REF-1" in out
+    assert "a.txt: kind 'ref' is not available for locale 'fr'" in err
 
 
 def test_a_pdf_in_a_folder(cli, tmp_path):

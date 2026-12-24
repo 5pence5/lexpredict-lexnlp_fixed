@@ -8,6 +8,8 @@ import io
 import os
 import shutil
 import sys
+import textwrap
+from collections import Counter
 from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
 from typing import Any, Final, TextIO
@@ -20,6 +22,7 @@ from lexnext.core.result import ExtractionResult
 from lexnext.files import open_document, readable_suffixes
 
 NAME: Final = "lexnext"
+_MANY: Final = 12  # sub-kinds, before ``--list`` puts them together
 _COLUMNS: Final = (
     "file",
     "line",
@@ -33,6 +36,7 @@ _COLUMNS: Final = (
     "extractor",
 )
 _EPILOG: Final = f"""examples:
+  {NAME} contract.docx --format summary     a short overview, best to start with
   {NAME} contract.docx                      everything found, as a table
   {NAME} contract.txt --kinds money,date    only some kinds
   {NAME} contracts/ --format csv -o out.csv every readable file in a folder
@@ -58,7 +62,16 @@ def _parser() -> argparse.ArgumentParser:
         "-l", "--locale", help="language, such as en or en-GB (default: worked out from the text)"
     )
     parser.add_argument(
-        "-f", "--format", choices=("table", "json", "jsonl", "csv"), default="table", help="output"
+        "-f",
+        "--format",
+        choices=("table", "summary", "json", "jsonl", "csv"),
+        default="table",
+        help="output (default: table)",
+    )
+    parser.add_argument(
+        "--encoding",
+        default="utf-8",
+        help="how text files were saved, such as cp1252 for old Windows files (default: utf-8)",
     )
     parser.add_argument("-o", "--output", metavar="FILE", help="write here instead of the screen")
     parser.add_argument(
@@ -108,17 +121,18 @@ class _Reporter:
             self.problem(where, f"{issue.message}{who}")
 
 
-def _documents(paths: Sequence[str], reporter: _Reporter) -> Iterator[Document]:
+def _documents(paths: Sequence[str], encoding: str, reporter: _Reporter) -> Iterator[Document]:
     if list(paths) == ["-"]:
-        text = sys.stdin.buffer.read().decode("utf-8-sig")
+        used = "utf-8-sig" if encoding == "utf-8" else encoding
+        text = sys.stdin.buffer.read().decode(used)
         yield Document(text, "-")
         return
     for path in _files(paths):
         try:
-            yield open_document(path)
+            yield open_document(path, encoding=encoding)
         except OSError as error:
             reporter.problem(str(path), error.strerror or type(error).__name__)
-        except ValueError as error:
+        except (ValueError, ImportError) as error:  # the second: a package for PDF files
             reporter.problem(str(path), str(error))
 
 
@@ -203,6 +217,7 @@ class _Writer:
         self.out = out
         self.several = several
         self.count = 0
+        self.width = max(60, shutil.get_terminal_size((120, 24)).columns)
         self.table = csv.DictWriter(out, _COLUMNS, lineterminator="\n")
 
     def add(self, result: ExtractionResult) -> None:
@@ -217,6 +232,12 @@ class _Writer:
                 self.table.writeheader()
             for row in _rows(result):
                 self.table.writerow({k: _safe_cell(v) for k, v in row.items()})
+        elif self.style == "summary":
+            self.out.write("\n\n" if self.count else "")
+            if self.several:
+                name = _printable(result.document.source_id or "")
+                self.out.write(f"{name}\n{'=' * len(name)}\n\n")
+            self.out.write(lexnext.summarize(result).to_text(width=self.width) + "\n")
         else:
             self.out.write("\n" if self.count else "")
             _write_table(result, self.out, heading=self.several)
@@ -233,9 +254,26 @@ class _Writer:
 
 
 def _list(out: TextIO) -> None:
-    for item in lexnext.supported():
-        what = f"{item.kind} (link)" if item.is_relation else item.kind
-        out.write(f"{what:<32} {', '.join(item.locales):<16} {', '.join(item.extractor_ids)}\n")
+    items = lexnext.supported()
+    many = {
+        group
+        for group, count in Counter(i.kind.split(".")[0] for i in items if "." in i.kind).items()
+        if count > _MANY
+    }
+    for item in items:
+        if item.kind.split(".")[0] not in many or "." not in item.kind:
+            what = f"{item.kind} (link)" if item.is_relation else item.kind
+            out.write(f"{what:<32} {', '.join(item.locales)}\n")
+            continue
+        group = item.kind.split(".")[0]
+        # Each type of clause is a kind of its own. A line each would bury the rest.
+        many_kinds = [i for i in items if i.kind.startswith(group + ".")]
+        if item is many_kinds[0]:
+            names = ", ".join(i.kind.split(".", 1)[1] for i in many_kinds if not i.is_relation)
+            locales = sorted({locale for i in many_kinds for locale in i.locales})
+            out.write(f"{group + '.<type>':<32} {', '.join(locales)}\n")
+            out.write(textwrap.fill(names, 96, initial_indent="    ", subsequent_indent="    "))
+            out.write("\n")
 
 
 def _run(args: argparse.Namespace, out: TextIO) -> int:
@@ -247,7 +285,7 @@ def _run(args: argparse.Namespace, out: TextIO) -> int:
     if args.min_confidence is not None:
         options |= {"min_confidence": args.min_confidence, "on_uncalibrated": "drop"}
     writer = _Writer(args.format, out, several=several)
-    documents = _documents(args.paths, reporter)
+    documents = _documents(args.paths, args.encoding, reporter)
     workers = args.workers if several else 1
     for result in lexnext.extract_many(documents, workers=workers, timeout=args.timeout, **options):
         where = result.document.source_id or "-"
@@ -272,7 +310,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
             parser.error("give at least one file or folder, or - for standard input")
         if args.output is None:
             return _run(args, sys.stdout)
-        with Path(args.output).open("w", encoding="utf-8", newline="") as out:
+        # Excel shows "£" in a CSV file as "Â£" unless the file starts with this mark.
+        encoding = "utf-8-sig" if args.format == "csv" else "utf-8"
+        with Path(args.output).open("w", encoding=encoding, newline="") as out:
             return _run(args, out)
     except BrokenPipeError:
         # The reader, such as ``head``, has seen enough.

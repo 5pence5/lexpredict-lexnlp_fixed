@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from lexnext import ExtractionResult, UnknownKindError, UnknownLanguageError, extract, extract_many
@@ -56,3 +58,12 @@ def test_batches_without_a_locale():
         results = list(extract_many(texts, workers=workers, **options))
         assert [r.locale for r in results] == ["en", None, "de"]
         assert results[1].issues[0].code == "language_unknown"
+
+
+def test_a_file_name_in_place_of_text_is_noticed():
+    with pytest.raises(UnknownLanguageError, match="open_document"):
+        extract("contracts/supply.docx")
+    result = extract("contracts/supply.docx", locale="en")
+    assert [issue.code for issue in result.issues] == ["looks_like_a_path"]
+    with pytest.raises(TypeError, match="open_document"):
+        extract(Path("supply.docx"))
