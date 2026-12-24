@@ -36,8 +36,6 @@ _OPEN: Final = re.compile(
     r"(?:effective\s+date|date)\s+of\s+(?:cancell?ation|termination))\b",
     re.IGNORECASE,
 )
-_GOES_ON: Final = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
-_STOP: Final = re.compile(r"\.(?=\s)|\n\s*\n(?!\s*\()")
 _MONTH: Final = 27
 
 
@@ -68,10 +66,6 @@ def _long(item: Lasting) -> bool:
 def read_pointed_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
     """Return the end that a sentence states, when it is known to state one."""
     end = min(end, start + 1500)
-    if _GOES_ON.search(text, max(start, end - 12), end):
-        end = min(len(text), end + 400)  # a list whose next item is a sentence of its own
-        if stop := _STOP.search(text, max(start, end - 380), end):
-            end = stop.end()
     if (found := read_end(text, start, end, times)) and found.value.outcome != "event":
         return found
     words = text[start:end]

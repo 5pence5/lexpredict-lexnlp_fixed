@@ -96,6 +96,18 @@ def test_the_model_finds_an_end_that_the_rules_do_not(folder: Path):
     assert found.provenance.rule_id == "model-date"
 
 
+@pytest.mark.parametrize("gap", ["\n", "\n\n"])
+@pytest.mark.parametrize("tail", ["", PLAIN * 10])
+def test_a_date_on_the_next_line_is_not_displaced_by_a_later_payment(folder: Path, gap, tail):
+    words = f"The tenant's last day is:{gap}31 May 2023."
+    text = MADE + words + " Rent is due on 1 April 2024. " + tail
+    found = end(folder, text)
+    assert found.value.date == DateValue(2023, 5, 31)
+    assert found.text == words
+    (part,) = found.parts
+    assert text[part.start : part.end] == "31 May 2023"
+
+
 def test_the_rules_keep_what_they_find_when_the_model_sees_nothing(folder: Path):
     found = end(folder, MADE + PLAIN + RULED)
     assert found.value.date == DateValue(2021, 6, 30)
