@@ -4,6 +4,7 @@ import asyncio
 import importlib.util
 import json
 import logging
+import os
 import shutil
 import sys
 import zipfile
@@ -60,6 +61,28 @@ def test_over_standard_input_and_output(folder):
     assert refused.is_error
     assert "secret" not in refused.content[0].text
     assert wrong.is_error
+
+
+def test_a_file_name_that_is_not_utf8_does_not_stop_the_server(folder):
+    try:
+        with open(os.fsencode(folder) + b"/bad\xff.txt", "w") as file:
+            file.write("1. The Buyer shall pay $5 within 30 days.")
+    except OSError:
+        return  # macOS and Windows do not allow such a name
+
+    async def talk():
+        server = StdioServerParameters(
+            command=sys.executable, args=["-m", "lexnext.mcp", str(folder)], cwd=ROOT
+        )
+        async with Client(stdio_client(server)) as client:
+            listed = await client.call_tool("list_contracts", {})
+            opened = await client.call_tool("open_contract", {"contract": "bad\ufffd.txt"})
+            return listed, opened
+
+    listed, opened = asyncio.run(asyncio.wait_for(talk(), 60))
+    names = [item["contract"] for item in json.loads(listed.content[0].text)["items"]]
+    assert "bad\ufffd.txt" in names
+    assert json.loads(opened.content[0].text)["contract"] == "bad\ufffd.txt"
 
 
 def call(folder, name, arguments):

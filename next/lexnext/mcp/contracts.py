@@ -21,6 +21,9 @@ from .show import Item, cut, lean, one_line
 
 MOST_CHARACTERS: Final = 3_000_000
 _KEPT: Final = 8
+PDF_SECONDS: Final = 300
+"""For one PDF. Every other call waits that long."""
+PDF_PAGE_SECONDS: Final = 60
 _WORD: Final = re.compile(
     r"^(?:the\s+)?(?:clauses?|sections?|articles?|paragraphs?|paras?\.?|§+|no\.?)\s*", re.IGNORECASE
 )
@@ -150,6 +153,29 @@ class Contract:
         return None
 
 
+class PdfRefusedError(RefusedError):
+    """A PDF cannot be read, and trying again would not help."""
+
+
+def _open(path: Path) -> Document:
+    """Read a file. A PDF gets much less time than it would in a program of one's own."""
+    if path.suffix.lower() != ".pdf":
+        return open_document(path)
+    from lexnext.readers.pdf import (  # noqa: PLC0415 - only for this
+        Limits,
+        PdfMissingError,
+        PdfReadError,
+        read_pdf,
+    )
+
+    try:
+        return read_pdf(path, limits=Limits(seconds=PDF_SECONDS, page_seconds=PDF_PAGE_SECONDS))
+    except PdfMissingError as error:
+        raise RefusedError(str(error)) from None
+    except PdfReadError as error:
+        raise PdfRefusedError(str(error)) from None
+
+
 @final
 class Shelf:
     """Opens contracts from the allowed folders, and keeps the last few in memory.
@@ -162,6 +188,7 @@ class Shelf:
         self.folders: Final = folders
         self.locale: Final = locale
         self._kept: Final[OrderedDict[tuple[Path, int, int], Contract]] = OrderedDict()
+        self._failed: Final[dict[tuple[Path, int, int], str]] = {}
 
     def get(self, name: str) -> Contract:
         """Return a contract, read again when the file has changed."""
@@ -170,7 +197,13 @@ class Shelf:
         key = (path, state.st_mtime_ns, state.st_size)
         if key not in self._kept:
             self._check_size(state.st_size)
-            document = self._fit(open_document(path))
+            if key in self._failed:  # it may have taken minutes, so do not try again
+                raise RefusedError(self._failed[key])
+            try:
+                document = self._fit(_open(path))
+            except PdfRefusedError as error:
+                self._failed[key] = str(error)
+                raise
             self._keep(key, Contract(self.folders.name(path), document, self.locale))
         self._kept.move_to_end(key)
         return self._kept[key]

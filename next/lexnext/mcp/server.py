@@ -299,7 +299,9 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         """Check that quotes stand in the contract word for word, and get their clause and position.
 
         Do this before giving an answer that quotes. When one is not found, "closest" shows the
-        nearest passage. A quote that is found can still fail to support what you say.
+        nearest passage. "in pieces" means that the words around "..." come from different places:
+        do not present them as one sentence. "left_out" shows the words between. A quote that is
+        found can still fail to support what you say.
         """
         return tools.check_quotes(contract, quotes)
 

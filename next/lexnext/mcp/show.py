@@ -51,6 +51,13 @@ def one_line(text: str) -> str:
     return _SPACES.sub(" ", visible(text)).strip()
 
 
+def file_name(name: str) -> str:
+    """Return a file name with U+FFFD for each unseen character and each that is not UTF-8."""
+    return "".join(
+        "\ufffd" if c == "\u00ad" or (c.isspace() and c != " ") else c for c in visible(name)
+    )
+
+
 def paragraphs(text: str) -> str:
     """Return text with its line ends, but without wide gaps."""
     return _LINES.sub("\n\n", _IN_LINE.sub(" ", visible(text).replace("\r\n", "\n"))).strip()
@@ -86,8 +93,12 @@ def lean(**fields: Any) -> Item:
 
 
 def to_json(data: Any) -> str:
-    """Return compact JSON."""
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    """Return compact JSON that can always be sent.
+
+    Half a surrogate pair, as in a file name that is not UTF-8, would stop the whole server.
+    """
+    words = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return words.encode("utf-8", "replace").decode("utf-8")
 
 
 def page(items: Sequence[Item] | Iterable[Item], offset: int, limit: int) -> Item:

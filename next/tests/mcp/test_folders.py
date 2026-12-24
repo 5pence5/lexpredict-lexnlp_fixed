@@ -122,3 +122,22 @@ def test_several_folders(allowed, tmp_path):
     assert all(folders.name(folders.find(name)) == name for name in names)
     with pytest.raises(RefusedError, match="several files"):
         folders.find("a.txt")
+
+
+def test_names_with_unseen_characters_are_shown_and_found(allowed):
+    (allowed / "a\u202etxt.txt").write_text("one")
+    (allowed / "two\nlines.txt").write_text("two")
+    folders = Folders([allowed])
+    names = {folders.name(p) for p in folders.files()}
+    assert {"a\ufffdtxt.txt", "two\ufffdlines.txt"} <= names
+    assert folders.find("a\ufffdtxt.txt").read_text() == "one"
+    assert folders.find("two\ufffdlines.txt").read_text() == "two"
+    with pytest.raises(RefusedError, match="no contract"):
+        folders.find("../\ufffd.txt")
+
+
+def test_names_that_look_the_same_are_refused(allowed):
+    (allowed / "a\u202e.txt").write_text("one")
+    (allowed / "a\ufffd.txt").write_text("two")
+    with pytest.raises(RefusedError, match="look the same"):
+        Folders([allowed]).find("a\ufffd.txt")

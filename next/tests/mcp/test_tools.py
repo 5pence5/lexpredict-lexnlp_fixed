@@ -10,7 +10,8 @@ import pytest
 
 from lexnext.core.model import Issue
 from lexnext.mcp import Folders, RefusedError, Toolbox
-from lexnext.mcp.show import BUDGET, one_line, page, visible
+from lexnext.mcp.show import BUDGET, one_line, page, to_json, visible
+from lexnext.readers.pdf import PdfReadError
 
 from ..readers.pdf.makepdf import paragraph, pdf
 from ..readers.word.build import deleted, docx, inserted, para, run
@@ -259,6 +260,50 @@ def test_checking_quotes(tools):
         tools.check_quotes(UK, [])
 
 
+def test_pieces_from_different_clauses_are_no_passage(tools):
+    joined, listed, close = tools.check_quotes(
+        UK,
+        [
+            "The Customer shall pay ... £250,000",
+            "The Supplier shall: ... comply with the Data Protection Act 2018",
+            # "The Supplier" also stands much earlier. The closest one counts.
+            "The Supplier ... unless the Customer agrees in writing",
+        ],
+    )["items"]
+    assert joined["found"] == "in pieces"
+    assert "not one passage" in joined["warning"]
+    assert joined["clause"] == "3.1, 4.2"
+    assert "within 30 days" in joined["left_out"][0]
+    assert listed["found"] is True
+    assert "reasonable skill" in listed["left_out"][0]
+    assert close["found"] is True
+    assert close["clause"] == "2.3"
+    assert close["left_out"] == ["shall not assign this Agreement"]
+
+
+def test_far_pieces_without_clause_numbers_are_no_passage(tools, folder):
+    middle = "The parties met many times and spoke about the goods. " * 20
+    (folder / "letter.txt").write_text(f"We shall pay. {middle} Nothing is due.", encoding="utf-8")
+    (item,) = tools.check_quotes("letter.txt", ["We shall ... Nothing is due"])["items"]
+    assert item["found"] == "in pieces"
+
+
+def test_a_slow_pdf_is_stopped_and_not_tried_again(tools, folder, monkeypatch):
+    tried = []
+
+    def slow(path, *, limits):
+        tried.append(limits.seconds)
+        raise PdfReadError("pdf.too_slow", "reading the file took longer than the limit")
+
+    monkeypatch.setattr("lexnext.readers.pdf.read_pdf", slow)
+    (folder / "slow.pdf").write_bytes(b"%PDF-1.7")
+    for _ in range(2):
+        with pytest.raises(RefusedError, match="longer than the limit"):
+            tools.open_contract("slow.pdf")
+    assert len(tried) == 1
+    assert tried[0] <= 300
+
+
 def test_a_changed_file_is_read_again(tools, folder):
     before = tools.open_contract(UK)["version"]
     path = folder / UK
@@ -298,6 +343,10 @@ def test_characters_nobody_sees_are_shown(tools, folder):
 )
 def test_blank_characters_that_unicode_calls_letters_are_shown(code):
     assert visible(f"pay{chr(code)}now") == "pay\ufffdnow"
+
+
+def test_an_answer_can_always_be_sent():
+    assert to_json({"a": "x\udcffy"}).encode("utf-8")
 
 
 def test_warnings_about_unseen_text_come_first(tools, monkeypatch):
