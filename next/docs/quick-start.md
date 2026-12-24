@@ -159,18 +159,19 @@ A final test ran once, on 31 contracts that had been kept back. **AI wrote the l
 
 So check parties, time limits and duties in the text. [Optional models](models.md) find more of these three.
 
-"At a glance" was tried once on 89 other contracts from US filings, which nobody had worked on. Half were picked because they speak of renewal. **Here too AI wrote the answers and no person has checked them.**
+"At a glance" was tried once on 90 other contracts from US filings, which nobody had worked on. Half were picked because they speak of renewal. **Here too AI wrote the answers and no person has checked them.**
 
 | | Contracts that say it | Right | Partly | Wrong | Missed | Shown, but the contract says nothing |
 |---|--:|--:|--:|--:|--:|--:|
-| Title | 89 | 57 | 21 | 1 | 10 | 0 |
-| Governing law | 65 | 59 | 3 | 0 | 3 | 0 |
-| When it ends | 56 | 28 | 1 | 5 | 22 | 1 |
-| Whether it renews | 26 | 16 | 5 | 0 | 5 | 4 |
-| How long before the end to give notice | 17 | 11 | 0 | 2 | 4 | 2 |
-| Last day to give that notice | 10 | 5 | 0 | 1 | 4 | 1 |
+| Title | 90 | 57 | 22 | 4 | 7 | 0 |
+| Governing law | 71 | 64 | 3 | 0 | 4 | 3 |
+| When it ends | 56 | 35 | 6 | 5 | 10 | 4 |
+| When it ends, with an [optional model](models.md) that is not published yet | 56 | 42 | 7 | 4 | 3 | 7 |
+| Whether it renews | 30 | 18 | 6 | 1 | 5 | 6 |
+| How long before the end to give notice | 19 | 15 | 0 | 0 | 4 | 1 |
+| Last day to give that notice | 16 | 9 | 0 | 0 | 7 | 1 |
 
-"Partly" is a title cut short, or a detail that is missing or wrong, such as the length of a renewal. The end is the line to look up yourself: two contracts in five that state an end show none here. **Never rely on the last day for notice without reading the clause.**
+"Partly" is a title cut short, or a detail that is missing or wrong, such as the length of a renewal. The end is the line to look up yourself. On two earlier sets of the same kind, versions much like this one got it right in only 28 and 29 of 56 contracts, so expect about half. **Never rely on the last day for notice without reading the clause.**
 
 ## If something goes wrong
 
