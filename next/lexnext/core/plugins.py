@@ -22,7 +22,10 @@ def check_locale(locale: str) -> str:
         raise TypeError("locale must be str")
     if not _LOCALE.fullmatch(locale):
         raise ValueError("locale must be a BCP 47 tag such as 'en' or 'en-GB'")
-    return locale.lower()
+    lowered = locale.lower()
+    if lowered.endswith("-uk"):
+        raise ValueError(f"the country code of the United Kingdom is GB: use '{locale[:-2]}GB'")
+    return lowered
 
 
 def _check_common(

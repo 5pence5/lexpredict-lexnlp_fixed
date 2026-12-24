@@ -1,5 +1,6 @@
 # Command line
 
+    lexnext contract.docx --format summary     a short overview, best to start with
     lexnext contract.docx                      everything found, as a table
     lexnext contract.txt --kinds money,date    only some kinds
     lexnext contracts/ --format csv -o out.csv every readable file in a folder
@@ -9,11 +10,16 @@
 Without installing, use `python -m lexnext`.
 
 - **Positions** in the table are line and column. CSV and JSON also have the exact start and end.
-- **`--format`** is `table`, `json`, `jsonl` (one document per line) or `csv`.
+- **`--format`** is `table`, `summary`, `json`, `jsonl` (one document per line) or `csv`.
+- **`-o out.csv`** writes to a file. The ending `.csv`, `.json` or `.jsonl` sets the format if you do not. A CSV file is one that Excel opens with "£" and "é" intact. To read it in Python, use `encoding="utf-8-sig"`.
+- **`--encoding cp1252`** reads text files that older Windows programs saved.
+- **`--models folder`** also uses the [small models](models.md#the-small-models-made-for-this-package) in a folder.
 - **`--min-confidence 0.9`** keeps only results with a measured confidence of at least that.
 - **`--timeout 30`** gives up on a document after 30 seconds and carries on with the next.
 - **Problems** go to standard error, so they never mix with the results.
 - **Exit status** is 0 when all went well, 1 when some file could not be read or fully processed, and 2 for wrong arguments.
+
+In a folder, a file that cannot be read, or is in a language that nothing here reads, is named on standard error. The others still go through.
 
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
 
@@ -22,3 +28,15 @@ CSV cells that a spreadsheet could take for a formula start with an apostrophe.
     python -m lexnext.portfolio contracts/ -o contracts.xlsx
 
 This gives one row for each contract, the words behind each value, and a calendar file of coming dates. See [its guide](../lexnext/portfolio/README.md).
+
+## Compare two versions
+
+    python -m lexnext.compare old.docx new.docx --format html -o report.html
+
+`--party Buyer` puts what is worse for the Buyer first. [More](../lexnext/compare/README.md)
+
+## Ask a question
+
+    python -m lexnext.ai contract.docx "Who pays for delivery?" --ollama gemma4:e4b-it-qat
+
+This needs [a model on your computer](models.md#ask-questions-in-your-own-words).
