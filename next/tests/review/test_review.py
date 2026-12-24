@@ -301,6 +301,33 @@ def test_an_award_of_shares_is_not_missing_trade_terms():
     assert not found_here.of("missing_clause")
 
 
+@pytest.mark.parametrize(
+    ("stop", "title"),
+    [
+        (
+            "gives notice of non-renewal at least 90 days before the end of the current term",
+            "Renews by itself for 1 year at a time unless someone gives notice 90 days before "
+            "the end.",
+        ),
+        ("gives notice", "Renews by itself for 1 year at a time."),
+    ],
+)
+def test_the_length_of_a_renewal_is_not_its_notice(stop, title):
+    (point,) = found(
+        "This Agreement renews automatically for successive periods of one year unless either "
+        f"party {stop}.",
+        "renewal",
+    )
+    assert point.title == title
+
+
+def test_the_sort_of_contract_has_the_right_article():
+    text = "EMPLOYMENT AGREEMENT\n\n" + "1. The Employee shall work with care.\n\n" * 300
+    points = review(text).of("missing_clause")
+    assert points
+    assert all(p.why.startswith("An employment contract") for p in points)
+
+
 def test_a_filing_label_does_not_make_the_contract_an_attachment():
     text = f"Exhibit 10.22\n\n{HEAD}1. The Supplier may terminate this Agreement at will.\n"
     assert review(text).of("termination_one_sided")

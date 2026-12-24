@@ -83,7 +83,9 @@ _A_TERM: Final = rx(
     r"\W*(?:additional\s+|successive\s+|renewal\s+|extension\s+)*(?:terms?"
     r"|periods?|basis|extensions?|renewals?|each|thereafter)\b"
 )
-_AGAIN: Final = rx(r"\b(?:terms?|periods?|basis|extensions?|renewals?)\b|\beach\b")
+_AGAIN: Final = rx(
+    r"\b(?:terms?|periods?|basis|extensions?|renewals?)\b|\beach\b|\bat\s+a\s+time\b"
+)
 
 
 def renewal(contract: Contract) -> Iterator[Point]:
@@ -146,6 +148,8 @@ def _notice(contract: Contract, sentence: Sentence) -> DurationValue | None:
     """Return how long before the end notice must be given."""
     for start, end, value in lengths(contract, sentence.start, sentence.end):
         after = contract.text[end : min(sentence.end, end + 60)]
+        # "periods of one year unless a party gives notice": the notice has a length of its own.
+        after = re.split(r"\b(?:unless|provided|except)\b", after, maxsplit=1, flags=re.I)[0]
         before = contract.text[max(sentence.start, start - 200) : start]
         if _A_TERM.match(after):
             continue  # "for one (1) year periods, unless notice is given ..."

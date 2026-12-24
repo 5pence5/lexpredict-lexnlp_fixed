@@ -448,6 +448,7 @@ def usual_clauses(contract: Contract, kind: Kind | None) -> tuple[list[Point], l
         if e.kind != "clause.unknown"
     }
     out = []
+    article = "An" if kind.name[0] in "aeiou" else "A"
     for name in kind.usual:
         usual = _USUAL[name]
         by_type, by_words = types & set(usual.types), usual.words.search(contract.text)
@@ -458,7 +459,7 @@ def usual_clauses(contract: Contract, kind: Kind | None) -> tuple[list[Point], l
                 check="missing_clause",
                 group="gap",
                 title=f"No {usual.name} was found.",
-                why=f"A {kind.name} usually has one. {usual.why}",
+                why=f"{article} {kind.name} usually has one. {usual.why}",
                 sure=not by_type,
                 weight=usual.weight,
             )
