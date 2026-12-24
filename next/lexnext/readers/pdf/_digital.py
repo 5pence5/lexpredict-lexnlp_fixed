@@ -33,12 +33,21 @@ _LIGATURES = str.maketrans(
 )
 
 
+_TINY: Final = 1.5
+"""Letters lower than this, in points, cannot be read on paper."""
+_CONTRAST: Final = 25
+"""Of 255. With less than this between its lightest and darkest point, a letter is not seen."""
+_MOST_LOOKED_AT: Final = 5000
+
+
 @dataclass(slots=True)
 class _Style:
     bold: bool
     italic: bool
     hidden: bool
     angle: int
+    pale: bool = False
+    """Whether it may be impossible to see: not drawn, see-through or nearly white."""
 
 
 @dataclass(slots=True)
@@ -74,6 +83,8 @@ class PageFacts:
     """Whether the page has more objects than were looked at."""
     covered: bool = False
     """Whether a picture lies on top of all text, as in some scans with an OCR layer."""
+    unseen: int = 0
+    """How many letters are in the text although a person cannot see them on the page."""
 
 
 def display_map(raw: Any, page: Any, width: float, height: float) -> Affine:
@@ -127,6 +138,7 @@ def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
         shown = display_map(raw, page.raw, width, height)
         chars = _read_chars(raw, page.raw, shown, Box(0, 0, width, height))
         rules, image_area, covered, drawings, seen = _read_objects(raw, page.raw, shown)
+        unseen = _count_unseen(page, chars, width, height)
     finally:
         page.close()
 
@@ -155,6 +167,7 @@ def read_digital(document: Any, index: int) -> tuple[Page, PageFacts]:
         > 0.02 * total,
         cut_short=seen >= _MAX_OBJECTS,
         covered=covered and image_area > 0.9 * width * height,
+        unseen=unseen,
     )
     if facts.covered or (facts.image_share > 0.5 and facts.hidden_share > 0.5):
         out.source = "text-layer"
@@ -282,7 +295,42 @@ def _read_style(raw: Any, handle: Any, angle: int) -> _Style:
     plain = any(k in name for k in ("regular", "roman", "light", "book", "medium"))
     bold = named or mode == 2 or (weight >= 650 and not plain)
     italic = slant.value != 0 or "italic" in name or "oblique" in name
-    return _Style(bold, italic, mode == 3, angle)
+    return _Style(bold, italic, mode == 3, angle, mode in {3, 7} or _is_pale(raw, handle))
+
+
+def _is_pale(raw: Any, handle: Any) -> bool:
+    red, green, blue, alpha = (ctypes.c_uint() for _ in range(4))
+    if not raw.FPDFPageObj_GetFillColor(handle, red, green, blue, alpha):
+        return False
+    return alpha.value < 40 or min(red.value, green.value, blue.value) > 215
+
+
+def _count_unseen(page: Any, chars: list[_Char], width: float, height: float) -> int:
+    """Count the letters that leave no mark on the page, such as white ones on white paper.
+
+    Pale letters on a dark ground can be read, so the page is drawn and looked at. That is
+    done only where some letters are pale or tiny.
+    """
+    doubtful = [
+        c for c in chars if c.text.isalnum() and (c.style.pale or c.box.y1 - c.box.y0 < _TINY)
+    ][:_MOST_LOOKED_AT]
+    if not doubtful:
+        return 0
+    scale = min(2.0, 3000 / max(width, height, 1.0))
+    bitmap = page.render(scale=scale, grayscale=True)
+    try:
+        ink, line, wide, high = bytes(bitmap.buffer), bitmap.stride, bitmap.width, bitmap.height
+        step = bitmap.n_channels
+    finally:
+        bitmap.close()
+
+    def is_seen(box: Box) -> bool:
+        left, right = max(0, int(box.x0 * scale)), min(wide, int(box.x1 * scale) + 1)
+        rows = range(max(0, int(box.y0 * scale)), min(high, int(box.y1 * scale) + 1))
+        around = b"".join(ink[y * line + left * step : y * line + right * step] for y in rows)
+        return bool(around) and max(around) - min(around) > _CONTRAST
+
+    return sum(c.box.y1 - c.box.y0 < _TINY or not is_seen(c.box) for c in doubtful)
 
 
 def _words(chars: list[_Char], page: int, *, stray: bool = False) -> list[Word]:
