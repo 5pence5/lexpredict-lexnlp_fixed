@@ -23,6 +23,7 @@ from .decide import LocalDecisions, by_deciding, sort_with
 from .facts import Amount, Clause, Deadline, Facts, Norm, Party, Reference, Term
 from .family import ContractFamily, Effect, build_family
 from .model import ContractGraph, Edge, Node, Span
+from .pick import FactPicker, PickedFact, choose_facts
 from .query import (
     Answer,
     Consequence,
@@ -56,6 +57,7 @@ __all__ = [
     "Edge",
     "Effect",
     "Excerpt",
+    "FactPicker",
     "Facts",
     "Instruction",
     "Judge",
@@ -66,6 +68,7 @@ __all__ = [
     "Norm",
     "Party",
     "Passage",
+    "PickedFact",
     "Query",
     "Quote",
     "Reference",
@@ -77,6 +80,7 @@ __all__ = [
     "by_asking",
     "by_deciding",
     "carry_facts",
+    "choose_facts",
     "consolidate",
     "cost_of_delay",
     "describe",

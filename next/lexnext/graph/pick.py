@@ -1,0 +1,572 @@
+# SPDX-License-Identifier: MIT
+"""Pick the passages and facts that answer an ordinary question. No model is used.
+
+A question is read for what it is after (:mod:`.wants`), and every sentence of the
+contract is scored by the words it shares with the question, by the signs of such an
+answer, and by the facts found in it. When nothing fits, nothing is returned.
+
+Example:
+    >>> from lexnext import extract
+    >>> from lexnext.graph import choose_facts
+    >>> text = "The Buyer shall pay each invoice within 30 days of receipt."
+    >>> found = choose_facts(extract(text), "How soon must we pay a bill?")
+    >>> found[0].text
+    'The Buyer shall pay each invoice within 30 days of receipt.'
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from bisect import bisect_right
+from collections import Counter
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from typing import Final, final
+
+from lexnext import ExtractionResult
+from lexnext.core.model import Extraction, Span
+from lexnext.extractors.terms import analyze
+from lexnext.search import ClauseSearch
+from lexnext.search.pieces import cut, place
+from lexnext.search.words import legal_words, terms
+
+from .topics import NEAR
+from .wants import (
+    BARRED,
+    BREACH,
+    DEFINED,
+    FAILS,
+    FORBIDS,
+    REMEDY,
+    SUBJECTS,
+    WANTS,
+    WHERE,
+    Subject,
+    Want,
+)
+from .words import STOP, stem
+
+type Fact = Extraction[object]
+
+# How much each sign is worth. Set by hand on practice questions; none is worth much alone.
+_FAILS_AT: Final = 0.12
+_REMEDY_IN: Final = 0.07
+_BOTH_IN: Final = 0.05
+_CONSEQUENCE: Final = 0.08
+_FORBIDS_IT: Final = 0.1
+_DUTY_IN: Final = 0.08
+_OPENS: Final = 0.2
+_SHARED: Final = 0.55
+_SEARCHED: Final = 0.35
+_SIGN: Final = 0.15
+_TYPED: Final = 0.1
+_TITLED: Final = 0.12
+_NEAR_WORD: Final = 0.6
+_IN_TITLE: Final = 0.6
+_NEAR_TITLE: Final = 0.4
+_OFF_SUBJECT: Final = 0.7
+_WHERE_SUBJECT: Final = 1.8
+_LEAST: Final = 0.6
+_LEAST_BESIDE: Final = 0.34
+_NEAR_BEST: Final = 0.45
+_LONG: Final = 700
+_HEADING: Final = 60
+_FITS: Final = 0.5
+_EARLY: Final = frozenset({"parties", "date"})
+_CAN_END: Final = re.compile(r"\b(?:notice|warning|who can|can (?:we|i|he|she|they))\b", re.I)
+_LETTERS: Final = re.compile(r"[A-Za-z]{2,}")
+_LONGEST_SAID: Final = 200
+_TOLD: Final = (
+    "party",
+    "term.definition",
+    "date.agreement",
+    "date.effective",
+    "prohibition",
+    "obligation",
+    "permission",
+    "deadline",
+    "payment.cap",
+    "payment.floor",
+    "money",
+    "percent",
+    "duration",
+    "recurrence",
+    "date",
+)
+_MEANS: Final = {"obligation": "duty of", "prohibition": "ban on", "permission": "right of"}
+_BLANK: Final = re.compile(
+    r"\[\s*(?:[·•●_.…\s-]*|(?:insert|date|enter|amount|number|name|address)\b[^\]]*)\]|_{3,}|…{2,}|\.{5,}",
+    re.IGNORECASE,
+)
+_ITEM: Final = re.compile(r"\(?[a-z0-9.]{1,7}[).\s]|[•●▪*-]\s")
+_WORD: Final = re.compile(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.]*")  # noqa: RUF001
+_STOPS: Final = re.compile(r"(?<=[.;!?])[\"”)]*\s+(?=[\"“(\[A-Z0-9])|\n\s*\n")
+_ABBREVIATED: Final = re.compile(
+    r"\b(?:No|Nos|Inc|Ltd|Co|Corp|Mr|Mrs|Ms|Dr|St|v|Art|Sec|Sch|para|cl|U\.S|e\.g|i\.e|[A-Z])\.$"
+)
+_WEAK: Final = frozenset(
+    terms(
+        "no not neither within day days amount sum party parties order due return may other limit rate"  # noqa: E501
+    )
+)
+_FILLER: Final = frozenset(
+    stem(w)
+    for w in (  # noqa: SIM905 - easier to read than a list
+        "we us our ours they them their i me my he him his she her it its you your one ones "
+        "what who whom whose when where which why how much many long soon often does do did done "
+        "is are was were be been can could may might must shall should will would have has had "
+        "get gets got getting give given go goes going let lets make makes made take takes need "
+        "needs want wants happen happens happened thing things say says said tell tells talk "
+        "agreement contract document deal party parties clause section part bit anything something "
+        "someone anyone somebody else other others side sides either both each also just still "
+        "ever already about under over into onto out up off down back if then than so too very "
+        "any all some no not n't without before after during while until once here there this that "
+        "these those allowed able supposed actually really exactly there's we've we're i'm i've "
+        "it's what's who's where's he's they're don't doesn't didn't can't won't isn't aren't "
+        "haven't hasn't couldn't wouldn't cover covers deal deals account set put"
+    ).split()
+)
+
+
+@dataclass(frozen=True, slots=True)
+class PickedFact:
+    """A passage picked for a question, and what was found in it."""
+
+    kind: str
+    """What it was picked as: a want such as "late" or "breach", or the kind of its duty."""
+    start: int
+    end: int
+    text: str
+    """The words of the contract, unchanged."""
+    says: str
+    """The facts in the passage in one plain line, or an empty string."""
+    clause: str | None
+    """The number of the clause it stands in."""
+    score: float
+    """For comparing picks of one question. It is not a probability."""
+
+
+@dataclass(slots=True)
+class _Sentence:
+    span: Span
+    text: str
+    plain: str
+    """The text with single spaces."""
+    piece: int
+    path: str
+    clause: str | None
+    words: frozenset[str]
+    title: frozenset[str]
+    facts: list[Fact]
+    first: bool = False
+    """Whether it opens a top-level clause."""
+    types: frozenset[str] = frozenset()
+
+
+@final
+class FactPicker:
+    """Answers questions about one contract. Reading it is done once."""
+
+    def __init__(self, result: ExtractionResult) -> None:
+        """Take what ``extract()`` returned for the contract."""
+        self._result: Final = result
+        self._text: Final = result.document.text
+        self._search: Final = ClauseSearch(keep=1)
+        self._sentences: Final = _read(result)
+        count = Counter(w for s in self._sentences for w in s.words)
+        self._total: Final = len(self._sentences) or 1
+        self._count: Final = count
+        self._names: Final = _names(result)
+        self._terms: Final = _defined(result)
+
+    def choose(self, question: str, *, most: int = 5) -> tuple[PickedFact, ...]:
+        """Return the passages that answer ``question``, best first, at most ``most``.
+
+        Empty means that nothing fits. It does not prove that the contract is silent.
+        """
+        if most < 1:
+            raise ValueError("most must be at least 1")
+        ask = _Question.read(question, self._names, self._terms)
+        if not self._sentences:
+            return ()
+        ranked = self._rank(ask)
+        out: list[PickedFact] = []
+        best = ranked[0][0] if ranked else 0.0
+        if best < _LEAST:
+            return ()
+        for score, index, kind in ranked:
+            if score < _NEAR_BEST * best or len(out) >= most:
+                break
+            s = self._sentences[index]
+            span = self._whole(index)
+            if any(p.start <= span.start and span.end <= p.end for p in out):
+                continue
+            out.append(
+                PickedFact(
+                    kind=kind,
+                    start=span.start,
+                    end=span.end,
+                    text=self._text[span.start : span.end],
+                    says=_says(self._text[span.start : span.end], self._facts(index, span)),
+                    clause=s.clause,
+                    score=round(score, 4),
+                )
+            )
+        return tuple(out)
+
+    def _facts(self, index: int, span: Span) -> list[Fact]:
+        """The facts of a sentence and of the lines that finish it, each once."""  # noqa: D401
+        found: dict[tuple[str, int, int], Fact] = {}
+        for s in self._sentences[index:]:
+            if s.span.start >= span.end:
+                break
+            for f in s.facts:
+                # A duty that spans a list belongs to the items that its own words are in.
+                action = next((p for p in f.parts if p.role == "action"), None)
+                if action is None or (action.start < span.end and span.start < action.end):
+                    found[f.kind, f.start, f.end] = f
+        return list(found.values())
+
+    def _whole(self, index: int) -> Span:
+        """The sentence with the lines that finish it, such as the items after a colon."""  # noqa: D401
+        first = self._sentences[index].span
+        end = first.end
+        opened = self._text[:end].rstrip().endswith((":", "—", "–"))  # noqa: RUF001
+        for s in self._sentences[index + 1 :]:
+            if s.first or s.span.end - first.start > _LONG:
+                break
+            last = self._text[first.start : end].rstrip()[-1:]
+            follows = s.text[:1].islower() or (opened and _ITEM.match(s.text))
+            if not (follows if last not in ".?!" or opened else False):
+                break
+            end = s.span.end
+        return Span(first.start, end)
+
+    # -- scoring ---------------------------------------------------------------
+
+    def _rarity(self, word: str) -> float:
+        n = self._count.get(word, 0)
+        return math.log(1 + (self._total - n + 0.5) / (n + 0.5))
+
+    def _rank(self, ask: _Question) -> list[tuple[float, int, str]]:
+        spans = [s.span for s in self._sentences]
+        near = self._search.scores(self._text, spans, ask.text)
+        top = max(near, default=0.0) or 1.0
+        shared = [self._shared(ask, s) for s in self._sentences]
+        out: list[tuple[float, int, str]] = []
+        for index, s in enumerate(self._sentences):
+            searched = near[index] / top
+            score, kind = self._score(ask, s, shared[index], searched)
+            if score >= _LEAST_BESIDE:
+                out.append((score, index, kind))
+        return sorted(out, key=lambda x: (-x[0], x[1]))
+
+    def _shared(self, ask: _Question, s: _Sentence) -> float:
+        """How much of what the question is about the sentence speaks of, 0 to 1."""
+        total = got = 0.0
+        for word, near in ask.words.items():
+            weight = self._rarity(word)
+            total += weight
+            if word in s.words:
+                got += weight
+            elif near & s.words:
+                got += _NEAR_WORD * weight
+            elif word in s.title:
+                got += _IN_TITLE * weight
+            elif near & s.title:
+                got += _NEAR_TITLE * weight
+        return got / total if total else 0.0
+
+    def _score(
+        self, ask: _Question, s: _Sentence, shared: float, searched: float
+    ) -> tuple[float, str]:
+        base = _SHARED * shared + _SEARCHED * searched
+        if ask.terms:
+            for fact in s.facts:
+                if fact.kind == "term.definition" and _term(fact) in ask.terms:
+                    at = fact.start - s.span.start
+                    return 1.6 - min(at, 400) / 1000 + 0.1 * shared, "definition"
+        if ask.wants:
+            fits = [(self._fit(want, s), want) for want in ask.wants]
+            fit, want = max(fits, key=lambda x: x[0])
+            if fit > 0:
+                return fit + 0.4 * base, want.name
+            return 0.0, ""
+        kind = _norm(s.facts)
+        if ask.subjects:
+            each = [self._treats(subject, s) for subject in ask.subjects]
+            treats = sum(each) / len(each)
+            base = base * (1 if treats else _OFF_SUBJECT) + treats * (
+                _WHERE_SUBJECT if ask.where else 1
+            )
+        if kind and not ask.where:
+            base += _DUTY_IN
+        if ask.actor and any(_acts(f, ask.actor) for f in s.facts):
+            base += _DUTY_IN
+        if ask.breach:
+            fails, remedy = bool(FAILS.search(s.plain)), bool(REMEDY.search(s.plain))
+            base += _FAILS_AT * fails + _REMEDY_IN * remedy + _BOTH_IN * (fails and remedy)
+            base += _CONSEQUENCE * any(f.kind == "consequence" for f in s.facts)
+        if ask.barred and FORBIDS.search(s.plain):
+            base += _FORBIDS_IT
+        if ask.where and s.first:
+            base += _OPENS
+        return base, kind or "passage"
+
+    def _treats(self, subject: Subject, s: _Sentence) -> float:
+        sign = bool(subject.signs.search(s.plain))
+        typed = any(t in s.types for t in subject.types)
+        titled = bool(subject.signs.search(s.path))
+        return _SIGN * sign + _TYPED * typed + _TITLED * titled
+
+    def _fit(self, want: Want, s: _Sentence) -> float:
+        """How well a sentence shows that it holds what is wanted. 0 when it does not."""
+        sure = bool(want.sure.search(s.plain))
+        if not sure and not want.signs.search(s.plain):
+            return 0.0
+        kinds = {f.kind for f in s.facts} | s.types
+        support = sum(k in kinds for k in want.kinds)
+        score = 0.35 + 0.3 * sure + 0.1 * min(3, support)
+        if want.titles.search(s.path):
+            score += 0.1
+        if want.wrong.search(s.plain):
+            score -= 0.25
+        if want.name in _EARLY:
+            score += 0.3 * max(0.0, 1 - s.span.start / max(6000, 0.2 * len(self._text)))
+        return score if score >= _FITS else 0.0
+
+
+@dataclass(frozen=True, slots=True)
+class _Question:
+    text: str
+    words: dict[str, frozenset[str]]
+    wants: tuple[Want, ...]
+    subjects: tuple[Subject, ...]
+    actor: str | None
+    terms: frozenset[str]
+    breach: bool
+    barred: bool
+    where: bool
+
+    @classmethod
+    def read(
+        cls, text: str, names: dict[str, str], defined: dict[str, frozenset[str]]
+    ) -> _Question:
+        plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
+        words = {
+            stem(w): NEAR.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
+            for w in _words(plain)
+            if stem(w) not in _FILLER and len(w) > 1
+        }
+        wants = tuple(w for w in WANTS if w.asked.search(plain) and not w.unless.search(plain))
+        names_asked = {w.name for w in wants}
+        if "term" in names_asked and not _CAN_END.search(plain):
+            wants = tuple(w for w in wants if w.name != "notice")
+        found: set[str] = set()
+        if DEFINED.search(plain) and "parties" not in names_asked:
+            asked = frozenset(words)
+            fits = {n: t for n, t in defined.items() if t and t <= asked}
+            quoted = {q.lower() for q in re.findall(r"[\"“']([^\"”']{2,60})[\"”']", text)}
+            exact = {n for n in fits if n.lower() in quoted}
+            longest = max((len(t) for t in fits.values()), default=0)
+            found = exact or {n for n, t in fits.items() if len(t) == longest}
+        low = plain.lower()
+        actor = next((i for n, i in names.items() if re.search(rf"\b{re.escape(n)}\b", low)), None)
+        return cls(
+            text=plain,
+            words=words,
+            wants=() if found else wants,
+            subjects=tuple(s for s in SUBJECTS if s.asked.search(plain)),
+            actor=actor,
+            terms=frozenset(found),
+            breach=bool(BREACH.search(plain)),
+            barred=bool(BARRED.search(plain)),
+            where=bool(WHERE.search(plain)),
+        )
+
+
+def choose_facts(
+    result: ExtractionResult, question: str, *, most: int = 5
+) -> tuple[PickedFact, ...]:
+    """Pick the passages of a contract that answer one question, best first.
+
+    ``result`` is what ``extract()`` returned. For several questions about the same
+    contract, make one :class:`FactPicker` and call its ``choose``.
+    """
+    return FactPicker(result).choose(question, most=most)
+
+
+def _words(text: str) -> list[str]:
+    plain = (w.strip("'").lower().removesuffix("'s") for w in _WORD.findall(text))
+    return [w for w in plain if w not in STOP]
+
+
+def _stems(text: str) -> list[str]:
+    return [stem(w) for w in _words(text)]
+
+
+def _read(result: ExtractionResult) -> list[_Sentence]:
+    text = result.document.text
+    analysis = analyze(result.document)
+    pieces = place(text, analysis, cut(text, analysis))
+    labels = {clause.id: clause.full for clause in analysis.clauses}
+    numbered = sorted((clause.start, clause.full) for clause in analysis.clauses)
+    opens = {
+        p.span.start
+        for p, q in zip(pieces, (None, *pieces), strict=False)
+        if q is None or p.top != q.top
+    }
+    tops = {clause.start for clause in analysis.clauses if clause.parent is None}
+    out: list[_Sentence] = []
+    for number, piece in enumerate(pieces):
+        title = frozenset((*_stems(piece.path), *terms(piece.path)))
+        for span in _split(text, piece.span):
+            words = text[span.start : span.end]
+            if len(_LETTERS.findall(words)) < 2:  # page numbers, rules and empty lines
+                continue
+            out.append(
+                _Sentence(
+                    span=span,
+                    text=words,
+                    plain=" ".join(words.split()),
+                    piece=number,
+                    path=piece.path,
+                    clause=_after_heading(numbered, span) or labels.get(piece.clause or ""),
+                    words=frozenset((*_stems(words), *terms(words))),
+                    title=title,
+                    facts=[],
+                    first=span.start in opens or span.start in tops,
+                )
+            )
+    starts = [s.span.start for s in out]
+    types: dict[int, set[str]] = {}
+    for fact in result.extractions:
+        family = fact.kind.split(".")[0]
+        if family in {"finding", "mention"} or fact.kind in {"term.use", "clause.numbered"}:
+            continue
+        index = max(0, bisect_right(starts, fact.start) - 1)
+        while index < len(out) and out[index].span.start < fact.end:
+            if out[index].span.end > fact.start:
+                if family == "clause":
+                    types.setdefault(index, set()).add(fact.kind)
+                else:
+                    out[index].facts.append(fact)
+            index += 1
+    for index, kinds in types.items():
+        out[index].types = frozenset(kinds)
+    return out
+
+
+def _after_heading(numbered: Sequence[tuple[int, str]], span: Span) -> str | None:
+    """Return the sub-clause that starts right after a heading, as in "7. Term 7.1 This ..."."""
+    first = bisect_right(numbered, (span.start, "\uffff"))
+    for start, label in numbered[first : first + 1]:
+        if start < min(span.end, span.start + _HEADING):
+            return label
+    return None
+
+
+def _split(text: str, span: Span) -> Iterable[Span]:
+    start = span.start
+    for match in _STOPS.finditer(text, span.start, span.end):
+        closed = "\n" in match[0] and text[match.start() - 1] in ".;"
+        if match.start() - start < (8 if closed else 30) or _ABBREVIATED.search(
+            text, start, match.start()
+        ):
+            continue
+        yield Span(start, match.start())
+        start = match.end()
+    if start < span.end:
+        yield Span(start, span.end)
+
+
+def _names(result: ExtractionResult) -> dict[str, str]:
+    names: dict[str, str] = {}
+    for fact in result.extractions:
+        if fact.kind != "party":
+            continue
+        value = fact.value
+        name = str(getattr(value, "name", ""))
+        for way in (name, getattr(value, "role", None), *getattr(value, "aliases", ())):
+            if way and len(way) > 2:
+                names.setdefault(re.sub(r"^the\s+", "", str(way).lower()), name)
+    return names
+
+
+def _defined(result: ExtractionResult) -> dict[str, frozenset[str]]:
+    return {
+        _term(f): frozenset(_stems(_term(f)))
+        for f in result.extractions
+        if f.kind == "term.definition"
+    }
+
+
+def _term(fact: Fact) -> str:
+    return str(getattr(fact.value, "normalized", None) or fact.text)
+
+
+def _norm(facts: Sequence[Fact]) -> str:
+    for kind in ("prohibition", "obligation", "permission", "exemption", "consequence"):
+        if any(f.kind == kind for f in facts):
+            return kind
+    return ""
+
+
+def _acts(fact: Fact, name: str) -> bool:
+    who = getattr(fact.value, "actor", None)
+    return bool(who) and name.lower() in str(who).lower()
+
+
+def _says(text: str, facts: Iterable[Fact]) -> str:
+    """What the facts in a passage mean, in one short line."""  # noqa: D401
+    lines: dict[str, None] = {}
+    if _BLANK.search(text):
+        lines["left blank in this contract"] = None
+    order = {kind: number for number, kind in enumerate(_TOLD)}
+    told = (f for f in facts if f.kind in order)
+    for fact in sorted(told, key=lambda f: (order[f.kind], f.start)):
+        line = _tell(fact)
+        if fact.kind == "duration" and any(line in known for known in lines):
+            continue  # part of a time limit already told
+        if line and sum(map(len, lines)) + len(line) <= _LONGEST_SAID:
+            lines[line] = None
+    return "; ".join(lines)
+
+
+def _tell(fact: Fact) -> str:
+    value = fact.value
+    words = " ".join(fact.text.split())
+    match fact.kind:
+        case "party":
+            name, role = getattr(value, "name", None), getattr(value, "role", None)
+            called = [a for a in (role, *getattr(value, "aliases", ())) if a and a != name]
+            known = str(name) if name else "name left blank"
+            return f"party: {known}" + (f", called {_quoted(called[:3])}" if called else "")
+        case "obligation" | "prohibition" | "permission":
+            who = getattr(value, "actor", None)
+            return f"{_MEANS[fact.kind]} {who}" if who else ""
+        case "term.definition":
+            return f"defines {_quoted([_term(fact)])}"
+        case "date.agreement" | "date.effective":
+            what = "date of the contract" if fact.kind == "date.agreement" else "start date"
+            return f"{what}: {_iso(value) or words}"
+        case "date":
+            return f"date: {_iso(value) or words}"
+        case "payment.cap" | "payment.floor":
+            return f"{'at most' if fact.kind == 'payment.cap' else 'at least'} {words}"
+        case "deadline":
+            return f"time limit: {words}"
+        case _:
+            return words
+
+
+def _iso(value: object) -> str:
+    year, month, day = (getattr(value, part, None) for part in ("year", "month", "day"))
+    if not (isinstance(year, int) and isinstance(month, int) and isinstance(day, int)):
+        return ""
+    return f"{year:04}-{month:02}-{day:02}"
+
+
+def _quoted(names: Iterable[str]) -> str:
+    return " and ".join(f'"{name}"' for name in dict.fromkeys(names))
