@@ -167,3 +167,29 @@ class NonSolicitValue:
     """Whether it goes on after the contract, or somebody's part in it, has ended."""
     length: DurationValue | None = None
     """How long it lasts. When ``after_end`` is true, how long after the end."""
+
+
+@dataclass(frozen=True, slots=True)
+class ChangeOfControlValue:
+    """What happens when a party is sold, merges, or gets a new owner."""
+
+    effect: Literal["ends", "transfer", "allowed", "notice", "payment", "defined", "other"]
+    """``ends``: the contract ends, or somebody may end it. ``transfer``: it counts as a transfer
+    or needs consent. ``allowed``: the contract may pass to the new owner without consent.
+    ``notice``: the other side must be told. ``payment``: something falls due. ``defined``: the
+    sentence only says what the term means. ``other``: something else."""
+    scope: Literal["both", "one"]
+    """``both``: the rule is for every party. ``one``: it names only one side."""
+
+
+@dataclass(frozen=True, slots=True)
+class NoChallengeValue:
+    """A promise not to contest somebody's rights, or not to sue."""
+
+    form: Literal["contest", "sue", "release"]
+    """``contest``: not to dispute that rights are valid or whose they are. ``sue``: not to bring
+    a claim. ``release``: claims are given up."""
+    scope: Literal["both", "one"]
+    """``both``: it binds every party. ``one``: it names only one side."""
+    after_end: bool = False
+    """Whether it goes on after the contract has ended."""

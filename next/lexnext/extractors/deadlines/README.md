@@ -23,7 +23,7 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 | `period.event` | "during the Term", "until the Closing", "upon completion of the works": a time tied to an event with no amount. It is no deadline and `timeline` leaves it out. The value is an `EventPeriod` with `relation` `during`, `until`, `from`, `after` or `upon` |
 | `duration` | "thirty (30) days", "six to nine months", "1 year and 6 months" |
 | `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
-| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021". The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
+| `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021", and "14^(th) day of October, 2014", as raised letters come out of a web page. The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
 | `date.agreement` | The day the contract is made or dated: "THIS DEED is made on 17 December 2004", "entered into as of June 2, 2009". The attribute `effective` is true when it also starts that day. A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
 | `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
 | `calendar.roll` | "if it is not a Business Day, the next Business Day" |
