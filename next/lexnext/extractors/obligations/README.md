@@ -86,7 +86,7 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `3.0.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+The version ends in the first eight signs of the model's fingerprint, such as `3.1.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
 ### Which party it falls on
 
@@ -100,7 +100,7 @@ norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Othe
 
 - Where the text names one party, its words decide. Otherwise the network does.
 - "You" and "we" are the same party all through a contract, so all places where they are used are weighed together.
-- The parties come from the extractor in your registry that finds kind `party`, or else from the rules in `extractors/parties`. A party that was not found cannot be named here, so a better party reader helps.
+- The parties come from the extractor in your registry that finds kind `party`, or else from the rules in `extractors/parties`. If that gives fewer than two, the actors that the norms themselves name join the list, such as the hirer in "the hirer must". Any other party that was not found cannot be named here, so a better party reader helps.
 - `parties` is empty with the rules alone, and with a model folder that lacks the files `bearers.onnx` and `pairs.onnx`.
 
 ### Agreement with AI labels
@@ -117,7 +117,9 @@ No person has checked these labels, so none of this is accuracy.
 
 With the found list, 93% are right where the text names the party, and 63% where it had to be worked out. For 11% of the norms every party given is wrong, and for 5% none is given. The norms that were not found at all are not in these figures.
 
-**Norms, version 3.0.** The network that finds the norms was trained again with 124 more contracts. On one fifth of the 138 contracts the gain was small: F1 with the right kind went from 78.8 to 79.6, and exemptions did not improve. So the figures for version 2.0 below still say what to expect.
+The list of parties matters most. On 124 more varied contracts, such as treaties, letters, consent orders and council terms, the party rules often find nobody. There 55% of 3,363 found norms get exactly the labelled parties, and 85% when the labelled contracting parties are the list. The network was trained on these contracts, so expect less on new ones.
+
+**Norms, versions 3.0 and 3.1.** The network that finds the norms was trained again with 124 more contracts. On one fifth of the 138 contracts the gain was small: F1 with the right kind went from 78.8 to 79.6, and exemptions did not improve. So the figures for version 2.0 below still say what to expect.
 
 **Norms, version 2.0.** 35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
 

@@ -212,14 +212,21 @@ PTE|0|portuguese escudo
 SIT|2|slovenian tolar
 SKK|2|slovak koruna
 SLL|2|
+XEU|2|european currency unit,european unit of account
 VEF|2|bolivar fuerte
 ZWL|2|zimbabwe dollar
+"""
+
+# Pounds that ended before ISO 4217 began, so these codes are common usage and not ISO's.
+_BEFORE_ISO = """
+AUP|2|australian pound
+NZP|2|new zealand pound
 """
 
 
 def _load() -> dict[str, Currency]:
     table: dict[str, Currency] = {}
-    for block, historic in ((_ACTIVE, False), (_HISTORIC, True)):
+    for block, historic in ((_ACTIVE, False), (_HISTORIC, True), (_BEFORE_ISO, True)):
         for line in block.split("\n"):
             if line:
                 code, minor, names = line.split("|")
@@ -252,6 +259,8 @@ ALIASES = MappingProxyType(
         "Rs": "INR",
         "Rs.": "INR",
         "DM": "DEM",
+        "ECU": "XEU",
+        "ECUs": "XEU",
         "SFr": "CHF",
         "Fr": "CHF",
         "zł": "PLN",
@@ -302,6 +311,12 @@ DOLLAR_PREFIXES = MappingProxyType(
         "FJ": "FJD",
     }
 )
+
+# Letters beside a "£" that make it another country's pound: "£A 500" and "£NZ500".
+POUND_SUFFIXES = MappingProxyType({"A": "AUP", "NZ": "NZP", "IR": "IEP", "E": "EGP", "STG": "GBP"})
+
+# Letters that belong to a "$" even with a space between: "Can $500".
+SPACED_PREFIXES = word_set("US U.S. Can CAN Cdn CDN NZ HK")
 
 # "$" and "¥" are shared by several currencies, so the reader treats them as open until the
 # document settles them.

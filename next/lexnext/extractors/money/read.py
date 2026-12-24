@@ -20,6 +20,8 @@ from .currencies import (
     COMMON_CODES,
     CURRENCIES,
     DOLLAR_PREFIXES,
+    POUND_SUFFIXES,
+    SPACED_PREFIXES,
     SUBUNITS,
     SYMBOL_READINGS,
     WORD_LIKE_CODES,
@@ -362,6 +364,12 @@ _LIKE_MONEY = (
     r"(?:\d{1,3}(?:[,.\u00a0 ]\d{3})+(?!\d)|\d+[.,]\d\d(?!\d)|(?!(?:19|20)\d\d\b)\d{4,}"
     r"|\d+(?:\.\d+)?\s?(?:thousand|million|billion|trillion|[mk])\b)"
 )
+_EAST_AFRICA = re.compile(r"kenya|tanzania|uganda|\b(?:KES|TZS|UGX|Kshs?)\b", re.IGNORECASE)
+_AND_SHILLINGS = re.compile(r"\bpounds?,?\s+(?:and\s+)?[\w-]+\s+shillings?\b", re.IGNORECASE)
+_PENCE: dict[str, str | int]
+_PENCE = {"halfpenny": "0.5", "twopence": 2, "threepence": 3, "fourpence": 4, "fivepence": 5}
+_PENCE |= {"sixpence": 6, "sevenpence": 7, "eightpence": 8, "ninepence": 9, "tenpence": 10}
+_AFTER_BRACKET = {"thousand": 1000, "million": 1_000_000, "billion": 1_000_000_000}
 _PAID = r"\b(?i:fees?|prices?|pay|paid|payments?|sums?|amounts?|salary|rent|cost|costs|charges?)\b"
 
 
@@ -372,6 +380,7 @@ class Reader:
         self.text = text
         self.tokens = tokenize(text)
         self._lows = [token.low for token in self.tokens]
+        self._african: bool | None = None
         self._codes: dict[str, bool] = {}  # whether a rare code means money here
         self.dollar, self.dollar_basis = dollar, dollar_basis
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
@@ -379,6 +388,7 @@ class Reader:
             # "two thousand pounds" is money unless the document weighs something
             self.has_pounds = bool(_WRITTEN_POUNDS.search(text) and not _WEIGHTS.search(text))
         self.has_pounds = self.has_pounds or bool(_OLD_POUNDS.search(text))
+        self.has_pounds = self.has_pounds or bool(_AND_SHILLINGS.search(text))
         self.comma_decimal = bool(
             re.search(r"\d\.\d{3},\d\d(?!\d)|\d\.\d{3}\.\d{3}(?![\d.])", text)
         )
@@ -487,7 +497,10 @@ class Reader:
             return True
         if code not in self._codes:
             before = "" if code in WORD_LIKE_CODES else rf"|{_PAID}[^\n]{{0,30}}?\b{code}[ \t]\d"
-            shown = rf"\b{code}\s?{_LIKE_MONEY}|(?<![\w.,]){_LIKE_MONEY}\s?{code}\b{before}"
+            money = _LIKE_MONEY
+            if code == "MUR":  # "MUR 7887" is a case of the US Federal Election Commission
+                money, before = money.replace(r"|(?!(?:19|20)\d\d\b)\d{4,}", ""), ""
+            shown = rf"\b{code}\s?{money}|(?<![\w.,]){money}\s?{code}\b{before}"
             words = self.text.casefold()
             self._codes[code] = bool(re.search(shown, self.text)) or any(
                 name in words for name in CURRENCIES[code].names
@@ -502,7 +515,7 @@ class Reader:
         if token.kind == "word":
             if self.low(i + 1) in {"$", "＄"} and (
                 self._adjacent(i + 1)
-                or token.text in {"US", "U.S."}
+                or token.text in SPACED_PREFIXES
                 or (token.text in CURRENCIES and token.text not in WORD_LIKE_CODES)
             ):
                 own = token.text if token.text in CURRENCIES else None
@@ -534,6 +547,10 @@ class Reader:
                 after = DOLLAR_PREFIXES.get(self.tokens[i + 1].text)
                 if after:
                     return _Currency(after, i + 2, "stated")
+            if token.low == "£" and self._adjacent(i + 1) and before_number:
+                other = POUND_SUFFIXES.get(self.tokens[i + 1].text)
+                if other:
+                    return _Currency(other, i + 2, "stated")
             return (
                 self._settle(code[1:], i + 1)
                 if code.startswith("?")
@@ -891,6 +908,8 @@ class Reader:
             )
         ):
             return None  # "in pounds sterling", and then a row that starts with a year
+        if self._numbers_a_line(j):
+            return None  # "Cost £", and then "1. Track"
         if self.low(j) == "[" and self._adjacent(j):
             drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
             if drafted and not drafted.words and self.low(drafted.end) == "]":
@@ -1003,6 +1022,10 @@ class Reader:
             second, end = inner
             if number is not None and second is not None and second.value != number.value:
                 issues = ("words_and_figures_differ",)
+        if inner is not None and number is not None and self.low(end) in _AFTER_BRACKET:
+            # "five (5) million pounds"
+            value = number.value * _AFTER_BRACKET[self.low(end)]
+            number, first_end, end = replace(number, value=value, scaled=True), end + 1, end + 1
         unit = self._unit_at(i, end, number)
         if unit is None and end != first_end:
             unit, end, issues = self._unit_at(i, first_end, number), first_end, ()
@@ -1011,6 +1034,13 @@ class Reader:
         if unit is None:
             return self._part_of_rate(i, number) or self._words_then_money(i, number)
         form, last, currency = unit
+        shillings = self.low(last - 1) in {"shilling", "shillings"}
+        in_words = shillings or self.low(last - 1) in {"pound", "pounds", "sterling"}
+        if currency and number and currency.code == "GBP" and in_words:
+            worth = number.value * currency.factor
+            total, after = self._shillings_and_pence(worth, last, pence=shillings)
+            if after > last:
+                number, last = replace(number, value=total / currency.factor), after
         if currency and number and self.low(last) == "and":
             # "one hundred dollars and eighty-nine cents"
             small = self.number_at(last + 1)
@@ -1071,6 +1101,8 @@ class Reader:
             return "bps", i + 1, None
         pence = word == "p" and self._adjacent(i) and number and not number.words
         pence = pence and self.tokens[i - 1].text not in _SCREEN_SIZES
+        if self._adjacent(i - 1) and self.tokens[i - 2].kind == "word":
+            pence = False  # the postcode "SW1P"
         if pence and (self.has_pounds or following in {"per", "a", "/"}):
             pounds = _Currency("GBP", i + 1, "stated" if self.has_pounds else "assumed")
             return "money", i + 1, replace(pounds, factor=Decimal("0.01"))
@@ -1088,6 +1120,10 @@ class Reader:
             if named and self.tokens[i].kind == "sym" and word != "€":
                 return None  # a sign belongs to the amount after it
             return ("money", named.end, named) if named else None
+        if word in {"shilling", "shillings"} and not self._east_africa():
+            return "money", i + 1, _Currency("GBP", i + 1, "stated", factor=Decimal("0.05"))
+        if self.tokens[i].kind == "sym" and self._heads_next_line(i):
+            return None
         j = i + 1 if word == "of" and number.scaled else i
         currency_ = self.currency_at(j, before_number=False)
         if currency_ and not self._starts_next_amount(currency_):
@@ -1114,6 +1150,40 @@ class Reader:
             ):
                 return "ratio", below.end, None
         return None
+
+    def _numbers_a_line(self, j: int) -> bool:
+        """Tell whether token ``j`` is the "1" of "1. Track" at the start of a line."""
+        number = self.tokens[j].text
+        if not number.isdecimal() or len(number) > 2 or j + 2 >= len(self.tokens):
+            return False
+        above = "\n" in self.text[self.tokens[j - 1].end : self.tokens[j].start]
+        return above and self.low(j + 1) == "." and self.tokens[j + 2].text[0].isupper()
+
+    def _east_africa(self) -> bool:
+        """Tell whether a shilling may be a Kenyan, Tanzanian or Ugandan one."""
+        if self._african is None:
+            self._african = bool(_EAST_AFRICA.search(self.text))
+        return self._african
+
+    def _heads_next_line(self, i: int) -> bool:
+        """In "504,000" and then "£ 10,726,000" on the next line, the sign is not the first's."""
+        if i + 1 >= len(self.tokens) or self.tokens[i + 1].kind != "num":
+            return False
+        return "\n" in self.text[self.tokens[i - 1].end : self.tokens[i].start]
+
+    def _shillings_and_pence(self, value: Decimal, i: int, *, pence: bool) -> tuple[Decimal, int]:
+        """Add the rest of "three pounds, ten shillings and sixpence", from token ``i``."""
+        for names, parts in ((("shilling", "shillings"), 20), (("penny", "pence"), 240)):
+            if pence and parts == 20:
+                continue
+            k = i + (self.low(i) == ",")
+            k += self.low(k) == "and"
+            if parts == 240 and self.low(k) in _PENCE:
+                return value + Decimal(_PENCE[self.low(k)]) / 240, k + 1
+            small = self.number_at(k)
+            if small and small.value < parts and self.low(small.end) in names:
+                value, i = value + small.value / parts, small.end + 1
+        return value, i
 
     def _starts_next_amount(self, currency: _Currency) -> bool:
         """In "5 USD 20", the code belongs to the 20."""
@@ -1284,12 +1354,19 @@ class Reader:
                 if own:
                     found.insert(k + 1, own)
                     starts.insert(k + 1, own.start)
-            elif cell.value is None and near.form == "money" and near.quantity:
+            elif (
+                cell.value is None
+                and near.form == "money"
+                and near.quantity
+                and not _in_full(near.quantity.value, cell.scale)
+            ):
                 found[k] = _rescaled(near, cell.scale)
         yield from found
 
     def _from_table(self, cell: Cell) -> Mention | None:
         """Turn a bare figure that its table shows to be money into a mention."""
+        if cell.value is not None and _in_full(cell.value.scaleb(-cell.scale), cell.scale):
+            cell = replace(cell, value=cell.value.scaleb(-cell.scale), scale=0)
         first = bisect_left(self.tokens, cell.start, key=lambda t: t.start)
         last = bisect_left(self.tokens, cell.end, key=lambda t: t.start)
         if last <= first or self.tokens[first].start != cell.start or cell.value is None:
@@ -1487,6 +1564,11 @@ class Reader:
 def _ratio(text: str) -> Decimal:
     top, below = text.split("/")
     return Decimal(top) / Decimal(below)
+
+
+def _in_full(printed: Decimal, scale: int) -> bool:
+    """Tell that a figure is printed in full although its table says "$ million"."""
+    return scale >= 6 and printed >= 1_000_000
 
 
 def _rescaled(mention: Mention, scale: int) -> Mention:

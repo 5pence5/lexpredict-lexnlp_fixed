@@ -16,6 +16,7 @@ from lexnext.extractors.obligations.bearers import (
     find_bearers,
     mentions,
     points_only,
+    with_actors,
 )
 from lexnext.extractors.obligations.neural import Guess
 from lexnext.extractors.obligations.plugin import NormValue, ObligationExtractor
@@ -188,3 +189,31 @@ def test_through_the_core(beside):
 def test_the_rules_alone_say_nothing_about_parties():
     [found] = extract_all("The Supplier shall deliver.", kinds=["obligation"], locale="en")
     assert (found.value.parties, found.value.parties_named) == ((), None)
+
+
+def names_after(text, parties=()):
+    return [(p.name, p.names) for p in with_actors(parties, extract(text).norms)]
+
+
+def test_actors_join_a_list_of_parties_that_is_too_short():
+    text = (
+        "The Beekeeper must keep records. The council may inspect the hives. "
+        "The council must give notice. A visitor must wear a veil. You must pay the fee. "
+        "Each party shall keep this secret."
+    )
+    assert names_after(text) == [("council", ()), ("Beekeeper", ())]
+    assert names_after(text, [ACME])[0] == ("Acme Ltd", ACME.names)
+    assert with_actors(PARTIES, extract(text).norms) == PARTIES
+
+
+def test_a_shorter_form_is_another_name_of_the_same_party():
+    state = KnownParty("Commonwealth of Australia")
+    text = "The Commonwealth shall pay the State. The State shall build the road."
+    assert names_after(text, [state]) == [
+        ("Commonwealth of Australia", ("Commonwealth",)),
+        ("State", ()),
+    ]
+
+
+def test_actors_of_two_kinds_are_not_one_party():
+    assert names_after("The Seller or the Buyer shall pay. The goods, if any, must arrive.") == []
