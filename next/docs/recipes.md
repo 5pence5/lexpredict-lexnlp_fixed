@@ -137,7 +137,7 @@ check_first = [
 
 [How well each way works, and faster settings](../lexnext/extractors/parties/README.md#choose-how-to-find-the-parties).
 
-## See what a contract says after its amendments
+## See what a contract says after its amendments (experimental)
 
 ```python
 from lexnext.inforce import read_history

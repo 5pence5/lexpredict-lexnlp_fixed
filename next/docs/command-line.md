@@ -35,7 +35,7 @@ CSV cells that a spreadsheet could take for a formula start with an apostrophe.
 
 This needs [a model on your computer](models.md#ask-questions-in-your-own-words).
 
-## The wording in force after amendments
+## The wording in force after amendments (experimental)
 
     python -m lexnext.inforce contract.docx amendment-1.docx amendment-2.docx --on 2026-01-31 -o now.html
 

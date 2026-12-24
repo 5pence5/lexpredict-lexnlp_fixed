@@ -1,5 +1,7 @@
 # The wording in force after amendments
 
+**Experimental.** It has not yet been shown to work well on contracts it was not tuned on. See [the scores](#how-well-it-works).
+
 ```python
 from pathlib import Path
 from lexnext.inforce import read_history, to_html
