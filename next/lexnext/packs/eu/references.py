@@ -18,7 +18,7 @@ from .abroad import abroad
 from .eu_law import Instrument, eu_law, eu_reader
 from .eu_tables import act_names
 from .provisions import SAME, Chain, Item, reader
-from .rules import Law, Names, Rules, any_of, expand, fold, rules
+from .rules import Law, Names, Rules, Words, any_of, expand, fold, rules
 from .scan import Finder, Places, outline, starts_with
 from .values import values
 
@@ -147,7 +147,7 @@ class ReferenceReader:
             for region, words in data.get("regions", {}).items()
         ]
         pointing = data.get("pointing", {})
-        self._own = language.compile(pointing.get("own", "(?!)"), ignore_case=True)
+        self._own = Finder(language.compile(pointing.get("own", "(?!)"), ignore_case=True))
         self._same = Finder(language.compile(pointing.get("same", "(?!)"), ignore_case=True))
         self._standing = (
             language.compile(pointing["standing"], ignore_case=True)
@@ -183,7 +183,7 @@ class ReferenceReader:
         )
         self._amends_end = re.compile(link.get("amends_end", "(?!)"), re.MULTILINE)
         self._foreign_named = language.compile(link.get("foreign_named", "(?!)"))
-        self._foreign = language.compile(link.get("foreign_law", "(?!)"))
+        self._foreign = Finder(language.compile(link.get("foreign_law", "(?!)")))
         self._said = language.compile(link.get("said", "(?!)"), ignore_case=True)
         self._eu_suffix: dict[str, str] = link.get("eu_suffixes", {})
         ends = "|".join(sorted(self._eu_suffix, key=len, reverse=True))
@@ -374,10 +374,11 @@ class ReferenceReader:
             court=court.id,
         )
 
-    def courts(self, text: str) -> list[Court]:
+    def courts(self, text: str, words: Words | None = None) -> list[Court]:
         """List every court named in the text."""
-        found = [Court(s, e, *entries[0]) for s, e, entries in self._courts.find(text)]
-        if shared := list(self._home_courts.find(text)):
+        words = words or Words(text)
+        found = [Court(s, e, *entries[0]) for s, e, entries in self._courts.find(text, words)]
+        if shared := list(self._home_courts.find(text, words)):
             home = self._home(text)
             at_home = [(s, e, c) for s, e, entries in shared for c in entries if c[2] == home]
             found = [Court(s, e, c[0], c[1]) for s, e, c in at_home] + found
@@ -409,7 +410,9 @@ class ReferenceReader:
             again: Names[tuple[str, str]] = Names()
             for name, slug in described.items():
                 again.add_found(name, (slug, name))
-            found += [Court(start, end, *entries[0]) for start, end, entries in again.find(text)]
+            found += [
+                Court(start, end, *entries[0]) for start, end, entries in again.find(text, words)
+            ]
         out: list[Court] = []
         for item in sorted(found, key=lambda c: (c.start, -c.end)):
             if text[item.start - 1 : item.start] == ":" == text[item.end : item.end + 1]:
@@ -447,11 +450,14 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ laws
 
-    def _instruments(self, text: str, places: Places | None = None) -> list[Instrument]:
+    def _instruments(
+        self, text: str, places: Places | None = None, words: Words | None = None
+    ) -> list[Instrument]:
         places = places or Places(text)
+        words = words or Words(text)
         found = list(self._eu.acts(text, places))
         home = self._home(text)
-        for start, end, every in self._laws.find(text):
+        for start, end, every in self._laws.find(text, words):
             laws = [
                 x for x in every if self._countries and x.jurisdiction.partition("-")[0] == home
             ] or every
@@ -482,14 +488,14 @@ class ReferenceReader:
                 found += self._numbered(match, item)
         found += [
             Instrument(m.start(), m.end(), None, "relative", "own")
-            for m in self._own.finditer(text)
+            for m in self._own.finditer(places)
         ]
         found += [
             Instrument(m.start(), m.end(), None, "relative", "foreign", 0.5)
-            for m in self._foreign.finditer(text)
+            for m in self._foreign.finditer(places)
         ]
         found = _settle(_longest(found))
-        found = self._add_aliases(text, found)
+        found = self._add_aliases(text, found, words)
         return self._add_same(places, found)
 
     def _count_home(self, text: str) -> str:
@@ -639,7 +645,9 @@ class ReferenceReader:
                 parts[key] = re.sub(r"(?<=\.\d) (?=[A-Z]{3})", "", parts[key])  # "15/09.3 TBOVR.C1"
         return parts
 
-    def _add_aliases(self, text: str, found: list[Instrument]) -> list[Instrument]:
+    def _add_aliases(
+        self, text: str, found: list[Instrument], words: Words | None = None
+    ) -> list[Instrument]:
         """Learn abbreviations that the text itself introduces: ``Ley 35/2003 … (LIIC)``."""
         names: dict[str, tuple[int, Instrument]] = {}
         starts = [f.start for f in found]
@@ -699,7 +707,7 @@ class ReferenceReader:
         for name, entry in names.items():
             aliases.add_found(name, entry)
         extra = []
-        for start, end, entries in aliases.find(text):
+        for start, end, entries in aliases.find(text, words):
             known, item = entries[0]
             if start >= known:
                 extra.append(
@@ -829,9 +837,9 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ joining provisions to laws
 
-    def find(self, text: str) -> list[Mention]:
+    def find(self, text: str, words: Words | None = None) -> list[Mention]:
         """List every reference, in the order of the text."""
-        return [self._as_abroad(text, m) for m in self._find(text)]
+        return [self._as_abroad(text, m) for m in self._find(text, words)]
 
     @staticmethod
     def _own_annex(chain: Chain, law: Instrument | None) -> bool:
@@ -866,9 +874,9 @@ class ReferenceReader:
         country = self._abroad.where(text)
         return country.code if country else None
 
-    def _find(self, text: str) -> list[Mention]:  # noqa: PLR0915
+    def _find(self, text: str, words: Words | None = None) -> list[Mention]:  # noqa: PLR0915
         places = Places(text)
-        instruments = self._instruments(text, places)
+        instruments = self._instruments(text, places, words)
         starts = {f.start: f for f in instruments}
         ends = {f.end: f for f in instruments}
         ordered_ends = sorted(ends)
@@ -1281,6 +1289,12 @@ class ReferenceReader:
         return match[1] + self._eu_suffix[match[2]] if match else value
 
     # ------------------------------------------------------------ cases and the rest
+
+    def cites_cases(self, text: str) -> bool:
+        """Say whether any case may be cited, which takes far less time than to read every law."""
+        return any(x.options.get("kind") == "case" for x in self._others) or bool(
+            self._case_mentions(text)
+        )
 
     def _case_mentions(self, text: str, places: Places | None = None) -> list[Mention]:
         places = places or Places(text)

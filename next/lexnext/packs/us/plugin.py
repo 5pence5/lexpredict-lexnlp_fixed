@@ -30,9 +30,9 @@ class UsLawExtractor:
         """Read the tables that every text needs. Large ones wait until they are needed."""
         load_small()
 
-    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every reference, linked to the earlier mention it depends on."""
-        refs = find(view.text)
+        refs = find(view.text, only_cases=context.wanted == {"citation.case"})
         known = {id(ref) for ref in refs}
         for ref in refs:
             links: tuple[Link, ...] = ()

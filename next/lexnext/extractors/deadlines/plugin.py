@@ -166,6 +166,9 @@ class RollValue:
     """The one date the clause is about. ``None`` for any due date."""
 
 
+_LIMITS: Final = frozenset({"deadline", "period.lookback", "period.event"})
+
+
 class TimeExtractor:
     """Finds structured time in contracts written in English."""
 
@@ -199,7 +202,8 @@ class TimeExtractor:
             yield _moved(found, short) if short.starts else found
 
     def _read(self, text: str, context: Context) -> Iterator[Candidate]:
-        found = scan(text, day_first=_day_first(context.locale))
+        limits = not context.wanted.isdisjoint(_LIMITS)
+        found = scan(text, day_first=_day_first(context.locale), cues=limits)
         contract = read_contract_time(text, found.dates, found.periods)
         yield from self._facts(text, contract, found)
         for item in found.periods:
@@ -231,7 +235,7 @@ class TimeExtractor:
                 rule_id="quantity",
                 attributes=attributes,
             )
-            if item.link is not None:
+            if limits and item.link is not None:
                 yield deadline(
                     text,
                     (quantity.start, quantity.end),
@@ -239,6 +243,8 @@ class TimeExtractor:
                     (duration(quantity), low),
                     _anchors(text, item.link, contract, found),
                 )
+        if not limits:
+            return
         for cue in found.cues:
             anchors = _anchors(text, cue.link, contract, found)
             yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)

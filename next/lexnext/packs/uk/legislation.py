@@ -249,7 +249,7 @@ _RELATIVE_UNITS = frozenset(
     {"section", "subsection", "regulation", "rule", "part", "order", "article"}
 )
 _OTHER_ARTICLES = re.compile(
-    r"\bEU\s{1,2}GDPR\b|\((?:EU|EC|EEC)\)|\bDirective\b|\bTreat(?:y|ies)\b|\bConvention\b|\bTFEU\b|(?i:\barticles\s{1,2}of\s{1,2}association\b)"
+    r"(?=[EDTCAa(])(?:\bEU\s{1,2}GDPR\b|\((?:EU|EC|EEC)\)|\bDirective\b|\bTreat(?:y|ies)\b|\bConvention\b|\bTFEU\b|(?i:\barticles\s{1,2}of\s{1,2}association\b))"
 )
 """Other texts with articles, to which a bare "Article 6" could belong."""
 _ORDER_THEN_RULE = re.compile(r"\s{0,3},?\s{1,3}")
