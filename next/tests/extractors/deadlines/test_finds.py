@@ -115,3 +115,38 @@ def test_event_without_an_amount(
 def test_what_other_results_already_say(at: str, relation: FindRelation) -> None:
     text = f"The Tenant shall pay the rent {at}."
     assert read_finds(text, [_find(text, at, relation)]) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "at", "relation", "event"),
+    [
+        (
+            "Pay the fee after suitable evidence has been provided by the Licensor.",
+            "after",
+            "after",
+            "suitable evidence has been provided by the Licensor",
+        ),
+        (
+            "Read these terms before you accept the Contract.",
+            "before",
+            "before",
+            "you accept the Contract",
+        ),
+        ("Get approval prior to incurring costs; and", "prior to", "before", "incurring costs"),
+        ("Approve no split prior to the issuance date, or", "prior", "before", "the issuance date"),
+        ("The fee is due on that anniversary date.", "on", "on", "that anniversary date"),
+        ("Pay the royalties due on the record date.", "on the", "on", "the record date"),
+    ],
+)
+def test_an_opening_word_is_completed(
+    text: str, at: str, relation: FindRelation, event: str
+) -> None:
+    (found,) = read_finds(text, [_find(text, at, relation)])
+    trigger = next(p for p in found.parts if p.role == "trigger")
+    assert text[trigger.start : trigger.end] == event
+
+
+def test_a_whole_find_is_left_alone() -> None:
+    text = "The deposit is returned after the visit by the inspector on Monday."
+    (found,) = read_finds(text, [_find(text, "after the visit", "after", "the visit")])
+    assert text[found.start : found.end] == "after the visit"

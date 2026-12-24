@@ -21,7 +21,7 @@ from .quantities import Quantity, find_quantities
 from .scan import Limit, Link, Relation, link_period
 from .spans import SpanRelation
 from .timeline import duration
-from .trigger import trim
+from .trigger import event_at, trim
 
 type FindRelation = Literal[
     "within", "before", "after", "by", "on", "at_least_before", "during", "until"
@@ -40,6 +40,14 @@ class TimeFind:
     score: float | None = None
 
 
+# All that is left of a time limit when a model loses the rest: "after", "on the", "before you".
+_OPENING_ONLY: Final = re.compile(
+    r"(?P<event>(?:(?:promptly|immediately|only|not)\s+)?"
+    r"(?:after|before|prior(?:\s+to)?|until|till|upon|on|at|from|during|while|once|following|by))"
+    r"(?:\s+(?:the|an?|its|his|her|their|our|your|such|each|any|that|this|you|we|it|to))?\s*",
+    re.IGNORECASE,
+)
+_TO: Final = re.compile(r"\s+(?:to\s+)?")
 _NOTICE: Final = re.compile(r"\bnoti(?:ce|fication)\b|\bnotify", re.IGNORECASE)
 _REPEATS: Final = re.compile(
     r"(?:(?:bi|semi)[\s-]?)?(?:daily|weekly|monthly|quarterly|annually|yearly|annual)\b"
@@ -76,10 +84,25 @@ def read_finds(text: str, finds: Iterable[TimeFind]) -> list[Candidate]:
 
     A bare date ("by 1 May 2020") and a time that repeats ("monthly") give no
     result here, because other results already hold them in full. Deadlines
-    from here carry no ``anchored_to`` link.
+    from here carry no ``anchored_to`` link. A find that is only an opening
+    word ("after") is completed with the event that follows it.
     """
     amounts = find_quantities(text)
-    return [found for find in finds if (found := _read(text, find, amounts)) is not None]
+    return [
+        found for find in finds if (found := _read(text, _whole(text, find), amounts)) is not None
+    ]
+
+
+def _whole(text: str, find: TimeFind) -> TimeFind:
+    """Complete a find that stops right after its opening word."""
+    opening = _OPENING_ONLY.fullmatch(text, find.start, find.end)
+    if opening is None:
+        return find
+    gap = _TO.match(text, opening.end("event"))
+    event = event_at(text, gap.end()) if gap else None
+    if event is None or event[1] <= find.end:
+        return find
+    return replace(find, end=event[1], event=event)
 
 
 def _read(text: str, find: TimeFind, amounts: Sequence[Quantity]) -> Candidate | None:
