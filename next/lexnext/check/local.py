@@ -84,8 +84,8 @@ def shared_question(number: int, words: str, statement: str) -> Question:
 class DecisionModel:
     """A decision model file (GGUF), run in this program.
 
-    It can stand wherever a ``DecisionServer`` can. ``Checker.check_finds`` is about two and a
-    half times faster with it. Contract text never leaves the program.
+    It can stand wherever a ``DecisionServer`` can. With ``Checker(model, shared=True)`` a
+    contract is checked about two and a half times faster. Contract text never leaves the program.
     """
 
     def __init__(

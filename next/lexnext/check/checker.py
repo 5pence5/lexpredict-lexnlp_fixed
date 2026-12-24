@@ -89,7 +89,8 @@ class Checker:
     uses the entry ``"*"``, or else the default.
 
     With ``shared``, ``check_finds`` reads each clause once for all the facts in it. That is
-    faster and misses a few more wrong facts. The model must be a ``SharedReader``.
+    about two and a half times faster, tells right from wrong about as well, and doubts a few
+    more right facts. The model must be a ``SharedReader``.
     """
 
     def __init__(
