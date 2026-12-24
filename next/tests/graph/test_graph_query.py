@@ -503,7 +503,7 @@ def test_a_consequence_comes_with_a_warning_to_read_it(services):
     answer = ask(services, question, confirm=lambda _: True)
     assert any(match.consequences for match in answer.matches)
     assert warning in to_markdown(answer)
-    assert warning not in to_markdown(ask(services, question))  # nothing is stated without it
+    assert warning not in to_markdown(ask(lawn(), "What must Pike mow, and what if not?"))
     assert warning not in to_markdown(ask(services, "What must the Supplier do within 30 days?"))
 
 
