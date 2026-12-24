@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -47,6 +47,8 @@ class Times:
     """The day the contract is dated."""
     starts: DateValue | None = None
     """The day it takes effect."""
+    loan: bool = False
+    """Whether it is a loan or a note, which ends on the day it falls due."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,18 +74,19 @@ class RenewalFind:
 
 _PAPER: Final = (
     r"(?:agreement|contract|lease|licen[cs]e|franchise|venture|arrangement|appointment|engagement|deed|mandate|"
-    r"memorandum|cooperation|employment|sponsorship)"
+    r"memorandum|cooperation|employment|sponsorship|amendment|sub-?lease|guarant(?:y|ee))"
 )
 _SUBJECT: Final = re.compile(
     rf"\b(?P<first>(?:initial|original|primary|base|basic|first|fixed)\s+"
     r"(?:(?:fixed|contract|agreement|lease|licen[cs]e|franchise|service|subscription|employment|"
     r"\w+[- ]year)\s+){0,2}?(?:term|period|duration)\b)"
-    rf"|\b(?P<whole>(?:term|duration|period|validity)\s+(?:of\s+(?:the\s+)?validity\s+)?of\s+(?:this|the|your|such)\s+(?:[\w-]+\s+){{0,4}}?{_PAPER}\b"
+    rf"|\b(?P<whole>(?:term|duration|period|validity)\s+(?:of\s+(?:the\s+)?validity\s+)?of\s+(?:this|the|your|such|his|her|their|\w+['’]s)\s+(?:[\w-]+\s+){{0,4}}?{_PAPER}\b"
     rf"|(?:this|the)\s+(?:(?!(?:of|to|in|for|and|or|under|by|with|on|from)\b)[\w’'-]+\s+){{0,4}}?{_PAPER}(?:['’]s\s+(?:term|duration))?\b"
     rf"|(?:{_PAPER}|effective|exclusivity|service|services)\s+(?:term|period)\b)"
-    r"|(?P<job>\b(?:employment|engagement|appointment)\s+(?:of|with|by|as|hereunder)\b)"
+    r"|(?P<job>\b(?:employment|engagement|appointment)\s+(?:of|with|by|as|hereunder)\b"
+    r"|\b(?:your|his|her|their|\w+['’]s)\s+employment\b(?=[^,.;]{0,80}?\b(?:shall|will|is|commence[sd]?|began|continues?)\b))"
     r"|(?P<term>(?:\bthe\s+)?[\"“”']?\bterm\b[\"“”']?(?!\s+(?:sheet|loan)))"
-    r"|(?P<other>^\W*it(?=\s+(?:shall|will)\b)|\b(?:rights|obligations|licen[cs]es?)\s+(?:\w+\s+){0,2}(?:hereunder|granted|pursuant)\b)",
+    r"|(?P<other>^\W*it(?=\s+(?:shall|will)\b)|\b(?:rights|obligations|licen[cs]es?)\s+(?:\w+\s+){0,2}(?:hereunder|granted|pursuant)\b|\brights(?=\s+under\s+this\b))",
     re.IGNORECASE,
 )
 _ASIDE: Final = re.compile(
@@ -98,7 +101,7 @@ _SAYS: Final = re.compile(
     re.IGNORECASE,
 )
 _NOT_THE_TERM: Final = re.compile(
-    r"\b(?:surviv\w+|confidential\w*|warrant(?:y|ies)|compet\w+|solicit\w*|records|audit\w*|insurance|invoices?|payable|payments?\s+shall|"
+    r"\b(?:surviv\w+|confidential\w*|warrant(?:y|ies)|severance|compet\w+|solicit\w*|records|audit\w*|insurance|invoices?|payable|payments?\s+shall|"
     r"escrow|statute|limitation|cure[ds]?|breach|default|interest|indemnif\w+|sell-off|wind-?down|"
     r"following\s+(?:the\s+)?(?:expiration|termination)|after\s+(?:the\s+)?(?:expiration|termination|end))\b",
     re.IGNORECASE,
@@ -132,8 +135,19 @@ _OPEN: Final = re.compile(
     r"|\b(?:indefinite(?:ly)?|perpetual(?:ly)?|in\s+perpetuity|evergreen|no\s+fixed\s+(?:term|end))\b",
     re.IGNORECASE,
 )
+# "through the end of the Purchase Term, or until earlier terminated"
+_TO_ITS_END: Final = re.compile(
+    r"\b(?:through|until|to)\s+(?:the\s+)?(?:end|expir\w+|completion)\s+of\s+the\s+(?:\w+\s+){1,3}?(?:term|period)\b",
+    re.IGNORECASE,
+)
 _EVENT: Final = re.compile(
-    r"\b(?:until|(?:expire|end|terminate|conclude)s?(?:\s+(?:automatically|immediately|and))*\s+(?:on|upon|at|when|with)|expire\s+as)\s+(?=\w)",
+    r"\b(?:until|(?:(?:expire|end|terminate|conclude)s?|be\s+(?:\w+ly\s+)?terminated)(?:\s+(?:automatically|immediately|and))*\s+(?:on|upon|at|when|with)|expire\s+as)"
+    r"\s+(?!(?:the\s+)?(?:giving|(?:prior\s+|written\s+)*(?:notice|request|consent|mutual))\b)(?=\w)",
+    re.IGNORECASE,
+)
+# What may cut a contract short, and is not its end
+_MISHAP: Final = re.compile(
+    r"\b(?:death|dies|disabilit(?:y|ies)|breach\w*|default|cured?|discharge\s+of|bankruptcy|insolvency|for\s+cause)\b",
     re.IGNORECASE,
 )
 _WHICHEVER_FIRST: Final = re.compile(
@@ -154,10 +168,12 @@ _FROM: Final = re.compile(
     re.IGNORECASE,
 )
 _THIS_DAY: Final = re.compile(
-    r"(?:the\s+)?(?:date\s+(?:hereof|above|(?:first\s+)?(?:above|set\s+forth|stated|written|specified|mentioned)|of\s+(?:this|the)\s+\w+)|(?:execution|signing|signature)\b|"
+    r"(?:the\s+)?(?:first\s+)?(?:date\s+(?:hereof|above|(?:first\s+)?(?:above|set\s+forth|stated|written|specified|mentioned)|of\s+this\s+\w+)|(?:execution|signing|signature)\b|"
+    rf"date\s+of\s+the\s+(?:[\w-]+\s+){{0,2}}?{_PAPER}\b|"
     r"(?:date\s+of\s+(?:its\s+|the\s+)?(?:execution|signing|signature|signed))|hereof\b|(?:agreement|contract)\s+date\b|day\s+and\s+year)",
     re.IGNORECASE,
 )
+_THAT_DAY: Final = re.compile(r"(?:that|such|said)\s+(?:date|day)\b", re.IGNORECASE)
 _THE_START: Final = re.compile(
     r"(?:the\s+)?[\"“]?(?:effective\s+date|commencement\s+date|start\s+date|effective\s+time|commencement)[\"”]?|(?:the\s+)?date\s+(?:it\s+)?(?:becomes\s+)?effective",
     re.IGNORECASE,
@@ -290,9 +306,9 @@ _MENTIONED: Final = re.compile(
     re.IGNORECASE,
 )
 _VERB: Final = re.compile(
-    r"[\"“”')]*\s*(?:\([^()]*\)\s*)?,?\s*(?:(?:(?:of|under|for|with|by|pursuant\s+to)\s+(?:this|the|each)|granted|hereunder)\s+(?:(?!not\b)[\w’'-]+\s+){0,9}?)?[\"”)]*\s*,?\s*(?:and\s+(?:all|the)\s+(?:[\w’'-]+\s+){1,8}?)?"
-    r"(?:shall|will|is|are|means?|commences?|begins?|starts?|becomes?|takes|remains?|continues?|expires?|ends?|terminates|has|have|:|for|from|runs?|lasts?|refers?\s+to)"
-    r"(?=\W)(?!\s+(?:be\s+)?(?:early\s+|earlier\s+)?(?:terminated|surviv\w+|not\b|binding|governed|constru\w+|deemed|subject|appointed|made\b))",
+    r"[\"“”')]*\s*(?:\([^()]*\)\s*)?,?\s*(?:(?:(?:of|under|for|with|by|pursuant\s+to)\s+(?:this|the|each|(?:your|his|her|their|\w+['’]s)(?!\s+option))|granted|hereunder)\s+(?:(?!not\b)[\w’'-]+\s+){0,9}?)?[\"”)]*\s*,?\s*(?:and\s+(?:all|the)\s+(?:[\w’'-]+\s+){1,8}?)?"
+    r"(?:shall|will|is|are|means?|commence[sd]?|begins?|began|start(?:s|ed)?|becomes?|takes|remains?|continues?|expires?|ends?|terminates|has|have|:|for|from|runs?|lasts?|refers?\s+to)"
+    r"(?=\W)(?!\s+(?:\w+ly\s+)?(?:be\s+)?(?:\w+ly\s+)?(?:early\s+|earlier\s+)?(?:terminated(?!\s+(?:\w+ly\s+)?(?:up)?on\s+(?:the|any)\s+(?!part)|\s+at\s+the\s+earl)|(?:here(?:by|in)\s+)?amended\s+to\s+provide|surviv\w+|not\b|binding|governed|constru\w+|deemed|subject|appointed|made\b))",
     re.IGNORECASE,
 )
 # "Expiration Date: 31 May 2020", or "Contract end: 04-01-08" on a form
@@ -310,13 +326,20 @@ _IF: Final = re.compile(
 )
 
 
+def _dates_in(times: Times, start: int, end: int) -> Sequence[Dated]:
+    """Return the dates inside a sentence. They are in order, so the rest are not looked at."""
+    low = bisect_right(times.dates, start, key=lambda d: d.start)
+    return times.dates[low : bisect_left(times.dates, end, lo=low, key=lambda d: d.start)]
+
+
 def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
     """Return what a sentence says about when the contract ends."""
     end = min(end, start + 1500)
-    for d in times.dates[bisect_right(times.dates, start, key=lambda d: d.start) :]:
-        if d.start >= end:
-            break
-        if _FORM_END.search(text, max(start, d.start - 60), d.start):
+    for d in _dates_in(times, start, end):
+        if (
+            _FORM_END.search(text, max(start, d.start - 60), d.start)
+            and _OTHERS_END.search(text, max(start, d.start - 250), d.start) is None
+        ):
             return EndFind(EndValue("date", d.value), 6, part=(d.start, d.end))
     words = _mask(text[start:end])
     found: EndFind | None = None
@@ -325,25 +348,84 @@ def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
             continue
         if _VERB.match(words, subject.end()) is None:
             continue
-        said = _read(text, words, start, subject, times)
+        strength = 4 if subject["first"] else 3 if subject["whole"] or subject["term"] else 1
+        said = _read(text, words, start, subject.span(), strength, times)
+        if said is not None and subject["job"] and said.value.outcome == "event":
+            continue  # "Your employment shall end upon your death"
         if said is not None and (found is None or said.score > found.score):
             found = said
-    return found
+    return found or _without_subject(text, words, start, end, times)
+
+
+# The end of something the contract deals with, and not of the contract
+_OTHERS_END: Final = re.compile(
+    r"\b(?:warrants|options|offers?|offering|polic(?:y|ies)|letters?\s+of\s+credit|registration|permits?)\b",
+    re.IGNORECASE,
+)
+# "remain effective unless terminated in accordance with Article 6"
+_STAYS_UNLESS: Final = re.compile(
+    rf"\b(?:this|the)\s+(?:[\w-]+\s+){{0,3}}?(?:{_PAPER}|term)\s+(?:shall|will)\s+(?:remain|continue|be|stay)"
+    r"(?:\s+(?:in|full|force|and|effect|effective|valid|binding)){0,6}\s*,?\s+unless\s+(?:and\s+until\s+)?"
+    r"(?:(?:it|this\s+\w+|the\s+\w+)\s+(?:is|has\s+been)\s+)?(?:earlier\s+|sooner\s+|otherwise\s+)?(?:terminated|cancell?ed)\b",
+    re.IGNORECASE,
+)
+# "Once the last shipment is received, this Agreement is no longer in force"
+_ONCE: Final = re.compile(
+    rf"^\W*(?:once|when|upon|as\s+soon\s+as)\b[^.;]{{5,250}}?,\s*this\s+(?:[\w-]+\s+){{0,3}}?{_PAPER}\s+"
+    r"(?:(?:is|shall\s+be|will\s+be)\s+(?:no\s+longer\s+(?:in\s+(?:force|effect)|effective|valid|binding)|of\s+no\s+further\s+(?:force|effect))"
+    r"|(?:shall|will)\s+(?:\w+ly\s+)?(?:terminate|expire|end|cease)\b)",
+    re.IGNORECASE,
+)
+# "leases the Premises to the Tenant for a term of"
+_GIVEN_FOR: Final = re.compile(
+    r"\bfor\s+(?:an?|the)\s+(?:[\w-]+\s+){0,2}?(?:term|period)\s+(?:of|commencing|beginning|starting)\b",
+    re.IGNORECASE,
+)
+_GIVES: Final = re.compile(
+    r"\b(?:(?:sub)?leases|lets|demises|rents|employs|engages|appoints|hires"
+    r"|hereby\s+(?:sub-?)?(?:lease|let|demise|rent|employ|engage|appoint|hire))\b",
+    re.IGNORECASE,
+)
+# "All Obligations are due and payable in full on"
+_FALLS_DUE: Final = re.compile(
+    r"\b(?:principal|obligations|loans?|notes?|indebtedness|balance)\b[^.;]{0,200}?\b(?:due(?:\s+and\s+payable)?|repaid|paid|matures?)"
+    r"(?:\s+in\s+full)?,?\s+(?:on|no\s+later\s+than|on\s+or\s+before|by)\s+(?:the\s+)?$"
+    r"|\bmaturity\s+date\b[\"”)]*\s*(?:shall\s+)?(?:means?|be|is|:)\s*(?:the\s+)?$",
+    re.IGNORECASE,
+)
+
+
+def _without_subject(text: str, words: str, start: int, end: int, times: Times) -> EndFind | None:
+    """Read an end from a sentence that does not speak of the contract's own term."""
+    for given in _GIVEN_FOR.finditer(text, start, min(end, start + 900)):
+        if _GIVES.search(text, start, given.start()) is None:
+            continue
+        said = _read(text, words, start, (given.start() - start, given.end() - start), 1, times)
+        if said is not None and said.value.outcome in ("date", "length"):
+            return said
+    if times.loan:
+        for d in _dates_in(times, start, end):
+            if _FALLS_DUE.search(text, max(start, d.start - 260), d.start):
+                return EndFind(EndValue("date", d.value), 2, part=(d.start, d.end))
+    if _STAYS_UNLESS.search(text, start, end):
+        return EndFind(EndValue("open"), 2)
+    if (once := _ONCE.search(text[start:end])) and _MISHAP.search(once[0]) is None:
+        return EndFind(EndValue("event"), 2)
+    return None
 
 
 def _read(
-    text: str, words: str, start: int, subject: re.Match[str], times: Times
+    text: str, words: str, start: int, subject: tuple[int, int], strength: int, times: Times
 ) -> EndFind | None:
     """Read the words after one subject."""
-    begin = subject.start()
+    begin, named_to = subject
     stop = len(words)
-    if (later := _LATER.search(words, subject.end())) is not None:
+    if (later := _LATER.search(words, named_to)) is not None:
         stop = later.start()
     if _NOT_THE_TERM.search(words, max(0, begin - 80), begin) or _NOT_THE_TERM.search(
-        words, subject.end(), min(stop, subject.end() + 100)
+        words, named_to, min(stop, named_to + 100)
     ):
         return None
-    strength = 4 if subject["first"] else 3 if subject["whole"] or subject["term"] else 1
     stopping = _ENDS.search(words, begin, stop)
     last = stopping is not None and _WHICHEVER_LAST.search(words, stopping.end(), stop) is not None
     first = _WHICHEVER_FIRST.search(words, begin, stop) is not None
@@ -385,9 +467,16 @@ def _read(
             doubt,
             named=named,
         )
+    if _TO_ITS_END.search(words, begin, stop):
+        return EndFind(EndValue("event"), strength - 1)
     if _OPEN.search(words, begin, stop):
         return EndFind(EndValue("open"), strength)
-    if _EVENT.search(words, begin, stop) and not _IF.search(words, begin, stop):
+    if (
+        (event := _EVENT.search(words, begin, stop))
+        and not _IF.search(words, begin, stop)
+        and _MISHAP.search(words, max(0, begin - 200), begin) is None
+        and _MISHAP.search(words, event.end(), min(stop, event.end() + 60)) is None
+    ):
         return EndFind(EndValue("event"), strength - 1)
     return None
 
@@ -414,6 +503,8 @@ def _count(
     where: int | None = None
     if link := _FROM.match(words, after):
         where = link.end()
+        if _THAT_DAY.match(words, link.end()):
+            where = None  # "on the second anniversary of that date", named before
     if where is None:
         for match in _BEGINS.finditer(words, begin, stop):
             if _names_a_day(text, offset + match.end(), times) or where is None:
@@ -648,6 +739,17 @@ def read_notice(
         if back or (own and not _ANY_TIME.search(words, max(0, a - 160), b + 80)):
             return item.value, item.start, item.end
     return None
+
+
+_LOAN: Final = re.compile(
+    r"\b(?:loan|credit|note|indenture|debenture|mortgage|forbearance|lender|borrower)\b",
+    re.IGNORECASE,
+)
+
+
+def is_loan(text: str) -> bool:
+    """Tell whether the opening words are those of a loan or a note."""
+    return len(_LOAN.findall(text, 0, 1500)) > 2
 
 
 _COUNTED_BACK: Final = re.compile(

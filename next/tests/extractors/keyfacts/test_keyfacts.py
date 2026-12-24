@@ -150,9 +150,46 @@ def test_law_of_a_company_is_not_the_contracts() -> None:
         (
             "This Agreement shall commence on May 1, 2020 and end on the second "
             "(2nd) anniversary of that date.",
-            EndValue("length", length=years(2)),
+            EndValue("date", DateValue(2022, 5, 1), years(2), DateValue(2020, 5, 1)),
         ),
         ("This Agreement shall expire upon completion of the Project.", EndValue("event")),
+        (
+            "This Amendment shall terminate automatically upon the end of the Supply Contract.",
+            EndValue("event"),
+        ),
+        ("This Agreement shall be terminated upon the completion of the Works.", EndValue("event")),
+        (
+            "Once Birch has received the last shipment, this Agreement is no longer in force.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement shall remain in force through the end of the Purchase Term, "
+            "or until earlier terminated.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement shall remain effective unless terminated under Article 6.",
+            EndValue("open"),
+        ),
+        ("The rights under this Agreement shall continue in perpetuity.", EndValue("open")),
+        (
+            "The Landlord leases the Premises to the Tenant for a term of five (5) years, "
+            "commencing on August 1, 2021, and ending on July 31, 2026.",
+            EndValue("date", DateValue(2026, 7, 31)),
+        ),
+        (
+            "This Sublease shall expire at 11:59 p.m. on March 30, 2024.",
+            EndValue("date", DateValue(2024, 3, 30)),
+        ),
+        (
+            "The Term commenced on July 1, 2021 and ends on June 30, 2024.",
+            EndValue("date", DateValue(2024, 6, 30)),
+        ),
+        (
+            "Your employment shall commence on the date of the Closing and shall continue "
+            "for a period of three (3) years.",
+            EndValue("length", length=years(3)),
+        ),
     ],
 )
 def test_end(text: str, value: EndValue) -> None:
@@ -166,10 +203,33 @@ def test_end(text: str, value: EndValue) -> None:
         "The insurance policy shall remain in force until December 31, 2024.",
         "This Agreement shall terminate if the closing has not taken place by May 1, 2024.",
         "Invoices are payable within thirty (30) days during the term of this Agreement.",
+        "The Warrants shall be the same, except that the expiration date shall be June 30, 2025.",
+        "The Support Agreement shall be amended to provide that the Court shall have entered "
+        "the Order no later than October 13, 2022.",
+        "This Agreement shall be terminated upon written notice.",
+        "This Agreement shall terminate automatically upon the Executive's death.",
+        "All obligations are due and payable in full on December 31, 2025.",
     ],
 )
 def test_not_the_end(text: str) -> None:
     assert find(text, "contract.end") == []
+
+
+def test_a_loan_ends_when_it_falls_due() -> None:
+    text = (
+        "PROMISSORY NOTE\n\nThe Borrower owes this Note to the Lender under the Loan Agreement."
+        "\n\nAll obligations are due and payable in full on December 31, 2025."
+    )
+    assert one(text, "contract.end").value == EndValue("date", DateValue(2025, 12, 31))
+
+
+def test_the_start_can_be_the_date_above() -> None:
+    text = (
+        "This Agreement is made on 1 March 2021 between Alder Ltd and Birch Ltd.\n\n"
+        "The term of this Agreement shall commence on the first date set forth above, "
+        "and last for one (1) year."
+    )
+    assert one(text, "contract.end").value.start == DateValue(2021, 3, 1)
 
 
 @pytest.mark.parametrize(
