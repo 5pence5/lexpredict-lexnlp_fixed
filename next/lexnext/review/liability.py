@@ -133,6 +133,11 @@ def _spared(contract: Contract, sentence: Sentence, at: int) -> frozenset[str]:
     return contract.first_meant(against.end(), min(sentence.end, against.end() + 40)) - giver
 
 
+_NOT_LIABILITY: Final = rx(
+    r"\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b"
+)  # "will not permit the liabilities of the Borrower to exceed": a promise about its debts
+
+
 def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
     out = []
     for sentence, match in contract.having(pattern):
@@ -140,6 +145,8 @@ def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
             continue
         if re.search(r"\binsurance\b", sentence.text[: match.start()], re.I):
             continue  # what a policy covers
+        if _NOT_LIABILITY.search(sentence.text):
+            continue
         out.append(Shield(sentence, match.span(), _subject(contract, sentence, match)))
     return out
 

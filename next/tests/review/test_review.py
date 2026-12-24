@@ -207,6 +207,30 @@ KEEPS_QUIET = [
         "sole_remedy",
         "The right to end this Agreement is not the Buyer’s sole remedy for a breach of it.",
     ),
+    (
+        "termination_one_sided",
+        "Your employment with the Supplier is at will, and the Supplier may terminate your "
+        "employment at any time.",
+    ),
+    (
+        "termination_one_sided",
+        "Nothing in this Agreement limits the right of the Supplier to terminate the employment "
+        "of any person at any time.",
+    ),
+    (
+        "limit_one_sided",
+        "The Supplier will not permit the aggregate amount of liabilities of the Supplier for "
+        "taxes to exceed £9,000.",
+    ),
+    (
+        "governing_law_conflict",
+        "This Agreement is governed by the laws of the State of Ohio.\n\n2. If the Buyer is in "
+        "Iowa, the following additional provisions will apply.\n\n3. This Agreement is governed "
+        "by the laws of the State of Iowa.",
+    ),
+    ("blanks", "Check one of these before the Buyer signs this order: [ ] by post [ ] by courier"),
+    ("missing_attachment", "The Supplier shall send each member the Schedule K-1 for the year."),
+    ("duplicate_number", "Goods.\n\n7. A. Duties of the Supplier\n\n7. B. Duties of the Buyer"),
     ("silence", "The goods shall be deemed accepted when the Buyer signs the delivery note."),
     (
         "ban_after_end",
@@ -268,6 +292,13 @@ def test_one_sided_points_name_the_party_they_favour():
         "The Supplier may terminate this Agreement for convenience.", "termination_one_sided"
     )
     assert point.party == "Supplier"
+
+
+def test_an_award_of_shares_is_not_missing_trade_terms():
+    text = "RESTRICTED STOCK AWARD AGREEMENT\n\n" + "1. The Company grants units.\n\n" * 400
+    found_here = review(text)
+    assert found_here.kind == "award of shares"
+    assert not found_here.of("missing_clause")
 
 
 def test_a_filing_label_does_not_make_the_contract_an_attachment():

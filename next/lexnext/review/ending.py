@@ -173,7 +173,7 @@ def _again(
 
 _ENDS_IT: Final = rx(
     r"""\b(?:terminate|cancel|withdraw\s+from|end)\b(?:\s+(?:or\s+\w+
-        |\(\w+\)))?\s+(?:\w+\s+){0,2}?(?:this|(?:the|its|his|her
+        |\(\w+\)))?\s+(?:\w+\s+){0,2}?(?:this|(?:the|its|his(?:/her)?|her
         |your)\s+(?:\w+\s+){0,3}?(?:agreement|contract|licen[cs]e|lease|tenancy|engagement
         |appointment|employment|services|arrangement|relationship|consultant|executive
         |employee)|employment)\b
@@ -224,8 +224,18 @@ def _notice_given(contract: Contract, sentence: Sentence) -> DurationValue | Non
     return None
 
 
+_AT_WILL: Final = rx(
+    r"""\bat-?\s?will\s+(?:employ\w+|basis)|\b(?:employment|be)\s+(?:\w+\s+){0,6}?at-?\s?will\b
+        |\bnot\s+(?:be\s+)?obligat\w+|\bnothing\s+(?:\w+\s+){0,3}(?:in|contained)\b
+        |\b(?:terminate|end)\s+this\s+(?:proxy|power|appointment|authority|subscription)\b"""
+)
+"""Employment that either side may leave, a reminder that nothing changes, or a mere part."""
+
+
 def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
     text = sentence.text
+    if _AT_WILL.search(text):
+        return False
     if _NO_REASON.search(text):
         # "Either party may at any time end it for breach" says when, not why.
         return bool(_CLEAR_CUT.search(text)) or not _FOR_BREACH.search(text)
