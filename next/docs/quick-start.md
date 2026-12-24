@@ -159,6 +159,19 @@ A final test ran once, on 31 contracts that had been kept back. **AI wrote the l
 
 So check parties, time limits and duties in the text. [Optional models](models.md) find more of these three.
 
+"At a glance" was tried on 68 other contracts, US filings and UK government papers, that nobody had worked on. **Here too AI wrote the answers and no person has checked them.**
+
+| | Contracts that say it | Right | Partly | Wrong | Missed | Shown, but the contract says nothing |
+|---|--:|--:|--:|--:|--:|--:|
+| Title | 68 | 40 | 19 | 5 | 4 | 0 |
+| Governing law | 48 | 40 | 3 | 2 | 3 | 1 |
+| When it ends | 37 | 13 | 6 | 5 | 13 | 1 |
+| Whether it renews | 14 | 6 | 4 | 0 | 4 | 1 |
+| How long before the end to give notice | 7 | 6 | 0 | 0 | 1 | 1 |
+| Last day to give that notice | 5 | 1 | 0 | 0 | 4 | 2 |
+
+"Partly" is a title cut short, or a length without its start. The end is the line to look up yourself: one contract in three that states an end shows none here. **Never rely on the last day for notice without reading the clause.**
+
 ## If something goes wrong
 
 | Message | What to do |
