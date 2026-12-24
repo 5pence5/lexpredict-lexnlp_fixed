@@ -81,7 +81,11 @@ class Limits:
     """Added when the heading names the type."""
 
 
-def judge(scores: dict[str, float], heading: str | None, limits: Limits = Limits()) -> Judgement:
+LIMITS: Final = Limits()
+"""Those of the word model in the package."""
+
+
+def judge(scores: dict[str, float], heading: str | None, limits: Limits = LIMITS) -> Judgement:
     """Decide on types from the scores of the text and the words of the heading."""
     named = (types_of(heading) if heading else None) or frozenset()
     total = {kind: score + limits.heading * (kind in named) for kind, score in scores.items()}
@@ -211,7 +215,7 @@ class ClauseExtractor:
         nested=True,
     )
 
-    limits: Limits = Limits()
+    limits: Limits = LIMITS
 
     def __init__(self, model: LazyResource[ClauseModel] | None = None) -> None:
         self._model = model or LazyResource(ClauseModel.bundled)
