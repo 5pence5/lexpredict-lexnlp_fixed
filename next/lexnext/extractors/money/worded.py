@@ -44,7 +44,8 @@ _RATE = re.compile(
     r"lending|reasonable|judgment|judgement)\s+(?:[\w'\u2019-]+\s+){0,4}?rates?\b"
     r"(?:\s+(?:of\s+interest|(?:then\s+)?(?:permitted|allowed|permissible|fixed|set|charged|"
     r"established|prescribed|published|quoted)\s+(?:by|under)\s+"
-    r"(?:(?!(?:on|plus|and|or|from|for|until|in|at|to|as|which|that|per|if)\b)[\w'\u2019-]+\s*){1,6}"
+    r"(?:(?!(?:on|plus|and|or|from|for|until|in|at|to|as|which|that|per|if|"
+    r"shall|will|must|may|is|are|accrues?|applies)\b)[\w'\u2019-]+\s*){1,6}"
     r"))?)",
     re.IGNORECASE,
 )
@@ -100,7 +101,8 @@ def worded_payments(text: str) -> Iterator[tuple[int, int, str, Var]]:
                 purpose = "discount"
             found.append((start, end, purpose, "rate" if pattern is _RATE else "amount"))
     done = 0
-    for start, end, purpose, hint in sorted(found):
+    # Keep pattern order at the same start: "interest at prevailing rates" beats generic rates.
+    for start, end, purpose, hint in sorted(found, key=lambda item: item[0]):
         if start < done:
             continue
         done = end

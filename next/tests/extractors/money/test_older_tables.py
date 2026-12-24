@@ -94,6 +94,27 @@ def test_written_amounts(text: str, expected: list[tuple[str, str]]) -> None:
     assert read(text) == expected
 
 
+@pytest.mark.parametrize(
+    ("words", "value"),
+    [
+        ("three pounds sterling and fifty pence", "3.5"),
+        ("one British pound and one penny", "1.01"),
+        ("three pounds and twenty five pence", "3.25"),
+        ("three pounds, 50 pence", "3.5"),
+        ("three pounds and sixpence", "3.025"),
+        ("three pounds, six shillings and three pence", "3.3125"),
+    ],
+)
+def test_the_units_decide_whether_pence_are_decimal(words: str, value: str) -> None:
+    assert read(f"The fee is {words}.") == [(value, "GBP")]
+
+
+def test_pence_do_not_make_a_weight_elsewhere_in_the_text_money() -> None:
+    assert read("The parcel weighs ten pounds. Postage is two pounds and 50 pence.") == [
+        ("2.5", "GBP")
+    ]
+
+
 def test_a_figure_printed_in_full_under_millions() -> None:
     table = (
         "Table 1          2031-32         Total\n($m)\n"

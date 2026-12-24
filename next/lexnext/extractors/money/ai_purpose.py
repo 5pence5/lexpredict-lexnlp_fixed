@@ -135,6 +135,8 @@ class SecondOpinion:
     def _ask(self, request: Request) -> str:
         check_allowed(self._model.destination, self._model.allow_send_to)
         reply = self._model.generate(request)
+        if reply.finish != "done":
+            raise ModelError("bad_reply", "the model did not finish its answer about purpose")
         try:
             purpose = json.loads(reply.text)["purpose"]
         except (ValueError, KeyError, TypeError) as error:

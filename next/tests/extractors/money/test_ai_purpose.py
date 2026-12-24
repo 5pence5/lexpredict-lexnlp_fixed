@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import cast
+from typing import Literal, cast
 
 import pytest
 
-from lexnext.ai import Destination, ModelError, SendingNotAllowedError
+from lexnext.ai import Destination, ModelError, Reply, SendingNotAllowedError
 from lexnext.extractors.money.ai_purpose import SecondOpinion
 from lexnext.extractors.money.encoder import PurposeEncoder
 from tests.ai.fakes import Fake
@@ -65,6 +65,13 @@ def test_the_model_sees_what_stands_above() -> None:
 def test_a_bad_answer_is_an_error(said: str | dict[str, str] | list[str]) -> None:
     with pytest.raises(ModelError):
         reader((0.4, 0.35, 0.25), Fake(said))(TEXT, [PLACE])
+
+
+@pytest.mark.parametrize("finish", ["length", "refusal"])
+def test_only_a_finished_answer_can_vote(finish: Literal["length", "refusal"]) -> None:
+    model = Fake(Reply('{"purpose":"discount"}', "second", finish=finish))
+    with pytest.raises(ModelError, match="finish"):
+        reader((0.4, 0.35, 0.25), model)(TEXT, [PLACE])
 
 
 def test_another_machine_needs_consent() -> None:
