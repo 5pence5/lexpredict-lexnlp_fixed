@@ -100,6 +100,23 @@ def test_list_numbers_are_written_out() -> None:
     assert [w.strip("().") for w in words[::2]] == ["a", "b", "4"]
 
 
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<p><font style="padding-right:41px">6.6</font><u>Primary</u> bank</p>',
+        '<p><font>6.6</font><font style="padding-left:27pt">Primary</font> bank</p>',
+        '<p>6.6<font style="margin-left:108pt;"></font>Primary bank</p>',
+        '<p><font style="display:inline-block;width:36pt">6.6</font><u>Primary</u> bank</p>',
+    ],
+)
+def test_room_between_words_is_a_space(page: str) -> None:
+    assert read(page).text == "6.6 Primary bank"
+
+
+def test_a_little_room_inside_a_word_is_no_space() -> None:
+    assert read('<p>P<font style="margin-left:1px">rimary</font></p>').text == "Primary"
+
+
 def test_hidden_words_and_programs_are_left_out() -> None:
     d = read(
         "<style>p{}</style><script>if (a<b) { pay() }</script>"
@@ -139,6 +156,18 @@ def test_encodings(page: bytes, text: str, problems: list[str]) -> None:
 def test_the_wrapper_of_an_edgar_file_is_left_out() -> None:
     d = read("<DOCUMENT>\n<TYPE>EX-10.1\n<TEXT>\n<html><p>Lease</html>\n</TEXT>\n</DOCUMENT>")
     assert d.text == "Lease"
+
+
+def test_a_filing_in_plain_text_keeps_its_lines() -> None:
+    d = read(
+        "<DOCUMENT>\n<TEXT>\n<PAGE>\n   1.  Rent\n\nPay A &amp; B\n$5.\n\n<TABLE>\n<CAPTION>\n"
+        " Year\n<S>      <C>\n 2001     $5\n</TABLE>\n</TEXT>"
+    )
+    assert "   1.  Rent\n\nPay A & B\n$5." in f"\n{d.text}"
+    assert " 2001     $5" in d.text
+    assert "<" not in d.text
+    assert "Pay A & B\n$5." in [d.text[b.start : b.end] for b in d.blocks]
+    assert not d.annotations
 
 
 def test_sources(tmp_path: Path) -> None:
