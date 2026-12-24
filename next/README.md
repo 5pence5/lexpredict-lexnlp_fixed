@@ -25,6 +25,7 @@ Without Python:
 |---|---|
 | The main points of one contract | `lexnext contract.docx --format summary` |
 | A folder of contracts in one spreadsheet | `python -m lexnext.portfolio contracts/ -o contracts.xlsx` |
+| Questions in plain words | [Ask Claude](docs/assistants.md) about the contracts on your computer |
 
 **New here?** The [quick start](docs/quick-start.md) takes you from nothing to your own contract in five minutes, and the [guides](docs/README.md) show everything else you can do.
 

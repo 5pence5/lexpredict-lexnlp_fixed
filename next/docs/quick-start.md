@@ -173,6 +173,7 @@ So check parties, time limits and duties in the text. [Optional models](models.m
 ## Where next
 
 - **Many contracts?** `python -m lexnext.portfolio contracts/ -o contracts.xlsx` puts a folder in [one spreadsheet](../lexnext/portfolio/README.md), with a calendar of what is due.
+- **Questions in plain words?** [Let Claude read them](assistants.md) on your computer.
 - [Everything you can do](README.md), on one page.
 - [Worked examples](examples.md) for Python: who must do what, due dates, liability caps, two versions compared.
 - [Coming from LexNLP 2.x](migrating-from-2.md)
