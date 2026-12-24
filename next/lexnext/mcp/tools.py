@@ -101,6 +101,10 @@ class Toolbox:
             top = [p for p in c.places if p.depth == 0]
             marks = Counter(a.kind for a in c.document.annotations)
             changes = sum(n for kind, n in marks.items() if kind.startswith("revision."))
+            # Text that a person cannot see comes first, so that no number of other issues hides it.
+            issues = sorted(
+                (*c.document.issues, *r.issues), key=lambda i: not i.code.endswith(".unseen_text")
+            )
             notes = [
                 f"{changes} tracked changes. The text is read as if all were accepted. "
                 "compare_versions without old lists them."
@@ -119,7 +123,7 @@ class Toolbox:
                 "comparisons will be missing or wrong."
                 if (r.locale or "en").split("-")[0] != "en"
                 else "",
-                *(one_line(i.message) for i in (*c.document.issues, *r.issues)[:10]),
+                *(one_line(i.message) for i in issues[:10]),
             ]
             return lean(
                 contract=c.name,

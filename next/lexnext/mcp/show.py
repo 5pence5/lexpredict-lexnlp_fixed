@@ -19,7 +19,9 @@ _SPACES: Final = re.compile(r"\s+")
 _IN_LINE: Final = re.compile(r"[^\S\n]+")
 _LINES: Final = re.compile(r" ?\n(?: ?\n)+ ?")
 _HIDDEN: Final = re.compile(
-    "[\ufe00-\ufe0f\U000e0000-\U000e0fff]"  # can carry text that no person sees
+    # Blank or ignored on screen, though their category says otherwise. They can carry text.
+    "[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2065\u2800\u3164\ufe00-\ufe0f\uffa0"
+    "\ufff0-\ufff8\U000e0000-\U000e0fff]"
 )
 
 

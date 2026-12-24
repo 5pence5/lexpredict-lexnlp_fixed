@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import shutil
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from lexnext.core.model import Issue
 from lexnext.mcp import Folders, RefusedError, Toolbox
 from lexnext.mcp.show import BUDGET, one_line, page, visible
 
@@ -275,6 +277,40 @@ def test_characters_nobody_sees_are_shown(tools, folder):
     assert "price" + "\ufffd" * 4 in read
     assert not set(read) & set(hidden + "\u202e\u200b")
     assert "6 characters" in tools.open_contract("odd.txt")["notes"][0]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        0x034F,
+        0x115F,
+        0x1160,
+        0x17B4,
+        0x17B5,
+        0x180B,
+        0x180D,
+        0x180F,
+        0x2800,
+        0x3164,
+        0xFE0F,
+        0xFFA0,
+    ],
+)
+def test_blank_characters_that_unicode_calls_letters_are_shown(code):
+    assert visible(f"pay{chr(code)}now") == "pay\ufffdnow"
+
+
+def test_warnings_about_unseen_text_come_first(tools, monkeypatch):
+    contract = tools._shelf.get(UK)
+    issues = (
+        *(Issue("word.other", f"Other {n}.") for n in range(12)),
+        Issue("word.unseen_text", "White text."),
+    )
+    document = dataclasses.replace(contract.document, issues=issues)
+    monkeypatch.setattr(contract, "document", document)
+    notes = tools.open_contract(UK)["notes"]
+    assert notes[0] == "White text."
+    assert len(notes) == 10
 
 
 def test_files_that_cannot_be_read(tools, folder):
