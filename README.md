@@ -1,4 +1,4 @@
-[![CI](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml/badge.svg)](https://github.com/cicero-im/lexpredict-lexnlp/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](https://github.com/cicero-im/lexpredict-lexnlp) [![Docs](https://readthedocs.org/projects/lexpredict-lexnlp/badge/?version=latest)](https://lexpredict-lexnlp.readthedocs.io/en/latest/)
+[![CI](https://github.com/5pence5/lexpredict-lexnlp_fixed/actions/workflows/ci.yml/badge.svg)](https://github.com/5pence5/lexpredict-lexnlp_fixed/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14-blue)](https://github.com/5pence5/lexpredict-lexnlp_fixed) [![Docs](https://readthedocs.org/projects/lexpredict-lexnlp/badge/?version=latest)](https://lexpredict-lexnlp.readthedocs.io/en/latest/)
 
 # LexNLP by LexPredict
 ## Information retrieval and extraction for real, unstructured legal text
