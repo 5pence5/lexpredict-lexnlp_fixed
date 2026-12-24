@@ -100,6 +100,7 @@ class Draft:
     former_names: list[str] = field(default_factory=list)
     source: str = "introduction"
     score: float = 0.0
+    rules_agree: bool | None = None  # set only when a model gave the list
     sure: bool = False  # the text says who it is, so no later check drops it
 
 
