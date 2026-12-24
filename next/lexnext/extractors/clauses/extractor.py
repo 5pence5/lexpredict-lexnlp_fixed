@@ -29,8 +29,8 @@ _SHORTEST_IN_SENTENCE: Final = 8
 _LONG: Final = 2400
 # Chosen on development contracts. At each threshold about half the labels are right.
 HEADING_BONUS: Final = 0.3
-THRESHOLD: Final = -0.5
-SENTENCE_THRESHOLD: Final = -0.1
+THRESHOLD: Final = -0.4
+SENTENCE_THRESHOLD: Final = 0.3
 _MOST: Final = 4
 _SENTENCE_END: Final = re.compile(r"(?<=[.;:])\s+")
 _OWN_NUMBER: Final = re.compile(r"[0-9]+\.[0-9A-Z]")
@@ -186,7 +186,7 @@ class ClauseExtractor:
 
     spec = ExtractorSpec(
         id="clauses.linear",
-        version="1.2.0",
+        version="1.3.0",
         kinds=frozenset({f"clause.{kind}" for kind in (*TYPES, UNKNOWN)}),
         locales=frozenset({"en"}),
         nested=True,
