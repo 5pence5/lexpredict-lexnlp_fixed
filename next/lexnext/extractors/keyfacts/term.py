@@ -50,6 +50,8 @@ class Times:
     """The day it takes effect."""
     loan: bool = False
     """Whether it is a loan or a note, which ends on the day it falls due."""
+    windows: Sequence[Lasting] = ()
+    """The shorter length of each range: 30 days of "not less than 30 nor more than 90 days"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -873,11 +875,13 @@ def read_notice(
     words = text[start:end]
     if _NOTICE.search(words) is None:
         return None
-    for item in times.lengths:
+    for item in (*times.windows, *times.lengths):
         if item.start < start or item.end > end or item.value is None or item.value.unit in _SHORT:
             continue
         a, b = item.start - start, item.end - start
         if not _NOTICE_LENGTH.match(words, b):
+            continue
+        if item not in times.windows and _OPENS.search(words, max(0, a - 60), a):
             continue
         back = _COUNTED_BACK.search(words, a, b + 160)
         free = _ANY_TIME.search(words, max(0, a - 160), b + 80)
@@ -886,7 +890,13 @@ def read_notice(
     return None
 
 
-_LEAVES: Final = re.compile(r"\bright\s+to\s+(?:terminate|cancel)\b", re.IGNORECASE)
+# "beginning thirty (30) days prior to the anniversary": the first day to ask, not the last
+_OPENS: Final = re.compile(
+    r"\b(?:beginning|commencing|starting|opening|(?:not?|never)\s+(?:earlier|sooner|more)\s+than)\s+"
+    r"(?:(?:on|from|at|the|date|day|that|which|is|a|an|period|of)\s+){0,6}(?:[\w-]+\s*)?[(\[]?$",
+    re.IGNORECASE,
+)
+_LEAVES: Final = re.compile(r"\b(?:right\s+to|may)\s+(?:terminate|cancel)\b", re.IGNORECASE)
 _LOAN: Final = re.compile(
     r"\b(?:loan|credit|note|indenture|debenture|mortgage|forbearance|lender|borrower)\b",
     re.IGNORECASE,

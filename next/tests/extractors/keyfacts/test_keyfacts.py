@@ -373,6 +373,33 @@ def test_notice_to_end_at_any_time_is_not_a_renewal_notice() -> None:
     assert find(text, "contract.renewal_notice") == []
 
 
+@pytest.mark.parametrize(
+    "window",
+    [
+        "In the period beginning thirty (30) days prior to the end of the term, Birch may renew "
+        "this Agreement.",
+        "Birch may renew this Agreement by notice given no earlier than ninety (90) days before "
+        "the end of the term.",
+    ],
+)
+def test_the_first_day_to_ask_is_not_the_last(window: str) -> None:
+    assert find(window, "contract.renewal")
+    assert find(window, "contract.renewal_notice") == []
+
+
+@pytest.mark.parametrize(
+    "window",
+    [
+        "not more than ninety (90) days and not less than thirty (30) days",
+        "not less than thirty (30) nor more than ninety (90) days",
+        "not less than thirty (30) days nor more than ninety (90) days",
+    ],
+)
+def test_both_ends_of_the_time_to_ask(window: str) -> None:
+    text = f"Birch may renew this Agreement by notice given {window} before the end of the term."
+    assert one(text, "contract.renewal_notice").value == days(30)
+
+
 def test_only_what_is_asked_for() -> None:
     assert {e.kind for e in extract(CONTRACT, locale="en", kinds={"contract.law"})} == {
         "contract.law"
