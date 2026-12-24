@@ -194,6 +194,15 @@ class Context(Protocol):
         """The whole document, with its blocks."""
         ...
 
+    @property
+    def wanted(self) -> frozenset[str]:
+        """The kinds of this plug-in that the caller or another plug-in uses.
+
+        Work that serves no other kind can be left out. Everything else is thrown
+        away anyway, so a plug-in may ignore this. For a linker these are its relations.
+        """
+        ...
+
     def layer(self, name: str) -> tuple[Span, ...]:
         """Return a declared layer as spans in the current view."""
         ...

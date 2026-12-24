@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from importlib.resources import files
 from typing import Final
 
-from .features import phrases_of, words_of
+from .features import phrases, phrases_of, words_of
 
 FORMAT: Final = "clause-linear/1"
 
@@ -73,19 +73,18 @@ class ClauseModel:
         """Return a score for every type."""
         words = words_of(text, start, end)
         index = self._index
-        counts: Counter[int] = Counter()
-        for phrase, _, _ in phrases_of([word for word, _, _ in words]):
-            found = index.get(phrase)
-            if found is not None:
-                counts[found] += 1
+        counts = Counter(
+            [index[phrase] for phrase in phrases([word for word, _, _ in words]) if phrase in index]
+        )
         totals = [0.0] * len(self.types)
         square = 0.0
         starts, which, weights, rarity = self._starts, self._which, self._weights, self._rarity
         for feature, count in counts.items():
             value = (1.0 + math.log(count)) * rarity[feature]
             square += value * value
-            for i in range(starts[feature], starts[feature + 1]):
-                totals[which[i]] += value * weights[i]
+            low, high = starts[feature], starts[feature + 1]
+            for kind, weight in zip(which[low:high], weights[low:high], strict=True):
+                totals[kind] += value * weight
         # Words the model never learned make every score weaker. Without this, a
         # text about something else is judged by the few words that it does know.
         square += self._unseen * len({word for word, _, _ in words if word not in index})

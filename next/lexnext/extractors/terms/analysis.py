@@ -44,7 +44,12 @@ _OWN_TITLE = re.compile(
 
 
 def analyze(
-    source: Any, reader: Reader | None = None, settings: Settings | None = None
+    source: Any,
+    reader: Reader | None = None,
+    settings: Settings | None = None,
+    *,
+    uses: bool = True,
+    faults: bool = True,
 ) -> Analysis:
     """Find and link the clauses, defined terms and references of one contract.
 
@@ -54,6 +59,9 @@ def analyze(
 
     ``reader`` is an optional small model, such as :class:`.reader.OnnxReader`,
     that also points out terms and references that the rules miss.
+
+    Without ``faults`` no drafting faults are looked for, and without ``uses``
+    neither those nor the uses of the terms. The rest stays the same.
     """
     text: str = source if isinstance(source, str) else source.text
     mentions = find_mentions(text)
@@ -107,13 +115,13 @@ def analyze(
     references.sort(key=lambda r: (r.start, r.end))
     definitions = _sources(text, definitions, references, own)
     imports = _imports(text, outline, own)
-    words = tokens(text)
-    uses: list[Use] = []
-    for hit in find_uses(text, words, definitions, outline):
+    words = tokens(text) if uses else []
+    used: list[Use] = []
+    for hit in find_uses(text, words, definitions, outline) if uses else ():
         here = outline.at(hit.start)
-        uses.append(
+        used.append(
             Use(
-                id=f"u{len(uses) + 1}",
+                id=f"u{len(used) + 1}",
                 start=hit.start,
                 end=hit.end,
                 definition=hit.definition.id,
@@ -121,14 +129,18 @@ def analyze(
                 embedded=hit.embedded,
             )
         )
-    faults = find_faults(text, outline, words, definitions, uses, references, imports)
+    problems = (
+        find_faults(text, outline, words, definitions, used, references, imports)
+        if uses and faults
+        else []
+    )
     return Analysis(
         text=text,
         clauses=tuple(outline.clauses),
         definitions=tuple(definitions),
-        uses=tuple(uses),
+        uses=tuple(used),
         references=tuple(references),
-        findings=tuple(dataclasses.replace(f, id=f"f{i}") for i, f in enumerate(faults, 1)),
+        findings=tuple(dataclasses.replace(f, id=f"f{i}") for i, f in enumerate(problems, 1)),
         imports=tuple(imports),
     )
 

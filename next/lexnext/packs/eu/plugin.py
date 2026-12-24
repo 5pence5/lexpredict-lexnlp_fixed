@@ -10,7 +10,7 @@ from lexnext import Candidate, Context, ExtractorSpec, Link, Registry, TextView
 
 from .entities import companies, identifiers
 from .references import references
-from .rules import languages, rules
+from .rules import Words, languages, rules
 from .values import values
 
 VERSION: Final = "1.0.0"
@@ -52,11 +52,14 @@ class References:
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every reference and every court named."""
-        del context
         reader = references(self._language)
+        words = Words(view.text)
         # In a language shared with other packs, a bare "Section 5" is theirs to explain.
         shared = not rules(self._language).data["language"].get(_EVERYDAY, True)
-        for number, mention in enumerate(reader.find(view.text)):
+        laws = context.wanted != {"citation.court"} and (
+            context.wanted != {"citation.case"} or reader.cites_cases(view.text)
+        )
+        for number, mention in enumerate(reader.find(view.text, words) if laws else ()):
             if shared and mention.value.form == "relative" and mention.value.work_id is None:
                 continue
             links: tuple[Link, ...] = ()
@@ -72,7 +75,7 @@ class References:
                 key=str(number),
                 links=links,
             )
-        for court in reader.courts(view.text):
+        for court in reader.courts(view.text, words) if "citation.court" in context.wanted else ():
             yield Candidate(
                 kind="citation.court",
                 start=court.start,

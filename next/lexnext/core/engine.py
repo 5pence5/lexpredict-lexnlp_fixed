@@ -211,12 +211,13 @@ class _PendingLink:
 class _Context:
     """The read-only context handed to one plug-in."""
 
-    __slots__ = ("_run", "_spec", "_view", "document", "locale")
+    __slots__ = ("_run", "_spec", "_view", "document", "locale", "wanted")
 
-    def __init__(self, run: _Run, view: TextView | None, spec: ExtractorSpec | LinkerSpec) -> None:
+    def __init__(self, run: _Run, view: TextView | None, step: Step | LinkStep) -> None:
         self._run = run
         self._view = view
-        self._spec = spec
+        self._spec: ExtractorSpec | LinkerSpec = step.spec
+        self.wanted = step.kinds if isinstance(step, Step) else step.relations
         self.document = run.document
         self.locale = run.locale
 
@@ -395,7 +396,7 @@ class _Run:
             view = self.view(spec.view)
             if not self._triggered(view, spec.triggers):
                 return
-            context = _Context(self, view, spec)
+            context = _Context(self, view, step)
             candidates = self.engine._extractors[spec.id].extract(view, context)
             builder = _Builder(self, step, view)
             for candidate in candidates:
@@ -486,7 +487,7 @@ class _Run:
             return
         made: dict[str, Relation] = {}
         try:
-            context = _Context(self, None, spec)
+            context = _Context(self, None, step)
             for c in self.engine._linkers[spec.id].link(self.document, context):
                 if c.kind not in spec.relations:
                     raise InvalidCandidateError(

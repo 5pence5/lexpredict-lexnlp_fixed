@@ -346,12 +346,18 @@ _ROUNDING = word_set("nearest next higher highest")
 _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
 
 
+_NUMBER_OPENERS = _UNITS.keys() | _TENS.keys() | {"a", "an", "half"}
+_TIMES = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}
+_WORD_OPENERS = _NUMBER_OPENERS | _TIMES.keys() | _NAME_STARTS
+
+
 class Reader:
     """Reads the quantities of one document."""
 
     def __init__(self, text: str, *, dollar: str = "USD", dollar_basis: str = "assumed") -> None:
         self.text = text
         self.tokens = tokenize(text)
+        self._lows = [token.low for token in self.tokens]
         self.dollar, self.dollar_basis = dollar, dollar_basis
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
         if not self.has_pounds and "$" not in text:
@@ -371,7 +377,10 @@ class Reader:
 
     def low(self, i: int) -> str:
         """Return token ``i`` in lower case, or nothing when there is no such token."""
-        return self.tokens[i].low if 0 <= i < len(self.tokens) else ""
+        try:
+            return self._lows[i] if i >= 0 else ""
+        except IndexError:
+            return ""
 
     def _says(self, i: int, *words: str) -> bool:
         return all(self.low(i + k) == w for k, w in enumerate(words))
@@ -605,6 +614,8 @@ class Reader:
 
     def _words(self, i: int) -> _Number | None:  # noqa: PLR0915
         """Return a number in words: "two million five hundred thousand", "two-thirds"."""
+        if self._lows[i] not in _NUMBER_OPENERS:
+            return None
         fraction = self._word_fraction(i)
         if fraction:
             return fraction
@@ -1171,6 +1182,9 @@ class Reader:
         """Return the quantities that say what they are beside the number."""
         i, count = 0, len(self.tokens)
         while i < count:
+            if self._plain_word(i):
+                i += 1
+                continue
             pair = self._range_at(i)
             if pair:
                 yield from pair
@@ -1186,6 +1200,17 @@ class Reader:
             # Step over a plain number whole, so its tail is not read again as something else.
             number = self.number_at(i) if self.tokens[i].kind != "punct" else None
             i = number.end if number else i + 1
+
+    def _plain_word(self, i: int) -> bool:
+        """Tell quickly that no quantity starts at token ``i``. Most words are like that."""
+        token = self.tokens[i]
+        return (
+            token.kind == "word"
+            and token.low not in _WORD_OPENERS
+            and token.text not in CURRENCIES
+            and token.text not in _SYMBOLS
+            and self.low(i + 1) not in {"$", "＄"}
+        )
 
     def _minus_before(self, i: int) -> bool:
         """Tell whether a minus sign is written straight before token ``i``: "-$500"."""
@@ -1203,7 +1228,7 @@ class Reader:
         return any(w.startswith(_CHANGE_STEMS) for w in near)
 
     def _twice_at(self, i: int) -> Mention | None:
-        factor = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}.get(self.low(i))
+        factor = _TIMES.get(self.low(i))
         nouns = {"the", "its", "his", "her", "their", "such", "that", "your", "our", "any"}
         if factor and self.low(i + 1) in nouns:
             return self._make(i, i + 1, "multiple", _Number(Decimal(factor), i + 1))

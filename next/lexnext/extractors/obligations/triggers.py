@@ -35,6 +35,10 @@ AT_LARGE = frozenset(("please", "there"))
 """The rules for duties whose sentence has no subject to name."""
 
 
+_FRONT_WORDS = frozenset(front[0] for front in NEG_FRONTS)
+_LONGEST_FRONT = max(map(len, NEG_FRONTS))
+
+
 class TriggerReader(TextReader):
     """Reads a trigger and the verb after it."""
 
@@ -212,12 +216,14 @@ class TriggerReader(TextReader):
         return self._after_modal(i, end, k, b, "prohibition" if low == "cannot" else kind, low, neg)
 
     def _negative_front(self, i: int) -> int | None:
+        around = range(max(0, i - 25 - _LONGEST_FRONT), i)
+        possible = any(self.toks[k].low in _FRONT_WORDS for k in around)
         for gap in range(26):
             if gap and (
                 i - gap < 0 or self.toks[i - gap].text in ".;" or self._low(i - gap) in lx.MODALS
             ):
                 return None
-            for f in NEG_FRONTS:
+            for f in NEG_FRONTS if possible else ():
                 s = i - len(f) - gap
                 if (
                     s >= 0
