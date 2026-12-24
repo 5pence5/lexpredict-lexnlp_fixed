@@ -106,6 +106,7 @@ def test_list_numbers_are_written_out() -> None:
         '<p><font style="padding-right:41px">6.6</font><u>Primary</u> bank</p>',
         '<p><font>6.6</font><font style="padding-left:27pt">Primary</font> bank</p>',
         '<p>6.6<font style="margin-left:108pt;"></font>Primary bank</p>',
+        '<p><font style="display:inline-block;width:36pt">6.6</font><u>Primary</u> bank</p>',
     ],
 )
 def test_room_between_words_is_a_space(page: str) -> None:

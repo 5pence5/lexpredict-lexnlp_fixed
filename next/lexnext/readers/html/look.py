@@ -97,7 +97,11 @@ def read_style(tag: str, text: str) -> Style:
         keeps_space=None if not space else space.startswith(("pre", "break-spaces")),
         list_type=given.get("list-style-type") or _first_known(given.get("list-style", "")),
         gap_before=any(_is_wide(given.get(f"{n}-left", "")) for n in ("padding", "margin")),
-        gap_after=any(_is_wide(given.get(f"{n}-right", "")) for n in ("padding", "margin")),
+        gap_after=any(_is_wide(given.get(f"{n}-right", "")) for n in ("padding", "margin"))
+        or (
+            display.startswith("inline-")
+            and any(_is_wide(given.get(n, "")) for n in ("width", "min-width"))
+        ),
     )  # fmt: skip
 
 
