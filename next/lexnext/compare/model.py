@@ -157,10 +157,11 @@ class Comparison:
 
         def order(change: Change) -> float:
             effect = {name.lower(): e for name, e in change.effects}.get((party or "").lower())
-            weight = change.importance + {"worse": 0.3, "better": 0.1}.get(effect or "", 0.0)
+            weight = {"worse": 0.3, "better": 0.1}.get(effect or "", 0.0)
             if change.rating is None:
-                return weight
-            return change.rating / 9 + weight - 10 * change.set_aside
+                return weight + change.importance
+            # The rating tells real changes from wording better, so importance only breaks ties.
+            return weight + change.rating / 9 + change.importance / 100 - 10 * change.set_aside
 
         return tuple(sorted(self.substantive, key=order, reverse=True))
 
