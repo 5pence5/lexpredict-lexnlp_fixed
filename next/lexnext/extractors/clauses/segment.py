@@ -40,8 +40,9 @@ _PART: Final = re.compile(
     r"[ \t]*(?:[:.\u2013\u2014-][^\n]{0,80})?(?=\n|$)"
     r"|IN[ ]WITNESS[ ]WHEREOF|(?:SIGNED|Signed|EXECUTED|Executed)[ ](?:by|as|for|BY|AS|FOR)\b)"
 )
+# The rows of dots are taken whole ("++"). A split at each dot would take minutes on a long row.
 _CONTENTS: Final = re.compile(
-    r"[^\n]{3,160}?(?:[ \t]*\.{2,}[ \t.]*|\t[ \t]*|[ ]{1,60})[0-9]{1,3}[ \t]*"
+    r"[^\n]{3,160}?(?:[ \t]*\.{2,}+[ \t.]*+|\t[ \t]*|[ ]{1,60})[0-9]{1,3}[ \t]*"
 )
 _CONTENTS_RUN: Final = re.compile(
     r"(?:[a-z)][ ]+[0-9]{1,3}[ ]+(?:Section|SECTION|Article|ARTICLE)[ ][0-9IVX]+[^\n]{3,120}?){2}"

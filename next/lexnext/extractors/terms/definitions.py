@@ -1047,8 +1047,8 @@ def _plain(text: str, outline: Outline, taken: set[int]) -> list[Found]:
 
 
 _KEY_TERM = re.compile(
-    r"(?<![\w.])(?P<term>[A-Z][\w’'&/-]*(?:[ \xa0](?:(?:of|and|or|the|to|for|per|in|on|by|with"
-    r"|&)[ \xa0])?[A-Za-z][\w’'&/-]*){0,5})[ \xa0]?:(?=\s)"
+    r"(?<![\w.])(?P<term>[A-Z][\w’'&/-]{0,60}(?:[ \xa0](?:(?:of|and|or|the|to|for|per|in|on|by|with"
+    r"|&)[ \xa0])?[A-Za-z][\w’'&/-]{0,60}){0,5})[ \xa0]?:(?=\s)"
 )
 
 

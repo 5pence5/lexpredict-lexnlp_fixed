@@ -134,3 +134,40 @@ def test_strange_values(value: str) -> None:
 def test_an_empty_document() -> None:
     assert read_docx(docx()).text == ""
     assert read_docx(docx(para())).text in {"", "\n"}
+
+
+def test_the_elements_of_all_parts_are_counted_together(monkeypatch: pytest.MonkeyPatch) -> None:
+    notes = f"<w:footnotes {SPACES}>" + "<w:p/>" * 300 + "</w:footnotes>"
+    call = para('<w:r><w:footnoteReference w:id="1"/></w:r>')
+    data = docx(call, para() * 100, parts={"footnotes.xml": ("footnotes", notes)})
+    read_docx(data)
+    monkeypatch.setattr(package, "MAX_TAGS", 600)
+    assert refused(data) == "word.too_large"
+
+
+def test_attributes_are_counted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(package, "MAX_ATTRIBUTES", 1000)
+    many = " ".join(f'a{i}=""' for i in range(1000))
+    assert refused(docx(f"<w:p {many}/>")) == "word.too_large"
+
+
+WHITE = '<w:color w:val="FFFFFF"/>'
+SHADE = '<w:shd w:val="clear" w:fill="1F3864"/>'
+
+
+@pytest.mark.parametrize(
+    ("content", "unseen"),
+    [
+        (para(run("Pay nothing.", WHITE)), True),
+        (para(run("Pay nothing.", '<w:sz w:val="2"/>')), True),
+        (para(f"<w:hyperlink>{run('Pay nothing.', WHITE)}</w:hyperlink>"), True),
+        (para(run("Pay nothing.", '<w:color w:val="FF0000"/>')), False),
+        (para(run(" ", WHITE)), False),
+        (para(run("Title", WHITE), extra=SHADE), False),
+        (para(run("Title", WHITE + SHADE)), False),
+        (table([para(run("Title", WHITE))]), False),
+    ],
+)
+def test_text_that_a_person_cannot_see_is_reported(content: str, unseen: bool) -> None:
+    document = read_docx(docx(para("The Buyer pays."), content))
+    assert ("word.unseen_text" in {i.code for i in document.issues}) is unseen

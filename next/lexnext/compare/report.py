@@ -124,7 +124,8 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
         for change in comparison.neutral:
             counts[change.kind] = counts.get(change.kind, 0) + 1
         lines += [f"- {title(kind)}: {count}" for kind, count in sorted(counts.items())]
-    return "\n".join(lines) + "\n"
+    # The words of a contract must not become HTML, pictures or links where this is shown.
+    return "\n".join(lines).replace("<", "&lt;").replace("](", "]\\(") + "\n"
 
 
 _MANY = 5

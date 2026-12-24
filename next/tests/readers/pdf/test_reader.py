@@ -649,3 +649,17 @@ def test_time_limits() -> None:
         with pytest.raises(PdfReadError) as caught:
             read_pdf(pdf(SIMPLE), limits=limits)
         assert caught.value.code == "pdf.too_slow"
+
+
+def test_text_that_a_person_cannot_see_is_reported() -> None:
+    def codes(more: str) -> set[str]:
+        page = paragraph(72, 100, "1. Payment. The Buyer shall pay $500.") + more
+        return {i.code for i in read_pdf(pdf(page)).issues}
+
+    words = text(72, 300, "The Buyer pays nothing")
+    ground = "0 0 0 rg 60 480 300 30 re f "
+    assert "pdf.unseen_text" not in codes(words)
+    assert "pdf.unseen_text" in codes("1 1 1 rg " + words + "0 0 0 rg ")
+    assert "pdf.unseen_text" not in codes(ground + "1 1 1 rg " + words + "0 0 0 rg ")
+    assert "pdf.unseen_text" in codes(words.replace("Tf", "Tf 3 Tr"))
+    assert "pdf.unseen_text" in codes(text(72, 300, "The Buyer pays nothing", size=0.4))

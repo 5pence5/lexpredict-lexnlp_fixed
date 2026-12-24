@@ -782,3 +782,19 @@ def test_long_lists_of_harmless_differences_are_folded() -> None:
         for at in (1, 2)
     )
     assert "<summary>Renumbered (9)</summary>" in to_html(compare(old, new))
+
+
+@pytest.mark.parametrize("unit", [".", ". ", "\t", "\t ", "1.", "A\n", "a\n"])
+def test_long_rows_of_one_mark_stay_quick(unit: str) -> None:
+    row = "1. Term " + unit * (20_000 // len(unit)) + " x"
+    begin = time.perf_counter()
+    compare(row, "2. Fees " + row, template=False)
+    assert time.perf_counter() - begin < 10
+
+
+def test_a_report_shows_the_words_of_a_contract_and_never_runs_them() -> None:
+    old = "1. Fee. The Buyer shall pay $5 to the Seller."
+    new = "1. Fee. The Buyer shall pay $9 <img src=x> ![a](http://x.test/) to the Seller."
+    report = to_markdown(compare(old, new))
+    assert "<" not in report
+    assert "](" not in report
