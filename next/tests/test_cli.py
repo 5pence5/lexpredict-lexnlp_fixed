@@ -5,6 +5,7 @@ import io
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -50,8 +51,8 @@ def test_folder_with_problems(cli, tmp_path):
     status, out, err = cli("in", "missing.txt", "--format", "jsonl", "-w", "1")
     assert status == 1
     assert [json.loads(line)["document"]["source_id"] for line in out.splitlines()] == [
-        "in/a.txt",
-        "in/c.txt",
+        str(Path("in/a.txt")),
+        str(Path("in/c.txt")),
     ]
     for expected in ("b.txt: b.txt is not UTF-8", "c.txt: the text does not settle", "missing.txt"):
         assert expected in err
@@ -70,7 +71,7 @@ def test_json_and_output_file(cli, tmp_path):
 
 
 def test_csv_cannot_run_formulas(cli, tmp_path):
-    (tmp_path / "a.txt").write_text(ENGLISH + "=REF()")
+    (tmp_path / "a.txt").write_text(ENGLISH + "=REF()", newline="\n")
     rows = list(csv.DictReader(io.StringIO(cli("a.txt", "-f", "csv")[1])))
     assert [row["text"] for row in rows] == ["REF-1", "'=REF()"]
     assert rows[0]["start"] == str(ENGLISH.index("REF"))
@@ -150,6 +151,26 @@ def test_old_word_files_get_advice(cli, tmp_path):
     assert "save it as .docx" in cli("a.doc")[2]
 
 
+def test_the_name_of_the_output_says_its_format(cli, tmp_path):
+    (tmp_path / "a.txt").write_text(ENGLISH)
+    cli("a.txt", "-o", "out.csv")
+    assert (tmp_path / "out.csv").read_text(encoding="utf-8-sig").startswith("file,line")
+    with pytest.raises(SystemExit):
+        cli("a.txt", "-f", "summary", "-k", "ref")
+
+
+def test_nothing_to_read(cli, tmp_path):
+    (tmp_path / "in").mkdir()
+    status, _, err = cli("in", "-w", "1")
+    assert status == 1
+    assert "no files to read" in err
+    (tmp_path / "a.txt").write_text("\n")
+    for more in ([], ["-l", "en"]):
+        status, _, err = cli("a.txt", *more)
+        assert status == 1
+        assert "there is no text in it" in err
+
+
 def test_a_csv_file_opens_in_excel(cli, tmp_path):
     (tmp_path / "a.txt").write_text(ENGLISH + "£REF", encoding="utf-8")
     cli("a.txt", "-f", "csv", "-o", "out.csv")
@@ -179,6 +200,6 @@ def test_a_pdf_in_a_folder(cli, tmp_path):
     status, out, err = cli("in", "--format", "jsonl", "-w", "1")
     assert status == 1
     found = json.loads(out)
-    assert found["document"]["source_id"] == "in/a.pdf"
+    assert found["document"]["source_id"] == str(Path("in/a.pdf"))
     assert [e["text"] for e in found["extractions"]] == ["REF-1"]
     assert "b.pdf: the file is damaged or is not a PDF" in err

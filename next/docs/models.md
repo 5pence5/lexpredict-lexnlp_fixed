@@ -1,6 +1,6 @@
 # Optional models
 
-Everything in the [quick start](quick-start.md) works without a model you have to fetch: rules, and small word models inside the package. You can add more. All of these are optional, and nothing is ever downloaded or sent anywhere unless you do it.
+Everything in the [quick start](quick-start.md) works without a model you have to fetch: rules, and small word models inside the package. You can add more. All of these are optional, and no model is ever downloaded, and nothing sent anywhere, unless you do it.
 
 | What you want | Model | Can you get it? | Needs |
 |---|---|---|---|
@@ -35,7 +35,7 @@ else:
     print(answer.status)  # such as "not_found" or "check_the_text"
 ```
 
-The model runs on your computer, about 40 seconds a question without a graphics card. Every quote is checked word for word. **A genuine quote does not make an answer right:** in a small test, 18 of the 28 answers it stood behind were right, 9 left something out and 1 was wrong. An AI was the judge, and no person has checked it. [More on asking](../lexnext/ai/README.md)
+If it says that the model server could not be reached, start Ollama first. The model runs on your computer, about 40 seconds a question without a graphics card. Every quote is checked word for word. **A genuine quote does not make an answer right:** in a small test, 18 of the 28 answers it stood behind were right, 9 left something out and 1 was wrong. An AI was the judge, and no person has checked it. [More on asking](../lexnext/ai/README.md)
 
 ## Find more parties
 
@@ -43,7 +43,9 @@ The rules miss many parties in forms, templates and public contracts. The same k
 
 ## Use a hosted model
 
-Install the extra `claude`, get a key, and name the host. Without `allow_send_to` it refuses, so a contract is never sent by accident.
+    pip install "lexnext[claude] @ git+https://github.com/5pence5/lexpredict-lexnlp_fixed#subdirectory=next"
+
+Put your key from the [Claude Console](https://platform.claude.com/) in the environment variable `ANTHROPIC_API_KEY`, and name the host. Without `allow_send_to` it refuses, so a contract is never sent by accident.
 
 <!-- no-run: needs an account, and sends the text -->
 ```python

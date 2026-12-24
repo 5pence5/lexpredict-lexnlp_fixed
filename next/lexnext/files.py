@@ -54,6 +54,8 @@ def open_document(path: str | Path, *, encoding: str = "utf-8") -> Document:
     """
     file = Path(path)
     suffix = file.suffix.lower()
+    if file.is_dir():
+        raise UnreadableFileError(f"{file.name} is a folder; open the files in it one by one")
     if suffix in READERS:
         name, function = READERS[suffix]
         if not _find_reader(name):

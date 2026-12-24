@@ -64,6 +64,28 @@ def test_text_form():
     assert "Nothing was found" in str(summarize(extract("Hello there.", locale="en")))
 
 
+def test_two_duties_in_one_sentence():
+    text = "Upon termination, Customer must stop and Licensor shall return the data."
+    must = lines(summarize(extract(text, locale="en")), "Must")
+    assert len(must) == 2
+    assert any(
+        line.startswith("Licensor: return the data") and "Customer" not in line for _, line in must
+    )
+
+
+def test_a_date_with_two_readings_says_so():
+    result = extract("The rent is due on 1/2/2027.", locale="en-GB")
+    assert lines(summarize(result), "Dates") == [
+        (None, "1/2/2027 (read as 1 February 2027, but could be 2 January 2027)")
+    ]
+
+
+def test_what_is_missing_is_named():
+    summary = summarize(extract("The Buyer shall pay £500.", locale="en-GB"))
+    assert "Parties" in summary.not_found
+    assert "look for yourself: Parties" in str(summary)
+
+
 def test_only_what_was_asked_for():
     # A subject that was not asked for is left out, and nothing breaks.
     summary = summarize(extract(TEXT, locale="en-GB", kinds=["money"]))

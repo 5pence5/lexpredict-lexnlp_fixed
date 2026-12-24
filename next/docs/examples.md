@@ -1,6 +1,6 @@
 # Worked examples
 
-Each one answers a question people ask about a contract. They all use [the same made-up contract](../examples/supply-agreement.txt), and the results shown are checked by the tests. Put your own file in its place.
+Each one answers a question people ask about a contract. They all use [the same made-up contract](../examples/supply-agreement.txt), and the results shown are checked by the tests. Put your own file in its place. The examples that look for particular words say so.
 
 <!-- file: supply-agreement.txt -->
 ```python
@@ -35,7 +35,7 @@ The Buyer: pay each invoice | within 30 days after receipt of the invoice
 
 ## When is it due?
 
-Tell it the day something happened, in the contract's own words, and it counts. It uses the contract's definition of a Business Day, with public holidays.
+Tell it the day something happened, and it counts. Use the words that stand after "after", "of" or "from" in your contract, as `entry.trigger` shows them. It uses the contract's definition of a Business Day, with public holidays.
 
 ```python
 from datetime import date
@@ -59,20 +59,25 @@ for entry in timeline(contract.text, events):
 
 ## What is the most the Supplier could have to pay?
 
-A cap can be a calculation. Give it the amounts it needs, by the names the contract uses.
+A cap can be a calculation. `inputs` names the amounts it needs, and you give them under exactly those names. A contract can have several caps, or none.
 
 ```python
 from lexnext.extractors.money import money
 
-(cap,) = result.of_kind("payment.cap")
-print(cap.value)
-print(cap.value.evaluate({"Fees": money(200_000, "GBP")}))
+known = {"Fees": money(200_000, "GBP")}
+for cap in result.of_kind("payment.cap"):
+    print(cap.value)
+    needed = {item.name for item in cap.value.inputs}
+    if needed <= known.keys():
+        print("  comes to", cap.value.evaluate(known))
+    else:
+        print("  needs", ", ".join(sorted(needed)))
 ```
 
 <!-- output -->
 ```text
 liability: ≤ max(GBP 150,000, 120% × [Fees])
-GBP 240,000.00
+  comes to GBP 240,000.00
 ```
 
 ## What does this word mean here?
@@ -82,17 +87,24 @@ Links join each use of a defined term to its definition, and each reference to i
 ```python
 from lexnext.structure import outline
 
-use = next(found for found in result.of_kind("term.use") if found.text == "Fees")
-(link,) = result.relations_from(use.id, "term.refers_to")
-definition = result.get(link.target_id)
-
-clause = outline(contract).block_at(definition.start, definition.end)
-print(contract.text[clause.start : clause.end])
+clauses = outline(contract)
+shown = set()
+for use in result.of_kind("term.use"):
+    for link in result.relations_from(use.id, "term.refers_to"):
+        definition = result.get(link.target_id)
+        clause = clauses.block_at(definition.start, definition.end)
+        if clause and definition.id not in shown:
+            shown.add(definition.id)
+            print(use.text, "->", contract.text[clause.start : clause.end])
 ```
 
 <!-- output -->
 ```text
-"Fees" means the sums payable under clause 3.
+Supplier -> Harbour Mills Limited, a company registered in England and Wales with company number 01234567 (the "Supplier"); and
+Goods -> "Goods" means the flour described in Schedule 1.
+Business Days -> "Business Day" means a day other than a Saturday, a Sunday or a public holiday in England.
+Buyer -> Northgate Bakeries plc (the "Buyer")
+Fees -> "Fees" means the sums payable under clause 3.
 ```
 
 `outline` gives the clauses of any document, with their numbers in `label`.
@@ -111,6 +123,8 @@ error | Clause 7.4 does not exist in this document.
 ```
 
 ## What changed between two versions?
+
+Here the second version is made by changing two places in the first. With real files, use `open_document` for each and leave out the two `replace` lines.
 
 ```python
 from lexnext.compare import compare

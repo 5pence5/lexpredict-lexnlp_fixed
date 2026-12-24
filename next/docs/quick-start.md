@@ -62,7 +62,7 @@ May
   2.2  The Buyer may reject any Goods that do not comply with clause 1.3
   5.2  Either party may terminate this Agreement by giving 90 days' written notice
 
-Need not, or not liable
+Not obliged, or liability limited
   4.1  The Supplier's total liability under this Agreement shall not exceed the greater of £150,000…
 
 Laws and cases named
@@ -73,11 +73,11 @@ Worth checking
   6.2  Clause 7.4 does not exist in this document.
 ```
 
-The number in front of a line is its clause. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
+The number in front of a line is its clause. Where a sentence binds two people or holds a list, a line names who, then what they do, then the conditions in brackets. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
 
 **Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 
-`--locale` is optional. The language is worked out from the text, but a country settles more: `en-GB` reads 1/2/2027 as 1 February and `en-US` as 2 January, and "$" is another currency in `en-AU`.
+**Say the country if you know it.** Without `--locale` the language is worked out from the text, and English is then read the American way: 1/2/2027 is 2 January, and "$" is US dollars unless the text says otherwise. `en-GB` makes it 1 February, and `en-AU` makes "$" Australian. The overview shows both readings of such a date.
 
 More in [Command line](command-line.md), such as whole folders and files for Excel.
 
@@ -85,23 +85,26 @@ More in [Command line](command-line.md), such as whole folders and files for Exc
 
 <!-- file: supply-agreement.txt -->
 ```python
-from lexnext import extract, open_document, summarize
+from lexnext import extract, open_document
 
 contract = open_document("supply-agreement.txt")
 result = extract(contract, locale="en-GB")
 
-print(summarize(result).section("Parties").lines[0].text)
+for party in result.of_kind("party"):
+    print(party.value.name)
 for found in result.of_kind("money"):
     print(found.text, found.value)
 ```
 
 <!-- output -->
 ```text
-Harbour Mills Limited (Supplier), number 01234567
+Harbour Mills Limited
+Northgate Bakeries plc
 £12,500 MoneyValue(amount=Decimal('12500'), currency='GBP')
 £150,000 MoneyValue(amount=Decimal('150000'), currency='GBP')
 ```
 
+- `print(summarize(result))` shows the overview from step 2. `summarize` comes from `lexnext` too.
 - `extract` takes a document or plain text, **not** the name of a file. `open_document` reads the file.
 - `kinds=["money", "date"]` looks only for those, which is faster. `lexnext --list` or `supported()` shows every kind.
 - If the text is too short to tell its language, or nothing can read that language, you get an error that says so.
@@ -146,8 +149,8 @@ So check parties, time limits and duties in the text. [Optional models](models.m
 | `is not UTF-8 text` | Add the encoding it suggests: `--encoding cp1252`, or `open_document(path, encoding="cp1252")` |
 | `cannot read .doc files` | Open the file in Word or LibreOffice and save it as .docx |
 | `the text does not settle its language` | Add `--locale en`, or `locale="en"` |
-| `this looks like the name of a file` | Use `extract(open_document(path))` |
-| Nothing is found in a PDF | It may be a scan. Install `[pdf,ocr]` |
+| `this looks like the name of a file` | Use `extract(open_document(path))`. With `locale=` this is in `result.issues`, and the result is empty |
+| `there is no text in it` | The file is empty or a scan. For scans install `[pdf,ocr]` |
 
 ## Where next
 

@@ -66,8 +66,7 @@ def _parser() -> argparse.ArgumentParser:
         "-f",
         "--format",
         choices=("table", "summary", "json", "jsonl", "csv"),
-        default="table",
-        help="output (default: table)",
+        help="output (default: table, or what the ending of --output says)",
     )
     parser.add_argument(
         "--encoding",
@@ -96,15 +95,21 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _files(paths: Sequence[str]) -> Iterator[Path]:
+def _files(paths: Sequence[str], reporter: _Reporter) -> Iterator[Path]:
     """Expand folders into the readable files inside them, in a fixed order."""
     known = readable_suffixes()
     for name in paths:
         path = Path(name)
         if path.is_dir():
+            empty = True
             inside = sorted(p for p in path.rglob("*") if p.suffix.lower() in known and p.is_file())
             # Word leaves lock files such as ~$contract.docx next to open documents.
-            yield from (p for p in inside if not p.name.startswith(("~$", ".")))
+            for file in inside:
+                if not file.name.startswith(("~$", ".")):
+                    empty = False
+                    yield file
+            if empty:
+                reporter.problem(name, f"no files to read here ({', '.join(known)})")
         else:
             yield path
 
@@ -131,7 +136,7 @@ def _documents(paths: Sequence[str], encoding: str, reporter: _Reporter) -> Iter
         text = sys.stdin.buffer.read().decode(used)
         yield Document(text, "-")
         return
-    for path in _files(paths):
+    for path in _files(paths, reporter):
         try:
             yield open_document(path, encoding=encoding)
         except OSError as error:
@@ -320,6 +325,11 @@ def main(arguments: Sequence[str] | None = None) -> int:
             return 0
         if not args.paths:
             parser.error("give at least one file or folder, or - for standard input")
+        if args.format == "summary" and args.kinds:
+            parser.error("a summary needs every kind; leave --kinds out")
+        if args.format is None:
+            ending = Path(args.output or "").suffix.lower().removeprefix(".")
+            args.format = ending if ending in {"csv", "json", "jsonl"} else "table"
         if args.output is None:
             return _run(args, sys.stdout)
         # Excel shows "£" in a CSV file as "Â£" unless the file starts with this mark.

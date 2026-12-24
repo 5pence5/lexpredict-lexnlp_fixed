@@ -5,13 +5,16 @@ It adds nothing of its own: every line stands for one extraction, which it keeps
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator
+from bisect import bisect_left
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Final
 
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
+from lexnext.core.values import DateValue
 from lexnext.structure.outline import is_one_of, outline
+from lexnext.structure.sentences import sentences
 
 _DATES: Final = {
     "date.agreement": "date of the contract",
@@ -23,9 +26,25 @@ _DUTIES: Final = (
     ("Must", "obligation"),
     ("Must not", "prohibition"),
     ("May", "permission"),
-    ("Need not, or not liable", "exemption"),
+    ("Not obliged, or liability limited", "exemption"),
+)
+_EXPECTED: Final = ("Parties", "Dates", "Money", "Time limits", "Must")
+_MONTHS: Final = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 )
 _LAWS: Final = ("citation.legislation", "citation.case", "citation.rule", "citation.treaty")
+_LIMITS: Final = ("condition", "exception", "timing")
 _LONG: Final = 160  # characters of a duty that is still shown whole
 _WIDTH: Final = 300  # characters of one line in ``str(summary)``
 
@@ -54,6 +73,8 @@ class Summary:
 
     sections: tuple[SummarySection, ...]
     """Only subjects on which something was found."""
+    not_found: tuple[str, ...] = ()
+    """Subjects that most contracts deal with, and that the results hold nothing on."""
 
     def section(self, title: str) -> SummarySection | None:
         """Return the section with this title, if anything was found for it."""
@@ -69,7 +90,10 @@ class Summary:
         """
         if not self.sections:
             return "Nothing was found. That does not mean that the contract is empty of it."
-        return "\n\n".join("\n".join(_written(s, limit, width)) for s in self.sections)
+        text = "\n\n".join("\n".join(_written(s, limit, width)) for s in self.sections)
+        if self.not_found:
+            text += f"\n\nNothing found, so look for yourself: {', '.join(self.not_found)}"
+        return text
 
     def __str__(self) -> str:
         return self.to_text()
@@ -106,26 +130,39 @@ def summarize(result: ExtractionResult) -> Summary:
         return tuple(SummaryLine(_flat(write(e)), clause(place(e)), e) for e in found)
 
     def norm(e: Extraction[object]) -> str:
-        return _norm(e, text)
+        return _norm(e, text, crowded)
 
     limits = result.of_kind("deadline")
     laws = _once(e for kind in _LAWS for e in result.of_kind(kind))
-    norms = [e for _, kind in _DUTIES for e in result.of_kind(kind)]
+    # "..., which shall not be unreasonably withheld" says nothing without what it is about.
+    norms = [
+        e
+        for _, kind in _DUTIES
+        for e in result.of_kind(kind)
+        if not e.text.lower().startswith(("which ", "that ", "who "))
+    ]
+    norms.sort(key=_norm_place)
+    crowded = _crowded(norms)
+    lengths = [
+        e
+        for e in result.of_kind("duration")
+        if not any(o.start <= e.start and e.end <= o.end for o in limits)
+    ]
     sections = [
         SummarySection("Parties", lines(result.of_kind("party"), _party)),
         SummarySection("Dates", lines(_dates(result), _date)),
         SummarySection("Money", lines(_money(result), _amount)),
         SummarySection("Time limits", lines(limits, lambda e: _time_limit(e, norms, norm))),
+        SummarySection("Other lengths of time", lines(lengths, _with_its_sentence(result))),
         *(
-            SummarySection(
-                title, lines(sorted(result.of_kind(kind), key=_norm_place), norm, _norm_place)
-            )
+            SummarySection(title, lines([e for e in norms if e.kind == kind], norm, _norm_place))
             for title, kind in _DUTIES
         ),
         SummarySection("Laws and cases named", lines(laws, _words)),
         SummarySection("Worth checking", lines(_likely_first(result), _finding)),
     ]
-    return Summary(tuple(s for s in sections if s.lines))
+    missing = tuple(s.title for s in sections if not s.lines and s.title in _EXPECTED)
+    return Summary(tuple(s for s in sections if s.lines), missing)
 
 
 def _clause_finder(result: ExtractionResult) -> Callable[[int], str | None]:
@@ -156,21 +193,37 @@ def _words(e: Extraction[object]) -> str:
     return e.text
 
 
-def _norm(e: Extraction[object], text: str) -> str:
-    """Return a short duty whole, and of a long one who it binds and the act.
+def _crowded(norms: Sequence[Extraction[object]]) -> frozenset[str]:
+    """Return the ids of duties whose words hold another duty's as well."""
+    triggers = sorted((p.start, e.id) for e in norms for p in e.parts if p.role == "trigger")
+    found = set()
+    for e in norms:
+        first = bisect_left(triggers, (e.start, ""))
+        inside = triggers[first : bisect_left(triggers, (e.end, ""))]
+        if any(other != e.id for _, other in inside):
+            found.add(e.id)
+    return frozenset(found)
 
-    The whole span of a list holds the other items too. What stands between the
-    two is left out with any "not" in it, so the line needs the section's title.
+
+def _norm(e: Extraction[object], text: str, crowded: frozenset[str]) -> str:
+    """Return a short duty whole, and of others who it binds, the act and its limits.
+
+    The words of a list, or of "A shall pay and B shall deliver", hold other duties
+    too. What stands between the pieces is left out with any "not" in it, so the
+    line needs the section's title.
     """
-    if len(e.text) <= _LONG:
+    act = next((p for p in e.parts if p.role == "action"), None)
+    if act is None or (len(e.text) <= _LONG and e.id not in crowded):
         return e.text
-    who, act = (
-        next((text[p.start : p.end] for p in e.parts if p.role == role), None)
-        for role in ("actor", "action")
-    )
-    if act is None:
-        return e.text
-    return f"{who}: {act}" if who else act
+    who = next((text[p.start : p.end] for p in e.parts if p.role == "actor"), None)
+    limits = [
+        text[p.start : p.end]
+        for p in sorted(e.parts, key=lambda p: p.start)
+        if p.role in _LIMITS and not (p.start < act.end and act.start < p.end)
+    ]
+    line = f"{who}: " if who else ""
+    line += text[act.start : act.end]
+    return f"{line} ({'; '.join(limits)})" if limits else line
 
 
 def _norm_place(e: Extraction[object]) -> int:
@@ -204,7 +257,18 @@ def _dates(result: ExtractionResult) -> list[Extraction[object]]:
 
 def _date(e: Extraction[object]) -> str:
     what = _DATES.get(e.kind)
-    return f"{e.text}: {what}" if what else e.text
+    line = f"{e.text}: {what}" if what else e.text
+    if e.alternatives:  # 1/2/2027
+        readings = [_day(value) for value in (e.value, *e.alternatives)]
+        line += f" (read as {readings[0]}, but could be {' or '.join(readings[1:])})"
+    return line
+
+
+def _day(value: object) -> str:
+    if not isinstance(value, DateValue):
+        return str(value)
+    parts = (value.day, _MONTHS[value.month - 1] if value.month else None, value.year)
+    return " ".join(str(part) for part in parts if part is not None)
 
 
 def _money(result: ExtractionResult) -> list[Extraction[object]]:
@@ -231,6 +295,17 @@ def _amount(e: Extraction[object]) -> str:
     if limit:
         about.append(limit)
     return f"{e.text}: {', '.join(about)}" if about else e.text
+
+
+def _with_its_sentence(result: ExtractionResult) -> Callable[[Extraction[object]], str]:
+    spans = sentences(result.document)
+    text = result.document.text
+
+    def write(e: Extraction[object]) -> str:
+        around = next((s for s in spans if s.start <= e.start and e.end <= s.end), None)
+        return f"{e.text}: {text[around.start : around.end]}" if around else e.text
+
+    return write
 
 
 def _time_limit(

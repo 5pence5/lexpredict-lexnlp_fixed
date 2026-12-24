@@ -11,7 +11,7 @@ Without installing, use `python -m lexnext`.
 
 - **Positions** in the table are line and column. CSV and JSON also have the exact start and end.
 - **`--format`** is `table`, `summary`, `json`, `jsonl` (one document per line) or `csv`.
-- **`-o out.csv`** writes a file that Excel opens with "£" and "é" intact. To read it in Python, use `encoding="utf-8-sig"`.
+- **`-o out.csv`** writes to a file. The ending `.csv`, `.json` or `.jsonl` sets the format if you do not. A CSV file is one that Excel opens with "£" and "é" intact. To read it in Python, use `encoding="utf-8-sig"`.
 - **`--encoding cp1252`** reads text files that older Windows programs saved.
 - **`--models folder`** also uses the [small models](models.md#the-small-models-made-for-this-package) in a folder.
 - **`--min-confidence 0.9`** keeps only results with a measured confidence of at least that.

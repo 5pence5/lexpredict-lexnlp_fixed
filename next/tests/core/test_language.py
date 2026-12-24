@@ -67,3 +67,8 @@ def test_a_file_name_in_place_of_text_is_noticed():
     assert [issue.code for issue in result.issues] == ["looks_like_a_path"]
     with pytest.raises(TypeError, match="open_document"):
         extract(Path("supply.docx"))
+
+
+def test_the_country_code_of_the_uk():
+    with pytest.raises(ValueError, match="use 'en-GB'"):
+        extract("The Buyer shall pay.", locale="en-UK")

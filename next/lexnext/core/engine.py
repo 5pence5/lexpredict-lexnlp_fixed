@@ -195,7 +195,9 @@ class Engine:
             locale = guess_language(document.text)
             if locale is None:
                 message = "the text does not settle its language; pass locale, such as 'en'"
-                if _PATH.fullmatch(document.text):
+                if not document.text.strip():
+                    message = _NO_TEXT
+                elif _PATH.fullmatch(document.text):
                     message = f"{_PATH_GIVEN}, or the text is too short to tell its language"
                 if on_error == "raise":
                     raise UnknownLanguageError(message)
@@ -210,6 +212,8 @@ class Engine:
             issue = Issue("locale_unsupported", str(error))
             return ExtractionResult(document, (), (), (issue,), locale, self.codec)
         result = _Run(self, plan, document, locale, options).result()
+        if not document.text.strip():
+            return replace(result, issues=(*result.issues, Issue("no_text", _NO_TEXT)))
         if not result and _PATH.fullmatch(document.text):
             issue = Issue("looks_like_a_path", _PATH_GIVEN)
             return replace(result, issues=(*result.issues, issue))
@@ -217,6 +221,7 @@ class Engine:
 
 
 _NOT_ONE_STRING: Final = 'kinds and extractors must be collections of strings, such as ["money"]'
+_NO_TEXT: Final = "there is no text in it; if it is a scan, install the extra 'ocr' to read it"
 _PATH: Final = re.compile(r"[^\n]{1,300}\.(?:docx?|pdf|rtf|txt)", re.IGNORECASE)
 _PATH_GIVEN: Final = (
     "this looks like the name of a file, not its text; read the file first with open_document()"
