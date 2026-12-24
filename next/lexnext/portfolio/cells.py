@@ -47,12 +47,18 @@ COLUMNS: Final = (
         "The last day of the first term. The page Dates counts on through renewals.",
     ),
     Column("renewal", "Renewal", 30, "Whether and for how long it is renewed."),
-    Column("notice", "Notice to stop renewal", 24, "How long before the end notice must be given."),
+    Column(
+        "notice",
+        "Notice about renewal",
+        26,
+        "How long before the end to stop a renewal, or to ask.",
+    ),
     Column("exit", "Ending it without a reason", 32, "Who may end it early, and the notice."),
     Column("law", "Governing law", 22, "The law that governs the contract."),
     Column("assignment", "Passing it on", 30, "Whether it can be passed to somebody else."),
     Column("exclusivity", "Exclusivity", 26, "Promises that somebody will be the only one."),
     Column("compete", "Ban on competing", 26, "Whom a ban binds, and for how long."),
+    Column("control", "New owner", 28, "What happens when a party is sold or gets a new owner."),
     Column("audit", "Audit rights", 30, "Who may look at the other's records or premises."),
     Column("excluded", "Losses not covered", 34, "Types of loss that nobody can claim."),
     Column("insurance", "Insurance", 34, "Who must hold insurance, and of which types."),
@@ -62,6 +68,7 @@ COLUMNS: Final = (
     Column(
         "warranty", "Warranty period", 18, "How long goods, software or work are under warranty."
     ),
+    Column("challenge", "Promise not to sue", 30, "Not to contest rights or sue, or a release."),
     Column("payment", "Time to pay", 34, "When invoices or fees must be paid."),
     Column("cap", "Limit on liability", 34, "The most a party can have to pay."),
     Column("largest", "Largest amount", 17, "The largest sum of money, leaving out insurance."),
