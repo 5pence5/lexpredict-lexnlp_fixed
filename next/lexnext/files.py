@@ -48,9 +48,7 @@ def open_document(path: str | Path) -> Document:
             raise UnreadableFileError(f"this installation has no reader for {suffix} files")
         module = importlib.import_module(f"{ROOT_PACKAGE}.readers.{name}")
         read = cast("Callable[[Path], Document]", getattr(module, function))
-        document = read(file)
-        if document.source_id is not None:
-            return document
+        document = read(file)  # readers name the file without its folder
         return Document(
             document.text,
             str(path),
