@@ -16,3 +16,11 @@ Without installing, use `python -m lexnext`.
 - **Exit status** is 0 when all went well, 1 when some file could not be read or fully processed, and 2 for wrong arguments.
 
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
+
+## The wording in force after amendments
+
+    python -m lexnext.inforce contract.docx amendment-1.docx amendment-2.docx --on 2026-01-31 -o now.html
+
+List the amendments oldest first. Without `--on`, all of them are applied. `--clause 5.1` shows one clause over time. The ending of the output file sets the format: `.html`, `.md`, `.json`, `.txt`, or `.docx` with tracked changes.
+
+Exit status 1 means that a person has to settle something: an instruction was unclear, so it was listed and not carried out. [More about it](../lexnext/inforce/README.md).

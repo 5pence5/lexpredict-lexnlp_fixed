@@ -4311,10 +4311,26 @@ def _with_attachments(
             continue
         same = i.target is not None and named[-1].casefold() == i.target.casefold()
         begin, stop = place[0] if same else place[1], place[2]
+        if i.op == "restate_agreement":
+            stop = _end_of_copy(text, stop, end, text[i.range[1] : begin], named[-1])
         while begin < stop and text[begin].isspace():
             begin += 1
         out.append(replace(i, new=(begin, _strip_space(text, begin, stop))))
     return tuple(out)
+
+
+def _end_of_copy(text: str, stop: int, end: int, body: str, own: str) -> int:
+    """Find where an attached contract ends: its own schedules are a part of it.
+
+    Only an attachment that the amendment itself names can follow it.
+    """
+    others = {x.casefold() for x in labels_in(body) if _NAMED_LABEL.match(x)} - {own.casefold()}
+    later = [
+        m.start()
+        for m in _ATTACHMENT_LINE.finditer(text, stop, end)
+        if f"{_stem(m['kind'])} {normal_label(m['label'])}".casefold() in others
+    ]
+    return later[-1] if later else end
 
 
 def _strip_space(text: str, start: int, end: int) -> int:

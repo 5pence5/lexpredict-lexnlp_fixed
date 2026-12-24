@@ -105,7 +105,7 @@ family.source(quote)  # which document really says it, and where
 family.problems  # instructions that were not applied: read these first
 ```
 
-An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. `match_base` ranks the contracts that an amendment may belong to.
+An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. To read or print the result, use [`lexnext.inforce`](../inforce/README.md), which also has newer scores. `match_base` ranks the contracts that an amendment may belong to.
 
 ## Links
 

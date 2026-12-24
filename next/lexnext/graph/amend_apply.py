@@ -1207,6 +1207,7 @@ class _Applier:
             low, high = 0, len(self.facts.text)
         work = self.work
         whole = len(work.text)
+        self._check_name(i)
         end = self._kept_attachments(i)
         if (high - low) * _LEAST_OF_WHOLE < end:
             # often a page that only says "[See attached]"
@@ -1231,6 +1232,24 @@ class _Applier:
             f"{what} takes the place of the whole contract{kept if end < whole else ''}"
         )
         return done
+
+    def _check_name(self, i: Instruction) -> None:
+        """Refuse to replace this contract when the instruction names a different one."""
+        said = _NAMED_CONTRACT.findall(self.facts.text[slice(*i.range)])
+        name = " ".join((said[0] if said else self.amendment.base_title or "").split())
+        name = re.sub(r"(?i)^(?:(?:amended|and|restated|original|existing|the)\s+)+", "", name)
+        if len(name.split()) < 2:  # "Agreement" alone says nothing
+            return
+        words = r"\s+".join(re.escape(w) for w in name.split())
+        # in the title, or in "this Credit Agreement"; not in "the Credit Agreement dated ..."
+        title = rf"(?m)^[^\S\n]*(?:(?:[A-Z][\w&'’.,-]*|and|&|of|to)\s+)*(?i:{words})\b"
+        if not re.search(
+            rf"{title}|(?i:\bthis\s+(?:\w+\s+){{0,5}}?{words}\b)", self.work.text[:_TITLE_PART]
+        ):
+            raise _NotApplied(
+                "place_unclear",
+                f"It replaces the {name}, which is not what this contract is called",
+            )
 
     def _kept_attachments(self, i: Instruction) -> int:
         """Return where the attachments start that a new contract does not replace."""
@@ -1258,6 +1277,11 @@ def _has_heading(new: str) -> bool:
     return 0 < len(words) <= _HEADING_WORDS and sum(w[0].isupper() for w in words) * 2 >= len(words)
 
 
+_TITLE_PART = 6000
+_NAMED_CONTRACT = re.compile(
+    r"\b((?:[A-Z][\w&'’-]*\s+(?:(?:and|of|for)\s+)?){1,7}"
+    r"(?:Agreement|AGREEMENT|Contract|CONTRACT|Lease|LEASE|Plan|PLAN|Deed|DEED))\b"
+)
 _LEAST_OF_WHOLE = 5  # a new contract is at least a fifth as long as the old one
 _NOT_THE_ATTACHMENTS = re.compile(
     r"(?i)\b(?:excluding|other\s+than|except(?:ing)?(?:\s+for)?|but\s+not)\s+(?:any\s+of\s+)?"

@@ -206,6 +206,32 @@ def test_attachments_that_are_left_out_stay() -> None:
     assert [p.code for p in result.problems] == ["place_unclear"]
 
 
+RESTATE = (
+    "1. The Credit Agreement is hereby amended and restated in its entirety to read as set forth "
+    "in Exhibit A."
+)
+
+
+def test_a_copy_of_one_contract_does_not_replace_another() -> None:
+    copy = LONG.partition("Schedule 2")[0]
+    text = FORM.format(RESTATE) + f"\n\nEXHIBIT A\n\n{copy}"
+    facility = LONG.replace(
+        "CREDIT AGREEMENT", "FACILITY LETTER\n\nReference is made to the Credit Agreement."
+    )
+    result = consolidate(facts("base", facility), pair(text))  # type: ignore[arg-type]
+    assert result.text == facility
+    assert "Credit Agreement" in result.problems[0].reason
+
+
+def test_an_attached_contract_keeps_its_own_schedules_and_ends_at_the_next_exhibit() -> None:
+    text = (
+        FORM.format(f"{RESTATE}\n\n2. Exhibit B to the Agreement is replaced by Exhibit B hereto.")
+        + f"\n\nEXHIBIT A\n\n{LONG}\n\nEXHIBIT B\n\n{'The form of notice is this. ' * 12}\n"
+    )
+    result = consolidate(facts("base", LONG), pair(text))  # type: ignore[arg-type]
+    assert result.text.strip().endswith("Schedule 2\n\nMills.")
+
+
 def test_a_contract_restated_long_ago_is_not_restated_again() -> None:
     text = (
         "SECOND AMENDMENT (2012-2) TO THE\n\nPENSION PLAN OF ALPHA\n"
