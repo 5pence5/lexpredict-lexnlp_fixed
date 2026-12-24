@@ -91,7 +91,7 @@ _INLINE_DOTTED = re.compile(
 _DOTTED_REACH = 4000  # characters from one such letter to the next
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)\.?"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)[.)]?"
     r"(?=[ \t\xa0]+[A-Z\"“(\[])"
 )
 # "6.A" at the start of a line, which counts like 6.1.
@@ -107,6 +107,7 @@ _CITED = re.compile(
     r"|[-–—&§$£€])\s*$",
     re.IGNORECASE,
 )
+_NOTE = re.compile(r"[^\n]*\u21a9\ufe0e?[ \t\xa0]*(?:\n|$)")
 _STOPS = frozenset('.;:!?)]"”’*_|')
 _FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
 _STRAY = 3  # how many items may break a count that then goes on
@@ -221,6 +222,8 @@ class _Collector:
         self._inserted()
         # New wording that an amendment quotes is numbered for the other document.
         self.marks = [m for m in self.marks if not _after_quote(self.text, m.start)]
+        # A web page's footnotes are numbered too, and end with a link back to the text.
+        self.marks = [m for m in self.marks if not (m.line and _NOTE.match(self.text, m.end))]
         self.marks.sort(key=lambda x: (x.start, -x.end))
         out: list[_Mark] = []
         for mark in self.marks:
@@ -667,7 +670,8 @@ class _Builder:
             return
         if last is None and value != 1 and not mark.line:
             return
-        self._push(_Node(mark, "article", box, number=mark.number, style="article", value=value))
+        marks = () if mark.word else (mark.text,)  # "II." has no word before it
+        self._push(_Node(mark, "article", box, mark.number, marks, style="article", value=value))
 
     def _follows(self, i: int, number_: tuple[int, ...]) -> bool:
         """Whether this number comes up again as a mark before the next attachment."""
@@ -942,12 +946,14 @@ class _Builder:
         else:
             parent = sibling.parent
         parent = parent or self.root
-        base = parent if parent.kind == "clause" and parent.style != "root" else None
+        base = (
+            parent if parent.marks or (parent.kind == "clause" and parent.style != "root") else None
+        )
         node = _Node(
             mark,
             "clause",
             parent,
-            number=base.number if base else (),
+            number=base.number if base and base.kind == "clause" else (),
             marks=(*(base.marks if base else ()), mark.text),
             style=style,
             value=value,
@@ -987,6 +993,29 @@ class _Builder:
         """Whether a second item follows before the list would have to start again."""
         second = self._next_at(i, style, 2)
         return second < 1 << 30 and second <= self._next_at(i, style, 1)
+
+
+def _roman_titles(text: str, marks: list[_Mark]) -> None:
+    """Let the titles "I.", "II." and "III." with numbered clauses below them act as articles."""
+    run: list[_Mark] = []
+    seen: list[int] = []  # how many counts from 1 stood on a line of their own before each title
+    counts = 0
+    for mark in [*marks, _Mark(len(text), len(text), "attachment", "")]:
+        value = next((v for style, v in mark.readings if style == "I."), 0)
+        if mark.kind == "letter" and mark.line and value and _blank_line(text, mark.start):
+            if value == len(run) + 1 and _opens_text(text, mark.end):
+                run.append(mark)
+                seen.append(counts)
+        elif mark.kind == "decimal" and mark.line and mark.number == (1,):
+            counts += 1
+        elif mark.kind in {"attachment", "article"}:
+            if mark.kind == "attachment" and len(run) > 1 and counts > seen[0]:
+                for place, title in enumerate(run, 1):
+                    title.kind = "article"
+                    title.number = (place,)
+            if mark.kind == "article":
+                return
+            run, seen, counts = [], [], 0
 
 
 def _open_list(runs: Sequence[_Node]) -> _Node | None:
@@ -1325,6 +1354,7 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
     """Work out the clauses of a plain text contract."""
     every = _Collector(text, mentions).collect()
     marks, listed = _drop_contents(text, _drop_page_headers(text, _drop_filing_header(text, every)))
+    _roman_titles(text, marks)
     root = _Builder(text, marks).build()
     _finish(root, len(text))
     clauses: list[Clause] = []
@@ -1339,6 +1369,9 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
         if node.kind in {"attachment", "part"}:
             full = _attachment_name(mark)
             label = mark.text
+        elif node.kind == "article" and not mark.word:
+            label = text[mark.start : mark.end]
+            full = _full("", node.marks)
         elif node.kind == "article":
             label = full = mark.text
             full = f"Article {mark.text.split()[-1]}"
@@ -1352,7 +1385,9 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
                 base is not None and base.kind == "clause" and base.style not in {"decimal", "root"}
             ):
                 base = base.parent
-            numbered = base is not None and (base.style == "decimal" or base.kind == "article")
+            numbered = base is not None and (
+                base.style == "decimal" or (base.kind == "article" and not base.marks)
+            )
             stem = printed.get(id(base), "") if numbered else ""
             full = _full(stem, node.marks)
         printed[id(node)] = full
@@ -1360,14 +1395,14 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
         clauses.append(
             Clause(
                 id=id_,
-                kind=node.kind,
+                kind="clause" if node.kind == "article" and node.marks else node.kind,
                 label=label,
                 full=full,
                 start=mark.start,
                 end=_trim(text, mark.end, node.end),
                 label_end=mark.end,
                 parent=ids.get(id(node.parent)),
-                number=node.number,
+                number=() if node.kind == "article" and node.marks else node.number,
                 marks=node.marks,
                 heading=_heading(text, mark.end, first),
                 confidence=node.confidence if mark.line else min(node.confidence, 0.9),
