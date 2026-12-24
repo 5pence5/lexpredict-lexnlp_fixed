@@ -23,7 +23,6 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any, Literal
 
-from .amend_ask import Helper, Puzzle
 from .amend_find import in_contents, numbered, part
 from .amend_read import Amendment, Instruction, Op, dates_in, labels_in, normal_label
 from .amend_title import amended_title, clash, own_title
@@ -858,66 +857,6 @@ class _Applier:
         if i.op == "add_definition":
             return [self._add_definition(i)]
         return [self._insert_text(i)]
-
-    # -- instructions that the rules cannot follow --------------------------
-
-    def ask(self, i: Instruction, why: _NotApplied, helper: Helper) -> _Done | None:
-        """Let a model point at the words that change, and change them if that is sure."""
-        if why.code not in _MAY_ASK or i.rule in _NEVER_ASK:
-            return None
-        if i.old is not None and why.code == "old_wording_not_found":
-            return None  # the words are not there, whoever looks for them
-        text = self.facts.text
-        start = i.range[0]
-        used = max(i.range[1], i.new[1] if i.new else 0)
-        later = [x.range[0] for x in self.amendment.instructions if x.range[0] >= used]
-        stop = min([start + _TO_READ, self.amendment.range[1], *later])
-        if i.new:
-            stop = max(stop, i.new[1])
-        if not _ORDERS.search(text[start : i.range[1]][:_LONG_ORDER]):
-            return None
-        place = self._place_to_show(i)
-        if place is None:
-            return None
-        (low, high), m = place
-        shown = self.work.text[low:high]
-        puzzle = Puzzle(
-            amendment=text[start:stop],
-            clause=shown,
-            label=i.term or i.target or "",
-            new=(i.new[0] - start, i.new[1] - start) if i.new and i.new[0] >= start else None,
-        )
-        found = helper(puzzle)
-        if found is None:
-            return None
-        a, b = low + found.old[0], low + found.old[1]
-        new = (found.new[0] + start, found.new[1] + start) if found.new else None
-        before = after = ""
-        if found.kind == "delete":
-            a, b = _with_space(self.work.text, a, b)
-        elif found.kind == "insert" and new:
-            before = "" if text[new[0]] in ",;.:)" else " "
-        done = self._put(a, b, new, self._around(max(a - 1, 0)) if a == b else None, before, after)
-        done.clause = m or self._around(a)
-        done.notes.append("A language model found these words, so compare them with the amendment")
-        return done
-
-    def _place_to_show(self, i: Instruction) -> tuple[Range, _Mark | None] | None:
-        """Return the clause or definition that an instruction speaks of."""
-        m: _Mark | None = None
-        label = i.target or ""
-        while label:
-            with contextlib.suppress(_NotApplied):
-                m = _clause(self.work, label)
-                break
-            shorter = re.sub(r"\([^()]*\)$", "", label)
-            if shorter == label:
-                break
-            label = shorter
-        if i.term:
-            with contextlib.suppress(_NotApplied):
-                return _definition(self.work, i.term, m), m
-        return (_tight(self.work.text, m.start, m.end), m) if m else None
 
     # -- pieces ------------------------------------------------------------
 
@@ -1784,23 +1723,6 @@ _WHOLE_ITEM = re.compile(
     r"(?i)\b(?:amended\s+and\s+restated|amending\s+and\s+restating|replac\w+\s+(?:sub-?)?clause"
     r"|(?:in\s+its\s+entirety)|(?:is|are)\s+(?:hereby\s+)?replaced)\b"
 )
-_TO_READ = 3000  # characters of an instruction and its wording that a model is shown
-_LONG_ORDER = 600
-_MAY_ASK = {
-    "clause_not_found",
-    "not_mechanical",
-    "old_wording_ambiguous",
-    "old_wording_not_found",
-    "place_unclear",
-    "term_ambiguous",
-}
-_NEVER_ASK = {"qualified_change", "conditional_change", "other_document", "marked_copy"}
-_ORDERS = re.compile(
-    r"(?i)\b(?:(?:is|are|be)\s+(?:(?:hereby|further|also|each)\s+){0,3}(?:amended|deleted|replaced"
-    r"|modified|revised|inserted|added|restated|stricken|changed|removed)"
-    r"|(?:by|\([a-z]+\))\s+(?:adding|deleting|inserting|replacing|striking|substituting|amending)"
-    r"|^\W*(?:adding|deleting|inserting|replacing|striking|substituting|amending)|reads?\s+as\s+follows)\b"
-)
 _NAMES_HEADING = re.compile(  # Section 9 of the Plan ("Administration; Delegation")
     r"(?:^|\s)(?:(?i:section|clause|article|paragraph))\s+[\w.()]{1,14}(?:\s+(?:of|to)\s+(?:the|this)"
     r"(?:\s+[A-Z][\w-]*){1,4})?\s*\(?\s*[\"“]([^\"”()\n]{4,80})[\"”]\s*\)?\s*(?:is|are|shall|of)\b"
@@ -1895,7 +1817,6 @@ def consolidate(
     base: Facts,
     amendments: Sequence[tuple[Facts, Amendment]],
     as_of: datetime.date | None = None,
-    helper: Helper | None = None,
 ) -> Consolidated:
     """Apply amendments in order of effective date, then in the order given.
 
@@ -1939,10 +1860,6 @@ def consolidate(
                 ]
                 applier.open.clear()
             except _NotApplied as why:
-                asked = applier.ask(i, why, helper) if helper else None
-                if asked is not None:
-                    done.append((i, facts.doc, asked))
-                    continue
                 problems.append(
                     Problem(instruction=i, doc=facts.doc, code=why.code, reason=why.reason)
                 )
