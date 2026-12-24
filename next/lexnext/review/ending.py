@@ -178,7 +178,7 @@ def _again(
 _ENDS_IT: Final = rx(
     r"""\b(?:terminate|cancel|withdraw\s+from|end)\b(?:\s+(?:or\s+\w+
         |\(\w+\)))?\s+(?:\w+\s+){0,2}?(?:this|(?:the|its|his(?:/her)?|her
-        |your)\s+(?:\w+\s+){0,3}?(?:agreement|contract|licen[cs]e|lease|tenancy|engagement
+        |your|(?:executive|employee)['’]s)\s+(?:\w+\s+){0,3}?(?:agreement|contract|licen[cs]e|lease|tenancy|engagement
         |appointment|employment|services|arrangement|relationship|consultant|executive
         |employee)|employment)\b
     |\b(?:agreement|contract|licen[cs]e|lease|engagement|employment|appointment
@@ -214,7 +214,10 @@ _CLEAR_CUT: Final = rx(
     r"""\b(?:convenience|without\s+cause|any\s+(?:or\s+no\s+)?reason|no\s+reason|at\s+will
         |without\s+(?:giving\s+)?(?:any\s+)?reasons?)\b"""
 )
-_FOR_BREACH: Final = rx(r"\b(?:breach\w*|default\w*|insolven\w*|bankrupt\w*|for\s+cause)\b")
+_FOR_BREACH: Final = rx(
+    r"""\b(?:breach\w*|default\w*|insolven\w*|bankrupt\w*|for\s+[“"']?cause
+        |(?<!or\s)with\s+[“"']?cause)\b"""
+)
 _NOTICE: Final = re.compile(
     r"(?:['’]s\b)?[\s)'’*]*(?:(?:prior|previous|advance|written)[\s,]+){0,3}notice\b", re.I
 )
@@ -231,9 +234,19 @@ def _notice_given(contract: Contract, sentence: Sentence) -> DurationValue | Non
 _AT_WILL: Final = rx(
     r"""\bat-?\s?will\s+(?:employ\w+|basis)|\b(?:employment|be)\s+(?:\w+\s+){0,6}?at-?\s?will\b
         |\bnot\s+(?:be\s+)?obligat\w+|\bnothing\s+(?:\w+\s+){0,3}(?:in|contained)\b
-        |\b(?:terminate|end)\s+this\s+(?:proxy|power|appointment|authority|subscription)\b"""
+        |\b(?:terminate|end)\s+this\s+(?:proxy|power|appointment|authority|subscription)\b
+        |\b(?:no|not|nor|neither)\b[^.;]{0,120}?\b(?:right|guarantee|promise)\s+(?:to|of)\s+(?:\w+\s+)?
+            (?:continu\w+|be\s+(?:\w+\s+)?(?:employed|retained)|remain\w*|employment)\b"""
 )
 """Employment that either side may leave, a reminder that nothing changes, or a mere part."""
+
+_MAY_RESIGN: Final = rx(
+    r"""\b(?:may|can|right\s+to|entitled\s+to|free\s+to)\s+(?:\w+\s+){0,4}?resign\b
+        |\bresign\w*\s+(?:\w+\s+){0,4}?(?:for\s+any\s+reason|at\s+any\s+time
+        |(?:without|other\s+than\s+for)\s+[“"]?good\s+reason)\b
+        |\bvoluntar(?:y|ily)\s+(?:resign\w*|terminat\w*)\b|\bwithout\s+[“"]?good\s+reason\b"""
+)
+"""An employee who may resign can leave too, whatever the clause on dismissal says."""
 
 
 def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
@@ -267,7 +280,7 @@ def ending_for_one(contract: Contract) -> Iterator[Point]:
     if not found or any(not who or EVERYONE in who for _, _, who, _ in found):
         return
     whom = frozenset[str]().union(*(who for _, _, who, _ in found))
-    if len(whom) != 1 or len(contract.party_ids) < 2:
+    if len(whom) != 1 or len(contract.party_ids) < 2 or _MAY_RESIGN.search(contract.text):
         return
     best = next((f for f in found if f[3]), None)
     if best is None:
@@ -306,6 +319,10 @@ def _who_ends(contract: Contract, sentence: Sentence, match: re.Match[str]) -> f
         )
     ]
     stop = sentence.start + may[-1] if may else at
+    if re.search(
+        r"\b(?:both|either|each)\b|\byou\s+(?:and|or)\b", sentence.text[: match.start()], re.I
+    ):
+        return frozenset({EVERYONE})  # "both you and the Company have the right to ..."
     return contract.last_meant(max(sentence.start, stop - 160), stop) or contract.last_meant(
         sentence.start, at
     )

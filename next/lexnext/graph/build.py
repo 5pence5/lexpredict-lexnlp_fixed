@@ -16,6 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
+from .any_breach import as_data, read_remedies
 from .facts import Amount, Clause, Deadline, Fact, Facts, Norm, Range, Reference, Term
 from .fit import (
     is_its_sum,
@@ -387,7 +388,14 @@ class _Builder:
         self.link_terms()
         self.link_breaches()
         self.link_caps()
+        self.note_remedies()
         return self.g
+
+    def note_remedies(self) -> None:
+        """Keep the clauses about any breach at all. They are joined to a duty when asked."""
+        found = [as_data(r) for r in read_remedies(self.f, self.parties)]
+        if found:
+            self.g.mark(self.document, remedies=found)
 
     def add_nodes(self) -> None:
         f = self.f

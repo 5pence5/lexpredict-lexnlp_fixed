@@ -17,6 +17,7 @@ Give the country with `-l` when you know it. It decides whether 03/04/2026 is 3 
 | Page | What it holds |
 | --- | --- |
 | Contracts | One row for each file. Click a value to see the words it comes from |
+| Worth a look | Risks and gaps, such as a limit on liability that only one side has. From the [contract review](../review/README.md) |
 | Dates | Every day on which something falls due, the next one first |
 | Sources | The sentence behind each value, with clause and page |
 | Problems | Files that were not read, or only in part, and why |
@@ -25,6 +26,8 @@ Give the country with `-l` when you know it. It decides whether 03/04/2026 is 3 
 A yellow cell holds a value to check, and the page Sources says why. A blue one is left blank in the contract. "Not found" means that the program did not find it. The contract may still say it.
 
 `-o contracts.csv` writes a CSV file instead, with the state and the quote beside each value.
+
+The review of risks and gaps misses a lot. **A contract with no points there is not proven to be fine.** Points marked "may be nothing" often are. `--no-review` leaves the review out, which makes a run somewhat shorter.
 
 ### Renewals
 
@@ -35,7 +38,7 @@ The column Ends gives the end of the first term. When a contract renews itself, 
 - **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
 - **Broken files.** A file that is damaged, crashes the reader or takes longer than `--timeout` (900 seconds) gets a row that says so. The others go on.
 - **Speed.** Every processor core is used. `-w 2` uses two.
-- **Copies.** Files with exactly the same content are read once, and their dates are listed once.
+- **Copies.** Files with exactly the same content are read once, and their dates and risks are listed once.
 - **Your changes.** A workbook that you saved in Excel is not replaced. The new one is called `contracts (2).xlsx`. CSV files are never replaced.
 
 The workbook and the progress file hold passages of the contracts. Keep them where the contracts may be kept.
@@ -56,6 +59,8 @@ if __name__ == "__main__":  # the processes need this guard
     found = read_contracts(["contracts/"], locale="en-GB", journal="contracts.progress.jsonl")
     for row in found.rows:
         print(row.file, row.cell("parties").shown, row.cell("law").state)
+        for finding in row.findings or ():
+            print("  ", finding.what, finding.why)
     Path("contracts.xlsx").write_bytes(to_workbook(found, today))
     Path("contracts.ics").write_bytes(calendar_file(events(found.rows, today), today))
 ```

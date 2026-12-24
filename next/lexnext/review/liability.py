@@ -134,8 +134,12 @@ def _spared(contract: Contract, sentence: Sentence, at: int) -> frozenset[str]:
 
 
 _NOT_LIABILITY: Final = rx(
-    r"\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b"
-)  # "will not permit the liabilities of the Borrower to exceed": a promise about its debts
+    r"""\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b
+        |\b(?:withholding|tax)\s+(?:\w+\s+)?liabilit(?:y|ies)\b
+        |\bliable\s+for\s+(?:[^\s.;]+\s+){0,8}?(?:costs?|expenses|fees|taxes|rent)\b[^.;]{0,40}?
+            \b(?:that|which)\s+exceeds?\b"""
+)
+"""A promise about debts, tax to be withheld, or a share of a cost: not what a mistake costs."""
 
 
 def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:

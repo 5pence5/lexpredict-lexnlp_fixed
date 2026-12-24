@@ -51,10 +51,11 @@ Each version was frozen and run once on contracts that were not used to write it
 
 | Contracts, 24 December 2026 | Sure points | Right | Partly right | Wrong | Contracts with none |
 | --- | --- | --- | --- | --- | --- |
+| Third version: another 100 filings of the same sort | 69 | 52 | 6 | 11 | 59 of 100 |
 | Second version: 100 filings with the US regulator, mostly share awards, jobs, loans and share sales | 73 | 49 | 7 | 17 | 49 of 99 |
 | First version: 60 commercial contracts from the test half of CUAD, 44 public ones from this project | 95 | 84 | 6 | 5 | 47 of 104 |
 
-So expect more false alarms outside ordinary commercial contracts. In the second run the wrong points were mostly missing clauses that a share award never has (5), jobs that either side may leave at any time (4) and forms, schedules, definitions or numbering read as faults (6). One more contract stopped with an error. Most of those faults, and the error, were fixed afterwards. The version you have now has not been measured on new contracts.
+So expect more false alarms outside ordinary commercial contracts. In the third run the wrong points were jobs that both sides may leave (4), clauses called missing from a share option or a job taken for a commercial contract (4), limits on something other than liability (2) and an attachment of another document (1). All blanks, renewals, clauses with only one remedy and faults in numbering were right. The faults were worked on afterwards and those wrong points no longer appear, so the version you have now has not been measured on new contracts.
 
 How much it misses was measured only for limits on liability, on 147 CUAD contracts that the rules were tuned on: of 171 passages that lawyers marked, it recognises 102. Most of the others say that one remedy is the only one, which a check of its own now covers, or set a time to sue.
 

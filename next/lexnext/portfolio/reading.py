@@ -26,9 +26,10 @@ from lexnext.extractors.keyfacts import EndValue, LawValue, RenewalValue
 from lexnext.extractors.money import MoneyTerm
 from lexnext.extractors.money.expr import Const
 from lexnext.extractors.parties.plugin import PartyRecord
+from lexnext.review import GROUPS, Review
 from lexnext.structure import outline, sentences
 
-from .cells import COLUMN_KEYS, Cell, KeyDate, Row, Source, State
+from .cells import COLUMN_KEYS, Cell, Finding, KeyDate, Row, Source, State
 from .exits import Exit, find_exits
 
 type Fact = Extraction[object]
@@ -42,11 +43,15 @@ KINDS: Final = (
     "deadline",
     "recurrence",
     "period",
-    "contract",
+    "contract.title",
+    "contract.law",
+    "contract.end",
+    "contract.renewal",
+    "contract.renewal_notice",
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 3
+READING_VERSION: Final = 4
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -82,15 +87,20 @@ _PURPOSE_SHOWN: Final = {
 }
 
 
-def read_row(result: ExtractionResult, file: str, *, day_first: bool = False) -> Row:
+def read_row(
+    result: ExtractionResult, file: str, *, day_first: bool = False, review: Review | None = None
+) -> Row:
     """Return the row for one contract.
 
     Args:
         result: What ``extract()`` returned. It must hold the kinds in :data:`KINDS`.
         file: The name to give the row.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date shows it.
+        review: What ``lexnext.review.review()`` found in the same contract.
     """
-    return _Reader(result, day_first=day_first).row(file)
+    reader = _Reader(result, day_first=day_first)
+    row = reader.row(file)
+    return row if review is None else replace(row, findings=reader.findings(review))
 
 
 @dataclass(frozen=True, slots=True)
@@ -508,6 +518,29 @@ class _Reader:
             per = fact.attribute("per")
             found.append(_Amount(fact, money, per if isinstance(per, str) else None, purpose, sure))
         return found
+
+    # -- risks and gaps --------------------------------------------------------------
+
+    def findings(self, review: Review) -> tuple[Finding, ...]:
+        """Return the points of a review, the sure ones first."""
+        return tuple(
+            Finding(
+                check=point.check,
+                group=GROUPS[point.group],
+                what=point.title,
+                why=point.why,
+                sure=point.sure,
+                weight=point.weight,
+                sources=tuple(self._quoted(q.start, q.end, q.clause) for q in point.quotes),
+            )
+            for point in review
+        )
+
+    def _quoted(self, start: int, end: int, clause: str) -> Source:
+        quote = _one_line(self.text[start:end])
+        if len(quote) > 2 * _LONGEST_QUOTE:
+            quote = quote[: 2 * _LONGEST_QUOTE - 1] + "\u2026"
+        return Source(start, end, quote, clause or None, self._page(start))
 
     # -- the calendar ----------------------------------------------------------------
 

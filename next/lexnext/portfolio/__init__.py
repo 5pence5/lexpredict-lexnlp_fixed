@@ -9,7 +9,7 @@ Example:
     ...     Path("contracts.xlsx").write_bytes(to_workbook(found, date.today()))
 """
 
-from .cells import COLUMNS, Cell, Column, KeyDate, Row, Source, row_from_json, row_to_json
+from .cells import COLUMNS, Cell, Column, Finding, KeyDate, Row, Source, row_from_json, row_to_json
 from .files import Listed, Listing, list_contracts
 from .journal import Journal, NotAJournalError
 from .reading import KINDS, read_row
@@ -23,6 +23,7 @@ __all__ = [
     "Cell",
     "Column",
     "Event",
+    "Finding",
     "Journal",
     "KeyDate",
     "Listed",

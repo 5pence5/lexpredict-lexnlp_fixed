@@ -12,7 +12,7 @@ import pytest
 from lexnext.portfolio import Cell, Listing, Portfolio, Row, Source, to_csv, to_workbook
 from lexnext.portfolio.report import free_name
 
-from .samples import row
+from .samples import risks, row
 
 TODAY = date(2026, 12, 24)
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
@@ -21,7 +21,7 @@ NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 def pages(data: bytes) -> list[list[list[str]]]:
     archive = zipfile.ZipFile(io.BytesIO(data))
     found = []
-    for number in range(1, 6):
+    for number in range(1, 7):
         sheet = ElementTree.fromstring(archive.read(f"xl/worksheets/sheet{number}.xml"))
         rows = sheet.iterfind(".//m:row", NS)
         found.append([["".join(c.itertext()) for c in r.iterfind("m:c", NS)] for r in rows])
@@ -34,7 +34,7 @@ def portfolio(*rows: Row) -> Portfolio:
 
 def test_every_page_says_what_it_should() -> None:
     bad = Row("bad.pdf", "failed", problems=("the file is damaged",))
-    contracts, dates, sources, problems, _ = pages(to_workbook(portfolio(row(), bad), TODAY))
+    contracts, _, dates, sources, problems, _ = pages(to_workbook(portfolio(row(), bad), TODAY))
     line = dict(zip(contracts[0], contracts[1], strict=True))
     assert line["To check"] == "Largest amount"
     assert line["Governing law"] == "not found"
@@ -42,6 +42,22 @@ def test_every_page_says_what_it_should() -> None:
     assert dates[1][2:5] == ["a.txt", "Due: by 30 June 2027", "found"]
     assert sources[1][5:8] == ["1.2", "4", "made on 1 May 2026"]
     assert problems[1] == ["bad.pdf", "no", "the file is damaged"]
+
+
+def test_risks_have_a_page_with_a_warning_and_a_count_that_leads_there() -> None:
+    copy = row("copy.txt", findings=risks(), same_as="b.txt")
+    data = to_workbook(portfolio(row(), row("b.txt", findings=risks()), copy), TODAY)
+    contracts, look, *_ = pages(data)
+    assert [line[3] for line in contracts] == ["Worth a look", "not looked at", "1", "1"]
+    assert "not legal advice" in look[0][0]
+    assert [line[2] for line in look[2:]] == ["Only A is safe.", "(the same)", "No law was found."]
+    assert [line[4] for line in look[2:]] == ["sure", "sure", "may be nothing"]
+    assert look[2][5:] == ["4", "2", "=limited"]
+    archive = zipfile.ZipFile(io.BytesIO(data))
+    first = archive.read("xl/worksheets/sheet1.xml").decode()
+    assert first.count("location=\"'Worth a look'!A3\"") == 2  # the copy leads there too
+    second = archive.read("xl/worksheets/sheet2.xml").decode()
+    assert '<autoFilter ref="A2:H5"/><mergeCells count="1"><mergeCell ref="A1:H1"/>' in second
 
 
 def test_links_lead_from_the_value_to_its_words() -> None:
