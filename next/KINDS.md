@@ -29,6 +29,11 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `contract.exclusivity` | A promise that somebody is the only supplier, buyer or licensee | `keyfacts.exclusivity` |
 | `contract.non_compete` | A ban on competing | `keyfacts.non_compete` |
 | `contract.audit` | A right to look at the other side's records or premises | `keyfacts.audit` |
+| `contract.insurance` | What insurance somebody must hold | `keyfacts.insurance` |
+| `contract.ip_ownership` | Who gets the inventions and works that somebody makes | `keyfacts.ownership` |
+| `contract.first_refusal` | A right to be asked first, or to match an offer | `keyfacts.first_refusal` |
+| `contract.non_solicit` | A ban on hiring away staff or taking customers | `keyfacts.non_solicit` |
+| `contract.warranty_period` | How long goods, software or work are under warranty | `DurationValue` |
 | `liability.exclusion` | Types of loss that cannot be claimed, without an amount. A limit with an amount is `payment.cap` | `keyfacts.exclusion` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
@@ -80,6 +85,8 @@ Readers mark what a file says about its text with these. The README of each read
 | --- | --- | --- |
 | `revision.insert`, `revision.delete`, `revision.move_from`, `revision.move_to` | Tracked changes | Word |
 | `comment`, `ref`, `link`, `control`, `placeholder`, `hidden` | Comments, cross-references, links, form fields, blanks and hidden text | Word |
-| `emphasis.bold`, `emphasis.italic`, `emphasis.underline` | How words are printed | Word |
+| `emphasis.bold`, `emphasis.italic`, `emphasis.underline` | How words are printed | Word, web page |
+| `emphasis.double_underline` | Words underlined twice. They get `emphasis.underline` as well | Word, web page |
+| `emphasis.strike` | Struck-out words. They stay in the text, and extractors read them | Word, web page |
 | `footnote.ref` | A note's number in the running text | PDF |
 | `reading.doubtful` | Words of a scan that were probably misread | PDF |

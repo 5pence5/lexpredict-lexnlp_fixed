@@ -1,4 +1,4 @@
-version 1.2.1
+version 1.3.0
 ## amendment-one-line
 1:1 contract.title 'AMENDMENT NO. 2' {"normalized": "AMENDMENT NO. 2", "type": "text"}
 1:723 contract.audit "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice." {"covers": ["records"], "notice": {"business": false, "count": "10", "type": "duration", "unit": "day"}, "per_year": 2, "scope": "one", "type": "keyfacts.audit"}
@@ -23,6 +23,8 @@ version 1.2.1
 
 ## us-supply
 1:29 contract.title 'SUPPLY AGREEMENT' {"normalized": "SUPPLY AGREEMENT", "type": "text"}
+45:29 contract.warranty_period 'Seller warrants that the Products will be free from def ... f two (2) years from delivery.' {"business": false, "count": "2", "type": "duration", "unit": "year"}
+    time='two (2) years'
 59:34 contract.law 'This Agreement is governed by the laws of the State of Minnesota.' {"code": "US-MN", "name": "Minnesota", "type": "keyfacts.law"}
     place='Minnesota'
 64:25 contract.end 'This Agreement expires on December 31, 2028 unless terminated earlier under Section 4.03.' {"date": {"day": 31, "month": 12, "type": "date", "year": 2028}, "length": null, "outcome": "date", "start": null, "type": "keyfacts.end"}

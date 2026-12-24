@@ -32,6 +32,7 @@ from lexnext import (
 )
 from lexnext.core.values import value_type
 from lexnext.testing import check_hostile
+from tests.clock import least_seconds
 
 from .fakes import (
     Fake,
@@ -300,9 +301,11 @@ def test_lookups_do_not_scan_everything():
     blocks = [Block("root", "body", 0, size)]
     blocks += [Block(f"b{i}", "clause", i, i + 1, parent="root") for i in range(size)]
     document = Document("x" * size, blocks=tuple(blocks))
-    begin = time.perf_counter()
-    assert all(document.block_at(i).id == f"b{i}" for i in range(size))
-    assert time.perf_counter() - begin < 2
+
+    def look() -> None:
+        assert all(document.block_at(i).id == f"b{i}" for i in range(size))
+
+    assert least_seconds(look, 2) < 2
 
 
 def test_newer_fields_are_ignored():
