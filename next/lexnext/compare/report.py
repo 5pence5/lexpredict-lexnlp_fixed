@@ -59,7 +59,38 @@ def _effect(change: Change) -> str:
 
 def _said(change: Change) -> str:
     effect = _effect(change)
+    if change.in_practice:
+        effect = effect and f" ({effect[0].upper()}{effect[1:]}.)"
+        return f"{change.in_practice.rstrip('.')}.{effect} {change.summary}"
     return f"{change.summary} ({effect[0].upper()}{effect[1:]}.)" if effect else change.summary
+
+
+type _Group = tuple[Change, ...]
+
+
+def _parts(groups: Iterable[_Group]) -> tuple[list[_Group], list[_Group], list[_Group]]:
+    """Split groups into what a rule explains, what is to be checked and what is set aside."""
+    known: list[_Group] = []
+    check: list[_Group] = []
+    aside: list[_Group] = []
+    for group in groups:
+        first = group[0]
+        (aside if first.set_aside else known if first.explained else check).append(group)
+    return known, check, aside
+
+
+def _places(group: _Group) -> str:
+    """Name every clause of a group, and how many places there are if more than one."""
+    names = ", ".join(dict.fromkeys(_where(c) for c in group))
+    return f"{len(group)} places: {names}" if len(group) > 1 else names
+
+
+def _summed(group: _Group) -> str:
+    """Say what a group does. A model's sentence is about one place, so say which."""
+    first = group[0]
+    if len(group) == 1 or not first.in_practice:
+        return _said(first)
+    return f"In {_where(first)}: {_said(first)}"
 
 
 def to_markdown(comparison: Comparison, party: str | None = None) -> str:
@@ -67,17 +98,21 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
 
     What matters most comes first, seen from ``party`` if one is named.
     """
-    ranked = comparison.ranked(party)
+    groups = comparison.grouped(party)
     lines = ["# What changed", ""]
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
-    known = [c for c in ranked if c.explained]
-    lines += [f"- **{_where(c)}** · {title(c.kind)}. {_said(c)}" for c in known]
-    if comparison.unexplained:
+    known, check, aside = _parts(groups)
+    lines += [f"- **{_places(g)}** · {title(g[0].kind)}. {_summed(g)}" for g in known]
+    if check:
         lines += ["", "## Different wording to check", ""]
         lines.append("No rule could tell whether these alter the meaning.")
         lines.append("")
-        lines += [f"- **{_where(c)}** · {_said(c)}" for c in ranked if not c.explained]
+        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in check]
+    if aside:
+        lines += ["", "## Probably only wording", ""]
+        lines += [_ASIDE, ""]
+        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in aside]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
@@ -93,6 +128,7 @@ def to_markdown(comparison: Comparison, party: str | None = None) -> str:
 
 
 _MANY = 5
+_ASIDE = "A language model takes these for mere wording. It can be wrong."
 _STYLE = """
 :root{--ink:#1d2126;--soft:#5d6570;--line:#dfe2e6;--page:#fff;--band:#f5f6f8;
 --gone:#fbdcd8;--came:#d3eedb;--calm:#e8ebf0;--link:#1f4e9c}
@@ -206,9 +242,20 @@ def to_html(
             f'<a class="where" href="{link(change)}">{escape(_where(change))}</a></li>'
         )
 
-    ranked = comparison.ranked(party)
-    real = [c for c in ranked if c.explained]
-    check, calm = [c for c in ranked if not c.explained], comparison.neutral
+    def listed(group: _Group) -> str:
+        if len(group) == 1:
+            return item(group[0])
+        links = ", ".join(
+            f'<a class="where" href="{link(c)}">{escape(_where(c))}</a>' for c in group
+        )
+        return (
+            f'<li><span class="kind">{escape(title(group[0].kind))}.</span> '
+            f'{escape(_summed(group))}<br><details><summary class="where">'
+            f"{len(group)} places</summary>{links}</details></li>"
+        )
+
+    real, check, aside = _parts(comparison.grouped(party))
+    calm = comparison.neutral
     parts = [
         "<!DOCTYPE html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -216,9 +263,10 @@ def to_html(
         f"<title>{escape(title_text)}</title><style>{_STYLE}</style></head><body>",
         f"<h1>{escape(title_text)}</h1>",
         f'<p class="soft">{len(real)} changes of substance, {len(check)} passages to check, '
-        f"{len(calm)} differences that keep the meaning.</p>",
+        + (f"{len(aside)} that are probably only wording, " if aside else "")
+        + f"{len(calm)} differences that keep the meaning.</p>",
         '<ol class="changes">',
-        *map(item, real),
+        *map(listed, real),
         "</ol>",
     ]
     if check:
@@ -226,8 +274,17 @@ def to_html(
             "<h2>Different wording to check</h2>",
             '<p class="soft">No rule could tell whether these alter the meaning.</p>',
             '<ol class="changes">',
-            *map(item, check),
+            *map(listed, check),
             "</ol>",
+        ]
+    if aside:
+        parts += [
+            f"<details><summary><h2 style='display:inline'>Probably only wording ({len(aside)})"
+            "</h2></summary>",
+            f'<p class="soft">{_ASIDE}</p>',
+            '<ol class="changes">',
+            *map(listed, aside),
+            "</ol></details>",
         ]
     if comparison.impacts:
         parts.append("<h2>Definitions that reach other clauses</h2>")

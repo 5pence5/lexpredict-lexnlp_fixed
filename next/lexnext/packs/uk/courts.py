@@ -209,11 +209,14 @@ def _load_names() -> _Names:
             found[name.lower()] = (court,)
     for name in [n for n in found if " " in n]:
         found[name.upper()] = found[name]  # "IN THE HIGH COURT OF JUSTICE"
-    words = [
-        re.escape(name).replace(r"\ ", r"\s{1,3}").replace("'", "['\u2019]")
-        for name in sorted(found, key=len, reverse=True)
-    ]
-    return _Names(re.compile(rf"(?<![A-Za-z])(?:{'|'.join(words)})(?![A-Za-z])"), found)
+    # Names with one first letter stand together, so that a place in the text tries only those.
+    words: dict[str, list[str]] = {}
+    for name in sorted(found, key=len, reverse=True):
+        rest = re.escape(name[1:]).replace(r"\ ", r"\s{1,3}").replace("'", "['\u2019]")
+        words.setdefault(name[0], []).append(rest)
+    names = "|".join(f"{re.escape(first)}(?:{'|'.join(rest)})" for first, rest in words.items())
+    letters = "".join(map(re.escape, words))
+    return _Names(re.compile(rf"(?=[{letters}])(?<![A-Za-z])(?:{names})(?![A-Za-z])"), found)
 
 
 _NAMES = LazyResource(_load_names)

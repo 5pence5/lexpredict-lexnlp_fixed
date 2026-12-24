@@ -11,6 +11,7 @@ from array import array
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from functools import lru_cache
 from importlib.resources import files
 from zlib import crc32
 
@@ -22,6 +23,7 @@ _REGNAL_PATH_PARTS = 4
 _CANONICAL = {"nisi": "uksi", "wsi": "uksi"}
 
 
+@lru_cache(maxsize=1 << 14)
 def normalise(token: str) -> str:
     """Reduce a word to the form used for comparing titles."""
     if token == "&":  # noqa: S105

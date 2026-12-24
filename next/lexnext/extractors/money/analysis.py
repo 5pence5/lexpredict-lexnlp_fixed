@@ -172,6 +172,14 @@ def analyse(
         return _analyse(Reader(text, dollar=dollar, dollar_basis=dollar_basis), purposes)
 
 
+def amounts(
+    text: str, *, dollar: str = "USD", dollar_basis: str = "assumed"
+) -> tuple[Mention, ...]:
+    """Return only the quantities, as in :attr:`MoneyAnalysis.mentions`, without what they mean."""
+    with localcontext(CONTEXT):
+        return tuple(Reader(text, dollar=dollar, dollar_basis=dollar_basis).mentions())
+
+
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 

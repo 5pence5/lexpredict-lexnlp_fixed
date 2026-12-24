@@ -32,7 +32,7 @@ _ITEM = rf"(?:{_NUMBER}(?:{_GROUPS})?|{_GROUPS})"
 _JOIN = r"\s{0,3}(?:,\s{0,3}(?i:and|or|to)?|(?i:and|or|to)|&|-|\u2013|\u2014)\s{0,3}"
 _UNIT = "|".join(f"(?P<{name}>{pattern})" for name, pattern in _UNITS.items())
 _PROVISION = re.compile(
-    rf"(?<![A-Za-z0-9.])(?:(?:{_UNIT})\s{{0,3}}(?P<items>{_ITEM}(?:{_JOIN}{_ITEM}){{0,30}})"
+    rf"(?=[ACOPRSacprs§\u017f])(?<![A-Za-z0-9.])(?:(?:{_UNIT})\s{{0,3}}(?P<items>{_ITEM}(?:{_JOIN}{_ITEM}){{0,30}})"
     r"|(?P<single>Schedule|Annex)\b)"
 )
 _ITEMS = re.compile(rf"(?:(?P<join>{_JOIN}))?(?P<number>{_NUMBER})?(?P<groups>{_GROUPS})?")

@@ -58,6 +58,43 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 - `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
 - `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
 
+## Pick the facts for any question
+
+`choose_facts` takes a question in everyday words and returns the passages that answer it, best first. It uses no model and sends nothing anywhere.
+
+```python
+from lexnext import extract
+from lexnext.graph import FactPicker, choose_facts
+
+text = "4.1 The Buyer shall pay each invoice within 30 days of receipt."
+result = extract(text)
+for fact in choose_facts(result, "How soon do we have to pay a bill?"):
+    print(fact.clause, fact.text, "|", fact.says)
+
+picker = FactPicker(result)  # reads the contract once, for many questions
+picker.choose("Who has to pay?", most=3)
+```
+
+Each pick has the literal words (`text`, `start`, `end`), what was found in them (`says`, such as "duty of The Buyer; time limit: within 30 days of receipt", or "left blank in this contract"), the clause number, the kind and a score.
+
+- It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
+- For anything else it combines clause search with the subject of the question and returns whole paragraphs.
+- When nothing fits it returns nothing. That does not prove that the contract is silent, and a pick does not prove that it is not. For questions outside those eight it still shows something for about four in ten questions that the contract does not answer.
+- The score only compares picks of one question.
+- It works on English contracts.
+
+Measured once on 12 US contracts that it was not tuned on (CUAD), with 288 questions written by AI readers who had not seen this code. "Found" means that at least half of a passage the reader quoted is in the pick.
+
+| | `choose_facts` | clause search, words only | `ask` |
+|---|---|---|---|
+| First pick is a right passage, of 212 | 130 | 104 | 21 |
+| A right passage among five | 170 | 154 | 29 |
+| Every needed passage among five | 146 | 129 | 17 |
+| Shows nothing when the contract is silent, of 69 | 44 | 1 | 58 |
+| Characters shown for a question | 1,594 | 2,284 | 208 |
+
+The gain comes from the eight common questions (first pick right for 64 of 92, search 38). For the others the first pick is as often right as with search, 66 of 120. An earlier version did worse than search on those (30 against 50 of 120, on 12 other contracts), and was changed for that reason before this measurement.
+
 ## Amendments
 
 ```python
@@ -103,6 +140,32 @@ answer = ask(graph, "What happens if the Supplier delivers late?", confirm=confi
 ```
 
 The model reads the links the rules made and up to 8 more passages for each duty, so it can also find a remedy the rules missed. Each question holds about 2,000 characters of the contract, so do not send them to a model outside your control without permission. Any function from a `BreachLink` to `True`, `False` or `None` works in place of `by_asking`.
+
+### The setup that was measured
+
+A plain yes or no from a general model was not strict enough. `by_deciding` asks a decision model, which gives a share to each answer, and states a consequence only when it is sure enough. It also asks whether the first passage is a duty at all.
+
+```python
+from lexnext.graph import LocalDecisions, by_deciding, sort_with
+from lexnext.models import open_model
+
+small = open_model("/models/breach-sort")
+confirm = by_deciding(LocalDecisions("http://127.0.0.1:8080"), sort=sort_with(small))
+```
+
+- **The decision model** is Perplexity's pplx-decider-flash-v1.3 (4 billion parameters, Apache 2.0), run on your own computer by llama.cpp's `llama-server`. The file measured is `pplx-decider-flash-v1.3-Q4_K_M.gguf` from https://huggingface.co/fxoz/pplx-decider-flash-v1.3-GGUF, with SHA-256 `be71648b53548959a995f5a4404264d9edefeab775ff51d3b6a14b3b882c7600`. Start it with `llama-server -m FILE --host 127.0.0.1 --port 8080 -np 1 -c 2048 -b 2048 -ub 2048 --cache-ram 0`. `LocalDecisions` refuses any address outside this computer.
+- **The small model** throws out about nine passages in ten before the slow model sees them, and its score counts too. It is Ettin 150M, trained on 4,036 pairs from CUAD contracts (CC BY 4.0) that an AI labelled. It is not published yet. `sort=` takes any function that scores a duty and a passage, and works without one, but neither was measured.
+
+Results on 785 duties from 457 contracts not used for training or tuning, with all settings fixed beforehand. AI readers judged each stated link twice, without knowing that it was a stated one in the larger of the two runs. No lawyer has checked them.
+
+| | Stated | Both readers say right | Arguable | Both say wrong |
+|---|---|---|---|---|
+| Rules alone, `certain` links (an earlier set, one reading) | 63 | 26 (41%) | 9 | 28 (44%) |
+| With both models | 52 | 36 (69%) | 8 | 8 (15%) |
+
+So about one stated consequence in seven is still wrong, and most real consequences are missed: in the smaller run it stated 5 of the 31 that both readers called right. An answer with nothing stated never means that nothing follows. The slow model takes about 6 seconds a passage on 4 processor cores.
+
+Five of the eight wrong ones came from lists of default events that had been read as duties. Those are now left out when the list is numbered, which has not been measured again.
 
 When a remedy cannot be tied to a duty it is marked `unlinked` and answers show it as such. Pass `judge=` to `build_graph` to have your own function, such as a language model, choose among the candidate duties.
 

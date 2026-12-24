@@ -94,6 +94,14 @@ _EVENT_RELATION: Final[dict[str, Relation]] = {
     "after": "after",
     "upon": "on",
 }
+_EVENT_LIST: Final = re.compile(  # "each of the following shall constitute an Event of Default"
+    r"(?=.*\b(?:default|termination\s+events?|events?\s+of\s+termination)\b)"
+    r"(?=.*\b(?:following\s+events?|occurrence|happening|occurs?|constitutes?|shall\s+be|is|are|means?)\b)"
+    r"(?!.*\b(?:do|does|take|perform|provide|deliver|comply|make|pay|give|observe|undertake|send)\b"
+    r"[^.;:]{0,40}\bfollowing\b[^.;:]{0,120}:\s*$)"  # these are things to do
+    r".*\b(?:following|any\s+of\s+the\s+(?:following|events\s+below))\b[^.;]{0,120}:\s*$",
+    re.I | re.S,
+)
 _LABEL: Final = re.compile(r"\s*,?\s*\((?:the\s+|an?\s+)?[\"\u201c'\u2018]", re.I)
 _NAME: Final = re.compile(
     r"[A-Z0-9][\w&.'\u2019-]*(?:,?\s+(?:of|and|the|for|de|&|[A-Z0-9][\w&.'\u2019-]*))*"
@@ -280,9 +288,28 @@ class _Reader:
                 relation=cast("RefRelation", relation if relation in _RELATIONS else "refers_to"),
             )
 
+    def default_events(self) -> list[Range]:
+        """Return the items of lists such as "each of these is an Event of Default: ..."."""
+        items: dict[str, list[Found]] = defaultdict(list)
+        for item in self.of("clause.numbered"):
+            for parent in self.targets["clause.part_of", item.id]:
+                items[parent].append(item)
+        out: list[Range] = []
+        for parent, children in items.items():
+            whole = self.result.get(parent)
+            first = min(c.start for c in children)
+            if whole is not None and _EVENT_LIST.match(self.text[whole.start : first][-_SHORT:]):
+                out += [(c.start, c.end) for c in children]
+        return out
+
     def norms(self) -> Iterator[Norm]:
+        events = self.default_events()
         for kind, norm_kind in _NORMS.items():
             for item in self.of(kind):
+                if norm_kind == "obligation" and any(
+                    a <= item.start < b or a < item.end <= b for a, b in events
+                ):
+                    continue  # "the Maker shall fail to pay" is an event and no duty
                 actor = self.parts(item, "actor")
                 action = self.parts(item, "action")
                 common = self.common(item)

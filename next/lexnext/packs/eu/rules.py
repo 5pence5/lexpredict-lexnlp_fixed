@@ -74,6 +74,17 @@ class _Node:
     entries: list[tuple[tuple[str, ...] | None, tuple[str, ...], Any]] = field(default_factory=list)
 
 
+class Words:
+    """The words and signs of one text, for looking up several sets of names in it."""
+
+    def __init__(self, text: str) -> None:
+        self.starts = [m.start() for m in _TOKEN.finditer(text)]
+        self.tokens = _TOKEN.findall(text)
+        if not text.isascii():
+            self.tokens = [t if t.isascii() else t.translate(_QUOTES) for t in self.tokens]
+        self.folded = [*map(str.casefold, self.tokens)]
+
+
 class Names[T]:
     """Finds many fixed names in one pass over the text."""
 
@@ -100,25 +111,24 @@ class Names[T]:
             node = node.next.setdefault(token.casefold(), _Node())
         node.entries.append((tokens if exact else None, tokens, entry))
 
-    def find(self, text: str) -> Iterator[tuple[int, int, list[T]]]:
-        """Yield the longest name at each place, with everything it can mean."""
-        tokens = [
-            (m.start(), m.end(), word if (word := m[0]).isascii() else word.translate(_QUOTES))
-            for m in _TOKEN.finditer(text)
-        ]
-        folded = [t.casefold() for _, _, t in tokens]
+    def find(self, text: str, words: Words | None = None) -> Iterator[tuple[int, int, list[T]]]:
+        """Yield the longest name at each place, with everything it can mean.
+
+        Give the ``words`` of the text when they are known already.
+        """
+        words = words or Words(text)
+        tokens, folded = words.tokens, words.folded
         starts = self._root.next
-        i = 0
-        while i < len(tokens):
-            if folded[i] not in starts:
-                i += 1
+        done = 0
+        for i in [i for i, word in enumerate(folded) if word in starts]:
+            if i < done:
                 continue
             node, j = self._root, i
             best: tuple[int, list[T]] | None = None
             while j < len(tokens) and (following := node.next.get(folded[j])) is not None:
                 node, j = following, j + 1
                 if node.entries:
-                    seen = tuple(t for _, _, t in tokens[i:j])
+                    seen = tuple(tokens[i:j])
                     hits = [
                         e
                         for exact, listed, e in node.entries
@@ -127,11 +137,10 @@ class Names[T]:
                     ]
                     if hits:
                         best = j, hits
-            if best is None:
-                i += 1
-            else:
-                yield tokens[i][0], tokens[best[0] - 1][1], best[1]
-                i = best[0]
+            if best is not None:
+                last = best[0] - 1
+                yield words.starts[i], words.starts[last] + len(tokens[last]), best[1]
+                done = best[0]
 
 
 def _as_capital(listed: tuple[str, ...], seen: tuple[str, ...]) -> bool:

@@ -14,6 +14,7 @@ What was decided where the specification was silent, or where this package diffe
 8. **Bundled plug-ins need no list.** Any sub-package of `extractors` or `packs` with a `plugin` module is loaded.
 9. **The locale is optional.** Without it, very common words settle the language, or the call fails and says so. A language that no extractor covers gives an issue, not a quiet empty result.
 10. **The package ships two layers and an outline.** The specification left layers to plug-ins. Three plug-ins then each wrote their own sentence splitter, so `lexnext.structure` does it once. Extractors import `outline()` instead of asking the engine for it, so the plug-in interface did not change.
+11. **`context.wanted` tells a plug-in which of its kinds are used.** The engine only runs the plug-ins that a request needs, but one that makes several kinds did all of its work for any of them.
 
 ## Where the specification was silent
 
