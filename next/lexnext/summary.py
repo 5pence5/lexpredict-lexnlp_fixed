@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING, Final
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue
-from lexnext.extractors.keyfacts.term import last_day
 from lexnext.structure.outline import is_one_of, outline
 from lexnext.structure.sentences import sentences
 
@@ -476,17 +475,15 @@ def _renewal(result: ExtractionResult) -> _Written:
 
 def _notice(result: ExtractionResult) -> _Written:
     """Say how long before the end to act: to stop a renewal, or to ask for one."""
-    chosen = _how(result) == "optional"
+    asked = _how(result) in ("optional", "agreed")
     ends = [getattr(e.value, "date", None) for e in result.of_kind("contract.end")]
-    end = next((day for day in ends if day is not None), None)
+    doubted = any(isinstance(day, DateValue) and _made_later(result, day) for day in ends)
     for e in result.of_kind("contract.renewal_notice"):
-        what = "Notice to renew" if chosen else "Notice against renewal"
+        what = "Notice to renew" if asked else "Notice against renewal"
         line = f"{what}: {_long(e.value)} before the end"
-        last = e.attribute("last_day")
-        day = date.fromisoformat(last) if isinstance(last, str) else None
-        if day is None and chosen and end is not None and isinstance(e.value, DurationValue):
-            day = last_day(end, e.value)
-        if day is not None and not (end is not None and _made_later(result, end)):
+        last = e.attribute("last_day_to_renew" if asked else "last_day")
+        if isinstance(last, str) and not doubted:
+            day = date.fromisoformat(last)
             line += f", so by {day.day} {_MONTHS[day.month - 1]} {day.year} (check how it is given)"
         yield e, line
 
@@ -673,6 +670,21 @@ def _made(result: ExtractionResult, _: _Sides) -> _Written:
         yield e, f"Rights in what is made: {how}"
 
 
+def _peace(result: ExtractionResult, sides: _Sides) -> _Written:
+    for e in result.of_kind("contract.no_challenge"):
+        what = {
+            "contest": "not to dispute somebody's rights",
+            "sue": "not to sue",
+            "release": "claims are given up",
+        }.get(getattr(e.value, "form", ""), e.text)
+        whom = "every side"
+        if _one(e):
+            found = sides.named(e, "prohibition", "obligation")
+            whom = found[1] if found else "one side"
+        after = ", also after the end" if getattr(e.value, "after_end", False) else ""
+        yield e, f"Claims and disputes: {what}, binds {whom}{after}"
+
+
 def _first(result: ExtractionResult, _: _Sides) -> _Written:
     for e in result.of_kind("contract.first_refusal"):
         what = {
@@ -696,6 +708,7 @@ def _warranty(result: ExtractionResult, _: _Sides) -> _Written:
         yield e, f"Warranty lasts: {_long(e.value)}"
 
 
+# contract.change_of_control is left out: too many of its finds say nothing on the contract.
 _RULES: Final[tuple[_Ruled, ...]] = (
     _ending,
     _transfer,
@@ -703,6 +716,7 @@ _RULES: Final[tuple[_Ruled, ...]] = (
     _first,
     _rival,
     _poach,
+    _peace,
     _made,
     _audit,
     _insured,

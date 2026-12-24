@@ -267,3 +267,11 @@ def test_insurance_ownership_and_the_rights_after_it():
     assert "First in line: a right of first refusal" in texts
     assert "Ban on winning over staff: binds the Consultant, for 2 years after the end" in texts
     assert "Warranty lasts: 12 months" in texts
+
+
+def test_a_promise_not_to_dispute_rights():
+    text = TERM + (
+        "\n3. More\n3.1 The Consultant shall not contest the validity of the Trademarks.\n"
+    )
+    texts = [line.text for line in glance(text)]
+    assert "Claims and disputes: not to dispute somebody's rights, binds the Consultant" in texts
