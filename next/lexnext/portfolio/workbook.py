@@ -74,6 +74,8 @@ class Sheet:
     frozen: tuple[int, int] = (1, 0)
     """How many rows and columns stay in view."""
     filtered: bool = True
+    notes: int = 0
+    """How many rows stand above the one with the titles. Each runs across the page."""
 
 
 def starts_like_formula(text: str) -> bool:
@@ -158,10 +160,10 @@ def _book(sheets: Sequence[Sheet]) -> str:
             f'<sheet name="{_attribute(sheet.name)}" sheetId="{number}" r:id="rId{number}"/>'
         )
         if sheet.filtered and sheet.rows:
-            last = f"${_letters(len(sheet.rows[0]) - 1)}${len(sheet.rows)}"
+            last = f"${_letters(len(sheet.rows[sheet.notes]) - 1)}${len(sheet.rows)}"
             names.append(
                 f'<definedName name="_xlnm._FilterDatabase" localSheetId="{number - 1}" hidden="1">'
-                f"'{_text(sheet.name)}'!$A$1:{last}</definedName>"
+                f"'{_text(sheet.name)}'!$A${sheet.notes + 1}:{last}</definedName>"
             )
     named = f"<definedNames>{''.join(names)}</definedNames>" if names else ""
     return (
@@ -265,18 +267,28 @@ def _sheet(sheet: Sheet) -> tuple[str, list[str]]:
         for n, width in enumerate(sheet.widths, 1)
     )
     last = f"{_letters(max((len(row) for row in sheet.rows), default=1) - 1)}{len(sheet.rows) or 1}"
-    head = f"{_letters(len(sheet.rows[0]) - 1)}{len(sheet.rows)}" if sheet.rows else "A1"
-    filtered = f'<autoFilter ref="A1:{head}"/>' if sheet.filtered and sheet.rows else ""
+    filtered = ""
+    if sheet.filtered and sheet.rows:
+        corner = f"{_letters(len(sheet.rows[sheet.notes]) - 1)}{len(sheet.rows)}"
+        filtered = f'<autoFilter ref="A{sheet.notes + 1}:{corner}"/>'
     return (
         f'<worksheet xmlns="{_MAIN}" xmlns:r="{_OFFICE}"><dimension ref="A1:{last}"/>'
         f'<sheetViews><sheetView workbookViewId="0">{_frozen(*sheet.frozen)}'
         "</sheetView></sheetViews>"
         f'<sheetFormatPr defaultRowHeight="15"/><cols>{widths}</cols>'
-        f"<sheetData>{''.join(rows)}</sheetData>{filtered}"
+        f"<sheetData>{''.join(rows)}</sheetData>{filtered}{_merged(sheet)}"
         f"{f'<hyperlinks>{"".join(links)}</hyperlinks>' if links else ''}"
         '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'
         '<pageSetup orientation="landscape" fitToHeight="0"/></worksheet>'
     ), outside
+
+
+def _merged(sheet: Sheet) -> str:
+    if not sheet.notes:
+        return ""
+    last = _letters(len(sheet.widths) - 1)
+    lines = "".join(f'<mergeCell ref="A{n}:{last}{n}"/>' for n in range(1, sheet.notes + 1))
+    return f'<mergeCells count="{sheet.notes}">{lines}</mergeCells>'
 
 
 def _frozen(rows: int, columns: int) -> str:

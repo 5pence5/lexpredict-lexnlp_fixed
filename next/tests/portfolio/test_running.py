@@ -89,6 +89,33 @@ def test_an_absurd_renewal_costs_only_its_own_date(tmp_path: Path, words: str) -
     assert "for how long was not understood" in event.why[-1]
 
 
+def test_risks_come_with_their_words_unless_nobody_asks(tmp_path: Path) -> None:
+    path = tmp_path / "renewing.txt"
+    path.write_text(RENEWING, encoding="utf-8", newline="\n")
+    findings = read_file(path, "x.txt", locale="en-GB").findings
+    assert findings is not None
+    (renewal,) = [f for f in findings if f.check == "renewal"]
+    assert renewal.sure
+    assert "automatically renew" in renewal.sources[0].quote
+    assert read_file(path, "x.txt", locale="en-GB", review=False).findings is None
+
+
+def test_a_review_that_fails_costs_only_the_review(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail(_: object) -> None:
+        raise ValueError("id is used twice")
+
+    monkeypatch.setattr("lexnext.portfolio.running.review_contract", fail)
+    path = tmp_path / "x.txt"
+    path.write_text(SUPPLY, encoding="utf-8")
+    row = read_file(path, "x.txt", locale="en-GB")
+    assert row.status == "read"
+    assert row.cell("cap").shown == "GBP 500,000"
+    assert row.findings is None
+    assert row.problems[-1] == "risks and gaps were not looked for: id is used twice"
+
+
 def test_a_right_that_needs_a_reason_is_not_a_free_exit(tmp_path: Path) -> None:
     path = tmp_path / "lease.txt"
     path.write_text(LEASE, encoding="utf-8")
@@ -147,13 +174,13 @@ def test_a_folder_with_broken_files_and_a_second_run(tmp_path: Path) -> None:
 def test_crashes_and_endless_files_cost_only_themselves() -> None:
     names = ["crash.txt", "good1.txt", "slow.txt", "good2.txt", "good3.txt"]
     files = [(i, Listed(Path(name), name)) for i, name in enumerate(names)]
-    pool = _Pool(2, 3.0, "en-GB", misbehave)
+    pool = _Pool(2, 3.0, "en-GB", False, misbehave)
     answers = dict(pool.run(files))
     assert sorted(answers) == [0, 1, 2, 3, 4]
     assert [answers[i].row.status for i in range(5)] == ["failed", "read", "failed", "read", "read"]
     assert answers[0].crashed
     assert "longer than 3 seconds" in answers[2].row.problems[0]
-    assert answers[1].row.problems == ("en-GB",)
+    assert answers[1].row.problems == ("en-GB", "False")
 
 
 def test_wrong_arguments_are_refused(tmp_path: Path) -> None:

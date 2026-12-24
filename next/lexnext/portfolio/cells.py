@@ -103,6 +103,23 @@ class KeyDate:
 
 
 @dataclass(frozen=True, slots=True)
+class Finding:
+    """One risk or gap that is worth a person's attention."""
+
+    check: str
+    """The name of the check, one of ``lexnext.review.CHECKS``."""
+    group: str
+    what: str
+    why: str
+    sure: bool
+    """False when it may well be nothing."""
+    weight: int = 0
+    """What to read first, from 0 to 100. It is no probability."""
+    sources: tuple[Source, ...] = ()
+    """Empty when the point is that something is missing."""
+
+
+@dataclass(frozen=True, slots=True)
 class Row:
     """Everything read from one file."""
 
@@ -115,6 +132,8 @@ class Row:
     """What went wrong, or what may be missing."""
     same_as: str | None = None
     """An earlier file with exactly the same content."""
+    findings: tuple[Finding, ...] | None = None
+    """Risks and gaps, the most important first. ``None`` when nobody looked for them."""
 
     def cell(self, key: str) -> Cell:
         """Return the cell of a column, which is empty for a file that was not read."""
@@ -138,6 +157,7 @@ def row_to_json(row: Row) -> dict[str, Any]:
         "dates": [_pack(item) for item in row.dates],
         "problems": list(row.problems),
         "same_as": row.same_as,
+        "findings": None if row.findings is None else [_pack(item) for item in row.findings],
     }
 
 
@@ -152,10 +172,11 @@ def row_from_json(data: Mapping[str, Any]) -> Row:
         dates=tuple(_key_date(value) for value in data["dates"]),
         problems=tuple(map(_text, data["problems"])),
         same_as=data["same_as"],
+        findings=None if data["findings"] is None else tuple(map(_finding, data["findings"])),
     )
 
 
-def _pack(item: Cell | KeyDate | Source) -> dict[str, Any]:
+def _pack(item: Cell | KeyDate | Source | Finding) -> dict[str, Any]:
     packed: dict[str, Any] = {}
     for entry in fields(item):
         value = getattr(item, entry.name)
@@ -210,12 +231,25 @@ def _key_date(data: Mapping[str, Any]) -> KeyDate:
     )
 
 
+def _finding(data: Mapping[str, Any]) -> Finding:
+    return Finding(
+        check=_text(data["check"]),
+        group=_text(data["group"]),
+        what=_text(data["what"]),
+        why=_text(data.get("why", "")),
+        sure=bool(data["sure"]),
+        weight=int(data["weight"]),
+        sources=tuple(map(_source, data.get("sources", ()))),
+    )
+
+
 __all__ = [
     "COLUMNS",
     "COLUMN_KEYS",
     "STATES",
     "Cell",
     "Column",
+    "Finding",
     "KeyDate",
     "Row",
     "RowStatus",
