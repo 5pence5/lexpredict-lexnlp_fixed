@@ -2,38 +2,40 @@
 
 An optional token model that finds norms and their parts. The weights are not in this repository or in the package.
 
-- **Base model:** [Ettin encoder, 32M](https://huggingface.co/jhu-clsp/ettin-encoder-32m), MIT.
-- **Shape:** the encoder, one layer that scores each word as the main verb of a norm of one of four kinds, and one that marks the seven other parts for a given verb.
-- **Files:** `encoder.onnx`, `parts.onnx`, `tokenizer.json` and `model.json`, 40 MB together, rounded to 7 bits so that they work on older processors too. The README's figures were measured with earlier files of the same weights. On 35 contracts the two differ by under half a point.
+- **Base model:** [Ettin encoder, 68M](https://huggingface.co/jhu-clsp/ettin-encoder-68m), MIT. Its makers give the training data as MIT too. Most of that is text from the web, as with nearly all such models.
+- **Shape:** the encoder, one layer that scores each word as the main verb of a norm of one of four kinds, and one that marks the seven other parts for a given verb. A small learned vector says which of two labelling guides to follow.
+- **Files:** `encoder.onnx`, `parts.onnx`, `tokenizer.json` and `model.json`, for `lexnext.models`.
+
+This card is about version 2.0. Before it came a 32M model, which was used only inside the project.
 
 ## Training
 
-1. 11,855 passages labelled by the rules in this folder, for two passes.
-2. 1,768 passages labelled by an AI (Claude Opus 5.6) from written guidelines, 540 of them picked because an earlier version was unsure about them, and the 296 tuning passages of this folder, for eight passes. No person has checked these labels.
+1. **Warm-up:** 11,437 passages, one pass. The labels came from the rules in this folder and the older 32M model.
+2. **Main training,** three passes over 3,558 passages with 11,110 norms:
+   - 2,171 passages labelled by an AI (Claude Opus 5.6) from this folder's guide.
+   - 1,387 passages from 138 contracts of the linked dataset, labelled by AI from that dataset's guide and then audited by AI.
 
-The passages come from about 1,000 contracts:
+No person has checked these labels.
 
 | Source | Terms |
 | --- | --- |
 | UK government templates and agreements (GOV.UK and similar) | Open Government Licence v3.0 |
-| US Department of Justice agreements | Public domain (US government work) |
+| US government agreements | Public domain, or CC0 |
 | CUAD, The Atticus Project | CC BY 4.0 |
-| A collection of contracts filed with the SEC (EDGAR) | CC BY 4.0 |
+| [KL3M EDGAR agreements](https://huggingface.co/datasets/alea-institute/kl3m-data-edgar-agreements), ALEA Institute | CC BY 4.0 |
+| Other contracts of the linked dataset | CC BY 4.0, CC0 or Decision 2011/833/EU, as recorded there |
 
-The list of contracts with their addresses is kept with the weights. If the weights are published, publish it with them, because the licences ask for credit. The training passages are not published.
+Each source was checked against its own licence page on 2026-12-23. The Lambert toolkit agreements on GOV.UK were taken out, because they may be reused only for collaborative research. So was one report marked "all rights reserved". The older 32M model had seen about 30 passages from these, and it helped to label the warm-up passages. None of their text is in the training of this version.
 
 Not used: datasets with non-commercial or share-alike terms.
 
+The list of contracts is kept with the weights. If the weights are published, publish it with them, because the licences ask for credit. The training passages are not published.
+
 ## Kept apart
 
-The 17 test contracts of the linked dataset, the 10, 12 and 10 test contracts of its second, third and fourth batch, and the held-out half of the passages here were not trained on. A search for shared runs of 12 words found:
+35 contracts were kept for the one test in the README. All training passages that share more than a tenth of their 12-word runs with one of them were left out, 48 of the main set and 220 of the warm-up. Six linked contracts that share text with them were left out too.
 
-- Three of the 17 are US settlements on a common template that also appears in training.
-- One held-out passage out of 160 also shares most of its wording with a training passage, and nine more with passages that the rules labelled.
-- One contract of the second batch shares about 5% of its text with passages that the rules labelled.
-- Two of the 44 test contracts of the fifth batch (`uk-phe-cieh-mou-2013` and `uk-ofsted-tribunal-expedited-appeals-mou`) were in the training text. The README's figures leave them out.
-
-The *tuning* contracts of the linked dataset are another matter: most of those from CUAD share much of their text with the training passages. Scores of the model on them are too high, and a confidence table should leave them out.
+Many tuning contracts of the linked dataset are in the training text, so scores of the final model on them are too high. Use the finds of the five test copies for those.
 
 ## Limits
 

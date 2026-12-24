@@ -68,7 +68,7 @@ Speed: about 0.5 million characters a second on one core.
 
 ## With the optional model
 
-A small language model finds many of the norms that the rules miss. It is not part of the package. It needs a folder with its files (40 MB) and three more packages. [lexnext/models](../../models/README.md) loads it and checks its files.
+A small language model finds many of the norms that the rules miss. It is not part of the package. It needs a folder with its files and three more packages. [lexnext/models](../../models/README.md) loads it and checks its files.
 
 ```
 pip install onnxruntime numpy "tokenizers<1"
@@ -84,67 +84,45 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 `GuessExtractor` in `plugin.py` gives the model's guesses on their own, unsure ones included, for code that weighs several sources.
 
-The model adds norms the rules missed, and reads counterparties, conditions and timing. It may drop a norm of the rules only when the wording often states a fact, as in "shall be stored". The rules say who acts and what the action is when they found the norm too. Norms that only the model found have the rule `model`. It takes about a second for a contract of 50,000 characters on four processor cores, so the rules alone are far faster.
+Version 2.0 lets the model lead. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-Share of labelled norms that were found, and of found norms that are labelled, against AI labels that no person has checked. Nothing was tuned or trained on these contracts.
+The version ends in the first eight signs of the model's fingerprint, such as `2.0.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
-42 short public contracts, seen for the first time (version 1.4):
+### Agreement with AI labels
 
-| | Found | Labelled | Right actor, when one is given | Conditions found | Conditions labelled |
-| --- | --- | --- | --- | --- | --- |
-| Version 1.1 rules | 64.9% | 78.2% | 80.4% | 53.4% | 65.4% |
-| Rules | 69.2% | 79.1% | 77.4% | 53.1% | 65.8% |
-| Rules and model | 82.2% | 79.5% | 73.8% | 53.6% | 82.4% |
+No person has checked these labels, so none of this is accuracy.
 
-The set has 44. Two were left out because the model had been trained on much of their text.
+35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
 
-70 other short public contracts from several countries, seen for the first time (version 1.6). Version 1.7 was then tuned on half of them.
+| | Rules 1.7 | Model 1.7 with rules | Model 2.0 with rules |
+| --- | --: | --: | --: |
+| Labelled norms that were found | 67.5% | 80.0% | 81.0% |
+| Found norms that are labelled | 82.9% | 82.2% | 85.1% |
+| F1 | 0.744 | 0.811 | 0.830 |
+| F1 with the right kind too | 0.701 | 0.762 | 0.785 |
+| Same action words | 85.4% | 85.9% | 90.5% |
+| Actor named, when the labels have one | 78.7% | 78.6% | 80.1% |
+| Right actor, when one is named | 82.1% | 81.0% | 80.4% |
+| Labelled conditions and exceptions found | 63.2% | 72.7% | 78.1% |
+| Found conditions and exceptions that are labelled | 74.6% | 80.7% | 82.0% |
 
-| | Found | Labelled | Right actor, when one is given |
-| --- | --- | --- | --- |
-| Version 1.1 rules | 65.1% | 82.8% | not measured |
-| Rules | 68.3% | 82.7% | 85.6% |
+The older model had been trained on text that some of these contracts share, so its column is a little flattering. The new one had not.
 
-On those of the 70 that share under 5% of their text with the training text (just over half of the norms):
+"Same action words" means at least half in common. "You" and "we" count as a wrong actor here, because they are not matched to a party.
 
-| | Found | Labelled |
-| --- | --- | --- |
-| Rules | 66.1% | 81.0% |
-| Rules and model | 79.9% | 81.4% |
+By kind, version 2.0 finds and names correctly 80% of duties, 74% of permissions, 84% of prohibitions and 45% of exemptions.
 
-Ten contracts, mostly commercial, seen for the first time (version 1.3):
+On 138 other contracts, each read by a copy of the model that had not been trained on it, the result was the same: F1 0.764 for the rules and 0.838 with the model. The way of combining was chosen on these.
 
-| | Found | Labelled | Right actor, when one is given |
-| --- | --- | --- | --- |
-| Version 1.1 rules | 76.8% | 81.7% | 89.0% |
-| Rules | 77.3% | 81.8% | 89.1% |
-| Rules and model, when the model could drop any norm | 87.1% | 85.0% | 88.2% |
-| Rules and model | 89.0% | 83.2% | 88.0% |
-
-Older sets, measured with version 1.2, when the model could still drop any norm:
-
-| | Version 1.1 rules | Rules 1.2 | Rules 1.2 and model |
-| --- | --- | --- | --- |
-| 12 contracts, seen for the first time: found | 62.0% | 73.2% | 84.6% |
-| ... labelled | 88.0% | 89.2% | 89.8% |
-| ... right actor, when one is given | 91.1% | 91.0% | 88.6% |
-| 10 contracts, second look: found | 71.7% | 71.9% | 79.8% |
-| ... labelled | 87.6% | 87.8% | 88.3% |
-| ... right actor, when one is given | 85.4% | 85.6% | 86.3% |
-| 17 contracts, fourth look: found | 74.6% | 74.9% | 89.6% |
-| ... labelled | 91.3% | 91.0% | 91.6% |
-| ... right actor, when one is given | 93.3% | 93.6% | 92.2% |
-
-On the held-out CUAD passages (fourth look), finding the norm scores F1 0.875 with the rules and 0.929 with the model, and conditions 0.761 and 0.711.
-
-"You" and "we" count as the party they stand for most often in that contract. Three of the 17 are US settlements written from a common template, and other settlements from that template were in the training text.
+Older versions, on other contracts seen for the first time: version 1.4 with the older model found 82.2% of the norms in 42 short public contracts, and 79.5% of its finds were labelled (rules alone 69.2% and 79.1%). Version 1.3 found 89.0% in ten mostly commercial contracts, and 83.2% were labelled (77.3% and 81.8%).
 
 [MODEL_CARD.md](MODEL_CARD.md) says what the model was trained on, and under which licences.
 
 ## Known gaps
 
 - The rules miss a fifth to a third of norms, mostly in long sentences with unusual wording.
-- Nearly half of the conditions in short public contracts are missed.
+- With the model, about a fifth of norms and of conditions in short public contracts are still missed, and more than half of the exemptions.
+- When the text names nobody ("payment shall be made monthly"), the actor stays empty.
 - English only.
 - Counterparties and timing buried inside long objects are often missed.
 - "It", "such party" and similar are resolved only when the same sentence or list makes it clear.
