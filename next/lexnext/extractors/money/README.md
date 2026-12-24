@@ -110,7 +110,13 @@ Where both find a cap, the rules' version stays. The model's have the rule id `m
 | Rules (version 1.6.1) | 11 of 21 | 92% |
 | Gemma 4 E4B (4-bit, llama.cpp) | **18 of 21** | 75% |
 
-The model finds more and is wrong more often, mostly on other limits near a liability, such as insurance. So check a cap that only the model found: 7 of those 12 were right, against 11 of the 12 that both found. The check for "not less than" was added after this measurement. On 35 other contracts with only three caps, both found all three. The model took about 8 seconds a contract on four processor cores and up to 8 GB of memory.
+The model finds more and is wrong more often, mostly on other limits near a liability, such as insurance. So check a cap that only the model found: 7 of those 12 were right, against 11 of the 12 that both found. The check for "not less than" was added after this measurement. On 35 other contracts with only three caps, both found all three. The model took about 8 seconds a contract on four cores of a cloud server and up to 8 GB of memory.
+
+That server's processor has special instructions for this work (AMX), which most laptops lack. In a small test without them, one request took about 8 seconds, and a contract can need several. These llama.cpp settings were faster on the server (222 seconds for the 60 contracts instead of 499) and used 6 GB, with level scores (17 of 21 found, 17 of 21 returned right). Both files are in unsloth's GGUF release of Gemma 4 E4B:
+
+    llama-server -m gemma-4-E4B-it-Q4_0.gguf -md mtp-gemma-4-E4B-it.gguf --spec-type draft-mtp \
+        --spec-draft-n-max 6 --swa-full --load-mode none -t 4 -c 8192 -np 1 --jinja \
+        --reasoning-budget 0 --cache-ram 0
 
 Exceptions to a cap ("except for fraud") are not read.
 
