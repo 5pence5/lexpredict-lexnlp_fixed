@@ -23,17 +23,19 @@ from ._data import (
 from ._data import reporters as reporter_table
 from ._ref import Ref
 
-_VOLUME = re.compile(r"(?<![\w$.\-/§])(?P<volume>\d{1,4}(?:-\d{1,2})?)(?:,?[\s\xa0]{1,3})(?=[A-Z])")
+_VOLUME = re.compile(
+    r"(?=[\d])(?<![\w$.\-/§])(?P<volume>\d{1,4}(?:-\d{1,2})?)(?:,?[\s\xa0]{1,3})(?=[A-Z])"
+)
 _PAGE = re.compile(
     r"(?P<sep>,?\s*\bat\s*(?:pages?\s+|pp?\.\s*)?|,?\s*(?:¶¶?\s*|(?:par|para)\.\s*|No\.\s*)?)"
     r"(?P<page>\*?\d{1,3},\d{3}(?!\d)|\*?\d{1,7}|_{1,}|[—–]{1,3}|-{2,3})(?![\w]|\s?(?:d|th|nd|rd)\b)"
 )
 _WINDOW = 64
 _HYPHENED = re.compile(
-    r"(?<![\w-])(?P<volume>(?:1[89]|20)\d\d)-(?P<rep>[A-Z][A-Za-z. ]{1,12})-(?P<page>\d{1,7})\b"
+    r"(?=[12])(?<![\w-])(?P<volume>(?:1[89]|20)\d\d)-(?P<rep>[A-Z][A-Za-z. ]{1,12})-(?P<page>\d{1,7})\b"
 )
 _DATABASE = re.compile(
-    r"(?<![\w-])(?P<volume>(?:19|20)\d\d)\s+(?P<rep>WL|[A-Z][A-Za-z.' ]{1,36}\bLEXIS)\s+(?P<page>\d{1,9})\b"
+    r"(?=[12])(?<![\w-])(?P<volume>(?:19|20)\d\d)\s+(?P<rep>WL|[A-Z][A-Za-z.' ]{1,36}\bLEXIS)\s+(?P<page>\d{1,9})\b"
 )
 
 _PIN = re.compile(

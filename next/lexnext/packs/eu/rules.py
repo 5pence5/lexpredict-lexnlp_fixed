@@ -78,11 +78,11 @@ class Words:
     """The words and signs of one text, for looking up several sets of names in it."""
 
     def __init__(self, text: str) -> None:
-        self.tokens = [
-            (m.start(), m.end(), word if (word := m[0]).isascii() else word.translate(_QUOTES))
-            for m in _TOKEN.finditer(text)
-        ]
-        self.folded = [t.casefold() for _, _, t in self.tokens]
+        self.starts = [m.start() for m in _TOKEN.finditer(text)]
+        self.tokens = _TOKEN.findall(text)
+        if not text.isascii():
+            self.tokens = [t if t.isascii() else t.translate(_QUOTES) for t in self.tokens]
+        self.folded = [*map(str.casefold, self.tokens)]
 
 
 class Names[T]:
@@ -128,7 +128,7 @@ class Names[T]:
             while j < len(tokens) and (following := node.next.get(folded[j])) is not None:
                 node, j = following, j + 1
                 if node.entries:
-                    seen = tuple(t for _, _, t in tokens[i:j])
+                    seen = tuple(tokens[i:j])
                     hits = [
                         e
                         for exact, listed, e in node.entries
@@ -138,7 +138,8 @@ class Names[T]:
                     if hits:
                         best = j, hits
             if best is not None:
-                yield tokens[i][0], tokens[best[0] - 1][1], best[1]
+                last = best[0] - 1
+                yield words.starts[i], words.starts[last] + len(tokens[last]), best[1]
                 done = best[0]
 
 

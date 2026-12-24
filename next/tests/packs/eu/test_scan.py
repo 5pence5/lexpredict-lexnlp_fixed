@@ -37,6 +37,7 @@ def test_nothing_is_lost(lang: str) -> None:
     finders = [p.finder for part in (reader._acts, reader._cases, reader._others) for p in part]
     finders += [local.finder for local in reader._local]
     finders += [*values(lang)._written, reader._eu._act, reader._eu._opinion]
+    finders += [reader._own, reader._same, reader._foreign]
     for finder in finders:
         assert spans(finder.finditer(places)) == spans(finder.pattern.finditer(text))
     case = reader._eu._case
@@ -55,6 +56,11 @@ def test_nothing_is_lost(lang: str) -> None:
         r"(?<!\w)(?:(?!)|Ley|§)",
         r"(?<!\w) ?S",
         r"(?i)(?<!\w)[s-t]\w{1,4}",
+        r"(?:traße|[k-l]|K|\d/)\w?",
+        r"(?i)[^a-y]\w",
+        r"(?i:ley|ss|section)",
+        r"(?i)(?:ley|ss|section)",
+        r"x*",
     ],
 )
 def test_kinds_of_start(pattern: str) -> None:

@@ -59,18 +59,18 @@ _NEXT_INSTRUMENT = re.compile(
 )
 _STOCK = re.compile(r"\b(?i:batch|lot|item|model|ref|box|part|unit)\b\.?\s{1,2}$")
 _MEASURE = re.compile(
-    r"(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
+    r"(?=[12])(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
 )
 _LATER_NUMBER = re.compile(
     r"\s{0,2}[(\[]?\s?[Nn]o\.?\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
     r"(?:\s{0,2}\((?:N\.?\s?I|W|C)\.?\s?[0-9]{1,3}\))?[)\]]?"
 )
 _CHAPTER = re.compile(
-    r"(?<![0-9/])(?P<year>1[2-9][0-9]{2}|20[0-9]{2})\s{1,2}(?P<kind>c(?:h|ap)?\.?|asp|anaw|asc|nawm|dsc|dccc)"
+    r"(?=[12])(?<![0-9/])(?P<year>1[2-9][0-9]{2}|20[0-9]{2})\s{1,2}(?P<kind>c(?:h|ap)?\.?|asp|anaw|asc|nawm|dsc|dccc)"
     r"\s{0,2}(?P<number>[0-9]{1,3})(?![0-9])(?P<ni>\s{0,2}\(N\.?\s?I\.?\))?"
 )
 _REGNAL = re.compile(
-    r"(?<![0-9])(?P<session>[0-9]{1,2}(?:\s?(?:&|and|-|,)\s?[0-9]{1,2}){0,2})\s{1,2}"
+    r"(?=[0-9])(?<![0-9])(?P<session>[0-9]{1,2}(?:\s?(?:&|and|-|,)\s?[0-9]{1,2}){0,2})\s{1,2}"
     r"(?P<monarch>Vict|Geo|Edw|Eliz|Will(?:iam)?\.?\s?(?:&|and)\s?Mar(?:y)?|Will|Anne?|Cha|Car|Ja|Jac|Hen|Ric)\.?"
     r"\s{0,2}(?P<which>[1-8]|II|IV|VI{0,2}|III|I)?\.?"
     r"(?:,?\s{0,2}(?:sess|st|stat)\.?\s?(?P<part>[1-3]))?"
@@ -412,8 +412,9 @@ def _load_nicknames() -> _Nicknames:
     raw = json.loads(files(__package__).joinpath("data", "nicknames.json").read_text("utf-8"))
     names = sorted((*raw["optional_year"], *raw["fixed"]), key=len, reverse=True)
     dated = sorted(raw["required_year"], key=len, reverse=True)
+    letters = "".join(sorted({re.escape(name[0]) for name in (*names, *dated)}))
     pattern = re.compile(
-        rf"(?<![A-Za-z0-9])(?:(?P<free>{'|'.join(map(re.escape, names))})(?:\s{{1,2}}(?P<year>(?:19|20)[0-9]{{2}}))?"
+        rf"(?=[{letters}])(?<![A-Za-z0-9])(?:(?P<free>{'|'.join(map(re.escape, names))})(?:\s{{1,2}}(?P<year>(?:19|20)[0-9]{{2}}))?"
         rf"|(?P<dated>{'|'.join(map(re.escape, dated))})\s{{1,2}}(?P<must>(?:18|19|20)[0-9]{{2}}))(?![A-Za-z0-9/])"
     )
     return _Nicknames(
@@ -1093,7 +1094,10 @@ def _find_names(text: str, names: Iterable[str]) -> Iterator[re.Match[str]]:
         )
         for first, group in by_first.items()
     }
-    for word in _WORD.finditer(text):
+    if not patterns:
+        return
+    letters = "".join(sorted({first[0] for first in patterns}))
+    for word in re.finditer(rf"(?=[{letters}])(?<![A-Za-z0-9]){_WORD.pattern}", text):
         pattern = patterns.get(word[0])
         match = pattern.match(text, word.start()) if pattern else None
         if match:
