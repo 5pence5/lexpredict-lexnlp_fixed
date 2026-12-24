@@ -284,6 +284,22 @@ def test_the_same_thing_is_said_once_with_all_its_quotes() -> None:
     assert [quote.text for quote in answer.quotes] == [FEE, LAW]
 
 
+def test_a_figure_in_the_next_piece_brings_that_piece_along() -> None:
+    text = f"The Seller is Acme Ltd., of Mill St., POB. 325, York.\n\n{FEE}\n\n{LAW}"
+    model = Fake(points(("The Seller is Acme Ltd., of POB. 325.", "The Seller is Acme")))
+    answer = ask(text, "Who is the Seller?", model=model)
+    assert answer.status == "answered"
+    assert "325" in " ".join(quote.text for quote in answer.quotes)
+
+
+def test_a_figure_further_away_does_not_count() -> None:
+    text = f"{LAW}\n\n{TERM}\n\n{FEE}"
+    model = Fake(points(("The fee is $5,000.", LAW)))
+    answer = ask(text, "What is the fee?", model=model)
+    assert answer.status == "withheld"
+    assert "figure_not_in_quote" in codes(answer)
+
+
 # What was left out
 
 BOTH = "Which law governs it, and what is the fee?"
