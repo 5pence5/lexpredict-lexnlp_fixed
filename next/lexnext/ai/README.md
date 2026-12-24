@@ -82,6 +82,26 @@ Passages with a fact of the right kind are then read earlier, such as those with
 
 Fields are read from the whole contract. When nothing sound is found, the model takes one closer look at the likeliest passages, and is told which facts are in them. It still has to quote the contract. Such a value has the issue `found_on_second_reading`. `look_again=False` turns this off.
 
+### Facts as hints
+
+`hints` goes further. It is a function that gets the question and returns the facts that bear on it, the best first:
+
+```python
+answer = ask(text, question, model=model, hints=choose)
+
+if answer or answer.status == "left_blank":
+    print(answer.text)
+else:
+    for fact in answer.unconfirmed:
+        print("Not confirmed:", fact.says or fact.text, fact.clause)
+```
+
+A fact needs `kind`, `start`, `end`, `text` (its words as they stand in the document), `says` (what it means, or `None`) and `clause` (or `None`). At most five are used. Their passages are read first, and the model is told what they say and that they can be wrong. It still has to point at the document, and the checks do not see the hints.
+
+When there is no firm answer, the same facts are in `answer.unconfirmed`. No model confirmed them, so say that wherever you show them. For any status but `answered` and `left_blank` they are there, also beside a doubtful answer with `check_the_text`.
+
+In a test on 100 questions about contracts, with AI judges and an earlier version set up the same way outside the library, hints did not give more right answers (47 against 48 of 75). Of the answers marked `answered`, 1 of 58 was wrong with hints and 6 of 60 without. That is a sign, not a proof.
+
 ## What is checked
 
 1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies it, so that the value stands in few words, and the copy is checked: every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
