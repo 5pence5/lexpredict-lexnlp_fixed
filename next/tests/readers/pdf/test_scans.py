@@ -225,3 +225,20 @@ def test_misread_line_numbers_stay_out_of_a_table() -> None:
     seen = ["1", "2", "3", "4", "11", "6", "7", "14", "9", "10", "11"]  # 5 and 8 are misread
     lines += [(50, 100 + 16 * i, n) for i, n in enumerate(seen)]
     assert [r[0] for r in _rows_read(lines)] == ["Ref", "SL1", "SL2", "SL3", "SL4"]
+
+
+def test_the_page_is_handed_over_in_one_piece() -> None:
+    """OpenCV would copy a mirrored view of the page again for each line that it cuts out."""
+    seen: list[Any] = []
+
+    def recognise(picture: Any, **_: Any) -> Any:
+        seen.append(picture)
+        return SimpleNamespace(boxes=None, word_results=None)
+
+    engine = object.__new__(RapidOcr)
+    engine._engine = recognise
+    page = np.zeros((40, 30, 3), np.uint8)
+    page[:, :, 0] = 200
+    assert engine.read(page) == []
+    assert all(p.flags["C_CONTIGUOUS"] and p[0, 0].tolist() == [0, 0, 200] for p in seen)
+    assert seen

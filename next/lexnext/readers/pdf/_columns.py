@@ -100,15 +100,17 @@ def _best_gap(things: list[_Thing], size: float) -> tuple[float, float, float] |
     if width < 12 * size:
         return None
     half = 0.4 * size
+    words = [(t, _middle_y(t)) for t in things if isinstance(t, Word)]
+    lowest = max(b.y1 for b in boxes)
     best: tuple[float, float, float, float] | None = None
     x = left + 0.2 * width
     step = max(_STEP, width / 400)
     while x < right - 0.2 * width:
         blocks = [b for b in boxes if b.x0 < x + half and b.x1 > x - half]
-        for top, bottom in _free(blocks, boxes[0].y0, max(b.y1 for b in boxes)):
+        for top, bottom in _free(blocks, boxes[0].y0, lowest):
             if bottom - top < 4 * size:
                 continue
-            score = _score(things, x, top, bottom, left, right, size)
+            score = _score(words, x, top, bottom, left, right, size)
             if score and (best is None or score > best[0]):
                 best = (score, x, top, bottom)
         x += step
@@ -128,7 +130,7 @@ def _free(blocks: Sequence[Box], top: float, bottom: float) -> list[tuple[float,
 
 
 def _score(
-    things: list[_Thing],
+    words: Sequence[tuple[Word, float]],
     x: float,
     top: float,
     bottom: float,
@@ -136,7 +138,7 @@ def _score(
     right: float,
     size: float,
 ) -> float:
-    inside = [t for t in things if isinstance(t, Word) and top <= _middle_y(t) <= bottom]
+    inside = [word for word, middle_y in words if top <= middle_y <= bottom]
     west = [w for w in inside if w.x1 <= x]
     east = [w for w in inside if w.x0 >= x]
     if len(west) < 6 or len(east) < 6:
