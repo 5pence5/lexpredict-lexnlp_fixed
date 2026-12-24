@@ -222,21 +222,51 @@ def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
     }
 
 
-class _Within:
+class _Within[T]:
     """Finds the facts that overlap a range, without scanning them all."""
 
-    def __init__(self, items: Iterable[tuple[int, int, object]]) -> None:
+    def __init__(self, items: Iterable[tuple[int, int, T]]) -> None:
         self._items = sorted(items, key=lambda i: (i[0], i[1]))
         self._starts = [i[0] for i in self._items]
         self._longest = max((e - s for s, e, _ in self._items), default=0)
 
-    def overlapping(self, start: int, end: int) -> list[tuple[int, int, object]]:
+    def overlapping(self, start: int, end: int) -> list[tuple[int, int, T]]:
         first = bisect_right(self._starts, start - self._longest - 1)
         last = bisect_right(self._starts, end - 1)
         return [i for i in self._items[first:last] if i[1] > start]
 
 
-@dataclass(slots=True)
+class _Smallest[T]:
+    """Finds the smallest of many ranges around a place, without scanning them all."""
+
+    def __init__(self, items: Sequence[tuple[int, int, T]]) -> None:
+        """Take ranges, the preferred one of two equally long ones first."""
+        self._by_size = sorted(items, key=lambda i: i[1] - i[0])
+        opens: dict[int, list[int]] = defaultdict(list)
+        closes: dict[int, list[int]] = defaultdict(list)
+        for i, (start, end, _) in enumerate(self._by_size):
+            if start < end:
+                opens[start].append(i)
+                closes[end].append(i)
+        self._cuts = sorted(opens.keys() | closes.keys())
+        self._around: list[tuple[int, ...]] = []
+        now: set[int] = set()
+        for cut in self._cuts:
+            now.difference_update(closes.get(cut, ()))
+            now.update(opens.get(cut, ()))
+            self._around.append(tuple(sorted(now)))
+
+    def around(self, start: int, end: int) -> T | None:
+        """Return the smallest range that holds this one, which must not be empty."""
+        place = bisect_right(self._cuts, start) - 1
+        if place >= 0:
+            for i in self._around[place]:
+                if end <= self._by_size[i][1]:
+                    return self._by_size[i][2]
+        return None
+
+
+@dataclass(slots=True, eq=False)
 class _Duty:
     norm: Norm
     clause: str | None
@@ -245,6 +275,20 @@ class _Duty:
     timed: bool = False
     denied: bool = False
     """Whether it takes a right away, which nobody can break."""
+
+
+@dataclass(frozen=True, slots=True)
+class _Payment:
+    """What a duty says about paying."""
+
+    after_late: bool
+    """Whether it follows from late payment."""
+    pays: bool
+    back: bool
+    """Whether it pays something back."""
+    owing: bool
+    goods: frozenset[str]
+    """What it pays for, such as "rent"."""
 
 
 class _Builder:
@@ -259,6 +303,7 @@ class _Builder:
         for clause in facts.clauses:
             if clause.parent:
                 self.children[clause.parent].append(clause.id)
+        self.homes = _Smallest([(c.start, c.end, c.id) for c in reversed(facts.clauses)])
         self.parties = Parties(facts)
         self.duties = [
             _Duty(n, self.clause_at(n.start, n.end))
@@ -268,6 +313,14 @@ class _Builder:
         for duty in self.duties:
             if duty.clause:
                 self.by_clause[duty.clause].append(duty)
+        self.stated = _Smallest([(d.norm.start, d.norm.end, d) for d in self.duties])
+        self.triggers = _Within((s, e, d) for d in self.duties for s, e in d.norm.conditions)
+        self.order = {duty: i for i, duty in enumerate(self.duties)}
+        self.with_word: dict[str, list[_Duty]] = defaultdict(list)
+        self.may_have_failed: dict[tuple[tuple[str, ...], str], dict[_Duty, None]] = {}
+        self.payments: dict[_Duty, _Payment] = {}
+        self.broken: dict[_Duty, bool] = {}
+        self.stating: dict[_Duty, bool] = {}
         self.uses = _Within((s, e, t) for t in facts.terms for s, e in t.uses)
         self.deadlines = _Within((d.start, d.end, d) for d in facts.deadlines)
         self.amounts = _Within((a.start, a.end, a) for a in facts.amounts)
@@ -285,12 +338,7 @@ class _Builder:
         return self.text[where[0] : where[1]]
 
     def clause_at(self, start: int, end: int) -> str | None:
-        best: Clause | None = None
-        for clause in self.f.clauses:
-            inside = clause.start <= start and end <= clause.end
-            if inside and (best is None or clause.end - clause.start <= best.end - best.start):
-                best = clause
-        return best.id if best else None
+        return self.homes.around(start, end)
 
     def under(self, clause_id: str) -> list[str]:
         out = [clause_id]
@@ -445,14 +493,7 @@ class _Builder:
 
     def smallest_home(self, fact: Fact) -> _Duty | None:
         """Return the one duty that states a fact, when several duties share a sentence."""
-        best: _Duty | None = None
-        for duty in self.duties:
-            n = duty.norm
-            if n.start <= fact.start and fact.end <= n.end:
-                size = n.end - n.start
-                if best is None or size < best.norm.end - best.norm.start:
-                    best = duty
-        return best
+        return self.stated.around(fact.start, fact.end)
 
     def inside_any(self, fact: Fact, places: Iterable[Range]) -> bool:
         return any(s <= fact.start and fact.end <= e for s, e in places)
@@ -753,6 +794,8 @@ class _Builder:
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
+            for word in duty.words:
+                self.with_word[word].append(duty)
             duty.timed = duty.timed or bool(duty.norm.timing)
             duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
         shared: tuple[Range, list[Range]] | None = None
@@ -1041,16 +1084,7 @@ class _Builder:
             at_fault = self.late_payer(remedy)
         if general and not at_fault.parties and len(remedy.who.parties) == 1:
             at_fault = self.parties.other_than([remedy.who])
-        targets = [
-            d
-            for d in self.duties
-            if d is not remedy
-            and d.norm.kind in _BINDING
-            and self.may_fail(d, at_fault)
-            # Two things that follow from one failure are not breaches of each other.
-            and not any(c[0] < place[1] and place[0] < c[1] for c in d.norm.conditions)
-            and not d.denied
-        ]
+        targets = self.able_to_fail(remedy, place, at_fault)
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
@@ -1074,7 +1108,7 @@ class _Builder:
                 and bool(ACTS_ON_BREACH.search(act))
             )
             for duty in targets:
-                if STATES_FACT.search(self.says(duty.norm.action or duty.norm.range)):
+                if self.states_fact(duty):
                     continue
                 if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
                     self.breach(
@@ -1118,6 +1152,23 @@ class _Builder:
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
+        """Return the duties that these parties may have failed in, in order."""
+        key = (at_fault.parties, at_fault.role)
+        found = self.may_have_failed.get(key)
+        if found is None:
+            found = self.may_have_failed[key] = dict.fromkeys(
+                d
+                for d in self.duties
+                if d.norm.kind in _BINDING and not d.denied and self.may_fail(d, at_fault)
+            )
+        able = found.copy()
+        able.pop(remedy, None)
+        for _, _, duty in self.triggers.overlapping(*place):
+            # Two things that follow from one failure are not breaches of each other.
+            able.pop(duty, None)
+        return able
 
     def gives_chance(self, remedy: _Duty) -> bool:
         """Whether it only lets a breach be put right, apart from what it says of timing."""
@@ -1174,7 +1225,7 @@ class _Builder:
             and any(e.rule == "unpaid" for e in self.g.into(before.norm.id, "on_breach"))
         )
 
-    def standards(self, remedy: _Duty, place: Range, targets: list[_Duty]) -> list[_Duty]:
+    def standards(self, remedy: _Duty, place: Range, targets: dict[_Duty, None]) -> list[_Duty]:
         """Find the duties a missed standard or date is set by, when they stand elsewhere.
 
         "Misses a Service Level" means the clause that the definition points to. "For each
@@ -1205,12 +1256,14 @@ class _Builder:
             and not any(FAILURE.search(self.says(c)) for c in d.norm.conditions)
         ]
 
-    def repeated(self, index: int, remedy: _Duty, said: str, targets: list[_Duty]) -> list[_Duty]:
+    def repeated(
+        self, index: int, remedy: _Duty, said: str, targets: dict[_Duty, None]
+    ) -> dict[_Duty, None]:
         """Find what "each time that happens" is about: a ban, or the duty before it."""
         near = [d for d in targets if d.clause == remedy.clause or self.siblings(d, remedy)]
         if SAME_THING.search(said):
-            return [d for d in near if d in self.duties[:index]]
-        return [d for d in near if d.norm.kind == "prohibition"]
+            return dict.fromkeys(d for d in near if self.order[d] < index)
+        return dict.fromkeys(d for d in near if d.norm.kind == "prohibition")
 
     def blame(self, remedy: _Duty, place: Range) -> Who:
         """Who a passage says has failed."""
@@ -1250,16 +1303,48 @@ class _Builder:
 
     def can_be_broken(self, duty: _Duty) -> bool:
         """Whether a duty that names nobody asks for something, or just states an effect."""
-        said = self.says(duty.norm.range)
-        asks = re.search(r"\b(?:shall|must|will|payable|interest)\b", said, re.I)
-        return bool(asks) and not AUTOMATIC.search(said)
+        known = self.broken.get(duty)
+        if known is None:
+            said = self.says(duty.norm.range)
+            asks = re.search(r"\b(?:shall|must|will|payable|interest)\b", said, re.I)
+            known = self.broken[duty] = bool(asks) and not AUTOMATIC.search(said)
+        return known
+
+    def states_fact(self, duty: _Duty) -> bool:
+        """Whether a duty says how things are, which nobody can fail to do."""
+        known = self.stating.get(duty)
+        if known is None:
+            act = self.says(duty.norm.action or duty.norm.range)
+            known = self.stating[duty] = bool(STATES_FACT.search(act))
+        return known
+
+    def payment(self, duty: _Duty) -> _Payment:
+        """Read what a duty says about paying. The same duty is asked about many times."""
+        known = self.payments.get(duty)
+        if known is None:
+            norm = duty.norm
+            said = self.says(norm.range)
+            action = self.says(norm.action or norm.range)
+            known = self.payments[duty] = _Payment(
+                after_late=any(UNPAID.search(self.says(c)) for c in norm.conditions),
+                pays=bool(
+                    PAYS.search(action)
+                    or PAYMENT_MADE.search(said)
+                    or (norm.action is None and PAYING.search(action))
+                ),
+                back=bool(re.search(r"\b(?:refund|reimburse)", action, re.I)),
+                owing=bool(OWING.search(action)),
+                goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
+            )
+        return known
 
     def is_payment(
         self, duty: _Duty, goods: set[str], at_fault: Who, *, interest: bool = False
     ) -> bool:
         """Whether a duty is one that "if any sum is unpaid" speaks of."""
         norm = duty.norm
-        if any(UNPAID.search(self.says(c)) for c in norm.conditions):
+        about = self.payment(duty)
+        if about.after_late:
             # It is itself what follows from late payment.
             said = self.says(norm.range)
             owed = set(duty.who.parties) or {
@@ -1271,22 +1356,11 @@ class _Builder:
             return bool(interest and not goods and RUNS.search(said) and blamed)
         if norm.kind != "obligation":
             return False
-        action = self.says(norm.action or norm.range)
-        pays = (
-            PAYS.search(action)
-            or PAYMENT_MADE.search(self.says(norm.range))
-            or (norm.action is None and PAYING.search(action))
-        )
         if goods:
-            back = re.search(r"\b(?:refund|reimburse)", action, re.I)
-            return bool(pays and not back) and self.same_goods(goods, duty)
+            same = about.goods & goods or ("invoice" in goods and about.goods) or "it" in goods
+            return bool(about.pays and not about.back and same)
         named = at_fault.parties and duty.who.parties
-        return bool(pays or (named and OWING.search(action)))
-
-    def same_goods(self, goods: set[str], duty: _Duty) -> bool:
-        said = self.says(duty.norm.range)
-        named = {m[1].lower() for m in PAY_GOODS.finditer(said)}
-        return bool(named & goods) or ("invoice" in goods and bool(named)) or "it" in goods
+        return bool(about.pays or (named and about.owing))
 
     def fail_by_reference(
         self,
@@ -1294,7 +1368,7 @@ class _Builder:
         place: Range,
         refs: list[Reference],
         words: set[str],
-        targets: list[_Duty],
+        targets: dict[_Duty, None],
         at_fault: Who,
     ) -> None:
         said = self.says(place)
@@ -1324,7 +1398,7 @@ class _Builder:
                 sure = bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
                 for duty in chosen:
-                    fact = STATES_FACT.search(self.says(duty.norm.action or duty.norm.range))
+                    fact = self.states_fact(duty)
                     self.breach(
                         duty, remedy, scope, "cited_clause", place, 0.93, ref.range,
                         certain=sure and not fact,
@@ -1349,6 +1423,7 @@ class _Builder:
             remedy.who = Who(
                 tuple(p for p in remedy.who.parties if p in able), "bound_by_cited_clause", 0.85
             )
+            self.may_have_failed.clear()
             self.g.drop_edges(remedy.norm.id, "bound")
             for party in remedy.who.parties:
                 self.bound(remedy, party, remedy.who)
@@ -1359,7 +1434,7 @@ class _Builder:
         remedy: _Duty,
         place: Range,
         words: set[str],
-        targets: list[_Duty],
+        targets: dict[_Duty, None],
         weights: Mapping[str, int],
         at_fault: Who,
     ) -> None:
@@ -1397,10 +1472,9 @@ class _Builder:
         # A word that no duty uses says little about which duty is meant.
         total = sum(1 / weights[w] if w in weights else 0.3 for w in words)
         scored: list[tuple[float, _Duty]] = []
-        for duty in targets:
+        alike = {d for w in words for d in self.with_word.get(w, ()) if d in targets}
+        for duty in sorted(alike, key=self.order.__getitem__):
             shared = words & duty.words
-            if not shared:
-                continue
             score = sum(1 / weights.get(w, 1) for w in shared) / total
             if late and not duty.timed:
                 score *= 0.5
