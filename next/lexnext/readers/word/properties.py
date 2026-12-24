@@ -44,6 +44,8 @@ class Look:
     caps: bool | None = None
     hidden: bool | None = None
     size: int | None = None
+    double_underline: bool | None = None
+    strike: bool | None = None
 
     def over(self, base: Look) -> Look:
         """Return these properties with gaps filled from ``base``."""
@@ -54,6 +56,8 @@ class Look:
             base.caps if self.caps is None else self.caps,
             base.hidden if self.hidden is None else self.hidden,
             base.size if self.size is None else self.size,
+            base.double_underline if self.double_underline is None else self.double_underline,
+            base.strike if self.strike is None else self.strike,
         )
 
     def toggled(self, other: Look) -> Look:
@@ -71,6 +75,8 @@ class Look:
             flip(self.caps, other.caps),
             flip(self.hidden, other.hidden),
             other.size if self.size is None else self.size,
+            other.double_underline if self.double_underline is None else self.double_underline,
+            flip(self.strike, other.strike),
         )
 
 
@@ -82,13 +88,17 @@ def read_look(properties: ET.Element | None) -> Look:
     if properties is None or not len(properties):
         return PLAIN
     underline = properties.find("w_u")
+    line = None if underline is None else underline.get("w_val", "single").lower()
+    lines = is_on(properties.find("w_strike")), is_on(properties.find("w_dstrike"))
     return Look(
         is_on(properties.find("w_b")),
         is_on(properties.find("w_i")),
-        None if underline is None else underline.get("w_val", "single") != "none",
+        None if line is None else line != "none",
         is_on(properties.find("w_caps")),
         is_on(properties.find("w_vanish")),
         int_child(properties, "w_sz"),
+        None if line is None else "double" in line,
+        None if lines == (None, None) else any(lines),
     )
 
 

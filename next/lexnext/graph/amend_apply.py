@@ -23,8 +23,9 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any, Literal
 
-from .amend_read import Amendment, Instruction, dates_in, labels_in, normal_label
+from .amend_read import Amendment, Instruction, Op, dates_in, labels_in, normal_label
 from .facts import Clause, Fact, Facts, Party, Range, Reference, Term
+from .marked import Edit, find_edits
 
 type Origin = tuple[str, int, int]  # document, start and end
 type Code = Literal[
@@ -605,7 +606,8 @@ _WHY_NOT = {
     "conditional_change": "The change only happens on a condition",
     "unclear_change": "It is unclear which words or which clause the change means",
     "other_document": "It changes another document and not this contract",
-    "marked_copy": "The changes are only marked, as underlined and struck-out words, in a copy",
+    "marked_copy": "The changes are only marked in a copy, as underlined and struck-out words, and "
+    "the marks were not found in this file",
     "not_read": "It seems to change this clause, but in words that were not understood",
     "renumbered_rest": "Other clauses are renumbered, which was not done here",
 }
@@ -622,6 +624,7 @@ class _Done:
     spot: _Mark | None = None
     loose: bool = False
     notes: list[str] = field(default_factory=list)
+    instruction: Instruction | None = None  # when one instruction makes several changes
 
 
 class _Applier:
@@ -631,6 +634,7 @@ class _Applier:
         self.work = work
         self.facts = facts
         self.amendment = amendment
+        self.open: list[tuple[Instruction, Code, str]] = []  # parts that were not carried out
 
     def apply(self, i: Instruction) -> list[_Done]:
         if i.op == "restate_agreement":
@@ -638,7 +642,7 @@ class _Applier:
                 raise _NotApplied(
                     "wording_elsewhere", "The whole contract as amended is in an attachment"
                 )
-            return [self._restate(i)]
+            return self._marked_copy(i) if i.rule == "marked_copy" else [self._restate(i)]
         if i.op == "other":
             raise _NotApplied(
                 "other_document" if i.rule == "other_document" else "not_mechanical",
@@ -1201,13 +1205,14 @@ class _Applier:
 
     # -- everything --------------------------------------------------------
 
-    def _restate(self, i: Instruction) -> _Done:
+    def _restate(self, i: Instruction, *, sure: bool = False) -> _Done:
         low, high = i.new or self.amendment.range
         if low >= high:
             low, high = 0, len(self.facts.text)
         work = self.work
         whole = len(work.text)
-        self._check_name(i)
+        if not sure:
+            self._check_name(i)
         end = self._kept_attachments(i)
         if (high - low) * _LEAST_OF_WHOLE < end:
             # often a page that only says "[See attached]"
@@ -1232,6 +1237,93 @@ class _Applier:
             f"{what} takes the place of the whole contract{kept if end < whole else ''}"
         )
         return done
+
+    # -- a copy with marks -------------------------------------------------
+
+    def _marked_copy(self, i: Instruction) -> list[_Done]:
+        """Make the changes that an attached copy shows by striking out and underlining."""
+        assert i.new is not None  # noqa: S101
+        low, high = i.new
+        marks = self.amendment.marks.within(low, high)
+        found = find_edits(self.work.text, self.facts.text[low:high], marks)
+        if found.known < _HALF:
+            raise _NotApplied(
+                "place_unclear",
+                "The changes are marked in a copy of a contract that reads differently",
+            )
+        if found.placed < _MOSTLY:
+            done = self._restate(i, sure=True)
+            done.notes.append(
+                "The copy was not made from this wording, so an earlier amendment may be missing"
+            )
+            return [done]
+        out: list[_Done] = []
+        for e in reversed(found.edits):
+            new = (low + e.new[0], low + e.new[1])
+            if e.at is None:
+                part = dataclasses.replace(i, op="other", new=new if new[0] < new[1] else None)
+                words = " ".join((e.struck or self.facts.text[slice(*new)]).split())
+                short = words if len(words) <= _QUOTED else words[:_QUOTED] + "…"
+                verb = "strikes out" if e.struck else "adds"
+                self.open.append(
+                    (part, "place_unclear", f"The copy {verb} “{short}”, and it is unclear where")
+                )
+                continue
+            out.append(self._marked_change(i, e, e.at, new))
+        out.reverse()
+        self.open.reverse()
+        if found.unmarked and out:
+            out[0].notes.append(
+                f"The copy differs from this contract in {found.unmarked} other places that it "
+                "does not mark. They were left as they are."
+            )
+        return out
+
+    def _marked_change(self, i: Instruction, e: Edit, at: Range, new: Range) -> _Done:
+        start, end = at
+        here = [
+            m
+            for m in self.work.clauses
+            if m.start <= start and (start < m.end or (start == end == m.end))
+        ]
+        inside = max(here, key=lambda m: (m.start, -m.end), default=None)
+        renamed = [m for m in self.work.clauses if start - 2 <= m.start <= end]
+        for m in renamed:  # the number of the clause may be among the words that change
+            m.clause = self._as_in_the_copy(m, new)
+        op: Op = "replace_text" if e.struck and new[0] < new[1] else "insert_text"
+        done = self._put(start, end, new if new[0] < new[1] else None, inside)
+        if new[0] < new[1]:
+            self._bring_marked_clauses(new, start, inside, renamed)
+        else:
+            op = "delete_text"
+        done.instruction = dataclasses.replace(
+            i, op=op, new=new if new[0] < new[1] else None, target=inside.label if inside else None
+        )
+        return done
+
+    def _as_in_the_copy(self, m: _Mark, new: Range) -> Clause | None:
+        if m.clause is None:
+            return None
+        near = [c for c in self.facts.clauses if new[0] - 2 <= c.start <= new[1]]
+        if len(near) != 1 or _ATTACHMENT.match(near[0].label):
+            return m.clause
+        return dataclasses.replace(m.clause, label=near[0].label, heading=near[0].heading)
+
+    def _bring_marked_clauses(
+        self, new: Range, at: int, inside: _Mark | None, renamed: Sequence[_Mark]
+    ) -> None:
+        taken = {m.clause.label for m in renamed if m.clause}
+        records = [
+            dataclasses.replace(c, end=min(c.end, new[1]))
+            for c in self.facts.clauses
+            if new[0] <= c.start < new[1] and c.label not in taken
+        ]
+        self.work.add_clauses(
+            records,
+            lambda s, e: (s - new[0] + at, e - new[0] + at),
+            inside,
+            f"{self.facts.doc}:",
+        )
 
     def _check_name(self, i: Instruction) -> None:
         """Refuse to replace this contract when the instruction names a different one."""
@@ -1290,6 +1382,8 @@ _NOT_THE_ATTACHMENTS = re.compile(
 _HEADING_WORDS = 12
 _ENOUGH_WORDS = 3  # so that words found once are the ones that are meant
 _MOSTLY = 0.8
+_HALF = 0.5
+_QUOTED = 60
 _A_LIST = 5
 
 
@@ -1408,7 +1502,12 @@ def consolidate(
                 for d in applier.apply(i):
                     if uncertain and i.target:
                         d.notes.append(_SINCE_RENUMBERED)
-                    done.append((i, facts.doc, d))
+                    done.append((d.instruction or i, facts.doc, d))
+                problems += [
+                    Problem(instruction=part, doc=facts.doc, code=code, reason=reason)
+                    for part, code, reason in applier.open
+                ]
+                applier.open.clear()
             except _NotApplied as why:
                 problems.append(
                     Problem(instruction=i, doc=facts.doc, code=why.code, reason=why.reason)
