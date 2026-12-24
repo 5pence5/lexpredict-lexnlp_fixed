@@ -13,6 +13,7 @@ from typing import Final
 from lexnext.core.api import load_plugins
 from lexnext.core.engine import Engine
 from lexnext.core.registry import Registry
+from lexnext.extractors.clauses.neural import register_with as add_clauses
 from lexnext.extractors.facts import register_with as add_facts
 from lexnext.extractors.money.plugin import register_with_model as add_money
 from lexnext.extractors.obligations.plugin import register as add_obligations
@@ -25,6 +26,7 @@ type _Add = Callable[[Registry, Path], None]
 
 # The id in a model's own description, the plug-ins it takes the place of, and how to add it.
 _USES: Final[Mapping[str, tuple[frozenset[str], _Add]]] = {
+    "clause-types": (frozenset({"extractors.clauses"}), add_clauses),
     "contract-facts": (frozenset({"extractors.parties", "extractors.deadlines"}), add_facts),
     "money-purpose": (frozenset({"extractors.money"}), add_money),
     "obligations": (frozenset({"extractors.obligations"}), add_obligations),

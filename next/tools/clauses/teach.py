@@ -90,12 +90,23 @@ def fit(
     rounds: int,
     size: int,
     rate: float,
+    known: list[list[str] | None] | None = None,
 ) -> None:
-    """Train the network in place."""
+    """Train the network in place.
+
+    ``known`` gives the types that were judged for each text, or None for all of
+    them. The network learns nothing from the others.
+    """
     wanted = torch.zeros(len(texts), len(KINDS))
     for i, names in enumerate(kinds):
         for name in names:
             wanted[i, KINDS.index(name)] = 1
+    counts = torch.ones_like(wanted)
+    for i, names in enumerate(known or []):
+        if names is not None:
+            counts[i] = 0
+            for name in names:
+                counts[i, KINDS.index(name)] = 1
     wide = [p for p in network.parameters() if p.ndim > 1]
     thin = [p for p in network.parameters() if p.ndim < 2]
     groups = [{"params": wide, "weight_decay": 0.01}, {"params": thin, "weight_decay": 0.0}]
@@ -113,7 +124,7 @@ def fit(
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
                 scores.float(), wanted[batch], reduction="none"
             )
-            loss.sum(1).mean().backward()
+            (loss * counts[batch]).sum(1).mean().backward()
             torch.nn.utils.clip_grad_norm_(network.parameters(), 1.0)
             optimizer.step()
             schedule.step()

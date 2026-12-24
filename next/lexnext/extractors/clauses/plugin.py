@@ -7,7 +7,8 @@ from importlib.resources import files
 
 from lexnext import Registry
 
-from .extractor import UNKNOWN, ClauseExtractor, ClauseValue
+from .confidence import add_confidence
+from .extractor import ClauseExtractor, ClauseValue
 
 
 def register(registry: Registry) -> None:
@@ -15,8 +16,4 @@ def register(registry: Registry) -> None:
     registry.add_value("clause.label", ClauseValue)
     registry.add(ClauseExtractor())
     table = json.loads(files(__package__).joinpath("calibration.json").read_text("utf-8"))
-    for kind in table["kinds"]:
-        registry.add_calibration({**table["shared"], "kind": kind, "groups": table["groups"]})
-    registry.add_calibration(
-        {**table["shared"], "kind": f"clause.{UNKNOWN}", "groups": table["unknown"]}
-    )
+    add_confidence(registry, table, table["shared"]["extractor_version"])
