@@ -77,9 +77,15 @@ class ClauseNetwork:
         spans = [span for piece in pieces for span in piece.spans]
         words = self._numpy.concatenate(hidden)
         rows = [words.mean(0)]
-        middles = [start for start, _ in spans]
+        # Sentences and tokens are in text order. Each chunk has empty spans for its markers.
+        token = 0
         for _, start, end in text.sentences:
-            inside = [i for i, at in enumerate(middles) if start <= at < end and spans[i][1] > at]
+            inside = []
+            while token < len(spans) and spans[token][0] < end:
+                left, right = spans[token]
+                if start <= left < right:
+                    inside.append(token)
+                token += 1
             rows.append(words[inside].mean(0) if inside else rows[0])
         found = self._model.run("types", means=self._numpy.stack(rows))[0]
         return [tuple(row) for row in found.tolist()]

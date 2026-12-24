@@ -14,9 +14,14 @@ pytest.importorskip("tokenizers")
 import numpy as np
 import onnx
 
-from lexnext import Engine, Registry
+from lexnext import Engine, Registry, Span
 from lexnext.core.api import load_plugins
-from lexnext.extractors.clauses.neural import ClauseNetwork, NeuralClauseExtractor, register_with
+from lexnext.extractors.clauses.neural import (
+    ClauseNetwork,
+    NeuralClauseExtractor,
+    _Text,
+    register_with,
+)
 from lexnext.extractors.clauses.taxonomy import TYPES
 from lexnext.models import ModelFileError, ModelUnavailableError, read_manifest
 from lexnext.models.tools.pack import write_manifest
@@ -101,6 +106,22 @@ def test_one_sentence_can_have_its_own_type(folder: Path):
 def test_a_clause_longer_than_the_model_reads_at_once(folder: Path):
     text = "1. Something. " + "The tenant shall do this and that and more of it. " * 40
     assert "insurance" in labels(folder, text)
+
+
+def test_sentence_scores_exclude_special_tokens_across_chunks(folder: Path):
+    first = "the " * 60 + "tenant"
+    second = "the pay the"
+    text = f"{first} {second} tenant"
+    split = len(first) + 1 + len(second)
+    spans = (Span(0, len(first)), Span(len(first) + 1, split), Span(split + 1, len(text)))
+    network = ClauseNetwork(folder)
+    # Each chunk has 62 words plus two markers. The second sentence straddles the join.
+    passage = _Text(text, tuple((s, s.start, s.end) for s in spans))
+    [(_, a, b, c)] = network.read([passage])
+    assert a[KINDS.index("insurance")] == pytest.approx(200 / 61 - 9)
+    assert b[KINDS.index("publicity")] == pytest.approx(200 / 3 - 9)
+    assert b[KINDS.index("insurance")] == -9
+    assert c[KINDS.index("insurance")] == 191
 
 
 def test_line_breaks_do_not_change_the_answer(folder: Path):
