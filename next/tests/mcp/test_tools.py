@@ -248,7 +248,7 @@ def test_a_review_keeps_sure_and_doubtful_points_apart(tools, folder):
         "2. This Agreement is governed by the laws of England and Wales.\n"
         "3. This Agreement is governed by the laws of the State of New York.\n"
     )
-    (folder / "odd.txt").write_text(text, encoding="utf-8")
+    (folder / "odd.txt").write_bytes(text.encode())
     found = tools.review_contract("odd.txt")
     checks = {p["check"] for p in found["points"]}
     assert {"words_and_figures", "governing_law_conflict"} <= checks
@@ -269,7 +269,7 @@ def test_a_long_review_goes_on_from_points_to_doubtful_ones(tools, monkeypatch):
     while offset is not None:
         found = tools.review_contract(UK, offset, 2)
         for name, titles in seen.items():
-            titles += [p["title"] for p in found[name]]
+            titles.extend(p["title"] for p in found[name])
         assert found["not_checked"] == ["Nothing else."]
         offset = found.get("next_offset")
     assert seen == {

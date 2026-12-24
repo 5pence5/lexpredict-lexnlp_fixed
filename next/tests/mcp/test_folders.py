@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from lexnext.mcp import Folders, RefusedError
+from lexnext.mcp.show import file_name
 
 
 @pytest.fixture
@@ -83,10 +84,15 @@ def test_hidden_and_other_files_are_left_alone(allowed):
             folders.find(name)
 
 
-def test_a_pipe_is_not_opened(allowed):
-    os.mkfifo(allowed / "pipe.txt")
-    with pytest.raises(RefusedError):
-        Folders([allowed]).find("pipe.txt")
+def test_only_real_files_are_opened(allowed):
+    names = ["folder.txt"]
+    (allowed / "folder.txt").mkdir()
+    if hasattr(os, "mkfifo"):  # Windows has no such pipes
+        os.mkfifo(allowed / "pipe.txt")
+        names.append("pipe.txt")
+    for name in names:
+        with pytest.raises(RefusedError):
+            Folders([allowed]).find(name)
 
 
 def test_paths_outside_are_not_even_looked_at(allowed, monkeypatch):
@@ -126,14 +132,17 @@ def test_several_folders(allowed, tmp_path):
 
 def test_names_with_unseen_characters_are_shown_and_found(allowed):
     (allowed / "a\u202etxt.txt").write_text("one")
-    (allowed / "two\nlines.txt").write_text("two")
     folders = Folders([allowed])
     names = {folders.name(p) for p in folders.files()}
-    assert {"a\ufffdtxt.txt", "two\ufffdlines.txt"} <= names
+    assert "a\ufffdtxt.txt" in names
     assert folders.find("a\ufffdtxt.txt").read_text() == "one"
-    assert folders.find("two\ufffdlines.txt").read_text() == "two"
     with pytest.raises(RefusedError, match="no contract"):
         folders.find("../\ufffd.txt")
+
+
+def test_a_file_name_is_shown_in_one_line():
+    # Tried without a file, because Windows does not allow such a name.
+    assert file_name("two\nlines\u00ad and\tmore.txt") == "two\ufffdlines\ufffd and\ufffdmore.txt"
 
 
 def test_names_that_look_the_same_are_refused(allowed):

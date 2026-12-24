@@ -4,7 +4,6 @@ import asyncio
 import importlib.util
 import json
 import logging
-import os
 import shutil
 import sys
 import zipfile
@@ -65,10 +64,10 @@ def test_over_standard_input_and_output(folder):
 
 def test_a_file_name_that_is_not_utf8_does_not_stop_the_server(folder):
     try:
-        with open(os.fsencode(folder) + b"/bad\xff.txt", "w") as file:
-            file.write("1. The Buyer shall pay $5 within 30 days.")
+        # On Linux this is the byte FF, on Windows half of a surrogate pair.
+        (folder / "bad\udcff.txt").write_text("1. The Buyer shall pay $5 within 30 days.")
     except OSError:
-        return  # macOS and Windows do not allow such a name
+        return  # macOS does not allow such a name
 
     async def talk():
         server = StdioServerParameters(
