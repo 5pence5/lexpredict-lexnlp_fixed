@@ -101,6 +101,23 @@ SPEAKS = [
         "The Supplier may assign this Agreement without the consent of the Buyer. The Buyer may "
         "not assign this Agreement.",
     ),
+    (
+        "transfer_one_sided",
+        "The Buyer may not assign this Agreement without the Supplier’s written consent.",
+    ),
+    (
+        "sole_remedy",
+        "Repair of the goods is the Buyer’s sole and exclusive remedy for a breach of warranty.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety (90) days’ prior written notice.\n\n"
+        "2. This Agreement may be terminated by either party at any time for material breach.",
+    ),
+    (
+        "missing_attachment",
+        "Exhibit A sets out the goods, and the prices are in the form attached as Exhibit A.",
+    ),
     ("blanks", "The Buyer shall order at least ________ units in every calendar year."),
     ("missing_attachment", "The goods are described in Schedule 4, which is attached hereto."),
 ]
@@ -166,6 +183,30 @@ KEEPS_QUIET = [
         "termination_one_sided",
         "The Supplier may terminate this Agreement at any time if the Buyer fails to pay.",
     ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety days’ notice. The Buyer may "
+        "terminate this Agreement on thirty days’ notice.",
+    ),
+    (
+        "termination_one_sided",
+        "This Agreement may be terminated by either the Supplier or the Buyer on ninety days’ "
+        "notice.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety days’ notice if the goods are lost.",
+    ),
+    (
+        "transfer_one_sided",
+        "The Buyer may not assign this Agreement. The Supplier may assign its rights under this "
+        "Agreement only with the consent of the Buyer.",
+    ),
+    ("transfer_one_sided", "This Agreement may not be assigned without written consent."),
+    (
+        "sole_remedy",
+        "The right to end this Agreement is not the Buyer’s sole remedy for a breach of it.",
+    ),
     ("silence", "The goods shall be deemed accepted when the Buyer signs the delivery note."),
     (
         "ban_after_end",
@@ -227,6 +268,20 @@ def test_one_sided_points_name_the_party_they_favour():
         "The Supplier may terminate this Agreement for convenience.", "termination_one_sided"
     )
     assert point.party == "Supplier"
+
+
+def test_a_filing_label_does_not_make_the_contract_an_attachment():
+    text = f"Exhibit 10.22\n\n{HEAD}1. The Supplier may terminate this Agreement at will.\n"
+    assert review(text).of("termination_one_sided")
+
+
+def test_the_notice_named_is_the_notice_of_ending():
+    (point,) = found(
+        "This Agreement lasts one year, but the Supplier may terminate this Agreement for any "
+        "reason on thirty (30) days’ notice.",
+        "termination_one_sided",
+    )
+    assert "30 days’ notice" in point.title
 
 
 def test_doubtful_points_stand_apart():

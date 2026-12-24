@@ -206,11 +206,42 @@ _NOT_ALL: Final = rx(
 )
 
 
+_CLEAR_CUT: Final = rx(
+    r"""\b(?:convenience|without\s+cause|any\s+(?:or\s+no\s+)?reason|no\s+reason|at\s+will
+        |without\s+(?:giving\s+)?(?:any\s+)?reasons?)\b"""
+)
+_FOR_BREACH: Final = rx(r"\b(?:breach\w*|default\w*|insolven\w*|bankrupt\w*|for\s+cause)\b")
+_NOTICE: Final = re.compile(
+    r"(?:['’]s\b)?[\s)'’*]*(?:(?:prior|previous|advance|written)[\s,]+){0,3}notice\b", re.I
+)
+
+
+def _notice_given(contract: Contract, sentence: Sentence) -> DurationValue | None:
+    """Return the length of "thirty days' prior written notice"."""
+    for _, end, value in lengths(contract, sentence.start, sentence.end):
+        if _NOTICE.match(contract.text, end, sentence.end):
+            return value
+    return None
+
+
+def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
+    text = sentence.text
+    if _NO_REASON.search(text):
+        # "Either party may at any time end it for breach" says when, not why.
+        return bool(_CLEAR_CUT.search(text)) or not _FOR_BREACH.search(text)
+    # "The Supplier may terminate this Agreement on 90 days' notice", and nothing about why.
+    return (
+        len(text) < 450
+        and not _WITH_REASON.search(text)
+        and _notice_given(contract, sentence) is not None
+    )
+
+
 def ending_for_one(contract: Contract) -> Iterator[Point]:
     """Find a right to end the contract without a reason that only one side has."""
     found: list[tuple[Sentence, re.Match[str], frozenset[str], bool]] = []
     for sentence, match in contract.having(_ENDS_IT):
-        if not _NO_REASON.search(sentence.text) or contract.attachment_at(sentence.start):
+        if contract.attachment_at(sentence.start) or not _needs_no_reason(contract, sentence):
             continue
         text = sentence.text
         who = _who_ends(contract, sentence, match)
@@ -229,13 +260,9 @@ def ending_for_one(contract: Contract) -> Iterator[Point]:
         return
     sentence, match, _, _ = best
     name = contract.name(next(iter(whom)))
-    notice = next((v for _, _, v in lengths(contract, sentence.start, sentence.end)), None)
+    notice = _notice_given(contract, sentence)
     ending = "’" if notice and said(notice).endswith("s") else "’s"
-    how = (
-        f" on {said(notice)}{ending} notice"
-        if notice and re.search(r"\bnotice\b", sentence.text, re.I)
-        else ""
-    )
+    how = f" on {said(notice)}{ending} notice" if notice else ""
     yield Point(
         check="termination_one_sided",
         group="one_sided",
@@ -253,6 +280,8 @@ def _who_ends(contract: Contract, sentence: Sentence, match: re.Match[str]) -> f
         by = re.compile(r"\s+(?:[\w']+\s+){0,12}?by\s+", re.I).match(
             contract.text, end, sentence.end
         )
+        if by and re.match(r"(?:either|any|each|both)\b", contract.text[by.end() :], re.I):
+            return frozenset({EVERYONE})
         if by:
             return contract.first_meant(by.end(), min(sentence.end, by.end() + 60))
         return frozenset()

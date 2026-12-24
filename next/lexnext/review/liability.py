@@ -86,9 +86,9 @@ def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> fr
     if word is None:
         return frozenset()
     # "Except for liability under clause 5, in no event shall ... liability ...": the second counts.
-    if start := _NO_EVENT.search(match[0], word.end()):
+    if no_event := _NO_EVENT.search(match[0], word.end()):
         second = re.compile(r"\bliab(?:le|ility|ilities)\b", re.I)
-        word = second.search(match[0], start.end()) or word
+        word = second.search(match[0], no_event.end()) or word
     if _BOTH_WAYS.search(match[0]):
         return frozenset({EVERYONE})
     at = sentence.start + match.start() + word.start()
@@ -417,3 +417,47 @@ def _rate(match: re.Match[str]) -> float:
     if match["top"] and match["bottom"] != "0":
         return whole + int(match["top"]) / int(match["bottom"])
     return whole
+
+
+_SOLE_REMEDY: Final = rx(
+    r"""\b(?:sole|only|exclusive|entire)\s+(?:and\s+(?:sole|exclusive|entire|only)\s+)?
+        (?:\w+\s+)?(?:remed(?:y|ies)|recourse)\b"""
+)
+_NOT_SOLE: Final = rx(
+    r"\b(?:not|nor|never|without|unless|except\s+where|in\s+addition\s+to)\b|\bnon-"
+)
+_FAILURE: Final = rx(
+    r"""\b(?:breach\w*|fail\w*|defect\w*|default|warrant\w+|claims?|damages?|infring\w+|loss(?:es)?
+        |delay\w*|(?:non-?)?conform\w*|liability|obligations?)\b"""
+)
+
+
+def sole_remedy(contract: Contract) -> Iterator[Point]:
+    """Find failures for which the contract allows one remedy and no other."""
+    quotes = []
+    losers: set[frozenset[str]] = set()
+    for sentence, match in contract.having(_SOLE_REMEDY):
+        before = match.string[max(0, match.start() - 60) : match.start()]
+        if _NOT_SOLE.search(before) or not _FAILURE.search(match.string):
+            continue
+        loser: frozenset[str] = frozenset()
+        if owned := re.search(r"['’]s?\s+$", before):  # "the Customer's sole remedy"
+            mark = sentence.start + match.start() - len(before) + owned.start()
+            loser = contract.last_meant(max(sentence.start, mark - 60), mark)
+        losers.add(loser)
+        quotes.append(contract.quote_near(sentence, *match.span()))
+    if not quotes:
+        return
+    title = "For some failures the contract allows only one remedy."
+    if len(losers) == 1:
+        loser = next(iter(losers))
+        if len(loser) == 1 and EVERYONE not in loser:
+            title = f"For some failures {contract.name(*loser)} has only one remedy."
+    yield Point(
+        check="sole_remedy",
+        group="money",
+        title=title,
+        why="Whatever the loss, nothing else can be claimed for them. See if the remedy is enough.",
+        quotes=tuple(quotes[:3]),
+        weight=48,
+    )

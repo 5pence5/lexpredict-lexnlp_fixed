@@ -126,7 +126,10 @@ def drafting(contract: Contract) -> Iterator[Point]:
     kind = kind_of(contract)
     for item in contract.result.of_kind("finding.drafting"):
         fault = getattr(item.value, "fault", "")
-        if not getattr(item.value, "likely", False):
+        fault = getattr(item.value, "fault", "")
+        if not getattr(item.value, "likely", False) and not (
+            fault == "missing_attachment" and _said_attached(contract, item.value)
+        ):
             continue
         if fault == "broken_reference" and kind is not None and kind.name == "amendment":
             continue  # its numbers belong to the contract it changes
@@ -161,6 +164,23 @@ def drafting(contract: Contract) -> Iterator[Point]:
             quotes=tuple(_line(contract, m.start, m.end) for m in missing[:3]),
             weight=55,
         )
+
+
+def _said_attached(contract: Contract, value: object) -> bool:
+    """Tell whether any mention says "attached as Exhibit A". The finding looks at the first.
+
+    A name in capitals or at the start of a line may be the attachment itself.
+    """
+    name = str(getattr(value, "subject", ""))
+    if not name:
+        return False
+    words = r"\s+".join(map(re.escape, name.split()))
+    attached = rf"\b(?:attached|annexed)(?:\s+hereto)?(?:\s+(?:as|at|in|to))?\s+{words}\b"
+    capitals = r"\s+".join(map(re.escape, name.upper().split()))
+    title = rf"(?m:^)[^\w\n]*(?i:{words})\b|\b{capitals}\b"
+    if re.search(title, contract.text):
+        return False
+    return re.search(attached, contract.text, re.I) is not None
 
 
 def _is_this_text(contract: Contract, name: str) -> bool:
