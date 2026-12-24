@@ -124,10 +124,10 @@ def test_the_plug_in_names_which_reader_ran():
     assert ObligationExtractor(Told()).spec.id == "obligations.model"
 
 
-def test_a_missing_model_fails_only_when_used(tmp_path):
-    extractor = ObligationExtractor(tmp_path)
+def test_a_missing_model_fails_at_once(tmp_path):
+    # The version ends in the model's fingerprint, so its description is read first.
     with pytest.raises(ModelUnavailableError):
-        extractor.load()
+        ObligationExtractor(tmp_path)
 
 
 def test_guesses_come_out_unmixed():
