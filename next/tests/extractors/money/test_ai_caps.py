@@ -156,6 +156,46 @@ def test_the_rules_version_of_a_cap_stays():
     assert rule != "model"
 
 
+def _opinions(second: Fake) -> list[object]:
+    registry = Registry()
+    register_with_caps(registry, Fake(answer(cap=CAP)), second=second)
+    found = Engine(registry).extract(ODD, locale="en-US").extractions
+    return [dict(e.attributes).get("second_opinion") for e in found if e.kind == "payment.cap"]
+
+
+def test_a_second_model_agrees_or_differs():
+    assert _opinions(Fake(answer(part="FEES PAID"))) == ["agrees"]
+    assert _opinions(Fake(answer())) == ["differs"]
+
+
+def test_the_second_model_sees_only_the_sentence():
+    second = Fake(answer(cap=CAP))
+    _opinions(second)
+    [request] = second.requests
+    assert CAP in request.document
+    assert "$5,000,000" not in request.document
+
+
+def test_the_second_model_is_not_asked_about_the_rules_caps():
+    text = "The parties agree as follows. The Supplier's liability shall not exceed $50,000."
+    registry, second = Registry(), Fake({})
+    register_with_caps(registry, Fake(answer(cap="$50,000")), second=second)
+    Engine(registry).extract(text, locale="en-US")
+    assert second.requests == []
+
+
+def test_the_second_model_needs_consent_too():
+    away = Destination("api.example.com", on_this_machine=False)
+    with pytest.raises(SendingNotAllowedError):
+        register_with_caps(Registry(), Fake({}), second=Fake({}, destination=away))
+
+
+def test_no_place_no_agreement():
+    model = Fake(answer(cap=CAP))
+    assert not CapReader(model).agrees(ODD, 0, 3)
+    assert model.requests == []
+
+
 def test_plug_in_checks():
     extractor = WithModelCaps(MoneyExtractor(), Fake(answer(cap=CAP)))
     check_extractor(extractor, [ODD, "", "Liability"], "en", setup=_values)

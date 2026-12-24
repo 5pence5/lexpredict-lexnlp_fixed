@@ -102,15 +102,32 @@ class CapReader:
         """
         found: dict[tuple[int, int], FoundTerm] = {}
         for batch in _batches(_passages(text)):
-            check_allowed(self._model.destination, self._model.allow_send_to)
-            reply = self._model.generate(_request(text, batch))
-            if reply.finish != "done":
-                raise ModelError("bad_reply", "the model did not finish its answer about caps")
-            for passage, words in zip(batch, _parse(reply.text, len(batch)), strict=True):
-                place = _find(text, words, passage) if words else None
-                if place and not _AT_LEAST.search(text, passage.start, place[0]):
-                    found[place] = _term(text, *place, dollar)
+            for place in self._ask(text, batch):
+                found[place] = _term(text, *place, dollar)
         return tuple(found[place] for place in sorted(found))
+
+    def agrees(self, text: str, start: int, end: int) -> bool:
+        """Say whether this model finds a cap in the same words, given only their sentence.
+
+        Use it for a second opinion on a cap that another model found.
+        """
+        for passage in _passages(text):
+            if passage.start <= start < passage.end:
+                return any(a < end and start < b for a, b in self._ask(text, [passage]))
+        return False
+
+    def _ask(self, text: str, batch: Sequence[_Passage]) -> list[tuple[int, int]]:
+        """Return the places of the caps that the model finds in these passages."""
+        check_allowed(self._model.destination, self._model.allow_send_to)
+        reply = self._model.generate(_request(text, batch))
+        if reply.finish != "done":
+            raise ModelError("bad_reply", "the model did not finish its answer about caps")
+        places = []
+        for passage, words in zip(batch, _parse(reply.text, len(batch)), strict=True):
+            place = _find(text, words, passage) if words else None
+            if place and not _AT_LEAST.search(text, passage.start, place[0]):
+                places.append(place)
+        return places
 
 
 class WithModelCaps:
@@ -118,15 +135,19 @@ class WithModelCaps:
 
     Where both find a cap, the rules' version stays, because it has more detail. Register it
     instead of the extractor it wraps. :func:`register_with_caps` does that.
+
+    With a ``second`` model, each cap that only the first model found is shown to it as well,
+    and the attribute ``second_opinion`` says ``agrees`` or ``differs``. No cap is dropped.
     """
 
-    def __init__(self, money: Extractor, model: Model) -> None:
+    def __init__(self, money: Extractor, model: Model, second: Model | None = None) -> None:
         self._money: Final = money
         self._reader: Final = CapReader(model)
+        self._second: Final = CapReader(second) if second else None
         self.spec: Final[ExtractorSpec] = replace(
             money.spec,
             id=f"{money.spec.id}.ai-caps",
-            version=f"{money.spec.version}+caps.{PROMPT_VERSION}",
+            version=f"{money.spec.version}+caps.{PROMPT_VERSION}{'.second' if second else ''}",
         )
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
@@ -140,6 +161,16 @@ class WithModelCaps:
         for item in self._reader.read(view.text, dollar=dollar):
             if any(start < item.end and item.start < end for start, end in known):
                 continue
+            attributes: dict[str, str | int | bool | None] = {
+                "bound": "at_most",
+                "purpose": "liability",
+                "is_trigger": False,
+                "is_note": False,
+                "model": self._reader.model_name,
+            }
+            if self._second:
+                same = self._second.agrees(view.text, item.start, item.end)
+                attributes["second_opinion"] = "agrees" if same else "differs"
             yield Candidate(
                 kind="payment.cap",
                 start=item.start,
@@ -149,22 +180,23 @@ class WithModelCaps:
                 parts=tuple(
                     Part("input", v.start, v.end) for v in item.term.inputs if v.end > v.start
                 ),
-                attributes={
-                    "bound": "at_most",
-                    "purpose": "liability",
-                    "is_trigger": False,
-                    "is_note": False,
-                    "model": self._reader.model_name,
-                },
+                attributes=attributes,
             )
 
 
-def register_with_caps(registry: Registry, model: Model, money: Extractor | None = None) -> None:
+def register_with_caps(
+    registry: Registry,
+    model: Model,
+    money: Extractor | None = None,
+    *,
+    second: Model | None = None,
+) -> None:
     """Add the money extractor with model-found caps. Use this instead of ``register``.
 
-    ``money`` is the extractor to build on, when it is not the plain one.
+    ``money`` is the extractor to build on, when it is not the plain one. ``second`` is another
+    model that gives a second opinion on the caps that only ``model`` found.
     """
-    _register(registry, WithModelCaps(money or MoneyExtractor(), model))
+    _register(registry, WithModelCaps(money or MoneyExtractor(), model, second))
 
 
 def _passages(text: str) -> list[_Passage]:
