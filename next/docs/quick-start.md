@@ -35,8 +35,9 @@ At a glance
        Title: SUPPLY AGREEMENT
   6.1  Governing law: England and Wales
   5.1  Ends: 31 March 2030
+         “This Agreement starts on 1 April 2027 and ends on 31 March 2030.”
   5.2  Ending it without a reason: any side may, with 90 days of notice
-  5.3  Passing it on: only with consent, in a rule for one side
+  5.3  Passing it on: only with consent, for the Supplier
 
 Parties
   (1)  Harbour Mills Limited (Supplier), number 01234567
