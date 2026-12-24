@@ -914,3 +914,9 @@ def test_nothing_after_the_trigger_leaves_no_empty_part(text: str, action: str) 
     assert exemption.action.text == action
     result = core_extract(text, kinds=["obligation"], locale="en")
     assert not result.issues
+
+
+@pytest.mark.parametrize("who", ["State", "Commonwealth", "Commission", "Tribe", "Guest"])
+def test_public_bodies_and_groups_can_hold_a_duty(who):
+    norms = extract(f"The {who} shall build the road.").norms
+    assert [(n.kind, n.bearer.text) for n in norms] == [("obligation", f"The {who}")]

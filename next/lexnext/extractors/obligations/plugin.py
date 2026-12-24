@@ -14,7 +14,7 @@ from lexnext.extractors.parties.plugin import PartyRecord, to_record
 from lexnext.models import read_manifest
 
 from . import neural
-from .bearers import Bearers, KnownParty, find_bearers, points_only
+from .bearers import Bearers, KnownParty, find_bearers, points_only, with_actors
 from .engine import extract
 from .model import Consequence, Norm, Span
 
@@ -52,7 +52,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.8.0",
+        version="1.9.0",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
@@ -65,7 +65,7 @@ class ObligationExtractor:
         self.spec = replace(
             self.spec,
             id="obligations.model",
-            version=_version("3.0.0", model),
+            version=_version("3.1.0", model),
             uses=frozenset({"party"}),
         )
         self._model = _lazy(model)
@@ -83,7 +83,8 @@ class ObligationExtractor:
         judge = getattr(model, "judge", None)
         found: Sequence[Bearers | None] = [None] * len(result.norms)
         if judge:
-            found = find_bearers(text, _parties(text, context), result.norms, judge)
+            parties = with_actors(_parties(text, context), result.norms)
+            found = find_bearers(text, parties, result.norms, judge)
         for norm, bearers in zip(result.norms, found, strict=True):
             yield _norm(norm, bearers)
         for effect in result.consequences:
