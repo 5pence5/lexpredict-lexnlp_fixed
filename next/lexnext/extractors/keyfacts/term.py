@@ -261,7 +261,7 @@ def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
 
 # "ten (10) Contract Years", which are not calendar years but last as long
 _OWN_YEARS: Final = re.compile(
-    r"(?:\b[A-Za-z-]+\s+)?\((?P<count>\d{1,2})\)\s+(?:[A-Z][a-z]+|contract|fiscal|license|full)\s+[Yy]ears?\b"
+    r"(?:\b[A-Za-z-]{1,40}\s+)?\((?P<count>\d{1,2})\)\s+(?:[A-Z][a-z]+|contract|fiscal|license|full)\s+[Yy]ears?\b"
 )
 
 

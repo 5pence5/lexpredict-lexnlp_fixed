@@ -242,6 +242,7 @@ def test_speed() -> None:
             "AGREEMENT AND ",
             "until the end of the ",
             "effective upon the ",
+            "S-K",
             "assign transfer or ",
             "this agreement may be ",
             "may terminate, ",

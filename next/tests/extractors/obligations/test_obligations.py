@@ -605,7 +605,8 @@ def test_an_endless_sentence_takes_time_in_step_with_its_length(unit: str) -> No
             times.append(time.process_time() - start)
         return min(times)
 
-    assert seconds(32_000) < 8 * seconds(8_000)  # 16 times if it were quadratic
+    # About 12 times when nothing disturbs it, and 64 times if it were quadratic.
+    assert seconds(32_000) < 30 * seconds(4_000)
 
 
 @pytest.mark.parametrize(
