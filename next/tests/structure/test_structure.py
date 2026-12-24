@@ -467,3 +467,25 @@ def test_a_number_that_repeats_a_word_is_not_a_clause():
     assert [n for n, _ in numbers(text)] == ["3", "4"]
     words = [text[s.start : s.end] for s in sentences(Document(text))]
     assert any("four\n(4) years from May 1, 2020" in s and "weeks" in s for s in words)
+
+
+def test_a_section_sign_heads_a_clause() -> None:
+    text = (
+        "ARTICLE 2 FUNDING\n\n§ 2.1 Funding: The Plan has no fund. See\n§ 2.2 for more.\n\n"
+        "§ 2.2 Costs: The Company pays them.\n\n§ 457.139 Tomatoes are insured.\n"
+    )
+    clauses = outline_text(text, find_mentions(text)).clauses
+    assert [(c.full, c.number) for c in clauses] == [
+        ("Article 2", (2,)),
+        ("2.1", (2, 1)),
+        ("2.2", (2, 2)),
+    ]
+
+
+def test_a_roman_number_before_the_dot() -> None:
+    text = (
+        "ARTICLE II TRUST\n\nSECTION II.1 Creation. It is created.\n\n"
+        "SECTION II.2 Acceptance. The Trustee accepts, as Section II.1 says.\n"
+    )
+    clauses = outline_text(text, find_mentions(text)).clauses
+    assert [c.number for c in clauses] == [(2,), (2, 1), (2, 2)]
