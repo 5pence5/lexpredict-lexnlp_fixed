@@ -562,6 +562,8 @@ _WHY_NOT = {
     "qualified_change": "The change is limited, conditional or has an exception",
     "conditional_change": "The change only happens on a condition",
     "unclear_change": "It is unclear which words or which clause the change means",
+    "other_document": "It changes another document and not this contract",
+    "marked_copy": "The changes are only marked, as underlined and struck-out words, in a copy",
     "renumbered_rest": "Other clauses are renumbered, which was not done here",
 }
 _SINCE_RENUMBERED = (
@@ -589,7 +591,11 @@ class _Applier:
 
     def apply(self, i: Instruction) -> list[_Done]:
         if i.op == "restate_agreement":
-            return [self._restate()]
+            if i.attached and i.new is None:
+                raise _NotApplied(
+                    "wording_elsewhere", "The whole contract as amended is in an attachment"
+                )
+            return [self._restate(i)]
         if i.op == "other":
             raise _NotApplied(
                 "other_document" if i.rule == "other_document" else "not_mechanical",
@@ -845,6 +851,24 @@ class _Applier:
 
     # -- words inside a clause ---------------------------------------------
 
+    def _place_of_words(self, i: Instruction, quoted: Range | None) -> _Mark | None:
+        """Find the clause, or the one around it if that has the quoted words only once."""
+        if i.target is None:
+            return None
+        try:
+            return _clause(self.work, i.target)
+        except _NotApplied:
+            holder = re.sub(r"\([^()]*\)$", "", i.target)
+            words = self.facts.text[slice(*quoted)].strip() if quoted else ""
+            if holder == i.target or not holder or len(words.split()) < _ENOUGH_WORDS or i.position == "end":
+                raise
+            around = _look_up(self.work, holder)
+            if len(around) != 1:
+                raise
+            if len(_find(self.work.text, words, around[0].start, around[0].end)) != 1:
+                raise
+            return around[0]
+
     def _old(self, i: Instruction, m: _Mark | None) -> tuple[int, int, bool]:
         """Find the one place where the quoted old wording is."""
         spots, loose = self._all_old(i, m)
@@ -868,7 +892,12 @@ class _Applier:
             low, high = _definition(self.work, i.term, m)
         spots = _find(text, quoted, low, high)
         if spots and i.unit and m is not None and _NTH_UNIT.search(i.unit):
-            first, last = _unit(self.work, m, i.unit)  # "the word X in the second sentence"
+            try:  # "the word X in the second sentence"
+                first, last = _unit(self.work, m, i.unit)
+            except _NotApplied:
+                if len(spots) > 1:
+                    raise
+                first, last = m.start, m.end  # it is there once, so the sentence does not matter
             spots = [s for s in spots if first <= s[0] and s[1] <= last]
         if i.position == "end" and i.anchor is None:
             last = _tight(text, low, high)[1]
@@ -881,7 +910,7 @@ class _Applier:
 
     def _replace_text(self, i: Instruction) -> list[_Done]:
         """Replace or delete words, a sentence, or a definition."""
-        m = _clause(self.work, i.target) if i.target else None
+        m = self._place_of_words(i, i.old)
         new = i.new if i.op == "replace_text" else None
         text = self.work.text
         loose = False
@@ -914,7 +943,7 @@ class _Applier:
     def _insert_text(self, i: Instruction) -> _Done:
         """Add words at the end, at the start, or next to other words of a clause."""
         assert i.new is not None  # noqa: S101
-        m = _clause(self.work, i.target) if i.target else None
+        m = self._place_of_words(i, i.anchor)
         text = self.work.text
         new = self._new(i)
         if i.anchor is not None:
@@ -1092,8 +1121,8 @@ class _Applier:
 
     # -- everything --------------------------------------------------------
 
-    def _restate(self) -> _Done:
-        low, high = self.amendment.range
+    def _restate(self, i: Instruction) -> _Done:
+        low, high = i.new or self.amendment.range
         if low >= high:
             low, high = 0, len(self.facts.text)
         work = self.work
@@ -1106,7 +1135,8 @@ class _Applier:
             for t in self.facts.terms
             if low <= t.start and t.end <= high
         )
-        done.notes.append("The amending document takes the place of the whole contract")
+        what = "A copy attached to the amendment" if i.new else "The amending document"
+        done.notes.append(f"{what} takes the place of the whole contract")
         return done
 
 
@@ -1120,6 +1150,7 @@ def _has_heading(new: str) -> bool:
 
 
 _HEADING_WORDS = 12
+_ENOUGH_WORDS = 3  # so that words found once are the ones that are meant
 _MOSTLY = 0.8
 _A_LIST = 5
 

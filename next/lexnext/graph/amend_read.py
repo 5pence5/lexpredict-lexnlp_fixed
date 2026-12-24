@@ -1096,11 +1096,16 @@ _ANCHOR_BEFORE = re.compile(
 _DEFINED = re.compile(
     r"(?:(?<![\w])(?P<label>\(?(?:\d{1,3}(?:\.\d{1,3}){0,4}[a-zA-Z]?|[a-zA-Z])[.)]?)[^\S\n]{1,20})?"
     r"[\"“'‘](?P<term>[^\"”“\n]{1,100}?)[\"”'’]\s{0,12}(?:\([^()\n]{0,80}\)\s{0,4})?"
+    r"(?:,?\s?(?:in\s+respect\s+of|with\s+respect\s+to|when\s+used|as\s+to)\s[^\"“”.;\n]{1,80}?(?=,?\s(?:shall\s|will\s)?means?\b))?"
     r"(?:,?\s{0,4}(?:shall|will)\s{1,12}(?:mean|have|be)|means?|has|is\s+defined|refers?)\b"
     r"|(?<![\w])[\"“](?P<term2>[^\"”“\n]{1,80}?)[\"”]\s{0,3}:(?=\s)"
     r"|(?<![\w])[\"“](?P<term3>[A-Z][^\"”“\n:]{1,60}?)(?<!\d)(?::\s|\s+means\s)(?=[^\"”“]{12})"
     r"|(?<![\w])[\"“](?P<term4>[A-Z][^\"”“\n:]{1,60}?)[\"”]\s{1,3}are\s"
     r"(?!\s{0,3}(?:each|hereby|deleted|amended|replaced|added|removed|further|defined|used|both)\b)"
+)
+# "Rent Date. The first day of each month." in quotation marks as a whole
+_QUOTED_WHOLE = re.compile(
+    r"(?m)^[^\S\n]*[\"“](?P<term>[A-Z][\w&/’'-]*(?:[^\S\n][\w&/’'-]+){0,7})\.\s(?=[A-Z][^\"“”\n]{20})"
 )
 # The same without quotation marks. It is only used where the instruction speaks of a definition.
 _PLAIN_DEFINED = re.compile(
@@ -1392,8 +1397,21 @@ class _Scene:
         return [replace(self.make("other", rule, 0.6, target), old=None)]
 
 
+_CONFORMED = re.compile(
+    r"\b[Tt]he\s+(?P<name>(?:[A-Z][\w-]*\s+(?:(?:and|of)\s+)?){0,6}?(?:Agreement|Contract|Lease|Plan|Letter|Deed|Note|Guaranty))\b"
+    r"[^.;:]{0,160}?\b(?:is|are|(?:shall|will)\s+be)\s+(?:hereby\s+)?(?P<verb>amended|restated|replaced)\b"
+    r"[^;:]{0,240}?\b(?:set\s+forth|attached|provided|reflected|contained|in\s+the\s+form)\b"
+    rf"[^.;:]{{0,90}}?\b(?i:{_NAMED})\s+(?:{_NAME_LABEL})"
+)
+_IN_FULL = re.compile(
+    r"(?i)\b(?:entirety|entirely|restated?|conformed|to\s+read|replaced|shall\s+read)\b"
+)
+_MARKED_COPY = re.compile(
+    r"(?i)\b(?:marked|underlin\w+|double[- ]underlin\w+|strike\w*|struck|stricken|redlin\w+|blacklin\w+"
+    r"|changes\s+(?:shown|indicated|reflected|set\s+forth))\b"
+)
 _INSTRUMENT = re.compile(
-    r"[\W\d]{0,6}(?:The|Each|Each\s+of\s+the)\s+(?P<name>(?:[A-Z][\w-]*\s+){0,4}(?:Notes?|Warrants?|Guarant(?:y|ee|ies)"
+    r"[\W\d]{0,6}(?:[^.;:,]{0,60}(?:,\s+\d{4})?,\s+)?(?:[Tt]he|Each|Each\s+of\s+the)\s+(?P<name>(?:[A-Z][\w-]*\s+){0,4}(?:Notes?|Warrants?|Guarant(?:y|ee|ies)"
     r"|Mortgages?|Deed\s+of\s+Trust|Pledge\s+Agreement|Security\s+Agreement|Escrow\s+Agreement"
     r"|Debentures?|Side\s+Letter|Fee\s+Letter|Security\s+Instrument))\s+"
     r"(?:is|are|shall\s+be)\s+(?:hereby\s+)?(?:further\s+)?(?:amended|modified)\b"
@@ -1475,7 +1493,9 @@ class _Reader:
         own_terms: bool = True,
         strict: bool = False,
         base_title: str | None = None,
+        base_alias: str | None = None,
     ) -> None:
+        self.base_alias = base_alias  # the short name that it gives the contract
         self.strict = strict  # nothing says that the text is an amendment
         self.own_terms = own_terms  # report new terms that name no clause
         text = self.text = _without_furniture(text, start, end)
@@ -1516,6 +1536,7 @@ class _Reader:
         head = text[start : min(end, start + _OPENING)]
         self.base_words = frozenset(re.findall(r"\w+", (base_title or "").lower()))
         self.aliases = {_plain(m[1]) for m in _ALIAS.finditer(head)}
+        self.aliases |= {_plain(m[1]) for m in _ALIAS_LAST.finditer(head)}
         self.closing = _closing_words(head, base_title or "")
 
     # -- walking -----------------------------------------------------------
@@ -2023,6 +2044,10 @@ class _Reader:
             and _LEADS_IN.search(re.sub(r"\([^()]*\)", "", self.m[start:end]).rstrip())
         ):
             return self._late_replacement(end, stop)
+        copy = self._attached_copy(start, end)
+        if copy is not None:
+            self.out.append(copy)
+            return end
         resume = end
         first = len(self.out)
         subject: tuple[str, ...] = ()
@@ -2044,6 +2069,30 @@ class _Reader:
         self.out[first:] = self._share_wording(self.out[first:])
         self.out[first:] = self._qualified(start, end, verbs[0].start, self.out[first:])
         return resume
+
+    def _attached_copy(self, start: int, end: int) -> Instruction | None:
+        """Read "the Agreement is amended to read in its entirety as set forth in Annex A"."""
+        said = _CONFORMED.search(self.m, start, end)
+        if said is None:
+            return None
+        verb = said.start("verb")
+        subject = self.m[start:verb]
+        if _refs(self.m, start, verb) or _UNIT.search(subject) or _DEFINITIONS.search(subject):
+            return None
+        i = Instruction(
+            op="restate_agreement",
+            range=(start, _strip_end(self.text, start, end)),
+            attached=True,
+            confidence=0.8,
+            rule="attached_copy",
+        )
+        name = said["name"]
+        words = set(re.findall(r"\w+", name.lower())) - _COMMON_TITLE
+        if words - self.base_words and _plain(name) != self.base_alias:
+            return _unsure(i, "other_document")
+        if _MARKED_TEXT.search(self.m, start, end) or _MARKED_COPY.search(self.m, start, end):
+            return _unsure(i, "marked_copy")
+        return i if _IN_FULL.search(self.m, start, end) else None
 
     def _share_wording(self, found: list[Instruction]) -> list[Instruction]:
         """Read "(b) and (c) are replaced, and a new (d) is added, as follows: (b) ..."."""
@@ -2758,6 +2807,9 @@ class _Reader:
             return s.other("described_change") if about else []
         if kinds == {"am"} and s.new is not None and re.search(r"(?i)\bsupplemented\b", s.words):
             return self._supplemented(s, s.new)
+        both = self._deletes_and_adds(s, kinds, roles, verbs)
+        if both:
+            return both
         if "ins" in kinds and not replaces:
             return self._insertion(s, roles, verbs, run, fresh, position)
         if not replaces and "del" in kinds:
@@ -2825,6 +2877,30 @@ class _Reader:
                 s.make("replace_clause", "replace_clause", confidence, x), new=pieces.get(x, s.new)
             )
             for x in s.labels
+        ]
+
+    def _deletes_and_adds(
+        self, s: _Scene, kinds: set[str], roles: dict[str, list[_Quoted]], verbs: list[_Verb]
+    ) -> list[Instruction]:
+        """Read 'delete "promptly" and add a final sentence to read as follows: ...'."""
+        if not {"del", "ins"} <= kinds or not s.old or not s.new or roles["new"] or not s.labels:
+            return []
+        adds = next(v for v in verbs if v.type == "ins")
+        told = re.compile(
+            r"\s+(?:a|an|the\s+following)\s+(?P<which>(?:\w+\s+){0,2})(?:sentence|paragraph)\b"
+        ).match(self.m, adds.end, s.end)
+        if told is None or adds.start < roles["old"][0].end:
+            return []
+        last = re.search(r"\b(?:last|final|concluding)\b", told["which"]) or _AT_END.search(s.words)
+        gone = s.make("delete_text", "delete_quoted", 0.8, None)
+        more = s.make("append_text", "append_text" if last else "append_no_place", 0.7, None)
+        return [
+            made
+            for x in s.labels
+            for made in (
+                replace(gone, target=x, new=None),
+                replace(more, target=x, old=None, position="end" if last else None),
+            )
         ]
 
     def _part_meant(
@@ -2991,6 +3067,14 @@ class _Reader:
             roles["after"] = roles["old"]  # "references to X are amended to include Y"
             s.old = None
         anchor = next(iter(roles["after"] + roles["before"]), None)
+        if (
+            anchor is not None
+            and s.new is not None
+            and not re.search(r"\w", text[slice(*anchor.inner)])
+            and _ENDS_WITH.match(self.m, anchor.end)
+        ):  # after the "." at the end of the section
+            made = replace(s.make("append_text", "append_text", 0.85, None), position="end")
+            return [replace(made, target=x) for x in s.labels or (None,)]
         if anchor is not None:
             position = "after text" if roles["after"] else "before text"
         defining = bool(_DEFINITIONS.search(s.words))
@@ -3349,6 +3433,14 @@ class _Reader:
                 numbered = label if re.search(r"\w", label) else None
                 starts.append((m.start(), numbered, _defined_term(m).strip(" ,.")))
         if loose and not starts:
+            starts = [
+                (m.start(), None, m["term"])
+                for m in _QUOTED_WHOLE.finditer(self.text, new[0], new[1])
+            ]
+            head = _QUOTED_WHOLE.match("“" + self.text[new[0] : new[1]])
+            if head and starts and starts[0][0] > new[0]:
+                starts.insert(0, (new[0], None, head["term"]))
+        if loose and not starts:
             for m in _PLAIN_DEFINED.finditer(self.text, new[0], new[1]):
                 starts.append((m.start(), None, m["term"]))
             head = _PLAIN_DEFINED.match(self.text[new[0] : new[1]])
@@ -3649,6 +3741,7 @@ _KEEPS_REST = re.compile(
     re.IGNORECASE,
 )
 _ALIAS = re.compile(r"\((?:[^()\"“”]{0,60})[\"“]([^\"“”\n]{2,60})[\"”'’]+\s*(?:\)|or)")
+_ALIAS_LAST = re.compile(r"\bthe\s+[\"“]([^\"“”\n]{2,60})[\"”]\s*\)")
 _COMPANY = re.compile(
     r"\b((?:[A-Z][\w&.'’-]*,?\s+){1,7}(?:Inc|INC|LLC|L\.L\.C|Ltd|LTD|Limited|LIMITED|Corp|CORP"
     r"|Corporation|CORPORATION|plc|PLC|LLP|L\.P|GmbH|S\.A|N\.V|B\.V|Company|COMPANY"
@@ -3927,8 +4020,75 @@ def _restated(text: str, start: int, end: int) -> Instruction | None:
 _CHANGES_SOMETHING = re.compile(r"\b(?:amendment|addendum|variation|supplement)\b", re.IGNORECASE)
 
 
+_ATTACHMENT_LINE = re.compile(
+    rf"(?m)^[^\S\n]*(?P<kind>(?i:exhibit|schedule|annex(?:ure)?|appendix|attachment))\s+(?P<label>{_NAME_LABEL})"
+    r"(?P<rest>[^\n]{0,80})$"
+)
+_RUNS_ON = re.compile(r"\s*(?:[a-z,;)]|(?:is|are|to|of|and|or|by|in|as)\b)|[^\n]*[a-z][.;,]?\s+$")
+_LEAST_ATTACHED = 60
+
+
+def _attachments(text: str, start: int, end: int) -> dict[str, tuple[int, int, int]]:
+    """Find what is attached, by label: where it starts, its wording starts, and it ends."""
+    seen: list[tuple[str, int, int]] = []
+    for m in _ATTACHMENT_LINE.finditer(text, start, end):
+        if _RUNS_ON.match(m["rest"]) and not re.match(r"(?i)\s*to\b", m["rest"]):
+            continue
+        label = f"{_stem(m['kind'])} {normal_label(m['label'])}"
+        if not seen or seen[-1][0].casefold() != label.casefold():
+            seen.append((label, m.start(), m.end()))
+    out: dict[str, tuple[int, int, int]] = {}
+    twice: set[str] = set()
+    for n, (label, begin, after) in enumerate(seen):
+        stop = seen[n + 1][1] if n + 1 < len(seen) else end
+        if len(text[after:stop].split()) * 6 < _LEAST_ATTACHED:
+            continue  # a list of attachments, or a cover page
+        if label.casefold() in out:
+            twice.add(label.casefold())
+        out[label.casefold()] = (begin, after, stop)
+    return {k: v for k, v in out.items() if k not in twice}
+
+
+def _with_attachments(
+    text: str, end: int, found: tuple[Instruction, ...]
+) -> tuple[Instruction, ...]:
+    """Bring in new wording that is attached to the amendment in the same file."""
+    waiting = [i for i in found if i.attached and i.new is None]
+    if not waiting:
+        return found
+    held = _attachments(text, max(i.range[1] for i in waiting), end)
+    out: list[Instruction] = []
+    for n, i in enumerate(found):
+        if not i.attached or i.new is not None or i.op == "other":
+            out.append(i)
+            continue
+        if i.op == "insert_clause" and any(
+            j.op == i.op and j.target == i.target and j.attached for j in found[n + 1 :]
+        ):
+            continue  # said in the heading first, and then in the sentence
+        named = [x for x in labels_in(text[slice(*i.range)]) if _NAMED_LABEL.match(x)]
+        if len(named) > 1 and i.target in named and any(j.range == i.range for j in found if j is not i):
+            named = [i.target]  # "Schedules 1 and 2 ... as set forth on Schedules 1 and 2"
+        place = held.get(named[-1].casefold()) if named else None
+        if place is None:
+            out.append(i)
+            continue
+        same = i.target is not None and named[-1].casefold() == i.target.casefold()
+        begin, stop = place[0] if same else place[1], place[2]
+        while begin < stop and text[begin].isspace():
+            begin += 1
+        out.append(replace(i, new=(begin, _strip_space(text, begin, stop))))
+    return tuple(out)
+
+
+def _strip_space(text: str, start: int, end: int) -> int:
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    return end
+
+
 def _instructions(
-    text: str, start: int, end: int, base_title: str | None = None
+    text: str, start: int, end: int, base_title: str | None = None, base: Range | None = None
 ) -> tuple[Instruction, ...]:
     restated = _restated(text, start, end)
     if restated is not None:
@@ -3936,7 +4096,16 @@ def _instructions(
     signs, performs = _weight(text, start, end)
     if signs < 2 and not performs:
         return ()
-    reader = _Reader(text, start, end, own_terms=signs > 1, strict=not signs, base_title=base_title)
+    named = _ALIAS_LAST.search(text, base[1], min(end, base[1] + 400)) if base else None
+    reader = _Reader(
+        text,
+        start,
+        end,
+        own_terms=signs > 1,
+        strict=not signs,
+        base_title=base_title,
+        base_alias=_plain(named[1]) if named else None,
+    )
     return tuple(reader.read())
 
 
@@ -3955,7 +4124,7 @@ def read_amendments(text: str) -> tuple[Amendment, ...]:
                 base_range=span,
                 effective_date=_effective(text, start, end, span),
                 keeps_rest=_keeps(text, start, end),
-                instructions=_instructions(text, start, end, title),
+                instructions=_with_attachments(text, end, _instructions(text, start, end, title, span)),
                 parties=_party_names(text, start, end),
                 range=(start, end),
             )
