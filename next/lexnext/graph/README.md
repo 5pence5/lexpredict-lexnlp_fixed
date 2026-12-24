@@ -58,6 +58,43 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 - `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
 - `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
 
+## Pick the facts for any question
+
+`choose_facts` takes a question in everyday words and returns the passages that answer it, best first. It uses no model and sends nothing anywhere.
+
+```python
+from lexnext import extract
+from lexnext.graph import FactPicker, choose_facts
+
+text = "4.1 The Buyer shall pay each invoice within 30 days of receipt."
+result = extract(text)
+for fact in choose_facts(result, "How soon do we have to pay a bill?"):
+    print(fact.clause, fact.text, "|", fact.says)
+
+picker = FactPicker(result)  # reads the contract once, for many questions
+picker.choose("Who has to pay?", most=3)
+```
+
+Each pick has the literal words (`text`, `start`, `end`), what was found in them (`says`, such as "duty of The Buyer; time limit: within 30 days of receipt", or "left blank in this contract"), the clause number, the kind and a score.
+
+- It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
+- For anything else it combines clause search with the subject of the question and returns whole paragraphs.
+- When nothing fits it returns nothing. That does not prove that the contract is silent, and a pick does not prove that it is not. For questions outside those eight it still shows something for about four in ten questions that the contract does not answer.
+- The score only compares picks of one question.
+- It works on English contracts.
+
+Measured once on 12 US contracts that it was not tuned on (CUAD), with 288 questions written by AI readers who had not seen this code. "Found" means that at least half of a passage the reader quoted is in the pick.
+
+| | `choose_facts` | clause search, words only | `ask` |
+|---|---|---|---|
+| First pick is a right passage, of 212 | 130 | 104 | 21 |
+| A right passage among five | 170 | 154 | 29 |
+| Every needed passage among five | 146 | 129 | 17 |
+| Shows nothing when the contract is silent, of 69 | 44 | 1 | 58 |
+| Characters shown for a question | 1,594 | 2,284 | 208 |
+
+The gain comes from the eight common questions (first pick right for 64 of 92, search 38). For the others the first pick is as often right as with search, 66 of 120. An earlier version did worse than search on those (30 against 50 of 120, on 12 other contracts), and was changed for that reason before this measurement.
+
 ## Amendments
 
 ```python
