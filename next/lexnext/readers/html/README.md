@@ -23,6 +23,8 @@ document = read_html("exhibit.htm")  # a path, bytes, or an open binary file
 
 **Words that are struck out stay in the text**, so that no word of the page is lost. An extractor reads them as if they still applied. The issue `html.struck_text` tells you that there are some. `lexnext.inforce` takes them out.
 
+A filing that is plain text in EDGAR's wrapper, as most were before 2001, keeps its lines as they are.
+
 Looks are read from tags and `style` attributes. Style sheets are not read, so a mark made only by a class is missed.
 
 ## Safety

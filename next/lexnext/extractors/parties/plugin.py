@@ -17,8 +17,8 @@ from .ai_reader import PROMPT_VERSION, read_parties
 from .extract import extract_parties
 from .records import Party, PartyKind, PartyResult
 
-VERSION: Final = "1.1.0"
-_MODEL_VERSION: Final = "1.1.1"
+VERSION: Final = "1.1.1"
+_MODEL_VERSION: Final = "1.1.2"
 REFERS_TO: Final = "mention.refers_to"
 
 

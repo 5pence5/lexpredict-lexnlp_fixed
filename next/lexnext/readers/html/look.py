@@ -50,6 +50,8 @@ class Style:
     block: bool | None = None
     keeps_space: bool | None = None
     list_type: str | None = None
+    gap_before: bool = False  # room that a reader sees as a space
+    gap_after: bool = False
 
     def on(self, base: Look) -> Look:
         """Return the look inside this element. A line through or below words cannot be undone."""
@@ -94,7 +96,25 @@ def read_style(tag: str, text: str) -> Style:
         block=None if not display else display in {"block", "list-item", "flex", "grid"},
         keeps_space=None if not space else space.startswith(("pre", "break-spaces")),
         list_type=given.get("list-style-type") or _first_known(given.get("list-style", "")),
+        gap_before=any(_is_wide(given.get(f"{n}-left", "")) for n in ("padding", "margin")),
+        gap_after=any(_is_wide(given.get(f"{n}-right", "")) for n in ("padding", "margin"))
+        or (
+            display.startswith("inline-")
+            and any(_is_wide(given.get(n, "")) for n in ("width", "min-width"))
+        ),
     )  # fmt: skip
+
+
+_LENGTH: Final = re.compile(r"(\d{0,6}(?:\.\d{1,6})?)(pt|px|em|rem|in|cm|mm|%)")
+_WIDE: Final = {"pt": 3, "px": 4, "em": 0.25, "rem": 0.25, "in": 0.04, "cm": 0.1, "mm": 1, "%": 1}
+
+
+def _is_wide(value: str) -> bool:
+    """Return whether room beside words is at least as wide as a space."""
+    found = _LENGTH.fullmatch(value)
+    if found is None or not found[1].strip("."):
+        return False
+    return float(found[1]) >= _WIDE[found[2]]
 
 
 def _is_bold(value: str) -> bool:
