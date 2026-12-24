@@ -11,6 +11,7 @@ import base64
 import json
 import math
 import struct
+import urllib.error
 import urllib.request
 import zlib
 from collections.abc import Sequence
@@ -106,6 +107,8 @@ class LocalModel:
             tokens = answer["choices"][0]["logprobs"]["content"]
             return [(t["token"], math.exp(t["logprob"])) for t in tokens]
         except (OSError, ValueError, LookupError, TypeError, RecursionError) as error:
+            if isinstance(error, urllib.error.HTTPError):
+                error.close()  # it holds the connection open
             raise SecondReaderError(f"no usable answer from the {self.name}: {error}") from error
 
 
