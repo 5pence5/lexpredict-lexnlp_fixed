@@ -114,3 +114,56 @@ class AuditValue:
     """How long before the visit notice must be given."""
     per_year: int | None = None
     """How many times a year it may be used."""
+
+
+@dataclass(frozen=True, slots=True)
+class InsuranceValue:
+    """A duty to hold insurance, or a rule about the insurance that must be held."""
+
+    scope: Literal["both", "one"]
+    """``both``: every party must. ``one``: it names only one side."""
+    covers: tuple[str, ...] = ()
+    """Any of ``general_liability``, ``product_liability``, ``professional_liability``,
+    ``employers_liability``, ``workers_compensation``, ``automobile``, ``property``, ``umbrella``,
+    ``cyber``, ``clinical_trials``, ``business_interruption``, ``cargo``, ``media`` and
+    ``directors``, in the order of the text."""
+    additional_insured: bool = False
+    """Whether somebody else must be named on the policy."""
+
+
+@dataclass(frozen=True, slots=True)
+class OwnershipValue:
+    """Who gets the intellectual property that somebody makes."""
+
+    how: Literal["assigned", "promised", "for_hire", "owned"]
+    """``assigned``: it passes now ("hereby assigns"). ``promised``: somebody must pass it on
+    later. ``for_hire``: it is a work made for hire. ``owned``: the sentence only says whose it
+    is."""
+    scope: Literal["both", "one"]
+    """``both``: the rule is for every party. ``one``: it names only one side."""
+
+
+@dataclass(frozen=True, slots=True)
+class FirstRefusalValue:
+    """A right to be asked before anybody else."""
+
+    form: Literal["refusal", "offer", "negotiation", "match"]
+    """``refusal``: a right of first refusal. ``offer``: something must be offered first to
+    somebody. ``negotiation``: a right to negotiate first. ``match``: a right to match what
+    somebody else offers."""
+    length: DurationValue | None = None
+    """The first length of time after the words of the right: how long there is to answer, or how
+    long the right lasts."""
+
+
+@dataclass(frozen=True, slots=True)
+class NonSolicitValue:
+    """A ban on hiring away staff or taking customers."""
+
+    whom: tuple[Literal["staff", "customers"], ...]
+    scope: Literal["both", "one"]
+    """``both``: it binds every party. ``one``: it names only one side."""
+    after_end: bool = False
+    """Whether it goes on after the contract, or somebody's part in it, has ended."""
+    length: DurationValue | None = None
+    """How long it lasts. When ``after_end`` is true, how long after the end."""

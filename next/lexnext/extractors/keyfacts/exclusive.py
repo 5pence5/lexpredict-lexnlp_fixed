@@ -283,11 +283,9 @@ def find_non_compete(
     ):
         return None
     low, high = max(start, ban[0] - 320), min(end, ban[1] + 320)
-    after = _AFTER_END.search(text, low, high) is not None
-    lasts = _lasts(lengths, text, low, high)
-    scope: Literal["both", "one"] = (
-        "both" if _BOTH.search(text, max(start, ban[0] - 60), ban[0] + 60) else "one"
-    )
+    after = goes_on_after(text, low, high)
+    lasts = how_long(lengths, text, low, high)
+    scope = names_both(text, max(start, ban[0] - 60), ban[0] + 60)
     value = NonCompeteValue(scope, after, lasts.value if lasts else None)
     return NonCompeteFind(value, ban[0], ban[1], (lasts.start, lasts.end) if lasts else None)
 
@@ -296,7 +294,18 @@ _FOR: Final = re.compile(r"\b(?:for|within|during|period|until|and)\b[^.;]{0,40}
 _SHORT: Final = frozenset(["hour", "minute", "second"])
 
 
-def _lasts(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
+def names_both(text: str, low: int, high: int) -> Literal["both", "one"]:
+    """Tell whether the words name every party or one side."""
+    return "both" if _BOTH.search(text, low, high) else "one"
+
+
+def goes_on_after(text: str, low: int, high: int) -> bool:
+    """Tell whether the words speak of a time after the end."""
+    return _AFTER_END.search(text, low, high) is not None
+
+
+def how_long(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
+    """Return how long a ban lasts, from the words between two places."""
     for item in lengths:
         if (
             low <= item.start
