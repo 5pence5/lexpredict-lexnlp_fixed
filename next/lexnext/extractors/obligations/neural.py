@@ -18,6 +18,7 @@ from typing import Any, Protocol
 
 from lexnext.models import Tokens, open_model
 
+from .bearers import Judge, ModelJudge
 from .engine import ActionFinisher
 from .engine import extract as extract_rules
 from .lexicon import IRREGULAR_PARTICIPLES
@@ -83,6 +84,10 @@ class OnnxModel:
 
     def __init__(self, folder: str | Path, threads: int | None = None) -> None:
         self._model = open_model(folder, threads=threads)
+        self.judge: Judge | None = None
+        """Says which party a norm falls on, if the folder has the networks for it."""
+        if {"bearers", "pairs"} <= set(self._model.manifest.files):
+            self.judge = ModelJudge(self._model)
 
     def guess(self, text: str) -> list[Guess]:
         """Return every norm the model considers possible, in text order."""
