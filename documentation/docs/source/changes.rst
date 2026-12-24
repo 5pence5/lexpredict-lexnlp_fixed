@@ -7,6 +7,21 @@ Changelog
 Unreleased
 ----------
 
+Before you upgrade
+~~~~~~~~~~~~~~~~~~
+
+* Python 3.13 or 3.14 is needed.  2.3.0 also ran on Python 3.9 to 3.12, where this version
+  cannot be installed.
+* Many results change, mostly because wrong ones are gone.  On 176 English contracts,
+  ``get_ssns`` used to report 73 social security numbers, which were postcodes, file numbers
+  and loan numbers, and ``get_addresses`` 1,710 addresses, where there are now 175.
+* If your code counts results, compares positions or stores them, run both versions on some
+  of your documents and compare before you switch.
+* Nearly everything is faster.  Amounts, addresses, conditions, constraints and copyrights
+  take a small part of the time they took.  Distances, ratios and percentages
+  take somewhat longer if you ask for only one of them.  The text is read once if
+  you ask for several.
+
 Results that change
 ~~~~~~~~~~~~~~~~~~~
 
@@ -100,6 +115,8 @@ Courts, laws, marks and identifiers
 * Nine digits or characters are a CUSIP only when the text says "CUSIP" nearby.
 * A phone number written only with spaces needs a word such as "Tel" nearby or a
   leading 1.
+* Numbers which cannot exist are left out: social security numbers that begin with 9, 000
+  or 666, and phone numbers such as 212-123-4567, whose middle part begins with 0 or 1.
 * More courts are identified, and some court names and jurisdictions change, because the
   longest reference wins.
 * With the optional ``lexnlp[citations]`` installed, ``get_citations`` finds citations with
@@ -129,6 +146,11 @@ Sentences, sections and pages
   remain as ``get_model_paragraph_spans`` and ``get_model_pages``, and are used if
   ``window_pre``, ``window_post`` or ``score_threshold`` is given.
 
+Words and tokens
+
+* The newer NLTK splits words at a long dash, so "1—The" is three tokens, not one.  Tokens,
+  stems, lemmas and their counts change in such texts.
+
 Definitions, conditions and constraints
 
 * Definitions come in a fixed order.  It used to vary between runs of Python.
@@ -138,7 +160,9 @@ German, Spanish and Portuguese
 
 * A language without rules raises ``UnsupportedLocaleError``.  It used to be read with
   the English rules, which made "5,125%" in a French text 5125 percent.  An empty locale
-  still means English.
+  still means English.  Court citations have German rules only, so
+  ``all_locales.court_citations`` raises it for every other language, where it used to return
+  nothing.  Catch the error if you go through a list of languages.
 * The region counts: ``de-AT``, ``de-CH``, ``es-MX`` or ``pt-PT`` chooses the courts,
   laws, currency and identifier formats.
 * Dates, durations, courts, laws, citations, identifiers and definitions are read by new
@@ -168,7 +192,16 @@ Contract models
 Changes to calls
 ~~~~~~~~~~~~~~~~
 
-* The inner methods of ``PtDateParser`` changed, and ``DeutscheParsingMethods`` is gone.
+* The inner methods of ``PtDateParser``, ``ESDateParser``, ``DeCitationParser``,
+  ``CourtCitationsParser`` and ``CopyrightEsParser`` changed.
+* These modules are gone: ``lexnlp.compat``, which patched older versions of scikit-learn
+  and Python, and ``lexnlp.extract.en.date_validation``.
+* These functions and classes are gone: ``get_np`` in ``lexnlp.extract.de.amounts``,
+  ``setup_de_parser`` in ``lexnlp.extract.de.courts``, ``CopyrightNPExtractor`` in
+  ``lexnlp.extract.en.copyright``, and ``CandidateDate`` and ``CandidateOutcome`` in
+  ``lexnlp.extract.en.dates``.
+* ``AddressAnnotation`` no longer takes ``name``.  The parameter ``l`` of
+  ``TypedLineOrPhrase.wrap_line`` is now ``line_or_phrase``.
 * ``extract_batch`` and ``extract_batch_async`` take ``executor="process"`` to use
   every processor core.  With threads, the default for ``max_workers`` is 1, not 8,
   because more threads made extraction slower.
@@ -314,6 +347,8 @@ Fixed
 
 * ``get_parties_as`` and ``get_address_annotations`` raised on every text in which they
   found something.
+* German dates through ``all_locales``, and Spanish ``get_date_list`` without a locale, raised
+  ``TypeError`` on every text.
 * Places found with a dictionary had shifted positions after straight quotes.
 * German, Spanish and Portuguese dates and German court citations could mix up
   documents when several threads ran at once.
