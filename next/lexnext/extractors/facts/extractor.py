@@ -7,10 +7,19 @@ from collections.abc import Iterator, Sequence
 from dataclasses import replace
 from pathlib import Path
 
-from lexnext import Candidate, Context, ExtractorSpec, Part, Registry, TextView
+from lexnext import (
+    Candidate,
+    Context,
+    Extraction,
+    ExtractionResult,
+    ExtractorSpec,
+    Part,
+    Registry,
+    TextView,
+)
 from lexnext.core.plugins import LazyResource
 from lexnext.extractors.deadlines import plugin as deadlines
-from lexnext.extractors.deadlines.finds import read_finds
+from lexnext.extractors.deadlines.finds import TimeFind, read_finds
 from lexnext.extractors.parties import plugin as parties
 from lexnext.extractors.parties.names import has_form
 from lexnext.extractors.parties.plugin import PartyRecord
@@ -21,8 +30,10 @@ from .reader import DateFind, FactModel, OnnxFactModel, PartyFind
 
 LIMITS = frozenset({"deadline", "period.event", "recurrence"})
 """A time limit from the model that touches one of these from the rules is left out."""
-
-
+UNSURE = frozenset({"date", "period.event", "recurrence"})
+"""Kinds of the rules that limit a duty or a right in some places and not in others."""
+LIMITED = "time_limit"
+"""The attribute of a result that limits the time of a duty or a right, and is no ``deadline``."""
 SURE = 0.7
 """Below this score, a party that the rules did not find is more often wrong than right."""
 ENOUGH = 2
@@ -38,7 +49,8 @@ class FactExtractor:
     dropped, and its value never changes. A plain ``date`` can get a more exact
     kind, such as ``date.expiry``. Whatever the model decides has a ``rule_id``
     that starts with ``model-``. Parties are added only where the rules find
-    fewer than two.
+    fewer than two. A repeating time, an event period or a date that limits a
+    duty or a right has the attribute ``time_limit``: see ``time_limits``.
     """
 
     def __init__(self, model: FactModel | str | Path) -> None:
@@ -50,7 +62,7 @@ class FactExtractor:
         self.spec: ExtractorSpec = replace(
             people,
             id="facts.model",
-            version=f"1.1.0+parties.{people.version}.times.{times.version}",
+            version=f"1.2.0+parties.{people.version}.times.{times.version}",
             kinds=people.kinds | times.kinds | DATES,
             relations=people.relations | times.relations,
             uses=people.uses | times.uses,
@@ -66,14 +78,23 @@ class FactExtractor:
         """Yield all finds of the rules, then the new ones of the model."""
         known = [found for rule in self._rules for found in rule.extract(view, context)]
         facts = self._model.get().facts(view.text)
-        for found in known:
-            yield _with_purpose(found, facts.dates) if found.kind == "date" else found
-        yield from _new_parties(facts.parties, known)
         # "Annual" in "the annual funding agreement" is part of a name, not a limit.
-        limits = [c for c in known if c.kind in LIMITS and dict(c.attributes).get("role") != "name"]
-        for found in read_finds(view.text, facts.times):
-            if not any(c.start < found.end and found.start < c.end for c in limits):
-                yield found
+        times = [c for c in known if dict(c.attributes).get("role") != "name"]
+        limits = [c for c in times if c.kind in LIMITS]
+        new = [f for f in read_finds(view.text, facts.times) if not _touching(f, limits)]
+        seen = [c for c in times if c.kind == "deadline"] + new
+        marked = [
+            max(rivals, key=lambda c: _shared(c, find))
+            for find in facts.times
+            if not _touching(find, seen)
+            and (rivals := _touching(find, [c for c in times if c.kind in UNSURE]))
+        ]
+        for found in known:
+            named = _with_purpose(found, facts.dates) if found.kind == "date" else found
+            yield _limited(named) if any(found is c for c in marked) else named
+        yield from _new_parties(facts.parties, known)
+        for found in new:
+            yield found if found.kind == "deadline" else _limited(found)
 
 
 def register_with(registry: Registry, model: FactModel | str | Path) -> None:
@@ -90,6 +111,27 @@ def add_values(registry: Registry) -> None:
     for tag, kind in known.codec.by_tag.items():
         if tag not in registry.codec.by_tag:
             registry.add_value_type(kind)
+
+
+def time_limits(result: ExtractionResult) -> list[Extraction[object]]:
+    """Return every time limit: the deadlines, and the other times that the model sees as one."""
+    return [
+        found
+        for found in result
+        if found.kind == "deadline" or dict(found.attributes).get(LIMITED) is True
+    ]
+
+
+def _shared(a: Candidate | TimeFind, b: Candidate | TimeFind) -> int:
+    return min(a.end, b.end) - max(a.start, b.start)
+
+
+def _touching(find: Candidate | TimeFind, others: Sequence[Candidate]) -> list[Candidate]:
+    return [c for c in others if _shared(c, find) > 0]
+
+
+def _limited(found: Candidate) -> Candidate:
+    return replace(found, attributes={**dict(found.attributes), LIMITED: True})
 
 
 def _with_purpose(date: Candidate, finds: Sequence[DateFind]) -> Candidate:
