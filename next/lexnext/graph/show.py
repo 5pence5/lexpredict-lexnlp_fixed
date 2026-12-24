@@ -66,12 +66,12 @@ def to_markdown(answer: Answer) -> str:
         for match in answer.unnamed:
             lines += _match(match, answer.query.consequences)
     everyone = (*answer.matches, *answer.unnamed)
-    general: dict[tuple[str, str], tuple[Quote, set[str]]] = {}
+    general: dict[tuple[Quote, str], tuple[Quote, set[str]]] = {}
     for match in everyone:
         for item in match.consequences:
             if item.scope == "agreement":
                 what = "May be an excuse for" if item.rule == "excuse" else _GENERAL[item.stated]
-                general.setdefault((item.duty, what), (item.quote, set()))[1].add(match.duty)
+                general.setdefault((item.quote, what), (item.quote, set()))[1].add(match.duty)
     for (_, what), (quote, duties) in sorted(general.items(), key=lambda g: g[0][1]):
         total = len(everyone)
         reach = "any of these" if len(duties) == total else f"{len(duties)} of these {total}"
@@ -111,10 +111,10 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
 
 
 def _if_not_done(match: Match) -> Iterable[str]:
-    stated = [c for c in match.consequences if c.stated]
+    general = any(c.stated and c.scope == "agreement" for c in match.consequences)
+    # What follows from any breach is said once, for all duties together.
+    stated = [c for c in match.consequences if c.stated and c.scope != "agreement"]
     for item in stated:
-        if item.scope == "agreement":
-            continue  # said once, for all duties together
         yield f"  - If not done: {_cite(item.quote)}"
         for quote in item.amounts:
             yield f"    - Amount: {_cite(quote)}"
@@ -128,10 +128,14 @@ def _if_not_done(match: Match) -> Iterable[str]:
     ahead = [c.quote for c in doubtful if c.confirmed is None][:_SHOWN]
     behind = [c.quote for c in doubtful if c.confirmed is False]
     places = [*ahead, *match.look_at[:_SHOWN], *behind][: 2 * _SHOWN]
-    yield (
-        "  - If not done: no consequence was confirmed for this duty. That does not mean there is"
-        " none." + (" Check:" if places else "")
-    )
+    if general:
+        if places:
+            yield "  - If not done: see what follows from any breach, below. Also check:"
+    else:
+        yield (
+            "  - If not done: no consequence was confirmed for this duty. That does not mean there"
+            " is none." + (" Check:" if places else "")
+        )
     for quote in places:
         yield f"    - {_cut(quote)}"
 

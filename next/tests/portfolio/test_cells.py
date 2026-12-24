@@ -6,17 +6,23 @@ import pytest
 
 from lexnext.portfolio import COLUMNS, row_from_json, row_to_json
 
-from .samples import row
+from .samples import risks, row
 
 
 def test_a_row_survives_json() -> None:
-    before = row(problems=("odd \ud800 mark",), same_as="b.txt")
+    before = row(problems=("odd \ud800 mark",), same_as="b.txt", findings=risks())
     assert row_from_json(json.loads(json.dumps(row_to_json(before)))) == before
 
 
 @pytest.mark.parametrize(
     ("place", "value"),
-    [("status", "maybe"), ("file", 3), ("cells", {"date": {"state": "sure"}}), ("dates", [{}])],
+    [
+        ("status", "maybe"),
+        ("file", 3),
+        ("cells", {"date": {"state": "sure"}}),
+        ("dates", [{}]),
+        ("findings", [{}]),
+    ],
 )
 def test_a_damaged_row_is_refused(place: str, value: object) -> None:
     data = row_to_json(row()) | {place: value}

@@ -6,7 +6,7 @@ import os
 import time
 from pathlib import Path
 
-from lexnext.portfolio import Cell, KeyDate, Row, Source
+from lexnext.portfolio import Cell, Finding, KeyDate, Row, Source
 
 SUPPLY = """SUPPLY AGREEMENT
 
@@ -62,11 +62,20 @@ def row(file: str = "a.txt", **more: object) -> Row:
     return Row(file, "read", **{"cells": cells, "dates": dates, **more})  # type: ignore[arg-type]
 
 
-def misbehave(path: str | Path, name: str, *, locale: str = "en") -> Row:
+def risks() -> tuple[Finding, ...]:
+    """One sure point with two quotes, and a doubtful one with none."""
+    places = (Source(3, 9, "=limited", "4", 2), Source(20, 29, "to nothing"))
+    return (
+        Finding("limit_one_sided", "One-sided terms", "Only A is safe.", "See.", True, 80, places),
+        Finding("missing_clause", "Gaps", "No law was found.", "Ask.", False, 20),
+    )
+
+
+def misbehave(path: str | Path, name: str, *, locale: str = "en", review: bool = True) -> Row:
     """Stand in for the reader: crash, hang or answer, as the file name says."""
     base = Path(name).name
     if base.startswith("crash"):
         os._exit(3)
     if base.startswith("slow"):
         time.sleep(600)
-    return Row(name, "read", problems=(locale,))
+    return Row(name, "read", problems=(locale, str(review)))
