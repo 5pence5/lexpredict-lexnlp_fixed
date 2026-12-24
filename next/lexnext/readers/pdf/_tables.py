@@ -165,14 +165,17 @@ def _pieces(line: Line) -> list[list[Word]]:
 def open_tables(items: list[Line | Table], label_like: re.Pattern[str]) -> list[Line | Table]:
     """Replace runs of lines that form a table without borders."""
     out: list[Line | Table] = []
-    index = 0
+    index = free = 0
     while index < len(items):
-        found = _open_table(items, index, label_like)
+        found = _open_table(items, index, free, label_like)
         if found is None:
             out.append(items[index])
             index += 1
         else:
-            table, index = found
+            table, index, with_head = found
+            free = index
+            if with_head:
+                out.pop()
             out.append(table)
     return out
 
@@ -188,8 +191,8 @@ def _is_row(item: Line | Table, label_like: re.Pattern[str]) -> list[list[Word]]
 
 
 def _open_table(
-    items: list[Line | Table], start: int, label_like: re.Pattern[str]
-) -> tuple[Table, int] | None:
+    items: list[Line | Table], start: int, free: int, label_like: re.Pattern[str]
+) -> tuple[Table, int, bool] | None:
     first = _is_row(items[start], label_like)
     if first is None:
         return None
@@ -202,12 +205,17 @@ def _open_table(
             break
         if len(lines) > 2 and _is_new_header(item, lines[-1]):
             break
-        merged = _fit(spans, [(p[0].x0, p[-1].x1) for p in _pieces(item)])
+        pieces = _pieces(item)
+        merged = _fit(spans, [(p[0].x0, p[-1].x1) for p in pieces])
+        if merged is None and len(lines) > 2:
+            # A full cell can come within a space of the next column.
+            pieces = _cut(pieces, [s for s, _ in spans[1:]])
+            merged = _fit(spans, [(p[0].x0, p[-1].x1) for p in pieces], least=1)
         if merged is None:
             break
         lines.append(item)
         spans = merged
-        if len(_pieces(item)) >= 2:
+        if len(pieces) >= 2:
             split += 1
             last_good = len(lines) - 1
     # Wrapped text of the last row may follow it, if it stays inside its column.
@@ -218,13 +226,21 @@ def _open_table(
     ):
         tail += 1
     lines = lines[: tail + 1]
-    spans = _refined(lines, spans)
+    spans = _aligned(lines, _refined(lines, spans))
     if split < (2 if len(spans) > 2 else 3) or split < 0.34 * len(lines):
         return None
     starts = [s for s, _ in spans]
     if len(starts) == 2 and _reads_on(lines, starts[1]) and not _short_values(lines, starts[1]):
         return None
+    if len(starts) == 2 and any(_is_item(line) for line in lines):
+        return None
+    if any(_OPENS.fullmatch(line.text) for line in lines):
+        return None
     rows = _rows(lines, starts)
+    head = _head_above(items[start - 1] if start > free else None, lines[0], starts)
+    if head:
+        rows.insert(0, head)
+        lines.insert(0, items[start - 1])  # type: ignore[arg-type]
     rows, starts = _merged_columns(rows, starts)
     if len(rows) < 2 or len(starts) < 2 or _is_contents(rows):
         return None
@@ -233,7 +249,39 @@ def _open_table(
     box = Box(min(row.x0 for row in lines), lines[0].y0, max(row.x1 for row in lines), lines[-1].y1)
     edges = [*starts, max(e for _, e in spans)]
     cells = [[cell_lines(c, edges[i], edges[i + 1]) for i, c in enumerate(row)] for row in rows]
-    return Table(lines[0].page, box, edges, cells, ruled=False, keep_open=True), start + len(lines)
+    table = Table(lines[0].page, box, edges, cells, ruled=False, keep_open=True)
+    return table, start + len(lines) - bool(head), bool(head)
+
+
+_OPENS: Final = re.compile(
+    r"(?:made )?between\W*|this .{0,60}\b(?:is )?(?:made|dated)\b.{0,40}|"
+    r"(?:now )?it is (?:hereby )?agreed\b.{0,30}",
+    re.IGNORECASE,
+)
+"""How a contract opens. A gap for the date is not a column."""
+
+
+def _is_item(line: Line) -> bool:
+    """Return whether this is a long line of a numbered list, such as one that names a party."""
+    numbered = re.match(r"\((?:\d{1,2}|[A-Za-z])\)", line.text)
+    return bool(numbered) and len(line.words) >= 8 and len(_pieces(line)) == 1
+
+
+def _head_above(
+    item: Line | Table | None, first: Line, starts: list[float]
+) -> list[list[Word]] | None:
+    """Return the cells of a header whose words are too close together to show its columns."""
+    if not isinstance(item, Line) or not 0 < first.base - item.base < 2.2 * first.leading:
+        return None
+    if len(item.words) > 3 * len(starts) or item.text.endswith((".", ":", ";", ",")):
+        return None
+    cells: list[list[Word]] = [[] for _ in starts]
+    for word in item.words:
+        cells[max(0, bisect_right([s - 0.4 * word.size for s in starts], word.x0) - 1)].append(word)
+    begins = sum(
+        bool(c) and abs(c[0].x0 - s) < 0.6 * c[0].size for c, s in zip(cells, starts, strict=True)
+    )
+    return cells if all(cells) and begins >= max(2, len(starts) - 1) else None
 
 
 def _is_new_header(line: Line, before: Line) -> bool:
@@ -242,18 +290,64 @@ def _is_new_header(line: Line, before: Line) -> bool:
     return gap and all(w.bold for w in line.words) and not any(w.bold for w in before.words)
 
 
+def _cut(pieces: list[list[Word]], starts: list[float]) -> list[list[Word]]:
+    """Cut pieces before a word that begins where a column does."""
+    out: list[list[Word]] = []
+    for piece in pieces:
+        out.append([piece[0]])
+        for index, word in enumerate(piece[1:], 1):
+            short = len(piece) - index <= 3
+            if short and any(abs(word.x0 - s) < 0.25 * word.size for s in starts):
+                out.append([word])
+            else:
+                out[-1].append(word)
+    return out
+
+
+def _aligned(lines: list[Line], spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Split columns where most rows have a word that begins at the same place after a gap."""
+    out: list[tuple[float, float]] = []
+    for left, right in spans:
+        rows = [[w for w in row.words if left - 1 <= w.x0 and w.x1 <= right + 1] for row in lines]
+        jumps = [
+            b.x0
+            for row in rows
+            for a, b in pairwise(row)
+            if b.x0 - a.x1 > (1.2 if a.confidence is None else 0.9) * a.size
+        ]
+        start = left
+        for x in _levels(jumps):
+            size = lines[0].size
+            near = [j for j in jumps if abs(j - x) < 0.4 * size]
+            begins = sum(any(abs(w.x0 - x) < 0.4 * size for w in row) for row in rows)
+            across = sum(any(w.x0 < x - 0.4 * size and w.x1 > x + 2 for w in row) for row in rows)
+            if len(near) >= 3 and begins >= 0.4 * len(lines) and across <= 1 and x > start + size:
+                before = [w.x1 for row in rows for w in row if w.x0 < x - 0.4 * size]
+                out.append((start, min(x - 1, max(before, default=x - 1))))
+                start = x
+        out.append((start, right))
+    return out
+
+
 def _refined(lines: list[Line], spans: list[tuple[float, float]]) -> list[tuple[float, float]]:
     """Split columns at narrow gaps that all lines share."""
     size = middle([row.size for row in lines])
     # Between typed letters, or in justified lines, every space is wide.
     space = middle([b.x0 - a.x1 for row in lines for a, b in pairwise(row.words)])
+    # The height of scanned letters is that of the whole line, a fourth more than the type.
+    kind = size if lines[0].words[0].confidence is None else 0.8 * size
     least = max(
-        (0.4 if len(lines) > 3 else 0.75) * size, 1.6 * space if space < 0.9 * size else 0.0
+        (0.4 if len(lines) > 3 else 0.75) * kind, 1.6 * space if space < 0.9 * size else 0.0
     )
     out: list[tuple[float, float]] = []
     for left, right in spans:
         words = sorted(
-            (w for row in lines for w in row.words if left - 1 <= w.x0 and w.x1 <= right + 1),
+            (
+                w
+                for row in lines
+                for w in row.words
+                if left - 1 <= w.x0 and w.x1 <= right + 1 and any(c.isalnum() for c in w.text)
+            ),
             key=lambda w: w.x0,
         )
         start = reach = left
@@ -289,12 +383,13 @@ def _merged_columns(
 
 
 def _fit(
-    spans: list[tuple[float, float]], pieces: list[tuple[float, float]]
+    spans: list[tuple[float, float]], pieces: list[tuple[float, float]], least: float = 3
 ) -> list[tuple[float, float]] | None:
     """Add a line to the columns. Return ``None`` if one of its pieces crosses two columns."""
     out = list(spans)
     for x0, x1 in pieces:
-        hits = [i for i, (a, b) in enumerate(out) if x0 < b + 2 and x1 > a - 2]
+        room = least - 1
+        hits = [i for i, (a, b) in enumerate(out) if x0 < b + room and x1 > a - room]
         if len(hits) > 1:
             return None
         if hits:
@@ -303,7 +398,7 @@ def _fit(
         else:
             out.append((x0, x1))
     out.sort()
-    if any(b[0] - a[1] < 3 for a, b in pairwise(out)):
+    if any(b[0] - a[1] < least for a, b in pairwise(out)):
         return None
     return out
 

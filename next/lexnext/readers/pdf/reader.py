@@ -48,7 +48,7 @@ type OcrMode = Literal["auto", "never", "always"]
 
 _LABEL_LIKE: Final = re.compile(
     r"(?:(?:article|section|clause|part|schedule|exhibit|annex|appendix|stage|phase|step|item|lot|option)\s+)?"
-    r"(?:\(?[A-Za-z0-9]{1,5}\)|[\dA-Za-z]{1,4}\.?|(?:[A-Za-z]\.?)?\d+(?:\s?\.\s?\d+)*[.:]?|[\u2022\u25cf\u25aa\u2013*-])",
+    r"(?:\(?[A-Za-z0-9]{1,5}\)|[\dA-Za-z]{1,4}\.?|(?:[A-Za-z]\.?)?\d+(?:\s?\.\s?(?:\d+|[A-Za-z]))*[.:]?|[\u2022\u25cf\u25aa\u2013*-])",
     re.IGNORECASE,
 )
 
