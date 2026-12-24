@@ -261,6 +261,11 @@ def test_speed() -> None:
             "records available for ",
             "access to ",
             "once per ",
+            "shall not sell or ",
+            "shall not engage ",
+            "shall not directly ",
+            "may conduct ",
+            "shall have access to ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
