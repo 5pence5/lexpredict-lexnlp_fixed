@@ -174,7 +174,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.8.0",
+        version="1.9.0",
         kinds=frozenset(
             {
                 "date",
@@ -274,6 +274,9 @@ class TimeExtractor:
             effective.add(own.mention.start)
         for mention in found.dates:
             both = mention.start == made and mention.start in effective
+            notes: dict[str, str | int | bool | None] = {"effective": True} if both else {}
+            if own is not None and own.signed and mention.start == made:
+                notes["signed"] = True  # the last date beside a signature
             yield Candidate(
                 kind="date.agreement"
                 if mention.start == made
@@ -285,7 +288,7 @@ class TimeExtractor:
                 value=mention.value,
                 alternatives=mention.alternatives,
                 rule_id="date",
-                attributes={"effective": True} if both else {},
+                attributes=notes,
                 key=_date_key(mention.start),
             )
         for repeat in found.recurring:
