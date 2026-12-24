@@ -538,6 +538,8 @@
   function drawReview() {
     const { review } = state.doc;
     if (!review) return [];
+    if (review.failed) return [h("h2", {}, "Worth a look"),
+      h("p", { role: "alert" }, "The review could not be done for this contract, because it stopped with an error. This says nothing about the contract. The facts are not affected.")];
     const { points, doubtful, notChecked, refused } = review;
     return [h("h2", {}, points.length ? `Worth a look: ${count(points.length, "point")}` : "Worth a look"),
       h("p", { class: "soft" }, points.length ? "The most important first. Rules found these, not a lawyer, so some will be false alarms and some risks will be missed. This is not legal advice." : "The review found nothing it is sure of. That does not mean the contract has no risks. This is not legal advice."),

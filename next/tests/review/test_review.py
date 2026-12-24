@@ -321,6 +321,14 @@ def test_the_length_of_a_renewal_is_not_its_notice(stop, title):
     assert point.title == title
 
 
+def test_interest_that_stops_at_the_legal_rate_says_so():
+    clause = "Late payments bear interest at the lower of 2% per month and the maximum legal rate."
+    (point,) = found(clause, "late_interest")
+    assert "no further than the law allows" in point.why
+    (point,) = found("Late payments bear interest at 2% per month.", "late_interest")
+    assert "law in some places" in point.why
+
+
 def test_the_sort_of_contract_has_the_right_article():
     text = "EMPLOYMENT AGREEMENT\n\n" + "1. The Employee shall work with care.\n\n" * 300
     points = review(text).of("missing_clause")

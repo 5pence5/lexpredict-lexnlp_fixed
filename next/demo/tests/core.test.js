@@ -296,4 +296,5 @@ test("a review keeps only points whose quotes all match, in code points", () => 
   assert.deepEqual(points, [{ title: "T", why: "W", group: "One-sided terms", quotes: [{ from: 3, to: 6, text: "Pay", clause: "4" }] }]);
   assert.deepEqual([doubtful.length, notChecked, refused.length], [1, ["Gaps."], 1]);
   assert.equal(X.loadReview("a", undefined), null);
+  assert.deepEqual(X.loadReview("a", { failed: "ValueError" }), { failed: true });
 });

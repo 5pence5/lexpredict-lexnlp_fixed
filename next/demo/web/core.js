@@ -473,6 +473,7 @@
 
   /* Join a review to the text. A point is refused when any of its quotes does not match. */
   function loadReview(text, review) {
+    if (review && review.failed) return { failed: true };
     if (!review || !Array.isArray(review.points)) return null;
     if (review.offset_unit !== undefined && review.offset_unit !== "codepoint") return null;
     const units = toUnits(text), refused = [];

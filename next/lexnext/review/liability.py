@@ -386,6 +386,13 @@ _ABSURD: Final = 200
 """More than this a year is a page number or another figure that was read as a rate."""
 
 
+_AS_ALLOWED: Final = rx(
+    r"""\b(?:maximum|highest|greatest)\s+(?:\w+\s+){0,3}?(?:rate|amount|interest|extent)\b[^.;]{0,60}?
+        \b(?:law|lawful\w*|legal\w*|permitted|permissible|allowed|allowable)\b
+    |\b(?:maximum|highest)\s+(?:legal|lawful|permitted|permissible|allowable)\b"""
+)
+
+
 def late_interest(contract: Contract) -> Iterator[Point]:
     """Find interest on late payment that comes to 18% a year or more."""
     for sentence in contract.sentences:
@@ -409,7 +416,9 @@ def late_interest(contract: Contract) -> Iterator[Point]:
                 check="late_interest",
                 group="money",
                 title=f"Late payment costs {given}{simple}.",
-                why="That is high. The law in some places limits it or does not enforce it.",
+                why="That is high, though the clause goes no further than the law allows."
+                if _AS_ALLOWED.search(sentence.text)
+                else "That is high. The law in some places limits it or does not enforce it.",
                 quotes=(contract.quote_around(sentence, *match.span()),),
                 weight=45 if yearly <= 24 else 70,
             )

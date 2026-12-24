@@ -146,7 +146,7 @@ const url = "file://" + path.resolve(page_file);
     const at = [...text].join("").indexOf("$5") - 1;
     const fact = { id: "a", kind: "money", start: at, end: at + 2, text: "$5", value: { type: "money", amount: "5", currency: "<b>" }, attributes: {}, confidence: null };
     fs.writeFileSync(path.join(folder, "c.txt"), text);
-    fs.writeFileSync(path.join(folder, "r.json"), JSON.stringify({ schema: "extraction/1", offset_unit: "codepoint", extractions: [fact, { ...fact, id: "b", start: 0, end: 2 }], relations: [] }));
+    fs.writeFileSync(path.join(folder, "r.json"), JSON.stringify({ schema: "extraction/1", offset_unit: "codepoint", extractions: [fact, { ...fact, id: "b", start: 0, end: 2 }], relations: [], review: { failed: "ValueError" } }));
     await page.click("#open");
     await page.setInputFiles("#own-text", path.join(folder, "c.txt"));
     await page.setInputFiles("#own-result", path.join(folder, "r.json"));
@@ -157,6 +157,9 @@ const url = "file://" + path.resolve(page_file);
     await page.click("#tabs [data-to=facts]");
     await page.fill("#search", "");
     assert.match(await page.locator("#fact-list").innerText(), /not measured/);
+    /* A review that failed says so: no panel at all would look like a clean contract. */
+    await page.click("#tabs [data-to=checks]");
+    assert.match(await page.innerText("#checks"), /review could not be done/);
 
     assert.deepEqual(errors, []);
     assert.deepEqual(requests, []);

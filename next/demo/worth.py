@@ -32,6 +32,12 @@ def with_review(engine: Callable[[Any], Any], review: Reviewer) -> Callable[[Any
 
     def run(contract: Any) -> dict[str, Any]:
         found = engine(contract)
-        return {**found.to_dict(), "review": review(found)}
+        try:
+            points = review(found)
+        except Exception as error:
+            # The facts are still good. The message may quote the contract, so only the type is
+            # passed on.
+            points = {"failed": type(error).__name__}
+        return {**found.to_dict(), "review": points}
 
     return run

@@ -277,6 +277,15 @@ def test_a_review_is_added_to_the_result(monkeypatch: pytest.MonkeyPatch) -> Non
     assert added["review"]["points"] == [{"group": "gap", "group_title": "Gaps"}]
 
 
+def test_a_review_that_fails_keeps_the_facts() -> None:
+    def broken(_: Any) -> dict[str, Any]:
+        raise ValueError("secret words of the contract")
+
+    result = SimpleNamespace(to_dict=lambda: {"extractions": [1]})
+    added = worth.with_review(lambda _: result, broken)("text")
+    assert added == {"extractions": [1], "review": {"failed": "ValueError"}}
+
+
 def test_a_core_without_a_review_adds_none(monkeypatch: pytest.MonkeyPatch) -> None:
     def missing(name: str) -> None:
         raise ModuleNotFoundError(name)
