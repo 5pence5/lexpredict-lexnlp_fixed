@@ -7,8 +7,8 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | Kind | Meaning | Usual value |
 |---|---|---|
 | `number`, `ratio`, `distance` | Plain quantities | `NumberValue`, own type |
-| `money` | Amounts of money | `MoneyValue`, `RangeValue` |
-| `percent` | Percentages | `PercentValue`, `RangeValue` |
+| `money` | Amounts of money. For a rate, the attribute `per` says "month" and the part `rate` covers "£500 per month" | `MoneyValue`, `RangeValue` |
+| `percent` | Percentages, with `per` and `rate` as for `money` | `PercentValue`, `RangeValue` |
 | `number.multiple` | Multiples, such as "two times" and "3.5x" | `NumberValue` |
 | `payment.term`, `payment.cap`, `payment.floor` | What an amount means: its formula, purpose and limit. A cap is the most, a floor the least | `payment.term_value` |
 | `measure.term` | The same for percentages that are not payments, such as shares of votes and uptime | `payment.term_value` |
