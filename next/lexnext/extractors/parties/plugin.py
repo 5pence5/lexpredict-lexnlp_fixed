@@ -177,3 +177,9 @@ def register(registry: Registry) -> None:
     """Add the extractor and its value type."""
     registry.add_value("party.record", PartyRecord)
     registry.add(PartyExtractor())
+
+
+def register_with_model(registry: Registry, model: Model) -> None:
+    """Add the reader that asks a model, in the place of the usual extractor."""
+    registry.add_value("party.record", PartyRecord)
+    registry.add(ModelPartyExtractor(model))

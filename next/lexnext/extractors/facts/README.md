@@ -8,6 +8,8 @@ The rules read parties and times from the wording they know. This optional extra
 
 Nothing that the rules find is dropped, and no value comes from the model. It only points at words. Numbers, dates and directions are then read by the rules.
 
+For parties alone, a local language model does far better if you can run one: see [the party reader](../parties/README.md#choose-how-to-find-the-parties).
+
 ## Use
 
 The model is not in this repository or in the package. With a model folder:

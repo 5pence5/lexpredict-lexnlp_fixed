@@ -23,6 +23,31 @@ and signatories. Values carry their position in the text. Through the engine the
 - `capacity_source` says whether the role word gives the capacity. If it is `text` or `title`, the
   capacity was worked out, and is often wrong (see below).
 
+## Choose how to find the parties
+
+If you can run a 5 GB language model on your own machine, use `read_parties` with Gemma 4 E4B. It finds
+far more parties than the rules, and more of what it returns is right.
+
+| On 110 public contracts not used for tuning | Parties found | Right of those returned | Every party right | Needs |
+| --- | --: | --: | --: | --- |
+| `read_parties` with **Gemma 4 E4B** | 276 of 304 (91%) | 93% | 84 of 110 | 5 GB file, 6 to 8 GB of memory, 25 to 50 seconds a contract |
+| Rules plus the [contract facts model](../facts/README.md) (not published yet) | 224 of 304 (74%) | 79% | 50 of 110 | 37 MB file, under a second a contract |
+| `extract_parties`, rules alone | 172 of 304 (57%) | 86% | 48 of 110 | nothing |
+
+The labels were made by AI and no person has checked them, so this is agreement, not accuracy. The rules
+do much better on US company contracts, the kind they were written for (see below), and much worse on
+forms, templates and agreements between public bodies.
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.parties import read_parties
+
+found = read_parties(text, model=Ollama("gemma4:e4b"))  # after: ollama pull gemma4:e4b
+to_check = [party for party in found.parties if not party.rules_agree]
+```
+
+[More about this reader](#letting-a-small-model-list-the-parties), with the settings that make it twice as fast.
+
 ## Links to public registers
 
 `registers.link_party(party, [Gleif(), CompaniesHouse(key)])` looks a company up in the register of
@@ -203,17 +228,12 @@ from lexnext.extractors.parties import read_parties
 found = read_parties(text, model=Ollama("gemma4:e4b"))
 ```
 
-In `extract()`, add `ModelPartyExtractor(model)` to a registry in the place of the usual extractor. Its
-results say `parties.model`. Nothing is sent to another machine unless the model names that machine in
+To use it through `extract()`, call `register_with_model(registry, model)` from `plugin.py` in the place of
+the usual extractor ([recipe](../../../docs/recipes.md)). Its results say `parties.model`. Nothing is sent to another machine unless the model names that machine in
 `allow_send_to`. The model sees the first 14,000 and the last 4,000 characters.
 
-Gemma 4 E4B (Apache-2.0, 5 GB, 4-bit), with no training, on 110 public contracts that neither the
-rules nor the question had been tuned on:
-
-| | Parties found | Right of those returned | Every party right |
-| --- | --: | --: | --: |
-| Rules alone (1.1.0) | 172 of 304 (57%) | 86% | 48 of 110 |
-| `read_parties` with Gemma 4 | 276 of 304 (91%) | 93% | 84 of 110 |
+The scores are in the table [at the top](#choose-how-to-find-the-parties). Gemma 4 E4B is licensed under
+Apache 2.0 and was not trained further. The 110 contracts were new to the rules and to the question.
 
 It took 49 seconds a contract on four processor cores. All labels are AI-made and no person has
 checked them. The model answered once. A fault in this code first lost some of the names it gave (241
@@ -223,3 +243,26 @@ scored again.
 `party.rules_agree` says whether the rules found a party too. Of those both found, 134 of 138 were
 right, and of those only the model found, 136 of 168. So check the second kind first. Parties that
 only the rules find are left out, because few of them are right.
+
+### Faster with llama.cpp
+
+A file in another format and a helper model that guesses the next words cut the time from about 50 to 32
+seconds a contract on the same four cores. Both files are in unsloth's GGUF release of Gemma 4 E4B. On 12
+tuning contracts the setup below found 32 of 34 parties, against 31 with the slower one, so quality is about level.
+
+```sh
+llama-server -m gemma-4-E4B-it-Q4_0.gguf -md mtp-gemma-4-E4B-it.gguf --spec-type draft-mtp \
+    --spec-draft-n-max 6 --swa-full --load-mode none -t 4 -c 8192 -np 1 --jinja \
+    --reasoning-budget 0 --cache-ram 0 --port 8099
+```
+
+```python
+from lexnext.ai import OpenAICompatible
+
+model = OpenAICompatible("gemma", base_url="http://localhost:8099/v1", context_tokens=8192)
+```
+
+Those four cores have special instructions for this work (AMX). A laptop without them is two to three
+times slower. A smaller model is an option if memory is short: in another test, on 35 contracts, Qwen3.5
+4B (2.7 GB) reached a party F1 of 86 against 91 for Gemma and 69 for the rules. Models of 2 GB and less
+did no better than the rules.
