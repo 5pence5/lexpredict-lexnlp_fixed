@@ -87,20 +87,27 @@ Fields are read from the whole contract. When nothing sound is found, the model 
 `hints` goes further. It is a function that gets the question and returns the facts that bear on it, the best first:
 
 ```python
-answer = ask(text, question, model=model, hints=choose)
+from lexnext import extract
+from lexnext.graph import FactPicker
 
-if answer or answer.status == "left_blank":
+picker = FactPicker(extract(text))  # reads the contract once, for many questions
+answer = ask(text, question, model=model, hints=picker.choose)
+
+if answer.text and answer.status == "check_the_text":
+    print("Read the quotes first:", answer.text)
+elif answer.text:
     print(answer.text)
-else:
-    for fact in answer.unconfirmed:
-        print("Not confirmed:", fact.says or fact.text, fact.clause)
+for fact in answer.unconfirmed:
+    print("Not confirmed:", fact.says or fact.text, fact.clause)
 ```
+
+You can also write your own function in place of `picker.choose`.
 
 A fact needs `kind`, `start`, `end`, `text` (its words as they stand in the document), `says` (what it means, or `None`) and `clause` (or `None`). At most five are used. Their passages are read first, and the model is told what they say and that they can be wrong. It still has to point at the document, and the checks do not see the hints.
 
 When there is no firm answer, the same facts are in `answer.unconfirmed`. No model confirmed them, so say that wherever you show them. For any status but `answered` and `left_blank` they are there, also beside a doubtful answer with `check_the_text`.
 
-In a test on 100 questions about contracts, with AI judges and an earlier version set up the same way outside the library, hints did not give more right answers (47 against 48 of 75). Of the answers marked `answered`, 1 of 58 was wrong with hints and 6 of 60 without. That is a sign, not a proof.
+Do not expect more right answers from hints. An AI judge compared this version with and without them on 84 questions about contracts that were already used for tuning: 63 were handled right with hints and 62 without. Of the answers marked `answered`, 5 of 58 were wrong or made up with hints and 6 of 61 without. What you gain is the list of facts beside a doubtful or missing answer. Keep the doubtful answer too: 9 of the 14 with `check_the_text` were right.
 
 ## What is checked
 
