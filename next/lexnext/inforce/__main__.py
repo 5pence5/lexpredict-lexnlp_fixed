@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import datetime
+import io
 import json
 import sys
 from pathlib import Path
@@ -106,8 +107,10 @@ def main(arguments: list[str] | None = None) -> int:
         if isinstance(shown, bytes):
             options.output.write_bytes(shown)
         elif options.output:
-            options.output.write_text(shown, encoding="utf-8")
+            options.output.write_text(shown, encoding="utf-8", newline="")
         else:
+            if isinstance(sys.stdout, io.TextIOWrapper):  # line endings stay those of the contract
+                sys.stdout.reconfigure(encoding="utf-8", errors="replace", newline="")
             sys.stdout.write(shown)
     except (OSError, CoreError, ValueError) as error:
         sys.stderr.write(f"{error}\n")

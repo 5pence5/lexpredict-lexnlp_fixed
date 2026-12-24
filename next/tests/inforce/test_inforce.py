@@ -328,7 +328,7 @@ def test_word_file_with_odd_characters_is_still_xml() -> None:
 def files(tmp_path: Path) -> list[str]:
     out = []
     for name, text in (("c.txt", CONTRACT), ("a1.txt", FIRST), ("a2.txt", SECOND)):
-        (tmp_path / name).write_text(text, encoding="utf-8")
+        (tmp_path / name).write_text(text, encoding="utf-8", newline="")
         out.append(str(tmp_path / name))
     return out
 
@@ -344,6 +344,14 @@ def test_command_line(files: list[str], capsys: pytest.CaptureFixture[str]) -> N
     assert "From 1 March 2023" in capsys.readouterr().out
     assert main([files[0], files[1], "--date", "a1.txt=2030-01-01", "--on", "2029-01-01"]) == 0
     assert "Changes that take effect later" in capsys.readouterr().out
+
+
+def test_line_endings_of_the_contract_are_kept(files: list[str], tmp_path: Path) -> None:
+    contract = CONTRACT.replace("\n", "\r\n")
+    Path(files[0]).write_text(contract, encoding="utf-8", newline="")
+    target = tmp_path / "now.txt"
+    assert main([*files, "--on", "2023-02-01", "-o", str(target)]) == 0
+    assert target.read_bytes().decode() == contract
 
 
 @pytest.mark.parametrize("name", ["x.html", "x.json", "x.docx", "x.md", "x.txt"])
