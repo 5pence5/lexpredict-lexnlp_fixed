@@ -1,0 +1,193 @@
+# SPDX-License-Identifier: MIT
+"""Plugs the key facts of a contract into the core."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+
+from lexnext import (
+    Candidate,
+    Context,
+    DateValue,
+    DurationValue,
+    ExtractorSpec,
+    Part,
+    Registry,
+    Span,
+    TextValue,
+    TextView,
+)
+
+from .law import find_laws, is_wider
+from .term import (
+    Dated,
+    EndFind,
+    Lasting,
+    RenewalFind,
+    Times,
+    ends_a_term,
+    last_day,
+    own_lengths,
+    read_end,
+    read_notice,
+    read_renewal,
+)
+from .title import find_title
+from .values import EndValue, LawValue, RenewalValue
+
+TITLE, LAW, END, RENEWAL, NOTICE = (
+    "contract.title",
+    "contract.law",
+    "contract.end",
+    "contract.renewal",
+    "contract.renewal_notice",
+)
+
+
+class KeyFactsExtractor:
+    """Finds a contract's title, governing law, end, renewal and renewal notice."""
+
+    spec = ExtractorSpec(
+        id="keyfacts.rules",
+        version="1.0.0",
+        kinds=frozenset({TITLE, LAW, END, RENEWAL, NOTICE}),
+        locales=frozenset({"en"}),
+        layers=frozenset({"sentences"}),
+        uses=frozenset({"date", "duration"}),
+    )
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield at most one title, end, renewal and notice, and every governing law."""
+        wanted = context.wanted
+        if TITLE in wanted and (title := find_title(view.text)):
+            start, end, rule = title
+            name = " ".join(view.text[start:end].split())
+            yield Candidate(kind=TITLE, start=start, end=end, value=TextValue(name), rule_id=rule)
+        sentences = context.layer("sentences")
+        if LAW in wanted:
+            yield from _laws(view.text, sentences)
+        if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
+            yield from _term(view.text, sentences, _times(view.text, context), wanted)
+
+
+def _laws(text: str, sentences: tuple[Span, ...]) -> Iterator[Candidate]:
+    found = [(s, law) for s in sentences for law in find_laws(text, s.start, s.end)]
+    if any(law.own for _, law in found):
+        found = [(s, law) for s, law in found if law.own]
+    seen: set[LawValue] = set()
+    codes = {law.value.code for _, law in found}
+    for sentence, law in found:
+        if law.value in seen or is_wider(law.value, codes):
+            continue
+        seen.add(law.value)
+        yield Candidate(
+            kind=LAW,
+            start=sentence.start,
+            end=sentence.end,
+            value=law.value,
+            rule_id="blank" if law.value.name is None else "governs",
+            parts=(Part("place", law.start, law.end),),
+        )
+
+
+def _term(
+    text: str, sentences: tuple[Span, ...], times: Times, wanted: frozenset[str]
+) -> Iterator[Candidate]:
+    ends: list[tuple[EndFind, Span]] = []
+    renewals: list[tuple[RenewalFind, int, int]] = []
+    for index, s in enumerate(sentences):
+        if found := read_end(text, s.start, s.end, times):
+            ends.append((found, s))
+        if renews := read_renewal(text, s.start, s.end, times):
+            more = read_notice(text, s.start, s.end, times, own=True) is not None
+            renewals.append((renews, renews.score + more, index))
+    best = max(ends, key=lambda item: (item[0].score, -item[1].start), default=None)
+    if best is not None and END in wanted:
+        find, s = best
+        yield Candidate(
+            kind=END,
+            start=s.start,
+            end=s.end,
+            value=find.value,
+            rule_id="counted" if find.worked_out else find.value.outcome,
+            parts=(Part("time", *find.part),) if find.part else (),
+            attributes={
+                **({"worked_out": True} if find.worked_out else {}),
+                **({"doubt": find.doubt} if find.doubt else {}),
+            },
+        )
+    if not renewals:
+        return
+    renewal, _, index = max(renewals, key=lambda item: (item[1], -item[2]))
+    s = sentences[index]
+    if RENEWAL in wanted:
+        yield Candidate(
+            kind=RENEWAL,
+            start=s.start,
+            end=s.end,
+            value=renewal.value,
+            rule_id=renewal.value.how,
+            parts=(Part("time", *renewal.part),) if renewal.part else (),
+        )
+    if NOTICE not in wanted or renewal.value.how == "none":
+        return
+    until = best[0].value.date if best else None
+    if notice := _notice(text, sentences, index, times):
+        value, span, part = notice
+        day = last_day(until, value) if renewal.value.how == "automatic" else None
+        yield Candidate(
+            kind=NOTICE,
+            start=span.start,
+            end=span.end,
+            value=value,
+            rule_id="notice",
+            parts=(part,),
+            attributes={"last_day": day.isoformat()} if day else {},
+        )
+
+
+def _notice(
+    text: str, sentences: tuple[Span, ...], index: int, times: Times
+) -> tuple[DurationValue, Span, Part] | None:
+    """Look in the sentence of the renewal, then around it, then in the whole contract."""
+    near = range(max(0, index - 2), min(len(sentences), index + 4))
+    order = [index, *(i for i in near if i != index)]
+    order += [i for i in range(len(sentences)) if i not in near]
+    for i in order:
+        span = sentences[i]
+        if i != index and not ends_a_term(text[span.start : span.end]):
+            continue
+        if notice := read_notice(text, span.start, span.end, times, own=i == index):
+            value, start, end = notice
+            return value, span, Part("time", start, end)
+    return None
+
+
+def _times(text: str, context: Context) -> Times:
+    dates, lengths = [], []
+    made = starts = both = None
+    for e in sorted(context.results("date"), key=lambda e: e.start):
+        if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
+            dates.append(Dated(at.start, at.end, e.value))
+            if e.kind == "date.agreement":
+                made = made or e.value
+                if e.attribute("effective"):
+                    both = both or e.value
+            elif e.kind == "date.effective":
+                starts = starts or e.value
+    for d in sorted(context.results("duration"), key=lambda e: e.start):
+        if (at := context.to_view(d.span)) and (
+            d.value is None or isinstance(d.value, DurationValue)
+        ):
+            lengths.append(Lasting(at.start, at.end, d.value))
+    lengths.extend(own_lengths(text))
+    lengths.sort(key=lambda item: item.start)
+    return Times(dates, lengths, made, starts or both)
+
+
+def register(registry: Registry) -> None:
+    """Add the extractor and its values."""
+    registry.add_value("keyfacts.law", LawValue)
+    registry.add_value("keyfacts.end", EndValue)
+    registry.add_value("keyfacts.renewal", RenewalValue)
+    registry.add(KeyFactsExtractor())
