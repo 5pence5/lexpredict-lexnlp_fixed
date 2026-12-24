@@ -11,6 +11,7 @@ from typing import Final, Literal
 
 from lexnext import DurationValue
 
+from .chain import Step, find_chain
 from .term import Lasting
 from .values import ExclusivityValue, NonCompeteValue
 
@@ -68,17 +69,34 @@ _ONLY_WITH: Final = re.compile(
     r"|\bexclusively\s+(?:deal|work|supply|sell|provide|negotiate|distribute|manufacture|license|engage)\b",
     re.IGNORECASE,
 )
-_BANS: Final = (
-    r"(?:\b(?:shall|will|may|must|agrees?|covenants?|undertakes?|promises?|prohibited|warrants?)\b[^.;]{0,60}?\bnot\b|\bneither\b|\bnor\b|"
-    r"\bno\s+(?:participant|party|member|partner)\b|\bcannot\b|\bprohibited\s+from\b|\brefrain\s+from\b|\bhas\s+not\s+granted\b)"
-)
-_OTHERS: Final = re.compile(
-    rf"{_BANS}[^.;]{{0,260}}?\b(?:appoint\w*|grant\w*|licen[cs]\w+|engage\w*|enter\w*\s+into|endorse\w*|authori[sz]e|solicit|sell|offer|supply|provide|deliver|negotiate|contract\s+with|work|participat\w+|deal\w*)\b"
-    r"[^.;]{0,200}?\b(?:any\s+other\s+(?:\w+,?\s+(?:or\s+)?){0,3}?(?:part(?:y|ies)|persons?|entit(?:y|ies)|compan(?:y|ies)|firms?|vendors?|sponsors?|distributors?|licensees?|agents?|dealers?|providers?|suppliers?|customers?|"
-    r"franchisees?|endorsements?|brands?|products?|sources?|(?:joint\s+venture|marketing|sponsorship|distribution|endorsement|similar|such)(?:\W+\w+){0,2}?\s+agreements?)|any\s+third[\s-]+part(?:y|ies)|"
-    r"(?:anyone|anybody|entity|person|party|sponsor|company|source|(?:franchises?|licen[cs]es?|rights?)\b[^.;]{0,80}?)\s+other\s+than|to\s+others)\b(?!['’])"
-    rf"|{_BANS}[^.;]{{0,160}}?\bendors\w+\b[^.;]{{0,120}}?\bany\s+other\b",
+_BANS: Final = re.compile(
+    r"\b(?:(?:shall|will|may|must|agrees?|covenants?|undertakes?|promises?|prohibited|warrants?)\b"
+    r"[^.;]{0,60}?\bnot|neither|nor|no\s+(?:participant|party|member|partner)|cannot|"
+    r"prohibited\s+from|refrain\s+from|has\s+not\s+granted)\b",
     re.IGNORECASE,
+)
+_STOP: Final = re.compile(r"[.;]")
+_DEALS: Final = re.compile(
+    r"\b(?:appoint\w*|grant\w*|licen[cs]\w+|engage\w*|enter\w*\s+into|endorse\w*|authori[sz]e|"
+    r"solicit|sell|offer|supply|provide|deliver|negotiate|contract\s+with|work|participat\w+|"
+    r"deal\w*)\b",
+    re.IGNORECASE,
+)
+_ANYBODY_ELSE: Final = re.compile(
+    r"\b(?:any\s+other\s+(?:\w+,?\s+(?:or\s+)?){0,3}?(?:part(?:y|ies)|persons?|entit(?:y|ies)|"
+    r"compan(?:y|ies)|firms?|vendors?|sponsors?|distributors?|licensees?|agents?|dealers?|"
+    r"providers?|suppliers?|customers?|franchisees?|endorsements?|brands?|products?|sources?|"
+    r"(?:joint\s+venture|marketing|sponsorship|distribution|endorsement|similar|such)"
+    r"(?:\W+\w+){0,2}?\s+agreements?)|any\s+third[\s-]+part(?:y|ies)|"
+    r"(?:anyone|anybody|entity|person|party|sponsor|company|source|"
+    r"(?:franchises?|licen[cs]es?|rights?)\b[^.;]{0,80}?)\s+other\s+than|to\s+others)\b(?!['’])",
+    re.IGNORECASE,
+)
+_OTHERS: Final = (Step(_BANS), Step(_DEALS, 260, _STOP), Step(_ANYBODY_ELSE, 200, _STOP))
+_ENDORSES: Final = (
+    Step(_BANS),
+    Step(re.compile(r"\bendors\w+\b", re.IGNORECASE), 160, _STOP),
+    Step(re.compile(r"\bany\s+other\b", re.IGNORECASE), 120, _STOP),
 )
 # Other clauses also forbid things with third parties
 _NOT_OTHERS: Final = re.compile(
@@ -135,9 +153,9 @@ def find_exclusivity(text: str, start: int, end: int) -> ExclusivityFind | None:
         return ExclusivityFind(ExclusivityValue("rights"), found.start(), found.end())
     if found := _ONLY_WITH.search(text, start, end):
         return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
-    found = _OTHERS.search(text, start, end)
-    if found and not _NOT_OTHERS.search(text, found.start(), min(end, found.end() + 60)):
-        return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
+    run = find_chain(text, start, end, _OTHERS) or find_chain(text, start, end, _ENDORSES)
+    if run and not _NOT_OTHERS.search(text, run[0], min(end, run[1] + 60)):
+        return ExclusivityFind(ExclusivityValue("others"), *run)
     return None
 
 
@@ -151,15 +169,53 @@ _DOES: Final = (
     r"offer\w*|provid\w+|render\w*|endors\w+|represent\w*|work\w*|invest\w*|assist\w*|commerciali[sz]\w+|deal\w*|handl\w+|have\s+(?:\w+\s+){0,6}?interest|"
     r"be\s+(?:\w+\s+){0,4}?(?:employed|engaged|involved|connected|interested)|enter\w*|advertis\w+|obtain\w*|solicit\w*|divert\w*|drive|serve|cooperate\w*|permit\w*|perform\w*|commence|join|control|establish|act)"
 )
-_NO_COMPETING: Final = re.compile(
-    rf"{_BANS}[^.;]{{0,420}}?\b{_DOES}\b[^;]{{0,420}}?\b{_RIVAL}"
+_OWNS_OR_WORKS: Final = re.compile(
+    r"\b(?:directly\s+or\s+indirectly|directly,?\s+or|either\s+directly|"
+    r"on\s+(?:his|her|its|their)\s+own|in\s+any\s+(?:manner|capacity|way)|own|engage|participate|"
+    r"be\s+employed)\b",
+    re.IGNORECASE,
+)
+_COMPETING: Final = re.compile(
+    r"\b(?:compet(?:e|es|ing|itive|itors?|ition\s+with)|Restricted\s+Business|Competing\s+Business)\b"
+    r"(?!\s+(?:advantage|harm|injury|position|bid\w*|information))",
+    re.IGNORECASE,
+)
+_NO_COMPETING: Final = (
+    (
+        Step(_BANS),
+        Step(re.compile(rf"\b{_DOES}\b", re.IGNORECASE), 420, _STOP),
+        Step(re.compile(rf"\b{_RIVAL}", re.IGNORECASE), 420, re.compile(";")),
+    ),
     # A list may stand between the ban and the rival business
-    rf"|{_BANS}[^.;]{{0,300}}?\b(?:directly\s+or\s+indirectly|directly,?\s+or|either\s+directly|on\s+(?:his|her|its|their)\s+own|in\s+any\s+(?:manner|capacity|way)|own|engage|participate|be\s+employed)\b"
-    r"(?:[^.]|\.(?=\w)){0,1500}?\b(?:compet(?:e|es|ing|itive|itors?|ition\s+with)|Restricted\s+Business|Competing\s+Business)\b(?!\s+(?:advantage|harm|injury|position|bid\w*|information))"
+    (
+        Step(_BANS),
+        Step(_OWNS_OR_WORKS, 300, _STOP),
+        Step(_COMPETING, 1500, re.compile(r"\.(?!\w)")),
+    ),
     # "will not, directly or indirectly, own or be employed by any business that sells steel"
-    rf"|{_BANS}(?:[^.;]|\.(?=\w)){{0,400}}?\b(?:in)?directly\b(?:[^.;]|\.(?=\w)){{0,600}}?\b(?:engaged?|employed|own|participate|interest|serve|render|assist)\b"
-    r"(?:[^.;]|\.(?=\w)){0,400}?\b(?:(?:business(?:es)?|enterprise|activity)\s+(?:that|which|of|involving|engaged|similar)|(?-i:(?:the|Similar|Restricted|Competitive)\s+Business))\b"
-    r"|\b(?:shall|will|may)\s+not\s+(?:\w+\s+){0,3}?compete\b"
+    (
+        Step(_BANS),
+        Step(re.compile(r"\b(?:in)?directly\b", re.IGNORECASE), 400),
+        Step(
+            re.compile(
+                r"\b(?:engaged?|employed|own|participate|interest|serve|render|assist)\b",
+                re.IGNORECASE,
+            ),
+            600,
+        ),
+        Step(
+            re.compile(
+                r"\b(?:(?:business(?:es)?|enterprise|activity)\s+"
+                r"(?:that|which|of|involving|engaged|similar)|"
+                r"(?-i:(?:the|Similar|Restricted|Competitive)\s+Business))\b",
+                re.IGNORECASE,
+            ),
+            400,
+        ),
+    ),
+)
+_COVENANT: Final = re.compile(
+    r"\b(?:shall|will|may)\s+not\s+(?:\w+\s+){0,3}?compete\b"
     r"|\b(?:covenants?|duty|agree(?:s|ment)?|obligations?|undertak\w+)\s+not\s+to\s+compete\b"
     r"|\bnon-?\s?compet(?:e|ition)\s+(?:covenants?|obligations?|restrictions?|period)\b",
     re.IGNORECASE,
@@ -202,6 +258,18 @@ _BOTH: Final = re.compile(
 _NEAR: Final = 200
 
 
+def _find_ban(text: str, start: int, end: int) -> tuple[int, int] | None:
+    runs = [run for steps in _NO_COMPETING if (run := find_chain(text, start, end, steps))]
+    if plain := _COVENANT.search(text, start, end):
+        runs.append(plain.span())
+    if runs:
+        return min(runs)
+    trade = _NO_TRADING.search(text, start, end)
+    if trade and not _OWN_GOODS.search(text, trade.start(), min(end, trade.end() + 80)):
+        return trade.span()
+    return None
+
+
 def find_non_compete(
     text: str, start: int, end: int, lengths: Sequence[Lasting]
 ) -> NonCompeteFind | None:
@@ -209,25 +277,19 @@ def find_non_compete(
     end = min(end, start + _LONGEST)
     if _is_heading(text, start, end):
         return None
-    ban = _NO_COMPETING.search(text, start, end)
-    if ban is None:
-        ban = _NO_TRADING.search(text, start, end)
-        if ban and _OWN_GOODS.search(text, ban.start(), min(end, ban.end() + 80)):
-            return None
+    ban = _find_ban(text, start, end)
     if ban is None or _NOT_COMPETING.search(
-        text, max(start, ban.start() - 60), min(ban.end(), ban.start() + _NEAR)
+        text, max(start, ban[0] - 60), min(ban[1], ban[0] + _NEAR)
     ):
         return None
-    low, high = max(start, ban.start() - 320), min(end, ban.end() + 320)
+    low, high = max(start, ban[0] - 320), min(end, ban[1] + 320)
     after = _AFTER_END.search(text, low, high) is not None
     lasts = _lasts(lengths, text, low, high)
     scope: Literal["both", "one"] = (
-        "both" if _BOTH.search(text, max(start, ban.start() - 60), ban.start() + 60) else "one"
+        "both" if _BOTH.search(text, max(start, ban[0] - 60), ban[0] + 60) else "one"
     )
     value = NonCompeteValue(scope, after, lasts.value if lasts else None)
-    return NonCompeteFind(
-        value, ban.start(), ban.end(), (lasts.start, lasts.end) if lasts else None
-    )
+    return NonCompeteFind(value, ban[0], ban[1], (lasts.start, lasts.end) if lasts else None)
 
 
 _FOR: Final = re.compile(r"\b(?:for|within|during|period|until|and)\b[^.;]{0,40}$", re.IGNORECASE)
