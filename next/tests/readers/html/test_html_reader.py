@@ -141,6 +141,18 @@ def test_the_wrapper_of_an_edgar_file_is_left_out() -> None:
     assert d.text == "Lease"
 
 
+def test_a_filing_in_plain_text_keeps_its_lines() -> None:
+    d = read(
+        "<DOCUMENT>\n<TEXT>\n<PAGE>\n   1.  Rent\n\nPay A &amp; B\n$5.\n\n<TABLE>\n<CAPTION>\n"
+        " Year\n<S>      <C>\n 2001     $5\n</TABLE>\n</TEXT>"
+    )
+    assert "   1.  Rent\n\nPay A & B\n$5." in f"\n{d.text}"
+    assert " 2001     $5" in d.text
+    assert "<" not in d.text
+    assert "Pay A & B\n$5." in [d.text[b.start : b.end] for b in d.blocks]
+    assert not d.annotations
+
+
 def test_sources(tmp_path: Path) -> None:
     file = tmp_path / "lease.HTM"
     file.write_bytes(b"<p>Lease")

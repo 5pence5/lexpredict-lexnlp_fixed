@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import codecs
+import html
 import re
 from pathlib import Path
 from typing import BinaryIO, Final
@@ -26,6 +27,12 @@ _MESSAGES: Final = {
 _LOOKS: Final = ("bold", "italic", "underline", "double_underline", "strike")
 _CHARSET: Final = re.compile(rb"(?i)<meta[^>]{0,200}?charset\s{0,9}=\s{0,9}[\"']?([\w:.-]{1,40})")
 _WRAPPER: Final = re.compile(rb"\s{0,99}(?:-----BEGIN|<(?:SEC-DOCUMENT|DOCUMENT)>)")
+_MARKUP: Final = re.compile(
+    r"(?i)<(?:!doctype\s|(?:html|head|body|title|meta|p|div|br|hr|h[1-6]|font|span|pre|center"
+    r"|t[dr]|[uo]l|li|b|i|u|strike|del|ins|em|strong|script|style|a)(?:\s[^<>]*)?/?>)"
+)
+_EDGAR_TAG: Final = re.compile(r"(?i)</?(?:page|table|caption|s|c|fn|f\d+)>")
+_PARAGRAPH: Final = re.compile(r"\S[^\n]*(?:\n[^\S\n]*\S[^\n]*)*")
 _SPACE: Final = re.compile(r"[ \t\r\n\f\xa0]+")
 _ODD: Final = re.compile("[\0\x01-\x08\x0b\x0e-\x1f\u00ad]")
 _GLUED: Final = ("$", "€", "£", "¥", "(")  # tables keep the sign of an amount in its own cell
@@ -68,6 +75,8 @@ def read_html(source: Source, *, encoding: str | None = None) -> Document:
         raise _too_large()
     codes: set[str] = set()
     text = _decode(_unwrapped(data), encoding, codes)
+    if not _MARKUP.search(text):
+        return _plain(text, name, codes)
     parser = PageParser()
     parser.feed(text)
     parser.close()
@@ -88,6 +97,24 @@ def read_html(source: Source, *, encoding: str | None = None) -> Document:
         issues=tuple(Issue(code, _MESSAGES[code]) for code in sorted(codes)),
         metadata=(("title", title),) if title else (),
     )
+
+
+def _plain(text: str, name: str | None, codes: set[str]) -> Document:
+    """Read a filing that is plain text: its line ends are part of it, as in a text file."""
+    text = (
+        _ODD.sub("", html.unescape(_EDGAR_TAG.sub("", text)))
+        .replace("\r\n", "\n")
+        .replace("\r", "\n")
+    )
+    text = "\n".join(line.rstrip() for line in text.split("\n")).strip("\n")
+    if not text:
+        codes.add("html.no_text")
+    blocks = tuple(
+        Block(f"html:p{n}", "paragraph", m.start(), m.end())
+        for n, m in enumerate(_PARAGRAPH.finditer(text), 1)
+    )
+    issues = tuple(Issue(code, _MESSAGES[code]) for code in sorted(codes))
+    return Document(text, name, blocks=blocks, issues=issues)
 
 
 def _too_large() -> HtmlReadError:
