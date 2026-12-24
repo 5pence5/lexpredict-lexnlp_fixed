@@ -18,6 +18,7 @@ from typing import Any
 import pytest
 
 import lexnext
+from lexnext.scanning import Scanner
 
 _CHARS = [chr(i) for i in range(0x3000)]
 _CLASSES = {
@@ -89,6 +90,8 @@ def _patterns() -> Iterator[tuple[str, re.Pattern[str]]]:
         except ImportError:
             continue  # it needs an extra that is not installed
         for name, value in vars(sys.modules[module.__name__]).items():
+            if isinstance(value, Scanner):
+                value = value.compiled  # noqa: PLW2901
             if isinstance(value, re.Pattern) and isinstance(value.pattern, str):
                 yield f"{info.name}.{name}", value
 

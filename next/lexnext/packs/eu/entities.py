@@ -13,6 +13,7 @@ from importlib.resources import files
 from typing import Any, Final
 
 from lexnext import IdentifierValue
+from lexnext.scanning import AnyPattern, Scanner
 
 from .checks import CHECKS
 from .rules import MACRO, Later, Names, Rules, any_of, expand, fold, rules
@@ -133,7 +134,7 @@ class CompanyReader:
         self._adjacent = data.get("comma_before_form", True)
 
     @staticmethod
-    def _intro(words: list[str], name: str) -> re.Pattern[str] | None:
+    def _intro(words: list[str], name: str) -> AnyPattern | None:
         return re.compile(rf"(?<![\w-])(?i:{any_of(words)}){name}") if words else None
 
     def find(self, text: str) -> list[Company]:
@@ -313,7 +314,7 @@ class CompanyReader:
                     found.append(Company(match.start(), end, name, short, elf, "form.before"))
         return found
 
-    def _by_word(self, text: str, pattern: re.Pattern[str]) -> Iterator[Company]:
+    def _by_word(self, text: str, pattern: AnyPattern) -> Iterator[Company]:
         """Find names after a word such as "company"."""
         known: list[str] = []
         for match in pattern.finditer(text):
@@ -650,7 +651,7 @@ class _Labels:
         }
         heads = "".join(re.escape(c) for h in by_head for c in sorted({h, h.upper()[:1]}))
         self._scan = (
-            re.compile(r"(?<!\w)\S" if self._unknown else rf"(?<!\w)[{heads}]") if labels else None
+            Scanner(r"(?<!\w)\S" if self._unknown else rf"(?<!\w)[{heads}]") if labels else None
         )
 
     def find(self, text: str) -> dict[str, list[int]]:
@@ -716,13 +717,13 @@ def _syntax(pattern: str) -> Iterator[tuple[int, str]]:
             yield match.start(), match[1]
 
 
-def _labelled(pattern: re.Pattern[str], text: str, starts: list[int]) -> Iterator[re.Match[str]]:
+def _labelled(pattern: AnyPattern, text: str, starts: list[int]) -> Iterator[re.Match[str]]:
     for start in starts:
         if match := pattern.match(text, start):
             yield match
 
 
-def _alone(pattern: re.Pattern[str], text: str) -> Iterator[re.Match[str]]:
+def _alone(pattern: AnyPattern, text: str) -> Iterator[re.Match[str]]:
     """Find numbers that stand at the start of a word.
 
     That is checked here and not in the pattern: a pattern that opens with plain

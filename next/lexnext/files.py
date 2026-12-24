@@ -18,6 +18,8 @@ ROOT_PACKAGE: Final = __name__.split(".", maxsplit=1)[0]
 READERS: Final = {
     ".docx": ("word", "read_docx"),
     ".pdf": ("pdf", "read_pdf"),
+    ".html": ("html", "read_html"),
+    ".htm": ("html", "read_html"),
 }
 _SAVE_AS: Final = "; open it in a word processor and save it as .docx"
 _ADVICE: Final = dict.fromkeys((".doc", ".rtf", ".odt", ".pages"), _SAVE_AS)
@@ -39,7 +41,7 @@ def _find_reader(name: str) -> bool:
 
 
 def open_document(path: str | Path, *, encoding: str = "utf-8") -> Document:
-    """Read a text, Word or PDF file. The path becomes the document's ``source_id``.
+    """Read a text, Word, PDF or HTML file. The path becomes the document's ``source_id``.
 
     Line endings are kept, so positions match the file.
 

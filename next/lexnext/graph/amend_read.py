@@ -23,6 +23,8 @@ from dataclasses import dataclass, field, replace
 from itertools import pairwise
 from typing import Literal
 
+from .marked import Marks
+
 type Range = tuple[int, int]
 type Op = Literal[
     "replace_clause",
@@ -71,6 +73,7 @@ class Amendment:
     instructions: tuple[Instruction, ...] = ()
     parties: tuple[str, ...] = ()  # names and short names given in the opening
     range: Range = (0, 0)  # the part of the text this amendment takes up
+    marks: Marks = field(default_factory=Marks)  # what is struck out or underlined in the text
 
 
 # --------------------------------------------------------------------- dates
@@ -4319,6 +4322,107 @@ def _with_attachments(
     return tuple(out)
 
 
+_BY_MARKS = re.compile(
+    r"\b(?:stricken|struck|strike(?:n|out|[- ]?through)|(?:double[- ]?)?under(?:lined|scored?)"
+    r"|(?:red|black)lined?|marked)\b(?:[^.;:()]{0,40}?)\b(?:text|language|words?|copy|pages|version"
+    r"|provisions|changes|typeface)\b|\bstrike[- ]?through\b|\b(?:lined|crossed)[- ]out\b",
+    re.IGNORECASE,
+)
+_IS_CHANGED = re.compile(r"\b(?:amended|modified|restated|amend|modify)\b", re.IGNORECASE)
+_COPY_NAMED = re.compile(
+    rf"\b(?i:{_NAMED})\s+(?:{_NAME_LABEL})|\battached\s+(?:hereto|to\s+this)\b|\bset\s+forth\s+below\b"
+)
+_SIGNATURE = re.compile(r"(?m)^\W{0,5}(?:By|Name|Title)\s*:[^\n]*$")
+_BEHIND_MARKS, _AHEAD_OF_MARKS = 1200, 1500
+_FEWEST_MARKS = 3
+_TAKEN = "\ue001"  # stands for one character of a copy that was already read
+_NEARLY_ALL = 0.9
+
+
+def _marked_copies(text: str, marks: Marks) -> list[Instruction]:
+    """Find the copies that show the changes by striking words out and underlining others."""
+    out: list[Instruction] = []
+    at = 0
+    while marks and (said := _BY_MARKS.search(text, at)):
+        found = _marked_copy(text, marks, said, out[-1].new if out else None)
+        at = said.end()
+        if found is not None and found.new:
+            out.append(found)
+            at = found.new[1]
+    return out
+
+
+def _marked_copy(
+    text: str, marks: Marks, said: re.Match[str], last: Range | None
+) -> Instruction | None:
+    """Read "amended to delete the stricken text ... as set forth in Exhibit A"."""
+    floor = max(last[1] if last else 0, said.start() - _BEHIND_MARKS)
+    changed = [m.start() for m in _IS_CHANGED.finditer(text, floor, said.start())]
+    if not changed:
+        return None
+    begin = max(floor, text.rfind("\n\n", 0, changed[-1]) + 2)
+    named = _COPY_NAMED.search(text, said.end(), said.end() + _AHEAD_OF_MARKS)
+    named = named or _COPY_NAMED.search(text, changed[-1], said.start())
+    if named is None:
+        return None
+    end = max(named.end(), said.end())
+    paragraph = text.find("\n\n", end)
+    body = paragraph if paragraph >= 0 else end
+    total = marks.count(body, len(text))
+    if total < _FEWEST_MARKS:
+        return None
+
+    def holds_the_marks(at: int) -> bool:
+        return marks.count(at, len(text)) >= _NEARLY_ALL * total
+
+    labels = {x.casefold() for x in labels_in(named[0]) if _NAMED_LABEL.match(x)}
+    starts = [
+        m.end()
+        for m in _ATTACHMENT_LINE.finditer(text, body)
+        if f"{_stem(m['kind'])} {normal_label(m['label'])}".casefold() in labels
+    ]
+    starts = [at for at in starts if holds_the_marks(at)] or [
+        m.end() for m in _SIGNATURE.finditer(text, body) if holds_the_marks(m.end())
+    ]
+    start = starts[-1] if starts else body
+    while start < len(text) and text[start].isspace():
+        start += 1
+    others = {x.casefold() for x in labels_in(text[begin:start]) if _NAMED_LABEL.match(x)} - labels
+    stop = next(
+        (
+            m.start()
+            for m in _ATTACHMENT_LINE.finditer(text, marks.last + 1)
+            if f"{_stem(m['kind'])} {normal_label(m['label'])}".casefold() in others
+        ),
+        len(text),
+    )
+    return Instruction(
+        op="restate_agreement",
+        range=(begin, _strip_end(text, begin, end)),
+        new=(start, _strip_space(text, start, stop)),
+        attached=True,
+        confidence=0.8,
+        rule="marked_copy",
+    )
+
+
+def _with_marked_copies(
+    copies: Sequence[Instruction], within: Range, marks: Marks, found: tuple[Instruction, ...]
+) -> tuple[Instruction, ...]:
+    here = [i for i in copies if within[0] <= i.range[0] < within[1]]
+    out = [
+        replace(i, rule="marked_copy")
+        if i.op == "restate_agreement"
+        and i.attached
+        and i.new
+        and marks.count(*i.new) >= _FEWEST_MARKS
+        else i
+        for i in found
+        if not any(i.range[0] < c.range[1] and c.range[0] < i.range[1] for c in here)
+    ]
+    return tuple(sorted([*out, *here], key=lambda i: i.range))
+
+
 def _end_of_copy(text: str, stop: int, end: int, body: str, own: str) -> int:
     """Find where an attached contract ends: its own schedules are a part of it.
 
@@ -4340,7 +4444,11 @@ def _strip_space(text: str, start: int, end: int) -> int:
 
 
 def _instructions(
-    text: str, start: int, end: int, base_title: str | None = None, base: Range | None = None
+    text: str,
+    start: int,
+    end: int,
+    base_title: str | None = None,
+    base: Range | None = None,
 ) -> tuple[Instruction, ...]:
     restated = _restated(text, start, end)
     if restated is not None:
@@ -4364,10 +4472,22 @@ def _instructions(
 # -------------------------------------------------------------- entry points
 
 
-def read_amendments(text: str) -> tuple[Amendment, ...]:
-    """Every amendment in the text, in order, each with its own dates and instructions."""
+def read_amendments(text: str, marks: Marks | None = None) -> tuple[Amendment, ...]:
+    """Every amendment in the text, in order, each with its own dates and instructions.
+
+    ``marks`` tells which words were struck out or underlined: see ``without_struck``.
+    """
+    marks = marks or Marks()
+    copies = _marked_copies(text, marks)
+    for i in copies:  # a copy of the contract has nothing to say about the amendment
+        if i.new:
+            text = text[: i.new[0]] + _TAKEN * (i.new[1] - i.new[0]) + text[i.new[1] :]
+    parts = _parts(text)
+    first = min((i.range[0] for i in copies), default=len(text))
+    if first < parts[0][0]:
+        parts.insert(0, (0, parts[0][0]))
     out: list[Amendment] = []
-    for start, end in _parts(text):
+    for start, end in parts:
         own = _opening_date(text, start, end)
         said = text[: own[0]] + " " * (own[1] - own[0]) + text[own[1] :] if own else text
         title, date, span = _base(said, start, end)
@@ -4378,13 +4498,27 @@ def read_amendments(text: str) -> tuple[Amendment, ...]:
                 base_range=span,
                 effective_date=_effective(text, start, end, span),
                 keeps_rest=_keeps(text, start, end),
-                instructions=_with_attachments(
-                    text, end, _instructions(text, start, end, title, span)
+                instructions=_with_marked_copies(
+                    copies,
+                    (start, end),
+                    marks,
+                    _with_attachments(text, end, _instructions(text, start, end, title, span)),
                 ),
                 parties=_party_names(text, start, end),
                 range=(start, end),
+                marks=marks,
             )
         )
+    if marks.count(0, len(text)) >= _FEWEST_MARKS and not any(a.instructions for a in out):
+        only = Instruction(  # the copy was filed without the amendment that it belongs to
+            op="restate_agreement",
+            range=(0, _strip_space(text, 0, min(len(text), 200))),
+            new=(0, len(text)),
+            attached=True,
+            confidence=0.5,
+            rule="marked_copy",
+        )
+        out[0] = replace(out[0], instructions=(only,))
     return tuple(out)
 
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from functools import lru_cache
 from typing import Final
 
 _WORD: Final = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
@@ -215,6 +216,7 @@ STOP: Final = frozenset(
 )
 
 
+@lru_cache(maxsize=4096)
 def stem(word: str) -> str:
     """Return a rough stem: enough to join "delivers", "delivery" and "delivered"."""
     word = word.lower()

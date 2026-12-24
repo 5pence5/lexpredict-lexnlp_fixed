@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
+import gc
 import json
 from dataclasses import replace
 from functools import partial
 
 import pytest
 
+import lexnext
 from lexnext.graph import (
     Amount,
     ContractGraph,
@@ -15,6 +17,7 @@ from lexnext.graph import (
     Term,
     ask,
     build_graph,
+    facts_from_result,
     to_markdown,
 )
 from tests.clock import least_seconds
@@ -1440,3 +1443,31 @@ def test_a_date_near_a_definition_is_not_always_its_meaning(meaning, name, times
 def test_a_right_used_against_a_party_is_not_owed_to_it(said, kind, linked):
     facts = contract(f"{said}.", [duty("n", said, "Orla", kind=kind, counterparties=["Pike"])])
     assert (("n", "p") in links(build_graph(facts), "owed_to")) is linked
+
+
+def test_many_duties_and_failures_take_time_in_line_with_their_number():
+    def built(count: int) -> float:
+        parts = []
+        for i in range(count):
+            act = f"deliver the widget{chr(97 + i % 26)}{chr(97 + i // 26 % 26)}s"
+            one, other = ("Supplier", "Customer") if i % 2 else ("Customer", "Supplier")
+            parts.append(
+                f"{i + 1}. Duty. The {one} shall {act}. If the {one} fails to {act}, "
+                f"the {other} may terminate this Agreement.\n\n"
+            )
+        lead = 'Between Acme Limited (the "Supplier") and Beta Limited (the "Customer").\n\n'
+        found = lexnext.extract(lead + "".join(parts), locale="en-GB")
+        facts = facts_from_result(found)
+        times = []
+        gc.disable()  # it falls into some runs and not into others
+        try:
+            for _ in range(3):
+                start = time.process_time()
+                build_graph(facts)
+                times.append(time.process_time() - start)
+        finally:
+            gc.enable()
+        return min(times)
+
+    built(20)
+    assert built(600) < 12 * built(100)  # six times as many; the square would be 36 times

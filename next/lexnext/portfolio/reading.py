@@ -27,9 +27,13 @@ from lexnext.extractors.keyfacts import (
     AuditValue,
     EndValue,
     ExclusivityValue,
+    FirstRefusalValue,
+    InsuranceValue,
     LawValue,
     LiabilityExclusion,
     NonCompeteValue,
+    NonSolicitValue,
+    OwnershipValue,
     RenewalValue,
 )
 from lexnext.extractors.money import MoneyTerm
@@ -61,11 +65,16 @@ KINDS: Final = (
     "contract.exclusivity",
     "contract.non_compete",
     "contract.audit",
+    "contract.insurance",
+    "contract.ip_ownership",
+    "contract.first_refusal",
+    "contract.non_solicit",
+    "contract.warranty_period",
     "liability.exclusion",
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 5
+READING_VERSION: Final = 6
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -157,6 +166,11 @@ class _Reader:
             "compete": self._rules("contract.non_compete", _ban, _OFTEN_WRONG),
             "audit": self._rules("contract.audit", _audit),
             "excluded": self._rules("liability.exclusion", _exclusion),
+            "insurance": self._rules("contract.insurance", _insurance),
+            "ownership": self._rules("contract.ip_ownership", _ownership, _OFTEN_WRONG),
+            "refusal": self._rules("contract.first_refusal", _refusal),
+            "solicit": self._rules("contract.non_solicit", _solicit),
+            "warranty": self._rules("contract.warranty_period", _warranty, _OFTEN_WRONG),
             "payment": self.payment(),
             "cap": self.cap(),
             **self.amounts(),
@@ -673,6 +687,23 @@ def show_length(value: DurationValue) -> str:
 # The people who marked the test contracts saw no such rule in many of these places.
 _OFTEN_WRONG: Final = "this is often found where there is no such promise; read the quote"
 _SIDES: Final = {"both": "Both sides", "one": "One side"}
+_OWNED: Final = {
+    "assigned": "Passes at once",
+    "promised": "Must be passed on later",
+    "for_hire": "Work made for hire",
+    "owned": "Says whose it is",
+}
+_FIRST: Final = {
+    "refusal": "Right of first refusal",
+    "offer": "Must be offered first",
+    "negotiation": "Right to negotiate first",
+    "match": "Right to match an offer",
+}
+_POLICIES: Final = {
+    "employers_liability": "employers' liability",
+    "workers_compensation": "workers' compensation",
+    "directors": "directors and officers",
+}
 _PASSING: Final = {"consent": "only with consent", "free": "freely", "barred": "not allowed"}
 _CONTROL: Final = {
     "allowed": ", a sale of the business is allowed",
@@ -703,9 +734,42 @@ def _exclusivity(value: object) -> str | None:
 def _ban(value: object) -> str | None:
     if not isinstance(value, NonCompeteValue):
         return None
-    length = f", {show_length(value.length)}" if value.length else ""
-    after = (" after the end" if length else ", also after the end") if value.after_end else ""
-    return f"{_SIDES[value.scope]}{length}{after}"
+    return f"{_SIDES[value.scope]}{_lasting(value)}"
+
+
+def _lasting(ban: NonCompeteValue | NonSolicitValue) -> str:
+    length = f", {show_length(ban.length)}" if ban.length else ""
+    after = (" after the end" if length else ", also after the end") if ban.after_end else ""
+    return f"{length}{after}"
+
+
+def _solicit(value: object) -> str | None:
+    if not isinstance(value, NonSolicitValue):
+        return None
+    whom = f", {' and '.join(value.whom)}" if value.whom else ""
+    return f"{_SIDES[value.scope]}{whom}{_lasting(value)}"
+
+
+def _insurance(value: object) -> str | None:
+    if not isinstance(value, InsuranceValue):
+        return None
+    kinds = "".join(f", {_POLICIES.get(kind, kind.replace('_', ' '))}" for kind in value.covers)
+    named = ", somebody else named on the policy" if value.additional_insured else ""
+    return f"{_SIDES[value.scope]}{kinds}{named}"
+
+
+def _ownership(value: object) -> str | None:
+    return _OWNED[value.how] if isinstance(value, OwnershipValue) else None
+
+
+def _refusal(value: object) -> str | None:
+    if not isinstance(value, FirstRefusalValue):
+        return None
+    return f"{_FIRST[value.form]}{f', {show_length(value.length)}' if value.length else ''}"
+
+
+def _warranty(value: object) -> str | None:
+    return show_length(value) if isinstance(value, DurationValue) else None
 
 
 def _audit(value: object) -> str | None:

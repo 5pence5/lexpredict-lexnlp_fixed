@@ -9,6 +9,7 @@ from itertools import pairwise
 from typing import Final
 
 from lexnext.core.values import DateValue
+from lexnext.scanning import Scanner
 
 from .quantities import COUNT, RESTATED, YEAR_WORDS, read_count, read_year
 
@@ -111,7 +112,7 @@ _DATE: Final = re.compile(
     rf")(?![^\W_]|/)"
 )
 # "Date: 4.5.20". Elsewhere such a number is a clause.
-_DOTTED: Final = re.compile(
+_DOTTED: Final = Scanner(
     r"\b(?i:dated?|signed|agreement|contract)(?:\s+(?:on|of\s+signature))?[^\S\n]*[:-]?[^\S\n]*"
     r"(?P<d>\d{1,2})\.(?P<m>\d{1,2})\.(?P<y>\d\d)(?![\w.])(?=\.?\s|,|$)"
 )
