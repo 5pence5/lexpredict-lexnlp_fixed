@@ -29,6 +29,11 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `contract.exclusivity` | A promise that somebody is the only supplier, buyer or licensee | `keyfacts.exclusivity` |
 | `contract.non_compete` | A ban on competing | `keyfacts.non_compete` |
 | `contract.audit` | A right to look at the other side's records or premises | `keyfacts.audit` |
+| `contract.insurance` | What insurance somebody must hold | `keyfacts.insurance` |
+| `contract.ip_ownership` | Who gets the inventions and works that somebody makes | `keyfacts.ownership` |
+| `contract.first_refusal` | A right to be asked first, or to match an offer | `keyfacts.first_refusal` |
+| `contract.non_solicit` | A ban on hiring away staff or taking customers | `keyfacts.non_solicit` |
+| `contract.warranty_period` | How long goods, software or work are under warranty | `DurationValue` |
 | `liability.exclusion` | Types of loss that cannot be claimed, without an amount. A limit with an amount is `payment.cap` | `keyfacts.exclusion` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
