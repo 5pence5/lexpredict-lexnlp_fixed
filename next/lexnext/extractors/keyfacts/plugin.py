@@ -20,9 +20,13 @@ from lexnext import (
 
 from .audit import find_audit
 from .exclusive import find_exclusivity, find_non_compete
+from .insurance import find_insurance
 from .law import find_laws, is_wider
 from .liability import find_exclusion
+from .ownership import find_ownership
+from .refusal import find_first_refusal
 from .rights import find_assignment, find_termination
+from .solicit import find_non_solicit
 from .term import (
     Dated,
     EndFind,
@@ -42,12 +46,17 @@ from .values import (
     AuditValue,
     EndValue,
     ExclusivityValue,
+    FirstRefusalValue,
+    InsuranceValue,
     LawValue,
     LiabilityExclusion,
     NonCompeteValue,
+    NonSolicitValue,
+    OwnershipValue,
     RenewalValue,
     TerminationValue,
 )
+from .warranty import find_warranty
 
 (
     TITLE,
@@ -61,6 +70,11 @@ from .values import (
     EXCLUSIVITY,
     NON_COMPETE,
     AUDIT,
+    INSURANCE,
+    OWNERSHIP,
+    REFUSAL,
+    NON_SOLICIT,
+    WARRANTY,
 ) = (
     "contract.title",
     "contract.law",
@@ -73,7 +87,13 @@ from .values import (
     "contract.exclusivity",
     "contract.non_compete",
     "contract.audit",
+    "contract.insurance",
+    "contract.ip_ownership",
+    "contract.first_refusal",
+    "contract.non_solicit",
+    "contract.warranty_period",
 )
+_PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
 
 
 class KeyFactsExtractor:
@@ -81,7 +101,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.2.1",
+        version="1.3.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -96,7 +116,8 @@ class KeyFactsExtractor:
                 NON_COMPETE,
                 AUDIT,
             }
-        ),
+        )
+        | _PROMISES,
         locales=frozenset({"en"}),
         layers=frozenset({"sentences"}),
         uses=frozenset({"date", "duration"}),
@@ -115,6 +136,8 @@ class KeyFactsExtractor:
         yield from _rules(view.text, sentences, context, wanted)
         if not wanted.isdisjoint((EXCLUSIVITY, NON_COMPETE, AUDIT)):
             yield from _dealings(view.text, sentences, context, wanted)
+        if not wanted.isdisjoint(_PROMISES):
+            yield from _promises(view.text, sentences, context, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
             yield from _term(view.text, sentences, _times(view.text, context), wanted)
 
@@ -193,6 +216,42 @@ def _dealings(
                     *((Part("time", *look.notice),) if look.notice else ()),
                 ),
             )
+
+
+def _promises(
+    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+) -> Iterator[Candidate]:
+    """Yield each sentence on insurance, new rights, first refusal, soliciting and warranties."""
+    timed = not wanted.isdisjoint((REFUSAL, NON_SOLICIT, WARRANTY))
+    lengths = _lengths(context) if timed else []
+    for s in sentences:
+        if INSURANCE in wanted and (cover := find_insurance(text, s.start, s.end)):
+            action = Part("action", cover.start, cover.end)
+            yield _whole(INSURANCE, s, cover.value, "must_insure", action)
+        if OWNERSHIP in wanted and (owned := find_ownership(text, s.start, s.end)):
+            action = Part("action", owned.start, owned.end)
+            yield _whole(OWNERSHIP, s, owned.value, owned.value.how, action)
+        if REFUSAL in wanted and (right := find_first_refusal(text, s.start, s.end, lengths)):
+            action = Part("action", right.start, right.end)
+            yield _whole(REFUSAL, s, right.value, right.value.form, action, right.length)
+        if NON_SOLICIT in wanted and (ban := find_non_solicit(text, s.start, s.end, lengths)):
+            action = Part("action", ban.start, ban.end)
+            yield _whole(NON_SOLICIT, s, ban.value, "ban", action, ban.length)
+        if WARRANTY in wanted and (lasts := find_warranty(text, s.start, s.end, lengths)):
+            time = Part("time", lasts.start, lasts.end)
+            yield _whole(WARRANTY, s, lasts.value, "lasts", time)
+
+
+def _whole(
+    kind: str,
+    s: Span,
+    value: object,
+    rule: str,
+    part: Part,
+    length: tuple[int, int] | None = None,
+) -> Candidate:
+    parts = (part, Part("time", *length)) if length else (part,)
+    return Candidate(kind=kind, start=s.start, end=s.end, value=value, rule_id=rule, parts=parts)
 
 
 def _lengths(context: Context) -> list[Lasting]:
@@ -326,4 +385,8 @@ def register(registry: Registry) -> None:
     registry.add_value("keyfacts.exclusivity", ExclusivityValue)
     registry.add_value("keyfacts.non_compete", NonCompeteValue)
     registry.add_value("keyfacts.audit", AuditValue)
+    registry.add_value("keyfacts.insurance", InsuranceValue)
+    registry.add_value("keyfacts.ownership", OwnershipValue)
+    registry.add_value("keyfacts.first_refusal", FirstRefusalValue)
+    registry.add_value("keyfacts.non_solicit", NonSolicitValue)
     registry.add(KeyFactsExtractor())

@@ -3,6 +3,7 @@ import gc
 import json
 import time
 from dataclasses import replace
+from functools import partial
 
 import pytest
 
@@ -20,6 +21,7 @@ from lexnext.graph import (
     facts_from_result,
     to_markdown,
 )
+from tests.clock import least_seconds
 
 from .helpers import GOLD, at, clause, load, norm, party
 from .score_links import score
@@ -740,12 +742,7 @@ def test_cost_grows_with_length_not_its_square():
     times = []
     for count in (4, 16):
         facts = copies(count)
-        best = float("inf")
-        for _ in range(3):  # a busy machine can only make a run slower, so the best one counts
-            start = time.perf_counter()
-            build_graph(facts)
-            best = min(best, time.perf_counter() - start)
-        times.append(best)
+        times.append(least_seconds(partial(build_graph, facts)))
     assert times[1] < times[0] * 4 * 4  # four times the text; allow for noise and shared words
 
 
