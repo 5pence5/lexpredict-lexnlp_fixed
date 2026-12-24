@@ -29,32 +29,34 @@ It takes text, or a `Document` from the Word or PDF reader. It keeps its work on
 ```python
 from lexnext.search.local import LocalRanker
 
-search = ClauseSearch(LocalRanker("/models/clause-search"))
+search = ClauseSearch(LocalRanker())
 ```
 
-The model is a 32-million-weight Ettin re-ranker, trained further for this. It is **not in this package and not published**. Without its folder you get `ModelUnavailableError`. It needs `onnxruntime`, `numpy` and `tokenizers<1`. Any object with `scores(question, passages)` can take its place, if it runs on your machine.
+The model comes with the package (38 MB, Apache 2.0, see `model/NOTICE.md`). It is a 32-million-weight Ettin re-ranker, trained further for this. It needs `pip install "lexnext[models]"`; without those packages you get `ModelUnavailableError`. `LocalRanker(folder)` opens another model. Any object with `scores(question, passages)` can take its place, if it runs on your machine.
 
 `tools/pack_ranker.py` makes the model folder.
 
 ## How well it works
 
-Scored once, on 2026-12-23, on 20 contracts (180 questions) that were kept back until the end: the share of questions where **every** needed clause is in what search returns. In brackets, the range that 95% of resamples by contract fall in.
+Scored on 2026-12-24 on 20 contracts (180 questions) that no part of this package was tuned or trained on: the share of questions where **every** needed clause is in what search returns. In brackets, the range that 95% of resamples by contract fall in.
 
 | | Best 10 clauses | Best 6,000 characters (about 1,500 tokens) | Best 12,000 characters |
 |---|---|---|---|
 | Plain word search (BM25) | 24% (19 to 29) | 30% (24 to 36) | 48% (39 to 57) |
-| This package, no model | 32% (26 to 38) | 41% (33 to 48) | 59% (51 to 68) |
-| This package, with the model | 50% (41 to 59) | 59% (52 to 67) | 77% (69 to 84) |
+| This package, no model | 32% (26 to 38) | 41% (34 to 49) | 61% (51 to 69) |
+| This package, with the model | 49% (41 to 59) | 57% (49 to 66) | 77% (69 to 83) |
 
-At least one needed clause is in the best 6,000 characters for 79%, 87% and 99% of the questions.
+At least one needed clause is in the best 6,000 characters for 79%, 87% and 98% of the questions.
 
-By kind of question, with the model, at 6,000 characters: one clause answers it 92% (60 questions), it leans on other clauses 47% (60), the answer is scattered 45% (40), what happens on a breach 25% (20). **Breach questions are still weak**, and the count is small.
+By kind of question, with the model, at 6,000 characters: one clause answers it 90% (60 questions), it leans on other clauses 48% (60), the answer is scattered 38% (40), what happens on a breach 25% (20). **Breach questions are still weak**, and the count is small.
 
-A question takes about 0.9 seconds with the model on four processor cores, and about 0.01 without.
+A question takes about 0.8 seconds with the model on four processor cores, and about 0.01 without.
 
 Read these numbers with care:
 
+- This was the second time these contracts were scored. The first was an earlier model, at 59%, which was dropped because of the licences of its training contracts, not its score.
+- Finding more is not yet shown to give better AI answers. A small local model answered 37 of these questions with 16 fully right, 15 partly and none wrong when this model chose the passages, and 21, 8 and 4 with the word search of `lexnext.ai`. That is too few to tell.
 - The questions and the needed clauses were written by AI (Claude) and no person has checked them. So this is agreement with AI labels, not accuracy. Two AI readers working apart agreed on 84% (F1) of the needed passages before a third settled the rest.
 - Questions were written to be hard: three in four need more than one clause, and they need 3.3 on average.
 - Eight of the 20 contracts are commercial contracts from US filings (CUAD), the rest mostly public contracts and open agreements. All are in English.
-- On the 20 tuning contracts the model version found all in 62% at 6,000 characters. Twelve open search and re-ranking models used as they come reached 43% to 58% there. Models that need their own downloaded code were not run, and neither were ColBERT-type models, so better ones may exist.
+- On the 20 tuning contracts the model version found all in 63% at 6,000 characters. Twelve open search and re-ranking models used as they come reached 43% to 58% there. Models that need their own downloaded code were not run, and neither were ColBERT-type models, so better ones may exist.
