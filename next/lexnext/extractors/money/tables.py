@@ -25,11 +25,13 @@ from .layout import (
     NOT_MONEY,
     NUMBER,
     SCALE_WORDS,
+    SENTENCE,
     UNIT,
     Cell,
     heading_unit,
     scale_of,
 )
+from .loose import Currency, line_runs, stacked_tables
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -51,8 +53,16 @@ _LAST_CELL_END = re.compile(
 )
 _YEAR = re.compile(r"(?:19|20)\d\d$")
 _GROUPED = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
-_SENTENCE = re.compile(
-    r"\b(?:shall|will|must|(?-i:may)|is|are|was|were|has|have|agrees?)\b", re.IGNORECASE
+_DOLLAR = re.compile(r"(?:US|HK|[CAS])?\$")
+_SIGNS = (*"£€¥₹", "USD", "GBP", "EUR", "JPY", "CAD", "AUD", "CHF", "RMB", "INR")
+_RATE_AFTER = re.compile(
+    r"(?<=\d)[ \t]+(?:per|each|an?|/|p\.a\.|pcm)\b[^\d|]{0,30}$", re.IGNORECASE
+)
+_DECLARED = re.compile(
+    rf"\b(?:prices|fees|charges|amounts|sums|figures|payments|rates|costs|rents|values)\b"
+    rf"[^.]{{0,80}}\b(?:in|are)[ \t]+"
+    rf"(?:US[ \t]+|U\.S\.[ \t]+)?(?P<unit>{UNIT}|dollars|pounds|euros?)",
+    re.IGNORECASE,
 )
 _MOST_ROWS = 400
 _HEADING_LINES = 10
@@ -74,21 +84,46 @@ class _Row:
     start: int
     label: str
     figures: list[_Figure] = field(default_factory=list)
+    rate: bool = False  # "£45 per hour"
 
 
 def table_cells(text: str) -> Iterator[Cell]:
     """Yield the figures that a table shows to be money, in order."""
-    tables = list(column_tables(text)) if "|" in text or "\t" in text else []
-    if not tables:
-        yield from _by_line(text)
-        return
-    cells = [cell for _, _, own in tables for cell in own]
+    only = _only_currency(text)
+    tables = list(column_tables(text, only)) if "|" in text or "\t" in text else []
+    if tables or only:
+        starts = [start for start, _, _ in tables]
+        tables += [
+            found for found in stacked_tables(text, only) if not _inside(tables, starts, found[0])
+        ]
+        tables.sort(key=lambda table: table[0])
     starts = [start for start, _, _ in tables]
-    for cell in _by_line(text):
-        k = bisect_right(starts, cell.start) - 1
-        if k < 0 or cell.start >= tables[k][1]:
-            cells.append(cell)
-    yield from sorted(cells, key=lambda cell: cell.start)
+    cells = {cell.start: cell for _, _, own in tables for cell in own}
+    for cell in (*_by_line(text), *line_runs(text, only)):
+        if not _inside(tables, starts, cell.start):
+            cells.setdefault(cell.start, cell)
+    yield from (cells[start] for start in sorted(cells))
+
+
+def _inside(tables: list[tuple[int, int, list[Cell]]], starts: list[int], at: int) -> bool:
+    k = bisect_right(starts, at) - 1
+    return k >= 0 and at < tables[k][1]
+
+
+def _is_word(code: str, text: str) -> bool:
+    return bool(re.search(rf"\b{code}\b", text))
+
+
+def _only_currency(text: str) -> Currency | None:
+    """Return the currency of the document when it uses just one."""
+    signs = [sign for sign in _SIGNS if sign in text]
+    codes = {CODES[sign.lower()] for sign in signs if not sign.isalpha() or _is_word(sign, text)}
+    # Look back from each "$": much quicker than looking for all the signs at once.
+    before = {text[max(0, m.start() - 2) : m.end()] for m in re.finditer(r"\$", text)}
+    codes |= {CODES[m[0].lower()] for sign in before if (m := _DOLLAR.search(sign))}
+    if codes == {None, "USD"}:
+        codes = {"USD"}
+    return Currency(codes.pop()) if len(codes) == 1 else None
 
 
 def _by_line(text: str) -> Iterator[Cell]:
@@ -117,7 +152,11 @@ def _by_line(text: str) -> Iterator[Cell]:
             else:
                 # A full stop ends a sentence, and what a sentence says is not a heading.
                 words = line.strip()
-                heading = [] if words[-1] == "." else [*heading[1 - _HEADING_LINES :], words]
+                stated = _DECLARED.search(words)
+                if words[-1] != ".":
+                    heading = [*heading[1 - _HEADING_LINES :], words]
+                else:  # but "Fees are in US dollars." holds for the table below it
+                    heading = [f"in {stated['unit']} ."] if stated else []
         blank = 0
     if rows:
         yield from _read(rows, heading)
@@ -129,7 +168,7 @@ def _divides(line: str) -> bool:
     return (
         len(words) <= _SHORT_LINE
         and words[-1] not in ".:;,"
-        and not _SENTENCE.search(words)
+        and not SENTENCE.search(words)
         and not HEADING_UNIT.search(words)
         and not SCALE_WORDS.search(words)
     )
@@ -137,7 +176,7 @@ def _divides(line: str) -> bool:
 
 def _row(line: str, begin: int) -> _Row | None:
     """Return a line that is a short label and then only figures."""
-    line = line.rstrip()
+    line, rate = _RATE_AFTER.subn("", line.rstrip())
     if len(line) > LONGEST_LINE or not _LAST_CELL_END.search(line):
         return None
     figures: list[_Figure] = []
@@ -176,9 +215,9 @@ def _row(line: str, begin: int) -> _Row | None:
     while len(figures) > 1 and _YEAR.match(figures[0].text) and not figures[0].sign:
         label_end = figures.pop(0).end - begin
     label = line[:label_end].strip()
-    if not any(f.text != "-" for f in figures) or _SENTENCE.search(label):
+    if not any(f.text != "-" for f in figures) or SENTENCE.search(label):
         return None
-    return _Row(begin, label, figures)
+    return _Row(begin, label, figures, bool(rate))
 
 
 def _read(rows: list[_Row], heading: list[str]) -> Iterator[Cell]:
@@ -199,6 +238,7 @@ def _by_example(rows: list[_Row], sign: str, scale: int) -> Iterator[Cell]:
         return
     code = CODES.get(sign)
     shapes: dict[int, set[int]] = {}
+    rates = all(row.rate for row in rows if any(f.sign for f in row.figures))
     pure = 0  # the most columns seen in a row that is money from side to side
     for row in rows:
         signed = {k for k, f in enumerate(reversed(row.figures)) if f.sign}
@@ -216,6 +256,8 @@ def _by_example(rows: list[_Row], sign: str, scale: int) -> Iterator[Cell]:
             columns = {
                 k for k, f in enumerate(reversed(row.figures)) if f in _without_notes(row.figures)
             }
+        if rates and not row.rate:
+            columns = None
         for k, figure in enumerate(row.figures):
             if figure.sign:
                 if scale:
@@ -249,7 +291,7 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
     marks: list[re.Match[str]] = []
     columns = 0
     for line in reversed(lines):
-        marks = [] if _SENTENCE.search(line) else list(HEADING_UNIT.finditer(line))
+        marks = [] if SENTENCE.search(line) else list(HEADING_UNIT.finditer(line))
         if marks:
             at_end = line is lines[-1] and not line[marks[-1].end() :].strip(" |)")
             columns = len(marks) if at_end else 0
