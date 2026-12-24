@@ -8,8 +8,9 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
+from functools import partial
 from itertools import pairwise
 from typing import Any, Final
 
@@ -35,6 +36,10 @@ _LIGATURES = str.maketrans(
 
 _TINY: Final = 1.5
 """Letters lower than this, in points, cannot be read on paper."""
+_TALLEST: Final = 2.5
+"""How high a letter's box may be, in font sizes, before it is checked. Few fonts pass 1.7."""
+_ABOVE, _BELOW = 0.95, 0.25
+"""How far a usual font reaches from the baseline, in font sizes."""
 _CONTRAST: Final = 25
 """Of 255. With less than this between its lightest and darkest point, a letter is not seen."""
 _MOST_LOOKED_AT: Final = 5000
@@ -212,7 +217,7 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
     if not text:
         return []
     styles: dict[int, _Style] = {}
-    rect, matrix = raw.FS_RECTF(), raw.FS_MATRIX()
+    matrix = raw.FS_MATRIX()
     ox, oy = ctypes.c_double(), ctypes.c_double()
     chars: list[_Char] = []
     seen: set[tuple[str, int, int]] = set()
@@ -234,8 +239,9 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
                 spaced = True
                 continue
             letters = "-" if hyphen else _BULLETS.get(chr(code), chr(code).translate(_LIGATURES))
-            raw.FPDFText_GetLooseCharBox(text, i, rect)
-            box = shown.box(rect.left, rect.top, rect.right, rect.bottom)
+            raw.FPDFText_GetCharOrigin(text, i, ox, oy)
+            origin = shown.point(ox.value, oy.value)
+            box = _stated_box(raw, text, i, shown, origin)
             if box.x1 < limits.x0 or box.x0 > limits.x1 or box.y1 < 0 or box.y0 > limits.y1:
                 continue
             box = Box(
@@ -256,8 +262,7 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
                     )
                 )
                 style = styles[key] = _read_style(raw, handle, round(angle) % 360)
-            raw.FPDFText_GetCharOrigin(text, i, ox, oy)
-            _, base = shown.point(ox.value, oy.value)
+            _, base = origin
             # Some producers print bold text twice, a hair apart.
             place = (letters, round(box.x0), round(base))
             if letters.strip():
@@ -275,6 +280,58 @@ def _read_chars(raw: Any, page: Any, shown: Affine, limits: Box) -> list[_Char]:
     finally:
         raw.FPDFText_ClosePage(text)
     return chars
+
+
+def _stated_box(raw: Any, text: Any, index: int, shown: Affine, origin: tuple[float, float]) -> Box:
+    """Return the box of a letter, as high as its font, which is the same for a whole line."""
+    rect = raw.FS_RECTF()
+    raw.FPDFText_GetLooseCharBox(text, index, rect)
+    box = shown.box(rect.left, rect.top, rect.right, rect.bottom)
+    size = raw.FPDFText_GetFontSize(text, index)
+    if size <= 0 or max(box.x1 - box.x0, box.y1 - box.y0) <= _TALLEST * size:
+        return box
+    m = raw.FS_MATRIX()
+    raw.FPDFText_GetMatrix(text, index, m)
+    up = (size * (shown.a * m.c + shown.c * m.d), size * (shown.b * m.c + shown.d * m.d))
+    return _usual_height(box, origin, up, partial(_ink, raw, text, index, shown))
+
+
+def _ink(raw: Any, text: Any, index: int, shown: Affine) -> Box | None:
+    """Return the box around the drawn shape of a letter."""
+    left, right, low, high = (ctypes.c_double() for _ in range(4))
+    if not raw.FPDFText_GetCharBox(text, index, left, right, low, high):
+        return None
+    return shown.box(left.value, low.value, right.value, high.value)
+
+
+def _usual_height(
+    box: Box,
+    origin: tuple[float, float],
+    up: tuple[float, float],
+    drawn_box: Callable[[], Box | None],
+) -> Box:
+    """Mend a letter's box when its font states a height that cannot be right.
+
+    Some programs write fonts that claim to be six times as high as they are. Every line
+    would then seem to overlap with its neighbours. ``up`` is one font size, upwards.
+    """
+    across = abs(up[0]) > abs(up[1])  # the text runs up or down the page
+    if min(abs(up[0]), abs(up[1])) > 0.05 * max(abs(up[0]), abs(up[1])):
+        return box  # at a slant
+    side = 0 if across else 1
+    stated = (box.x0, box.x1) if across else (box.y0, box.y1)
+    if stated[1] - stated[0] <= _TALLEST * abs(up[side]):
+        return box
+    ends = sorted((origin[side] + _ABOVE * up[side], origin[side] - _BELOW * up[side]))
+    ink = drawn_box()
+    if ink is not None:
+        drawn = (ink.x0, ink.x1) if across else (ink.y0, ink.y1)
+        slack = 0.5 * abs(up[side])
+        if drawn[0] < ends[0] - slack or drawn[1] > ends[1] + slack:
+            return box  # the letter is as large as stated, so it is the font size that is odd
+    if across:
+        return Box(ends[0], box.y0, ends[1], box.y1)
+    return Box(box.x0, ends[0], box.x1, ends[1])
 
 
 def _read_style(raw: Any, handle: Any, angle: int) -> _Style:

@@ -143,6 +143,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
+| `pdf.mixed_lines` | Many words of a page stand higher or lower than the next word of their line, so the lines may be mixed together. Compare that page with the PDF before you use it |
 | `pdf.unseen_text` | A page has text that a person cannot see, such as white letters on white paper. It is in the result all the same, so look at it before you trust what was found on that page: it may be there to mislead a program. Text behind a picture or a box is not noticed |
 | `pdf.right_to_left` | Text such as Arabic or Hebrew may be in the wrong order |
 | `pdf.too_complex` | A page has so many drawings that some lines of tables may be missed |
