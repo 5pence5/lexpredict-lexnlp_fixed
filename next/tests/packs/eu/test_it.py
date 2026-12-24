@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import time
 from decimal import Decimal
 
 import pytest
@@ -10,6 +9,7 @@ import pytest
 from lexnext.packs.eu.entities import companies, identifiers
 from lexnext.packs.eu.references import references
 from lexnext.packs.eu.values import iso, values
+from tests.clock import least_seconds
 
 
 @pytest.mark.parametrize(
@@ -190,7 +190,9 @@ def test_percents(text: str, expected: list[str]) -> None:
 def test_hostile_text_is_fast() -> None:
     reader = references("it")
     reader.find("")
-    start = time.perf_counter()
-    for piece in ("artt. 1, 2, 3, 4 e ", "Cass. civ., sez. un., ", "legge n. ", "("):
-        list(reader.find(piece * (20_000 // len(piece))))
-    assert time.perf_counter() - start < 2
+
+    def read() -> None:
+        for piece in ("artt. 1, 2, 3, 4 e ", "Cass. civ., sez. un., ", "legge n. ", "("):
+            list(reader.find(piece * (20_000 // len(piece))))
+
+    assert least_seconds(read, 2) < 2

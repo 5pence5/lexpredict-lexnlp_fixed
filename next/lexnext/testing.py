@@ -133,13 +133,18 @@ def check_fragments(
                     ) from error
 
 
+def _now() -> float:
+    """Processor time, so that other work on the machine does not count."""
+    return time.process_time()
+
+
 def _seconds(engine: Engine, extractor: Extractor, text: str, locale: str) -> float:
     best = float("inf")
     for _ in range(3):
         document = Document(text)
-        begin = time.perf_counter()
+        begin = _now()
         engine.extract(document, locale=locale, extractors=[extractor.spec.id])
-        best = min(best, time.perf_counter() - begin)
+        best = min(best, _now() - begin)
         if best > 1:
             break
     return best
@@ -220,9 +225,9 @@ def check_hostile(
     patterns = {**_HOSTILE, **{f"extra pattern {i}": text for i, text in enumerate(extra)}}
 
     def timed(text: str) -> float:
-        begin = time.perf_counter()
+        begin = _now()
         engine.extract(text, locale=where, extractors=[extractor.spec.id])
-        return time.perf_counter() - begin
+        return _now() - begin
 
     def repeated(start: str, unit: str, length: int) -> float:
         return timed(start + unit * (length // len(unit)) + " x")

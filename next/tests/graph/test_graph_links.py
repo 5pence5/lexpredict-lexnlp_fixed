@@ -17,6 +17,7 @@ from lexnext.graph import (
     build_graph,
     to_markdown,
 )
+from tests.clock import least_seconds
 
 from .helpers import GOLD, at, clause, load, norm, party
 from .score_links import score
@@ -923,9 +924,7 @@ def test_a_long_gap_in_a_cap_does_not_slow_the_build():
             ),
         ),
     )
-    begun = time.perf_counter()
-    build_graph(facts)
-    assert time.perf_counter() - begun < 1
+    assert least_seconds(lambda: build_graph(facts), 1) < 1
 
 
 def certain(text, norms, **rest):
