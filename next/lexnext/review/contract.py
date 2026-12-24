@@ -42,7 +42,7 @@ _ONE_OF_MANY: Final = re.compile(r"\b(?:each|every|any)\s+(?:of\s+the\s+)?$", re
 
 
 _AND_ONE_MORE: Final = re.compile(
-    r"\s*,?\s*(?:and|or|nor|and/or)\s+(?:the\s+)?(?!Affiliate|Subsidiar|Its\b)[A-Z][a-zA-Z]+"
+    r"\s*(?:,\s*)?(?:and|or|nor|and/or)\s+(?:the\s+)?(?!Affiliate|Subsidiar|Its\b)[A-Z][a-zA-Z]+"
 )
 _ONE_BEFORE: Final = re.compile(r"\b[A-Z][\w’'.-]+\s+(?:and|or|nor|and/or)\s+(?:the\s+)?$")
 

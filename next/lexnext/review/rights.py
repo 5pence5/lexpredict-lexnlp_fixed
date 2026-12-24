@@ -34,7 +34,7 @@ _ALONE: Final = rx(
 _TOGETHER: Final = rx(
     r"""\b(?:mutual\w*|both\s+parties|agreed?\s+(?:in\s+writing|by|upon)
         |written\s+(?:agreement|consent)
-        |with\s+(?:the\s+)?(?:prior\s+)?(?:written\s+)?(?:consent|approval)|signed\s+by
+        |with\s+(?:\S+\s+){0,4}?(?:consent|approval)|signed\s+by
         |consent\s+of|approval\s+of|only\s+by|once\s+(?:per|a|each|every)
         |consumer\s+price\s+index|cpi|may\s+not|not\s+(?:to\s+)?exceed
         |shall\s+not\s+be\s+(?:increased|more))\b"""

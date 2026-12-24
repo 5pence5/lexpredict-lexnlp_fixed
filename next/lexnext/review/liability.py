@@ -22,7 +22,7 @@ _LOSSES: Final = (
     r"|lost\s+(?:\w+\s+)?(?:profits?|revenues?|business|savings))"
 )
 _EXCLUDED: Final = rx(
-    rf"""\b{_DENIED}\b[^.;]{{0,240}}?\b(?:liable|liability|responsible)\b.{{0,600}}?\b{_LOSSES}\b
+    rf"""(?>\b{_DENIED}\b[^.;]{{0,240}}?\b(?:liable|liability|responsible)\b).{{0,600}}?\b{_LOSSES}\b
     |\b(?:waives?|disclaims?|excludes?)\b[^.;]{{0,160}}?\b{_LOSSES}\b"""
 )
 _CAPPED: Final = rx(
@@ -30,7 +30,7 @@ _CAPPED: Final = rx(
         |neither)\b[^.;]{{0,160}}?\b(?:exceed\w*|(?:be\s+)?(?:greater|more)\s+than
         |in\s+excess\s+of)
        |(?:be|is|are)\s+(?:\w+\s+){{0,3}}?(?:limited|capped)\s+(?:to|at|in))\b
-    |\b{_DENIED}\b[^;]{{0,400}}?\bliab(?:ility|ilities|le)\b[^;]{{0,700}}?\b(?:exceed\w*
+    |(?>\b{_DENIED}\b[^;]{{0,400}}?\bliab(?:ility|ilities|le)\b)[^;]{{0,700}}?\b(?:exceed\w*
         |(?:greater|more)\s+than|in\s+excess\s+of)\b
     |\b(?:maximum|total|aggregate
         |entire)\s+(?:\w+\s+){{0,3}}?liability\b[^.;]{{0,200}}?\b(?:is|be|equal|limited|exceed)\b"""
@@ -113,6 +113,8 @@ def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
     for sentence, match in contract.having(pattern):
         if _OTHER_LIMIT.search(match[0]) or _ONE_MATTER.search(match[0]):
             continue
+        if re.search(r"\binsurance\b", sentence.text[: match.start()], re.I):
+            continue  # what a policy covers
         out.append(Shield(sentence, match.span(), _subject(contract, sentence, match)))
     return out
 
@@ -326,7 +328,7 @@ def own_fault(contract: Contract) -> Iterator[Point]:
 # -- interest ---------------------------------------------------------------------
 
 _RATE: Final = rx(
-    r"""(?<![\d.,/])(?P<rate>\d+(?:\.\d+)?|\.\d+)?(?:(?:\s*-\s*|\s+
+    r"""(?<![\d.,/])(?=[\d.½])(?P<rate>\d+(?:\.\d+)?|\.\d+)?(?:(?:\s*-\s*|\s+
         |(?<!\d))(?P<top>\d)/(?P<bottom>\d)|(?P<half>½))?
     \s*(?:%|percent|per\s*cent(?:um)?)\s*\)?\s*(?:\([^()]{0,40}\)\s*)?(?:interest\s+)?
     (?:(?:per|a|each|every)\s+(?P<per>day|week|month|annum|year)|(?P<ly>daily|weekly|monthly

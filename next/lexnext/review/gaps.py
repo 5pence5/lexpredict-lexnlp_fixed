@@ -15,7 +15,7 @@ from .model import Point, Quote
 # -- blanks ---------------------------------------------------------------------------
 
 _BLANK: Final = rx(
-    r"""_{3,}(?:[\s_]*_{2,})*|\[\s*(?:[●•■▪_\s]*[●•■▪_][●•■▪_\s]*|\s*)\]|\[\s*(?:insert
+    r"""_{3,}(?:\s+_{2,})*|\[[●•■▪_\s]*\]|\[\s*(?:insert
         |enter|name|date|amount|address|figure|number|tbd|to\s+be\s+(?:\w+))\b[^\][]{0,80}\]
         |(?<=[:(\[|])\s*to\s+be\s+determined\b"""
 )
@@ -48,12 +48,8 @@ def blanks(contract: Contract) -> Iterator[Point]:
     redacted = boxes or _REDACTED.search(text) is not None
     found = []
     for match in _BLANK.finditer(text):
-        line = text.rfind("\n", 0, match.start()) + 1
-        stop = text.find("\n", match.end())
-        lead, after = (
-            text[line : match.start()],
-            text[match.end() : stop if stop >= 0 else len(text)],
-        )
+        lead = text[max(0, match.start() - 300) : match.start()].rpartition("\n")[2]
+        after = text[match.end() : match.end() + 300].partition("\n")[0]
         if _SIGNING.search(lead) and not re.search(r"[a-z]{3,}\s+[a-z]{2,}\s+[a-z]{2,}\s+", lead):
             continue
         if _LABEL.search(lead) or (

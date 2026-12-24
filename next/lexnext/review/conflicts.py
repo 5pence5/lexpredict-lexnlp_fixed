@@ -36,7 +36,7 @@ _SCALES: Final = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_
 _NUMBER_WORD: Final = "|".join([*_ONES, *_TENS, "hundred", *_SCALES])
 _BOTH: Final = rx(
     rf"""(?<![\w-])(?P<words>(?:{_NUMBER_WORD})(?:(?:\s+and\s+|\s*-\s*|\s*,\s*
-        |\s+)(?:{_NUMBER_WORD}))*)
+        |\s+)(?:{_NUMBER_WORD})){{0,11}})
     (?P<unit>(?:\s+(?:U\.?\s?S\.?|United\s+States|Canadian|Australian))?\s+(?:dollars|pounds
         |euros?|percent|per\s+cent))?
     \s*\(\s*(?P<sign>(?:US|U\.S\.|CA?|A

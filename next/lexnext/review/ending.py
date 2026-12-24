@@ -73,14 +73,14 @@ _BY_CHOICE: Final = rx(
         |mutual\s+(?:written\s+)?consent|specifically\s+approved|(?:has|have)\s+the\s+meaning)\b"""
 )
 _FOR_CAUSE: Final = rx(r"\bwith\s+cause\b|\bfor\s+cause\b|(?<!than\s)\b(?:breach|default)")
-_ITSELF: Final = rx(rf"\b{_IT}\b|^\W*(?:[\w.()]+\W+){{0,3}}?renewal\b")
+_ITSELF: Final = rx(rf"\b{_IT}\b|^\W*(?:\w+\W+){{0,3}}?renewal\b")
 _BEFORE: Final = rx(
     r"\b(?:before|prior\s+to|preceding|in\s+advance\s+of|prior\s+written\s+notice"
     r"|advance\s+(?:written\s+)?notice|notice)\b"
 )
 _STOP: Final = rx(r"\bnoti\w+|\bterminat\w+|\bcancel\w*|\belects?\b|\bunless\b")
 _A_TERM: Final = rx(
-    r"[\s\W]*(?:additional\s+|successive\s+|renewal\s+|extension\s+)*(?:terms?"
+    r"\W*(?:additional\s+|successive\s+|renewal\s+|extension\s+)*(?:terms?"
     r"|periods?|basis|extensions?|renewals?|each|thereafter)\b"
 )
 _AGAIN: Final = rx(r"\b(?:terms?|periods?|basis|extensions?|renewals?)\b|\beach\b")
