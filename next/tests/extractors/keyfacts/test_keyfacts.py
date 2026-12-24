@@ -14,10 +14,14 @@ from lexnext.extractors.keyfacts import (
     AuditValue,
     EndValue,
     ExclusivityValue,
+    FirstRefusalValue,
+    InsuranceValue,
     KeyFactsExtractor,
     LawValue,
     LiabilityExclusion,
     NonCompeteValue,
+    NonSolicitValue,
+    OwnershipValue,
     RenewalValue,
     TerminationValue,
 )
@@ -220,6 +224,10 @@ def _needs(registry: Registry) -> None:
     registry.add_value("keyfacts.exclusivity", ExclusivityValue)
     registry.add_value("keyfacts.non_compete", NonCompeteValue)
     registry.add_value("keyfacts.audit", AuditValue)
+    registry.add_value("keyfacts.insurance", InsuranceValue)
+    registry.add_value("keyfacts.ownership", OwnershipValue)
+    registry.add_value("keyfacts.first_refusal", FirstRefusalValue)
+    registry.add_value("keyfacts.non_solicit", NonSolicitValue)
 
 
 def test_plugin_rules() -> None:
@@ -265,6 +273,17 @@ def test_speed() -> None:
             "shall not directly ",
             "may conduct ",
             "shall have access to ",
+            "shall maintain insurance ",
+            "insurance policy shall ",
+            "hereby assigns all inventions ",
+            "inventions shall be ",
+            "execute assignments of patents ",
+            "shall first offer ",
+            "prior to offering third party ",
+            "shall not solicit ",
+            "neither induce nor hire ",
+            "warrants for a period of ",
+            "warranty ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
@@ -502,3 +521,194 @@ def test_audit(text: str, value: AuditValue) -> None:
 )
 def test_not_an_audit_right(text: str) -> None:
     assert find(text, "contract.audit") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Each party shall maintain commercial general liability insurance and workers' "
+            "compensation insurance during the Term.",
+            InsuranceValue("both", ("general_liability", "workers_compensation")),
+        ),
+        (
+            "Birch shall carry product liability insurance of at least $1,000,000 per occurrence "
+            "and shall name Alder as an additional insured.",
+            InsuranceValue("one", ("product_liability",), additional_insured=True),
+        ),
+        (
+            "Such insurance policy shall provide for thirty days' notice of cancellation.",
+            InsuranceValue("one"),
+        ),
+    ],
+)
+def test_insurance(text: str, value: InsuranceValue) -> None:
+    [cover] = find(text, "contract.insurance")
+    assert cover.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall provide health insurance to the Executive.",
+        "The deposits of the Bank are insured by the FDIC and will remain so.",
+        "Birch shall be entitled to the insurance proceeds paid for the damaged goods.",
+        "Alder complies with the Health Insurance Portability and Accountability Act.",
+    ],
+)
+def test_not_a_duty_to_insure(text: str) -> None:
+    assert find(text, "contract.insurance") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch hereby assigns to Alder all right, title and interest in the Inventions.",
+            OwnershipValue("assigned", "one"),
+        ),
+        (
+            "Birch shall assign to Alder all patents on improvements that it develops.",
+            OwnershipValue("promised", "one"),
+        ),
+        (
+            "The Deliverables shall be deemed works made for hire for Alder.",
+            OwnershipValue("for_hire", "one"),
+        ),
+        (
+            "All inventions made under this Agreement shall be the exclusive property of Alder.",
+            OwnershipValue("owned", "one"),
+        ),
+        (
+            "Inventions made by both teams shall be jointly owned by Alder and Birch.",
+            OwnershipValue("owned", "both"),
+        ),
+    ],
+)
+def test_who_owns_what_is_made(text: str, value: OwnershipValue) -> None:
+    [owner] = find(text, "contract.ip_ownership")
+    assert owner.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Nothing in this Agreement shall transfer to Birch any patent or trademark.",
+        "Alder retains all rights in its trademarks.",
+        "Birch shall not assign this Agreement or any licence of the software.",
+        "The Services shall not be deemed a work for hire.",
+        "Alder shall transfer the know-how to Birch in ten days.",
+    ],
+)
+def test_nothing_changes_hands(text: str) -> None:
+    assert find(text, "contract.ip_ownership") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch shall have a right of first refusal to buy the Shares, which it may use within "
+            "thirty (30) days after the notice.",
+            FirstRefusalValue("refusal", days(30)),
+        ),
+        (
+            "Alder grants Birch a right of first negotiation for any new product.",
+            FirstRefusalValue("negotiation"),
+        ),
+        (
+            "Before Alder offers the territory to any third party, it shall offer it to Birch.",
+            FirstRefusalValue("offer"),
+        ),
+        (
+            "Alder shall offer Birch the first opportunity to sell any new product.",
+            FirstRefusalValue("offer"),
+        ),
+        (
+            "Birch shall have the right to match any offer that Alder receives.",
+            FirstRefusalValue("match"),
+        ),
+    ],
+)
+def test_first_refusal(text: str, value: FirstRefusalValue) -> None:
+    [right] = find(text, "contract.first_refusal")
+    assert right.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The Shares are free of any lien, option or right of first refusal.",
+        "Alder shall have the first right, but not the obligation, to prosecute the patents.",
+        "This Agreement supersedes all prior negotiations between the parties to it.",
+        "Section 12 Right of First Refusal",
+    ],
+)
+def test_no_first_refusal(text: str) -> None:
+    assert find(text, "contract.first_refusal") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "During the Term and for a period of one (1) year thereafter, neither party shall "
+            "solicit or hire any employee of the other party.",
+            NonSolicitValue(("staff",), "both", after_end=True, length=years(1)),
+        ),
+        (
+            "During the Term, Birch shall not solicit any customer of Alder.",
+            NonSolicitValue(("customers",), "one"),
+        ),
+        (
+            "Birch shall not induce any employee to leave Alder, or solicit any client of Alder.",
+            NonSolicitValue(("staff", "customers"), "one"),
+        ),
+    ],
+)
+def test_non_solicit(text: str, value: NonSolicitValue) -> None:
+    [ban] = find(text, "contract.non_solicit")
+    assert ban.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This Section shall not prevent Alder from soliciting employees by general advertising.",
+        "Birch shall not solicit proxies from the shareholders or officers of Alder.",
+        "Birch shall not employ any person who has been convicted of fraud.",
+        "Birch shall solicit orders from customers in the Territory.",
+    ],
+)
+def test_not_a_non_solicit(text: str) -> None:
+    assert find(text, "contract.non_solicit") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Alder warrants that the Products will be free from defects in materials for a period "
+            "of one (1) year from delivery.",
+            years(1),
+        ),
+        ("The warranty period for the Software is ninety (90) days.", days(90)),
+    ],
+)
+def test_warranty_period(text: str, value: DurationValue) -> None:
+    [lasts] = find(text, "contract.warranty_period")
+    assert lasts.value == value
+    assert [part.role for part in lasts.parts] == ["time"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The representations and warranties shall survive the Closing for a period of two years.",
+        "Alder may terminate this Agreement if a breach of warranty is not cured within 30 days.",
+        "Alder warrants that the Products will conform to the Specifications.",
+        "The warrants to purchase shares may be exercised for a period of five years.",
+    ],
+)
+def test_not_a_warranty_period(text: str) -> None:
+    assert find(text, "contract.warranty_period") == []
