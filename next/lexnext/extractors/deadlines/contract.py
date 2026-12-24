@@ -15,6 +15,7 @@ from datetime import date
 from typing import Final, Literal
 
 from lexnext.core.values import DateValue
+from lexnext.scanning import Scanner
 
 from .calendars import BusinessCalendar, get_calendar, joint
 from .dates import DateMention
@@ -203,7 +204,7 @@ _UNLESS_MONTH: Final = re.compile(
     r"\bunless\b[^.;]{0,80}\bmonth\b|\bexcept\s+(?:that\s+)?(?:if|where|when)\b[^.;]{0,80}\bmonth\b",
     re.IGNORECASE,
 )
-_CONVENTION: Final = re.compile(
+_CONVENTION: Final = Scanner(
     r"\b(?:modified\s+following)\s+(?:business\s+day\s+)?(?:convention|adjustment)|\bmodified\s+following\s+business\s+day\b",
     re.IGNORECASE,
 )

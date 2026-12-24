@@ -13,6 +13,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from decimal import Decimal
 
+from lexnext.scanning import Scanner
+
 from .currencies import (
     AMBIGUOUS_NAMES,
     COMMON_CODES,
@@ -344,7 +346,7 @@ _WRITTEN_POUNDS = re.compile(
     r"\b(?:hundred|thousand|million)\s+pounds\b(?!\s+(?:of|per|weight)\b)", re.IGNORECASE
 )
 _WEIGHTS = re.compile(r"\b(?:lbs?|weigh\w*|kilogram\w*|kgs?|tons?|tonnes?)\b", re.IGNORECASE)
-_OLD_POUNDS = re.compile(r"\bpounds\s*\(\s*L\s*\d", re.IGNORECASE)  # "Pounds (L2,500)"
+_OLD_POUNDS = Scanner(r"\bpounds\s*\(\s*L\s*\d", re.IGNORECASE)  # "Pounds (L2,500)"
 _SCREEN_SIZES = frozenset({"480", "576", "720", "1080", "1440", "2160"})  # "1080p"
 _ROUNDING = word_set("nearest next higher highest")
 _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")

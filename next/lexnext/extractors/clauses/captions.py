@@ -9,6 +9,7 @@ hand from counts of headings in public filings.
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Final
 
 _AGR: Final = r"(?: (?:of|to|under|in) (?:the |this )?(?:agreement|contract|lease|note|plan|indenture|deed|licen[sc]e|tenancy|grant))?"
@@ -181,6 +182,7 @@ _ONE_SUBJECT: Final = re.compile(
 _LATE_INTEREST: Final = re.compile(r"(?:interest on )?(?:late|overdue) (?:payments?|sums|amounts)")
 
 
+@lru_cache(4096)
 def types_of(caption: str) -> frozenset[str] | None:
     """Return the types a caption names.
 

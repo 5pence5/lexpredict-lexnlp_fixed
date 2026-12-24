@@ -35,7 +35,7 @@ _SMALL = {
 }
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(slots=True)
 class Token:
     """A word and where it stands."""
 
@@ -47,8 +47,9 @@ class Token:
 def tokens(text: str) -> list[Token]:
     """Return the words, with typographic variants folded and any possessive ending cut off."""
     out = []
+    plain = text.isascii()
     for m in _TOKEN.finditer(text):
-        word = m[0].translate(_FOLD)
+        word = m[0] if plain else m[0].translate(_FOLD)
         end = m.end()
         if word.endswith(("'s", "'S")) and len(word) > 2:
             word, end = word[:-2], end - 2

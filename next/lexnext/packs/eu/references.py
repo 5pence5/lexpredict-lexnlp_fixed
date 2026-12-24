@@ -13,6 +13,7 @@ from importlib.resources import files
 from typing import Any, Final
 
 from lexnext import ReferenceValue
+from lexnext.scanning import AnyPattern
 
 from .abroad import abroad
 from .eu_law import Instrument, eu_law, eu_reader
@@ -66,7 +67,7 @@ class Court:
 @dataclass(frozen=True, slots=True)
 class _Pattern:
     finder: Finder
-    more: re.Pattern[str] | None
+    more: AnyPattern | None
     options: Mapping[str, Any]
 
 
@@ -286,7 +287,7 @@ class ReferenceReader:
         every: list[str] = []
         starts: list[str] = []
         place = self._language.macros["place"]
-        self._described: list[tuple[re.Pattern[str], str]] = []
+        self._described: list[tuple[AnyPattern, str]] = []
         for item in data.get("court", []):
             for name in item.get("home_names", []):
                 self._home_courts.add(name, (item["id"], item["name"], item["home"]))

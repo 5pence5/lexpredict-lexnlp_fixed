@@ -14,6 +14,8 @@ import re
 from dataclasses import dataclass, replace
 from typing import Final, Literal
 
+from lexnext.scanning import Scanner
+
 from .dates import DateMention, RecurringMention, find_dates, find_recurring
 from .quantities import COUNT, NTH, RESTATED, Quantity, find_quantities, read_count
 from .trigger import ABBREVIATIONS, ACTIONS, event_at, event_end, trim
@@ -506,7 +508,7 @@ def _cue_rule(match: re.Match[str], limit: Limit) -> str:
 
 
 # "by mail on the next business day", "terminate with immediate effect", "by the year 2010".
-_ALONE: Final = re.compile(
+_ALONE: Final = Scanner(
     r"\b(?:with\s+immediate\s+effect|(?P<stated>within\s+the\s+times?(?:\s+(?:periods?|limits?|frames?|scales?))?\s+"
     r"(?=(?:set\s+(?:out|forth)|specified|stated|given|prescribed|provided|agreed|required)\b))|(?P<day>on\s+(?=the\s+(?:last|first|\d{1,2}(?:st|nd|rd|th)|\w+th)\s+(?:(?:business|working|banking|calendar)\s+)?day\s+of\s+"
     r"(?:the|each)\s+(?:calendar\s+)?(?:week|month|quarter|year)\s+(?:immediately\s+)?(?:following|after|in\s+which)\b))"
@@ -657,7 +659,7 @@ def _amount_governs(text: str, start: int, end: int, quantities: list[Quantity])
     return False
 
 
-_ANNIVERSARY: Final = re.compile(
+_ANNIVERSARY: Final = Scanner(
     r"\banniversary\s+(?:date\s+)?(?:of|after|following|from)\s+", re.IGNORECASE
 )
 _NTH_BEFORE: Final = re.compile(rf"(?P<nth>{NTH})\s+(?:(?:annual|year)\s+)?$", re.IGNORECASE)

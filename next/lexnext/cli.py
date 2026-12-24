@@ -6,6 +6,7 @@ import argparse
 import csv
 import io
 import os
+import re
 import shutil
 import sys
 import textwrap
@@ -211,11 +212,19 @@ def _write_table(result: ExtractionResult, out: TextIO, *, heading: bool) -> Non
         out.write("\n")
 
 
+_FORMULA: Final = re.compile(
+    # Many European computers split a CSV at ";", also inside our quotes, so a formula can start
+    # in the middle of a cell too.
+    r"((?:^|[;|\t\r\n\v\f\x85\u2028\u2029])[\s\"\u200b\ufeff]*)(?=[=+\-@\uff1d\uff0b\uff0d\uff20])"
+)
+
+
 def _safe_cell(value: object) -> object:
     """Stop spreadsheets from running text that looks like a formula."""
-    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
-        return "'" + value
-    return value
+    if not isinstance(value, str):
+        return value
+    value = _FORMULA.sub(r"\1'", value)
+    return f"'{value}" if value.startswith(("\t", "\r")) else value
 
 
 class _Writer:
