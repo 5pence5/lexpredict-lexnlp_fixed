@@ -52,3 +52,35 @@ jobs:
           from lexnext import extract
           r = extract('See REF-0042.', locale='en', kinds=['sample_ref'])
           assert r[0].text == 'REF-0042' and r[0].start == 4"
+
+  # A newcomer's first five minutes, with plain pip, as docs/quick-start.md says.
+  install:
+    name: Install on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: "3.13"
+      - name: Install with pip and read a contract
+        shell: bash
+        run: |
+          uv venv --seed --python 3.13 "$RUNNER_TEMP/new"
+          if [ "$RUNNER_OS" = Windows ]; then bin=Scripts; else bin=bin; fi
+          python="$RUNNER_TEMP/new/$bin/python"
+          "$python" -m pip install ".[pdf]"
+          cp tools/check_install.py examples/supply-agreement.txt "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          "$python" check_install.py supply-agreement.txt
+      - name: All tests
+        if: runner.os != 'Linux' # The other job runs them there.
+        run: |
+          uv sync --locked
+          uv run pytest -n auto
