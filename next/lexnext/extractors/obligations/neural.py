@@ -142,8 +142,8 @@ def _read(verb: Any, parts: Any, at: int, places: list[Range]) -> Guess:
     )
 
 
-DOUBTFUL = frozenset(("modal-passive", "modal-be", "be-to", "have-to", "be-responsible"))
-"""The rules whose norms the model may drop. When it dropped others, it was mostly wrong."""
+LISTED = frozenset(("far-list", "modal-list", "modal-be-list"))
+"""Rules that read an item with words far before it. The model may see only half of that."""
 
 
 def _touch(a: Range, b: Range) -> bool:
@@ -156,41 +156,35 @@ class Settings:
 
     add: float = 0.5
     """A norm the rules missed is added from this score on."""
-    keep: float = 0.1
-    """A norm of one of the ``DOUBTFUL`` rules is dropped when the model scores it lower."""
+    keep: float = 0.4
+    """A norm the rules found is kept from this score on."""
 
 
 def extract(text: str, model: Model, settings: Settings | None = None) -> Result:
-    """Find norms with the rules and the model together.
+    """Find norms with the model, and use the rules to confirm them and to name the actor.
 
-    The model adds norms the rules missed, and drops those it doubts when their
-    wording often states a fact, as in "shall be deemed". The rules say where the
-    words are when they found the norm too, except for counterparties, conditions
-    and timing, which the model reads better.
+    The model decides what is a norm and where its words are. What the rules found
+    needs a lower score to stay. They also give the actor, because they
+    look back through lists and sentences, and the consequences.
     """
     s = settings or Settings()
     rules = extract_rules(text)
     guesses = model.guess(text)
     pairs = _pair(rules.norms, guesses)
-    norms: list[Norm] = []
-    for i, norm in enumerate(rules.norms):
-        g = pairs.get(i)
-        if g is not None and g.score >= s.keep and norm.rule != "far-list":
-            norms.append(_with_parts(text, norm, g))
-        elif norm.rule not in DOUBTFUL:
-            norms.append(norm)
-    known = [n.verb for n in norms]
-    paired = {id(g) for g in pairs.values()}
-    norms += [
-        as_norm(text, g)
-        for g in guesses
-        if g.score >= s.add
-        and not _already_done(text, g)
-        and id(g) not in paired
-        and not any(_touch(g.verb, (v.start, v.end)) for v in known)
+    norms = [
+        _with_parts(text, rules.norms[i], g)
+        for i, g in sorted(pairs.items())
+        if g.score >= s.keep or rules.norms[i].rule in LISTED
     ]
+    known = sorted((n.verb.start, n.verb.end) for n in norms)
+    paired = {id(g) for g in pairs.values()}
     finisher = ActionFinisher(text)
-    norms = [_finished(text, n, finisher) if n.rule == "model" else n for n in norms]
+    for g in guesses:
+        if g.score < s.add or id(g) in paired or _already_done(text, g):
+            continue
+        at = bisect_left(known, g.verb)
+        if not any(_touch(g.verb, v) for v in known[max(0, at - 1) : at + 1]):
+            norms.append(_finished(text, as_norm(text, g), finisher))
     norms.sort(key=lambda n: (n.verb.start, n.span.start))
     norms = _with_actors(text, norms)
     numbered = tuple(replace(n, id=f"n{k}") for k, n in enumerate(norms, 1))
@@ -296,9 +290,14 @@ def _around(text: str, spans: list[Span]) -> Span:
 
 def _with_parts(text: str, norm: Norm, g: Guess) -> Norm:
     actor = norm.bearer or (_spans(text, [g.actor])[0] if g.actor else None)
+    seen = as_norm(text, g)
     new = replace(
         norm,
+        trigger=norm.trigger if g.trigger is None else seen.trigger,
+        verb=seen.verb,
+        action=norm.action if g.action is None else seen.action,
         bearer=actor,
+        exceptions=norm.exceptions or seen.exceptions,
         counterparties=_spans(text, g.counterparties),
         conditions=_spans(text, _whole(text, g.conditions)),
         timing=_spans(text, g.timing),

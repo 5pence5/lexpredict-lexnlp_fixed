@@ -9,6 +9,7 @@ from pathlib import Path
 
 from lexnext import Candidate, Context, ExtractorSpec, Part, Registry, TextValue, TextView
 from lexnext.core.plugins import LazyResource
+from lexnext.models import read_manifest
 
 from . import neural
 from .engine import extract
@@ -38,7 +39,8 @@ class ObligationExtractor:
     """Finds who must, may, must not and need not do what.
 
     By default this uses the rules alone. Give it the folder of the trained
-    model, or anything with a ``guess`` method, to use both together.
+    model, or anything with a ``guess`` method, to use both together. The version
+    then ends in the first eight signs of the model's fingerprint.
     """
 
     spec = ExtractorSpec(
@@ -53,7 +55,7 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
-        self.spec = replace(self.spec, id="obligations.model", version="1.7.0")
+        self.spec = replace(self.spec, id="obligations.model", version=_version("2.0.0", model))
         self._model = _lazy(model)
 
     def load(self) -> None:
@@ -81,6 +83,7 @@ class GuessExtractor:
     spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.0.0")
 
     def __init__(self, model: neural.Model | str | Path) -> None:
+        self.spec = replace(self.spec, version=_version(self.spec.version, model))
         self._model: LazyResource[neural.Model] = _lazy(model)
 
     def load(self) -> None:
@@ -92,6 +95,13 @@ class GuessExtractor:
         for guess in self._model.get().guess(view.text):
             norm = neural.as_norm(view.text, guess)
             yield replace(_norm(norm), raw_score=min(1.0, max(0.0, guess.score)))
+
+
+def _version(version: str, model: neural.Model | str | Path) -> str:
+    """Add the start of the fingerprint of a model's files, so that each has its own version."""
+    if isinstance(model, (str, Path)):
+        version += f"+{read_manifest(model).fingerprint[:8]}"
+    return version
 
 
 def _lazy(model: neural.Model | str | Path) -> LazyResource[neural.Model]:
