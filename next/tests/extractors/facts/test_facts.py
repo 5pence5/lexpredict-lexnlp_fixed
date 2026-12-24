@@ -137,14 +137,24 @@ def test_the_model_adds_only_what_is_new() -> None:
     limit = TimeFind(at, len(CONTRACT) - 1, "before", (at + 14, len(CONTRACT) - 1), 0.8)
     seen = CONTRACT.index("within 30")
     again = TimeFind(seen, seen + 26, "within", (seen + 18, seen + 26), 0.8)
-    both = run(CONTRACT, Facts((find("Acme Ltd"), find("hirer")), (limit, again)))
-    new = {i.id for i in both} - {i.id for i in alone}
-    kept = [i for i in both if str(i.provenance.rule_id).startswith("model-")]
-    assert len(both.of_kind("party")) == len(alone.of_kind("party")) + 1
-    assert len(both) == len(alone) + 2
-    assert sorted(i.kind for i in kept) == ["deadline", "party"]
-    assert [i.text for i in kept if i.kind == "party"] == ["hirer"]
-    assert new
+    both = run(CONTRACT, Facts((find("Acme Ltd"),), (limit, again)))
+    [new] = [i for i in both if str(i.provenance.rule_id).startswith("model-")]
+    assert new.kind == "deadline"
+    assert len(both) == len(alone) + 1
+
+
+def test_parties_are_added_only_where_the_rules_find_too_few() -> None:
+    enough = run(CONTRACT, Facts((find("hirer"),)))
+    assert [i.text for i in enough.of_kind("party")] == ["Acme Ltd", "Beta Inc"]
+    text = "The hirer and the Library Service use the hall on the terms below."
+    facts = Facts(
+        tuple(
+            PartyFind(name, text.index(name), text.index(name) + len(name), (), 0.9)
+            for name in ("hirer", "Library Service")
+        )
+    )
+    assert len(run(text, Facts()).of_kind("party")) < 2
+    assert [i.text for i in run(text, facts).of_kind("party")] == ["hirer", "Library Service"]
 
 
 def test_doubtful_parties_and_blanks_are_left_out() -> None:

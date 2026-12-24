@@ -31,12 +31,17 @@ far more parties than the rules, and more of what it returns is right.
 | On 110 public contracts not used for tuning | Parties found | Right of those returned | Every party right | Needs |
 | --- | --: | --: | --: | --- |
 | `read_parties` with **Gemma 4 E4B** | 276 of 304 (91%) | 93% | 84 of 110 | 5 GB file, 6 to 8 GB of memory, 25 to 50 seconds a contract |
-| Rules plus the [contract facts model](../facts/README.md) (not published yet) | 224 of 304 (74%) | 79% | 50 of 110 | 37 MB file, under a second a contract |
+| Rules plus the [contract facts model](../facts/README.md) (not published yet) | 207 of 304 (68%) | 86% | 59 of 110 | 37 MB file, under a second a contract |
 | `extract_parties`, rules alone | 172 of 304 (57%) | 86% | 48 of 110 | nothing |
 
 The labels were made by AI and no person has checked them, so this is agreement, not accuracy. The rules
 do much better on US company contracts, the kind they were written for (see below), and much worse on
 forms, templates and agreements between public bodies.
+
+Other small models did not close the gap. Taggers of 32 and 150 million weights that learned from
+parties Gemma had listed in about 150 and 250 other public contracts came out level with the contract
+facts model on tuning contracts. The 32 million one was also scored on the 110: with the rules it got 54
+contracts fully right. So without Gemma, expect about half of such contracts to have a party missing or wrong.
 
 ```python
 from lexnext.ai import Ollama

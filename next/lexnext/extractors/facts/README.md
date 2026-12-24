@@ -2,7 +2,7 @@
 
 The rules read parties and times from the wording they know. This optional extractor runs them first, then adds what a small local model sees and the rules do not:
 
-- **parties** that the contract names in an unusual way (`rule_id` "model-party")
+- **parties**, in contracts where the rules find fewer than two (`rule_id` "model-party")
 - **time limits** with no number or an unusual wording, such as "in advance of the hire" (`rule_id` starts with "model-")
 - **what a date is for**: `date.agreement`, `date.effective`, `date.expiry` or `date.signature` instead of a plain `date` (`rule_id` "model-date")
 
@@ -33,7 +33,7 @@ It takes the place of the party and the time extractor, so leave those out, as a
 
 One encoder reads the text once, in pieces of 1,024 tokens that overlap by half. Small layers on top mark each token: party mentions, time limits, the event a limit counts from, and dates with their purpose. One more layer says which mentions are the same party, so "Acme Ltd" and "the Supplier" become one.
 
-A wording counts as a party only if the model marks it as one in at least half of the places where it is used, or with 90% certainty if it is used once. A party that shares a name with one from the rules is not added.
+A wording counts as a party only if the model marks it as one in at least half of the places where it is used, or with 90% certainty if it is used once. A party that shares a name with one from the rules is not added. Nor is any party added where the rules already find two: there the model's extra parties are more often wrong than right.
 
 The model was also trained on money, percentages, durations and defined terms. The rules agree with the labels more often on those, so the plug-in leaves them alone.
 

@@ -25,6 +25,8 @@ LIMITS = frozenset({"deadline", "period.event", "recurrence"})
 
 SURE = 0.7
 """Below this score, a party that the rules did not find is more often wrong than right."""
+ENOUGH = 2
+"""When the rules find this many parties, the ones that only the model sees are mostly wrong."""
 DATES = frozenset({"date.agreement", "date.effective", "date.expiry", "date.signature"})
 
 
@@ -35,7 +37,8 @@ class FactExtractor:
     them, or every fact is reported twice. Nothing that the rules find is
     dropped, and its value never changes. A plain ``date`` can get a more exact
     kind, such as ``date.expiry``. Whatever the model decides has a ``rule_id``
-    that starts with ``model-``.
+    that starts with ``model-``. Parties are added only where the rules find
+    fewer than two.
     """
 
     def __init__(self, model: FactModel | str | Path) -> None:
@@ -47,7 +50,7 @@ class FactExtractor:
         self.spec: ExtractorSpec = replace(
             people,
             id="facts.model",
-            version=f"1.0.0+parties.{people.version}.times.{times.version}",
+            version=f"1.1.0+parties.{people.version}.times.{times.version}",
             kinds=people.kinds | times.kinds | DATES,
             relations=people.relations | times.relations,
             uses=people.uses | times.uses,
@@ -101,6 +104,8 @@ def _with_purpose(date: Candidate, finds: Sequence[DateFind]) -> Candidate:
 
 def _new_parties(finds: Sequence[PartyFind], known: Sequence[Candidate]) -> Iterator[Candidate]:
     records = [c.value for c in known if isinstance(c.value, PartyRecord)]
+    if len(records) >= ENOUGH:
+        return
     names = {
         key(name)
         for r in records
