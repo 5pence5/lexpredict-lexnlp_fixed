@@ -72,7 +72,7 @@ A bare "$" is the currency the document names ("all amounts are in Australian do
 
 ## A better reader of purpose, if you have the model
 
-The built-in purpose model is small and needs nothing. `PurposeEncoder` uses a language model of 77 MB instead, through [`lexnext.models`](../../models/README.md). **The model is not published**, so this is only useful if you have a copy or train your own.
+The built-in purpose model is small and needs nothing. `PurposeEncoder` uses a language model instead, through [`lexnext.models`](../../models/README.md). **The model is not published**, so this is only useful if you have a copy or train your own.
 
 ```python
 from lexnext import Engine, Registry
@@ -85,17 +85,35 @@ result = Engine(registry).extract(text, locale="en")
 
 Without a folder it looks for `money-purpose` in the folder `LEXNEXT_MODELS` gives. Results carry the extractor id `money.model` and the version of the model. Only the purpose and its probability change. Amounts, limits and formulas are read as before, and the wording of a liability cap still decides its purpose. `purpose_words` is there only when both models agree.
 
-On 264 amounts from 57 varied contracts in six countries, none of them used for training. The labels are those on which two AI readers agreed, and no person has checked them:
+Version 3.0.0 also reads the title of the document, the headings above the amount and the words that open its list. A model says that it wants them with `context=title,headings,lead` in the labels of its `model.json`. Models without that line work as before.
+
+A local language model can give a second opinion on the amounts the small model is unsure of. It is asked about those only, and its answer is a vote, not the last word:
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.money.ai_purpose import register_with_second_opinion
+
+register_with_second_opinion(registry, Ollama("gemma4:e4b"), "/models/money-purpose")
+```
+
+On 264 amounts from 57 varied contracts in six countries. The labels are those on which two AI readers agreed, and no person has checked them. These amounts were also used to choose between models, so expect less on new contracts:
 
 | | Purpose is right |
 | --- | --: |
 | Built-in model | 56% |
-| Nanbeige 4.3, 3B, not trained for this (120 of the amounts) | 58% |
-| This model, 77 MB | 72% |
+| Version 2.0.0, 77 MB | 71% |
+| Version 3.0.0, 162 MB | 74% |
+| Version 3.0.0, with Gemma 4 E4B asked about 80 of the 264 | 77% |
 
-Before shrinking, the model gets 71%. That is 16 points more than the built-in one, with a 95% interval of 6 to 26 when whole contracts are drawn again. These amounts were also used to compare models, so expect a little less on new contracts.
+On 76 contracts that were not used for training, 135 amounts have a purpose that can be compared. The built-in model gets 65 right, version 2.0.0 gets 66 and version 3.0.0 gets 75. The reader found 96 of the 135, so 75 of 96 is what the model did with the amounts it saw. The 12 contracts of one group went the other way: 8 of 17 right against 11 for the built-in model.
 
-**The probability is worth using.** Before shrinking, the model gives 70% or more to 53% of these amounts, and is right on 90% of those. It is right on 50% of the rest, so treat a low probability as "not known".
+Version 3.0.0 takes about a tenth of a second for each amount on four processor cores, and Gemma about six seconds for each amount it is asked about.
+
+**The probability is worth using.** Treat a low one as "not known".
+
+## Payments given only in words
+
+"The balance of the Licence Fee", "interest at the maximum rate permitted by law" and "at the Supplier's then current charges" have no figure. A few such wordings are read as a `payment.term` whose formula is one named input. The purpose comes from the wording, and its probability of 0.8 is a guess. In a sample of 70 finds from contracts not used to write the rules, about 63 looked right, and a few wordings that failed were then removed. Longer descriptions, such as "the average of the closing prices over thirty days", are mostly missed.
 
 ## More caps, with a local model
 

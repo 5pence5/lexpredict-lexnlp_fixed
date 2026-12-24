@@ -28,6 +28,7 @@ from .phrases import ADVERBS
 from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
+from .worded import worded_payments
 from .words import word_set
 
 __all__ = ["FoundSchedule", "FoundTerm", "MoneyAnalysis", "MoneyTerm", "analyse"]
@@ -198,6 +199,7 @@ def _with_rates(grammar: FormulaReader, mentions: tuple[Mention, ...]) -> tuple[
     return tuple(found)
 
 
+_BY_WORDS = 0.8  # a guess: payments given only in words are too few to measure this well
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 
@@ -225,6 +227,7 @@ def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
         start, end = reader.tokens[first].start, reader.tokens[last - 1].end
         term = MoneyTerm(rate, "exact", "late_charge")
         terms.append(FoundTerm(start, end, term, (), purpose_probability=_BY_RULE))
+    terms.extend(_worded(text, terms))
     terms.sort(key=lambda t: t.start)
     _mark_notes(note_places(reader), terms)
     schedules = tuple(
@@ -232,6 +235,19 @@ def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
         for f in ScheduleReader(reader, mentions, grammar, formulas).schedules()
     )
     return MoneyAnalysis(text, _with_rates(grammar, mentions), tuple(terms), schedules)
+
+
+def _worded(text: str, terms: list[FoundTerm]) -> list[FoundTerm]:
+    """Return the payments given only in words, where nothing else was read."""
+    known = sorted((t.start, t.end) for t in terms)
+    added: list[FoundTerm] = []
+    for start, end, purpose, var in worded_payments(text):
+        k = bisect_left(known, (end, 0))
+        if any(last > start for _, last in known[max(0, k - 3) : k]):
+            continue
+        term = MoneyTerm(var, "exact", purpose)
+        added.append(FoundTerm(start, end, term, (), purpose_probability=_BY_WORDS))
+    return added
 
 
 def _ask(text: str, purposes: PurposeReader, terms: list[FoundTerm]) -> None:

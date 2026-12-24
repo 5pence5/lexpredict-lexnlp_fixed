@@ -24,7 +24,7 @@ from lexnext import (
 
 from .analysis import FoundTerm, MoneyAnalysis, MoneyTerm, amounts, analyse
 from .dollars import dollar_for
-from .encoder import PurposeEncoder
+from .encoder import NamedReader, PurposeEncoder
 from .expr import (
     Quantity,
     from_dict,
@@ -49,7 +49,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.9.0",
+        version="1.10.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -58,7 +58,7 @@ class MoneyExtractor:
         relations=frozenset({"payment.based_on"}),
     )
 
-    def __init__(self, purposes: PurposeEncoder | None = None) -> None:
+    def __init__(self, purposes: NamedReader | None = None) -> None:
         """``purposes`` is a model that says what amounts are for, in place of the built-in one."""
         self.purposes = purposes
         if purposes:
