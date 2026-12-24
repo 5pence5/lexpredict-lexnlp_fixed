@@ -51,7 +51,9 @@ class Library:
             if part and importlib.util.find_spec(part) is None:
                 self.missing[ending] = part
             else:
-                self.readers[ending] = with_limits(getattr(found, function), found)
+                read = getattr(found, function)
+                # The Word reader's own limits are short enough.
+                self.readers[ending] = with_limits(read, found) if ending == ".pdf" else read
 
     def read(self, name: str, data: str) -> dict[str, Any]:
         """Read a file sent as base64. Return its text and what the person should know."""

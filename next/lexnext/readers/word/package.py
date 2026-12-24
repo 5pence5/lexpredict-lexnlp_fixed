@@ -67,7 +67,7 @@ class Package:
     """The parts of an open Word file."""
 
     def __init__(self, source: Source) -> None:
-        data = _read_source(source)
+        data = read_source(source)
         if data[:8] == _OLE_MAGIC:
             if "EncryptedPackage".encode("utf-16-le") in data:
                 raise WordReadError("word.encrypted", "the file is protected by a password")
@@ -234,7 +234,8 @@ def _part_key(name: str) -> str:
     return name.replace("\\", "/").lstrip("/").lower()
 
 
-def _read_source(source: Source) -> bytes:
+def read_source(source: Source) -> bytes:
+    """Return the bytes of the file."""
     if isinstance(source, bytes | bytearray | memoryview):
         return bytes(source)
     if isinstance(source, str | os.PathLike):
