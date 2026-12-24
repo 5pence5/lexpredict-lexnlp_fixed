@@ -3,7 +3,7 @@
 ```python
 from lexnext.review import review
 
-result = review(text)  # a string, a Document, or a result of extract()
+result = review(text)  # a string, a Document, or a result of extract() with the kinds in NEEDS
 for point in result.points:
     print(point.title, point.why)
     for quote in point.quotes:
@@ -26,6 +26,8 @@ It points at words worth reading and gives the exact quote. **It is no legal adv
 | Gaps | Blanks, attachments that are not there, wrong clause numbers, usual clauses that are missing |
 
 `lexnext.review.CHECKS` lists the name of every check. Pass names in `skip=` to leave some out.
+
+If you extract first, `lexnext.review.NEEDS` lists the kinds a review reads. `extract(text, locale="en", kinds=NEEDS)` takes about half the time of extracting everything.
 
 ## How to read a result
 

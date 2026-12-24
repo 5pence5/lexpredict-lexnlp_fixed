@@ -18,12 +18,15 @@ _LOSSES: Final = (
     r"(?:(?:consequential|indirect|special|incidental(?!\s+to\b)|punitive"
     r"|exemplary)(?=[^.;]{0,120}?\b(?:damage|loss))"
     r"|loss(?:es)?\s+of\s+(?:\w+\s+){0,2}(?:profits?|revenue|business|data|goodwill"
-    r"|use)"
+    r"|use|savings|opportunit(?:y|ies))"
     r"|lost\s+(?:\w+\s+)?(?:profits?|revenues?|business|savings))"
 )
 _EXCLUDED: Final = rx(
     rf"""(?>\b{_DENIED}\b[^.;]{{0,240}}?\b(?:liable|liability|responsible)\b).{{0,600}}?\b{_LOSSES}\b
-    |\b(?:waives?|disclaims?|excludes?)\b[^.;]{{0,160}}?\b{_LOSSES}\b"""
+    |\b(?:waives?|disclaims?|excludes?)\b[^.;]{{0,160}}?\b{_LOSSES}\b
+    |\b(?:no|neither|not)\b[^.;]{{0,120}}?\b(?:entitled|right|permitted)\s+to\s+(?:recover|claim|seek)\b[^.;]{{0,160}}?\b{_LOSSES}\b
+    |\bliability\b[^.;]{{0,60}}?\bfor\b[^.;]{{0,80}}?\b{_LOSSES}\b[^.;]{{0,200}}?\b(?:is|are|shall\s+be)\s+(?:\w+\s+)?excluded\b
+    |\bonly\s+be\s+(?:liable|responsible)\b[^.;]{{0,80}}?\bfor\s+(?:\w+\s+){{0,2}}?(?:direct|actual)\s+(?:damages|loss(?:es)?)\b"""
 )
 _CAPPED: Final = rx(
     rf"""\bliab(?:ility|ilities|le)\b[^;]{{0,700}}?\b(?:(?:not|no\s+event|never|nor
@@ -58,6 +61,8 @@ _SMALL_WORDS: Final = rx(
     r"|maximum|no)\b|\W"
 )
 _OWNER: Final = rx(r"\w(?P<mark>['’]s|(?<=s)['’])\s+(?:[\w,-]+\s+){0,6}$")
+_NO_EVENT: Final = rx(r"\b(?:in|under)\s+no\s+(?:event|case|circumstances?)\b")
+_AGAINST: Final = rx(r"\b(?:from|against)\s+")
 _BOTH_WAYS: Final = rx(r"\bnor\s+(?:shall|will|is|are)\b|\bto\s+(?:the|each)\s+other\b")
 
 
@@ -73,10 +78,17 @@ class Shield:
 def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> frozenset[str]:
     """Return whose liability a sentence limits."""
     word = re.search(
-        r"\bliab(?:le|ility|ilities)\b|\bresponsible\b|\bwaives?\b|\bdisclaims?\b", match[0], re.I
+        r"\bliab(?:le|ility|ilities)\b|\bresponsible\b|\bwaives?\b|\bdisclaims?\b"
+        r"|\bexcludes?\b|\b(?:recover|claim|seek)\b",
+        match[0],
+        re.I,
     )
     if word is None:
         return frozenset()
+    # "Except for liability under clause 5, in no event shall ... liability ...": the second counts.
+    if start := _NO_EVENT.search(match[0], word.end()):
+        second = re.compile(r"\bliab(?:le|ility|ilities)\b", re.I)
+        word = second.search(match[0], start.end()) or word
     if _BOTH_WAYS.search(match[0]):
         return frozenset({EVERYONE})
     at = sentence.start + match.start() + word.start()
@@ -85,13 +97,15 @@ def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> fr
         owner = _OWNER.search(contract.text, max(sentence.start, at - 90), at)
     if owner:  # "the Supplier's total liability"
         return contract.last_meant(max(sentence.start, owner.start() - 160), owner.start("mark"))
-    after = re.match(r"[\w]+\s+(?:\([^)]{0,80}\)\s*)?of\s+", contract.text[at : at + 120])
+    after = re.match(
+        r"[\w]+\s+(?:\([^)]{0,80}\)\s*)?(?:incurred\s+by|of)\s+", contract.text[at : at + 120]
+    )
     if after and word[0].lower().startswith("liabilit"):  # "the liability of the Supplier"
         named = contract.first_meant(at + after.end(), at + after.end() + 60)
         if named:
             return named
-    if word[0].lower().startswith("waive"):
-        return frozenset()
+    if word[0].lower().startswith(("waive", "recover", "claim", "seek")):
+        return _spared(contract, sentence, at)
     begin = sentence.start + max(0, match.start() - 200)
     # A comma or bracket before the subject often names the exceptions: "Except for the Buyer's ..."
     lead = contract.text[begin:at]
@@ -106,6 +120,17 @@ def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> fr
         if named or _SMALL_WORDS.sub("", contract.text[begin + start : at]):
             return named  # empty when someone unknown is named here
     return contract.last_meant(begin, at)
+
+
+def _spared(contract: Contract, sentence: Sentence, at: int) -> frozenset[str]:
+    """Return whom a claim is given up against: "the Buyer waives claims against the Supplier"."""
+    giver = contract.last_meant(max(sentence.start, at - 200), at)
+    if EVERYONE in giver or len(giver) > 1:
+        return frozenset({EVERYONE})
+    against = _AGAINST.search(contract.text, at, min(sentence.end, at + 400))
+    if against is None:
+        return frozenset()
+    return contract.first_meant(against.end(), min(sentence.end, against.end() + 40)) - giver
 
 
 def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:

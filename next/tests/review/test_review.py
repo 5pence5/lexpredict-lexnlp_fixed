@@ -8,7 +8,7 @@ import time
 import pytest
 
 from lexnext import extract
-from lexnext.review import CHECKS, GROUPS, review, to_markdown
+from lexnext.review import CHECKS, GROUPS, NEEDS, review, to_markdown
 from lexnext.review.__main__ import main
 from lexnext.review.conflicts import read_words
 
@@ -47,6 +47,16 @@ SPEAKS = [
     (
         "limit_one_sided",
         "The Supplier shall not be liable for any indirect or consequential damages.",
+    ),
+    ("limit_one_sided", "The Supplier’s liability for indirect loss is excluded."),
+    (
+        "limit_one_sided",
+        "The Buyer waives any right to recover consequential damages from the Supplier.",
+    ),
+    (
+        "limit_one_sided",
+        "Except for liability under clause 9, in no event shall the Supplier’s liability exceed "
+        "the price.",
     ),
     (
         "unlimited_liability",
@@ -131,6 +141,11 @@ KEEPS_QUIET = [
         "limit_one_sided",
         "The Supplier shall take out insurance with a limit of liability of not more than $5,000.",
     ),
+    (
+        "limit_one_sided",
+        "The Supplier shall not be liable for indirect damages. Neither party shall be entitled "
+        "to recover punitive damages from the other.",
+    ),
     ("unlimited_liability", "Nothing limits liability for death or personal injury."),
     ("indemnity_one_sided", "Each party shall indemnify the other against third-party claims."),
     (
@@ -208,7 +223,9 @@ def test_titles(clause, check, title):
 
 
 def test_one_sided_points_name_the_party_they_favour():
-    (point,) = found("The Supplier may terminate this Agreement for convenience.", SPEAKS[11][0])
+    (point,) = found(
+        "The Supplier may terminate this Agreement for convenience.", "termination_one_sided"
+    )
     assert point.party == "Supplier"
 
 
@@ -260,6 +277,7 @@ def test_the_same_from_text_and_result_and_every_time():
     first = review(ALL)
     assert review(ALL) == first
     assert review(extract(ALL, locale="en")) == first
+    assert review(extract(ALL, locale="en", kinds=NEEDS)) == first
     weights = [p.weight for p in first.points]
     assert weights == sorted(weights, reverse=True)
 
