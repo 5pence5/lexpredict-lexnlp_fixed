@@ -44,6 +44,16 @@ Agreement with AI labels, with the finished plug-in and the 7-bit model. "Found"
 | `date.expiry` | 7 | 0 | 57% / 57% |
 | `date.signature` | 19 | 0 | 84% / 89% |
 
+**43 contracts of the dataset's fifth batch**, test half, scored once by the scoreboard with commit dcf614b1. The model was not trained on them. The gains on time limits and signature dates are clear, the one on parties is not:
+
+| | Labels | Rules alone: found / right | Rules and model: found / right |
+| --- | --: | --: | --: |
+| Time limits, as `deadline` | 153 | 42% / 88% | 66% / 86% |
+| Contracting parties | 93 | 56% / 70% | 71% / 62% |
+| `date.signature` | 49 | 0 | 41% / 100% |
+| `date.agreement` | 15 | 33% / 71% | 40% / 50% |
+| `date.effective` and `date.expiry` | 14 | 3 found | 8 found |
+
 - **Parties:** the model helps on kinds of contract that the rules do not know, and costs precision on those they do. On the 21 contracts from the party rules' tuning data it found no further party and added eight wrong ones.
 - **Time limits:** the labels leave out some real ones. Two AI readers who did not know the source called 94 to 96% of the limits a model of this recipe adds real, and 97 to 98% of the rules' deadlines. Some of the model's limits are cut short after the first word.
 - **138 training contracts**, each scored by a model trained without it: time limits as `deadline` 44% to 64% found, contracting parties 86% to 92% found but 95% to 87% right. The rules had been tuned on these.
