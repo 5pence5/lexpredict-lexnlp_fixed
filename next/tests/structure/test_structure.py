@@ -489,3 +489,17 @@ def test_a_roman_number_before_the_dot() -> None:
     )
     clauses = outline_text(text, find_mentions(text)).clauses
     assert [c.number for c in clauses] == [(2,), (2, 1), (2, 2)]
+
+
+def test_a_list_inside_a_section_does_not_end_the_count() -> None:
+    text = "".join(
+        f"Section 2.0{n}{dot} Title {n}. {n + 1}. The Bank may ask for note {n} at any time.\n\n"
+        for n, dot in ((1, "."), (2, " ."), (3, "."), (4, "."), (5, "."))
+    )
+    found = {c.number for c in outline_text(text, find_mentions(text)).clauses}
+    assert {(2, n) for n in range(1, 6)} <= found
+
+
+def test_a_title_that_starts_with_a_year() -> None:
+    text = "SECTION 8.1. Notices. By post.\n\nSECTION 8.2. 2004 Indenture. It stays in force.\n"
+    assert [c.number for c in outline_text(text, find_mentions(text)).clauses] == [(8, 1), (8, 2)]

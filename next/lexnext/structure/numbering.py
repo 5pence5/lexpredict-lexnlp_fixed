@@ -339,7 +339,10 @@ class _Collector:
             if not (
                 alone
                 or _opens_text(text, m.end())
-                or re.match(r"\s*[-–—:]", text[m.end() : m.end() + 4])
+                or re.match(
+                    r"\s*[-–—:]| \.[ \t]+[A-Z]|[ \t]+(?:19|20)\d\d [A-Z]",
+                    text[m.end() : m.end() + 12],
+                )
             ):
                 continue
             prior = _before(text, m.start())
@@ -720,6 +723,8 @@ class _Builder:
             )
         for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
             for node in nearest:
+                if len(n) == 1 and not mark.line and node.mark.word and len(node.number) > 1:
+                    continue  # "Section 2.05. Notes. 3. The Loans": 3 is not the next section
                 if fits(node.number, n):
                     self._add_decimal(mark, node)
                     return
