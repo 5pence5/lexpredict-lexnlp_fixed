@@ -13,7 +13,7 @@ away instead of giving one.
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from math import log
@@ -373,6 +373,13 @@ class _Reader:
             w for d in self.duties if d.norm.bearer for w in content(self.says(d.norm.bearer))
         }
         self.counts: Counter[str] = Counter(w for d in self.duties for w in d.words)
+        self.weights = {w: self.weight(w) for w in self.counts}
+        self.sizes = {d.norm.id: sum(self.weights[w] for w in d.words) for d in self.duties}
+        self.using: defaultdict[str, set[str]] = defaultdict(set)
+        """The ids of the duties that use each word."""
+        for d in self.duties:
+            for w in d.words:
+                self.using[w].add(d.norm.id)
 
     def says(self, where: Range) -> str:
         return self.text[where[0] : where[1]]
@@ -607,20 +614,21 @@ class _Reader:
         firm = words - _LOOSE
         if not firm:
             return None
-        weights = {w: self.weight(w) for w in words}
+        weights = {w: self.weights.get(w) or self.weight(w) for w in words}
         total = sum(weights.values())
         home = self.home(at)
         last = next((d for d in reversed(fits) if 0 <= at - d.norm.end < 300), None)
+        likely = self.sharing(weights, _SHARE * total)
         scored: list[tuple[float, _Duty]] = []
         for duty in fits:
-            if not firm & duty.words:
+            if (duty.norm.id not in likely and duty is not last) or not firm & duty.words:
                 continue
             got = sum(weights[w] for w in words & duty.words) + sum(
                 0.6 * weights[w] for w in words - duty.words if duty.words & NEAR.get(w, _NONE)
             )
             if one.verb and not self.same_act(one.verb, duty) and got < 0.8 * total:
                 continue
-            size = sum(self.weight(w) for w in duty.words) or 1.0
+            size = self.sizes[duty.norm.id] or 1.0
             score = got / total + 0.25 * min(1.0, got / size)
             score += 0.2 if duty is last and got > 0.3 * total else 0.0
             if self.together(duty.home, home):
@@ -633,6 +641,19 @@ class _Reader:
             return None
         chosen = [d for s, d in scored if s >= best - 0.05]
         return chosen[:4], round(min(best, 1.5) / 1.5, 3)
+
+    def sharing(self, weights: Mapping[str, float], least: float) -> set[str]:
+        """Return the ids of all duties whose shared words can weigh ``least``, and maybe others.
+
+        Words that most duties use weigh little. A duty that shares only the lightest words, up
+        to that weight, is out, so a long contract needs no look at every duty for every failure.
+        """
+        passed, out = 0.0, set[str]()
+        for word in sorted(weights, key=lambda w: (weights[w], w)):
+            passed += weights[word]
+            if passed >= least:
+                out.update(*(self.using.get(w, ()) for w in (word, *NEAR.get(word, ()))))
+        return out
 
     @staticmethod
     def same_act(verb: str, duty: _Duty) -> bool:
@@ -732,4 +753,7 @@ _PAY_WORDS: Final = content(
     " pay paid unpaid overdue late past delinquent outstanding arrears remit settle full whole part"
     " portion interest agreement"
 )
+# The share of the weight of the words that a duty other than the last one must have to be
+# chosen: everything else adds at most 0.65, and a choice is at most 0.05 below _ENOUGH.
+_SHARE: Final = 0.34
 _ENOUGH: Final = 1.05
