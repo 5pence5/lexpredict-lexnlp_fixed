@@ -157,7 +157,7 @@ def _consequence(effect: Consequence) -> Candidate:
     )
 
 
-def register(registry: Registry) -> None:
-    """Add the extractor and its value type."""
+def register(registry: Registry, model: neural.Model | str | Path | None = None) -> None:
+    """Add the extractor and its value type. With ``model``, it reads together with the rules."""
     registry.add_value("obligation.norm", NormValue)
-    registry.add(ObligationExtractor())
+    registry.add(ObligationExtractor(model))

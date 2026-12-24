@@ -5,8 +5,9 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
+import re
 from collections.abc import Collection, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Final, Literal, final
 
 from lexnext.core.document import Document
@@ -16,6 +17,7 @@ from lexnext.core.errors import (
     UncalibratedError,
     UngroundedSpanError,
     UnknownLanguageError,
+    UnsupportedLocaleError,
 )
 from lexnext.core.language import guess_language
 from lexnext.core.model import (
@@ -129,7 +131,7 @@ class Engine:
     ) -> Plan:
         """Check the plug-in choice of a call and return what would run."""
         if isinstance(kinds, str) or isinstance(extractors, str):
-            raise TypeError("kinds and extractors must be collections of strings")
+            raise TypeError(_NOT_ONE_STRING)
         wanted = None if kinds is None else frozenset(kinds)
         only = None if extractors is None else frozenset(extractors)
         key = (locale, wanted, only)
@@ -145,7 +147,7 @@ class Engine:
     ) -> None:
         """Raise when a kind or extractor is not known at all, in any locale."""
         if isinstance(kinds, str) or isinstance(extractors, str):
-            raise TypeError("kinds and extractors must be collections of strings")
+            raise TypeError(_NOT_ONE_STRING)
         self._planner.check_names(kinds or (), extractors or ())
 
     def load(self, plan: Plan | None = None) -> None:
@@ -188,16 +190,42 @@ class Engine:
             # Find wrong arguments first: they do not depend on the text.
             self.check_names(kinds, extractors)
         document = text if isinstance(text, Document) else Document(text)
+        guessed = locale is None
         if locale is None:
             locale = guess_language(document.text)
             if locale is None:
                 message = "the text does not settle its language; pass locale, such as 'en'"
+                if not document.text.strip():
+                    message = _NO_TEXT
+                elif _PATH.fullmatch(document.text):
+                    message = f"{_PATH_GIVEN}, or the text is too short to tell its language"
                 if on_error == "raise":
                     raise UnknownLanguageError(message)
                 issue = Issue("language_unknown", message)
                 return ExtractionResult(document, (), (), (issue,), codec=self.codec)
-        plan = self.plan(locale, kinds, extractors)
-        return _Run(self, plan, document, locale, options).result()
+        try:
+            plan = self.plan(locale, kinds, extractors)
+        except UnsupportedLocaleError as error:
+            if not guessed or on_error == "raise":
+                raise
+            # In a folder of contracts, one in another language must not stop the rest.
+            issue = Issue("locale_unsupported", str(error))
+            return ExtractionResult(document, (), (), (issue,), locale, self.codec)
+        result = _Run(self, plan, document, locale, options).result()
+        if not document.text.strip():
+            return replace(result, issues=(*result.issues, Issue("no_text", _NO_TEXT)))
+        if not result and _PATH.fullmatch(document.text):
+            issue = Issue("looks_like_a_path", _PATH_GIVEN)
+            return replace(result, issues=(*result.issues, issue))
+        return result
+
+
+_NOT_ONE_STRING: Final = 'kinds and extractors must be collections of strings, such as ["money"]'
+_NO_TEXT: Final = "there is no text in it; if it is a scan, install the extra 'ocr' to read it"
+_PATH: Final = re.compile(r"[^\n]{1,300}\.(?:docx?|pdf|rtf|txt)", re.IGNORECASE)
+_PATH_GIVEN: Final = (
+    "this looks like the name of a file, not its text; read the file first with open_document()"
+)
 
 
 @dataclass(frozen=True, slots=True)

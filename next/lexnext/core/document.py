@@ -190,7 +190,7 @@ class Document:
 
     def __post_init__(self) -> None:
         if not isinstance(self.text, str):
-            raise TypeError("Document text must be str")
+            raise TypeError("Document text must be str; to read a file, use open_document(path)")
         for name in ("blocks", "annotations", "origins", "issues"):
             object.__setattr__(self, name, tuple(getattr(self, name)))
         object.__setattr__(self, "metadata", _freeze(self.metadata))

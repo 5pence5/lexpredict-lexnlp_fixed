@@ -1,0 +1,2 @@
+# Positions in the examples and tests count characters, so line ends must be the same everywhere.
+* text=auto eol=lf

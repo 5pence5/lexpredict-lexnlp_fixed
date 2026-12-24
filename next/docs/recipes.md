@@ -103,7 +103,7 @@ Without `on_uncalibrated`, this raises an error, because filtering on a number t
 
 ## Find the parties with a model on your own machine
 
-The rules miss many parties in forms, templates and agreements between public bodies. Gemma 4 E4B, a free model of 5 GB, finds far more: 91% against 57% on 110 public contracts. Nothing leaves your machine.
+The rules miss many parties in forms, templates and agreements between public bodies. Gemma 4 E4B, a free model of 5 GB, finds far more: 91% against 57% on 110 public contracts, compared with labels that AI made and no person has checked. Nothing leaves your machine. Fetch it once with `ollama pull gemma4:e4b`. These figures are for that version. The guide to [optional models](models.md) uses `gemma4:e4b-it-qat`, which was measured on questions.
 
 <!-- no-run: needs Ollama and the model -->
 ```python
