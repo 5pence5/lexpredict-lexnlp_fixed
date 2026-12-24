@@ -10,6 +10,7 @@ from typing import Any
 from lexnext import (
     Candidate,
     Context,
+    Extractor,
     ExtractorSpec,
     Link,
     MoneyValue,
@@ -239,7 +240,7 @@ def register_with_model(registry: Registry, folder: str | Path | None = None) ->
     _register(registry, MoneyExtractor(PurposeEncoder(folder)))
 
 
-def _register(registry: Registry, extractor: MoneyExtractor) -> None:
+def _register(registry: Registry, extractor: Extractor) -> None:
     registry.add(extractor)
     registry.add_value_type(
         ValueType("payment.term_value", MoneyTerm, _term_to_json, _term_from_json)

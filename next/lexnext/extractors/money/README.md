@@ -88,6 +88,33 @@ The gain of the full-size model over the built-in one is 11 points, with a 95% i
 
 **The probability is worth using.** The full-size model gives 70% or more to 47% of these amounts, and is right on 97% of those. It is right on 40% of the rest, so treat a low probability as "not known".
 
+## More caps, with a local model
+
+Liability caps are worded in more ways than rules can list: "in excess in the aggregate of", "limited to the proceeds of its insurance". `register_with_caps` asks a language model about every sentence that names both a liability and a limit. The model copies the words of the limit, code finds them in that sentence, and words that are not there are dropped. The formula reader then reads them as usual.
+
+```python
+from lexnext import Engine, Registry
+from lexnext.ai import Ollama
+from lexnext.extractors.money.ai_caps import register_with_caps
+
+registry = Registry()
+register_with_caps(registry, Ollama("gemma4:e4b"))  # instead of register(registry)
+result = Engine(registry).extract(text, locale="en")
+```
+
+Where both find a cap, the rules' version stays. The model's have the rule id `model` and the attribute `model`. A limit that cannot be read as a formula is kept as a name, in its own words. `CapReader(model).requests(text)` shows what would be sent. If the model fails, the extractor fails: it does not quietly return only the rules' caps. A model on another machine must be named first (see [`lexnext.ai`](../../ai/README.md)).
+
+60 CUAD contracts, none used to write the prompt, with 21 caps on liability. An AI read the passages to say what is a cap, and no person has checked it:
+
+| | Caps found | Returned caps that are right |
+| --- | --: | --: |
+| Rules (version 1.6.1) | 11 of 21 | 92% |
+| Gemma 4 E4B (4-bit, llama.cpp) | **18 of 21** | 75% |
+
+The model finds more and is wrong more often, mostly on other limits near a liability, such as insurance. So check a cap that only the model found: 7 of those 12 were right, against 11 of the 12 that both found. The check for "not less than" was added after this measurement. On 35 other contracts with only three caps, both found all three. The model took about 8 seconds a contract on four processor cores and up to 8 GB of memory.
+
+Exceptions to a cap ("except for fraud") are not read.
+
 ## When there is no formula
 
 A wrong formula is worse than none. Nothing is returned when the left side is only the end of a longer phrase ("the royalty payable to Acme less 5%"), when one member of a sum or a choice cannot be read, or when a sum of money is compared with a bare percentage. The amounts inside are still reported.
