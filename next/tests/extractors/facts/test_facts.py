@@ -9,7 +9,14 @@ import pytest
 
 from lexnext import Engine, ExtractionResult, Registry
 from lexnext.extractors.deadlines.finds import TimeFind
-from lexnext.extractors.facts import DateFind, FactExtractor, Facts, PartyFind, register_with
+from lexnext.extractors.facts import (
+    DateFind,
+    FactExtractor,
+    Facts,
+    PartyFind,
+    register_with,
+    time_limits,
+)
 from lexnext.extractors.facts.decode import Form, best_path, softmax, stretches
 from lexnext.extractors.facts.extractor import add_values
 from lexnext.extractors.facts.reader import RELATIONS, Marks, gather, windows
@@ -173,6 +180,29 @@ def test_a_word_in_a_name_does_not_block_a_limit() -> None:
         "deadline"
     ]
     assert result.of_kind("recurrence")
+
+
+def test_other_times_can_be_time_limits() -> None:
+    text = (
+        "The Tenant shall insure the hall during the Term. The Tenant shall report monthly. "
+        "The Tenant shall pay within 30 days of 6 June 2020. The survey was done on 5 May 2020."
+    )
+    plain = run(text, Facts())
+    assert [i.text for i in time_limits(plain)] == [i.text for i in plain.of_kind("deadline")]
+    during, monthly = text.index("during"), text.index("monthly")
+    within, end = text.index("within"), text.index(". The survey")
+    result = run(
+        text,
+        Facts(
+            times=(
+                TimeFind(during, during + 15, "during", (during + 7, during + 15), 0.8),
+                TimeFind(monthly, monthly + 7, "within", None, 0.8),
+                TimeFind(within, end, "within", (within + 18, end), 0.8),
+            )
+        ),
+    )
+    assert len(result) == len(plain)
+    assert [i.kind for i in time_limits(result)] == ["period.event", "recurrence", "deadline"]
 
 
 def test_a_date_gets_its_purpose() -> None:

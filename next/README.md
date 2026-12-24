@@ -19,11 +19,11 @@ for e in result:
 - **Repeatable.** The same text and versions give the same results and ids.
 - **No dependencies** outside the standard library.
 
-Or without Python: `lexnext contract.docx`.
+Or without Python: `lexnext contract.docx --format summary`.
 
 Or ask Claude about the contracts on your computer: [set it up](docs/assistants.md).
 
-Start with the [quick start](docs/README.md).
+The [quick start](docs/quick-start.md) takes you from nothing to your own contract in five minutes. [All guides](docs/README.md)
 
 The core finds nothing by itself. Extractors, law packs and file readers plug in: see [CONTRIBUTING.md](CONTRIBUTING.md) and [KINDS.md](KINDS.md).
 

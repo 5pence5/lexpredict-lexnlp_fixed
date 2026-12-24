@@ -60,6 +60,7 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 | `look_up_term` | What a defined term means and where it is used |
 | `find_duties` | Who must, may or must not do what, by when and for how much, from the [contract graph](../lexnext/graph/README.md) |
 | `work_out_deadlines` | Time limits as calendar dates, with the counting and the doubts |
+| `review_contract` | What is worth a second look: contradictions, one-sided terms, time traps, gaps |
 | `compare_versions` | What changed between two files, or in a Word file with tracked changes |
 | `get_facts` | Every amount, date, legal reference, drafting problem and so on |
 | `check_quotes` | Whether quotes stand in the contract word for word, and whether pieces joined by "..." come from one place |
@@ -73,7 +74,7 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 
 ## How far to trust it
 
-The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits and comparisons work in English only. None of this is legal advice.
+The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md), the [review](../lexnext/review/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits, reviews and comparisons work in English only. None of this is legal advice.
 
 How well Claude answers with these tools has not been measured yet, and the one-file setup has been checked with the bundle tools but not in Claude Desktop itself.
 

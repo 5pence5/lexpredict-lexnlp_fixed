@@ -51,7 +51,7 @@ def test_over_standard_input_and_output(folder):
             return tools, opened, found, refused, wrong
 
     tools, opened, found, refused, wrong = asyncio.run(asyncio.wait_for(talk(), 60))
-    assert len(tools) == 10
+    assert len(tools) == 11
     for tool in tools:
         assert tool.annotations.read_only_hint
         assert not tool.annotations.open_world_hint
@@ -146,4 +146,4 @@ def test_the_file_for_claude_desktop(tmp_path):
         manifest = json.loads(bundle.read("manifest.json"))
     assert {"pyproject.toml", "uv.lock", "LICENSE", manifest["server"]["entry_point"]} <= names
     assert not any("tests/" in n or "__pycache__" in n for n in names)
-    assert len(manifest["tools"]) == 10
+    assert len(manifest["tools"]) == 11

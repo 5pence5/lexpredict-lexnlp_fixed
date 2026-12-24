@@ -12,6 +12,7 @@ from lexnext.core.model import Issue
 from lexnext.mcp import Folders, RefusedError, Toolbox
 from lexnext.mcp.show import BUDGET, one_line, page, to_json, visible
 from lexnext.readers.pdf import PdfReadError
+from lexnext.review import Point, Review
 
 from ..readers.pdf.makepdf import paragraph, pdf
 from ..readers.word.build import deleted, docx, inserted, para, run
@@ -239,6 +240,49 @@ def test_a_pdf_gives_the_page(tools, folder):
     (folder / "deal.pdf").write_bytes(pdf(*(paragraph(72, 700, words) for words in pages)))
     (found,) = tools.get_facts("deal.pdf", ["money"])["items"]
     assert (found["quote"], found["page"]) == ("$500", 2)
+
+
+def test_a_review_keeps_sure_and_doubtful_points_apart(tools, folder):
+    text = (
+        "1. The Buyer\u200b shall pay fifty (60) dollars for the goods.\n"
+        "2. This Agreement is governed by the laws of England and Wales.\n"
+        "3. This Agreement is governed by the laws of the State of New York.\n"
+    )
+    (folder / "odd.txt").write_text(text, encoding="utf-8")
+    found = tools.review_contract("odd.txt")
+    checks = {p["check"] for p in found["points"]}
+    assert {"words_and_figures", "governing_law_conflict"} <= checks
+    assert found["total"] == {"points": len(found["points"]), "doubtful": len(found["doubtful"])}
+    assert "no legal advice" in found["note"]
+    assert "\u200b" not in to_json(found)
+    for quote in quotes(found):
+        start, end = quote["at"]
+        assert one_line(text[start:end]) == quote["quote"]
+
+
+def test_a_long_review_goes_on_from_points_to_doubtful_ones(tools, monkeypatch):
+    points = [Point("blanks", "gap", f"Point {n}", "Why") for n in range(5)]
+    review = Review("unknown", tuple(points[:3]), tuple(points[3:]), ("Nothing else.",))
+    monkeypatch.setitem(tools._shelf.get(UK).__dict__, "review", review)
+    seen = {"points": [], "doubtful": []}
+    offset = 0
+    while offset is not None:
+        found = tools.review_contract(UK, offset, 2)
+        for name, titles in seen.items():
+            titles += [p["title"] for p in found[name]]
+        assert found["not_checked"] == ["Nothing else."]
+        offset = found.get("next_offset")
+    assert seen == {
+        "points": ["Point 0", "Point 1", "Point 2"],
+        "doubtful": ["Point 3", "Point 4"],
+    }
+
+
+def test_a_contract_without_points_still_says_so(tools, folder):
+    (folder / "short.txt").write_text("1. The Buyer shall pay the price.", encoding="utf-8")
+    found = tools.review_contract("short.txt")
+    assert found["points"] == found["doubtful"] == []
+    assert "does not mean" in found["note"]
 
 
 def test_checking_quotes(tools):

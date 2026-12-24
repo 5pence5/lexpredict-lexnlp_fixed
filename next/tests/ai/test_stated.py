@@ -606,8 +606,8 @@ def test_long_inputs_are_read_in_linear_time(name: str) -> None:
     start = time.perf_counter()
     for reader in READERS:
         reader(ADVERSARIAL[name])
-    # Generous for a slow machine; quadratic behaviour would take minutes.
-    assert time.perf_counter() - start < 20
+    # Generous: Windows on GitHub needs 22 seconds for one. Quadratic behaviour would take minutes.
+    assert time.perf_counter() - start < 60
 
 
 FRAGMENTS = st.sampled_from(

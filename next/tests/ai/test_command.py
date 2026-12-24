@@ -68,7 +68,9 @@ def test_a_hosted_model_needs_permission(contract: str, capsys: pytest.CaptureFi
 
 
 def test_a_file_that_is_not_text(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    path = tmp_path / "scan.pdf"
+    path = tmp_path / "scan.txt"
     path.write_bytes(b"\xff\xfe secret")
     assert command.main([str(path), "What?", "--ollama", "m"]) == 2
-    assert capsys.readouterr().err == "error: the file is not UTF-8 text\n"
+    shown = capsys.readouterr().err
+    assert "scan.txt is not UTF-8 text" in shown
+    assert "secret" not in shown

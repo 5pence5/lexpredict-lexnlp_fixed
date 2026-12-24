@@ -8,7 +8,9 @@ for change in result.substantive:
     print(change.new_clause, change.kind, change.direction, change.summary)
 ```
 
-    python -m lexnext.compare old.txt new.txt --format html > report.html
+    python -m lexnext.compare old.docx new.docx --format html -o report.html
+
+It reads Word, PDF and text files.
 
 `--format` also takes `markdown` and `json`. The exit code is 1 when a change of substance was found, 0 when not.
 

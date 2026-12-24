@@ -10,12 +10,19 @@ from lexnext.search.local import LONGEST, LocalRanker
 from tests.models.tiny import VOCABULARY, tokenizer
 
 
-def test_without_a_model_it_says_so(monkeypatch, tmp_path):
-    monkeypatch.delenv("LEXNEXT_MODELS", raising=False)
-    with pytest.raises(ModelUnavailableError):
-        LocalRanker()
+def test_a_missing_folder_is_an_error(tmp_path):
     with pytest.raises(ModelUnavailableError):
         LocalRanker(tmp_path / "none")
+
+
+def test_the_model_in_the_package_answers(monkeypatch, tmp_path):
+    for package in ("numpy", "onnxruntime", "tokenizers"):
+        pytest.importorskip(package)
+    monkeypatch.setenv("LEXNEXT_MODELS", str(tmp_path))  # holds no model of this name
+    right = "Either party may terminate this Agreement on thirty days' written notice."
+    wrong = "The Supplier shall deliver the Goods in blue boxes."
+    good, bad = LocalRanker().scores("Can we get out of this early?", [right, wrong])
+    assert good > bad + 1
 
 
 @pytest.fixture(scope="module")

@@ -5,6 +5,9 @@ The rules read parties and times from the wording they know. This optional extra
 - **parties**, in contracts where the rules find fewer than two (`rule_id` "model-party")
 - **time limits** with no number or an unusual wording, such as "in advance of the hire" (`rule_id` starts with "model-")
 - **what a date is for**: `date.agreement`, `date.effective`, `date.expiry` or `date.signature` instead of a plain `date` (`rule_id` "model-date")
+- **which other times are time limits**: "during the Term" or "monthly" can limit a duty or not. Where the model sees a limit, the result keeps its kind and gets the attribute `time_limit`
+
+For all time limits in one list, deadlines and marked results together, call `time_limits(result)` from `lexnext.extractors.facts`.
 
 Nothing that the rules find is dropped, and no value comes from the model. It only points at words. Numbers, dates and directions are then read by the rules.
 

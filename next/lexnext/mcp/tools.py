@@ -26,6 +26,7 @@ from lexnext.extractors.terms import Definition
 from lexnext.graph import Consequence, Match, Query, Quote, find
 from lexnext.graph.timing import read_length
 from lexnext.graph.words import content
+from lexnext.review import Point
 
 from .contracts import Contract, Place, Shelf
 from .folders import Folders, RefusedError
@@ -407,6 +408,32 @@ class Toolbox:
                 else None,
             )
 
+    def review_contract(self, contract: str, offset: int = 0, limit: int = 40) -> Item:
+        """Return what is worth a second look: contradictions, one-sided terms, traps, gaps."""
+        with self._lock:
+            c = self._shelf.get(contract)
+            if (c.result.locale or "en").split("-")[0] != "en":
+                raise RefusedError("only contracts in English can be reviewed")
+            # One list, sure points first, so that one offset goes through both.
+            shown = page([self._point(c, p) for p in c.review], max(0, offset), _limit(limit))
+            sure = len(c.review.points)
+            last = max(0, offset) + len(shown["items"])
+            split = max(0, min(sure, last) - max(0, offset))
+            return {
+                "contract": c.name,
+                "version": c.version,
+                "sort_of_contract": c.review.kind,
+                "total": {"points": sure, "doubtful": len(c.review.doubtful)},
+                "points": shown["items"][:split],
+                "doubtful": shown["items"][split:],
+                "not_checked": [one_line(words) for words in c.review.not_checked],
+            } | lean(
+                next_offset=shown.get("next_offset"),
+                note="This is no legal advice. Some points will be wrong, also sure ones, so read the "
+                "clause first. It misses a lot, so an empty list does not mean that the contract "
+                "is fine. Doubtful points may well be nothing.",
+            )
+
     def compare_versions(
         self,
         new: str,
@@ -504,6 +531,17 @@ class Toolbox:
         if e.kind == "term.definition" and (meaning := e.parts_of("meaning")):
             out["meaning"] = cut(one_line(c.text[meaning[0].start : meaning[0].end]))[0]
         return out | lean(confidence=e.confidence)
+
+    @staticmethod
+    def _point(c: Contract, point: Point) -> Item:
+        # A title can hold the contract's own words, such as the name of a party.
+        return lean(
+            check=point.check,
+            title=one_line(point.title),
+            why=one_line(point.why),
+            favours=one_line(point.party),
+            quotes=[c.quote(q.start, q.end) for q in point.quotes],
+        )
 
     @staticmethod
     def _references(c: Contract, start: int, end: int) -> list[str]:
