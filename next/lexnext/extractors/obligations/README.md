@@ -107,19 +107,30 @@ norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Othe
 
 No person has checked these labels, so none of this is accuracy.
 
-**Which party.** Two fifths of 138 public contracts, each read by a copy of the network that had not been trained on it. These are the 1,600 norms that were found and whose labels name a party. The settings were chosen on these contracts too.
+**Which party.** Every contract was read by copies of the networks that had not been trained on it. These are the norms that were found and whose labels name a party. The settings were chosen on some of these contracts, so expect a little less.
 
-| Exactly the labelled parties | |
-| --- | --: |
-| The rules' words alone, matched to the labelled party names | 64.5% |
-| Rules and network, with the labelled list of parties | 84.9% |
-| Rules and network, with the list that the party rules find | 78.7% |
+| Exactly the labelled parties | 138 contracts, 3,800 norms | 124 more varied contracts, 2,930 norms |
+| --- | --: | --: |
+| Rules and network, with the list that the party rules find | 73% | 52% |
+| Rules and network, with the list from a trained party reader (not published) | | 65% |
+| Rules and network, with the labelled list of parties | 82% | 77% |
 
-With the found list, 93% are right where the text names the party, and 63% where it had to be worked out. For 11% of the norms every party given is wrong, and for 5% none is given. The norms that were not found at all are not in these figures.
+- The varied contracts are treaties, letters, consent orders, council terms and the like. The party rules often find nobody there, or the wrong bodies, so a better party reader helps most.
+- On the 138 contracts the rules' words alone, matched to the labelled names, are right for 62%.
+- With the list that the rules find, 90% are right on the 138 contracts where the text names the party, and 56% where it had to be worked out. For 14% every party given is wrong.
+- Where the labels name nobody, the network nearly always names a party all the same.
+- Counting norms that were missed as wrong, 38% of all labelled norms in the varied contracts are found with exactly the right parties, 48% with the trained party reader, and 29% with the rules alone.
 
-The list of parties matters most. On 124 more varied contracts, such as treaties, letters, consent orders and council terms, the party rules often find nobody. There 55% of 3,363 found norms get exactly the labelled parties, and 85% when the labelled contracting parties are the list. The network was trained on these contracts, so expect less on new ones.
+**Norms, versions 3.0 and 3.1.** The same 124 varied contracts, 4,045 labelled norms, again read by copies that had not seen them:
 
-**Norms, versions 3.0 and 3.1.** The network that finds the norms was trained again with 124 more contracts. On one fifth of the 138 contracts the gain was small: F1 with the right kind went from 78.8 to 79.6, and exemptions did not improve. So the figures for version 2.0 below still say what to expect.
+| | Rules 1.9 | Model 3.1 with rules |
+| --- | --: | --: |
+| Labelled norms that were found | 57.3% | 73.4% |
+| Found norms that are labelled | 78.3% | 84.7% |
+| F1 | 0.662 | 0.787 |
+| F1 with the right kind too | 0.609 | 0.730 |
+
+By kind, the model finds and names correctly 70% of duties, 68% of permissions, 67% of prohibitions and 39% of exemptions. These contracts are harder than those below. On one fifth of the 138 contracts, training with these 124 took F1 with the right kind only from 0.788 to 0.796, and exemptions did not improve.
 
 **Norms, version 2.0.** 35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
 
@@ -150,7 +161,7 @@ Older versions, on other contracts seen for the first time: version 1.4 with the
 ## Known gaps
 
 - The rules miss a fifth to a third of norms, mostly in long sentences with unusual wording.
-- With the model, about a fifth of norms and of conditions in short public contracts are still missed, and more than half of the exemptions.
+- With the model, about a fifth of norms and of conditions in short public contracts are still missed, a quarter of norms in unusual ones, and more than half of the exemptions.
 - The rules leave the actor empty when the text names nobody ("payment shall be made monthly"). The model fills it in, and is wrong about a third of the time there.
 - Norms that fall on several parties, but not on all, are the hardest for the model.
 - English only.
