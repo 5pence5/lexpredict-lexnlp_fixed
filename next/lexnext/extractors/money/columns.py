@@ -18,32 +18,24 @@ from typing import TYPE_CHECKING
 
 from .layout import (
     CODES,
+    FIGURE,
     HEADING_UNIT,
     LONGEST_LINE,
     NOT_MONEY,
-    NUMBER,
+    PRICED,
     UNIT,
     Cell,
     heading_unit,
     scale_of,
 )
+from .loose import Currency
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
 __all__ = ["column_tables"]
 
-_FIGURE = re.compile(
-    rf"\(?(?P<sign>{UNIT})?[ \t]*\(?(?P<number>{NUMBER})\)?[*\u2020\u2021]*"
-    r"(?P<rest>[ \t]*(?:$|/|\(|(?:per|each|a|an|p\.a\.|pcm|plus|\+)(?![^\W\d_])).*)?$",
-    re.IGNORECASE,
-)
 _RULE = re.compile(r"[\s|:=+\u2013\u2014-]+$")  # "|---|---|"
-_PRICED = re.compile(
-    r"\b(?:prices?|fees?|costs?|amounts?|charges?|rents?|payments?|salary|premiums?|budget|"
-    r"deposits?|instal?lments?|sums?|grants?|funding)\b",
-    re.IGNORECASE,
-)
 _CURRENCY_ABOVE = re.compile(
     rf"\b(?:in|figures|prices|amounts)\b[^.\n]{{0,40}}?(?P<unit>{UNIT}|"
     r"\b(?:US[ \t]+|U\.S\.[ \t]+)?(?:dollars|pounds|euros?)\b)",
@@ -59,7 +51,7 @@ class _Box:
     text: str
 
 
-def column_tables(text: str) -> Iterator[tuple[int, int, list[Cell]]]:
+def column_tables(text: str, only: Currency | None = None) -> Iterator[tuple[int, int, list[Cell]]]:
     """Yield each table that could be read by its columns: where it is, and its money."""
     rows: list[list[_Box]] = []
     above: list[str] = []
@@ -75,7 +67,7 @@ def column_tables(text: str) -> Iterator[tuple[int, int, list[Cell]]]:
         if rows:
             if not words and line:
                 continue  # a blank line between two rows
-            cells = _read(rows, above[-_LINES_ABOVE:])
+            cells = _read(rows, above[-_LINES_ABOVE:], only)
             if cells:
                 yield begin, start, cells
             rows, above = [], []
@@ -87,7 +79,7 @@ def column_tables(text: str) -> Iterator[tuple[int, int, list[Cell]]]:
 
 def _boxes(line: str, start: int, mark: str) -> list[_Box]:
     """Cut a line at its marks. A bar at either edge is a border, not a column."""
-    body = line.rstrip()
+    body = line.rstrip("\r\n") if mark == "\t" else line.rstrip()
     if mark == "|":
         first = len(body) - len(body.lstrip())
         if body[first:].startswith("|"):
@@ -100,40 +92,60 @@ def _boxes(line: str, start: int, mark: str) -> list[_Box]:
     return boxes
 
 
-def _read(rows: list[list[_Box]], above: list[str]) -> list[Cell]:
+def _read(rows: list[list[_Box]], above: list[str], only: Currency | None) -> list[Cell]:
     rows = [row for row in rows if not all(_RULE.match(box.text) or not box.text for box in row)]
     sizes = [len(row) for row in rows]
     size = max(set(sizes), key=lambda n: (sizes.count(n), n), default=0)
+    by_row = list(_unit_rows(rows))
+    if by_row:
+        return by_row
     if len(rows) < 2 or not 2 <= size <= _MOST_COLUMNS:
         return []
     rows = [row for row in rows if len(row) == size]
     if len(rows) < 2 or len(rows) * 5 < len(sizes) * 4:
         return []  # the lines do not agree on the columns
-    has_heading = not any(_FIGURE.match(box.text) for box in rows[0])
+    has_heading = not any(FIGURE.match(box.text) for box in rows[0])
     headings = [box.text for box in rows[0]] if has_heading else [""] * size
     body = rows[1:] if has_heading else rows
     found: list[Cell] = []
     caption = " ".join(above)
     for k, heading in enumerate(headings):
-        found.extend(_column([row[k] for row in body], heading, caption))
+        found.extend(_column([row[k] for row in body], heading, caption, only))
     return sorted(found, key=lambda cell: cell.start)
 
 
-def _column(boxes: Sequence[_Box], heading: str, caption: str) -> Iterator[Cell]:
+def _unit_rows(rows: list[list[_Box]]) -> Iterator[Cell]:
+    """Read rows that name the currency themselves: "Fee (£) | 1,000 | 1,100"."""
+    for label, *boxes in rows:
+        unit = HEADING_UNIT.search(label.text)
+        figures = [(box, FIGURE.match(box.text)) for box in boxes if box.text]
+        if not unit or unit["share"] or not figures or not all(m for _, m in figures):
+            continue
+        code, scale = CODES.get(heading_unit(unit)), scale_of(label.text)
+        for box, m in figures:
+            if m and not m["sign"]:
+                value = Decimal(m["number"].replace(",", "")).scaleb(scale)
+                start, end = box.start + m.start("number"), box.start + m.end("number")
+                yield Cell(start, end, value, code, scale)
+
+
+def _column(
+    boxes: Sequence[_Box], heading: str, caption: str, only: Currency | None
+) -> Iterator[Cell]:
     unit = HEADING_UNIT.search(heading)
     if unit and unit["share"]:
         unit = None
-    figures = [(box, m) for box in boxes if (m := _FIGURE.match(box.text))]
+    figures = [(box, m) for box in boxes if (m := FIGURE.match(box.text))]
     signs = {m["sign"].lower() for _, m in figures if m["sign"]}
     if unit:
         code = CODES.get(heading_unit(unit))
     elif len(signs) == 1 and not NOT_MONEY.search(heading):
         code = CODES.get(next(iter(signs)))
-    elif not signs and _PRICED.search(heading) and not NOT_MONEY.search(heading):
+    elif not signs and PRICED.search(heading) and not NOT_MONEY.search(heading):
         stated = _CURRENCY_ABOVE.search(caption)
-        if not stated:
+        if not stated and not only:
             return
-        code = _named(stated["unit"])
+        code = _named(stated["unit"]) if stated else only.code if only else None
     else:
         return
     scale = scale_of(heading) or scale_of(caption)

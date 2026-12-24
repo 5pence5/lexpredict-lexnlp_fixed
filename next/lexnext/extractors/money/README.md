@@ -54,7 +54,13 @@ These rules were written while reading contracts, so their accuracy on unseen on
 
 ## Tables
 
-In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". Rows must be on lines of their own.
+In a payment table the currency often stands only beside the first figure, in a column heading ("Total ($)") or in the caption ("in thousands"). Bare figures in such a table are read as money, with `currency_basis` `table`. A figure scaled by its caption has the issue `scale_from_heading`. Columns the table does not show to be money, such as hours or percentages, are left out. Percentages work the same way under a heading such as "(% of Arrears)". A sentence above the table that says "in US dollars" counts as its caption.
+
+Tables that lost their lines are read too. When every cell stands on a line of its own, the columns are found again by counting: the figures must stand in the same places in at least two rows. A table that was run together on one line is read when its column headings name the currency ("Price (£) Total (£) Chairs 12 45.00 540.00 Desks 5 120.00 600.00"), or when labelled figures follow an amount ("Year 1 $10,000 Year 2 11,000 Year 3 12,100").
+
+The less common currency codes need a reason, because their letters often stand for something else ("SHP2" is a protein, "SIT 7" a room). They are read as money when the document shows an amount such as "KES 5,000" or "KES 3 million", names the currency, or has a word such as "fee" just before the code.
+
+When a document uses one currency throughout, that currency also holds for a column headed "Price", "Fee" or the like, and for figures printed as money is printed ("1,250.00"), unless they count something else, such as acres or shares.
 
 When bars or tabs mark the columns, each column is judged on its own. A price is then found although words follow it ("45.00 | per hour"), and a quantity between two prices is left alone. If neither the column nor a figure in it names a currency, a heading such as "Price" or "Fee" is enough when a line just above the table says which currency is used ("All prices are in US dollars").
 
