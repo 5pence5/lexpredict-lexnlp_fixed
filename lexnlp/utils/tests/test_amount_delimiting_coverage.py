@@ -231,3 +231,15 @@ def test_get_delimited_blocks_parametrized_smoke(bad: str):
         assert get_delimited_blocks(bad) is None
     else:
         assert get_delimited_blocks(bad) is not None
+
+
+@pytest.mark.parametrize("known_locale", ["en_US", "de_DE"])
+def test_system_locale_is_not_used(monkeypatch, known_locale):
+    """Most containers have no en_US.UTF-8, and 2.3.0 silently lost numbers such as "2.5" there."""
+
+    def refuse(*args):
+        raise AssertionError("asked the system for a locale")
+
+    monkeypatch.setattr("lexnlp.utils.amount_delimiting.LocaleContextManager", refuse)
+    assert infer_delimiters("2.5", known_locale)["decimal_delimiter"] == "."
+    assert infer_delimiters("1,234.56", known_locale) == {"decimal_delimiter": ".", "group_delimiter": ","}
