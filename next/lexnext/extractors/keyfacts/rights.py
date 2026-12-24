@@ -197,7 +197,7 @@ def find_termination(
     words = _SOUND.sub(lambda m: " " * len(m[0]), text[low:high])
     at = ends.start() - low, ends.end() - low
     free = _NO_REASON.search(words)
-    notice = _notice(lengths, text, low, high)
+    notice = notice_near(lengths, text, low, high)
     simply = _SIMPLY.match(words, at[1])
     first = simply.end() if simply else at[1]
     if _STARTS_WITH_IF.match(text, start, end) and not _PLAINLY.search(words, at[0]):
@@ -209,18 +209,19 @@ def find_termination(
         return None
     if free is None and _AT_THE_END.search(words):
         return None
-    scope: Literal["both", "one"] = "both" if _EITHER.search(text, low, high) else "one"
+    scope: Literal["both", "one"] = "both" if EITHER.search(text, low, high) else "one"
     part = (notice.start, notice.end) if notice else None
     return TerminationFind(TerminationValue(scope, notice.value if notice else None), part)
 
 
-_EITHER: Final = re.compile(
+EITHER: Final = re.compile(
     r"\b(?:either|any|each|both|a|by\s+one)\s+(?:of\s+the\s+)?part(?:y|ies)\b|\bby\s+either\b",
     re.IGNORECASE,
 )
 
 
-def _notice(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
+def notice_near(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
+    """Return the length of notice that stands between two places in the text."""
     for item in lengths:
         if low <= item.start and item.end <= high and isinstance(item.value, DurationValue):
             if item.value.unit in _SHORT:

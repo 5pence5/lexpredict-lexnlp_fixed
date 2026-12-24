@@ -11,10 +11,13 @@ from lexnext import DateValue, DurationValue, Extraction, Registry, extract
 from lexnext.core.api import load_plugins
 from lexnext.extractors.keyfacts import (
     AssignmentValue,
+    AuditValue,
     EndValue,
+    ExclusivityValue,
     KeyFactsExtractor,
     LawValue,
     LiabilityExclusion,
+    NonCompeteValue,
     RenewalValue,
     TerminationValue,
 )
@@ -214,6 +217,9 @@ def _needs(registry: Registry) -> None:
     registry.add_value("keyfacts.assignment", AssignmentValue)
     registry.add_value("keyfacts.termination", TerminationValue)
     registry.add_value("keyfacts.exclusion", LiabilityExclusion)
+    registry.add_value("keyfacts.exclusivity", ExclusivityValue)
+    registry.add_value("keyfacts.non_compete", NonCompeteValue)
+    registry.add_value("keyfacts.audit", AuditValue)
 
 
 def test_plugin_rules() -> None:
@@ -242,6 +248,18 @@ def test_speed() -> None:
             "neither party ",
             "not liable loss of ",
             "without the consent of ",
+            "exclusive right to ",
+            "exclusive, ",
+            "exclusive (",
+            "shall not directly or indirectly engage in ",
+            "not sell any other ",
+            "neither party shall own ",
+            "competing business ",
+            "may audit the books ",
+            "right to inspect ",
+            "records available for ",
+            "access to ",
+            "once per ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
@@ -354,3 +372,128 @@ def test_not_an_exclusion(text: str) -> None:
 )
 def test_nothing_renews(text: str) -> None:
     assert find(text, "contract.renewal") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "form"),
+    [
+        (
+            "Alder hereby grants Birch an exclusive, non-transferable right and licence to sell "
+            "the Products in the Territory.",
+            "rights",
+        ),
+        ("Alder appoints Birch as its sole and exclusive distributor in Norway.", "rights"),
+        ("The licence granted in Section 2 is exclusive within the Territory.", "rights"),
+        ("Birch shall purchase all of its requirements for bottles from Alder.", "purchase"),
+        ("Birch shall not order Products from any source other than Alder.", "purchase"),
+        (
+            "During the Term Alder shall not appoint any other distributor for the Products.",
+            "others",
+        ),
+        ("Alder will supply the Product exclusively to Birch in the Territory.", "others"),
+    ],
+)
+def test_exclusivity(text: str, form: str) -> None:
+    [only] = find(text, "contract.exclusivity")
+    assert only.value == ExclusivityValue(form)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder grants Birch a non-exclusive licence to use the Marks during the Term.",
+        "The courts of Norway shall have exclusive jurisdiction over any dispute.",
+        "The remedies in this Section are cumulative and not exclusive of any other remedies.",
+        "The Report is the exclusive property of Alder and shall be returned to it.",
+        "Alder shall have the exclusive right to control the defence of the claim.",
+        "Birch wishes to obtain the exclusive right to distribute the Products.",
+        "ARTICLE 4 EXCLUSIVE LICENCE",
+        "Birch shall not disclose Confidential Information to any third party.",
+    ],
+)
+def test_not_exclusivity(text: str) -> None:
+    assert find(text, "contract.exclusivity") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "During the Term and for a period of two (2) years thereafter, Birch shall not, "
+            "directly or indirectly, engage in any business that competes with Alder.",
+            NonCompeteValue("one", after_end=True, length=years(2)),
+        ),
+        (
+            "During the Term, neither party shall sell any product that is competitive with the "
+            "Products.",
+            NonCompeteValue("both"),
+        ),
+        (
+            "Birch agrees not to market or sell products substantially similar to the Products.",
+            NonCompeteValue("one"),
+        ),
+        (
+            "Birch's covenant not to compete shall continue for one year after the termination of "
+            "this Agreement.",
+            NonCompeteValue("one", after_end=True, length=years(1)),
+        ),
+    ],
+)
+def test_non_compete(text: str, value: NonCompeteValue) -> None:
+    [ban] = find(text, "contract.non_compete")
+    assert ban.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Nothing in this Agreement shall prevent Alder from selling products that compete with "
+        "the Products.",
+        "Birch shall not disclose Confidential Information to a competitor of Alder.",
+        "Alder shall not be required to match any competitive bid.",
+        "Section 9 Non-Competition",
+    ],
+)
+def test_not_a_non_compete(text: str) -> None:
+    assert find(text, "contract.non_compete") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Upon thirty (30) days' prior written notice, and not more than once in any calendar "
+            "year, Alder shall have the right to inspect the books and records of Birch.",
+            AuditValue("one", ("records",), days(30), 1),
+        ),
+        (
+            "Each party may audit the other party's compliance with this Agreement.",
+            AuditValue("both"),
+        ),
+        (
+            "Birch shall permit Alder's representatives to enter its premises and to inspect the "
+            "facilities and records relating to the Products.",
+            AuditValue("one", ("premises", "records")),
+        ),
+        (
+            "Such accounts shall be open for inspection by Alder during normal business hours.",
+            AuditValue("one", ("records",)),
+        ),
+    ],
+)
+def test_audit(text: str, value: AuditValue) -> None:
+    [look] = find(text, "contract.audit")
+    assert look.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Birch shall inspect the Products within ten days after delivery.",
+        "The audit committee shall meet twice a year.",
+        "Birch has reviewed the books and records of Alder and is satisfied with them.",
+        "Alder shall bear the cost of the audit.",
+    ],
+)
+def test_not_an_audit_right(text: str) -> None:
+    assert find(text, "contract.audit") == []

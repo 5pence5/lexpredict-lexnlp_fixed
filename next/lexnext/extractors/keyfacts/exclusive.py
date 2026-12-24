@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001  # contracts use curly quotes
+"""Reading promises to be the only one, and promises not to compete."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Final, Literal
+
+from lexnext import DurationValue
+
+from .term import Lasting
+from .values import ExclusivityValue, NonCompeteValue
+
+
+@dataclass(frozen=True, slots=True)
+class ExclusivityFind:
+    """A promise of exclusivity and where its words stand."""
+
+    value: ExclusivityValue
+    start: int
+    end: int
+
+
+@dataclass(frozen=True, slots=True)
+class NonCompeteFind:
+    """A ban on competing, where its words stand, and where its length stands."""
+
+    value: NonCompeteValue
+    start: int
+    end: int
+    length: tuple[int, int] | None
+
+
+_LONGEST: Final = 2500
+_ROLE: Final = (
+    r"(?:licen[cs]es?|licensee|distributors?|distributorship|agents?|agency|representatives?|resellers?|dealers?|franchisee|suppliers?|"
+    r"providers?|vendors?|manufacturers?|sponsors?|sponsorship|partners?|advis[eo]rs?|underwriters?|consultants?|marketers?|sellers?|"
+    r"publishers?|carriers?|broker|contractors?|retailers?|servicers?|appointment|option|basis|distribution|marketing|promotional)"
+)
+_LONE: Final = (
+    r"(?<!non-)(?<!non)(?<!non )(?<!co-)"
+    r"(?:exclusive|sole(?=\s+(?:and|distributor|agent|supplier|provider|source|licen)))"
+)
+_ASIDE: Final = r"\((?:[^()]|\([^()]{0,20}\)){0,160}\)"
+_RIGHTS: Final = re.compile(
+    # "an exclusive, royalty-free licence", "the exclusive distributor"
+    rf"\b{_LONE}\b(?:\s*{_ASIDE})?[\s,]+(?:(?!(?:right|title|property|owner|remed|jurisdiction|venue|control|benefit)\w*)[\w.’'&/()-]+[\s,]+){{0,9}}?{_ROLE}\b"
+    # "the exclusive right to sell"
+    rf"|\b{_LONE}\b(?:\s*{_ASIDE})?[\s,]+(?:(?!(?:title|property|owner|remed|jurisdiction|venue)\w*)[\w.’'&/()-]+[\s,]+){{0,6}}?(?:rights?|privileges?)\b"
+    r"(?!\s*,?\s*(?:and\s+)?(?:title|interest|of\s+(?:ownership|control)))"
+    r"|\b(?:licen[cs]e|rights?|appointment)\s+[^.;]{0,120}?\b(?:is|are|shall\s+be|will\s+be)\s+(?:sole\s+and\s+)?exclusive\b"
+    r"|\b(?:be|as)\s+the\s+only\s+(?:\w+\s+){0,3}?(?:distributor|agent|supplier|provider|sponsor|licensee|reseller)\b"
+    r"|\b(?:loses?|maintain|retain)\s+(?:its\s+|the\s+)?exclusivity\b",
+    re.IGNORECASE,
+)
+_PURCHASE: Final = re.compile(
+    r"\b(?:purchase|buy|obtain|order|source|procure|acquire)\w*\b[^.;]{0,160}?\b(?:exclusively|solely|only)\s+(?:from|through)\b"
+    r"|\b(?:exclusively|solely)\s+(?:purchase|buy|obtain|order|source|procure)\b"
+    r"|\bnot\s+(?:\w+,?\s+(?:or\s+)?){0,4}?(?:purchase|buy|obtain|order|source|procure)\b[^.;]{0,140}?\bfrom\s+[^.;]{0,60}?\b(?:any\s+(?:other|third)|other\s+than)\b"
+    r"|\b(?:purchase|buy|obtain|order|procure)\w*\b[^.;]{0,120}?\ball\s+(?:of\s+)?(?:its|their|his)\s+(?:\w+\s+){0,3}?(?:requirements|needs)\b",
+    re.IGNORECASE,
+)
+_ONLY_WITH: Final = re.compile(
+    r"\b(?:deal|work|supply|sell|provide|negotiate|distribute|manufacture|cooperate|perform)\w*\b[^.;]{0,120}?\bexclusively\s+(?:to|with|for|and|through)\b"
+    r"|\bexclusively\s+(?:deal|work|supply|sell|provide|negotiate|distribute|manufacture|license|engage)\b",
+    re.IGNORECASE,
+)
+_BANS: Final = (
+    r"(?:\b(?:shall|will|may|must|agrees?|covenants?|undertakes?|promises?|prohibited|warrants?)\b[^.;]{0,60}?\bnot\b|\bneither\b|\bnor\b|"
+    r"\bno\s+(?:participant|party|member|partner)\b|\bcannot\b|\bprohibited\s+from\b|\brefrain\s+from\b|\bhas\s+not\s+granted\b)"
+)
+_OTHERS: Final = re.compile(
+    rf"{_BANS}[^.;]{{0,260}}?\b(?:appoint\w*|grant\w*|licen[cs]\w+|engage\w*|enter\w*\s+into|endorse\w*|authori[sz]e|solicit|sell|offer|supply|provide|deliver|negotiate|contract\s+with|work|participat\w+|deal\w*)\b"
+    r"[^.;]{0,200}?\b(?:any\s+other\s+(?:\w+,?\s+(?:or\s+)?){0,3}?(?:part(?:y|ies)|persons?|entit(?:y|ies)|compan(?:y|ies)|firms?|vendors?|sponsors?|distributors?|licensees?|agents?|dealers?|providers?|suppliers?|customers?|"
+    r"franchisees?|endorsements?|brands?|products?|sources?|(?:joint\s+venture|marketing|sponsorship|distribution|endorsement|similar|such)(?:\W+\w+){0,2}?\s+agreements?)|any\s+third[\s-]+part(?:y|ies)|"
+    r"(?:anyone|anybody|entity|person|party|sponsor|company|source|(?:franchises?|licen[cs]es?|rights?)\b[^.;]{0,80}?)\s+other\s+than|to\s+others)\b(?!['’])"
+    rf"|{_BANS}[^.;]{{0,160}}?\bendors\w+\b[^.;]{{0,120}}?\bany\s+other\b",
+    re.IGNORECASE,
+)
+# Other clauses also forbid things with third parties
+_NOT_OTHERS: Final = re.compile(
+    r"\b(?:confidential\w*|disclos\w+|assign\w*|proprietary|indemnif\w+|infring\w+|sublicen[cs]\w*|personal\s+(?:data|information)|reverse[\s-]+engineer\w*|"
+    r"decompile|liab(?:le|ility|ilities)|encumber|mortgage|lien|violat\w+|conflict\w*|settle\w*|third[\s-]+party\s+(?:beneficiar\w+|rights)|waive\w*|trademarks?|marks|logo|benefit|law|"
+    r"remed(?:y|ies)|employ\w*|consent\s+to\s+(?:any\s+)?judgment|merge|amend\w*|required|prevented|confidence|prevent|interfere)\b",
+    re.IGNORECASE,
+)
+# "sole and exclusive remedy", "exclusive property", "exclusive right to control the defence"
+_NOT_RIGHTS: Final = re.compile(
+    r"\bexclusive\s+(?:\w+\s+){0,3}?(?:remed\w+|jurisdiction|venue|forum|property|owner\w*|courts?|title|discretion|control|liab\w+|purpose|warrant\w+|possession|agreement|statement)\b|"
+    r"\bright,?\s+title\b|\brights\s+and\s+interests\s+in\b|\bremed(?:y|ies)\b|\bwarrant(?:y|ies)\b|\b(?:right|responsib\w+|authority)\s+(?:and\s+\w+\s+)?(?:to|of|for)\s+(?:\w+\s+){0,3}?(?:control|exercise|vote|interpret|consent|appoint|prosecut\w+|defen[ds]\w*|enforce|terminate|determine|settle|do\s+so|direct|decide|file|"
+    r"institute|bring|manage|initiate|maintain|own|register|apply|approve|select|establish|set)\b|\bmembership\b",
+    re.IGNORECASE,
+)
+_NOT_GRANTED: Final = re.compile(
+    r"\b(?:does\s+not|not\s+(?:be\s+)?|no)\s+(?:\w+\s+){0,4}?exclusiv\w+\b|\bnon-?\s?exclusiv\w+",
+    re.IGNORECASE,
+)
+
+
+# What a sentence needs to give the right, and not only to speak of it
+_GIVES: Final = re.compile(
+    r"\b(?:grants?|granted|gives?|appoints?|appointed|designat\w+|engages?|retains?|hires?|licen[cs]es|assigns|provides?|accepts?|agrees?|acknowledges?|shall|will|is|are|be|has|have|receives?|entitled|"
+    r"undertakes?|serves?|loses|remains?)\b",
+    re.IGNORECASE,
+)
+# Recitals, headings and definitions
+_ONLY_SPEAKS: Final = re.compile(
+    r"\bwhereas\b|\bconflicts?\s+with\b|\bpreviously\s+granted\b|\breserves?\b|\brecitals?\b|\b(?:desires?|wish(?:es)?|wants?)\s+to\b|\bcumulative\b|\bexclusive\s+(?:of|to\s+the\s+extent)\b|^\W*[“\"][^”\"]{2,60}[”\"]\s+(?:shall\s+)?means?\b",
+    re.IGNORECASE,
+)
+_FEWEST_WORDS: Final = 6
+
+
+def _is_heading(text: str, start: int, end: int) -> bool:
+    return len(text[start : min(end, start + 200)].split()) < _FEWEST_WORDS
+
+
+def find_exclusivity(text: str, start: int, end: int) -> ExclusivityFind | None:
+    """Return the promise of exclusivity that a sentence makes."""
+    end = min(end, start + _LONGEST)
+    if _is_heading(text, start, end):
+        return None
+    if found := _PURCHASE.search(text, start, end):
+        return ExclusivityFind(ExclusivityValue("purchase"), found.start(), found.end())
+    for found in _RIGHTS.finditer(text, start, end):
+        around = text[max(start, found.start() - 40) : min(end, found.end() + 60)]
+        if _NOT_RIGHTS.search(around) or _NOT_GRANTED.search(around):
+            continue
+        before = text[max(start, found.start() - 300) : found.end()]
+        if _GIVES.search(before) is None or _ONLY_SPEAKS.search(before):
+            continue
+        return ExclusivityFind(ExclusivityValue("rights"), found.start(), found.end())
+    if found := _ONLY_WITH.search(text, start, end):
+        return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
+    found = _OTHERS.search(text, start, end)
+    if found and not _NOT_OTHERS.search(text, found.start(), min(end, found.end() + 60)):
+        return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
+    return None
+
+
+_RIVAL: Final = (
+    r"(?:compet(?:e|es|ing|itive|itors?|itions?)\b(?!\s+(?:bid\w*|pric\w+|rates?|terms|advantage|position|quot\w+|market\s+price|harm|information|injury|disadvantage))|"
+    r"(?:substantially\s+)?similar\s+(?:to\s+the\s+)?(?:products?|services?|business\w*|goods)\b|"
+    r"(?:products?|services?|business)\s+(?:\w+\s+){0,3}?similar\b|substantially\s+similar\s+(?:to|in)\b|same\s+or\s+(?:substantially\s+)?similar\s+(?:\w+\s+){0,2}?(?:business\w*|products?|services?|commitments?|activit\w+|lines?|goods))"
+)
+_DOES: Final = (
+    r"(?:compete|engag\w+|own\w*|operat\w+|manag\w+|participat\w+|carry\s+on|carrying\s+on|sell\w*|market\w*|promot\w+|distribut\w+|develop\w*|manufactur\w+|"
+    r"offer\w*|provid\w+|render\w*|endors\w+|represent\w*|work\w*|invest\w*|assist\w*|commerciali[sz]\w+|deal\w*|handl\w+|have\s+(?:\w+\s+){0,6}?interest|"
+    r"be\s+(?:\w+\s+){0,4}?(?:employed|engaged|involved|connected|interested)|enter\w*|advertis\w+|obtain\w*|solicit\w*|divert\w*|drive|serve|cooperate\w*|permit\w*|perform\w*|commence|join|control|establish|act)"
+)
+_NO_COMPETING: Final = re.compile(
+    rf"{_BANS}[^.;]{{0,420}}?\b{_DOES}\b[^;]{{0,420}}?\b{_RIVAL}"
+    # A list may stand between the ban and the rival business
+    rf"|{_BANS}[^.;]{{0,300}}?\b(?:directly\s+or\s+indirectly|directly,?\s+or|either\s+directly|on\s+(?:his|her|its|their)\s+own|in\s+any\s+(?:manner|capacity|way)|own|engage|participate|be\s+employed)\b"
+    r"(?:[^.]|\.(?=\w)){0,1500}?\b(?:compet(?:e|es|ing|itive|itors?|ition\s+with)|Restricted\s+Business|Competing\s+Business)\b(?!\s+(?:advantage|harm|injury|position|bid\w*|information))"
+    # "will not, directly or indirectly, own or be employed by any business that sells steel"
+    rf"|{_BANS}(?:[^.;]|\.(?=\w)){{0,400}}?\b(?:in)?directly\b(?:[^.;]|\.(?=\w)){{0,600}}?\b(?:engaged?|employed|own|participate|interest|serve|render|assist)\b"
+    r"(?:[^.;]|\.(?=\w)){0,400}?\b(?:(?:business(?:es)?|enterprise|activity)\s+(?:that|which|of|involving|engaged|similar)|(?-i:(?:the|Similar|Restricted|Competitive)\s+Business))\b"
+    r"|\b(?:shall|will|may)\s+not\s+(?:\w+\s+){0,3}?compete\b"
+    r"|\b(?:covenants?|duty|agree(?:s|ment)?|obligations?|undertak\w+)\s+not\s+to\s+compete\b"
+    r"|\bnon-?\s?compet(?:e|ition)\s+(?:covenants?|obligations?|restrictions?|period)\b",
+    re.IGNORECASE,
+)
+_TRADE: Final = (
+    r"(?:sell|market|manufactur\w+|make|develop|promot\w+|distribut\w+|commerciali[sz]\w+|offer\s+for\s+sale|research|import|engag\w+\s+in\s+(?:\w+\s+){0,2}?(?:business|enterprise|development)|"
+    r"business\s+of|conduct)"
+)
+# "neither Alder nor its affiliates shall, directly or indirectly, make or sell any sleep aid"
+_NO_TRADING: Final = re.compile(
+    rf"(?:\b(?:shall|will|may|agrees?|covenants?|undertakes?)\b[^.;]{{0,60}}?\bnot\b|\bneither\b)(?=[^.;]{{0,160}}?\b(?:directly\s+or\s+indirectly|affiliates?|itself)\b)"
+    rf"[^.;]{{0,260}}?\b{_TRADE}\b[^.;]{{0,60}}?\b{_TRADE}\b[^.;]{{0,120}}?\b(?:any|products?|business|devices?|compounds?)\b"
+    # "shall not, directly or indirectly, engage in the business of renting cars"
+    rf"|(?:\b(?:shall|will|may|agrees?|covenants?|undertakes?)\b[^.;]{{0,60}}?\bnot\b|\bneither\b)[^.;]{{0,200}}?\b(?:directly\s+or\s+indirectly)\b[^.;]{{0,60}}?\bengage\s+in\s+(?:the|any)\s+(?:\w+\s+)?business\b"
+    # "shall not develop, make, sell or distribute more than two products"
+    rf"|\b(?:shall|will|agrees?)\s+not\s+(?:to\s+)?{_TRADE},\s+{_TRADE},\s+[^.;]{{0,60}}?\b{_TRADE}\b[^.;]{{0,80}}?\b(?:products?|machines?|devices?|compounds?)\b",
+    re.IGNORECASE,
+)
+_OWN_GOODS: Final = re.compile(
+    r"\boutside\b|\bintellectual\s+property\b|\bcopy\b|\bmodif\w+|\bstandstill\b|\bsecurities\b|\bshares\b|\bspecifications?\b|\bcompl(?:y|iance)\b|\bthe\s+Products?\b(?!\))",
+)
+_NOT_COMPETING: Final = re.compile(
+    r"\bunfair\s+competition\b|\bdisparag\w+\b|\bdisclos\w+\b|\bprudent\b|\bpledge\b|\bviolat\w+\b|\binfring\w+\b|\bsupersed\w+\b|\bneither\s+owns\b|\bdescribe\s+itself\b|"
+    r"\bno\s+(?:duty|obligation)\b|\brenounc\w+\b|\bnot\s+be\s+(?:deemed|considered|construed|a\s+violation|a\s+breach)\b|\b(?:nothing|(?<!but\s)not\s+(?:be\s+)?(?:prevent|restrict|prohibit|preclude|limit)\w*)\b|\bnot\s+(?:\w+\s+){0,2}?compet(?:e|itive)\s+with\s+other\b|"
+    r"\bconfidential\s+information\b|\bantitrust\b|\bassign(?:ed|ment)?\b|\b(?:partnership\s+)?interests?\s+to\b|\bconsent\s+to\s+(?:a|the|any)\b|\bpress\b|\bparty\s+to\s+any\b|\bdoes\s+not\s+contain\b|\bshares\b|\bsecurities\b|\bcontemplated\b|\bfree\s+to\b",
+    re.IGNORECASE,
+)
+_AFTER_END: Final = re.compile(
+    r"\b(?:after|following|thereafter|subsequent\s+to|post|from\s+the\s+(?:\w+\s+){0,2}?(?:date\s+of\s+)?(?:termination|expiration)|beyond|surviv\w+|commencing\s+(?:on|upon|with))\b"
+    r"[^.;]{0,140}?\b(?:terminat\w+|expir\w+|end|cessation|ceases?|transfer|closing|clos\w+|agreement|term|contract)\b"
+    r"|\bthereafter\b|\bfrom\s+(?:the\s+)?(?:effective\s+)?(?:date\s+of\s+)?(?:such\s+)?(?:termination|expiration)\b|\bupon\s+(?:the\s+)?(?:termination|expiration)\b",
+    re.IGNORECASE,
+)
+_BOTH: Final = re.compile(
+    r"\b(?:neither|either|no|each|both|the)\s+(?:(?:of\s+)?the\s+)?(?:part(?:y|ies)|participants?|members?)\b(?!['’])(?!\s+(?:in|whose|who|shall\s+cause)\b)",
+    re.IGNORECASE,
+)
+
+
+_NEAR: Final = 200
+
+
+def find_non_compete(
+    text: str, start: int, end: int, lengths: Sequence[Lasting]
+) -> NonCompeteFind | None:
+    """Return the ban on competing that a sentence sets."""
+    end = min(end, start + _LONGEST)
+    if _is_heading(text, start, end):
+        return None
+    ban = _NO_COMPETING.search(text, start, end)
+    if ban is None:
+        ban = _NO_TRADING.search(text, start, end)
+        if ban and _OWN_GOODS.search(text, ban.start(), min(end, ban.end() + 80)):
+            return None
+    if ban is None or _NOT_COMPETING.search(
+        text, max(start, ban.start() - 60), min(ban.end(), ban.start() + _NEAR)
+    ):
+        return None
+    low, high = max(start, ban.start() - 320), min(end, ban.end() + 320)
+    after = _AFTER_END.search(text, low, high) is not None
+    lasts = _lasts(lengths, text, low, high)
+    scope: Literal["both", "one"] = (
+        "both" if _BOTH.search(text, max(start, ban.start() - 60), ban.start() + 60) else "one"
+    )
+    value = NonCompeteValue(scope, after, lasts.value if lasts else None)
+    return NonCompeteFind(
+        value, ban.start(), ban.end(), (lasts.start, lasts.end) if lasts else None
+    )
+
+
+_FOR: Final = re.compile(r"\b(?:for|within|during|period|until|and)\b[^.;]{0,40}$", re.IGNORECASE)
+_SHORT: Final = frozenset(["hour", "minute", "second"])
+
+
+def _lasts(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
+    for item in lengths:
+        if (
+            low <= item.start
+            and item.end <= high
+            and isinstance(item.value, DurationValue)
+            and item.value.unit not in _SHORT
+            and _FOR.search(text, max(low, item.start - 60), item.start)
+        ):
+            return item
+    return None
