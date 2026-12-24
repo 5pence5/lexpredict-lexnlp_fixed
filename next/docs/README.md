@@ -4,6 +4,7 @@
 - [Worked examples](examples.md): duties, due dates, caps, comparing versions.
 - [Recipes](recipes.md): short answers to common tasks.
 - [Command line](command-line.md): no Python needed.
+- [Use it from Claude](assistants.md): ask Claude about contracts on your own computer.
 - [Optional models](models.md): which ones exist, what they add and what they need.
 - [Coming from LexNLP 2.x](migrating-from-2.md): what replaces what.
 - [Write your own extractor](write-an-extractor.md): a full example, tested.
