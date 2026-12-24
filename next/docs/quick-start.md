@@ -92,7 +92,7 @@ Drafting that may be wrong
 
 The number in front of a line is its clause. Where a sentence binds two people or holds a list, a line names who, then what they do, then the conditions in brackets. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
 
-"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
+"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. Below the end, the renewal and the notice for it stand the contract's own words, so that you can check them at once: these are the lines that cost most when they are wrong. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
 
 **Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 

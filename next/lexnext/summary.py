@@ -596,18 +596,24 @@ def _only(result: ExtractionResult, _: _Sides) -> _Written:
         yield e, f"Exclusive: {what}"
 
 
+def _bound(e: Extraction[object], sides: _Sides) -> str:
+    """Say whom a ban binds, how long, and whether it outlives the contract."""
+    whom = "every side"
+    if _one(e):
+        found = sides.named(e, "prohibition")
+        whom = found[1] if found else "one side"
+    line = f"binds {whom}"
+    length = getattr(e.value, "length", None)
+    if length is not None:
+        line += f", for {_long(length)}"
+    if getattr(e.value, "after_end", False):
+        line += " after the end" if length is not None else ", also after the end"
+    return line
+
+
 def _rival(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("contract.non_compete"):
-        whom = "every side"
-        if _one(e):
-            found = sides.named(e, "prohibition")
-            whom = found[1] if found else "one side"
-        line = f"Ban on competing: binds {whom}"
-        length = getattr(e.value, "length", None)
-        after = getattr(e.value, "after_end", False)
-        if length is not None:
-            line += f", for {_long(length)}"
-        yield e, line + (" after the end" if length is not None else ", also after the end") * after
+        yield e, f"Ban on competing: {_bound(e, sides)}"
 
 
 def _audit(result: ExtractionResult, sides: _Sides) -> _Written:
@@ -638,7 +644,71 @@ def _lost(result: ExtractionResult, sides: _Sides) -> _Written:
         yield e, f"Losses that cannot be claimed: {', '.join(losses) or e.text} ({whom})"
 
 
-_RULES: Final[tuple[_Ruled, ...]] = (_ending, _transfer, _only, _rival, _audit, _lost)
+def _insured(result: ExtractionResult, sides: _Sides) -> _Written:
+    """Write one line for each side. Contracts spend many sentences on one policy."""
+    groups: dict[str, list[Extraction[object]]] = {}
+    for e in result.of_kind("contract.insurance"):
+        whom = "for every side"
+        if _one(e):
+            found = sides.named(e, "obligation")
+            whom = f"for {re.sub(r'^the ', '', found[1])}" if found else "for one side"
+        groups.setdefault(whom, []).append(e)
+    for whom, found_here in groups.items():
+        covers = dict.fromkeys(c for e in found_here for c in getattr(e.value, "covers", ()))
+        if not covers and whom == "for one side" and len(groups) > 1:
+            continue
+        first = next((e for e in found_here if getattr(e.value, "covers", ())), found_here[0])
+        types = ", ".join(str(c).replace("_", " ") for c in covers) or "type not said"
+        yield first, f"Insurance to hold: {types}, {whom}"
+
+
+def _made(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.ip_ownership"):
+        how = {
+            "assigned": "handed over by this contract",
+            "promised": "must be handed over later",
+            "for_hire": "counts as work made for hire",
+            "owned": "the contract says whose it is",
+        }.get(getattr(e.value, "how", ""), e.text)
+        yield e, f"Rights in what is made: {how}"
+
+
+def _first(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.first_refusal"):
+        what = {
+            "refusal": "a right of first refusal",
+            "offer": "something must be offered to somebody first",
+            "negotiation": "a right to negotiate first",
+            "match": "a right to match another offer",
+        }.get(getattr(e.value, "form", ""), e.text)
+        length = getattr(e.value, "length", None)
+        yield e, f"First in line: {what}" + (f" ({_long(length)})" if length is not None else "")
+
+
+def _poach(result: ExtractionResult, sides: _Sides) -> _Written:
+    for e in result.of_kind("contract.non_solicit"):
+        what = " or ".join(getattr(e.value, "whom", ())) or "people"
+        yield e, f"Ban on winning over {what}: {_bound(e, sides)}"
+
+
+def _warranty(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.warranty_period"):
+        yield e, f"Warranty lasts: {_long(e.value)}"
+
+
+_RULES: Final[tuple[_Ruled, ...]] = (
+    _ending,
+    _transfer,
+    _only,
+    _first,
+    _rival,
+    _poach,
+    _made,
+    _audit,
+    _insured,
+    _warranty,
+    _lost,
+)
 
 
 def _long(value: object) -> str:

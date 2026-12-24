@@ -246,3 +246,24 @@ def test_a_role_is_no_party_of_its_own():
     )
     parties = [line.text for line in summarize(extract(text)).section("Parties").lines]
     assert parties == ["Alder Ltd (Client)", "Birch Ltd (Contractor)"]
+
+
+def test_insurance_ownership_and_the_rights_after_it():
+    text = TERM + (
+        "\n3. More\n"
+        "3.1 The Consultant shall maintain commercial general liability insurance and shall name "
+        "the Company as an additional insured.\n"
+        "3.2 The Consultant hereby assigns to the Company all right, title and interest in the "
+        "Inventions, including all intellectual property rights.\n"
+        "3.3 The Company shall have a right of first refusal to buy the Shares.\n"
+        "3.4 The Consultant shall not solicit any employee of the Company for a period of two (2) "
+        "years after the termination of this Agreement.\n"
+        "3.5 The Consultant warrants that the Goods will be free from defects for a warranty "
+        "period of twelve (12) months.\n"
+    )
+    texts = [line.text for line in glance(text)]
+    assert "Insurance to hold: general liability, for Consultant" in texts
+    assert "Rights in what is made: handed over by this contract" in texts
+    assert "First in line: a right of first refusal" in texts
+    assert "Ban on winning over staff: binds the Consultant, for 2 years after the end" in texts
+    assert "Warranty lasts: 12 months" in texts
