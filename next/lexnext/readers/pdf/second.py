@@ -15,6 +15,7 @@ import urllib.request
 import zlib
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, Final, Protocol
+from urllib.parse import urlsplit
 
 from ._second import said_words, settle
 from .doubt import DOUBTFUL, word_risk
@@ -25,6 +26,8 @@ if TYPE_CHECKING:
 
 _HARD: Final = 0.02
 """A page is read twice when more than this share of its words is doubtful."""
+_LARGEST_REPLY: Final = 64 * 1024 * 1024
+_HERE: Final = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
 class SecondReaderError(RuntimeError):
@@ -41,10 +44,16 @@ class PageModel(Protocol):
         ...
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_: Any, **__: Any) -> None:
+        """Follow nothing. ``urllib`` then reports an error."""
+
+
 class LocalModel:
     """A model behind a server with the chat interface of OpenAI, such as ``llama-server``.
 
-    The page is sent to ``url`` and nowhere else.
+    The page is sent to ``url`` and nowhere else: redirects are refused, and a proxy is never
+    used for this computer or for an address without encryption, because it could read the page.
     """
 
     def __init__(
@@ -57,6 +66,11 @@ class LocalModel:
     ) -> None:
         if not url.startswith(("http://", "https://")):
             raise ValueError("url must start with http:// or https://")
+        parts = urlsplit(url)
+        handlers: list[urllib.request.BaseHandler] = [_NoRedirect()]
+        if parts.scheme == "http" or parts.hostname in _HERE:
+            handlers.append(urllib.request.ProxyHandler({}))
+        self._opener = urllib.request.build_opener(*handlers)
         self.name = f"model at {url}"
         self._url = url.rstrip("/") + "/v1/chat/completions"
         self._prompt = prompt
@@ -84,11 +98,14 @@ class LocalModel:
             self._url, json.dumps(question).encode(), {"Content-Type": "application/json"}
         )
         try:
-            with urllib.request.urlopen(request, timeout=self._seconds) as reply:  # noqa: S310
-                answer: Any = json.load(reply)
+            with self._opener.open(request, timeout=self._seconds) as reply:
+                raw = reply.read(_LARGEST_REPLY + 1)
+            if len(raw) > _LARGEST_REPLY:
+                raise ValueError("the reply is far too large")
+            answer: Any = json.loads(raw)
             tokens = answer["choices"][0]["logprobs"]["content"]
             return [(t["token"], math.exp(t["logprob"])) for t in tokens]
-        except (OSError, ValueError, LookupError, TypeError) as error:
+        except (OSError, ValueError, LookupError, TypeError, RecursionError) as error:
             raise SecondReaderError(f"no usable answer from the {self.name}: {error}") from error
 
 
