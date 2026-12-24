@@ -61,6 +61,7 @@ from lexnext.core.views import TextView, ViewBuilder
 if TYPE_CHECKING:
     from lexnext.core.batch import extract_many
     from lexnext.files import open_document
+    from lexnext.summary import summarize
 
 __version__ = "3.0.0.dev0"
 
@@ -75,6 +76,10 @@ def __getattr__(name: str) -> Any:
         from lexnext.files import open_document  # noqa: PLC0415
 
         return open_document
+    if name == "summarize":
+        from lexnext.summary import summarize  # noqa: PLC0415
+
+        return summarize
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -138,6 +143,7 @@ __all__ = [
     "extract_many",
     "load_plugins",
     "open_document",
+    "summarize",
     "supported",
     "value_type",
 ]

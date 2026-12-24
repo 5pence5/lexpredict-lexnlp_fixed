@@ -1,18 +1,20 @@
-r"""Ask about a text file from the command line.
+r"""Ask about a contract from the command line.
 
-python -m lexnext.ai lease.txt "Who pays for repairs?" --ollama gemma4:e4b-it-qat
-python -m lexnext.ai lease.txt "Who pays for repairs?" --claude claude-opus-5-6 \
+python -m lexnext.ai lease.docx "Who pays for repairs?" --ollama gemma4:e4b-it-qat
+python -m lexnext.ai lease.docx "Who pays for repairs?" --claude claude-opus-5-6 \
         --allow-send-to api.anthropic.com
 """
 
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from lexnext import open_document
 from lexnext.ai import AIError, Answer, Asker, Claude, Model, Ollama
 
 
@@ -20,9 +22,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     """Run the command. Returns 0 if every question was answered, 1 if not, 2 for errors."""
     parser = argparse.ArgumentParser(
         prog="python -m lexnext.ai",
-        description="Ask a language model about a text file. Every quote is checked.",
+        description="Ask a language model about a contract. Every quote is checked.",
     )
-    parser.add_argument("file", type=Path, help="a UTF-8 text file")
+    parser.add_argument("file", type=Path, help="a Word, PDF or text file")
     parser.add_argument("question", nargs="+")
     which = parser.add_mutually_exclusive_group(required=True)
     which.add_argument("--ollama", metavar="MODEL", help="a model in Ollama on this machine")
@@ -48,18 +50,18 @@ def main(arguments: Sequence[str] | None = None) -> int:
             context_tokens=options.context or 200_000,
             allow_send_to=options.allow_send_to,
         )
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
-        text = options.file.read_bytes().decode("utf-8")
+        text = open_document(options.file).text
         asker = Asker(model, mask=options.hide)
         if options.dry_run:
             for request in asker.preview(text, options.question):
                 print(request.system, request.document, request.task, sep="\n\n")
             return 0
         answers = asker.ask_many(text, options.question)
-    except (AIError, OSError, UnicodeDecodeError, ValueError) as error:
-        # The text of a decoding error could hold bytes of the file.
-        reason = "the file is not UTF-8 text" if isinstance(error, UnicodeDecodeError) else error
-        print(f"error: {reason}", file=sys.stderr)
+    except (AIError, OSError, ValueError, ImportError) as error:
+        print(f"error: {error}", file=sys.stderr)
         return 2
     for answer in answers:
         print(json.dumps(answer.to_dict(), ensure_ascii=False) if options.json else _show(answer))
