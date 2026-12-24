@@ -11,11 +11,14 @@ from __future__ import annotations
 import json
 from collections.abc import Callable, Mapping
 from math import log
-from typing import Any, Final
+from typing import TYPE_CHECKING, Any, Final
 from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 from .confirm import BreachLink, Confirm, Excerpt
+
+if TYPE_CHECKING:
+    from lexnext.models import LocalModel
 
 type Decide = Callable[[str, str, Mapping[str, str]], Mapping[str, float]]
 """Takes a text, a question and the possible answers, each with what it means.
@@ -63,7 +66,7 @@ _IS_DUTY_ANSWERS: Final = {
 }
 
 
-def by_deciding(decide: Decide, *, line: float, sort: Sort | None = None) -> Confirm:
+def by_deciding(decide: Decide, *, sort: Sort | None = None, line: float = 1.5) -> Confirm:
     """Make a ``Confirm`` from a decision model.
 
     A link is confirmed when the model's log-odds for "this follows" reach ``line`` and
@@ -96,6 +99,21 @@ def by_deciding(decide: Decide, *, line: float, sort: Sort | None = None) -> Con
         return links[pair]
 
     return confirm
+
+
+def sort_with(model: LocalModel) -> Sort:
+    """Make a ``Sort`` from a small model that ``lexnext.models.open_model`` loaded.
+
+    The model takes the tokens of a duty followed by those of a passage, and gives one score.
+    """
+
+    def score(duty: str, passage: str) -> float:
+        pieces = model.tokenize([duty, passage])
+        first, second = (next(p.ids for p in pieces if p.text == n) for n in (0, 1))
+        # The second text goes without its opening mark, as in training.
+        return float(model.run("encoder", ids=[[*first, *second[1:]]])[0][0][0])
+
+    return score
 
 
 def _marked(part: Excerpt, before: int, after: int) -> str:

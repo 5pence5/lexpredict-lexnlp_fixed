@@ -19,7 +19,7 @@ from .amend_apply import Consolidated, carry_facts, consolidate, match_base
 from .amend_read import Amendment, Instruction, read_amendment, read_amendments
 from .build import BuildOptions, Candidate, Judge, Passage, build_graph
 from .confirm import BreachLink, Confirm, Excerpt, by_asking
-from .decide import LocalDecisions, by_deciding
+from .decide import LocalDecisions, by_deciding, sort_with
 from .facts import Amount, Clause, Deadline, Facts, Norm, Party, Reference, Term
 from .family import ContractFamily, Effect, build_family
 from .model import ContractGraph, Edge, Node, Span
@@ -86,6 +86,7 @@ __all__ = [
     "read_amendment",
     "read_amendments",
     "read_question",
+    "sort_with",
     "to_markdown",
     "to_mermaid",
 ]
