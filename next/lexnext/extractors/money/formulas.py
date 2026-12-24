@@ -951,9 +951,17 @@ class FormulaReader:
             return i, None  # "per day of delay" counts days of delay; it is not a daily rate
         if unit in TIME_UNITS:
             return j + 1, TIME_UNITS[unit]
+        counted = word == "per" and unit.isdecimal() and len(unit) <= 6 and j not in self.inside
+        if counted and j + 1 < stop and self.tokens[j + 1].kind == "word":
+            end = j + 2 + (self.low(j + 2) in {"period", "periods"} and j + 2 < stop)
+            return end, f"{unit} {_singular(self.low(j + 1))}"  # "per 100 kilograms"
         if word not in {"per", "/"} or self.tokens[j].kind != "word" or j in self.inside:
             return i, None
-        if unit in {"square", "cubic", "metric", "kilowatt", "megawatt"} and j + 1 < stop:
+        joined = unit in {"kilowatt", "megawatt", "man", "person"} and self.low(j + 1) == "-"
+        if joined and j + 2 < stop and self.tokens[j + 2].kind == "word":
+            return j + 3, f"{unit}-{_singular(self.low(j + 2))}"  # "per kilowatt-hour"
+        watts = unit in {"kilowatt", "megawatt"} and self.low(j + 1) in {"hour", "hours"}
+        if (watts or unit in {"square", "cubic", "metric"}) and j + 1 < stop:
             return j + 2, f"{unit} {_singular(self.low(j + 1))}"
         two = j + 1 < stop and self._is_capital(j) and self.tokens[j + 1].kind == "word"
         if two and self._is_capital(j + 1):

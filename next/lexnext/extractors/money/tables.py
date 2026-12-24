@@ -12,27 +12,35 @@ percentages, years, quantities or item numbers are left alone.
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
+
+from .columns import column_tables
+from .layout import (
+    CODES,
+    HEADING_UNIT,
+    LONGEST_LINE,
+    NOT_MONEY,
+    NUMBER,
+    SCALE_WORDS,
+    UNIT,
+    Cell,
+    heading_unit,
+    scale_of,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
 __all__ = ["Cell", "table_cells"]
 
-_CODES = {"$": None, "us$": "USD", "usd": "USD", "£": "GBP", "gbp": "GBP", "€": "EUR", "eur": "EUR"}
-_CODES |= {"¥": "JPY", "jpy": "JPY", "cad": "CAD", "c$": "CAD", "aud": "AUD", "a$": "AUD"}
-_CODES |= {"chf": "CHF", "rmb": "CNY", "inr": "INR", "₹": "INR", "hk$": "HKD", "s$": "SGD"}
-_CODES |= {"dollars": None, "pounds": "GBP", "euros": "EUR", "euro": "EUR"}
-_UNIT = r"US\$|C\$|A\$|HK\$|S\$|[$£€¥₹]|\b(?:USD|GBP|EUR|JPY|CAD|AUD|CHF|RMB|INR)\b"
-_WORDS = r"\b(?:dollars|pounds|euros?)\b"
 _SPACED = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+"  # "127 197 491", where a bar marks the columns
-_NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+"
 _NOTHING = r"(?:N/A|NA|nil|none|TBD|TBC|not[ \t]+applicable)\b"
 _CELL = re.compile(
-    rf"(?:\+[ \t]*)?(?P<sign>{_UNIT})?[ \t]*(?P<open>\()?(?P<sign2>{_UNIT})?[ \t]*"
-    rf"(?:(?P<number>{_NUMBER})(?![\w,.]*\w)|(?P<dash>[-\u2013\u2014]+(?!\w)|{_NOTHING}))\)?"
+    rf"(?:\+[ \t]*)?(?P<sign>{UNIT})?[ \t]*(?P<open>\()?(?P<sign2>{UNIT})?[ \t]*"
+    rf"(?:(?P<number>{NUMBER})(?![\w,.]*\w)|(?P<dash>[-\u2013\u2014]+(?!\w)|{_NOTHING}))\)?"
     r"[ \t]*(?P<percent>%)?"
     r"[*\u2020\u2021]*(?=\s|\||$)",
     re.IGNORECASE,
@@ -43,52 +51,12 @@ _LAST_CELL_END = re.compile(
 )
 _YEAR = re.compile(r"(?:19|20)\d\d$")
 _GROUPED = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
-_SCALE = {"thousand": 3, "million": 6, "billion": 9}
-_NOUGHTS = r"['\u2019]?000s?\b"  # "£'000"
-_SHORT_SCALE = rf"(?:{_NOUGHTS}|(?:thousand|million|billion)s?\b|mm?\b|k\b)"
-_SCALE_WORDS = re.compile(
-    rf"\bin[ \t]+(?:(?:{_UNIT}|US|U\.S\.)[ \t]*)?(?P<scale>thousand|million|billion)s?\b"
-    rf"|(?:{_UNIT})[ \t]*(?P<short>{_SHORT_SCALE})",
-    re.IGNORECASE,
-)
-_HEADING_UNIT = re.compile(
-    rf"\((?:(?:in|all figures in|amounts in)[ \t]+)?(?P<inside>{_UNIT})[ \t]*(?:{_SHORT_SCALE})?\)"
-    rf"|(?P<short>{_UNIT})[ \t]*{_SHORT_SCALE}"
-    rf"|(?P<open>{_UNIT})(?=\s|$)(?![ \t]*[\d(.])"
-    r"|\bin[ \t]+(?:(?:thousands|millions|billions)[ \t]+of[ \t]+)?(?:U\.?S\.?[ \t]+)?"
-    rf"(?P<word>{_WORDS})"
-    r"|(?P<share>\((?:%|percent|per cent)[^()]{0,40}\))",
-    re.IGNORECASE,
-)
 _SENTENCE = re.compile(
     r"\b(?:shall|will|must|(?-i:may)|is|are|was|were|has|have|agrees?)\b", re.IGNORECASE
 )
-_NOT_MONEY = re.compile(
-    r"\b(?:quantity|qty|units?|number|no\.|shares?|hours?|days?|months?|year|percent(?:age)?|rate|"
-    r"volume|sq|square|feet|weight|headcount|item)\b|%|#",
-    re.IGNORECASE,
-)
 _MOST_ROWS = 400
-_MOST_LINE = 400
 _HEADING_LINES = 10
 _SHORT_LINE = 40  # a line between rows, such as "Later payments"
-
-
-@dataclass(frozen=True, slots=True)
-class Cell:
-    """A figure in a table that is money because of what the table says elsewhere.
-
-    ``value`` is ``None`` when the figure already has its currency beside it and only ``scale``,
-    from "in thousands", is new.
-    """
-
-    start: int
-    end: int
-    value: Decimal | None
-    code: str | None
-    """The ISO code, or ``None`` for a bare "$"."""
-    scale: int = 0
-    form: str = "money"  # or "percent"
 
 
 @dataclass(slots=True)
@@ -110,6 +78,20 @@ class _Row:
 
 def table_cells(text: str) -> Iterator[Cell]:
     """Yield the figures that a table shows to be money, in order."""
+    tables = list(column_tables(text)) if "|" in text or "\t" in text else []
+    if not tables:
+        yield from _by_line(text)
+        return
+    cells = [cell for _, _, own in tables for cell in own]
+    starts = [start for start, _, _ in tables]
+    for cell in _by_line(text):
+        k = bisect_right(starts, cell.start) - 1
+        if k < 0 or cell.start >= tables[k][1]:
+            cells.append(cell)
+    yield from sorted(cells, key=lambda cell: cell.start)
+
+
+def _by_line(text: str) -> Iterator[Cell]:
     rows: list[_Row] = []
     heading: list[str] = []
     blank = 0
@@ -148,15 +130,15 @@ def _divides(line: str) -> bool:
         len(words) <= _SHORT_LINE
         and words[-1] not in ".:;,"
         and not _SENTENCE.search(words)
-        and not _HEADING_UNIT.search(words)
-        and not _SCALE_WORDS.search(words)
+        and not HEADING_UNIT.search(words)
+        and not SCALE_WORDS.search(words)
     )
 
 
 def _row(line: str, begin: int) -> _Row | None:
     """Return a line that is a short label and then only figures."""
     line = line.rstrip()
-    if len(line) > _MOST_LINE or not _LAST_CELL_END.search(line):
+    if len(line) > LONGEST_LINE or not _LAST_CELL_END.search(line):
         return None
     figures: list[_Figure] = []
     label_end = 0
@@ -201,9 +183,9 @@ def _row(line: str, begin: int) -> _Row | None:
 
 def _read(rows: list[_Row], heading: list[str]) -> Iterator[Cell]:
     caption = " ".join(heading)
-    if len(caption) > _MOST_LINE and heading:
-        caption = heading[-1][-_MOST_LINE:]
-    scale = _scale(caption)
+    if len(caption) > LONGEST_LINE and heading:
+        caption = heading[-1][-LONGEST_LINE:]
+    scale = scale_of(caption)
     signs = {f.sign.lower() for row in rows for f in row.figures if f.sign}
     if len(signs) == 1:
         yield from _by_example(rows, signs.pop(), scale)
@@ -211,19 +193,11 @@ def _read(rows: list[_Row], heading: list[str]) -> Iterator[Cell]:
         yield from _by_heading(rows, heading, scale)
 
 
-def _scale(caption: str) -> int:
-    found = _SCALE_WORDS.search(caption)
-    if not found:
-        return 0
-    word = (found["scale"] or found["short"]).lower().rstrip("s")
-    return _SCALE.get(word) or (6 if word in {"m", "mm"} else 3)
-
-
 def _by_example(rows: list[_Row], sign: str, scale: int) -> Iterator[Cell]:
     """Use the rows that print the currency to say which columns of the others are money."""
     if len(rows) < 2:
         return
-    code = _CODES.get(sign)
+    code = CODES.get(sign)
     shapes: dict[int, set[int]] = {}
     pure = 0  # the most columns seen in a row that is money from side to side
     for row in rows:
@@ -275,7 +249,7 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
     marks: list[re.Match[str]] = []
     columns = 0
     for line in reversed(lines):
-        marks = [] if _SENTENCE.search(line) else list(_HEADING_UNIT.finditer(line))
+        marks = [] if _SENTENCE.search(line) else list(HEADING_UNIT.finditer(line))
         if marks:
             at_end = line is lines[-1] and not line[marks[-1].end() :].strip(" |)")
             columns = len(marks) if at_end else 0
@@ -283,11 +257,11 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
     if not marks:
         return
     kinds = ["percent" if m["share"] else "money" for m in marks]
-    codes = {_CODES.get(_unit(m)) for m in marks if not m["share"]}
+    codes = {CODES.get(heading_unit(m)) for m in marks if not m["share"]}
     if len(codes) > 1 or (not codes and not columns):
         return
     code = next(iter(codes), None)
-    mixed = bool(_NOT_MONEY.search(" ".join(heading)))
+    mixed = bool(NOT_MONEY.search(" ".join(heading)))
     for row in rows:
         size = len(row.figures)
         for k, figure in enumerate(row.figures):
@@ -299,10 +273,6 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
             cell = _cell(figure, code, scale, form) if form else None
             if cell:
                 yield cell
-
-
-def _unit(mark: re.Match[str]) -> str:
-    return (mark["inside"] or mark["short"] or mark["open"] or mark["word"]).lower()
 
 
 def _cell(figure: _Figure, code: str | None, scale: int, form: str = "money") -> Cell | None:

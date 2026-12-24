@@ -105,3 +105,40 @@ def test_a_figure_that_starts_with_its_point() -> None:
 def test_figures_grouped_with_spaces_between_bars() -> None:
     text = "State | Funds (EUR)\nAlder | 127 197 491\nBirch | 8 613 472\n"
     assert money(text) == [("127197491", "EUR"), ("8613472", "EUR")]
+
+
+COLUMNS = [
+    ("Room | Price (£) | Basis\nHall | 45.00 | per hour\nYard | 9 | per day\n", "45.00 9"),
+    ("Item\tPrice ($)\tCount\tTotal ($)\nLamp\t45.00\t10\t450.00\n", "45.00 450.00"),
+    ("| Item | Fee | Due |\n|---|---|---|\n| A | £40 | now |\n| B | 15 | later |\n", "40 15"),
+    ("All prices are in US dollars.\n\nItem | Price\nLamp | 45.00\nDesk | 1,120\n", "45.00 1120"),
+    ("Year | Grant £m | Note\n2031 | 12.5 | paid\n2032 | 13 | due\n", "12500000 13000000"),
+    ("Year | Fee in pounds sterling\n2031 | 25000\n2032 | 26000\n", "25000 26000"),
+]
+
+
+@pytest.mark.parametrize(("text", "expected"), COLUMNS)
+def test_each_marked_column_is_judged_on_its_own(text: str, expected: str) -> None:
+    assert [Decimal(v) for v, _ in money(text)] == [Decimal(v) for v in expected.split()]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Item | Price\nLamp | 45.00\nDesk | 1,120\n",  # no currency anywhere
+        "Item | Quantity\nLamp | 45\nDesk | 1,120\n",
+        "All prices are in US dollars.\n\nItem | Hours\nLamp | 45\nDesk | 12\n",
+        "Team | Share (%)\nNorth | 45 | x\n",
+        "1.\tThe Supplier shall deliver.\n2.\tThe Customer shall pay.\n",
+    ],
+)
+def test_columns_that_are_not_money(text: str) -> None:
+    assert money(text) == []
+
+
+def test_a_sign_belongs_to_the_figure_after_it() -> None:
+    assert money("Price\n\n$[**]\n\n$ 500\n\n$ -\n\n$ 25\n") == [
+        ("500", "USD"),
+        ("0", "USD"),
+        ("25", "USD"),
+    ]
