@@ -47,20 +47,25 @@ def test_an_unsure_guess_is_not_added():
     assert "rests" not in found(TEXT, ("deliver", 0.9, {}), ("rests", 0.4, {}))
 
 
-def test_the_model_drops_only_wording_that_often_states_a_fact():
-    text = "The Goods shall be stored in a dry place."
-    assert "stored" not in found(text, ("stored", 0.05, {}))
-    assert "stored" in found(text, ("stored", 0.4, {}))
-    assert "deliver" in found(TEXT, ("deliver", 0.05, {}))
+def test_what_the_rules_found_stays_if_the_model_half_agrees():
+    assert "deliver" in found(TEXT, ("deliver", 0.45, {}))
+    assert "deliver" not in found(TEXT, ("deliver", 0.2, {}))
+    assert "deliver" not in found(TEXT)
 
 
-def test_covenant_lists_stay_without_the_model():
+def test_a_list_item_stays_on_a_weak_guess():
     text = "The Tenant covenants with the Landlord:\n4.1 To pay the rent.\n4.2 Not to keep pets."
-    norms = found(text)
+    norms = found(text, ("pay", 0.1, {}), ("keep", 0.1, {}))
     assert [(n.kind, n.bearer.text) for n in norms.values()] == [
         ("obligation", "The Tenant"),
         ("prohibition", "The Tenant"),
     ]
+
+
+def test_the_model_says_where_the_words_are_and_the_rules_who_acts():
+    text = "The Tenant shall sweep the yard daily."
+    norm = found(text, ("sweep", 0.9, {"action": "sweep the yard"}))["sweep"]
+    assert (norm.action.text, norm.bearer.text) == ("sweep the yard", "The Tenant")
 
 
 def test_an_actor_carries_over_within_a_sentence_only():
