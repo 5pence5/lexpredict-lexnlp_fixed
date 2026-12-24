@@ -195,6 +195,8 @@ Agreement with labels made by AI readers, on 140 passages from contracts that we
 
 Two AI readers gave the same purpose 90.5% of the time, so about 90 is the most to expect there.
 
+Version 1.11.0 was tuned on 124 newer contracts, mostly public agreements and some from before 1980, with AI-made labels. On the first 65, amounts found went from 236 to 406 of 478, nearly all of it in three contracts with large tables. On the other 59, scored before anything was changed for them, the same table rules changed nothing: 233 of 258. So a new table layout is still likely to be missed. Mistakes seen in those 59 were fixed afterwards (236 of 258), so neither figure says how well it does on new contracts. Tables in pounds, shillings and pence are mostly missed.
+
 On 76 whole contracts kept unseen and scored once, amounts printed with a figure reached 98% precision and 86% recall (F1 91, 81 to 99). The table reading described above changed nothing there: it was built on a few layouts, and tables set out in other ways are still missed.
 
 One score on 31 contracts that nobody had tuned on gave amounts an F1 of 69 (40 to 91), for version 1.7.0. It is lower than the other figures here for two reasons. Its labels take "per month" as part of an amount, and this reader does not, so a rate counts as one miss and one false find. And one contract held almost half of all the errors. On the 162 contracts open for tuning, 1.7.0 scores 90 with the labels as they are and 98 when "per month" is left out of them. Version 1.8.0 scores 91 and 99 there. It was improved on those same contracts, so that gain is not evidence for new ones.
