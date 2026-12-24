@@ -21,8 +21,6 @@ LOOKS_LIKE_A_CONTRACT: Final = {
     ".odt": "save it as .docx",
     ".wpd": "save it as .docx",
     ".pages": "export it as .docx",
-    ".html": "save it as .txt or PDF",
-    ".htm": "save it as .txt or PDF",
     ".eml": "save the attached contract as a file",
     ".msg": "save the attached contract as a file",
     ".zip": "unpack it first",
