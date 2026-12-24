@@ -227,7 +227,8 @@ _IN = r"\(\s?(?:[ivxlc]{1,6}|[IVXLC]{1,6}|[A-Za-z]{1,2}|\d{1,3})\s?\)"
 _SUB = (
     rf"(?:\s{{0,2}}\.?\s{{0,2}}{_IN}"
     r"|\.?\s{0,2}(?<![A-Za-z])[a-z]\)"
-    r"|\.\s?[A-Z]\.(?=\s|,))"
+    r"|\.\s?[A-Z]\.(?=\s|,)"
+    r"|(?<=\d)\s[a-z](?=\s?\([ivx]{1,5}\)|\s{4,}|\s+(?:of|to|is|shall)\b|$))"  # "Section 3 a (i)"
 )
 _NUMBERED = (
     r"(?:sub-?\s?)?(?:sections?|clauses?|articles?|paragraphs?|items?|parts?|recitals?)|§{1,2}"
@@ -278,7 +279,8 @@ def normal_label(label: str) -> str:
     """Give a clause number one spelling: ``5.1 (b)`` and ``5.1. b)`` both give ``5.1(b)``."""
     if re.match(r"[IVXLC]+\.\w|[A-Z]\.\s\d", label.strip()):
         return re.sub(r"\s+", "", label).rstrip(".,")
-    label = re.sub(r"\.?\s*(?<![(A-Za-z])([a-z])\)", r"(\1)", label.strip())
+    label = re.sub(r"(?<=\d)\s([a-z])(?=\s?\(|$)", r"(\1)", label.strip())
+    label = re.sub(r"\.?\s*(?<![(A-Za-z])([a-z])\)", r"(\1)", label)
     label = re.sub(r"\.\s?([A-Z])\.?$", r"(\1)", label)
     label = re.sub(r"[\s.]+(?=\()|\s+", "", label)
     return label.rstrip(".,")
@@ -365,7 +367,11 @@ def _refs(masked: str, start: int, end: int, text: str | None = None) -> list[_R
             labels = _labels(m["xlist"], _stem(m["xkind"]))
             out.append(_Ref(m.start(), m.end(), "named", labels))
         elif m["akind"]:
-            own = re.search(r"\b[Tt]his\s$", masked[max(0, m.start() - 6) : m.start()])
+            own = re.search(
+                r"\b(?:this|sets\s+forth|constitutes)\s$",
+                masked[max(0, m.start() - 12) : m.start()],
+                re.IGNORECASE,
+            )
             if not own and not re.match(
                 r"\s+(?:\w+\s+)?[Dd](?:ate|ATE)\b", masked[m.end() : m.end() + 24]
             ):
@@ -610,7 +616,7 @@ _GLUED = (
 )
 _MARK = re.compile(
     r"(?:(?P<sec>(?i:section|article|clause))\s{1,3}(?P<secnum>\d{1,3}(?:\.\d{1,2})?)"
-    r"\s{0,2}[.:](?=\s{0,20}[A-Z])"
+    r"\s{0,2}[.:](?=\s{0,20}[A-Z\[])"
     r"|(?P<num>\d{1,3}(?:\.\d{1,3}){0,4})(?P<dot>[.)]?)(?:(?=\s)|(?<=[.)])(?=[A-Z][a-z])"
     rf"|(?={_GLUED})|(?<=\.\d)(?=[A-Z][a-z]{{2}})|(?<=\.\d\d)(?=[A-Z][a-z]{{2}}))"
     r"|(?P<word>FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH"
@@ -712,9 +718,11 @@ _PART_NAMED = re.compile(
     r"\b(?:is|are|shall\s+be)\s+(?:hereby\s+)?(?:deleted|replaced|amended|added|inserted|changed|removed)"
 )
 _IMPERATIVE = re.compile(
-    r"(?:Delete|Add|Insert|Replace|Amend|Substitute|Remove|Strike|Change|Modify)\b"
+    r"(?:Delete|Add|Insert|Replace|Amend|Substitute|Remove|Strike|Change(?!\s+(?:in|of)\s+Control)|Modify)\b"
 )
-_GERUND = re.compile(rf"(?i)(?:by\s+)?(?:the\s+)?{_CHANGE}")
+_GERUND = re.compile(
+    rf"(?i)(?:by\s+)?(?:the\s+)?(?!change\s+(?:in|of)\s+control\b){_CHANGE}"
+)
 _STOP = re.compile(
     r"(?:IN\s+WITNESS"
     r"|All\s+(?:of\s+)?(?:the\s+)?other\s+(?:terms|provisions|conditions|sections|clauses)"
@@ -793,7 +801,7 @@ _TITLE_SMALL = frozenset(
 # The amendment's own last parts, where its text says "this Amendment"
 _OWN_PART = re.compile(
     r"(?:(?:ARTICLE|Article|SECTION|Section|PART|Part)\s+(?:[IVX]{1,5}\b|\d{1,2}(?:\.\d{1,2})?)[.:]?\s*)?"
-    r"(?i:conditions?\s+(?:precedent|to)|(?:limited\s+)?effect(?:iveness)?\b|effective\s+date"
+    r"(?i:conditions?\s+(?:precedent|subsequent|to)|\[?reserved\b|(?:limited\s+)?effect(?:iveness)?\b|effective\s+date"
     r"|representations?\b|ratification|miscellaneous|counterparts?|reference\s+to|no\s+(?:other|waiver)"
     r"|governing\s+law|reaffirmation|acknowledge?ment|consents?\b|entire\s+agreement|expenses"
     r"|continuing\s+effect|successors|severability|headings|further\s+assurances)"
@@ -834,11 +842,20 @@ _SENTENCE_END = re.compile(
     r"[.?!](?=[\"”’')\]]{0,3}(?:\s|$))|[:;](?=\s|$)|\n[^\S\n]*\n"
     r"|(?<![^\S\n])[^\S\n]{3,}(?=(?:\([a-zA-Z0-9]{1,4}\)|\d{1,2}\.|[A-Za-z]\.)\s{1,9}[A-Z\"“])"
 )
+_PAGE_NUMBER = re.compile(r"\s*\n\s*-?\s?\d{1,3}\s?-?[^\S\n]*\n(?=\s*[\"“(A-Z])")
 _PAGE_BREAK = re.compile(r"(?:\s*\n\s*(?:-?\s?\d{1,3}\s?-?|Source:[^\n]{0,200})(?=\s*\n)){0,4}\s*")
 _ABBREVIATION = re.compile(
     r"(?:\b(?:No|Nos|Inc|Corp|Ltd|Co|St|Mr|Mrs|Ms|Dr|vs|Sec|Art|Cl|Para|Ref|Attn|approx|cf"
     r"|e\.g|i\.e|L\.P|U\.S|N\.A|S\.A|p|pp|Messrs|Jr|Sr|viz)|(?:^|\s)[A-Z])$",
     re.IGNORECASE,
+)
+_ENDS_WITH = re.compile(
+    r"\s*,?\s*(?:(?:appearing|found|contained|located|set\s+forth)\s+)?at\s+the\s+(?:very\s+)?end\s+of\s+"
+    rf"(?:the\s+)?(?:existing\s+|current\s+)?(?:{_NUMBERED}|definition|such|that)\b",
+    re.IGNORECASE,
+)
+_TO_DEFINITION = re.compile(
+    r"\b(?:end|beginning|start)\s+of\s+(?:the\s+)?(?:defined\s+term|definition)\b", re.IGNORECASE
 )
 _LETTER_LIST = re.compile(rf"\b(?i:{_NUMBERED})\s{{0,3}}\d[\d.]{{0,8}}(?:\s+[A-Z])?$")
 
@@ -1150,6 +1167,13 @@ _QUALIFIED = re.compile(
     r"(?:in\s+(?:respect|relation)\s+(?:of|to)|with\s+respect\s+to)\b",
     re.IGNORECASE,
 )
+# "are added (or, to the extent already there, amended and restated)": both can be done
+_ADDED_OR_RESTATED = re.compile(
+    r"\(?\s*(?:and\s*/?\s*)?or,?\s+(?:to\s+the\s+extent|if|where)\s+[^().;:]{3,80}?"
+    r"\b(?:amended|restated|replaced)\b[^().;:]{0,60}\)?"
+    r"|\bto\s+the\s+extent\s+(?:not\s+)?already\s+(?:defined|included|set\s+forth|contained)[^().;:]{0,60}",
+    re.IGNORECASE,
+)
 _NOT_DONE = re.compile(
     r"^[\s\"“(]*(?:neither|no\s+(?:part|provision)\s+of|none\s+of)\b|\bin\s+no\s+way\b"
     r"|\bnot\s+(?:be\s+)?(?:hereby\s+|being\s+)?(?:deleted|amended|replaced|modified|removed|changed|varied)\b",
@@ -1368,11 +1392,18 @@ class _Scene:
         return [replace(self.make("other", rule, 0.6, target), old=None)]
 
 
+_INSTRUMENT = re.compile(
+    r"[\W\d]{0,6}(?:The|Each|Each\s+of\s+the)\s+(?P<name>(?:[A-Z][\w-]*\s+){0,4}(?:Notes?|Warrants?|Guarant(?:y|ee|ies)"
+    r"|Mortgages?|Deed\s+of\s+Trust|Pledge\s+Agreement|Security\s+Agreement|Escrow\s+Agreement"
+    r"|Debentures?|Side\s+Letter|Fee\s+Letter|Security\s+Instrument))\s+"
+    r"(?:is|are|shall\s+be)\s+(?:hereby\s+)?(?:further\s+)?(?:amended|modified)\b"
+)
 _RUNNING = re.compile(
     r"\bconfidential\b|\bomitted\b|\bsource:|\bpage\b|\bredacted\b", re.IGNORECASE
 )
 _RUNNING_LINE = re.compile(
-    r"(?m)^[^\S\n]*(?:Source:[^\n]{0,200}|[^\n]{3,60}\([Cc]ontinued\)|(?i:page)\s\d{1,3}(?:\sof\s\d{1,3})?)[^\S\n]*$"
+    r"(?m)^[^\S\n]*(?:Source:[^\n]{0,200}|\|?[A-Z]{2,8}[-_]DOCS\\[^\n]{1,40}"
+    r"|\W{0,2}\d{4}-\d{4}-\d{4}(?:[ .v][^\s]{1,12}){0,2}|[^\n]{3,60}\([Cc]ontinued\)|(?i:page)\s\d{1,3}(?:\sof\s\d{1,3})?)[^\S\n]*$"
 )
 _ACTS = re.compile(
     r"\b(?:hereby|amended\s+(?:by|to|as)|deleted|replaced\s+(?:with|by)|in\s+witness|follow\w*|by:"
@@ -1473,6 +1504,7 @@ class _Reader:
         self.context: tuple[tuple[str, ...], int] | None = None
         self.by_heading = False
         self.vague = False  # it is unclear which clause the last piece means
+        self.foreign: int | None = None  # depth of a part that amends another document
         self.outer: tuple[str, ...] = ()  # the clause around the one that was just read
         self.out: list[Instruction] = []
         self.items: list[_Item] = []
@@ -1551,6 +1583,10 @@ class _Reader:
             end, colon = self._sentence(pos, stop)
             before = len(self.out)
             after = self._sentence_changes(pos, end, stop, colon=colon)
+            if self._amends_another(pos, end):
+                self.foreign = len(self.stack)
+            if self.foreign is not None:
+                self.out[before:] = [_unsure(i, "other_document") for i in self.out[before:]]
             if pos < self.operative and self.announces:
                 self.out[before:] = [i for i in self.out[before:] if i.op != "other"]
             if self.strict:
@@ -1566,6 +1602,14 @@ class _Reader:
                 break
             pos = max(after, end, pos + 1)
 
+    def _amends_another(self, start: int, end: int) -> bool:
+        """Tell whether "The Note is amended as follows" leads in changes to another document."""
+        said = _INSTRUMENT.match(self.m, start, end)
+        if said is None or not self.base_words:
+            return False
+        words = set(re.findall(r"\w+", said["name"].lower())) - _COMMON_TITLE
+        return bool(words) and not words & self.base_words
+
     def _push(self, mark: _Mark, start: int) -> None:
         level = next((i for i, old in enumerate(self.stack) if mark in _after(old)), None)
         if level is None:
@@ -1575,6 +1619,8 @@ class _Reader:
         self.stack.append(mark)
         if self.context and len(self.stack) <= self.context[1]:
             self.context = None
+        if self.foreign is not None and len(self.stack) <= self.foreign:
+            self.foreign = None
         self.items.append(_Item(start, tuple(self.stack), start))
 
     def _sentence(self, pos: int, stop: int) -> tuple[int, bool]:
@@ -1713,6 +1759,8 @@ class _Reader:
     def _wording(self, pos: int, stop: int, *, one_paragraph: bool) -> tuple[Range | None, int]:
         """Find the new wording that starts at or after ``pos``, and where reading goes on."""
         text = self.text
+        page = _PAGE_NUMBER.match(text, pos, stop)
+        pos = page.end() if page else pos
         while pos < stop and text[pos].isspace():
             pos += 1
         if pos >= stop:
@@ -1804,7 +1852,7 @@ class _Reader:
                     or (paragraph and self.closing.match(text, at))
                     or (not quoted and _CHANGE_INSIDE.match(text, at))
                 ):
-                    return at
+                    return self._item_start(at, pos)
                 if paragraph and found is None and not quoted and self._looks_like_change(at):
                     return at
                 numbered = found is not None and _is_marker(found)
@@ -1837,6 +1885,18 @@ class _Reader:
             if mark[0] in styles and (continues or at == pos or _is_first(mark)):
                 inner[mark[0]] = _after(mark)
         return stop
+
+    def _item_start(self, at: int, pos: int) -> int:
+        """Go back over a number and heading in front of ``at``, as in "9. Effect. Except as"."""
+        line = self.text.rfind("\n", max(pos, at - 160), at) + 1
+        if line <= pos:
+            return at
+        mark = _MARK.match(self.text, line, at)
+        if mark is None or not _is_marker(mark):
+            return at
+        heading = self.text[mark.end() : at].strip()
+        alone = not heading or (heading[-1] in ".:" and self._title_like(mark.end(), at))
+        return line if alone else at
 
     def _trim(self, span: Range) -> Range | None:
         """Leave out white space, page footers and repeated titles at the end."""
@@ -1981,8 +2041,36 @@ class _Reader:
                     found = [i for i in found if i.op != "other" or moved]
                 self.out.extend(found)
                 resume = max(resume, went)
+        self.out[first:] = self._share_wording(self.out[first:])
         self.out[first:] = self._qualified(start, end, verbs[0].start, self.out[first:])
         return resume
+
+    def _share_wording(self, found: list[Instruction]) -> list[Instruction]:
+        """Read "(b) and (c) are replaced, and a new (d) is added, as follows: (b) ..."."""
+        whole = {"replace_clause", "insert_clause"}
+        without = [i for i in found if i.op in whole and i.new is None and i.target]
+        last = found[-1] if found else None
+        if (
+            not without
+            or last is None
+            or last.new is None
+            or last.op not in whole
+            or any(_ATTACHED.search(self.m, *i.range) for i in without)
+        ):
+            return found
+        ends = [i for i in found if i.op in whole and i.new and i.target]
+        covered = (min(i.new[0] for i in ends if i.new), max(i.new[1] for i in ends if i.new))
+        labels = [str(i.target) for i in (*without, *ends)]
+        pieces = self._split_by_label(covered, labels)
+        out: list[Instruction] = []
+        for i in found:
+            if i not in without and i not in ends:
+                out.append(i)
+            elif pieces:
+                out.append(replace(i, new=pieces[str(i.target)], attached=False))
+            else:
+                out.append(_unsure(i, "unclear_change"))
+        return out
 
     def _rare(self, start: int, end: int) -> bool:
         """Report a clause that is moved or brought back, which has to be done by hand."""
@@ -2017,6 +2105,12 @@ class _Reader:
             denied = _NOT_DONE.search(said)
             if denied and denied.start() <= verb - start:
                 return []
+            either = _ADDED_OR_RESTATED.sub(" ", said)
+            defines = all(i.op in {"add_definition", "replace_definition"} for i in found)
+            if either != said and defines and not _QUALIFIED.search(either):
+                return [
+                    replace(i, op="replace_definition", rule="replace_definitions") for i in found
+                ]
             if _QUALIFIED.search(said) or _UNKNOWN_DATE.search(said):
                 return [_unsure(i, "qualified_change") for i in found]
         rest = _RENUMBERED.search(said)
@@ -2082,7 +2176,7 @@ class _Reader:
         if any(r.kind != "amendment" for r in refs if r.start < m.end() + 60):
             return False
         near = self.m[max(start, m.start() - 160) : min(end, m.end() + 160)]
-        if _UNIT.search(near) or _DEFINITIONS.search(near):
+        if _UNIT.search(near) or _DEFINITIONS.search(near) or re.search(r"(?i)\breferences?\b", near):
             return False
         lead = self.m[max(start, m.start() - 40) : m.start()]
         if re.search(r"(?i)\b(?:this|the|an?)\s+(?:\w+,?\s+){0,3}$", lead):
@@ -2283,6 +2377,8 @@ class _Reader:
             elif beside is not None and inserts:
                 word = "after" if beside["side"].lower() in {"after", "following"} else "before"
                 position = f"{word} {t.labels[-1]}"
+            elif beside is not None and t.start > verbs[0].start:
+                continue
             elif inserts and _NEW_REF.search(lead):
                 fresh.append(t)
             elif not _NOT_TARGET.search(lead) or _HELD_IN.fullmatch(masked[a : t.start]):
@@ -2488,7 +2584,9 @@ class _Reader:
         found = [
             _unsure(i, "unclear_change") if _too_much(i, in_part=in_part) else i for i in found
         ]
-        if self.vague or self._unclear(a, b, kinds, roles, run) or self._left_over(quoted, found):
+        if run and self._elsewhere(run[-1].end):
+            found = [_unsure(i, "other_document") for i in found]
+        elif self.vague or self._unclear(a, b, kinds, roles, run) or self._left_over(quoted, found):
             found = [_unsure(i, "unclear_change") for i in found]
         outer = subject or self.outer or labels
         if found and explicit and self.context is None:
@@ -2519,8 +2617,6 @@ class _Reader:
         run: list[_Target],
     ) -> bool:
         """Tell whether a removal names its words in a way that no rule here can follow."""
-        if run and self._elsewhere(run[-1].end):
-            return True
         if not kinds & {"del", "rep", "sub"}:
             return False
         if (roles["after"] or roles["before"]) and not roles["old"]:
@@ -2752,13 +2848,21 @@ class _Reader:
     def _redefined(self, s: _Scene, terms: list[str]) -> list[Instruction]:
         """Replace the definitions of the terms that are named."""
         target = s.labels[0] if s.labels else None
-        found = {t.lower(): span for _, t, span in self._definitions(s.new)} if s.new else {}
+        defined = list(self._definitions(s.new, loose=True)) if s.new else []
+        found = {t.lower(): span for _, t, span in defined}
         made = s.make("replace_definition", "replace_definition", 0.85, target)
         if len(found) > 1:
+            more = {t.lower() for t in terms}
             return [
                 replace(made, term=t, new=found.get(t.lower()), attached=t.lower() not in found)
                 for t in terms
+            ] + [
+                replace(made, op="add_definition", term=t, new=span)
+                for _, t, span in defined
+                if t.lower() not in more
             ]
+        if len(terms) > 1 and s.new is not None:
+            return [_unsure(replace(made, term=t), "unclear_change") for t in terms]
         return [replace(made, term=t) for t in terms]
 
     def _from_context(
@@ -2806,6 +2910,15 @@ class _Reader:
         return [replace(made, target=x) for x in s.labels] or s.other("no_clause_named")
 
     def _text_change(self, s: _Scene, roles: dict[str, list[_Quoted]]) -> list[Instruction]:
+        if s.new and s.old and re.match(r"(?i)\W*(?:the\s+)?definitions?\s+of\b", s.words):
+            defined = list(self._definitions(s.new, loose=True))
+            if defined and defined[0][2][0] == s.new[0]:
+                made = s.make("replace_definition", "replace_definition", 0.7, None)
+                target = s.labels[0] if s.labels else None
+                return [
+                    replace(made, target=target, term=t, old=None, new=span)
+                    for _, t, span in defined
+                ]
         olds, news = roles["old"], roles["new"]
         rule = "replace_quoted" if olds else "replace_unit" if s.unit else "replace_inline"
         term = _term(self.text, roles["term"][0]) if roles["term"] else None
@@ -2814,12 +2927,14 @@ class _Reader:
         pairs = [(s.old, s.new)]
         if len(olds) == len(news) > 1:
             pairs = [(o.inner, n.inner) for o, n in zip(olds, news, strict=True)]
+        at_end = bool(olds) and bool(_ENDS_WITH.match(self.m, olds[-1].end))
         return [
             replace(
                 s.make("replace_text", rule, 0.9 if olds else 0.75, label),
                 old=old,
                 new=new,
                 term=term,
+                position="end" if at_end else None,
             )
             for label in s.labels or (None,)
             for old, new in pairs
@@ -2838,7 +2953,9 @@ class _Reader:
                     s.make("delete_text", "delete_quoted", 0.85, x),
                     old=q.inner,
                     anchor=beside,
-                    position=f"{side} text" if beside else None,
+                    position=f"{side} text"
+                    if beside
+                    else ("end" if _ENDS_WITH.match(self.m, q.end) else None),
                 )
                 for x in where
                 for q in roles["old"]
@@ -2877,18 +2994,31 @@ class _Reader:
         if anchor is not None:
             position = "after text" if roles["after"] else "before text"
         defining = bool(_DEFINITIONS.search(s.words))
-        if s.new is not None and not s.unit and not fresh:
+        if s.new is not None and not s.unit and not fresh and not _TO_DEFINITION.search(s.words):
             found = list(self._definitions(s.new, loose=defining))
             if found:
                 made = replace(
                     s.make("add_definition", "add_definition", 0.85, place),
                     position=position or (f"in {place}" if place else None),
                 )
+                own = found[0][0] in {"(a)", "a", "(i)", "i", "(1)", "1"}
+                if own or not any(label for label, _, _ in found):
+                    # the numbers are those of the amendment's own list
+                    return [
+                        replace(made, target=place, term=term, new=self._past_mark(span) if n else span)
+                        for n, term, span in found
+                    ]
                 return [
-                    replace(made, target=label or place, term=term, new=span)
+                    replace(
+                        made,
+                        target=join_label(place or "", label) if label else place,
+                        term=term,
+                        new=span,
+                    )
                     for label, term, span in found
                 ]
-        if roles["term"] and any(v.type == "am" for v in verbs) and (s.new is None or not anchor):
+        inside = any(v.type == "am" for v in verbs) or _TO_DEFINITION.search(s.words)
+        if roles["term"] and inside and (s.new is None or not anchor):
             return [self._in_definition(s, _term(text, roles["term"][0]))]
         if defining and anchor is None and (roles["term"] or s.new is not None):
             made = replace(
@@ -2931,6 +3061,11 @@ class _Reader:
             return beside
         own = _MARK.match(text, s.new[0], s.new[1])
         number = normal_label(own[0]).rstrip(".") if own and (own["num"] or own["sec"]) else None
+        side, _, beside_label = (position or "").partition(" ")
+        if position and place and beside_label.startswith("("):
+            position = f"{side} {join_label(place, beside_label)}"
+            if own and own["in"]:
+                number = join_label(place, f"({own['in']})")
         if position:
             made = s.make("insert_clause", "insert_after_clause", 0.75, number)
             return [replace(made, position=position)]
@@ -2964,6 +3099,11 @@ class _Reader:
         ):
             return [s.make("insert_clause", "insert_unplaced", 0.6, number)]
         return []
+
+    def _past_mark(self, span: Range) -> Range:
+        """Leave out a number at the start."""
+        mark = _MARK.match(self.text, *span)
+        return (mark.end(), span[1]) if mark else span
 
     def _numbered(self, new: Range, label: str) -> str:
         """Give a clause that is cited by its heading the number that its new wording shows."""
@@ -3300,6 +3440,7 @@ _USUAL_HEADING = re.compile(
     r"|effective\s+date|ratification|continu|confirmation|headings?|captions?|conflict"
     r"|representations?|authority|costs|expenses|confidential|further\s+assurance|severab"
     r"|successors|notices?|jurisdiction|law\b|signature|recitals?|execution|full\s+force"
+    r"|closing|release|acknowledge?ment|reaffirm|consent|no\s+waiver|guarant|fees\b|conditions?\b"
     r"|general|limited\s+effect|reference|survival|third\s+part|conditions?\s+precedent"
     r"|term\s+and\s+termination)",
     re.IGNORECASE,
@@ -3315,6 +3456,15 @@ _USUAL = re.compile(
     r"|(?:amendment|addendum|letter)\s+(?:shall|will)\s+(?:be(?:come)?\s+effective"
     r"|enter\s+into\s+force|be\s+binding|be\s+deemed|remain\s+in\s+(?:effect|force)|constitute)"
     r"|future\s+amendments|represents?\s+and\s+warrants?\s+(?:to\s+the\s+other|that\s+it)"
+    r"|(?:shall|must)\s+have\s+(?:been\s+)?(?:received|paid|delivered|executed|obtained|occurred|furnished)"
+    r"|(?:executed|signed)\s+(?:\w+\s+)?counterpart|conditions?\s+(?:precedent|to\s+(?:the\s+)?effectiveness)"
+    r"|(?:shall|will)\s+not\s+(?:be(?:come)?\s+)?effective\s+(?:unless|until)"
+    r"|(?:releases?|forever\s+discharges?)\s+(?:and\s+(?:\w+\s+)?(?:releases?|discharges?)|the)\b"
+    r"|(?:consents?\s+to|reaffirms?|ratif(?:y|ies))\s+(?:the\s+)?(?:foregoing|terms|all|its|each|and)"
+    r"|no\s+(?:event\s+of\s+)?default\b[^.;]{0,60}\b(?:exists?|occurred|continuing)"
+    r"|representations\s+and\s+warranties\b"
+    r"|(?:execution|delivery)\b[^.;]{0,60}\bof\s+this\s+(?:\w+\s+)?(?:amendment|addendum|letter)"
+    r"|(?:microfilm|optical|electronic)\s+(?:disk|image|cop)"
     r"|any\s+other\s+provision|may\s+be\s+terminated\s+at\s+any\s+time)",
     re.IGNORECASE,
 )

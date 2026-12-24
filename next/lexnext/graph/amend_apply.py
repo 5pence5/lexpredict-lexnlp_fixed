@@ -39,6 +39,7 @@ type Code = Literal[
     "place_unclear",
     "wording_elsewhere",
     "not_mechanical",
+    "other_document",
     "not_in_effect",
     "no_effective_date",
 ]
@@ -390,7 +391,7 @@ def _look_up(work: _Work, label: str) -> list[_Mark]:
 
 
 def _clause(work: _Work, label: str) -> _Mark:
-    found = _look_up(work, label)
+    found = _look_up(work, label) or _look_up(work, re.sub(r"^(\d[\d.]*)([a-z])$", r"\1(\2)", label))
     if not found:
         if label.startswith("Amendment"):
             raise _NotApplied("clause_not_found", f"{label} is part of an earlier amendment")
@@ -514,7 +515,7 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
         and m.end <= high
     }
     if len(known) == 1:
-        return known.pop()
+        return _whole_definition(work, *known.pop(), high)
     if not known:
         opening = re.compile(
             rf"(?m)^[^\S\n]*(?:\(?\w{{1,6}}(?:\.\d+)*[.)]?\s+)?{_QUOTES}{_loose_pattern(term).pattern}"
@@ -534,6 +535,24 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
     if len(known) > 1:
         raise _NotApplied("term_ambiguous", f'"{term}" is defined {len(known)} times')
     return known.pop()
+
+
+_LISTED = re.compile(r"(?m)^[^\S\n]*[\"“][A-Z0-9]")
+_GOES_ON = re.compile(r"\s*(?:\(\w{1,5}\)|[a-z]|\d{1,3}(?:\.\d+)?\s?%|[,;:])")
+
+
+def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
+    """Take in the parts of a definition that stand in paragraphs of their own."""
+    text = work.text
+    line = text[text.rfind("\n", 0, start) + 1 : start]
+    if line.strip(" \t\"“'‘"):
+        return start, end  # in the middle of a sentence
+    if not _GOES_ON.match(text, end, stop) and text[:end].rstrip()[-1:] not in {",", ":", ";"}:
+        return start, end
+    following = _LISTED.search(text, end, stop)
+    if following is None:
+        raise _NotApplied("term_ambiguous", "It is unclear where the definition ends")
+    return _tight(text, start, following.start())
 
 
 # ----------------------------------------------------------- applying one change
@@ -573,7 +592,7 @@ class _Applier:
             return [self._restate()]
         if i.op == "other":
             raise _NotApplied(
-                "not_mechanical",
+                "other_document" if i.rule == "other_document" else "not_mechanical",
                 _WHY_NOT.get(i.rule, "The amendment describes the effect, not the wording"),
             )
         if i.op in {"delete_clause", "delete_text"}:
@@ -587,6 +606,8 @@ class _Applier:
             return [self._insert_clause(i, i.target)]
         if i.op == "replace_text":
             return self._replace_text(i)
+        if i.op in {"replace_definition", "add_definition"} and i.term is None:
+            raise _NotApplied("place_unclear", "It is unclear which term is defined")
         if i.op == "replace_definition":
             return [self._replace_definition(i)]
         if i.op == "add_definition":
@@ -712,6 +733,9 @@ class _Applier:
         if whole and not numbered and kept < number:
             kept = number
             notes.append("The new wording has no clause number, so the old number was kept")
+            if number < body and not _has_heading(new):
+                kept = body
+                notes.append("The new wording has no heading, so the old heading was kept")
         if whole:
             self.work.drop_below(m)
         done = self._put(kept, end, i.new, m)
@@ -846,6 +870,9 @@ class _Applier:
         if spots and i.unit and m is not None and _NTH_UNIT.search(i.unit):
             first, last = _unit(self.work, m, i.unit)  # "the word X in the second sentence"
             spots = [s for s in spots if first <= s[0] and s[1] <= last]
+        if i.position == "end" and i.anchor is None:
+            last = _tight(text, low, high)[1]
+            spots = [s for s in spots if not text[s[1] : last].strip(" \n\t.;")]
         if not spots:
             where = f"clause {i.target}" if i.target else "the contract"
             part = f"the {i.unit.removeprefix('the ')} of " if i.unit and i.target else ""
@@ -949,7 +976,17 @@ class _Applier:
     def _replace_definition(self, i: Instruction) -> _Done:
         assert i.new is not None and i.term is not None  # noqa: S101, PT018
         m = _clause(self.work, i.target) if i.target else None
-        start, end = _definition(self.work, i.term, m)
+        try:
+            start, end = _definition(self.work, i.term, m)
+        except _NotApplied as missing:
+            named = re.search(
+                rf"{_QUOTES}\s*{_loose_pattern(i.term).pattern}\s*{_QUOTES}", self.work.text
+            )
+            if missing.code != "term_not_found" or i.rule != "replace_definitions" or named:
+                raise
+            done = self._add_definition(i)
+            done.notes.append("The contract had no such definition, so it was added")
+            return done
         text = self.work.text
         own = re.match(r"\(?[\w.]{1,8}[.)]?\s+(?=[\"“'‘])", self._new(i))
         if own and text[:start].rstrip().endswith(own[0].strip()):
@@ -974,11 +1011,7 @@ class _Applier:
         if i.target and holder and i.target != holder:
             done = self._insert_clause(i, i.target)
         else:
-            if not i.target:
-                raise _NotApplied(
-                    "place_unclear", "The amendment does not say where the definition goes"
-                )
-            m = _clause(work, i.target)
+            m = _clause(work, i.target) if i.target else self._home_of_definitions()
             try:
                 _definition(work, i.term, m)
             except _NotApplied as missing:
@@ -999,23 +1032,63 @@ class _Applier:
         return done
 
     def _alphabetical(self, m: _Mark, term: str) -> tuple[int | None, str]:
-        """Where a definition goes in a list that is in alphabetical order."""
+        """Where a definition goes in a list that is in alphabetical order.
+
+        A few terms out of place do not matter: contracts seldom sort all of them.
+        """
         text = self.work.text
         listed = [
-            (t.start, t.term.casefold())
-            for t in self.work.terms
-            if t.term
-            and m.start <= t.start
-            and t.end <= m.end
-            and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+            (text.rfind("\n", 0, start) + 1, _letters(name))
+            for start, name in self._listed_terms()
+            if m.start <= start < m.end
         ]
-        listed.sort()
         names = [name for _, name in listed]
-        if len(names) > 1 and names == sorted(names):
-            for start, name in listed:
-                if name > term.casefold():
-                    return text.rfind("\n", 0, start) + 1, "Placed in alphabetical order"
+        ordered = sum(a <= b for a, b in pairwise(names))
+        if len(names) > 1 and ordered >= _MOSTLY * (len(names) - 1):
+            own = _letters(term)
+            later = [name > own for name in names]
+            # as few terms as possible on the wrong side of the new one
+            wrong = [sum(later[:n]) + later[n:].count(False) for n in range(len(names) + 1)]
+            best = wrong.index(min(wrong))
+            if best < len(names):
+                return listed[best][0], "Placed in alphabetical order"
+            last = self._definition_end(listed[-1][0], m.end)
+            if last is not None and last < m.end:
+                return last, "Placed in alphabetical order"
         return None, "Placed at the end of the clause"
+
+    def _definition_end(self, start: int, stop: int) -> int | None:
+        """Where the paragraph after a definition starts."""
+        ends = [t.end for t in self.work.terms if start <= t.start < start + 12]
+        if not ends:
+            return None
+        gap = re.compile(r"\s*\n\s*").match(self.work.text, max(ends), stop)
+        return gap.end() if gap else None
+
+    def _listed_terms(self) -> list[tuple[int, str]]:
+        """Return the terms that are defined at the start of a line, in order."""
+        text = self.work.text
+        found = {
+            t.start: t.term
+            for t in self.work.terms
+            if t.term and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+        }
+        return sorted(found.items())
+
+    def _home_of_definitions(self) -> _Mark:
+        """Find the one clause that holds nearly all definitions."""
+        spots = [start for start, _ in self._listed_terms()]
+        homes = [
+            m
+            for m in self.work.clauses
+            if len(spots) >= _A_LIST
+            and sum(m.start <= x < m.end for x in spots) >= _MOSTLY * len(spots)
+        ]
+        if not homes:
+            raise _NotApplied(
+                "place_unclear", "The amendment does not say where the definition goes"
+            )
+        return min(homes, key=lambda m: m.end - m.start)
 
     # -- everything --------------------------------------------------------
 
@@ -1035,6 +1108,25 @@ class _Applier:
         )
         done.notes.append("The amending document takes the place of the whole contract")
         return done
+
+
+def _has_heading(new: str) -> bool:
+    """Tell whether wording starts with a few words that look like a heading."""
+    first = re.match(r"\W*([^\n.:–—]{2,90})(?:[.:–—]|\n|$)", new)
+    if first is None:
+        return False
+    words = re.findall(r"[^\W\d_][\w’'-]*", first[1])
+    return 0 < len(words) <= _HEADING_WORDS and sum(w[0].isupper() for w in words) * 2 >= len(words)
+
+
+_HEADING_WORDS = 12
+_MOSTLY = 0.8
+_A_LIST = 5
+
+
+def _letters(term: str) -> str:
+    """Return a term as it is sorted in a list of definitions."""
+    return re.sub(r"[^\w ]", "", " ".join(term.split())).casefold()
 
 
 def _with_space(text: str, start: int, end: int) -> Range:
