@@ -1,0 +1,65 @@
+# Contract facts model
+
+An optional token model that finds parties, time limits and what dates are for. The weights are not in this repository or in the package.
+
+- **Base model:** [Ettin encoder, 32M](https://huggingface.co/jhu-clsp/ettin-encoder-32m), MIT.
+- **Shape:** the encoder, read once, with one small layer for each fact: party mentions, time limits, the event a limit counts from, how the limit relates to it, and dates with their purpose. One more layer compares mentions, to say which are the same party.
+- **Files:** `encoder.onnx`, `tokenizer.json` and `model.json`, 37 MB together, rounded to 7 bits so that they work on older processors too.
+
+## Training
+
+1. 1,540 passages from 411 agreements filed with the SEC, labelled by the rules of this library.
+2. Then four passes over all of these together:
+   - 138 whole contracts of the linked dataset, its tuning half only
+   - 819 passages chosen because a time limit in them is hard to find
+   - 99 made-up contracts, each written in three versions, of which one is read in each pass
+
+AI made all the labels, from written guidelines. A second AI pass corrected part of them. No person has checked them.
+
+| Source | Terms |
+| --- | --- |
+| UK government agreements and templates | Open Government Licence v3.0 |
+| US government agreements | Public domain (US government work) |
+| Contracts of other public bodies in the dataset | As listed in `next/dataset/` |
+| CUAD, The Atticus Project | CC BY 4.0 |
+| KL3M EDGAR agreements, ALEA Institute | CC BY 4.0 |
+| Made-up contracts | Written for this project |
+
+If the weights are published, the list of contracts has to go with them, because some licences ask for credit. The training passages are not published. Not used: datasets with non-commercial or share-alike terms, or the UK Lambert toolkit agreements, whose text is not free to reuse for everything.
+
+## Figures
+
+Agreement with AI labels, with the finished plug-in and the 7-bit model. "Found" is the share of labelled facts found, "right" the share of returned facts that are labelled.
+
+**35 contracts kept apart**, scored once with the final model, which saw none of them:
+
+| | Labels | Rules alone: found / right | Rules and model: found / right |
+| --- | --: | --: | --: |
+| Contracting parties | 86 | 79% / 93% | 90% / 80% |
+| Of these, 14 contracts the party rules were not tuned on | 33 | 58% / 79% | 85% / 72% |
+| Time limits, as `deadline` | 421 | 43% / 83% | 61% / 79% |
+| Time limits, with event periods and repeating times | 421 | 64% / 53% | 84% / 57% |
+| `date.agreement` | 8 | 88% / 50% | 100% / 40% |
+| `date.effective` | 26 | 12% / 100% | 42% / 73% |
+| `date.expiry` | 7 | 0 | 57% / 57% |
+| `date.signature` | 19 | 0 | 84% / 89% |
+
+**43 contracts of the dataset's fifth batch**, test half, scored once by the scoreboard with commit dcf614b1. The model was not trained on them. The gains on time limits and signature dates are clear, the one on parties is not:
+
+| | Labels | Rules alone: found / right | Rules and model: found / right |
+| --- | --: | --: | --: |
+| Time limits, as `deadline` | 153 | 42% / 88% | 66% / 86% |
+| Contracting parties | 93 | 56% / 70% | 71% / 62% |
+| `date.signature` | 49 | 0 | 41% / 100% |
+| `date.agreement` | 15 | 33% / 71% | 40% / 50% |
+| `date.effective` and `date.expiry` | 14 | 3 found | 8 found |
+
+- **Parties:** the model helps on kinds of contract that the rules do not know, and costs precision on those they do. On the 21 contracts from the party rules' tuning data it found no further party and added eight wrong ones.
+- **Time limits:** the labels leave out some real ones. Two AI readers who did not know the source called 94 to 96% of the limits a model of this recipe adds real, and 97 to 98% of the rules' deadlines. Some of the model's limits are cut short after the first word.
+- **138 training contracts**, each scored by a model trained without it: time limits as `deadline` 44% to 64% found, contracting parties 86% to 92% found but 95% to 87% right. The rules had been tuned on these.
+
+## Limits
+
+- English contracts only.
+- It learned from AI labels, so it repeats their mistakes. Figures are agreement with AI labels, not accuracy.
+- Trained and measured mostly on contracts from the UK and the US.
