@@ -41,6 +41,18 @@ _AROUND: Final = (8, 20, 60)
 """How much of the text around a quote is read with it, in turn."""
 
 
+_FEWEST_WORDS: Final = 4
+_SAME_WORDS: Final = 0.7
+"""The share of a statement's words that a piece must have to be the one it was made from."""
+_BETTER_WORDS: Final = 0.3
+"""How much larger that share must be than for the pieces that were named."""
+_WORD: Final = re.compile(r"[^\W\d_]{3,}|\d+")
+
+
+def _words(text: str) -> frozenset[str]:
+    return frozenset(_WORD.findall(text.lower()))
+
+
 @dataclass(frozen=True, slots=True)
 class Problem:
     """Why something the model said was refused."""
@@ -147,6 +159,7 @@ class Checker:
         self, item: Pointed, pieces: Sequence[Span], question: str
     ) -> Verified[Statement] | list[Problem]:
         """Check a statement that rests on numbered pieces. The quotes are cut from the text."""
+        item = replace(item, pieces=self._meant(item, pieces))
         if not item.pieces:
             return [Problem("no_quote")]
         if not all(1 <= number <= len(pieces) for number in item.pieces):
@@ -161,6 +174,26 @@ class Checker:
             if isinstance(wider, Verified):
                 return wider
         return checked
+
+    def _meant(self, item: Pointed, pieces: Sequence[Span]) -> tuple[int, ...]:
+        """Correct a slip of the finger: a statement in the words of a piece it does not name."""
+        said = _words(item.said)
+        if len(said) < _FEWEST_WORDS:
+            return item.pieces
+        text = self.view.text
+        shared = {
+            number: said & _words(text[piece.start : piece.end])
+            for number, piece in enumerate(pieces, 1)
+        }
+        named = [shared[n] for n in item.pieces if n in shared]
+        best = max(shared, key=lambda n: len(shared[n]), default=0)
+        if not best or best in item.pieces:
+            return item.pieces
+        most, now = len(shared[best]) / len(said), len(set().union(*named)) / len(said)
+        if most < _SAME_WORDS or most < now + _BETTER_WORDS:
+            return item.pieces
+        fitting = (n for n in item.pieces if len(shared.get(n, ())) > len(said) * _BETTER_WORDS)
+        return (*fitting, best)
 
     def _pointed_at(
         self, item: Pointed, numbers: Sequence[int], pieces: Sequence[Span], question: str

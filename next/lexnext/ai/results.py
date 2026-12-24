@@ -29,7 +29,8 @@ type Status = Literal[
 ``check_the_text``
     There is an answer and all of its quotes are in the document, but the two checks of
     whether they support it disagree, or a quote stands beside words that seem meant for an
-    AI (issue ``speaks_to_ai``). Read the quotes before you use it. An answer with
+    AI (issue ``speaks_to_ai``), or it quotes none of the facts that the library's own
+    search picked (issue ``no_fact_agrees``). Read the quotes before you use it. An answer with
     this status is false in ``if answer:``.
 ``left_blank``
     The document has a place for it, but the place is empty, as in a form or template:

@@ -23,7 +23,7 @@ else:
 | Status | Meaning |
 |---|---|
 | `answered` | There is an answer, and every quote behind it is in the document |
-| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree. Read the quotes first |
+| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree, or it quotes none of the facts that the library's own search picked (issue `no_fact_agrees`). Read the quotes first |
 | `left_blank` | The contract has a place for it that is still empty, such as "[insert date]". The quotes show where |
 | `not_found` | The model read all of the document and found nothing |
 | `not_found_in_part_read` | Nothing was found, but some of the document was not read |
@@ -42,10 +42,15 @@ Use `ask_many` for several questions about one document.
 1. **Find.** The contract is cut into passages, and the ones that fit the question best are chosen, about two pages. The search knows the words contracts use: "how long does it last" also looks for "term", "period" and "expire".
 2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It first lists the numbers of every sentence a full answer needs, then answers and names the numbers each statement rests on. The program cuts the quotes from the contract, so a quote is always genuine.
 3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
+   For bans and consequences of a breach, the next best passages are read too, because these are often spread over several clauses.
 4. **Check.** The answer is checked against its sentences, see below.
 5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
 `search=` takes a better search: any object with `scores(text, spans, query)`, such as `lexnext.search.ClauseSearch` with a ranking model. It must run on this machine.
+
+### What counts as an answer
+
+A small model takes a clause that touches the subject for the answer, such as an insurance sum for a limit on liability. For eleven kinds of question that people ask of most contracts, the model and both checks are told what is meant and what only looks like it: parties, date, law and disputes, late payment, limits on liability, ending without a reason, length, payment, consequences of a breach, bans, and which clause deals with something. The notes are in `guidance.py`. Other questions get none.
 
 ## Fill in fields
 
@@ -84,14 +89,10 @@ Fields are read from the whole contract. When nothing sound is found, the model 
 
 ### Facts as hints
 
-`hints` goes further. It is a function that gets the question and returns the facts that bear on it, the best first:
+For questions this happens by itself. `extract()` reads the contract, and `FactPicker` chooses up to five facts that bear on the question. Their passages are read first. The model is told what the facts say and that they can be wrong. It still has to point at the document, and the checks do not see the hints.
 
 ```python
-from lexnext import extract
-from lexnext.graph import FactPicker
-
-picker = FactPicker(extract(text))  # reads the contract once, for many questions
-answer = ask(text, question, model=model, hints=picker.choose)
+answer = ask(text, question, model=model)
 
 if answer.text and answer.status == "check_the_text":
     print("Read the quotes first:", answer.text)
@@ -101,13 +102,11 @@ for fact in answer.unconfirmed:
     print("Not confirmed:", fact.says or fact.text, fact.clause)
 ```
 
-You can also write your own function in place of `picker.choose`.
+When there is no firm answer, the facts are in `answer.unconfirmed`. No model confirmed them, so say that wherever you show them. For any status but `answered` and `left_blank` they are there, also beside a doubtful answer with `check_the_text`.
 
-A fact needs `kind`, `start`, `end`, `text` (its words as they stand in the document), `says` (what it means, or `None`) and `clause` (or `None`). At most five are used. Their passages are read first, and the model is told what they say and that they can be wrong. It still has to point at the document, and the checks do not see the hints.
+An answer that quotes none of these facts counts for less. A firm one becomes `check_the_text` with the issue `no_fact_agrees`, and one that only one of the two checks supports is withheld. This is the best sign of a wrong answer that we have found. On two sets of questions that had been used before (312 and 84), 8 of 234 firm answers that did quote such a fact were wrong or made up, against 8 of 25 that did not.
 
-When there is no firm answer, the same facts are in `answer.unconfirmed`. No model confirmed them, so say that wherever you show them. For any status but `answered` and `left_blank` they are there, also beside a doubtful answer with `check_the_text`.
-
-Do not expect more right answers from hints. An AI judge compared this version with and without them on 84 questions about contracts that were already used for tuning: 63 were handled right with hints and 62 without. Of the answers marked `answered`, 5 of 58 were wrong or made up with hints and 6 of 61 without. What you gain is the list of facts beside a doubtful or missing answer. Keep the doubtful answer too: 9 of the 14 with `check_the_text` were right.
+`hints` changes this. Pass `FactPicker(extract(text, locale="en-GB")).choose` when you know the locale or have the result already, so that the contract is read only once. Pass your own function that gets the question and returns facts, the best first, or `None` for no hints. A fact needs `kind`, `start`, `end`, `text` (its words as they stand in the document), `says` (what it means, or `None`) and `clause` (or `None`).
 
 ## What is checked
 
@@ -115,7 +114,7 @@ Do not expect more right answers from hints. An AI judge compared this version w
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
-5. **The figures in an answer are in its quotes.**
+5. **The figures in an answer are in its quotes.** Where the words of a statement clearly come from another sentence than the one the model named, the program quotes that one instead.
 6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
 
 `check=` takes another way to decide this, such as a small model made for it: any object with `check(claims)` that returns a `Verdict` for each. It must run on this machine.
@@ -172,7 +171,21 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-The final test was 42 questions about ten whole contracts that were not used to improve the steps, three of each of 14 kinds. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took about 40 seconds a question:
+The largest test was of the version of 24 December 2026 (`4d4c4633`): 248 questions about 18 whole UK and US contracts that nobody had used before, scored once. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took about a minute a question. The contract answered 182 of the questions and was silent or blank on 66:
+
+| | Handled right | Wrong or made up |
+|---|---|---|
+| The library's facts alone | 151 | 34 |
+| The model alone | 171 | 38 |
+| Both, as `ask()` does it now | 180 | 32 |
+
+- With both, 131 of the 182 answers were fully right, 28 incomplete, 15 wrong and 8 missing. Of the 66 others, 17 got an answer that the contract does not give.
+- 13 of the 153 answers marked `answered` were wrong or made up. The facts as hints made no difference to that.
+- Leaving out the model's doubtful answers and showing facts in their place was no better than showing both.
+
+Changes made from those failures were then compared with the version before on 84 questions about other contracts, which had been used for earlier versions but not read again for this one, except to check the rule that an answer without a supporting fact counts for less. Handled right rose from 61 to 68, and wrong or made up fell from 6 to 3. None of the 56 answers marked `answered` was wrong or made up, against 3 of 58 before. The questions about law and courts were changed once more after that. This is a small set and not a fresh one, so expect less on your contracts.
+
+An earlier test was 42 questions about ten whole contracts, three of each of 14 kinds. It gave:
 
 | | The contract answers it (32) | It is silent or blank (10) |
 |---|---|---|
@@ -184,8 +197,8 @@ The final test was 42 questions about ten whole contracts that were not used to 
 - On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
 - Three of the incomplete answers named no clause number when asked for one. Code adds it now; that came after this test.
 - Listing the sentences first came after this test. On 42 other questions, about 30 longer US and UK contracts, it handled 30 right, against 28 without it. That is too small a gain to be sure of. Those contracts were in use while the search was built, but not the questions. On the 42 questions of the final test, which it was designed from, one judge gave it 35 and the version before 30.
-- It can answer from a clause that only comes close, and both checks may agree. A termination payment was given as the most a party can be liable for, and ending for breach as ending without fault.
-- The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
+- It can answer from a clause that only comes close, and both checks may agree. A termination payment was given as the most a party can be liable for.
+- This set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
 `fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.
 
