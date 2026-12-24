@@ -156,8 +156,8 @@ The final test was 42 questions about ten whole contracts that were not used to 
 - 28 of the 42 were marked `answered`: 18 of those were right, 9 incomplete and 1 wrong. So an answer that stands is seldom wrong but often leaves something out. Read the clause before you rely on it.
 - On the 36 questions used to improve the steps, 26 were handled right, 5 were incomplete and 5 were wrong, false or missing.
 - Three of the incomplete answers named no clause number when asked for one. Code adds it now; that came after this test.
-- Listing the sentences first came after this test. On 42 other questions, about 30 longer US and UK contracts, it handled 30 right, against 28 without it. That is too small a gain to be sure of. Those contracts were in use while the search was built, but not the questions.
-- A liability cap is sometimes given where there is none, from a limit on something else.
+- Listing the sentences first came after this test. On 42 other questions, about 30 longer US and UK contracts, it handled 30 right, against 28 without it. That is too small a gain to be sure of. Those contracts were in use while the search was built, but not the questions. On the 42 questions of the final test, which it was designed from, one judge gave it 35 and the version before 30.
+- It can answer from a clause that only comes close, and both checks may agree. A termination payment was given as the most a party can be liable for, and ending for breach as ending without fault.
 - The set is small. The ten contracts are short (17,000 to 24,000 characters) US commercial contracts from the development half of CUAD. Another AI wrote the questions and the reference answers.
 
 `fill()` with typed fields has not been measured on real contracts, nor have larger or hosted models. `tools/cuad_build.py` and `tools/cuad_run.py` ask questions about the development half of CUAD.

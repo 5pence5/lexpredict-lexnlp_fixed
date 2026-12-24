@@ -151,7 +151,21 @@ class Checker:
             return [Problem("no_quote")]
         if not all(1 <= number <= len(pieces) for number in item.pieces):
             return [Problem("no_such_piece")]
-        spans = sorted({pieces[number - 1] for number in item.pieces}, key=lambda s: s.start)
+        checked = self._pointed_at(item, item.pieces, pieces, question)
+        if isinstance(checked, Verified):
+            return checked
+        # A figure may stand in the next piece, when a sentence was cut at an abbreviation.
+        near = {n + step for n in item.pieces for step in (-1, 1)} - set(item.pieces)
+        for number in sorted(n for n in near if 1 <= n <= len(pieces)):
+            wider = self._pointed_at(item, (*item.pieces, number), pieces, question)
+            if isinstance(wider, Verified):
+                return wider
+        return checked
+
+    def _pointed_at(
+        self, item: Pointed, numbers: Sequence[int], pieces: Sequence[Span], question: str
+    ) -> Verified[Statement] | list[Problem]:
+        spans = sorted({pieces[number - 1] for number in numbers}, key=lambda s: s.start)
         proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
         said = " ".join(item.said.split())
         text = self.view.text
