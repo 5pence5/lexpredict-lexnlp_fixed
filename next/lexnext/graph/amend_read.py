@@ -394,7 +394,7 @@ def _refs(masked: str, start: int, end: int, text: str | None = None) -> list[_R
             labels = _labels(m["nlist"] or m["slist"])
             if word.startswith("article") and _ARTICLE_THEN_SECTION.match(m["nlist"]):
                 labels = labels[1:]  # "Article 2, Section 2.1" is one place
-            if not labels:
+            if not labels or _TAX_CODE.match(labels[0]):
                 continue
             kind = "num"
             if labels[0].startswith("("):
@@ -423,6 +423,8 @@ def _refs(masked: str, start: int, end: int, text: str | None = None) -> list[_R
     return out
 
 
+# Sections of the United States tax code, which contracts cite without its name.
+_TAX_CODE = re.compile(r"(?:409A|457A|280G|4999|162\(m\)|401\([ak]\)|83\(b\)|105\(h\))")
 _RANK = {
     "amendment": 0,
     "named": 1,
@@ -465,6 +467,8 @@ def _joins(masked: str, low: _Ref, high: _Ref) -> bool:
     rises = _RANK[high.kind] < _RANK[low.kind] or (low.kind == "para" and high.kind == "part")
     if _UP.fullmatch(plain) and (rises or (high.kind == low.kind and low.kind in {"named", "num"})):
         return True
+    if low.kind == high.kind == "sub" and re.fullmatch(r"\s+of\s+(?:the\s+)?", gap):
+        return True  # "clause (iii) of paragraph (f)"
     if rises and (not plain.strip() or ("," in plain and len(plain) < 60)):
         return True
     return bool(_NEXT_TO.fullmatch(plain)) and _RANK[high.kind] > _RANK[low.kind]
@@ -1284,6 +1288,19 @@ _CLAUSE_WORDS = re.compile(
     r"|foregoing|same|agreement|parts?|items?|is|are|be|to|by|hereby|references?|term)\b",
     re.IGNORECASE,
 )
+_PIECE_GOES = re.compile(
+    # "The lead-in clause to Section 8(a)", "by deleting the schedule therein"
+    r"(?i)\b(?:lead-?\s?in|introductory|opening)\s+(?:\w+\s+)?(?:to|of|in)\b"
+    r"|\bdeleting\s+the\s+(?:schedule|table|grid|chart|matrix|formula)\b(?!\s*\d)"
+)
+_PLAIN_TERM = re.compile(  # a term without quotation marks
+    r"\bdefinition\s+of\s+(?P<term>[A-Z][\w’'&/()-]*(?:\s+(?:(?:of|and|the|or|in|to|for)\s+)?"
+    r"[A-Z(][\w’'&/()-]*){0,9})\s*(?=$|[.,;]|in\s+(?:its|their)\b|there(?:in|from)\b|from\b|and\b)"
+)
+_PART_OF_TERM = re.compile(
+    r"(?i)\b(?:grid|table|chart|matrix|proviso|sentence|parenthetical|paragraph)s?\s+"
+    r"(?:\w+\s+){0,3}?(?:in|of|to|within|from|under)\s+(?:the\s+)?definitions?\b"
+)
 _OBJECT = re.compile(
     r"\s*(?:the|that|any|all|such)\s+(?P<what>[A-Za-z][^,;:.\"“”]{2,90}?)"
     r"(?:,?\s+(?:as\s+)?(?:contained|set\s+forth|specified|listed|stated|provided|described|referred\s+to|shown|found))?"
@@ -1626,6 +1643,8 @@ class _Reader:
         shared = [j.new[0] for j in self.out if j.new and j.range == i.range]
         end = min([end, *shared])  # "Sections 1 and 2 are replaced with: 1. ... 2. ..."
         lead = _WITH_WORDS.sub(" ", self.m[start:end])
+        if _PIECE_GOES.search(lead):
+            return True
         return bool(_PART_NAMED.search(lead)) and not _ALL_OF_CLAUSE.search(lead)
 
     def _signatures(self) -> int:
@@ -1702,6 +1721,8 @@ class _Reader:
             mark = m[0]
             if mark == ";" and _word_at(masked, m.end(), stop).startswith("provided"):
                 continue
+            if mark == ";" and self._in_brackets(pos, m.start(), stop):
+                continue  # "Section 1.3(a) (Letters of Credit; General Terms) is amended"
             if mark == ";":
                 return m.end(), False
             if mark == ":":
@@ -1738,6 +1759,14 @@ class _Reader:
                 continue
             return m.start(), False
         return stop, False
+
+    def _in_brackets(self, pos: int, at: int, stop: int) -> bool:
+        """Tell whether a mark stands inside a short remark in brackets."""
+        opened = self.m.rfind("(", max(pos, at - 90), at)
+        if opened < 0 or ")" in self.m[opened:at]:
+            return False
+        shut = re.compile(r"[^()\n]{0,90}\)").match(self.m, at, stop)
+        return shut is not None and not re.match(r"\(\w{1,5}\)", self.m[opened : opened + 7])
 
     def _colon_ends(self, pos: int, colon: int, stop: int) -> bool:
         """Not in "Delete Attachment 5: Loan List and replace it with ..."."""
@@ -2970,6 +2999,8 @@ class _Reader:
 
     def _redefined(self, s: _Scene, terms: list[str]) -> list[Instruction]:
         """Replace the definitions of the terms that are named."""
+        if _PART_OF_TERM.search(s.words):
+            return s.other("unclear_change")  # "the table in the definition of X"
         target = s.labels[0] if s.labels else None
         defined = list(self._definitions(s.new, loose=True)) if s.new else []
         found = {t.lower(): span for _, t, span in defined}
@@ -3073,6 +3104,12 @@ class _Reader:
         if roles["term"]:
             made = s.make("delete_text", "delete_definition", 0.8, where[0])
             return [replace(made, term=_term(self.text, q)) for q in roles["term"]]
+        plain = _PLAIN_TERM.search(self.text, s.start, s.end)
+        if plain is not None and not roles["old"]:
+            made = s.make("delete_text", "delete_definition", 0.7, where[0])
+            return [replace(made, term=" ".join(plain["term"].split()))]
+        if re.search(r"(?i)\bdefinitions?\s+of\b", s.words) and not roles["old"]:
+            return s.other("unclear_change")  # a definition goes and not the clause around it
         if roles["old"]:
             side = "after" if roles["after"] else "before"
             beside = roles[side][0].inner if roles[side] and not s.everywhere else None
@@ -3153,9 +3190,13 @@ class _Reader:
         own: tuple[str, ...],
     ) -> list[Instruction]:
         """One instruction for each clause that is added under a number of its own."""
-        _, _, neighbour = (position or "").partition(" ")
+        side, _, neighbour = (position or "").partition(" ")
         if own and neighbour.endswith(")") and all(x.startswith("(") for x in own):
             parent = re.sub(r"\([^()]*\)$", "", neighbour)  # (iv) after 9.1(b)(iii)
+            if parent.startswith("(") or not parent:  # "Section 6.02 ... (j) after clause (i)"
+                above = holder or (s.labels[0] if s.labels else "")
+                parent = join_label(above, parent) if parent and above else above or parent
+                position = f"{side} {join_label(above, neighbour)}" if above else position
             added = tuple(join_label(parent, x) for x in own)
         pieces = self._split_by_label(s.new, added) if s.new else {}
         if s.new is None and not re.search(rf"(?i)\bhereto|\battach|\b(?:{_NAMED})\b", s.words):

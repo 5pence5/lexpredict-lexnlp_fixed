@@ -235,10 +235,10 @@ def test_append_to_clause() -> None:
     assert clause_text(result, "2.1").endswith("within 30 days. Time matters.")
 
 
-def test_words_for_the_end_of_a_sentence_are_not_put_at_the_end_of_the_clause() -> None:
+def test_words_for_the_end_of_a_sentence_go_before_its_full_stop() -> None:
     result = run('1. Clause 2.1 is amended by adding "plus VAT" to the end of the first sentence.')
-    assert "plus VAT" not in result.text
-    assert [p.code for p in result.problems] == ["place_unclear"]
+    assert "within 30 days plus VAT.\n" in result.text
+    assert not result.problems
 
 
 def test_insert_beside_words() -> None:
