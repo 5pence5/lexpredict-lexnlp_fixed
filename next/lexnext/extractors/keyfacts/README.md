@@ -45,6 +45,17 @@ The start of the contract is `date.agreement` and `date.effective`, from the [de
 
 An amendment is read as a paper of its own. Its answers do not replace those of the contract that it changes.
 
+## The model for the end
+
+Rules need to know the words in which an end is told, and new contracts keep using others. An optional small model points at the sentence that states the end. The rules then read the date, length or event in it. The model never writes an answer of its own.
+
+- What the rules find stays, unless the model is much surer of another sentence, or the rules saw only an event in the one it points at.
+- Where the model decided, `rule_id` begins with `model-`, and `raw_score` says how sure the model was, from 0 to 1. It is not a measured chance of being right.
+- The last day for a renewal notice follows from the end, so it can change too. All other facts come from the rules alone.
+- The extractor is called `keyfacts.model` then, instead of `keyfacts.rules`.
+
+**The model file is not published.** With a copy, or one made with `tools/keyfacts/train_pointer.py`, use [one folder for all models](../../../docs/models.md). It is 37 MB and adds about 0.12 seconds for a contract of 35,000 characters on four cores.
+
 ## How good it is
 
 Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once: the first table with version 1.0.0, the second with 1.1.0 for its first three rows 1.2.0 for the next three, 1.3.0 for the five after them and 1.5.0 for the last two. The authors of this project had read that half before, for other work, so it is not a blind test. For the rules from exclusivity down, except types of loss, the [clause type labels](../clauses/README.md) had been scored on it at least six times. The contract review had also looked at 60 of the 283, once for bans on competing and once for renewals and missing clauses, and its rules were changed afterwards.
@@ -96,3 +107,4 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.
 
 The wording was learned from CUAD: see [SOURCES.md](SOURCES.md).
+- Version 1.7.0 prefers any other end to one told in a recital ("WHEREAS, the term is to expire on 30 June"), which is often that of an earlier agreement.
