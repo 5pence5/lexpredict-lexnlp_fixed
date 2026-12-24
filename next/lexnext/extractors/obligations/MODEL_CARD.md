@@ -7,7 +7,7 @@ Two optional small networks. One finds norms and their parts. The other says whi
 - **Shape of the second:** an encoder of its own, which reads up to 16 parties, each with a mark, its name, role and other names, and then about 1,850 characters of text in which every party's name has its mark in front. A small layer takes the verb and a party's mark and scores that pair.
 - **Files:** `encoder.onnx`, `parts.onnx`, `bearers.onnx`, `pairs.onnx`, `tokenizer.json` and `model.json`, for `lexnext.models`.
 
-This card is about version 3.0. Version 2.0 had only the first network, trained on fewer contracts. Before it came a 32M model, which was used only inside the project.
+This card is about versions 3.0 and 3.1, which have the same weights. Version 2.0 had only the first network, trained on fewer contracts. Before it came a 32M model, which was used only inside the project.
 
 ## Training
 

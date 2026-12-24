@@ -10,7 +10,7 @@ words decide, because they are right more often.
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Final, Protocol
@@ -47,6 +47,16 @@ _ALL: Final = re.compile(
     re.I,
 )
 _NOT_ALL: Final = re.compile(r"\bthird part|\bother part|^the \w+ party$|^such\b", re.I)
+
+ENOUGH: Final = 2
+"""With this many known parties, the list is taken as it is."""
+_LEAD: Final = re.compile(
+    r"^(?:the|a|an|each|any|every|such|said|this|that|no|either|neither)\s+", re.I
+)
+_NOT_A_NAME: Final = re.compile(
+    r"\b(?:party|parties|and|or|who|which|of (?:them|its|the))\b|[,;]", re.I
+)
+_LONGEST_NAME: Final = 60
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,6 +124,44 @@ def find_bearers(
         else:
             out.append(None)
     return out
+
+
+def with_actors(parties: Sequence[KnownParty], norms: Sequence[Norm]) -> list[KnownParty]:
+    """Add the actors that the norms themselves name, if fewer than two parties are known.
+
+    Letters, treaties and terms of use often have no list of parties to find. But
+    "the hirer must" still says that there is a hirer. A name in small letters
+    needs two norms, because it may be any common word. A shorter form of one
+    known name, such as "the Commonwealth", becomes another name of that party.
+    """
+    out = list(parties)
+    if len(out) >= ENOUGH:
+        return out
+    counts: Counter[str] = Counter()
+    for norm in norms:
+        name = _LEAD.sub("", _phrase(norm))
+        if points_only(name) or not name[0].isalpha() or len(name) > _LONGEST_NAME:
+            continue
+        if not _NOT_A_NAME.search(name):
+            counts[name if name[0].isupper() else name.lower()] += 1
+    for name, count in counts.most_common():
+        if count == 1 and not name[0].isupper():
+            continue
+        known = [[_LEAD.sub("", n).lower() for n in p.all_names] for p in out]
+        low = name.lower()
+        if any(low in names for names in known):
+            continue
+        longer = [k for k, names in enumerate(known) if any(_within(low, n) for n in names)]
+        if len(longer) == 1:
+            party = out[longer[0]]
+            out[longer[0]] = KnownParty(party.name, (*party.names, name))
+        elif not any(_within(n, low) for names in known for n in names):
+            out.append(KnownParty(name))
+    return out[:MOST_PARTIES]
+
+
+def _within(short: str, long: str) -> bool:
+    return bool(re.search(rf"(?<!\w){re.escape(short)}(?!\w)", long))
 
 
 def points_only(words: str) -> bool:
