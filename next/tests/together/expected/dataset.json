@@ -11,7 +11,7 @@
  "uk-c2c-extension-notice": {
   "clauses.linear": "10 a5d77305d1d3",
   "deadlines.time": "10 db42532dfbc4",
-  "keyfacts.rules": "3 15bea7251faf",
+  "keyfacts.rules": "4 0e129b2548e9",
   "money.en": "2 2f5e5374f32a",
   "obligations.rules": "4 b970035ea537",
   "parties.contract": "13 3532e117973a",
@@ -137,7 +137,7 @@
  "us-cuad-cerus-amendment": {
   "clauses.linear": "36 81f82ccc288a",
   "deadlines.time": "27 36b64d4f5c6d",
-  "keyfacts.rules": "2 0aa2c6ee3d36",
+  "keyfacts.rules": "2 ad6c74bd072b",
   "obligations.rules": "23 62fb18781677",
   "parties.contract": "74 4debb2d8967f",
   "terms.contract": "139 483c1363eafa",
@@ -146,7 +146,7 @@
  "us-cuad-coral-gold-consulting": {
   "clauses.linear": "70 b29196cbac0f",
   "deadlines.time": "44 a89637dc9b0b",
-  "keyfacts.rules": "11 6d7c82896c8c",
+  "keyfacts.rules": "12 8d0456e4d738",
   "money.en": "8 d1958ababebc",
   "obligations.rules": "50 de8c05107566",
   "parties.contract": "225 f0d9913b96be",
@@ -155,7 +155,7 @@
  "us-cuad-dragon-outsourcing": {
   "clauses.linear": "26 53f4adc89d52",
   "deadlines.time": "13 19ce171ab6a8",
-  "keyfacts.rules": "5 685730a7aaa6",
+  "keyfacts.rules": "6 ba9fa083c512",
   "obligations.rules": "25 74fa0de38b65",
   "parties.contract": "78 77a52ca70222",
   "terms.contract": "80 94542df8fd52"
@@ -206,7 +206,7 @@
  "us-cuad-scansource-amendment": {
   "clauses.linear": "41 4970bf221535",
   "deadlines.time": "11 220b15f1a09a",
-  "keyfacts.rules": "2 a1dc6da644b4",
+  "keyfacts.rules": "3 bb66ffa42895",
   "obligations.rules": "25 5739f2406988",
   "parties.contract": "97 f132341223ff",
   "terms.contract": "172 40185e3bcee5",
@@ -269,7 +269,7 @@
  "us-hud-construction": {
   "clauses.linear": "39 fed6a542176b",
   "deadlines.time": "37 f4bda4e1a63e",
-  "keyfacts.rules": "5 8513270f5b44",
+  "keyfacts.rules": "7 0d0b9f156344",
   "money.en": "29 1af009a0d1cc",
   "obligations.rules": "89 8562ed61ca4a",
   "parties.contract": "146 ce0fbc96a84a",
@@ -288,7 +288,7 @@
  "us-sba-guarantee-148": {
   "clauses.linear": "47 e7380d06c535",
   "deadlines.time": "2 b1f333b0bcc9",
-  "keyfacts.rules": "2 6a20ff55b757",
+  "keyfacts.rules": "3 9f2a2c111dd9",
   "money.en": "2 6ff400860530",
   "obligations.rules": "15 1d54836d325f",
   "parties.contract": "76 737a55710a91",
@@ -298,7 +298,7 @@
   "clauses.linear": "31 af5678eb4433",
   "deadlines.time": "4 e7bd96e2ae15",
   "eu.references.en": "1 d9d16e20dd87",
-  "keyfacts.rules": "2 a4a6c2789e77",
+  "keyfacts.rules": "3 f9e19e7a7381",
   "obligations.rules": "30 e871cb8a6b6f",
   "parties.contract": "76 ea8d978f4e0e",
   "terms.contract": "103 b68cf30a7fee",

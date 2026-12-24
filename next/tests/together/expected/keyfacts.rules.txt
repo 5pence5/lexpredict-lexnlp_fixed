@@ -1,6 +1,8 @@
-version 1.4.0
+version 1.5.0
 ## amendment-one-line
 1:1 contract.title 'AMENDMENT NO. 2' {"normalized": "AMENDMENT NO. 2", "type": "text"}
+1:526 contract.end 'The term of the Licence is extended until 31 August 2028.' {"date": {"day": 31, "month": 8, "type": "date", "year": 2028}, "length": null, "outcome": "date", "start": null, "type": "keyfacts.end"}
+    time='31 August 2028'
 1:723 contract.audit "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice." {"covers": ["records"], "notice": {"business": false, "count": "10", "type": "duration", "unit": "day"}, "per_year": 2, "scope": "one", "type": "keyfacts.audit"}
     action="entitled to inspect Licensee's records"
     time='ten days'
