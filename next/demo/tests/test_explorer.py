@@ -313,3 +313,21 @@ def test_real_output_is_kept_apart_from_the_sample(sample: dict[str, Any]) -> No
     for fact in live["extractions"]:
         assert sample["text"][fact["start"] : fact["end"]] == fact["text"]
         assert not fact["provenance"]["extractor_id"].startswith("sample.")
+
+
+def test_the_page_can_load_nothing_from_elsewhere_and_not_be_framed(server: int) -> None:
+    connection = http.client.HTTPConnection("127.0.0.1", server, timeout=10)
+    connection.request("GET", "/")
+    policy = connection.getresponse().headers["Content-Security-Policy"]
+    assert "default-src 'none'" in policy
+    assert "frame-ancestors 'none'" in policy
+
+
+@pytest.mark.parametrize(
+    ("body", "length", "status"),
+    [('{"text":' + "[" * 200_000, None, 400), ("", "\u00b2", 413), ("", "-1", 413)],
+)
+def test_odd_requests_get_an_answer(server: int, body: str, length: str | None, status: int) -> None:
+    more = {"Content-Length": length} if length else {}
+    found = ask(server, "POST", "/api/extract", body, Content_Type="application/json", **more)
+    assert found[0] == status

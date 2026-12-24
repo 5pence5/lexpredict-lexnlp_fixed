@@ -11,9 +11,13 @@ _MARKED = re.compile(
     r"|page[ \t\xa0]+\d{1,4}(?:[ \t\xa0]+of[ \t\xa0]+\d{1,4})?)[ \t\xa0]*$"
 )
 _BARE = re.compile(r"(?m)^[ \t\xa0]*(\d{1,4})[ \t\xa0]*$")
-_LEADER = re.compile(r"(?m)(?:(?:\.[ \t\xa0]?){4,}|\t+)[ \t\xa0]*(\d{1,3})[ \t\xa0]*$")
+# Only the first dot or tab of a row can start a match, or a long row would take minutes.
+_LEADER = re.compile(
+    r"(?m)(?:(?<!\.)(?<!\.[ \t\xa0])(?:\.[ \t\xa0]?){4,}+|(?<!\t)\t++)"
+    r"[ \t\xa0]{0,200}(\d{1,3})[ \t\xa0]*$"
+)
 _HEAD = re.compile(
-    r"(?im)^[ \t\xa0]*(\S[^\n]{3,110}?)[ \t\xa0]*(?:\bpage[ \t\xa0]*)?"
+    r"(?im)^[ \t\xa0]*(\S[^\n]{3,110}?)[ \t\xa0]*+(?:\bpage[ \t\xa0]*)?"
     r"(?:\b(\d{1,4})(?:[ \t\xa0]+of[ \t\xa0]+\d{1,4})?)?[ \t\xa0]*$"
 )
 _SAYS = re.compile(

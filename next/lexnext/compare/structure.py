@@ -137,7 +137,7 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
 _LONG = 3000
 _INSIDE = re.compile(
     r"(?<=[.;:])\s*(?=(?:(?:ARTICLE|SECTION|Section)\s+)?"
-    r"(?:\d{1,2}(?:\.\d{1,2})*\.?|\([a-z]{1,4}\)|[a-z]\.)\s*[\"\u201c]?[A-Z][a-z]+)"
+    r"(?:\d{1,2}(?:\.\d{1,2}){0,9}\.?|\([a-z]{1,4}\)|[a-z]\.)\s*[\"\u201c]?[A-Z][a-z]+)"
 )
 
 
@@ -163,7 +163,8 @@ def _runs_on(before: str, line: str) -> bool:
     """Return whether a line break falls in the middle of a sentence."""
     if _LABEL.match(line):
         return False
-    return bool(_HANGING.search(before)) or (line[0].islower() and before[-1] not in ".;:")
+    # The end is enough, and a paragraph of many lines would be searched again for each.
+    return bool(_HANGING.search(before[-10:])) or (line[0].islower() and before[-1] not in ".;:")
 
 
 def _is_title(text: str) -> bool:

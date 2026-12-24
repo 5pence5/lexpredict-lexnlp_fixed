@@ -16,6 +16,19 @@ updates:
       - dependencies
       - "python:uv"
 
+  # The MIT package has a lock file of its own.
+  - package-ecosystem: uv
+    directory: /next
+    schedule:
+      interval: weekly
+    groups:
+      next:
+        patterns:
+          - "*"
+    labels:
+      - dependencies
+      - "python:uv"
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

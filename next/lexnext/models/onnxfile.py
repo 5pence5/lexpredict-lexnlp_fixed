@@ -19,9 +19,10 @@ DOMAINS: Final = frozenset({"", "ai.onnx", "ai.onnx.ml", "com.microsoft"})
 
 # Where parts are inside each kind of message: field number -> kind of message.
 _INSIDE: Final[dict[str, dict[int, str]]] = {
-    "model": {7: "graph", 25: "function"},
+    "model": {7: "graph", 20: "training", 25: "function"},
+    "training": {1: "graph", 2: "graph"},
     "graph": {1: "node", 5: "tensor", 15: "sparse"},
-    "function": {7: "node"},
+    "function": {7: "node", 11: "attribute"},
     "node": {5: "attribute"},
     "attribute": {
         5: "tensor",
@@ -34,6 +35,8 @@ _INSIDE: Final[dict[str, dict[int, str]]] = {
     "sparse": {1: "tensor", 2: "tensor"},
     "tensor": {},
 }
+_FIELDS: Final = 1 << 29
+"""Field numbers are below this in Protocol Buffers."""
 
 
 def check_onnx(data: bytes, name: str) -> None:
@@ -68,6 +71,8 @@ def _fields(message: memoryview, name: str) -> Iterator[tuple[int, int | memoryv
     while at < size:
         key, at = _number(message, at, name)
         field, wire = key >> 3, key & 7
+        if not 0 < field < _FIELDS:  # others read such a number as another, smaller field
+            raise ModelFileError(f"{name} is not an ONNX model")
         if wire == 0:
             value, at = _number(message, at, name)
             yield field, value
