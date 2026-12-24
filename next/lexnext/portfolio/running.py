@@ -30,12 +30,13 @@ from lexnext.core.engine import Engine
 from lexnext.core.errors import WorkerStartError
 from lexnext.core.language import guess_language
 from lexnext.files import open_document
+from lexnext.review import NEEDS
 from lexnext.review import review as review_contract
 
 from .cells import Row, row_from_json, row_to_json
 from .files import Listed, Listing, list_contracts
 from .journal import Journal
-from .reading import KINDS, READING_VERSION, REVIEW_KINDS, read_row
+from .reading import KINDS, READING_VERSION, read_row
 
 LANGUAGE: Final = "en"
 _MOST_BYTES: Final = 500_000_000
@@ -106,7 +107,7 @@ def read_contracts(
 
 
 def _kinds(review: bool) -> tuple[str, ...]:
-    return tuple(dict.fromkeys((*KINDS, *REVIEW_KINDS))) if review else KINDS
+    return tuple(dict.fromkeys((*KINDS, *NEEDS))) if review else KINDS
 
 
 def _settings(locale: str, review: bool) -> str:

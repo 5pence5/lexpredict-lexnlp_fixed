@@ -43,12 +43,13 @@ KINDS: Final = (
     "deadline",
     "recurrence",
     "period",
-    "contract",
+    "contract.title",
+    "contract.law",
+    "contract.end",
+    "contract.renewal",
+    "contract.renewal_notice",
 )
 """What the columns need. Asking for no more keeps a long run short."""
-
-REVIEW_KINDS: Final = ("party", "clause", "finding.drafting", "date", "duration", "deadline")
-"""What the review of risks and gaps needs on top."""
 
 READING_VERSION: Final = 4
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
@@ -678,4 +679,4 @@ def _show_amount(item: _Amount) -> str:
     return f"{shown} ({named}{'' if item.sure else '?'})"
 
 
-__all__ = ["KINDS", "READING_VERSION", "REVIEW_KINDS", "read_row", "show_date", "show_length"]
+__all__ = ["KINDS", "READING_VERSION", "read_row", "show_date", "show_length"]
