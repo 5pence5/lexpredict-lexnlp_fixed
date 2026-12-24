@@ -8,7 +8,7 @@ import time
 import pytest
 
 from lexnext import extract
-from lexnext.review import CHECKS, GROUPS, review, to_markdown
+from lexnext.review import CHECKS, GROUPS, NEEDS, review, to_markdown
 from lexnext.review.__main__ import main
 from lexnext.review.conflicts import read_words
 
@@ -47,6 +47,16 @@ SPEAKS = [
     (
         "limit_one_sided",
         "The Supplier shall not be liable for any indirect or consequential damages.",
+    ),
+    ("limit_one_sided", "The Supplier’s liability for indirect loss is excluded."),
+    (
+        "limit_one_sided",
+        "The Buyer waives any right to recover consequential damages from the Supplier.",
+    ),
+    (
+        "limit_one_sided",
+        "Except for liability under clause 9, in no event shall the Supplier’s liability exceed "
+        "the price.",
     ),
     (
         "unlimited_liability",
@@ -91,6 +101,23 @@ SPEAKS = [
         "The Supplier may assign this Agreement without the consent of the Buyer. The Buyer may "
         "not assign this Agreement.",
     ),
+    (
+        "transfer_one_sided",
+        "The Buyer may not assign this Agreement without the Supplier’s written consent.",
+    ),
+    (
+        "sole_remedy",
+        "Repair of the goods is the Buyer’s sole and exclusive remedy for a breach of warranty.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety (90) days’ prior written notice.\n\n"
+        "2. This Agreement may be terminated by either party at any time for material breach.",
+    ),
+    (
+        "missing_attachment",
+        "Exhibit A sets out the goods, and the prices are in the form attached as Exhibit A.",
+    ),
     ("blanks", "The Buyer shall order at least ________ units in every calendar year."),
     ("missing_attachment", "The goods are described in Schedule 4, which is attached hereto."),
 ]
@@ -131,6 +158,11 @@ KEEPS_QUIET = [
         "limit_one_sided",
         "The Supplier shall take out insurance with a limit of liability of not more than $5,000.",
     ),
+    (
+        "limit_one_sided",
+        "The Supplier shall not be liable for indirect damages. Neither party shall be entitled "
+        "to recover punitive damages from the other.",
+    ),
     ("unlimited_liability", "Nothing limits liability for death or personal injury."),
     ("indemnity_one_sided", "Each party shall indemnify the other against third-party claims."),
     (
@@ -151,6 +183,54 @@ KEEPS_QUIET = [
         "termination_one_sided",
         "The Supplier may terminate this Agreement at any time if the Buyer fails to pay.",
     ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety days’ notice. The Buyer may "
+        "terminate this Agreement on thirty days’ notice.",
+    ),
+    (
+        "termination_one_sided",
+        "This Agreement may be terminated by either the Supplier or the Buyer on ninety days’ "
+        "notice.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement on ninety days’ notice if the goods are lost.",
+    ),
+    (
+        "transfer_one_sided",
+        "The Buyer may not assign this Agreement. The Supplier may assign its rights under this "
+        "Agreement only with the consent of the Buyer.",
+    ),
+    ("transfer_one_sided", "This Agreement may not be assigned without written consent."),
+    (
+        "sole_remedy",
+        "The right to end this Agreement is not the Buyer’s sole remedy for a breach of it.",
+    ),
+    (
+        "termination_one_sided",
+        "Your employment with the Supplier is at will, and the Supplier may terminate your "
+        "employment at any time.",
+    ),
+    (
+        "termination_one_sided",
+        "Nothing in this Agreement limits the right of the Supplier to terminate the employment "
+        "of any person at any time.",
+    ),
+    (
+        "limit_one_sided",
+        "The Supplier will not permit the aggregate amount of liabilities of the Supplier for "
+        "taxes to exceed £9,000.",
+    ),
+    (
+        "governing_law_conflict",
+        "This Agreement is governed by the laws of the State of Ohio.\n\n2. If the Buyer is in "
+        "Iowa, the following additional provisions will apply.\n\n3. This Agreement is governed "
+        "by the laws of the State of Iowa.",
+    ),
+    ("blanks", "Check one of these before the Buyer signs this order: [ ] by post [ ] by courier"),
+    ("missing_attachment", "The Supplier shall send each member the Schedule K-1 for the year."),
+    ("duplicate_number", "Goods.\n\n7. A. Duties of the Supplier\n\n7. B. Duties of the Buyer"),
     ("silence", "The goods shall be deemed accepted when the Buyer signs the delivery note."),
     (
         "ban_after_end",
@@ -208,8 +288,66 @@ def test_titles(clause, check, title):
 
 
 def test_one_sided_points_name_the_party_they_favour():
-    (point,) = found("The Supplier may terminate this Agreement for convenience.", SPEAKS[11][0])
+    (point,) = found(
+        "The Supplier may terminate this Agreement for convenience.", "termination_one_sided"
+    )
     assert point.party == "Supplier"
+
+
+def test_an_award_of_shares_is_not_missing_trade_terms():
+    text = "RESTRICTED STOCK AWARD AGREEMENT\n\n" + "1. The Company grants units.\n\n" * 400
+    found_here = review(text)
+    assert found_here.kind == "award of shares"
+    assert not found_here.of("missing_clause")
+
+
+@pytest.mark.parametrize(
+    ("stop", "title"),
+    [
+        (
+            "gives notice of non-renewal at least 90 days before the end of the current term",
+            "Renews by itself for 1 year at a time unless someone gives notice 90 days before "
+            "the end.",
+        ),
+        ("gives notice", "Renews by itself for 1 year at a time."),
+    ],
+)
+def test_the_length_of_a_renewal_is_not_its_notice(stop, title):
+    (point,) = found(
+        "This Agreement renews automatically for successive periods of one year unless either "
+        f"party {stop}.",
+        "renewal",
+    )
+    assert point.title == title
+
+
+def test_interest_that_stops_at_the_legal_rate_says_so():
+    clause = "Late payments bear interest at the lower of 2% per month and the maximum legal rate."
+    (point,) = found(clause, "late_interest")
+    assert "no further than the law allows" in point.why
+    (point,) = found("Late payments bear interest at 2% per month.", "late_interest")
+    assert "law in some places" in point.why
+
+
+def test_the_sort_of_contract_has_the_right_article():
+    text = "EMPLOYMENT AGREEMENT\n\n" + "1. The Employee shall work with care.\n\n" * 300
+    points = review(text).of("missing_clause")
+    assert points
+    assert all(p.why.startswith("An employment contract") for p in points)
+
+
+def test_a_filing_label_does_not_make_the_contract_an_attachment():
+    text = f"Exhibit 10.22\n\n{HEAD}1. The Supplier may terminate this Agreement at will.\n"
+    assert review(text).of("termination_one_sided")
+
+
+def test_the_notice_named_is_the_notice_of_ending():
+    (point,) = found(
+        "This Agreement lasts one year, but the Supplier may terminate this Agreement for any "
+        "reason on thirty (30) days’ notice.",
+        "termination_one_sided",
+    )
+    assert "30 days’ notice" in point.title
 
 
 def test_doubtful_points_stand_apart():
@@ -260,6 +398,7 @@ def test_the_same_from_text_and_result_and_every_time():
     first = review(ALL)
     assert review(ALL) == first
     assert review(extract(ALL, locale="en")) == first
+    assert review(extract(ALL, locale="en", kinds=NEEDS)) == first
     weights = [p.weight for p in first.points]
     assert weights == sorted(weights, reverse=True)
 

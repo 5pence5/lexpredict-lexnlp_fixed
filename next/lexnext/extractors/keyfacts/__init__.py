@@ -1,7 +1,28 @@
 # SPDX-License-Identifier: MIT
-"""What a contract is called, which law governs it, when it ends and whether it renews."""
+"""What a contract is called, how it ends, who may leave or transfer it, and similar facts."""
 
 from .plugin import KeyFactsExtractor
-from .values import EndValue, LawValue, RenewalValue
+from .values import (
+    AssignmentValue,
+    AuditValue,
+    EndValue,
+    ExclusivityValue,
+    LawValue,
+    LiabilityExclusion,
+    NonCompeteValue,
+    RenewalValue,
+    TerminationValue,
+)
 
-__all__ = ["EndValue", "KeyFactsExtractor", "LawValue", "RenewalValue"]
+__all__ = [
+    "AssignmentValue",
+    "AuditValue",
+    "EndValue",
+    "ExclusivityValue",
+    "KeyFactsExtractor",
+    "LawValue",
+    "LiabilityExclusion",
+    "NonCompeteValue",
+    "RenewalValue",
+    "TerminationValue",
+]

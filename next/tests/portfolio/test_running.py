@@ -16,7 +16,8 @@ SPANISH = "This Agreement shall be construed in accordance with Spanish law"
 
 def test_one_contract_from_words_to_cells(tmp_path: Path) -> None:
     path = tmp_path / "supply.txt"
-    path.write_text(SUPPLY, encoding="utf-8")
+    # Positions count every character of the file, so Windows must not write longer line ends.
+    path.write_text(SUPPLY, encoding="utf-8", newline="\n")
     row = read_file(path, "supply.txt", locale="en-GB")
     assert row.status == "read"
     assert row.cell("parties").shown == "Northwind Tools Ltd (Supplier); Beta Ltd (Buyer)"

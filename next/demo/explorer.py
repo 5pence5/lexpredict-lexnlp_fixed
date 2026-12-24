@@ -25,6 +25,7 @@ from typing import Any
 
 from dates import Timeline, core_timeline, with_timeline
 from reading import CORE, Library, ReadError
+from worth import core_review, with_review
 
 HERE = Path(__file__).resolve().parent
 ORDER = ("terpene-supply", "storefront-hosting", "content-licence")
@@ -282,6 +283,9 @@ def main() -> int:
     engine = load_engine(args.engine) if args.engine else core_engine() if args.live else None
     comparer = core_comparer() if args.live else None
     timeline = core_timeline() if args.live and not args.engine else None
+    review = core_review() if args.live and not args.engine else None
+    if engine and review:
+        engine = with_review(engine, review)
     if engine and timeline:
         engine = with_timeline(engine, timeline)
     library = Library() if args.live else None

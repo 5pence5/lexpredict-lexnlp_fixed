@@ -18,12 +18,15 @@ _LOSSES: Final = (
     r"(?:(?:consequential|indirect|special|incidental(?!\s+to\b)|punitive"
     r"|exemplary)(?=[^.;]{0,120}?\b(?:damage|loss))"
     r"|loss(?:es)?\s+of\s+(?:\w+\s+){0,2}(?:profits?|revenue|business|data|goodwill"
-    r"|use)"
+    r"|use|savings|opportunit(?:y|ies))"
     r"|lost\s+(?:\w+\s+)?(?:profits?|revenues?|business|savings))"
 )
 _EXCLUDED: Final = rx(
     rf"""(?>\b{_DENIED}\b[^.;]{{0,240}}?\b(?:liable|liability|responsible)\b).{{0,600}}?\b{_LOSSES}\b
-    |\b(?:waives?|disclaims?|excludes?)\b[^.;]{{0,160}}?\b{_LOSSES}\b"""
+    |\b(?:waives?|disclaims?|excludes?)\b[^.;]{{0,160}}?\b{_LOSSES}\b
+    |\b(?:no|neither|not)\b[^.;]{{0,120}}?\b(?:entitled|right|permitted)\s+to\s+(?:recover|claim|seek)\b[^.;]{{0,160}}?\b{_LOSSES}\b
+    |\bliability\b[^.;]{{0,60}}?\bfor\b[^.;]{{0,80}}?\b{_LOSSES}\b[^.;]{{0,200}}?\b(?:is|are|shall\s+be)\s+(?:\w+\s+)?excluded\b
+    |\bonly\s+be\s+(?:liable|responsible)\b[^.;]{{0,80}}?\bfor\s+(?:\w+\s+){{0,2}}?(?:direct|actual)\s+(?:damages|loss(?:es)?)\b"""
 )
 _CAPPED: Final = rx(
     rf"""\bliab(?:ility|ilities|le)\b[^;]{{0,700}}?\b(?:(?:not|no\s+event|never|nor
@@ -58,6 +61,8 @@ _SMALL_WORDS: Final = rx(
     r"|maximum|no)\b|\W"
 )
 _OWNER: Final = rx(r"\w(?P<mark>['’]s|(?<=s)['’])\s+(?:[\w,-]+\s+){0,6}$")
+_NO_EVENT: Final = rx(r"\b(?:in|under)\s+no\s+(?:event|case|circumstances?)\b")
+_AGAINST: Final = rx(r"\b(?:from|against)\s+")
 _BOTH_WAYS: Final = rx(r"\bnor\s+(?:shall|will|is|are)\b|\bto\s+(?:the|each)\s+other\b")
 
 
@@ -73,10 +78,17 @@ class Shield:
 def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> frozenset[str]:
     """Return whose liability a sentence limits."""
     word = re.search(
-        r"\bliab(?:le|ility|ilities)\b|\bresponsible\b|\bwaives?\b|\bdisclaims?\b", match[0], re.I
+        r"\bliab(?:le|ility|ilities)\b|\bresponsible\b|\bwaives?\b|\bdisclaims?\b"
+        r"|\bexcludes?\b|\b(?:recover|claim|seek)\b",
+        match[0],
+        re.I,
     )
     if word is None:
         return frozenset()
+    # "Except for liability under clause 5, in no event shall ... liability ...": the second counts.
+    if no_event := _NO_EVENT.search(match[0], word.end()):
+        second = re.compile(r"\bliab(?:le|ility|ilities)\b", re.I)
+        word = second.search(match[0], no_event.end()) or word
     if _BOTH_WAYS.search(match[0]):
         return frozenset({EVERYONE})
     at = sentence.start + match.start() + word.start()
@@ -85,13 +97,15 @@ def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> fr
         owner = _OWNER.search(contract.text, max(sentence.start, at - 90), at)
     if owner:  # "the Supplier's total liability"
         return contract.last_meant(max(sentence.start, owner.start() - 160), owner.start("mark"))
-    after = re.match(r"[\w]+\s+(?:\([^)]{0,80}\)\s*)?of\s+", contract.text[at : at + 120])
+    after = re.match(
+        r"[\w]+\s+(?:\([^)]{0,80}\)\s*)?(?:incurred\s+by|of)\s+", contract.text[at : at + 120]
+    )
     if after and word[0].lower().startswith("liabilit"):  # "the liability of the Supplier"
         named = contract.first_meant(at + after.end(), at + after.end() + 60)
         if named:
             return named
-    if word[0].lower().startswith("waive"):
-        return frozenset()
+    if word[0].lower().startswith(("waive", "recover", "claim", "seek")):
+        return _spared(contract, sentence, at)
     begin = sentence.start + max(0, match.start() - 200)
     # A comma or bracket before the subject often names the exceptions: "Except for the Buyer's ..."
     lead = contract.text[begin:at]
@@ -108,6 +122,22 @@ def _subject(contract: Contract, sentence: Sentence, match: re.Match[str]) -> fr
     return contract.last_meant(begin, at)
 
 
+def _spared(contract: Contract, sentence: Sentence, at: int) -> frozenset[str]:
+    """Return whom a claim is given up against: "the Buyer waives claims against the Supplier"."""
+    giver = contract.last_meant(max(sentence.start, at - 200), at)
+    if EVERYONE in giver or len(giver) > 1:
+        return frozenset({EVERYONE})
+    against = _AGAINST.search(contract.text, at, min(sentence.end, at + 400))
+    if against is None:
+        return frozenset()
+    return contract.first_meant(against.end(), min(sentence.end, against.end() + 40)) - giver
+
+
+_NOT_LIABILITY: Final = rx(
+    r"\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b"
+)  # "will not permit the liabilities of the Borrower to exceed": a promise about its debts
+
+
 def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
     out = []
     for sentence, match in contract.having(pattern):
@@ -115,6 +145,8 @@ def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
             continue
         if re.search(r"\binsurance\b", sentence.text[: match.start()], re.I):
             continue  # what a policy covers
+        if _NOT_LIABILITY.search(sentence.text):
+            continue
         out.append(Shield(sentence, match.span(), _subject(contract, sentence, match)))
     return out
 
@@ -354,6 +386,13 @@ _ABSURD: Final = 200
 """More than this a year is a page number or another figure that was read as a rate."""
 
 
+_AS_ALLOWED: Final = rx(
+    r"""\b(?:maximum|highest|greatest)\s+(?:\w+\s+){0,3}?(?:rate|amount|interest|extent)\b[^.;]{0,60}?
+        \b(?:law|lawful\w*|legal\w*|permitted|permissible|allowed|allowable)\b
+    |\b(?:maximum|highest)\s+(?:legal|lawful|permitted|permissible|allowable)\b"""
+)
+
+
 def late_interest(contract: Contract) -> Iterator[Point]:
     """Find interest on late payment that comes to 18% a year or more."""
     for sentence in contract.sentences:
@@ -377,7 +416,9 @@ def late_interest(contract: Contract) -> Iterator[Point]:
                 check="late_interest",
                 group="money",
                 title=f"Late payment costs {given}{simple}.",
-                why="That is high. The law in some places limits it or does not enforce it.",
+                why="That is high, though the clause goes no further than the law allows."
+                if _AS_ALLOWED.search(sentence.text)
+                else "That is high. The law in some places limits it or does not enforce it.",
                 quotes=(contract.quote_around(sentence, *match.span()),),
                 weight=45 if yearly <= 24 else 70,
             )
@@ -392,3 +433,47 @@ def _rate(match: re.Match[str]) -> float:
     if match["top"] and match["bottom"] != "0":
         return whole + int(match["top"]) / int(match["bottom"])
     return whole
+
+
+_SOLE_REMEDY: Final = rx(
+    r"""\b(?:sole|only|exclusive|entire)\s+(?:and\s+(?:sole|exclusive|entire|only)\s+)?
+        (?:\w+\s+)?(?:remed(?:y|ies)|recourse)\b"""
+)
+_NOT_SOLE: Final = rx(
+    r"\b(?:not|nor|never|without|unless|except\s+where|in\s+addition\s+to)\b|\bnon-"
+)
+_FAILURE: Final = rx(
+    r"""\b(?:breach\w*|fail\w*|defect\w*|default|warrant\w+|claims?|damages?|infring\w+|loss(?:es)?
+        |delay\w*|(?:non-?)?conform\w*|liability|obligations?)\b"""
+)
+
+
+def sole_remedy(contract: Contract) -> Iterator[Point]:
+    """Find failures for which the contract allows one remedy and no other."""
+    quotes = []
+    losers: set[frozenset[str]] = set()
+    for sentence, match in contract.having(_SOLE_REMEDY):
+        before = match.string[max(0, match.start() - 60) : match.start()]
+        if _NOT_SOLE.search(before) or not _FAILURE.search(match.string):
+            continue
+        loser: frozenset[str] = frozenset()
+        if owned := re.search(r"['’]s?\s+$", before):  # "the Customer's sole remedy"
+            mark = sentence.start + match.start() - len(before) + owned.start()
+            loser = contract.last_meant(max(sentence.start, mark - 60), mark)
+        losers.add(loser)
+        quotes.append(contract.quote_near(sentence, *match.span()))
+    if not quotes:
+        return
+    title = "For some failures the contract allows only one remedy."
+    if len(losers) == 1:
+        loser = next(iter(losers))
+        if len(loser) == 1 and EVERYONE not in loser:
+            title = f"For some failures {contract.name(*loser)} has only one remedy."
+    yield Point(
+        check="sole_remedy",
+        group="money",
+        title=title,
+        why="Whatever the loss, nothing else can be claimed for them. See if the remedy is enough.",
+        quotes=tuple(quotes[:3]),
+        weight=48,
+    )
