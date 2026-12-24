@@ -678,9 +678,12 @@ def test_repeated_text_takes_linear_time(unit):
     times = []
     for size in (15_000, 60_000):
         text = UK.format(unit * (size // len(unit)))
-        start = time.perf_counter()
-        read_amendments(text)
-        times.append(time.perf_counter() - start)
+        best = float("inf")
+        for _ in range(3):  # a busy machine can only make a run slower, so the best one counts
+            start = time.perf_counter()
+            read_amendments(text)
+            best = min(best, time.perf_counter() - start)
+        times.append(best)
     assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise
 
 
