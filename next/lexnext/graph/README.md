@@ -128,10 +128,11 @@ Each link has the rule that made it, the words that support it and a `confidence
 Most remedies in real contracts name no duty: "either party may terminate if the other materially breaches this Agreement". The graph reads each such clause once, for who has to be in breach and how much of the contract it covers, and then applies it to the duties of that party. An answer states a consequence only when:
 
 - a clause covers any breach by the party who owes the duty (rule `any_breach`), or any late payment (`late_payment`), or
+- a clause tells of a failure of this very duty, such as "if the Tenant fails to insure the premises" or "any breach of clause 7" (rule `names_duty`), or
 - a model you supply confirms it, or
 - the next sentence says so in words that can only mean this duty, such as "Failure to do so will ...". This is rare: it was found in 9 of about 1,800 contracts, and all 9 were right on an AI reading.
 
-Links that rules make in any other way are wrong about as often as right, so they are listed as passages to check. `Consequence.stated` tells the two apart. A clause that covers any breach has no duty of its own in the answer (`duty` is empty), and a model is not asked about it. When it is not clear who has to be in breach, the clause is only listed to check (`maybe_any_breach`). `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+Links that rules make in any other way are wrong about as often as right, so they are listed as passages to check. `Consequence.stated` tells the two apart. A clause that covers any breach has no duty of its own in the answer (`duty` is empty), and a model is not asked about it. When it is not clear who has to be in breach, the clause is only listed to check (`maybe_any_breach`). The same goes for a clause about one unpaid sum (`maybe_names_duty`), because a contract holds many sums and the clause rarely says which one it means. If you supply a model and it cannot tell whether a `names_duty` link is right, that link is also only listed to check. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
 
 ### How good the clauses for any breach are
 
@@ -152,7 +153,22 @@ Finding a remedy is easier than tying it to the right duties. The AI that wrote 
 | The same 32 contracts (14 had such links), first run | about 25 | 13 | 14 |
 | 10 other contracts, after fixing patterns seen in that sample | 32 | 14 | 6 |
 
-A further fix, for remedies that cover only broken warranties, came after the second sample and takes out five of its six wrong links, all from one contract. It has not been measured on new contracts. **So expect between one link in ten and one in four to be wrong.** The usual causes are a "duty" that is only a statement, a duty tied to the wrong party, and long lists of events. Most remedies for one particular duty are still missed: 12 of 58 were found.
+A further fix, for remedies that cover only broken warranties, came after the second sample and takes out five of its six wrong links, all from one contract. It has not been measured on new contracts. **So expect between one link in ten and one in four to be wrong.** The usual causes are a "duty" that is only a statement, a duty tied to the wrong party, and long lists of events.
+
+### How good the clauses for one duty are
+
+These rules did badly at first, and it took two rounds of fixes on contracts that were then no longer new. Each row is a set of real contracts not seen before, run once with the code fixed beforehand. The AI that wrote the rules read every passage they gave in the first and last sets, and the first 92 of the second. No lawyer has checked the readings. "Arguable" includes passages tied to the right duty and to a wrong one as well.
+
+| New contracts | Passages read | Right | Arguable | Wrong |
+|---|---|---|---|---|
+| 55, first version | 44 | 13 | 5 | 26 |
+| 145, after fixes | 92 | 47 | 17 | 28 |
+| 114, after more fixes | 77 | 36 | 25 | 16 |
+| The same 114, without clauses about unpaid sums | 57 | 32 | 16 | 9 |
+
+Clauses about unpaid sums were the weak part (4 of 20 clearly right), so they are now only listed to check. That choice was made after reading the last set, so the last row is not a fresh result. **Expect about one passage in six to be tied to the wrong duty, and more than half to be clearly right.**
+
+Many remedies are still missed. Before looking at any output, the same AI marked 32 such remedies in 32 of the 114 contracts. The rules for one duty found 13 of them, 6 with an extra wrong duty. The usual reasons for a miss are wording the rules do not know, events listed in another clause, and duties that were not extracted in the first place.
 
 ### Ask a model too
 
