@@ -113,7 +113,13 @@ class TermsExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Analyse the document and return every record as a candidate."""
-        analysis = analyze(context.document, self._reader.get() if self._reader else None)
+        faults = FINDING in context.wanted
+        analysis = analyze(
+            context.document,
+            self._reader.get() if self._reader else None,
+            uses=faults or USE in context.wanted,
+            faults=faults,
+        )
         text = context.document.text
         for c in _candidates(analysis):
             if text[c.start : c.end].strip():

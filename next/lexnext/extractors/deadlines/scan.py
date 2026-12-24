@@ -713,10 +713,11 @@ def _two_sided(
 _OF_NEXT: Final = re.compile(r"\s+of\b")
 
 
-def scan(text: str, *, day_first: bool = False) -> TimeScan:
+def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
     """Find all periods, deadlines, dates and recurring times.
 
     ``day_first`` says how to read "03/04/2020" when no other date in the text shows it.
+    Without ``cues``, deadlines that have no amount of time are left out.
     """
     dates = find_dates(text, day_first=day_first)
     recurring = find_recurring(text)
@@ -771,6 +772,8 @@ def scan(text: str, *, day_first: bool = False) -> TimeScan:
         periods.append(PeriodItem(quantity, link))
     periods = [part for item in periods for part in _listed(text, item)]
     periods = sorted([*periods, *_anniversaries(text)], key=lambda p: p.quantity.start)
-    cues = find_cues(text, [q for q in quantities if q.start not in dropped])
-    cues = sorted([*cues, *_cues_alone(text)], key=lambda cue: cue.start)
-    return TimeScan(tuple(periods), tuple(cues), tuple(dates), tuple(recurring))
+    limits: list[CueItem] = []
+    if cues:
+        limits = find_cues(text, [q for q in quantities if q.start not in dropped])
+        limits = sorted([*limits, *_cues_alone(text)], key=lambda cue: cue.start)
+    return TimeScan(tuple(periods), tuple(limits), tuple(dates), tuple(recurring))

@@ -31,11 +31,14 @@ _RECORD = re.compile(
 )
 
 
-def find(text: str) -> list[Ref]:
-    """Every US legal reference in ``text``, in order, without overlaps."""
+def find(text: str, *, only_cases: bool = False) -> list[Ref]:
+    """Every US legal reference in ``text``, in order, without overlaps.
+
+    With ``only_cases`` the other references may be missing.
+    """
     gaps = [(m.start() + _GAP, m.end()) for m in _LONG_GAP.finditer(text)]
     if not gaps:
-        return _find(text)
+        return _find(text, only_cases=only_cases)
     # Patterns that allow white space would try every length of a long run, so runs are shortened.
     pieces, places, removed, last = [], [], [], 0
     gone = 0
@@ -45,7 +48,7 @@ def find(text: str) -> list[Ref]:
         gone += end - start
         removed.append(gone)
         last = end
-    refs = _find("".join(pieces) + text[last:])
+    refs = _find("".join(pieces) + text[last:], only_cases=only_cases)
 
     def original(pos: int) -> int:
         i = bisect_left(places, pos)
@@ -57,8 +60,10 @@ def find(text: str) -> list[Ref]:
     return refs
 
 
-def _find(text: str) -> list[Ref]:
+def _find(text: str, *, only_cases: bool = False) -> list[Ref]:
     cases = Cases(text)
+    if only_cases and not cases.refs and not _SUPRA.search(text) and not _ID.search(text):
+        return []  # as in most contracts. Otherwise the laws matter: "id." may mean one of them.
     strong = sum(1 for r in cases.refs if r.kind == "case")
     opinion = (
         strong >= 2

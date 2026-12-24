@@ -127,7 +127,7 @@ _COURT = re.compile(
     r"(?:(?P<kind>Civ|Crim|App|Prac)(?:il|inal|ellate|\.)?\s*)?R(?:ules?|\.)\s*(?=\d|[A-Z]\d)"
 )
 _CAPS = re.compile(
-    r"(?<![\w.])(?:"
+    r"(?=[A-Z])(?<![\w.])(?:"
     + "|".join(
         r"\.?\s?".join(re.findall(r"[A-Z][a-z]*", word)) + r"(?:\b\.?|(?<=\.))"
         for word in sorted(_LETTERS, key=len, reverse=True)

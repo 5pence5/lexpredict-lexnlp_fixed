@@ -233,6 +233,23 @@ def test_dependencies_run_first_and_stay_hidden():
     assert len(extract("xyy", locale="en", engine=chained)) == 3
 
 
+def test_plugins_are_told_which_kinds_are_wanted():
+    seen = []
+
+    def run(view, context):
+        seen.append(set(context.wanted))
+        return ()
+
+    two = Fake(spec("t.two", kinds=frozenset({"a", "b"})), run)
+    reader = Fake(spec("t.reader", "c", uses=frozenset({"b"})), lambda view, context: ())
+    both = engine(two, reader)
+    both.extract("text", kinds=["a"], locale="en")
+    both.extract("text", kinds=["c"], locale="en")
+    both.extract("text", kinds=["a", "c"], locale="en")
+    both.extract("text", locale="en")
+    assert seen == [{"a"}, {"b"}, {"a", "b"}, {"a", "b"}]
+
+
 def test_context_refuses_undeclared_reads():
     for read in (lambda c: c.results("b"), lambda c: c.layer("words")):
         nosy = engine(
