@@ -40,14 +40,6 @@ def _doer(contract: Contract, sentence: Sentence, at: int) -> str | None:
     return None if who is None or who == EVERYONE else who
 
 
-def _verb(contract: Contract, sentence: Sentence, at: int, pattern: re.Pattern[str]) -> int | None:
-    """Return where the last verb of a kind before a position starts."""
-    found = None
-    for match in pattern.finditer(contract.text, max(sentence.start, at - _FAR), at):
-        found = match.start()
-    return found
-
-
 def _point(
     contract: Contract,
     sentence: Sentence,
@@ -106,6 +98,10 @@ _OWN_AFFAIRS: Final = rx(
 )
 
 
+_ONLY_IF: Final = rx(r"\W*(?:\([a-z\d]+\)\s*)?(?:if|in\s+the\s+event|should|where)\b")
+"""The duty may never arise."""
+
+
 def exclusivity(contract: Contract) -> Iterator[Point]:
     """Find a promise to deal with nobody else, or to make somebody the only one."""
     found: list[Point] = []
@@ -131,6 +127,7 @@ def exclusivity(contract: Contract) -> Iterator[Point]:
                         title=f"{name} must buy from one source only.",
                         why="Check what happens if that source cannot deliver or raises its price.",
                         weight=60,
+                        sure=not _ONLY_IF.match(sentence.text),
                     )
                 )
         elif value.form == "others":
@@ -314,12 +311,14 @@ def insurance(contract: Contract) -> Iterator[Point]:
     others = False
     for sentence, value, at, end in _facts(contract, "contract.insurance"):
         types = [_TYPES[c] for c in value.covers if c in _TYPES]
+        if re.search(r"\ball\s+risks\s+(?:that|which)\b", sentence.text, re.I):
+            types = [t for t in types if t != "property"]  # whatever may go wrong, not "all risks"
         others = others or value.additional_insured
         if value.scope == "both":
             return
         duty = _INSURES.search(contract.text, max(sentence.start, at - 80), sentence.end)
-        if duty and re.search(r"\binformation\b", duty[0], re.I):
-            continue  # what is needed to take out a policy
+        if duty and re.search(r"\binformation\b|\b(?:coverage|cover)\s+under\b", duty[0], re.I):
+            continue  # what is needed to take out a policy, or a place under one that exists
         who = _doer(contract, sentence, duty.start()) if duty else None
         if who and types and who not in found:
             found[who] = (sentence, at, end, types)
@@ -371,6 +370,8 @@ _OLD_RIGHTS: Final = rx(
 )
 
 
+_NOT_ITS: Final = rx(r"\b(?:shall|will|does|do)\s+not\s+(?:\w+\s+){0,2}?(?:own|acquire|claim)\b")
+
 _NEW_WORK: Final = rx(
     r"""\b(?:work\s+products?|deliverables|foreground\s+\w+|(?:such|any|all)\s+(?:new\s+)?
         (?:developments|works|inventions|improvements|materials|results))\b"""
@@ -388,7 +389,11 @@ def ownership(contract: Contract) -> Iterator[Point]:
     makers: set[str] = set()
     unnamed: dict[str, Point] = {}
     for sentence, value, at, end in _facts(contract, "contract.ip_ownership"):
-        if value.scope == "both" or _OLD_RIGHTS.search(sentence.text):
+        if (
+            value.scope == "both"
+            or _OLD_RIGHTS.search(sentence.text)
+            or _NOT_ITS.search(sentence.text)
+        ):
             continue
         givers = {
             _doer(contract, sentence, sentence.start + m.start())

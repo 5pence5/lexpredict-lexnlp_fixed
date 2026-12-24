@@ -546,6 +546,76 @@ def test_a_result_without_the_newer_facts_still_works():
     assert not review(extract(text, locale="en", kinds=kinds)).of("exclusivity")
 
 
+@pytest.mark.parametrize(
+    ("check", "clause"),
+    [
+        (
+            "termination_one_sided",
+            "The Buyer may terminate this Agreement at any time on the basis that the estimate is "
+            "too high.",
+        ),
+        (
+            "termination_one_sided",
+            "The Buyer may terminate this Agreement at any time on 30 days’ notice.\n\n2. The "
+            "Supplier shall give the Buyer written notice of the termination 60 days before.",
+        ),
+        (
+            "limit_one_sided",
+            "The Buyer shall not be liable to pay any sum which exceeds the approved budget.",
+        ),
+        (
+            "indemnity_own_fault",
+            "The Buyer releases every claim, with any right to be indemnified, even if caused by "
+            "the negligence of any Released Person.",
+        ),
+        (
+            "missing_attachment",
+            "The Supplier shall follow Annexes 4.1 and 4.2 of Handling Public Stock (as amended).",
+        ),
+        ("blank_reference", "The forms are below.\n\nAppendix ___: Form of Order"),
+        ("blanks", "The rules say “a record of any order, invoice [ ], or other paper” of sale."),
+        (
+            "work_ownership",
+            "The Buyer shall not own any inventions created by the Supplier under this Agreement.",
+        ),
+        (
+            "insurance",
+            "The Buyer will provide the Supplier with coverage under its general liability "
+            "insurance.",
+        ),
+    ],
+)
+def test_faults_seen_in_the_fourth_run(check, clause):
+    assert not [p for p in found(clause, check) if p.sure]
+
+
+def test_a_renewal_that_happens_once():
+    text = "This Agreement shall automatically renew for an additional period of two (2) years."
+    (point,) = found(text, "renewal")
+    assert point.title == "Renews by itself once, for 2 years."
+
+
+def test_two_lengths_in_one_sentence_leave_the_time_open():
+    (point,) = found(
+        "If the Buyer does not reply within ten (10) days of the first copy, or five (5) days "
+        "of a second copy, the Buyer shall be deemed to have accepted the goods.",
+        "silence",
+    )
+    assert point.title == "Missing a deadline counts as acceptance."
+
+
+def test_the_same_rate_twice_is_one_point():
+    clause = "Any overdue sum bears interest at the rate of 20% per annum."
+    assert len(found(f"{clause}\n\n2. {clause}", "late_interest")) == 1
+
+
+def test_the_sale_of_a_company_and_a_job_are_no_trade_contracts():
+    sale = HEAD.replace("SUPPLY AGREEMENT", "MEMBERSHIP INTEREST PURCHASE AGREEMENT")
+    assert review(sale).kind == "sale of a company or assets"
+    job = HEAD.replace("SUPPLY AGREEMENT", "SERVICE AGREEMENT").replace("Supplier", "Executive")
+    assert review(job).kind == "employment contract"
+
+
 def test_says_what_was_not_checked():
     short = review(HEAD + "1. The Supplier shall deliver.\n")
     assert not short.of("missing_clause")

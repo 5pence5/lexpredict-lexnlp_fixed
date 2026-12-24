@@ -58,7 +58,7 @@ NEEDS: Final = (
     "contract.insurance",
     "contract.ip_ownership",
 )
-"""The kinds a review reads. Extracting only these takes about half the time of all."""
+"""The kinds a review reads. Extracting only these takes about 60% of the time of all."""
 
 CHECKS: Final = MappingProxyType(
     {

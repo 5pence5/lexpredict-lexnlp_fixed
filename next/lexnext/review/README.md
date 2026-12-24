@@ -27,7 +27,7 @@ It points at words worth reading and gives the exact quote. **It is no legal adv
 
 `lexnext.review.CHECKS` lists the name of every check. Pass names in `skip=` to leave some out.
 
-If you extract first, `lexnext.review.NEEDS` lists the kinds a review reads. `extract(text, locale="en", kinds=NEEDS)` takes about half the time of extracting everything.
+If you extract first, `lexnext.review.NEEDS` lists the kinds a review reads. `extract(text, locale="en", kinds=NEEDS)` takes about 60% of the time of extracting everything.
 
 ## How to read a result
 
@@ -52,11 +52,14 @@ Each version was frozen and run once on contracts that were not used to write it
 
 | Contracts, 24 December 2026 | Sure points | Right | Partly right | Wrong | Contracts with none |
 | --- | --- | --- | --- | --- | --- |
+| Fourth version: 84 varied contracts (38 mostly commercial ones filed with the US regulator, 23 of the US government, 20 of the UK government, 3 open templates) | 98 | 74 | 13 | 11 | 32 of 84 |
 | Third version: another 100 filings of the same sort | 69 | 52 | 6 | 11 | 59 of 100 |
 | Second version: 100 filings with the US regulator, mostly share awards, jobs, loans and share sales | 73 | 49 | 7 | 17 | 49 of 99 |
 | First version: 60 commercial contracts from the test half of CUAD, 44 public ones from this project | 95 | 84 | 6 | 5 | 47 of 104 |
 
-So expect more false alarms outside ordinary commercial contracts. In the third run the wrong points were jobs that both sides may leave (4), clauses called missing from a share option or a job taken for a commercial contract (4), limits on something other than liability (2) and an attachment of another document (1). All blanks, renewals, clauses with only one remedy and faults in numbering were right. The faults were worked on afterwards and those wrong points no longer appear, so the version you have now has not been measured on new contracts.
+The five newest checks made 16 of the 98 points in the fourth run: 12 right, 3 partly right and 1 wrong. The wrong points of that run were clause numbers in nested lists, columns or other laws (4), limits on what is paid out and not on liability (1), usual clauses called missing from a company sale and a job (2), a right to leave that the other side has too, or that needs a reason (2), an annex of another publication (1) and a sentence saying that someone does **not** own the work (1). They were worked on afterwards and no longer appear, so the version you have now has not been measured on new contracts.
+
+Expect more false alarms in forms, texts taken from PDFs with columns, share awards, jobs and loans.
 
 How much it misses was measured only for limits on liability, on 147 CUAD contracts that the rules were tuned on: of 171 passages that lawyers marked, it recognises 102. Most of the others say that one remedy is the only one, which a check of its own now covers, or set a time to sue.
 
