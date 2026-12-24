@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import io
+import subprocess
+import sys
 import zipfile
+from typing import Any
 
 import pytest
 
-from lexnext.readers.word import WordReadError, package, read_docx
-from tests.readers.word.build import SPACES, docx, para, run, table
+from lexnext.readers.word import Limits, WordReadError, package, read_docx, read_versions
+from tests.readers.word.build import SPACES, WHO, docx, para, run, table
 
 OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 
@@ -23,10 +26,10 @@ def body(content: str) -> str:
     return f"<w:document {SPACES}><w:body>{content}</w:body></w:document>"
 
 
-def refused(data: bytes) -> str:
+def refused(data: bytes, limits: Limits | None = None) -> str:
     """Return the code with which a file is refused."""
     with pytest.raises(WordReadError) as caught:
-        read_docx(data)
+        read_docx(data, limits=limits)
     return caught.value.code
 
 
@@ -171,3 +174,68 @@ SHADE = '<w:shd w:val="clear" w:fill="1F3864"/>'
 def test_text_that_a_person_cannot_see_is_reported(content: str, unseen: bool) -> None:
     document = read_docx(docx(para("The Buyer pays."), content))
     assert ("word.unseen_text" in {i.code for i in document.issues}) is unseen
+
+
+def _full() -> bytes:
+    changed = (
+        f"<w:ins {WHO}>{run('new ')}</w:ins>"
+        f'<w:del {WHO}><w:r><w:delText xml:space="preserve">old </w:delText></w:r></w:del>'
+    )
+    notes = (
+        f'<w:footnotes {SPACES}><w:footnote w:id="1">{para("A note")}</w:footnote></w:footnotes>'
+    )
+    return docx(
+        para("1. Payment. The Buyer pays \u20ac5 \U0001f600."),
+        para(run("The ") + changed + run("fee.") + '<w:r><w:footnoteReference w:id="1"/></w:r>'),
+        para("(a) First"),
+        table([para("Cell")]),
+        para(run("Unseen", WHITE)),
+        para("Listed", num=9, level=0),
+        parts={"footnotes.xml": ("footnotes", notes)},
+    )
+
+
+@pytest.mark.parametrize("revisions", ["final", "original", "all"])
+def test_reading_apart_gives_the_same_document(revisions: Any) -> None:
+    here = read_docx(_full(), revisions=revisions, limits=None)
+    apart = read_docx(_full(), revisions=revisions)
+    assert here.blocks
+    assert here.annotations
+    assert here.origins
+    assert here.issues
+    assert here.metadata
+    assert any(b.label for b in here.blocks)
+    assert apart == here
+
+
+def test_versions_read_apart_are_the_same() -> None:
+    here, apart = read_versions(_full(), limits=None), read_versions(io.BytesIO(_full()))
+    assert here.old.text != here.new.text
+    assert (apart.old, apart.new, apart.same) == (here.old, here.new, here.same)
+
+
+def test_bad_files_get_the_same_code_from_the_other_process() -> None:
+    for data in (b"plain text", main("<w:document"), OLE + bytes(600)):
+        assert refused(data, Limits()) == refused(data)
+
+
+def test_a_file_that_takes_too_long_or_too_much_is_stopped() -> None:
+    many = docx("<w:p/>" * 400_000)
+    assert refused(many, Limits(seconds=0.5)) == "word.too_slow"
+    if sys.platform == "linux":
+        assert refused(many, Limits(memory=200_000_000)) == "word.crashed"
+
+
+def test_reading_word_leaves_the_pdf_code_alone() -> None:
+    code = "import sys, lexnext.readers.word; print([m for m in sys.modules if 'readers.pdf' in m])"
+    found = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert found.stdout.strip() == "[]"
+
+
+def test_without_another_process_the_error_names_the_way_out(monkeypatch: Any) -> None:
+    def refuse(*_: object, **__: object) -> None:
+        raise OSError
+
+    monkeypatch.setattr(subprocess, "Popen", refuse)
+    with pytest.raises(RuntimeError, match="limits=None"):
+        read_docx(_full())
