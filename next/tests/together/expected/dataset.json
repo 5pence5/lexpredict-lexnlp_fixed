@@ -89,7 +89,7 @@
  "uk-special-adviser-contract": {
   "clauses.linear": "35 61d0c388c7d3",
   "deadlines.time": "83 2b3397da45a7",
-  "keyfacts.rules": "2 935a4e5b85c9",
+  "keyfacts.rules": "3 4a1c9d23f804",
   "obligations.rules": "64 a425792d69f0",
   "parties.contract": "91 6fe3c131fc86",
   "terms.contract": "56 8e9637e088ce",
@@ -259,7 +259,7 @@
  "us-hud-811-lease": {
   "clauses.linear": "68 137cae7c199e",
   "deadlines.time": "41 3cc33892f710",
-  "keyfacts.rules": "4 7d1f578c324e",
+  "keyfacts.rules": "5 da00a1884fc5",
   "money.en": "12 60a9e5b32526",
   "obligations.rules": "67 6c726f9d4fe3",
   "parties.contract": "108 55ee4d421f6e",
@@ -288,7 +288,7 @@
  "us-sba-guarantee-148": {
   "clauses.linear": "47 e7380d06c535",
   "deadlines.time": "2 b1f333b0bcc9",
-  "keyfacts.rules": "1 efd8ce779597",
+  "keyfacts.rules": "2 6a20ff55b757",
   "money.en": "2 6ff400860530",
   "obligations.rules": "15 1d54836d325f",
   "parties.contract": "76 737a55710a91",

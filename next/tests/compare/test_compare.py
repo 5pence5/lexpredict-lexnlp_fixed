@@ -26,6 +26,7 @@ from lexnext import (
 from lexnext.compare import Comparison, compare
 from lexnext.compare.__main__ import main
 from lexnext.compare.report import to_html, to_markdown
+from tests.clock import least_seconds
 
 HEAD = 'This Agreement is made between Acme Limited ("Supplier") and Beta Limited ("Customer").\n\n'
 OLD = (
@@ -332,9 +333,7 @@ def test_cost_grows_with_length_not_its_square() -> None:
 
     def cost(size: int) -> float:
         text = contract(size)
-        start = time.perf_counter()
-        compare(text, text.replace("days", "weeks"))
-        return time.perf_counter() - start
+        return least_seconds(lambda: compare(text, text.replace("days", "weeks")))
 
     cost(50)
     assert cost(800) < 12 * cost(200) + 0.5
