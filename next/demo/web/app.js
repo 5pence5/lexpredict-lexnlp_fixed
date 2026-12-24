@@ -41,7 +41,7 @@
   const depthOf = (clause) => Math.min(6, Math.max(1, Math.trunc(Number(clause && clause.attributes.depth)) || 1));
   const factsOf = (mark) => mark.dataset.ids.split(" ").map((n) => state.doc.facts[n]);
   const longDate = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-  const shown = (fact) => !X.isClause(fact) && !state.off.has(fact.group);
+  const shown = (fact) => !X.isClause(fact) && !X.isTopic(fact) && !state.off.has(fact.group);
   const linked = (fact, kind) => fact.out.filter((l) => l.kind === kind).map((l) => l.fact);
 
   /* ---- Loading ---- */
@@ -52,6 +52,8 @@
     const doc = X.load(entry.text, real ? entry.live : entry.result, entry.lines);
     doc.entry = entry;
     const units = entry.pages && entry.pages.length ? X.toUnits(entry.text) : null;
+    const at = entry.doubtful && entry.doubtful.length ? units || X.toUnits(entry.text) : null;
+    doc.doubts = (entry.doubtful || []).map(([start, end]) => ({ from: at.at(start), to: at.at(end), doubt: true }));
     doc.pages = (entry.pages || []).map(([start, number]) => ({ from: units.at(start), number }));
     doc.run = real ? entry.live.run : null;
     $("mode").hidden = !entry.live;
@@ -75,11 +77,11 @@
       ? `${count(doc.refused.length, "fact")} left out because the quote does not match the text. `
       : `All ${doc.facts.length} quotes match the text exactly. `;
     fill($("label"), doc.run ? h("b", { class: "real" }, "Real extractor output") : doc.sample ? h("b", {}, "Sample written by Claude, not extractor output") : `${count(tally, "fact")} ${entry.found ? "found by the extractor on this computer" : "from your extraction result"}`, doc.refused.length ? h("b", {}, `, ${doc.refused.length} left out`) : null, doc.issues.length ? h("b", {}, ", some extractors reported problems") : null, (entry.notes || []).length ? h("b", {}, `, ${count(entry.notes.length, "note")} about the file`) : null);
-    fill($("origin"), doc.run ? `Covers ${doc.run.covers} so far. Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). No confidence has been measured yet. ` : null,
+    fill($("origin"), doc.run ? `Covers ${doc.run.covers} so far. Found by ${doc.run.extractors.join(", ")} (${doc.run.source}, run ${doc.run.date}). ${doc.facts.some(score) ? "Confidence is shown where it has been measured." : "No confidence has been measured yet."} ` : null,
     doc.sample ? "Claude, an AI model, read the contract and wrote these facts for the demo. No lawyer has checked them, and the confidence numbers are only illustrative. " : null, verdict,
     doc.blockLinks ? `${count(doc.blockLinks, "link")} to parts of the original file not shown. ` : "", doc.brokenLinks ? `${count(doc.brokenLinks, "link")} left out because one end is missing. ` : "",
     doc.issues.map((i) => `Problem in ${i.extractor_id || "the engine"}: ${i.message || i.code}. `),
-    (entry.notes || []).join(" ") + " ",
+    (entry.notes || []).join(" ") + " ", doc.doubts.length ? `${count(doc.doubts.length, "word")} of the scan ${doc.doubts.length === 1 ? "was" : "were"} hard to read and may be wrong. A dotted red line marks them. ` : "",
     entry.result.sample ? `Source: ${entry.result.sample.source}, from the Contract Understanding Atticus Dataset (CUAD) v1 by The Atticus Project, whose own licence is CC BY 4.0. Changed here: signatories’ names, email addresses and phone numbers are masked.` : "");
     $("jump").replaceChildren(h("option", { value: "" }, doc.clauses.length ? "Go to section…" : "No sections found"),
       ...doc.clauses.map((c) => h("option", { value: c.id }, "\u2003".repeat(depthOf(c) - 1) + X.titleOf(c))));
@@ -96,7 +98,7 @@
 
   function drawChips() {
     const totals = new Map();
-    for (const f of state.doc.facts) if (!X.isClause(f) && !X.isMention(f)) totals.set(f.group, (totals.get(f.group) || 0) + 1);
+    for (const f of state.doc.facts) if (!X.isClause(f) && !X.isTopic(f) && !X.isMention(f)) totals.set(f.group, (totals.get(f.group) || 0) + 1);
     $("chips").replaceChildren(...X.GROUPS.filter((g) => totals.has(g.id)).map((g) => h("button", {
       type: "button", "data-g": g.id, "aria-pressed": String(!state.off.has(g.id)),
       onclick: (e) => {
@@ -114,9 +116,10 @@
   }
 
   function markFor(part, ends) {
-    const facts = part.facts.filter(shown);
-    const text = state.doc.text.slice(part.from, part.to);
-    const bold = state.doc.headings && part.facts.some(X.isClause);
+    const facts = part.facts.filter((f) => !f.doubt && shown(f));
+    const words = state.doc.text.slice(part.from, part.to);
+    const text = part.facts.some((f) => f.doubt) ? h("span", { class: "doubt", title: "Probably misread in the scan" }, words) : words;
+    const bold = state.doc.headings && part.facts.some((f) => !f.doubt && X.isClause(f));
     if (!facts.length) return bold ? h("b", {}, text) : text;
     const classes = new Set();
     let fill = null;
@@ -132,7 +135,7 @@
     const mark = h("mark", { class: [...classes].join(" "), "data-g": (fill || best).group, "data-ids": facts.map((f) => f.n).join(" ") }, bold ? h("b", {}, text) : text);
     /* One tab stop per fact, on its first piece. Repeated names are reachable from the fact they belong to. */
     const first = facts.find((f) => f.from === part.from && !X.isMention(f));
-    if (first) { mark.tabIndex = 0; mark.setAttribute("role", "button"); mark.setAttribute("aria-label", `${X.kindName(first.kind)}: ${X.titleOf(first)}. ${X.clean(text)}`); }
+    if (first) { mark.tabIndex = 0; mark.setAttribute("role", "button"); mark.setAttribute("aria-label", `${X.kindName(first.kind)}: ${X.titleOf(first)}. ${X.clean(words)}`); }
     for (const f of ends.get(part.to) || []) {
       if (!shown(f) || X.isMention(f) || typeof f.confidence !== "number" || !facts.includes(f)) continue;
       if ($("scores").checked) mark.append(h("sup", { "data-g": f.group, "aria-hidden": "true" }, String(Math.round(f.confidence * 100))));
@@ -149,7 +152,8 @@
     const pieces = doc.paragraphs.map((p) => {
       live = live.filter((f) => f.to > p.from);
       for (; next < doc.facts.length && doc.facts[next].from < p.to; next += 1) live.push(doc.facts[next]);
-      const parts = X.segments(live, p.from, p.to);
+      const doubts = doc.doubts.filter((d) => d.from < p.to && d.to > p.from);
+      const parts = X.segments(doubts.length ? [...live, ...doubts].sort((a, b) => a.from - b.from) : live, p.from, p.to);
       return h("p", { class: p.page && "page", "data-d": String(Math.min(3, depthOf(p.clause))) }, parts.map((part) => markFor(part, ends)));
     });
     $("paper").classList.toggle("lines", Boolean(doc.entry.lines));
@@ -263,6 +267,11 @@
       "…" + text.slice(from, fact.from).replace(/\s+/g, " "), h("strong", {}, X.clean(fact.text)), text.slice(fact.to, to).replace(/\s+/g, " ") + "…", h("small", {}, place(fact)));
   }
 
+  function misread(fact) {
+    const found = state.doc.doubts.filter((d) => d.from < fact.to && d.to > fact.from).map((d) => X.clean(state.doc.text.slice(d.from, d.to)));
+    return found.length > 0 && h("p", { class: "warn" }, `Check the original: the scan was hard to read at “${X.clip(found.join("”, “"), 160)}”.`);
+  }
+
   function drawCard(fact) {
     const card = $("card");
     const a = fact.attributes;
@@ -272,7 +281,7 @@
     const about = target ? target.attributes : a;
     const title = X.titleOf(fact);
     const value = X.showValue(fact.value);
-    if (value && value !== title && !target && !X.isClause(fact) && !fact.value.type.startsWith("terms.")) add("Value", value);
+    if (value && value !== title && !target && !X.isClause(fact) && !X.isTopic(fact) && fact.value.type !== "deadline.event_period" && !fact.value.type.startsWith("terms.")) add("Value", value);
     const known = { meaning: "Meaning", label: "What it is", condition: "When", role: "Role", entity_type: "Type", jurisdiction: "Formed in", expression: "Worked out as", anchor: "Clock starts", purpose: "Probably about (a guess)" };
     for (const [key, name] of Object.entries(known)) if (about[key] !== title) add(name, about[key]);
     const quiet = new Set([...Object.keys(known), "message", "short", "term", "action", "title", "number", "depth", "direction", "redacted", "form", "limited", "currency_basis", "blank", "mention"]);
@@ -296,7 +305,7 @@
       const inside = state.doc.facts.filter((f) => f.clause === fact && !X.isMention(f));
       if (inside.length) groups.set("In this section", inside);
     }
-    const siblings = state.doc.facts.filter((f) => f !== fact && !X.isClause(f) && !X.isMention(f) && f.from < fact.to && f.to > fact.from && ![...fact.out, ...fact.in].some((l) => l.fact === f));
+    const siblings = state.doc.facts.filter((f) => f !== fact && !X.isClause(f) && !X.isTopic(f) && !X.isMention(f) && f.from < fact.to && f.to > fact.from && ![...fact.out, ...fact.in].some((l) => l.fact === f));
     if (siblings.length) groups.set("In the same words", siblings);
 
     const map = [...groups].map(([name, list]) => {
@@ -315,7 +324,8 @@
         h("button", { type: "button", onclick: unpick }, "Close")),
       h("h2", {}, title),
       a.message && h("p", {}, String(a.message)),
-      h("blockquote", {}, X.clean(fact.text), h("footer", {}, dots(place(fact), "matches the contract word for word"))),
+      misread(fact),
+      h("blockquote", {}, X.clean(fact.text), h("footer", {}, dots(place(fact), state.doc.doubts.length ? "matches the text read from the scan" : "matches the contract word for word"))),
       !wide.matches && document.body.dataset.view !== "text" && h("button", { type: "button", class: "main", onclick: () => { view("text"); drawCard(fact); scrollToFact(fact); card.focus({ preventScroll: true }); } }, "See it in the contract"),
       h("dl", {}, rows),
       map.length > 0 && h("div", { class: "map" }, map),
@@ -628,11 +638,11 @@
     if (!resultFile && !state.engine) return fail("Choose the extraction result as well.");
     if (/\.pdf$/i.test(textFile.name)) fail("Reading the file. A scan takes a few seconds a page.");
     try {
-      const { text, notes, lines, pages } = await readFile(textFile);
+      const { text, notes, lines, pages, doubtful } = await readFile(textFile);
       let result;
       if (resultFile) result = JSON.parse(await resultFile.text());
       else result = await send("api/extract", { text });
-      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.[^.]+$/, ""), text, result, notes, lines, pages, found: !resultFile };
+      const entry = { key: "own-" + (opened.length + 1), title: (result.sample && result.sample.title) || textFile.name.replace(/\.[^.]+$/, ""), text, result, notes, lines, pages, doubtful, found: !resultFile };
       const doc = X.load(text, result);
       if (result.extractions.length && !doc.facts.length) throw new Error("None of the facts match this text. Check that the two files belong together.");
       add(entry);
