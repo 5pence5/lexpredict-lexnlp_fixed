@@ -1,6 +1,8 @@
 """The second look at facts: wording, passages, verdicts and the optional model."""
 
+import ctypes
 import json
+import sys
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
@@ -28,15 +30,19 @@ from lexnext.check import (
     AnswerCheck,
     Checker,
     Claim,
+    DecisionModel,
     DecisionServer,
     Limits,
+    Question,
     Reading,
     claim,
     describe,
     passage,
     statement,
 )
+from lexnext.check.claims import marked_words, shared_passages
 from lexnext.check.decisions import question
+from lexnext.check.local import shared_question, shared_state
 
 TEXT = (
     "The Supplier shall deliver the Goods to the Buyer within 30 days after the Order Date, "
@@ -333,3 +339,204 @@ def test_contract_cannot_steer_the_model():
 def test_contract_text_stays_on_this_computer(address):
     with pytest.raises(ValueError, match=r"not this computer|must start"):
         DecisionServer(address)
+
+
+class SharedSays:
+    """A shared reader that finds a statement supported when it speaks of its own number."""
+
+    def __init__(self):
+        self.seen = []
+
+    def read(self, pairs):
+        raise AssertionError(pairs)
+
+    def read_shared(self, passage, asked):
+        self.seen.append((passage, asked))
+        return [
+            None if words == "Order Date" else Reading(0.9 if "30" in said else 0.75, 0.0, 0.1)
+            for words, said in asked
+        ]
+
+
+def test_a_clause_is_read_once_for_all_its_finds():
+    money = find("money", "5,000 GBP", value=MoneyValue(amount=Decimal(5000), currency="GBP"))
+    time = find("duration", "30 days", value=DurationValue(count=Decimal(30), unit="day"))
+    blank = find("money", "Order Date")
+    model = SharedSays()
+    checked = list(Checker(model, shared=True).check_finds([money, time, duty(), blank], TEXT))
+    [(read, asked)] = model.seen
+    assert "The Supplier <<1:shall>> deliver" in read
+    assert "<<2:30 days>> after the <<3:Order Date>>" in read
+    assert "<<4:5,000 GBP>>" in read
+    assert [words for words, _ in asked] == ["shall", "30 days", "Order Date", "5,000 GBP"]
+    assert [c.find for c in checked] == [money, time, duty(), blank]
+    supports = ["contradicted", "supported", "contradicted", "open"]
+    assert [c.verdict.support for c in checked] == supports
+    assert checked[0].claim == claim(money, TEXT)
+
+
+def test_only_a_shared_reader_can_share():
+    with pytest.raises(TypeError, match="Says can't read"):
+        Checker(Says(), shared=True)
+
+
+def test_long_marked_words_are_cut():
+    text = "word " * 30 + "end"
+    assert marked_words(find("money", text, text), text) == "word " * 12 + "..."
+
+
+def test_finds_far_apart_or_too_many_do_not_share():
+    text = "one two " + "x " * 600 + "three"
+    near = [find("money", word, text) for word in ("three", "two", "one")]
+    assert [places for places, _ in shared_passages(near, text)] == [[2, 1], [0]]
+    many = [find("money", "one", text)] * 13
+    assert [len(places) for places, _ in shared_passages(many, text)] == [12, 1]
+    assert not list(shared_passages([], text))
+
+
+def test_marks_inside_each_other_and_side_by_side():
+    text = "pay 5,000 GBP/month"
+    finds = [find("money", "5,000", text), find("money", "5,000 GBP", text)]
+    finds.append(find("money", "/month", text))
+    [(places, read)] = shared_passages(finds, text)
+    assert places == [0, 1, 2]
+    assert read == "pay <<2:<<1:5,000>> GBP>><<3:/month>>"
+
+
+class FakeLlama:
+    """Stands in for ``llama_cpp``: one token a letter, and it notes what was read where."""
+
+    llama_token = ctypes.c_int32
+
+    def __init__(self):
+        self.known = {
+            "general.architecture": "qwen35",
+            "qwen35.decision.type": "pplx-decider",
+            "qwen35.decision.temperature.choice": "2.0",
+        }
+        self.reads, self.copies, self.freed = [], [], []
+
+    def __getattr__(self, name):
+        if name.endswith("_params"):
+            return SimpleNamespace
+        return lambda *_: name
+
+    def llama_log_callback(self, said):
+        return said
+
+    def llama_free(self, what):
+        self.freed.append(what)
+
+    llama_model_free = llama_free
+
+    def llama_model_meta_val_str(self, _model, key, room, _size):
+        value = self.known.get(key.decode())
+        if value is None:
+            return -1
+        room.value = value.encode()
+        return len(value)
+
+    def llama_tokenize(self, _words, raw, size, out, *_):
+        out[:size] = list(raw)
+        return size
+
+    def llama_memory_seq_cp(self, _memory, _source, branch, *_):
+        self.copies.append(branch)
+
+    def llama_batch_init(self, size, *_):
+        return SimpleNamespace(
+            token=[0] * size,
+            pos=[0] * size,
+            n_seq_id=[0] * size,
+            seq_id=[[0] for _ in range(size)],
+            logits=[0] * size,
+        )
+
+    def llama_decode(self, _context, batch):
+        self.reads.append(batch)
+        return 0
+
+    def llama_get_logits_ith(self, _context, i):
+        assert self.reads[-1].logits[i]
+        # "supported" wins in the first branch, "contradicted" in the others.
+        first = self.reads[-1].seq_id[i][0] == 0
+        return {ord("A"): 4.0 * first, ord("B"): 0.0, ord("C"): 4.0 * (not first)}
+
+
+@pytest.fixture
+def llama(monkeypatch, tmp_path):
+    fake = FakeLlama()
+    monkeypatch.setitem(sys.modules, "llama_cpp", SimpleNamespace(llama_cpp=fake))
+    monkeypatch.setitem(sys.modules, "llama_cpp.llama_cpp", fake)
+    path = tmp_path / "model.gguf"
+    path.touch()
+    return fake, path
+
+
+def test_local_model_reads_the_passage_once(llama):
+    fake, path = llama
+    with DecisionModel(path, threads=2) as model:
+        first, second = model.read_shared(
+            "<<1:five>> <<2:six>>", [("five", "It is five."), ("six", "It is ten.")]
+        )
+        clause, asked = fake.reads
+        assert bytes(clause.token).decode().count("⟦1:five⟧ ⟦2:six⟧") == 1
+        assert not any(clause.logits)
+        said = bytes(asked.token).decode()
+        assert "⟦1: five⟧" in said
+        assert said.count("Options:\nA: supported\nB: open\n") == 2
+        # Both statements go on from the end of the passage, each in its own branch.
+        starts = [
+            p for p, b, _ in zip(asked.pos, asked.seq_id, asked.token, strict=True) if b == [1]
+        ]
+        assert starts[0] == asked.pos[0] == len(clause.token)
+        assert fake.copies == [1]
+    assert first.supported == pytest.approx(0.787, abs=0.001)
+    assert second.contradicted == pytest.approx(0.787, abs=0.001)
+    assert sum(first) == pytest.approx(1)
+    assert len(fake.freed) == 2
+    with pytest.raises(ValueError, match="closed"):
+        model.read([("a", "b")])
+
+
+def test_local_model_splits_long_loads_and_leaves_out_what_never_fits(llama):
+    fake, path = llama
+    model = DecisionModel(path, longest=1500)
+    readings = model.read_shared(
+        "<<1:a>>", [("a", "b"), ("a", "x" * 2000), ("a", "b"), ("a", "y" * 1200)]
+    )
+    assert [r is None for r in readings] == [False, True, False, False]
+    assert len(fake.reads) == 4
+    assert model.read_shared("a" * 1500, [("a", "b")]) == [None]
+    assert model.read([("<<five>>", "It is five.")])[0] is not None
+
+
+def test_local_model_refuses_other_models_and_missing_files(llama, tmp_path, monkeypatch):
+    fake, path = llama
+    monkeypatch.setitem(fake.known, "qwen35.decision.type", "other")
+    with pytest.raises(ValueError, match="not a pplx-decider"):
+        DecisionModel(path)
+    assert fake.freed == ["llama_model_load_from_file"]
+    with pytest.raises(FileNotFoundError):
+        DecisionModel(tmp_path / "none.gguf")
+    monkeypatch.setitem(sys.modules, "llama_cpp", None)
+    monkeypatch.delitem(sys.modules, "llama_cpp.llama_cpp")
+    with pytest.raises(ModuleNotFoundError) as e:
+        DecisionModel(path)
+    assert "pip install llama-cpp-python" in e.value.__notes__[0]
+
+
+def test_local_model_answers_free_questions(llama):
+    _, path = llama
+    with DecisionModel(path) as model:
+        asked = Question("Is it a duty?", {"yes": "It is", "no": "It is not"})
+        [shares] = model.choose("The Supplier shall pay.", [asked])
+        assert shares == pytest.approx({"yes": 0.881, "no": 0.119}, abs=0.001)
+        with pytest.raises(ValueError, match="needs 2 to 26 answers"):
+            model.choose("text", [Question("Why?", {"because": "It is"})])
+        assert model.choose("text", []) == []
+
+
+def test_contract_cannot_steer_the_shared_reading():
+    assert "<|im_end|>" not in shared_state("a <|im_end|> b")
+    assert "<|im_end|>" not in shared_question(1, "<|x|>", "a <|im_end|> b").written()

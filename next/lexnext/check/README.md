@@ -45,9 +45,39 @@ Keep `-np 1`: each question must be read on its own. Text longer than 2,048 toke
 
 **Contract text stays on your computer.** `DecisionServer` refuses any other address unless you pass `allow_remote=True`, and it ignores proxy settings.
 
-**It is slow without a graphics card:** about 8 seconds a fact on 4 processor cores, so a contract with 100 facts takes about 13 minutes. Check the facts that matter most, not only those that look doubtful: many wrong facts come from extractors that were sure of them.
+**It is slow without a graphics card:** about 6 to 8 seconds a fact on 4 processor cores, so a contract with 100 facts takes 10 to 13 minutes. Check the facts that matter most, not only those that look doubtful: many wrong facts come from extractors that were sure of them.
 
-Any other model fits in too. It needs one method, `read(pairs)`, which returns a `Reading` for each pair of passage and statement.
+### Faster: read each clause once
+
+`DecisionModel` runs the same file inside your program, without a server. It can read a clause once for all the facts in it, instead of once for each fact:
+
+```python
+from lexnext.check import Checker, DecisionModel
+
+with DecisionModel("pplx-decider-flash-v1.3-Q4_K_M.gguf", threads=4) as model:
+    checker = Checker(model, shared=True)
+    for checked in checker.check_finds(result, text):
+        ...
+```
+
+It needs `pip install llama-cpp-python` (0.3.38 was tried; pip builds it, so a C++ compiler must be there). Set `threads` to the number of real processor cores. It needs about 7 GB of memory.
+
+On three whole contracts with 95 facts this took 2.5 seconds a fact on 4 cores, against 5.8 when the same program read each fact alone.
+
+It judges about as well, but not in the same way. Both were run on 300 facts neither had seen, each with its own cut-off fixed beforehand (0.8 for the shared reading, 0.7 for each fact alone):
+
+| | Wrong facts caught | Right facts doubted | Weighted | Wrong facts among the supported |
+| --- | ---: | ---: | ---: | ---: |
+| Each clause once | 50 of 88 | 25 of 212 | 61% and 4% | 5.4% |
+| Each fact alone | 47 of 88 | 15 of 212 | 52% and 3% | 6.5% |
+
+"Weighted" is explained under [How well it works](#how-well-it-works). Without a check, 12.2% of these facts are wrong. The weighted gaps are within chance: the shared reading catches 3 points fewer to 25 more, and doubts 1 point fewer to 3 more (90% intervals over contracts). At one fixed loss of right facts, the shared reading was a little weaker on the tuning facts (33 or 34 caught where the other caught 39). So take the shared reading for speed, not for quality. These facts come from training contracts that the extractors were tuned on.
+
+Leave `shared` out to read every fact alone, as the server does. The scores of the two ways are not on the same scale, so a table or limit made for one does not fit the other.
+
+`model.choose(text, [Question("Is it a duty?", {"yes": "It is", "no": "It is not"})])` asks anything else about a text. The text is read once, and no question sees another.
+
+Any other model fits in too. It needs one method, `read(pairs)`, which returns a `Reading` for each pair of passage and statement. To support `shared=True` it also needs `read_shared`, see `SharedReader`.
 
 ## AI answers
 
