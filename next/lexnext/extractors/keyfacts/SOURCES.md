@@ -4,6 +4,7 @@ No code, table or word list was copied. The patterns were written for this libra
 
 - **CUAD v1**, The Atticus Project, CC BY 4.0: https://www.atticusprojectai.org/cuad and https://zenodo.org/records/4595826. 146 of its contracts were read to tune the wording, and the answers that people gave for title, dates, renewal, notice, governing law, assignment, termination, liability, exclusivity, non-compete and audit rights were used to count mistakes. No contract text or answer from it is stored here.
 - **KL3M EDGAR agreements**, ALEA Institute, CC BY 4.0: https://huggingface.co/datasets/alea-institute/kl3m-data-edgar-agreements. Clauses from it were read to widen the wording for bans on competing and audit rights. No text from it is stored here.
+- **The model for the end** (not stored here) starts from [Ettin 32M](https://huggingface.co/jhu-clsp/ettin-encoder-32m) (MIT). It learned from the end dates that people marked in 280 of CUAD's official training contracts, and from 197 KL3M EDGAR agreements in which an AI model marked the sentence that states the end. 187 of the CUAD contracts are in this project's own test half, so the model must not be scored there.
 - Place names come from the parties extractor: see [its sources](../parties/SOURCES.md).
 
 All text in `tests/extractors/keyfacts/` is invented.
