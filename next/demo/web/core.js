@@ -471,6 +471,21 @@
     return { changes, refused };
   }
 
+  /* Join a review to the text. A point is refused when any of its quotes does not match. */
+  function loadReview(text, review) {
+    if (review && review.failed) return { failed: true };
+    if (!review || !Array.isArray(review.points)) return null;
+    if (review.offset_unit !== undefined && review.offset_unit !== "codepoint") return null;
+    const units = toUnits(text), refused = [];
+    const join = (list) => (Array.isArray(list) ? list : []).flatMap((raw) => {
+      const quotes = Array.isArray(raw.quotes) ? raw.quotes : [];
+      const good = quotes.every((q) => Number.isInteger(q.start) && Number.isInteger(q.end) && q.start >= 0 && q.start < q.end && q.end <= units.length && text.slice(units.at(q.start), units.at(q.end)) === q.text);
+      if (!good) { refused.push(raw); return []; }
+      return [{ title: String(raw.title), why: String(raw.why || ""), group: String(raw.group_title || words(raw.group)), quotes: quotes.map((q) => ({ from: units.at(q.start), to: units.at(q.end), text: clean(q.text), clause: q.clause ? String(q.clause) : "" })) }];
+    });
+    return { points: join(review.points), doubtful: join(review.doubtful), notChecked: (Array.isArray(review.not_checked) ? review.not_checked : []).map(String), refused };
+  }
+
   /* What matters most comes first. For a party, what makes it worse off goes up, then what helps it. */
   function rankChanges(changes, party = "") {
     const weight = (c) => {
@@ -486,7 +501,7 @@
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
   }
 
-  const Explorer = { GROUPS, words, isKind, isClause, isTopic, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges, rankChanges };
+  const Explorer = { GROUPS, words, isKind, isClause, isTopic, isMention, groupOf, linkName, toUnits, showValue, showDate, clean, clip, titleOf, part, kindName, load, dateDeadlines, segments, paragraphs, parseDay, isoDay, shift, anchorOf, due, compare, showFormula, matches, loadChanges, rankChanges, loadReview };
   globalThis.Explorer = Explorer;
   if (typeof module !== "undefined") module.exports = Explorer;
 }

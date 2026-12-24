@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from typing import Final
+
+from lexnext.core.model import Span
 
 from .contract import Contract, rx
 from .liability import ANY_LIMIT
@@ -44,7 +46,7 @@ def blanks(contract: Contract) -> Iterator[Point]:
     """Find places that nobody filled in."""
     text = contract.text
     # "[ ] Yes [ ] No" are boxes to tick.
-    boxes = re.search(r"\[\s*[xX]\s*\]|\[\s*\]\s*(?:Yes|No)\b", text) is not None
+    boxes = re.search(r"\[[\s_]*[xX][\s_]*\]|\[[\s_]*\]\s*(?:Yes|No)\b", text) is not None
     redacted = boxes or _REDACTED.search(text) is not None
     found = []
     for match in _BLANK.finditer(text):
@@ -63,6 +65,11 @@ def blanks(contract: Contract) -> Iterator[Point]:
         ):
             continue  # a footnote rule, or words taken out for publication
         if _FORM_LINE.search(text, max(0, match.start() - 60), match.end() + 60):
+            continue
+        box = re.fullmatch(r"\[[\s_]{0,3}\]", match[0]) is not None
+        if box and (
+            boxes or re.search(r"\b(?:check|tick)\s+(?:one|box|the)\b", lead + after, re.I)
+        ):
             continue
         if match[0].startswith("[") and not re.search(r"[A-Za-z_]", match[0]) and redacted:
             continue  # a box, or words taken out for publication
@@ -126,10 +133,14 @@ def drafting(contract: Contract) -> Iterator[Point]:
     kind = kind_of(contract)
     for item in contract.result.of_kind("finding.drafting"):
         fault = getattr(item.value, "fault", "")
-        if not getattr(item.value, "likely", False):
+        if not getattr(item.value, "likely", False) and not (
+            fault == "missing_attachment" and _said_attached(contract, item.value)
+        ):
             continue
         if fault == "broken_reference" and kind is not None and kind.name == "amendment":
             continue  # its numbers belong to the contract it changes
+        if _no_fault(contract, fault, item.start, item.evidence):
+            continue
         if fault == "missing_attachment":
             missing.append(item)
         elif fault in _FAULTS:
@@ -161,6 +172,43 @@ def drafting(contract: Contract) -> Iterator[Point]:
             quotes=tuple(_line(contract, m.start, m.end) for m in missing[:3]),
             weight=55,
         )
+
+
+def _no_fault(contract: Contract, fault: str, start: int, evidence: Sequence[Span]) -> bool:
+    """Tell a finding that is right about the words and still no fault."""
+    text = contract.text
+    if fault == "missing_attachment":
+        return re.match(r"[\w.]*-\d", text[start : start + 12]) is not None  # "Schedule K-1"
+    if fault == "duplicate_number":  # "7. A. Representations" and "7. B. Covenants"
+        return any(
+            re.match(r"\s*(?:section\s+)?[\d.]+\s+[A-Z][.)]\s", text[s : s + 30], re.I)
+            for s in (start, *(e.start for e in evidence))
+        )
+    if fault == "duplicate_definition":
+        lines = [_line(contract, s, s + 1).text for s in (start, *(e.start for e in evidence))]
+        years = [set(re.findall(r"\bAct\s+of\s+(\d{4})\b", line)) for line in lines]
+        # The same statute twice, or a rule that lets a term grow with the shares.
+        return bool(years and set.intersection(*years)) or any(
+            re.search(r"\bdeemed\s+to\s+(?:refer|include|mean)", line) for line in lines
+        )
+    return False
+
+
+def _said_attached(contract: Contract, value: object) -> bool:
+    """Tell whether any mention says "attached as Exhibit A". The finding looks at the first.
+
+    A name in capitals or at the start of a line may be the attachment itself.
+    """
+    name = str(getattr(value, "subject", ""))
+    if not name:
+        return False
+    words = r"\s+".join(map(re.escape, name.split()))
+    attached = rf"\b(?:attached|annexed)(?:\s+hereto)?(?:\s+(?:as|at|in|to))?\s+{words}\b"
+    capitals = r"\s+".join(map(re.escape, name.upper().split()))
+    title = rf"(?m:^)[^\w\n]*(?i:{words})\b|\b{capitals}\b"
+    if re.search(title, contract.text):
+        return False
+    return re.search(attached, contract.text, re.I) is not None
 
 
 def _is_this_text(contract: Contract, name: str) -> bool:
@@ -277,8 +325,17 @@ KINDS: Final = (
         ("governing law",),
     ),
     Kind(
+        "award of shares",
+        rx(
+            r"""\b(?:restricted|performance|phantom)\s+(?:stock|share|unit)s?\b|\bstock\s+(?:option
+                |unit|appreciation|award)|\bshare\s+award|\baward\s+(?:agreement|certificate)
+                |\boption\s+agreement|\bincentive\s+(?:stock|plan)|\bwarrants?\b"""
+        ),
+        (),
+    ),
+    Kind(
         "employment contract",
-        rx(r"\b(?:employment|service\s+agreement\s+with|executive|severance)\b"),
+        rx(r"\b(?:employment|service\s+agreement\s+with|executive|severance|directors?[’']?s?)\b"),
         ("governing law", "way to end it"),
     ),
     Kind(
@@ -391,6 +448,7 @@ def usual_clauses(contract: Contract, kind: Kind | None) -> tuple[list[Point], l
         if e.kind != "clause.unknown"
     }
     out = []
+    article = "An" if kind.name[0] in "aeiou" else "A"
     for name in kind.usual:
         usual = _USUAL[name]
         by_type, by_words = types & set(usual.types), usual.words.search(contract.text)
@@ -401,7 +459,7 @@ def usual_clauses(contract: Contract, kind: Kind | None) -> tuple[list[Point], l
                 check="missing_clause",
                 group="gap",
                 title=f"No {usual.name} was found.",
-                why=f"A {kind.name} usually has one. {usual.why}",
+                why=f"{article} {kind.name} usually has one. {usual.why}",
                 sure=not by_type,
                 weight=usual.weight,
             )

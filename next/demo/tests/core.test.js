@@ -288,3 +288,13 @@ test("a clause's type is a fact about the clause, not another section", () => {
   assert.equal(doc.byId.has("t2"), false);
   assert.equal(doc.refused.length, 0);
 });
+
+test("a review keeps only points whose quotes all match, in code points", () => {
+  const point = (start, text, more = {}) => ({ title: "T", why: "W", group: "one_sided", group_title: "One-sided terms", quotes: [{ start, end: start + [...text].length, text, clause: "4" }], ...more });
+  const review = { offset_unit: "codepoint", points: [point(2, "Pay"), point(3, "Pay")], doubtful: [point(0, "x", { quotes: [] })], not_checked: ["Gaps."] };
+  const { points, doubtful, notChecked, refused } = X.loadReview("😀 Pay $5", review);
+  assert.deepEqual(points, [{ title: "T", why: "W", group: "One-sided terms", quotes: [{ from: 3, to: 6, text: "Pay", clause: "4" }] }]);
+  assert.deepEqual([doubtful.length, notChecked, refused.length], [1, ["Gaps."], 1]);
+  assert.equal(X.loadReview("a", undefined), null);
+  assert.deepEqual(X.loadReview("a", { failed: "ValueError" }), { failed: true });
+});

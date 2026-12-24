@@ -28,6 +28,7 @@ _CHECKS: Final[tuple[Check, ...]] = (
     liability.one_indemnity,
     liability.own_fault,
     liability.late_interest,
+    liability.sole_remedy,
     ending.renewal,
     ending.ending_for_one,
     ending.silence,
@@ -38,6 +39,9 @@ _CHECKS: Final[tuple[Check, ...]] = (
     gaps.blanks,
     gaps.drafting,
 )
+
+NEEDS: Final = ("party", "clause", "finding.drafting", "date", "duration", "deadline")
+"""The kinds a review reads. Extracting only these takes about half the time of all."""
 
 CHECKS: Final = MappingProxyType(
     {
@@ -55,6 +59,7 @@ CHECKS: Final = MappingProxyType(
         "unlimited_liability": "liability that is said to have no limit",
         "indemnity_own_fault": "an indemnity that covers the protected side's own negligence",
         "late_interest": "interest on late payment of 18% a year or more",
+        "sole_remedy": "failures for which there is one remedy and no other",
         "renewal": "renewal without anyone doing anything",
         "silence": "silence that counts as a yes within a month",
         "claims_cut_off": "a time of two years or less after which claims are lost",
@@ -82,8 +87,9 @@ def review(
     """Point out what in a contract is worth a reader's attention.
 
     Args:
-        contract: The text or document, in English, or everything already extracted from it.
-            A result must hold every kind, because a gap is only a gap if it was looked for.
+        contract: The text or document, in English, or what was already extracted from it.
+            A result must hold every kind in :data:`NEEDS`, because a gap is only a gap if it
+            was looked for.
         skip: Names of checks to leave out. :data:`CHECKS` lists them.
         engine: The plug-ins to use. ``None`` means every installed one.
 
@@ -94,7 +100,7 @@ def review(
     result = (
         contract
         if isinstance(contract, ExtractionResult)
-        else extract(contract, locale="en", engine=engine)
+        else extract(contract, locale="en", kinds=None if engine else NEEDS, engine=engine)
     )
     read = Contract(result)
     found = [point for check in _CHECKS for point in check(read)]
