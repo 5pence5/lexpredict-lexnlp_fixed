@@ -18,7 +18,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 ## What to expect
 
-- `bearer` is empty when the text does not say who: "All invoices shall be paid in euro."
+- `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
@@ -84,15 +84,32 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 `GuessExtractor` in `plugin.py` gives the model's guesses on their own, unsure ones included, for code that weighs several sources.
 
-Version 2.0 lets the model lead. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
+The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `2.0.1+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+The version ends in the first eight signs of the model's fingerprint, such as `3.0.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+
+### Which party it falls on
+
+Contracts often do not say who has to act: "you shall", "payment shall be made", "each party". From version 3.0 a second network reads the list of parties in front of the text and says which of them each norm falls on.
+
+```python
+norm.value.parties  # ('Birch plc',)
+norm.value.parties_named  # False: the text did not name it, so it was worked out
+norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Otherwise the text's own words
+```
+
+- Where the text names one party, its words decide. Otherwise the network does.
+- "You" and "we" are the same party all through a contract, so all places where they are used are weighed together.
+- The parties come from the extractor in your registry that finds kind `party`, or else from the rules in `extractors/parties`. A party that was not found cannot be named here, so a better party reader helps.
+- `parties` is empty with the rules alone, and with a model folder that lacks the files `bearers.onnx` and `pairs.onnx`.
 
 ### Agreement with AI labels
 
 No person has checked these labels, so none of this is accuracy.
 
-35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
+**Which party.** @@PARTY@@
+
+**Norms, version 2.0.** 35 short public contracts from several countries with 1,398 labelled norms. They were kept out of all training and tuning, and scored once with the final model:
 
 | | Rules 1.7 | Model 1.7 with rules | Model 2.0 with rules |
 | --- | --: | --: | --: |
@@ -122,7 +139,8 @@ Older versions, on other contracts seen for the first time: version 1.4 with the
 
 - The rules miss a fifth to a third of norms, mostly in long sentences with unusual wording.
 - With the model, about a fifth of norms and of conditions in short public contracts are still missed, and more than half of the exemptions.
-- When the text names nobody ("payment shall be made monthly"), the actor stays empty.
+- The rules leave the actor empty when the text names nobody ("payment shall be made monthly"). The model fills it in, and is wrong about a third of the time there.
+- Norms that fall on several parties, but not on all, are the hardest for the model.
 - English only.
 - Counterparties and timing buried inside long objects are often missed.
 - "It", "such party" and similar are resolved only when the same sentence or list makes it clear.

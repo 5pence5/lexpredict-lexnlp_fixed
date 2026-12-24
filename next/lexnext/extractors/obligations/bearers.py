@@ -29,6 +29,9 @@ MOST_TOKENS: Final = 640
 LABEL_TOKENS: Final = 28
 NOTE_TOKENS: Final = 60
 SURE: Final = 0.5
+"""Every party that scores more is one that the norm falls on."""
+LEAST: Final = 0.4
+"""When none is that sure, the likeliest party is taken from this score on."""
 MARKS: Final = tuple(f"[unused{k}]" for k in range(MOST_PARTIES))
 """Signs of the tokenizer that no text uses. Each stands for one party."""
 
@@ -125,11 +128,13 @@ def _phrase(norm: Norm) -> str:
 
 
 def _choose(scores: Scores) -> list[int]:
-    """Take every party that is more likely than not, or else the likeliest one."""
+    """Take every party that is more likely than not, or else the likeliest if it is not too unsure."""
     if not scores:
         return []
-    sure = [k for k, score in sorted(scores.items()) if score > SURE]
-    return sure or [max(scores, key=lambda k: scores[k])]
+    if sure := [k for k, score in sorted(scores.items()) if score > SURE]:
+        return sure
+    best = max(scores, key=lambda k: scores[k])
+    return [best] if scores[best] >= LEAST else []
 
 
 def _mean(votes: list[Scores]) -> Scores:

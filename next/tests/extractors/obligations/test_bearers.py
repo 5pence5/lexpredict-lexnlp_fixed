@@ -53,7 +53,8 @@ def test_the_model_decides_where_nobody_is_named():
     text = "The Fee shall be paid monthly."
     assert bearers(text, paid=(0.1, 0.9)) == {"paid": (("Birch plc",), False)}
     assert bearers(text, paid=(0.7, 0.9)) == {"paid": (("Acme Ltd", "Birch plc"), False)}
-    assert bearers(text, paid=(0.2, 0.3)) == {"paid": (("Birch plc",), False)}
+    assert bearers(text, paid=(0.2, 0.45)) == {"paid": (("Birch plc",), False)}
+    assert bearers(text, paid=(0.2, 0.3)) == {"paid": None}
     assert bearers(text) == {"paid": None}
 
 
