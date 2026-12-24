@@ -109,4 +109,18 @@ F1. In the first five rows a find must touch the labelled words, in the last thr
 - **Money needs care when it is scored.** If the words must match exactly, combining seems to win by 5 points. In fact every wrong find of the rules touched the right amount and only took in different words, such as "per month".
 - **Contracting parties**, with the 4 billion parameter model Gemma 4 E4B on 35 contracts: the model alone .906, with the parties that only the rules found .859. Those both found are right 48 of 49 times, those only the model found 24 of 31.
 
-Not measured yet: contracts kept apart from all tuning, and more than two sources that each find facts.
+### Duties and rights with a better model
+
+The table at the top of this section used an older model of 32 million parameters. A newer one of 68 million changes the answer: **with a good model, a simple rule is enough.** F1, and the kind must be right:
+
+| | 138 training contracts, not seen by the model | 35 contracts kept apart, scored once |
+|---|---|---|
+| Rules alone | .727 | .701 |
+| Model alone, from 0.5 | .800 | not scored |
+| Model leads, rules confirm | .797 | .785 |
+| Combined here | .797 | .792 |
+
+- On the kept contracts that share little text with the training data, the last two rows are level (.831 and .830, whatever the kind). So use the simple merge, and fit a chooser only when no source is clearly best.
+- **The model's own score shows what to check.** On the kept contracts, 10% of finds with a score of 0.95 or more were wrong, and 42% of those below. The lower group is 19% of all finds and holds 49% of the wrong ones.
+
+Not measured yet: more than two sources that each find facts.
