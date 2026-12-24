@@ -40,6 +40,14 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
         action="store_true",
         help="Always re-download tags before verifying hashes (recommended for scheduled CI).",
     )
+    parser.add_argument(
+        "--unpublished",
+        action="append",
+        default=[],
+        metavar="TAG",
+        help="A tag that has a pinned hash but no release yet: a missing release is reported and is no failure. "
+        "Once the release exists, it is verified like the others. Can be repeated.",
+    )
     return parser.parse_args(argv)
 
 
@@ -84,6 +92,11 @@ def ensure_tag_downloaded(tag: str) -> Path:
         return get_path_from_catalog(tag)
 
 
+def is_missing_release(exc: Exception) -> bool:
+    """Whether GitHub answered that there is no such release, and not that something else went wrong."""
+    return getattr(getattr(exc, "response", None), "status_code", None) == 404
+
+
 def main(argv: Sequence[str]) -> int:
     args = parse_args(argv)
     payload = load_manifest(args.manifest)
@@ -108,6 +121,9 @@ def main(argv: Sequence[str]) -> int:
             else:
                 path = get_path_from_catalog(tag)
         except Exception as exc:
+            if tag in args.unpublished and is_missing_release(exc):
+                print(f"asset-drift: NOT PUBLISHED {tag}")
+                continue
             failures.append(f"{tag}: missing/unreadable ({exc.__class__.__name__}: {exc})")
             continue
 
