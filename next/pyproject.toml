@@ -1,4 +1,4 @@
-# The MIT package. It is independent of the AGPL package in the folder above
+# The MIT package, with one model under Apache 2.0. It is independent of the AGPL package in the folder above
 # and never imports from outside this folder.
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -10,8 +10,8 @@ version = "3.0.0.dev0"
 description = "Typed facts from legal text, each with an exact position and an honest confidence"
 readme = "README.md"
 requires-python = ">=3.13"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "MIT AND Apache-2.0"  # Apache 2.0 covers only the model in lexnext/search/model.
+license-files = ["LICENSE", "lexnext/search/model/LICENSE", "lexnext/search/model/NOTICE.md"]
 classifiers = [
   "Private :: Do Not Upload",
   "Programming Language :: Python :: 3.13",
@@ -25,6 +25,7 @@ dev = [
   "anthropic>=1.14",
   "hypothesis>=6.120",
   "jsonschema>=4.23",
+  "mcp>=2.4,<3",
   "mypy>=1.14",
   "numpy>=2.0",
   "onnx>=1.17",
@@ -40,6 +41,7 @@ dev = [
 
 [project.optional-dependencies]
 claude = ["anthropic>=1.14"]
+mcp = ["mcp>=2.4,<3"]
 models = ["numpy>=2.0", "onnxruntime>=1.20", "tokenizers>=0.21,<1"]
 pdf = ["pypdfium2>=5.0"]
 ocr = [

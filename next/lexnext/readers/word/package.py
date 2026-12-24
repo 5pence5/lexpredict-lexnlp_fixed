@@ -23,8 +23,11 @@ type Source = str | os.PathLike[str] | bytes | bytearray | memoryview | BinaryIO
 
 MAX_PART_BYTES: Final = 256 * 1024 * 1024
 MAX_TOTAL_BYTES: Final = 512 * 1024 * 1024
-MAX_TAGS: Final = 6_000_000
-"""Tags in one part. Each costs far more memory than its bytes in the file."""
+MAX_TAGS: Final = 3_000_000
+"""Tags in all parts together. Each costs far more memory than its bytes in the file, which can
+be next to none: a million empty paragraphs pack into 10 KB."""
+MAX_ATTRIBUTES: Final = 12_000_000
+"""Attributes in all parts together."""
 _METHODS: Final = frozenset({zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED})
 """The only ways to pack that Word uses. The others can unpack without a bound."""
 _CHUNK: Final = 1 << 20
@@ -64,7 +67,7 @@ class Package:
     """The parts of an open Word file."""
 
     def __init__(self, source: Source) -> None:
-        data = _read_source(source)
+        data = read_source(source)
         if data[:8] == _OLE_MAGIC:
             if "EncryptedPackage".encode("utf-16-le") in data:
                 raise WordReadError("word.encrypted", "the file is protected by a password")
@@ -77,6 +80,8 @@ class Package:
             raise WordReadError("word.not_a_zip", "the file is not a .docx file") from error
         self._names = {_part_key(info.filename): info for info in self._zip.infolist()}
         self._budget = MAX_TOTAL_BYTES
+        self._tags = MAX_TAGS
+        self._attributes = MAX_ATTRIBUTES
         self._links: dict[str, list[Relationship]] = {}
         self.has_damaged_links = False
         """Whether the links of some part could not be read, so that content may be missing."""
@@ -129,7 +134,12 @@ class Package:
 
     def xml(self, name: str) -> ET.Element:
         """Parse a part. Tags and attributes get short prefixes such as ``w_``."""
-        return parse_xml(self.read(name))
+        data = self.read(name)
+        self._tags -= data.count(b"<")
+        self._attributes -= data.count(b"=")
+        if self._tags < 0 or self._attributes < 0:
+            raise WordReadError("word.too_large", "the file holds too many elements")
+        return parse_xml(data)
 
     def relationships(self, part: str) -> list[Relationship]:
         """Return the relationships of a part. The empty name means the whole file."""
@@ -164,8 +174,6 @@ class Package:
 
 def parse_xml(data: bytes) -> ET.Element:
     """Parse XML that may be hostile."""
-    if data.count(b"<") > MAX_TAGS:
-        raise WordReadError("word.too_large", "the file holds too many elements")
     _refuse_doctype(data)
     try:
         root = ET.fromstring(data)  # noqa: S314 - declarations were refused above
@@ -226,7 +234,8 @@ def _part_key(name: str) -> str:
     return name.replace("\\", "/").lstrip("/").lower()
 
 
-def _read_source(source: Source) -> bytes:
+def read_source(source: Source) -> bytes:
+    """Return the bytes of the file."""
     if isinstance(source, bytes | bytearray | memoryview):
         return bytes(source)
     if isinstance(source, str | os.PathLike):

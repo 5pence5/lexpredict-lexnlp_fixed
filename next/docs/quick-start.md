@@ -22,7 +22,7 @@ Windows (PowerShell):
 
 ## 2. Read a contract
 
-Give it a Word (.docx), PDF or text file:
+Give it a Word (.docx), PDF, web page (.html) or text file:
 
     lexnext your-contract.docx --format summary
 
@@ -31,6 +31,14 @@ No contract at hand? Save [this made-up one](../examples/supply-agreement.txt) a
 <!-- output of the command -->
 ```console
 $ lexnext supply-agreement.txt --locale en-GB --format summary
+At a glance
+       Title: SUPPLY AGREEMENT
+  6.1  Governing law: England and Wales
+  5.1  Ends: 31 March 2030
+         “This Agreement starts on 1 April 2027 and ends on 31 March 2030.”
+  5.2  Ending it without a reason: any side may, with 90 days of notice
+  5.3  Passing it on: only with consent, for the Supplier
+
 Parties
   (1)  Harbour Mills Limited (Supplier), number 01234567
   (2)  Northgate Bakeries plc (Buyer)
@@ -68,12 +76,23 @@ Not obliged, or liability limited
 Laws and cases named
   4.2  Unfair Contract Terms Act 1977
 
-Worth checking
-  1.3  Schedule 1 is referred to but is not included in this document.
+Worth a closer look
+  4.1  Only Supplier’s liability is limited. No limit was found for the other side, so its liability
+       may have no ceiling.
+  5.3  Only Supplier may not pass the contract on without consent. No such limit was found for the
+       other side, so Supplier could find itself dealing with someone it did not choose.
+  1.3  Not in this text: Schedule 1. The contract relies on it. Ask for it if it was not sent. It
+       may hold terms.
+  Rules found these, and some will be wrong. It is no legal advice, and a short list does not mean
+  that the contract is fine.
+
+Drafting that may be wrong
   6.2  Clause 7.4 does not exist in this document.
 ```
 
 The number in front of a line is its clause. Where a sentence binds two people or holds a list, a line names who, then what they do, then the conditions in brackets. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
+
+"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. Below the end, the renewal and the notice for it stand the contract's own words, so that you can check them at once: these are the lines that cost most when they are wrong. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
 
 **Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 
@@ -140,6 +159,19 @@ A final test ran once, on 31 contracts that had been kept back. **AI wrote the l
 
 So check parties, time limits and duties in the text. [Optional models](models.md) find more of these three.
 
+"At a glance" was tried once on 89 other contracts from US filings, which nobody had worked on. Half were picked because they speak of renewal. **Here too AI wrote the answers and no person has checked them.**
+
+| | Contracts that say it | Right | Partly | Wrong | Missed | Shown, but the contract says nothing |
+|---|--:|--:|--:|--:|--:|--:|
+| Title | 89 | 57 | 21 | 1 | 10 | 0 |
+| Governing law | 65 | 59 | 3 | 0 | 3 | 0 |
+| When it ends | 56 | 28 | 1 | 5 | 22 | 1 |
+| Whether it renews | 26 | 16 | 5 | 0 | 5 | 4 |
+| How long before the end to give notice | 17 | 11 | 0 | 2 | 4 | 2 |
+| Last day to give that notice | 10 | 5 | 0 | 1 | 4 | 1 |
+
+"Partly" is a title cut short, or a detail that is missing or wrong, such as the length of a renewal. The end is the line to look up yourself: two contracts in five that state an end show none here. **Never rely on the last day for notice without reading the clause.**
+
 ## If something goes wrong
 
 | Message | What to do |
@@ -154,6 +186,8 @@ So check parties, time limits and duties in the text. [Optional models](models.m
 
 ## Where next
 
-- [Worked examples](examples.md): who must do what, due dates, liability caps, two versions compared.
-- [Recipes](recipes.md): short answers to common tasks.
+- **Many contracts?** `python -m lexnext.portfolio contracts/ -o contracts.xlsx` puts a folder in [one spreadsheet](../lexnext/portfolio/README.md), with a calendar of what is due.
+- **Questions in plain words?** [Let Claude read them](assistants.md) on your computer.
+- [Everything you can do](README.md), on one page.
+- [Worked examples](examples.md) for Python: who must do what, due dates, liability caps, two versions compared.
 - [Coming from LexNLP 2.x](migrating-from-2.md)

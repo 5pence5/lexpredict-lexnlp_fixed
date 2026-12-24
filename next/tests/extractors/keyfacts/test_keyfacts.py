@@ -12,12 +12,18 @@ from lexnext.core.api import load_plugins
 from lexnext.extractors.keyfacts import (
     AssignmentValue,
     AuditValue,
+    ChangeOfControlValue,
     EndValue,
     ExclusivityValue,
+    FirstRefusalValue,
+    InsuranceValue,
     KeyFactsExtractor,
     LawValue,
     LiabilityExclusion,
+    NoChallengeValue,
     NonCompeteValue,
+    NonSolicitValue,
+    OwnershipValue,
     RenewalValue,
     TerminationValue,
 )
@@ -146,9 +152,46 @@ def test_law_of_a_company_is_not_the_contracts() -> None:
         (
             "This Agreement shall commence on May 1, 2020 and end on the second "
             "(2nd) anniversary of that date.",
-            EndValue("length", length=years(2)),
+            EndValue("date", DateValue(2022, 5, 1), years(2), DateValue(2020, 5, 1)),
         ),
         ("This Agreement shall expire upon completion of the Project.", EndValue("event")),
+        (
+            "This Amendment shall terminate automatically upon the end of the Supply Contract.",
+            EndValue("event"),
+        ),
+        ("This Agreement shall be terminated upon the completion of the Works.", EndValue("event")),
+        (
+            "Once Birch has received the last shipment, this Agreement is no longer in force.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement shall remain in force through the end of the Purchase Term, "
+            "or until earlier terminated.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement shall remain effective unless terminated under Article 6.",
+            EndValue("open"),
+        ),
+        ("The rights under this Agreement shall continue in perpetuity.", EndValue("open")),
+        (
+            "The Landlord leases the Premises to the Tenant for a term of five (5) years, "
+            "commencing on August 1, 2021, and ending on July 31, 2026.",
+            EndValue("date", DateValue(2026, 7, 31)),
+        ),
+        (
+            "This Sublease shall expire at 11:59 p.m. on March 30, 2024.",
+            EndValue("date", DateValue(2024, 3, 30)),
+        ),
+        (
+            "The Term commenced on July 1, 2021 and ends on June 30, 2024.",
+            EndValue("date", DateValue(2024, 6, 30)),
+        ),
+        (
+            "Your employment shall commence on the date of the Closing and shall continue "
+            "for a period of three (3) years.",
+            EndValue("length", length=years(3)),
+        ),
     ],
 )
 def test_end(text: str, value: EndValue) -> None:
@@ -162,10 +205,105 @@ def test_end(text: str, value: EndValue) -> None:
         "The insurance policy shall remain in force until December 31, 2024.",
         "This Agreement shall terminate if the closing has not taken place by May 1, 2024.",
         "Invoices are payable within thirty (30) days during the term of this Agreement.",
+        "The Warrants shall be the same, except that the expiration date shall be June 30, 2025.",
+        "The Support Agreement shall be amended to provide that the Court shall have entered "
+        "the Order no later than October 13, 2022.",
+        "This Agreement shall be terminated upon written notice.",
+        "This Agreement shall terminate automatically upon the Executive's death.",
+        "All obligations are due and payable in full on December 31, 2025.",
     ],
 )
 def test_not_the_end(text: str) -> None:
     assert find(text, "contract.end") == []
+
+
+MADE = "This Agreement is made on 1 March 2021 between Alder Ltd and Birch Ltd.\n\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "This MOU shall remain in effect until May 13, 2027.",
+            EndValue("date", DateValue(2027, 5, 13)),
+        ),
+        ("This MOU shall remain in effect until cancelled by either side.", EndValue("open")),
+        (
+            "This MOU shall continue, with any changes, unless it is terminated under clause 30.",
+            EndValue("open"),
+        ),
+        (
+            "Alder leases the premises to Birch, commencing on August 1, 2021, and ending on "
+            "July 31, 2026.",
+            EndValue("date", DateValue(2026, 7, 31)),
+        ),
+        (
+            "This Agreement shall terminate on the earlier of the closing and April 30, 2023.",
+            EndValue("date", DateValue(2023, 4, 30)),
+        ),
+        (
+            "The term of the Lease is hereby extended through November 15, 2024.",
+            EndValue("date", DateValue(2024, 11, 15)),
+        ),
+        (
+            "All obligations of the Company contained herein shall continue during the period "
+            "that the Director serves the Company.",
+            EndValue("event"),
+        ),
+        (
+            "This Agreement will be automatically terminated in the event that no closing occurs.",
+            EndValue("event"),
+        ),
+        ("This Agreement shall expire on ____________.", EndValue("blank")),
+        (
+            "The term of this Agreement is one (1) year, unless ended earlier as set forth herein "
+            "or in accordance with the terms of the Main Agreement.",
+            EndValue("date", DateValue(2022, 2, 28), years(1), DateValue(2021, 3, 1)),
+        ),
+    ],
+)
+def test_more_ways_to_end(text: str, value: EndValue) -> None:
+    assert one(MADE + text, "contract.end").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The plan will describe the services to be given until the work is complete.",
+        "Birch may elect for the Term to be extended to December 31, 2024.",
+        "The shares vest if earnings are positive in the period beginning January 1, 2021, "
+        "and ending December 31, 2023.",
+        "This Agreement shall be terminated in the event that a party is in breach.",
+        "Sections 11 and 18 of the Management Agreement shall survive indefinitely.",
+    ],
+)
+def test_no_end_of_this_contract(text: str) -> None:
+    assert find(MADE + text, "contract.end") == []
+
+
+def test_a_day_that_is_the_start_is_not_the_end() -> None:
+    text = (
+        "The term of this Lease will be five (5) years commencing on the date of the permit but "
+        "no later than June 1, 2024 (“Commencement Date”)."
+    )
+    assert one(MADE + text, "contract.end").value.date != DateValue(2024, 6, 1)
+
+
+def test_a_loan_ends_when_it_falls_due() -> None:
+    text = (
+        "PROMISSORY NOTE\n\nThe Borrower owes this Note to the Lender under the Loan Agreement."
+        "\n\nAll obligations are due and payable in full on December 31, 2025."
+    )
+    assert one(text, "contract.end").value == EndValue("date", DateValue(2025, 12, 31))
+
+
+def test_the_start_can_be_the_date_above() -> None:
+    text = (
+        "This Agreement is made on 1 March 2021 between Alder Ltd and Birch Ltd.\n\n"
+        "The term of this Agreement shall commence on the first date set forth above, "
+        "and last for one (1) year."
+    )
+    assert one(text, "contract.end").value.start == DateValue(2021, 3, 1)
 
 
 @pytest.mark.parametrize(
@@ -181,6 +319,20 @@ def test_not_the_end(text: str) -> None:
         ),
         ("The Term may be extended with the unanimous consent of all members.", ("agreed", None)),
         ("This Agreement shall not be renewed.", ("none", None)),
+        (
+            "The Term may be automatically extended for further periods of one (1) year, if "
+            "neither party objects.",
+            ("automatic", years(1)),
+        ),
+        (
+            "The Buyer shall have the option of renewing this Agreement for one (1) year.",
+            ("optional", years(1)),
+        ),
+        (
+            "This Agreement ends in May, subject to any extension of the Term agreed in writing "
+            "by the parties.",
+            ("agreed", None),
+        ),
     ],
 )
 def test_renewal(text: str, value: tuple[str, DurationValue | None]) -> None:
@@ -189,9 +341,27 @@ def test_renewal(text: str, value: tuple[str, DurationValue | None]) -> None:
     assert (found.how, found.length) == value
 
 
-def test_other_things_that_renew() -> None:
-    text = "Alder shall renew the insurance policy required by this Agreement each year."
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall renew the insurance policy required by this Agreement each year.",
+        "WHEREAS, the Agreement may be extended if counsel agrees in writing;",
+        "It is an Event of Default if Birch, having the option to renew this Lease, pays late.",
+    ],
+)
+def test_other_things_that_renew(text: str) -> None:
     assert find(text, "contract.renewal") == []
+
+
+def test_last_day_to_ask_for_a_renewal() -> None:
+    text = (
+        "This Lease ends on July 31, 2025. The Tenant may renew this Lease for one (1) year. "
+        "The Tenant shall exercise the renewal option no later than nine (9) months prior to "
+        "the expiration of the initial term."
+    )
+    notice = one(text, "contract.renewal_notice")
+    assert notice.attribute("last_day_to_renew") == "2024-10-31"
+    assert notice.attribute("last_day") is None
 
 
 def test_notice_to_end_at_any_time_is_not_a_renewal_notice() -> None:
@@ -201,6 +371,33 @@ def test_notice_to_end_at_any_time_is_not_a_renewal_notice() -> None:
     )
     assert find(text, "contract.renewal")
     assert find(text, "contract.renewal_notice") == []
+
+
+@pytest.mark.parametrize(
+    "window",
+    [
+        "In the period beginning thirty (30) days prior to the end of the term, Birch may renew "
+        "this Agreement.",
+        "Birch may renew this Agreement by notice given no earlier than ninety (90) days before "
+        "the end of the term.",
+    ],
+)
+def test_the_first_day_to_ask_is_not_the_last(window: str) -> None:
+    assert find(window, "contract.renewal")
+    assert find(window, "contract.renewal_notice") == []
+
+
+@pytest.mark.parametrize(
+    "window",
+    [
+        "not more than ninety (90) days and not less than thirty (30) days",
+        "not less than thirty (30) nor more than ninety (90) days",
+        "not less than thirty (30) days nor more than ninety (90) days",
+    ],
+)
+def test_both_ends_of_the_time_to_ask(window: str) -> None:
+    text = f"Birch may renew this Agreement by notice given {window} before the end of the term."
+    assert one(text, "contract.renewal_notice").value == days(30)
 
 
 def test_only_what_is_asked_for() -> None:
@@ -220,6 +417,12 @@ def _needs(registry: Registry) -> None:
     registry.add_value("keyfacts.exclusivity", ExclusivityValue)
     registry.add_value("keyfacts.non_compete", NonCompeteValue)
     registry.add_value("keyfacts.audit", AuditValue)
+    registry.add_value("keyfacts.insurance", InsuranceValue)
+    registry.add_value("keyfacts.ownership", OwnershipValue)
+    registry.add_value("keyfacts.first_refusal", FirstRefusalValue)
+    registry.add_value("keyfacts.non_solicit", NonSolicitValue)
+    registry.add_value("keyfacts.change_of_control", ChangeOfControlValue)
+    registry.add_value("keyfacts.no_challenge", NoChallengeValue)
 
 
 def test_plugin_rules() -> None:
@@ -235,6 +438,12 @@ def test_speed() -> None:
         setup=_needs,
         extra=[
             "this agreement ",
+            "at the election not to extend the ",
+            "the period of a b, ",
+            "terminated, the merger of the ",
+            "This Agreement is terminated by a change in control of the ",
+            "amended, modified, ",
+            "unless a b c, ",
             "the initial term ",
             "unless subject to ",
             "renew successive ",
@@ -242,6 +451,7 @@ def test_speed() -> None:
             "AGREEMENT AND ",
             "until the end of the ",
             "effective upon the ",
+            "S-K",
             "assign transfer or ",
             "this agreement may be ",
             "may terminate, ",
@@ -260,6 +470,29 @@ def test_speed() -> None:
             "records available for ",
             "access to ",
             "once per ",
+            "shall not sell or ",
+            "shall not engage ",
+            "shall not directly ",
+            "may conduct ",
+            "shall have access to ",
+            "shall maintain insurance ",
+            "insurance policy shall ",
+            "hereby assigns all inventions ",
+            "inventions shall be ",
+            "execute assignments of patents ",
+            "shall first offer ",
+            "prior to offering third party ",
+            "shall not solicit ",
+            "neither induce nor hire ",
+            "warrants for a period of ",
+            "warranty ",
+            "change of control ",
+            "sale of all or substantially all ",
+            "control of the ",
+            "shall not contest ",
+            "shall not challenge the validity ",
+            "agrees not to bring ",
+            "releases all ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
@@ -497,3 +730,365 @@ def test_audit(text: str, value: AuditValue) -> None:
 )
 def test_not_an_audit_right(text: str) -> None:
     assert find(text, "contract.audit") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Each party shall maintain commercial general liability insurance and workers' "
+            "compensation insurance during the Term.",
+            InsuranceValue("both", ("general_liability", "workers_compensation")),
+        ),
+        (
+            "Birch shall carry product liability insurance of at least $1,000,000 per occurrence "
+            "and shall name Alder as an additional insured.",
+            InsuranceValue("one", ("product_liability",), additional_insured=True),
+        ),
+        (
+            "Such insurance policy shall provide for thirty days' notice of cancellation.",
+            InsuranceValue("one"),
+        ),
+    ],
+)
+def test_insurance(text: str, value: InsuranceValue) -> None:
+    [cover] = find(text, "contract.insurance")
+    assert cover.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall provide health insurance to the Executive.",
+        "The deposits of the Bank are insured by the FDIC and will remain so.",
+        "Birch shall be entitled to the insurance proceeds paid for the damaged goods.",
+        "Alder complies with the Health Insurance Portability and Accountability Act.",
+    ],
+)
+def test_not_a_duty_to_insure(text: str) -> None:
+    assert find(text, "contract.insurance") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch hereby assigns to Alder all right, title and interest in the Inventions.",
+            OwnershipValue("assigned", "one"),
+        ),
+        (
+            "Birch shall assign to Alder all patents on improvements that it develops.",
+            OwnershipValue("promised", "one"),
+        ),
+        (
+            "The Deliverables shall be deemed works made for hire for Alder.",
+            OwnershipValue("for_hire", "one"),
+        ),
+        (
+            "All inventions made under this Agreement shall be the exclusive property of Alder.",
+            OwnershipValue("owned", "one"),
+        ),
+        (
+            "Inventions made by both teams shall be jointly owned by Alder and Birch.",
+            OwnershipValue("owned", "both"),
+        ),
+    ],
+)
+def test_who_owns_what_is_made(text: str, value: OwnershipValue) -> None:
+    [owner] = find(text, "contract.ip_ownership")
+    assert owner.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Nothing in this Agreement shall transfer to Birch any patent or trademark.",
+        "Alder retains all rights in its trademarks.",
+        "Birch shall not assign this Agreement or any licence of the software.",
+        "The Services shall not be deemed a work for hire.",
+        "Alder shall transfer the know-how to Birch in ten days.",
+    ],
+)
+def test_nothing_changes_hands(text: str) -> None:
+    assert find(text, "contract.ip_ownership") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch shall have a right of first refusal to buy the Shares, which it may use within "
+            "thirty (30) days after the notice.",
+            FirstRefusalValue("refusal", days(30)),
+        ),
+        (
+            "Alder grants Birch a right of first negotiation for any new product.",
+            FirstRefusalValue("negotiation"),
+        ),
+        (
+            "Before Alder offers the territory to any third party, it shall offer it to Birch.",
+            FirstRefusalValue("offer"),
+        ),
+        (
+            "Alder shall offer Birch the first opportunity to sell any new product.",
+            FirstRefusalValue("offer"),
+        ),
+        (
+            "Birch shall have the right to match any offer that Alder receives.",
+            FirstRefusalValue("match"),
+        ),
+    ],
+)
+def test_first_refusal(text: str, value: FirstRefusalValue) -> None:
+    [right] = find(text, "contract.first_refusal")
+    assert right.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The Shares are free of any lien, option or right of first refusal.",
+        "Alder shall have the first right, but not the obligation, to prosecute the patents.",
+        "This Agreement supersedes all prior negotiations between the parties to it.",
+        "Section 12 Right of First Refusal",
+    ],
+)
+def test_no_first_refusal(text: str) -> None:
+    assert find(text, "contract.first_refusal") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "During the Term and for a period of one (1) year thereafter, neither party shall "
+            "solicit or hire any employee of the other party.",
+            NonSolicitValue(("staff",), "both", after_end=True, length=years(1)),
+        ),
+        (
+            "During the Term, Birch shall not solicit any customer of Alder.",
+            NonSolicitValue(("customers",), "one"),
+        ),
+        (
+            "Birch shall not induce any employee to leave Alder, or solicit any client of Alder.",
+            NonSolicitValue(("staff", "customers"), "one"),
+        ),
+    ],
+)
+def test_non_solicit(text: str, value: NonSolicitValue) -> None:
+    [ban] = find(text, "contract.non_solicit")
+    assert ban.value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This Section shall not prevent Alder from soliciting employees by general advertising.",
+        "Birch shall not solicit proxies from the shareholders or officers of Alder.",
+        "Birch shall not employ any person who has been convicted of fraud.",
+        "Birch shall solicit orders from customers in the Territory.",
+    ],
+)
+def test_not_a_non_solicit(text: str) -> None:
+    assert find(text, "contract.non_solicit") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Alder warrants that the Products will be free from defects in materials for a period "
+            "of one (1) year from delivery.",
+            years(1),
+        ),
+        ("The warranty period for the Software is ninety (90) days.", days(90)),
+    ],
+)
+def test_warranty_period(text: str, value: DurationValue) -> None:
+    [lasts] = find(text, "contract.warranty_period")
+    assert lasts.value == value
+    assert [part.role for part in lasts.parts] == ["time"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The representations and warranties shall survive the Closing for a period of two years.",
+        "Alder may terminate this Agreement if a breach of warranty is not cured within 30 days.",
+        "Alder warrants that the Products will conform to the Specifications.",
+        "The warrants to purchase shares may be exercised for a period of five years.",
+    ],
+)
+def test_not_a_warranty_period(text: str) -> None:
+    assert find(text, "contract.warranty_period") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch may terminate this Agreement on thirty days notice if Alder undergoes a "
+            "Change of Control.",
+            ChangeOfControlValue("ends", "one"),
+        ),
+        (
+            "A change of control of Alder shall be deemed an assignment of this Agreement.",
+            ChangeOfControlValue("transfer", "one"),
+        ),
+        (
+            "Either party may assign this Agreement in a change of control without the consent "
+            "of the other.",
+            ChangeOfControlValue("allowed", "both"),
+        ),
+        (
+            "Alder shall notify Birch within ten days of any change in ownership of Alder.",
+            ChangeOfControlValue("notice", "one"),
+        ),
+        (
+            "Birch may terminate this Agreement if Alder sells all or substantially all of its "
+            "assets.",
+            ChangeOfControlValue("ends", "one"),
+        ),
+    ],
+)
+def test_change_of_control(text: str, value: ChangeOfControlValue) -> None:
+    assert one(text, "contract.change_of_control").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall change the control system of the plant and test it within thirty days.",
+        "Alder may assign this Agreement in a merger without the consent of Birch.",
+        # only the name of a paper, or the end of something else
+        "Alder and Birch end their earlier Change in Control Severance Agreement on this day.",
+        "This letter terminates by itself if the Merger Agreement is terminated under its terms.",
+        "The Consultant receives 1,000 shares on closing of the Merger unless terminated earlier.",
+    ],
+)
+def test_no_change_of_control(text: str) -> None:
+    assert find(text, "contract.change_of_control") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Alder shall not, during the term of this Agreement or after its termination, contest "
+            "the validity of the Marks.",
+            NoChallengeValue("contest", "one", after_end=True),
+        ),
+        (
+            "Neither party shall challenge the other's ownership of its trademarks.",
+            NoChallengeValue("contest", "both"),
+        ),
+        (
+            "Alder agrees not to bring any claim or suit against Birch about the patents.",
+            NoChallengeValue("sue", "one"),
+        ),
+        (
+            "Alder hereby releases and discharges Birch from any and all claims about the work.",
+            NoChallengeValue("release", "one"),
+        ),
+    ],
+)
+def test_no_challenge(text: str, value: NoChallengeValue) -> None:
+    assert one(text, "contract.no_challenge").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder has the right but not the obligation to bring an action against any infringer.",
+        "The invalidity of one provision shall not affect or impair the rights under the others.",
+        "The parties waive all rights to a trial by jury for all claims under this Agreement.",
+    ],
+)
+def test_nothing_is_given_up(text: str) -> None:
+    assert find(text, "contract.no_challenge") == []
+
+
+DATED = "This Agreement is dated as of June 2, 2006 between Alder Limited and Birch Inc.\n\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "how", "count", "unit"),
+    [
+        (
+            "Unless otherwise terminated, the Agreement shall be automatically renewed for "
+            "additional one year terms.",
+            "automatic",
+            1,
+            "year",
+        ),
+        (
+            "After the Initial Term, this Agreement shall, unless ended under Section 9, continue "
+            "in force and be automatically extended for three (3) successive five (5)-year terms.",
+            "automatic",
+            5,
+            "year",
+        ),
+        (
+            "Upon the end of the Term, this Agreement shall continue in effect for an additional "
+            'term of six (6) months ("Renewal Term").',
+            "automatic",
+            6,
+            "month",
+        ),
+        (
+            "The Tenant has an option for one five (5) year renewal of this Lease.",
+            "optional",
+            5,
+            "year",
+        ),
+    ],
+)
+def test_more_renewals(text: str, how: str, count: int, unit: str) -> None:
+    value = one(DATED + text, "contract.renewal").value
+    assert isinstance(value, RenewalValue)
+    assert (value.how, value.length) == (how, DurationValue(Decimal(count), unit))
+
+
+def test_a_choice_not_to_extend_is_no_option() -> None:
+    text = (
+        "Thereafter, the Term shall be continued on an at-will basis unless either party gives "
+        "notice of its election not to extend the Term at least thirty (30) days prior to the date "
+        "on which such extension would otherwise become effective."
+    )
+    value = one(DATED + text, "contract.renewal").value
+    assert isinstance(value, RenewalValue)
+    assert value.how == "automatic"
+    assert one(DATED + text, "contract.renewal_notice").value == DurationValue(Decimal(30), "day")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This Agreement may be amended, modified, renewed or extended only by a signed paper.",
+        "Headings in no way define, extend, limit or decide the scope of this Agreement.",
+    ],
+)
+def test_changes_are_no_renewal(text: str) -> None:
+    assert find(DATED + text, "contract.renewal") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "day"),
+    [
+        (
+            'The period during which services are provided (the "Consulting Period") shall '
+            "commence on June 1, 2006 and continue for three consecutive twelve (12)-month terms.",
+            DateValue(2009, 5, 31),
+        ),
+        ("(l) Extended Expiration Date: April 30, 2018.", DateValue(2018, 4, 30)),
+    ],
+)
+def test_more_ends(text: str, day: DateValue) -> None:
+    value = one(DATED + text, "contract.end").value
+    assert isinstance(value, EndValue)
+    assert value.date == day
+
+
+def test_an_amended_agreement_with_a_date_has_not_ended() -> None:
+    text = "This Amendment is an amendment to the December 15, 2010 Merchant Agreement."
+    assert find(DATED + text, "contract.end") == []

@@ -17,8 +17,8 @@ from .ai_reader import PROMPT_VERSION, read_parties
 from .extract import extract_parties
 from .records import Party, PartyKind, PartyResult
 
-VERSION: Final = "1.1.0"
-_MODEL_VERSION: Final = "1.1.1"
+VERSION: Final = "1.1.2"
+_MODEL_VERSION: Final = "1.1.3"
 REFERS_TO: Final = "mention.refers_to"
 
 
@@ -127,11 +127,12 @@ class ModelPartyExtractor(PartyExtractor):
         PartyExtractor.spec, id="parties.model", version=f"{_MODEL_VERSION}+prompt.{PROMPT_VERSION}"
     )
 
-    def __init__(self, model: Model) -> None:
+    def __init__(self, model: Model, *, trained: bool = False) -> None:
         self._model: Final = model
+        self._trained: Final = trained
 
     def _read(self, text: str) -> PartyResult:
-        return read_parties(text, model=self._model)
+        return read_parties(text, model=self._model, trained=self._trained)
 
 
 def _rule_of(party: Party) -> str:
@@ -179,7 +180,10 @@ def register(registry: Registry) -> None:
     registry.add(PartyExtractor())
 
 
-def register_with_model(registry: Registry, model: Model) -> None:
-    """Add the reader that asks a model, in the place of the usual extractor."""
+def register_with_model(registry: Registry, model: Model, *, trained: bool = False) -> None:
+    """Add the reader that asks a model, in the place of the usual extractor.
+
+    Set ``trained`` when it is the small party model. See :func:`.read_parties`.
+    """
     registry.add_value("party.record", PartyRecord)
-    registry.add(ModelPartyExtractor(model))
+    registry.add(ModelPartyExtractor(model, trained=trained))

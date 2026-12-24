@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import pairwise
 
 from .legal_forms import ENTITY_TYPE_RE, FORM_RE, GOVERNMENT_RE, strip_form
@@ -145,6 +146,7 @@ def _labels(text: str, start: int, end: int) -> list[tuple[str, int, int]]:
     return out
 
 
+@lru_cache(2)
 def find_region(text: str) -> tuple[int, int] | None:
     """Find the passage that introduces the parties."""
     best: tuple[float, int, int] | None = None

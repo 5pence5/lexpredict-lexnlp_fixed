@@ -3,7 +3,6 @@
 """Every check on invented wording: once where it must speak, and where it must keep quiet."""
 
 import json
-import time
 
 import pytest
 
@@ -11,6 +10,7 @@ from lexnext import extract
 from lexnext.review import CHECKS, GROUPS, NEEDS, review, to_markdown
 from lexnext.review.__main__ import main
 from lexnext.review.conflicts import read_words
+from tests.clock import least_seconds
 
 HEAD = (
     "SUPPLY AGREEMENT\n\n"
@@ -374,6 +374,248 @@ def test_missing_clauses_only_in_a_contract_that_should_have_them():
     assert "No governing law was found." not in {p.title for p in complete}
 
 
+EMPLOYED = (
+    "EMPLOYMENT AGREEMENT\n\n"
+    'This Agreement is made on 3 March 2025 between Alder Mills Limited (the "Company") and '
+    'Robin Vale (the "Executive").\n\n'
+    "1. The Company may terminate the Executive’s employment at any time without cause.\n\n"
+)
+
+
+@pytest.mark.parametrize(
+    "leaving",
+    [
+        "The Executive may resign on 90 days’ notice.",
+        "The Executive may end this Agreement without Good Reason on 90 days’ notice.",
+        "On a voluntary resignation no bonus is due.",
+    ],
+)
+def test_an_employee_who_may_resign_can_leave_too(leaving):
+    assert review(EMPLOYED).of("termination_one_sided")
+    assert not review(f"{EMPLOYED}2. {leaving}\n").of("termination_one_sided")
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "Both you and the Supplier may terminate this Agreement at any time for any reason.",
+        "The Supplier may terminate this Agreement at any time, with “Cause”.",
+        "This Agreement gives no right to continued employment, nor does it limit the right of "
+        "the Supplier to terminate the employment of the Buyer at any time.",
+    ],
+)
+def test_not_a_right_that_only_one_side_has(clause):
+    assert not found(clause, "termination_one_sided")
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "The Buyer may meet its withholding liability with goods having a value equal to such "
+        "withholding liability, and its liability shall be limited to that amount.",
+        "The Supplier shall not be liable for the Buyer’s delivery costs that exceed $5,000.",
+    ],
+)
+def test_a_tax_or_a_share_of_costs_is_no_limit_on_liability(clause):
+    assert not found(clause, "limit_one_sided")
+
+
+def test_an_attachment_of_another_document_is_not_missing():
+    assert found("Notice is given in the form attached as Exhibit A.", "missing_attachment")
+    clause = "Notice is given in the form attached as Exhibit A to the Debenture."
+    assert not found(clause, "missing_attachment")
+
+
+def test_running_text_is_not_a_title():
+    filler = "The holder keeps the shares in good order. " * 200
+    running = "service conditions and the other terms set forth in this Award\nAgreement apply.\n"
+    assert not review(f"Dear Robin\n\n{running}{filler}").of("missing_clause")
+    form = "Form of Nonstatutory Stock Option\n\nThe holder may purchase on these terms\n"
+    assert not review(form + filler).of("missing_clause")
+    assert review(f"SERVICES AGREEMENT\n\n{filler}").of("missing_clause")
+
+
+@pytest.mark.parametrize(
+    ("check", "clause", "title"),
+    [
+        (
+            "exclusivity",
+            "The Buyer shall not purchase flour from any source other than the Supplier.",
+            "Buyer must buy from one source only.",
+        ),
+        (
+            "exclusivity",
+            "The Supplier agrees not to grant the right to sell the Goods to anyone other than "
+            "the Buyer.",
+            "Supplier may not deal with others on this subject.",
+        ),
+        (
+            "exclusivity",
+            "The Supplier hereby appoints the Buyer as its exclusive distributor of the Goods.",
+            "Buyer gets an exclusive right.",
+        ),
+        (
+            "competing",
+            "During the term, the Buyer shall not sell any product that competes with the Goods.",
+            "Buyer must accept limits on competing or working with competitors.",
+        ),
+        (
+            "audit_unlimited",
+            "The Supplier may inspect the books and records of the Buyer.",
+            "Supplier may inspect records, and no notice or limit was found.",
+        ),
+        (
+            "insurance",
+            "The Supplier shall maintain general liability insurance and product liability "
+            "insurance of $1,000,000.",
+            "Supplier must hold insurance (general liability, product liability).",
+        ),
+        (
+            "work_ownership",
+            "All inventions made by the Supplier under this Agreement shall be the sole property "
+            "of the Buyer.",
+            "What Supplier makes under this contract belongs to Buyer.",
+        ),
+        (
+            "work_ownership",
+            "The Supplier agrees that all Work Product shall be the sole property of the Buyer.",
+            "New work under this contract belongs to Buyer.",
+        ),
+    ],
+)
+def test_what_a_side_ties_itself_to(check, clause, title):
+    (point,) = found(clause, check)
+    assert (point.title, point.sure) == (title, True)
+
+
+@pytest.mark.parametrize(
+    ("check", "clause"),
+    [
+        (
+            "exclusivity",
+            "The Buyer shall not make any contract with any other person that is inconsistent "
+            "with this Agreement.",
+        ),
+        (
+            "exclusivity",
+            "The Supplier shall have the exclusive right to defend and settle any claim.",
+        ),
+        ("exclusivity", "The Supplier grants the Buyer a non-exclusive licence to sell the Goods."),
+        (
+            "competing",
+            "The Supplier agrees to sell the Goods, including but not limited to flour, and to "
+            "provide competitive and timely delivery.",
+        ),
+        (
+            "audit_unlimited",
+            "The Supplier may inspect the books and records of the Buyer on ten days’ notice.",
+        ),
+        (
+            "audit_unlimited",
+            "The Supplier may inspect the books and records of the Buyer. Such inspections may "
+            "take place no more than once a year.",
+        ),
+        (
+            "insurance",
+            "Each party shall maintain general liability insurance of $1,000,000.",
+        ),
+        (
+            "work_ownership",
+            "All inventions made by the Supplier shall be the sole property of the Supplier.",
+        ),
+        (
+            "work_ownership",
+            "The Supplier hereby assigns to the Buyer all inventions based on the Buyer’s designs, "
+            "and the Buyer hereby assigns to the Supplier all inventions based on the Supplier’s "
+            "designs.",
+        ),
+    ],
+)
+def test_ties_that_are_not_worth_a_point(check, clause):
+    assert not found(clause, check)
+
+
+def test_a_sale_to_any_third_party_is_only_perhaps_exclusive():
+    clause = "The Buyer shall not offer or distribute the Goods to any third party."
+    assert all(not point.sure for point in found(clause, "exclusivity"))
+
+
+def test_a_result_without_the_newer_facts_still_works():
+    kinds = {k for k in NEEDS if not k.startswith("contract.")}
+    text = f"{HEAD}1. The Buyer shall not purchase flour from any source other than the Supplier.\n"
+    assert not review(extract(text, locale="en", kinds=kinds)).of("exclusivity")
+
+
+@pytest.mark.parametrize(
+    ("check", "clause"),
+    [
+        (
+            "termination_one_sided",
+            "The Buyer may terminate this Agreement at any time on the basis that the estimate is "
+            "too high.",
+        ),
+        (
+            "termination_one_sided",
+            "The Buyer may terminate this Agreement at any time on 30 days’ notice.\n\n2. The "
+            "Supplier shall give the Buyer written notice of the termination 60 days before.",
+        ),
+        (
+            "limit_one_sided",
+            "The Buyer shall not be liable to pay any sum which exceeds the approved budget.",
+        ),
+        (
+            "indemnity_own_fault",
+            "The Buyer releases every claim, with any right to be indemnified, even if caused by "
+            "the negligence of any Released Person.",
+        ),
+        (
+            "missing_attachment",
+            "The Supplier shall follow Annexes 4.1 and 4.2 of Handling Public Stock (as amended).",
+        ),
+        ("blank_reference", "The forms are below.\n\nAppendix ___: Form of Order"),
+        ("blanks", "The rules say “a record of any order, invoice [ ], or other paper” of sale."),
+        (
+            "work_ownership",
+            "The Buyer shall not own any inventions created by the Supplier under this Agreement.",
+        ),
+        (
+            "insurance",
+            "The Buyer will provide the Supplier with coverage under its general liability "
+            "insurance.",
+        ),
+    ],
+)
+def test_faults_seen_in_the_fourth_run(check, clause):
+    assert not [p for p in found(clause, check) if p.sure]
+
+
+def test_a_renewal_that_happens_once():
+    text = "This Agreement shall automatically renew for an additional period of two (2) years."
+    (point,) = found(text, "renewal")
+    assert point.title == "Renews by itself once, for 2 years."
+
+
+def test_two_lengths_in_one_sentence_leave_the_time_open():
+    (point,) = found(
+        "If the Buyer does not reply within ten (10) days of the first copy, or within five "
+        "(5) days of a second copy, the Buyer shall be deemed to have accepted the goods.",
+        "silence",
+    )
+    assert point.title == "Missing a deadline counts as acceptance."
+
+
+def test_the_same_rate_twice_is_one_point():
+    clause = "Any overdue sum bears interest at the rate of 20% per annum."
+    assert len(found(f"{clause}\n\n2. {clause}", "late_interest")) == 1
+
+
+def test_the_sale_of_a_company_and_a_job_are_no_trade_contracts():
+    sale = HEAD.replace("SUPPLY AGREEMENT", "MEMBERSHIP INTEREST PURCHASE AGREEMENT")
+    assert review(sale).kind == "sale of a company or assets"
+    job = HEAD.replace("SUPPLY AGREEMENT", "SERVICE AGREEMENT").replace("Supplier", "Executive")
+    assert review(job).kind == "employment contract"
+
+
 def test_says_what_was_not_checked():
     short = review(HEAD + "1. The Supplier shall deliver.\n")
     assert not short.of("missing_clause")
@@ -438,12 +680,7 @@ def test_text_cut_off_anywhere():
 def test_repetitive_text_is_not_slow(unit):
     def seconds(size):
         result = extract((HEAD + unit * (size // len(unit)))[:size], locale="en")
-        best = float("inf")
-        for _ in range(3):
-            begin = time.perf_counter()
-            review(result)
-            best = min(best, time.perf_counter() - begin)
-        return best
+        return least_seconds(lambda: review(result))
 
     seconds(2_000)
     small, large = seconds(8_000), seconds(32_000)
@@ -454,7 +691,7 @@ def test_markdown_shows_everything_and_hides_nothing_as_markup():
     text = HEAD + "1. The *Buyer* shall pay <b>sixty</b> (30) sixty (30) days after delivery.\n"
     page = to_markdown(review(text), "a_b.txt")
     assert page.startswith("# Worth a look: a\\_b.txt\n")
-    assert "\\<b\\>" in page
+    assert "&lt;b\\>" in page
     assert "no legal advice" in page
     assert "Nothing was found" in to_markdown(review("Hello."))
 

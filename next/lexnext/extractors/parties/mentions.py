@@ -7,6 +7,8 @@ from __future__ import annotations
 import re
 from itertools import pairwise
 
+from lexnext.scanning import Scanner, has_words
+
 from .introduction import Draft
 from .legal_forms import FORM_RE, ORG_WORDS, strip_form
 from .names import BLANK_RE, has_form
@@ -14,7 +16,7 @@ from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
 
-_DEFINED = re.compile(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
+_DEFINED = Scanner(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
 _AFTER_OK = frozenset(
     [
         "shall",
@@ -123,15 +125,19 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
             continue
-        pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")
-        hits = [
-            m
-            for m in pattern.finditer(text, draft.end)
-            if not text[max(0, m.start() - 80) : m.start()].rstrip().endswith("http://")
-        ]
+        hits = []
+        if has_words(text, option.split()):
+            pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")
+            hits = [
+                m
+                for m in pattern.finditer(text, draft.end)
+                if not text[max(0, m.start() - 80) : m.start()].rstrip().endswith("http://")
+            ]
         if not hits:
             alternatives = [option.title(), option.upper()]
             for other in alternatives:
+                if not has_words(text, other.split()):
+                    continue
                 hits = list(
                     re.finditer(rf"(?<![\w.@/]){_flex(other)}(?![\w@]|\.\w)", text[draft.end :])
                 )
@@ -210,9 +216,9 @@ def find_mentions(
     surfaces: dict[str, tuple[set[str], MentionKind, bool]] = {}
 
     def add(form: str, party: str, kind: MentionKind, role: bool) -> None:
-        if len(form) < 2:
+        key = re.sub(r"\s+", " ", form).strip()
+        if len(key) < 2:
             return
-        key = re.sub(r"\s+", " ", form)
         entry = surfaces.setdefault(key, (set(), kind, role))
         entry[0].add(party)
 
@@ -249,7 +255,9 @@ def find_mentions(
                 add(alias.text.upper(), party, "short_name", False)
     if not surfaces:
         return []
-    order = sorted(surfaces, key=len, reverse=True)
+    order = [s for s in sorted(surfaces, key=len, reverse=True) if has_words(text, s.split())]
+    if not order:
+        return []
     pattern = re.compile(
         rf"(?<![\w@/])(?<!\w[.\-])(?:{'|'.join(_flex(s) for s in order)})(?!\w)(?!\.(?:com|net|org)\b)(?![\-@]\w)"
     )

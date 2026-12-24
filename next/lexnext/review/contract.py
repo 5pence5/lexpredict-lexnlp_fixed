@@ -47,6 +47,11 @@ _AND_ONE_MORE: Final = re.compile(
 _ONE_BEFORE: Final = re.compile(r"\b[A-Z][\w’'.-]+\s+(?:and|or|nor|and/or)\s+(?:the\s+)?$")
 
 
+_ASIDE: Final = re.compile(
+    r"""\s*(?:\([^()]{0,120}\)\s*)?[“”"')]*\s*(?:,[^.;]{0,160},\s*)?(?:(?:also|further|hereby|expressly|and\s+its\s+affiliates)\s+)?"""
+)
+
+
 _NAME_LAST: Final = re.compile(r"(?:^|[\s,(])[A-Z][a-z]{2,}(?:['’]s?)?\s*$")
 
 
@@ -200,6 +205,11 @@ class Contract:
         """The parties that were found."""
         return self.who.ids
 
+    def _named(self, start: int, end: int) -> list[tuple[int, int, str]]:
+        """Return the names in a range. A document that was taken for a party is nobody."""
+        named = self.who.named_in(start, end)
+        return [n for n in named if self.name(n[2]).casefold() not in _DOCUMENTS]
+
     def meant(self, start: int, end: int) -> frozenset[str]:
         """Return the parties a range names. ``EVERYONE`` is in it when it means them all.
 
@@ -207,7 +217,7 @@ class Contract:
         """
         if start >= end:
             return frozenset()
-        found = {party for _, _, party in self.who.named_in(start, end)}
+        found = {party for _, _, party in self._named(start, end)}
         if _EVERYONE.search(self.text, start, end):
             found.add(EVERYONE)
         return frozenset(found)
@@ -217,7 +227,7 @@ class Contract:
 
         Several joined names, as in "neither the Buyer nor the Seller", are all returned.
         """
-        named = self.who.named_in(start, end)
+        named = self._named(start, end)
         shared = _EVERYONE.search(self.text, start, end)
         if not named or (shared and shared.start() <= named[0][0]):
             return frozenset({EVERYONE}) if shared else frozenset()
@@ -225,13 +235,28 @@ class Contract:
 
     def last_meant(self, start: int, end: int) -> frozenset[str]:
         """Return who is named last in a range: the likely subject of the verb after it."""
-        named = self.who.named_in(start, end)
+        named = self._named(start, end)
         shared = list(_EVERYONE.finditer(self.text, start, end))
         if not named or (shared and shared[-1].end() >= named[-1][1]):
             return frozenset({EVERYONE}) if shared else frozenset()
         if _NAME_LAST.search(self.text[max(named[-1][1], end - 60) : end]):
             return frozenset()  # someone else comes right before the verb
         return self._joined(named, len(named) - 1, -1)
+
+    def subject_of(self, start: int, verb: int) -> str | None:
+        """Return the one party right before a verb, ``EVERYONE``, or ``None`` when unclear.
+
+        Stricter than :meth:`last_meant`: only an aside may stand between the name and the verb.
+        """
+        who = self.last_meant(start, verb)
+        if len(who) != 1:
+            return None
+        party = next(iter(who))
+        if party != EVERYONE:
+            between = self.text[self._named(start, verb)[-1][1] : verb]
+            if not _ASIDE.fullmatch(between):
+                return None
+        return party
 
     def _joined(self, named: Sequence[tuple[int, int, str]], at: int, step: int) -> frozenset[str]:
         out = {named[at][2]}
@@ -252,4 +277,5 @@ class Contract:
         return frozenset(out)
 
 
+_DOCUMENTS: Final = frozenset({"agreement", "contract", "merger", "plan", "employment agreement"})
 _ATTACHMENT: Final = re.compile(r"(?:schedule|exhibit|annex|appendix|attachment)\b", re.I)

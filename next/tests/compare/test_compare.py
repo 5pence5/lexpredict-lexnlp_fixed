@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -25,6 +26,7 @@ from lexnext import (
 from lexnext.compare import Comparison, compare
 from lexnext.compare.__main__ import main
 from lexnext.compare.report import to_html, to_markdown
+from tests.clock import least_seconds
 
 HEAD = 'This Agreement is made between Acme Limited ("Supplier") and Beta Limited ("Customer").\n\n'
 OLD = (
@@ -331,9 +333,7 @@ def test_cost_grows_with_length_not_its_square() -> None:
 
     def cost(size: int) -> float:
         text = contract(size)
-        start = time.perf_counter()
-        compare(text, text.replace("days", "weeks"))
-        return time.perf_counter() - start
+        return least_seconds(lambda: compare(text, text.replace("days", "weeks")))
 
     cost(50)
     assert cost(800) < 12 * cost(200) + 0.5
@@ -782,3 +782,19 @@ def test_long_lists_of_harmless_differences_are_folded() -> None:
         for at in (1, 2)
     )
     assert "<summary>Renumbered (9)</summary>" in to_html(compare(old, new))
+
+
+@pytest.mark.parametrize("unit", [".", ". ", "\t", "\t ", "1.", "A\n", "a\n"])
+def test_long_rows_of_one_mark_stay_quick(unit: str) -> None:
+    row = "1. Term " + unit * (20_000 // len(unit)) + " x"
+    begin = time.perf_counter()
+    compare(row, "2. Fees " + row, template=False)
+    assert time.perf_counter() - begin < 10
+
+
+def test_a_report_shows_the_words_of_a_contract_and_never_runs_them() -> None:
+    old = "1. Fee. The Buyer shall pay $5 to the Seller."
+    new = "1. Fee. The Buyer shall pay $9 <img src=x> ![a](http://x.test/) to the Seller."
+    report = to_markdown(compare(old, new))
+    assert "<" not in report
+    assert not re.search(r"(?<!\\)\]\(", report)  # "\\](" makes no link

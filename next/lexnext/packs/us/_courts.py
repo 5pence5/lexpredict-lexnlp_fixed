@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import re
 
+from lexnext.scanning import Scanner
+
 from ._data import Court, court_key, courts
 from ._ref import Ref
 
-_ANCHOR = re.compile(r"\b(?:Courts?|COURTS?|Chancery|CHANCERY)\b")
+_ANCHOR = Scanner(r"\b(?:Courts?|COURTS?|Chancery|CHANCERY)\b")
 _TOKEN = re.compile(r"[^\s,;()“”\"]+,?")
 _GENERIC = frozenset(
     [

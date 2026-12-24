@@ -47,9 +47,28 @@ COLUMNS: Final = (
         "The last day of the first term. The page Dates counts on through renewals.",
     ),
     Column("renewal", "Renewal", 30, "Whether and for how long it is renewed."),
-    Column("notice", "Notice to stop renewal", 24, "How long before the end notice must be given."),
+    Column(
+        "notice",
+        "Notice about renewal",
+        26,
+        "How long before the end to stop a renewal, or to ask.",
+    ),
     Column("exit", "Ending it without a reason", 32, "Who may end it early, and the notice."),
     Column("law", "Governing law", 22, "The law that governs the contract."),
+    Column("assignment", "Passing it on", 30, "Whether it can be passed to somebody else."),
+    Column("exclusivity", "Exclusivity", 26, "Promises that somebody will be the only one."),
+    Column("compete", "Ban on competing", 26, "Whom a ban binds, and for how long."),
+    Column("control", "New owner", 28, "What happens when a party is sold or gets a new owner."),
+    Column("audit", "Audit rights", 30, "Who may look at the other's records or premises."),
+    Column("excluded", "Losses not covered", 34, "Types of loss that nobody can claim."),
+    Column("insurance", "Insurance", 34, "Who must hold insurance, and of which types."),
+    Column("ownership", "Who owns the work", 28, "Whether inventions and works pass to somebody."),
+    Column("refusal", "First refusal", 26, "A right to be asked before anybody else."),
+    Column("solicit", "Ban on poaching", 32, "Who may not hire away staff or take customers."),
+    Column(
+        "warranty", "Warranty period", 18, "How long goods, software or work are under warranty."
+    ),
+    Column("challenge", "Promise not to sue", 30, "Not to contest rights or sue, or a release."),
     Column("payment", "Time to pay", 34, "When invoices or fees must be paid."),
     Column("cap", "Limit on liability", 34, "The most a party can have to pay."),
     Column("largest", "Largest amount", 17, "The largest sum of money, leaving out insurance."),
@@ -103,6 +122,23 @@ class KeyDate:
 
 
 @dataclass(frozen=True, slots=True)
+class Finding:
+    """One risk or gap that is worth a person's attention."""
+
+    check: str
+    """The name of the check, one of ``lexnext.review.CHECKS``."""
+    group: str
+    what: str
+    why: str
+    sure: bool
+    """False when it may well be nothing."""
+    weight: int = 0
+    """What to read first, from 0 to 100. It is no probability."""
+    sources: tuple[Source, ...] = ()
+    """Empty when the point is that something is missing."""
+
+
+@dataclass(frozen=True, slots=True)
 class Row:
     """Everything read from one file."""
 
@@ -115,6 +151,8 @@ class Row:
     """What went wrong, or what may be missing."""
     same_as: str | None = None
     """An earlier file with exactly the same content."""
+    findings: tuple[Finding, ...] | None = None
+    """Risks and gaps, the most important first. ``None`` when nobody looked for them."""
 
     def cell(self, key: str) -> Cell:
         """Return the cell of a column, which is empty for a file that was not read."""
@@ -138,6 +176,7 @@ def row_to_json(row: Row) -> dict[str, Any]:
         "dates": [_pack(item) for item in row.dates],
         "problems": list(row.problems),
         "same_as": row.same_as,
+        "findings": None if row.findings is None else [_pack(item) for item in row.findings],
     }
 
 
@@ -152,10 +191,11 @@ def row_from_json(data: Mapping[str, Any]) -> Row:
         dates=tuple(_key_date(value) for value in data["dates"]),
         problems=tuple(map(_text, data["problems"])),
         same_as=data["same_as"],
+        findings=None if data["findings"] is None else tuple(map(_finding, data["findings"])),
     )
 
 
-def _pack(item: Cell | KeyDate | Source) -> dict[str, Any]:
+def _pack(item: Cell | KeyDate | Source | Finding) -> dict[str, Any]:
     packed: dict[str, Any] = {}
     for entry in fields(item):
         value = getattr(item, entry.name)
@@ -210,12 +250,25 @@ def _key_date(data: Mapping[str, Any]) -> KeyDate:
     )
 
 
+def _finding(data: Mapping[str, Any]) -> Finding:
+    return Finding(
+        check=_text(data["check"]),
+        group=_text(data["group"]),
+        what=_text(data["what"]),
+        why=_text(data.get("why", "")),
+        sure=bool(data["sure"]),
+        weight=int(data["weight"]),
+        sources=tuple(map(_source, data.get("sources", ()))),
+    )
+
+
 __all__ = [
     "COLUMNS",
     "COLUMN_KEYS",
     "STATES",
     "Cell",
     "Column",
+    "Finding",
     "KeyDate",
     "Row",
     "RowStatus",

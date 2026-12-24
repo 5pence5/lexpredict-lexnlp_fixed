@@ -34,6 +34,8 @@ Word does not store the number of an automatically numbered clause. The reader w
 | Links, form fields, blanks to fill in | Annotations `link`, `control`, `placeholder` |
 | Hidden text | Annotation `hidden`. It is not in the text |
 | Bold, italic, underline | Annotations `emphasis.bold`, `emphasis.italic`, `emphasis.underline` |
+| Underlined twice | `emphasis.double_underline`, as well as `emphasis.underline` |
+| Struck out by hand | `emphasis.strike`. The words **stay in the text**, so an extractor reads them as if they still applied. The issue `word.struck_text` says that there are some |
 
 ## Tracked changes
 
@@ -80,6 +82,19 @@ Each difference between the two texts was traced back in 1,305 files with tracke
 A file that cannot be read raises `WordReadError`, whose `code` says why: `word.old_format` for `.doc`, `word.encrypted`, `word.damaged`, `word.too_large` and others. Smaller problems do not stop the reading. They are listed in `document.issues`.
 
 Files may come from strangers. The reader limits size and depth, refuses XML entities, and never follows an address in the file.
+
+Each file is read in a process of its own, which is stopped when it takes too long or needs too much memory. The error then has the code `word.too_slow` or `word.crashed`. This is a safeguard against files that use up the computer, not a sandbox.
+
+```python
+from lexnext.readers.word import Limits, read_docx
+
+read_docx("contract.docx", limits=Limits(seconds=30, memory=1_000_000_000))
+read_docx("ours.docx", limits=None)  # in this process, for files that you trust
+```
+
+The defaults are 120 seconds and 2 GB. The memory limit works on Linux only. The largest of 36 real government contracts and forms has 1.3 million characters: it took 4 seconds and fitted in 400 MB. The process costs about 0.12 seconds a file, so 34 smaller files took 5.3 seconds and not 1.3. `read_versions` takes the same `limits`, for both versions together.
+
+The issue `word.unseen_text` means that some text in the body is white on white or tiny. It may be there to mislead a program, so look at it before you trust the results. Only what a piece of text itself says about its colour and size is checked. A colour that comes from a style, white text in a table, and text behind a picture are not.
 
 ## Limits
 

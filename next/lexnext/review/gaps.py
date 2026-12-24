@@ -75,6 +75,8 @@ def blanks(contract: Contract) -> Iterator[Point]:
             continue  # a box, or words taken out for publication
         if len(re.findall(r"[A-Za-z]{2,}", lead + after)) < 5:
             continue  # a ruled line, a table or a signature
+        if box and lead.rfind("“") > lead.rfind("”"):
+            continue  # a word left out of a quotation
         if _END_MATTER.search(text[max(0, match.start() - 500) : match.start()]):
             continue
         found.append(match)
@@ -174,14 +176,40 @@ def drafting(contract: Contract) -> Iterator[Point]:
         )
 
 
+_OF_A_RULE: Final = rx(
+    r"[^.;]{0,20}(?:\.\d+[^.;]{0,30})?\bof\s+(?:Regulation\s+\w|(?:the\s+)?\d+\s+[CU]\.)"
+)
+_OF_A_BOOK: Final = re.compile(
+    r"""(?:[A-Z][a-z]+\s+)?[\w.]*\w(?:(?:,|\s+and|\s+or)\s+[\w.]*\w){0,4}\s+of\s+
+        (?!(?:Attachment|Schedule|Exhibit|Annex|Appendix|Agreement|Contract|Part|Section)\b)
+        [A-Z][a-z]+\s+[A-Z][a-z]+""",
+    re.X,
+)
+""""Annexes 4.10 and 4.11 of Managing Public Money": another publication."""
+
+
 def _no_fault(contract: Contract, fault: str, start: int, evidence: Sequence[Span]) -> bool:
     """Tell a finding that is right about the words and still no fault."""
     text = contract.text
+    if fault == "broken_reference":  # "sections 215.2(e)(1) and (m) of Regulation O"
+        return _OF_A_RULE.match(text, start) is not None
+    if fault == "blank_reference":  # "Appendix ___: Form of Release" is the heading of a form
+        return re.match(r"\w+\s*_+\s*:", text[start : start + 60]) is not None
     if fault == "missing_attachment":
+        if _OF_A_BOOK.match(text, start):
+            return True
+        if re.match(
+            r"(?:\w+\s+)?\w+\s+(?:to|of)\s+the\s+(?!Agreement\b|Contract\b)[A-Z]",
+            text[start : start + 60],
+        ):
+            return True  # "Exhibit A to the Debenture" belongs to another document
         return re.match(r"[\w.]*-\d", text[start : start + 12]) is not None  # "Schedule K-1"
     if fault == "duplicate_number":  # "7. A. Representations" and "7. B. Covenants"
+        # "2. Processing 1. Details" and "7. Authority. 9. Insolvency" are lists within lists, or
+        # columns that were read across.
         return any(
             re.match(r"\s*(?:section\s+)?[\d.]+\s+[A-Z][.)]\s", text[s : s + 30], re.I)
+            or re.match(r"\s*\d+\.\s+(?:[A-Z][\w&’'-]*\.?\s+){1,5}\d+\.\s", text[s : s + 100])
             for s in (start, *(e.start for e in evidence))
         )
     if fault == "duplicate_definition":
@@ -189,7 +217,8 @@ def _no_fault(contract: Contract, fault: str, start: int, evidence: Sequence[Spa
         years = [set(re.findall(r"\bAct\s+of\s+(\d{4})\b", line)) for line in lines]
         # The same statute twice, or a rule that lets a term grow with the shares.
         return bool(years and set.intersection(*years)) or any(
-            re.search(r"\bdeemed\s+to\s+(?:refer|include|mean)", line) for line in lines
+            re.search(r"\bdeemed\s+(?:to\s+(?:refer|include|mean)|(?:an?\s+)?[“\"])", line)
+            for line in lines
         )
     return False
 
@@ -350,7 +379,7 @@ KINDS: Final = (
     Kind(
         "sale of a company or assets",
         rx(
-            r"\b(?:merger|share\s+(?:purchase|sale)|stock\s+purchase|asset\s+purchase"
+            r"\b(?:merger|share\s+(?:purchase|sale)|(?:stock|securities|unit|interests?)\s+purchase|asset\s+purchase"
             r"|purchase\s+and\s+sale|subscription|acquisition)\b"
         ),
         ("governing law",),
@@ -391,14 +420,27 @@ def kind_of(contract: Contract) -> Kind | None:
     for line in _titles(contract.text):
         for kind in KINDS:
             if kind.title.search(line):
-                return kind
+                job = kind.name == "commercial contract" and _A_JOB.search(contract.text[:3000])
+                return next(k for k in KINDS if k.name == "employment contract") if job else kind
     return None
+
+
+_A_JOB: Final = rx(r"\(\s*(?:the\s+)?[“\"](?:the\s+)?(?:executive|employee)[”\"]")
 
 
 _TITLE: Final = rx(
     r"\b(?:agreement|contract|lease|licen[cs]e|deed|note|guaranty|guarantee|terms"
-    r"|undertaking|amendment|addendum|memorandum|statement\s+of\s+work|order)\b"
+    r"|undertaking|option|award|warrant|amendment|addendum|memorandum|statement\s+of\s+work|order)\b"
 )
+
+
+def _looks_like_a_title(line: str) -> bool:
+    """Tell a title from a line of running text that has the word "Agreement" in it."""
+    long = re.findall(r"[^\W\d_]{4,}", line)
+    small = sum(word[0].islower() for word in long)
+    if line[0].islower() or line[-1] in ",;":
+        return False
+    return small == 0 or (len(long) <= 5 and line[0].isupper() and line[-1].isalpha())
 
 
 def _titles(text: str) -> Iterator[str]:
@@ -408,6 +450,7 @@ def _titles(text: str) -> Iterator[str]:
         if (
             _TITLE.search(line)
             and len(line) <= 90
+            and _looks_like_a_title(line)
             and not re.search(r"\b(?:this|dated|between)\b.{20}", line, re.I)
         ):
             alone = len(line.split()) <= 2

@@ -19,6 +19,7 @@ from decimal import Decimal, InvalidOperation
 from math import log
 from typing import Final, cast
 
+from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .facts import Unit
 from .look import Look
@@ -66,6 +67,12 @@ class Quote:
 
 
 NEXT_SENTENCE: Final = "next_sentence"
+ANY_BREACH: Final = "any_breach"
+MAYBE_ANY_BREACH: Final = "maybe_any_breach"
+LATE_PAYMENT: Final = "late_payment"
+NAMES_DUTY: Final = "names_duty"
+MAYBE_NAMES_DUTY: Final = "maybe_names_duty"
+_SAID: Final = frozenset({NEXT_SENTENCE, ANY_BREACH, LATE_PAYMENT, NAMES_DUTY})
 PASSAGE: Final = "passage"
 _READ: Final = 8  # passages for a model to read, besides the links the rules made
 
@@ -96,9 +103,11 @@ class Consequence:
     def stated(self) -> bool:
         """Whether to show this as what follows, and not only as a passage to check.
 
-        True when a model confirmed it, or when the next sentence says "failure to do so".
+        True when a model confirmed it, when the next sentence says "failure to do so", or
+        when a clause covers any breach by this party, or any late payment, or tells of a
+        failure that fits this duty.
         """
-        return self.confirmed is True or (self.confirmed is None and self.rule == NEXT_SENTENCE)
+        return self.confirmed is True or (self.confirmed is None and self.rule in _SAID)
 
 
 @dataclass(frozen=True, slots=True)
@@ -498,11 +507,14 @@ def _match(
     look = look or Look(graph)
     if breach:
         remedies = _with_next_sentence(graph, duty, remedies, look)
+        remedies = _with_named(graph, duty, remedies)
     if confirm and breach:
         remedies = _read_by_model(graph, duty, remedies, look, confirm)
+    if breach:
+        remedies = _with_any_breach(graph, duty, remedies)
     order = {"duty": 0, "clause": 1, "agreement": 2}
     remedies.sort(key=lambda c: (order.get(c.scope, 3), -c.confidence))
-    lost = breach and not any(c.stated for c in remedies)
+    lost = breach and not any(c.stated and c.scope != "agreement" for c in remedies)
     shown = [c.quote.span for c in remedies]
     places = look.after_failure(duty) if lost else []
     places = [p for p in places if not any(p[0].overlaps(s) for s in shown)]
@@ -541,6 +553,88 @@ def _with_next_sentence(
     return [*remedies, fact]
 
 
+def _with_named(graph: ContractGraph, duty: Node, remedies: list[Consequence]) -> list[Consequence]:
+    """Add the clauses that tell of a failure of this very duty.
+
+    Contracts hold many sums, and words such as "if payment is not made" rarely say which one,
+    so a clause about money unpaid is only offered to check.
+    """
+    out = list(remedies)
+    doc = duty.spans[0].doc
+    home = f"doc:{doc}"
+    for data in graph.node(home).attrs.get("named_remedies", ()) if home in graph else ():
+        if duty.id not in data["duties"]:
+            continue
+        span, trigger = Span(doc, *data["place"]), Span(doc, *data["trigger"])
+        same = _same_remedy(out, span, trigger)
+        rule = MAYBE_NAMES_DUTY if data["how"] == "unpaid" else NAMES_DUTY
+        for i in same:
+            if rule == NAMES_DUTY and not out[i].stated:
+                out[i] = replace(out[i], rule=rule, certain=True)
+        if not same:
+            label = _innermost(graph, trigger)
+            quote, why = _quote(graph, span, label), _quote(graph, trigger, label)
+            score = float(data["score"])
+            out.append(Consequence("", "duty", (), (), (), quote, (why,), rule, score))
+    return out
+
+
+def _same_remedy(known: list[Consequence], span: Span, trigger: Span) -> list[int]:
+    """Return which known remedies come from the same words."""
+    return [
+        i for i, c in enumerate(known)
+        if c.quote.span.overlaps(span)
+        and (c.quote.span.overlaps(trigger) or any(q.span.overlaps(trigger) for q in c.why))
+    ]  # fmt: skip
+
+
+def _with_any_breach(
+    graph: ContractGraph, duty: Node, remedies: list[Consequence]
+) -> list[Consequence]:
+    """Add the clauses that cover any breach by the party who owes this duty.
+
+    A model is not asked about these: it reads one pair of passages at a time, and turns
+    most of them down because the remedy does not name the duty.
+    """
+    own = duty.spans[0]
+    place = duty.attrs.get("action")
+    said = graph.quote(own)
+    act = graph.documents[own.doc][place[0] : place[1]] if place else said
+    bearers = [e.target for e in graph.out(duty.id, "bound")]
+    out = list(remedies)
+    home = f"doc:{own.doc}"
+    for data in graph.node(home).attrs.get("remedies", ()) if home in graph else ():
+        remedy = from_data(data)
+        covers = remedy.covers((own.start, own.end), str(duty.attrs["kind"]), bearers, said, act)
+        if covers is False:
+            continue
+        span = Span(own.doc, remedy.start, remedy.end)
+        trigger = Span(own.doc, *remedy.trigger)
+        rule = LATE_PAYMENT if remedy.late else ANY_BREACH if covers else MAYBE_ANY_BREACH
+        same = _same_remedy(out, span, trigger)
+        for i in same:
+            if covers and not out[i].stated:
+                out[i] = replace(out[i], rule=rule, certain=True, confirmed=None)
+        if not same:
+            label = _innermost(graph, trigger)
+            scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
+            out.append(
+                Consequence(
+                    "", scope, (), (), (),
+                    _quote(graph, span, label), (_quote(graph, trigger, label),), rule,
+                    0.7 if covers else 0.4, bool(covers),
+                )
+            )  # fmt: skip
+    return out
+
+
+def _innermost(graph: ContractGraph, span: Span) -> str | None:
+    """Return the label of the smallest clause around a passage."""
+    around = [n for n in graph.nodes("clause") if n.spans and n.spans[0].contains(span)]
+    best = min(around, key=lambda n: n.spans[0].end - n.spans[0].start, default=None)
+    return best.label if best else None
+
+
 def _confirmed(
     graph: ContractGraph, duty: Node, item: Consequence, confirm: Confirm
 ) -> Consequence:
@@ -556,6 +650,11 @@ def _read_by_model(
     The rules miss most remedies, so a passage counts as one when the model says so.
     """
     out = [_confirmed(graph, duty, c, confirm) for c in remedies]
+    # A model that was asked and did not say leaves a likely link in doubt.
+    out = [
+        replace(c, rule=MAYBE_NAMES_DUTY) if c.rule == NAMES_DUTY and c.confirmed is None else c
+        for c in out
+    ]
     for span, label in look.after_failure(duty, _READ):
         if any(c.quote.span.overlaps(span) for c in out):
             continue

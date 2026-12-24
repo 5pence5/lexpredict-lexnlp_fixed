@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from lexnext import extract, summarize
+from lexnext.review import review
 
 TEXT = """This Agreement is made on 1 March 2027 between:
 (1) Harbour Mills Limited, company number 01234567 (the "Supplier"); and
@@ -36,7 +37,7 @@ def test_overview_of_a_contract():
     ]
     for section in summary.sections:
         for line in section.lines:
-            assert line.source in result.extractions
+            assert line.source in (*result.extractions, *review(result))
 
 
 def test_items_of_a_list_are_told_apart():
@@ -90,3 +91,187 @@ def test_only_what_was_asked_for():
     # A subject that was not asked for is left out, and nothing breaks.
     summary = summarize(extract(TEXT, locale="en-GB", kinds=["money"]))
     assert [s.title for s in summary.sections] == ["Money"]
+
+
+KEY_FACTS = """LICENCE AGREEMENT
+
+This Agreement is made on 15 March 2027 between Alder Limited (the "Licensor") and Birch plc
+(the "Customer").
+
+1. Term
+1.1 This Agreement starts on 15 March 2027 and continues for three years. It renews automatically
+for successive periods of one year unless either party gives notice of non-renewal at least 90 days
+before the end of the then-current term.
+1.2 Either party may terminate this Agreement without cause by giving 60 days' written notice.
+2. General
+2.1 Neither party may assign this Agreement without the prior written consent of the other party.
+2.2 Neither party shall be liable for any indirect or consequential loss or for loss of profits.
+2.3 This Agreement is governed by the laws of England and Wales.
+2.4 The Licensor grants the Customer an exclusive licence to use the Software in Ireland.
+2.5 The Customer shall not compete with the Licensor for two years after the end of this Agreement.
+2.6 The Licensor may audit the Customer's books and records once a year on 10 days' notice.
+"""
+
+
+def test_key_facts_come_first():
+    summary = summarize(extract(KEY_FACTS, locale="en-GB"))
+    assert summary.sections[0].title == "At a glance"
+    found = dict(text.split(": ", 1) for _, text in lines(summary, "At a glance"))
+    assert found["Title"] == "LICENCE AGREEMENT"
+    assert found["Governing law"] == "England and Wales"
+    assert found["Ends"].startswith("14 March 2030, counted as 3 years from 15 March 2027")
+    assert found["Renews"] == "by itself, unless somebody stops it, for 1 year each time"
+    assert found["Notice against renewal"].startswith("90 days before the end, so by ")
+    assert found["Ending it without a reason"] == "any side may, with 60 days of notice"
+    assert found["Passing it on"] == "only with consent, for every side"
+    assert found["Exclusive"] == "somebody gets an exclusive right or role"
+    assert found["Ban on competing"] == "binds the Customer, for 2 years after the end"
+    assert (
+        found["Right to inspect"]
+        == "records, for the Licensor, with 10 days of notice, once a year"
+    )
+    assert "consequential" in found["Losses that cannot be claimed"]
+    assert "Governing law" not in summary.not_found
+
+
+def test_missing_key_facts_are_named():
+    summary = summarize(extract("The Buyer shall pay £500.", locale="en-GB"))
+    assert {"Governing law", "When it ends"} <= set(summary.not_found)
+
+
+def test_review_points_are_shown_whole_with_a_warning():
+    result = extract(KEY_FACTS + "2.7 The Customer shall follow Schedule 4.\n", locale="en-GB")
+    summary = summarize(result)
+    section = summary.section("Worth a closer look")
+    expected = review(result).points
+    assert [line.source for line in section.lines] == list(expected)
+    assert "no legal advice" in section.note
+    text = " ".join(summary.to_text(width=60).split())
+    for point in expected:
+        assert f"{point.title} {' '.join(point.why.split())}" in text
+
+
+def test_drafting_faults_that_a_review_leaves_out_stay():
+    text = KEY_FACTS + '2.7 "Widget" means a small part.\n'
+    result = extract(text, locale="en-GB")
+    shown = {
+        line.source.id
+        for s in summarize(result).sections
+        for line in s.lines
+        if s.title == "Drafting that may be wrong"
+    }
+    unused = {e.id for e in result.of_kind("finding") if e.value.fault == "unused_term"}
+    assert unused
+    assert unused <= shown
+
+
+def test_no_review_without_the_kinds_it_reads():
+    # With clauses not looked for, a review would call them missing.
+    result = extract(KEY_FACTS, locale="en-GB", kinds=["finding", "party", "deadline"])
+    assert summarize(result).section("Worth a closer look") is None
+
+
+TERM = """Consulting Agreement
+
+This Consulting Agreement is made on 1 March 2027 between Alder Ltd (the "Company") and Birch Ltd
+(the "Consultant").
+
+1. Term
+1.1 This Agreement begins on 1 March 2027 and continues until 31 May 2028.
+1.2 The Company may renew this Agreement for additional periods of six (6) months by giving
+written notice to the Consultant at least thirty (30) days before the end of the current term.
+1.3 The Company may terminate this Agreement for any reason upon thirty (30) days written notice.
+
+2. General
+2.1 The Consultant shall not assign this Agreement without the consent of the Company.
+2.2 The Company may assign this Agreement without consent.
+2.3 In no event shall the Consultant be liable for any indirect or consequential damages.
+"""
+
+
+def glance(text):
+    return summarize(extract(text, locale="en-GB")).section("At a glance").lines
+
+
+def test_a_rule_for_one_side_says_which():
+    texts = [line.text for line in glance(TERM)]
+    assert "Ending it without a reason: the Company may, with 30 days of notice" in texts
+    assert "Passing it on: only with consent, for the Consultant" in texts
+    assert "Passing it on: allowed, for the Company" in texts
+
+
+def test_neither_nor_names_both():
+    text = TERM.replace("The Consultant shall not", "Neither the Company nor the Consultant shall")
+    texts = [line.text for line in glance(text)]
+    assert "Passing it on: only with consent, for the Company and the Consultant" in texts
+
+
+def test_notice_to_renew_is_told_from_notice_against_it():
+    texts = [line.text for line in glance(TERM)]
+    assert (
+        "Notice to renew: 30 days before the end, so by 1 May 2028 (check how it is given)" in texts
+    )
+    text = TERM.replace("The Company may renew this Agreement", "This Agreement shall renew itself")
+    assert not any(line.text.startswith("Notice to renew") for line in glance(text))
+
+
+def test_the_contracts_own_words_stand_below_the_term():
+    end = next(line for line in glance(TERM) if line.text.startswith("Ends: "))
+    assert end.quote == "This Agreement begins on 1 March 2027 and continues until 31 May 2028."
+    shown = summarize(extract(TERM, locale="en-GB")).to_text(width=60)
+    assert "“This Agreement begins on 1 March 2027" in shown
+    quotes = [line.quote for line in glance(TERM) if line.quote]
+    assert len(quotes) == len(set(quotes))
+
+
+def test_a_long_sentence_is_quoted_around_what_matters():
+    long = "subject to the other terms of this Agreement and to every schedule, " * 6
+    text = TERM.replace("and continues until 31 May", f"and, {long}continues until 31 May")
+    end = next(line for line in glance(text) if line.text.startswith("Ends: "))
+    assert len(end.quote) < 240
+    assert end.quote.startswith("…")
+    assert "31 May 2028" in end.quote
+
+
+def test_an_end_before_the_contract_is_doubted():
+    lines = [line.text for line in glance(TERM.replace("31 May 2028", "31 May 2025"))]
+    assert "Ends: 31 May 2025 (but the contract is dated 1 March 2027, so check this)" in lines
+    assert "Notice to renew: 30 days before the end" in lines
+
+
+def test_a_role_is_no_party_of_its_own():
+    text = (
+        'This Agreement is made on 1 March 2027 between Alder Ltd ("Client") and Birch Ltd '
+        '("Contractor").\n\nCLIENT: ______\nCONTRACTOR: ______\n'
+    )
+    parties = [line.text for line in summarize(extract(text)).section("Parties").lines]
+    assert parties == ["Alder Ltd (Client)", "Birch Ltd (Contractor)"]
+
+
+def test_insurance_ownership_and_the_rights_after_it():
+    text = TERM + (
+        "\n3. More\n"
+        "3.1 The Consultant shall maintain commercial general liability insurance and shall name "
+        "the Company as an additional insured.\n"
+        "3.2 The Consultant hereby assigns to the Company all right, title and interest in the "
+        "Inventions, including all intellectual property rights.\n"
+        "3.3 The Company shall have a right of first refusal to buy the Shares.\n"
+        "3.4 The Consultant shall not solicit any employee of the Company for a period of two (2) "
+        "years after the termination of this Agreement.\n"
+        "3.5 The Consultant warrants that the Goods will be free from defects for a warranty "
+        "period of twelve (12) months.\n"
+    )
+    texts = [line.text for line in glance(text)]
+    assert "Insurance to hold: general liability, for Consultant" in texts
+    assert "Rights in what is made: handed over by this contract" in texts
+    assert "First in line: a right of first refusal" in texts
+    assert "Ban on winning over staff: binds the Consultant, for 2 years after the end" in texts
+    assert "Warranty lasts: 12 months" in texts
+
+
+def test_a_promise_not_to_dispute_rights():
+    text = TERM + (
+        "\n3. More\n3.1 The Consultant shall not contest the validity of the Trademarks.\n"
+    )
+    texts = [line.text for line in glance(text)]
+    assert "Claims and disputes: not to dispute somebody's rights, binds the Consultant" in texts

@@ -67,6 +67,7 @@ def _parser() -> argparse.ArgumentParser:
         metavar="DATE",
         help="count from this day, such as 2026-12-24",
     )
+    parser.add_argument("--no-review", action="store_true", help="do not look for risks and gaps")
     parser.add_argument("--no-calendar", action="store_true", help="write no calendar file")
     parser.add_argument(
         "--no-progress-file",
@@ -132,6 +133,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
             workers=options.workers,
             timeout=options.timeout,
             journal=journal,
+            review=not options.no_review,
             on_progress=show,
         )
         show.end()
@@ -186,6 +188,10 @@ def _summary(found: Portfolio, written: Sequence[Path]) -> str:
     if failed:
         lines.append(f"{failed} not read: see the page Problems")
     lines.append(f"{checks} values to check")
+    if any(row.findings is not None for row in rows):
+        single = [row for row in rows if row.same_as is None]
+        points = sum(finding.sure for row in single for finding in row.findings or ())
+        lines.append(f"{points} risks and gaps worth a look")
     lines += [f"wrote {path}" for path in written]
     return "\n".join(lines) + "\n"
 

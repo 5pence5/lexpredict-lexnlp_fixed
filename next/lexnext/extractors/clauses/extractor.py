@@ -19,7 +19,7 @@ from lexnext import (
 )
 
 from .captions import form_lines, types_of
-from .model import ClauseModel
+from .model import ClauseModel, Reading
 from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
 
@@ -206,8 +206,9 @@ class ClauseExtractor:
 
     def _label(self, view: TextView, clause: Clause) -> Iterator[Candidate]:
         model = self._model.get()
-        scored = model.score(view.text, clause.body, clause.end)
-        short = len(scored.words) < _SHORTEST
+        reading = Reading(model, view.text, clause.body, clause.end)
+        scored = reading.score()
+        short = len(scored.part.words) < _SHORTEST
         lines = form_lines(view.text, clause.start, clause.end)
         if short and clause.label is None and not lines and not types_of(clause.caption or ""):
             return  # a page number, a stray word or a line of a form
@@ -250,9 +251,7 @@ class ClauseExtractor:
                 rule_id="text+heading" if kind in result.from_heading else "text",
                 evidence=tuple(Span(start, end) for start, end in reasons),
             )
-        inside = (
-            {} if short else self._inside(view.text, clause, {kind for kind, _ in result.chosen})
-        )
+        inside = {} if short else self._inside(reading, clause, {kind for kind, _ in result.chosen})
         for kind, (score, sentence) in inside.items():
             yield Candidate(
                 kind=f"clause.{kind}",
@@ -289,18 +288,20 @@ class ClauseExtractor:
             evidence=(Span(*line),),
         )
 
-    def _inside(self, text: str, clause: Clause, known: set[str]) -> dict[str, tuple[float, Span]]:
+    def _inside(
+        self, reading: Reading, clause: Clause, known: set[str]
+    ) -> dict[str, tuple[float, Span]]:
         """Find types that one sentence of the clause is about, with that sentence."""
-        model = self._model.get()
         found: dict[str, tuple[float, Span]] = {}
-        sentences = list(_sentences(text, clause.body, clause.end))
+        sentences = list(_sentences(reading.text, clause.body, clause.end))
         if len(sentences) < 2:
             return found
+        model = reading.model
         for sentence in sentences:
-            scored = model.score(text, sentence.start, sentence.end)
-            if len(scored.words) < _SHORTEST_IN_SENTENCE:
+            part = reading.between(sentence.start, sentence.end)
+            if len(part.words) < _SHORTEST_IN_SENTENCE:
                 continue
-            for kind, score in zip(model.types, scored.scores, strict=True):
+            for kind, score in zip(model.types, model.weigh(part), strict=True):
                 if (
                     score >= SENTENCE_THRESHOLD
                     and kind not in known

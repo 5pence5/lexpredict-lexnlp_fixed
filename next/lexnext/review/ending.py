@@ -88,6 +88,9 @@ _AGAIN: Final = rx(
 )
 
 
+_ONCE: Final = rx(r"\ban?\s+(?:(?:single|one-time)\s+)?(?:additional|further)\s+(?:term|period)\b")
+
+
 def renewal(contract: Contract) -> Iterator[Point]:
     """Find a contract that renews by itself, and how early someone must say no."""
     for sentence, match in contract.having(_RENEWS):
@@ -111,10 +114,15 @@ def renewal(contract: Contract) -> Iterator[Point]:
             notice = _notice(contract, following)
             used = (sentence, following) if notice else used
         size = _again(contract, sentence, sentence.start + match.start(), notice)
-        each = f" for {said(size)} at a time" if size else ""
+        once = _ONCE.search(text) is not None
+        each = (
+            (f" once, for {said(size)}," if once else f" for {said(size)} at a time")
+            if size
+            else ""
+        )
         conditional = re.search(
             r"\b(?:provided|if|in\s+the\s+event)\b[^.;]{0,60}\b(?:achiev\w+|receiv\w+"
-            r"|exceeds?|meets?|met|satisf\w+|complied|complies)\b",
+            r"|exceeds?|meets?|met|satisf\w+|complied|complies|at\s+least\s+\W?\d)\b",
             text,
             re.I,
         )
@@ -129,7 +137,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
             why = "Put the last day for notice in a calendar. After it, the contract runs on."
             weight = 78 if early >= 60 or (size and days(size) > 370) else 68
         else:
-            title = f"Renews by itself{each}."
+            title = f"Renews by itself{each.rstrip(',')}."
             why = "No last day for saying no was found beside it. Look for how to stop the renewal."
             weight = 72
         yield Point(
@@ -178,7 +186,7 @@ def _again(
 _ENDS_IT: Final = rx(
     r"""\b(?:terminate|cancel|withdraw\s+from|end)\b(?:\s+(?:or\s+\w+
         |\(\w+\)))?\s+(?:\w+\s+){0,2}?(?:this|(?:the|its|his(?:/her)?|her
-        |your)\s+(?:\w+\s+){0,3}?(?:agreement|contract|licen[cs]e|lease|tenancy|engagement
+        |your|(?:executive|employee)['’]s)\s+(?:\w+\s+){0,3}?(?:agreement|contract|licen[cs]e|lease|tenancy|engagement
         |appointment|employment|services|arrangement|relationship|consultant|executive
         |employee)|employment)\b
     |\b(?:agreement|contract|licen[cs]e|lease|engagement|employment|appointment
@@ -198,6 +206,7 @@ _WITH_REASON: Final = rx(
         |for\s+(?!any\b|no\b)[\w,\s]{3,80}?\breasons|any\s+of\s+the\s+following
         |following\s+reasons|in\s+the\s+event|upon\s+(?:the\s+)?(?:occurrence|failure|sale
         |change)|fails?|failure|force\s+majeure|change\s+(?:of|in)\s+control|because
+        |on\s+the\s+(?:basis|grounds?)
         |should\s+(?:the|either|any)|following\s+(?:a|any|the)|after\s+(?:a
         |any)\s+(?:material|breach)|as\s+a\s+result|condemn\w*|destroy\w*|damage\w*
         |unless)\b"""
@@ -214,7 +223,10 @@ _CLEAR_CUT: Final = rx(
     r"""\b(?:convenience|without\s+cause|any\s+(?:or\s+no\s+)?reason|no\s+reason|at\s+will
         |without\s+(?:giving\s+)?(?:any\s+)?reasons?)\b"""
 )
-_FOR_BREACH: Final = rx(r"\b(?:breach\w*|default\w*|insolven\w*|bankrupt\w*|for\s+cause)\b")
+_FOR_BREACH: Final = rx(
+    r"""\b(?:breach\w*|default\w*|insolven\w*|bankrupt\w*|for\s+[“"']?cause
+        |(?<!or\s)with\s+[“"']?cause)\b"""
+)
 _NOTICE: Final = re.compile(
     r"(?:['’]s\b)?[\s)'’*]*(?:(?:prior|previous|advance|written)[\s,]+){0,3}notice\b", re.I
 )
@@ -231,9 +243,19 @@ def _notice_given(contract: Contract, sentence: Sentence) -> DurationValue | Non
 _AT_WILL: Final = rx(
     r"""\bat-?\s?will\s+(?:employ\w+|basis)|\b(?:employment|be)\s+(?:\w+\s+){0,6}?at-?\s?will\b
         |\bnot\s+(?:be\s+)?obligat\w+|\bnothing\s+(?:\w+\s+){0,3}(?:in|contained)\b
-        |\b(?:terminate|end)\s+this\s+(?:proxy|power|appointment|authority|subscription)\b"""
+        |\b(?:terminate|end)\s+this\s+(?:proxy|power|appointment|authority|subscription)\b
+        |\b(?:no|not|nor|neither)\b[^.;]{0,120}?\b(?:right|guarantee|promise)\s+(?:to|of)\s+(?:\w+\s+)?
+            (?:continu\w+|be\s+(?:\w+\s+)?(?:employed|retained)|remain\w*|employment)\b"""
 )
 """Employment that either side may leave, a reminder that nothing changes, or a mere part."""
+
+_MAY_RESIGN: Final = rx(
+    r"""\b(?:may|can|right\s+to|entitled\s+to|free\s+to)\s+(?:\w+\s+){0,4}?resign\b
+        |\bresign\w*\s+(?:\w+\s+){0,4}?(?:for\s+any\s+reason|at\s+any\s+time
+        |(?:without|other\s+than\s+for)\s+[“"]?good\s+reason)\b
+        |\bvoluntar(?:y|ily)\s+(?:resign\w*|terminat\w*)\b|\bwithout\s+[“"]?good\s+reason\b"""
+)
+"""An employee who may resign can leave too, whatever the clause on dismissal says."""
 
 
 def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
@@ -249,6 +271,12 @@ def _needs_no_reason(contract: Contract, sentence: Sentence) -> bool:
         and not _WITH_REASON.search(text)
         and _notice_given(contract, sentence) is not None
     )
+
+
+_TELLS_THE_END: Final = rx(
+    r"""\b(?:shall|will|may|must)\s+(?:\w+\s+)?(?:give|provide|send|serve|deliver)\b[^.;]{0,60}?
+        \bnotice\s+of\s+(?:the\s+|such\s+|its\s+|any\s+)?termination\b"""
+)
 
 
 def ending_for_one(contract: Contract) -> Iterator[Point]:
@@ -267,8 +295,11 @@ def ending_for_one(contract: Contract) -> Iterator[Point]:
     if not found or any(not who or EVERYONE in who for _, _, who, _ in found):
         return
     whom = frozenset[str]().union(*(who for _, _, who, _ in found))
-    if len(whom) != 1 or len(contract.party_ids) < 2:
+    if len(whom) != 1 or len(contract.party_ids) < 2 or _MAY_RESIGN.search(contract.text):
         return
+    for sentence, match in contract.having(_TELLS_THE_END):
+        if contract.meant(sentence.start, sentence.start + match.start()) - whom:
+            return  # the other side gives notice of an end too, so it has a way out
     best = next((f for f in found if f[3]), None)
     if best is None:
         return
@@ -306,6 +337,10 @@ def _who_ends(contract: Contract, sentence: Sentence, match: re.Match[str]) -> f
         )
     ]
     stop = sentence.start + may[-1] if may else at
+    if re.search(
+        r"\b(?:both|either|each)\b|\byou\s+(?:and|or)\b", sentence.text[: match.start()], re.I
+    ):
+        return frozenset({EVERYONE})  # "both you and the Company have the right to ..."
     return contract.last_meant(max(sentence.start, stop - 160), stop) or contract.last_meant(
         sentence.start, at
     )
@@ -335,7 +370,7 @@ _WHAT: Final = {
 
 def silence(contract: Contract) -> Iterator[Point]:
     """Find a few days of silence that count as a yes."""
-    best: tuple[float, Sentence, re.Match[str], DurationValue] | None = None
+    best: tuple[float, Sentence, re.Match[str], DurationValue | None] | None = None
     for sentence, match in contract.having(_DEEMED):
         if not _SILENT.search(sentence.text):
             continue
@@ -351,7 +386,8 @@ def silence(contract: Contract) -> Iterator[Point]:
             and not re.match(r"['’]?s?\W+(?:\w+\W+){0,3}notice", contract.text[e : e + 30], re.I)
         ]
         if near and (best is None or days(near[0]) < best[0]):
-            best = (days(near[0]), sentence, match, near[0])
+            # With two lengths in one sentence, it is not clear which one counts.
+            best = (days(near[0]), sentence, match, near[0] if len(set(near)) == 1 else None)
     if best is None:
         return
     size, sentence, match, value = best
@@ -359,7 +395,9 @@ def silence(contract: Contract) -> Iterator[Point]:
     yield Point(
         check="silence",
         group="time",
-        title=f"Saying nothing for {said(value)} counts as {means}.",
+        title=f"Saying nothing for {said(value)} counts as {means}."
+        if value
+        else f"Missing a deadline counts as {means}.",
         why="Make sure that whoever receives such documents knows how little time there is.",
         quotes=(contract.quote_around(sentence, *match.span()),),
         weight=72 if size <= 10 else 60,

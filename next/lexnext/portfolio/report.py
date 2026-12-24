@@ -40,7 +40,8 @@ _LOOKS: Final = {
 def to_workbook(
     portfolio: Portfolio, today: date, *, folder: Path | None = None, beside: Path | None = None
 ) -> bytes:
-    """Return an .xlsx file with the pages Contracts, Dates, Sources, Problems and About.
+    """Return an .xlsx file with the pages Contracts, Worth a look, Dates, Sources, Problems
+    and About.
 
     Args:
         portfolio: What :func:`read_contracts` returned.
@@ -50,9 +51,11 @@ def to_workbook(
     """
     sources, places = _sources(portfolio.rows)
     links = _file_links(portfolio.rows, folder, beside)
+    look, first = _worth_a_look(portfolio.rows)
     return write_workbook(
         [
-            _contracts(portfolio.rows, places, links),
+            _contracts(portfolio.rows, places, links, first),
+            look,
             _dates(events(portfolio.rows, today), today),
             sources,
             _problems(portfolio),
@@ -79,12 +82,15 @@ def _head(*titles: str) -> list[Item]:
 
 
 def _contracts(
-    rows: Sequence[Row], places: dict[tuple[str, str], int], links: dict[str, Link]
+    rows: Sequence[Row],
+    places: dict[tuple[str, str], int],
+    links: dict[str, Link],
+    first: dict[str, int],
 ) -> Sheet:
     sheet = Sheet(
         "Contracts",
-        [34, 9, 30, *(column.width for column in COLUMNS)],
-        [_head("File", "Read", "To check", *(column.title for column in COLUMNS))],
+        [34, 9, 30, 12, *(column.width for column in COLUMNS)],
+        [_head("File", "Read", "To check", _LOOK, *(column.title for column in COLUMNS))],
         frozen=(1, 1),
     )
     for row in rows:
@@ -93,6 +99,7 @@ def _contracts(
             Item(row.file, link=links.get(row.file)),
             Item(_READ[row.status], Look.FAILED if row.status == "failed" else status),
             Item(_to_check(row)),
+            _count(row, first),
         ]
         if row.status == "failed":
             sheet.rows.append([*opening, *(Item(None, Look.FAILED) for _ in COLUMNS)])
@@ -100,6 +107,60 @@ def _contracts(
         cells = (_shown(row, column, places) for column in COLUMNS)
         sheet.rows.append([*opening, *cells])
     return sheet
+
+
+_LOOK: Final = "Worth a look"
+_LOOK_NOTE: Final = (
+    "These are words worth reading, not legal advice. The program misses a lot: a contract with "
+    "few points here, or none, can still have problems."
+)
+
+
+def _count(row: Row, first: dict[str, int]) -> Item:
+    """Return the number of sure points, with a link to them."""
+    if row.status == "failed":
+        return Item(None, Look.FAILED)
+    if row.findings is None:
+        return Item("not looked at", Look.MISSING)
+    place = first.get(row.same_as or row.file)
+    link = Link(f"'{_LOOK}'!A{place}", tip="Risks and gaps in this contract") if place else None
+    return Item(sum(finding.sure for finding in row.findings), link=link)
+
+
+def _worth_a_look(rows: Sequence[Row]) -> tuple[Sheet, dict[str, int]]:
+    """Return the page of risks and gaps, and the line on which each contract starts."""
+    sheet = Sheet(
+        _LOOK,
+        [34, 20, 44, 54, 16, 10, 7, 90],
+        [
+            [Item(_LOOK_NOTE)],
+            _head("File", "Group", "What", "Why it may matter", "State", *_PLACE_TITLES),
+        ],
+        frozen=(2, 0),
+        notes=1,
+    )
+    first: dict[str, int] = {}
+    for row in rows:
+        if row.same_as is not None:
+            continue
+        for finding in row.findings or ():
+            first.setdefault(row.file, len(sheet.rows) + 1)
+            for number, source in enumerate(finding.sources or (None,)):
+                state = "sure" if finding.sure else "may be nothing"
+                sheet.rows.append(
+                    [
+                        Item(row.file),
+                        Item(finding.group),
+                        Item(finding.what if not number else "(the same)"),
+                        Item(finding.why if not number else None),
+                        Item(state, Look.PLAIN if finding.sure else Look.MISSING),
+                        *_place(source)[:3],
+                    ]
+                )
+    return sheet, first
+
+
+_PLACE_TITLES: Final = ("Clause", "Page", "Words of the contract")
 
 
 def _to_check(row: Row) -> str:
@@ -218,7 +279,9 @@ def _problems(portfolio: Portfolio) -> Sheet:
         look = Look.FAILED if row.status == "failed" else Look.PLAIN
         said = list(row.problems)
         if row.same_as is not None:
-            said.insert(0, f"exactly the same file as {row.same_as}; its dates are listed once")
+            said.insert(
+                0, f"exactly the same file as {row.same_as}; its dates and risks are listed once"
+            )
         sheet.rows += [[Item(row.file), Item(_READ[row.status], look), Item(p)] for p in said]
     for suffix, count in sorted(portfolio.listing.passed_over.items()):
         said_so = f"{count} {'file' if count == 1 else 'files'} with this ending passed over"
@@ -231,6 +294,7 @@ _ABOUT: Final = (
     "mistakes. It is not legal advice.",
     "Click a value to see the words it comes from. Point at it to see them at once.",
 )
+_COUNTED: Final = "The number of risks and gaps that the program is fairly sure of."
 _MEANINGS: Final = (
     (Look.PLAIN, "Found, and nothing speaks against it. It can still be wrong."),
     (Look.CHECK, "Found, but check it. The page Sources says why."),
@@ -254,6 +318,7 @@ def _about(portfolio: Portfolio, today: date) -> Sheet:
         [Item("What the colours mean", Look.TITLE)],
         *([Item("Example", look), Item(meaning)] for look, meaning in _MEANINGS),
         [Item("What the columns hold", Look.TITLE)],
+        *([Item(_LOOK), Item(line)] for line in (_COUNTED, _LOOK_NOTE)),
         *([Item(column.title), Item(column.about)] for column in COLUMNS),
     ]
     return sheet
@@ -271,12 +336,23 @@ def to_csv(portfolio: Portfolio) -> bytes:
     out = io.StringIO()
     table = csv.writer(out, lineterminator="\r\n")
     titles = (t for c in COLUMNS for t in (c.title, f"{c.title}: state", f"{c.title}: words"))
-    table.writerow(["File", "Read", "To check", *titles, "Problems"])
+    table.writerow(["File", "Read", "To check", _LOOK, *titles, "Problems"])
     for row in portfolio.rows:
         cells = [text for column in COLUMNS for text in _plain(row.cell(column.key))]
-        line = [row.file, _READ[row.status], _to_check(row), *cells, "; ".join(row.problems)]
+        line = [
+            row.file,
+            _READ[row.status],
+            _to_check(row),
+            _sure(row),
+            *cells,
+            "; ".join(row.problems),
+        ]
         table.writerow([_harmless(text) for text in line])
     return b"\xef\xbb\xbf" + out.getvalue().encode("utf-8", "replace")
+
+
+def _sure(row: Row) -> str:
+    return " | ".join(f"{f.what} {f.why}" for f in row.findings or () if f.sure)
 
 
 def _plain(cell: Cell) -> Iterator[str]:

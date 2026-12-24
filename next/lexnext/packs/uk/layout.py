@@ -11,10 +11,15 @@ import re
 from bisect import bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import replace
+from functools import lru_cache
 
 from lexnext import Candidate
+from lexnext.scanning import Scanner
 
 _WIDE = re.compile(r"(?P<indent>\n)[ \t\u00a0]{2,}(?=\S)|(?P<gap>[ \u00a0]{2})[ \u00a0]+")
+
+_BLANKS = ("   ", "\n ", "\n\t", "\u00a0")
+"""One of these stands in every match."""
 
 
 class Closed:
@@ -25,7 +30,8 @@ class Closed:
         self._new = [0]
         self._old = [0]
         done = size = 0
-        for match in _WIDE.finditer(original):
+        wide = any(blanks in original for blanks in _BLANKS)
+        for match in _WIDE.finditer(original) if wide else ():
             kept = match.end("indent") if match["indent"] else match.end("gap")
             parts.append(original[done:kept])
             size += kept - done
@@ -59,7 +65,13 @@ class Closed:
             yield replace(item, start=self.start(item.start), end=self.end(item.end))
 
 
-_DATE = re.compile(
+@lru_cache(maxsize=2)
+def closed_up(text: str) -> Closed:
+    """Return the text without layout spaces. Several finders ask for the same one."""
+    return Closed(text)
+
+
+_DATE = Scanner(
     r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     r",?\s{1,3}(?P<year>(?:19|20)[0-9]{2})\b"
 )

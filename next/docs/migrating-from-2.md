@@ -6,7 +6,7 @@ This is a guide to a version that is not released. Names may still change.
 
 ## Should you move?
 
-**Move** if you want typed values with exact positions, links between results, Word and PDF files, one JSON format, or the MIT licence.
+**Move** if you want typed values with exact positions, links between results, Word, PDF and HTML files, one JSON format, or the MIT licence.
 
 **Stay on 2.x for now** if you need something that [has no replacement](#what-has-no-replacement), or definitions, durations or duties in a language other than English.
 

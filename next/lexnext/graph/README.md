@@ -105,7 +105,7 @@ family.source(quote)  # which document really says it, and where
 family.problems  # instructions that were not applied: read these first
 ```
 
-An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. `match_base` ranks the contracts that an amendment may belong to.
+An instruction that is conditional, partial or unclear is not applied. It goes in `problems`, and the text stays as it was. To read or print the result, use [`lexnext.inforce`](../inforce/README.md), which also has newer scores. `match_base` ranks the contracts that an amendment may belong to.
 
 ## Links
 
@@ -125,12 +125,52 @@ Each link has the rule that made it, the words that support it and a `confidence
 
 ## What follows if a duty is not performed
 
-Rules alone get this wrong about as often as right on real contracts. So an answer states a consequence only when:
+Most remedies in real contracts name no duty: "either party may terminate if the other materially breaches this Agreement". The graph reads each such clause once, for who has to be in breach and how much of the contract it covers, and then applies it to the duties of that party. An answer states a consequence only when:
 
+- a clause covers any breach by the party who owes the duty (rule `any_breach`), or any late payment (`late_payment`), or
+- a clause tells of a failure of this very duty, such as "if the Tenant fails to insure the premises" or "any breach of clause 7" (rule `names_duty`), or
 - a model you supply confirms it, or
 - the next sentence says so in words that can only mean this duty, such as "Failure to do so will ...". This is rare: it was found in 9 of about 1,800 contracts, and all 9 were right on an AI reading.
 
-Everything else is listed as a passage to check. `Consequence.stated` tells the two apart. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+Links that rules make in any other way are wrong about as often as right, so they are listed as passages to check. `Consequence.stated` tells the two apart. A clause that covers any breach has no duty of its own in the answer (`duty` is empty), and a model is not asked about it. When it is not clear who has to be in breach, the clause is only listed to check (`maybe_any_breach`). The same goes for a clause about one unpaid sum (`maybe_names_duty`), because a contract holds many sums and the clause rarely says which one it means. If you supply a model and it cannot tell whether a `names_duty` link is right, that link is also only listed to check. `certain` is about the rules only: it is false when nothing but shared words joins a remedy to a duty.
+
+### How good the clauses for any breach are
+
+Measured from raw text, with labels and readings made by an AI. No lawyer has checked them.
+
+| 32 dataset contracts not used for this before, run once | Before (`certain` links) | Now |
+|---|---|---|
+| Remedies for any breach that were found | 9 of 37 | 26 of 37 |
+| All labelled remedies that were found, those for one duty or one clause included | 15 of 105 | 43 of 105 |
+| Passages given as a remedy that match a labelled one | 14 of 19 | 41 of 50 |
+
+Small fixes came after that run. On the same contracts, no longer new, the code as it is now finds 25 of 37 and 42 of 105, and 40 of 47 passages match.
+
+Finding a remedy is easier than tying it to the right duties. The AI that wrote the rules read samples of 52 stated links, a few from each contract that had any:
+
+| | Right | Arguable | Wrong |
+|---|---|---|---|
+| The same 32 contracts (14 had such links), first run | about 25 | 13 | 14 |
+| 10 other contracts, after fixing patterns seen in that sample | 32 | 14 | 6 |
+
+A further fix, for remedies that cover only broken warranties, came after the second sample and takes out five of its six wrong links, all from one contract. It has not been measured on new contracts. **So expect between one link in ten and one in four to be wrong.** The usual causes are a "duty" that is only a statement, a duty tied to the wrong party, and long lists of events.
+
+### How good the clauses for one duty are
+
+These rules did badly at first, and it took two rounds of fixes on contracts that were then no longer new. Each row is a set of real contracts not seen before, run once with the code fixed beforehand. The AI that wrote the rules read every passage they gave in the first and last sets, and the first 92 of the second. No lawyer has checked the readings. "Arguable" includes passages tied to the right duty and to a wrong one as well.
+
+| New contracts | Passages read | Right | Arguable | Wrong |
+|---|---|---|---|---|
+| 55, first version | 44 | 13 | 5 | 26 |
+| 145, after fixes | 92 | 47 | 17 | 28 |
+| 114, after more fixes | 77 | 36 | 25 | 16 |
+| The same 114, without clauses about unpaid sums | 57 | 32 | 16 | 9 |
+
+Clauses about unpaid sums were the weak part (4 of 20 clearly right), so they are now only listed to check. That choice was made after reading the last set, so the last row is not a fresh result. **Expect about one passage in six to be tied to the wrong duty, and more than half to be clearly right.**
+
+Many remedies are still missed. Before looking at any output, the same AI marked 32 such remedies in 32 of the 114 contracts. The rules for one duty found 13 of them, 6 with an extra wrong duty. The usual reasons for a miss are wording the rules do not know, events listed in another clause, and duties that were not extracted in the first place.
+
+### Ask a model too
 
 ```python
 from lexnext.graph import by_asking
@@ -163,7 +203,7 @@ Results on 785 duties from 457 contracts not used for training or tuning, with a
 | Rules alone, `certain` links (an earlier set, one reading) | 63 | 26 (41%) | 9 | 28 (44%) |
 | With both models | 52 | 36 (69%) | 8 | 8 (15%) |
 
-So about one stated consequence in seven is still wrong, and most real consequences are missed: in the smaller run it stated 5 of the 31 that both readers called right. An answer with nothing stated never means that nothing follows. The slow model takes about 6 seconds a passage on 4 processor cores.
+So about one consequence in seven that the models state is still wrong, and most real consequences are missed: in the smaller run it stated 5 of the 31 that both readers called right. An answer with nothing stated never means that nothing follows. The slow model takes about 6 seconds a passage on 4 processor cores.
 
 Five of the eight wrong ones came from lists of default events that had been read as duties. Those are now left out when the list is numbered, which has not been measured again.
 
@@ -202,7 +242,7 @@ Stated links are wrong less often, and most remedies are still missed. Counting 
 What this means in practice:
 
 - On real contracts, treat a breach link as a pointer to read, not as an answer, even when it is `certain`. Many are missed too.
-- From raw text, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. That is why links are no longer shown as consequences unless something confirms them.
+- From raw text, before clauses for any breach were read on their own, AI judges read 63 `certain` breach links in 63 contracts that were not used to tune anything: 26 right, 9 arguable, 28 wrong. The rules for doubtful links more than halved the number of `certain` links, but did not make the rest reliable. Most errors start with a wrongly read duty or with a remedy for some other failure. That is why those links are not shown as consequences unless something confirms them.
 - "Not found" does not mean that the contract is silent. In a test on 32 whole contracts from the original files, an earlier version said "no consequence is stated" or "nothing covers that" for 16 of 31 breach questions where the contract states one. It now says that none was found, and where to look.
 - Do not rely on a consolidated text while `problems` has entries.
 

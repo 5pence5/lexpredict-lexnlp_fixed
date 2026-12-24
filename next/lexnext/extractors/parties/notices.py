@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import re
 
+from lexnext.scanning import may_have_words
+
 from .introduction import Draft, clean
 from .legal_forms import strip_form
 from .places import PLACE
@@ -33,9 +35,12 @@ def notice_addresses(text: str, drafts: list[Draft], shorts: list[list[Alias]]) 
             forms = [f for f in (draft.name, strip_form(draft.name) if draft.name else None) if f]
             forms += [a.text for a in draft.aliases] + [a.text for a in shorts[i]]
             for form in sorted(set(forms), key=len, reverse=True):
+                words = [w for w in re.split(r"[\s,]+", form) if w]
+                if not may_have_words(text, words, at, region_end):
+                    continue
                 pattern = re.compile(
                     r"(?i)(?:(?:if\s+)?(?:to|for)\s+(?:the\s+)?|\n\s*(?:the\s+)?|:\s*(?:the\s+)?|\)\s*)"
-                    + r"[\s,]+".join(re.escape(w) for w in re.split(r"[\s,]+", form) if w)
+                    + r"[\s,]+".join(map(re.escape, words))
                     + r"(?!\w)"
                 )
                 value = None

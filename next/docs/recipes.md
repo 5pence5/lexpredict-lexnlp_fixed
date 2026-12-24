@@ -136,3 +136,22 @@ check_first = [
 ```
 
 [How well each way works, and faster settings](../lexnext/extractors/parties/README.md#choose-how-to-find-the-parties).
+
+## See what a contract says after its amendments (experimental)
+
+```python
+from lexnext.inforce import read_history
+
+contract = "SUPPLY AGREEMENT\n\n1. Price. The price is $5 per crate.\n\n2. Term. Two years.\n"
+amendment = (
+    "AMENDMENT NO. 1 TO SUPPLY AGREEMENT\n\nThis Amendment No. 1 is effective as of May 1, 2024.\n\n"
+    '1. Section 1 of the Agreement is hereby amended by replacing "$5" with "$6".\n'
+)
+history = read_history(contract, [amendment])
+version = history.on("2024-06-30")
+assert version.clause("1") == "1. Price. The price is $6 per crate."
+assert version.changes[0].amendment == "amendment 1"
+assert not version.unclear  # always look here first
+```
+
+Files work too: pass a `Path` for each. [What to rely on, and how well it works](../lexnext/inforce/README.md).

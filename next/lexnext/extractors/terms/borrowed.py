@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from lexnext.scanning import Scanner
+
 from .model import Range
 
 _G = r"[\s\xa0]+"
@@ -58,7 +60,7 @@ _ASIDE = re.compile(
 _TERM_BEFORE = re.compile(
     rf"(?P<term>{_WORD}(?:{_G}(?:(?:of|and|for|to|in|of{_G}the|&){_G})?{_WORD}){{0,6}})[\"”]?$"
 )
-_ALL_TERMS = re.compile(
+_ALL_TERMS = Scanner(
     rf"\b(?:capitali[sz]ed{_G}(?:terms?|words?|expressions?)"
     rf"|(?:terms?|words?|expressions?|definitions){_G}(?:and{_G}(?:expressions?|phrases?|terms?){_G})?"
     rf"(?:which{_G}are{_G}|that{_G}are{_G})?(?:used|defined|not|contained|in{_G}capital))\b",

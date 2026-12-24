@@ -122,6 +122,11 @@ def test_within_the_first_months(text: str) -> None:
         ("SUPPLY AGREEMENT 4.5.20\nbetween A and B", "4.5.20"),
         ("It is true. EXECUTED\nthis 29th day of August, 2019, at X.", "29th day of August, 2019"),
         ("The parties agree.\nExecuted this 29th day of August, 2019", "29th day of August, 2019"),
+        ("RELEASE\nThis Release and Waiver (this “Release”), dated May 2, 2025, is", "May 2, 2025"),
+        (
+            "x " * 1600 + "\nThis agreement dated the 2nd day of July, 2003 has been",
+            "2nd day of July, 2003",
+        ),
     ],
 )
 def test_the_contracts_own_date(text: str, words: str) -> None:
@@ -173,6 +178,8 @@ def test_signing_entry_into_force_and_start(text: str, kind: str, words: str) ->
     [
         "CALL-OFF ORDER\nMaster Agreement dated 3 May 2014\n",
         "Dear Sir\nWe refer to our offer letter dated 3 May 2014.",
+        "AMENDMENT\n(a) Lease: Agreement of Lease, dated May 3, 2014, between A and B.",
+        "RECITALS\nA. By Agreement of Lease, dated as of May 3, 2014, A let the house to B.",
     ],
 )
 def test_dates_of_other_documents(text: str) -> None:
@@ -193,3 +200,20 @@ def test_dates_of_other_documents(text: str) -> None:
 def test_words_that_only_describe(text: str, role: str | None) -> None:
     found = lexnext.extract(text, extractors=["deadlines.time"], locale="en").extractions
     assert [dict(e.attributes).get("role") for e in found if e.kind == "recurrence"] == [role]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "This Agreement is made and entered into as May 5, 2014 by and between A and B.",
+        "AGREEMENT effective as of May 5, 2014 between A Company and B.",
+        'This Addendum to Supply Agreement (this "Addendum"), dated as of May 5, 2014, is by A.',
+    ],
+)
+def test_a_date_it_gives_itself(text: str) -> None:
+    assert _only(text, "date.agreement") == [("May 5, 2014", {"effective": True})]
+
+
+def test_a_date_above_the_word_date_beside_a_signature() -> None:
+    text = "/s/ A. Able     By: /s/ B. Birch\n\n8/20/14    8/20/14\nDate       Date\n"
+    assert _only(text, "date.agreement") == [("8/20/14", {"signed": True})]

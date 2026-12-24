@@ -3,15 +3,18 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 from lexnext import Candidate, Context, ExtractorSpec, Part, Registry, TextValue, TextView
 from lexnext.core.plugins import LazyResource
+from lexnext.extractors.parties import extract_parties
+from lexnext.extractors.parties.plugin import PartyRecord, to_record
 from lexnext.models import read_manifest
 
 from . import neural
+from .bearers import Bearers, KnownParty, find_bearers, points_only
 from .engine import extract
 from .model import Consequence, Norm, Span
 
@@ -33,6 +36,10 @@ class NormValue:
     """Who is bound or free. A pronoun is replaced by what it stands for, if found."""
     label: str | None = None
     """The list label the norm came from, such as ``(a)``."""
+    parties: tuple[str, ...] = ()
+    """The parties to the contract that it falls on, by name. Only the model fills this in."""
+    parties_named: bool | None = None
+    """Whether the text names them. If not, the model worked them out, and is wrong more often."""
 
 
 class ObligationExtractor:
@@ -45,7 +52,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.7.1",
+        version="1.8.0",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
@@ -55,7 +62,12 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
-        self.spec = replace(self.spec, id="obligations.model", version=_version("2.0.1", model))
+        self.spec = replace(
+            self.spec,
+            id="obligations.model",
+            version=_version("3.0.0", model),
+            uses=frozenset({"party"}),
+        )
         self._model = _lazy(model)
 
     def load(self) -> None:
@@ -63,12 +75,17 @@ class ObligationExtractor:
         if self._model:
             self._model.get()
 
-    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield one candidate for each norm and each consequence."""
         text = view.text
-        result = neural.extract(text, self._model.get()) if self._model else extract(text)
-        for norm in result.norms:
-            yield _norm(norm)
+        model = self._model.get() if self._model else None
+        result = neural.extract(text, model) if model else extract(text)
+        judge = getattr(model, "judge", None)
+        found: Sequence[Bearers | None] = [None] * len(result.norms)
+        if judge:
+            found = find_bearers(text, _parties(text, context), result.norms, judge)
+        for norm, bearers in zip(result.norms, found, strict=True):
+            yield _norm(norm, bearers)
         for effect in result.consequences:
             yield _consequence(effect)
 
@@ -114,8 +131,22 @@ def _parts(*roles: tuple[str, tuple[Span | None, ...]]) -> tuple[Part, ...]:
     return tuple(Part(role, s.start, s.end) for role, spans in roles for s in spans if s)
 
 
-def _norm(norm: Norm) -> Candidate:
-    actor = norm.bearer_resolved or norm.bearer
+def _parties(text: str, context: Context) -> list[KnownParty]:
+    """Take the parties that another extractor found, or else look for them here."""
+    records = [e.value for e in context.results("party") if isinstance(e.value, PartyRecord)]
+    records = records or [to_record(p) for p in extract_parties(text).parties]
+    return [
+        KnownParty(name, tuple(n for n in (r.role, *r.aliases, *r.short_names) if n))
+        for r in records
+        if (name := r.name or r.role)
+    ]
+
+
+def _norm(norm: Norm, bearers: Bearers | None = None) -> Candidate:
+    words = norm.bearer_resolved or norm.bearer
+    actor = " ".join(words.text.split()) if words else ""
+    if bearers and points_only(actor):
+        actor = " and ".join(bearers.parties)
     return Candidate(
         kind=KINDS[norm.kind],
         start=norm.span.start,
@@ -123,8 +154,10 @@ def _norm(norm: Norm) -> Candidate:
         value=NormValue(
             verb=norm.verb.text.lower(),
             trigger=" ".join(norm.trigger.text.lower().split()),
-            actor=" ".join(actor.text.split()) if actor else None,
+            actor=actor or None,
             label=norm.label,
+            parties=bearers.parties if bearers else (),
+            parties_named=bearers.named if bearers else None,
         ),
         raw_score=norm.confidence,
         rule_id=norm.rule,

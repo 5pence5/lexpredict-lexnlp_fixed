@@ -19,6 +19,8 @@ from itertools import chain
 from re import _parser  # type: ignore[attr-defined]  # no public way to read a pattern
 from typing import Any, Final
 
+from lexnext.scanning import AnyPattern, Scanner
+
 _FLAGS_IN_FRONT: Final = re.compile(r"\(\?[a-zA-Z]+\)")
 _WORD_START: Final = re.compile(r"(?<!\w)\S")
 _LETTERS_UP_TO: Final = 0x3000
@@ -256,9 +258,10 @@ class Places:
 class Finder:
     """A pattern that is tried only where it can match."""
 
-    def __init__(self, pattern: re.Pattern[str], outline: str | None = None) -> None:
+    def __init__(self, pattern: AnyPattern, outline: str | None = None) -> None:
         """Take a pattern, and if it is very long a short one that matches wherever it does."""
-        self.pattern = pattern
+        self.pattern = pattern if isinstance(pattern, re.Pattern) else pattern.compiled
+        self._scanner = Scanner(self.pattern, outline=outline)
         self._outline = outline or pattern.pattern
         self._starts: dict[str, bool] = {}
 
@@ -287,6 +290,10 @@ class Finder:
         if len(text) < _SHORT:
             yield from self.pattern.finditer(text)
             return
+        near = self._scanner.places(text)
+        if near is not None:
+            yield from self._try(text, near)
+            return
         if (first := self._plan.first) is None:
             yield from self._with_first.finditer(text)
             return
@@ -296,8 +303,11 @@ class Finder:
         found = places.of(frozenset([char for char in at_all if starts[char]]))
         if self._plan.sign is not None:
             found = places.before(self._plan.sign, self._plan.reach, found)
+        yield from self._try(text, found)
+
+    def _try(self, text: str, places: list[int]) -> Iterator[re.Match[str]]:
         match_at, end = self.pattern.match, 0
-        for at in found:
+        for at in places:
             if at >= end and (match := match_at(text, at)):
                 yield match
                 end = match.end()
@@ -306,7 +316,7 @@ class Finder:
 class Anchored:
     """A pattern that costs much at every place, and holds a piece that is cheap to find."""
 
-    def __init__(self, pattern: re.Pattern[str], anchor: str) -> None:
+    def __init__(self, pattern: AnyPattern, anchor: str) -> None:
         self.pattern = pattern
         self._anchor = re.compile(anchor)
         self._reach = int(_parser.parse(pattern.pattern, pattern.flags).getwidth()[1])

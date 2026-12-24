@@ -19,9 +19,10 @@ from lexnext import (
     ReferenceValue,
     TextView,
 )
+from lexnext.scanning import Scanner
 
 from .courts import COURTS, Court
-from .layout import Closed
+from .layout import closed_up
 
 FIND_CASE_LAW = "https://caselaw.nationalarchives.gov.uk/"
 BAILII = "https://www.bailii.org/"
@@ -72,14 +73,14 @@ def _load_neutral() -> _NeutralTable:
 
 
 _NEUTRAL = LazyResource(_load_neutral)
-_UNSPACED = re.compile(
+_UNSPACED = Scanner(
     r"(?<![A-Za-z0-9\[])(?P<year>20[0-9]{2})\s?(?P<code>UT(?=[0-9])|CSIH|CSOH|HCJAC|FAI)\s?(?P<number>[0-9]{1,4})(?![0-9])"
 )
 
-_EMPLOYMENT_APPEAL = re.compile(
+_EMPLOYMENT_APPEAL = Scanner(
     r"\bUKEAT[A-Z]{0,2}/(?P<number>[0-9]{4})/(?P<year>[0-2][0-9])(?:/[A-Z]{2,4})?(?![0-9A-Za-z])"
 )
-_SHERIFF_COURT = re.compile(
+_SHERIFF_COURT = Scanner(
     r"(?<![\[(0-9])(?P<year>20[0-9]{2})\s{1,2}SC\s{1,2}(?P<division>[A-Z]{3,4})\s{1,2}(?P<number>[0-9]{1,3})(?![0-9])"
 )
 
@@ -96,11 +97,11 @@ _FOLLOWING = re.compile(
     r"\s{0,3}[,;=]\s{0,3}(?P<volume>[0-9]{1,3})\s{1,3}(?P<abbr>[A-Z][A-Za-z&.'\u2019]{0,12}(?:\s{1,3}(?:&\s{0,3})?[A-Za-z][A-Za-z&.'\u2019]{0,9}){0,3})"
     r"\s{1,3}(?P<page>[0-9]{1,5})(?![0-9A-Za-z])"
 )
-_VOLUME_INSIDE = re.compile(
+_VOLUME_INSIDE = Scanner(
     r"(?P<open>[\[(])\s?(?P<year>18[6-7][0-9])(?:\s?[-\u2013/]\s?(?:[0-9]{4}|[0-9]{2}))?\s?[\])]\s{0,3}"
     r"L\.?\s?R\.?\s{0,3}(?P<volume>[0-9]{1,2})\s{0,3}(?P<abbr>[A-Z][A-Za-z&. ]{0,12}?)\s{0,3}(?P<page>[0-9]{1,4})(?![0-9])"
 )
-_NO_BRACKETS = re.compile(
+_NO_BRACKETS = Scanner(
     r"(?<![\[(0-9A-Za-z/])(?P<year>1[89][0-9]{2}|20[0-9]{2})\s{1,3}(?P<volume>[12]\s{1,2})?"
     r"(?P<abbr>S\.?\s?L\.?\s?T\.?|S\.?\s?C\.?\s?L\.?\s?R\.?|S\.?\s?C\.?\s?C\.?\s?R\.?|S\.?\s?C\.?\s?L\.?|S\.?\s?C\.?|J\.?\s?C\.?"
     r"|G\.?\s?W\.?\s?D\.?|S\.?\s?L\.?\s?C\.?\s?R\.?|Fam\.?\s?L\.?\s?R\.?|Hous\.?\s?L\.?\s?R\.?|Rep\.?\s?L\.?\s?R\.?)"
@@ -567,7 +568,7 @@ class UKCases:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each citation. Parallel citations link to the first."""
-        closed = Closed(view.text)
+        closed = closed_up(view.text)
         return closed.restore(self._find(closed.text))
 
     def _find(self, text: str) -> Iterator[Candidate]:

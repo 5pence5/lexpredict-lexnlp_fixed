@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import subprocess
 import sys
-import time
 
 import pytest
 
@@ -14,6 +13,7 @@ from lexnext.packs.us import find_references
 from lexnext.packs.us._data import act_sections, cfr, load_all, scotus, state_codes, usc
 from lexnext.packs.us.plugin import UsLawExtractor
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+from tests.clock import least_seconds
 
 OPINION = (
     "In Brown v. Board of Education, 347 U.S. 483, 495, 74 S. Ct. 686 (1954), the Court held it. "
@@ -340,9 +340,8 @@ def test_defined_code_can_be_a_state_code() -> None:
 def test_long_white_space_costs_little(words: str, space: str) -> None:
     # The first use loads data and compiles patterns, which is not measured here.
     find_references("")
-    start = time.perf_counter()
-    find_references(f"{words}{space * 100_000}and")
-    assert time.perf_counter() - start < 1
+    text = f"{words}{space * 100_000}and"
+    assert least_seconds(lambda: find_references(text), 1) < 1
 
 
 def test_places_after_long_white_space() -> None:

@@ -152,3 +152,12 @@ def test_says_whether_the_rules_found_a_party_too():
     parties = read_parties(text, model=_Fake(said)).parties
     assert [p.rules_agree for p in parties] == [True, True, False]
     assert [p.rules_agree for p in extract_parties(text).parties] == [None, None]
+
+
+def test_the_trained_model_gets_its_own_shorter_request():
+    text = "A" * 10_000 + "B" * 10_000
+    general, own = request_for(text), request_for(text, trained=True)
+    assert len(own.document) < len(general.document)
+    assert view_of(text, trained=True) == "A" * 5_500 + "\n\n[...]\n\n" + "B" * 2_000
+    assert own.schema == general.schema
+    assert len(own.task) < len(general.task)

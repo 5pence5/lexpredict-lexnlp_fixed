@@ -111,7 +111,7 @@ def test_plugin_rules() -> None:
 
     check_extractor(ClauseExtractor(), samples, "en", setup=setup)
     check_scaling(ClauseExtractor(), CONTRACT, setup=setup)
-    check_hostile(ClauseExtractor(), setup=setup)
+    check_hostile(ClauseExtractor(), setup=setup, samples=["8.1 Payment terms 5"])
 
 
 def test_uses_the_structure_a_reader_found() -> None:

@@ -134,8 +134,13 @@ def _spared(contract: Contract, sentence: Sentence, at: int) -> frozenset[str]:
 
 
 _NOT_LIABILITY: Final = rx(
-    r"\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b"
-)  # "will not permit the liabilities of the Borrower to exceed": a promise about its debts
+    r"""\b(?:permit|allow|cause)\b[^.;]{0,80}\bliabilities\b
+        |\b(?:withholding|tax)\s+(?:\w+\s+)?liabilit(?:y|ies)\b
+        |\bliable\s+for\s+(?:[^\s.;]+\s+){0,8}?(?:costs?|expenses|fees|taxes|rent)\b[^.;]{0,40}?
+            \b(?:that|which)\s+exceeds?\b
+        |\bliable\s+to\s+(?:pay|fund|reimburse)\b"""
+)
+"""A promise about debts, tax to be withheld, or a share of a cost: not what a mistake costs."""
 
 
 def _shields(contract: Contract, pattern: re.Pattern[str]) -> list[Shield]:
@@ -338,8 +343,10 @@ def _hints_at_other(contract: Contract, s: Sentence, match: re.Match[str], giver
 def own_fault(contract: Contract) -> Iterator[Point]:
     """Find an indemnity that covers the protected side's own negligence."""
     for sentence, match in contract.having(_OWN_FAULT):
-        if not _ANY_INDEMNITY.search(sentence.text):
-            continue
+        if not _ANY_INDEMNITY.search(sentence.text) or re.search(
+            r"\breleased\s+(?:part|person)", sentence.text, re.I
+        ):
+            continue  # a release gives up claims and pays nobody
         if re.search(
             r"\b(?:except|other\s+than|excluding|but\s+not)\b[^.;]{0,120}$",
             sentence.text[: match.start() + 30],
@@ -395,6 +402,7 @@ _AS_ALLOWED: Final = rx(
 
 def late_interest(contract: Contract) -> Iterator[Point]:
     """Find interest on late payment that comes to 18% a year or more."""
+    told = set()
     for sentence in contract.sentences:
         if not re.search(
             r"\binterest\b|\blate\s+(?:charge|fee|payment)|\bservice\s+charge|\bfinance\s+charge",
@@ -411,6 +419,9 @@ def late_interest(contract: Contract) -> Iterator[Point]:
             if not _HIGH <= yearly <= _ABSURD:
                 continue
             given = f"{rate:g}% a {_NOUN.get(period, period)}"
+            if given in told:
+                break  # the same rate in another clause
+            told.add(given)
             simple = "" if yearly == rate else f", which is {yearly:g}% a year"
             yield Point(
                 check="late_interest",

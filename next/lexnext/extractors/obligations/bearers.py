@@ -1,0 +1,319 @@
+# SPDX-License-Identifier: MIT
+"""Work out which parties of the contract each norm falls on.
+
+The words often do not say it: "you shall", "payment shall be made", "each party".
+A second small model reads the list of parties in front of the text around a norm,
+and scores every party for every norm. Where the text names one party plainly, its
+words decide, because they are right more often.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass
+from typing import Final, Protocol
+
+from lexnext.models import LocalModel, Tokens
+
+from .model import Norm
+
+type Scores = dict[int, float]
+"""How sure the model is of each party, by its place in the list."""
+
+WINDOW: Final = 1500
+BEFORE: Final = 350
+MOST_PARTIES: Final = 16
+MOST_TOKENS: Final = 640
+LABEL_TOKENS: Final = 28
+NOTE_TOKENS: Final = 60
+SURE: Final = 0.5
+"""Every party that scores more is one that the norm falls on."""
+LEAST: Final = 0.4
+"""When none is that sure, the likeliest party is taken from this score on."""
+MARKS: Final = tuple(f"[unused{k}]" for k in range(MOST_PARTIES))
+"""Signs of the tokenizer that no text uses. Each stands for one party."""
+
+_ARTICLE: Final = re.compile(r"^(?:the|a|an)\s+", re.I)
+_YOU: Final = {"you": "you", "your": "you", "we": "we", "our": "we", "us": "we"}
+_POINTERS: Final = frozenset(("it", "they", "he", "she", "who", "which", "such party"))
+_SAYS_WHO: Final = re.compile(
+    r"[\"\u201c\u2018'(]\s*(?:the )?(?:you|we|us|our)\b[^.\n]{0,40}[\"\u201d\u2019')]", re.I
+)
+_ALL: Final = re.compile(
+    r"\b(?:either|each|neither|both|the|all|any|no) (?:of the )?(?:\w+ )?part(?:y|ies)\b"
+    r"|\bneither\b|\bboth\b|^(?:the )?part(?:y|ies)$",
+    re.I,
+)
+_NOT_ALL: Final = re.compile(r"\bthird part|\bother part|^the \w+ party$|^such\b", re.I)
+
+
+@dataclass(frozen=True, slots=True)
+class KnownParty:
+    """A party of the contract and what the contract calls it."""
+
+    name: str
+    names: tuple[str, ...] = ()
+    """Its role and its other names, the most usual first."""
+
+    @property
+    def all_names(self) -> tuple[str, ...]:
+        """Return its names without repeats, the full name first."""
+        out: dict[str, str] = {}
+        for name in (self.name, *self.names):
+            if short := " ".join(name.split()):
+                out.setdefault(short.lower(), short)
+        return tuple(out.values())
+
+
+@dataclass(frozen=True, slots=True)
+class Bearers:
+    """The parties a norm falls on."""
+
+    parties: tuple[str, ...]
+    named: bool
+    """Whether the text names the party. Otherwise it was worked out, and is less certain."""
+
+
+class Judge(Protocol):
+    """Anything that can say which of the parties a norm falls on."""
+
+    def scores(
+        self, text: str, parties: Sequence[KnownParty], norms: Sequence[Norm]
+    ) -> list[Scores]:
+        """Return the scores for each norm. No scores means that it cannot say."""
+
+
+def find_bearers(
+    text: str, parties: Sequence[KnownParty], norms: Sequence[Norm], judge: Judge
+) -> list[Bearers | None]:
+    """Say for each norm which parties it falls on, or nothing if that is not clear."""
+    if not parties:
+        return [None] * len(norms)
+    phrases = [_phrase(n) for n in norms]
+    plain = [_named(phrase, parties) for phrase in phrases]
+    scores = judge.scores(text, parties, norms)
+    # "You" is the same party all through a contract, so every place where it is used counts.
+    together: dict[str, list[Scores]] = defaultdict(list)
+    for phrase, one in zip(phrases, scores, strict=True):
+        if one and (word := _YOU.get(phrase.lower())):
+            together[word].append(one)
+    out: list[Bearers | None] = []
+    for phrase, named, one in zip(phrases, plain, scores, strict=True):
+        if len(named) == 1:
+            out.append(Bearers((parties[named[0]].name,), named=True))
+            continue
+        if len(parties) == 2 and _means_all(phrase):
+            out.append(Bearers(tuple(p.name for p in parties), named=True))
+            continue
+        votes = together.get(_YOU.get(phrase.lower(), ""))
+        chosen = _choose(_mean(votes) if votes else one)
+        if chosen:
+            out.append(Bearers(tuple(parties[k].name for k in chosen), named=False))
+        else:
+            out.append(None)
+    return out
+
+
+def points_only(words: str) -> bool:
+    """Return whether an actor's words say nothing alone: "you", "it", "such party" or nothing."""
+    low = words.lower()
+    return not low or low in _YOU or low in _POINTERS
+
+
+def _phrase(norm: Norm) -> str:
+    words = norm.bearer_resolved or norm.bearer
+    return " ".join(words.text.split()) if words else ""
+
+
+def _choose(scores: Scores) -> list[int]:
+    """Take every party that is more likely than not, or else the likeliest if that is not poor."""
+    if not scores:
+        return []
+    if sure := [k for k, score in sorted(scores.items()) if score > SURE]:
+        return sure
+    best = max(scores, key=lambda k: scores[k])
+    return [best] if scores[best] >= LEAST else []
+
+
+def _mean(votes: list[Scores]) -> Scores:
+    return {k: sum(v.get(k, 0.0) for v in votes) / len(votes) for k in votes[0]}
+
+
+def _means_all(phrase: str) -> bool:
+    return bool(_ALL.search(phrase)) and not _NOT_ALL.search(phrase)
+
+
+def _named(phrase: str, parties: Sequence[KnownParty]) -> list[int]:
+    """Return the parties whose names are in a phrase, or none for "each party" and the like."""
+    if not phrase or _means_all(phrase):
+        return []
+    low = phrase.lower().replace("\u2019", "'")
+    return [
+        k
+        for k, party in enumerate(parties)
+        if any(
+            re.search(rf"(?<!\w){re.escape(name.lower().replace('\u2019', "'"))}(?!\w)", low)
+            for name in party.all_names
+        )
+    ]
+
+
+def mentions(parties: Sequence[KnownParty]) -> Callable[[str], list[tuple[int, int]]]:
+    """Return a function that finds where a text names each party.
+
+    A name that two parties share marks neither. A name in small letters counts
+    only after "the", "a" or the like, because "customer" is also a common word.
+    """
+    owners: dict[str, set[int]] = defaultdict(set)
+    for k, party in enumerate(parties):
+        for name in party.all_names:
+            short = _ARTICLE.sub("", name.strip("\"\u201c\u201d'()"))
+            if len(short) > 1:
+                owners[short.lower()].add(k)
+    names = {name: next(iter(ks)) for name, ks in owners.items() if len(ks) == 1}
+    if not names:
+        return lambda _: []
+    longest = sorted(names, key=lambda n: (-len(n), n))
+    pattern = re.compile(
+        rf"(?<!\w)(?:{'|'.join(re.escape(n).replace(r'\ ', r'\s+') for n in longest)})(?!\w)", re.I
+    )
+    led = re.compile(r"\b(?:the|our|your|a|each)\s+$", re.I)
+
+    def find(text: str) -> list[tuple[int, int]]:
+        out = []
+        for match in pattern.finditer(text):
+            word = " ".join(match[0].lower().split())
+            small = match[0].islower() and word not in _YOU
+            if small and not led.search(text[max(0, match.start() - 6) : match.start()]):
+                continue
+            if word in names:
+                out.append((match.start(), names[word]))
+        return out
+
+    return find
+
+
+@dataclass(frozen=True, slots=True)
+class _Piece:
+    """What the model reads at once: marks and names of the parties, then the text."""
+
+    ids: list[int]
+    parties: list[int]
+    """Where the mark of each party is."""
+    verbs: list[tuple[int, int]]
+    """The number of each norm, and where its verb is."""
+
+
+class ModelJudge:
+    """Runs the networks ``bearers`` and ``pairs`` of the obligations model."""
+
+    def __init__(self, model: LocalModel) -> None:
+        self._model: Final = model
+        [first, *_] = model.tokenize([""])
+        self._start, self._stop = first.ids[0], first.ids[-1]
+        self._marks: Final = [self._cut(mark)[0].ids[0] for mark in MARKS]
+
+    def scores(
+        self, text: str, parties: Sequence[KnownParty], norms: Sequence[Norm]
+    ) -> list[Scores]:
+        """Return how sure the model is that each norm falls on each party."""
+        out: list[Scores] = [{} for _ in norms]
+        listed = parties[:MOST_PARTIES]
+        head, places = self._head(text, listed)
+        find = mentions(listed)
+        pieces = [self._piece(text, w, norms, head, places, find) for w in _windows(text, norms)]
+        for found in self._model.map(self._read, pieces):
+            for number, one in found:
+                out[number] = one
+        return out
+
+    def _cut(self, text: str) -> list[Tokens]:
+        """Cut a text into tokens without the marks at both ends."""
+        return [Tokens(t.text, t.ids[1:-1], t.spans[1:-1]) for t in self._model.tokenize([text])]
+
+    def _head(self, text: str, parties: Sequence[KnownParty]) -> tuple[list[int], list[int]]:
+        ids, places = [self._start], []
+        for k, party in enumerate(parties):
+            places.append(len(ids))
+            label = " ; ".join(name[:70] for name in party.all_names[:4])
+            ids += [self._marks[k], *self._cut(f" {label}")[0].ids[:LABEL_TOKENS]]
+        if note := _who_you_are(text):
+            ids += [self._stop, *self._cut(note)[0].ids[:NOTE_TOKENS]]
+        return [*ids, self._stop], places
+
+    def _piece(
+        self,
+        text: str,
+        window: tuple[int, int, list[int]],
+        norms: Sequence[Norm],
+        head: list[int],
+        places: list[int],
+        find: Callable[[str], list[tuple[int, int]]],
+    ) -> _Piece:
+        begin, end, numbers = window
+        start = max(0, begin - BEFORE)
+        while 0 < start < begin and not text[start - 1].isspace():
+            start += 1
+        part = text[start:end]
+        tokens = self._cut(part)[0]
+        marks: dict[int, int] = {}
+        for place, party in find(part):
+            at = next((i for i, (a, b) in enumerate(tokens.spans) if b > place and b > a), None)
+            if at is not None:
+                marks[at] = self._marks[party]
+        ids, moved = list(head), []
+        for i, token in enumerate(tokens.ids):
+            if i in marks:
+                ids.append(marks[i])
+            moved.append(len(ids))
+            ids.append(token)
+        verbs = []
+        for number in numbers:
+            verb = norms[number].verb
+            a, b = verb.start - start, verb.end - start
+            hit = next((i for i, (x, y) in enumerate(tokens.spans) if y > a and x < b), None)
+            if hit is not None and moved[hit] < MOST_TOKENS:
+                verbs.append((number, moved[hit]))
+        return _Piece(ids[:MOST_TOKENS], places, verbs)
+
+    def _read(self, piece: _Piece) -> list[tuple[int, Scores]]:
+        if not piece.verbs:
+            return []
+        [hidden, *_] = self._model.run("bearers", ids=[piece.ids])
+        pairs = [(verb, party) for _, verb in piece.verbs for party in piece.parties]
+        [sure] = self._model.run(
+            "pairs", hidden=hidden, verb=[v for v, _ in pairs], party=[p for _, p in pairs]
+        )
+        width = len(piece.parties)
+        return [
+            (number, {k: float(sure[row * width + k][0]) for k in range(width)})
+            for row, (number, _) in enumerate(piece.verbs)
+        ]
+
+
+def _who_you_are(text: str) -> str:
+    """Return the words around the place that says who "you" or "we" is."""
+    match = _SAYS_WHO.search(text)
+    if not match:
+        return ""
+    return " ".join(text[max(0, match.start() - 110) : match.end() + 60].split())
+
+
+def _windows(text: str, norms: Sequence[Norm]) -> Iterable[tuple[int, int, list[int]]]:
+    """Group the norms into stretches of whole lines, of about ``WINDOW`` characters."""
+    out: list[tuple[int, int, list[int]]] = []
+    for number in sorted(range(len(norms)), key=lambda k: norms[k].verb.start):
+        span, verb = norms[number].span, norms[number].verb
+        first, last = min(span.start, verb.start), max(span.end, verb.end)
+        begin = max(text.rfind("\n", 0, first) + 1, first - 600, 0)
+        line = text.find("\n", last)
+        end = min(len(text) if line < 0 else line, last + 400)
+        if out and (verb.end <= out[-1][1] or end - out[-1][0] < WINDOW):
+            a, b, numbers = out[-1]
+            grown = b if verb.end <= b else max(b, end)
+            out[-1] = (a, grown, [*numbers, number])
+        else:
+            out.append((begin, end, [number]))
+    return out

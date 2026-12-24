@@ -30,6 +30,8 @@ from lexnext.core.engine import Engine
 from lexnext.core.errors import WorkerStartError
 from lexnext.core.language import guess_language
 from lexnext.files import open_document
+from lexnext.review import CHECKS, NEEDS
+from lexnext.review import review as review_contract
 
 from .cells import Row, row_from_json, row_to_json
 from .files import Listed, Listing, list_contracts
@@ -67,6 +69,7 @@ def read_contracts(
     workers: int | None = None,
     timeout: float = 900.0,
     journal: str | Path | None = None,
+    review: bool = True,
     on_progress: Callable[[Progress], None] | None = None,
 ) -> Portfolio:
     """Read every contract in ``paths`` and return one row for each.
@@ -81,6 +84,8 @@ def read_contracts(
         timeout: Seconds that one file may take. A scan takes about 2 seconds a page.
         journal: A file that remembers finished contracts. Give the same one again to go on
             after a stop, or to read only what is new. It holds passages of the contracts.
+        review: Whether to look for risks and gaps too. That makes reading the text, though
+            not the opening of the files, take about twice as long.
         on_progress: Called after each file, in this process.
 
     Scripts need an ``if __name__ == "__main__":`` guard, as with ``extract_many``.
@@ -94,19 +99,24 @@ def read_contracts(
         raise ValueError("timeout must be positive")
     listing = list_contracts(paths)
     where = None if journal is None else Path(journal)
-    with Journal(where, _settings(locale)) as book:
-        run = _Run(listing.files, book, _Pool(count, timeout, locale), on_progress)
+    with Journal(where, _settings(locale, review)) as book:
+        run = _Run(listing.files, book, _Pool(count, timeout, locale, review), on_progress)
         rows = run.rows()
         book.close(keep=run.contents)
     return Portfolio(rows, listing, run.read_now)
 
 
-def _settings(locale: str) -> str:
+def _kinds(review: bool) -> tuple[str, ...]:
+    return tuple(dict.fromkeys((*KINDS, *NEEDS))) if review else KINDS
+
+
+def _settings(locale: str, review: bool) -> str:
     """Name everything that can change a row, so that old rows are not mixed with new ones."""
     engine = default_engine()
-    plan = engine.plan(locale, KINDS, None)
+    plan = engine.plan(locale, _kinds(review), None)
     versions = sorted(f"{step.spec.id} {step.spec.version}" for step in plan.steps)
-    text = json.dumps([lexnext.__version__, READING_VERSION, locale, versions])
+    asked = [*_kinds(review), *(sorted(CHECKS) if review else ())]
+    text = json.dumps([lexnext.__version__, READING_VERSION, locale, review, asked, versions])
     return hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -204,18 +214,18 @@ def _say(error: BaseException) -> str:
 # -- in the worker -------------------------------------------------------------------
 
 
-def read_file(path: str | Path, name: str, *, locale: str = LANGUAGE) -> Row:
+def read_file(path: str | Path, name: str, *, locale: str = LANGUAGE, review: bool = True) -> Row:
     """Read one file in this process and return its row. Problems are in the row."""
     try:
         document = open_document(path)
-        return _row(document, name, locale, default_engine())
+        return _row(document, name, locale, default_engine(), review)
     except MemoryError:
         return Row(name, "failed", problems=("it needs more memory than there is",))
     except Exception as error:
         return Row(name, "failed", problems=(_say(error),))
 
 
-def _row(document: Document, name: str, locale: str, engine: Engine) -> Row:
+def _row(document: Document, name: str, locale: str, engine: Engine, review: bool) -> Row:
     issues = tuple(issue.message for issue in document.issues)
     if not document.text.strip():
         return Row(name, "failed", problems=("no text was found in it", *issues))
@@ -223,8 +233,16 @@ def _row(document: Document, name: str, locale: str, engine: Engine) -> Row:
     if language not in (None, LANGUAGE):
         said = f"it seems to be written in another language ({language}); only English is read"
         return Row(name, "failed", problems=(said, *issues))
-    result = engine.extract(document, locale=locale, kinds=KINDS, on_error="collect")
-    row = read_row(result, name, day_first=_day_first(locale))
+    result = engine.extract(document, locale=locale, kinds=_kinds(review), on_error="collect")
+    found = failed = None
+    if review:
+        try:
+            found = review_contract(result)
+        except Exception as error:  # the columns are worth having without it
+            failed = f"risks and gaps were not looked for: {_say(error)}"
+    row = read_row(result, name, day_first=_day_first(locale), review=found)
+    if failed:
+        row = replace(row, problems=(*row.problems, failed))
     if language is None:
         doubt = "too little plain English to be sure that it is a contract in English"
         row = replace(row, problems=(doubt, *row.problems))
@@ -240,7 +258,7 @@ def _day_first(locale: str) -> bool:
 type _Read = Callable[..., Row]
 
 
-def _serve(connection: Connection, locale: str, read: _Read) -> None:
+def _serve(connection: Connection, locale: str, review: bool, read: _Read) -> None:
     """Answer one file at a time until the other side goes away."""
     if hasattr(os, "setsid"):
         # A group of its own, so that the readers it starts can be stopped with it.
@@ -248,12 +266,12 @@ def _serve(connection: Connection, locale: str, read: _Read) -> None:
             os.setsid()
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     engine = default_engine()
-    engine.load(engine.plan(locale, KINDS, None))
+    engine.load(engine.plan(locale, _kinds(review), None))
     with contextlib.suppress(EOFError, OSError):
         connection.send_bytes(b"ready")
         while True:
             path, name = json.loads(connection.recv_bytes())
-            row = read(os.fsdecode(bytes.fromhex(path)), name, locale=locale)
+            row = read(os.fsdecode(bytes.fromhex(path)), name, locale=locale, review=review)
             connection.send_bytes(json.dumps(row_to_json(row)).encode())
 
 
@@ -277,10 +295,18 @@ class _Slot:
 
 @final
 class _Pool:
-    def __init__(self, workers: int, timeout: float, locale: str, read: _Read = read_file) -> None:
+    def __init__(
+        self,
+        workers: int,
+        timeout: float,
+        locale: str,
+        review: bool = True,
+        read: _Read = read_file,
+    ) -> None:
         self.workers = workers
         self.timeout: Final = timeout
         self.locale: Final = locale
+        self.review: Final = review
         self.read: Final = read
         self._context: Final = multiprocessing.get_context("spawn")
         self._slots: Final[list[_Slot]] = []
@@ -327,7 +353,7 @@ class _Pool:
 
     def _start(self) -> _Slot:
         ours, theirs = self._context.Pipe()
-        work = (theirs, self.locale, self.read)
+        work = (theirs, self.locale, self.review, self.read)
         process = self._context.Process(target=_serve, args=work, daemon=True)
         try:
             process.start()
