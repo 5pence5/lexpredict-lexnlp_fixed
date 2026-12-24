@@ -83,7 +83,7 @@ def read_contracts(
         timeout: Seconds that one file may take. A scan takes about 2 seconds a page.
         journal: A file that remembers finished contracts. Give the same one again to go on
             after a stop, or to read only what is new. It holds passages of the contracts.
-        review: Whether to look for risks and gaps too. It makes the reading of the text, though
+        review: Whether to look for risks and gaps too. That makes reading the text, though
             not the opening of the files, take about twice as long.
         on_progress: Called after each file, in this process.
 
