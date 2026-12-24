@@ -34,3 +34,9 @@ CSV cells that a spreadsheet could take for a formula start with an apostrophe.
     python -m lexnext.ai contract.docx "Who pays for delivery?" --ollama gemma4:e4b-it-qat
 
 This needs [a model on your computer](models.md#ask-questions-in-your-own-words).
+
+## A spreadsheet of many contracts
+
+    python -m lexnext.portfolio contracts/ -o contracts.xlsx
+
+This gives one row for each contract, the words behind each value, and a calendar file of coming dates. See [its guide](../lexnext/portfolio/README.md).
