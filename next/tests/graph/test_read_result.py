@@ -455,3 +455,22 @@ def test_two_duties_may_give_the_same_date_in_longer_and_shorter_words():
     b.add("obligation", "shall pay by 1 May 2026 at noon", timing="by 1 May 2026 at noon")
     b.add("date", "1 May 2026", DateValue(2026, 5, 1))
     assert {d.date for d in b.facts().deadlines} == {"2026-05-01"}
+
+
+@pytest.mark.parametrize(
+    ("intro", "kept"),
+    [
+        ('2. Each of the following is an "Event of Default":', False),
+        ("2. The occurrence of any of the following shall constitute a default:", False),
+        ("2. The Maker shall do all of the following:", True),
+        ("2. If there is a default, the Maker shall do the following without delay:", True),
+        ("2. The Holder may end this Note on any of the following events of default:", False),
+    ],
+)
+def test_an_event_of_default_is_no_duty(intro, kept):
+    b = Builder(f"{intro} (a) the Maker shall apply for a trustee; (b) the Maker shall call.")
+    whole = b.add("clause.numbered", b.text, Clause("2"))
+    item = b.add("clause.numbered", "(a) the Maker shall apply for a trustee;", Clause("2(a)"))
+    b.link("clause.part_of", item, whole)
+    b.add("obligation", "the Maker shall apply for a trustee", action="apply for a trustee")
+    assert bool(b.facts().norms) is kept
