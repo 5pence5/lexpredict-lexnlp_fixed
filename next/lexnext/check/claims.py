@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
@@ -18,6 +18,9 @@ _LONGEST: Final = 900
 _LONG_PART: Final = 500
 _BRIDGE: Final = 120
 _CUT: Final = " [...] "
+_NAMED: Final = 80
+_TOGETHER: Final = 12
+"""Finds that share one passage at most."""
 
 _MONTHS: Final = (
     *("January", "February", "March", "April", "May", "June"),
@@ -192,6 +195,41 @@ def _snap(text: str, start: int, end: int) -> Span:
     return Span(start, end)
 
 
+def _cut(text: str, marks: Sequence[tuple[Span, str]], wanted: Iterable[Span]) -> str:
+    """Return the wanted places, with each marked span inside ``<<`` + its label and ``>>``."""
+    joined: list[Span] = []
+    for span in sorted(_snap(text, x.start, x.end) for x in wanted):
+        if joined and span.start <= joined[-1].end + _BRIDGE:
+            joined[-1] = Span(joined[-1].start, max(joined[-1].end, span.end))
+        else:
+            joined.append(span)
+    # At one place, marks close before others open, and the longest opens first.
+    signs = sorted(
+        [(m.end, 0, 0, ">>") for m, _ in marks]
+        + [(m.start, 1, -m.end, f"<<{label}") for m, label in marks]
+    )
+    pieces = []
+    for span in joined:
+        piece, at = "", span.start
+        for place, _, _, sign in signs:
+            if span.start <= place <= span.end:
+                piece += text[at:place] + sign
+                at = place
+        piece += text[at : span.end]
+        pieces.append(re.sub(r"[^\S\n]+", " ", re.sub(r"\s*\n\s*", "\n", piece)).strip())
+    return _CUT.join(pieces)
+
+
+def _around(start: int, end: int, text: str) -> Span:
+    return Span(max(0, start - _BEFORE), min(len(text), end + _AFTER))
+
+
+def _far(others: Iterable[Span], text: str) -> list[Span]:
+    return [
+        Span(max(0, x.start - _BRIDGE), min(len(text), x.end, x.start + _LONG_PART)) for x in others
+    ]
+
+
 def passage(text: str, marked: Span, others: Iterable[Span] = ()) -> str:
     """Return the text around some words, which get ``<<`` and ``>>`` round them.
 
@@ -199,25 +237,19 @@ def passage(text: str, marked: Span, others: Iterable[Span] = ()) -> str:
     Where they are far away, ``[...]`` stands for what was left out.
     """
     marked = Span(marked.start, min(marked.end, marked.start + _LONGEST))
-    wanted = [Span(max(0, marked.start - _BEFORE), min(len(text), marked.end + _AFTER))]
-    wanted += [
-        Span(max(0, x.start - _BRIDGE), min(len(text), x.end, x.start + _LONG_PART)) for x in others
-    ]
-    joined: list[Span] = []
-    for span in sorted(_snap(text, x.start, x.end) for x in wanted):
-        if joined and span.start <= joined[-1].end + _BRIDGE:
-            joined[-1] = Span(joined[-1].start, max(joined[-1].end, span.end))
-        else:
-            joined.append(span)
-    pieces = []
-    for span in joined:
-        if span.contains(marked):
-            inside = text[marked.start : marked.end]
-            piece = f"{text[span.start : marked.start]}<<{inside}>>{text[marked.end : span.end]}"
-        else:
-            piece = text[span.start : span.end]
-        pieces.append(re.sub(r"[^\S\n]+", " ", re.sub(r"\s*\n\s*", "\n", piece)).strip())
-    return _CUT.join(pieces)
+    return _cut(
+        text, [(marked, "")], [_around(marked.start, marked.end, text), *_far(others, text)]
+    )
+
+
+def _places(find: Find) -> tuple[Span, list[Span]]:
+    """Return the words a find rests on, and the other places to read."""
+    marked = find.span
+    if find.kind in _NORMS:
+        marked = next((p.span for p in find.parts_of("trigger")), marked)
+    if find.kind == "party":
+        return marked, [p.span for p in find.parts if p.role in {"name", "role", "alias"}]
+    return marked, [p.span for p in find.parts if p.role != "signatory"]
 
 
 def claim(find: Find, text: str) -> Claim | None:
@@ -225,10 +257,34 @@ def claim(find: Find, text: str) -> Claim | None:
     said = statement(find, text)
     if said is None:
         return None
-    marked = find.span
-    if find.kind in _NORMS:
-        marked = next((p.span for p in find.parts_of("trigger")), marked)
-    parts: Sequence[Span] = [p.span for p in find.parts if p.role != "signatory"]
-    if find.kind == "party":
-        parts = [p.span for p in find.parts if p.role in {"name", "role", "alias"}]
-    return Claim(said, passage(text, marked, parts), find.kind)
+    marked, others = _places(find)
+    return Claim(said, passage(text, marked, others), find.kind)
+
+
+def marked_words(find: Find, text: str) -> str:
+    """Return the start of the words a find rests on, to name them in a question."""
+    marked, _ = _places(find)
+    words = " ".join(text[marked.start : marked.end].split())
+    return words if len(words) <= _NAMED else words[: _NAMED - 20].rsplit(" ", 1)[0] + " ..."
+
+
+def shared_passages(finds: Sequence[Find], text: str) -> Iterator[tuple[list[int], str]]:
+    """Group finds that stand close together, so that their clause is read once.
+
+    Yields the places of the finds in ``finds``, and one passage for all of them, in which the
+    words each one rests on are marked ``<<1:`` ... ``>>``, ``<<2:`` ... ``>>`` and so on.
+    """
+    places = []
+    for find in finds:
+        marked, others = _places(find)
+        places.append((Span(marked.start, min(marked.end, marked.start + _LONGEST)), others))
+    order = sorted(range(len(places)), key=lambda n: places[n][0])
+    while order:
+        first = places[order[0]][0].start
+        near = [n for n in order[:_TOGETHER] if places[n][0].start < first + _LONGEST]
+        order = order[len(near) :]
+        marks = [(places[n][0], f"{i}:") for i, n in enumerate(near, 1)]
+        wanted = [_around(first, max(m.end for m, _ in marks), text)]
+        for n in near:
+            wanted += _far(places[n][1], text)
+        yield near, _cut(text, marks, wanted)

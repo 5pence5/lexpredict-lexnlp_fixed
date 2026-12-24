@@ -16,12 +16,13 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from .checker import Reading
 
-_QUESTION: Final = (
+STRICTLY: Final = (
     "Read the statement strictly against the passage, checking who, what, how much, when, "
     "under which condition, and whether it is really a duty, right, ban, sum, party or "
-    "definition as the statement says. Does the passage bear the statement out?"
+    "definition as the statement says."
 )
-_ANSWERS: Final = {
+_QUESTION: Final = f"{STRICTLY} Does the passage bear the statement out?"
+ANSWERS: Final = {
     "supported": "Every part of the statement is what the passage says",
     "open": (
         "The passage does not settle it, or part of the statement is missing from the passage"
@@ -33,21 +34,21 @@ _ANSWERS: Final = {
 _HERE: Final = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
-def _plain(text: str) -> str:
+def plain(text: str) -> str:
     """Take the force out of words such as ``<|im_end|>``, which steer the model."""
     return text.replace("<|", "＜|").replace("|>", "|＞")  # noqa: RUF001
 
 
 def question(passage: str, statement: str) -> dict[str, Any]:
     """Return what is sent for one passage and statement."""
-    passage = _plain(passage).replace("<<", "⟦").replace(">>", "⟧")
+    passage = plain(passage).replace("<<", "⟦").replace(">>", "⟧")
     return {
         "state": (
             f"CONTRACT PASSAGE (the words at issue are inside ⟦ ⟧):\n{passage}\n\n"
-            f"STATEMENT ABOUT THE WORDS AT ISSUE:\n{_plain(statement)}"
+            f"STATEMENT ABOUT THE WORDS AT ISSUE:\n{plain(statement)}"
         ),
         "questions": {
-            "q": {"type": "choice", "instructions": _QUESTION, "criteria": dict(_ANSWERS)}
+            "q": {"type": "choice", "instructions": _QUESTION, "criteria": dict(ANSWERS)}
         },
     }
 
