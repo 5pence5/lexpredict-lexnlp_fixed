@@ -180,7 +180,7 @@ _CHOICE: Final = re.compile(
     re.IGNORECASE,
 )
 _BOTH: Final = re.compile(
-    r"\b(?:mutual\w*|(?:by|upon|with|in)\s+(?:the\s+)?(?:written\s+|prior\s+)*(?:common\s+|unanimous\s+|joint\s+|mutual\s+)*(?:agreement|consent|addendum|amendment)|parties\s+(?:\w+\s+){0,3}agree|negotiat\w+|good\s+faith)\b",
+    r"\b(?:mutual\w*|(?:by|upon|with|in)\s+(?:the\s+)?(?:written\s+|prior\s+)*(?:common\s+|unanimous\s+|joint\s+|mutual\s+)*(?:agreement|consent|addendum|amendment)|parties\s+(?:\w+\s+){0,3}agree|negotiat\w+|good\s+faith|signed\s+by\s+(?:both|each|all|the)\s+(?:the\s+)?part(?:y|ies)|discretion\s+of\s+both)\b",
     re.IGNORECASE,
 )
 _NO: Final = re.compile(
@@ -260,7 +260,7 @@ def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
 
 # "ten (10) Contract Years", which are not calendar years but last as long
 _OWN_YEARS: Final = re.compile(
-    r"(?:\b[A-Za-z-]+\s+)?\((?P<count>\d{1,2})\)\s+(?:[A-Z][a-z]+|contract|fiscal|license|full)\s+[Yy]ears?\b"
+    r"(?:\b[A-Za-z-]{1,40}\s+)?\((?P<count>\d{1,2})\)\s+(?:[A-Z][a-z]+|contract|fiscal|license|full)\s+[Yy]ears?\b"
 )
 
 
@@ -533,14 +533,37 @@ _COUNTS_NOT: Final = re.compile(
 )
 
 
+# Words for a renewal that comes about when nobody acts
+_ON_ITS_OWN: Final = re.compile(
+    r"\bautomatic\w*|\bthereafter\b|\bsuccessive\b|\bunless\b|\b(?:month|year)[\s-]+to[\s-]+(?:month|year)\b|"
+    r"\b(?:additional|further|another|succeeding|subsequent)\s+(?:[\w()-]+\s+){0,4}?(?:periods?|terms?|years?|months?)\b",
+    re.IGNORECASE,
+)
+# "This Agreement shall be renewed": the contract itself, right before the verb
+_ITSELF: Final = re.compile(
+    rf"\b(?:this|the)\s+(?:[\w-]+\s+){{0,3}}?(?:{_PAPER}|term)\s+(?:shall|will)\s+(?:\w+\s+){{0,2}}?(?:renew\w*|exten\w+)$",
+    re.IGNORECASE,
+)
+# "determine whether the agreement will be renewed", and a heading such as "Renewal of agreements"
+_UNDECIDED: Final = re.compile(
+    r"\b(?:if|whether|determine|consider\w*)\b[^,;]{0,80}$", re.IGNORECASE
+)
+_SPEAKS: Final = re.compile(
+    r"\b(?:shall|will|may|must|can|is|are|has|have|renews?|extends?|continues?|remains?|unless|option)\b",
+    re.IGNORECASE,
+)
+
+
 def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind | None:
     """Return what a sentence says about renewing the contract."""
     end = min(end, start + 1500)
     words = text[start:end]
-    if _RENEWS.search(words) is None:
+    if _RENEWS.search(words) is None or _SPEAKS.search(words) is None:
         return None
     for acts in _RENEWING.finditer(words):
         if _elsewhere(words, acts) or _SAME.search(words, max(0, acts.start() - 130), acts.end()):
+            continue
+        if _UNDECIDED.search(words, max(0, acts.start() - 100), acts.start()):
             continue
         near = words[max(0, acts.start() - 260) : acts.end() + 60]
         if _SUBJECT.search(near) is None and not re.match(r"\W*it\b", words, re.IGNORECASE):
@@ -573,6 +596,8 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
     if refused and not re.search(r"\bautomatic", words[: refused.start()], re.IGNORECASE):
         return RenewalFind(RenewalValue("none"), 1)
     if _AUTOMATIC.search(words) and not _CHOICE.search(words):
+        if not (_ON_ITS_OWN.search(words) or _ITSELF.search(words, 0, acts.end())):
+            return None  # "Any protections shall be extended to the data"
         how = "automatic"
     elif _BOTH.search(words):
         how = "agreed"
@@ -591,7 +616,7 @@ def _elsewhere(words: str, acts: re.Match[str]) -> bool:
     return (
         re.search(
             r"\b(?:insurance|polic(?:y|ies)|patents?|registrations?|trademarks?|domain|credit|warrant(?:y|ies)|deadline|"
-            r"time\s+for|delivery|loan|letter\s+of\s+credit|lc|such\s+period|period\s+of\s+time|decision|indemnity|closing|offer(?:ing)?|benefits?|lien|certificates?|force\s+majeure|suspended)\b",
+            r"time\s+for|delivery|loan|letter\s+of\s+credit|lc|such\s+period|period\s+of\s+time|decision|indemnity|closing|offer(?:ing)?|benefits?|lien|certificates?|force\s+majeure|suspended|suspension|protections|duties|(?:this|the)\s+period|subsequent\s+parties)\b",
             before,
             re.IGNORECASE,
         )

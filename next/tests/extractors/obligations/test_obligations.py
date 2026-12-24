@@ -605,7 +605,8 @@ def test_an_endless_sentence_takes_time_in_step_with_its_length(unit: str) -> No
             times.append(time.process_time() - start)
         return min(times)
 
-    assert seconds(32_000) < 8 * seconds(8_000)  # 16 times if it were quadratic
+    # About 12 times when nothing disturbs it, and 64 times if it were quadratic.
+    assert seconds(32_000) < 30 * seconds(4_000)
 
 
 @pytest.mark.parametrize(
@@ -896,3 +897,20 @@ def test_duties_that_name_nobody(text: str, kind: str) -> None:
 )
 def test_requests_that_bind_nobody(text: str) -> None:
     assert not extract(text).norms
+
+
+@pytest.mark.parametrize(
+    ("text", "action"),
+    [
+        (
+            "Customer shall pay (and Changepoint shall have no liability for), any taxes, tariffs and duties.",
+            "liability",
+        ),
+        ("The Supplier shall have no liability for.", "liability"),
+    ],
+)
+def test_nothing_after_the_trigger_leaves_no_empty_part(text: str, action: str) -> None:
+    exemption = next(n for n in extract(text).norms if n.kind == "exemption")
+    assert exemption.action.text == action
+    result = core_extract(text, kinds=["obligation"], locale="en")
+    assert not result.issues

@@ -85,6 +85,19 @@ const url = "file://" + path.resolve(page_file);
     assert.match(await page.innerText("#checks"), /sample facts? about/);
     assert.ok(!/undefined|\bnull\b|\[object|NaN/.test(await page.innerText("#checks")));
     await shot("real");
+
+    /* The review: a point quotes the contract, and its words are marked and in sight. */
+    assert.match(await page.innerText("#checks"), /^Worth a look: \d+ points?/);
+    assert.match(await page.innerText("#checks"), /not legal advice/);
+    const quote = page.locator(".point .quote").first();
+    const said = (await quote.evaluate((b) => b.lastChild.textContent)).replace(/[“”…]/g, "");
+    await quote.click();
+    const lit = page.locator("#paper .lit");
+    assert.ok((await lit.allInnerTexts()).join("").replace(/\s+/g, " ").includes(said.slice(0, 40).trim()));
+    const seen = await lit.first().boundingBox();
+    assert.ok(seen && seen.y > 0 && seen.y < height, JSON.stringify(seen));
+    await shot("worth");
+    await page.click("#tabs [data-to=checks]");
     await page.click("[data-mode=sample]");
     assert.match(await page.innerText("#label"), /^Sample written by Claude/);
 
@@ -133,7 +146,7 @@ const url = "file://" + path.resolve(page_file);
     const at = [...text].join("").indexOf("$5") - 1;
     const fact = { id: "a", kind: "money", start: at, end: at + 2, text: "$5", value: { type: "money", amount: "5", currency: "<b>" }, attributes: {}, confidence: null };
     fs.writeFileSync(path.join(folder, "c.txt"), text);
-    fs.writeFileSync(path.join(folder, "r.json"), JSON.stringify({ schema: "extraction/1", offset_unit: "codepoint", extractions: [fact, { ...fact, id: "b", start: 0, end: 2 }], relations: [] }));
+    fs.writeFileSync(path.join(folder, "r.json"), JSON.stringify({ schema: "extraction/1", offset_unit: "codepoint", extractions: [fact, { ...fact, id: "b", start: 0, end: 2 }], relations: [], review: { failed: "ValueError" } }));
     await page.click("#open");
     await page.setInputFiles("#own-text", path.join(folder, "c.txt"));
     await page.setInputFiles("#own-result", path.join(folder, "r.json"));
@@ -144,6 +157,9 @@ const url = "file://" + path.resolve(page_file);
     await page.click("#tabs [data-to=facts]");
     await page.fill("#search", "");
     assert.match(await page.locator("#fact-list").innerText(), /not measured/);
+    /* A review that failed says so: no panel at all would look like a clean contract. */
+    await page.click("#tabs [data-to=checks]");
+    assert.match(await page.innerText("#checks"), /review could not be done/);
 
     assert.deepEqual(errors, []);
     assert.deepEqual(requests, []);

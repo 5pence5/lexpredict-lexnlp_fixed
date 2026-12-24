@@ -523,7 +523,7 @@ class _Reader:
             return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
         return Deadline(
-            id=f"time-{spot[0]}",
+            id=f"time-{spot[0]}-{spot[1]}",  # a list and its first item start together
             start=spot[0],
             end=spot[1],
             confidence=0.7,

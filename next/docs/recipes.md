@@ -50,6 +50,20 @@ marks = [
 assert marks == [(11, 15), (35, 39)]
 ```
 
+## See what in a contract is worth a second look
+
+<!-- no-run: needs a whole contract -->
+```python
+from lexnext.review import review, to_markdown
+
+result = review(Path("contract.txt").read_text(encoding="utf-8"))
+for point in result.points:
+    print(point.title, [quote.text for quote in point.quotes])
+print(to_markdown(result))
+```
+
+It finds contradictions, one-sided terms, time traps and gaps, each with the exact words. Points that may be nothing are in `result.doubtful`. It is no legal advice. [More](../lexnext/review/README.md)
+
 ## Save results and load them later
 
 Results do not contain the document. Loading checks that you have the same text.
@@ -122,3 +136,22 @@ check_first = [
 ```
 
 [How well each way works, and faster settings](../lexnext/extractors/parties/README.md#choose-how-to-find-the-parties).
+
+## See what a contract says after its amendments (experimental)
+
+```python
+from lexnext.inforce import read_history
+
+contract = "SUPPLY AGREEMENT\n\n1. Price. The price is $5 per crate.\n\n2. Term. Two years.\n"
+amendment = (
+    "AMENDMENT NO. 1 TO SUPPLY AGREEMENT\n\nThis Amendment No. 1 is effective as of May 1, 2024.\n\n"
+    '1. Section 1 of the Agreement is hereby amended by replacing "$5" with "$6".\n'
+)
+history = read_history(contract, [amendment])
+version = history.on("2024-06-30")
+assert version.clause("1") == "1. Price. The price is $6 per crate."
+assert version.changes[0].amendment == "amendment 1"
+assert not version.unclear  # always look here first
+```
+
+Files work too: pass a `Path` for each. [What to rely on, and how well it works](../lexnext/inforce/README.md).

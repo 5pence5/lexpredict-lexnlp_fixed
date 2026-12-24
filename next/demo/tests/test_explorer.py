@@ -33,6 +33,7 @@ def load(name: str) -> ModuleType:
 
 reading = load("reading")
 dates = load("dates")
+worth = load("worth")
 explorer = load("explorer")
 build_samples = load("build_samples")
 
@@ -260,6 +261,45 @@ def test_an_older_core_leaves_the_dates_to_the_page(
     module = SimpleNamespace(TimelineEntry=entry, timeline=lambda *_, **__: ())
     monkeypatch.setattr(dates.importlib, "import_module", lambda _: module)
     assert (dates.core_timeline() is not None) is usable
+
+
+def test_a_review_is_added_to_the_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    result = SimpleNamespace(to_dict=lambda: {"extractions": []})
+    found = {"points": [{"group": "gap"}], "doubtful": []}
+    module = SimpleNamespace(
+        GROUPS={"gap": "Gaps"}, review=lambda _: SimpleNamespace(to_dict=lambda: found)
+    )
+    monkeypatch.setattr(worth.importlib, "import_module", lambda _: module)
+    reviewer = worth.core_review()
+    assert reviewer
+    added = worth.with_review(lambda _: result, reviewer)("text")
+    assert added["extractions"] == []
+    assert added["review"]["points"] == [{"group": "gap", "group_title": "Gaps"}]
+
+
+def test_a_review_that_fails_keeps_the_facts() -> None:
+    def broken(_: Any) -> dict[str, Any]:
+        raise ValueError("secret words of the contract")
+
+    result = SimpleNamespace(to_dict=lambda: {"extractions": [1]})
+    added = worth.with_review(lambda _: result, broken)("text")
+    assert added == {"extractions": [1], "review": {"failed": "ValueError"}}
+
+
+def test_a_core_without_a_review_adds_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    def missing(name: str) -> None:
+        raise ModuleNotFoundError(name)
+
+    monkeypatch.setattr(worth.importlib, "import_module", missing)
+    assert worth.core_review() is None
+
+
+def test_recorded_reviews_quote_the_text() -> None:
+    for sample in explorer.load_samples():
+        review = sample["live"]["review"]
+        for point in (*review["points"], *review["doubtful"]):
+            for quote in point["quotes"]:
+                assert sample["text"][quote["start"] : quote["end"]] == quote["text"]
 
 
 def test_the_server_works_out_dates() -> None:

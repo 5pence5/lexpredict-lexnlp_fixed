@@ -1,6 +1,6 @@
 # Key facts of a contract
 
-Five short answers that people ask of every contract. English only.
+Short answers that people ask of every contract. English only.
 
 | Kind | Value | What it says |
 |---|---|---|
@@ -9,6 +9,14 @@ Five short answers that people ask of every contract. English only.
 | `contract.end` | `EndValue(outcome, date, length, start)` | When the first term ends |
 | `contract.renewal` | `RenewalValue(how, length, repeats)` | Whether and how it goes on after that |
 | `contract.renewal_notice` | `DurationValue` | How long before the end of a term a party must say that it does not want a renewal |
+| `contract.assignment` | `AssignmentValue(rule, scope, change_of_control)` | Whether it can be passed to somebody else: `consent`, `free` or `barred` |
+| `contract.termination` | `TerminationValue(scope, notice)` | A right to end it without giving a reason, and the notice it takes |
+| `contract.exclusivity` | `ExclusivityValue(form)` | A promise that somebody is the only one: `rights` (an exclusive right, licence or role), `purchase` (goods must come from one source) or `others` (no dealing with anybody else) |
+| `contract.non_compete` | `NonCompeteValue(scope, after_end, length)` | A ban on competing: whom it binds, whether it goes on after the contract ends, and for how long |
+| `contract.audit` | `AuditValue(scope, covers, notice, per_year)` | A right to look at the other side's `records` or `premises`, the notice it takes, and how many times a year it may be used |
+| `liability.exclusion` | `LiabilityExclusion(losses, scope)` | Types of loss that cannot be claimed, such as `consequential` and `lost_profits`. Limits with an amount are `payment.cap`, from the money extractor |
+
+The first five give one answer for the contract, or one for each law. The others give a result for every sentence that has a rule, so "neither party may assign" and "but Alder may assign to a subsidiary" can be two results. `scope` is `both` or `one`: whether the rule is for every party or names one side.
 
 ```python
 from lexnext import extract
@@ -32,7 +40,7 @@ An amendment is read as a paper of its own. Its answers do not replace those of 
 
 ## How good it is
 
-Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once with version 1.0.0. The authors of this project had read that half before, for other work, so it is not a blind test.
+Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once: the first table with version 1.0.0, the second with 1.1.0 for its first three rows and 1.2.0 for the rest. The authors of this project had read that half before, for other work, so it is not a blind test. For exclusivity, non-compete and audit rights, the [clause type labels](../clauses/README.md) had been scored on it at least six times. The contract review had also looked at 60 of the 283, once for bans on competing and once for renewals and missing clauses, and its rules were changed afterwards.
 
 | Question | Right, tuned on (146) | Right, test half (283) | Wrong or not asked for, test half |
 |---|---|---|---|
@@ -42,6 +50,22 @@ Scored against the answers that people wrote for CUAD v1. The wording was tuned 
 | Renewal | 47 of 49 found | 95 of 103 found, 76 with the length people wrote | 2 wrong lengths, 19 given where people marked none |
 | Renewal notice | 26 of 30 | 44 of 67 | 5 wrong, 15 given where people marked none |
 
+Found means that a result lies in a passage that people marked. Whether the value is right was not marked by anybody.
+
+| Rule | Found, tuned on (146) | Found, test half (283) | Given where people marked none, test half |
+|---|---|---|---|
+| Assignment | 96 of 106 contracts | 181 of 207 contracts | 7 of 76 contracts |
+| Ending without a reason | 28 of 41 contracts | 79 of 114 contracts | 21 of 169 contracts |
+| Exclusivity | 52 of 57 contracts | 72 of 99 contracts | 34 of 184 contracts |
+| Ban on competing | 24 of 36 contracts | 43 of 62 contracts | 13 of 221 contracts |
+| Audit rights | 57 of 62 contracts | 101 of 118 contracts | 13 of 165 contracts |
+| Types of loss excluded | 90 of 93 passages | 197 of 211 passages | 29 of 184 results |
+
+- Version 1.1.0 reports fewer renewals of other things. The pattern was found on 703 other public contracts, and the test half was not scored again for it.
+- People marked liability caps and exclusions together. The last row counts the marked passages that name a type of loss, chosen by a word search. Some of the 29 are real exclusions that nobody marked, such as what an arbitrator may award.
+- Bans on competing are the weakest of these. On 81 more contracts that were kept back, the rules found them in only 7 of the 21 where people marked one. No result does not mean that there is no ban.
+- The wording for bans and audits was widened with 122,572 clauses from public SEC filings (KL3M, CC BY 4.0), after leaving out those that share text with CUAD.
+- Version 1.2.1 looks for the same words as 1.2.0 for exclusivity, bans and audits, but faster. On 16,232 public texts, 8 of about 1,170 results differ. The test half was not scored again for it.
 - An end date counts as right within one day, because people wrote the anniversary and this library gives the day before.
 - For 30 more of the 130 end dates a sentence about the end was found, but no day was worked out.
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.

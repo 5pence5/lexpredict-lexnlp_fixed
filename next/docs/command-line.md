@@ -23,6 +23,12 @@ In a folder, a file that cannot be read, or is in a language that nothing here r
 
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
 
+## A spreadsheet of many contracts
+
+    python -m lexnext.portfolio contracts/ -o contracts.xlsx
+
+This gives one row for each contract, the words behind each value, and a calendar file of coming dates. See [its guide](../lexnext/portfolio/README.md).
+
 ## Compare two versions
 
     python -m lexnext.compare old.docx new.docx --format html -o report.html
@@ -34,3 +40,11 @@ CSV cells that a spreadsheet could take for a formula start with an apostrophe.
     python -m lexnext.ai contract.docx "Who pays for delivery?" --ollama gemma4:e4b-it-qat
 
 This needs [a model on your computer](models.md#ask-questions-in-your-own-words).
+
+## The wording in force after amendments (experimental)
+
+    python -m lexnext.inforce contract.docx amendment-1.docx amendment-2.docx --on 2026-01-31 -o now.html
+
+List the amendments oldest first. Without `--on`, all of them are applied. `--clause 5.1` shows one clause over time. The ending of the output file sets the format: `.html`, `.md`, `.json`, `.txt`, or `.docx` with tracked changes.
+
+Exit status 1 means that a person has to settle something: an instruction was unclear, so it was listed and not carried out. [More about it](../lexnext/inforce/README.md).

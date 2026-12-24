@@ -2,7 +2,7 @@
 
 Typed facts from legal text, each with an exact position, a record of what found it, and an honest confidence.
 
-This is the MIT core of LexNLP 3.0. It shares no code with the AGPL package in the folder above. The name is a placeholder.
+This is the MIT core of LexNLP 3.0. It shares no code with the AGPL package in the folder above. One model in it, for clause search, is under Apache 2.0: see [its notes](lexnext/search/model/NOTICE.md). The name is a placeholder.
 
 ```python
 from lexnext import extract
@@ -20,6 +20,8 @@ for e in result:
 - **No dependencies** outside the standard library.
 
 Or without Python: `lexnext contract.docx --format summary`.
+
+Or ask Claude about the contracts on your computer: [set it up](docs/assistants.md).
 
 The [quick start](docs/quick-start.md) takes you from nothing to your own contract in five minutes. [All guides](docs/README.md)
 

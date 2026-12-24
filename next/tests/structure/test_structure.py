@@ -14,6 +14,7 @@ from lexnext.structure import outline, segments, sentences
 from lexnext.structure.mentions import find_mentions
 from lexnext.structure.numbering import outline_text
 from lexnext.structure.plugin import register
+from tests.clock import least_seconds
 
 CONTRACT = """SERVICES AGREEMENT
 
@@ -198,10 +199,8 @@ def test_a_lone_number_that_opens_a_paragraph_goes_on_with_the_count():
 @pytest.mark.parametrize("unit", [" ", "\t", "\n", "\n ", ".", ". ", "(", "1.", "-"])
 @pytest.mark.parametrize("start", ["as set out in clause 5.2(a)", "Schedule 1 Fees", "1.\nTitle"])
 def test_long_runs_of_filler_are_fast(start, unit):
-    document = Document(start + unit * (10_000 // len(unit)) + " x")
-    begin = time.perf_counter()
-    sentences(document)
-    assert time.perf_counter() - begin < 1
+    text = start + unit * (10_000 // len(unit)) + " x"
+    assert least_seconds(lambda: sentences(Document(text)), 1) < 1
 
 
 def test_a_price_list_is_not_a_table_of_contents():
@@ -376,7 +375,6 @@ def test_a_schedule_title_printed_on_each_page_does_not_break_a_list():
 
 
 def test_long_text_takes_time_in_proportion():
-    import time
 
     def seconds(times):
         document = Document(CONTRACT * times)
@@ -437,3 +435,25 @@ def test_footnotes_of_a_web_page_are_no_clauses():
         "1. See the guide. \u21a9\n\n2. See the Act. \u21a9\n"
     )
     assert [full for full, _ in _clauses(text)] == ["1", "2"]
+
+
+def test_sections_start_the_main_count_after_a_numbered_list():
+    text = (
+        "The Employer wishes to:\n\n1. Employ the Executive.\n\n2. Protect its secrets.\n\n"
+        "The parties agree:\n\nSECTION 1. DEFINITIONS. In this Agreement:\n\n"
+        "1. Cause means fraud.\n\n2. Term means one year.\n\n"
+        "SECTION 2. EMPLOYMENT PERIOD. The Employer employs the Executive.\n\n"
+        "SECTION 3. DUTIES. The Executive serves as president.\n"
+    )
+    found = outline(Document(text))
+    tops = [b for b in found.blocks if b.label and text.startswith("SECTION", b.start)]
+    assert [b.label.full for b in tops if b.label] == ["1", "2", "3"]
+    assert [b.parent for b in tops] == [None] * 3
+
+
+def test_a_ratio_is_not_a_clause():
+    text = (
+        "7.1 Leverage. The ratio of debt to income must not be more than\n\n"
+        "7.60 to 1.00 at any time.\n\n7.2 Reports. The Borrower shall report.\n"
+    )
+    assert [n for n, _ in numbers(text)] == ["7.1", "7.2"]
