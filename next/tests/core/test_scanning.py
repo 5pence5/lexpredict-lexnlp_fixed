@@ -8,12 +8,12 @@ import importlib
 import pkgutil
 import random
 import re
-import time
 
 import pytest
 
 import lexnext
 from lexnext.scanning import Scanner
+from tests.clock import least_seconds
 
 LONG = 61_000  # after this many characters a scanner takes its pattern apart
 WORDS = [
@@ -169,24 +169,26 @@ def test_start_and_end_mean_what_they_mean_in_re():
 def test_a_word_that_the_text_lacks_costs_little():
     text = "The parties agree to the terms of this contract. " * 20_000
     scanner, plain = _ready(r"\b(?:UK\s)?Listing\sRules\b"), re.compile(r"\bListing\sRules\b")
-    start = time.perf_counter()
     assert plain.search(text) is None
-    middle = time.perf_counter()
     assert scanner.search(text) is None
-    assert time.perf_counter() - middle < (middle - start) / 2
+
+    def seconds(pattern: Scanner | re.Pattern[str]) -> float:
+        return least_seconds(lambda: [pattern.search(text) for _ in range(5)])
+
+    assert seconds(scanner) < seconds(plain) / 2
 
 
 def test_searching_on_from_each_match_stops_at_the_next_one():
     scanner = _ready(r"\bAct\s\d{4}\b")
     text = "the Companies Act 2006 and its many schedules and all that follows; " * 20_000
 
-    def walk(length: int) -> float:
-        begin, at = time.perf_counter(), 0
+    def walk(length: int) -> None:
+        at = 0
         for _ in range(200):
             match = scanner.search(text[:length], at + 1)
             assert match is not None
             at = match.start()
-        return time.perf_counter() - begin
 
     piece = len(text) // 20
-    assert walk(len(text)) < 10 * max(walk(piece) for _ in range(3)) + 0.05
+    short = least_seconds(lambda: walk(piece))
+    assert least_seconds(lambda: walk(len(text))) < 10 * short + 0.05

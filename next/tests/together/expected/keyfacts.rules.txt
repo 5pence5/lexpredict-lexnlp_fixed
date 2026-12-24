@@ -1,4 +1,4 @@
-version 1.3.0
+version 1.4.0
 ## amendment-one-line
 1:1 contract.title 'AMENDMENT NO. 2' {"normalized": "AMENDMENT NO. 2", "type": "text"}
 1:723 contract.audit "Licensor shall be entitled to inspect Licensee's records twice a year on ten days' notice." {"covers": ["records"], "notice": {"business": false, "count": "10", "type": "duration", "unit": "day"}, "per_year": 2, "scope": "one", "type": "keyfacts.audit"}
