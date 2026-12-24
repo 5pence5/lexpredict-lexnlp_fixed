@@ -2,7 +2,7 @@
  "shared": {
   "schema": "calibration/1",
   "extractor_id": "clauses.linear",
-  "extractor_version": "1.2.0",
+  "extractor_version": "1.3.0",
   "locale": "en",
   "fitted_on": {
    "dataset": "1,273 clauses from the CUAD development half and 542 from 67 UK public contracts, labelled by AI readers and scored by models that had not seen the contract",
@@ -136,32 +136,32 @@
   "*": {
    "knots": [
     [
-     -0.5,
+     -0.4,
      0.45
     ],
     [
-     -0.35,
-     0.54
-    ],
-    [
-     -0.22,
-     0.65
+     -0.25,
+     0.53
     ],
     [
      -0.07,
-     0.76
+     0.67
     ],
     [
      0.1,
-     0.87
+     0.78
     ],
     [
      0.35,
-     0.92
+     0.86
     ],
     [
      0.7,
-     0.97
+     0.94
+    ],
+    [
+     1.1,
+     0.98
     ],
     [
      1.5,
@@ -172,28 +172,20 @@
   "sentence": {
    "knots": [
     [
-     -0.1,
-     0.45
+     0.3,
+     0.48
     ],
     [
-     0.05,
-     0.5
-    ],
-    [
-     0.2,
+     0.5,
      0.57
     ],
     [
-     0.45,
-     0.7
-    ],
-    [
      0.9,
-     0.82
+     0.65
     ],
     [
      1.5,
-     0.86
+     0.74
     ]
    ]
   },
@@ -208,20 +200,28 @@
   "*": {
    "knots": [
     [
-     0.5,
-     0.3
+     0.4,
+     0.27
     ],
     [
-     0.75,
-     0.44
+     0.55,
+     0.36
     ],
     [
-     0.9,
-     0.57
+     0.7,
+     0.51
     ],
     [
-     1.1,
-     0.75
+     0.8,
+     0.62
+    ],
+    [
+     0.95,
+     0.82
+    ],
+    [
+     1.2,
+     0.93
     ]
    ]
   }

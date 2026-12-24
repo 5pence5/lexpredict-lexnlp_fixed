@@ -1,18 +1,20 @@
 """Train the clause model and write it in the package's own format.
 
     python train.py --clauses clauses.jsonl --experts experts.jsonl
-        --readers readers.jsonl --out clauses.model.xz
+        --readers readers.jsonl --taught taught.jsonl --out clauses.model.xz
 
 ``clauses.jsonl`` comes from collect.py and ``experts.jsonl`` from cuad.py.
 ``readers.jsonl`` holds clauses labelled by reading them, in the format of
 ``experts.jsonl``, with every type in either ``yes`` or ``no``.
+``taught.jsonl`` comes from teach.py.
 Two more models are written next to it, ``clauses.0.xz`` and ``clauses.1.xz``.
 Each leaves out half of the contracts in the last two files, to get scores for calibration
 from a model that has not seen them.
 
 One squared-hinge classifier per type, trained together with Adam. The steps:
 choose phrases, train, drop headings that the model shows to be misleading,
-train on, keep the strongest weights, and train those a little more.
+train on with the labels of people, readers and the neural teacher, keep the
+strongest weights, and train those a little more.
 """
 
 from __future__ import annotations
@@ -236,7 +238,7 @@ def learn_vocabulary(texts: list[str], least: int) -> Vocabulary:
 def main() -> None:
     """Train and write a model."""
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("clauses", "experts", "readers", "out"):
+    for name in ("clauses", "experts", "readers", "taught", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--name", default="clauses")
     parser.add_argument("--least", type=int, default=14, help="texts a phrase must occur in")
@@ -268,10 +270,12 @@ def main() -> None:
     print(f"{len(texts)} clauses, {misleading.sum()} with misleading headings")
     x, y, everything = x[good], y[good], everything[good]
     model = train(x, y, everything, rounds=4, rate=0.01, start=model)
-    del x, data, score
+    del x, y, data, score
 
     experts = [json.loads(line) for line in options.experts.open(encoding="utf-8")]
-    all_texts = [texts[i] for i in good]
+    del texts
+    taught = [json.loads(line) for line in options.taught.open(encoding="utf-8")]
+    taught_texts = [row["text"] for row in taught]
     for left_out in (None, 0, 1):
         some = [
             row
@@ -281,29 +285,36 @@ def main() -> None:
             for _ in range(weight)
         ]
         out = options.out if left_out is None else options.out.with_suffix(f".{left_out}.xz")
-        found = finish(words, model, (all_texts, y), some, options.weights)
+        teacher = "all" if left_out is None else str(left_out)
+        taught_y = labels([row["yes"][teacher] for row in taught])
+        sure = 1 - labels([row["unsure"][teacher] for row in taught])
+        found = finish(words, model, (taught_texts, taught_y, sure), some, options.weights)
         write(out, *found, options.name)
 
 
 def finish(
     words: Vocabulary,
     model: tuple[np.ndarray, np.ndarray],
-    drafters: tuple[list[str], np.ndarray],
+    taught: tuple[list[str], np.ndarray, np.ndarray],
     experts: list[dict[str, list[str]]],
     weights: int,
 ) -> tuple[Vocabulary, np.ndarray, np.ndarray]:
-    """Train on with the labels of people and readers, then keep only the strongest weights."""
-    texts, y = drafters
+    """Train on with the labels of people, readers and the teacher.
+
+    Then keep only the strongest weights. ``taught`` holds texts, their labels, and
+    0 where the teacher was not sure.
+    """
+    texts, y, sure = taught
     expert_y = labels([r["yes"] for r in experts])
     expert_known = np.maximum(expert_y, labels([r["no"] for r in experts]))
-    known = np.vstack([np.ones_like(y), expert_known])
+    known = np.vstack([sure, expert_known])
     y = np.vstack([y, expert_y])
     expert_texts = [str(r["text"]) for r in experts]
 
     def both(words: Vocabulary) -> sp.csr_matrix:
         return rows_in_parallel(words, [*texts, *expert_texts])
 
-    w, b = train(both(words), y, known, rounds=2, rate=0.006, start=model)
+    w, b = train(both(words), y, known, rounds=3, rate=0.006, start=model)
     cut = np.sort(np.abs(w), axis=None)[-min(weights, w.size)]
     strong = (np.abs(w) >= cut) & (w != 0)
     kept = np.flatnonzero(strong.any(1) | words.single)
