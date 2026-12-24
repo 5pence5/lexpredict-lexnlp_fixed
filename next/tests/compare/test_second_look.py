@@ -147,3 +147,26 @@ def test_command_line_says_when_the_model_fails(
     assert main([str(old), str(new), "--second-look", "some-model"]) == 2
     assert "Ollama is not running" in capsys.readouterr().err
     assert main([str(old), str(new)]) == 1
+
+
+def test_one_swap_in_many_places_is_listed_once() -> None:
+    clauses = [
+        "The Supplier shall repair each machine.",
+        "The Supplier shall insure the goods against loss.",
+        "The Supplier shall train the operators every year.",
+    ]
+    old = "".join(f"{n}. {text}\n\n" for n, text in enumerate(clauses, 1))
+    old += "4. The Agent and the Supplier may meet at any time.\n"
+    new = old.replace("The Supplier shall", "The Agent shall")
+    result = compare(old, new)
+    swaps = [g for g in result.grouped() if len(g) > 1]
+    assert [len(g) for g in swaps] == [3]
+    assert sum(len(g) for g in result.grouped()) == len(result.substantive)
+    assert "3 places: 1, 2, 3" in to_markdown(result)
+    assert "3 places</summary>" in to_html(result)
+
+
+def test_the_same_new_amount_is_listed_for_each_clause() -> None:
+    old = "1. The fee is $500 per month.\n\n2. The late payment penalty is $500.\n"
+    result = compare(old, old.replace("$500", "$900"))
+    assert [len(g) for g in result.grouped()] == [1, 1]

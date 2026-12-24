@@ -165,6 +165,22 @@ class Comparison:
 
         return tuple(sorted(self.substantive, key=order, reverse=True))
 
+    def grouped(self, party: str | None = None) -> tuple[tuple[Change, ...], ...]:
+        """Return ``ranked()`` with the same replacement in many places as one group.
+
+        Only parties and plain words are put together. The same new amount or time limit
+        matters in each clause that has it.
+        """
+        groups: dict[object, list[Change]] = {}
+        for change in self.ranked(party):
+            words = tuple(" ".join(t.lower().split()) for t in (change.old_text, change.new_text))
+            same = (change.rule, words, change.set_aside, change.effects)
+            # Words that were only added or only deleted can mean something else in each place.
+            alike = all(words) and (change.kind == "party" or not change.explained)
+            key = same if alike else (same, change.old, change.new)
+            groups.setdefault(key, []).append(change)
+        return tuple(tuple(g) for g in groups.values())
+
     @property
     def set_aside(self) -> tuple[Change, ...]:
         """The part of ``substantive`` that a language model takes for mere wording."""

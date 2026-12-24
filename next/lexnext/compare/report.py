@@ -65,28 +65,54 @@ def _said(change: Change) -> str:
     return f"{change.summary} ({effect[0].upper()}{effect[1:]}.)" if effect else change.summary
 
 
+type _Group = tuple[Change, ...]
+
+
+def _parts(groups: Iterable[_Group]) -> tuple[list[_Group], list[_Group], list[_Group]]:
+    """Split groups into what a rule explains, what is to be checked and what is set aside."""
+    known: list[_Group] = []
+    check: list[_Group] = []
+    aside: list[_Group] = []
+    for group in groups:
+        first = group[0]
+        (aside if first.set_aside else known if first.explained else check).append(group)
+    return known, check, aside
+
+
+def _places(group: _Group) -> str:
+    """Name every clause of a group, and how many places there are if more than one."""
+    names = ", ".join(dict.fromkeys(_where(c) for c in group))
+    return f"{len(group)} places: {names}" if len(group) > 1 else names
+
+
+def _summed(group: _Group) -> str:
+    """Say what a group does. A model's sentence is about one place, so say which."""
+    first = group[0]
+    if len(group) == 1 or not first.in_practice:
+        return _said(first)
+    return f"In {_where(first)}: {_said(first)}"
+
+
 def to_markdown(comparison: Comparison, party: str | None = None) -> str:
     """Return a short report: what changed, then what only looks different.
 
     What matters most comes first, seen from ``party`` if one is named.
     """
-    ranked = comparison.ranked(party)
+    groups = comparison.grouped(party)
     lines = ["# What changed", ""]
     if not comparison.substantive:
         lines += ["No change of substance was found.", ""]
-    aside = [c for c in ranked if c.set_aside]
-    ranked = tuple(c for c in ranked if not c.set_aside)
-    known = [c for c in ranked if c.explained]
-    lines += [f"- **{_where(c)}** · {title(c.kind)}. {_said(c)}" for c in known]
-    if any(not c.explained for c in ranked):
+    known, check, aside = _parts(groups)
+    lines += [f"- **{_places(g)}** · {title(g[0].kind)}. {_summed(g)}" for g in known]
+    if check:
         lines += ["", "## Different wording to check", ""]
         lines.append("No rule could tell whether these alter the meaning.")
         lines.append("")
-        lines += [f"- **{_where(c)}** · {_said(c)}" for c in ranked if not c.explained]
+        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in check]
     if aside:
         lines += ["", "## Probably only wording", ""]
         lines += [_ASIDE, ""]
-        lines += [f"- **{_where(c)}** · {_said(c)}" for c in aside]
+        lines += [f"- **{_places(g)}** · {_summed(g)}" for g in aside]
     if comparison.impacts:
         lines += ["", "## Definitions that reach other clauses", ""]
         for impact in comparison.impacts:
@@ -216,11 +242,20 @@ def to_html(
             f'<a class="where" href="{link(change)}">{escape(_where(change))}</a></li>'
         )
 
-    ranked = comparison.ranked(party)
-    aside = [c for c in ranked if c.set_aside]
-    ranked = tuple(c for c in ranked if not c.set_aside)
-    real = [c for c in ranked if c.explained]
-    check, calm = [c for c in ranked if not c.explained], comparison.neutral
+    def listed(group: _Group) -> str:
+        if len(group) == 1:
+            return item(group[0])
+        links = ", ".join(
+            f'<a class="where" href="{link(c)}">{escape(_where(c))}</a>' for c in group
+        )
+        return (
+            f'<li><span class="kind">{escape(title(group[0].kind))}.</span> '
+            f'{escape(_summed(group))}<br><details><summary class="where">'
+            f"{len(group)} places</summary>{links}</details></li>"
+        )
+
+    real, check, aside = _parts(comparison.grouped(party))
+    calm = comparison.neutral
     parts = [
         "<!DOCTYPE html>",
         '<html lang="en"><head><meta charset="utf-8">',
@@ -231,7 +266,7 @@ def to_html(
         + (f"{len(aside)} that are probably only wording, " if aside else "")
         + f"{len(calm)} differences that keep the meaning.</p>",
         '<ol class="changes">',
-        *map(item, real),
+        *map(listed, real),
         "</ol>",
     ]
     if check:
@@ -239,7 +274,7 @@ def to_html(
             "<h2>Different wording to check</h2>",
             '<p class="soft">No rule could tell whether these alter the meaning.</p>',
             '<ol class="changes">',
-            *map(item, check),
+            *map(listed, check),
             "</ol>",
         ]
     if aside:
@@ -248,7 +283,7 @@ def to_html(
             "</h2></summary>",
             f'<p class="soft">{_ASIDE}</p>',
             '<ol class="changes">',
-            *map(item, aside),
+            *map(listed, aside),
             "</ol></details>",
         ]
     if comparison.impacts:
