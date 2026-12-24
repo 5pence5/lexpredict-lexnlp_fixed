@@ -99,7 +99,14 @@ def _is_tail(text: str, draft: Draft, names: list[str]) -> bool:
 
 def _is_two(name: str, names: list[str]) -> bool:
     """Tell whether a name is two others, read across the columns of a signature page."""
-    return any(name.lower() == f"{a} {b}".lower() for a in names for b in names if a != b)
+    low = name.lower()
+    return any(
+        low == f"{a} {b}".lower()
+        for a in names
+        if low.startswith(f"{a} ".lower())
+        for b in names
+        if a != b
+    )
 
 
 def _incorporated(name: str) -> bool:

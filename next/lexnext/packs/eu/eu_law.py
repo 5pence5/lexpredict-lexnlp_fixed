@@ -10,6 +10,8 @@ from dataclasses import dataclass, replace
 from functools import cache
 from typing import Final
 
+from lexnext.scanning import AnyPattern
+
 from .eu_tables import CaseRecord, act_exists, case_by_ecli, cases_by_number, eli_for, eurlex_url
 from .rules import Law, Rules, any_of, rules
 from .scan import Anchored, Finder, Places
@@ -146,7 +148,7 @@ class EuReader:
     @staticmethod
     def _optional(
         language: Rules, data: dict[str, str], key: str, end: str = ""
-    ) -> re.Pattern[str] | None:
+    ) -> AnyPattern | None:
         return language.compile(f"(?:{data[key]}){end}", ignore_case=True) if key in data else None
 
     def letter(self, word: str) -> str | None:

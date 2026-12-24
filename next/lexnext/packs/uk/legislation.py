@@ -19,9 +19,10 @@ from lexnext import (
     ReferenceValue,
     TextView,
 )
+from lexnext.scanning import Scanner
 
 from ..homeland import Home, home
-from .layout import Closed, latest_date
+from .layout import closed_up, latest_date
 from .pinpoints import (
     BEFORE_WORK,
     Item,
@@ -42,13 +43,13 @@ _WINDOW = 500
 # -- numbers ------------------------------------------------------------------------------------
 
 _NO = r"(?:/|\s{0,2},?\s{0,2}[Nn]os?\.?\s{0,2})"
-_SI = re.compile(
+_SI = Scanner(
     r"(?<![A-Za-z.])(?P<kind>S\.?\s?S\.?\s?I\.?|W\.?\s?S\.?\s?I\.?|S\.?\s?I\.?|S\.?\s?R\.?\s?(?:&|and)\s?O\.?"
     r"|S\.?\s?R\.?(?:\s?\(N\.?\s?I\.?\))?)"
     r"\s{0,2}(?P<year>(?:19|20)[0-9]{2})\s{0,2}" + _NO + r"\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
     r"(?P<series>(?:\s{0,2}\((?:W|C|N\.?\s?I|L|S|Cy)\.?\s?[0-9]{1,4}\)){0,3})"
 )
-_SI_WORDS = re.compile(
+_SI_WORDS = Scanner(
     r"(?<![A-Za-z.])(?:Statutory\s{1,2}Instruments?\s{1,2}(?:[Nn]o\.?\s{0,2})?(?P<year>(?:19|20)[0-9]{2})\s?(?:/|[Nn]o\.?)\s?(?P<number>[0-9]{1,4})"
     r"|(?:Statutory\s{1,2}Instrument|S\.?\s?I\.?)\s{1,2}[Nn]o\.?\s{0,2}(?P<number2>[0-9]{1,4})\s?/\s?(?P<year2>(?:19|20)[0-9]{2}))(?![0-9])"
     r"(?P<welsh>\s{0,2}\((?:W|Cy)\.?\s?[0-9]{1,4}\))?"
@@ -58,18 +59,18 @@ _NEXT_INSTRUMENT = re.compile(
     r"|(?P<bare>[0-9]{3,4})(?=[,;.)]|\s{1,2}and\b|\s*$))"
 )
 _STOCK = re.compile(r"\b(?i:batch|lot|item|model|ref|box|part|unit)\b\.?\s{1,2}$")
-_MEASURE = re.compile(
+_MEASURE = Scanner(
     r"(?=[12])(?<![0-9])(?P<year>(?:19|20)[0-9]{2})\s{1,2}Measure\s{1,2}No\.?\s{0,2}(?P<number>[0-9]{1,2})(?![0-9])"
 )
 _LATER_NUMBER = re.compile(
     r"\s{0,2}[(\[]?\s?[Nn]o\.?\s{0,2}(?P<number>[0-9]{1,4})(?![0-9])"
     r"(?:\s{0,2}\((?:N\.?\s?I|W|C)\.?\s?[0-9]{1,3}\))?[)\]]?"
 )
-_CHAPTER = re.compile(
+_CHAPTER = Scanner(
     r"(?=[12])(?<![0-9/])(?P<year>1[2-9][0-9]{2}|20[0-9]{2})\s{1,2}(?P<kind>c(?:h|ap)?\.?|asp|anaw|asc|nawm|dsc|dccc)"
     r"\s{0,2}(?P<number>[0-9]{1,3})(?![0-9])(?P<ni>\s{0,2}\(N\.?\s?I\.?\))?"
 )
-_REGNAL = re.compile(
+_REGNAL = Scanner(
     r"(?=[0-9])(?<![0-9])(?P<session>[0-9]{1,2}(?:\s?(?:&|and|-|,)\s?[0-9]{1,2}){0,2})\s{1,2}"
     r"(?P<monarch>Vict|Geo|Edw|Eliz|Will(?:iam)?\.?\s?(?:&|and)\s?Mar(?:y)?|Will|Anne?|Cha|Car|Ja|Jac|Hen|Ric)\.?"
     r"\s{0,2}(?P<which>[1-8]|II|IV|VI{0,2}|III|I)?\.?"
@@ -77,7 +78,7 @@ _REGNAL = re.compile(
     r",?\s{0,2}(?:c|ch|cap)\.?\s{0,2}(?P<number>[0-9]{1,3})(?![0-9])"
 )
 _ROMAN = {"I": "1", "II": "2", "III": "3", "IV": "4", "V": "5", "VI": "6", "VII": "7"}
-_LATER_CHAPTER = re.compile(
+_LATER_CHAPTER = Scanner(
     r"\s{0,2}[(\[]\s?(?P<kind>chapter|c(?:h|ap)?\.?|asp|anaw|asc|nawm)\s{0,2}(?P<number>[0-9]{1,3})"
     r"(?P<ni>\s?\(N\.?\s?I\.?\))?\s?[)\]]"
 )
@@ -92,10 +93,10 @@ _CHAPTER_TYPES = {
 
 # -- titles -------------------------------------------------------------------------------------
 
-_YEAR = re.compile(
+_YEAR = Scanner(
     r"(?<![0-9A-Za-z/.\-])(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/]|\.[0-9]{3}|\.[0-9]{1,2}[.0-9])"
 )
-_NEXT_YEAR = re.compile(r"(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/])")
+_NEXT_YEAR = Scanner(r"(?:1[2-9][0-9]{2}|20[0-9]{2})(?![0-9/])")
 _MORE_YEARS = re.compile(
     r"(?:\s{0,2},\s{0,2}(?:and\s{1,2})?|\s{1,2}(?i:and|to|or|&)\s{1,2}|\s?[-\u2013]\s?)"
 )
@@ -200,7 +201,7 @@ _SEVERAL = re.compile(r"\bActs$")
 _AND_ALSO = re.compile(
     r"\s{0,3}(?:\([^()\n]{1,40}\)\s{0,3})?[,;]?\s{0,3}(?:(?:and|or|&)\s{1,3})?(?:the\s{1,3})?"
 )
-_CORRUPTION = re.compile(
+_CORRUPTION = Scanner(
     r"\b(?:Prevention\s{1,2}of\s{1,2}Corruption\s{1,2}Acts?,?\s{1,2}1889\s?(?:to|and|-|\u2013)\s?1916"
     r"|1889\s?(?:to|-|\u2013)\s?1916\s{1,2}Acts)\b"
 )
@@ -211,17 +212,17 @@ _CORRUPTION_TITLES = (
 )
 """The three Acts share one name by law, and many public contracts still use it."""
 _MANY_LAWS = re.compile(r"\b(?:Acts|Laws|Legislation|Requirements)$")
-_ANY_QUOTED = re.compile(
+_ANY_QUOTED = Scanner(
     r"""["\u201c\u2018](?:the\s{1,2})?(?P<name>[A-Z][^"\u201d\u2019\n]{1,40})["\u201d\u2019]"""
 )
 _CLASS_NAME = re.compile(rf"\b(?:{_CLASS_WORDS})\b")
-_YEAR_SHORT = re.compile(
+_YEAR_SHORT = Scanner(
     r"\b[Tt]he\s{1,2}(?P<name>(?P<year>(?:1[2-9]|20)[0-9]{2})\s{1,2}(?P<class>Act|Measure|Order|Regulations|Rules))\b"
 )
-_BACK = re.compile(
+_BACK = Scanner(
     r"\b(?:[Tt]hat|[Tt]hose|(?:[Tt]he\s{1,2})?[Ss]aid)\s{1,2}(?P<class>Act|Measure|Order|Regulations|Rules)\b(?!\s[12])"
 )
-_PROVISION_OF_ACT = re.compile(
+_PROVISION_OF_ACT = Scanner(
     r"[0-9)A-Z]\s{1,3}(?:of|to|in|under)\s{1,3}the\s{1,3}(?P<act>Act)\b(?!\s{1,2}[12])"
 )
 _WORD = re.compile(r"[A-Za-z0-9]+")
@@ -230,7 +231,7 @@ _DATED_LATER = re.compile(
     r"\s{0,2}(?:\([^()\n]{1,40}\)\s{0,2}){0,2},?\s{0,2}(?:of\s{1,2})?[12][0-9]{3}"
 )
 _DEFINED_HERE = re.compile(r"\s{1,2}means\b")
-_LAW_WORD = re.compile(r"(?<=[A-Za-z.,)][ \n\u00a0])(?:Acts?|Regulations)(?![A-Za-z0-9])")
+_LAW_WORD = Scanner(r"(?<=[A-Za-z.,)][ \n\u00a0])(?:Acts?|Regulations)(?![A-Za-z0-9])")
 _GENERAL = re.compile(r"\bGeneral\s{1,3}$")
 _LEAST_STEM = 3
 _MOST_CANDIDATES = 6
@@ -248,12 +249,12 @@ _RELATIVE_CLASS = {
 _RELATIVE_UNITS = frozenset(
     {"section", "subsection", "regulation", "rule", "part", "order", "article"}
 )
-_OTHER_ARTICLES = re.compile(
+_OTHER_ARTICLES = Scanner(
     r"(?=[EDTCAa(])(?:\bEU\s{1,2}GDPR\b|\((?:EU|EC|EEC)\)|\bDirective\b|\bTreat(?:y|ies)\b|\bConvention\b|\bTFEU\b|(?i:\barticles\s{1,2}of\s{1,2}association\b))"
 )
 """Other texts with articles, to which a bare "Article 6" could belong."""
 _ORDER_THEN_RULE = re.compile(r"\s{0,3},?\s{1,3}")
-_OWN_SECTIONS = re.compile(
+_OWN_SECTIONS = Scanner(
     r"\b(?:[Tt]his|THIS)\s{1,3}(?i:agreement|contract|deed|lease|plan|policy|guarantee|note|indenture|undertaking|document|charter)\b"
     r"|\b[Ss]ections?\s{1,3}[0-9][0-9.()a-z]{0,12}\s{1,3}(?:above|below|hereof)\b"
     r"|[a-z,]\s{1,3}Sections?\s{1,3}[0-9]|\bSection\s{1,3}[0-9]{1,3}\.[0-9]"
@@ -262,7 +263,7 @@ _OWN_SECTIONS = re.compile(
 _FOLLOWED = re.compile(
     r"\s{0,3}(?:of|to|in|under)\s{1,3}(?:the|this|that|any|each|such|an?|its|[A-Z])\b"
 )
-_SHARED_NICKNAME = re.compile(
+_SHARED_NICKNAME = Scanner(
     r"(?<![A-Za-z0-9])(?:F[Oo]IA|F[Oo]I\(A\))(?![A-Za-z0-9])(?!\s{1,2}[12][0-9]{3})"
 )
 _SCOTTISH = re.compile(
@@ -362,7 +363,7 @@ class _Nicknames:
     """The titles that an Act named without its year can mean, newest first."""
 
 
-BRITISH = re.compile(
+BRITISH = Scanner(
     r"\b(?:(?i:England|Scotland|Wales|Northern Ireland|United Kingdom)|UK|English|Scottish|EWHC|EWCA|UKSC|UKHL|"
     r"CSOH|CSIH|NIQB|NIKB|Senior Courts|UKEAT|ICR|IRLR|WLR|All ER|HMRC)\b"
 )
@@ -1340,7 +1341,7 @@ class UKLegislation:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each provision, or for each law named without one."""
-        closed = Closed(view.text)
+        closed = closed_up(view.text)
         return closed.restore(self._find(closed.text))
 
     def _find(self, text: str) -> Iterator[Candidate]:

@@ -13,9 +13,10 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 
 from lexnext import Candidate, Context, ExtractorSpec, ReferenceValue, TextView
+from lexnext.scanning import Scanner
 
 from ..homeland import home
-from .layout import Closed, latest_date
+from .layout import closed_up, latest_date
 from .legislation import BRITISH
 
 type Pairs = tuple[tuple[str, str], ...]
@@ -48,7 +49,7 @@ _JOIN = (
 
 _PARA = r"[0-9]{1,3}[A-Z]?(?:\.[0-9]{1,3}[A-Z]?){0,3}(?:\([0-9A-Za-z]{1,4}\)){0,3}(?![0-9A-Za-z]|\.[0-9])"
 _PARAS = rf"(?:[Pp]aragraphs?|[Pp]aras?\b\.?|\u00a7{{1,2}})\s{{0,2}}(?P<items>{_PARA}(?:{_JOIN}{_PARA}){{0,8}})"
-_PD = re.compile(
+_PD = Scanner(
     r"(?<![A-Za-z0-9])(?:(?P<book>CPR|FPR|CrimPR|Crim\.?\s?PR)\s{1,2})?"
     r"(?:(?P<short>PD)[\s-]{0,2}|(?P<long>[Pp]ractice\s{1,2}[Dd]irections?|PRACTICE\s{1,2}DIRECTION)\s{1,2}(?:to\s{1,2}Part\s{1,2})?)"
     r"(?P<number>[1-8]?[0-9][A-Z]{0,3})(?![A-Za-z0-9/-]|\.[0-9])"
@@ -61,20 +62,20 @@ _PARAS_AFTER = re.compile(
     rf"(?P<gap>(?:,?\s{{1,2}}(?:at\s{{1,2}})?|\s?\()?(?P<apart>,?\s{{0,2}}(?:and\s{{1,2}})?(?:in\s{{1,2}}particular|especially|see|notably),?\s{{1,2}})?){_PARAS}"
 )
 _PARA_ITEM = re.compile(_PARA)
-_CIVIL = re.compile(r"\bCPR\b|\bCivil\s{1,2}Procedure\b")
-_FAMILY = re.compile(
+_CIVIL = Scanner(r"\bCPR\b|\bCivil\s{1,2}Procedure\b")
+_FAMILY = Scanner(
     r"\bFPR\b|\bFamily\s{1,2}Procedure\b|(?i:\bfamily\s{1,2}(?:court|division|proceedings)\b)|\bChildren\s{1,2}Act\b"
 )
-_CRIMINAL = re.compile(r"\bCrimPR\b|\bCriminal\s{1,2}Procedure\b")
-_PROTOCOL = re.compile(
+_CRIMINAL = Scanner(r"\bCrimPR\b|\bCriminal\s{1,2}Procedure\b")
+_PROTOCOL = Scanner(
     r"\b[Pp]re-?\s?[Aa]ction\s{1,2}[Pp]rotocol\s{1,2}(?:for|on|in)\s{1,2}(?:the\s{1,2}|claims\s{1,2}for\s{1,2})?"
     r"(?P<name>[A-Z][A-Za-z-]+(?:,?\s{1,2}(?:(?:and|of|for|by|in|on|to|based|the|or)\s{1,2}){0,3}[A-Z][A-Za-z-]+){0,9}(?:\s{1,2}\((?:England|Wales)\))?)"
     r"|\b(?P<kind>(?:[A-Z][a-z]+\s{1,2}(?:and\s{1,2})?){1,4})Pre-?Action\s{1,2}Protocol\b"
 )
-_CONDUCT = re.compile(
+_CONDUCT = Scanner(
     r"\bPractice\s{1,2}Direction\s{0,2}(?:on|for|[-\u2013\u2014:(])?\s{0,2}Pre-?\s?[Aa]ction\s{1,2}[Cc]onduct(?:\s{1,2}(?:and|&)\s{1,2}(?:Pre-?[Aa]ction\s{1,2})?Protocols?)?\)?"
 )
-_NAMED = re.compile(
+_NAMED = Scanner(
     r"\b(?P<insolvency>(?:Insolvency\s{1,2}Practice\s{1,2}Direction|Practice\s{1,2}Direction\s{0,2}[-\u2013\u2014:]?\s{0,2}(?:on\s{1,2})?Insolvency\s{1,2}Proceedings))\b"
     r"|\b(?P<criminal>Criminal\s{1,2}Practice\s{1,2}Directions?(?:\s{1,2}20[0-9]{2})?)\b"
 )
@@ -203,21 +204,21 @@ _HANDBOOK_MORE = re.compile(
 _HANDBOOK_PARTS = re.compile(
     rf"(?P<chapter>{_PART})(?:\.(?P<section>{_PART})(?:\.(?P<rule>{_THIRD})\s?(?P<status>UK|EU|[RGEDC])?(?=\(|$))?)?(?P<groups>(?:\([0-9A-Za-z]{{1,4}}\))*)$"
 )
-_FCA = re.compile(
+_FCA = Scanner(
     r"\b(?:FCA|FSA|PRA|FSMA)\b|\bFinancial\s{1,2}(?:Conduct|Services)\s{1,2}Authority\b|\bPrincipal\s{1,2}Firm\b"
 )
-_PRINCIPLES = re.compile(r"\bPRIN\b|\bPrinciples\s{1,2}for\s{1,2}Businesses\b|\bFCA\b")
+_PRINCIPLES = Scanner(r"\bPRIN\b|\bPrinciples\s{1,2}for\s{1,2}Businesses\b|\bFCA\b")
 _PRINCIPLE = re.compile(
     r"\bPrinciples?\s{1,2}(?P<items>1?[0-9](?:(?:,\s?|\s(?:and|or)\s)1?[0-9]){0,6})(?![0-9A-Za-z]|\.[0-9])"
 )
 _BOOK_NAMES = (
-    (re.compile(r"\b(?:FCA(?:['\u2019]s)?\s{1,2}Handbook|FCA\s{1,2}Rulebook|Handbook\s{1,2}of\s{1,2}Rules\s{1,2}and\s{1,2}Guidance)\b"), "ukfca:handbook", "FCA Handbook", HANDBOOK, False),
-    (re.compile(r"\b(?:PRA(?:['\u2019]s)?\s{1,2}Rulebook)\b"), "ukpra:rulebook", "PRA Rulebook", "https://www.prarulebook.co.uk", False),
-    (re.compile(r"\b(?:The\s{1,2})?(?:City\s{1,2}Code\s{1,2}on\s{1,2}Takeovers\s{1,2}and\s{1,2}Mergers|(?:UK\s{1,2})?Takeover\s{1,2}Code|City\s{1,2}Code)\b"), "uktakeover:code", "Takeover Code", None, False),
-    (re.compile(r"\b(?:(?:UK|FCA)\s{1,2})?Listing\s{1,2}Rules\b"), "ukfca:uklr", "UK Listing Rules", f"{HANDBOOK}/uklr1", True),
-    (re.compile(r"\bDisclosure\s{1,2}(?:Guidance|Rules)\s{1,2}and\s{1,2}Transparency\s{1,2}Rules\b"), "ukfca:dtr", "Disclosure Guidance and Transparency Rules", f"{HANDBOOK}/dtr1", False),
-    (re.compile(r"\bConduct\s{1,2}of\s{1,2}Business\s{1,2}Sourcebook\b"), "ukfca:cobs", "Conduct of Business Sourcebook", f"{HANDBOOK}/cobs1", False),
-    (re.compile(r"\bConsumer\s{1,2}Credit\s{1,2}[Ss]ourcebook\b"), "ukfca:conc", "Consumer Credit sourcebook", f"{HANDBOOK}/conc1", False),
+    (Scanner(r"\b(?:FCA(?:['\u2019]s)?\s{1,2}Handbook|FCA\s{1,2}Rulebook|Handbook\s{1,2}of\s{1,2}Rules\s{1,2}and\s{1,2}Guidance)\b"), "ukfca:handbook", "FCA Handbook", HANDBOOK, False),
+    (Scanner(r"\b(?:PRA(?:['\u2019]s)?\s{1,2}Rulebook)\b"), "ukpra:rulebook", "PRA Rulebook", "https://www.prarulebook.co.uk", False),
+    (Scanner(r"\b(?:The\s{1,2})?(?:City\s{1,2}Code\s{1,2}on\s{1,2}Takeovers\s{1,2}and\s{1,2}Mergers|(?:UK\s{1,2})?Takeover\s{1,2}Code|City\s{1,2}Code)\b"), "uktakeover:code", "Takeover Code", None, False),
+    (Scanner(r"\b(?:(?:UK|FCA)\s{1,2})?Listing\s{1,2}Rules\b"), "ukfca:uklr", "UK Listing Rules", f"{HANDBOOK}/uklr1", True),
+    (Scanner(r"\bDisclosure\s{1,2}(?:Guidance|Rules)\s{1,2}and\s{1,2}Transparency\s{1,2}Rules\b"), "ukfca:dtr", "Disclosure Guidance and Transparency Rules", f"{HANDBOOK}/dtr1", False),
+    (Scanner(r"\bConduct\s{1,2}of\s{1,2}Business\s{1,2}Sourcebook\b"), "ukfca:cobs", "Conduct of Business Sourcebook", f"{HANDBOOK}/cobs1", False),
+    (Scanner(r"\bConsumer\s{1,2}Credit\s{1,2}[Ss]ourcebook\b"), "ukfca:conc", "Consumer Credit sourcebook", f"{HANDBOOK}/conc1", False),
 )  # fmt: skip
 
 
@@ -294,10 +295,10 @@ _PRA_WHOLE = re.compile(
     rf"\b{_PRA_PART.format(name='part')}\s{{1,2}}of\s{{1,2}}the\s{{1,2}}(?:PRA\s{{1,2}})?Rulebook\b"
 )
 _FUNDAMENTAL = re.compile(r"\bFundamental\s{1,2}Rules?\s{1,2}(?P<number>[1-8])(?![0-9.])")
-_PRA = re.compile(r"\bPRA\b|\bPrudential\s{1,2}Regulation\s{1,2}Authority\b")
+_PRA = Scanner(r"\bPRA\b|\bPrudential\s{1,2}Regulation\s{1,2}Authority\b")
 
 _CODE_NAME = r"(?:City\s{1,2}Code\s{1,2}on\s{1,2}Takeovers\s{1,2}and\s{1,2}Mergers|(?:UK\s{1,2})?Takeover\s{1,2}Code|City\s{1,2}Code)"
-_TAKEOVERS = re.compile(
+_TAKEOVERS = Scanner(
     rf"\b{_CODE_NAME}\b|\bPanel\s{{1,2}}on\s{{1,2}}Takeovers\b|\bTakeover\s{{1,2}}Panel\b"
 )
 _CODE_ALIAS = re.compile(
@@ -402,7 +403,7 @@ class UKRuleBooks:
 
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Yield one candidate for each rule, or for each book named without one."""
-        closed = Closed(view.text)
+        closed = closed_up(view.text)
         return closed.restore(self._find(closed.text))
 
     def _find(self, text: str) -> Iterator[Candidate]:
