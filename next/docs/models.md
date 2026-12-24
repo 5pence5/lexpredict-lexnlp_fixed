@@ -102,4 +102,4 @@ if __name__ == "__main__":
         ...
 ```
 
-A fifth model ranks clauses for [clause search](../lexnext/search/README.md#with-a-model). It is not published either.
+Another model ranks clauses for search. [Clause search](../lexnext/search/README.md) says how to get it and what it adds.
