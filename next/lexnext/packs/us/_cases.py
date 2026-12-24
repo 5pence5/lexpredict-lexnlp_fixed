@@ -9,6 +9,8 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from lexnext.scanning import Scanner
+
 from ._data import (
     Court,
     Decision,
@@ -31,10 +33,10 @@ _PAGE = re.compile(
     r"(?P<page>\*?\d{1,3},\d{3}(?!\d)|\*?\d{1,7}|_{1,}|[—–]{1,3}|-{2,3})(?![\w]|\s?(?:d|th|nd|rd)\b)"
 )
 _WINDOW = 64
-_HYPHENED = re.compile(
+_HYPHENED = Scanner(
     r"(?=[12])(?<![\w-])(?P<volume>(?:1[89]|20)\d\d)-(?P<rep>[A-Z][A-Za-z. ]{1,12})-(?P<page>\d{1,7})\b"
 )
-_DATABASE = re.compile(
+_DATABASE = Scanner(
     r"(?=[12])(?<![\w-])(?P<volume>(?:19|20)\d\d)\s+(?P<rep>WL|[A-Z][A-Za-z.' ]{1,36}\bLEXIS)\s+(?P<page>\d{1,9})\b"
 )
 
@@ -436,7 +438,9 @@ class Cases:
                 continue
             last = m.end()
             follower = next((r for r in self.refs if 0 <= r.start - m.end() <= 3), None)
-            number = re.sub(r"\s", "", m[0] if m.re is _DOCKETS[1] else m["number"]).strip(".")
+            number = re.sub(r"\s", "", m[0] if m.re is _DOCKETS[1].compiled else m["number"]).strip(
+                "."
+            )
             paren = _PAREN.match(text, m.end())
             court = find_court(paren["body"][:-4], paren["year"], frozenset()) if paren else None
             ref = Ref(m.start(), m.start() + len(m[0].rstrip(".")), "case", "case.docket")
@@ -1293,11 +1297,11 @@ def nest_start(text: str, pos: int) -> int:
 
 #: A docket number, in the three ways courts write one.
 _DOCKETS = (
-    re.compile(
+    Scanner(
         r"\bNos?\.\s*(?P<number>(?:\d{1,2}:)?\d{2,4}[-–](?:\s?[A-Za-z]{2,5}[-–]\s?)?\d{1,6}(?:[-–(][A-Za-z)(-]{1,9})?\b)"
     ),
-    re.compile(r"\bC(?:V|R|IV|iv)[-. ]\s?(?P<number>\d{2}[-–]\d{1,6}(?:-[A-Z][A-Za-z-]*)?)"),
-    re.compile(
+    Scanner(r"\bC(?:V|R|IV|iv)[-. ]\s?(?P<number>\d{2}[-–]\d{1,6}(?:-[A-Z][A-Za-z-]*)?)"),
+    Scanner(
         r"(?<![\w.])(?P<number>(?:\d{1,2}:)?\d{2,4}[-–]?\s?(?:cv|cr|mc|md|bk|ml|civ|CV|CR|Civ|CIV)[-.–\s]\s?\d{1,6}(?:[-–(][A-Za-z)(-]{1,9})?)"
     ),
 )

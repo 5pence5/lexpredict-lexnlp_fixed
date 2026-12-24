@@ -18,11 +18,13 @@ from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
 from typing import Any, Literal
 
+from lexnext.scanning import Scanner
+
 from .labels import ORDINALS, letters, number, readings
 from .mentions import ATTACHMENTS, NOT_IDS, Mention, page_footers, split_label
 from .model import Clause, ClauseKind, Range
 
-_ATTACHMENT = re.compile(
+_ATTACHMENT = Scanner(
     r"(?<![\w-])(?P<word>EXHIBIT|SCHEDULE|ANNEX(?:URE)?|APPENDIX|ATTACHMENT|ADDENDUM"
     r"|Exhibit|Schedule|Annex(?:ure)?|Appendix|Attachment|Addendum)"
     r"(?:[ \t\xa0]+(?:(?i:No\.?"
@@ -41,7 +43,7 @@ _PART = re.compile(
     r"(?:^|(?<=\n))[ \t\xa0]*(?P<word>PART|Part)[ \t\xa0]+(?P<id>[A-Z]|\d{1,2}"
     r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
 )
-_NAMED = re.compile(
+_NAMED = Scanner(
     r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause)[ \t\xa0]+"
     r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
     r"|eight|nine|ten|eleven|twelve|thirteen"
@@ -56,11 +58,11 @@ _LETTERED_SECTION = re.compile(
 _DECIMAL = re.compile(
     r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
 )
-_ROMAN_TITLE = re.compile(
+_ROMAN_TITLE = Scanner(
     r"(?:^|(?<=\n)|(?<=[ \xa0]{2}))(?P<id>[IVXL]{1,7})\.(?=[ \t\xa0]+[A-Z][^\n.]{2,120}?\s"
     r"(?P<next>\d{1,2})\.\d{1,2}\b)"
 )
-_BRACKET = re.compile(
+_BRACKET = Scanner(
     r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
     r"|([a-z])\2\2)\)(?!\()"
 )
@@ -82,7 +84,7 @@ AGREED = re.compile(
     r"\bnow,?\s+therefore\b|\b(?:hereby|mutually)\s+(?:covenant\s+and\s+)?agree\s+as\s+follows",
     re.IGNORECASE,
 )
-_SPACED_DOT = re.compile(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
+_SPACED_DOT = Scanner(r"(?<=\s\s)(?P<id>\d{1,2})[ ]\.(?=[A-Z]{4})")  # "3 .SCHEDULED DOWNTIME"
 _CITED = re.compile(
     r"(?:\b(?:sections?|articles?|clauses?|paragraphs?|paras?|items?|parts?|exhibits?"
     r"|schedules?|annex(?:es)?|appendix|rules?|form|no"

@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import pairwise, zip_longest
 
+from lexnext.scanning import Scanner
+
 from .model import DefinitionKind, Range
 from .outline import Outline
 
@@ -105,7 +107,7 @@ _NOT_TERMS = {
 }
 
 # Unquoted: "Applicable Law means ..." at the start of a clause or a line.
-_PLAIN_VERB = re.compile(
+_PLAIN_VERB = Scanner(
     r"(?<=[\s\xa0,)])(?:(?:shall |will )?means?\b|(?:shall |will )?(?:have"
     r"|has) the (?:same )?meanings?\b|(?:is|are|shall be) (?:defined\b"
     r"|specified in\b)|shall (?:be equal to|equal)\b)"

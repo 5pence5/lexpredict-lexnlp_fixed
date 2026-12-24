@@ -7,7 +7,10 @@ governs the contract decides. Without such a clause, the words of the whole docu
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Literal
+
+from lexnext.scanning import Scanner
 
 type Home = Literal["us", "gb"]
 type _Country = Literal["us", "gb", "other"]
@@ -27,7 +30,7 @@ _THIRD = (
     r"Nigeria|Pakistan|Jersey|Guernsey|Isle\s{1,3}of\s{1,3}Man|Bermuda|Gibraltar|Cayman\s{1,3}Islands|British\s{1,3}Virgin\s{1,3}Islands|"
     r"France|Germany|Netherlands|Switzerland|Luxembourg|Belgium|Spain|Italy|Sweden|Israel|Japan|China|Brazil|Mexico)"
 )
-_CLAUSE = re.compile(
+_CLAUSE = Scanner(
     r"(?=[cgisCGIS\u0130\u0131\u017f])(?i:govern(?:ed|s|ing)|constru(?:ed|ction)|interpreted|subject\sto)\b"
 )
 _CLAUSE_LENGTH = 250
@@ -72,6 +75,7 @@ def _governing_law(text: str) -> set[_Country]:
     return found
 
 
+@lru_cache(maxsize=2)
 def home(text: str) -> Home | None:
     """Return ``"us"``, ``"gb"``, or ``None`` when the document does not settle it."""
     governing = _governing_law(text)

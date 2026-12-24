@@ -8,6 +8,8 @@ import itertools
 import re
 from dataclasses import dataclass
 
+from lexnext.scanning import Scanner
+
 from . import lexicon as lx
 
 _TOKEN = re.compile(
@@ -24,11 +26,11 @@ _NOISE = re.compile(
     r"|Source:\s[^\n]{3,90}?\b\d{1,2}/\d{1,2}/\d{4}",
     re.M,
 )
-_LABEL = re.compile(
+_LABEL = Scanner(
     r"\((?:[a-z]{1,2}|[ivx]{1,6}|[IVX]{1,6}|[A-Z]|\d{1,2})\)|(?<![\w(.])(?:[a-zA-Z]|[ivx]{1,5}|\d{1,2})\)"
 )
 # Labels with no bracket. These count only at the start of a line or right after ":" or ";".
-_BARE_LABEL = re.compile(
+_BARE_LABEL = Scanner(
     r"(?:(?<=\n)[ \t]{0,40}|(?:(?<=[:;])|(?<=:-)|(?<=[;,] and)|(?<=[;,] or))\s{0,9})"
     r"(\d{1,2}(?:\.\d{1,2}){2,3}\.?|(?:[a-zA-Z]|[IVX]{2,4})\.)(?=\s)"
     r"|([•●▪◦])(?=\s)"

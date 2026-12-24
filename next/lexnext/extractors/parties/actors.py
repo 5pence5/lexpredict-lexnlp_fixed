@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import re
 
+from lexnext.scanning import Scanner
+
 from .bodies import body_kind, is_body
 from .forms import _body_parties, _longer_role, booked_with
 from .introduction import Draft, clean
@@ -61,14 +63,14 @@ _LABEL = re.compile(
 _NAMELESS = re.compile(
     r"(?:\b[Yy]ou|\]|_{3,}|\.{3,}|…\.?)[\s,]*(?:[A-Z][a-z]+|\([^()\n]{3,40}\))?[\s,]*$"
 )
-_YOU_AS = re.compile(r"\b[Yy]ou,\s+(?:as|the)\s+(?:the\s+)?([A-Za-z]{4,14}),")
-_WE_AS = re.compile(r"\b([Ww]e),\s+as\s+(?:the\s+)?([A-Za-z]{4,14}),")
+_YOU_AS = Scanner(r"\b[Yy]ou,\s+(?:as|the)\s+(?:the\s+)?([A-Za-z]{4,14}),")
+_WE_AS = Scanner(r"\b([Ww]e),\s+as\s+(?:the\s+)?([A-Za-z]{4,14}),")
 _NOT_LABELS = frozenset("order letter register offer transfer number paper matter".split())  # noqa: SIM905
 _STATES = re.compile(
     r"\b(?P<name>(?:United\s+States|UNITED\s+STATES)(?:\s+(?:of\s+America|OF\s+AMERICA))?)(?!\s+[A-Z])(?:,)?\s+"
     r"(?:will|shall|may|must|is|becomes|sells|agrees|determines|acting|in\s+the\s+sum)\b"
 )
-_CONTRACTING = re.compile(rf"\bContracting\s+Officer\s+{_ACT}")
+_CONTRACTING = Scanner(rf"\bContracting\s+Officer\s+{_ACT}")
 _WE_MEANS = re.compile(
     r"(?:[“\"‘'][Ww]e[”\"’']|\bWe\b)[^.;:]{0,40}?\bmeans?\s+(?i:the\s+)?(?=[A-Z])|\b(?:signed\s+)?(?:for\s+and\s+)?on\s+behalf\s+of\s+(?i:the\s+)?(?=[A-Z])"
 )

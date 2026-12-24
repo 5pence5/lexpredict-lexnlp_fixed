@@ -7,6 +7,8 @@ import re
 from collections.abc import Callable
 from typing import NamedTuple
 
+from lexnext.scanning import Scanner
+
 
 class RuleForm(NamedTuple):
     """A set of court rules named in the text."""
@@ -143,7 +145,7 @@ NUMBER_NEXT = re.compile(r"\s*,?\s*(?:Rules?\s+|§§?\s*|Nos?\.\s*)?(?=\d|[A-Z]\
 NUMBER = re.compile(
     r"(?P<num>[A-Z]?\d{1,4}[A-Z]{0,2}(?:[.:-]\d{1,4}[A-Za-z]?){0,2})(?P<subs>(?:\s?\([A-Za-z0-9]{1,4}\))*)"
 )
-_CONTEXT = re.compile(r"\b(?:Practice\s+Book|P\.\s?B\.)\s*(?:1978\s*,?\s*)?§§?\s*(?=\d)")
+_CONTEXT = Scanner(r"\b(?:Practice\s+Book|P\.\s?B\.)\s*(?:1978\s*,?\s*)?§§?\s*(?=\d)")
 
 
 def rule_forms(text: str, state: Callable[[str], str | None], *, opinion: bool) -> list[RuleForm]:

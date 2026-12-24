@@ -7,6 +7,8 @@ from __future__ import annotations
 import re
 from itertools import pairwise
 
+from lexnext.scanning import Scanner
+
 from .introduction import Draft
 from .legal_forms import FORM_RE, ORG_WORDS, strip_form
 from .names import BLANK_RE, has_form
@@ -14,7 +16,7 @@ from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
 
-_DEFINED = re.compile(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
+_DEFINED = Scanner(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
 _AFTER_OK = frozenset(
     [
         "shall",

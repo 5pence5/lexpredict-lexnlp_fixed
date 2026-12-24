@@ -17,6 +17,8 @@ from difflib import SequenceMatcher
 from functools import cache
 from itertools import pairwise
 
+from lexnext.scanning import Scanner
+
 from .definitions import Occurrences
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
@@ -413,7 +415,7 @@ _ORDINARY = frozenset(
         "god",
     ]
 )
-_IMPORTS = re.compile(
+_IMPORTS = Scanner(
     r"\b(?:capitali[sz]ed|defined)\s+(?:terms?|words?"
     r"|expressions?)\b[^.]{0,160}\b(?:not\s+(?:otherwise\s+|specifically\s+)?defined"
     r"|without\s+definition|used\s+(?:but\s+not|and\s+not))\b"
