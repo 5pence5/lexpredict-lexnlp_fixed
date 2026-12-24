@@ -159,7 +159,8 @@ class RapidOcr:
     def _read(self, picture: Picture, strict: float) -> list[OcrWord]:
         # Letter by letter, because the mean of a word hides one doubtful digit.
         result: Any = self._engine(
-            picture[:, :, ::-1],
+            # A copy: OpenCV would copy a mirrored view again for each line that it cuts out.
+            picture[:, :, ::-1].copy(),
             return_word_box=True,
             return_single_char_box=True,
             use_det=True,

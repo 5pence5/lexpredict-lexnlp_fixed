@@ -117,6 +117,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 
 - The usual limits are 120 seconds for a page, an hour for a file and 4 GB of memory. The memory limit works on Linux only. Elsewhere, a file may use much memory until its time is up.
 - It costs about 0.1 seconds a file, and up to 2 seconds for a scan, because the OCR engine is loaded for each file. On 12 digital contracts and 2 scans the documents were exactly the same as with `limits=None`.
+- Recognising a scanned page takes about 3 seconds more when it has 4 processor cores to itself. Files read at the same time share the cores, so four long scans at once each take several times as long.
 - With an `engine=` of your own, the file is first tried out in a process of its own without OCR, and then read in yours.
 - This guards against files that freeze, crash or use up memory. It is no sandbox: a file that takes over PDFium itself could do what your program may do. For files from anybody, also run your program in a container.
 - Where no process can be started, `read_pdf` raises `RuntimeError` and does not go on without limits by itself.
