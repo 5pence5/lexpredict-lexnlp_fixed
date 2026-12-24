@@ -81,12 +81,11 @@ On 264 amounts from 57 varied contracts in six countries, none of them used for 
 | --- | --: |
 | Built-in model | 56% |
 | Nanbeige 4.3, 3B, not trained for this (120 of the amounts) | 58% |
-| This model, full size | 67% |
-| This model, 77 MB | 66% |
+| This model, 77 MB | 72% |
 
-The gain of the full-size model over the built-in one is 11 points, with a 95% interval of 1 to 21 when whole contracts are drawn again.
+Before shrinking, the model gets 71%. That is 16 points more than the built-in one, with a 95% interval of 6 to 26 when whole contracts are drawn again. These amounts were also used to compare models, so expect a little less on new contracts.
 
-**The probability is worth using.** The full-size model gives 70% or more to 47% of these amounts, and is right on 97% of those. It is right on 40% of the rest, so treat a low probability as "not known".
+**The probability is worth using.** Before shrinking, the model gives 70% or more to 53% of these amounts, and is right on 90% of those. It is right on 50% of the rest, so treat a low probability as "not known".
 
 ## More caps, with a local model
 
