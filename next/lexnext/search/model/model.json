@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "clause-search",
+  "version": "1.0.0",
+  "licence": "Apache-2.0",
+  "base": "cross-encoder/ettin-reranker-32m-v1",
+  "max_tokens": 320,
+  "labels": {
+    "score": [
+      "needed"
+    ]
+  },
+  "files": {
+    "encoder": {
+      "path": "encoder.onnx",
+      "sha256": "a943495851d7329b0a435192177c7581cc6737f574a482920a0a98b3cfcfed1d",
+      "bytes": 34338731
+    },
+    "head": {
+      "path": "head.onnx",
+      "sha256": "8d920cf98da02044903c21294e142248b303cc702c8d2df3914b96a602d163ca",
+      "bytes": 594824
+    },
+    "tokenizer": {
+      "path": "tokenizer.json",
+      "sha256": "65a48126bc4c87cba0b2da66c980be3c274997dff7aed9cbef75f06fbe112192",
+      "bytes": 3583485
+    }
+  }
+}
