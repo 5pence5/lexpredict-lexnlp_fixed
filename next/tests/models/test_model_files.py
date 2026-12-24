@@ -44,6 +44,11 @@ def test_a_plain_network_passes():
         (network(node("Evil", "my.company")), "operators from"),
         (network(node("If", extra=field(5, field(6, field(1, node("Evil", "x")))))), "operators"),
         (network(node("EPContext", "com.microsoft")), "compiled"),
+        (network(node("Identity"))[2:] + field(20, field(1, OUTSIDE)), "another file"),
+        (network(node("Identity")) + field(25, field(11, field(5, OUTSIDE[2:]))), "another file"),
+        # A field number too large to be real. onnxruntime drops the top bits and reads field 13.
+        (network(node("Identity"), field(5, field(13 | 1 << 29, "x"))), "not an ONNX model"),
+        (network(node("Identity"), field(5, field(14 | 1 << 29, 1))), "not an ONNX model"),
         (b"", "not an ONNX model"),
         (b"\x80" * 20, "not an ONNX model"),
         (b"not a model at all", "ONNX model|cut short"),

@@ -1,11 +1,11 @@
 import random
-import time
 
 import pytest
 
 from lexnext import Document, Span
 from lexnext.search import ClauseSearch
 from lexnext.search.words import WordIndex, legal_words, terms
+from tests.clock import least_seconds
 
 CONTRACT = """SERVICES AGREEMENT
 
@@ -192,12 +192,7 @@ def test_awkward_text_does_not_break_it():
 def test_cost_grows_with_length():
     def took(times):
         text = CONTRACT * times
-        runs = []
-        for _ in range(3):  # one run can be slow only because the machine is busy
-            start = time.process_time()
-            ClauseSearch().search(text, "When must we pay?")
-            runs.append(time.process_time() - start)
-        return min(runs)
+        return least_seconds(lambda: ClauseSearch().search(text, "When must we pay?"))
 
     took(5)
     assert took(80) < 25 * max(took(10), 0.005)

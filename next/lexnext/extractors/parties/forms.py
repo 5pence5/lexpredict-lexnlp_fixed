@@ -18,7 +18,7 @@ from .records import Alias
 from .roles import is_role, only_role
 
 _ACTOR = re.compile(
-    r"(?<![\w“\"])(?:(?:[Tt]he|THE|[Ee]ach|[Ii]f|[Tt]hat)\s+)?(?P<role>[A-Z][A-Za-z\-]+(?:\s[A-Z][A-Za-z\-]+)?)\s+"
+    r"(?<![\w“\"])(?:(?:[Tt]he|THE|[Ee]ach|[Ii]f|[Tt]hat)\s+)?(?P<role>[A-Z][A-Za-z\-]{1,60}(?:\s[A-Z][A-Za-z\-]{1,60})?)\s+"
     r"(?:(?:hereby|also|further|unconditionally|irrevocably)\s+)?"
     r"(?i:shall|will|must|may|agrees?|warrants?|represents?|acknowledges?|covenants?|undertakes?|guarantees?|grants?|promises?|permits?|is\s+(?:required|entitled|responsible|liable|obliged)|has\s+the\s+right|(?:does|is|need)\s+not)\b"
 )
@@ -85,7 +85,7 @@ _ORGANISATION = re.compile(
     r"trust|hospital|practice)$"
 )
 _BODY_ACTOR = re.compile(
-    r"(?<![\w.])(?P<name>[A-Z][A-Za-z\-]*(?:\s(?:of\s|for\s|and\s)?[A-Z][A-Za-z\-]*){0,4})\s+"
+    r"(?<![\w.])(?P<name>[A-Z][A-Za-z\-]{0,60}(?:\s(?:of\s|for\s|and\s)?[A-Z][A-Za-z\-]{0,60}){0,4})\s+"
     r"(?:(?:hereby|also|further)\s+)?(?:shall|will|must|may|agrees?|undertakes?|reserves|grants?|permits|"
     r"is\s+(?:not\s+)?(?:required|entitled|responsible|liable|obliged))\b"
 )

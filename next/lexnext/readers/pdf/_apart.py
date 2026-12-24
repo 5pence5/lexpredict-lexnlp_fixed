@@ -2,7 +2,8 @@
 
 PDFium is written in C++. A file made to break it can use up all memory, or end
 the whole process, and Python cannot catch that. The result comes back as JSON,
-not as a pickle, because a process that was taken over could send anything.
+not as a pickle, because a process that was taken over could send anything. This
+is no sandbox: such a process could still do what the user who runs it may do.
 """
 
 from __future__ import annotations
@@ -38,6 +39,10 @@ _START: Final = (
     "import json, sys; sys.path[:] = json.loads(sys.argv[1]);"
     "from lexnext.readers.pdf._apart import serve; serve()"
 )
+
+
+_LONGEST_ANSWER: Final = 1 << 30
+"""In bytes. A longer answer is cut, and so refused."""
 
 
 class _Blind:
@@ -92,7 +97,7 @@ def _send(pipe: IO[bytes], data: bytes) -> None:
 
 def _receive(pipe: IO[bytes], lines: queue.Queue[bytes]) -> None:
     with pipe:
-        for line in pipe:
+        while line := pipe.readline(_LONGEST_ANSWER):
             lines.put(line)
     lines.put(b"")
 
