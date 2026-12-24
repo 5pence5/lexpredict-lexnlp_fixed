@@ -27,6 +27,7 @@ from .fit import (
     nearest_time,
 )
 from .model import ContractGraph, Edge, Node, Span
+from .one_duty import read_named
 from .who import UNKNOWN, Parties, Who
 from .words import (
     ACTS_ON_BREACH,
@@ -344,10 +345,14 @@ class _Builder:
         return self.g
 
     def note_remedies(self) -> None:
-        """Keep the clauses about any breach at all. They are joined to a duty when asked."""
+        """Keep the clauses that say what follows. They are joined to a duty when asked."""
         found = [as_data(r) for r in read_remedies(self.f, self.parties)]
         if found:
             self.g.mark(self.document, remedies=found)
+        bound = {d.norm.id: d.who.parties for d in self.duties}
+        named = [n.as_data() for n in read_named(self.f, self.parties, bound)]
+        if named:
+            self.g.mark(self.document, named_remedies=named)
 
     def add_nodes(self) -> None:
         f = self.f

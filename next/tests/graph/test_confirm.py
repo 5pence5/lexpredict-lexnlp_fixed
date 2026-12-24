@@ -84,8 +84,7 @@ def test_what_a_confirm_function_gets_is_literal():
         assert part.before + part.quote + part.after in garden().documents["d"]
 
 
-def test_without_a_model_nothing_is_stated():
+def test_without_a_model_a_failure_of_this_very_duty_is_stated():
     query = Query(kinds=frozenset({"obligation"}), consequences=True)
     (match,) = find(garden(), query).matches
-    assert match.consequences
-    assert not any(c.stated for c in match.consequences)
+    assert [(c.rule, c.stated) for c in match.consequences] == [("names_duty", True)]

@@ -99,7 +99,7 @@ _BREACH: Final = re.compile(
     )""",
     _X,
 )
-_REMEDY: Final = re.compile(
+GIVES_REMEDY: Final = re.compile(
     r"""\b(?:terminat(?:e|ed|ion)|(?:end|determine)\s+th(?:is|e)|cancel(?:led|ed|lation)?|rescind(?:ed)?
       |suspend(?:ed)?|withh[eo]ld
       |revoked?|forfeit(?:ed|s)?|indemnif(?:y|ies|ied|ication)|indemnity|keep\s+\w+\s+indemnified
@@ -328,12 +328,7 @@ class Remedy:
 
         ``None`` means that it may, but that it is not clear who has to be in breach.
         """
-        if (
-            kind not in {"obligation", "prohibition"}
-            or _NO_DUTY.search(act)
-            or _A_FORM.search(act)
-            or _STATES.search(said)
-        ):
+        if not can_fail(kind, said, act):
             return False
         if duty[0] < self.end and self.start < duty[1]:
             return False  # its own words are not what it is a remedy for
@@ -351,9 +346,32 @@ class Remedy:
         return self.everyone or (None if not self.who else False)
 
 
+def can_fail(kind: str, said: str, act: str) -> bool:
+    """Whether somebody can fail to perform a norm, or it only states how things are."""
+    return kind in {"obligation", "prohibition"} and not (
+        _NO_DUTY.search(act) or _A_FORM.search(act) or _STATES.search(said)
+    )
+
+
 def read_remedies(facts: Facts, parties: Parties | None = None) -> list[Remedy]:
     """Return the passages of a contract that say what follows from any breach of it."""
     return _Reader(facts, parties or Parties(facts)).read()
+
+
+def sentences(text: str) -> list[Range]:
+    """Return where the sentences are. A numbered clause starts a new one."""
+    cuts = [0]
+    for match in _ENDS.finditer(text):
+        at = match.start()
+        if text[at - 1 : at] == "." and _SHORTENED.search(text[max(cuts[-1], at - 14) : at]):
+            continue
+        cuts.append(match.end())
+    out = []
+    for start, end in pairwise([*cuts, len(text)]):
+        said = text[start:end]
+        if said.strip():
+            out.append((start + len(said) - len(said.lstrip()), start + len(said.rstrip())))
+    return out
 
 
 def as_data(remedy: Remedy) -> dict[str, object]:
@@ -381,27 +399,11 @@ class _Reader:
         self.text = facts.text
         self.parties = parties
 
-    def sentences(self) -> list[Range]:
-        cuts = [0]
-        for match in _ENDS.finditer(self.text):
-            at = match.start()
-            if self.text[at - 1 : at] == "." and _SHORTENED.search(
-                self.text[max(cuts[-1], at - 14) : at]
-            ):
-                continue
-            cuts.append(match.end())
-        out = []
-        for start, end in pairwise([*cuts, len(self.text)]):
-            said = self.text[start:end]
-            if said.strip():
-                out.append((start + len(said) - len(said.lstrip()), start + len(said.rstrip())))
-        return out
-
     def read(self) -> list[Remedy]:
         out: list[Remedy] = []
         before: tuple[Who, int, tuple[Range, ...]] | None = None
         opened: Range | None = None  # the last sentence that opens a list of events
-        for start, end in self.sentences():
+        for start, end in sentences(self.text):
             said = self.text[start:end]
             found = False
             spoken: tuple[Who, int, tuple[Range, ...]] | None = None
@@ -418,7 +420,7 @@ class _Reader:
                 spoken = (who, end, within)
                 near = said[max(0, match.start() - _NEAR) : match.end() + _NEAR]
                 listed = opened is not None and start < opened[1] + _LIST
-                if not (listed or _REMEDY.search(near) or _REMEDY.search(said[:260])):
+                if not (listed or GIVES_REMEDY.search(near) or GIVES_REMEDY.search(said[:260])):
                     continue
                 if _LIMITS.search(said[: match.start()]) or _DENIES.search(
                     said[max(0, match.start() - 160) : match.end() + _AFTER]
@@ -429,7 +431,7 @@ class _Reader:
             if not found and before and start - before[1] < _FOLLOWS:
                 # "If it is not cured in that time, ..." is about the breach just spoken of.
                 same = _SAME_GOES.search(said) or _THEN.search(said)
-                if same and _REMEDY.search(said) and not _DENIES.search(said):
+                if same and GIVES_REMEDY.search(said) and not _DENIES.search(said):
                     trigger = (start + same.start(), start + same.end())
                     who = before[0]
                     out.append(self.remedy((start, end), trigger, who, before[2]))

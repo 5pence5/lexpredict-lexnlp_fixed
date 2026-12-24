@@ -70,7 +70,9 @@ NEXT_SENTENCE: Final = "next_sentence"
 ANY_BREACH: Final = "any_breach"
 MAYBE_ANY_BREACH: Final = "maybe_any_breach"
 LATE_PAYMENT: Final = "late_payment"
-_SAID: Final = frozenset({NEXT_SENTENCE, ANY_BREACH, LATE_PAYMENT})
+NAMES_DUTY: Final = "names_duty"
+MAYBE_NAMES_DUTY: Final = "maybe_names_duty"
+_SAID: Final = frozenset({NEXT_SENTENCE, ANY_BREACH, LATE_PAYMENT, NAMES_DUTY})
 PASSAGE: Final = "passage"
 _READ: Final = 8  # passages for a model to read, besides the links the rules made
 
@@ -102,7 +104,8 @@ class Consequence:
         """Whether to show this as what follows, and not only as a passage to check.
 
         True when a model confirmed it, when the next sentence says "failure to do so", or
-        when a clause covers any breach by this party, or any late payment.
+        when a clause covers any breach by this party, or any late payment, or tells of a
+        failure that fits this duty.
         """
         return self.confirmed is True or (self.confirmed is None and self.rule in _SAID)
 
@@ -504,6 +507,7 @@ def _match(
     look = look or Look(graph)
     if breach:
         remedies = _with_next_sentence(graph, duty, remedies, look)
+        remedies = _with_named(graph, duty, remedies)
     if confirm and breach:
         remedies = _read_by_model(graph, duty, remedies, look, confirm)
     if breach:
@@ -549,6 +553,41 @@ def _with_next_sentence(
     return [*remedies, fact]
 
 
+def _with_named(graph: ContractGraph, duty: Node, remedies: list[Consequence]) -> list[Consequence]:
+    """Add the clauses that tell of a failure of this very duty.
+
+    Contracts hold many sums, and words such as "if payment is not made" rarely say which one,
+    so a clause about money unpaid is only offered to check.
+    """
+    out = list(remedies)
+    doc = duty.spans[0].doc
+    home = f"doc:{doc}"
+    for data in graph.node(home).attrs.get("named_remedies", ()) if home in graph else ():
+        if duty.id not in data["duties"]:
+            continue
+        span, trigger = Span(doc, *data["place"]), Span(doc, *data["trigger"])
+        same = _same_remedy(out, span, trigger)
+        rule = MAYBE_NAMES_DUTY if data["how"] == "unpaid" else NAMES_DUTY
+        for i in same:
+            if rule == NAMES_DUTY and not out[i].stated:
+                out[i] = replace(out[i], rule=rule, certain=True)
+        if not same:
+            label = _innermost(graph, trigger)
+            quote, why = _quote(graph, span, label), _quote(graph, trigger, label)
+            score = float(data["score"])
+            out.append(Consequence("", "duty", (), (), (), quote, (why,), rule, score))
+    return out
+
+
+def _same_remedy(known: list[Consequence], span: Span, trigger: Span) -> list[int]:
+    """Return which known remedies come from the same words."""
+    return [
+        i for i, c in enumerate(known)
+        if c.quote.span.overlaps(span)
+        and (c.quote.span.overlaps(trigger) or any(q.span.overlaps(trigger) for q in c.why))
+    ]  # fmt: skip
+
+
 def _with_any_breach(
     graph: ContractGraph, duty: Node, remedies: list[Consequence]
 ) -> list[Consequence]:
@@ -572,11 +611,7 @@ def _with_any_breach(
         span = Span(own.doc, remedy.start, remedy.end)
         trigger = Span(own.doc, *remedy.trigger)
         rule = LATE_PAYMENT if remedy.late else ANY_BREACH if covers else MAYBE_ANY_BREACH
-        same = [
-            i for i, c in enumerate(out)
-            if c.quote.span.overlaps(span)
-            and (c.quote.span.overlaps(trigger) or any(q.span.overlaps(trigger) for q in c.why))
-        ]  # fmt: skip
+        same = _same_remedy(out, span, trigger)
         for i in same:
             if covers and not out[i].stated:
                 out[i] = replace(out[i], rule=rule, certain=True, confirmed=None)
@@ -615,6 +650,11 @@ def _read_by_model(
     The rules miss most remedies, so a passage counts as one when the model says so.
     """
     out = [_confirmed(graph, duty, c, confirm) for c in remedies]
+    # A model that was asked and did not say leaves a likely link in doubt.
+    out = [
+        replace(c, rule=MAYBE_NAMES_DUTY) if c.rule == NAMES_DUTY and c.confirmed is None else c
+        for c in out
+    ]
     for span, label in look.after_failure(duty, _READ):
         if any(c.quote.span.overlaps(span) for c in out):
             continue
