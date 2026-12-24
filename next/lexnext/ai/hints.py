@@ -62,6 +62,19 @@ type ChooseHints = Callable[[str], Iterable[Hint]]
 """Returns the facts that bear on a question, the best first."""
 
 
+def facts_as_hints(document: Document) -> ChooseHints | None:
+    """Read the document with every extractor. ``None`` if it cannot be read that way."""
+    # Loaded late: most of the package is behind these two.
+    from lexnext.core.api import extract  # noqa: PLC0415
+    from lexnext.core.errors import CoreError  # noqa: PLC0415
+    from lexnext.graph import FactPicker  # noqa: PLC0415
+
+    try:
+        return FactPicker(extract(document, on_error="collect")).choose
+    except CoreError:
+        return None  # For example, a language that no extractor knows.
+
+
 def chosen(document: Document, hints: Iterable[Hint]) -> tuple[Unconfirmed, ...]:
     """Take the best few, and make sure that they are about this document."""
     taken = []

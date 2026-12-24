@@ -5,9 +5,11 @@ from dataclasses import dataclass, replace
 
 import pytest
 
+from lexnext import extract
 from lexnext.ai import Asker, Mask, ask, ask_many
 from lexnext.ai.hints import described
 from lexnext.ai.results import Unconfirmed
+from lexnext.graph import FactPicker
 from tests.ai.fakes import NOTHING, Fake, filler, points
 from tests.ai.test_closest import FEE, FEE_ANSWER, LAW, TEXT, far_apart
 
@@ -53,10 +55,48 @@ def test_the_model_is_told_before_the_question_and_the_checks_are_not() -> None:
     assert answer.to_dict()["unconfirmed"] == []
 
 
-def test_without_hints_the_request_is_as_before() -> None:
+def test_without_hints_nothing_is_said_about_them() -> None:
     model = Fake(FEE_ANSWER)
-    ask(TEXT, "What is the fee?", model=model)
+    ask(TEXT, "What is the fee?", model=model, hints=None)
     assert model.reads[0].task.startswith("Question: What is the fee?")
+
+
+def test_the_facts_are_found_when_none_are_given() -> None:
+    asker = Asker(Fake(FEE_ANSWER))
+    question = "Which law governs this?"
+    (request,) = asker.preview(TEXT, [question])
+    chosen = FactPicker(extract(TEXT)).choose
+    assert chosen(question)
+    assert (request,) == asker.preview(TEXT, [question], hints=chosen)
+    (other,) = asker.preview("Nothing is said here.", [question])
+    assert "(it found nothing)" in other.task
+
+
+def test_whole_documents_are_read_without_facts() -> None:
+    model = Fake(NOTHING)
+    ask(TEXT, "What is the fee?", model=model, read="all")
+    assert "Notes from a program" not in model.reads[0].task
+
+
+def test_an_answer_that_rests_on_no_fact_counts_for_less() -> None:
+    fee, law = fact(TEXT, "$5,000"), fact(TEXT, LAW)
+    for hints, blind, status in (
+        (None, "yes", "answered"),
+        (None, "no", "check_the_text"),
+        ((law, fee), "yes", "answered"),
+        ((law, fee), "no", "check_the_text"),
+        ((law,), "yes", "check_the_text"),
+        ((law,), "no", "withheld"),
+        ((), "yes", "check_the_text"),
+        ((), "no", "withheld"),
+    ):
+        choose = None if hints is None else lambda q, found=hints: found
+        model = Fake(FEE_ANSWER, "yes", blind=blind)
+        answer = ask(TEXT, "What is the fee?", model=model, hints=choose)
+        assert answer.status == status
+        assert bool(answer.text) == (status != "withheld")
+        doubted = hints in ((), (law,)) and blind == "yes"
+        assert ("no_fact_agrees" in [issue.code for issue in answer.issues]) == doubted
 
 
 def test_the_model_is_told_when_nothing_was_found() -> None:

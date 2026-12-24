@@ -102,7 +102,7 @@ def test_the_model_sees_numbered_sentences_between_the_markers() -> None:
     model = Fake(NOTHING)
     ask(TEXT, "What is the fee?", model=model)
     opening, *lines, closing = model.requests[0].document.splitlines()
-    assert lines == [f"[1] {FEE}", f"[2] {LAW}", "", f"[3] {TERM}"]
+    assert lines == [f"[101] {FEE}", f"[102] {LAW}", "", f"[103] {TERM}"]
     assert closing == f"{opening.removeprefix('<<<')}>>>"
 
 
@@ -294,10 +294,18 @@ def test_a_figure_in_the_next_piece_brings_that_piece_along() -> None:
 
 def test_a_figure_further_away_does_not_count() -> None:
     text = f"{LAW}\n\n{TERM}\n\n{FEE}"
-    model = Fake(points(("The fee is $5,000.", LAW)))
+    model = Fake(points(("English law asks for $5,000.", LAW)))
     answer = ask(text, "What is the fee?", model=model)
     assert answer.status == "withheld"
     assert "figure_not_in_quote" in codes(answer)
+
+
+@pytest.mark.parametrize("named", [2, 5, 102, 103])
+def test_the_quote_is_the_piece_whose_words_the_statement_uses(named: int) -> None:
+    said = "The Buyer pays a fee of $5,000 within 30 days."
+    model = Fake({"relevant": [], "statements": [{"pieces": [named], "statement": said}]})
+    answer = ask(f"{FEE}\n\n{LAW}\n\n{TERM}", "What is the fee?", model=model)
+    assert [quote.text for quote in answer.quotes] == [FEE]
 
 
 # What was left out
@@ -319,9 +327,9 @@ def test_what_was_left_out_is_added_after_its_own_check() -> None:
 @pytest.mark.parametrize(
     ("marked", "told"),
     [
-        ([1, 2, 3], "[1], [3]"),
-        ([2, 3, 3, 99, 0, -1], "[3]"),
-        ([2], None),
+        ([101, 102, 103], "[101], [103]"),
+        ([102, 103, 103, 199, 3, 0, -1], "[103]"),
+        ([102], None),
         ([], None),
         (["3"], None),
         ("all", None),
@@ -421,7 +429,8 @@ def test_it_stops_at_a_sound_answer() -> None:
 def test_it_reads_on_after_a_miss() -> None:
     text = far_apart(LAW, FEE)
     model = Fake(in_turn(NOTHING, FEE_ANSWER))
-    answer = ask(text, "What is the fee?", model=model, search=First(LAW, "gardens 0", FEE))
+    search = First(LAW, "gardens 0", FEE)
+    answer = ask(text, "What is the fee?", model=model, search=search, hints=None)
     assert FEE not in model.reads[0].document
     assert answer.status == "answered"
     assert purposes(answer) == ["read", "again", "complete", "judge", "blind"]
@@ -435,13 +444,36 @@ def test_it_reads_on_after_an_answer_was_refused_but_not_after_a_doubtful_one() 
         return "yes" if FEE in request.document else "no"
 
     model = Fake(in_turn(points(("It is governed.", LAW)), FEE_ANSWER), judge, blind=judge)
-    answer = ask(text, "What is the fee?", model=model, search=search)
+    answer = ask(text, "What is the fee?", model=model, search=search, hints=None)
     assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
     assert "not_supported" not in codes(answer)
     model = Fake(points(("It is governed.", LAW)), "yes", blind="no")
-    answer = ask(text, "What is the fee?", model=model, search=search)
+    answer = ask(text, "What is the fee?", model=model, search=search, hints=None)
     assert (answer.status, answer.text) == ("check_the_text", "It is governed.")
     assert len(model.reads) == 1
+
+
+@pytest.mark.parametrize("bad", ["no", "unclear"])
+def test_a_bad_statement_does_not_take_a_good_one_with_it(bad: str) -> None:
+    def judge(request: Request) -> Said:
+        return {"verdicts": ["yes", bad] if "Item 2" in request.document else [bad]}
+
+    said = points(("The fee is $5,000.", FEE), ("It is governed.", LAW))
+    answer = ask(TEXT, "What is the fee?", model=Fake(said, judge, blind="yes"))
+    assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
+    assert purposes(answer) == ["read", "complete", "judge", "blind", "judge", "blind"]
+
+
+@pytest.mark.parametrize(
+    ("verdicts", "status"),
+    [(["yes", "yes"], "answered"), (["yes", "no"], "check_the_text"), (["no", "no"], "withheld")],
+)
+def test_too_many_verdicts_on_one_statement_are_taken_together(
+    verdicts: list[str], status: str
+) -> None:
+    blind = "no" if status == "withheld" else "yes"
+    model = Fake(points(("The fee is $5,000.", FEE)), {"verdicts": verdicts}, blind=blind)
+    assert ask(TEXT, "What is the fee?", model=model, hints=None).status == status
 
 
 def test_questions_for_more_than_yes_or_no_have_their_own_instructions() -> None:
