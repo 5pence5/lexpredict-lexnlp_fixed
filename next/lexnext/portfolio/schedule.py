@@ -70,9 +70,12 @@ def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
     if not item.repeats or day >= today:
         return day, ()
     first, times = day, 0
+    end = date.fromisoformat(item.ends) if item.ends else day
     while day < today and day.year < _LAST_YEAR:
         times += 1
-        day = add_months(first, times * item.repeats)
+        # Months differ in length. The earlier of the two ways to count is the safe one.
+        months = times * item.repeats
+        day = min(add_months(first, months), add_months(end, months) - (end - first))
     counted = "once" if times == 1 else f"{times} times"
     return day, (f"moved on from {first.isoformat()}, as if it was renewed {counted}",)
 

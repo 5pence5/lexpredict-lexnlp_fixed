@@ -1,14 +1,17 @@
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from lexnext.portfolio import Listed, read_contracts, read_file
+from lexnext.portfolio import Listed, events, read_contracts, read_file
 from lexnext.portfolio.__main__ import main
 from lexnext.portfolio.running import _Pool
 
-from .samples import LEASE, SUPPLY, misbehave
+from .samples import LEASE, RENEWING, SUPPLY, misbehave
+
+SPANISH = "This Agreement shall be construed in accordance with Spanish law"
 
 
 def test_one_contract_from_words_to_cells(tmp_path: Path) -> None:
@@ -27,6 +30,43 @@ def test_one_contract_from_words_to_cells(tmp_path: Path) -> None:
     for cell in row.cells.values():
         for source in cell.sources:
             assert " ".join(SUPPLY[source.start : source.end].split()) == source.quote
+
+
+def test_the_term_its_renewal_and_the_days_still_to_come(tmp_path: Path) -> None:
+    path = tmp_path / "renewing.txt"
+    path.write_text(RENEWING, encoding="utf-8")
+    row = read_file(path, "renewing.txt", locale="en-GB")
+    assert row.cell("title").shown == "SUPPLY AGREEMENT"
+    assert row.cell("law").shown == "England and Wales (GB-EAW)"
+    assert row.cell("end").day == "2026-02-28"
+    assert row.cell("end").state == "check"  # counted, so it may be a day later
+    assert row.cell("renewal").shown == "Automatic unless stopped, 1 year each time"
+    assert row.cell("notice").shown == "90 days before the end"
+    found = events([row], date(2026, 12, 24))
+    assert [(e.day, e.what, e.certain) for e in found] == [
+        (date(2027, 2, 28), "The term ends, and renews itself unless stopped", False),
+        (date(2027, 11, 30), "Last day to stop the renewal", False),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("words", "key", "shown", "state"),
+    [
+        ("is governed by the laws of [●]", "law", "(left blank)", "blank"),
+        (f"is governed by the laws of Spain.\n\n4. {SPANISH}", "law", "Spain (ES)", "found"),
+        ("shall not be renewed", "renewal", "No renewal", "found"),
+        ("shall continue until terminated by either party", "end", "No fixed end", "found"),
+        ("shall expire on 31 May 2027", "end", "31 May 2027", "found"),
+        ("shall expire upon completion of the Project", "end", "On an event, see quote", "found"),
+    ],
+)
+def test_law_and_term_in_other_words(
+    tmp_path: Path, words: str, key: str, shown: str, state: str
+) -> None:
+    path = tmp_path / "x.txt"
+    path.write_text(f"{LEASE}\n3. This Agreement {words}.\n", encoding="utf-8")
+    cell = read_file(path, "x.txt", locale="en-GB").cell(key)
+    assert (cell.shown, cell.state) == (shown, state)
 
 
 def test_a_right_that_needs_a_reason_is_not_a_free_exit(tmp_path: Path) -> None:

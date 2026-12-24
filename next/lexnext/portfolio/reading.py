@@ -11,14 +11,17 @@ import re
 from bisect import bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
+from datetime import date
 from decimal import Decimal
 from typing import Final, final
 
 from lexnext.core.model import Extraction, Span
 from lexnext.core.result import ExtractionResult
-from lexnext.core.values import DateValue, DurationValue, MoneyValue
+from lexnext.core.values import DateValue, DurationValue, MoneyValue, TextValue
+from lexnext.extractors.deadlines.compute import add_months
 from lexnext.extractors.deadlines.plugin import DeadlineRule
 from lexnext.extractors.deadlines.timeline import timeline
+from lexnext.extractors.keyfacts import EndValue, LawValue, RenewalValue
 from lexnext.extractors.money import MoneyTerm
 from lexnext.extractors.money.expr import Const
 from lexnext.extractors.parties.plugin import PartyRecord
@@ -38,10 +41,11 @@ KINDS: Final = (
     "deadline",
     "recurrence",
     "period",
+    "contract",
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 1
+READING_VERSION: Final = 2
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -114,10 +118,15 @@ class _Reader:
 
     def row(self, file: str) -> Row:
         found = {
+            "title": self.title(),
             "parties": self.parties(),
             "date": self.made(),
             "start": self.start(),
+            "end": self.end(),
+            "renewal": self.renewal(),
+            "notice": self.notice(),
             "exit": self.exit(),
+            "law": self.law(),
             "payment": self.payment(),
             "cap": self.cap(),
             **self.amounts(),
@@ -215,8 +224,85 @@ class _Reader:
             return replace(cell, state="blank", why=("the names are left blank",))
         return replace(cell, state="check") if blanks else cell
 
+    def title(self) -> Cell:
+        for fact in self._of("contract.title"):
+            if isinstance(fact.value, TextValue):
+                return self._cell(fact.value.normalized, [fact])
+        return Cell()
+
+    def law(self) -> Cell:
+        facts = []
+        named: dict[str, str] = {}  # "Spanish law" and "the laws of Spain" are one
+        for fact in self._of("contract.law"):
+            if isinstance(fact.value, LawValue):
+                facts.append(fact)
+                name, code = fact.value.name, fact.value.code
+                if name:
+                    named.setdefault(code or name, f"{name} ({code})" if code else name)
+        shown = list(named.values())
+        if not facts:
+            return Cell()
+        if not shown:
+            return replace(self._cell(_LEFT_BLANK, facts), state="blank")
+        why = ["the contract names several laws; see which applies"] if len(shown) > 1 else []
+        return self._cell("; ".join(shown), facts, why)
+
+    def end(self) -> Cell:
+        """Return when the first term ends. Without a day, say what the contract says instead."""
+        fact = self._end
+        if fact is None or not isinstance(fact.value, EndValue):
+            return Cell()
+        value, why = fact.value, []
+        if doubt := fact.attribute("doubt"):
+            why.append(str(doubt))
+        if value.outcome == "blank":
+            return replace(self._cell(_LEFT_BLANK, [fact]), state="blank")
+        if value.outcome == "open":
+            return self._cell("No fixed end", [fact], why)
+        if value.date is not None:
+            day = _iso(value.date)
+            if day is None:
+                why.append("the date is incomplete")
+            return self._cell(show_date(value.date), [fact], why, day=day)
+        if value.length is not None:
+            why.append("the day from which the term is counted was not found")
+            return self._cell(f"After {show_length(value.length)}", [fact], why)
+        return self._cell("On an event, see quote", [fact], why)
+
+    def renewal(self) -> Cell:
+        fact = self._renewal
+        if fact is None or not isinstance(fact.value, RenewalValue):
+            return Cell()
+        shown = _RENEWS[fact.value.how]
+        if fact.value.length is not None:
+            each = " each time" if fact.value.repeats else ""
+            shown = f"{shown}, {show_length(fact.value.length)}{each}"
+        return self._cell(shown, [fact])
+
+    def notice(self) -> Cell:
+        fact = self._notice_to_stop
+        if fact is None or not isinstance(fact.value, DurationValue):
+            return Cell()
+        return self._cell(f"{show_length(fact.value)} before the end", [fact])
+
+    @property
+    def _end(self) -> Fact | None:
+        return next(iter(self._of("contract.end")), None)
+
+    @property
+    def _renewal(self) -> Fact | None:
+        return next(iter(self._of("contract.renewal")), None)
+
+    @property
+    def _notice_to_stop(self) -> Fact | None:
+        return next(iter(self._of("contract.renewal_notice")), None)
+
     def made(self) -> Cell:
-        return self._day(self._of("date.agreement"))
+        facts = self._of("date.agreement")
+        cell = self._day(facts)
+        if cell.state == "found" and facts[0].attribute("signed"):
+            return replace(cell, state="check", why=("it is only the last date by a signature",))
+        return cell
 
     def start(self) -> Cell:
         if facts := self._of("date.effective"):
@@ -425,9 +511,19 @@ class _Reader:
     # -- the calendar ----------------------------------------------------------------
 
     def dates(self) -> tuple[KeyDate, ...]:
-        """Return the days on which something falls due, as far as the contract settles them."""
+        """Return the days on which something ends or falls due, as far as they are settled."""
         found: dict[tuple[str, str], KeyDate] = {}
         measured = [Span(f.start, f.end) for f in self._of("period.lookback", "period.event")]
+        term = self._term_dates()
+        if term:
+            measured += [
+                Span(part.start, part.end)
+                for fact in (self._end, self._notice_to_stop)
+                if fact and any(item.source == self._sentence(fact) for item in term)
+                for part in fact.parts
+            ]
+        for item in term:
+            found.setdefault((item.what, item.day), item)
         for entry in timeline(self.text, day_first=self.day_first):
             place = Span(entry.start, entry.end)
             if entry.due is None or any(place.overlaps(span) for span in measured):
@@ -440,6 +536,37 @@ class _Reader:
             found.setdefault((item.what, day), item)
         return tuple(sorted(found.values(), key=lambda item: (item.day, item.what)))
 
+    def _sentence(self, fact: Fact) -> Source:
+        return self.source(fact.start, fact.end)
+
+    def _term_dates(self) -> list[KeyDate]:
+        """Return the end of the term and the last day to stop its renewal."""
+        fact = self._end
+        cell = self.end()
+        if fact is None or cell.day is None:
+            return []
+        renewal = self._renewal.value if self._renewal else None
+        automatic = isinstance(renewal, RenewalValue) and renewal.how == "automatic"
+        months = None
+        if isinstance(renewal, RenewalValue) and automatic and renewal.length is not None:
+            months = _months(renewal.length)
+        repeats = months if isinstance(renewal, RenewalValue) and renewal.repeats else None
+        source = self._sentence(fact)
+        what = "The term ends, and renews itself unless stopped" if automatic else "The term ends"
+        found = [KeyDate(what, cell.day, not cell.why, cell.why, source, repeats)]
+        if months and not repeats:
+            later = add_months(date.fromisoformat(cell.day), months).isoformat()
+            why = (*cell.why, "only if the contract was renewed")
+            found.append(KeyDate("The renewed term ends", later, False, why, source))
+        notice = self._notice_to_stop
+        last = notice.attribute("last_day") if notice else None
+        if notice and isinstance(last, str):
+            why = (*cell.why, _WHEN_GIVEN)
+            source = self._sentence(notice)
+            stop = "Last day to stop the renewal"
+            found.append(KeyDate(stop, last, False, why, source, repeats, cell.day))
+        return found
+
 
 _DOUBTED_PARTY: Final = frozenset({"model_only", "model-party"})
 _TEXT_MISSING: Final = frozenset(
@@ -447,6 +574,13 @@ _TEXT_MISSING: Final = frozenset(
 )
 # Margin numbers and rows of dashes are no words of the contract.
 _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed"})
+_WHEN_GIVEN: Final = "see how and when a notice counts as given"
+_RENEWS: Final = {
+    "automatic": "Automatic unless stopped",
+    "optional": "If a party chooses to",
+    "agreed": "Only if both agree",
+    "none": "No renewal",
+}
 _BLANK_DATE: Final = "(left blank)"
 _LEFT_BLANK: Final = "(left blank)"
 _SHORTEST_NAME: Final = 2
@@ -462,6 +596,12 @@ def show_length(value: DurationValue) -> str:
     """Write a length of time as "30 business days"."""
     unit = value.unit if value.count == 1 else f"{value.unit}s"
     return f"{value.count.normalize():f} {'business ' if value.business else ''}{unit}"
+
+
+def _months(value: DurationValue) -> int | None:
+    """Return a length in months, when it is a whole number of them."""
+    count = value.count * {"year": 12, "quarter": 3, "month": 1}.get(value.unit, 0)
+    return int(count) if count > 0 and count == int(count) else None
 
 
 _MONTHS: Final = [

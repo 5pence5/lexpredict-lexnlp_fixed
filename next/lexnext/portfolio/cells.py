@@ -40,7 +40,12 @@ COLUMNS: Final = (
     Column("parties", "Parties", 44, "Who makes the contract, with the short name it gives them."),
     Column("date", "Date", 13, "The day the contract is made or dated."),
     Column("start", "Starts", 13, "The day it takes effect."),
-    Column("end", "Ends", 15, "The last day of the current or first term."),
+    Column(
+        "end",
+        "Ends",
+        15,
+        "The last day of the first term. The page Dates counts on through renewals.",
+    ),
     Column("renewal", "Renewal", 30, "Whether and for how long it is renewed."),
     Column("notice", "Notice to stop renewal", 24, "How long before the end notice must be given."),
     Column("exit", "Ending it without a reason", 32, "Who may end it early, and the notice."),
@@ -93,6 +98,8 @@ class KeyDate:
     source: Source | None = None
     repeats: int | None = None
     """It comes back after this many months, because the contract renews itself."""
+    ends: str | None = None
+    """The end of the term that this day is counted back from."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -199,6 +206,7 @@ def _key_date(data: Mapping[str, Any]) -> KeyDate:
         why=tuple(map(_text, data.get("why", ()))),
         source=_source(data["source"]) if "source" in data else None,
         repeats=data.get("repeats"),
+        ends=data.get("ends"),
     )
 
 

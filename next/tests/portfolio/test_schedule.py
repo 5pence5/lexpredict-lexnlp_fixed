@@ -46,6 +46,13 @@ def test_a_contract_that_renews_itself_moves_on_and_is_doubtful() -> None:
     assert "SUMMARY:CHECK: Ends" in calendar_file([event], TODAY, made=MADE).decode()
 
 
+def test_a_day_before_the_end_moves_with_the_end() -> None:
+    # 90 days before 29 February 2024 is 1 December. Before 28 February it is 30 November.
+    stop = KeyDate("Last day", "2023-12-01", False, repeats=12, ends="2024-02-29")
+    (event,) = events([row(dates=(stop,))], date(2024, 6, 1))
+    assert event.day == date(2024, 11, 30)
+
+
 def test_contract_text_cannot_add_lines_to_the_calendar() -> None:
     quote = "x\r\nEND:VEVENT\nBEGIN:VALARM; a, b \\ c\u2028d " + "\u00e9" * 100
     item = KeyDate("Due\nATTACH:http://x", "2027-06-30", True, (), Source(0, 9, quote))

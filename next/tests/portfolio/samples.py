@@ -34,6 +34,21 @@ Quill Books Inc. (the "Tenant").
 2. Default. The Landlord may terminate this Lease if the Tenant fails to pay the rent.
 """
 
+RENEWING = """ALDER SUPPLY AGREEMENT
+
+This Supply Agreement (this "Agreement") is made on 1 March 2024 (the "Effective Date") between \
+Alder Limited ("Alder") and Birch Ltd ("Birch").
+
+1. Term. The initial term of this Agreement shall commence on the Effective Date and continue \
+for a period of two (2) years.
+
+2. Renewal. Thereafter this Agreement shall automatically renew for successive one (1) year \
+periods unless either party gives written notice of non-renewal at least ninety (90) days before \
+the end of the then-current term.
+
+3. Law. This Agreement is governed by the laws of England and Wales.
+"""
+
 
 def row(file: str = "a.txt", **more: object) -> Row:
     """A small row that was read without trouble."""

@@ -26,6 +26,10 @@ A yellow cell holds a value to check, and the page Sources says why. A blue one 
 
 `-o contracts.csv` writes a CSV file instead, with the state and the quote beside each value.
 
+### Renewals
+
+The column Ends gives the end of the first term. When a contract renews itself, the page Dates and the calendar count on to the next end that is still to come, and to the last day to stop the renewal. These days are always marked to be checked: the program cannot know whether somebody has ended the contract since, and clauses differ on when a notice counts as given. Where a term can be read to end on either of two days, the earlier one is used.
+
 ## Long runs
 
 - **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
