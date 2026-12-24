@@ -32,6 +32,19 @@ An amendment is read as a paper of its own. Its answers do not replace those of 
 
 ## How good it is
 
-The scores against the answers that people wrote are being measured.
+Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once with version 1.0.0. The authors of this project had read that half before, for other work, so it is not a blind test.
+
+| Question | Right, tuned on (146) | Right, test half (283) | Wrong or not asked for, test half |
+|---|---|---|---|
+| Title | 123 of 146 | 235 of 283, and 22 more nearly the same | 17 wrong |
+| Governing law | 113 of 117 | 222 of 250 | 7 wrong or with one law too many |
+| End date | 57 of 71 | 74 of 130 | 6 wrong, 6 given where people gave no date |
+| Renewal | 47 of 49 found | 95 of 103 found, 76 with the length people wrote | 2 wrong lengths, 19 given where people marked none |
+| Renewal notice | 26 of 30 | 44 of 67 | 5 wrong, 15 given where people marked none |
+
+- An end date counts as right within one day, because people wrote the anniversary and this library gives the day before.
+- For 30 more of the 130 end dates a sentence about the end was found, but no day was worked out.
+- A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
+- The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.
 
 The wording was learned from CUAD: see [SOURCES.md](SOURCES.md).
