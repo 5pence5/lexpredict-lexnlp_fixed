@@ -4325,7 +4325,7 @@ def _with_attachments(
 _BY_MARKS = re.compile(
     r"\b(?:stricken|struck|strike(?:n|out|[- ]?through)|(?:double[- ]?)?under(?:lined|scored?)"
     r"|(?:red|black)lined?|marked)\b(?:[^.;:()]{0,40}?)\b(?:text|language|words?|copy|pages|version"
-    r"|provisions|changes|typeface)\b|\bstrike[- ]?through\b",
+    r"|provisions|changes|typeface)\b|\bstrike[- ]?through\b|\b(?:lined|crossed)[- ]out\b",
     re.IGNORECASE,
 )
 _IS_CHANGED = re.compile(r"\b(?:amended|modified|restated|amend|modify)\b", re.IGNORECASE)

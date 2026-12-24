@@ -306,12 +306,14 @@ def find_edits(contract: str, copy: str, marks: Marks) -> Comparison:
     old, hunks = _before(copy, marks.struck, added)
     words = _Words.of(old, (x for h in hunks for x in h.old))
     place = match_words(words.text, base.text)
+    twins = _Twins(words, base)
     edits = _worth_making(
         copy,
         [
-            _place(h, old, copy, words, base, place, contract)
+            replace(e, at=None) if twins.are_at(words.covering(*_tight(old, *h.old))) else e
             for h in hunks
             if not _already_there(h, old, copy, words, base, place)
+            for e in (_place(h, old, copy, words, base, place, contract),)
         ],
     )
     marked = set[int]()
@@ -470,6 +472,27 @@ def _already_there(
     return base.text[before + 1 : before + 1 + len(new)] == new
 
 
+class _Twins:
+    """Finds places that the contract has more often than the copy, so either could be meant."""
+
+    def __init__(self, words: _Words, base: _Words) -> None:
+        self._words = words.text
+        self._copy = self._joined(words.text)
+        self._base = self._joined(base.text)
+
+    @staticmethod
+    def _joined(words: Sequence[str]) -> str:
+        return " " + "  ".join(words) + " "  # two spaces, so that runs side by side both count
+
+    def are_at(self, run: Range) -> bool:
+        for near in _AROUND:
+            around = self._joined(self._words[max(0, run[0] - near) : run[1] + near])
+            if there := self._base.count(around):
+                return there > self._copy.count(around)
+        return False
+
+
+_AROUND: Final = (20, 8)  # words on each side of a change
 _ALIKE: Final = 0.8
 _NEAR: Final = 12
 
