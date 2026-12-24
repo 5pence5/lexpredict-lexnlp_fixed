@@ -23,7 +23,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `contract.law` | The law that governs it, with its ISO 3166 code. One for each law | `keyfacts.law` |
 | `contract.end` | When its first term ends: on a day, on an event, or only when somebody ends it | `keyfacts.end` |
 | `contract.renewal` | Whether and how it goes on after that | `keyfacts.renewal` |
-| `contract.renewal_notice` | How long before the end a party must say that it does not want a renewal | `DurationValue` |
+| `contract.renewal_notice` | How long before the end a party must say that it does not want a renewal, or that it wants one where that is its choice | `DurationValue` |
 | `contract.assignment` | Whether it can be passed to somebody else | `keyfacts.assignment` |
 | `contract.termination` | A right to end it without giving a reason | `keyfacts.termination` |
 | `contract.exclusivity` | A promise that somebody is the only supplier, buyer or licensee | `keyfacts.exclusivity` |
@@ -34,6 +34,8 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `contract.first_refusal` | A right to be asked first, or to match an offer | `keyfacts.first_refusal` |
 | `contract.non_solicit` | A ban on hiring away staff or taking customers | `keyfacts.non_solicit` |
 | `contract.warranty_period` | How long goods, software or work are under warranty | `DurationValue` |
+| `contract.change_of_control` | What happens when a party is sold, merges or gets a new owner | `keyfacts.change_of_control` |
+| `contract.no_challenge` | A promise not to contest somebody's rights or not to sue, or a release of claims | `keyfacts.no_challenge` |
 | `liability.exclusion` | Types of loss that cannot be claimed, without an amount. A limit with an amount is `payment.cap` | `keyfacts.exclusion` |
 | `calendar.business_day` | The contract's definition of Business Day | `BusinessDayValue` |
 | `calendar.roll` | What happens to a due date that is not a Business Day | `RollValue` |
