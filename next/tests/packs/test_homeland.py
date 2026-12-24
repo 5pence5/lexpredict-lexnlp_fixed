@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 from lexnext.packs.homeland import home
+from tests.clock import least_seconds
 
 CASES = [
     ("This Agreement is governed by the laws of England and Wales. FOIA applies.", "gb"),
@@ -49,6 +48,4 @@ def test_home(text: str, expected: str | None) -> None:
 
 @pytest.mark.parametrize("piece", [" ", "governed by ", "laws of the ", "law and ", "New ", "Act "])
 def test_long_repeats_stay_fast(piece: str) -> None:
-    start = time.perf_counter()
-    home(piece * 100_000)
-    assert time.perf_counter() - start < 3
+    assert least_seconds(lambda: home(piece * 100_000), 3) < 3

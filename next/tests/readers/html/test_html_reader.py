@@ -5,7 +5,6 @@
 from __future__ import annotations
 
 import io
-import time
 from pathlib import Path
 
 import pytest
@@ -13,6 +12,7 @@ import pytest
 from lexnext import Document
 from lexnext.files import open_document
 from lexnext.readers.html import HtmlReadError, read_html, reader
+from tests.clock import least_seconds
 
 
 def read(page: str) -> Document:
@@ -176,9 +176,7 @@ def test_deep_nesting_keeps_the_words() -> None:
 def test_time_grows_with_the_size_only(piece: str) -> None:
     def seconds(size: int) -> float:
         page = (piece * (size // len(piece))).encode()
-        begin = time.process_time()
-        read_html(page)
-        return time.process_time() - begin
+        return least_seconds(lambda: read_html(page))
 
     seconds(20_000)
     assert seconds(400_000) < 8 * seconds(100_000) + 0.5

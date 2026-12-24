@@ -35,8 +35,9 @@ At a glance
        Title: SUPPLY AGREEMENT
   6.1  Governing law: England and Wales
   5.1  Ends: 31 March 2030
+         “This Agreement starts on 1 April 2027 and ends on 31 March 2030.”
   5.2  Ending it without a reason: any side may, with 90 days of notice
-  5.3  Passing it on: only with consent, in a rule for one side
+  5.3  Passing it on: only with consent, for the Supplier
 
 Parties
   (1)  Harbour Mills Limited (Supplier), number 01234567
@@ -91,7 +92,7 @@ Drafting that may be wrong
 
 The number in front of a line is its clause. Where a sentence binds two people or holds a list, a line names who, then what they do, then the conditions in brackets. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
 
-"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
+"At a glance" gives the answers that people ask of every contract, and leaves out a line when it found nothing. Below the end, the renewal and the notice for it stand the contract's own words, so that you can check them at once: these are the lines that cost most when they are wrong. "Worth a closer look" points at risks and gaps. Rules find them, and [some are wrong](../lexnext/review/README.md#how-often-it-is-right). `python -m lexnext.review your-contract.docx` shows the exact words behind each.
 
 **Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 
@@ -157,6 +158,19 @@ A final test ran once, on 31 contracts that had been kept back. **AI wrote the l
 | Parties | 45 | 30 to 57 |
 
 So check parties, time limits and duties in the text. [Optional models](models.md) find more of these three.
+
+"At a glance" was tried on 68 other contracts, US filings and UK government papers, that nobody had worked on. **Here too AI wrote the answers and no person has checked them.**
+
+| | Contracts that say it | Right | Partly | Wrong | Missed | Shown, but the contract says nothing |
+|---|--:|--:|--:|--:|--:|--:|
+| Title | 68 | 40 | 19 | 5 | 4 | 0 |
+| Governing law | 48 | 40 | 3 | 2 | 3 | 1 |
+| When it ends | 37 | 13 | 6 | 5 | 13 | 1 |
+| Whether it renews | 14 | 6 | 4 | 0 | 4 | 1 |
+| How long before the end to give notice | 7 | 6 | 0 | 0 | 1 | 1 |
+| Last day to give that notice | 5 | 1 | 0 | 0 | 4 | 2 |
+
+"Partly" is a title cut short, or a length without its start. The end is the line to look up yourself: one contract in three that states an end shows none here. **Never rely on the last day for notice without reading the clause.**
 
 ## If something goes wrong
 

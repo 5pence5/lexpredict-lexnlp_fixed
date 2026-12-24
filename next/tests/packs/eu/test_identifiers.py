@@ -9,7 +9,6 @@ and Wikidata, both CC0.
 from __future__ import annotations
 
 import random
-import time
 
 import pytest
 
@@ -18,6 +17,7 @@ from lexnext.packs.eu.checks import CHECKS
 from lexnext.packs.eu.entities import _heads, identifiers
 from lexnext.packs.eu.references import references
 from lexnext.packs.eu.rules import languages
+from tests.clock import least_seconds
 
 VAT = {
     "AT": "ATU46674503 ATU28609707 ATU37301503 ATU14703908 ATU36905408",
@@ -214,9 +214,7 @@ def test_heads_of_labels() -> None:
 )
 def test_hostile_text_is_linear(piece: str) -> None:
     text = piece * (50_000 // len(piece))
-    start = time.perf_counter()
-    list(identifiers().find(text))
-    assert time.perf_counter() - start < 1.5
+    assert least_seconds(lambda: list(identifiers().find(text)), 1.5) < 1.5
 
 
 @pytest.mark.parametrize(

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 import lexnext
-from lexnext import LazyResource, PluginLoadError, Registry, default_engine, extract
+from lexnext import LazyResource, PluginLoadError, Registry, default_engine, extract, testing
 from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 from .fakes import Fake, finder, spec
@@ -152,13 +152,21 @@ def test_kit_rejects_slow_extractors():
         check_hostile(after_a_match, samples=["within 30 days."], characters=40_000, seconds=0.2)
 
 
-def test_a_slow_machine_is_not_a_slow_extractor():
+@pytest.fixture
+def clock(monkeypatch):
+    """Replace the clock of the speed checks with one that a test moves on by hand."""
+    now = [0.0]
+    monkeypatch.setattr(testing, "_now", lambda: now[0])
+    return now
+
+
+def test_a_slow_machine_is_not_a_slow_extractor(clock):
     def steady(view, context):
-        time.sleep(len(view.text) / 25_000)
+        clock[0] += len(view.text) / 25_000
         return []
 
     def squared(view, context):
-        time.sleep((len(view.text) / 4500) ** 2)
+        clock[0] += (len(view.text) / 4500) ** 2
         return []
 
     check_hostile(Fake(spec("t.steady"), steady), characters=2000, seconds=0.07)
@@ -166,12 +174,12 @@ def test_a_slow_machine_is_not_a_slow_extractor():
         check_hostile(Fake(spec("t.squared"), squared), characters=2000, seconds=0.07)
 
 
-def test_loading_at_first_use_is_not_measured():
+def test_loading_at_first_use_is_not_measured(clock):
     waits = [0.3]
 
     def loads_late(view, context):
         if waits:
-            time.sleep(waits.pop())
+            clock[0] += waits.pop()
         return []
 
     check_hostile(Fake(spec("t.late"), loads_late), characters=1000, seconds=0.2)

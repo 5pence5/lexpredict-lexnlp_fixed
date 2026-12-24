@@ -30,7 +30,7 @@
  "uk-goods-short-form": {
   "clauses.linear": "88 0c62ed95fc66",
   "deadlines.time": "31 75c9526d929e",
-  "keyfacts.rules": "2 b076ae53a54d",
+  "keyfacts.rules": "4 f6b424cc52aa",
   "obligations.rules": "73 3d5cc684a787",
   "parties.contract": "183 ca3ca3855808",
   "terms.contract": "436 8abd09b91fad",
@@ -69,7 +69,7 @@
  "uk-mooring-licence": {
   "clauses.linear": "52 386f0c660bde",
   "deadlines.time": "32 a9e2584231bf",
-  "keyfacts.rules": "4 feb599b882b9",
+  "keyfacts.rules": "6 ada799a961eb",
   "money.en": "2 1df6c15a9948",
   "obligations.rules": "50 bd590827a14a",
   "parties.contract": "115 808e245ad0a2",
@@ -89,7 +89,7 @@
  "uk-special-adviser-contract": {
   "clauses.linear": "35 61d0c388c7d3",
   "deadlines.time": "83 2b3397da45a7",
-  "keyfacts.rules": "1 28e966649c62",
+  "keyfacts.rules": "3 4a1c9d23f804",
   "obligations.rules": "64 a425792d69f0",
   "parties.contract": "91 6fe3c131fc86",
   "terms.contract": "56 8e9637e088ce",
@@ -99,7 +99,7 @@
  "uk-training-course-terms": {
   "clauses.linear": "56 541d090b5610",
   "deadlines.time": "16 0062096606db",
-  "keyfacts.rules": "3 1f1a47d8db9b",
+  "keyfacts.rules": "4 217399a411cf",
   "money.en": "3 592183415099",
   "obligations.rules": "55 9e54c67aa44e",
   "parties.contract": "59 ea313a009f71",
@@ -146,7 +146,7 @@
  "us-cuad-coral-gold-consulting": {
   "clauses.linear": "70 b29196cbac0f",
   "deadlines.time": "44 a89637dc9b0b",
-  "keyfacts.rules": "6 88a12e777f6e",
+  "keyfacts.rules": "11 6d7c82896c8c",
   "money.en": "8 d1958ababebc",
   "obligations.rules": "50 de8c05107566",
   "parties.contract": "225 f0d9913b96be",
@@ -155,7 +155,7 @@
  "us-cuad-dragon-outsourcing": {
   "clauses.linear": "26 53f4adc89d52",
   "deadlines.time": "13 19ce171ab6a8",
-  "keyfacts.rules": "4 8990187880fc",
+  "keyfacts.rules": "5 685730a7aaa6",
   "obligations.rules": "25 74fa0de38b65",
   "parties.contract": "78 77a52ca70222",
   "terms.contract": "80 94542df8fd52"
@@ -180,7 +180,7 @@
  "us-cuad-performance-endorsement": {
   "clauses.linear": "98 7de754f23389",
   "deadlines.time": "84 90ac5016628a",
-  "keyfacts.rules": "5 4b4183e624f8",
+  "keyfacts.rules": "9 b713365495ad",
   "money.en": "25 484c6801c27d",
   "obligations.rules": "79 06be3bdb8333",
   "parties.contract": "230 e6470aef43c6",
@@ -241,7 +241,7 @@
  "us-cuad-virtuoso-licence": {
   "clauses.linear": "87 9848961aa0cc",
   "deadlines.time": "81 65d61d8ead41",
-  "keyfacts.rules": "9 f95444701dcd",
+  "keyfacts.rules": "12 17a4cc10a620",
   "money.en": "26 8f11f5337188",
   "obligations.rules": "89 59cf5c021970",
   "parties.contract": "246 490cc76d5b96",
@@ -259,7 +259,7 @@
  "us-hud-811-lease": {
   "clauses.linear": "68 137cae7c199e",
   "deadlines.time": "41 3cc33892f710",
-  "keyfacts.rules": "4 7d1f578c324e",
+  "keyfacts.rules": "5 da00a1884fc5",
   "money.en": "12 60a9e5b32526",
   "obligations.rules": "67 6c726f9d4fe3",
   "parties.contract": "108 55ee4d421f6e",
@@ -269,7 +269,7 @@
  "us-hud-construction": {
   "clauses.linear": "39 fed6a542176b",
   "deadlines.time": "37 f4bda4e1a63e",
-  "keyfacts.rules": "4 ec9e763d14d1",
+  "keyfacts.rules": "5 8513270f5b44",
   "money.en": "29 1af009a0d1cc",
   "obligations.rules": "89 8562ed61ca4a",
   "parties.contract": "146 ce0fbc96a84a",
@@ -288,7 +288,7 @@
  "us-sba-guarantee-148": {
   "clauses.linear": "47 e7380d06c535",
   "deadlines.time": "2 b1f333b0bcc9",
-  "keyfacts.rules": "1 efd8ce779597",
+  "keyfacts.rules": "2 6a20ff55b757",
   "money.en": "2 6ff400860530",
   "obligations.rules": "15 1d54836d325f",
   "parties.contract": "76 737a55710a91",
@@ -298,7 +298,7 @@
   "clauses.linear": "31 af5678eb4433",
   "deadlines.time": "4 e7bd96e2ae15",
   "eu.references.en": "1 d9d16e20dd87",
-  "keyfacts.rules": "1 895946a74d34",
+  "keyfacts.rules": "2 a4a6c2789e77",
   "obligations.rules": "30 e871cb8a6b6f",
   "parties.contract": "76 ea8d978f4e0e",
   "terms.contract": "103 b68cf30a7fee",

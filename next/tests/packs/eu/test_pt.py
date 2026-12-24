@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import time
 from decimal import Decimal
 
 import pytest
@@ -11,6 +10,7 @@ import pytest
 from lexnext.packs.eu.entities import companies, identifiers
 from lexnext.packs.eu.references import references
 from lexnext.packs.eu.values import iso, values
+from tests.clock import least_seconds
 
 CC = "ptleg:cc"
 CPC = "ptleg:cpc"
@@ -376,8 +376,10 @@ def test_awkward_text_stays_fast(piece: str) -> None:
     references("pt").find("")
     list(values("pt").money(""))
     companies("pt").find("")
-    start = time.perf_counter()
-    references("pt").find(text)
-    list(values("pt").money(text))
-    companies("pt").find(text)
-    assert time.perf_counter() - start < 2
+
+    def read() -> None:
+        references("pt").find(text)
+        list(values("pt").money(text))
+        companies("pt").find(text)
+
+    assert least_seconds(read, 2) < 2
