@@ -326,7 +326,8 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
         and text[span[0] : span[1]].endswith(" AS")
         and re.match(r"\s+(?:REGARDS|FOLLOWS|TO|THE|AN?)\b", text[span[1] : span[1] + 12])
     ):
-        return span[0], span[1] - 3  # "... IN IRELAND AS REGARDS THE GATEWAY"
+        kept = text[span[0] : span[1] - 2].rstrip(" \t\r\n\v\f\u00a0,")
+        return span[0], span[0] + len(kept)  # "... IN IRELAND AS REGARDS THE GATEWAY"
     if span and (topic := re.search(r"\s+(?:CONCERNING|REGARDING|RELATING)\b", text[slice(*span)])):
         return span[0], span[0] + topic.start()
     if span and not end and has_form(text[slice(*span)]):
