@@ -14,6 +14,7 @@ from decimal import Decimal
 from functools import cache
 from importlib.resources import files
 from math import exp
+from typing import NamedTuple
 
 from .read import Token
 
@@ -35,8 +36,7 @@ class Amount:
     value: Decimal | None = None
 
 
-@dataclass(frozen=True, slots=True)
-class Feature:
+class Feature(NamedTuple):
     """One observation, how strongly it holds, and the token range it came from."""
 
     name: str
@@ -114,22 +114,27 @@ class PurposeModel:
     def __init__(self, labels: Sequence[str], weights: Mapping[str, Sequence[float]]) -> None:
         """``weights`` lists, for each feature, label number and weight by turns."""
         self.labels = tuple(labels)
-        self.weights = weights
+        self.weights = {
+            name: tuple(zip(map(int, row[::2]), row[1::2], strict=True))
+            for name, row in weights.items()
+        }
 
     def predict(self, found: Iterator[Feature]) -> tuple[str, int, int, float]:
         """Return the best purpose, the token range that spoke most for it, and its probability."""
+        weights = self.weights
         strongest: dict[str, Feature] = {}
         for feature in found:
-            known = strongest.get(feature.name)
-            if feature.name in self.weights and (
-                known is None or feature.strength > known.strength
-            ):
-                strongest[feature.name] = feature
+            name, strength, _, _ = feature
+            if name not in weights:
+                continue
+            known = strongest.get(name)
+            if known is None or strength > known.strength:
+                strongest[name] = feature
         scores = [0.0] * len(self.labels)
         for feature in strongest.values():
-            row = self.weights[feature.name]
-            for k in range(0, len(row), 2):
-                scores[int(row[k])] += row[k + 1] * feature.strength
+            strength = feature.strength
+            for label, weight in weights[feature.name]:
+                scores[label] += weight * strength
         top = max(range(len(scores)), key=scores.__getitem__)
         total = sum(exp(s - scores[top]) for s in scores)
         first = last = 0
@@ -137,10 +142,8 @@ class PurposeModel:
         for feature in strongest.values():
             if not feature.last:
                 continue
-            row = self.weights[feature.name]
-            for k in range(0, len(row), 2):
-                gain = row[k + 1] * feature.strength
-                if int(row[k]) == top and gain > most:
+            for label, weight in weights[feature.name]:
+                if label == top and (gain := weight * feature.strength) > most:
                     most, first, last = gain, feature.first, feature.last
         return self.labels[top], first, last, 1 / total
 

@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from functools import cache
 from typing import Final
 
+from lexnext.scanning import AnyPattern
+
 from .rules import Rules, any_of, expand, fold, rules
 from .scan import starts_with
 
@@ -62,24 +64,24 @@ class _Unit:
     name: str
     rank: int
     opens: bool
-    word: re.Pattern[str]
-    plural: re.Pattern[str]
-    before: re.Pattern[str] | None
-    number: re.Pattern[str]
+    word: AnyPattern
+    plural: AnyPattern
+    before: AnyPattern | None
+    number: AnyPattern
     contract: bool = False
     value: str = ""
     """For units without an English name: ``final provision {}``."""
     again: str = ""
     """The name to use inside another unit of the same name: ``§ 1, eerste lid``."""
-    alone: re.Pattern[str] | None = None
+    alone: AnyPattern | None = None
     """A number that needs no word beside it, such as ``1°``."""
-    stands: re.Pattern[str] | None = None
+    stands: AnyPattern | None = None
     """Reported even when no article is named: ``Notwithstanding paragraph 1``."""
     lettered: bool = False
     """A letter after the number belongs to it: article ``10e`` is not the tenth article."""
     lower: bool = False
     """Letters are the same large or small: ``AL. A)`` is letter a."""
-    loose: re.Pattern[str] | None = None
+    loose: AnyPattern | None = None
     """A number without its word that counts only beside a law: ``o 483.º do Código Civil``."""
 
 
@@ -248,7 +250,7 @@ class ProvisionReader:
     # ------------------------------------------------------------ one chain
 
     @staticmethod
-    def _near_units(language: Rules, units: list[_Unit]) -> re.Pattern[str]:
+    def _near_units(language: Rules, units: list[_Unit]) -> AnyPattern:
         """Return a quick pattern for the places where the long one of all units is worth trying."""
         items = language.data["provisions"]["unit"]
         starts = [spelling for item in items for word in item["words"] for spelling in expand(word)]
@@ -364,12 +366,12 @@ class ProvisionReader:
                 return self._refine(text, here, state, inner)
         if (match := self._range.match(text, here)) and match.end() > here:
             return self._range_end(text, _skip(text, match.end()), state)
-        for pattern in (self._joiner, self._separator):
-            if (match := pattern.match(text, here)) and match.end() > here:
+        for between in (self._joiner, self._separator):
+            if (match := between.match(text, here)) and match.end() > here:
                 after_it = _skip(text, match.end())
-                weak = pattern is self._separator and bool(self._weak.fullmatch(match[0].strip()))
+                weak = between is self._separator and bool(self._weak.fullmatch(match[0].strip()))
                 return self._next_item(
-                    text, after_it, state, weak=weak, joined=pattern is self._joiner
+                    text, after_it, state, weak=weak, joined=between is self._joiner
                 )
         if self._adjacent and self._adjacent.match(text, here):
             return self._next_item(text, here, state, weak=False, joined=False)
@@ -645,7 +647,7 @@ class ProvisionReader:
         cleaned = str(ordinal) if ordinal is not None else self._clean(raw)
         return cleaned.lower() if unit and unit.lower else cleaned
 
-    def _inner(self, pattern: re.Pattern[str], raw: str) -> str:
+    def _inner(self, pattern: AnyPattern, raw: str) -> str:
         value = self._clean(raw)
         return str(_roman(value) or value) if pattern.pattern in self._counted else value
 

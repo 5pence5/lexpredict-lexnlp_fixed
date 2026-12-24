@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
+from typing import Final
 
 from .actors import acting_parties
 from .bodies import add_common_names, add_defined_names, defined_parties, listed_bodies, read_bodies
@@ -33,14 +34,23 @@ from .signing import signing_parties
 from .template import template_parties
 from .tidy import tidy
 
+_TITLE_WORDS: Final = tuple(
+    (re.compile(rf"\b(?:{words})\b"), re.compile(rf"[^\n.]{{0,90}}\b(?:{words})\b"))
+    for words in ("AGREEMENT|CONTRACT|DEED|LEASE|AMENDMENT", "Agreement|Contract")
+)
+
 
 def contract_title(text: str) -> str:
     """Return the words around the first "Agreement" near the top, as the title."""
     head = text[:3000]
-    match = re.search(
-        r"(?:[^\n.]{0,90})\b(?:AGREEMENT|CONTRACT|DEED|LEASE|AMENDMENT)\b", head
-    ) or re.search(r"[^\n.]{0,90}\b(?:Agreement|Contract)\b", head)
-    return clean(match[0]) if match else ""
+    for word, title in _TITLE_WORDS:
+        if first := word.search(head):
+            at = first.start()
+            # No match begins further back: the line, the sentence or the 90 characters end here.
+            begin = max(at - 90, head.rfind("\n", 0, at) + 1, head.rfind(".", 0, at) + 1, 0)
+            if match := title.search(head, begin):
+                return clean(match[0])
+    return ""
 
 
 def _role(draft: Draft) -> str | None:

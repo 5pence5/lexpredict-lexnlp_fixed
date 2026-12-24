@@ -7,6 +7,8 @@ import re
 from bisect import bisect_left
 from collections import Counter
 
+from lexnext.scanning import Scanner
+
 from ._cases import Cases, is_nested, nest_start
 from ._courts import find_courts
 from ._laws import Laws
@@ -15,11 +17,11 @@ from ._ref import Ref, read_sections, section_pinpoint
 #: No reference holds more white space than this in one place.
 _GAP = 64
 _LONG_GAP = re.compile(rf"\s{{{_GAP + 1},}}")
-_ID = re.compile(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
+_ID = Scanner(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
 _PARTY = re.compile(
     r"\b(?:[Pp]laintiff|[Dd]efendant|[Pp]etitioner|[Rr]espondent|[Aa]ppellant|[Aa]ppellee)\b"
 )
-_SUPRA = re.compile(r"\b[Ss]upra\b")
+_SUPRA = Scanner(r"\b[Ss]upra\b")
 _ID_PIN = re.compile(
     r"\s*,?\s*(?:at\s+)(?:pp?\.\s*)?(?P<page>\*?\d{1,5})(?P<more>\s?[-–]\s?\d{1,5})?"
 )
