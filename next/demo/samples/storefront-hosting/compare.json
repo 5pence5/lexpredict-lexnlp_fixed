@@ -1528,7 +1528,10 @@
    "importance": 0.85,
    "effects": {
     "Company": "worse"
-   }
+   },
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "wording",
@@ -1563,7 +1566,10 @@
    "rule": "words.synonym",
    "about": null,
    "importance": 0.0,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "wording",
@@ -1598,7 +1604,10 @@
    "rule": "words.synonym",
    "about": null,
    "importance": 0.0,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "amount",
@@ -1633,7 +1642,10 @@
    "rule": "value.one_sided",
    "about": "fee",
    "importance": 0.8,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "clause_removed",
@@ -1665,7 +1677,10 @@
    "importance": 0.75,
    "effects": {
     "HDI": "better"
-   }
+   },
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "renumbered",
@@ -1700,7 +1715,10 @@
    "rule": "layout.renumbered",
    "about": null,
    "importance": 0.0,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "duration",
@@ -1735,7 +1753,10 @@
    "rule": "value.duration",
    "about": null,
    "importance": 0.68,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "duration",
@@ -1770,7 +1791,10 @@
    "rule": "value.duration",
    "about": "notice period",
    "importance": 0.72,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "amount",
@@ -1807,7 +1831,10 @@
    "importance": 0.81,
    "effects": {
     "HDI": "better"
-   }
+   },
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "number",
@@ -1842,7 +1869,10 @@
    "rule": "value.number",
    "about": null,
    "importance": 0.53,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "standard",
@@ -1877,7 +1907,10 @@
    "rule": "standard.word",
    "about": null,
    "importance": 0.6,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "duration",
@@ -1912,7 +1945,10 @@
    "rule": "value.duration",
    "about": "term",
    "importance": 0.68,
-   "effects": {}
+   "effects": {},
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   },
   {
    "kind": "standard",
@@ -1949,13 +1985,16 @@
    "importance": 0.6,
    "effects": {
     "HDI": "worse"
-   }
+   },
+   "in_practice": null,
+   "rating": null,
+   "set_aside": false
   }
  ],
  "renamed_terms": [],
  "impacts": [],
  "run": {
-  "source": "commit 60944af0",
+  "source": "commit 64863bec",
   "date": "2026-12-24"
  }
 }

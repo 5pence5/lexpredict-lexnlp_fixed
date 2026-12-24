@@ -167,6 +167,13 @@ meter { width: 110px; height: 12px; vertical-align: -1px; margin-right: 8px }
 .change del { color: var(--check); text-decoration-thickness: 1px }
 .change ins { color: var(--money); font-weight: 600; text-underline-offset: 3px }
 .change button { margin-top: 10px }
+.point { border-top: 1px solid var(--rule); padding: 14px 0; line-height: 1.4; overflow-wrap: anywhere }
+.point em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--check) }
+.point strong { font-weight: 600 }
+.point .quote { display: block; width: 100%; margin-top: 10px; text-align: left; font-family: var(--serif); background: var(--field) }
+.point .quote small { display: block; font: 600 13px/1.4 system-ui, sans-serif; color: var(--soft) }
+#maybe summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600 }
+.lit { background: color-mix(in srgb, var(--check) 24%, transparent); padding: 3px 0 }
 #changes form { margin-top: 20px }
 .map .item { border: 1px solid var(--rule); border-left: 4px solid var(--c); border-radius: 6px; padding: 8px 12px; margin-bottom: 6px }
 .map .item small { font-size: 13px }

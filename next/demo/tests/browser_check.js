@@ -85,6 +85,19 @@ const url = "file://" + path.resolve(page_file);
     assert.match(await page.innerText("#checks"), /sample facts? about/);
     assert.ok(!/undefined|\bnull\b|\[object|NaN/.test(await page.innerText("#checks")));
     await shot("real");
+
+    /* The review: a point quotes the contract, and its words are marked and in sight. */
+    assert.match(await page.innerText("#checks"), /^Worth a look: \d+ points?/);
+    assert.match(await page.innerText("#checks"), /not legal advice/);
+    const quote = page.locator(".point .quote").first();
+    const said = (await quote.evaluate((b) => b.lastChild.textContent)).replace(/[“”…]/g, "");
+    await quote.click();
+    const lit = page.locator("#paper .lit");
+    assert.ok((await lit.allInnerTexts()).join("").replace(/\s+/g, " ").includes(said.slice(0, 40).trim()));
+    const seen = await lit.first().boundingBox();
+    assert.ok(seen && seen.y > 0 && seen.y < height, JSON.stringify(seen));
+    await shot("worth");
+    await page.click("#tabs [data-to=checks]");
     await page.click("[data-mode=sample]");
     assert.match(await page.innerText("#label"), /^Sample written by Claude/);
 

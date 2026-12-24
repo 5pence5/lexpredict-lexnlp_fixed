@@ -20,6 +20,7 @@ from build_samples import SAMPLES, one_per_line
 from dates import core_timeline, with_timeline
 from explorer import core_comparer, edited, read_text
 from reading import CORE
+from worth import core_review, with_review
 
 
 def main() -> int:
@@ -38,7 +39,9 @@ def main() -> int:
         return core.extract(contract, locale="en")
 
     timeline = core_timeline()
-    engine = with_timeline(extract, timeline) if timeline else extract
+    review = core_review()
+    engine = with_review(extract, review) if review else extract
+    engine = with_timeline(engine, timeline) if timeline else engine
     for path in sorted(SAMPLES.glob("*/contract.txt")):
         found_here = engine(read_text(path))
         result = found_here if isinstance(found_here, dict) else found_here.to_dict()
