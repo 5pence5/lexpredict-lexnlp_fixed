@@ -19,6 +19,8 @@ Short answers that people ask of every contract. English only.
 | `contract.first_refusal` | `FirstRefusalValue(form, length)` | A right to be asked first: `refusal`, `offer`, `negotiation` or `match` |
 | `contract.non_solicit` | `NonSolicitValue(whom, scope, after_end, length)` | A ban on hiring away `staff` or taking `customers`, and how long it lasts |
 | `contract.warranty_period` | `DurationValue` | How long goods, software or work are under warranty |
+| `contract.change_of_control` | `ChangeOfControlValue(effect, scope)` | What happens when a party is sold, merges or gets a new owner: the contract `ends`, it counts as a `transfer`, it is `allowed`, `notice` or `payment` is due, the term is only `defined`, or `other` |
+| `contract.no_challenge` | `NoChallengeValue(form, scope, after_end)` | A promise not to `contest` somebody's rights, not to `sue`, or a `release` of claims |
 | `liability.exclusion` | `LiabilityExclusion(losses, scope)` | Types of loss that cannot be claimed, such as `consequential` and `lost_profits`. Limits with an amount are `payment.cap`, from the money extractor |
 
 The first five give one answer for the contract, or one for each law. The others give a result for every sentence that has a rule, so "neither party may assign" and "but Alder may assign to a subsidiary" can be two results. `scope` is `both` or `one`: whether the rule is for every party or names one side.
@@ -45,7 +47,7 @@ An amendment is read as a paper of its own. Its answers do not replace those of 
 
 ## How good it is
 
-Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once: the first table with version 1.0.0, the second with 1.1.0 for its first three rows 1.2.0 for the next three and 1.3.0 for the last five. The authors of this project had read that half before, for other work, so it is not a blind test. For the rules from exclusivity down, except types of loss, the [clause type labels](../clauses/README.md) had been scored on it at least six times. The contract review had also looked at 60 of the 283, once for bans on competing and once for renewals and missing clauses, and its rules were changed afterwards.
+Scored against the answers that people wrote for CUAD v1. The wording was tuned on 146 contracts. The other 283 are the shared test half, scored once: the first table with version 1.0.0, the second with 1.1.0 for its first three rows 1.2.0 for the next three, 1.3.0 for the five after them and 1.5.0 for the last two. The authors of this project had read that half before, for other work, so it is not a blind test. For the rules from exclusivity down, except types of loss, the [clause type labels](../clauses/README.md) had been scored on it at least six times. The contract review had also looked at 60 of the 283, once for bans on competing and once for renewals and missing clauses, and its rules were changed afterwards.
 
 | Question | Right, tuned on (146) | Right, test half (283) | Wrong or not asked for, test half |
 |---|---|---|---|
@@ -70,6 +72,8 @@ Found means that a result lies in a passage that people marked. Whether the valu
 | First refusal | 15 of 22 contracts | 23 of 46 contracts | 4 of 237 contracts |
 | Ban on soliciting | 14 of 18 contracts | 36 of 46 contracts | 7 of 237 contracts |
 | Warranty period | 9 of 18 contracts | 14 of 44 contracts | 5 of 239 contracts |
+| New owner | 30 of 37 contracts | 44 of 70 contracts | 24 of 213 contracts |
+| Not contesting or suing | 20 of 26 contracts | 28 of 52 contracts | 20 of 231 contracts |
 
 - Version 1.1.0 reports fewer renewals of other things. The pattern was found on 703 other public contracts, and the test half was not scored again for it.
 - People marked liability caps and exclusions together. The row on types of loss counts the marked passages that name a type of loss, chosen by a word search. Some of the 29 are real exclusions that nobody marked, such as what an arbitrator may award.
@@ -81,7 +85,9 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - Version 1.2.1 looks for the same words as 1.2.0 for exclusivity, bans and audits, but faster. On 16,232 public texts, 8 of about 1,170 results differ. The test half was not scored again for it.
 - An end date counts as right within one day, because people wrote the anniversary and this library gives the day before.
 - For 30 more of the 130 end dates a sentence about the end was found, but no day was worked out.
-- Version 1.4.0 reads more ends: when something happens ("terminated upon completion of the Works"), "unless terminated", leases and employment "for a term of", and the day that a loan falls due, which counts only when the opening words are those of a loan. The faults came from contracts outside CUAD. On CUAD's 146 tuning contracts the counts for end dates did not change, and on the 81 kept back they went from 29 to 30 right, with 2 dates instead of 1 given where people gave none. The test half was not scored again for it.
+- New owners and promises not to contest are the least reliable of these rules after warranty periods and first refusal. On the 81 contracts kept back they were found in 8 of 14 and 16 of 22. An exception for a merger inside a rule on transfer is given by `contract.assignment`, not again here, though people sometimes marked it.
+- A rule for promises of the best price or terms was written, found 4 of the 16 marked in the test half with 6 of its 10 results wrong, and was left out.
+- Version 1.4.0 reads more ends: when something happens ("terminated upon completion of the Works"), "unless terminated", leases and employment "for a term of", and the day that a loan falls due, which counts only when the opening words are those of a loan. The faults came from contracts outside CUAD. On CUAD's 146 tuning contracts the counts for end dates did not change, and on the 81 kept back they went from 29 to 30 right, with 2 dates instead of 1 given where people gave none. The test half was not scored again for it. On 68 other contracts that its author did not see, with answers written by an AI reader, 13 ends were right instead of 11 and 13 were missed instead of 15, with 6 wrong before and after.
 - A death, an illness, a breach or a notice that cuts a contract short is not given as its end.
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.

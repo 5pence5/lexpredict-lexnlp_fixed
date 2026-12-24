@@ -12,6 +12,7 @@ from lexnext.core.api import load_plugins
 from lexnext.extractors.keyfacts import (
     AssignmentValue,
     AuditValue,
+    ChangeOfControlValue,
     EndValue,
     ExclusivityValue,
     FirstRefusalValue,
@@ -19,6 +20,7 @@ from lexnext.extractors.keyfacts import (
     KeyFactsExtractor,
     LawValue,
     LiabilityExclusion,
+    NoChallengeValue,
     NonCompeteValue,
     NonSolicitValue,
     OwnershipValue,
@@ -288,6 +290,8 @@ def _needs(registry: Registry) -> None:
     registry.add_value("keyfacts.ownership", OwnershipValue)
     registry.add_value("keyfacts.first_refusal", FirstRefusalValue)
     registry.add_value("keyfacts.non_solicit", NonSolicitValue)
+    registry.add_value("keyfacts.change_of_control", ChangeOfControlValue)
+    registry.add_value("keyfacts.no_challenge", NoChallengeValue)
 
 
 def test_plugin_rules() -> None:
@@ -345,6 +349,13 @@ def test_speed() -> None:
             "neither induce nor hire ",
             "warrants for a period of ",
             "warranty ",
+            "change of control ",
+            "sale of all or substantially all ",
+            "control of the ",
+            "shall not contest ",
+            "shall not challenge the validity ",
+            "agrees not to bring ",
+            "releases all ",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
@@ -773,3 +784,84 @@ def test_warranty_period(text: str, value: DurationValue) -> None:
 )
 def test_not_a_warranty_period(text: str) -> None:
     assert find(text, "contract.warranty_period") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Birch may terminate this Agreement on thirty days notice if Alder undergoes a "
+            "Change of Control.",
+            ChangeOfControlValue("ends", "one"),
+        ),
+        (
+            "A change of control of Alder shall be deemed an assignment of this Agreement.",
+            ChangeOfControlValue("transfer", "one"),
+        ),
+        (
+            "Either party may assign this Agreement in a change of control without the consent "
+            "of the other.",
+            ChangeOfControlValue("allowed", "both"),
+        ),
+        (
+            "Alder shall notify Birch within ten days of any change in ownership of Alder.",
+            ChangeOfControlValue("notice", "one"),
+        ),
+        (
+            "Birch may terminate this Agreement if Alder sells all or substantially all of its "
+            "assets.",
+            ChangeOfControlValue("ends", "one"),
+        ),
+    ],
+)
+def test_change_of_control(text: str, value: ChangeOfControlValue) -> None:
+    assert one(text, "contract.change_of_control").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder shall change the control system of the plant and test it within thirty days.",
+        "Alder may assign this Agreement in a merger without the consent of Birch.",
+    ],
+)
+def test_no_change_of_control(text: str) -> None:
+    assert find(text, "contract.change_of_control") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "value"),
+    [
+        (
+            "Alder shall not, during the term of this Agreement or after its termination, contest "
+            "the validity of the Marks.",
+            NoChallengeValue("contest", "one", after_end=True),
+        ),
+        (
+            "Neither party shall challenge the other's ownership of its trademarks.",
+            NoChallengeValue("contest", "both"),
+        ),
+        (
+            "Alder agrees not to bring any claim or suit against Birch about the patents.",
+            NoChallengeValue("sue", "one"),
+        ),
+        (
+            "Alder hereby releases and discharges Birch from any and all claims about the work.",
+            NoChallengeValue("release", "one"),
+        ),
+    ],
+)
+def test_no_challenge(text: str, value: NoChallengeValue) -> None:
+    assert one(text, "contract.no_challenge").value == value
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Alder has the right but not the obligation to bring an action against any infringer.",
+        "The invalidity of one provision shall not affect or impair the rights under the others.",
+        "The parties waive all rights to a trial by jury for all claims under this Agreement.",
+    ],
+)
+def test_nothing_is_given_up(text: str) -> None:
+    assert find(text, "contract.no_challenge") == []

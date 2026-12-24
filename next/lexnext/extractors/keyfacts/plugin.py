@@ -19,6 +19,8 @@ from lexnext import (
 )
 
 from .audit import find_audit
+from .challenge import find_no_challenge
+from .control import find_change_of_control
 from .exclusive import find_exclusivity, find_non_compete
 from .insurance import find_insurance
 from .law import find_laws, is_wider
@@ -45,12 +47,14 @@ from .title import find_title
 from .values import (
     AssignmentValue,
     AuditValue,
+    ChangeOfControlValue,
     EndValue,
     ExclusivityValue,
     FirstRefusalValue,
     InsuranceValue,
     LawValue,
     LiabilityExclusion,
+    NoChallengeValue,
     NonCompeteValue,
     NonSolicitValue,
     OwnershipValue,
@@ -76,6 +80,8 @@ from .warranty import find_warranty
     REFUSAL,
     NON_SOLICIT,
     WARRANTY,
+    CONTROL,
+    NO_CHALLENGE,
 ) = (
     "contract.title",
     "contract.law",
@@ -93,8 +99,11 @@ from .warranty import find_warranty
     "contract.first_refusal",
     "contract.non_solicit",
     "contract.warranty_period",
+    "contract.change_of_control",
+    "contract.no_challenge",
 )
 _PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
+_OWNERS = frozenset({CONTROL, NO_CHALLENGE})
 
 
 class KeyFactsExtractor:
@@ -102,7 +111,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.4.0",
+        version="1.5.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -118,7 +127,8 @@ class KeyFactsExtractor:
                 AUDIT,
             }
         )
-        | _PROMISES,
+        | _PROMISES
+        | _OWNERS,
         locales=frozenset({"en"}),
         layers=frozenset({"sentences"}),
         uses=frozenset({"date", "duration"}),
@@ -139,6 +149,8 @@ class KeyFactsExtractor:
             yield from _dealings(view.text, sentences, context, wanted)
         if not wanted.isdisjoint(_PROMISES):
             yield from _promises(view.text, sentences, context, wanted)
+        if not wanted.isdisjoint(_OWNERS):
+            yield from _owners(view.text, sentences, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
             yield from _term(view.text, sentences, _times(view.text, context), wanted)
 
@@ -241,6 +253,17 @@ def _promises(
         if WARRANTY in wanted and (lasts := find_warranty(text, s.start, s.end, lengths)):
             time = Part("time", lasts.start, lasts.end)
             yield _whole(WARRANTY, s, lasts.value, "lasts", time)
+
+
+def _owners(text: str, sentences: tuple[Span, ...], wanted: frozenset[str]) -> Iterator[Candidate]:
+    """Yield each sentence on new owners, and on contesting rights or suing."""
+    for s in sentences:
+        if CONTROL in wanted and (sold := find_change_of_control(text, s.start, s.end)):
+            action = Part("action", sold.start, sold.end)
+            yield _whole(CONTROL, s, sold.value, sold.value.effect, action)
+        if NO_CHALLENGE in wanted and (peace := find_no_challenge(text, s.start, s.end)):
+            action = Part("action", peace.start, peace.end)
+            yield _whole(NO_CHALLENGE, s, peace.value, peace.value.form, action)
 
 
 def _whole(
@@ -390,4 +413,6 @@ def register(registry: Registry) -> None:
     registry.add_value("keyfacts.ownership", OwnershipValue)
     registry.add_value("keyfacts.first_refusal", FirstRefusalValue)
     registry.add_value("keyfacts.non_solicit", NonSolicitValue)
+    registry.add_value("keyfacts.change_of_control", ChangeOfControlValue)
+    registry.add_value("keyfacts.no_challenge", NoChallengeValue)
     registry.add(KeyFactsExtractor())
