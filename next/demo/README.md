@@ -13,7 +13,7 @@ Python 3.13 and nothing else, works offline, and listens only on your computer.
 reading them.** They are not extractor output and no lawyer has checked them. "Real
 output" switches to what the 3.0 extractors really found, mistakes included, and
 the Checks view lists the differences. So far that covers parties,
-duties, money, deadlines, defined terms, references and drafting problems.
+duties, money, deadlines, defined terms, references, clause types and drafting problems.
 
 The explorer reads the 3.0 core's `extraction/1` format, so
 real results open the same way:
@@ -29,6 +29,9 @@ With `--live` you can open Word (.docx) and PDF files as well as text. The progr
 your computer reads them, works out Word's automatic clause numbers, and says when a
 file has tracked changes, comments or pages it could not read. Facts from a PDF show
 their page.
+
+A dotted red line marks words of a scan that were hard to read, and a fact that rests on
+one says so. A PDF is read in a process of its own that stops after half an hour.
 
 PDF files need `python -m pip install pypdfium2`. Scanned pages also need
 `numpy opencv-python-headless onnxruntime "rapidocr>=3.9"`, and take a few seconds each.

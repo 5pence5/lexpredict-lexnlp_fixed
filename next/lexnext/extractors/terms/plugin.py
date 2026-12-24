@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
+from pathlib import Path
 
 from lexnext import (
     Candidate,
@@ -17,9 +18,12 @@ from lexnext import (
     TextValue,
     TextView,
 )
+from lexnext.core.plugins import LazyResource
+from lexnext.models import read_manifest
 
 from .analysis import analyze
 from .model import Analysis, Clause, Definition, Finding, Range, Reference, Use
+from .reader import OnnxReader, Reader
 
 CLAUSE = "clause.numbered"
 DEFINITION = "term.definition"
@@ -52,7 +56,7 @@ class ClauseReferenceValue:
     """``section``, ``clause``, ``schedule`` and so on, in the singular."""
     label: str
     status: str
-    """``resolved``, ``partial``, ``listed``, ``missing`` or ``blank``."""
+    """``resolved``, ``partial``, ``listed``, ``missing``, ``blank`` or ``ambiguous``."""
     relation: str
     """How the sentence uses it: ``refers_to``, ``subject_to``, ``notwithstanding``, ``breach_of``
     or ``defined_in``."""
@@ -74,20 +78,42 @@ class TermsExtractor:
 
     Everything comes from one pass, because each part needs the others: a
     reference needs the clauses, and a definition may hold only in its clause.
+
+    By default this uses the rules alone. Give it the folder of the trained
+    model, or anything with a ``read`` method, to use both together. The version then
+    ends in the first eight signs of the model's fingerprint.
     """
 
     spec = ExtractorSpec(
         id="terms.contract",
-        version="1.0.0",
+        version="1.1.0",
         kinds=frozenset({CLAUSE, DEFINITION, USE, REFERENCE, FINDING}),
         locales=frozenset({"en"}),
         relations=frozenset({PART_OF, REFERS_TO, POINTS_TO}),
         nested=True,
     )
 
+    def __init__(self, reader: Reader | str | Path | None = None) -> None:
+        self._reader: LazyResource[Reader] | None = None
+        if reader is None:
+            return
+        version = self.spec.version
+        if isinstance(reader, (str, Path)):
+            # Confidence tables go by version, and each model needs its own.
+            version += f"+{read_manifest(reader).fingerprint[:8]}"
+            self._reader = LazyResource(lambda: OnnxReader(reader))
+        else:
+            self._reader = LazyResource(lambda: reader)
+        self.spec = replace(self.spec, id="terms.model", version=version)
+
+    def load(self) -> None:
+        """Load the model now, if there is one, instead of on first use."""
+        if self._reader:
+            self._reader.get()
+
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
         """Analyse the document and return every record as a candidate."""
-        analysis = analyze(context.document)
+        analysis = analyze(context.document, self._reader.get() if self._reader else None)
         text = context.document.text
         for c in _candidates(analysis):
             if text[c.start : c.end].strip():

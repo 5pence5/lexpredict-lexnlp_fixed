@@ -16,7 +16,7 @@ of durations from text for "DE" locale.  Sample durations that are covered by th
  * zwanzig tage
 
 The full list of current unit test cases can be found here:
-https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_durations
+https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_durations.py
 
 .. currentmodule:: lexnlp.extract.de.durations
 
@@ -35,8 +35,8 @@ Example ::
       'unit_name_local': 'tage',
       'unit_name': 'day',
       'unit_prefix': '',
-      'amount': 20,
-      'amount_days': 20}]
+      'amount': Decimal('20.0'),
+      'amount_days': Decimal('20.0')}]
 
 .. autofunction:: get_durations
 
@@ -51,5 +51,5 @@ Example ::
       'unit_name_local': 'wochen',
       'unit_name': 'week',
       'unit_prefix': '',
-      'amount': 3.0,
-      'amount_days': 21.0}]
+      'amount': Decimal('3.0'),
+      'amount_days': Decimal('21.0')}]

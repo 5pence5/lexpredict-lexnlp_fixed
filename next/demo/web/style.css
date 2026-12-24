@@ -90,6 +90,8 @@ mark.fill { background: color-mix(in srgb, var(--c) 17%, transparent); box-shado
 mark.line { text-decoration: underline 2px color-mix(in srgb, var(--duty) 55%, transparent); text-underline-offset: 5px; text-decoration-skip-ink: none }
 mark.dots { border-bottom: 1px dotted var(--c) }
 mark.def:not(.fill) { background: color-mix(in srgb, var(--term) 9%, transparent) }
+.doubt { text-decoration: underline dotted 2px var(--check); text-underline-offset: 3px }
+.warn { color: var(--check) }
 mark.wave { text-decoration: underline wavy 1.5px var(--check); text-underline-offset: 4px; text-decoration-skip-ink: none }
 mark.on { background: var(--main); color: var(--on-main); box-shadow: none; text-decoration-color: transparent; border-color: transparent }
 mark.near { outline: 2px solid var(--main); outline-offset: 1px }

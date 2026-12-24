@@ -69,6 +69,34 @@ Built-in calendars: `US-FEDERAL`, `US-FED`, `US-NYSE`, `US-NY`, `GB-ENG`, `GB-SC
 
 `finds.read_finds(text, finds)` takes time limits that a model has marked in the text and returns the results above. The model says where the time limit and its event are; the amount, the direction and the limit are still read from the words by the rules. No model comes with this package, and none is needed for `extract`.
 
+### The contract's own date, with a local model
+
+A contract holds many dates, and rules often cannot tell which one is its own. `read_contract_date` lets a language model choose. The rules find the dates near the start and the end, and the model answers with a number from that list, or none. So the date always stands in the text.
+
+```python
+from lexnext.ai import Ollama
+from lexnext.extractors.deadlines.ai_date import read_contract_date
+
+found = read_contract_date(text, model=Ollama("gemma4:e4b"))
+if found:
+    print(found.value, found.role, text[found.start : found.end])  # role: "made" or "starts"
+```
+
+`date_request(text)` shows what would be sent. Nothing runs unless you call this, and a model on another machine must be named first (see [`lexnext.ai`](../../ai/README.md)).
+
+Measured with Gemma 4 E4B (4-bit, llama.cpp) on contracts from six countries. The labels were made by AI and no person has checked them, so this is agreement, not accuracy. "Rules" take the first `date.effective` of this package, or else the first date in the opening 1,500 characters, which did better than `date.effective` alone.
+
+| | Has a date: right | Wrong | Missed | Has none: rightly none | Date given anyway |
+|---|--:|--:|--:|--:|--:|
+| 35 contracts not used for the prompt: rules | 12 of 18 | 3 | 3 | 15 of 17 | 2 |
+| The same: model | **15** | 0 | 3 | 15 | 2 |
+| 35 kept back, scored once: rules | 9 of 17 | 7 | 1 | 13 of 18 | 5 |
+| The same: model | **13** | 1 | 3 | 15 | 3 |
+
+The gain is mostly in fewer wrong dates. When the model answers none, do not fall back on the rules: in the first set they still gave a date for four such contracts, and it was wrong each time. The model's one "wrong" date is the right day written in another place. It took 5 to 6 seconds a contract on four cores of a cloud server and up to 8 GB of memory. Expect about 20 seconds on a laptop, whose processor usually lacks the server's special instructions (AMX). [Money terms](../money/README.md#more-caps-with-a-local-model) gives settings that need less memory.
+
+A date with a blank ("this __ day of May 2021") is not in the list when it has no year, and only the first 6,000 and last 2,500 characters are read.
+
 ## How good it is
 
 440 passages from CUAD contracts. The labels were written by an AI and no person has checked them, so this is **agreement with AI labels, not accuracy**. F1, in percent:

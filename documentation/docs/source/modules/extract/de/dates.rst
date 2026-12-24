@@ -11,7 +11,7 @@ of dates from text.  Sample formats that are handled by this module include:
  * 16.5.2002
 
 The full list of current unit test cases can be found here:
-https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/common/tests/test_dates
+https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/de/tests/test_dates.py
 
 
 .. currentmodule:: lexnlp.extract.de.dates
@@ -19,15 +19,14 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/lexnlp/extract/commo
 
 Extracting dates
 ----------------
-.. autofunction:: get_date_list
+.. autofunction:: get_dates
 
 Example ::
 
     >>> import lexnlp.extract.de.dates
     >>> text = " Artikel 39 des Gesetzes vom 29. März 2017 (BGBl. I S. 626) geändert worden ist"
-    >>> print((lexnlp.extract.de.dates.get_date_list(text))
+    >>> print(list(lexnlp.extract.de.dates.get_dates(text)))
     [{'location_start': 29,
-     'location_end': 42,
-     'value': datetime.datetime(2017, 3, 29, 0, 0),
-     'source': '29. März 2017'}]
-
+      'location_end': 42,
+      'value': datetime.datetime(2017, 3, 29, 0, 0),
+      'source': '29. März 2017'}]

@@ -7,7 +7,7 @@
 The :mod:`lexnlp.extract.en.pii` module contains methods that allow for the extraction
 of personally identifying information from text.  Examples include:
 
- * phone numbers
+ * US phone numbers
  * US social security numbers
 
 With ``extended=True`` it also finds the other personal data types of
@@ -23,6 +23,8 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 
 Extracting PII
 --------------
+Numbers that cannot have been issued, such as an SSN that starts with 9, are left out.
+
 .. autofunction:: get_pii
 
 Example ::

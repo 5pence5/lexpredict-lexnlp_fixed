@@ -113,6 +113,23 @@ def contract_words(question: str) -> str:
     return " ".join([question, *added])
 
 
+_LONGEST_LIST: Final = 6
+
+
+def _with_its_list(text: str, passages: Sequence[Passage], index: int) -> range:
+    """Return a passage and those after it that finish the list or sentence it begins."""
+    end = index + 1
+    while end < len(passages) and end - index <= _LONGEST_LIST:
+        span = passages[end - 1].span
+        if not _GOES_ON.search(text, max(span.start, span.end - 40), span.end):
+            break
+        end += 1
+    return range(index, end)
+
+
+_GOES_ON: Final = re.compile(r":[\s\u2013\u2014-]*\Z")
+
+
 def in_rounds(
     text: str, passages: Sequence[Passage], scores: Sequence[float], sizes: Sequence[int]
 ) -> tuple[Window, ...]:
@@ -126,18 +143,21 @@ def in_rounds(
     waiting = sorted(range(len(passages)), key=lambda i: (-scores[i], i))
     windows = []
     for size in sizes:
-        chosen: list[int] = []
-        left: list[int] = []
+        chosen: set[int] = set()
         used = 0
         for index in waiting:
-            needed = cost(text, passages[index])
-            if not chosen or used + needed <= size:
-                chosen.append(index)
+            if index in chosen:
+                continue
+            for member in _with_its_list(text, passages, index):
+                if member in chosen:
+                    continue
+                needed = cost(text, passages[member])
+                if member not in waiting or (chosen and used + needed > size):
+                    break
+                chosen.add(member)
                 used += needed
-            else:
-                left.append(index)
         if not chosen:
             break
         windows.append(Window(tuple(passages[i] for i in sorted(chosen))))
-        waiting = left
+        waiting = [index for index in waiting if index not in chosen]
     return tuple(windows)

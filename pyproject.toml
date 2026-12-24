@@ -43,9 +43,8 @@ dependencies = [
   "cloudpickle>=3.0,<4",
   "courts-db>=0.10.29,<1",
   "dateparser>=1.2,<2",
-  "elasticsearch>=8.17,<10",
   "joblib>=1.5,<2",
-  "lxml>=5.3,<7",
+  "lxml>=6.1,<7",
   "nltk>=3.10.4,<4",
   "num2words>=0.5.13,<1",
   "numpy>=2.3,<3",
@@ -58,16 +57,16 @@ dependencies = [
   "python-stdnum>=2.2,<3",
   "regex>=2024.0",
   "reporters-db>=3.2.61,<4",
-  "requests>=2.32,<3",
+  "requests>=2.33,<3",
   # The bundled models are pickled trees. scikit-learn 1.10 changed the tree
   # constructor and the attributes its models need, so they no longer load there.
   # Raise the cap together with a re-export of the models.
   "scikit-learn>=1.5,<1.10",
   "scipy>=1.13,<2",
-  "skops>=0.11,<1",
+  "skops>=0.13,<1",
   "tqdm>=4.67,<5",
   "Unidecode>=1.4,<2",
-  "us>=2.0.2,<4",
+  "us>=3.2,<5",
   "zahlwort2num>=0.4.3,<1"
 ]
 
@@ -84,9 +83,11 @@ test = [
   "pytest-xdist>=3.6.0",
   # Exercises the pyarrow dtype-backend path in lexnlp.utils.pandas_config,
   # which was otherwise skipped for want of the optional dependency.
-  "pyarrow>=17",
+  "pyarrow>=23.0.1",
   # Both citation engines are tested.
   "eyecite>=2.7.8,<2.8",
+  # Only for lexnlp/tests/upload_benchmarks.py
+  "elasticsearch>=8.17,<10",
 ]
 dev = [
   "pytest>=8.3.0",
@@ -117,7 +118,7 @@ citations = ["eyecite>=2.7.8,<2.8"]
 doc2vec-training = ["gensim>=4.3.3,<5; python_version < '3.14'"]
 tika = ["tika>=2.6.0"]
 hub = ["huggingface_hub>=0.25"]
-arrow = ["pyarrow>=17"]
+arrow = ["pyarrow>=23.0.1"]
 # Optional spaCy NER backend — ``spacy>=3.7`` adds Python 3.13 wheels and
 # the new ``Language.replace_listeners`` API. The default
 # ``lexnlp.extract.ner.extract_entities`` backend is NLTK (already a hard
@@ -141,6 +142,8 @@ test = [
   "pytest-cov>=5.0.0",
   "pytest-xdist>=3.6.0",
   "eyecite>=2.7.8,<2.8",
+  # Only for lexnlp/tests/upload_benchmarks.py
+  "elasticsearch>=8.17,<10",
 ]
 lint = [
   "ruff>=0.15.0",

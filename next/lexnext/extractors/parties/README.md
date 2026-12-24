@@ -207,13 +207,19 @@ In `extract()`, add `ModelPartyExtractor(model)` to a registry in the place of t
 results say `parties.model`. Nothing is sent to another machine unless the model names that machine in
 `allow_send_to`. The model sees the first 14,000 and the last 4,000 characters.
 
-Gemma 4 E4B (Apache-2.0, 5 GB, 4-bit), with no training, on 36 public contracts:
+Gemma 4 E4B (Apache-2.0, 5 GB, 4-bit), with no training, on 110 public contracts that neither the
+rules nor the question had been tuned on:
 
 | | Parties found | Right of those returned | Every party right |
 | --- | --: | --: | --: |
-| Rules that had not seen them (1.0.0) | 42 of 89 | 98% | 12 of 36 |
-| The model's own list | 86 of 89 | 95% | 32 of 36 |
+| Rules alone (1.1.0) | 172 of 304 (57%) | 86% | 48 of 110 |
+| `read_parties` with Gemma 4 | 276 of 304 (91%) | 93% | 84 of 110 |
 
-These 36 are the half that the rules of this version were tuned on, so the older rules are the fair
-comparison. The question was written before the scores were seen and was not changed after. It took 53
-seconds a contract on four processor cores.
+It took 49 seconds a contract on four processor cores. All labels are AI-made and no person has
+checked them. The model answered once. A fault in this code first lost some of the names it gave (241
+found, 67 contracts right). It was found on other contracts and fixed, and the same answers were then
+scored again.
+
+`party.rules_agree` says whether the rules found a party too. Of those both found, 134 of 138 were
+right, and of those only the model found, 136 of 168. So check the second kind first. Parties that
+only the rules find are left out, because few of them are right.

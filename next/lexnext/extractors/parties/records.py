@@ -101,6 +101,9 @@ class Party:
     """False when only the signature pages name the party."""
     score: float = 1.0
     """How much of the expected wording was found. A rule score, not a probability."""
+    rules_agree: bool | None = None
+    """When a model gave the list: whether the rules found this party too. Check those they
+    did not find first. ``None`` when no model was used."""
 
 
 @dataclass(frozen=True, slots=True)

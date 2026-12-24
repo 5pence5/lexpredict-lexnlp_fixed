@@ -511,3 +511,23 @@ def test_a_schedule_cited_after_a_page_break_opens_nothing() -> None:
         "2. Law. English law applies.\n\nSchedule 1\n\nTen boxes of pens.\n"
     )
     assert linked(text) == [("Schedule 1", ["Schedule 1\n\n"])]
+
+
+def test_roman_headings_in_capitals() -> None:
+    text = (
+        "I. DUTY TO TEACH\n\nThe fellow teaches.\n\nII. PAYING BACK\n\nThe fellow repays under "
+        "Section III.\n\nIII. TIME OFF\n\nThe fellow may rest.\n"
+    )
+    assert targets(text) == [("III", "resolved", ["III. TIM"])]
+
+
+def test_a_schedule_named_after_the_company() -> None:
+    body = "The company keeps one of these by the harbour, and looks after it all winter. " * 4
+    text = (
+        "1. The boats are in Schedule A and the banks in Schedule B.\n\n"
+        f"Ferry Co. Schedule A—Boats\n\n{body}\n\nFerry Co., Schedule B—Banks\n\n{body}\n"
+    )
+    assert targets(text) == [
+        ("Schedule A", "resolved", ["Schedule"]),
+        ("Schedule B", "resolved", ["Schedule"]),
+    ]

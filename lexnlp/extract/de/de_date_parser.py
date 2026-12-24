@@ -121,8 +121,7 @@ class DeDateParser(DateParser):
                     continue
                 parts.append(DatePart(wrd, "number", num_or_str))
                 continue
-            # pylint:disable=bare-except
-            except:
+            except Exception:
                 pass
 
             # is it a capitalized string?

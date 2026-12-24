@@ -27,7 +27,7 @@ https://github.com/LexPredict/lexpredict-lexnlp/tree/master/test_data/lexnlp/ext
 .. currentmodule:: lexnlp.extract.en.definitions
 
 
-Extracting constraints
+Extracting definitions
 ----------------------
 .. autofunction:: get_definitions
 
@@ -41,6 +41,12 @@ Example ::
     >>> print(list(lexnlp.extract.en.definitions.get_definitions(text)))
     ['Advance']
 
+.. autofunction:: get_definitions_explicit
+
+This function also returns the source sentence and the position of the term ::
+
+    >>> print(list(lexnlp.extract.en.definitions.get_definitions_explicit('"Losses" is defined in Section 8.')))
+    [('Losses', '"Losses" is defined in Section 8.', (1, 7))]
 
 Terms and their meanings
 ------------------------
