@@ -15,23 +15,23 @@ for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en", mi
 - A clause can have several types. `evidence` points to the words behind each one.
 - `clause.unknown` means that no type is likely enough. Its `alternatives` are the nearest types.
 - Clauses come from the structure a reader found, or from a simple splitter for plain text. Contents pages are left out, and so are headings with nothing but sub-clauses under them.
-- The model is 1.1 MB, needs no other library, and reads about 0.4 million characters a second on one core.
+- The model is 1.0 MB, needs no other library, and reads about 0.4 million characters a second on one core.
 
 `provenance.rule_id` says how a type was found: `text` from the words of the clause, `text+heading` when the heading agrees, `sentence` when only one sentence is about it, `heading` when the clause has fewer than five words, `line` when a line of a form gives it, such as "Notice period: 3 months".
 
 ## How well it works
 
-**400 clauses from CUAD's test half, labelled by two AI readers who did not see the model's answers.** These clauses were scored once, with this version. The readers agree on a main type for 95% of them. The table is against the first reader. Against the second, 2 to 5 points more labels are right. The version before this one read the same clauses.
+**400 clauses from CUAD's test half, labelled by two AI readers who did not see the model's answers.** These clauses were scored once, with this version. The readers agree on a main type for 96% of them. The table is against the first reader, and the second gives nearly the same. The version before this one read the same clauses.
 
-| Labels with confidence of | Labels | Right | Main types found | Version 1.1: right | Version 1.1: found |
+| Labels with confidence of | Labels | Right | Main types found | Version 1.2: right | Version 1.2: found |
 |---|---|---|---|---|---|
-| anything | 497 | 76.1% | 75.1% | 81.5% | 65.8% |
-| 0.7 or more | 319 | 91.2% | 65.0% | 91.4% | 59.3% |
-| 0.9 or more | 199 | 99.0% | 52.0% | 97.1% | 54.2% |
+| anything | 511 | 75.7% | 83.3% | 76.3% | 77.1% |
+| 0.7 or more | 324 | 91.0% | 69.3% | 93.4% | 63.1% |
+| 0.9 or more | 204 | 98.0% | 55.4% | 98.4% | 51.5% |
 
-So this version finds more, and with a limit of 0.7 it is as often right. Without a limit it also gives more weak answers. Confidence is off by about 4 points on average (expected calibration error 0.036 and 0.041), or 2 points with a limit of 0.7. Earlier versions were scored on other clauses of the same contracts. None of these contracts was used for training or tuning. Only 13 of the 400 clauses have one of the 13 types added in 1.2, so this says little about those types.
+So this version finds more, and slightly less of it is right. Confidence is off by 3 to 6 points on average (expected calibration error 0.031 against the first reader, 0.059 against the second). Earlier versions were scored on other clauses of the same contracts. None of these contracts was used for training or tuning.
 
-**UK contracts.** 224 clauses from 47 public contracts that were never used for training or tuning. AI readers labelled them from the text alone, and the clauses were scored once.
+**UK contracts.** 224 clauses from 47 public contracts that were never used for training or tuning. AI readers labelled them from the text alone. They were scored once, with version 1.2. This version has not been scored on unseen UK contracts. On clauses held out of its training it finds as many main types as 1.2 (62% and 61%), and 72% of its labels are right, against 70%.
 
 | Labels with confidence of | Labels | Right | Main types found |
 |---|---|---|---|
@@ -45,27 +45,29 @@ Many of the other labels are arguable: with a limit of 0.7, 96.8% are right or a
 
 | Type | Found | Type | Found |
 |---|---|---|---|
-| Renewal term | 98% | Intellectual property ownership | 81% |
-| Governing law | 96% | Warranty duration | 71% |
-| Termination for convenience | 94% | Third-party beneficiaries | 71% |
-| Insurance | 93% | Non-compete | 70% |
-| License grant | 91% | Exclusivity | 63% |
-| Audit rights | 89% | Services after termination | 57% |
-| Assignment | 86% | First refusal | 48% |
-| Cap on liability | 85% | Non-disparagement | 47% |
-| Non-solicitation | 85% | Change of control | 44% |
+| Renewal term | 98% | Non-solicitation | 78% |
+| Governing law | 97% | Warranty duration | 72% |
+| Termination for convenience | 96% | Services after termination | 65% |
+| License grant | 95% | Non-compete | 64% |
+| Insurance | 93% | Third-party beneficiaries | 62% |
+| Audit rights | 90% | Exclusivity | 55% |
+| Assignment | 87% | Change of control | 50% |
+| Cap on liability | 86% | First refusal | 45% |
+| Intellectual property ownership | 84% | Non-disparagement | 36% |
 
-CUAD's "covenant not to sue" is mostly about not contesting intellectual property. It matches our `release` in only 7% of cases.
+Non-compete, non-solicitation and non-disparagement are found less often than in version 1.2 (70%, 85% and 47%).
 
-**Text that is no contract.** Of 2,000 paragraphs from ten public domain books, 4.3% got a type and 1.0% got one with a confidence of 0.7 or more.
+CUAD's "covenant not to sue" is mostly about not contesting intellectual property. It matches our `release` in only 9% of cases.
+
+**Text that is no contract.** Of 2,000 paragraphs from ten public domain books, 4.1% got a type and 0.9% got one with a confidence of 0.7 or more.
 
 ## Limits
 
 - Most training text is from US filings. UK private contracts, such as company deals and private leases, were not tested, because few are openly licensed.
 - English only.
 - About 3 in 10 clauses get `clause.unknown`. Many of those have a type that was missed, most often the general duties of a party, delivery and fees.
-- The confidence of `clause.unknown` is based on 524 clauses, so it is rough. The 0.7 given to a line of a form was set by hand, because such lines are too rare in our samples to measure.
+- The confidence of `clause.unknown` is based on 475 clauses, so it is rough. The 0.7 given to a line of a form was set by hand, because such lines are too rare in our samples to measure.
 
 ## Training it again
 
-The scripts are in `tools/clauses/`. Run `collect.py`, `cuad.py` and `train.py` in that order. They made the bundled model, together with 8,994 clauses that AI readers labelled (`--readers`). Those clauses are not in the repository, because they hold contract text. Training takes about 20 minutes on four cores and needs 8 GB of memory. `evaluate.py` makes the first table above from `labels.jsonl`, which holds positions and types but no text.
+The scripts are in `tools/clauses/`. Run `collect.py`, `cuad.py` and `train.py` in that order. Before `train.py`, run `teach.py`: it trains a small neural network on the same labels, which then labels 124,000 more clauses for the word model to learn from. The network is not shipped. These steps made the bundled model (`teach.py` is a tidied copy of the script used), together with 8,986 clauses that AI readers labelled (`--readers`). Those clauses are not in the repository, because they hold contract text. Training takes about 20 minutes on four cores and needs 8 GB of memory. `evaluate.py` makes the first table above from `labels.jsonl`, which holds positions and types but no text.
