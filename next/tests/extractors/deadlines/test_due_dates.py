@@ -488,3 +488,46 @@ def test_made_and_in_effect(text: str, expected: list[tuple[str, str, bool | Non
         if e.kind.startswith("date")
     ]
     assert found == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ('"Commencement Date" means June 2, 2009.', "date.effective"),
+        ('"EFFECTIVE DATE" means 12:01 a.m. Eastern Time on June 2, 2009.', "date.effective"),
+        ("It shall be effective on 2 June 2009 and last for two years.", "date.effective"),
+        ("Contract start: June 2, 2009\n", "date.effective"),
+        ("The parties hereby execute this Agreement as of June 2, 2009.", "date.agreement"),
+        ('between A and B ("Distributor") this 2nd day of June, 2009.', "date.agreement"),
+    ],
+)
+def test_more_ways_to_date_a_contract(text: str, kind: str) -> None:
+    (found,) = lexnext.extract(text, locale="en", kinds={kind}).of_kind(kind)
+    assert found.value == lexnext.DateValue(2009, 6, 2)
+
+
+def test_last_signature_dates_a_contract_with_no_other_date() -> None:
+    text = (
+        "The parties agree to the terms above.\n\n"
+        "By: /s/ Ann Alder\nDate: June 2, 2009\n\nBy: /s/ Bob Birch\nDate: June 9, 2009\n"
+    )
+    (found,) = lexnext.extract(text, locale="en", kinds={"date.agreement"}).of_kind(
+        "date.agreement"
+    )
+    assert found.value == lexnext.DateValue(2009, 6, 9)
+    assert found.attribute("signed") is True
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "This Agreement shall be effective from the date first above written.",
+        "This Agreement becomes effective upon execution.",
+    ],
+)
+def test_contract_that_starts_when_it_is_made(words: str) -> None:
+    text = f"THIS AGREEMENT is made on June 2, 2009 between A and B.\n\n{words}"
+    (found,) = lexnext.extract(text, locale="en", kinds={"date.agreement"}).of_kind(
+        "date.agreement"
+    )
+    assert found.attribute("effective") is True

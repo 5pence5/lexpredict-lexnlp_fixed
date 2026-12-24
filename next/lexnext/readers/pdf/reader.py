@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from .ocr import OcrEngine
 
 
-class PdfMissingError(RuntimeError):
+class PdfMissingError(ImportError, RuntimeError):
     """The library that opens PDF files is not installed."""
 
 
@@ -51,6 +51,11 @@ _LABEL_LIKE: Final = re.compile(
     r"(?:(?:article|section|clause|part|schedule|exhibit|annex|appendix|stage|phase|step|item|lot|option)\s+)?"
     r"(?:\(?[A-Za-z0-9]{1,5}\)|[\dA-Za-z]{1,4}\.?|(?:[A-Za-z]\.?)?\d+(?:\s?\.\s?(?:\d+|[A-Za-z]))*[.:]?|[\u2022\u25cf\u25aa\u2013*-])",
     re.IGNORECASE,
+)
+
+
+_INSTALL: Final = (
+    'reading PDF files needs one more package: pip install "pypdfium2>=5.0" (the extra "pdf")'
 )
 
 
@@ -90,7 +95,7 @@ def read_pdf(
     try:
         import pypdfium2  # noqa: F401, PLC0415
     except ImportError as error:
-        raise PdfMissingError("install the extra 'pdf' to read PDF files") from error
+        raise PdfMissingError(_INSTALL) from error
 
     data = source if isinstance(source, bytes) else Path(source).read_bytes()
     name = None if isinstance(source, bytes) else Path(source).name

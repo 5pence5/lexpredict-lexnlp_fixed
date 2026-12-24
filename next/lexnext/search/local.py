@@ -3,27 +3,34 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Final, final
 
 from lexnext.models import LocalModel, find_model, open_model
+from lexnext.models.runtime import FOLDER_VARIABLE
 
 NAME: Final = "clause-search"
 LONGEST: Final = 320
 """Tokens in a question and a passage together, as in training. What is over is not read."""
 _QUESTION: Final = 96
+_OURS: Final = Path(__file__).with_name("model")
 
 
 @final
 class LocalRanker:
-    """Scores passages with the model in ``folder``, or in the one ``LEXNEXT_MODELS`` gives.
+    """Scores passages with the model that comes with the package, or the one in ``folder``.
 
-    Needs ``onnxruntime``, ``numpy`` and ``tokenizers``. Raises
-    ``ModelUnavailableError`` if the model or a package is missing.
+    A folder ``clause-search`` in the folder that ``LEXNEXT_MODELS`` gives goes before
+    the package's own. Needs ``onnxruntime``, ``numpy`` and ``tokenizers``, and raises
+    ``ModelUnavailableError`` if one is missing.
     """
 
     def __init__(self, folder: str | Path | None = None, *, threads: int | None = None) -> None:
+        root = os.environ.get(FOLDER_VARIABLE)
+        if folder is None and not (root and (Path(root) / NAME).is_dir()):
+            folder = _OURS
         self._model: Final[LocalModel] = open_model(find_model(NAME, folder), threads=threads)
 
     def __repr__(self) -> str:

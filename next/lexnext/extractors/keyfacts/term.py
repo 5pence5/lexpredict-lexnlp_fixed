@@ -1,0 +1,637 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001  # contracts use curly quotes
+"""Reading when a contract ends, whether it renews, and how a renewal is stopped."""
+
+from __future__ import annotations
+
+import calendar
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import Decimal
+from typing import Final, Literal
+
+from lexnext import DateValue, DurationValue
+
+from .values import EndValue, RenewalValue
+
+
+@dataclass(frozen=True, slots=True)
+class Dated:
+    """A date in the text."""
+
+    start: int
+    end: int
+    value: DateValue
+
+
+@dataclass(frozen=True, slots=True)
+class Lasting:
+    """A length of time in the text."""
+
+    start: int
+    end: int
+    value: DurationValue | None
+    """``None`` when the number is blank."""
+
+
+@dataclass(frozen=True, slots=True)
+class Times:
+    """All that other extractors know about time in a contract."""
+
+    dates: Sequence[Dated]
+    lengths: Sequence[Lasting]
+    made: DateValue | None = None
+    """The day the contract is dated."""
+    starts: DateValue | None = None
+    """The day it takes effect."""
+
+
+@dataclass(frozen=True, slots=True)
+class EndFind:
+    """What one sentence says about the end."""
+
+    value: EndValue
+    score: int
+    doubt: str | None = None
+    worked_out: bool = False
+    part: tuple[int, int] | None = None
+    """The words for the end or the length."""
+
+
+@dataclass(frozen=True, slots=True)
+class RenewalFind:
+    """What one sentence says about renewal."""
+
+    value: RenewalValue
+    score: int
+    part: tuple[int, int] | None = None
+
+
+_PAPER: Final = (
+    r"(?:agreement|contract|lease|licen[cs]e|franchise|venture|arrangement|appointment|engagement|deed|mandate|"
+    r"memorandum|cooperation|employment|sponsorship)"
+)
+_SUBJECT: Final = re.compile(
+    rf"\b(?P<first>(?:initial|original|primary|base|basic|first|fixed)\s+"
+    r"(?:(?:fixed|contract|agreement|lease|licen[cs]e|franchise|service|subscription|employment|"
+    r"\w+[- ]year)\s+){0,2}?(?:term|period|duration)\b)"
+    rf"|\b(?P<whole>(?:term|duration|period|validity)\s+(?:of\s+(?:the\s+)?validity\s+)?of\s+(?:this|the|your|such)\s+(?:[\w-]+\s+){{0,4}}?{_PAPER}\b"
+    rf"|(?:this|the)\s+(?:(?!(?:of|to|in|for|and|or|under|by|with|on|from)\b)[\w’'-]+\s+){{0,4}}?{_PAPER}(?:['’]s\s+(?:term|duration))?\b"
+    rf"|(?:{_PAPER}|effective|exclusivity|service|services)\s+(?:term|period)\b)"
+    r"|(?P<job>\b(?:employment|engagement|appointment)\s+(?:of|with|by|as|hereunder)\b)"
+    r"|(?P<term>(?:\bthe\s+)?[\"“”']?\bterm\b[\"“”']?(?!\s+(?:sheet|loan)))"
+    r"|(?P<other>^\W*it(?=\s+(?:shall|will)\b)|\b(?:rights|obligations|licen[cs]es?)\s+(?:\w+\s+){0,2}(?:hereunder|granted|pursuant)\b)",
+    re.IGNORECASE,
+)
+_ASIDE: Final = re.compile(
+    r"\([^()]{0,160}\)"
+    r"|(?:,\s*|\b)(?:and\s*,?\s*)?(?:unless|except\s+as|subject\s+to(?!\s+(?:automatic|successive|renew|exten))|if\s+not)\b(?:(?!\b(?:this|the)\s+(?:initial\s+)?(?:agreement|term)\s+(?:shall|will|is))[^,;]){0,260},"
+    r"|\bunless\s+(?:sooner|earlier|otherwise|previously)\s+terminated(?:\s+(?:as|in|under|pursuant|by)\b[^,;.]{0,80}?(?=\s+(?:shall|will|and|,)))?",
+    re.IGNORECASE,
+)
+_SAYS: Final = re.compile(
+    r"\b(?:commenc\w+|begin\w*|start\w*|effective|remain\w*|continu\w+|in\s+(?:full\s+)?(?:force|effect)|shall\s+(?:be|have|run|last|end|expire|extend|terminate)|"
+    r"will\s+(?:be|have|run|last|end|expire|extend|terminate)|is|means?|lasts?|runs?|has|expires?|ends?|terminates?|for\s+an?|valid)\b|:|[\"”]\s",
+    re.IGNORECASE,
+)
+_NOT_THE_TERM: Final = re.compile(
+    r"\b(?:surviv\w+|confidential\w*|warrant(?:y|ies)|compet\w+|solicit\w*|records|audit\w*|insurance|invoices?|payable|payments?\s+shall|"
+    r"escrow|statute|limitation|cure[ds]?|breach|default|interest|indemnif\w+|sell-off|wind-?down|"
+    r"following\s+(?:the\s+)?(?:expiration|termination)|after\s+(?:the\s+)?(?:expiration|termination|end))\b",
+    re.IGNORECASE,
+)
+_RENEWS: Final = re.compile(
+    r"\b(?:renew\w*|prolong\w*|roll(?:s|ed)?\s+over|extend(?:ed|s)?|extensions?|thereafter|successive|additional|year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month)\b",
+    re.IGNORECASE,
+)
+_LATER: Final = re.compile(
+    r"\b(?:renew\w*|prolong\w*|roll(?:s|ed)?\s+over|(?:be|is|automatically|may|and|or)\s+(?:\w+\s+)?extend(?:ed|s)?|extensions?|(?<!years\s)(?<!year\s)(?<!months\s)thereafter\s+(?!commenc)|"
+    r"successive|additional|year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month|provided,?\s+(?:however|that)|unless)\b",
+    re.IGNORECASE,
+)
+_UNTIL: Final = re.compile(
+    r"\b(?:until|through(?:\s+to)?|till|to|ends?|ending|end(?:ed)?|expir\w+|terminat\w+|conclud\w+|clos\w+|no\s+later\s+than)\s*[,:]?\s+"
+    r"(?:(?:on|as\s+of|at|and|including|automatically|midnight|the|close|of|business|11:59|12:00|a\.?m\.?|p\.?m\.?|\w+\s+time,?|scheduled|to|end|by)\s+){0,8}$",
+    re.IGNORECASE,
+)
+_FOR: Final = re.compile(
+    r"(?:\b(?:for|of|is|be|has|have|a|an|the|last|least|in|until|expires?|end|ends|ending|on|upon|full|means|continue|extend|exceed|fixed|term|period|through|primary|initial|minimum|total|duration)|[:\"”])\s+"
+    r"(?:(?:approximately|at|least|a|an|the|for|period|term|of|initial|total|full|first|next|on|day|date|before|prior|to|immediately|preceding|end|conclusion|completion)\s+){0,8}[(\[]?$",
+    re.IGNORECASE,
+)
+_NOT_A_LENGTH: Final = re.compile(
+    r"\s*(?:['’]\s*)?(?:prior|advance|written|before|notice|in\s+advance|of\s+(?:receipt|the\s+date\s+of\s+receipt))\b",
+    re.IGNORECASE,
+)
+_OPEN: Final = re.compile(
+    r"\buntil\s+(?:and\s+unless\s+)?(?:(?:it|this\s+\w+|the\s+\w+|same)\s+(?:is|has\s+been|shall\s+be)\s+)?(?:so\s+|earlier\s+|sooner\s+|otherwise\s+|duly\s+)?"
+    r"(?:terminat\w+|cancel\w+|revoked|(?:either|any|one|a)\s+(?:of\s+the\s+)?part(?:y|ies)\b[^.;]{0,60}\b(?:terminat\w+|notice|cancel\w+))"
+    r"|\b(?:indefinite(?:ly)?|perpetual(?:ly)?|in\s+perpetuity|evergreen|no\s+fixed\s+(?:term|end))\b",
+    re.IGNORECASE,
+)
+_EVENT: Final = re.compile(
+    r"\b(?:until|(?:expire|end|terminate|conclude)s?(?:\s+(?:automatically|immediately|and))*\s+(?:on|upon|at|when|with)|expire\s+as)\s+(?=\w)",
+    re.IGNORECASE,
+)
+_WHICHEVER_FIRST: Final = re.compile(
+    r"\b(?:earlier|earliest|first|sooner)\s+(?:to\s+occur\s+)?of\b|\bwhichever\s+(?:is|occurs|comes|happens)\s+(?:the\s+)?(?:first|earlier|sooner)",
+    re.IGNORECASE,
+)
+_WHICHEVER_LAST: Final = re.compile(
+    r"\b(?:later|latest|last|longer)\s+(?:to\s+occur\s+)?of\b|\bwhichever\s+(?:is|occurs|comes)\s+(?:the\s+)?(?:later|last|longer)",
+    re.IGNORECASE,
+)
+_BEGINS: Final = re.compile(
+    r"\b(?:commenc\w+|begin\w*|start\w*|effective|(?:take|took)\s+effect|in\s+(?:force|effect)|enter\w*\s+into\s+(?:force|effect)|dated|from|as\s+of|with)\s+"
+    r"(?:(?:effect|on|upon|as|of|from|with|at|and|is|the\s+day\s+of|immediately)\s+){0,4}",
+    re.IGNORECASE,
+)
+_FROM: Final = re.compile(
+    r"\s*[,)]?\s*(?:period\s+|term\s+)?,?\s*(?:from|after|of|following|as\s+of|commencing\s+(?:on|upon|from|as\s+of)|beginning\s+(?:on|upon|from|as\s+of)|starting\s+(?:on|from)|with(?=\s+(?:effect|the)\b))\s+(?:and\s+after\s+)?(?:the\s+)?(?:date\s+of\s+(?:the\s+)?(?=[\"“]?(?i:effective|commencement)))?",
+    re.IGNORECASE,
+)
+_THIS_DAY: Final = re.compile(
+    r"(?:the\s+)?(?:date\s+(?:hereof|above|(?:first\s+)?(?:above|set\s+forth|stated|written|specified|mentioned)|of\s+(?:this|the)\s+\w+)|(?:execution|signing|signature)\b|"
+    r"(?:date\s+of\s+(?:its\s+|the\s+)?(?:execution|signing|signature|signed))|hereof\b|(?:agreement|contract)\s+date\b|day\s+and\s+year)",
+    re.IGNORECASE,
+)
+_THE_START: Final = re.compile(
+    r"(?:the\s+)?[\"“]?(?:effective\s+date|commencement\s+date|start\s+date|effective\s+time|commencement)[\"”]?|(?:the\s+)?date\s+(?:it\s+)?(?:becomes\s+)?effective",
+    re.IGNORECASE,
+)
+_NAMED_DATE: Final = re.compile(r"(?:the\s+)?[\"“]?(?P<name>(?:[A-Z][\w-]*\s+){1,4}?Date)\b")
+_AGAIN: Final = re.compile(
+    r"\b(?:successive|consecutive|subsequent|renewal\s+(?:terms|periods)|periods|terms|each|every|any\s+(?:renewal|subsequent|extension)|further\s+\w+\s+(?:terms|periods)|annual(?:ly)?|"
+    r"year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month|yearly|monthly)\b",
+    re.IGNORECASE,
+)
+_YEARLY: Final = re.compile(
+    r"\b(?P<year>year[\s-]+to[\s-]+year|annual(?:ly)?|yearly|on\s+each\s+anniversary)\b|\b(?P<month>month[\s-]+to[\s-]+month|monthly)\b",
+    re.IGNORECASE,
+)
+_AUTOMATIC: Final = re.compile(
+    r"\bautomatic\w*|\b(?:shall|will)\s+(?:be\s+)?(?:deemed\s+)?(?:renew(?:ed)?|extend(?:ed)?|continue|roll)\b|\bthereafter\b|\bmonth[\s-]+to[\s-]+month\b|\byear[\s-]+to[\s-]+year\b",
+    re.IGNORECASE,
+)
+_CHOICE: Final = re.compile(
+    r"\b(?:option|right|elect\w*|entitled|request)\s+(?:\w+\s+){0,4}?(?:to\s+)?(?:\w+\s+)?(?:renew\w*|exten\w+|obtain)|\bmay,?\s+(?:[\w,]+\s+){0,6}?(?:renew|extend|be\s+(?:renewed|extended))|\brenewable\b",
+    re.IGNORECASE,
+)
+_BOTH: Final = re.compile(
+    r"\b(?:mutual\w*|(?:by|upon|with|in)\s+(?:the\s+)?(?:written\s+|prior\s+)*(?:common\s+|unanimous\s+|joint\s+|mutual\s+)*(?:agreement|consent|addendum|amendment)|parties\s+(?:\w+\s+){0,3}agree|negotiat\w+|good\s+faith)\b",
+    re.IGNORECASE,
+)
+_NO: Final = re.compile(
+    r"\b(?:not\s+(?:be\s+)?(?:automatically\s+)?(?:renew\w*|extend\w*)|no\s+(?:automatic\s+)?(?:right|option|renewal|extension)\b[^.;]{0,30})",
+    re.IGNORECASE,
+)
+_NOTICE: Final = re.compile(
+    r"\b(?:notice|notif\w+|advis\w+|inform\w*|notification|non-?renewal|intent\w*|written|terminat\w+|cancel\w*|declin\w+|contrary)\b",
+    re.IGNORECASE,
+)
+_NOTICE_LENGTH: Final = re.compile(
+    r"\s*[)\]]?\s*(?:['’]\s*)?(?:calendar\s+|business\s+)?(?:days?\s+)?(?:or\s+more\s+)?(?:advance|written|prior|before|notice|in\s+advance|ahead|preceding|previous)\b",
+    re.IGNORECASE,
+)
+_DRAWN: Final = re.compile(r"(?:the\s+)?[-_]{3,}\s*", re.IGNORECASE)
+# Ending the contract at any time, and not at the end of a term
+_ANY_TIME: Final = re.compile(
+    r"\b(?:at\s+any\s+time|for\s+any\s+reason|without\s+cause|(?:event|case)\s+of\s+(?:a\s+|any\s+)?(?:\w+\s+)?(?:breach|default)|for\s+convenience)\b",
+    re.IGNORECASE,
+)
+_SHORT: Final = frozenset(["hour", "minute", "second"])
+
+
+def add(start: date, length: DurationValue) -> date | None:
+    """Return the day the same length later, or ``None`` when it cannot be counted."""
+    if length.business or length.count != length.count.to_integral_value():
+        if length.unit == "year" and not length.business and (length.count * 12) % 1 == 0:
+            return add(start, DurationValue(length.count * 12, "month"))
+        return None
+    count = int(length.count)
+    if count > 1200:
+        return None
+    if length.unit in ("day", "week"):
+        return start + timedelta(days=count * (7 if length.unit == "week" else 1))
+    months = {"month": 1, "quarter": 3, "year": 12}.get(length.unit)
+    if months is None:
+        return None
+    total = start.year * 12 + start.month - 1 + count * months
+    year, month = divmod(total, 12)
+    if year > 9999:
+        return None
+    return date(year, month + 1, min(start.day, calendar.monthrange(year, month + 1)[1]))
+
+
+def whole(value: DateValue | None) -> date | None:
+    """Return a full date, or ``None`` when a part is missing."""
+    if value is None or value.year is None or value.month is None or value.day is None:
+        return None
+    return date(value.year, value.month, value.day)
+
+
+def _value(day: date) -> DateValue:
+    return DateValue(day.year, day.month, day.day)
+
+
+def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
+    """Return the last day to give notice, so that the notice is at least as long as asked."""
+    day = whole(end)
+    if day is None or notice.business or notice.count != notice.count.to_integral_value():
+        return None
+    count = int(notice.count)
+    if notice.unit in ("day", "week"):
+        return (
+            day - timedelta(days=count * (7 if notice.unit == "week" else 1))
+            if count < 9999
+            else None
+        )
+    months = {"month": 1, "quarter": 3, "year": 12}.get(notice.unit)
+    if months is None or count > 1200:
+        return None
+    total = day.year * 12 + day.month - 1 - count * months
+    year, month = divmod(total, 12)
+    if year < 1:
+        return None
+    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
+
+
+# "ten (10) Contract Years", which are not calendar years but last as long
+_OWN_YEARS: Final = re.compile(
+    r"(?:\b[A-Za-z-]+\s+)?\((?P<count>\d{1,2})\)\s+(?:[A-Z][a-z]+|contract|fiscal|license|full)\s+[Yy]ears?\b"
+)
+
+
+def own_lengths(text: str) -> list[Lasting]:
+    """Return lengths in years of the contract's own."""
+    return [
+        Lasting(m.start(), m.end(), DurationValue(Decimal(m["count"]), "year"))
+        for m in _OWN_YEARS.finditer(text)
+        if "alendar" not in m[0]
+    ]
+
+
+def _mask(words: str) -> str:
+    """Blank out asides, so that the words around them stand together. Length stays the same."""
+    for _ in range(2):
+        words = _ASIDE.sub(lambda m: " " * len(m[0]), words)
+    return re.sub(r"-{3,}|_{3,}(?=\s*[A-Z])", lambda m: " " * len(m[0]), words)
+
+
+# What comes before the words when they are not the subject: "during the term of this Agreement"
+_MENTIONED: Final = re.compile(
+    r"\b(?:during|throughout|within|for|of|after|following|upon|until|if|by|in|under|on|to|than|with|from|at|per|extend\w*|"
+    r"renew\w*|terminat\w*|any|every|each|event|remainder|before|prior|pursuant\s+to|between|execut\w+|enter\w*|when|where|breach\w*|perform\w*|"
+    r"assign\w*|amend\w*|modif\w+|not|as)\s+(?:that\s+)?"
+    r"(?:(?:the|said|such|then[- ]current|entire|an?|or|and)\s+){0,3}[\"“”']?$",
+    re.IGNORECASE,
+)
+_VERB: Final = re.compile(
+    r"[\"“”')]*\s*(?:\([^()]*\)\s*)?,?\s*(?:(?:(?:of|under|for|with|by|pursuant\s+to)\s+(?:this|the|each)|granted|hereunder)\s+(?:(?!not\b)[\w’'-]+\s+){0,9}?)?[\"”)]*\s*,?\s*(?:and\s+(?:all|the)\s+(?:[\w’'-]+\s+){1,8}?)?"
+    r"(?:shall|will|is|are|means?|commences?|begins?|starts?|becomes?|takes|remains?|continues?|expires?|ends?|terminates|has|have|:|for|from|runs?|lasts?|refers?\s+to)"
+    r"(?=\W)(?!\s+(?:be\s+)?(?:early\s+|earlier\s+)?(?:terminated|surviv\w+|not\b|binding|governed|constru\w+|deemed|subject|appointed|made\b))",
+    re.IGNORECASE,
+)
+# "Expiration Date: 31 May 2020", or "Contract end: 04-01-08" on a form
+_FORM_END: Final = re.compile(
+    r"(?:\b(?:contract|agreement|term|initial\s+term)\s+(?:end|expir\w+|termination)(?:\s+date)?|\b(?:expir(?:y|ation)|end|termination)\s+date)[\"”]?"
+    r"\s*(?::|(?:shall\s+)?(?:be|means?|is)\b|[-–])\s*(?:the\s+)?$",
+    re.IGNORECASE,
+)
+_ENDS: Final = re.compile(
+    r"\b(?:until|expir\w+|end(?:s|ing)?|terminat\w+|conclud\w+|through)\b", re.IGNORECASE
+)
+_IF: Final = re.compile(
+    r"\bterminates?\s+(?:automatically\s+|immediately\s+)*(?:if|by|at\s+any\s+time)\b|\bmay\s+(?:be\s+)?terminat",
+    re.IGNORECASE,
+)
+
+
+def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
+    """Return what a sentence says about when the contract ends."""
+    end = min(end, start + 1500)
+    for d in times.dates:
+        if start < d.start < end and _FORM_END.search(text, max(start, d.start - 60), d.start):
+            return EndFind(EndValue("date", d.value), 6, part=(d.start, d.end))
+    words = _mask(text[start:end])
+    found: EndFind | None = None
+    for subject in _SUBJECT.finditer(words, 0, 700):
+        if _MENTIONED.search(words, max(0, subject.start() - 50), subject.start()):
+            continue
+        if _VERB.match(words, subject.end()) is None:
+            continue
+        said = _read(text, words, start, subject, times)
+        if said is not None and (found is None or said.score > found.score):
+            found = said
+    return found
+
+
+def _read(
+    text: str, words: str, start: int, subject: re.Match[str], times: Times
+) -> EndFind | None:
+    """Read the words after one subject."""
+    begin = subject.start()
+    stop = len(words)
+    if (later := _LATER.search(words, subject.end())) is not None:
+        stop = later.start()
+    if _NOT_THE_TERM.search(words, max(0, begin - 80), begin) or _NOT_THE_TERM.search(
+        words, subject.end(), min(stop, subject.end() + 100)
+    ):
+        return None
+    strength = 4 if subject["first"] else 3 if subject["whole"] or subject["term"] else 1
+    stopping = _ENDS.search(words, begin, stop)
+    last = stopping is not None and _WHICHEVER_LAST.search(words, stopping.end(), stop) is not None
+    first = _WHICHEVER_FIRST.search(words, begin, stop) is not None
+    doubt = "it ends sooner if another event in the sentence comes first" if first else None
+    inside = [
+        (d.start - start, d.end - start, d.value)
+        for d in times.dates
+        if begin <= d.start - start < stop and d.end - start <= len(words)
+    ]
+    if last:
+        return EndFind(EndValue("event"), strength)
+    for a, b, value in inside:
+        if _IF.search(words, begin, a):
+            return None  # "shall terminate if the closing has not taken place by 1 May"
+        if _UNTIL.search(words, max(begin, a - 90), a):
+            part = (start + a, start + b)
+            return EndFind(EndValue("date", value), strength + 3, doubt, part=part)
+    for item in times.lengths:
+        a, b = item.start - start, item.end - start
+        if not (begin <= a < stop and b <= len(words)):
+            continue
+        if _NOT_A_LENGTH.match(words, b) or not _FOR.search(words, max(0, a - 90), a):
+            continue
+        part = (item.start, item.end)
+        if item.value is None:
+            return EndFind(EndValue("blank"), strength, part=part)
+        if item.value.unit in _SHORT or (item.value.unit == "day" and item.value.count < 30):
+            continue
+        named = "anniversary" in words[a : b + 14].lower()
+        return _count(
+            text,
+            words,
+            (start, begin, stop),
+            (a, b),
+            item.value,
+            inside,
+            times,
+            strength,
+            doubt,
+            named=named,
+        )
+    if _OPEN.search(words, begin, stop):
+        return EndFind(EndValue("open"), strength)
+    if _EVENT.search(words, begin, stop) and not _IF.search(words, begin, stop):
+        return EndFind(EndValue("event"), strength - 1)
+    return None
+
+
+def _count(
+    text: str,
+    words: str,
+    reach: tuple[int, int, int],
+    at: tuple[int, int],
+    length: DurationValue,
+    dates: list[tuple[int, int, DateValue]],
+    times: Times,
+    strength: int,
+    doubt: str | None,
+    *,
+    named: bool,
+) -> EndFind:
+    """Count the length from the day the sentence says, or else from the contract's own."""
+    offset, begin, stop = reach
+    part = (offset + at[0], offset + at[1])
+    after = at[1]
+    if named:
+        after = words.lower().find("anniversary", at[0]) + len("anniversary")
+    where: int | None = None
+    if link := _FROM.match(words, after):
+        where = link.end()
+    if where is None:
+        for match in _BEGINS.finditer(words, begin, stop):
+            if _names_a_day(text, offset + match.end(), times) or where is None:
+                where = match.end()
+                if _names_a_day(text, offset + where, times):
+                    break
+    origin: DateValue | None = None
+    if where is not None:
+        near = next((v for a, _, v in dates if where - 2 <= a <= where + 12), None)
+        origin = near or _resolve(text, offset + where, times)
+        if origin is None and not _names_a_day(text, offset + where, times):
+            return EndFind(EndValue("length", length=length), strength + 2, doubt, part=part)
+    elif (origin := times.starts or times.made) is not None:
+        doubt = (
+            doubt
+            or "the sentence names no start for the length, so the contract's own date is used"
+        )
+    day = whole(origin)
+    until = add(day, length) if day else None
+    if until is None:
+        return EndFind(
+            EndValue("length", length=length, start=origin), strength + 2, doubt, part=part
+        )
+    if not named:
+        until -= timedelta(days=1)
+        doubt = doubt or "it can also be read as ending one day later, on the anniversary"
+    return EndFind(
+        EndValue("date", _value(until), length, origin),
+        strength + 2,
+        doubt,
+        worked_out=True,
+        part=part,
+    )
+
+
+def _past_rules(text: str, at: int) -> int:
+    """Step over a drawn line: "effective upon the ------------ Effective Date"."""
+    line = _DRAWN.match(text, at)
+    return line.end() if line else at
+
+
+def _names_a_day(text: str, at: int, times: Times) -> bool:
+    at = _past_rules(text, at)
+    return (
+        _THE_START.match(text, at) is not None
+        or _THIS_DAY.match(text, at) is not None
+        or any(at - 2 <= d.start <= at + 12 for d in times.dates)
+        or (
+            (m := _NAMED_DATE.match(text, at)) is not None
+            and _defined(text, m["name"], times) is not None
+        )
+    )
+
+
+def _resolve(text: str, at: int, times: Times) -> DateValue | None:
+    """Return the date that words such as "the Effective Date" stand for."""
+    at = _past_rules(text, at)
+    if _THIS_DAY.match(text, at):
+        return times.made or times.starts
+    named = _NAMED_DATE.match(text, at)
+    if named and (value := _defined(text, named["name"], times)):
+        return value
+    if _THE_START.match(text, at) and not (named and _is_an_event(text, named["name"], times)):
+        return times.starts or times.made
+    return None
+
+
+def _quoted(name: str) -> re.Pattern[str]:
+    words = r"\s+".join(re.escape(w) for w in name.split())
+    return re.compile(rf"[\"“”']?\b{words}[\"“”']", re.IGNORECASE)
+
+
+def _defined(text: str, name: str, times: Times) -> DateValue | None:
+    """Return the date beside a defined term: "May 1, 2020 (the "Launch Date")"."""
+    for match in _quoted(name).finditer(text):
+        for d in reversed(times.dates):
+            if 0 <= match.start() - d.end <= 40:
+                if not re.search(r"[.;]\s", text[d.end : match.start()]):
+                    return d.value
+                break
+        for d in times.dates:
+            if 0 <= d.start - match.end() <= 70:
+                if _MEANS.match(text, match.end()):
+                    return d.value
+                break
+    return None
+
+
+_MEANS: Final = re.compile(r"\)?\s*(?:(?:shall\s+)?(?:mean|be)s?|is|:)(?!\w)", re.IGNORECASE)
+
+
+def _is_an_event(text: str, name: str, times: Times) -> bool:
+    """Tell whether the contract defines the day by an event: "the date the Site opens"."""
+    for match in _quoted(name).finditer(text):
+        low, high = max(0, match.start() - 300), match.end() + 200
+        if any(low <= d.start <= high for d in times.dates) or _THIS_DAY.search(text, low, high):
+            return False
+        return (
+            re.search(r"\bdate\b|\bday\b", text[max(low, match.start() - 60) : match.end() + 60])
+            is not None
+        )
+    return False
+
+
+_RENEWING: Final = re.compile(
+    r"\b(?:renew(?:ed|s|able)?|prolong\w*|extend(?:ed|s)?(?!\s+(?:for\s+a\s+period|until|to|from|beyond|upon))|"
+    r"automatic(?:ally)?\s+(?:[\w()-]+\s+){0,5}?(?:renew\w*|exten\w+|continu\w+)|"
+    r"(?:effective|continu\w+|remain\w*)\s+(?:[\w,’'-]+\s+){0,12}?(?:successive|year[\s-]+to|month[\s-]+to|annual)|"
+    r"on\s+a\s+(?:month[\s-]+to[\s-]+month|year[\s-]+to[\s-]+year)|successor\s+franchise|(?:renewal|extension)\s+of\s+(?:this|the))\b",
+    re.IGNORECASE,
+)
+_SAME: Final = re.compile(
+    r"\b(?:unless|if\s+not)\b[^.;]{0,120}\b(?:extended|renewed)|\bsurviv\w+|\bor\s+(?:is\s+)?(?:extended|renewed)\b",
+    re.IGNORECASE,
+)
+_COUNTS_NOT: Final = re.compile(
+    r"\b(?:at\s+least|less\s+than|within|later\s+than|fewer\s+than|end\s+of\s+(?:the|each)|expir\w+\s+of\s+(?:the|such)|upon|notice\s+of|(?:initial|original)\s+(?:\w+\s+)?(?:of|is|for))"
+    r"\s+(?:(?:the|an?|initial|such|sixty|thirty|ninety)\s+)*[(\[]?$",
+    re.IGNORECASE,
+)
+
+
+def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind | None:
+    """Return what a sentence says about renewing the contract."""
+    end = min(end, start + 1500)
+    words = text[start:end]
+    if _RENEWS.search(words) is None:
+        return None
+    for acts in _RENEWING.finditer(words):
+        if _elsewhere(words, acts) or _SAME.search(words, max(0, acts.start() - 130), acts.end()):
+            continue
+        near = words[max(0, acts.start() - 260) : acts.end() + 60]
+        if _SUBJECT.search(near) is None and not re.match(r"\W*it\b", words, re.IGNORECASE):
+            continue
+        return _renewal(words, start, acts, times)
+    return None
+
+
+def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> RenewalFind | None:
+    part: tuple[int, int] | None = None
+    length: DurationValue | None = None
+    for item in times.lengths:
+        a, b = item.start - start, item.end - start
+        if a < 0 or b > len(words) or item.value is None or item.value.unit in _SHORT:
+            continue
+        before = a < acts.start()
+        if before and not re.match(
+            r"\W{0,3}(?:renewal|extension|successive|additional)", words[b:]
+        ):
+            continue
+        if not _NOTICE_LENGTH.match(words, b) and not _COUNTS_NOT.search(words, max(0, a - 50), a):
+            length, part = item.value, (item.start, item.end)
+            break
+    repeat = _YEARLY.search(words, acts.start())
+    if repeat and (part is None or start + repeat.start() < part[0]):
+        length = DurationValue(Decimal(1), "year" if repeat["year"] else "month")
+        part = (start + repeat.start(), start + repeat.end())
+    how: Literal["automatic", "optional", "agreed", "none"]
+    refused = _NO.search(words)
+    if refused and not re.search(r"\bautomatic", words[: refused.start()], re.IGNORECASE):
+        return RenewalFind(RenewalValue("none"), 1)
+    if _AUTOMATIC.search(words) and not _CHOICE.search(words):
+        how = "automatic"
+    elif _BOTH.search(words):
+        how = "agreed"
+    elif _CHOICE.search(words):
+        how = "optional"
+    else:
+        return None
+    score = 4 * (how == "automatic") + 2 * (length is not None) + (how == "optional")
+    repeats = _AGAIN.search(words, acts.start()) is not None
+    return RenewalFind(RenewalValue(how, length, repeats), score, part)
+
+
+def _elsewhere(words: str, acts: re.Match[str]) -> bool:
+    """Tell whether something other than the contract is renewed or extended."""
+    before = words[max(0, acts.start() - 60) : acts.end() + 60]
+    return (
+        re.search(
+            r"\b(?:insurance|polic(?:y|ies)|patents?|registrations?|trademarks?|domain|credit|warrant(?:y|ies)|deadline|"
+            r"time\s+for|delivery|loan|letter\s+of\s+credit|lc|such\s+period|period\s+of\s+time|decision|indemnity|closing|offer(?:ing)?|benefits?|lien|certificates?|force\s+majeure|suspended)\b",
+            before,
+            re.IGNORECASE,
+        )
+        is not None
+    )
+
+
+def read_notice(
+    text: str, start: int, end: int, times: Times, *, own: bool
+) -> tuple[DurationValue, int, int] | None:
+    """Return how long before a renewal notice must be given, with its position.
+
+    ``own`` says that the sentence is the one about renewal. Elsewhere the notice must
+    be counted back from the end of a term.
+    """
+    words = text[start:end]
+    if _NOTICE.search(words) is None:
+        return None
+    for item in times.lengths:
+        if item.start < start or item.end > end or item.value is None or item.value.unit in _SHORT:
+            continue
+        a, b = item.start - start, item.end - start
+        if not _NOTICE_LENGTH.match(words, b):
+            continue
+        back = _COUNTED_BACK.search(words, a, b + 160)
+        if back or (own and not _ANY_TIME.search(words, max(0, a - 160), b + 80)):
+            return item.value, item.start, item.end
+    return None
+
+
+_COUNTED_BACK: Final = re.compile(
+    r"\b(?:end|expir\w+|conclusion|anniversary|renewal)\b", re.IGNORECASE
+)
+# Speaks of the end of a term, and not of ending the contract at any time
+_AT_THE_END: Final = re.compile(
+    r"\b(?:renew\w*|nonrenewal|(?:end|expir\w+|conclusion|anniversary|completion)\s+(?:date\s+)?of|then[\s-]current|expiration\s+date|initial\s+term)\b",
+    re.IGNORECASE,
+)
+
+
+def ends_a_term(words: str) -> bool:
+    """Tell whether a sentence is about a renewal or the end of a term."""
+    return _AT_THE_END.search(words) is not None

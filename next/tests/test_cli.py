@@ -5,6 +5,7 @@ import io
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -50,8 +51,8 @@ def test_folder_with_problems(cli, tmp_path):
     status, out, err = cli("in", "missing.txt", "--format", "jsonl", "-w", "1")
     assert status == 1
     assert [json.loads(line)["document"]["source_id"] for line in out.splitlines()] == [
-        "in/a.txt",
-        "in/c.txt",
+        str(Path("in/a.txt")),
+        str(Path("in/c.txt")),
     ]
     for expected in ("b.txt: b.txt is not UTF-8", "c.txt: the text does not settle", "missing.txt"):
         assert expected in err
@@ -70,7 +71,7 @@ def test_json_and_output_file(cli, tmp_path):
 
 
 def test_csv_cannot_run_formulas(cli, tmp_path):
-    (tmp_path / "a.txt").write_text(ENGLISH + "=REF()")
+    (tmp_path / "a.txt").write_text(ENGLISH + "=REF()", newline="\n")
     rows = list(csv.DictReader(io.StringIO(cli("a.txt", "-f", "csv")[1])))
     assert [row["text"] for row in rows] == ["REF-1", "'=REF()"]
     assert rows[0]["start"] == str(ENGLISH.index("REF"))
@@ -101,7 +102,7 @@ def test_wrong_arguments(cli, tmp_path):
 
 
 def test_list(cli):
-    assert cli("--list")[1].split() == ["ref", "en", "t.ref"]
+    assert cli("--list")[1].split() == ["ref", "en"]
 
 
 def test_as_a_module(tmp_path):
@@ -115,6 +116,90 @@ def test_as_a_module(tmp_path):
     assert done.returncode == 0
 
 
+def test_many_sub_kinds_take_one_entry(monkeypatch, capsys):
+    names = [f"clause.type{number}" for number in range(20)]
+    fake = engine(*(finder(f"t.{name}", "x", kind=name, locale="en") for name in names))
+    monkeypatch.setattr("lexnext.core.api._default", fake)
+    assert main(["--list"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("clause.<type>")
+    assert "type19" in out
+    assert len(out.splitlines()) < 5
+
+
+def test_summary(cli, tmp_path, monkeypatch):
+    monkeypatch.setattr("lexnext.core.api._default", None)
+    (tmp_path / "a.txt").write_text("The Buyer shall pay the Supplier £500.", encoding="utf-8")
+    status, out, err = cli("a.txt", "-f", "summary", "-l", "en-GB")
+    assert (status, err) == (0, "")
+    assert "Must\n  The Buyer shall pay the Supplier £500" in out
+
+
+def test_a_missing_pdf_package_stops_only_that_file(cli, tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "pypdfium2", None)
+    (tmp_path / "a.pdf").write_bytes(b"%PDF-")
+    (tmp_path / "b.txt").write_text(ENGLISH)
+    status, out, err = cli("a.pdf", "b.txt", "-w", "1")
+    assert status == 1
+    assert "REF-1" in out
+    assert 'pip install "pypdfium2' in err
+
+
+def test_text_in_an_older_encoding(cli, tmp_path):
+    (tmp_path / "a.txt").write_bytes((ENGLISH + "It is “£5”.").encode("cp1252"))
+    assert "try the encoding 'cp1252'" in cli("a.txt")[2]
+    assert cli("a.txt", "--encoding", "cp1252")[0] == 0
+    (tmp_path / "b.txt").write_text(ENGLISH, encoding="utf-16")
+    assert "try the encoding 'utf-16'" in cli("b.txt")[2]
+    assert "REF-1" in cli("b.txt", "--encoding", "utf-16")[1]
+    assert "unknown encoding" in cli("b.txt", "--encoding", "nonsense")[2]
+
+
+def test_old_word_files_get_advice(cli, tmp_path):
+    (tmp_path / "a.doc").write_bytes(b"old")
+    assert "save it as .docx" in cli("a.doc")[2]
+
+
+def test_the_name_of_the_output_says_its_format(cli, tmp_path):
+    (tmp_path / "a.txt").write_text(ENGLISH)
+    cli("a.txt", "-o", "out.csv")
+    assert (tmp_path / "out.csv").read_text(encoding="utf-8-sig").startswith("file,line")
+    with pytest.raises(SystemExit):
+        cli("a.txt", "-f", "summary", "-k", "ref")
+
+
+def test_nothing_to_read(cli, tmp_path):
+    (tmp_path / "in").mkdir()
+    status, _, err = cli("in", "-w", "1")
+    assert status == 1
+    assert "no files to read" in err
+    (tmp_path / "a.txt").write_text("\n")
+    for more in ([], ["-l", "en"]):
+        status, _, err = cli("a.txt", *more)
+        assert status == 1
+        assert "there is no text in it" in err
+
+
+def test_a_csv_file_opens_in_excel(cli, tmp_path):
+    (tmp_path / "a.txt").write_text(ENGLISH + "£REF", encoding="utf-8")
+    cli("a.txt", "-f", "csv", "-o", "out.csv")
+    data = (tmp_path / "out.csv").read_bytes()
+    assert data.startswith(b"\xef\xbb\xbf")
+    assert "£REF" in data.decode("utf-8-sig")
+    assert not cli("a.txt", "-f", "csv")[1].startswith("\ufeff")
+
+
+def test_a_file_in_another_language_does_not_stop_the_folder(cli, tmp_path):
+    folder = tmp_path / "in"
+    folder.mkdir()
+    (folder / "a.txt").write_text("Le prix de la vente est et le lieu est sur le plan.")
+    (folder / "b.txt").write_text(ENGLISH)
+    status, out, err = cli("in", "-k", "ref", "-w", "1")
+    assert status == 1
+    assert "REF-1" in out
+    assert "a.txt: kind 'ref' is not available for locale 'fr'" in err
+
+
 def test_a_pdf_in_a_folder(cli, tmp_path):
     folder = tmp_path / "in"
     folder.mkdir()
@@ -124,6 +209,6 @@ def test_a_pdf_in_a_folder(cli, tmp_path):
     status, out, err = cli("in", "--format", "jsonl", "-w", "1")
     assert status == 1
     found = json.loads(out)
-    assert found["document"]["source_id"] == "in/a.pdf"
+    assert found["document"]["source_id"] == str(Path("in/a.pdf"))
     assert [e["text"] for e in found["extractions"]] == ["REF-1"]
     assert "b.pdf: the file is damaged or is not a PDF" in err
