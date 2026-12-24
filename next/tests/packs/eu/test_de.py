@@ -3,12 +3,11 @@
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 from lexnext.packs.eu.entities import companies, identifiers
 from lexnext.packs.eu.references import references
+from tests.clock import least_seconds
 
 
 def found(text: str) -> list[tuple[str, str | None]]:
@@ -260,10 +259,12 @@ def test_awkward_text_stays_fast(fragment: str) -> None:
     # The first use loads data and compiles patterns, which is not measured here.
     references("de").find("")
     list(companies("de").find(""))
-    start = time.perf_counter()
-    references("de").find(text)
-    list(companies("de").find(text))
-    assert time.perf_counter() - start < 2
+
+    def read() -> None:
+        references("de").find(text)
+        list(companies("de").find(text))
+
+    assert least_seconds(read, 2) < 2
 
 
 @pytest.mark.parametrize(

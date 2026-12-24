@@ -34,6 +34,7 @@ from .term import (
     RenewalFind,
     Times,
     ends_a_term,
+    is_loan,
     last_day,
     own_lengths,
     read_end,
@@ -101,7 +102,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.3.0",
+        version="1.4.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -371,7 +372,7 @@ def _times(text: str, context: Context) -> Times:
     lengths = _lengths(context)
     lengths.extend(own_lengths(text))
     lengths.sort(key=lambda item: item.start)
-    return Times(dates, lengths, made, starts or both)
+    return Times(dates, lengths, made, starts or both, is_loan(text))
 
 
 def register(registry: Registry) -> None:

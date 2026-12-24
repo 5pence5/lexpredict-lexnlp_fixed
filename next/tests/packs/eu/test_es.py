@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import time
 from decimal import Decimal
 
 import pytest
@@ -11,6 +10,7 @@ import pytest
 from lexnext.packs.eu.entities import companies, identifiers
 from lexnext.packs.eu.references import references
 from lexnext.packs.eu.values import iso, values
+from tests.clock import least_seconds
 
 LPAC = "esleg:ley/39/2015"
 CC = "esleg:cc"
@@ -341,10 +341,12 @@ def test_hostile_text(piece: str) -> None:
     # The first use loads data and compiles patterns, which is not measured here.
     references("es").find("")
     list(identifiers("es").find(""))
-    start = time.perf_counter()
-    references("es").find(text)
-    list(identifiers("es").find(text))
-    assert time.perf_counter() - start < 2
+
+    def read() -> None:
+        references("es").find(text)
+        list(identifiers("es").find(text))
+
+    assert least_seconds(read, 2) < 2
 
 
 LEC = "esleg:ley/1/2000"

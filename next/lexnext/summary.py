@@ -6,6 +6,7 @@ the review, and keeps it.
 
 from __future__ import annotations
 
+import re
 import textwrap
 from bisect import bisect_left
 from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -16,6 +17,7 @@ from typing import TYPE_CHECKING, Final
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue
+from lexnext.extractors.keyfacts.term import last_day
 from lexnext.structure.outline import is_one_of, outline
 from lexnext.structure.sentences import sentences
 
@@ -63,6 +65,17 @@ _CLOSER: Final = "Worth a closer look"
 _WHOLE: Final = frozenset({_GLANCE, _CLOSER})
 """Sections whose lines are wrapped and not cut, because half of one would mislead."""
 _LONG: Final = 160  # characters of a duty that is still shown whole
+_QUOTE: Final = 220  # characters of the contract's own words below a line
+_QUOTED: Final = frozenset({"contract.end", "contract.renewal", "contract.renewal_notice"})
+_ABOUT_TERM: Final = re.compile(
+    r"\b(?:renew|exten[ds]|continu|expir|terminat|remain)\w*", re.IGNORECASE
+)
+_NAME: Final = 60  # characters of the words for one side
+_NO_NAME: Final = re.compile(
+    r"(?:it|they|he|she|this|these|such|which|who|that|its|their|his|her|any|each|no|there)\b",
+    re.IGNORECASE,
+)
+_ENDS: Final = re.compile(r"(?:\w+\s+){0,2}(?:terminat|cancel|end\b)", re.IGNORECASE)
 _WIDTH: Final = 300  # characters of one line in ``str(summary)``
 
 
@@ -75,6 +88,9 @@ class SummaryLine:
     """The number of the clause it stands in, such as "5.2"."""
     source: Extraction[object] | Point
     """An extraction, or a :class:`~lexnext.review.Point` under "Worth a closer look"."""
+    quote: str = ""
+    """The contract's own words, for the lines that matter most if they are wrong: when the
+    contract ends, whether it renews and when notice is due. ``to_text`` writes it below."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,6 +149,8 @@ def _written(section: SummarySection, limit: int | None, width: int) -> Iterator
         room = max(20, width - len(start))
         if section.title in _WHOLE:
             yield from _wrapped(line.text, start, room)
+            if line.quote:
+                yield from _wrapped(f"“{line.quote}”", " " * (len(start) + 2), max(20, room - 2))
             continue
         text = line.text if len(line.text) <= room else line.text[: room - 1].rstrip() + "…"
         yield start + text
@@ -184,12 +202,19 @@ def summarize(result: ExtractionResult) -> Summary:
         if not any(o.start <= e.start and e.end <= o.end for o in limits)
     ]
     glance: dict[str, SummaryLine] = {}  # two rules that read alike are shown once
-    for write in (_title, _law, _end, _renewal, _notice, *_RULES):
-        for e, words in write(result):
-            glance.setdefault(_flat(words), SummaryLine(_flat(words), clause(e.start), e))
+    sides = _Sides(norms, text)
+    facts = [pair for write in (_title, _law, _end, _renewal, _notice) for pair in write(result)]
+    facts += [pair for write in _RULES for pair in write(result, sides)]
+    quoted: set[str] = set()
+    for e, words in facts:
+        quote = _excerpt(e) if e.kind in _QUOTED else ""
+        if quote in quoted or quote[:40] in _flat(words):
+            quote = ""  # the line above has shown it, or this one is made of it
+        quoted.add(quote)
+        glance.setdefault(_flat(words), SummaryLine(_flat(words), clause(e.start), e, quote))
     sections = [
         SummarySection(_GLANCE, tuple(glance.values())),
-        SummarySection("Parties", lines(result.of_kind("party"), _party)),
+        SummarySection("Parties", lines(_parties(result), _party)),
         SummarySection("Dates", lines(_dates(result), _date)),
         SummarySection("Money", lines(_money(result), _amount)),
         SummarySection("Time limits", lines(limits, lambda e: _time_limit(e, norms, norm))),
@@ -281,6 +306,18 @@ def _once(found: Iterable[Extraction[object]]) -> list[Extraction[object]]:
 
 
 # Plug-in values are read by attribute, because a plug-in may be missing or replaced.
+
+
+def _parties(result: ExtractionResult) -> list[Extraction[object]]:
+    """Leave out what names no other party: "CLIENT" beside "Alder Ltd (Client)"."""
+    parties = result.of_kind("party")
+    roles = {str(role).casefold() for e in parties if (role := getattr(e.value, "role", None))}
+    best: dict[str, Extraction[object]] = {}
+    for e in sorted(parties, key=lambda e: getattr(e.value, "role", None) is None):
+        name = str(getattr(e.value, "name", None) or e.text).casefold()
+        if name not in roles or getattr(e.value, "role", None):
+            best.setdefault(name, e)
+    return sorted(best.values(), key=lambda e: e.start)
 
 
 def _party(e: Extraction[object]) -> str:
@@ -387,7 +424,9 @@ def _end(result: ExtractionResult) -> _Written:
                 if e.attribute("worked_out"):
                     start = getattr(e.value, "start", None)
                     line += f", counted as {_long(length)} from {_day(start)}"
-                if doubt := e.attribute("doubt"):
+                if made := _made_later(result, until):
+                    line += f" (but the contract is dated {_day(made)}, so check this)"
+                elif doubt := e.attribute("doubt"):
                     line += f" ({doubt})"
             case "open":
                 line = "runs until somebody ends it"
@@ -398,6 +437,26 @@ def _end(result: ExtractionResult) -> _Written:
             case _:
                 line = textwrap.shorten(e.text, _LONG, placeholder="…")
         yield e, f"Ends: {line}"
+
+
+def _made_later(result: ExtractionResult, end: DateValue) -> DateValue | None:
+    """Return the date of the contract, if it is later than the day found for its end."""
+    last = _whole(end)
+    made = [e.value for e in result.of_kind("date.agreement") if isinstance(e.value, DateValue)]
+    days = [day for value in made if (day := _whole(value))]
+    if last is None or not days or min(days) <= last:
+        return None
+    return next(value for value in made if _whole(value) == min(days))
+
+
+def _whole(value: DateValue) -> date | None:
+    if value.year is None or value.month is None or value.day is None:
+        return None
+    return date(value.year, value.month, value.day)
+
+
+def _how(result: ExtractionResult) -> str | None:
+    return next((getattr(e.value, "how", None) for e in result.of_kind("contract.renewal")), None)
 
 
 def _renewal(result: ExtractionResult) -> _Written:
@@ -416,27 +475,110 @@ def _renewal(result: ExtractionResult) -> _Written:
 
 
 def _notice(result: ExtractionResult) -> _Written:
+    """Say how long before the end to act: to stop a renewal, or to ask for one."""
+    chosen = _how(result) == "optional"
+    ends = [getattr(e.value, "date", None) for e in result.of_kind("contract.end")]
+    end = next((day for day in ends if day is not None), None)
     for e in result.of_kind("contract.renewal_notice"):
-        line = f"Notice against renewal: {_long(e.value)} before the end"
-        if isinstance(last := e.attribute("last_day"), str):
-            day = date.fromisoformat(last)
+        what = "Notice to renew" if chosen else "Notice against renewal"
+        line = f"{what}: {_long(e.value)} before the end"
+        last = e.attribute("last_day")
+        day = date.fromisoformat(last) if isinstance(last, str) else None
+        if day is None and chosen and end is not None and isinstance(e.value, DurationValue):
+            day = last_day(end, e.value)
+        if day is not None and not (end is not None and _made_later(result, end)):
             line += f", so by {day.day} {_MONTHS[day.month - 1]} {day.year} (check how it is given)"
         yield e, line
 
 
-def _ending(result: ExtractionResult) -> _Written:
+def _excerpt(e: Extraction[object]) -> str:
+    """Return the words around what a line says, whole if the sentence is short."""
+    text = e.text
+    part = next((p for p in e.parts if p.role == "time"), None)
+    if part is not None:
+        start, end = part.start - e.start, part.end - e.start
+    else:
+        about = _ABOUT_TERM.search(text)
+        start, end = about.span() if about else (0, 0)
+    if len(text) > _QUOTE:
+        first = max(0, min(start - (_QUOTE - (end - start)) // 2, len(text) - _QUOTE))
+        last = max(end, first + _QUOTE)
+        before, after = first > 0, last < len(text)
+        text = text[first:last]
+        if before:
+            text = "…" + text.partition(" ")[2]
+        if after:
+            text = text.rpartition(" ")[0] + "…"
+    return _flat(text)
+
+
+class _Sides:
+    """Tells whom a rule for one side names, from the duty that stands in the same words."""
+
+    def __init__(self, norms: Iterable[Extraction[object]], text: str) -> None:
+        self._norms = sorted(norms, key=lambda e: e.start)
+        self._starts = [e.start for e in self._norms]
+        self._text = text
+
+    def named(
+        self, e: Extraction[object], *kinds: str, about: re.Pattern[str] | None = None
+    ) -> tuple[str, str] | None:
+        """Return the kind of the duty and the words for its side.
+
+        ``about`` is what the duty must speak of, for a kind that does not mark its act.
+        """
+        what = next((p for p in e.parts if p.role in ("action", "losses")), None)
+        first, last = (bisect_left(self._starts, at) for at in (e.start, e.end))
+        for norm in self._norms[first:last]:
+            act = next((p for p in norm.parts if p.role == "action"), None)
+            who = next((p for p in norm.parts if p.role == "actor"), None)
+            if norm.kind not in kinds or act is None or who is None:
+                continue
+            if what and not (act.start < what.end and what.start < act.end):
+                continue
+            if about and not about.match(self._text, act.start):
+                continue
+            name = _flat(self._text[who.start : who.end])
+            if len(name) <= _NAME and not _NO_NAME.match(name):
+                return norm.kind, _plain(name)
+        return None
+
+
+def _plain(name: str) -> str:
+    """Return the words for a side as they read inside a sentence."""
+    if pair := re.match(r"(?i)(?:neither (.+) nor|either (.+) or) (.+)", name):
+        return f"{pair[1] or pair[2]} {'and' if pair[1] else 'or'} {pair[3]}"
+    return re.sub(r"^(?:The|THE)\b", "the", name)
+
+
+type _Ruled = Callable[[ExtractionResult, _Sides], _Written]
+
+
+def _one(e: Extraction[object]) -> bool:
+    return getattr(e.value, "scope", None) == "one"
+
+
+def _ending(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("contract.termination"):
         notice = getattr(e.value, "notice", None)
-        line = f"Ending it without a reason: {_whose(e, 'any side may', 'one side may')}"
+        whom = "any side"
+        if _one(e):
+            found = sides.named(e, "permission", about=_ENDS)
+            whom = found[1] if found else "one side"
+        line = f"Ending it without a reason: {whom} may"
         yield e, line + (f", with {_long(notice)} of notice" if notice is not None else "")
 
 
-def _transfer(result: ExtractionResult) -> _Written:
+def _transfer(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("contract.assignment"):
         rule = {"consent": "only with consent", "free": "allowed", "barred": "not allowed"}.get(
             getattr(e.value, "rule", ""), e.text
         )
-        line = f"Passing it on: {rule}, {_whose(e, 'for every side', 'in a rule for one side')}"
+        whom = "for every side"
+        if _one(e):
+            found = sides.named(e, "prohibition", "permission")
+            whom = f"for {found[1]}" if found else "in a rule for one side"
+        line = f"Passing it on: {rule}, {whom}"
         change = {
             "allowed": "a sale of the business is an exception",
             "counts": "a change of control counts too",
@@ -444,7 +586,7 @@ def _transfer(result: ExtractionResult) -> _Written:
         yield e, f"{line} ({change})" if change else line
 
 
-def _only(result: ExtractionResult) -> _Written:
+def _only(result: ExtractionResult, _: _Sides) -> _Written:
     for e in result.of_kind("contract.exclusivity"):
         what = {
             "rights": "somebody gets an exclusive right or role",
@@ -454,20 +596,37 @@ def _only(result: ExtractionResult) -> _Written:
         yield e, f"Exclusive: {what}"
 
 
-def _rival(result: ExtractionResult) -> _Written:
+def _bound(e: Extraction[object], sides: _Sides) -> str:
+    """Say whom a ban binds, how long, and whether it outlives the contract."""
+    whom = "every side"
+    if _one(e):
+        found = sides.named(e, "prohibition")
+        whom = found[1] if found else "one side"
+    line = f"binds {whom}"
+    length = getattr(e.value, "length", None)
+    if length is not None:
+        line += f", for {_long(length)}"
+    if getattr(e.value, "after_end", False):
+        line += " after the end" if length is not None else ", also after the end"
+    return line
+
+
+def _rival(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("contract.non_compete"):
-        line = f"Ban on competing: {_whose(e, 'binds every side', 'binds one side')}"
-        length = getattr(e.value, "length", None)
-        after = getattr(e.value, "after_end", False)
-        if length is not None:
-            line += f", for {_long(length)}"
-        yield e, line + (" after the end" if length is not None else ", also after the end") * after
+        yield e, f"Ban on competing: {_bound(e, sides)}"
 
 
-def _audit(result: ExtractionResult) -> _Written:
+def _audit(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("contract.audit"):
         covers = " and ".join(getattr(e.value, "covers", ())) or "not said what"
-        line = f"Right to inspect: {covers}, {_whose(e, 'for every side', 'for one side')}"
+        whom = "for every side"
+        if _one(e):
+            found = sides.named(e, "permission", "obligation")
+            whom = "for one side"
+            if found:
+                allows = found[0] == "obligation"
+                whom = f"{found[1]} must allow it" if allows else f"for {found[1]}"
+        line = f"Right to inspect: {covers}, {whom}"
         if (notice := getattr(e.value, "notice", None)) is not None:
             line += f", with {_long(notice)} of notice"
         if times := getattr(e.value, "per_year", None):
@@ -475,18 +634,81 @@ def _audit(result: ExtractionResult) -> _Written:
         yield e, line
 
 
-def _lost(result: ExtractionResult) -> _Written:
+def _lost(result: ExtractionResult, sides: _Sides) -> _Written:
     for e in result.of_kind("liability.exclusion"):
         losses = [str(loss).replace("_", " ") for loss in getattr(e.value, "losses", ())]
-        whom = _whose(e, "for every side", "protects one side")
+        whom = "for every side"
+        if _one(e):
+            found = sides.named(e, "exemption")
+            whom = f"protects {found[1]}" if found else "protects one side"
         yield e, f"Losses that cannot be claimed: {', '.join(losses) or e.text} ({whom})"
 
 
-_RULES: Final = (_ending, _transfer, _only, _rival, _audit, _lost)
+def _insured(result: ExtractionResult, sides: _Sides) -> _Written:
+    """Write one line for each side. Contracts spend many sentences on one policy."""
+    groups: dict[str, list[Extraction[object]]] = {}
+    for e in result.of_kind("contract.insurance"):
+        whom = "for every side"
+        if _one(e):
+            found = sides.named(e, "obligation")
+            whom = f"for {re.sub(r'^the ', '', found[1])}" if found else "for one side"
+        groups.setdefault(whom, []).append(e)
+    for whom, found_here in groups.items():
+        covers = dict.fromkeys(c for e in found_here for c in getattr(e.value, "covers", ()))
+        if not covers and whom == "for one side" and len(groups) > 1:
+            continue
+        first = next((e for e in found_here if getattr(e.value, "covers", ())), found_here[0])
+        types = ", ".join(str(c).replace("_", " ") for c in covers) or "type not said"
+        yield first, f"Insurance to hold: {types}, {whom}"
 
 
-def _whose(e: Extraction[object], both: str, one: str) -> str:
-    return one if getattr(e.value, "scope", None) == "one" else both
+def _made(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.ip_ownership"):
+        how = {
+            "assigned": "handed over by this contract",
+            "promised": "must be handed over later",
+            "for_hire": "counts as work made for hire",
+            "owned": "the contract says whose it is",
+        }.get(getattr(e.value, "how", ""), e.text)
+        yield e, f"Rights in what is made: {how}"
+
+
+def _first(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.first_refusal"):
+        what = {
+            "refusal": "a right of first refusal",
+            "offer": "something must be offered to somebody first",
+            "negotiation": "a right to negotiate first",
+            "match": "a right to match another offer",
+        }.get(getattr(e.value, "form", ""), e.text)
+        length = getattr(e.value, "length", None)
+        yield e, f"First in line: {what}" + (f" ({_long(length)})" if length is not None else "")
+
+
+def _poach(result: ExtractionResult, sides: _Sides) -> _Written:
+    for e in result.of_kind("contract.non_solicit"):
+        what = " or ".join(getattr(e.value, "whom", ())) or "people"
+        yield e, f"Ban on winning over {what}: {_bound(e, sides)}"
+
+
+def _warranty(result: ExtractionResult, _: _Sides) -> _Written:
+    for e in result.of_kind("contract.warranty_period"):
+        yield e, f"Warranty lasts: {_long(e.value)}"
+
+
+_RULES: Final[tuple[_Ruled, ...]] = (
+    _ending,
+    _transfer,
+    _only,
+    _first,
+    _rival,
+    _poach,
+    _made,
+    _audit,
+    _insured,
+    _warranty,
+    _lost,
+)
 
 
 def _long(value: object) -> str:
