@@ -737,9 +737,12 @@ def test_cost_grows_with_length_not_its_square():
     times = []
     for count in (4, 16):
         facts = copies(count)
-        start = time.perf_counter()
-        build_graph(facts)
-        times.append(time.perf_counter() - start)
+        runs = []
+        for _ in range(3):  # one run can be slow only because the machine is busy
+            start = time.process_time()
+            build_graph(facts)
+            runs.append(time.process_time() - start)
+        times.append(min(runs))
     assert times[1] < times[0] * 4 * 4  # four times the text; allow for noise and shared words
 
 
