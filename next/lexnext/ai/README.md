@@ -23,7 +23,7 @@ else:
 | Status | Meaning |
 |---|---|
 | `answered` | There is an answer, and every quote behind it is in the document |
-| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree. Read the quotes first |
+| `check_the_text` | There is an answer with genuine quotes, but the two checks of whether they support it disagree, or it quotes none of the facts that the library's own search picked (issue `no_fact_agrees`). Read the quotes first |
 | `left_blank` | The contract has a place for it that is still empty, such as "[insert date]". The quotes show where |
 | `not_found` | The model read all of the document and found nothing |
 | `not_found_in_part_read` | Nothing was found, but some of the document was not read |
@@ -114,7 +114,7 @@ An answer that quotes none of these facts counts for less. A firm one becomes `c
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
-5. **The figures in an answer are in its quotes.**
+5. **The figures in an answer are in its quotes.** Where the words of a statement clearly come from another sentence than the one the model named, the program quotes that one instead.
 6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
 
 `check=` takes another way to decide this, such as a small model made for it: any object with `check(claims)` that returns a `Verdict` for each. It must run on this machine.
