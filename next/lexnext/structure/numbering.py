@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
 from typing import Literal
 
-from .labels import number, readings
+from .labels import number, readings, repeats_a_word
 from .mentions import NOT_IDS, Mention
 
 type Range = tuple[int, int]
@@ -429,7 +429,7 @@ class _Collector:
     def _brackets(self) -> None:
         text = self.text
         for m in _BRACKET.finditer(text):
-            if self._cited(m.start(), inside=False):
+            if self._cited(m.start(), inside=False) or repeats_a_word(text, m.start()):
                 continue
             line = _line_start(text, m.start())
             if not line and re.search(
