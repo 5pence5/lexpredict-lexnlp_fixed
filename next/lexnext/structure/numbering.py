@@ -58,9 +58,10 @@ _PART = re.compile(
     r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
 )
 _NAMED = re.compile(
-    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
-    r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
-    r"|eight|nine|ten|eleven|twelve|thirteen"
+    r"(?<![\w-])(?:(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
+    r"|(?P<sign>§)[ \t\xa0]*(?=\d))"
+    r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)"
+    r"|(?i:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))"
     r"(?:\.(?=[A-Z][a-z]{2})|[.:]?(?![\w(]))"  # also "Section 4.Transfer"
 )
@@ -88,6 +89,7 @@ _INLINE_CLOSED = re.compile(
 _INLINE_DOTTED = re.compile(
     r"(?:(?<=[.:;]\s)|(?<=; or )|(?<=; and ))(?P<id>[a-h])\.(?=[ \xa0]{1,4}[A-Za-z][\w’']*[ ,])"
 )
+_OF_A_LAW = 100  # "§ 457.139" is a regulation and no clause of a contract
 _DOTTED_REACH = 4000  # characters from one such letter to the next
 # "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
@@ -325,15 +327,22 @@ class _Collector:
         last = 0
         for m in _NAMED.finditer(text):
             line = _line_start(text, m.start())
-            word = m["word"]
+            word = m["word"] or "section"
             value = number(m["id"] if not m["id"].islower() else "")
             if value is None or self._cited(m.start()):
                 continue
+            if m["sign"] and (
+                not (line and _blank_line(text, m.start())) or max(value) >= _OF_A_LAW
+            ):
+                continue  # in a sentence, where a line break may put it first, or of a law
             alone = line and re.match(r"[ \t\xa0]*(?:\r?\n|$)", text[m.end() : m.end() + 20])
             if not (
                 alone
                 or _opens_text(text, m.end())
-                or re.match(r"\s*[-–—:]", text[m.end() : m.end() + 4])
+                or re.match(
+                    r"\s*[-–—:]| \.[ \t]+[A-Z]|[ \t]+(?:19|20)\d\d [A-Z]",
+                    text[m.end() : m.end() + 12],
+                )
             ):
                 continue
             prior = _before(text, m.start())
@@ -714,6 +723,8 @@ class _Builder:
             )
         for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
             for node in nearest:
+                if len(n) == 1 and not mark.line and node.mark.word and len(node.number) > 1:
+                    continue  # "Section 2.05. Notes. 3. The Loans": 3 is not the next section
                 if fits(node.number, n):
                     self._add_decimal(mark, node)
                     return
@@ -1048,7 +1059,7 @@ def _open_list(runs: Sequence[_Node]) -> _Node | None:
 
 def _printed(mark: _Mark) -> str:
     """Return the number alone: "5.1" for "Section 5.1."."""
-    return mark.text.strip(".) ").split()[-1]
+    return mark.text.strip(".) ").split()[-1].lstrip("§")
 
 
 def _succeeds(old: tuple[int, ...], new: tuple[int, ...]) -> bool:
@@ -1397,7 +1408,7 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
             full = f"Article {mark.text.split()[-1]}"
         elif node.style == "decimal":
             label = mark.text.strip(".")
-            full = label.split()[-1]
+            full = label.split()[-1].lstrip("§")
         else:
             label = f"({mark.text})" if mark.kind == "bracket" else text[mark.start : mark.end]
             base = node.parent
