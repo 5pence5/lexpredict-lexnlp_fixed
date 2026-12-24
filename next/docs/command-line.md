@@ -16,3 +16,9 @@ Without installing, use `python -m lexnext`.
 - **Exit status** is 0 when all went well, 1 when some file could not be read or fully processed, and 2 for wrong arguments.
 
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
+
+## A spreadsheet of many contracts
+
+    python -m lexnext.portfolio contracts/ -o contracts.xlsx
+
+This gives one row for each contract, the words behind each value, and a calendar file of coming dates. See [its guide](../lexnext/portfolio/README.md).

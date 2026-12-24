@@ -1,0 +1,57 @@
+"""Invented contracts, and readers that misbehave on purpose."""
+
+from __future__ import annotations
+
+import os
+import time
+from pathlib import Path
+
+from lexnext.portfolio import Cell, KeyDate, Row, Source
+
+SUPPLY = """SUPPLY AGREEMENT
+
+This Agreement is made on 1 May 2026 between Northwind Tools Ltd (the "Supplier") and \
+Beta Ltd (the "Buyer").
+
+1. Delivery. The Supplier shall deliver the goods by 30 June 2027.
+
+2. Price. The Buyer shall pay a fee of £20,000 per month. The Buyer shall pay each invoice \
+within 30 days of receipt.
+
+3. Ending. Either party may terminate this Agreement at any time without cause on 60 days' \
+written notice to the other party.
+
+4. Liability. The total liability of the Supplier under this Agreement shall not exceed £500,000.
+"""
+
+LEASE = """LEASE
+
+This Lease is made on 3 March 2025 between Harbour Estates LLC (the "Landlord") and \
+Quill Books Inc. (the "Tenant").
+
+1. Rent. The Tenant shall pay rent of $4,000 per month.
+
+2. Default. The Landlord may terminate this Lease if the Tenant fails to pay the rent.
+"""
+
+
+def row(file: str = "a.txt", **more: object) -> Row:
+    """A small row that was read without trouble."""
+    source = Source(3, 14, "made on 1 May 2026", "1.2", 4)
+    cells = {
+        "parties": Cell("Northwind Tools Ltd; Beta Ltd", "found", (), (source,)),
+        "date": Cell("1 May 2026", "found", (), (source,), "2026-05-01"),
+        "largest": Cell("20,000", "check", ("two currencies",), (source,), None, "20000"),
+    }
+    dates = (KeyDate("Due: by 30 June 2027", "2027-06-30", True, (), source),)
+    return Row(file, "read", **{"cells": cells, "dates": dates, **more})  # type: ignore[arg-type]
+
+
+def misbehave(path: str | Path, name: str, *, locale: str = "en") -> Row:
+    """Stand in for the reader: crash, hang or answer, as the file name says."""
+    base = Path(name).name
+    if base.startswith("crash"):
+        os._exit(3)
+    if base.startswith("slow"):
+        time.sleep(600)
+    return Row(name, "read", problems=(locale,))

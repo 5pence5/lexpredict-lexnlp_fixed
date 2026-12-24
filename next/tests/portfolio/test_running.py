@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from lexnext.portfolio import Listed, read_contracts, read_file
+from lexnext.portfolio.__main__ import main
+from lexnext.portfolio.running import _Pool
+
+from .samples import LEASE, SUPPLY, misbehave
+
+
+def test_one_contract_from_words_to_cells(tmp_path: Path) -> None:
+    path = tmp_path / "supply.txt"
+    path.write_text(SUPPLY, encoding="utf-8")
+    row = read_file(path, "supply.txt", locale="en-GB")
+    assert row.status == "read"
+    assert row.cell("parties").shown == "Northwind Tools Ltd (Supplier); Beta Ltd (Buyer)"
+    assert row.cell("date").day == "2026-05-01"
+    assert row.cell("exit").shown == "Either party, 60 days' notice"
+    assert row.cell("payment").shown == "30 days of receipt"
+    assert row.cell("cap").shown == "GBP 500,000"
+    assert row.cell("largest").number == "20000"
+    assert row.cell("currency").shown == "GBP"
+    assert [d.day for d in row.dates] == ["2027-06-30"]
+    for cell in row.cells.values():
+        for source in cell.sources:
+            assert " ".join(SUPPLY[source.start : source.end].split()) == source.quote
+
+
+def test_a_right_that_needs_a_reason_is_not_a_free_exit(tmp_path: Path) -> None:
+    path = tmp_path / "lease.txt"
+    path.write_text(LEASE, encoding="utf-8")
+    assert read_file(path, "lease.txt", locale="en-US").cell("exit").state == "none"
+
+
+@pytest.mark.parametrize(
+    ("content", "said"),
+    [
+        (b"", "no text"),
+        (b"caf\xe9 \xff", "UTF-8"),
+        (
+            b"Der Vertrag wird zwischen den Parteien geschlossen und tritt mit der "
+            b"Unterzeichnung in Kraft. Die Laufzeit ist nicht auf eine Zeit begrenzt.",
+            "another language",
+        ),
+    ],
+)
+def test_what_cannot_be_read_says_why(tmp_path: Path, content: bytes, said: str) -> None:
+    path = tmp_path / "x.txt"
+    path.write_bytes(content)
+    row = read_file(path, "x.txt")
+    assert row.status == "failed"
+    assert said in row.problems[0]
+
+
+def test_a_folder_with_broken_files_and_a_second_run(tmp_path: Path) -> None:
+    box = tmp_path / "box"
+    box.mkdir()
+    (box / "a.txt").write_text(SUPPLY, encoding="utf-8")
+    (box / "b.txt").write_text(LEASE, encoding="utf-8")
+    (box / "copy.txt").write_text(SUPPLY, encoding="utf-8")
+    (box / "broken.docx").write_bytes(b"PK\x03\x04 not a zip")
+    journal = tmp_path / "p.jsonl"
+    told: list[int] = []
+    first = read_contracts(
+        [box], locale="en-GB", workers=2, journal=journal, on_progress=lambda p: told.append(p.done)
+    )
+    assert told == [1, 2, 3, 4]
+    assert [(r.file, r.status) for r in first.rows] == [
+        ("a.txt", "read"),
+        ("b.txt", "read"),
+        ("broken.docx", "failed"),
+        ("copy.txt", "read"),
+    ]
+    assert first.rows[3].same_as == "a.txt"
+    assert first.read_now == 2
+
+    (box / "a.txt").rename(box / "renamed.txt")
+    (box / "b.txt").write_text(LEASE + "\n3. Pets. No pets.\n", encoding="utf-8")
+    second = read_contracts([box], locale="en-GB", workers=1, journal=journal)
+    assert second.read_now == 1  # only the one that changed
+    assert {r.file: r.cell("cap").shown for r in second.rows}["renamed.txt"] == "GBP 500,000"
+
+
+def test_crashes_and_endless_files_cost_only_themselves() -> None:
+    names = ["crash.txt", "good1.txt", "slow.txt", "good2.txt", "good3.txt"]
+    files = [(i, Listed(Path(name), name)) for i, name in enumerate(names)]
+    pool = _Pool(2, 3.0, "en-GB", misbehave)
+    answers = dict(pool.run(files))
+    assert sorted(answers) == [0, 1, 2, 3, 4]
+    assert [answers[i].row.status for i in range(5)] == ["failed", "read", "failed", "read", "read"]
+    assert answers[0].crashed
+    assert "longer than 3 seconds" in answers[2].row.problems[0]
+    assert answers[1].row.problems == ("en-GB",)
+
+
+def test_wrong_arguments_are_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="English"):
+        read_contracts([tmp_path], locale="de")
+    with pytest.raises(ValueError, match="workers"):
+        read_contracts([tmp_path], workers=0)
+    with pytest.raises(ValueError, match="timeout"):
+        read_contracts([tmp_path], timeout=float("nan"))
+
+
+def test_the_command_writes_a_workbook_and_a_calendar(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    box = tmp_path / "box"
+    box.mkdir()
+    (box / "a.txt").write_text(SUPPLY, encoding="utf-8")
+    out = tmp_path / "deals.xlsx"
+    order = [str(box), "-o", str(out), "-l", "en-GB", "-w", "1", "--today", "2026-12-24"]
+    assert main(order) == 0
+    assert capsys.readouterr().out.startswith("1 of 1 files read\n")
+    assert out.read_bytes().startswith(b"PK")
+    assert b"DTSTART;VALUE=DATE:20270630" in (tmp_path / "deals.ics").read_bytes()
+    assert main(order) == 0
+    assert "1 of them in an earlier run" in capsys.readouterr().out
+    (box / "old.doc").write_bytes(b"x")
+    assert main(order) == 1
+    assert "not read: old.doc" in capsys.readouterr().err
+
+
+def test_the_command_leaves_a_file_of_somebody_else_alone(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "box").mkdir()
+    notes = tmp_path / "out.progress.jsonl"
+    notes.write_text("my notes\n")
+    assert main([str(tmp_path / "box"), "-o", str(tmp_path / "out.xlsx")]) == 2
+    assert "left alone" in capsys.readouterr().err
+    assert notes.read_text() == "my notes\n"

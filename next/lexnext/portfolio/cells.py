@@ -1,0 +1,218 @@
+# SPDX-License-Identifier: MIT
+"""What one contract gives: a cell for each column, each with the words it rests on.
+
+Everything here turns into plain JSON and back, because finished rows are saved while a
+long run is still going.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field, fields
+from datetime import date
+from typing import Any, Final, Literal
+
+type State = Literal["found", "check", "blank", "none"]
+"""``found``; ``check``: found, with a doubt; ``blank``: left open in the text; ``none``."""
+type RowStatus = Literal["read", "partly", "failed"]
+
+STATES: Final[dict[State, str]] = {
+    "found": "found",
+    "check": "check this",
+    "blank": "left blank in the contract",
+    "none": "not found",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class Column:
+    """One question that is asked of every contract."""
+
+    key: str
+    title: str
+    width: int
+    about: str
+    """One sentence for the page that explains the columns."""
+
+
+COLUMNS: Final = (
+    Column("title", "Contract", 34, "The name the document gives itself."),
+    Column("parties", "Parties", 44, "Who makes the contract, with the short name it gives them."),
+    Column("date", "Date", 13, "The day the contract is made or dated."),
+    Column("start", "Starts", 13, "The day it takes effect."),
+    Column("end", "Ends", 15, "The last day of the current or first term."),
+    Column("renewal", "Renewal", 30, "Whether and for how long it is renewed."),
+    Column("notice", "Notice to stop renewal", 24, "How long before the end notice must be given."),
+    Column("exit", "Ending it without a reason", 32, "Who may end it early, and the notice."),
+    Column("law", "Governing law", 22, "The law that governs the contract."),
+    Column("payment", "Time to pay", 34, "When invoices or fees must be paid."),
+    Column("cap", "Limit on liability", 34, "The most a party can have to pay."),
+    Column("largest", "Largest amount", 17, "The largest sum of money, leaving out insurance."),
+    Column("currency", "Currency", 10, "The currency of the largest amount."),
+    Column("amounts", "Main amounts", 40, "The largest sums, each with what it seems to be for."),
+)
+COLUMN_KEYS: Final = tuple(column.key for column in COLUMNS)
+
+
+@dataclass(frozen=True, slots=True)
+class Source:
+    """The words of the contract that a value rests on."""
+
+    start: int
+    end: int
+    quote: str
+    """The literal text from ``start`` to ``end``, with single spaces."""
+    clause: str | None = None
+    page: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Cell:
+    """One value for one contract."""
+
+    shown: str = ""
+    """The value in words. Empty when nothing was found."""
+    state: State = "none"
+    why: tuple[str, ...] = ()
+    """What to check, or why there is no value."""
+    sources: tuple[Source, ...] = ()
+    day: str | None = None
+    """The value as an ISO date, when it is one."""
+    number: str | None = None
+    """The value as an exact decimal, when it is one."""
+
+
+@dataclass(frozen=True, slots=True)
+class KeyDate:
+    """A day on which something ends, falls due or must be decided."""
+
+    what: str
+    day: str
+    certain: bool
+    why: tuple[str, ...] = ()
+    source: Source | None = None
+    repeats: int | None = None
+    """It comes back after this many months, because the contract renews itself."""
+
+
+@dataclass(frozen=True, slots=True)
+class Row:
+    """Everything read from one file."""
+
+    file: str
+    """The path below the folder that was read, with forward slashes."""
+    status: RowStatus
+    cells: Mapping[str, Cell] = field(default_factory=dict)
+    dates: tuple[KeyDate, ...] = ()
+    problems: tuple[str, ...] = ()
+    """What went wrong, or what may be missing."""
+    same_as: str | None = None
+    """An earlier file with exactly the same content."""
+
+    def cell(self, key: str) -> Cell:
+        """Return the cell of a column, which is empty for a file that was not read."""
+        return self.cells.get(key, _EMPTY)
+
+    @property
+    def to_check(self) -> int:
+        """How many cells carry a doubt."""
+        return sum(cell.state in ("check", "blank") for cell in self.cells.values())
+
+
+_EMPTY: Final = Cell()
+
+
+def row_to_json(row: Row) -> dict[str, Any]:
+    """Return a row as plain JSON values. Empty fields are left out."""
+    return {
+        "file": row.file,
+        "status": row.status,
+        "cells": {key: _pack(cell) for key, cell in row.cells.items()},
+        "dates": [_pack(item) for item in row.dates],
+        "problems": list(row.problems),
+        "same_as": row.same_as,
+    }
+
+
+def row_from_json(data: Mapping[str, Any]) -> Row:
+    """Read a row back. Raises ``ValueError``, ``KeyError`` or ``TypeError`` for anything else."""
+    if data["status"] not in ("read", "partly", "failed"):
+        raise ValueError("unknown status")
+    return Row(
+        file=_text(data["file"]),
+        status=data["status"],
+        cells={key: _cell(value) for key, value in data["cells"].items()},
+        dates=tuple(_key_date(value) for value in data["dates"]),
+        problems=tuple(map(_text, data["problems"])),
+        same_as=data["same_as"],
+    )
+
+
+def _pack(item: Cell | KeyDate | Source) -> dict[str, Any]:
+    packed: dict[str, Any] = {}
+    for entry in fields(item):
+        value = getattr(item, entry.name)
+        if isinstance(value, Source):
+            value = _pack(value)
+        elif isinstance(value, tuple):
+            value = [_pack(v) if isinstance(v, Source) else v for v in value]
+        if value not in (None, "", []):
+            packed[entry.name] = value
+    return packed
+
+
+def _text(value: object) -> str:
+    if not isinstance(value, str):
+        raise TypeError("expected text")
+    return value
+
+
+def _source(data: Mapping[str, Any]) -> Source:
+    return Source(
+        int(data["start"]) if "start" in data else 0,
+        int(data["end"]),
+        _text(data.get("quote", "")),
+        data.get("clause"),
+        data.get("page"),
+    )
+
+
+def _cell(data: Mapping[str, Any]) -> Cell:
+    if data["state"] not in STATES:
+        raise ValueError("unknown state")
+    return Cell(
+        shown=_text(data.get("shown", "")),
+        state=data["state"],
+        why=tuple(map(_text, data.get("why", ()))),
+        sources=tuple(map(_source, data.get("sources", ()))),
+        day=data.get("day"),
+        number=data.get("number"),
+    )
+
+
+def _key_date(data: Mapping[str, Any]) -> KeyDate:
+    date.fromisoformat(data["day"])
+    return KeyDate(
+        what=_text(data["what"]),
+        day=data["day"],
+        certain=bool(data.get("certain", False)),
+        why=tuple(map(_text, data.get("why", ()))),
+        source=_source(data["source"]) if "source" in data else None,
+        repeats=data.get("repeats"),
+    )
+
+
+__all__ = [
+    "COLUMNS",
+    "COLUMN_KEYS",
+    "STATES",
+    "Cell",
+    "Column",
+    "KeyDate",
+    "Row",
+    "RowStatus",
+    "Source",
+    "State",
+    "row_from_json",
+    "row_to_json",
+]

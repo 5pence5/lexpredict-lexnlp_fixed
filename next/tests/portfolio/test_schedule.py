@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+from datetime import UTC, date, datetime
+
+import pytest
+
+from lexnext.portfolio import KeyDate, Source, calendar_file, events
+
+from .samples import row
+
+TODAY = date(2026, 12, 24)
+MADE = datetime(2026, 12, 24, 9, tzinfo=UTC)
+
+
+def unfolded(data: bytes) -> list[str]:
+    assert all(len(line) <= 75 for line in data.split(b"\r\n"))
+    return data.decode().replace("\r\n ", "").split("\r\n")
+
+
+def test_past_days_stay_out_of_the_calendar() -> None:
+    past = KeyDate("Due: long ago", "2020-01-31", True)
+    found = events([row(dates=(past, *row().dates))], TODAY)
+    assert [e.day for e in found] == [date(2020, 1, 31), date(2027, 6, 30)]
+    lines = unfolded(calendar_file(found, TODAY, made=MADE))
+    assert lines.count("BEGIN:VEVENT") == 1
+    assert "DTSTART;VALUE=DATE:20270630" in lines
+    assert "DTEND;VALUE=DATE:20270701" in lines
+    assert [line for line in lines if line.startswith("TRIGGER")] == [
+        "TRIGGER:-P30D",
+        "TRIGGER:-P7D",
+    ]
+
+
+def test_a_reminder_that_would_be_late_is_left_out() -> None:
+    soon = KeyDate("Ends", "2027-01-05", True)
+    lines = unfolded(calendar_file(events([row(dates=(soon,))], TODAY), TODAY, made=MADE))
+    assert [line for line in lines if line.startswith("TRIGGER")] == ["TRIGGER:-P7D"]
+
+
+def test_a_contract_that_renews_itself_moves_on_and_is_doubtful() -> None:
+    ends = KeyDate("Ends", "2024-02-29", True, repeats=12)
+    (event,) = events([row(dates=(ends,))], TODAY)
+    assert event.day == date(2027, 2, 28)
+    assert not event.certain
+    assert "3 times" in event.why[0]
+    assert "SUMMARY:CHECK: Ends" in calendar_file([event], TODAY, made=MADE).decode()
+
+
+def test_contract_text_cannot_add_lines_to_the_calendar() -> None:
+    quote = "x\r\nEND:VEVENT\nBEGIN:VALARM; a, b \\ c\u2028d " + "\u00e9" * 100
+    item = KeyDate("Due\nATTACH:http://x", "2027-06-30", True, (), Source(0, 9, quote))
+    lines = unfolded(
+        calendar_file(events([row(dates=(item,))], TODAY), TODAY, remind=(), made=MADE)
+    )
+    assert lines.count("END:VEVENT") == 1
+    assert not any(line.startswith(("ATTACH", "BEGIN:VALARM")) for line in lines)
+    (notes,) = [line for line in lines if line.startswith("DESCRIPTION")]
+    assert "a\\, b \\\\ c d" in notes
+
+
+def test_names_stay_the_same_and_copies_count_once() -> None:
+    first = events([row(), row("copy.txt", same_as="a.txt")], TODAY)
+    assert len(first) == 1
+    assert first[0].uid == events([row()], date(2027, 1, 1))[0].uid
+
+
+def test_reminders_after_the_event_are_refused() -> None:
+    with pytest.raises(ValueError, match="before"):
+        calendar_file([], TODAY, remind=(-1,))

@@ -1,0 +1,67 @@
+# A folder of contracts in one spreadsheet
+
+    python -m lexnext.portfolio contracts/ -o contracts.xlsx -l en-GB
+
+This reads every Word, PDF and text file below `contracts/` and writes:
+
+- `contracts.xlsx`, with one row for each contract
+- `contracts.ics`, a calendar file with the days still to come, which Outlook, Google Calendar and Apple Calendar can open
+- `contracts.progress.jsonl`, which remembers finished contracts
+
+Nothing leaves the computer. PDF files need `pip install 'lexnext[pdf]'`, and scans need `lexnext[ocr]`. Only English contracts are read.
+
+Give the country with `-l` when you know it. It decides whether 03/04/2026 is 3 April and which dollar "$" is.
+
+## The workbook
+
+| Page | What it holds |
+| --- | --- |
+| Contracts | One row for each file. Click a value to see the words it comes from |
+| Dates | Every day on which something falls due, the next one first |
+| Sources | The sentence behind each value, with clause and page |
+| Problems | Files that were not read, or only in part, and why |
+| About | What the colours and columns mean |
+
+A yellow cell holds a value to check, and the page Sources says why. A blue one is left blank in the contract. "Not found" means that the program did not find it. The contract may still say it.
+
+`-o contracts.csv` writes a CSV file instead, with the state and the quote beside each value.
+
+## Long runs
+
+- **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
+- **Broken files.** A file that is damaged, crashes the reader or takes longer than `--timeout` (900 seconds) gets a row that says so. The others go on.
+- **Speed.** Every processor core is used. `-w 2` uses two.
+- **Copies.** Files with exactly the same content are read once, and their dates are listed once.
+- **Your changes.** A workbook that you saved in Excel is not replaced. The new one is called `contracts (2).xlsx`. CSV files are never replaced.
+
+The workbook and the progress file hold passages of the contracts. Keep them where the contracts may be kept.
+
+Text from a contract can never run as a formula. In the workbook it is stored as text. In a CSV file, a cell that starts like a formula gets an apostrophe in front.
+
+## From Python
+
+<!-- no-run: needs a folder of contracts -->
+```python
+from datetime import date
+from pathlib import Path
+
+from lexnext.portfolio import calendar_file, events, read_contracts, to_workbook
+
+if __name__ == "__main__":  # the processes need this guard
+    today = date.today()
+    found = read_contracts(["contracts/"], locale="en-GB", journal="contracts.progress.jsonl")
+    for row in found.rows:
+        print(row.file, row.cell("parties").shown, row.cell("law").state)
+    Path("contracts.xlsx").write_bytes(to_workbook(found, today))
+    Path("contracts.ics").write_bytes(calendar_file(events(found.rows, today), today))
+```
+
+## How good it is
+
+The column "Ending it without a reason" was tested once on 110 CUAD contracts that its rules were not tuned on, against the answers of the people who marked them. It found the right in 36 of the 38 contracts that have one. It also named one in 13 of the 72 where nobody marked any. The other columns come from the extractors, whose guides give their scores.
+
+## What it does not do
+
+- It reads each file by itself. An amendment gets its own row and does not change the row of its contract.
+- "Time to pay" and "Main amounts" choose among many candidates. Look at the quote before you rely on them.
+- Dates that depend on something else, such as "30 days after delivery", are not in the calendar.
