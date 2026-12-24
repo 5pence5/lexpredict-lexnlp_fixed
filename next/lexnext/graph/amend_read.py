@@ -1288,6 +1288,38 @@ _CLAUSE_WORDS = re.compile(
     r"|foregoing|same|agreement|parts?|items?|is|are|be|to|by|hereby|references?|term)\b",
     re.IGNORECASE,
 )
+_WHICH_ONE = re.compile(
+    r"(?i)\b(?:first|second|third|fourth|last|final|\d(?:st|nd|rd|th))\s+"
+    r"(?:\w+\s+)?(?:instance|occurrence|reference|appearance|time|place|use|mention|line)s?\b"
+    r"|\bother\s+than\b|\bexcept\b|\bonly\b"
+)
+_STRETCH = re.compile(
+    r"(?i)\b(?:before|after|from|between|beginning|starting|ending|through|until|following|preceding"
+    r"|everything|heading|definitions?)\b[^.;]{0,40}$"
+)
+_TAKES = re.compile(r"(?i)\b(?:replac|delet|strik|remov|chang|amend)\w*\b[^.;]{0,80}$")
+_GIVES = re.compile(
+    r"(?i)(?:\bwith|\bby|\binserting|\bsubstituting|\badding|\bto|\binsert|\bsubstitute)\s+"
+    r"(?:(?:therefor|in\s+(?:lieu|place)\s+thereof|in\s+its\s+place)\s*,?\s+)?"
+    r"(?:(?:a|an|the|new|following)\s+){0,3}(?:(?:references?|phrase|words?|text|term|amount|date"
+    r"|number|figure|language)\s+)?(?:to\s+)?$"
+)
+_PUTS = re.compile(r"(?i)\b(?:insert|add)(?:ing|ed|s)?\b[^.;]{0,60}$")
+_BESIDE_WORDS = re.compile(
+    r"(?i)\W*(?:(?:immediately|directly)\s+)?(?P<side>after|before|following|preceding|prior\s+to)\s+"
+    r"(?:(?:the|each|every|any|instances?|occurrences?|references?|words?|phrase|text|term|of|to"
+    r"|where|it|appears?)\s+){0,6}"
+)
+_UNIT_OF_TERM = re.compile(
+    rf"(?i)\b(?P<verb>delet|replac|strik|remov|amend|restat)\w*\s+(?:and\s+restating\s+)?the\s+"
+    rf"(?P<unit>(?:(?:{_NTH})\s+(?:sentence|paragraph))|(?:pricing\s+|rate\s+)?(?:grid|table|chart)"
+    r"|proviso)\s+(?:(?:appearing|contained|set\s+forth|included)\s+)?"
+    r"(?:(?:of|in|at\s+the\s+end\s+of)\s+(?:the|said|such|that)\s+definition|there(?:in|of))\b"
+)
+_BESIDE_TABLE = re.compile(  # "the language prior to the table is amended"
+    r"(?i)\b(?:language|text|words?|wording|provisions?)\s+(?:\w+\s+)?(?:prior\s+to|preceding|before|after"
+    r"|following|above|below|under)\s+(?:the\s+|such\s+)?(?:\w+\s+)?(?:table|grid|chart|list|proviso)\b"
+)
 _PIECE_GOES = re.compile(
     # "The lead-in clause to Section 8(a)", "by deleting the schedule therein"
     r"(?i)\b(?:lead-?\s?in|introductory|opening)\s+(?:\w+\s+)?(?:to|of|in)\b"
@@ -2710,9 +2742,10 @@ class _Reader:
         quoted = [q for role in roles.values() for q in role]
         found = self._decide(scene, kinds, roles, verbs, run, fresh, position)
         in_part = bool(scene.unit or _IN_DEFINITION.search(words))
+        beside = scene.unit and _BESIDE_TABLE.search(words)
         found = [
             _unsure(i, "unclear_change")
-            if _too_much(i, in_part=in_part) or self._term_alone(i)
+            if _too_much(i, in_part=in_part) or self._term_alone(i) or (beside and i.unit)
             else i
             for i in found
         ]
@@ -2720,10 +2753,69 @@ class _Reader:
             found = [_unsure(i, "other_document") for i in found]
         elif self.vague or self._unclear(a, b, kinds, roles, run) or self._left_over(quoted, found):
             found = [_unsure(i, "unclear_change") for i in found]
+        if all(i.op == "other" and i.rule == "unclear_change" for i in found):
+            found = self._two_quotes(scene) or self._part_of_definition(scene) or found
         outer = subject or self.outer or labels
         if found and explicit and self.context is None:
             self.context = (outer, len(self.stack))
         return found, resume if found else b, outer
+
+    def _two_quotes(self, s: _Scene) -> list[Instruction]:
+        """Read a change that is clear from the words around its only two quotations.
+
+        `replacing the reference to "A" in clause (ii) with "B"` and
+        `inserting "A" after the instance of "B"`.
+        """
+        quotes = [q for q in self._quotes_between(s.start, s.end) if q.end <= s.end]
+        if len(quotes) != 2 or not s.labels or len(s.labels) > 1:
+            return []
+        one, two = quotes
+        lead = self.m[max(s.start, one.start - 90) : one.start]
+        between = self.m[one.end : two.start]
+        after = self.m[two.end : s.end]
+        if _WHICH_ONE.search(lead + between + after) or _TERM_BEFORE.search(lead):
+            return []
+        if _STRETCH.search(lead) or _WHOLE_GOES.match(after):
+            return []  # "all words before X", "the words from X to Y"
+        s.unit = None
+        if _TAKES.search(lead) and _GIVES.search(between) and not _BESIDE_WORDS.search(after):
+            made = replace(s.make("replace_text", "two_quotes", 0.8, s.labels[0]), old=one.inner)
+            return [replace(made, new=two.inner, anchor=None)]
+        beside = _BESIDE_WORDS.fullmatch(between)
+        if _PUTS.search(lead) and beside:
+            side = "after" if beside["side"].lower() in {"after", "following"} else "before"
+            made = replace(s.make("insert_text", "two_quotes", 0.8, s.labels[0]), old=None)
+            return [
+                replace(made, new=one.inner, anchor=two.inner, position=f"{side} text", unit=None)
+            ]
+        return []
+
+    def _part_of_definition(self, s: _Scene) -> list[Instruction]:
+        """Read "deleting the last sentence of said definition and inserting the following"."""
+        said = _UNIT_OF_TERM.search(self.m, s.start, s.end)
+        name = next(
+            (
+                q
+                for q in self._quotes_between(s.start, s.end)
+                if _TERM_BEFORE.search(self.m[max(s.start, q.start - 60) : q.start])
+            ),
+            None,
+        )
+        if said is None or name is None or s.attached:
+            return []
+        gone = said["verb"].lower().startswith(("delet", "strik", "remov"))
+        if s.new is None and not (gone and not re.search(r"(?i)\binsert|\breplac|\badd", s.words)):
+            return []
+        made = s.make("replace_text" if s.new else "delete_text", "part_of_definition", 0.75, None)
+        return [
+            replace(
+                made,
+                target=s.labels[0] if s.labels else None,
+                term=_term(self.text, name),
+                unit=_plain(said["unit"]),
+                old=None,
+            )
+        ]
 
     def _term_alone(self, i: Instruction) -> bool:
         """Tell whether the wording of a new definition is only the term, cut off too early."""
@@ -2999,7 +3091,7 @@ class _Reader:
 
     def _redefined(self, s: _Scene, terms: list[str]) -> list[Instruction]:
         """Replace the definitions of the terms that are named."""
-        if _PART_OF_TERM.search(s.words):
+        if _PART_OF_TERM.search(s.words) or _UNIT_OF_TERM.search(s.words):
             return s.other("unclear_change")  # "the table in the definition of X"
         target = s.labels[0] if s.labels else None
         defined = list(self._definitions(s.new, loose=True)) if s.new else []

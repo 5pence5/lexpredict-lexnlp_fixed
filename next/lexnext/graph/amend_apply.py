@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any, Literal
 
+from .amend_ask import Helper, Puzzle
 from .amend_find import in_contents, numbered, part
 from .amend_read import Amendment, Instruction, Op, dates_in, labels_in, normal_label
 from .facts import Clause, Fact, Facts, Party, Range, Reference, Term
@@ -569,10 +570,22 @@ _NTH_UNIT = re.compile(rf"\b(?:{'|'.join(_NTH)})\b")
 def _unit(work: _Work, m: _Mark, unit: str) -> Range:
     """Find a sentence or paragraph named by its place, such as "last sentence"."""
     unit = unit.removeprefix("the ")
+    unit = re.sub(r"^(?:second|next) to (?:the )?last\b", "penultimate", unit)
     found = re.fullmatch(r"(\w+)(?: full| complete)? (sentence|paragraph)", unit)
     if found is None or found[1] not in _NTH:
         if unit in {"proviso", "only proviso"}:
             return _proviso(work.text, m)
+        if several := re.fullmatch(r"(first|last) (two|three|four) sentences", unit):
+            ends = "first", {"two": "second", "three": "third", "four": "fourth"}[several[2]]
+            if several[1] == "last":
+                if several[2] != "two":
+                    raise _NotApplied("not_mechanical", f"It changes the {unit} of the clause")
+                ends = "penultimate", "last"
+            return _unit(work, m, f"{ends[0]} sentence")[0], _unit(work, m, f"{ends[1]} sentence")[
+                1
+            ]
+        if unit.endswith(("table", "grid", "chart")):
+            return _table(work.text, m)
         raise _NotApplied("not_mechanical", f"It changes the {unit} of the clause")
     text = work.text
     n = _NTH[found[1]]
@@ -597,6 +610,8 @@ def _unit(work: _Work, m: _Mark, unit: str) -> Range:
         sentences = sentences[1:]
     if not -len(sentences) <= n < len(sentences):
         raise _NotApplied("old_wording_not_found", f"The clause has no {unit}")
+    if n < 0 and len(sentences) == 1:
+        raise _NotApplied("place_unclear", f"The clause has only one sentence, so no {unit}")
     if below and not _STOP.match(text, sentences[n][1] - 1):
         raise _NotApplied("place_unclear", f"The {unit} of the clause runs on into its sub-clauses")
     return sentences[n]
@@ -648,6 +663,17 @@ def _paragraph(text: str, m: _Mark, n: int, unit: str, below: Sequence[_Mark]) -
     if len(spans) == 1:
         raise _NotApplied("place_unclear", "The clause has only one paragraph")
     return chosen
+
+
+def _table(text: str, m: _Mark) -> Range:
+    """Find the only table of a clause: lines with cells one after the other."""
+    runs = [g.span() for g in _ROWS.finditer(text, m.start, m.end)]
+    if len(runs) != 1:
+        raise _NotApplied("place_unclear", f"The clause has {len(runs) or 'no'} tables")
+    return _tight(text, *runs[0])
+
+
+_ROWS = re.compile(r"(?:^|(?<=\n))[^\n\t]*\t[^\n]*(?:\n[^\n\t]*\t[^\n]*)+")
 
 
 def _proviso(text: str, m: _Mark) -> Range:
@@ -790,6 +816,9 @@ class _Applier:
                     "wording_elsewhere", "The whole contract as amended is in an attachment"
                 )
             return self._marked_copy(i) if i.rule == "marked_copy" else [self._restate(i)]
+        item = self._item_named(i)
+        if item is not None:
+            return [self._item_of_definition(i, item)]
         if i.op == "other":
             raise _NotApplied(
                 "other_document" if i.rule == "other_document" else "not_mechanical",
@@ -813,6 +842,66 @@ class _Applier:
         if i.op == "add_definition":
             return [self._add_definition(i)]
         return [self._insert_text(i)]
+
+    # -- instructions that the rules cannot follow --------------------------
+
+    def ask(self, i: Instruction, why: _NotApplied, helper: Helper) -> _Done | None:
+        """Let a model point at the words that change, and change them if that is sure."""
+        if why.code not in _MAY_ASK or i.rule in _NEVER_ASK:
+            return None
+        if i.old is not None and why.code == "old_wording_not_found":
+            return None  # the words are not there, whoever looks for them
+        text = self.facts.text
+        start = i.range[0]
+        used = max(i.range[1], i.new[1] if i.new else 0)
+        later = [x.range[0] for x in self.amendment.instructions if x.range[0] >= used]
+        stop = min([start + _TO_READ, self.amendment.range[1], *later])
+        if i.new:
+            stop = max(stop, i.new[1])
+        if not _ORDERS.search(text[start : i.range[1]][:_LONG_ORDER]):
+            return None
+        place = self._place_to_show(i)
+        if place is None:
+            return None
+        (low, high), m = place
+        shown = self.work.text[low:high]
+        puzzle = Puzzle(
+            amendment=text[start:stop],
+            clause=shown,
+            label=i.term or i.target or "",
+            new=(i.new[0] - start, i.new[1] - start) if i.new and i.new[0] >= start else None,
+        )
+        found = helper(puzzle)
+        if found is None:
+            return None
+        a, b = low + found.old[0], low + found.old[1]
+        new = (found.new[0] + start, found.new[1] + start) if found.new else None
+        before = after = ""
+        if found.kind == "delete":
+            a, b = _with_space(self.work.text, a, b)
+        elif found.kind == "insert" and new:
+            before = "" if text[new[0]] in ",;.:)" else " "
+        done = self._put(a, b, new, self._around(max(a - 1, 0)) if a == b else None, before, after)
+        done.clause = m or self._around(a)
+        done.notes.append("A language model found these words, so compare them with the amendment")
+        return done
+
+    def _place_to_show(self, i: Instruction) -> tuple[Range, _Mark | None] | None:
+        """Return the clause or definition that an instruction speaks of."""
+        m: _Mark | None = None
+        label = i.target or ""
+        while label:
+            with contextlib.suppress(_NotApplied):
+                m = _clause(self.work, label)
+                break
+            shorter = re.sub(r"\([^()]*\)$", "", label)
+            if shorter == label:
+                break
+            label = shorter
+        if i.term:
+            with contextlib.suppress(_NotApplied):
+                return _definition(self.work, i.term, m), m
+        return (_tight(self.work.text, m.start, m.end), m) if m else None
 
     # -- pieces ------------------------------------------------------------
 
@@ -1177,6 +1266,8 @@ class _Applier:
             spots, loose = self._all_old(i, m)
             if len(spots) > 1 and not i.everywhere:
                 self._old(i, m)
+        elif i.term is not None and i.rule == "part_of_definition" and i.unit:
+            spots = [_unit(self.work, _Mark(*_definition(self.work, i.term, m)), i.unit)]
         elif i.term is not None:
             spots = [_definition(self.work, i.term, m)]
         elif i.rule == "end_mark" and m is not None:
@@ -1326,10 +1417,22 @@ class _Applier:
         self.work.terms.append(_Mark(done.spot.start, done.spot.end, term=i.term))
         return done
 
+    def _item_named(self, i: Instruction) -> str | None:
+        """Read "clause (b) of the definition of X is replaced", if the wording is that clause."""
+        if not i.term or not i.new or i.op not in {"other", "replace_clause", "replace_definition"}:
+            return None
+        if i.op == "other" and i.rule != "unclear_change":
+            return None
+        opens = re.match(r"\s*\((\w{1,5})\)\s", self._new(i))
+        said = self.facts.text[i.range[0] : min(i.range[1], i.new[0])]
+        named = _ITEM_OF_TERM.findall(said)
+        same = opens is not None and [x or y for x, y in named] == [opens[1]]
+        return opens[1] if opens and same and _WHOLE_ITEM.search(said) else None
+
     def _item_of_definition(self, i: Instruction, value: str) -> _Done:
         """Replace clause (b) of a definition, which the outline gives to the whole list."""
-        assert i.new is not None and i.term is not None and i.target is not None  # noqa: S101, PT018
-        above = i.target.removesuffix(f"({value})")
+        assert i.new is not None and i.term is not None  # noqa: S101, PT018
+        above = (i.target or "").removesuffix(f"({value})")
         m, elsewhere = self._holder(dataclasses.replace(i, target=above or None))
         low, high = _definition(self.work, i.term, m)
         at = part(self.work.text, low, high, value)
@@ -1649,6 +1752,32 @@ _ENOUGH_WORDS = 3  # so that words found once are the ones that are meant
 _MOSTLY = 0.8
 _HALF = 0.5
 _EARLY = 0.2
+_ITEM_OF_TERM = re.compile(
+    r"(?i)(?:sub-?)?(?:clause|paragraph|section|item|part)\s+\((\w{1,5})\)\s+(?:of|in|to)\s+"
+    r"(?:the|such|said|that)\s+(?:defined\s+term|definition)"
+    r"|definition\b[^.;]{0,160}?\bclause\s+\((\w{1,5})\)\s+there(?:of|in)"
+)
+_WHOLE_ITEM = re.compile(
+    r"(?i)\b(?:amended\s+and\s+restated|amending\s+and\s+restating|replac\w+\s+(?:sub-?)?clause"
+    r"|(?:in\s+its\s+entirety)|(?:is|are)\s+(?:hereby\s+)?replaced)\b"
+)
+_TO_READ = 3000  # characters of an instruction and its wording that a model is shown
+_LONG_ORDER = 600
+_MAY_ASK = {
+    "clause_not_found",
+    "not_mechanical",
+    "old_wording_ambiguous",
+    "old_wording_not_found",
+    "place_unclear",
+    "term_ambiguous",
+}
+_NEVER_ASK = {"qualified_change", "conditional_change", "other_document", "marked_copy"}
+_ORDERS = re.compile(
+    r"(?i)\b(?:(?:is|are|be)\s+(?:(?:hereby|further|also|each)\s+){0,3}(?:amended|deleted|replaced"
+    r"|modified|revised|inserted|added|restated|stricken|changed|removed)"
+    r"|(?:by|\([a-z]+\))\s+(?:adding|deleting|inserting|replacing|striking|substituting|amending)"
+    r"|^\W*(?:adding|deleting|inserting|replacing|striking|substituting|amending)|reads?\s+as\s+follows)\b"
+)
 _NAMES_HEADING = re.compile(  # Section 9 of the Plan ("Administration; Delegation")
     r"(?:^|\s)(?:(?i:section|clause|article|paragraph))\s+[\w.()]{1,14}(?:\s+(?:of|to)\s+(?:the|this)"
     r"(?:\s+[A-Z][\w-]*){1,4})?\s*\(?\s*[\"“]([^\"”()\n]{4,80})[\"”]\s*\)?\s*(?:is|are|shall|of)\b"
@@ -1743,6 +1872,7 @@ def consolidate(
     base: Facts,
     amendments: Sequence[tuple[Facts, Amendment]],
     as_of: datetime.date | None = None,
+    helper: Helper | None = None,
 ) -> Consolidated:
     """Apply amendments in order of effective date, then in the order given.
 
@@ -1786,6 +1916,10 @@ def consolidate(
                 ]
                 applier.open.clear()
             except _NotApplied as why:
+                asked = applier.ask(i, why, helper) if helper else None
+                if asked is not None:
+                    done.append((i, facts.doc, asked))
+                    continue
                 problems.append(
                     Problem(instruction=i, doc=facts.doc, code=why.code, reason=why.reason)
                 )
