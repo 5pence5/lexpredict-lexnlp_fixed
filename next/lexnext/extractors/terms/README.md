@@ -22,7 +22,7 @@ from lexnext.extractors.terms.reader import OnnxReader
 result = analyze(text, OnnxReader("/models/terms"))
 ```
 
-`TermsExtractor("/models/terms")` in `plugin.py` does the same for a registry of your own. Its id is then `terms.model`, so that stored results say a model took part.
+`TermsExtractor("/models/terms")` in `plugin.py` does the same for a registry of your own. Its id is then `terms.model`, so that stored results say a model took part, and its version ends in the start of the model's fingerprint, so that each model has its own confidence table.
 
 The model only points. The rules still decide what a term means and which clause a reference is about. It adds what it scores at 0.85 or more, and drops a term without quotation marks that it scores below 0.2. `Settings` changes both.
 
