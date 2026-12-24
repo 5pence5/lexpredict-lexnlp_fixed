@@ -20,7 +20,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = JSON.parse($("samples").textContent);
   const opened = [];
-  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, dater: false, reads: [], install: {}, level: "", order: "rank", trail: [] };
+  const state = { doc: null, picked: null, off: new Set(), query: "", group: "", floor: 0, who: "", start: X.isoDay(new Date()), events: new Map(), engine: false, comparer: false, dater: false, reads: [], install: {}, level: "", order: "rank", trail: [], lit: [] };
 
   const remember = (key, value) => { try { localStorage.setItem("explorer:" + key, value); } catch { /* private mode */ } };
   const recall = (key) => { try { return localStorage.getItem("explorer:" + key); } catch { return null; } };
@@ -56,6 +56,8 @@
     doc.doubts = (entry.doubtful || []).map(([start, end]) => ({ from: at.at(start), to: at.at(end), doubt: true }));
     doc.pages = (entry.pages || []).map(([start, number]) => ({ from: units.at(start), number }));
     doc.run = real ? entry.live.run : null;
+    doc.review = X.loadReview(entry.text, (real ? entry.live : entry.result).review);
+    state.lit = [];
     $("mode").hidden = !entry.live;
     for (const b of $("mode").children) b.setAttribute("aria-pressed", String((b.dataset.mode === "real") === real));
     state.doc = doc;
@@ -116,10 +118,12 @@
   }
 
   function markFor(part, ends) {
-    const facts = part.facts.filter((f) => !f.doubt && shown(f));
+    const real = part.facts.filter((f) => !f.doubt && !f.lit);
+    const facts = real.filter(shown);
     const words = state.doc.text.slice(part.from, part.to);
-    const text = part.facts.some((f) => f.doubt) ? h("span", { class: "doubt", title: "Probably misread in the scan" }, words) : words;
-    const bold = state.doc.headings && part.facts.some((f) => !f.doubt && X.isClause(f));
+    const plain = part.facts.some((f) => f.doubt) ? h("span", { class: "doubt", title: "Probably misread in the scan" }, words) : words;
+    const text = part.facts.some((f) => f.lit) ? h("span", { class: "lit", "data-from": String(part.from) }, plain) : plain;
+    const bold = state.doc.headings && real.some(X.isClause);
     if (!facts.length) return bold ? h("b", {}, text) : text;
     const classes = new Set();
     let fill = null;
@@ -152,8 +156,8 @@
     const pieces = doc.paragraphs.map((p) => {
       live = live.filter((f) => f.to > p.from);
       for (; next < doc.facts.length && doc.facts[next].from < p.to; next += 1) live.push(doc.facts[next]);
-      const doubts = doc.doubts.filter((d) => d.from < p.to && d.to > p.from);
-      const parts = X.segments(doubts.length ? [...live, ...doubts].sort((a, b) => a.from - b.from) : live, p.from, p.to);
+      const extra = [...doc.doubts, ...state.lit].filter((d) => d.from < p.to && d.to > p.from);
+      const parts = X.segments(extra.length ? [...live, ...extra].sort((a, b) => a.from - b.from) : live, p.from, p.to);
       return h("p", { class: p.page && "page", "data-d": String(Math.min(3, depthOf(p.clause))) }, parts.map((part) => markFor(part, ends)));
     });
     $("paper").classList.toggle("lines", Boolean(doc.entry.lines));
@@ -210,7 +214,10 @@
       const i = state.doc.paragraphs.findIndex((p) => p.from <= fact.from && fact.from < p.to);
       node = $("paper").children[i];
     }
-    if (!node) return;
+    if (node) scrollToNode(node);
+  }
+
+  function scrollToNode(node) {
     const box = $("text");
     const gap = $("tools").offsetHeight + 24;
     const move = node.getBoundingClientRect().top - box.getBoundingClientRect().top - gap;
@@ -223,6 +230,7 @@
   function pick(fact, { scroll = true, focus = true } = {}) {
     if (!state.picked) state.opener = document.activeElement;
     state.picked = fact;
+    if (state.lit.length) { state.lit = []; keepPlace(drawPaper); }
     const hash = "#f-" + encodeURIComponent(fact.id);
     if (location.hash !== hash) { state.quiet = true; location.hash = hash; }
     if (state.off.has(fact.group)) { state.off.delete(fact.group); drawChips(); drawPaper(); drawStrip(); }
@@ -509,9 +517,41 @@
     return box.childNodes;
   }
 
+  /* Mark a point's quotes in the text and go to one of them. */
+  function showQuote(point, quote) {
+    if (state.picked) unpick();
+    state.lit = point.quotes.map(({ from, to }) => ({ from, to, lit: true }));
+    if (!wide.matches) view("text");
+    keepPlace(drawPaper);
+    const piece = [...document.querySelectorAll("#paper .lit")].find((s) => Number(s.dataset.from) >= quote.from);
+    if (piece) scrollToNode(piece); else scrollToFact({ n: -1, from: quote.from });
+  }
+
+  function pointRow(point) {
+    return h("article", { class: "point" },
+      h("em", {}, point.group), " ", h("strong", {}, point.title), h("p", {}, point.why),
+      point.quotes.map((q) => h("button", { type: "button", class: "quote", onclick: () => showQuote(point, q) },
+        q.clause ? h("small", {}, section(q.clause)) : null, `“${X.clip(q.text, 260)}”`)));
+  }
+
+  /* What the review found comes first; what may be nothing is folded away below it. */
+  function drawReview() {
+    const { review } = state.doc;
+    if (!review) return [];
+    if (review.failed) return [h("h2", {}, "Worth a look"),
+      h("p", { role: "alert" }, "The review could not be done for this contract, because it stopped with an error. This says nothing about the contract. The facts are not affected.")];
+    const { points, doubtful, notChecked, refused } = review;
+    return [h("h2", {}, points.length ? `Worth a look: ${count(points.length, "point")}` : "Worth a look"),
+      h("p", { class: "soft" }, points.length ? "The most important first. Rules found these, not a lawyer, so some will be false alarms and some risks will be missed. This is not legal advice." : "The review found nothing it is sure of. That does not mean the contract has no risks. This is not legal advice."),
+      h("div", { id: "point-list" }, points.map(pointRow)),
+      doubtful.length ? h("details", { id: "maybe" }, h("summary", {}, `Less sure: ${count(doubtful.length, "point")}`), doubtful.map(pointRow)) : null,
+      notChecked.length ? h("p", { class: "soft" }, `Not checked: ${notChecked.join(" ")}`) : null,
+      refused.length ? h("p", { class: "soft" }, `${count(refused.length, "point")} left out because the quote does not match the text.`) : null];
+  }
+
   function drawChecks() {
     const list = state.doc.facts.filter((f) => f.group === "check").sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
-    fill($("checks"),h("h2", {}, list.length ? `${count(list.length, "thing")} to look at` : "Drafting checks"),
+    fill($("checks"), drawReview(), h("h2", {}, list.length ? state.doc.review ? `Drafting: ${count(list.length, "thing")} to check` : `${count(list.length, "thing")} to look at` : "Drafting checks"),
       h("p", { class: "soft" }, list.length ? (list.some(score) ? "Surest first. " : "") + (state.doc.run ? "Some of these will be false alarms. " : "") + "Each one is a prompt to read the clause, not legal advice." : "This result reports no drafting problems." + trouble()),
       h("div", { id: "check-list" }));
     pages($("check-list"), list, factRow);

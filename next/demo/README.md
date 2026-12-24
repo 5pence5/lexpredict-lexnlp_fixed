@@ -51,7 +51,10 @@ are read in the browser and stay on your computer.
   may be wrong. In a page without it, dates from events are a simple count that skips
   weekends but not holidays.
 - **Facts:** search everything, by kind and confidence.
-- **Checks:** undefined terms, wrong cross-references and other drafting problems.
+- **Checks:** first "Worth a look", the core's contract review: one-sided terms, contradictions,
+  gaps and dates that are easy to miss, each with the words it rests on. Select a quote to
+  see it marked in the text. What it is less sure of is folded away below. The sample facts have no
+  review, so choose "Real output" or run with `--live`. Then undefined terms, wrong cross-references and other drafting problems.
 - **Changes:** what differs between two versions, with the words before and after.
   What matters most comes first, or what is worse for the party you pick.
   "Check this" marks wording that no rule could explain. The hosting agreement has
@@ -63,7 +66,7 @@ appear, under "Other facts" and by their own name.
 
 ## Files
 
-- `explorer.py`: builds the page and runs the local server. `reading.py` opens Word and PDF files, and `dates.py` gets due dates from the core.
+- `explorer.py`: builds the page and runs the local server. `reading.py` opens Word and PDF files, and `dates.py` gets due dates from the core and `worth.py` its review.
 - `web/`: the page. `core.js` holds the logic and `app.js` the screen.
 - `samples/`: the contracts and their sample facts. See `samples/README.md`.
 - `build_samples.py`: turns the sample facts into results.

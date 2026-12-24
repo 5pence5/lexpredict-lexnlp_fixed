@@ -15,6 +15,7 @@ from decimal import Decimal
 
 from .currencies import (
     AMBIGUOUS_NAMES,
+    COMMON_CODES,
     CURRENCIES,
     DOLLAR_PREFIXES,
     SUBUNITS,
@@ -90,7 +91,8 @@ _FRACTIONS = {
 }
 _TOKEN = re.compile(
     r"""
-      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\])
+      (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\]
+         |(?:(?<=[$£€])|(?<=[$£€][ ]))(?:\.{4,}|…+|<[^\W\d_][^<>\n]{0,40}>|[Xx]{1,3}(?:,[Xx]{3})+))
     | (?P<abbr>(?:[^\W\d_]\.){2,})
     | (?P<num>\d+(?:[.,'’]\d+)*|\.\d+)
     | (?P<frac>[½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])
@@ -353,6 +355,14 @@ _TIMES = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}
 _WORD_OPENERS = _NUMBER_OPENERS | _TIMES.keys() | _NAME_STARTS
 
 
+# "5,000", "5 000", "50.00", "7500" (not a year) or "3 million"
+_LIKE_MONEY = (
+    r"(?:\d{1,3}(?:[,.\u00a0 ]\d{3})+(?!\d)|\d+[.,]\d\d(?!\d)|(?!(?:19|20)\d\d\b)\d{4,}"
+    r"|\d+(?:\.\d+)?\s?(?:thousand|million|billion|trillion|[mk])\b)"
+)
+_PAID = r"\b(?i:fees?|prices?|pay|paid|payments?|sums?|amounts?|salary|rent|cost|costs|charges?)\b"
+
+
 class Reader:
     """Reads the quantities of one document."""
 
@@ -360,6 +370,7 @@ class Reader:
         self.text = text
         self.tokens = tokenize(text)
         self._lows = [token.low for token in self.tokens]
+        self._codes: dict[str, bool] = {}  # whether a rare code means money here
         self.dollar, self.dollar_basis = dollar, dollar_basis
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
         if not self.has_pounds and "$" not in text:
@@ -464,6 +475,23 @@ class Reader:
             return _Currency(code, end, "stated")
         return None
 
+    def _means_money(self, code: str) -> bool:
+        """Tell whether the document uses these three letters as a currency.
+
+        "KES 5,000", "KES 3 million", the name of the currency or a word such as "fee" just before
+        the code show that it does. "SIT 7" alone does not.
+        """
+        if code in COMMON_CODES:
+            return True
+        if code not in self._codes:
+            before = "" if code in WORD_LIKE_CODES else rf"|{_PAID}[^\n]{{0,30}}?\b{code}[ \t]\d"
+            shown = rf"\b{code}\s?{_LIKE_MONEY}|(?<![\w.,]){_LIKE_MONEY}\s?{code}\b{before}"
+            words = self.text.casefold()
+            self._codes[code] = bool(re.search(shown, self.text)) or any(
+                name in words for name in CURRENCIES[code].names
+            )
+        return self._codes[code]
+
     def currency_at(self, i: int, *, before_number: bool) -> _Currency | None:
         """Return a currency sign, code or name starting at token ``i``."""
         if i >= len(self.tokens):
@@ -479,7 +507,11 @@ class Reader:
                 code = DOLLAR_PREFIXES.get(token.text, own)
                 if code:
                     return _Currency(code, i + 2, "stated")
-            if token.text in CURRENCIES and not (before_number and token.text in WORD_LIKE_CODES):
+            if (
+                token.text in CURRENCIES
+                and not (before_number and token.text in WORD_LIKE_CODES)
+                and self._means_money(token.text)
+            ):
                 end = i + 1
                 if self.low(end) in {"€", "£"} and before_number:
                     end += 1
@@ -863,7 +895,9 @@ class Reader:
                 return self._make(i, drafted.end + 1, "money", drafted, currency)
             closing = self._placeholder_end(j)  # "£[insert amount]"
             return self._make(i, closing, "money", None, currency) if closing else None
-        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and self._adjacent(j):
+        if self.low(i - 1) == "[" and self.low(j) == "]":
+            return self._make(i, j, "money", None, currency)  # "[£    ]"
+        if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and not self._new_paragraph(j):
             closing = self._placeholder_end(i - 1)  # "[£insert figure]"
             return self._make(i, closing - 1, "money", None, currency) if closing else None
         blank = self.tokens[j].kind == "blank"

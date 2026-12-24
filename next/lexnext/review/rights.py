@@ -132,6 +132,51 @@ _LIMITED: Final = rx(
 )
 
 
+_PASS_ON: Final = rx(
+    r"""\b(?:assign(?:s|ed|ing|ment|able)?|transfer(?:s|red|ring|able)?)\b[^.;]{0,80}?\b(?:this
+        |the|its|their|any)\s+(?:\w+\s+){0,4}?(?:agreement|contract|rights|obligations
+        |licen[cs]e|lease)\b
+    |\b(?:agreement|contract|licen[cs]e|lease|rights|obligations|interests?)\b[^.;]{0,120}?
+        \b(?:assign(?:ed|able)|transferred|transferable)\b"""
+)
+
+
+_CONSENT_ASKED: Final = re.compile(r"\b(?:consent|approval|permission)\b", re.I)
+
+
+def _needs_consent_alone(
+    contract: Contract, barred: list[tuple[Sentence, re.Match[str], frozenset[str]]]
+) -> Iterator[Point]:
+    """Find a contract that bars one side from passing it on and says nothing of the other."""
+    tied = frozenset[str]().union(*(who for _, _, who in barred))
+    if len(tied) != 1 or len(contract.party_ids) != 2:
+        return
+    ruled = {sentence.start for sentence, _, _ in barred}
+    for sentence, match in contract.having(_PASS_ON):
+        # Any other rule on passing it on may bind the other side as well.
+        if sentence.start not in ruled and re.search(
+            r"\b(?:may|shall|will|must|consent|void)\b", sentence.text, re.I
+        ):
+            named = contract.meant(sentence.start, sentence.start + match.end())
+            if not named or named - tied:
+                return
+    name = contract.name(next(iter(tied)))
+    other = contract.name(next(p for p in contract.party_ids if p not in tied))
+    sentence, match, _ = barred[0]
+    yield Point(
+        check="transfer_one_sided",
+        group="one_sided",
+        title=f"Only {name} may not pass the contract on without consent."
+        if _CONSENT_ASKED.search(sentence.text)
+        else f"Only {name} may not pass the contract on.",
+        why=f"No such limit was found for the other side, so {name} could find itself dealing "
+        "with someone it did not choose.",
+        quotes=(contract.quote_around(sentence, *match.span()),),
+        weight=56,
+        party=other,
+    )
+
+
 def transfer_by_one(contract: Contract) -> Iterator[Point]:
     """Find a contract that one side may pass on freely while the other may not."""
     free: list[tuple[Sentence, re.Match[str], str]] = []
@@ -167,7 +212,10 @@ def transfer_by_one(contract: Contract) -> Iterator[Point]:
                 )
             ):
                 free.append((sentence, found, next(iter(who))))
-    if not free or not barred or any(not who or EVERYONE in who for _, _, who in barred):
+    if not barred or any(not who or EVERYONE in who for _, _, who in barred):
+        return
+    if not free:
+        yield from _needs_consent_alone(contract, barred)
         return
     sentence, match, owner = free[0]
     tied = [b for b in barred if b[2] != {owner}]

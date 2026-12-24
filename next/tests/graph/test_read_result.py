@@ -474,3 +474,18 @@ def test_an_event_of_default_is_no_duty(intro, kept):
     b.link("clause.part_of", item, whole)
     b.add("obligation", "the Maker shall apply for a trustee", action="apply for a trustee")
     assert bool(b.facts().norms) is kept
+
+
+def test_two_limits_may_start_at_the_same_word():
+    text = (
+        "DEED\n\nThis Lease is made between Oak Ltd (the “Landlord”) and Elm Ltd (the "
+        "“Tenant”).\n\n"
+        "1. In the event the Shed is destroyed, Landlord may, at its option:\n"
+        "     (a) Repair the Shed to its state prior to the damage\nor destruction, or\n"
+        "     (b) Terminate this Lease, in the event that (i) the Shed is damaged to\nthe extent "
+        "of half of its price, exclusive of floors and (ii) the builder estimates that the repair "
+        "shall require more than ninety (90) days following the date of such damage.\n"
+    )
+    facts = facts_from_result(lexnext.extract(lexnext.Document(text), locale="en"))
+    starts = [d.start for d in facts.deadlines]
+    assert len(starts) > len(set(starts))  # else the text no longer shows the fault

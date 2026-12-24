@@ -235,6 +235,10 @@ CURRENCIES = MappingProxyType(_load())
 # employees".
 WORD_LIKE_CODES = word_set("ALL TOP CUP TRY MOP LAK PEN GEL BAM COP MAD SOS ANG SIT RON")
 
+# Codes so common in contracts that they are always read as money. Any other code needs a reason,
+# because its letters may stand for something else: "SHP2" is a protein and "VES-01" a well.
+COMMON_CODES = word_set("USD GBP EUR JPY CNY CHF CAD AUD NZD HKD SGD INR SEK NOK DKK ZAR")
+
 # Abbreviations that are not ISO codes. Spellings are compared exactly.
 ALIASES = MappingProxyType(
     {

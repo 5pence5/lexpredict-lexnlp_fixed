@@ -140,7 +140,9 @@ class Contract:
 
     @cached_property
     def _attached(self) -> list[Clause]:
-        return [c for c in self._clauses if _ATTACHMENT.match(c.label)]
+        # A filing label such as "Exhibit 10.22" above the title seems to hold the whole contract.
+        most = len(self.text) / 2
+        return [c for c in self._clauses if _ATTACHMENT.match(c.label) and c.end - c.start <= most]
 
     def quote(self, start: int, end: int) -> Quote:
         """Return the words of a range. A very long one is cut at a word."""
