@@ -10,7 +10,7 @@ from __future__ import annotations
 import contextlib
 import re
 from bisect import bisect_right
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
@@ -22,7 +22,16 @@ from lexnext.core.values import DateValue, DurationValue, MoneyValue, TextValue
 from lexnext.extractors.deadlines.compute import add_months
 from lexnext.extractors.deadlines.plugin import DeadlineRule
 from lexnext.extractors.deadlines.timeline import timeline
-from lexnext.extractors.keyfacts import EndValue, LawValue, RenewalValue
+from lexnext.extractors.keyfacts import (
+    AssignmentValue,
+    AuditValue,
+    EndValue,
+    ExclusivityValue,
+    LawValue,
+    LiabilityExclusion,
+    NonCompeteValue,
+    RenewalValue,
+)
 from lexnext.extractors.money import MoneyTerm
 from lexnext.extractors.money.expr import Const
 from lexnext.extractors.parties.plugin import PartyRecord
@@ -48,10 +57,15 @@ KINDS: Final = (
     "contract.end",
     "contract.renewal",
     "contract.renewal_notice",
+    "contract.assignment",
+    "contract.exclusivity",
+    "contract.non_compete",
+    "contract.audit",
+    "liability.exclusion",
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 4
+READING_VERSION: Final = 5
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -138,6 +152,11 @@ class _Reader:
             "notice": self.notice(),
             "exit": self.exit(),
             "law": self.law(),
+            "assignment": self._rules("contract.assignment", _assignment),
+            "exclusivity": self._rules("contract.exclusivity", _exclusivity, _OFTEN_WRONG),
+            "compete": self._rules("contract.non_compete", _ban, _OFTEN_WRONG),
+            "audit": self._rules("contract.audit", _audit),
+            "excluded": self._rules("liability.exclusion", _exclusion),
             "payment": self.payment(),
             "cap": self.cap(),
             **self.amounts(),
@@ -399,7 +418,22 @@ class _Reader:
                 best = min(best, place) if best else place
         if best is None:
             return instead
-        return f"{best[1]}{"'" if best[1].endswith('s') else "'s"} notice"
+        return _with_notice(best[1])
+
+    def _rules(self, kind: str, say: Callable[[object], str | None], *why: str) -> Cell:
+        """Return what every sentence with such a rule says, each wording once."""
+        shown: dict[str, Fact] = {}
+        for fact in self._of(kind):
+            if words := say(fact.value):
+                shown.setdefault(words, fact)
+        if not shown:
+            return Cell()
+        # "One side" says nothing next to "One side, 2 years after the end".
+        full = [w for w in shown if not any(other.startswith(f"{w},") for other in shown)]
+        named = full[:_MOST_AMOUNTS]
+        if len(full) > len(named):
+            named.append(f"and {len(full) - len(named)} more")
+        return self._cell("; ".join(named), list(shown.values())[:_MOST_NAMED], why)
 
     def payment(self) -> Cell:
         """Return when an ordinary bill must be paid, before any special payment."""
@@ -634,6 +668,64 @@ def show_length(value: DurationValue) -> str:
     """Write a length of time as "30 business days"."""
     unit = value.unit if value.count == 1 else f"{value.unit}s"
     return f"{value.count.normalize():f} {'business ' if value.business else ''}{unit}"
+
+
+# The people who marked the test contracts saw no such rule in many of these places.
+_OFTEN_WRONG: Final = "this is often found where there is no such promise; read the quote"
+_SIDES: Final = {"both": "Both sides", "one": "One side"}
+_PASSING: Final = {"consent": "only with consent", "free": "freely", "barred": "not allowed"}
+_CONTROL: Final = {
+    "allowed": ", a sale of the business is allowed",
+    "counts": ", a change of control counts too",
+}
+_ONLY_ONE: Final = {
+    "rights": "Exclusive rights or role",
+    "purchase": "Must buy from one source",
+    "others": "No dealing with others",
+}
+
+
+def _with_notice(length: str) -> str:
+    return f"{length}{"'" if length.endswith('s') else "'s"} notice"
+
+
+def _assignment(value: object) -> str | None:
+    if not isinstance(value, AssignmentValue):
+        return None
+    control = _CONTROL[value.change_of_control] if value.change_of_control else ""
+    return f"{_SIDES[value.scope]}: {_PASSING[value.rule]}{control}"
+
+
+def _exclusivity(value: object) -> str | None:
+    return _ONLY_ONE[value.form] if isinstance(value, ExclusivityValue) else None
+
+
+def _ban(value: object) -> str | None:
+    if not isinstance(value, NonCompeteValue):
+        return None
+    length = f", {show_length(value.length)}" if value.length else ""
+    after = (" after the end" if length else ", also after the end") if value.after_end else ""
+    return f"{_SIDES[value.scope]}{length}{after}"
+
+
+def _audit(value: object) -> str | None:
+    if not isinstance(value, AuditValue):
+        return None
+    shown = _SIDES[value.scope]
+    if value.covers:
+        shown += f", {' and '.join(value.covers)}"
+    if value.notice:
+        shown += f", {_with_notice(show_length(value.notice))}"
+    if value.per_year:
+        shown += f", {'once' if value.per_year == 1 else f'{value.per_year} times'} a year"
+    return shown
+
+
+def _exclusion(value: object) -> str | None:
+    if not isinstance(value, LiabilityExclusion):
+        return None
+    losses = ", ".join(loss.replace("_", " ") for loss in value.losses)
+    return f"{'For both sides' if value.scope == 'both' else 'For one side'}: {losses}"
 
 
 def _months(value: DurationValue) -> int | None:
