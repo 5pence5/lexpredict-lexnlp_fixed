@@ -69,6 +69,9 @@ Numbers, money and percentages
 * A bare number near "price" or "cost" is money only next to the word or with two decimals.
 * Multiples such as "3.5x" are ratios.
 * A number in words is limited to 40 words.
+* Numbers no longer depend on the languages installed on the computer.  Without
+  ``en_US.UTF-8``, which most containers lack, 2.3.0 silently left out amounts and percentages
+  such as 2.5.
 * The source text of an amount takes its unit from the words next to it, not from
   elsewhere in the document.
 
