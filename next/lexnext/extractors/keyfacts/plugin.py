@@ -12,6 +12,7 @@ from lexnext import (
     DurationValue,
     ExtractorSpec,
     Part,
+    RangeValue,
     Registry,
     Span,
     TextValue,
@@ -398,7 +399,14 @@ def _times(text: str, context: Context) -> Times:
     lengths = _lengths(context)
     lengths.extend(own_lengths(text))
     lengths.sort(key=lambda item: item.start)
-    return Times(dates, lengths, made, starts or both, is_loan(text))
+    windows = [
+        Lasting(at.start, at.end, e.value.low)
+        for e in context.results("duration")
+        if isinstance(e.value, RangeValue)
+        and isinstance(e.value.low, DurationValue)
+        and (at := context.to_view(e.span))
+    ]
+    return Times(dates, lengths, made, starts or both, is_loan(text), windows)
 
 
 def register(registry: Registry) -> None:

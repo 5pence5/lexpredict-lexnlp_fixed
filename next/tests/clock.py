@@ -5,6 +5,10 @@ from __future__ import annotations
 import time
 from collections.abc import Callable
 
+# Windows counts processor time in steps of 1/64 s, so a short run is repeated until it is
+# many steps long. One run of 0.02 s would come out as 0.0156 or as 0.0312.
+_LONG_ENOUGH = 0.15
+
 
 def least_seconds(run: Callable[[], object], limit: float = 0.0) -> float:
     """Return the processor time of a run: the least of three, or the first below ``limit``.
@@ -15,8 +19,12 @@ def least_seconds(run: Callable[[], object], limit: float = 0.0) -> float:
     least = float("inf")
     for _ in range(3):
         begin = time.process_time()
-        run()
-        least = min(least, time.process_time() - begin)
+        spent, runs = 0.0, 0
+        while spent < _LONG_ENOUGH:
+            run()
+            runs += 1
+            spent = time.process_time() - begin
+        least = min(least, spent / runs)
         if least < limit:
             break
     return least
