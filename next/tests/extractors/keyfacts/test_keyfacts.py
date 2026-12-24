@@ -225,6 +225,7 @@ def test_speed() -> None:
             "AGREEMENT AND ",
             "until the end of the ",
             "effective upon the ",
+            "S-K",
         ],
         samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
     )
