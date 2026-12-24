@@ -123,7 +123,7 @@ def summarize(result: ExtractionResult) -> Summary:
             for title, kind in _DUTIES
         ),
         SummarySection("Laws and cases named", lines(laws, _words)),
-        SummarySection("Worth checking", lines(result.of_kind("finding"), _finding)),
+        SummarySection("Worth checking", lines(_likely_first(result), _finding)),
     ]
     return Summary(tuple(s for s in sections if s.lines))
 
@@ -247,6 +247,12 @@ def _time_limit(
         return f"{e.text}: {norm.text}"
     title = next((title for title, kind in _DUTIES if norm.kind == kind), norm.kind)
     return f"{e.text} ({title.lower()}): {write(norm)}"
+
+
+def _likely_first(result: ExtractionResult) -> list[Extraction[object]]:
+    return sorted(
+        result.of_kind("finding"), key=lambda e: getattr(e.value, "likely", True) is not True
+    )
 
 
 def _finding(e: Extraction[object]) -> str:

@@ -355,6 +355,11 @@ def test_command_line(tmp_path, capsys) -> None:  # type: ignore[no-untyped-def]
     assert json.loads(capsys.readouterr().out)["changes"][0]["kind"] == "percent"
     assert main([str(old), str(old)]) == 0
     assert main([str(old), str(tmp_path / "absent.txt")]) == 2
+    page = tmp_path / "report.html"
+    assert main([str(old), str(new), "--format", "html", "-o", str(page)]) == 1
+    assert "5%" in page.read_text(encoding="utf-8")
+    (tmp_path / "old.docx").write_bytes(b"no Word file")
+    assert main([str(tmp_path / "old.docx"), str(new)]) == 2
 
 
 @pytest.mark.parametrize(

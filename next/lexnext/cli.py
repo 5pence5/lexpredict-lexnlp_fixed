@@ -11,6 +11,7 @@ import sys
 import textwrap
 from collections import Counter
 from collections.abc import Iterable, Iterator, Sequence
+from functools import partial
 from pathlib import Path
 from typing import Any, Final, TextIO
 
@@ -86,6 +87,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--timeout", type=float, metavar="S", help="give up on a document after S seconds"
+    )
+    parser.add_argument(
+        "--models", metavar="FOLDER", help="also use the small models in this folder"
     )
     parser.add_argument("--list", action="store_true", help="list what can be found, then stop")
     parser.add_argument("--version", action="version", version=f"{NAME} {lexnext.__version__}")
@@ -287,6 +291,14 @@ def _run(args: argparse.Namespace, out: TextIO) -> int:
     writer = _Writer(args.format, out, several=several)
     documents = _documents(args.paths, args.encoding, reporter)
     workers = args.workers if several else 1
+    if args.models is not None:
+        from lexnext.with_models import engine_with_models, models_in  # noqa: PLC0415
+
+        # Fails here, before any work, when the folder holds no model.
+        names = ", ".join(models_in(args.models))
+        engine_with_models(args.models)
+        print(f"{NAME}: with the models {names}", file=sys.stderr)
+        options["engine_factory"] = partial(engine_with_models, args.models)
     for result in lexnext.extract_many(documents, workers=workers, timeout=args.timeout, **options):
         where = result.document.source_id or "-"
         reporter.issues(where, result.document.issues)

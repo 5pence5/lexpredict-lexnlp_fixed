@@ -239,9 +239,9 @@ def _span(x: Range) -> Span:
     return Span(*x)
 
 
-def register(registry: Registry) -> None:
-    """Add the extractor and its value types."""
+def register(registry: Registry, model: Reader | str | Path | None = None) -> None:
+    """Add the extractor and its value types. With ``model``, it reads together with the rules."""
     registry.add_value("terms.clause", ClauseValue)
     registry.add_value("terms.reference", ClauseReferenceValue)
     registry.add_value("terms.fault", DraftingFault)
-    registry.add(TermsExtractor())
+    registry.add(TermsExtractor(model))

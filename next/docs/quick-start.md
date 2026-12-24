@@ -1,51 +1,117 @@
 # Quick start
 
-<!-- needs: money, obligation -->
-```python
-from lexnext import extract
+From nothing to facts from your own contract, in about five minutes. It runs on Windows, macOS and Linux, and nothing you read with it leaves your computer.
 
-contract = """The Supplier shall deliver the Goods within 30 days.
-The Buyer shall pay the Supplier £12,500.00 on delivery."""
+## 1. Install
 
-result = extract(contract)
-for found in result:
-    print(found.kind, repr(found.text), found.start, found.end)
+You need [Python 3.13 or later](https://www.python.org/downloads/). `python --version` tells you what you have. The package is not on PyPI yet, so this installs it from GitHub, which needs [Git](https://git-scm.com/downloads) too.
 
-assert result.of_kind("money")[0].text == "£12,500.00"
-assert len(result.of_kind("obligation")) == 2
+macOS and Linux:
+
+    python3 -m venv contracts
+    source contracts/bin/activate
+    pip install "lexnext[pdf] @ git+https://github.com/5pence5/lexpredict-lexnlp_fixed#subdirectory=next"
+
+Windows (PowerShell):
+
+    py -m venv contracts
+    contracts\Scripts\Activate.ps1
+    pip install "lexnext[pdf] @ git+https://github.com/5pence5/lexpredict-lexnlp_fixed#subdirectory=next"
+
+`[pdf]` adds the one package that PDF files need. For scanned pages write `[pdf,ocr]` instead. If PowerShell will not run the activation script, leave that line out and write `contracts\Scripts\python -m pip install ...` and `contracts\Scripts\lexnext ...`.
+
+## 2. Read a contract
+
+Give it a Word (.docx), PDF or text file:
+
+    lexnext your-contract.docx --format summary
+
+No contract at hand? Save [this made-up one](../examples/supply-agreement.txt) as `supply-agreement.txt`. This is what it gives:
+
+<!-- output of the command -->
+```console
+$ lexnext supply-agreement.txt --locale en-GB --format summary
+Parties
+  (1)  Harbour Mills Limited (Supplier), number 01234567
+  (2)  Northgate Bakeries plc (Buyer)
+
+Dates
+       1 March 2027: date of the contract
+  5.1  1 April 2027: takes effect
+  5.1  31 March 2030
+
+Money
+  3.1  £12,500 per month: price
+  3.3  4% per year: interest
+  4.1  the greater of £150,000 and 120% of the Fees: liability, at most
+
+Time limits
+  2.1  10 Business Days after each order: The Supplier shall deliver the Goods within 10 Business D…
+  3.2  30 days after receipt of the invoice: The Buyer shall pay each invoice within 30 days after…
+  5.2  90 days' written notice: Either party may terminate this Agreement by giving 90 days' writte…
+
+Must
+  2.1  The Supplier shall deliver the Goods within 10 Business Days after each order
+  3.1  The Buyer shall pay the Supplier £12,500 per month
+  3.2  The Buyer shall pay each invoice within 30 days after receipt of the invoice
+
+Must not
+  5.3  The Supplier must not assign this Agreement without the Buyer's consent
+
+May
+  2.2  The Buyer may reject any Goods that do not comply with clause 1.3
+  5.2  Either party may terminate this Agreement by giving 90 days' written notice
+
+Need not, or not liable
+  4.1  The Supplier's total liability under this Agreement shall not exceed the greater of £150,000…
+
+Laws and cases named
+  4.2  Unfair Contract Terms Act 1977
+
+Worth checking
+  1.3  Schedule 1 is referred to but is not included in this document.
+  6.2  Clause 7.4 does not exist in this document.
 ```
 
-That looks for everything the installed extractors know. `lexnext.supported()` lists it.
+The number in front of a line is its clause. A long contract shows the first ten lines of each part. `--format table` (the default) lists everything with its line and column.
 
-## Say what you know
+**Read this as a guide to the contract, not in place of it.** Things are missed and misread, and a part that is not there does not mean that the contract is silent. [How often](#how-reliable-is-it) is below.
 
-The language is worked out from the text. Say it yourself when you can, because a region settles more than a language does: `en-GB` and `en-US` read 1/2/2027 differently.
+`--locale` is optional. The language is worked out from the text, but a country settles more: `en-GB` reads 1/2/2027 as 1 February and `en-US` as 2 January, and "$" is another currency in `en-AU`.
 
-<!-- needs: money, obligation -->
+More in [Command line](command-line.md), such as whole folders and files for Excel.
+
+## 3. Use it from Python
+
+<!-- file: supply-agreement.txt -->
 ```python
-result = extract(contract, locale="en-GB", kinds=["money"])
-assert {found.kind.split(".")[0] for found in result} == {"money"}
+from lexnext import extract, open_document, summarize
+
+contract = open_document("supply-agreement.txt")
+result = extract(contract, locale="en-GB")
+
+print(summarize(result).section("Parties").lines[0].text)
+for found in result.of_kind("money"):
+    print(found.text, found.value)
 ```
 
-If the text is too short to tell, or in a language nobody wrote extractors for, you hear about it. You never get a quiet, empty answer.
-
-```python
-from lexnext import UnknownLanguageError, extract
-
-try:
-    extract("12345")
-except UnknownLanguageError as error:
-    print(error)
+<!-- output -->
+```text
+Harbour Mills Limited (Supplier), number 01234567
+£12,500 MoneyValue(amount=Decimal('12500'), currency='GBP')
+£150,000 MoneyValue(amount=Decimal('150000'), currency='GBP')
 ```
 
-## What you get
+- `extract` takes a document or plain text, **not** the name of a file. `open_document` reads the file.
+- `kinds=["money", "date"]` looks only for those, which is faster. `lexnext --list` or `supported()` shows every kind.
+- If the text is too short to tell its language, or nothing can read that language, you get an error that says so.
 
-Each result has:
+## What each result holds
 
 | Field | Meaning |
 |---|---|
 | `kind` | What it is, such as `money` |
-| `text`, `start`, `end` | The exact words and where they are: `document[start:end] == text` |
+| `text`, `start`, `end` | The exact words and where they are: `contract.text[start:end] == text` |
 | `value` | The meaning as a typed value, or `None` if it could not be settled |
 | `alternatives` | Other valid readings, when the text is ambiguous |
 | `parts` | Named pieces, such as who must do something |
@@ -54,15 +120,37 @@ Each result has:
 
 `result.relations` holds the links between results, and `result.issues` anything you should know about.
 
-## Files
+## How reliable is it?
 
-<!-- file: contract.txt -->
-```python
-from lexnext import extract, open_document
+A final test ran once, on 31 contracts that had been kept back. **AI wrote the labels and no person has checked them, so these figures are agreement with AI, not accuracy.** 100 means the same finds at exactly the same positions. The range is where 95% of the results fall when contracts are drawn again.
 
-document = open_document("contract.txt")
-result = extract(document)
-assert result.document.source_id == "contract.txt"
-```
+| | Score (F1) | Range |
+|---|--:|---|
+| Dates | 95 | 86 to 100 |
+| Percentages | 94 | 83 to 98 |
+| Lengths of time | 92 | 84 to 98 |
+| Defined terms | 83 | 72 to 89 |
+| Amounts of money | 69 | 40 to 91 |
+| Duties, rights and bans, of the right kind | 59 | 54 to 64 |
+| Time limits | 58 | 50 to 63 |
+| Parties | 45 | 30 to 57 |
 
-`open_document` reads text files, and Word and PDF files when their readers are installed.
+So check parties, time limits and duties in the text. [Optional models](models.md) find more of these three.
+
+## If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `requires a different Python` | Install Python 3.13 or later, and make the `contracts` folder again with it |
+| `reading PDF files needs one more package` | Run the `pip install` line that it shows |
+| `is not UTF-8 text` | Add the encoding it suggests: `--encoding cp1252`, or `open_document(path, encoding="cp1252")` |
+| `cannot read .doc files` | Open the file in Word or LibreOffice and save it as .docx |
+| `the text does not settle its language` | Add `--locale en`, or `locale="en"` |
+| `this looks like the name of a file` | Use `extract(open_document(path))` |
+| Nothing is found in a PDF | It may be a scan. Install `[pdf,ocr]` |
+
+## Where next
+
+- [Worked examples](examples.md): who must do what, due dates, liability caps, two versions compared.
+- [Recipes](recipes.md): short answers to common tasks.
+- [Coming from LexNLP 2.x](migrating-from-2.md)
