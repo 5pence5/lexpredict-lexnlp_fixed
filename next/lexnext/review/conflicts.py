@@ -207,11 +207,20 @@ _WIDE: Final = frozenset({"united states", "european union", "united kingdom"})
 """A country beside one of its own states is no contradiction."""
 
 
+_IF_ELSEWHERE: Final = rx(
+    r"\b(?:if|where)\b[^.;]{0,200}\b(?:additional|special|following)\s+(?:\w+\s+)?"
+    r"(?:provisions?|terms?)\s+(?:will|shall)\s+apply\b"
+)
+"""Rules that apply only to a party from a certain place."""
+
+
 def governing_laws(contract: Contract) -> Iterator[Point]:
     """Find two sentences that put the contract under different laws."""
     found: dict[str, list[tuple[Sentence, re.Match[str]]]] = {}
     for sentence, match in contract.having(_LAW):
         if not _ABOUT_IT.search(sentence.text[: match.end()]):
+            continue
+        if _IF_ELSEWHERE.search(contract.text, max(0, sentence.start - 500), sentence.start):
             continue
         if _PART_ONLY.search(sentence.text) or contract.attachment_at(sentence.start):
             continue

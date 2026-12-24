@@ -3,7 +3,7 @@
 ```python
 from lexnext.review import review
 
-result = review(text)  # a string, a Document, or a result of extract()
+result = review(text)  # a string, a Document, or a result of extract() with the kinds in NEEDS
 for point in result.points:
     print(point.title, point.why)
     for quote in point.quotes:
@@ -21,11 +21,13 @@ It points at words worth reading and gives the exact quote. **It is no legal adv
 |---|---|
 | Contradictions | Words and figures that differ, two governing laws, a period that does not fit its dates, two times to pay an invoice, one term with two meanings, courts and arbitration for the same disputes |
 | One-sided terms | Only one side has a limit on liability, gives an indemnity, can leave without a reason, can change the price or the terms, or can pass the contract on |
-| Money at risk | Liability without a limit, an indemnity for the other side's own negligence, high interest on late payment |
+| Money at risk | Liability without a limit, an indemnity for the other side's own negligence, high interest on late payment, failures with only one remedy |
 | Time traps | Renewal by itself and the last day to stop it, silence that counts as a yes, a short time to sue, bans on competing or hiring after the end |
 | Gaps | Blanks, attachments that are not there, wrong clause numbers, usual clauses that are missing |
 
 `lexnext.review.CHECKS` lists the name of every check. Pass names in `skip=` to leave some out.
+
+If you extract first, `lexnext.review.NEEDS` lists the kinds a review reads. `extract(text, locale="en", kinds=NEEDS)` takes about half the time of extracting everything.
 
 ## How to read a result
 
@@ -45,8 +47,15 @@ So it misses a lot. It does not judge whether a term is fair or allowed by law.
 
 ## How often it is right
 
-The rules were frozen and run once on 104 contracts that were not used to write them: 60 from the test half of CUAD and 44 public contracts from this project. They gave 95 points. The AI model that wrote the rules read each one against the contract: 84 were right, 6 partly right and 5 wrong. **No person has checked this**, and the doubtful points were not counted.
+Each version was frozen and run once on contracts that were not used to write its rules. The AI model that wrote the rules then read every sure point against the contract. **No person has checked this.** Doubtful points were not counted.
 
-Weakest were the bans after the end of a contract, with 2 of 5 right. The faults seen there were fixed afterwards, and the fixed rules have not been measured on new contracts. In 47 of the 104 contracts it found nothing sure. How much it misses was not measured.
+| Contracts, 24 December 2026 | Sure points | Right | Partly right | Wrong | Contracts with none |
+| --- | --- | --- | --- | --- | --- |
+| Second version: 100 filings with the US regulator, mostly share awards, jobs, loans and share sales | 73 | 49 | 7 | 17 | 49 of 99 |
+| First version: 60 commercial contracts from the test half of CUAD, 44 public ones from this project | 95 | 84 | 6 | 5 | 47 of 104 |
 
-Where CUAD's own labels could settle a point, they agreed: all 6 clauses it called missing on those subjects had no label, and all 12 renewals had one.
+So expect more false alarms outside ordinary commercial contracts. In the second run the wrong points were mostly missing clauses that a share award never has (5), jobs that either side may leave at any time (4) and forms, schedules, definitions or numbering read as faults (6). One more contract stopped with an error. Most of those faults, and the error, were fixed afterwards. The version you have now has not been measured on new contracts.
+
+How much it misses was measured only for limits on liability, on 147 CUAD contracts that the rules were tuned on: of 171 passages that lawyers marked, it recognises 102. Most of the others say that one remedy is the only one, which a check of its own now covers, or set a time to sue.
+
+In the first run, where CUAD's own labels could settle a point, they agreed: all 6 clauses it called missing on those subjects had no label, and all 12 renewals had one.

@@ -23,6 +23,12 @@ In a folder, a file that cannot be read, or is in a language that nothing here r
 
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
 
+## A spreadsheet of many contracts
+
+    python -m lexnext.portfolio contracts/ -o contracts.xlsx
+
+This gives one row for each contract, the words behind each value, and a calendar file of coming dates. See [its guide](../lexnext/portfolio/README.md).
+
 ## Compare two versions
 
     python -m lexnext.compare old.docx new.docx --format html -o report.html
