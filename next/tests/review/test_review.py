@@ -1,0 +1,348 @@
+# SPDX-License-Identifier: MIT
+# ruff: noqa: RUF001
+"""Every check on invented wording: once where it must speak, and where it must keep quiet."""
+
+import json
+import time
+
+import pytest
+
+from lexnext import extract
+from lexnext.review import CHECKS, GROUPS, review, to_markdown
+from lexnext.review.__main__ import main
+from lexnext.review.conflicts import read_words
+
+HEAD = (
+    "SUPPLY AGREEMENT\n\n"
+    'This Supply Agreement (the "Agreement") is made on 3 March 2025 between Alder Mills Limited '
+    '(the "Supplier") and Birch Stores Limited (the "Buyer").\n\n'
+)
+
+
+def found(clause, check):
+    """Review a contract that has only this clause. Return what one check says."""
+    result = review(f"{HEAD}1. {clause}\n")
+    for point in result:
+        for quote in point.quotes:
+            assert quote.text
+    return result.of(check)
+
+
+SPEAKS = [
+    ("words_and_figures", "The Buyer shall pay within sixty (30) days of the invoice."),
+    (
+        "words_and_figures",
+        "The Buyer shall pay two hundred thousand dollars ($250,000) on signing.",
+    ),
+    (
+        "governing_law_conflict",
+        "This Agreement is governed by the laws of England.\n\n"
+        "2. This Agreement shall be construed under the laws of Ireland.",
+    ),
+    (
+        "term_dates",
+        "This Agreement runs for a period of three years from 1 January 2020 to 31 December 2021.",
+    ),
+    ("limit_one_sided", "In no event shall the Supplier’s total liability exceed $10,000."),
+    (
+        "limit_one_sided",
+        "The Supplier shall not be liable for any indirect or consequential damages.",
+    ),
+    (
+        "unlimited_liability",
+        "The Buyer’s liability for unpaid duties under this Agreement shall be unlimited.",
+    ),
+    (
+        "indemnity_one_sided",
+        "The Buyer shall indemnify the Supplier against all claims by its customers.",
+    ),
+    (
+        "indemnity_own_fault",
+        "The Buyer shall indemnify the Supplier against every claim, even if caused by the sole "
+        "negligence of the Supplier.",
+    ),
+    ("late_interest", "Late payments bear interest at 2% per month until paid."),
+    (
+        "renewal",
+        "This Agreement shall automatically renew for successive periods of two years unless "
+        "either party gives notice at least 90 days before the end of the current term.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement for convenience on 30 days’ notice.",
+    ),
+    (
+        "silence",
+        "If the Buyer does not object within five days, the goods shall be deemed accepted.",
+    ),
+    (
+        "claims_cut_off",
+        "No action arising out of this Agreement may be brought more than one year after the "
+        "cause of action accrued.",
+    ),
+    (
+        "ban_after_end",
+        "The Buyer shall not compete with the Supplier for two years after the termination of "
+        "this Agreement.",
+    ),
+    ("change_alone", "The Supplier may change its prices at any time on ten days’ notice."),
+    (
+        "transfer_one_sided",
+        "The Supplier may assign this Agreement without the consent of the Buyer. The Buyer may "
+        "not assign this Agreement.",
+    ),
+    ("blanks", "The Buyer shall order at least ________ units in every calendar year."),
+    ("missing_attachment", "The goods are described in Schedule 4, which is attached hereto."),
+]
+
+
+@pytest.mark.parametrize(("check", "clause"), SPEAKS)
+def test_speaks(check, clause):
+    points = found(clause, check)
+    assert len(points) == 1, points
+    assert points[0].check == check
+    assert points[0].group in GROUPS
+    assert points[0].quotes
+
+
+KEEPS_QUIET = [
+    ("words_and_figures", "The Buyer shall pay within sixty (60) days of the invoice."),
+    ("words_and_figures", "The fee is one half of one percent (0.5%) of the price."),
+    (
+        "governing_law_conflict",
+        "This Agreement is governed by the laws of England and Wales.\n\n"
+        "2. This Agreement shall be construed under English law.",
+    ),
+    (
+        "term_dates",
+        "This Agreement runs for a period of two years from 1 January 2020 to 31 December 2021.",
+    ),
+    ("limit_one_sided", "In no event shall either party’s total liability exceed $10,000."),
+    (
+        "limit_one_sided",
+        "Neither the Supplier nor the Buyer shall be liable for any indirect damages.",
+    ),
+    (
+        "limit_one_sided",
+        "The Supplier shall not be liable for indirect damages. The Buyer shall not be liable "
+        "for indirect damages.",
+    ),
+    (
+        "limit_one_sided",
+        "The Supplier shall take out insurance with a limit of liability of not more than $5,000.",
+    ),
+    ("unlimited_liability", "Nothing limits liability for death or personal injury."),
+    ("indemnity_one_sided", "Each party shall indemnify the other against third-party claims."),
+    (
+        "indemnity_one_sided",
+        "The Buyer shall indemnify the Supplier against all claims. The Supplier shall indemnify "
+        "the Buyer against all claims.",
+    ),
+    ("late_interest", "Late payments bear interest at 4% per annum until paid."),
+    ("late_interest", "Late payments, on page 26 of 80 percent per month, bear interest."),
+    ("renewal", "This Agreement shall not renew automatically."),
+    ("renewal", "The Supplier shall automatically renew its insurance policy every year."),
+    ("termination_one_sided", "Either party may terminate this Agreement for convenience."),
+    (
+        "termination_one_sided",
+        "The Supplier or the Buyer may terminate this Agreement for any reason.",
+    ),
+    (
+        "termination_one_sided",
+        "The Supplier may terminate this Agreement at any time if the Buyer fails to pay.",
+    ),
+    ("silence", "The goods shall be deemed accepted when the Buyer signs the delivery note."),
+    (
+        "ban_after_end",
+        "The Buyer shall not compete with the Supplier during the term of this Agreement.",
+    ),
+    ("change_alone", "The Supplier may change its prices at any time with the Buyer’s consent."),
+    ("change_alone", "The Supplier may not change its prices at any time."),
+    ("transfer_one_sided", "Neither party may assign this Agreement without consent."),
+    ("blanks", "The Buyer shall order at least ____30____ units in every calendar year."),
+    ("blanks", "Do you want deliveries on public holidays as well? [ ] Yes [ ] No"),
+    (
+        "missing_attachment",
+        "The goods are described in Schedule 4, which is attached.\n\n"
+        "SCHEDULE 4\n\nThe goods are oats and barley.",
+    ),
+]
+
+
+@pytest.mark.parametrize(("check", "clause"), KEEPS_QUIET)
+def test_keeps_quiet(check, clause):
+    assert found(clause, check) == ()
+
+
+@pytest.mark.parametrize(
+    ("clause", "check", "title"),
+    [
+        (SPEAKS[0][1], "words_and_figures", "The words say sixty, the figures say 30."),
+        (
+            "Late payments bear interest at 1 1/2% per month.",
+            "late_interest",
+            "Late payment costs 1.5% a month, which is 18% a year.",
+        ),
+        (
+            "This Agreement shall automatically renew for one (1) year periods unless either "
+            "party gives notice at least six (6) months before the end of the term.",
+            "renewal",
+            "Renews by itself for 1 year at a time unless someone gives notice 6 months before "
+            "the end.",
+        ),
+        (
+            "The Supplier may terminate this Agreement without cause on one year’s notice.",
+            "termination_one_sided",
+            "Only Supplier can end the contract without a reason on 1 year’s notice.",
+        ),
+        (
+            "Each party agrees that it shall not solicit the other’s staff for one year after "
+            "the termination of this Agreement.",
+            "ban_after_end",
+            "Each side may not take on or approach certain people for 1 year after the end.",
+        ),
+    ],
+)
+def test_titles(clause, check, title):
+    assert [p.title for p in found(clause, check)] == [title]
+
+
+def test_one_sided_points_name_the_party_they_favour():
+    (point,) = found("The Supplier may terminate this Agreement for convenience.", SPEAKS[11][0])
+    assert point.party == "Supplier"
+
+
+def test_doubtful_points_stand_apart():
+    text = (
+        f"{HEAD}1. Any dispute under this Agreement shall be settled by arbitration in Leeds.\n\n"
+        "2. The courts of England have exclusive jurisdiction over this Agreement.\n"
+    )
+    result = review(text)
+    assert [p.check for p in result.doubtful] == ["courts_and_arbitration"]
+    assert not [p for p in result.points if p.check == "courts_and_arbitration"]
+
+
+FILLER = "The Supplier shall deliver the goods to the Buyer’s warehouse on every working day. "
+LONG = HEAD + "".join(f"{n}. {FILLER * 4}\n\n" for n in range(1, 25))
+
+
+def test_missing_clauses_only_in_a_contract_that_should_have_them():
+    result = review(LONG)
+    assert result.kind == "commercial contract"
+    titles = {p.title for p in result.of("missing_clause")}
+    assert "No governing law was found." in titles
+    assert "No limit on liability was found." in titles
+    complete = review(LONG + "25. This Agreement is governed by the laws of England.\n")
+    assert "No governing law was found." not in {p.title for p in complete}
+
+
+def test_says_what_was_not_checked():
+    short = review(HEAD + "1. The Supplier shall deliver.\n")
+    assert not short.of("missing_clause")
+    assert any("too short" in note for note in short.not_checked)
+    amended = LONG.replace("SUPPLY AGREEMENT", "FIRST AMENDMENT TO SUPPLY AGREEMENT", 1)
+    assert review(amended).kind == "amendment"
+    assert not review(amended).of("missing_clause")
+
+
+ALL = HEAD + "".join(f"{n}. {clause}\n\n" for n, (_, clause) in enumerate(SPEAKS, start=1))
+
+
+def test_quotes_are_the_words_of_the_contract():
+    points = list(review("\U0001f33e " + ALL))
+    assert len(points) > 8
+    for point in points:
+        for quote in point.quotes:
+            assert ("\U0001f33e " + ALL)[quote.start : quote.end] == quote.text
+
+
+def test_the_same_from_text_and_result_and_every_time():
+    first = review(ALL)
+    assert review(ALL) == first
+    assert review(extract(ALL, locale="en")) == first
+    weights = [p.weight for p in first.points]
+    assert weights == sorted(weights, reverse=True)
+
+
+def test_every_check_is_listed_and_can_be_skipped():
+    seen = {p.check for p in review(ALL)}
+    assert seen <= CHECKS.keys()
+    assert not list(review(ALL, skip=seen))
+    with pytest.raises(ValueError, match="no such check: nonsense"):
+        review(ALL, skip=["nonsense"])
+
+
+def test_empty_and_strange_text():
+    for text in ("", " \n", "(", "Schedule", "\x00 [ ] ____"):
+        assert not review(text).points
+
+
+def test_text_cut_off_anywhere():
+    for cut in range(0, len(ALL), 211):
+        review(ALL[:cut])
+        review(ALL[cut:])
+
+
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "not liable ",
+        "one ",
+        "[ ] ",
+        "____ ",
+        "( ",
+        "The Supplier shall not be liable to the Buyer. ",
+        "This Agreement shall automatically renew unless notice ",
+        "the Supplier and the Buyer or ",
+    ],
+)
+def test_repetitive_text_is_not_slow(unit):
+    def seconds(size):
+        result = extract((HEAD + unit * (size // len(unit)))[:size], locale="en")
+        best = float("inf")
+        for _ in range(3):
+            begin = time.perf_counter()
+            review(result)
+            best = min(best, time.perf_counter() - begin)
+        return best
+
+    seconds(2_000)
+    small, large = seconds(8_000), seconds(32_000)
+    assert large < 0.5 or large < 10 * small
+
+
+def test_markdown_shows_everything_and_hides_nothing_as_markup():
+    text = HEAD + "1. The *Buyer* shall pay <b>sixty</b> (30) sixty (30) days after delivery.\n"
+    page = to_markdown(review(text), "a_b.txt")
+    assert page.startswith("# Worth a look: a\\_b.txt\n")
+    assert "\\<b\\>" in page
+    assert "no legal advice" in page
+    assert "Nothing was found" in to_markdown(review("Hello."))
+
+
+def test_command_line(tmp_path, capsys):
+    path = tmp_path / "contract.txt"
+    path.write_text(ALL, encoding="utf-8")
+    assert main([str(path)]) == 0
+    assert "## One-sided terms" in capsys.readouterr().out
+    assert main([str(path), "--format", "json", "--skip", "renewal"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["schema"] == "review/1"
+    assert "renewal" not in {p["check"] for p in data["points"] + data["doubtful"]}
+    assert main([str(tmp_path / "absent.txt")]) == 2
+    assert "Cannot read" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("words", "number"),
+    [
+        ("sixty", 60),
+        ("two hundred and fifty thousand", 250_000),
+        ("one million two hundred thousand and five", 1_200_005),
+        ("five six", None),
+        ("hundred", None),
+        ("twenty eleven", None),
+    ],
+)
+def test_reading_number_words(words, number):
+    assert read_words(words) == number
