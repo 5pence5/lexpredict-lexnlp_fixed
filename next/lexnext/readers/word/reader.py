@@ -40,6 +40,7 @@ _MESSAGES: Final = {
     "word.page_numbered_notes": "notes restart on each page, so their numbers may differ",
     "word.stale_references": "some cross-references show a number their target no longer has",
     "word.broken_references": "some cross-references point to something that is not there",
+    "word.struck_text": "some words are struck out; they are in the text, marked emphasis.strike",
     "word.unknown_format": "a list uses a number format that is shown as plain digits",
 }
 _CORE_PROPERTIES: Final = {
@@ -232,6 +233,8 @@ class _Reader:
         text = out.text
         if out.pictures and len(text.strip()) < 200:
             self._report("word.pictures_only")
+        if any(a.kind == "emphasis.strike" for a in out.annotations):
+            self._report("word.struck_text")
         return Document(
             text,
             blocks=tuple(out.blocks()),

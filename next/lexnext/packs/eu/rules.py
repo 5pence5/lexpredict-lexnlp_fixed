@@ -15,6 +15,8 @@ from functools import cache, cached_property
 from importlib.resources import files
 from typing import Any, Final
 
+from lexnext.scanning import Scanner
+
 _TOKEN: Final = re.compile(r"\w+|[^\w\s]")
 MACRO: Final = re.compile(r"(?<!\?P)<([a-z_]+)>")
 _GROUP: Final = re.compile(r"\(([^()|]*\|[^()]*)\)")  # "(Oder)" without a bar is part of the name
@@ -78,11 +80,16 @@ class Words:
     """The words and signs of one text, for looking up several sets of names in it."""
 
     def __init__(self, text: str) -> None:
-        self.starts = [m.start() for m in _TOKEN.finditer(text)]
+        self._text = text
         self.tokens = _TOKEN.findall(text)
         if not text.isascii():
             self.tokens = [t if t.isascii() else t.translate(_QUOTES) for t in self.tokens]
         self.folded = [*map(str.casefold, self.tokens)]
+
+    @cached_property
+    def starts(self) -> list[int]:
+        """The position of each word. Only needed when a name is found."""
+        return [m.start() for m in _TOKEN.finditer(self._text)]
 
 
 class Names[T]:
@@ -154,9 +161,9 @@ class Later:
         self._source = source
 
     @cached_property
-    def get(self) -> re.Pattern[str]:
+    def get(self) -> Scanner:
         """Return the compiled pattern."""
-        return re.compile(self._source())
+        return Scanner(self._source())
 
 
 @dataclass(frozen=True, slots=True)
@@ -197,9 +204,9 @@ class Rules:
         }
         self.macros = self._macros()
 
-    def compile(self, pattern: str, *, ignore_case: bool = False) -> re.Pattern[str]:
+    def compile(self, pattern: str, *, ignore_case: bool = False) -> Scanner:
         """Compile a pattern from the data file, filling in ``<macros>`` and flexible spaces."""
-        return re.compile(self.fill(pattern.strip()), re.IGNORECASE if ignore_case else 0)
+        return Scanner(self.fill(pattern.strip()), re.IGNORECASE if ignore_case else 0)
 
     def fill(self, pattern: str) -> str:
         """Write out the ``<macros>`` and flexible spaces of a pattern."""

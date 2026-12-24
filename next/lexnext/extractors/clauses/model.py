@@ -15,14 +15,30 @@ import lzma
 import math
 import sys
 from array import array
+from bisect import bisect_left
 from collections import Counter
 from dataclasses import dataclass
 from importlib.resources import files
+from itertools import pairwise
 from typing import Final
 
-from .features import phrases, phrases_of, words_of
+from .features import LONGEST, OPENING, place_of, words_of
 
 FORMAT: Final = "clause-linear/1"
+
+type Row = tuple[tuple[int, float], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Part:
+    """What the model knows about a run of words."""
+
+    words: list[tuple[str, int, int]]
+    features: list[int | None]
+    """What the model knows of :func:`phrases_of`, in the same order."""
+    counts: Counter[int | None]
+    unseen: int
+    """How many different words the model never learned."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,8 +46,64 @@ class Scored:
     """The scores of one text, and what is needed to explain them."""
 
     scores: tuple[float, ...]
-    words: tuple[tuple[str, int, int], ...]
-    counts: Counter[int]
+    part: Part
+
+
+class Reading:
+    """The words of a passage, looked up once for the passage and all its sentences."""
+
+    __slots__ = ("_pairs", "_singles", "_starts", "_triples", "model", "text", "words")
+
+    def __init__(self, model: ClauseModel, text: str, start: int = 0, end: int | None = None):
+        self.model = model
+        self.text = text
+        self.words = words_of(text, start, end, None)
+        self._starts = [first for _, first, _ in self.words]
+        names = [word for word, _, _ in self.words]
+        pairs = [f"{a} {b}" for a, b in pairwise(names)]
+        known = model.index.get
+        self._singles = [known(word) for word in names]
+        self._pairs = [known(pair) for pair in pairs]
+        self._triples = [
+            known(f"{pair} {word}") for pair, word in zip(pairs, names[2:], strict=False)
+        ]
+
+    def score(self) -> Scored:
+        """Score the whole passage."""
+        part = self._part(0, len(self.words))
+        return Scored(self.model.weigh(part), part)
+
+    def between(self, start: int, end: int) -> Part:
+        """Return a part of the passage, as if it stood alone."""
+        words = self.words
+        first = bisect_left(self._starts, start)
+        last = bisect_left(self._starts, end, first)
+        if (first and words[first - 1][2] > start) or (last > first and words[last - 1][2] > end):
+            # The part begins or ends inside a word.
+            alone = Reading(self.model, self.text, start, end)
+            return alone._part(0, len(alone.words))
+        return self._part(first, last)
+
+    def _part(self, first: int, last: int) -> Part:
+        last = min(last, first + LONGEST)
+        words = self.words[first:last]
+        singles = self._singles[first:last]
+        pairs = self._pairs[first : max(first, last - 1)]
+        known = self.model.index.get
+        # The order is that of phrases_of. Sums of floats depend on it.
+        features: list[int | None] = []
+        opening = [word for word, _, _ in words[:OPENING]]
+        for word, feature in zip(opening, singles, strict=False):
+            features += (feature, known(f"^{word}"))
+        features += singles[OPENING:]
+        for a, b, feature in zip(opening, opening[1:], pairs, strict=False):
+            features += (feature, known(f"^{a} {b}"))
+        features += pairs[OPENING - 1 :]
+        features += self._triples[first : max(first, last - 2)]
+        unseen = {w for (w, _, _), known_as in zip(words, singles, strict=True) if known_as is None}
+        counts = Counter(features)
+        del counts[None]
+        return Part(words, features, counts, len(unseen))
 
 
 class ClauseModel:
@@ -50,7 +122,9 @@ class ClauseModel:
         self._scales: list[float] = header["scales"]
         self._bias: list[float] = header["bias"]
         self._unseen: int = header["unseen"]
-        self._index = {phrase: i for i, phrase in enumerate(phrases)}
+        self.index = {phrase: i for i, phrase in enumerate(phrases)}
+        # Filled on first use. Two threads may both fill a row, with the same values.
+        self._rows: list[Row | None] = [None] * len(phrases)
         position = text_end + 2
         self._rarity, position = _read(raw, "H", len(phrases), position)
         lengths, position = _read(raw, "B", len(phrases), position)
@@ -59,7 +133,8 @@ class ClauseModel:
         for length in lengths:
             total += length
             self._starts.append(total)
-        self._which, position = _read(raw, "B", total, position)
+        which, position = _read(raw, "B", total, position)
+        self._which = which.tobytes()
         self._weights, position = _read(raw, "b", total, position)
         if position != len(raw):
             raise ValueError("the clause model file is damaged")
@@ -71,49 +146,65 @@ class ClauseModel:
 
     def score(self, text: str, start: int = 0, end: int | None = None) -> Scored:
         """Return a score for every type."""
-        words = words_of(text, start, end)
-        index = self._index
-        counts = Counter(
-            [index[phrase] for phrase in phrases([word for word, _, _ in words]) if phrase in index]
-        )
+        return Reading(self, text, start, end).score()
+
+    def _row(self, feature: int) -> Row:
+        """Return what a phrase that occurs once adds to each type."""
+        row = self._rows[feature]
+        if row is None:
+            rarity = float(self._rarity[feature])
+            between = slice(self._starts[feature], self._starts[feature + 1])
+            gains = [rarity * weight for weight in self._weights[between]]
+            row = tuple(zip(self._which[between], gains, strict=True))
+            self._rows[feature] = row
+        return row
+
+    def weigh(self, part: Part) -> tuple[float, ...]:
+        """Return a score for every type."""
         totals = [0.0] * len(self.types)
         square = 0.0
-        starts, which, weights, rarity = self._starts, self._which, self._weights, self._rarity
-        for feature, count in counts.items():
-            value = (1.0 + math.log(count)) * rarity[feature]
-            square += value * value
-            low, high = starts[feature], starts[feature + 1]
-            for kind, weight in zip(which[low:high], weights[low:high], strict=True):
-                totals[kind] += value * weight
+        rows, rarity = self._rows, self._rarity
+        for feature, count in part.counts.items():
+            if feature is None:
+                continue
+            if count == 1:
+                rare = rarity[feature]
+                square += rare * rare
+                for kind, gain in rows[feature] or self._row(feature):
+                    totals[kind] += gain
+            else:
+                value = (1.0 + math.log(count)) * rarity[feature]
+                square += value * value
+                between = slice(self._starts[feature], self._starts[feature + 1])
+                for kind, weight in zip(self._which[between], self._weights[between], strict=True):
+                    totals[kind] += value * weight
         # Words the model never learned make every score weaker. Without this, a
         # text about something else is judged by the few words that it does know.
-        square += self._unseen * len({word for word, _, _ in words if word not in index})
+        square += self._unseen * part.unseen
         length = math.sqrt(square) or 1.0
-        return Scored(
-            tuple(
-                total / length * scale + bias
-                for total, scale, bias in zip(totals, self._scales, self._bias, strict=True)
-            ),
-            tuple(words),
-            counts,
+        return tuple(
+            total / length * scale + bias
+            for total, scale, bias in zip(totals, self._scales, self._bias, strict=True)
         )
 
     def reasons(self, scored: Scored, kind: int, limit: int = 3) -> list[tuple[int, int]]:
         """Return where the phrases are that speak most for a type, without overlaps."""
         gains: list[tuple[float, int, int]] = []
-        seen: set[int] = set()
-        for phrase, first, last in phrases_of([word for word, _, _ in scored.words]):
-            feature = self._index.get(phrase)
-            if feature is None or feature in seen:
+        part = scored.part
+        for feature, count in part.counts.items():
+            if feature is None:
                 continue
-            seen.add(feature)
-            for i in range(self._starts[feature], self._starts[feature + 1]):
-                if self._which[i] == kind and self._weights[i] > 0:
-                    value = (1.0 + math.log(scored.counts[feature])) * self._rarity[feature]
-                    gains.append((-value * self._weights[i], first, last))
+            at = self._which.find(kind, self._starts[feature], self._starts[feature + 1])
+            if at < 0:
+                continue
+            weight = self._weights[at]
+            if weight > 0:
+                value = (1.0 + math.log(count)) * self._rarity[feature]
+                place = place_of(part.features.index(feature), len(part.words))
+                gains.append((-value * weight, *place))
         spans: list[tuple[int, int]] = []
         for _, first, last in sorted(gains):
-            start, end = scored.words[first][1], scored.words[last][2]
+            start, end = part.words[first][1], part.words[last][2]
             if all(end <= s or e <= start for s, e in spans):
                 spans.append((start, end))
                 if len(spans) == limit:

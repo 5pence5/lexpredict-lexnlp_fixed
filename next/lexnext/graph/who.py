@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final
@@ -132,10 +133,10 @@ class Parties:
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
         out: list[tuple[int, int, str]] = []
-        for s, e, party in self._mentions:
+        for s, e, party in self._mentions[bisect_left(self._mentions, (start,)) :]:
             if s >= end:
                 break
-            if s >= start and e <= end and not self._possessive(e, end) and not self._part(e, end):
+            if e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
                         out[-1] = (s, e, party)

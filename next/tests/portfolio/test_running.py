@@ -125,6 +125,40 @@ def test_an_absurd_renewal_costs_only_its_own_date(tmp_path: Path, words: str) -
             "For both sides: indirect, consequential",
             "found",
         ),
+        (
+            "The Tenant shall maintain commercial general liability and workers' compensation "
+            "insurance.",
+            "insurance",
+            "One side, general liability, workers' compensation",
+            "found",
+        ),
+        (
+            "The Tenant hereby assigns to the Landlord all right, title and interest in any "
+            "inventions made under this Lease.",
+            "ownership",
+            "Passes at once",
+            "check",
+        ),
+        (
+            "The Tenant shall have a right of first refusal to purchase the building.",
+            "refusal",
+            "Right of first refusal",
+            "found",
+        ),
+        (
+            "The Tenant shall not solicit any employee of the Landlord for one (1) year after the "
+            "termination of this Lease.",
+            "solicit",
+            "One side, staff, 1 year after the end",
+            "found",
+        ),
+        (
+            "The Landlord warrants the goods for a warranty period of twelve (12) months from "
+            "delivery.",
+            "warranty",
+            "12 months",
+            "check",
+        ),
     ],
 )
 def test_rules_in_a_few_words(tmp_path: Path, words: str, key: str, shown: str, state: str) -> None:

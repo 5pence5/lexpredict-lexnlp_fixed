@@ -333,3 +333,41 @@ def test_sources(tmp_path: Path) -> None:
         read_docx(io.StringIO("text"))  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="revisions"):
         read_docx(NESTED, revisions="latest")  # type: ignore[arg-type]
+
+
+def test_words_struck_out_and_underlined_twice():
+    body = (
+        run("Pay ")
+        + run("ten", "<w:strike/>")
+        + run("twelve", '<w:u w:val="double"/>')
+        + run(" dollars in ")
+        + run("May", "<w:dstrike/>")
+        + run("June", '<w:u w:val="single"/>')
+        + run(", not later", '<w:strike w:val="0"/>')
+    )
+    document = read_docx(docx(para(body)))
+    assert document.text.strip() == "Pay tentwelve dollars in MayJune, not later"
+    marks = [
+        (a.kind.removeprefix("emphasis."), document.text[a.start : a.end])
+        for a in document.annotations
+    ]
+    assert sorted(marks) == [
+        ("double_underline", "twelve"),
+        ("strike", "May"),
+        ("strike", "ten"),
+        ("underline", "June"),
+        ("underline", "twelve"),
+    ]
+    assert [i.code for i in document.issues] == ["word.struck_text"]
+
+
+def test_two_strikes_from_a_style_and_the_words_cancel():
+    styles = (
+        '<w:style w:type="paragraph" w:styleId="Old"><w:rPr><w:strike/></w:rPr></w:style>'
+        '<w:style w:type="character" w:styleId="Gone"><w:rPr><w:strike/></w:rPr></w:style>'
+    )
+    text = para(run("one ") + run("two", '<w:rStyle w:val="Gone"/>'), style="Old")
+    document = read_docx(docx(text, styles=styles))
+    assert [
+        document.text[a.start : a.end] for a in document.annotations if a.kind == "emphasis.strike"
+    ] == ["one "]

@@ -7,6 +7,8 @@ import re
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 
+from lexnext.scanning import Scanner
+
 from ..homeland import home
 from ._data import (
     STATE_NAMES,
@@ -60,7 +62,7 @@ _GUIDELINES = re.compile(
     r"(?P<number>\d[A-Z]\d{1,2}\.\d{1,2})(?P<subs>(?:\([A-Za-z0-9]{1,3}\))*)"
 )
 #: What every session law holds: "ch. 27", "c. 12".
-_SESSION_CHAPTER = re.compile(r"(?=[Cc])(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*\d")
+_SESSION_CHAPTER = Scanner(r"(?=[Cc])(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*\d")
 _SESSION = re.compile(
     r"(?=[A-Zc])(?:(?P<words>(?:\b(?:[A-Z][A-Za-z]{1,12}\.?\s|(?:[A-Z]\.\s?){1,2})){0,2})(?:(?:Private|Public|Session|Pub\.|Priv\.|Sess\.|Gen\.)\s+)?\b(?:Laws?|L\.|Acts?|Stats\.)\s*(?:of\s+)?(?P<year>1[789]\d\d|20\d\d),?\s*(?:[Cc]h(?:apter|ap\.|\.)|[Cc]\.)\s*(?P<chapter>\d{1,4})\b"
     r"|\b[Cc]h(?:apter|ap\.|\.)\s*(?P<chapter2>\d{1,4})\s*,?\s*(?:of\s+(?:the\s+)?)?(?P<words2>(?:\b[A-Z][A-Za-z]{1,12}\.?\s){0,2}?)(?:(?:Private|Public|Session|General|Special|Local)\s+)?(?:Laws?|Acts?)\s*,?\s*(?:of\s+(?:[A-Z][a-z]+\s*,?\s+(?:of\s+)?)?)?(?P<year2>1[789]\d\d|20\d\d)\b)"
@@ -120,7 +122,7 @@ _RULE_SETS = {
     "app": ("App", "appellate procedure|app p|frap"),
     "bankr": ("Bankr", "bankruptcy procedure|bankr p|frbp|bankruptcy rules"),
 }
-_FEDERAL_SET = re.compile(
+_FEDERAL_SET = Scanner(
     r"(?:\bFed(?:eral|\.)?\s?R(?:ules?|\.)?\s?(?:of\s+)?(?P<short>Civ(?:il|\.)?|Crim(?:inal|\.)?|Evid(?:ence|\.)?|App(?:ellate|\.)?|Bankr(?:uptcy|\.)?)"
     r"\s?(?:P(?:rocedure|roc\.|\.)?)?|\b(?P<letters>FRCP|FRCrP|FRE|FRAP|FRBP)\b|\bF\.\s?R\.\s?(?P<dotted>C\.\s?P|E|A\.\s?P|Cr\.\s?P)\b\.?)"
 )
@@ -130,20 +132,20 @@ _SET_NAME = re.compile(
 _FILING = re.compile(r"\s*\.?(?:\d\s*)?\.?(?:Stat|Stmt)(?:s|ements?)?\b")
 _KIND_BEFORE = re.compile(r"\b(Trial|Civil|Criminal|Evidence|Evidentiary|Appellate|Bankruptcy)\s+$")
 _BEFORE_SET = re.compile(r"\s*,?\s*(?:\(\s*|of\s+(?:the\s+)?)?")
-_RULE = re.compile(r"\b(?:Rules?|RULES?)[\s\xa0]*(?=\d|[A-Z]\d{2})")
+_RULE = Scanner(r"\b(?:Rules?|RULES?)[\s\xa0]*(?=\d|[A-Z]\d{2})")
 _COURT_RULE_NUMBER = re.compile(r"\d{1,2}(?:\.\d{1,2})?|[1-9]\d{3}|\d{3}|1\d{3}-\d")
 
-_REGULATION = re.compile(
+_REGULATION = Scanner(
     r"\bREG(?:ULATION)?\s+[A-Z][A-Z-]{0,3}\b|\bReg(?:ulations?|\.)\s+(?P<letter>[A-Z](?:[-‑–]?(?:[A-Z]{1,3}|[0-9]))?)\b(?![.']\w)"
 )
 _MORE_LETTERS = re.compile(
     r"\s*,?\s*(?:,|and|or)\s*(?P<letter>[B-HJ-Z]{1,2})\b(?![.'’&-]?\w|\.\w|\s[A-Z])"
 )
-_OF_REGULATION = re.compile(
+_OF_REGULATION = Scanner(
     r"\s+(?:of|under)\s+(?:the\s+SEC['’]s\s+)?(?P<name>Regulation\s+[A-Z]{1,2}(?:[-‑–][A-Z])?)\b"
 )
 _BARE_CFR = re.compile(r"(?=[§2])(?<![\w.§$/-])(?:§\s?)?(?=2[3-7]\d\.\d{1,3}[a-z]{1,2}\d?-\d)")
-_SCHEDULE_ITEM = re.compile(
+_SCHEDULE_ITEM = Scanner(
     r"\bItems?\s+(?P<item>\d{1,2})(?P<subs>(?:\([a-z0-9]{1,3}\))*)\s+(?:of|to|in)\s+(?:the\s+)?Schedule\s+(?P<name>14A|14C|13D|13G|TO|13E-3|14D-9)\b"
 )
 _SCHEDULES = {
@@ -155,17 +157,17 @@ _SCHEDULES = {
     "13E-3": "13e-100",
     "14D-9": "14d-101",
 }
-_ITEM = re.compile(r"\bItems?\s+(?=\d{3,4})")
+_ITEM = Scanner(r"\bItems?\s+(?=\d{3,4})")
 _TREASURY = re.compile(
     r"\b(?:(?:Final|Temporary|Proposed|Temp\.|Prop\.)\s+)?(?:United\s+States\s+|U\.S\.\s+)?Treas(?:ury|\.)\s*(?:Department\s+)?Reg(?:ulations?|s?\.)?\s*,?\s*(?:§§?\s*|[Ss]ec(?:tions?|\.)\s*)?(?=\d)"
 )
 _FAR = re.compile(
     r"\b(?P<which>DFARS?|FAR|GSAR|HHSAR|NFS)\s+(?:(?:[Cc]lauses?|[Ss]ubparts?|[Pp]arts?|§)\s*)?(?=\d{1,4}\.\d)"
 )
-_FAR_ALONE = re.compile(
+_FAR_ALONE = Scanner(
     r"\b(?:FAR|DFARS)\b(?=\s+(?:and|or|clauses?|provisions?|requirements?|regulations?|[Ss]upplement|flow)\b|[.,;)])"
 )
-_RULE_END = re.compile(
+_RULE_END = Scanner(
     r"\b(?:Rules?|Regulations?|Guides?|Standards|Programs?|Manual|Supplement|List)\b(?!\s+[A-Z0-9][A-Z0-9-]*\b)"
 )
 _FAR_START = {
@@ -177,7 +179,7 @@ _FAR_START = {
     "NFS": (1801, 1899),
 }
 
-_ANCHOR = re.compile(
+_ANCHOR = Scanner(
     r"(?=[ASas§])(?:§§?[\s\xa0]*|\b(?:[Ss]ections?|[Ss]ecs?\.|SECTIONS?|SEC\.)[\s\xa0]+(?=\d)|\b[Ss]ections?(?=\d{1,5}[A-Za-z]{0,3}\()|\b(?:[Aa]rt(?:icles?|s?\.))\s+(?=\d))"
 )
 _OF = re.compile(
@@ -191,11 +193,11 @@ _UNDER = re.compile(
 _INNER = re.compile(
     r"(?P<whole>\b(?:[Ss]ub(?:section|division|paragraph)|[Ss]ubd\.|[Pp]ara(?:graph|\.)|[Cc]lause)s?\s+(?P<label>\(?[A-Za-z0-9]{1,3}\)?(?:\([A-Za-z0-9]{1,3}\))*)\s+of\s+(?:the\s+)?)$"
 )
-_WORDS = re.compile(
+_WORDS = Scanner(
     r"(?:\b(?P<unit>[Tt]itle|[Ss]ubtitle|[Cc]hapter|[Aa]rticle|[Pp]art|[Ss]ubchapter)\s+(?P<number>[IVXLC]+|[A-Z](?=\sof)|\d{1,3}[A-Z]?)\b(?:\s+of\s+[Tt]itle\s+(?P<title>\d{1,3}[A-Z]?)\b)?)"
 )
 
-_LAW_END = re.compile(
+_LAW_END = Scanner(
     r"\b(?:Acts?|ACTS?|Codes?|CODES?|Laws?|LAWS?|Amendments|AMENDMENTS|Statutes|STATUTES|Restatement)\b(?:\s+(?:of|OF)\s+(?:1[789]|20)\d\d\b|,?\s+for\s+Fiscal\s+Years?\s+\d{4}(?:\s+and\s+\d{4})?|,\s+(?:19|20)\d\d\b)?(?:\s+of\s+(?:the\s+State\s+of\s+)?[A-Z][a-z]+\b)?"
 )
 _POSTAL = re.compile(r"[A-Z]{2}(?=\s)")
@@ -315,7 +317,7 @@ _NOT_LAW_ALIAS = re.compile(
 _NAME_THEN_CITE = re.compile(
     r"(?P<name>[A-Z][\w’'&.-]*(?:\s+(?:(?:of|and|the|for|in|to|on|&)\s+)*[A-Z][\w’'&-]*){0,12}\s+(?:Act|Law|Statute|Code)(?:\s+of\s+\d{4})?)(?:,?\s+as\s+amended)?,?\s*[(\[]?$"
 )
-_OFFERING = re.compile(
+_OFFERING = Scanner(
     r"\b(?:[Rr]egistration\s+[Ss]tatement|Rule\s+(?:144A?|158|424|430A)\s+under\s+the\s+Act|Securities\s+Exchange\s+Act)\b"
 )
 #: Names of acts that both the United States and the United Kingdom have.
@@ -332,7 +334,7 @@ _SHARED = frozenset(
 )
 _US_CODE_NEXT = re.compile(r"[^.;]{0,30}?\d+\s*U\.?\s?S\.?\s?C")
 _BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
-_AMERICAN = re.compile(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
+_AMERICAN = Scanner(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
 _CHAIN = re.compile(
     r"(?:\s*,?\s*(?:and/or|and|or|,)\s*(?:[Ss]ections?|SECTIONS?|§§?|[Tt]itle|TITLE|[Pp]art|[Ss]ubtitle|[Cc]hapter)\s*"
     r"(?:\d[\w.-]*|[IVXLC]+\b)(?:\([A-Za-z0-9]{1,4}\))*)+"
@@ -341,7 +343,7 @@ _BACK = re.compile(
     r"\s*(?P<said>of\s+(?:said|such|that)\s+(?:Act|Code|Law|Statute)\b)|\s*,?\s*(?:thereof|thereunder)\b"
 )
 _CONTRACT = re.compile(r"\b(?:Agreement|Lease|Indenture|Plan|Note|Contract|Guaranty)\b")
-_WHOLE_TITLE = re.compile(
+_WHOLE_TITLE = Scanner(
     r"\b[Tt]itle\s+(?P<title>\d{1,2}),?\s+(?:of\s+)?(?:the\s+)?(?:United\s+States\s+Code|U\.\s?S\.\s?C(?:ode\b|\.))"
 )
 _LAND = re.compile(
@@ -913,7 +915,7 @@ class Laws:
         if not names:
             return
         busy = [(x.start, x.end) for x in self.mentions]
-        pattern = re.compile(
+        pattern = Scanner(
             r"\b(?:"
             + "|".join(
                 r"\s+".join(map(re.escape, a.split())) for a in sorted(names, key=len, reverse=True)
@@ -2028,11 +2030,11 @@ class Laws:
         return False
 
 
-_TAX_SECTION = re.compile(
+_TAX_SECTION = Scanner(
     r"\b[Ss]ections?\s+(?=(?:409A|280G|4999|4980[BDH]|457A|162\(m\)|83\(b\)|401\(k\)|501\(c\)\(3\)|338\(h\)\(10\)|1445|7872)(?!\w))"
 )
-_BARE_TAX = re.compile(r"(?<![\w.§$-])(?:409A|280G|162\(m\))(?![\w-])")
-_SUBCHAPTER = re.compile(
+_BARE_TAX = Scanner(r"(?<![\w.§$-])(?:409A|280G|162\(m\))(?![\w-])")
+_SUBCHAPTER = Scanner(
     r"\b[Ss]ubchapter\s+([MSK])\b(?=\)|\s+(?:or|of\s+the\s+Code|status|corporation|election)|[,;.])"
 )
 _SOURCE = re.compile(r"(?P<word>[A-Z][\w.'’-]*|\d{4}|\))[,.]?\s*(?:\([^()]{1,30}\)\s*)?$")

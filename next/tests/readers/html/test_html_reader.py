@@ -1,0 +1,184 @@
+# SPDX-License-Identifier: MIT
+
+"""The web page reader, on pages written for these tests."""
+
+from __future__ import annotations
+
+import io
+import time
+from pathlib import Path
+
+import pytest
+
+from lexnext import Document
+from lexnext.files import open_document
+from lexnext.readers.html import HtmlReadError, read_html, reader
+
+
+def read(page: str) -> Document:
+    return read_html(page.encode())
+
+
+def marked(document: Document, kind: str) -> list[str]:
+    return [document.text[a.start : a.end] for a in document.annotations if a.kind == kind]
+
+
+def codes(document: Document) -> list[str]:
+    return [issue.code for issue in document.issues]
+
+
+def test_paragraphs_and_headings() -> None:
+    d = read(
+        "<title>Deed &amp; more</title><h2>1. Rent</h2><p>Pay\n  on <b>time</b>.<p>Next<br>line"
+    )
+    assert d.text == "1. Rent\n\nPay on time.\n\nNext\nline"
+    assert [(b.kind, d.text[b.start : b.end]) for b in d.blocks] == [
+        ("heading", "1. Rent"),
+        ("paragraph", "Pay on time."),
+        ("paragraph", "Next\nline"),
+    ]
+    assert dict(d.metadata) == {"title": "Deed & more"}
+    assert marked(d, "emphasis.bold") == ["time"]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "<strike>ten</strike>",
+        "<s>ten</s>",
+        "<del>ten</del>",
+        '<span style="text-decoration:line-through">ten</span>',
+        '<font style="TEXT-DECORATION: line-through">ten</font>',
+    ],
+)
+def test_struck_words_stay_in_the_text_with_a_mark(words: str) -> None:
+    d = read(f"<p>Pay {words} dollars.</p>")
+    assert d.text == "Pay ten dollars."
+    assert marked(d, "emphasis.strike") == ["ten"]
+    assert codes(d) == ["html.struck_text"]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        '<u style="border-bottom:1pt double">ten</u>',
+        '<span style="text-decoration: underline double">ten</span>',
+        '<span style="border-bottom: 3px double #0000ff">ten</span>',
+    ],
+)
+def test_words_underlined_twice(words: str) -> None:
+    d = read(f"<p>Pay {words} dollars.</p>")
+    assert marked(d, "emphasis.double_underline") == ["ten"]
+
+
+def test_a_mark_ends_with_its_element() -> None:
+    d = read("<p><u>one</u> two <u>three</p><p>four</u> five</p>")
+    assert marked(d, "emphasis.underline") == ["one", "three", "four"]
+
+
+def test_tables_have_rows_and_cells() -> None:
+    d = read(
+        "<table><tr><td>Rent</td><td>$</td><td>100</td></tr>"
+        "<tr><td>Fee</td><td>$</td><td>20</td></tr></table><p>After</p>"
+    )
+    assert d.text == "Rent\t$100\nFee\t$20\n\nAfter"
+    kinds = [b.kind for b in d.blocks]
+    assert kinds.count("table") == 1
+    assert kinds.count("table.row") == 2
+
+
+def test_a_table_that_only_sets_out_a_clause_is_running_text() -> None:
+    d = read("<table><tr><td>(a)</td><td><p>The Tenant shall pay.</p></td></tr></table>")
+    assert d.text == "(a)\tThe Tenant shall pay."
+    assert [b.kind for b in d.blocks] == ["paragraph"]
+
+
+def test_list_numbers_are_written_out() -> None:
+    d = read("<ol type=a><li>one<li>two</ol><ol start=4><li>four</ol>")
+    words = d.text.split()
+    assert [w for w in words if w in {"one", "two", "four"}] == ["one", "two", "four"]
+    assert [w.strip("().") for w in words[::2]] == ["a", "b", "4"]
+
+
+def test_hidden_words_and_programs_are_left_out() -> None:
+    d = read(
+        "<style>p{}</style><script>if (a<b) { pay() }</script>"
+        '<p>Seen<span style="display:none"> unseen</span></p><!-- note -->'
+    )
+    assert d.text == "Seen"
+    assert codes(d) == ["html.hidden_text"]
+
+
+def test_nothing_is_fetched(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*_: object, **__: object) -> None:
+        raise AssertionError("the reader opened a connection")
+
+    monkeypatch.setattr("socket.socket.connect", refuse)
+    d = read('<img src="http://example.com/x.png"><link href="http://example.com/a.css"><p>Text')
+    assert d.text == "Text"
+
+
+@pytest.mark.parametrize(
+    ("page", "text", "problems"),
+    [
+        ("<p>“é”".encode(), "“é”", []),
+        ("<p>“é”".encode("utf-16"), "“é”", []),
+        ("<p>“é”".encode("cp1252"), "“é”", ["html.guessed_encoding"]),
+        (b"<meta charset=iso-8859-1><p>\x93\xe9\x94", "“é”", []),
+        (b"<meta charset=no-such-thing><p>plain", "plain", []),
+        (b"<meta charset=utf-7><p>+ADw-", "+ADw-", []),
+        (b"<p>&#147;x&#148;&nbsp;y", "“x” y", []),
+    ],
+)
+def test_encodings(page: bytes, text: str, problems: list[str]) -> None:
+    d = read_html(page)
+    assert d.text == text
+    assert codes(d) == problems
+
+
+def test_the_wrapper_of_an_edgar_file_is_left_out() -> None:
+    d = read("<DOCUMENT>\n<TYPE>EX-10.1\n<TEXT>\n<html><p>Lease</html>\n</TEXT>\n</DOCUMENT>")
+    assert d.text == "Lease"
+
+
+def test_sources(tmp_path: Path) -> None:
+    file = tmp_path / "lease.HTM"
+    file.write_bytes(b"<p>Lease")
+    assert read_html(file).source_id == "lease.HTM"
+    assert read_html(io.BytesIO(b"<p>Lease")).text == "Lease"
+    assert open_document(file).text == "Lease"
+
+
+def test_what_cannot_be_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    with pytest.raises(HtmlReadError) as error:
+        read_html(b"PK\x03\x04\0\0\0\0")
+    assert error.value.code == "html.not_text"
+    assert codes(read_html(b"")) == ["html.no_text"]
+    monkeypatch.setattr(reader, "MAX_BYTES", 10)
+    with pytest.raises(HtmlReadError) as error:
+        read_html(b"<p>" + b"x" * 10)
+    assert error.value.code == "html.too_large"
+
+
+def test_deep_nesting_keeps_the_words() -> None:
+    d = read("<div>" * 50_000 + "deep" + "</div>" * 50_000 + "<p>after")
+    assert d.text.split() == ["deep", "after"]
+    assert "html.too_deep" in codes(d)
+
+
+@pytest.mark.parametrize(
+    "piece",
+    ["<", "<!--", "<a ", '<a b="', "&", "&#", "</", "<![CDATA[", "<b>", "<p>", "<table>", "<td>",
+     "<ol><li>", "</p>", "<b><p>", "<i><b></i>", "<table><tr><td>", "<script>", "<?", "<!DOCTYPE ",
+     '<div style="a:b;', " ", "\xa0", "\n", "<span><u>x</span>", "<u>a<s>b</u>c</s>",
+     "<meta charset=x>"],
+)  # fmt: skip
+def test_time_grows_with_the_size_only(piece: str) -> None:
+    def seconds(size: int) -> float:
+        page = (piece * (size // len(piece))).encode()
+        begin = time.process_time()
+        read_html(page)
+        return time.process_time() - begin
+
+    seconds(20_000)
+    assert seconds(400_000) < 8 * seconds(100_000) + 0.5

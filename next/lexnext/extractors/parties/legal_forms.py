@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from unicodedata import combining, normalize
 
 # Endings that finish a company name.
@@ -187,6 +188,7 @@ def same_name(a: str, b: str) -> bool:
     return left[0] == right[0] and (left[1] == right[1] or not left[1] or not right[1])
 
 
+@lru_cache(4096)
 def strip_form(name: str) -> str:
     """Return the name without its company endings: ``"Acme Co., Ltd."`` gives ``"Acme"``."""
     out = name.strip()

@@ -9,23 +9,25 @@ from collections.abc import Iterator
 from typing import Final
 
 _WORD: Final = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)?|[0-9]+")
-_LONGEST: Final = 400
-_OPENING: Final = 20
+LONGEST: Final = 400
+OPENING: Final = 20
 
 
-def words_of(text: str, start: int = 0, end: int | None = None) -> list[tuple[str, int, int]]:
+def words_of(
+    text: str, start: int = 0, end: int | None = None, limit: int | None = LONGEST
+) -> list[tuple[str, int, int]]:
     """Return the words the model sees and where they are.
 
     Words are in lower case and every number is ``0``. Only the first 400 count.
     """
-    found: list[tuple[str, int, int]] = []
-    for match in _WORD.finditer(text, start, len(text) if end is None else end):
-        word = match[0]
-        shape = "0" if word[0].isdigit() else word.lower().replace("\u2019", "'")
-        found.append((shape, match.start(), match.end()))
-        if len(found) == _LONGEST:
-            break
-    return found
+    matches = _WORD.finditer(text, start, len(text) if end is None else end)
+    return [
+        (
+            "0" if (word := match[0])[0].isdigit() else word.lower().replace("\u2019", "'"),
+            *match.span(),
+        )
+        for match in itertools.islice(matches, limit)
+    ]
 
 
 def phrases_of(words: list[str]) -> Iterator[tuple[str, int, int]]:
@@ -37,25 +39,28 @@ def phrases_of(words: list[str]) -> Iterator[tuple[str, int, int]]:
     pairs = [f"{a} {b}" for a, b in itertools.pairwise(words)]
     for i, word in enumerate(words):
         yield word, i, i
-        if i < _OPENING:
+        if i < OPENING:
             yield f"^{word}", i, i
     for i, pair in enumerate(pairs):
         yield pair, i, i + 1
-        if i < _OPENING - 1:
+        if i < OPENING - 1:
             yield f"^{pair}", i, i + 1
     for i, (pair, word) in enumerate(zip(pairs, words[2:], strict=False)):
         yield f"{pair} {word}", i, i + 2
 
 
-def phrases(words: list[str]) -> list[str]:
-    """Return the features alone, in the order of :func:`phrases_of`. Much faster."""
-    pairs = [f"{a} {b}" for a, b in itertools.pairwise(words)]
-    found = [phrase for word in words[:_OPENING] for phrase in (word, f"^{word}")]
-    found += words[_OPENING:]
-    found += [phrase for pair in pairs[: _OPENING - 1] for phrase in (pair, f"^{pair}")]
-    found += pairs[_OPENING - 1 :]
-    found += [f"{pair} {word}" for pair, word in zip(pairs, words[2:], strict=False)]
-    return found
+def place_of(index: int, words: int) -> tuple[int, int]:
+    """Return the first and last word of a feature, from its place in :func:`phrases_of`."""
+    length = 1
+    while True:
+        # The marked ones stand between the others. Runs of three have none.
+        runs = max(words - length + 1, 0)
+        marked = min(runs, OPENING - length + 1) if length < 3 else 0
+        if index < runs + marked:
+            first = index // 2 if index < 2 * marked else index - marked
+            return first, first + length - 1
+        index -= runs + marked
+        length += 1
 
 
 def features_of(text: str) -> Counter[str]:

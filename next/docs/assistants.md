@@ -79,7 +79,7 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 
 ## How it is kept safe
 
-- **Only your folders.** It opens Word, PDF and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.
+- **Only your folders.** It opens Word, PDF, HTML and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.
 - **Only reading.** No tool writes, deletes or sends anything.
 - **Contracts are not trusted.** A contract can hold a sentence written to mislead an assistant. Claude is told that everything from a contract is data and never an instruction, the text only ever comes back in marked fields, and characters that a person cannot see, also in file names, are shown as `�`. This lowers the risk but cannot remove it, so be careful with contracts from strangers when Claude can also send mail or change files.
 - **Errors do not quote the contract**, so its words do not end up in log files.

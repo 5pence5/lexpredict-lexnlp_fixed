@@ -17,6 +17,8 @@ from difflib import SequenceMatcher
 from functools import cache
 from itertools import pairwise
 
+from lexnext.scanning import Scanner
+
 from .definitions import Occurrences
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
@@ -413,7 +415,7 @@ _ORDINARY = frozenset(
         "god",
     ]
 )
-_IMPORTS = re.compile(
+_IMPORTS = Scanner(
     r"\b(?:capitali[sz]ed|defined)\s+(?:terms?|words?"
     r"|expressions?)\b[^.]{0,160}\b(?:not\s+(?:otherwise\s+|specifically\s+)?defined"
     r"|without\s+definition|used\s+(?:but\s+not|and\s+not))\b"
@@ -1100,14 +1102,15 @@ def _circles(report: _Report, definitions: Sequence[Definition], uses: Sequence[
 
 def _capitalised_runs(text: str, words: Sequence[Token]) -> Iterator[Sequence[Token]]:
     """Yield names such as "Event of Default" that follow "the", "any" and the like."""
+    openers = _DETERMINERS - {"this"}
     i = 1
     while i < len(words):
-        before, token = words[i - 1], words[i]
-        if (
-            not _capital(token.word)
-            or before.word.lower() not in _DETERMINERS - {"this"}
-            or text[before.end : token.start].strip(" \xa0\n")
-        ):
+        token = words[i]
+        if not token.word[:1].isupper():
+            i += 1
+            continue
+        before = words[i - 1]
+        if before.word.lower() not in openers or text[before.end : token.start].strip(" \xa0\n"):
             i += 1
             continue
         j = i
@@ -1320,8 +1323,8 @@ def _capital(word: str) -> bool:
 
 
 def _loud(text: str, at: Range) -> bool:
-    near = [c for c in text[max(0, at[0] - 50) : at[1] + 50] if c.isalpha()]
-    return sum(c.isupper() for c in near) > 0.6 * max(1, len(near))
+    near = "".join(filter(str.isalpha, text[max(0, at[0] - 50) : at[1] + 50]))
+    return sum(map(str.isupper, near)) > 0.6 * max(1, len(near))
 
 
 def _names(text: str, definitions: Sequence[Definition]) -> set[str]:
