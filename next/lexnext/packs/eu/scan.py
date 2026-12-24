@@ -19,6 +19,7 @@ from itertools import chain
 from re import _parser  # type: ignore[attr-defined]  # no public way to read a pattern
 from typing import Any, Final
 
+_FLAGS_IN_FRONT: Final = re.compile(r"\(\?[a-zA-Z]+\)")
 _WORD_START: Final = re.compile(r"(?<!\w)\S")
 _LETTERS_UP_TO: Final = 0x3000
 _DEPTH: Final = 5
@@ -266,12 +267,28 @@ class Finder:
         # Made for the first long text: to take a pattern apart costs as much as to compile it.
         return _Plan.of(self._outline, self.pattern.flags)
 
+    @cached_property
+    def _with_first(self) -> re.Pattern[str]:
+        """The pattern with its first characters in front, which are looked at much faster.
+
+        This is for a pattern that may start inside a word.
+        """
+        first, empty = _first(_parser.parse(self._outline, self.pattern.flags), self.pattern.flags)
+        if first is None or empty or _FLAGS_IN_FRONT.match(self.pattern.pattern):
+            return self.pattern
+        chars = "".join(re.escape(c) for c in map(chr, range(_LETTERS_UP_TO)) if c in first)
+        ahead = rf"(?=[{chars}\u3000-\U0010ffff])"  # rare letters are let through untested
+        return re.compile(f"{ahead}(?:{self.pattern.pattern})", self.pattern.flags)
+
     def finditer(self, places: Places) -> Iterator[re.Match[str]]:
         """Yield what ``pattern.finditer`` yields."""
         text = places.text
         # An index of a short text costs more than it saves.
-        if len(text) < _SHORT or (first := self._plan.first) is None:
+        if len(text) < _SHORT:
             yield from self.pattern.finditer(text)
+            return
+        if (first := self._plan.first) is None:
+            yield from self._with_first.finditer(text)
             return
         starts, at_all = self._starts, places.by_character
         for char in [c for c in at_all if c not in starts]:
