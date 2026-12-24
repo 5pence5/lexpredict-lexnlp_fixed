@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import io
 import os
+import re
 import zipfile
 from collections.abc import Iterator, Sequence
 from datetime import date
@@ -264,7 +265,8 @@ def _about(portfolio: Portfolio, today: date) -> Sheet:
 def to_csv(portfolio: Portfolio) -> bytes:
     """Return one line for each contract, with the quotes in columns of their own.
 
-    Cells that a spreadsheet could take for a formula start with an apostrophe.
+    Text that a spreadsheet could take for a formula gets an apostrophe in front, also inside
+    a cell, where a program that splits at semicolons or tabs would begin a new one.
     """
     out = io.StringIO()
     table = csv.writer(out, lineterminator="\r\n")
@@ -283,8 +285,15 @@ def _plain(cell: Cell) -> Iterator[str]:
     yield " | ".join(source.quote for source in cell.sources)
 
 
+# Where people write 1,5 for one and a half, spreadsheets split at semicolons, and then a
+# cell can begin in the middle of ours.
+_LATER_FORMULA: Final = re.compile(
+    r"((?:^|[;|\t\r\n\v\f\x85\u2028\u2029])[\s\"\u200b\ufeff]*)(?=[=+\-@%\uff1d\uff0b\uff0d\uff20])"
+)
+
+
 def _harmless(text: str) -> str:
-    text = clean(text)
+    text = _LATER_FORMULA.sub(r"\1'", clean(text))
     return f"'{text}" if starts_like_formula(text) else text
 
 

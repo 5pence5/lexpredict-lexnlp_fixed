@@ -53,6 +53,15 @@ def test_a_day_before_the_end_moves_with_the_end() -> None:
     assert event.day == date(2024, 11, 30)
 
 
+def test_a_repeat_beyond_the_calendar_is_a_doubt_and_no_crash() -> None:
+    far = KeyDate("Ends", "2024-02-29", True, repeats=144_000)
+    odd = KeyDate("Last day", "2024-02-29", True, repeats=12, ends="9999-12-31")
+    for event in events([row(dates=(far, odd))], TODAY):
+        assert event.day == date(2024, 2, 29)
+        assert not event.certain
+        assert "could not be worked out" in event.why[0]
+
+
 def test_contract_text_cannot_add_lines_to_the_calendar() -> None:
     quote = "x\r\nEND:VEVENT\nBEGIN:VALARM; a, b \\ c\u2028d " + "\u00e9" * 100
     item = KeyDate("Due\nATTACH:http://x", "2027-06-30", True, (), Source(0, 9, quote))

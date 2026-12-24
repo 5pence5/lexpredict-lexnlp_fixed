@@ -7,6 +7,7 @@ doubt, the cell says so and why, and where they find nothing, the cell stays emp
 
 from __future__ import annotations
 
+import contextlib
 import re
 from bisect import bisect_right
 from collections.abc import Iterable, Sequence
@@ -45,7 +46,7 @@ KINDS: Final = (
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 2
+READING_VERSION: Final = 3
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -551,13 +552,15 @@ class _Reader:
         if isinstance(renewal, RenewalValue) and automatic and renewal.length is not None:
             months = _months(renewal.length)
         repeats = months if isinstance(renewal, RenewalValue) and renewal.repeats else None
+        why = cell.why if months or not automatic else (*cell.why, _NEXT_UNKNOWN)
         source = self._sentence(fact)
         what = "The term ends, and renews itself unless stopped" if automatic else "The term ends"
-        found = [KeyDate(what, cell.day, not cell.why, cell.why, source, repeats)]
+        found = [KeyDate(what, cell.day, not why, why, source, repeats)]
         if months and not repeats:
-            later = add_months(date.fromisoformat(cell.day), months).isoformat()
             why = (*cell.why, "only if the contract was renewed")
-            found.append(KeyDate("The renewed term ends", later, False, why, source))
+            with contextlib.suppress(ValueError):  # after the last year that a date can have
+                later = add_months(date.fromisoformat(cell.day), months).isoformat()
+                found.append(KeyDate("The renewed term ends", later, False, why, source))
         notice = self._notice_to_stop
         last = notice.attribute("last_day") if notice else None
         if notice and isinstance(last, str):
@@ -574,6 +577,8 @@ _TEXT_MISSING: Final = frozenset(
 )
 # Margin numbers and rows of dashes are no words of the contract.
 _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed"})
+_MOST_MONTHS: Final = 12 * 100
+_NEXT_UNKNOWN: Final = "it may have been renewed; for how long was not understood"
 _WHEN_GIVEN: Final = "see how and when a notice counts as given"
 _RENEWS: Final = {
     "automatic": "Automatic unless stopped",
@@ -599,9 +604,9 @@ def show_length(value: DurationValue) -> str:
 
 
 def _months(value: DurationValue) -> int | None:
-    """Return a length in months, when it is a whole number of them."""
+    """Return a length in months, when it is a whole number of them and a believable one."""
     count = value.count * {"year": 12, "quarter": 3, "month": 1}.get(value.unit, 0)
-    return int(count) if count > 0 and count == int(count) else None
+    return int(count) if 0 < count <= _MOST_MONTHS and count == int(count) else None
 
 
 _MONTHS: Final = [

@@ -69,6 +69,25 @@ def test_law_and_term_in_other_words(
     assert (cell.shown, cell.state) == (shown, state)
 
 
+@pytest.mark.parametrize(
+    "words",
+    ["successive periods of 12,000 years", "one further period of 12,000 years"],
+)
+def test_an_absurd_renewal_costs_only_its_own_date(tmp_path: Path, words: str) -> None:
+    path = tmp_path / "x.txt"
+    text = (
+        "This Agreement shall expire on 31 May 2020. "
+        f"It then renews automatically for {words} unless either party gives notice."
+    )
+    path.write_text(f"{LEASE}\n3. {text}\n", encoding="utf-8")
+    row = read_file(path, "x.txt", locale="en-GB")
+    assert row.status == "read"
+    assert row.cell("renewal").shown.startswith("Automatic")
+    (event,) = [e for e in events([row], date(2026, 12, 24)) if "term ends" in e.what]
+    assert event.day == date(2020, 5, 31)
+    assert "for how long was not understood" in event.why[-1]
+
+
 def test_a_right_that_needs_a_reason_is_not_a_free_exit(tmp_path: Path) -> None:
     path = tmp_path / "lease.txt"
     path.write_text(LEASE, encoding="utf-8")

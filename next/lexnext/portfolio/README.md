@@ -40,7 +40,7 @@ The column Ends gives the end of the first term. When a contract renews itself, 
 
 The workbook and the progress file hold passages of the contracts. Keep them where the contracts may be kept.
 
-Text from a contract can never run as a formula. In the workbook it is stored as text. In a CSV file, a cell that starts like a formula gets an apostrophe in front.
+Text from a contract can never run as a formula. In the workbook it is stored as text. In a CSV file, text that could start a formula gets an apostrophe in front, also after a semicolon or tab inside a cell, because some spreadsheets split there.
 
 ## From Python
 

@@ -75,7 +75,10 @@ def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
         times += 1
         # Months differ in length. The earlier of the two ways to count is the safe one.
         months = times * item.repeats
-        day = min(add_months(first, months), add_months(end, months) - (end - first))
+        try:
+            day = min(add_months(first, months), add_months(end, months) - (end - first))
+        except (ValueError, OverflowError):  # after the last year that a date can have
+            return first, ("it repeats, but the next day could not be worked out",)
     counted = "once" if times == 1 else f"{times} times"
     return day, (f"moved on from {first.isoformat()}, as if it was renewed {counted}",)
 
