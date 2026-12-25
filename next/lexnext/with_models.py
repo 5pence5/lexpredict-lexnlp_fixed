@@ -18,6 +18,7 @@ from lexnext.extractors.facts import register_with as add_facts
 from lexnext.extractors.keyfacts.plugin import register_with as add_ends
 from lexnext.extractors.money.plugin import register_with_model as add_money
 from lexnext.extractors.obligations.plugin import register as add_obligations
+from lexnext.extractors.passages import register_with as add_passages
 from lexnext.extractors.terms.plugin import register as add_terms
 from lexnext.models import MANIFEST, ModelUnavailableError, read_manifest
 
@@ -30,6 +31,7 @@ _USES: Final[Mapping[str, tuple[frozenset[str], _Add]]] = {
     "clause-types": (frozenset({"extractors.clauses"}), add_clauses),
     "contract-end": (frozenset({"extractors.keyfacts"}), add_ends),
     "contract-facts": (frozenset({"extractors.parties", "extractors.deadlines"}), add_facts),
+    "contract-passages": (frozenset(), add_passages),
     "money-purpose": (frozenset({"extractors.money"}), add_money),
     "obligations": (frozenset({"extractors.obligations"}), add_obligations),
     "terms": (frozenset({"extractors.terms"}), add_terms),
