@@ -93,7 +93,7 @@ def test_the_quote_is_the_sentence_pointed_at() -> None:
     (quote,) = answer.quotes
     assert (quote.text, quote.exact, TEXT[quote.start : quote.end]) == (FEE, True, FEE)
     assert answer.statements[0].support == "judged"
-    assert purposes(answer) == ["read", "complete", "judge", "blind"]
+    assert purposes(answer) == ["read", "complete", "write", "judge", "blind"]
     assert answer.read_all
     assert answer.issues == ()
 
@@ -110,7 +110,7 @@ def test_several_statements_are_checked_as_one_answer() -> None:
     model = Fake(points(("The fee is $5,000.", FEE), ("It is due within 30 days.", FEE)))
     answer = ask(TEXT, "What must be paid, and when?", model=model)
     assert answer.text == "The fee is $5,000. It is due within 30 days."
-    assert purposes(answer) == ["read", "complete", "judge", "blind"]
+    assert purposes(answer) == ["read", "complete", "write", "judge", "blind"]
     assert len(answer.quotes) == 1
 
 
@@ -167,7 +167,10 @@ def test_the_checks_decide(first: str, blind: str, status: str) -> None:
 
 def test_no_check_when_none_is_wanted() -> None:
     answer = ask(TEXT, "What is the fee?", model=Fake(FEE_ANSWER), second_look="never")
-    assert (answer.statements[0].support, purposes(answer)) == ("unchecked", ["read", "complete"])
+    assert (answer.statements[0].support, purposes(answer)) == (
+        "unchecked",
+        ["read", "complete", "write"],
+    )
 
 
 class Always:
@@ -265,12 +268,12 @@ def test_the_clause_is_named_when_the_question_asks_for_it() -> None:
     rule = "This Agreement may not be assigned by the Buyer."
     model = Fake(points(("It deals with assignment.", rule)))
     answer = ask(NUMBERED, "Which clause deals with assignment?", model=model)
-    assert answer.text == "It deals with assignment. (2)"
+    assert answer.text == "Clause 2 (Assignment)."
     assert answer.quotes[0].clause == "2"
     assert answer.quotes[0].to_dict()["clause"] == "2"
     model = Fake(points(("Clause 2 deals with it.", rule)))
     answer = ask(NUMBERED, "Which clause deals with assignment?", model=model)
-    assert answer.text == "Clause 2 deals with it."
+    assert answer.text == "Clause 2 (Assignment)."
     model = Fake(points(("The Buyer may not assign it.", rule)))
     assert ask(NUMBERED, "Who may not assign it?", model=model).text == (
         "The Buyer may not assign it."
@@ -318,7 +321,7 @@ def test_what_was_left_out_is_added_after_its_own_check() -> None:
     model = Fake(LAW_ONLY, adds=FEE_ANSWER)
     answer = ask(TEXT, BOTH, model=model)
     assert answer.text == "English law governs it. The fee is $5,000."
-    assert purposes(answer) == ["read", "complete", *["judge", "blind"] * 2]
+    assert purposes(answer) == ["read", "complete", "write", *["judge", "blind"] * 2]
     (request,) = model.completed
     assert "- English law governs it." in request.task
     assert request.document == model.reads[0].document
@@ -433,7 +436,7 @@ def test_it_reads_on_after_a_miss() -> None:
     answer = ask(text, "What is the fee?", model=model, search=search, hints=None)
     assert FEE not in model.reads[0].document
     assert answer.status == "answered"
-    assert purposes(answer) == ["read", "again", "complete", "judge", "blind"]
+    assert purposes(answer) == ["read", "again", "complete", "write", "judge", "blind"]
 
 
 def test_it_reads_on_after_an_answer_was_refused_but_not_after_a_doubtful_one() -> None:
@@ -461,7 +464,7 @@ def test_a_bad_statement_does_not_take_a_good_one_with_it(bad: str) -> None:
     said = points(("The fee is $5,000.", FEE), ("It is governed.", LAW))
     answer = ask(TEXT, "What is the fee?", model=Fake(said, judge, blind="yes"))
     assert (answer.status, answer.text) == ("answered", "The fee is $5,000.")
-    assert purposes(answer) == ["read", "complete", "judge", "blind", "judge", "blind"]
+    assert purposes(answer) == ["read", "complete", "write", "judge", "blind", "judge", "blind"]
 
 
 @pytest.mark.parametrize(

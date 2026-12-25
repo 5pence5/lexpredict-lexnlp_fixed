@@ -29,8 +29,9 @@ from lexnext.ai.guidance import Guidance, guidance_for
 from lexnext.ai.hints import ChooseHints, brought_forward, chosen, described, facts_as_hints
 from lexnext.ai.leads import Fact, Lead, focus, kinds_for, leads, listed, useful_leads
 from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tokens
+from lexnext.ai.places import Places
 from lexnext.ai.planted import is_beside, words_for_ai
-from lexnext.ai.prompts import Claim, Item
+from lexnext.ai.prompts import Claim, Item, Pointed
 from lexnext.ai.quotes import heading_before, merge_spans, sentences
 from lexnext.ai.reading import Mask, Window, make_windows, most_relevant, split_passages
 from lexnext.ai.results import (
@@ -62,6 +63,10 @@ _FIRST_ROUND: Final = 2000
 _LATER_ROUND: Final = 3000
 _MOST_UNUSED: Final = 12
 _MOST_ADDED: Final = 8
+_FEWEST_WORDS: Final = 4
+_MOST_WORDS: Final = 0.9
+_MOST_TO_WRITE_FROM: Final = 12_000
+_MOST_BESIDE: Final = 4000
 
 _MESSAGES: Final[Mapping[str, str]] = {
     "not_in_text": "a quote was not in the document word for word",
@@ -135,6 +140,9 @@ class _Session:
     """Whether another program looked for facts for the question."""
     guidance: Guidance = field(default_factory=Guidance)
     """What is known about questions of this sort."""
+    places: Places = field(default_factory=lambda: Places(""))
+    beside: list[Span] = field(default_factory=list)
+    """Clauses that were read whole because something in them was found."""
     task: str = ""
     """What is asked about the closest passages, with the hints."""
     calls: list[Call] = field(default_factory=list)
@@ -453,6 +461,7 @@ class Asker:
             hints=given,
             searched=hints is not None,
             guidance=guidance,
+            places=Places(text),
             task=prompts.pointing_task(query, note, guidance.counts, guidance.place),
         )
 
@@ -597,7 +606,15 @@ class Asker:
         self, session: _Session, hidden: str, text: str, window: Window
     ) -> _Outcome[Statement]:
         pieces = _pieces(session.checker.view.text, window)
+        good, problems, notes = self._examine_pieces(session, hidden, text, pieces)
+        unused = tuple(n for n in prompts.read_unused(text) if 1 <= n <= len(pieces))
+        return _Outcome(window, good, problems, notes, unused=unused)
+
+    def _examine_pieces(
+        self, session: _Session, hidden: str, text: str, pieces: Sequence[Span]
+    ) -> tuple[tuple[Verified[Statement], ...], tuple[Problem, ...], tuple[str, ...]]:
         good, problems, notes = [], [], []
+        by_name = session.guidance.place
         for item in prompts.read_pointed(text):
             if says_absent(item.said) and not any(
                 says_absent(session.checker.view.text[pieces[n - 1].start : pieces[n - 1].end])
@@ -606,13 +623,14 @@ class Asker:
             ):
                 notes.append("said_absent")
                 continue
-            checked = session.checker.pointed(item, pieces, hidden)
+            pointed, named = _placed(session, item, pieces) if by_name else (item, "")
+            # The figures in the name come from the outline and not from the model.
+            checked = session.checker.pointed(pointed, pieces, f"{hidden} {named}".rstrip())
             if isinstance(checked, Verified):
                 good.append(checked)
             else:
                 problems += checked
-        unused = tuple(n for n in prompts.read_unused(text) if 1 <= n <= len(pieces))
-        return _Outcome(window, tuple(good), tuple(problems), tuple(notes), unused=unused)
+        return tuple(good), tuple(problems), tuple(notes)
 
     def _step_through(self, session: _Session, question: str) -> Answer:
         """Read one round after the other until there is an answer that is not refused."""
@@ -621,7 +639,6 @@ class Asker:
         kept: tuple[Statement, ...] = ()
         codes: list[str] = []
         refused = False
-        complete = self.complete and not session.guidance.place
         for number, window in enumerate(session.windows):
             now = self._read_window(
                 session,
@@ -636,16 +653,16 @@ class Asker:
             found = _said_once(s for o in now if not o.problems for s in o.good)
             if not found:
                 continue
-            # Asked before anything else, while the server still has the passages in mind.
-            unused = now[0].unused if len(now) == 1 else ()
-            more = self._left_out(session, hidden, window, found, unused) if complete else ()
-            if complete and session.guidance.spread:
-                for further in session.windows[number + 1 : number + 2]:
-                    more += self._left_out(session, hidden, further, (*found, *more), ())
+            pointed_at = found
+            more: tuple[Verified[Statement], ...] = ()
+            if self.complete and not session.guidance.place:
+                unused = now[0].unused if len(now) == 1 else ()
+                further = session.windows[number + 1 : number + 2]
+                found, more = self._completed(session, hidden, found, (window, *further), unused)
             notes: list[str] = []
             settled = self._settle_statements(session, hidden, found, notes)
             if settled:
-                settled = _weighed(session, settled, notes)
+                settled = _weighed(session, settled, pointed_at, notes)
             if settled is None:
                 refused = True
                 notes.append("not_supported")
@@ -679,7 +696,7 @@ class Asker:
         return Answer(
             question=question,
             status=status,
-            statements=_with_numbers(question, kept),
+            statements=kept if session.guidance.place else _with_numbers(question, kept),
             read=read,
             read_all=read_all,
             issues=tuple(_issue(code) for code in dict.fromkeys(codes)),
@@ -689,6 +706,27 @@ class Asker:
             unconfirmed=() if status in ("answered", "left_blank") else session.hints,
         )
 
+    def _completed(
+        self,
+        session: _Session,
+        hidden: str,
+        found: tuple[Verified[Statement], ...],
+        windows: Sequence[Window],
+        unused: Sequence[int],
+    ) -> tuple[tuple[Verified[Statement], ...], tuple[Verified[Statement], ...]]:
+        """Return a fuller first answer, and what else was found for it.
+
+        ``windows`` are the one that was read and the one that would be next.
+        """
+        # Asked before anything else, while the server still has the passages in mind.
+        pieces = _pieces(session.checker.view.text, windows[0])
+        marked = [pieces[n - 1] for n in unused]
+        more = self._left_out(session, hidden, windows[0], found, unused, marked)
+        if session.guidance.spread:
+            for further in windows[1:]:
+                more += self._left_out(session, hidden, further, (*found, *more), (), marked)
+        return self._written(session, hidden, found, more, marked)
+
     def _left_out(
         self,
         session: _Session,
@@ -696,8 +734,9 @@ class Asker:
         window: Window,
         found: Sequence[Verified[Statement]],
         unused: Sequence[int],
+        marked: list[Span],
     ) -> tuple[Verified[Statement], ...]:
-        """Ask what an answer left out."""
+        """Ask what an answer left out. Adds sentences that were only marked to ``marked``."""
         if all(is_empty_field(s.said) for s in found):
             return ()
         said = [self.mask.hide(s.said) for s in found]
@@ -716,6 +755,8 @@ class Asker:
             return ()
         except ValueError:
             return ()
+        pieces = _pieces(session.checker.view.text, window)
+        marked += [pieces[n - 1] for n in outcome.unused]
         more: list[Verified[Statement]] = []
         for statement in outcome.good:
             if not is_empty_field(statement.said) and not any(
@@ -723,6 +764,81 @@ class Asker:
             ):
                 more.append(statement)
         return tuple(more[:_MOST_ADDED])
+
+    def _written(
+        self,
+        session: _Session,
+        hidden: str,
+        found: Sequence[Verified[Statement]],
+        more: Sequence[Verified[Statement]],
+        marked: Sequence[Span],
+    ) -> tuple[tuple[Verified[Statement], ...], tuple[Verified[Statement], ...]]:
+        """Have the answer written again from the chosen sentences alone.
+
+        A small model that reads several pages finds the right sentences and then drops a
+        condition or an item of them. It rarely does when it sees nothing else. Returns what
+        rests on the sentences of the first answer, and the rest.
+        """
+        before = tuple(found), tuple(more)
+        every = (*found, *more)
+        if any(is_empty_field(s.said) for s in every):
+            return before
+        text = session.checker.view.text
+        shown = {p.shown for s in every for p in s.proofs}
+        # A long list says nothing about what matters.
+        added = set(marked) if len(marked) <= _MOST_UNUSED else set()
+        added = {m for m in added if not any(m.overlaps(p) for p in shown)}
+        beside: tuple[Span, ...] = ()
+        if session.guidance.beside:
+            # What else follows often stands right beside it.
+            beside = session.places.around(sorted(shown), _MOST_BESIDE)
+            nearby = {s for clause in beside for s in sentences(text, clause)}
+            added |= {s for s in nearby if not any(s.overlaps(p) for p in (*shown, *added))}
+        if not added and all(_says_all(text, s) for s in every):
+            return before
+        pieces = merge_spans((*shown, *added))
+        if sum(p.end - p.start for p in pieces) > _MOST_TO_WRITE_FROM:
+            return before
+        session.beside.extend(beside)
+        request = Request(
+            prompts.WRITING,
+            prompts.show_pieces(text, pieces, session.seal),
+            prompts.writing_task(hidden, session.guidance.counts),
+            prompts.WRITING_SCHEMA,
+            _ANSWER_TOKENS,
+        )
+        try:
+            reply = self._send(session, self.model, request, "write")
+            if reply.finish != "done":
+                return before
+            written, problems, _ = self._examine_pieces(session, hidden, reply.text, pieces)
+        except ModelError as error:
+            if error.fatal:
+                raise
+            return before
+        except ValueError:
+            return before
+        if problems or not written:
+            return before
+        first = [p.shown for s in found for p in s.proofs]
+        main = [s for s in written if any(p.shown.overlaps(f) for p in s.proofs for f in first)]
+        rest = [s for s in written if s not in main]
+        if not main:
+            return before[0], _said_once((*more, *rest))
+        # A figure or an empty space of the first answer must not be lost, and no name where
+        # names are the answer. What rests on sentences that were not used now has to pass a
+        # check of its own.
+        now = " ".join(s.said for s in written)
+        told = _figures(now)
+        used = [p.shown for s in written for p in s.proofs]
+        for old, group in ((found, main), (more, rest)):
+            for s in old:
+                lost = session.guidance.names and _names(s.said) - _words(now)
+                if lost or not _figures(s.said) <= told:
+                    group.append(s)
+                elif not any(p.shown.overlaps(u) for p in s.proofs for u in used):
+                    rest.append(s)
+        return _said_once(main), _said_once(rest)
 
     def _sound(
         self, session: _Session, hidden: str, more: Sequence[Verified[Statement]]
@@ -1252,14 +1368,17 @@ class Asker:
 
 
 def _weighed(
-    session: _Session, settled: tuple[Statement, ...], notes: list[str]
+    session: _Session,
+    settled: tuple[Statement, ...],
+    pointed_at: Sequence[Verified[Statement]],
+    notes: list[str],
 ) -> tuple[Statement, ...] | None:
     """Trust an answer less when it rests on no fact that was found for the question.
 
     The facts come from a search of the whole document by other means. A firm answer
     becomes doubtful, and a doubtful one is refused.
     """
-    quotes = [q for s in settled for q in s.quotes]
+    quotes = [q for s in (*settled, *(v.result for v in pointed_at)) for q in s.quotes]
     if (
         not session.searched
         or all(is_empty_field(s.text) for s in settled)
@@ -1333,6 +1452,53 @@ def _with_numbers(question: str, kept: tuple[Statement, ...]) -> tuple[Statement
             else statement
         )
     return tuple(named)
+
+
+_WORD: Final = re.compile(r"[^\W\d_]{4,}")
+_FIGURE: Final = re.compile(r"\d+(?:[.,]\d+)*")
+_NAME: Final = re.compile(r"(?<![.:;!?] )(?<!^)\b[A-Z][^\W\d_]{3,}")
+_SPACE_LEFT: Final = re.compile(
+    r"_{3,}|\.{5,}|\u2026{2,}|\[[^\]\w]*\]|\[(?:insert|name|date)\b", re.I
+)
+
+
+def _figures(text: str) -> set[str]:
+    """Return the figures in a text, and one sign for all empty spaces in it."""
+    return set(_FIGURE.findall(text)) | ({"_"} if _SPACE_LEFT.search(text) else set())
+
+
+def _words(text: str) -> set[str]:
+    return {w.lower() for w in _WORD.findall(text)}
+
+
+def _names(text: str) -> set[str]:
+    """Return the words with a capital letter that do not begin a sentence, in small letters."""
+    return {w.lower() for w in _NAME.findall(text)}
+
+
+def _says_all(text: str, statement: Verified[Statement]) -> bool:
+    """Return whether nearly all words of the quotes are in the statement."""
+    quoted = {
+        w.lower()
+        for p in statement.proofs
+        for w in _WORD.findall(text[p.shown.start : p.shown.end])
+    }
+    return len(quoted & _words(statement.said)) >= _MOST_WORDS * len(quoted)
+
+
+def _placed(session: _Session, item: Pointed, pieces: Sequence[Span]) -> tuple[Pointed, str]:
+    """Let the outline name the clauses that the model pointed at, if they have numbers."""
+    text = session.checker.view.text
+    numbers = [n for n in item.pieces if 1 <= n <= len(pieces)]
+    name = session.places.name([pieces[n - 1] for n in numbers])
+    if name is None:
+        return item, ""
+    for number in tuple(numbers):
+        # A number that stands on a line of its own is no quote without what follows it.
+        words = text[pieces[number - 1].start : pieces[number - 1].end]
+        if len(words.split()) < _FEWEST_WORDS and number < len(pieces):
+            numbers.append(number + 1)
+    return replace(item, pieces=tuple(sorted(set(numbers))), said=f"{name}."), name
 
 
 def _with_heading(text: str, span: Span) -> str:
@@ -1439,7 +1605,8 @@ def _coverage[T](
 ) -> tuple[tuple[Span, ...], bool]:
     """Return what was read, in source positions, and whether it was everything."""
     view = session.checker.view
-    shown = merge_spans(s for o in outcomes if not o.failure for s in o.window.spans)
+    windows = [s for o in outcomes if not o.failure for s in o.window.spans]
+    shown = merge_spans((*windows, *session.beside))
     complete = session.complete and not any(o.failure for o in outcomes)
     return tuple(view.to_source(s.start, s.end) for s in shown), complete
 

@@ -43,8 +43,11 @@ Use `ask_many` for several questions about one document.
 2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It first lists the numbers of every sentence a full answer needs, then answers and names the numbers each statement rests on. The program cuts the quotes from the contract, so a quote is always genuine.
 3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
    For bans and consequences of a breach, the next best passages are read too, because these are often spread over several clauses.
-4. **Check.** The answer is checked against its sentences, see below.
-5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+4. **Write.** The model gets only the chosen sentences, and writes the answer from them. A small model that has just read several pages often drops a condition or an item of a list, and does so less when it sees nothing else. For consequences of a breach it sees the rest of the same clause too. Figures and empty spaces of the first answer are kept, and names when the question is who the parties are. When nothing was dropped, this step is left out. `complete=False` turns this off too.
+5. **Check.** The answer is checked against its sentences, see below.
+6. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+
+For "which clause deals with this", the model only points. The program reads the number and the title from the outline of the contract, such as "Clause 14 (Insurance)".
 
 `search=` takes a better search: any object with `scores(text, spans, query)`, such as `lexnext.search.ClauseSearch` with a ranking model. It must run on this machine.
 

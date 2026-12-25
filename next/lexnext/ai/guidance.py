@@ -142,6 +142,10 @@ class Guidance:
     """Whether it asks where something stands and not what it says."""
     spread: bool = False
     """Whether to read on for more of the answer when there is one."""
+    beside: bool = False
+    """Whether the rest of the answer is likely to stand in the same clause."""
+    names: bool = False
+    """Whether the answer is made of names."""
 
 
 def guidance_for(question: str) -> Guidance:
@@ -164,7 +168,12 @@ def guidance_for(question: str) -> Guidance:
     names = names[:_MOST]
     found = _guidance(names, spread=not _SPREAD.isdisjoint(names))
     both = names == ["law"] and _LAW_AND_COURTS.match(question)
-    return replace(found, asks=_EITHER) if both else found
+    return replace(
+        found,
+        asks=_EITHER if both else "",
+        beside="breach" in names,
+        names="parties" in names,
+    )
 
 
 def _guidance(names: list[str], *, place: bool = False, spread: bool = False) -> Guidance:
