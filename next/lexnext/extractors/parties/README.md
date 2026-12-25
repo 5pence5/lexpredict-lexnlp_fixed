@@ -44,6 +44,19 @@ The labels were made by AI and no person has checked them, so this is agreement,
 do much better on US company contracts, the kind they were written for (see below), and much worse on
 forms, templates and agreements between public bodies.
 
+On US company contracts, which the rules were written for, the gain is smaller. These are the 283 test
+contracts of [CUAD](https://www.atticusprojectai.org/cuad), scored once against the parties that people wrote down:
+
+| On 283 CUAD test contracts | Named parties found | Returned names that are parties | Every party right |
+| --- | --: | --: | --: |
+| `read_parties` with the small party model 1.0.0 | 608 of 758 (80%) | 95% | 217 of 283 |
+| `extract_parties`, rules alone | 570 of 758 (75%) | 92% | 195 of 283 |
+
+F1 is .869 against .827. The difference is between 0.6 and 8.4 points when the contracts are drawn again,
+so the gain may be small. A name counts as found when it is the same without its legal form, or when one name is
+inside the other. This half was read for other work on the rules before, and Qwen3's makers may have trained on CUAD,
+which is public. Where five or more parties were named, both miss about half of them or more.
+
 The small party model is Qwen3 1.7B, trained further on 670 contracts: 437 public ones with lists that Gemma
 wrote, 138 from CUAD with the parties that people marked, and 95 labelled by Claude. None of the 122 shares
 more than a fifth of its wording with any of them. It learned a shorter request, so pass `trained=True`:
@@ -79,6 +92,22 @@ Commission publishes (`cik-lookup-data.txt`). You download the file once and it 
 
 A loan may say "the lenders party hereto" and name them only where they sign. `signing.py` reads those
 blocks and adds the companies as parties. They have `in_introduction` set to false.
+
+`read_parties` does the same when the model lists only the group ("the Lenders"), or when the opening gives
+such a group a label: the signers take the place of the group's name. This was checked once on 84 of the 100
+SEC filings described below that were kept back from the rules (the other 16 could not be fetched again),
+with the small party model 1.0.0, against labels made by AI:
+
+| On 84 kept-back SEC filings | Parties found | Returned names that are right | Every party right |
+| --- | --: | --: | --: |
+| `read_parties` before this step | 159 of 242 | 159 of 203 | 47 of 84 |
+| `read_parties` with it | 181 of 242 | 181 of 227 | 47 of 84 |
+| `extract_parties`, rules alone | 212 of 242 | 212 of 242 | 51 of 84 |
+
+Four filings changed: 35 of their 45 parties are found instead of 13. On the 122 varied contracts above it changed
+no total. **On US company filings like these the rules alone still do better than the small model, so use
+`extract_parties` there.** The model is ahead on other kinds of contract. Adding the parties that only the rules
+found to the model's list was tried on the tuning contracts and did not help.
 
 ## How well it works
 
