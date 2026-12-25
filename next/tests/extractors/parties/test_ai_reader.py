@@ -189,3 +189,32 @@ def test_signers_are_not_added_when_no_group_is_named():
     text = _LOAN.replace('the banks and other lenders party hereto (the "Lenders")', "others")
     found = read_parties(text, model=_Fake([_said("Alder Foods, Inc.", "Borrower")]))
     assert [p.name for p in found.parties] == ["Alder Foods, Inc."]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Birch Capital Partners, L.P.",
+        "First Community Banks, Inc.",
+        "First Community Banks",
+        "Alder Investors LLC",
+        "The Partners Group",
+        "Lenders Holding Corp.",
+    ],
+)
+@pytest.mark.parametrize("group", [True, False])
+def test_a_company_with_a_group_word_in_its_name_is_kept(name, group):
+    text = _LOAN.replace("Alder Foods, Inc.", name).replace("ALDER FOODS, INC.", name.upper())
+    said = [_said(name, "Borrower")] + [_said("Lenders", "Lenders")] * group
+    found = read_parties(text, model=_Fake(said))
+    assert [p.name for p in found.parties] == [name, "BIRCH BANK, N.A.", "CEDAR BANK, N.A."]
+
+
+@pytest.mark.parametrize(
+    "group",
+    ["the Lenders", "Loan Parties", "THE SEVERAL BANKS", "Lenders from time to time party hereto"],
+)
+def test_the_name_of_a_group_gives_way_to_its_members(group):
+    text = _LOAN.replace("the banks and other lenders party hereto", group)
+    found = read_parties(text, model=_Fake([_said("Alder Foods, Inc.", None), _said(group, None)]))
+    assert [p.name for p in found.parties][1:] == ["BIRCH BANK, N.A.", "CEDAR BANK, N.A."]

@@ -23,6 +23,7 @@ from lexnext.ai.models import Model, Request, check_allowed
 from .extract import complete, find_drafts, prepare
 from .introduction import Draft, clean, kind_of
 from .legal_forms import same_name
+from .names import has_form
 from .records import Alias, PartyResult
 from .roles import is_role, only_role
 from .signing import names_a_group, signing_parties
@@ -216,17 +217,24 @@ def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
     return sorted(out, key=lambda d: d.start)
 
 
-# "the Lenders", "the several banks", "other Initial Stockholders"
+# "the Lenders", "the several banks", "other Initial Stockholders", "Lenders party hereto".
+# The whole name has to be such words: "First Community Banks" and "Birch Capital Partners, L.P."
+# are companies.
 _GROUP: Final = re.compile(
-    r"(?i)^(?:(?:the|each|all|other|several|various|certain|initial|undersigned)\s+)*(?:\w+\s+){0,2}"
-    r"(?:lenders|banks|guarantors|holders|purchasers|stockholders|shareholders|investors|sellers"
-    r"|subsidiaries|members|unions|parties|institutions|participants|partners|signatories"
-    r"|creditors|borrowers|grantors|obligors)\b"
+    r"(?i)(?:(?:the|each|all|other|several|various|certain|initial|undersigned|of|and|new|existing"
+    r"|additional|loan|credit|trade|selling|subsidiary|limited|general|participating|principal"
+    r"|financial|lending|note|bond)\s+)*"
+    r"(?:lenders|banks|guarantors|holders|noteholders|bondholders|purchasers|stockholders"
+    r"|shareholders|investors|sellers|subsidiaries|members|unions|parties|institutions"
+    r"|participants|partners|signatories|creditors|borrowers|grantors|obligors)"
+    r"(?:[\s,]+(?:from\s+time\s+to\s+time|(?:a\s+)?party|parties|signatory|hereto|thereto|to"
+    r"|this|the|agreement|named|listed|herein|below|on|signature|pages?))*"
 )
 
 
 def _is_group(draft: Draft) -> bool:
-    return bool(_GROUP.match(draft.name or next((a.text for a in draft.aliases), "")))
+    name = draft.name or next((a.text for a in draft.aliases), "")
+    return not has_form(name) and _GROUP.fullmatch(name.strip(" ,.")) is not None
 
 
 def _with_signers(text: str, drafts: list[Draft]) -> list[Draft]:

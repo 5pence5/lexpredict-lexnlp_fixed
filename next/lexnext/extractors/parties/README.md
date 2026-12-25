@@ -101,10 +101,10 @@ with the small party model 1.0.0, against labels made by AI:
 | On 84 kept-back SEC filings | Parties found | Returned names that are right | Every party right |
 | --- | --: | --: | --: |
 | `read_parties` before this step | 159 of 242 | 159 of 203 | 47 of 84 |
-| `read_parties` with it | 181 of 242 | 181 of 227 | 47 of 84 |
+| `read_parties` with it | 181 of 242 | 181 of 228 | 47 of 84 |
 | `extract_parties`, rules alone | 212 of 242 | 212 of 242 | 51 of 84 |
 
-Four filings changed: 35 of their 45 parties are found instead of 13. On the 122 varied contracts above it changed
+Four filings changed: 35 of their 45 parties are found instead of 13. No party found before was lost. On the 122 varied contracts above it changed
 no total. **On US company filings like these the rules alone still do better than the small model, so use
 `extract_parties` there.** The model is ahead on other kinds of contract. Adding the parties that only the rules
 found to the model's list was tried on the tuning contracts and did not help.
