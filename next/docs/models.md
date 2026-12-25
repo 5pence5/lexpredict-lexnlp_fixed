@@ -88,8 +88,11 @@ It uses whichever of these it finds, and the rules for the rest. With none, or w
 | `clause-types` | What each clause is about, main types found | 68% (63 to 73) | 76% (72 to 80) |
 | | The same, share of labels right | 73% (69 to 78) | 78% (74 to 82) |
 | `money-purpose` | What an amount is for, share right | 35% (21 to 60) | 48% (34 to 71) |
+| `contract-passages` | The words that answer 41 review questions | none | finds 60%, 80% right |
 
 These are scores (F1) from one final run on 31 contracts that had been kept back, 30 for `money-purpose`. `clause-types` was scored once on 800 clauses from 215 other contracts. `contract-end` was scored once on 90 US filings that nobody had read, and gave an end in 7 instead of 4 of the 34 that state none. In brackets is the range that 95% of resamples by contract fall in. **AI made the labels and no person has checked them, so this is agreement, not accuracy.**
+
+`contract-passages` is the exception: people marked its 102 test contracts, the official test of [CUAD](../lexnext/extractors/passages/README.md). It asks the questions as CUAD puts them, mostly about US filings, and it adds about 1.5 seconds for each 50,000 characters.
 
 For many documents, each process loads its own copy:
 
