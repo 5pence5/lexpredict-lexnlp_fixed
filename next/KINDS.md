@@ -49,6 +49,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `exemption` | Who need not do something, or is not liable for it | own type, with parts |
 | `consequence` | What follows from a failure when nobody is told to act, such as default interest | `TextValue` |
 | `clause`, `clause.<type>` | Clauses by type | own type |
+| `passage.<name>` | The words that answer one of [CUAD's 41 questions](lexnext/extractors/passages/questions.py), such as `passage.cap_on_liability`. Only with the optional model `contract-passages` | `TextValue`, with CUAD's name for the question |
 | `clause.numbered` | A numbered clause or an attachment, with its sub-clauses inside it | `terms.clause` |
 | `finding` | A drafting problem | own type |
 | `finding.drafting` | Undefined, unused or doubly defined terms, and broken references | `terms.fault` |
