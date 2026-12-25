@@ -44,8 +44,16 @@ class PassageNetwork:
     score from 0 to 1 for each token and question.
     """
 
-    def __init__(self, folder: str | Path, threads: int | None = None) -> None:
-        self._model: Final[LocalModel] = open_model(folder, threads=threads)
+    def __init__(
+        self,
+        folder: str | Path,
+        threads: int | None = None,
+        *,
+        expected_fingerprint: str | None = None,
+    ) -> None:
+        self._model: Final[LocalModel] = open_model(
+            folder, threads=threads, expected_fingerprint=expected_fingerprint
+        )
         manifest = self._model.manifest
         self.names: Final = tuple(manifest.labels.get("marks", ()))
         if not {"encoder", "marks", "tokenizer"} <= {*manifest.files} or {*self.names} != {*NAMES}:

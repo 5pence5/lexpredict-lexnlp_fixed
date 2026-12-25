@@ -79,6 +79,8 @@ def test_two_of_one_kind(folder, tmp_path):
     [
         ("clause-types", "clauses.model"),
         ("contract-end", "keyfacts.model"),
+        ("contract-facts", "facts.model"),
+        ("contract-passages", "passages.model"),
         ("obligations", "obligations.model"),
         ("terms", "terms.model"),
     ],

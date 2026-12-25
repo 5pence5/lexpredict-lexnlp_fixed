@@ -24,6 +24,7 @@ from lexnext.extractors.parties import plugin as parties
 from lexnext.extractors.parties.names import has_form
 from lexnext.extractors.parties.plugin import PartyRecord
 from lexnext.extractors.parties.roles import is_role
+from lexnext.models import read_manifest
 
 from .decode import key
 from .reader import DateFind, FactModel, OnnxFactModel, PartyFind
@@ -55,14 +56,22 @@ class FactExtractor:
 
     def __init__(self, model: FactModel | str | Path) -> None:
         self._rules = (parties.PartyExtractor(), deadlines.TimeExtractor())
-        self._model: LazyResource[FactModel] = LazyResource(
-            lambda: OnnxFactModel(model) if isinstance(model, (str, Path)) else model
-        )
         people, times = (rule.spec for rule in self._rules)
+        version = f"1.3.0+parties.{people.version}.times.{times.version}"
+        self._model: LazyResource[FactModel]
+        if isinstance(model, (str, Path)):
+            # Confidence tables go by version, and each model needs its own.
+            fingerprint = read_manifest(model).fingerprint
+            version += f".{fingerprint[:8]}"
+            self._model = LazyResource(
+                lambda: OnnxFactModel(model, expected_fingerprint=fingerprint)
+            )
+        else:
+            self._model = LazyResource(lambda: model)
         self.spec: ExtractorSpec = replace(
             people,
             id="facts.model",
-            version=f"1.3.0+parties.{people.version}.times.{times.version}",
+            version=version,
             kinds=people.kinds | times.kinds | DATES,
             relations=people.relations | times.relations,
             uses=people.uses | times.uses,
