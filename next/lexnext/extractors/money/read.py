@@ -1029,6 +1029,12 @@ class Reader:
         unit = self._unit_at(i, end, number)
         if unit is None and end != first_end:
             unit, end, issues = self._unit_at(i, first_end, number), first_end, ()
+        if unit is None and number and self.low(end) in {"pound", "pounds"}:
+            # An adjoining subunit settles this use of "pounds" even in a document about weights.
+            total, after = self._shillings_and_pence(number.value, end + 1, shillings=False)
+            if after > end + 1:
+                pounds = _Currency("GBP", end + 1, "stated")
+                return self._make(i, after, "money", replace(number, value=total), pounds, issues)
         if unit is None and nested:
             return None
         if unit is None:
@@ -1038,7 +1044,7 @@ class Reader:
         in_words = shillings or self.low(last - 1) in {"pound", "pounds", "sterling"}
         if currency and number and currency.code == "GBP" and in_words:
             worth = number.value * currency.factor
-            total, after = self._shillings_and_pence(worth, last, pence=shillings)
+            total, after = self._shillings_and_pence(worth, last, shillings=shillings)
             if after > last:
                 number, last = replace(number, value=total / currency.factor), after
         if currency and number and self.low(last) == "and":
@@ -1171,18 +1177,32 @@ class Reader:
             return False
         return "\n" in self.text[self.tokens[i - 1].end : self.tokens[i].start]
 
-    def _shillings_and_pence(self, value: Decimal, i: int, *, pence: bool) -> tuple[Decimal, int]:
-        """Add the rest of "three pounds, ten shillings and sixpence", from token ``i``."""
-        for names, parts in ((("shilling", "shillings"), 20), (("penny", "pence"), 240)):
-            if pence and parts == 20:
-                continue
-            k = i + (self.low(i) == ",")
-            k += self.low(k) == "and"
-            if parts == 240 and self.low(k) in _PENCE:
-                return value + Decimal(_PENCE[self.low(k)]) / 240, k + 1
+    def _shillings_and_pence(
+        self, value: Decimal, i: int, *, shillings: bool
+    ) -> tuple[Decimal, int]:
+        """Shillings and names like "sixpence" mark old money. Plain pence are decimal."""
+
+        def following(at: int) -> int:
+            at += self.low(at) == ","
+            return at + (self.low(at) == "and")
+
+        k = following(i)
+        small = self.number_at(k)
+        if (
+            not shillings
+            and small
+            and small.value < 20
+            and self.low(small.end) in {"shilling", "shillings"}
+        ):
+            value, i = value + small.value / 20, small.end + 1
+            shillings = True
+            k = following(i)
             small = self.number_at(k)
-            if small and small.value < parts and self.low(small.end) in names:
-                value, i = value + small.value / parts, small.end + 1
+        if self.low(k) in _PENCE:
+            return value + Decimal(_PENCE[self.low(k)]) / 240, k + 1
+        parts = 240 if shillings else 100
+        if small and small.value < parts and self.low(small.end) in {"penny", "pence"}:
+            return value + small.value / parts, small.end + 1
         return value, i
 
     def _starts_next_amount(self, currency: _Currency) -> bool:

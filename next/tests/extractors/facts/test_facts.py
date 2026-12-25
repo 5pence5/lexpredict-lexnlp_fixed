@@ -225,6 +225,21 @@ def test_the_last_signature_date_is_also_the_date_of_the_contract() -> None:
     assert [i.kind for i in result] == ["date.agreement", "date.signature"]
 
 
+def test_the_last_signature_still_anchors_a_deadline_as_the_agreement_date() -> None:
+    text = (
+        "They agree to deliver within 7 days of the date of this Agreement.\n\n"
+        "Signed: J. Smith\nName: Jo Smith\nDate: 3 May 2030\n\n"
+        "Signed: A. Bond\nName: Alex Bond\nDate: 5 May 2030\n"
+    )
+    dates = tuple(DateFind(*m.span(), "signature", 0.9) for m in re.finditer(r"\d May 2030", text))
+    result = run(text, Facts(dates=dates))
+    assert [i.text for i in result.of_kind("date.signature")] == ["3 May 2030", "5 May 2030"]
+    (agreement,) = result.of_kind("date.agreement")
+    assert agreement.text == "5 May 2030"
+    (anchor,) = [r for r in result.relations if r.kind == "anchored_to"]
+    assert anchor.target_id == agreement.id
+
+
 def test_dates_without_a_purpose_are_left_alone() -> None:
     text = "Ends 5 May"
     where = places(text)

@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from lexnext.extractors.money.analysis import analyse
+from lexnext.extractors.money import UnitMismatchError, analyse, percent
 
 FOUND = [
     ("The Hirer shall pay the balance of the Hire Fee on 1 May.", "balance of the Hire Fee", "fee"),
@@ -27,6 +27,17 @@ FOUND = [
         "interest",
     ),
     ("Interest accrues at the prime lending rate.", "prime lending rate", "interest"),
+    ("The agency bills at the prevailing rates.", "prevailing rates", "fee"),
+    (
+        "Interest at the maximum rate permitted by law shall accrue daily.",
+        "maximum rate permitted by law",
+        "interest",
+    ),
+    (
+        "Interest at the highest rate allowed under applicable law will be charged.",
+        "highest rate allowed under applicable law",
+        "interest",
+    ),
     (
         "Extra copies are supplied at Oakmere's then current charges.",
         "Oakmere's then current charges",
@@ -45,6 +56,23 @@ def test_found(text: str, words: str, purpose: str) -> None:
     (found,) = [t for t in analyse(text).terms if text[t.start : t.end] == words]
     assert found.term.purpose == purpose
     assert found.purpose_probability < 1
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "prevailing rate",
+        "prevailing rates",
+        "current interest rates",
+        "prevailing rates of interest",
+    ],
+)
+def test_interest_takes_a_percentage_even_when_rates_are_plural(name: str) -> None:
+    (found,) = analyse(f"Interest accrues at the {name}.").terms
+    assert found.term.purpose == "interest"
+    assert found.term.evaluate({name: percent(5)}) == percent(5, "year")
+    with pytest.raises(UnitMismatchError):
+        found.term.evaluate({name: 5})
 
 
 @pytest.mark.parametrize(

@@ -62,13 +62,13 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
+        version, self._model = _lazy("3.1.0", model)
         self.spec = replace(
             self.spec,
             id="obligations.model",
-            version=_version("3.1.0", model),
+            version=version,
             uses=frozenset({"party"}),
         )
-        self._model = _lazy(model)
 
     def load(self) -> None:
         """Load the model now, if there is one, instead of on first use."""
@@ -101,8 +101,8 @@ class GuessExtractor:
     spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.0.0")
 
     def __init__(self, model: neural.Model | str | Path) -> None:
-        self.spec = replace(self.spec, version=_version(self.spec.version, model))
-        self._model: LazyResource[neural.Model] = _lazy(model)
+        version, self._model = _lazy(self.spec.version, model)
+        self.spec = replace(self.spec, version=version)
 
     def load(self) -> None:
         """Load the model now instead of on first use."""
@@ -115,17 +115,14 @@ class GuessExtractor:
             yield replace(_norm(norm), raw_score=min(1.0, max(0.0, guess.score)))
 
 
-def _version(version: str, model: neural.Model | str | Path) -> str:
-    """Add the start of the fingerprint of a model's files, so that each has its own version."""
+def _lazy(version: str, model: neural.Model | str | Path) -> tuple[str, LazyResource[neural.Model]]:
+    """Use the same fingerprint for the extractor version and the deferred load."""
     if isinstance(model, (str, Path)):
-        version += f"+{read_manifest(model).fingerprint[:8]}"
-    return version
-
-
-def _lazy(model: neural.Model | str | Path) -> LazyResource[neural.Model]:
-    if isinstance(model, (str, Path)):
-        return LazyResource(lambda: neural.OnnxModel(model))
-    return LazyResource(lambda: model)
+        fingerprint = read_manifest(model).fingerprint
+        return f"{version}+{fingerprint[:8]}", LazyResource(
+            lambda: neural.OnnxModel(model, expected_fingerprint=fingerprint)
+        )
+    return version, LazyResource(lambda: model)
 
 
 def _parts(*roles: tuple[str, tuple[Span | None, ...]]) -> tuple[Part, ...]:

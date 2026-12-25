@@ -115,9 +115,10 @@ from .warranty import find_warranty
 _PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
 _OWNERS = frozenset({CONTROL, NO_CHALLENGE})
 _RECITAL = re.compile(r"\s*(?:\(?[A-Z0-9]{1,2}[.)]\s*)?WHEREAS\b", re.IGNORECASE)
+_GOES_ON = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
 
 
-MODEL_VERSION = "1.0.0"
+MODEL_VERSION = "1.0.1"
 OVERRULES = 4.0
 """How much better a sentence must score than the one the rules chose, to take its place."""
 
@@ -194,12 +195,15 @@ class PointedKeyFactsExtractor(KeyFactsExtractor):
 
     def __init__(self, folder: str | Path) -> None:
         rules = KeyFactsExtractor.spec
+        fingerprint = read_manifest(folder).fingerprint
         self.spec = replace(
             rules,
             id="keyfacts.model",
-            version=f"{MODEL_VERSION}+{rules.version}.{read_manifest(folder).fingerprint[:8]}",
+            version=f"{MODEL_VERSION}+{rules.version}.{fingerprint[:8]}",
         )
-        self._model: LazyResource[EndPointer] = LazyResource(lambda: EndPointer(folder))
+        self._model: LazyResource[EndPointer] = LazyResource(
+            lambda: EndPointer(folder, expected_fingerprint=fingerprint)
+        )
 
     def load(self) -> None:
         """Load the model now instead of on first use."""
@@ -462,10 +466,19 @@ def _join(
         own = next(p.score for p in order if p.span == chosen)
         if not same and top.score <= own + OVERRULES:
             return ruled, None
-    read = read_pointed_end(text, top.span.start, top.span.end, times)
+    # A list lead-in may point at the next sentence. Stop there, even for a very short date.
+    span = top.span
+    passage_end = span.end
+    if _GOES_ON.search(text, max(span.start, span.end - 12), span.end):
+        following = sentences.index(span) + 1
+        if following < len(sentences):
+            passage_end = sentences[following].end
+    read = read_pointed_end(text, span.start, min(passage_end, span.end + 400), times)
     if read is None or (ruled is not None and read.value == ruled[0].value):
         return ruled, None
-    return (read, top.span), top
+    if read.part and read.part[1] > span.end:
+        span = Span(span.start, passage_end)
+    return (read, span), top
 
 
 def _notice(

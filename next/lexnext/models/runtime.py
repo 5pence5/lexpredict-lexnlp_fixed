@@ -53,18 +53,31 @@ def find_model(name: str, folder: str | Path | None = None) -> Path:
     return found
 
 
-def open_model(folder: str | Path, *, threads: int | None = None) -> LocalModel:
-    """Check every file of a model against its description, and load it."""
-    return LocalModel(folder, threads=threads)
+def open_model(
+    folder: str | Path, *, threads: int | None = None, expected_fingerprint: str | None = None
+) -> LocalModel:
+    """Check every file against the manifest and load the model.
+
+    Pass the full fingerprint when the extractor has already used it to register a version.
+    """
+    return LocalModel(folder, threads=threads, expected_fingerprint=expected_fingerprint)
 
 
 @final
 class LocalModel:
     """A loaded model. Threads may share it, and a pickled copy loads the files again."""
 
-    def __init__(self, folder: str | Path, *, threads: int | None = None) -> None:
+    def __init__(
+        self,
+        folder: str | Path,
+        *,
+        threads: int | None = None,
+        expected_fingerprint: str | None = None,
+    ) -> None:
         self.folder: Final = Path(folder)
         self.manifest: Final[Manifest] = read_manifest(folder)
+        if expected_fingerprint is not None and self.manifest.fingerprint != expected_fingerprint:
+            raise ModelFileError(f"The model in {folder} changed since its manifest was read")
         self._asked: Final = threads
         self.threads: Final = _threads(threads)
         runtime, tokenizers = _package("onnxruntime"), _package("tokenizers")
@@ -95,8 +108,8 @@ class LocalModel:
         self._pool: ThreadPoolExecutor | None = None
         self._lock: Final = threading.Lock()
 
-    def __reduce__(self) -> tuple[Callable[..., LocalModel], tuple[str, int | None]]:
-        return _reopen, (str(self.folder), self._asked)
+    def __reduce__(self) -> tuple[Callable[..., LocalModel], tuple[str, int | None, str]]:
+        return _reopen, (str(self.folder), self._asked, self.manifest.fingerprint)
 
     def _read(self, file: ModelFile) -> bytes:
         """Read a file once, so that what was checked is what gets loaded."""
@@ -146,8 +159,8 @@ class LocalModel:
         return list(pool.map(function, todo))
 
 
-def _reopen(folder: str, threads: int | None) -> LocalModel:
-    return LocalModel(folder, threads=threads)
+def _reopen(folder: str, threads: int | None, fingerprint: str | None = None) -> LocalModel:
+    return LocalModel(folder, threads=threads, expected_fingerprint=fingerprint)
 
 
 def _package(name: str) -> Any:

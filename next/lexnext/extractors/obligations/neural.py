@@ -82,8 +82,14 @@ def windows(text: str) -> Iterator[Range]:
 class OnnxModel:
     """Runs the trained model from its folder, which ``lexnext.models`` checks first."""
 
-    def __init__(self, folder: str | Path, threads: int | None = None) -> None:
-        self._model = open_model(folder, threads=threads)
+    def __init__(
+        self,
+        folder: str | Path,
+        threads: int | None = None,
+        *,
+        expected_fingerprint: str | None = None,
+    ) -> None:
+        self._model = open_model(folder, threads=threads, expected_fingerprint=expected_fingerprint)
         self.judge: Judge | None = None
         """Says which party a norm falls on, if the folder has the networks for it."""
         if {"bearers", "pairs"} <= set(self._model.manifest.files):

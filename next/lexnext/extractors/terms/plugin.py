@@ -100,8 +100,11 @@ class TermsExtractor:
         version = self.spec.version
         if isinstance(reader, (str, Path)):
             # Confidence tables go by version, and each model needs its own.
-            version += f"+{read_manifest(reader).fingerprint[:8]}"
-            self._reader = LazyResource(lambda: OnnxReader(reader))
+            fingerprint = read_manifest(reader).fingerprint
+            version += f"+{fingerprint[:8]}"
+            self._reader = LazyResource(
+                lambda: OnnxReader(reader, expected_fingerprint=fingerprint)
+            )
         else:
             self._reader = LazyResource(lambda: reader)
         self.spec = replace(self.spec, id="terms.model", version=version)
