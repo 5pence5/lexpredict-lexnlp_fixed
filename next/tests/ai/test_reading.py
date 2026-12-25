@@ -1,6 +1,7 @@
 """Tests for passages, windows, relevance and what is shown of a document."""
 
 import itertools
+import json
 import os
 import re
 import subprocess
@@ -213,3 +214,29 @@ def test_replies_that_cannot_be_read(reply: str) -> None:
 def test_verdicts_that_cannot_be_read(reply: str) -> None:
     with pytest.raises(ValueError):  # noqa: PT011
         prompts.read_verdicts(reply, 2)
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "}]}<tool_call|>The user wants me to",
+        '"}]}',
+        '"} ] }\nMore',
+        "<|tool_response>x",
+        "<think>Hm",
+    ],
+)
+def test_what_follows_the_end_of_a_reply_is_cut(tail: str) -> None:
+    said = "Rent is due monthly."
+    pointed = {"relevant": [], "statements": [{"pieces": [101], "statement": said + tail}]}
+    assert [item.said for item in prompts.read_pointed(json.dumps(pointed))] == [said]
+    answer = {"statements": [{"quotes": ["Rent"], "statement": said + tail}]}
+    assert [item.content for item in prompts.read_answer(json.dumps(answer))] == [said]
+
+
+@pytest.mark.parametrize(
+    "said", ["A fee of <10% applies.", "Fill in {name} and [date].", "x < y > z"]
+)
+def test_ordinary_signs_stay_in_a_statement(said: str) -> None:
+    reply = {"statements": [{"pieces": [101], "statement": said}]}
+    assert prompts.read_pointed(json.dumps(reply))[0].said == said
