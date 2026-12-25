@@ -260,10 +260,8 @@ def test_results_survive_json() -> None:
 
 
 def test_a_missing_model_is_an_error(tmp_path: Path) -> None:
-    registry = Registry()
-    register_with(registry, tmp_path)
     with pytest.raises(ModelUnavailableError):
-        FactExtractor(tmp_path).load()
+        register_with(Registry(), tmp_path)
 
 
 class Pattern:

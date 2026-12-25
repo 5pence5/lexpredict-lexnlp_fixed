@@ -93,8 +93,14 @@ class OnnxFactModel:
 
     OUTPUTS: Final = ("mention", "deadline", "anchor", "date", "relation", "begins", "ends")
 
-    def __init__(self, folder: str | Path, threads: int | None = None) -> None:
-        self._model = open_model(folder, threads=threads)
+    def __init__(
+        self,
+        folder: str | Path,
+        threads: int | None = None,
+        *,
+        expected_fingerprint: str | None = None,
+    ) -> None:
+        self._model = open_model(folder, threads=threads, expected_fingerprint=expected_fingerprint)
         labels = self._model.manifest.labels
         expected = {"relation": RELATIONS, "date": ROLES, "outputs": self.OUTPUTS}
         if any(labels.get(name) != values for name, values in expected.items()):

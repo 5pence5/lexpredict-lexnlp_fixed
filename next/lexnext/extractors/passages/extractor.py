@@ -30,8 +30,11 @@ class PassageExtractor:
         if not 0 < least <= 1:
             raise ValueError("least must be above 0 and at most 1")
         self._least = least
-        self._network = LazyResource(lambda: PassageNetwork(folder))
-        version = f"{VERSION}+{read_manifest(folder).fingerprint[:8]}"
+        fingerprint = read_manifest(folder).fingerprint
+        self._network = LazyResource(
+            lambda: PassageNetwork(folder, expected_fingerprint=fingerprint)
+        )
+        version = f"{VERSION}+{fingerprint[:8]}"
         self.spec: ExtractorSpec = ExtractorSpec(
             id="passages.model",
             version=version if least == SURE else f"{version}.least-{least:g}",
