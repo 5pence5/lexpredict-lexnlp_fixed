@@ -171,19 +171,23 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-The largest test was of the version of 24 December 2026 (`4d4c4633`): 248 questions about 18 whole UK and US contracts that nobody had used before, scored once. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took about a minute a question. The contract answered 182 of the questions and was silent or blank on 66:
+The fairest test was run on 25 December 2026: 332 questions about 24 whole UK and US contracts that nobody had used before, scored once. What to compare was fixed first. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took a little over a minute a question. The contract answered 242 of the questions and was silent or blank on 90:
 
-| | Handled right | Wrong or made up |
+| | Version before (`4d4c4633`, with hints) | This version (`24b7e3a9`) |
 |---|---|---|
-| The library's facts alone | 151 | 34 |
-| The model alone | 171 | 38 |
-| Both, as `ask()` does it now | 180 | 32 |
+| Handled right, of 332 | 249 (75%) | 272 (82%) |
+| Wrong or made up, of the answers marked `answered` | 8 of 220 | 2 of 207 |
+| Answers made up where the contract is silent or blank | 25 of 90 | 7 of 90 |
+| Fully right, where the contract has an answer | 183 of 242 | 184 of 242 |
 
-- With both, 131 of the 182 answers were fully right, 28 incomplete, 15 wrong and 8 missing. Of the 66 others, 17 got an answer that the contract does not give.
-- 13 of the 153 answers marked `answered` were wrong or made up. The facts as hints made no difference to that.
-- Leaving out the model's doubtful answers and showing facts in their place was no better than showing both.
+- All of the first three differences are clear: 6.9 points more handled right (95% interval 3.6 to 10.3).
+- The gain is in staying silent when it should. Answers did not get more complete: 40 of 242 were incomplete in both versions. Lists are the weakest, with 11 of 23 fully right.
+- So a firm answer is seldom wrong, but about one in six leaves something out (33 of 207). Sometimes the quote has the missing part and the sentence does not. Read the quotes.
+- 9 answers were withheld although the contract gives them, 4 of them to "which clause covers this".
+- 6 of the 7 made-up answers were marked `check_the_text`.
+- An AI wrote the reference answers too. No lawyer has checked them.
 
-Changes made from those failures were then compared with the version before on 84 questions about other contracts, which had been used for earlier versions but not read again for this one, except to check the rule that an answer without a supporting fact counts for less. Handled right rose from 61 to 68, and wrong or made up fell from 6 to 3. None of the 56 answers marked `answered` was wrong or made up, against 3 of 58 before. The questions about law and courts were changed once more after that. This is a small set and not a fresh one, so expect less on your contracts.
+A test before that compared ways to answer, with `4d4c4633` and 248 questions about 18 other unused contracts. The library's facts alone handled 151 right, the model alone 171, and both together 180. Leaving out the model's doubtful answers and showing facts in their place was no better than showing both.
 
 An earlier test was 42 questions about ten whole contracts, three of each of 14 kinds. It gave:
 

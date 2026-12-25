@@ -344,10 +344,25 @@ def _items(data: Mapping[str, Any], name: str, content: str) -> tuple[Item, ...]
     return tuple(items)
 
 
+_REPLY_OVER: Final = re.compile(
+    r"""["']?\s*\}\s*\]\s*\}|<\|[a-z_]+\|?>|<[a-z_]+\|>|</?(?:think|start_of_turn|end_of_turn)>""",
+    re.IGNORECASE,
+)
+
+
+def _sentence(said: str) -> str:
+    """Cut what a model wrote inside a statement after it had closed its reply."""
+    over = _REPLY_OVER.search(said)
+    return said[: over.start()].rstrip() if over else said
+
+
 def read_answer(text: str) -> tuple[Item, ...]:
     """Read a reply to :func:`answer_task`, or raise ``ValueError``."""
     items = _items(_load(text), "statements", "statement")
     if not all(isinstance(item.content, str) and item.content.strip() for item in items):
+        raise ValueError("a statement must be text and not blank")
+    items = tuple(Item(item.quotes, _sentence(str(item.content))) for item in items)
+    if not all(item.content for item in items):
         raise ValueError("a statement must be text and not blank")
     return items
 
@@ -373,6 +388,7 @@ def read_pointed(text: str) -> tuple[Pointed, ...]:
             raise ValueError("an item has the wrong form")
         if not all(isinstance(p, int) and not isinstance(p, bool) for p in pieces):
             raise ValueError("pieces must be a list of whole numbers")
+        said = _sentence(said)
         if said.strip():
             counted = (piece - FIRST_PIECE + 1 for piece in pieces)
             found.append(Pointed(tuple(dict.fromkeys(counted)), said))
