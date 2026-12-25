@@ -38,25 +38,44 @@ The model comes with the package (38 MB, Apache 2.0, see `model/NOTICE.md`). It 
 
 ## How well it works
 
-Scored on 2026-12-24 on 20 contracts (180 questions) that no part of this package was tuned or trained on: the share of questions where **every** needed clause is in what search returns. In brackets, the range that 95% of resamples by contract fall in.
+### Questions about one contract
+
+Scored on 2026-12-24 on 20 contracts (180 questions) whose questions no part of this package was tuned or trained on: the share of questions where **every** needed clause is in what search returns. In brackets, the range that 95% of resamples by contract fall in.
 
 | | Best 10 clauses | Best 6,000 characters (about 1,500 tokens) | Best 12,000 characters |
 |---|---|---|---|
 | Plain word search (BM25) | 24% (19 to 29) | 30% (24 to 36) | 48% (39 to 57) |
 | This package, no model | 32% (26 to 38) | 41% (34 to 49) | 61% (51 to 69) |
-| This package, with the model | 49% (41 to 59) | 57% (49 to 66) | 77% (69 to 83) |
+| This package, with the model | 49% | 59% (52 to 66) | 77% |
 
 At least one needed clause is in the best 6,000 characters for 79%, 87% and 98% of the questions.
 
-By kind of question, with the model, at 6,000 characters: one clause answers it 90% (60 questions), it leans on other clauses 48% (60), the answer is scattered 38% (40), what happens on a breach 25% (20). **Breach questions are still weak**, and the count is small.
+By kind of question, with the model, at 6,000 characters: one clause answers it 92% (60 questions), it leans on other clauses 47% (60), the answer is scattered 45% (40), what happens on a breach 25% (20). **Breach questions are still weak**, and the count is small.
 
 A question takes about 0.8 seconds with the model on four processor cores, and about 0.01 without.
 
 Read these numbers with care:
 
-- This was the second time these contracts were scored. The first was an earlier model, at 59%, which was dropped because of the licences of its training contracts, not its score.
-- Finding more is not yet shown to give better AI answers. A small local model answered 37 of these questions with 16 fully right, 15 partly and none wrong when this model chose the passages, and 21, 8 and 4 with the word search of `lexnext.ai`. That is too few to tell.
+- The model here is version 1.1.0. Version 1.0.0 got 57% on the same questions at 6,000 characters. The difference is within chance (-2 to +6 points), so on this test they are level.
+- This was the third time these contracts were scored with a model.
+- Eight of the 20 contracts come from CUAD, and 7% to 25% of the wording of each was in the practice lists of version 1.1.0, under other requests. On the other 12, which share none, it got 66% and version 1.0.0 64% (108 questions), so again level.
+- Finding more is not yet shown to give better AI answers. A small local model answered 37 of these questions with 16 fully right, 15 partly and none wrong when version 1.0.0 chose the passages, and 21, 8 and 4 with the word search of `lexnext.ai`. That is too few to tell.
 - The questions and the needed clauses were written by AI (Claude) and no person has checked them. So this is agreement with AI labels, not accuracy. Two AI readers working apart agreed on 84% (F1) of the needed passages before a third settled the rest.
 - Questions were written to be hard: three in four need more than one clause, and they need 3.3 on average.
 - Eight of the 20 contracts are commercial contracts from US filings (CUAD), the rest mostly public contracts and open agreements. All are in English.
-- On the 20 tuning contracts the model version found all in 63% at 6,000 characters. Twelve open search and re-ranking models used as they come reached 43% to 58% there. Models that need their own downloaded code were not run, and neither were ColBERT-type models, so better ones may exist.
+- On the 20 tuning contracts version 1.0.0 found all in 64% at 6,000 characters and version 1.1.0 in 63%, both before rounding. Twelve open search and re-ranking models used as they come reached 43% to 58% there. Models that need their own downloaded code were not run, and neither were ColBERT-type models, so better ones may exist.
+
+### Lawyers' drafting requests across many contracts
+
+ACORD asks for clauses such as "cap on liability with an exception for fraud", and lawyers graded the clauses. On its 57 test requests, scored on 2026-12-24, NDCG@5 (100 is the best possible order):
+
+| | NDCG@5 | NDCG@10 |
+|---|---|---|
+| This package, words only | 49.7 | 51.1 |
+| With model version 1.0.0 | 53.6 | 56.0 |
+| With model version 1.1.0 | 61.7 | 63.6 |
+
+- The gain from the new version is 8 points, with a standard error of 1.6. It did better on 38 requests and worse on 10.
+- The test requests were not used in training, but ACORD grades some of the same clauses for its training requests, and some also appear in the practice lists. With all of those clauses taken out the gain is 9.7 points, on the 44 requests that are left.
+- These requests had been scored before with other models of this project. Nothing in version 1.1.0 was chosen on them.
+- The ACORD paper reports 64.7 for its best open model and 79.1 for a system with GPT-4o (https://arxiv.org/abs/2501.06582), so this small model is behind both.
