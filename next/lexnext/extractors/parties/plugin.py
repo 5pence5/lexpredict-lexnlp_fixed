@@ -18,7 +18,7 @@ from .extract import extract_parties
 from .records import Party, PartyKind, PartyResult
 
 VERSION: Final = "1.1.2"
-_MODEL_VERSION: Final = "1.1.3"
+_MODEL_VERSION: Final = "1.2.0"
 REFERS_TO: Final = "mention.refers_to"
 
 

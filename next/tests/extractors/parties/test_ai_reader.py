@@ -161,3 +161,60 @@ def test_the_trained_model_gets_its_own_shorter_request():
     assert view_of(text, trained=True) == "A" * 5_500 + "\n\n[...]\n\n" + "B" * 2_000
     assert own.schema == general.schema
     assert len(own.task) < len(general.task)
+
+
+_BLOCK = "{0}\n\nBy: /s/ {1}\nName: {1}\nTitle: Vice President\n\n"
+_LOAN = (
+    "CREDIT AGREEMENT\n\nThis Credit Agreement is made among Alder Foods, Inc. (the "
+    '"Borrower") and the banks and other lenders party hereto (the "Lenders").\n\n'
+    + "The Borrower repays each loan on its due date.\n\n" * 8
+    + "IN WITNESS WHEREOF, the parties have signed this Agreement.\n\n"
+    + _BLOCK.format("ALDER FOODS, INC.", "Ann Lee")
+    + _BLOCK.format("BIRCH BANK, N.A.", "Bo Ray")
+    + _BLOCK.format("CEDAR BANK, N.A.", "Cy Dell")
+)
+
+
+def test_members_of_a_group_are_read_from_the_signature_pages():
+    said = [_said("Alder Foods, Inc.", "Borrower"), _said("Lenders", "Lenders")]
+    found = read_parties(_LOAN, model=_Fake(said))
+    assert [p.name for p in found.parties] == [
+        "Alder Foods, Inc.",
+        "BIRCH BANK, N.A.",
+        "CEDAR BANK, N.A.",
+    ]
+
+
+def test_signers_are_not_added_when_no_group_is_named():
+    text = _LOAN.replace('the banks and other lenders party hereto (the "Lenders")', "others")
+    found = read_parties(text, model=_Fake([_said("Alder Foods, Inc.", "Borrower")]))
+    assert [p.name for p in found.parties] == ["Alder Foods, Inc."]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Birch Capital Partners, L.P.",
+        "First Community Banks, Inc.",
+        "First Community Banks",
+        "Alder Investors LLC",
+        "The Partners Group",
+        "Lenders Holding Corp.",
+    ],
+)
+@pytest.mark.parametrize("group", [True, False])
+def test_a_company_with_a_group_word_in_its_name_is_kept(name, group):
+    text = _LOAN.replace("Alder Foods, Inc.", name).replace("ALDER FOODS, INC.", name.upper())
+    said = [_said(name, "Borrower")] + [_said("Lenders", "Lenders")] * group
+    found = read_parties(text, model=_Fake(said))
+    assert [p.name for p in found.parties] == [name, "BIRCH BANK, N.A.", "CEDAR BANK, N.A."]
+
+
+@pytest.mark.parametrize(
+    "group",
+    ["the Lenders", "Loan Parties", "THE SEVERAL BANKS", "Lenders from time to time party hereto"],
+)
+def test_the_name_of_a_group_gives_way_to_its_members(group):
+    text = _LOAN.replace("the banks and other lenders party hereto", group)
+    found = read_parties(text, model=_Fake([_said("Alder Foods, Inc.", None), _said(group, None)]))
+    assert [p.name for p in found.parties][1:] == ["BIRCH BANK, N.A.", "CEDAR BANK, N.A."]

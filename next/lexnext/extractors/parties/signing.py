@@ -115,6 +115,11 @@ def _printed(text: str, start: int, end: int) -> int:
     return len(re.sub(r"\s+", " ", text[start:end]))
 
 
+def names_a_group(text: str) -> bool:
+    """Say whether the opening gives a label to parties it does not list, as in "the Lenders"."""
+    return bool(_UNLISTED.search(text, 0, 9000))
+
+
 def signing_parties(text: str, drafts: list[Draft]) -> list[Draft]:
     """Return the companies that sign ``text`` and are not in ``drafts``."""
     zones = find_zones(text, drafts)

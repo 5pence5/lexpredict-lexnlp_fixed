@@ -23,8 +23,10 @@ from lexnext.ai.models import Model, Request, check_allowed
 from .extract import complete, find_drafts, prepare
 from .introduction import Draft, clean, kind_of
 from .legal_forms import same_name
+from .names import has_form
 from .records import Alias, PartyResult
 from .roles import is_role, only_role
+from .signing import names_a_group, signing_parties
 
 PROMPT_VERSION: Final = "1"
 _SYSTEM: Final = (
@@ -215,13 +217,49 @@ def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
     return sorted(out, key=lambda d: d.start)
 
 
+# "the Lenders", "the several banks", "other Initial Stockholders", "Lenders party hereto".
+# The whole name has to be such words: "First Community Banks" and "Birch Capital Partners, L.P."
+# are companies.
+_GROUP: Final = re.compile(
+    r"(?i)(?:(?:the|each|all|other|several|various|certain|initial|undersigned|of|and|new|existing"
+    r"|additional|loan|credit|trade|selling|subsidiary|limited|general|participating|principal"
+    r"|financial|lending|note|bond)\s+)*"
+    r"(?:lenders|banks|guarantors|holders|noteholders|bondholders|purchasers|stockholders"
+    r"|shareholders|investors|sellers|subsidiaries|members|unions|parties|institutions"
+    r"|participants|partners|signatories|creditors|borrowers|grantors|obligors)"
+    r"(?:[\s,]+(?:from\s+time\s+to\s+time|(?:a\s+)?party|parties|signatory|hereto|thereto|to"
+    r"|this|the|agreement|named|listed|herein|below|on|signature|pages?))*"
+)
+
+
+def _is_group(draft: Draft) -> bool:
+    name = draft.name or next((a.text for a in draft.aliases), "")
+    return not has_form(name) and _GROUP.fullmatch(name.strip(" ,.")) is not None
+
+
+def _with_signers(text: str, drafts: list[Draft]) -> list[Draft]:
+    """Put the members of a group in its place when only the signature pages name them.
+
+    A loan is made with "the lenders party hereto", and each lender signs in its own block.
+    """
+    if not (any(map(_is_group, drafts)) or names_a_group(text)):
+        return drafts
+    signers = signing_parties(text, drafts)
+    if not signers:
+        return drafts
+    for signer in signers:
+        signer.rules_agree = True
+    return [*(d for d in drafts if not _is_group(d)), *signers]
+
+
 def read_parties(
     text: str, *, model: Model, trained: bool = False, title: str | None = None
 ) -> PartyResult:
     """Return the parties that ``model`` finds, checked against the text and completed by rules.
 
     ``rules_agree`` tells for each party whether the rules found it too. Those they did not
-    find are the ones to check first.
+    find are the ones to check first. Members of a group such as "the Lenders" that only the
+    signature pages name are added by the rules.
 
     Set ``trained`` when ``model`` is the small party model, which was trained on a
     shorter request. Leave it out for a general model such as Gemma.
@@ -236,4 +274,5 @@ def read_parties(
         raise ModelError("bad_reply", "the model did not finish its list of parties")
     text = prepare(text)
     said = [d for s in _parse(reply.text) if (d := _draft(text, s))]
-    return complete(text, _join(said, find_drafts(text)), title=title)
+    listed = _with_signers(text, _join(said, find_drafts(text)))
+    return complete(text, listed, title=title)
