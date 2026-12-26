@@ -12,7 +12,7 @@ from typing import Final, final
 
 from lexnext import Annotation, Document, ExtractionResult, extract
 from lexnext.compare import Comparison, compare
-from lexnext.core.document import _Intervals
+from lexnext.core.document import Intervals
 from lexnext.extractors.terms import Analysis, analyze
 from lexnext.files import _read_text
 from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
@@ -138,12 +138,12 @@ class Contract:
         return QuoteText(self)
 
     @cached_property
-    def _index(self) -> _Intervals[Place]:
-        return _Intervals(self.places)
+    def _index(self) -> Intervals[Place]:
+        return Intervals(self.places)
 
     @cached_property
-    def _strikes(self) -> _Intervals[Annotation]:
-        return _Intervals(a for a in self.document.annotations if a.kind == "emphasis.strike")
+    def _strikes(self) -> Intervals[Annotation]:
+        return Intervals(a for a in self.document.annotations if a.kind == "emphasis.strike")
 
     def struck(self, start: int, end: int) -> Item:
         """Show the struck words inside a passage and their original positions."""
