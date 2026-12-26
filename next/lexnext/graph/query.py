@@ -39,7 +39,7 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import FORMS, NEAR, RELATED, SYNONYMS, subject, wording
+from .topics import FORMS, NEAR, RELATED, SYNONYMS, mentions_act, subject, wording
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -71,6 +71,8 @@ class Query:
     """Also say what applies when each duty is not performed."""
     minimum_topic: float = 0.4
     """How much of the topic a duty must cover."""
+    action_verb: str | None = field(default=None, kw_only=True)
+    """A requested act, as in 'open' in 'Can the Buyer open the warehouse?'."""
     passages: tuple[Span, ...] = ()
     """Only duties stated inside one of these passages. Empty means everywhere."""
     strict_within: bool = False
@@ -243,6 +245,8 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
+        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+            continue
         score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
@@ -286,6 +290,33 @@ _PAYMENT: Final = re.compile(
     r"credit(?!\s+(?:report|check|rating|score|card|line|history)\b))\b",
     re.I,
 )
+
+
+def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
+    """Look for the act itself, excluding actors, headings and separate conditions."""
+    quote = duty.spans[0]
+    start, end = duty.attrs.get("action") or (quote.start, quote.end)
+    omit = [
+        (s.start, s.end)
+        for kind in ("if", "unless")
+        for node in graph.targets(duty.id, kind)
+        for s in node.spans
+        if s.doc == quote.doc
+    ]
+    if bearer := duty.attrs.get("bearer"):
+        omit.append(bearer)
+    for edge in graph.out(duty.id, "owed_to"):
+        for s in edge.evidence:
+            if s.doc == quote.doc and stem(verb) in subject(graph.quote(s)):
+                omit.append((s.start, s.end))  # "to the Seller" cannot establish a sale.
+    text = graph.documents[quote.doc]
+    parts = []
+    for a, b in sorted(omit):
+        if a < end and b > start:
+            parts.append(text[start:a])
+            start = max(start, b)
+    parts.append(text[start:end])
+    return mentions_act(subject(" ".join(parts)), verb, topic)
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -1338,6 +1369,13 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_DIRECT_ACT: Final = re.compile(
+    r"^\s*(?:(?:can|may|could)\s+(?:the\s+)?(?:it|we|I)"
+    r"|(?:is|are|am)\s+(?:the\s+)?(?:it|we|I)\s+(?:allowed|permitted|entitled)\s+to)"
+    r"\s+(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)([^\W\d_]+)\b",
+    re.I,
+)
 _MUST_ASK: Final = re.compile(
     r"\b(?:must|has\s+to|have\s+to|needs?\s+to|required\s+to|obliged|on\s+the\s+hook\s+to|shall|owes?)\b",
     re.I,
@@ -1511,7 +1549,11 @@ def ask(
         owed = []
         for match in wider.matches:
             recipients = {e.target for e in graph.out(match.duty, "owed_to")}
-            if match.who and (query.party in recipients or (not recipients and other)):
+            if (
+                not query.action_verb
+                and match.who
+                and (query.party in recipients or (not recipients and other))
+            ):
                 owed.append(match)
         name = graph.node(query.party).label
         if owed:
@@ -1745,9 +1787,19 @@ def _read_command(
     topic = _topic(rest, names, breach)
     if condition:
         topic.update(_event_words(condition, names))
+    verb = None
+    if (
+        party
+        and not (payee or breach or condition)
+        and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
+        and (act := _DIRECT_ACT.match(wording(rest)))
+        and stem(act[1]) in topic
+    ):
+        verb = act[1].lower()
     return Query(
         party=party,
         payee=payee,
+        action_verb=verb,
         payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,

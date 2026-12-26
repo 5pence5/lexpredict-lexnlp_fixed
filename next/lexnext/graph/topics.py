@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Set
 from typing import Final
 
 from .words import content, stem
@@ -190,9 +191,29 @@ def subject(text: str) -> set[str]:
     return content(wording(text))
 
 
+def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
+    """Require the act and, where given, evidence for what it concerns."""
+    action = stem(verb)
+    if action not in words and words.isdisjoint(RELATED.get(action, ())):
+        return False
+    # “Store the records” and “store the tools” are distinct permissions.
+    other = topic - {action}
+    return not other or any(w in words or not words.isdisjoint(RELATED.get(w, ())) for w in other)
+
+
 def widen(words: set[str]) -> dict[str, frozenset[str]]:
     """Each word with the words that can stand in for it."""
     return {w: NEAR.get(w, frozenset()) for w in words}
 
 
-__all__ = ["FORMS", "NEAR", "RELATED", "SYNONYMS", "content", "subject", "widen", "wording"]
+__all__ = [
+    "FORMS",
+    "NEAR",
+    "RELATED",
+    "SYNONYMS",
+    "content",
+    "mentions_act",
+    "subject",
+    "widen",
+    "wording",
+]
