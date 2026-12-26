@@ -53,6 +53,8 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - Topic searches can match inflections such as “copies” for “copy” or “filing” for “file”. These matches help find text. Links from a duty to remedies are decided separately. Check the quoted wording, especially for words with several meanings.
+- “What must the Buyer give back?” looks for returns. “Can the Supplier put the fees up?” looks for increases. The quoted text stays as written. A match may be a prohibition or an exception, so read the whole passage.
+- “Can the Buyer open the warehouse?” looks for an act of opening by that party. A right to enter the warehouse is a different act. For a single direct question, `Query.action_verb` shows the action sought. The check uses words and close synonyms, so it can miss a paraphrase. Compound questions and questions with conditions use the broader topic search.
 - In “agrees not to sell and to insure”, the second match keeps the full quote for context. Its `matched_action` points to “insure”. Read both together. The action alone can omit a negative or condition. Rebuild saved graphs from source to search joined promises separately.
 - “What is Orla never permitted to do?” looks for prohibitions. “What is Orla never required to do?” looks for exemptions. “What is Orla required never to do?” asks about prohibitions again.
 - “Which duties fall on Orla?” asks for Orla's obligations. “Which prohibitions and exemptions apply to Orla?” looks for both kinds. “Which duties fall to us?” uses the party id passed as `asked_by`.
@@ -105,8 +107,11 @@ Each pick has the literal words (`text`, `start`, `end`), what was found in them
 
 The clause number identifies the sentence or list item that matched. The quote can also include its heading and surrounding sentences.
 
+For a direct question about a named party's act, the picker can also show a literal match as `kind="passage"` when the reader missed the act or could not resolve the actor. Read the quotation to check who can do what.
+
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
-- For anything else it combines clause search with the subject of the question and returns whole paragraphs.
+- For other questions it combines clause search with the subject of the question and usually returns whole paragraphs.
+- For a short list with one actor and one kind of duty, “What must the Buyer do?” can return the whole list under its opening clause. “What must the Buyer sign?” can quote just the numbered item and cite it separately. If the items share a condition or offer alternatives, the quote can include the other items for context.
 - For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same action. A name and its role work alike. An ambiguous actor returns no picks. Missing facts or links can hide a duty.
 - For “What must the Buyer pay the Seller?” the picker checks the payment to the Seller, including any clause or time limit in the question. It quotes the sentences containing the matching actions in contract order. If the recipient is missing from the extracted payment, the picker can miss it. Use `ask` to distinguish a debt from the remedies for its nonpayment.
 - For an excerpt without a party list, the picker can still check who acts in the quoted duty, such as “Orla” in “Orla shall notify Pike”. It cannot infer that “each party” includes Orla or that Orla and “the Supplier” are the same person from those words alone.

@@ -47,6 +47,11 @@ def linked(text):
         "list agents who, under the rules, were licensed as advisers as at 1 January",
         "pay interest compounded monthly from May 1, 2027 through the Effective Date",
         "pay interest accrued after the Effective Date",
+        "identify the sites that will be inspected during the following year",
+        "report any items which the Tenant will remove at the end of the Lease",
+        "list the equipment which the contractors will install on May 1, 2027",
+        "train staff so that requests can be handled promptly",
+        "train staff so that the Buyer can receive the records within ten days",
     ],
 )
 def test_a_date_can_describe_the_goods_or_the_work(order):
@@ -76,6 +81,11 @@ def test_all_dates_of_prior_sales_stay_off_the_reporting_duty():
         ("have paid", "during the previous year"),
         ("pay interest monthly", "after the Effective Date"),
         ("ensure the interest is compounded monthly", "after the Effective Date"),
+        ("ensure that all requests can be handled", "promptly"),
+        ("require a waiver which shall be returned", "on May 1, 2027"),
+        ("identify goods that will be shipped and report totals", "on May 1, 2027"),
+        ("list books the Seller will publish", "by June 1, 2027"),
+        ("ensure the items that will be installed are tested", "during the first month"),
     ],
 )
 @pytest.mark.parametrize("marked", [True, False])
@@ -104,5 +114,52 @@ def test_measurement_period_and_submission_deadline_in_the_same_sentence():
     assert linked(text) == ["by June 30, 2027"]
 
 
+def test_the_tenants_planned_move_does_not_limit_the_landlords_exemption():
+    text = (
+        "The landlord is not responsible for repair of appliances which the tenant(s) "
+        "will take with them at the end of the tenancy."
+    )
+    assert not linked(text)
+
+
+def test_a_purpose_clause_does_not_change_the_interval_for_sending_records():
+    text = (
+        "The Seller must ship records within 5 days "
+        "so that the Buyer may review them within 10 days."
+    )
+    assert linked(text) == ["5 days"]
+
+
+@pytest.mark.parametrize("mark", [True, False])
+def test_the_return_deadline_belongs_only_to_the_return_duty(mark):
+    limit = "upon the expiration of this Agreement"
+    phrase = f"which shall be returned together with the locks {limit}"
+    text = f"The Seller shall provide the keys {phrase}."
+    supply = norm(
+        text,
+        "supply",
+        text,
+        action="provide the keys",
+        timing=[limit] if mark else [],
+    )
+    give_back = norm(text, "back", phrase, action="be returned", timing=[limit])
+    start, end = at(text, limit)
+    deadline = Deadline(id="d", start=start, end=end, relation="on")
+    graph = build_graph(Facts(doc="x", text=text, norms=(supply, give_back), deadlines=(deadline,)))
+    assert [(e.source, e.target) for e in graph.edges("due")] == [("back", "d")]
+
+
 def test_an_invoice_is_itself_due_on_the_day_it_must_be_issued():
     assert linked("The invoice shall be issued on July 1, 2027.") == ["on July 1, 2027"]
+
+
+def test_a_warning_after_a_lost_stop_does_not_set_the_reporting_deadline():
+    text = (
+        "The Supplier shall provide the records detailed in Exhibit B "
+        "Failure to provide the records within 10 days will constitute a breach."
+    )
+    facts = facts_from_result(extract(text, locale="en"))
+    report, warning = facts.norms
+    graph = build_graph(facts)
+    assert not list(graph.out(report.id, "due"))
+    assert [graph.node(e.target).label for e in graph.out(warning.id, "due")] == ["10 days"]

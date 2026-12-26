@@ -79,6 +79,12 @@ _CLAUSE_WORDS = frozenset({"section", "article", "clause", "paragraph", "§"})
 _SUBLABEL = re.compile(r"\d{1,2}|[a-zA-Z]|[ivxIVX]{2,6}")
 _CONTINUES = _CITES | lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | {",", ":", ";"}
 _TITLE_LINKS = frozenset({"and", "of", "for", "the", "-", "—", "–"})
+_TIME_OPTION = re.compile(
+    r"\(\d{1,2}\)\s+(?:(?:if|where)\s+[^,.;:]{1,64},\s+)?"
+    r"(?:within|before|after|on\s+or\s+(?:before|after)|not?\s+later\s+than"
+    r"|by\s+(?:\d{1,4}|[a-z]+\s+\d{1,2}|the\s+(?:\w+\s+){0,3}date))\b",
+    re.I,
+)
 
 
 @dataclass(slots=True)
@@ -126,7 +132,7 @@ def tokenize(text: str, *, rules: bool = False) -> list[Token]:
             found = pattern.finditer(text, last)
             continue
         label = None
-        if s in labels and not _is_reference(text, s, out):
+        if s in labels and not _is_reference(text, s, out, rules=rules):
             e = labels[s]
             label = text[s:e].strip("()")
         elif s in bare:
@@ -148,7 +154,35 @@ def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     return out
 
 
-def _is_reference(text: str, s: int, out: list[Token]) -> bool:
+def _time_option(text: str, s: int, out: list[Token]) -> bool:
+    """Recognize 'send the form either (1) within ... or (2) by ...' after an action."""
+    if out[-1].low not in ("either", "or") or not _TIME_OPTION.match(text, s):
+        return False
+    if out[-1].low == "either":
+        return (
+            len(out) > 1
+            and out[-2].word
+            and out[-2].low not in lx.MODALS
+            and text.startswith("(1)", s)
+        )
+    if not text.startswith("(2)", s):
+        return False
+    for j in range(len(out) - 2, max(0, len(out) - 80), -1):
+        if out[j].label:
+            either = j - 1 - (out[j - 1].text in (":", "—", "–", "-"))
+            return (
+                out[j].label == "1"
+                and either > 0
+                and out[either].low == "either"
+                and out[either - 1].low not in lx.MODALS
+                and _TIME_OPTION.match(text, out[j].start) is not None
+            )
+        if out[j].text == ".":
+            break
+    return False
+
+
+def _is_reference(text: str, s: int, out: list[Token], *, rules: bool = False) -> bool:
     """Return True for "(a)" in "Section 2(a)", "clause (b)" and "clauses (a) or (b)"."""
     if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
         return True
@@ -166,8 +200,16 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
         and out[i].text[0].isalnum()
         and not out[i].cap
     ):
-        # "thirty (30) days" is a number and not a label
-        return True
+        # "thirty (30) days" is a number. In "(1) boxes; and (2) labels"
+        # a conjunction can instead introduce the next numbered item.
+        if rules and _time_option(text, s, out):
+            return False
+        if not (rules and out[i].low == "and" and i > 0):
+            return True
+        number = int(text[s + 1 : text.find(")", s)])
+        prior = next((t for t in reversed(out[-80:-1]) if t.label or t.text in ".:"), None)
+        if prior is None or prior.label != str(number - 1):
+            return True
     while i >= 0 and (
         out[i].low in ("and", "or", ",", "to", "through", "(", ")") or len(out[i].low) <= 2
     ):
@@ -178,6 +220,23 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
         out[i].low in _CITES
         or (bool(re.fullmatch(r"\d+(\.\d+)+", out[i].low)) and i == len(out) - 1)
     )
+
+
+def ends_citation(toks: list[Token], a: int, b: int) -> bool:
+    """Recognize a final citation such as 'Section 2(a)' or 'paragraph (3) above'."""
+    if b > a and toks[b - 1].low in ("above", "below", "hereof"):
+        b -= 1
+    end = b
+    while (
+        b - a >= 3
+        and toks[b - 1].text == ")"
+        and _SUBLABEL.fullmatch(toks[b - 2].text)
+        and toks[b - 3].text == "("
+    ):
+        b -= 3
+    if b > a and (_SUBLABEL.fullmatch(toks[b - 1].text) or _CLAUSE_NO.fullmatch(toks[b - 1].text)):
+        b -= 1
+    return a < b < end and toks[b - 1].low in _CITES | {"annex", "appendix"}
 
 
 def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
@@ -209,6 +268,8 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
             )
         ):
             cut = True  # The full stop also belongs to the clock abbreviation.
+        elif rules and t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i):
+            cut = True
         elif ends_sentence(toks, i):
             cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
         elif open_list and p.text != ":" and _outer(toks, cuts[-1], i):
@@ -226,6 +287,27 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
             open_list = False
     cuts.append(len(toks))
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
+
+
+def _failure_after_citation(toks: list[Token], a: int, i: int) -> bool:
+    """Find a lost stop in '... in Exhibit D Failure to file may result in ...'."""
+    if (
+        i - a < 5
+        or i + 4 >= len(toks)
+        or toks[i - 3].low not in lx.PREPOSITIONS
+        or toks[i - 2].low not in _CITES | {"appendix", "annex"}
+        or not (_SUBLABEL.fullmatch(toks[i - 1].text) or _CLAUSE_NO.fullmatch(toks[i - 1].text))
+        or toks[i + 1].low != "to"
+        or toks[i + 2].cap  # a heading such as "Failure to Pay"
+        or not any(t.low in lx.MODALS and t.text != "May" for t in toks[max(a, i - 48) : i - 3])
+    ):
+        return False
+    for k in range(i + 3, min(len(toks) - 1, i + 24)):
+        if toks[k].text in ".;:" or toks[k].label:
+            break
+        if toks[k].low in lx.MODALS and toks[k].text != "May":
+            return toks[k + 1].low in lx.EFFECTS | {"entitle"}
+    return False
 
 
 def _outer(toks: list[Token], a: int, i: int) -> bool:

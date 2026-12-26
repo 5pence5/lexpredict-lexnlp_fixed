@@ -51,7 +51,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import FORMS, RELATED
+from .topics import FORMS, RELATED, mentions_act, subject, wording
 from .wants import (
     BARRED,
     BREACH,
@@ -124,6 +124,7 @@ _BLANK: Final = re.compile(
     re.IGNORECASE,
 )
 _ITEM: Final = re.compile(r"\(?[a-z0-9.]{1,7}[).\s]|[•●▪*-]\s")
+_CHOICE: Final = re.compile(r"\b(?:either|(?:any|one)\s+of|choose|select)\b", re.I)
 _WORD: Final = re.compile(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.]*")  # noqa: RUF001
 _STOPS: Final = re.compile(r"(?<=[.;!?])[\"”)]*\s+(?=[\"“(\[A-Z0-9])|\n\s*\n")
 _ABBREVIATED: Final = re.compile(
@@ -223,6 +224,10 @@ class _Sentence:
     first: bool = False
     """Whether it opens a top-level clause."""
     types: frozenset[str] = frozenset()
+    item: bool = False
+    """A labelled duty can have just one word, as in '(b) pay'."""
+    together: Span | None = None
+    """A short list that opens here, or the context needed to quote a choice or condition."""
 
 
 @final
@@ -451,12 +456,21 @@ class FactPicker:
 
     def _whole(self, index: int, *, any_line: bool = False) -> Span:
         """The sentence with the lines that finish it, such as the items after a colon."""  # noqa: D401
-        first = self._sentences[index].span
+        picked = self._sentences[index]
+        first = picked.span
+        if picked.item or picked.together:
+            return picked.together or first
         end = first.end
         opened = self._text[:end].rstrip().endswith((":", "—", "–"))  # noqa: RUF001
         for s in self._sentences[index + 1 :]:
             if s.first or s.span.end - first.start > _LONG:
                 break
+            if (
+                opened
+                and not any_line
+                and any(f.kind in ALL_KINDS and f.start >= s.span.start for f in s.facts)
+            ):
+                break  # The next numbered duty has its own opening.
             last = self._text[first.start : end].rstrip()[-1:]
             follows = s.text[:1].islower() or (opened and (any_line or _ITEM.match(s.text)))
             if not (follows if last not in ".?!" or opened else False):
@@ -466,7 +480,10 @@ class FactPicker:
 
     def _around(self, index: int, span: Span) -> Span:
         """Return the whole paragraph: exceptions and limits often stand beside the answer."""
-        piece = self._sentences[index].piece
+        picked = self._sentences[index]
+        if picked.item or picked.together:
+            return span
+        piece = picked.piece
         first = last = index
         while first and self._sentences[first - 1].piece == piece:
             first -= 1
@@ -541,6 +558,15 @@ class FactPicker:
             if fit > 0:
                 return fit + 0.4 * base + (_NAMED_DUTY if kind else 0), want.name
             return 0.0, ""
+        if ask.duty.action_verb:
+            if not mentions_act(s.words, ask.duty.action_verb, ask.duty.topic):
+                return 0.0, ""
+            if kind:
+                base += _NAMED_DUTY
+            else:
+                if not _literal_act(s, ask):
+                    return 0.0, ""
+                kind = "passage"
         if ask.duty.party and ask.duty.kinds != ALL_KINDS:
             if not kind:
                 return 0.0, ""
@@ -682,9 +708,10 @@ class _Question:
         cap_names: dict[str, str | None],
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
+        search = plain if DEFINED.search(plain) else wording(plain)
         words = {
             stem(w): RELATED.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
-            for w in _words(plain)
+            for w in _words(search)
             if stem(w) not in _FILLER and len(w) > 1
         }
         wants = tuple(w for w in WANTS if w.asked.search(plain) and not w.unless.search(plain))
@@ -702,7 +729,6 @@ class _Question:
         breach = bool(BREACH.search(plain))
         duty = Query()
         others = frozenset[str]()
-        search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
             if "cap" in names_asked:
@@ -717,11 +743,11 @@ class _Question:
                 # clauses or needs links beyond the action in this passage.
                 # Keep incomplete dates too. Otherwise "by 2028" lists every duty.
                 duty = Query(ambiguous_party=duty.ambiguous_party)
-            elif duty.party and duty.kinds != ALL_KINDS and not wants:
+            elif duty.party and (duty.kinds != ALL_KINDS or duty.action_verb) and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
                 words = {w: words.get(w, RELATED.get(w, frozenset())) for w in sorted(duty.topic)}
-                search = " ".join(w for w in _words(plain) if stem(w) in words)
+                search = " ".join(w for w in _words(search) if stem(w) in words)
                 others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".
         return cls(
@@ -764,7 +790,13 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     analysis = analyze(result.document)
     positions = [clause.start for clause in analysis.clauses]
     siblings = {b.start for a, b in pairwise(analysis.clauses) if a.parent == b.parent}
-    spans = _separate(cut(text, analysis), result, analysis.clauses, positions)
+    duties = [f for f in result if f.kind in ALL_KINDS]
+    openings = sorted(f.start for f in duties)
+    spans = _separate(cut(text, analysis), text, openings, analysis.clauses, positions)
+    entries = _entries(text, duties, openings)
+    marks = {span.start: span for span, _ in entries.values()}
+    if entries:
+        spans = _separate_items(text, spans, marks)
     pieces = place(text, analysis, spans)
     labels = {clause.id: clause.full for clause in analysis.clauses}
     opens = {
@@ -775,11 +807,13 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     tops = {clause.start for clause in analysis.clauses if clause.parent is None}
     out: list[_Sentence] = []
     for number, piece in enumerate(pieces):
-        title = frozenset((*_stems(piece.path), *terms(piece.path)))
-        for span in _split(text, piece.span, siblings):
+        title = frozenset((*_stems(wording(piece.path)), *terms(piece.path)))
+        item = piece.span == marks.get(piece.span.start)
+        for span in (piece.span,) if item else _split(text, piece.span, siblings):
             words = text[span.start : span.end]
-            if len(_LETTERS.findall(words)) < 2:  # page numbers, rules and empty lines
+            if not item and len(_LETTERS.findall(words)) < 2:  # page numbers and empty lines
                 continue
+            at = Span(span.start, span.start + 1) if item else span
             out.append(
                 _Sentence(
                     span=span,
@@ -787,20 +821,33 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
                     plain=" ".join(words.split()),
                     piece=number,
                     path=piece.path,
-                    clause=_citation(analysis.clauses, positions, span)
+                    clause=_citation(analysis.clauses, positions, at)
                     or labels.get(piece.clause or ""),
-                    words=frozenset((*_stems(words), *terms(words))),
+                    words=frozenset((*_stems(wording(words)), *terms(words))),
                     title=title,
                     facts=[],
                     first=span.start in opens or span.start in tops,
+                    item=item,
                 )
             )
     starts = [s.span.start for s in out]
     types: dict[int, set[str]] = {}
+    lists: dict[tuple[int, int], list[tuple[int, Fact]]] = {}
     for fact in result.extractions:
         family = fact.kind.split(".")[0]
         if family in {"finding", "mention"} or fact.kind in {"term.use", "clause.numbered"}:
             continue
+        if entry := entries.get(fact.id):
+            span, trigger = entry
+            index = bisect_left(starts, span.start)
+            if index < len(out) and out[index].span == span:
+                # A duty starts at the shared subject, but only its opening
+                # line and its own item can answer a question about the act.
+                out[index].facts.append(fact)
+                head = bisect_right(starts, trigger) - 1
+                if 0 <= head < index and trigger < out[head].span.end:
+                    lists.setdefault((head, trigger), []).append((index, fact))
+                continue
         index = max(0, bisect_right(starts, fact.start) - 1)
         while index < len(out) and out[index].span.start < fact.end:
             if out[index].span.end > fact.start:
@@ -811,22 +858,137 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
             index += 1
     for index, kinds in types.items():
         out[index].types = frozenset(kinds)
+    for (head, _), group in lists.items():
+        _complete_list(text, out, head, group)
     return out
+
+
+def _entries(
+    text: str, duties: Sequence[Fact], openings: Sequence[int]
+) -> dict[str, tuple[Span, int]]:
+    """Locate a list item's own label separately from its shared trigger."""
+    out: dict[str, tuple[int, int]] = {}
+    ends: dict[int, int] = {}
+    actions: dict[int, int] = {}
+    for fact in duties:
+        label = getattr(fact.value, "label", None)
+        if not isinstance(label, str) or not label:
+            continue
+        action = next((p for p in fact.parts if p.role == "action"), None)
+        trigger = next((p for p in fact.parts if p.role == "trigger"), None)
+        if not action or not trigger:
+            continue
+        marker = label + "." if label.isdecimal() else label
+        start = text.rfind(marker, max(fact.start, action.start - _LONG), action.start)
+        if start < 1 or (not text[start - 1].isspace() and text[start - 1] not in ":;"):
+            continue
+        end = fact.end
+        if not start < action.start < action.end <= end <= len(text):
+            continue
+        if end < len(text) and text[end] in ".,;!?":
+            end += 1
+        out[fact.id] = start, trigger.start
+        actions[start] = max(action.end, actions.get(start, 0))
+        ends[start] = max(end, ends.get(start, 0))  # "(a) to sign and to file" has two verbs.
+    for start, following in pairwise(sorted(ends)):
+        if actions[start] <= following < ends[start]:
+            # "(a) copy or (b) sell without consent" shares a final exception.
+            # Only the action belongs at the earlier label.
+            ends[start] = actions[start]
+    # Keep the ordinary passage boundaries for a nested duty with its own
+    # subject. An older extraction may even include the next numbered clause.
+    for start, end in list(ends.items()):
+        i = bisect_right(openings, start)
+        if end - start > _LONG or (i < len(openings) and openings[i] < end):
+            del ends[start]
+    return {
+        key: (Span(start, ends[start]), trigger)
+        for key, (start, trigger) in out.items()
+        if start in ends
+    }
+
+
+def _separate_items(text: str, spans: list[Span], marks: dict[int, Span]) -> list[Span]:
+    """Keep numbered actions apart even when search groups them as short lines."""
+    pending = iter(sorted(marks))
+    mark = next(pending, None)
+    out: list[Span] = []
+
+    def rest(a: int, b: int) -> None:
+        while a < b and text[a].isspace():
+            a += 1
+        while b > a and text[b - 1].isspace():
+            b -= 1
+        if a < b:
+            out.append(Span(a, b))
+
+    covered = 0
+    for span in spans:
+        if covered <= span.start and (mark is None or mark >= span.end):
+            out.append(span)
+            continue
+        start = max(covered, span.start)
+        while mark is not None and mark < span.end:
+            item = marks[mark]
+            mark = next(pending, None)
+            if item.start < start or (mark is not None and mark < item.end):
+                continue
+            rest(start, item.start)
+            out.append(item)
+            start = covered = item.end
+        rest(start, span.end)
+    return out
+
+
+def _complete_list(
+    text: str, sentences: list[_Sentence], head: int, group: list[tuple[int, Fact]]
+) -> None:
+    """Give the opening line a whole short list, but never a different actor or kind."""
+    lead = sentences[head]
+    last = max(i for i, _ in group)
+    end = sentences[last].span.end
+    if not lead.text.endswith(":") or end - lead.span.start > _LONG:
+        return
+    if len({(f.kind, getattr(f.value, "actor", None)) for _, f in group}) != 1:
+        return
+    if {i for i, _ in group} != set(range(head + 1, last + 1)):
+        return
+    members = {f.id for _, f in group}
+    if any(
+        f.kind in ALL_KINDS and f.id not in members
+        for s in sentences[head : last + 1]
+        for f in s.facts
+    ):
+        return  # another actor or trigger inside an item
+    choice = bool(_CHOICE.search(lead.plain))
+    for i in range(head + 1, last + 1):
+        gap = text[sentences[i - 1].span.end : sentences[i].span.start].strip()
+        if gap.lower() not in ("", "and", "or"):
+            return
+        choice |= gap.lower() == "or"
+    lead.facts.extend(f for _, f in group)
+    lead.together = Span(lead.span.start, end)
+    if (choice and group[0][1].kind == "obligation") or any(
+        p.role in {"condition", "exception", "timing"} and not sentences[i].span.contains(p.span)
+        for i, f in group
+        for p in f.parts
+    ):
+        for i, _ in group:
+            sentences[i].together = lead.together
 
 
 def _separate(
     spans: list[Span],
-    result: ExtractionResult,
+    text: str,
+    duties: Sequence[int],
     clauses: Sequence[Clause],
     positions: Sequence[int],
 ) -> list[Span]:
     """Separate short independent provisions joined for word search."""
     # Search groups a label or heading with what follows it. A whole duty
     # such as "1.1 Orla shall sign." can be just as short as a heading.
-    duties = sorted(f.start for f in result if f.kind in ALL_KINDS)
     if not duties or len(clauses) < 2:
         return spans
-    text = result.document.text
     out = []
     for span in spans:
         start = span.start
@@ -1025,6 +1187,51 @@ def _opens_list(fact: Fact, span: Span, ask: _Question) -> bool:
     return ask.words.keys() <= {stem(w) for w in _words(lead)}
 
 
+def _literal_act(sentence: _Sentence, ask: _Question) -> bool:
+    """Offer the original passage when the reader missed the act or its subject."""
+    duty = ask.duty
+    if not duty.action_verb or not duty.party:
+        return False
+    # A role such as Seller cannot stand in for "sell". Require the whole
+    # topic here, without synonyms, or the name alone could decide the result.
+    if not duty.topic <= subject(sentence.text):
+        return False
+    verb = stem(duty.action_verb)
+    if not any(stem(w) == verb for w in _words(wording(sentence.text)) if w not in ask.names):
+        return False
+    named = _named(sentence.text, ask.names)
+    if (
+        named
+        and duty.party not in named
+        and re.search(r"\b(?:shall|must|may|can|will)\b", sentence.plain, re.I)
+    ):
+        return False
+    for fact in sentence.facts:
+        if fact.kind not in ALL_KINDS:
+            continue
+        who = getattr(fact.value, "actor", None)
+        actors = _named(who, ask.names) if isinstance(who, str) else frozenset()
+        if actors and duty.party not in actors and not named:
+            return False
+        for part in fact.parts:
+            if part.role not in {"action", "condition", "exception"} or not (
+                fact.start <= part.start < part.end <= fact.end
+            ):
+                continue
+            body = fact.text[part.start - fact.start : part.end - fact.start]
+            if part.role != "action" and duty.topic <= set(_stems(wording(body))):
+                return False
+            # The party can also be the recipient of the other side's act.
+            if (
+                actors
+                and duty.party not in actors
+                and part.role == "action"
+                and _stems(wording(body))[:1] == [verb]
+            ):
+                return False
+    return True
+
+
 def _acts(
     fact: Fact,
     span: Span,
@@ -1045,6 +1252,12 @@ def _acts(
     action = next((p for p in fact.parts if p.role == "action"), None)
     if action and (action.end <= span.start or span.end <= action.start):
         return _opens_list(fact, span, ask)
+    if action and duty.action_verb and not ask.wants:
+        act = fact.text[action.start - fact.start : action.end - fact.start]
+        if not mentions_act(
+            {stem(w) for w in _words(wording(act)) if w not in names}, duty.action_verb, duty.topic
+        ):
+            return False
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
         # establish that a sale is required. Check the words of this act.
@@ -1056,7 +1269,7 @@ def _acts(
         )
         if ask.others and not ask.others <= _named(f"{who or ''} {body}", names):
             return False
-        words = {stem(w) for w in _words(body) if w not in names}
+        words = {stem(w) for w in _words(wording(body)) if w not in names}
         if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
     if ask.eligible is not None or duty.within is None:

@@ -235,6 +235,18 @@ def stem(word: str) -> str:
     return word
 
 
+_IRREGULAR_STEMS: Final = frozenset(stem(w) for w in _IRREGULAR)
+
+
+def may_contain_stem(text: str, root: str) -> bool:
+    """Rule out absent stems before indexing a lowercased contract.
+
+    Stemming only strips suffixes except for the irregular forms, e.g. "kept"
+    can supply "keep" even when those four letters never occur together.
+    """
+    return root in _IRREGULAR_STEMS or root in text
+
+
 def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
     dropped = set(drop)

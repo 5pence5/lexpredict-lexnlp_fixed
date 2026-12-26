@@ -98,7 +98,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 norms.extend(n)
             if (c := self._consequence(a, b, drafts, len(effects))) is not None:
                 effects.append(c)
-        if more := self._far_lists(norms):
+        more, headings = self._far_lists(norms)
+        if more:
+            # Once the items have been read, "must have the following duties"
+            # is their heading. Keep a separate clause if it carries more terms.
+            norms = [
+                n
+                for n in norms
+                if not (
+                    (leaf := headings.get(n.trigger.start)) is not None
+                    and n.kind == "obligation"
+                    and n.label is None
+                    and not n.counterparties
+                    and all(p in leaf.conditions for p in n.conditions)
+                    and all(p in leaf.exceptions for p in n.exceptions)
+                    and all(p in leaf.timing for p in n.timing)
+                )
+            ]
             norms = sorted([*norms, *more], key=lambda n: (n.verb.start, n.span.start))
             norms = [replace(n, id=f"n{k}") for k, n in enumerate(norms, 1)]
         return Result(tuple(norms), tuple(effects))
@@ -118,10 +134,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         end = self._without_tail(phrases(self.toks, v + 1, end), v, a, end)
         return self._span(a, end) if end > last + 1 else action
 
-    def _far_lists(self, known: list[Norm]) -> list[Norm]:
+    def _far_lists(self, known: list[Norm]) -> tuple[list[Norm], dict[int, Norm]]:
         """Build norms from lists that go on over many sentences."""
         seen = {n.verb.start for n in known}
         out: list[Norm] = []
+        headings: dict[int, Norm] = {}
+        openings: dict[int, list[Phrase]] = {}
         for x in self._entries():
             part = x.action
             if self.toks[part.verb].start in seen:
@@ -133,11 +151,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 kind = FLIP[kind]
             s = Subject(*who, who[0], True) if who else None
             t = trigger_of(x, kind)
-            early = [p for start, end in part.mid for p in phrases(self.toks, start, end, True)]
+            head = self.toks[x.lead.trigger[0]].start
+            if x.lead.heading and s and head not in openings and self._low(s.a - 1) == ",":
+                openings[head] = []
+                unit = self._left_edge_at(s.a, 0)
+                if cue_at(self.toks, unit, s.a) and not any(
+                    w.label or w.text == ":" or w.gap.count("\n") >= 2
+                    for w in self.toks[unit + 1 : s.a + 1]
+                ):
+                    openings[head] = self._front(s, t, unit, None)
+            early = list(openings.get(head, ()))
+            early.extend(p for start, end in part.mid for p in phrases(self.toks, start, end, True))
             score = 0.85 if who else 0.6
             d = Draft(t, s, kind, part.start, part.end, early, who, [other] if other else [], score)
             out.append(self._build(d, 0, kind, part.verb, part.start, part.end, None, x.label))
-        return out
+            if x.lead.heading:
+                headings.setdefault(head, out[-1])
+        return out, headings
 
     def _twin(self, d: Draft, b: int) -> Draft | None:
         """Read the second norm in "may, but shall not be obligated to, inspect"."""
@@ -186,12 +216,74 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 continue
             twin = self._twin(d, b)
             if out and not out[-1].spread and out[-1].end > d.clause:
-                out[-1].end = max(d.clause, out[-1].trig.verb + 1)
+                # A list of objects such as "supply: (a) boxes; (b) labels."
+                # must not include the next label or its opening condition.
+                first = min((p.a for p in d.fronted), default=d.clause)
+                cut = d.clause
+                if (
+                    out[-1].trig.verb + 1 < first <= cut
+                    and self.toks[first - 1].label
+                    and ends_sentence(self.toks, first - 1)
+                ):
+                    cut = first - 1
+                out[-1].end = max(cut, out[-1].trig.verb + 1)
             out.append(d)
             if twin:
                 out.append(twin)
             i = max(t.b, t.verb if not t.list_next else t.b)
+        if its and len(out) > 1:
+            self._end_list_items(its, out)
         return out
+
+    def _end_list_items(self, labels: list[Item], drafts: list[Draft]) -> None:
+        """End '(b) inspect goods' before 'and the Seller shall pay' in that item."""
+        # The drafts share these labels. Adjust their ends only once every
+        # trigger has been read, so the next one still sees its enclosing item.
+        listed = {x.start for d in drafts for x in d.spread}
+        if not listed:
+            return
+        dependent = lx.SUBORDINATORS | lx.RELATIVES | lx.MODALS
+        for d in drafts:
+            s = d.subj
+            if not s or not d.bearer or s.relative or s.inherited:
+                continue
+            cut = d.clause
+            if s.a == cut and self._low(cut - 1) == ";":
+                cut -= 1
+            elif s.a != cut + 1 or self._low(cut) not in ("and", "but"):
+                # "...; upon receipt, Pike shall" / "... and, if late, Pike shall"
+                opening = next((p.a for p in d.fronted if p.b >= s.a - 1), None)
+                if opening is None or self._low(s.a - 1) != ",":
+                    continue
+                cut = opening - 1
+                if self._low(cut) == "," and self._low(cut - 1) in ("and", "but"):
+                    cut -= 1
+                elif self._low(cut) != ";":
+                    continue
+            i = bisect_left(labels, d.trig.a, key=lambda x: x.start)
+            if not i:
+                continue
+            item = labels[i - 1]
+            if (
+                item.start not in listed
+                or not item.start + 1 < cut < d.trig.a < item.end
+                or cut - item.start > LEFT
+            ):
+                continue
+            if any(t.low in dependent for t in self.toks[item.start + 1 : cut]):
+                continue  # "inspect the goods which the Seller and the Agent may supply"
+            item.end = cut
+            if any(item.start < p.a < cut for p in d.fronted):
+                # An opening "upon receipt," may qualify both actions. A
+                # deadline after "inspect" only qualifies the first one.
+                mid: list[tuple[int, int]] = []
+                self._list_action(item.start + 1, cut, mid)
+                shared = {p.a: p for a, b in mid for p in phrases(self.toks, a, b, True)}
+                d.fronted = [
+                    shared.get(p.a, p)
+                    for p in d.fronted
+                    if not item.start < p.a < cut or p.a in shared
+                ]
 
     def _draft(self, t: Trigger, a: int, b: int, its: list[Item], out: list[Draft]) -> Draft | None:  # noqa: PLR0915
         toks = self.toks
@@ -742,6 +834,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
     def _without_tail(self, inside: list[Phrase], verb: int, act: int, end: int) -> int:
         """Return where the action stops once conditions and timing after it are cut off."""
         toks, stop = self.toks, end
+        several_times = sum(p.kind == "timing" for p in inside) >= 2
         for p in reversed([p for p in inside if p.kind != "override"]):
             if p.kind == "timing" and p.a > verb and toks[p.a - 1].low == "only":
                 continue  # 'enter only on the day of inspection' needs the restriction
@@ -754,6 +847,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 tail += 1
             if p.a > verb and (tail >= stop or (p.cue in STARTS_TAIL and p.a > act + 1)):
                 stop = p.a
+                if several_times and stop > verb + 1 and toks[stop - 1].label:
+                    stop -= 1  # 'or (b) if no time is specified, within four weeks'
+                    either = stop - 1 - (toks[stop - 1].text in (":", "—", "\u2013", "-"))
+                    if either > verb and toks[either].low == "either":
+                        stop = either
         return stop
 
     def _about(self, s: Subject) -> Span:

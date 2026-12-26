@@ -13,7 +13,7 @@ the passages to read before relying on that.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
@@ -21,7 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms, payment_questions, price_lists
+from . import breach_refs, duty_terms, indemnities, payment_questions, price_lists
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -39,8 +39,17 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import FORMS, NEAR, RELATED
-from .words import FAILURE, STOP, content, stem
+from .topics import (
+    FORMS,
+    NEAR,
+    RELATED,
+    SYNONYMS,
+    matching_positions,
+    mentions_act,
+    subject,
+    wording,
+)
+from .words import FAILURE, STOP, content, may_contain_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -71,6 +80,8 @@ class Query:
     """Also say what applies when each duty is not performed."""
     minimum_topic: float = 0.4
     """How much of the topic a duty must cover."""
+    action_verb: str | None = field(default=None, kw_only=True)
+    """A requested act, as in 'open' in 'Can the Buyer open the warehouse?'."""
     passages: tuple[Span, ...] = ()
     """Only duties stated inside one of these passages. Empty means everywhere."""
     strict_within: bool = False
@@ -243,6 +254,8 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
+        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+            continue
         score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
@@ -286,6 +299,33 @@ _PAYMENT: Final = re.compile(
     r"credit(?!\s+(?:report|check|rating|score|card|line|history)\b))\b",
     re.I,
 )
+
+
+def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
+    """Look for the act itself, excluding actors, headings and separate conditions."""
+    quote = duty.spans[0]
+    start, end = duty.attrs.get("action") or (quote.start, quote.end)
+    omit = [
+        (s.start, s.end)
+        for kind in ("if", "unless")
+        for node in graph.targets(duty.id, kind)
+        for s in node.spans
+        if s.doc == quote.doc
+    ]
+    if bearer := duty.attrs.get("bearer"):
+        omit.append(bearer)
+    for edge in graph.out(duty.id, "owed_to"):
+        for s in edge.evidence:
+            if s.doc == quote.doc and stem(verb) in subject(graph.quote(s)):
+                omit.append((s.start, s.end))  # "to the Seller" cannot establish a sale.
+    text = graph.documents[quote.doc]
+    parts = []
+    for a, b in sorted(omit):
+        if a < end and b > start:
+            parts.append(text[start:a])
+            start = max(start, b)
+    parts.append(text[start:end])
+    return mentions_act(subject(" ".join(parts)), verb, topic)
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -451,7 +491,7 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
     if not failed or graph.into(duty.id, "on_breach"):
         return False
-    words = dict.fromkeys(content(" ".join(failed)), 1.0)
+    words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
 
@@ -489,7 +529,7 @@ def _follows(
         at_fault = duty.attrs.get("at_fault")
         if not failed or (query.party and at_fault and query.party not in at_fault):
             continue
-        score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
+        score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
             scored.append((score, duty, notes))
     best = max((s for s, _, _ in scored), default=0.0)
@@ -669,19 +709,32 @@ def _length(node: Node) -> Length | None:
     return shorter if ahead else longer
 
 
-def _has_alternative(graph: ContractGraph, duty: Node, edge: Edge) -> bool:
-    """Check the local use, since the choice may be outside the stated limit."""
+_GOAL: Final = (
+    r"\bwith\s+(?:an?|the)\s+(?:non[-\s]?binding\s+)?(?:goal|objective|aim|target)\s+(?:of|to)\s+"
+)
+_GOAL_START: Final = re.compile(_GOAL, re.I)
+_GOAL_BEFORE: Final = re.compile(
+    _GOAL + r"(?:(?!(?:and|or|but|if|unless|shall|must|may|will)\b)[\w'-]+\s+){0,9}$", re.I
+)
+
+
+def _time_context(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
+    """Check the local use, since a choice or a goal may precede a stated limit."""
     node = graph.node(edge.target)
     spans = edge.evidence if edge.rule == "defined_term" else node.spans
-    if not spans or not duty.spans or not duty.spans[0].contains(spans[0]):
-        return competing_time("", node.label, "")
-    place, home = spans[0], duty.spans[0]
-    text = graph.documents[place.doc]
-    return competing_time(
-        text[max(home.start, place.start - 140) : place.start],
-        text[place.start : place.end],
-        text[place.end : min(home.end, place.end + 140)],
-    )
+    before, words, after = "", node.label, ""
+    if spans and duty.spans and duty.spans[0].contains(spans[0]):
+        place, home = spans[0], duty.spans[0]
+        text = graph.documents[place.doc]
+        before = text[max(home.start, place.start - 140) : place.start]
+        words = text[place.start : place.end]
+        after = text[place.end : min(home.end, place.end + 140)]
+    if _GOAL_BEFORE.search(before) or _GOAL_START.match(words):
+        limit = f"“{words}”" if len(words) <= 80 else "this time"
+        return f"The contract describes {limit} as a goal. The time filter leaves it out."
+    if competing_time(before, words, after):
+        return "Check which deadline applies. The time filter leaves out competing limits."
+    return None
 
 
 def _within(
@@ -695,7 +748,7 @@ def _within(
         return None  # "after the Delivery Period" does not set an upper limit
     if node.attrs.get("relation") not in _TIME_LIMITS or (length := _length(node)) is None:
         return None
-    if _has_alternative(graph, duty, edge):
+    if _time_context(graph, duty, edge):
         return None
     fit = length.fits(limit, strict=strict)
     if fit == "yes":
@@ -765,7 +818,7 @@ def _last_day(graph: ContractGraph, duty: Node, link: Edge) -> date | None:
     except ValueError:
         return None
     label = _DATE_CUE.sub("by", node.label)
-    if day.isoformat() != raw or _DATE_OPTION.search(label) or _has_alternative(graph, duty, link):
+    if day.isoformat() != raw or _DATE_OPTION.search(label) or _time_context(graph, duty, link):
         return None
     clock = bool(CLOCK.search(label))
     # 'On the last day of the period beginning May 1' does not fall on May 1.
@@ -821,7 +874,7 @@ def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
         node = graph.node(edge.target)
         if node.attrs.get("relation") != "at_least_before" or not (length := _length(node)):
             continue
-        if _has_alternative(graph, duty, edge):
+        if _time_context(graph, duty, edge):
             continue
         if length == wanted:
             return True
@@ -838,8 +891,8 @@ def _time_caution(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
         return "Check the deadline. The time filter cannot resolve this interval."
     warning = node.attrs.get("caution")
     has_limit = node.attrs.get("value") is not None or node.attrs.get("date") is not None
-    if has_limit and not warning and _has_alternative(graph, duty, edge):
-        return "Check which deadline applies. The time filter leaves out competing limits."
+    if has_limit and not warning:
+        return _time_context(graph, duty, edge)
     return str(warning) if warning else None
 
 
@@ -1118,6 +1171,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     remedy = graph.node(edge.target)
     clause = _clause_label(graph, remedy.id)
     caps = graph.into(remedy.id, "limits")
+    indemnity = indemnities.evidence(graph, edge, remedy)
     return Consequence(
         duty=remedy.id,
         scope=str(edge.attrs["scope"]),
@@ -1130,9 +1184,9 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         quote=_quote(graph, remedy.spans[0], clause),
         why=tuple(
             _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
-            for s in edge.evidence
+            for s in indemnity or edge.evidence
         ),
-        rule=NAMES_DUTY if duty_terms.names_duty(graph, edge, remedy) else edge.rule,
+        rule=NAMES_DUTY if indemnity or duty_terms.names_duty(graph, edge, remedy) else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
     )
@@ -1151,7 +1205,7 @@ class _Index:
 
     def __init__(self, graph: ContractGraph) -> None:
         # Headings, conditions and the terms used in a list often repeat.
-        stems = lru_cache(maxsize=128)(content)
+        stems = lru_cache(maxsize=128)(subject)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
         before: Node | None = None
@@ -1197,12 +1251,7 @@ class _Index:
 
     def candidates(self, topic: frozenset[str]) -> Iterable[Node]:
         """Yield duties that can score above zero, in the original order."""
-        found: set[int] = set()
-        for word in topic:
-            found.update(self.by_word.get(word, ()))
-            for near in RELATED.get(word, ()):
-                found.update(self.by_word.get(near, ()))
-        return (self.duties[i] for i in sorted(found))
+        return (self.duties[i] for i in matching_positions(self.by_word, topic))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
@@ -1236,7 +1285,7 @@ class _Index:
             if direct < 1.0 and word in FORMS:
                 for form in FORMS[word]:
                     direct = max(direct, words.get(form, 0.0))
-            near = max((0.75 * words.get(f, 0.0) for f in NEAR.get(word, ())), default=0.0)
+            near = max((0.75 * words.get(f, 0.0) for f in SYNONYMS.get(word, ())), default=0.0)
             got += weight * max(direct, near)
         return got / total if total else 0.0
 
@@ -1325,6 +1374,13 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_DIRECT_ACT: Final = re.compile(
+    r"^\s*(?:(?:can|may|could)\s+(?:the\s+)?(?:it|we|I)"
+    r"|(?:is|are|am)\s+(?:the\s+)?(?:it|we|I)\s+(?:allowed|permitted|entitled)\s+to)"
+    r"\s+(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)([^\W\d_]+)\b",
+    re.I,
+)
 _MUST_ASK: Final = re.compile(
     r"\b(?:must|has\s+to|have\s+to|needs?\s+to|required\s+to|obliged|on\s+the\s+hook\s+to|shall|owes?)\b",
     re.I,
@@ -1498,7 +1554,11 @@ def ask(
         owed = []
         for match in wider.matches:
             recipients = {e.target for e in graph.out(match.duty, "owed_to")}
-            if match.who and (query.party in recipients or (not recipients and other)):
+            if (
+                not query.action_verb
+                and match.who
+                and (query.party in recipients or (not recipients and other))
+            ):
                 owed.append(match)
         name = graph.node(query.party).label
         if owed:
@@ -1527,9 +1587,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     cut = _CONDITION.search(question)
     if not cut or _AND_IF_NOT.search(question):
         return question, ""
-    if names and any(
+    if (known := _names_pattern(names, question)) and any(
         name.start() <= cut.start() < name.end() and name[0] != cut[0]
-        for name in re.finditer(rf"(?<!\w){_names_pattern(names)}(?!\w)", question, re.I)
+        for name in re.finditer(rf"(?<!\w){known}(?!\w)", question, re.I)
     ):
         return question, ""
     if question[: cut.start()].strip():
@@ -1558,9 +1618,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
 
 
 def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    if names and (
+    if (known := _names_pattern(names, condition)) and (
         match := re.match(
-            rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({_names_pattern(names)})(?!\w|['\u2019]s)",
+            rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({known})(?!\w|['\u2019]s)",
             condition,
             re.I,
         )
@@ -1732,9 +1792,19 @@ def _read_command(
     topic = _topic(rest, names, breach)
     if condition:
         topic.update(_event_words(condition, names))
+    verb = None
+    if (
+        party
+        and not (payee or breach or condition)
+        and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
+        and (act := _DIRECT_ACT.match(wording(rest)))
+        and stem(act[1]) in topic
+    ):
+        verb = act[1].lower()
     return Query(
         party=party,
         payee=payee,
+        action_verb=verb,
         payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,
@@ -1751,10 +1821,18 @@ def _read_command(
 def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]:
     # Remove the actual mention before stemming. In "sell to the Seller" the
     # verb and the role have the same stem. Only the role should disappear.
-    if names:
-        rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
+    if known := _names_pattern(names, rest):
+        rest = re.sub(rf"(?<!\w){known}(?!\w)", " ", rest, flags=re.I)
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
-    return content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    plain = wording(plain)
+    words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if not words and re.search(
+        r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
+    ):
+        # "What must I give?" is about an act. "Give me my duties" is a list,
+        # and "give to the Buyer" can mean anything the Buyer is to receive.
+        words.add("give")
+    return words
 
 
 def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
@@ -1787,7 +1865,25 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     return default, rest
 
 
-def _party_names(graph: ContractGraph) -> dict[str, str | None]:
+class _PartyNames(Mapping[str, str | None]):
+    """The same names, spellings and pattern for every question on one graph."""
+
+    def __init__(self, table: dict[str, str | None]) -> None:
+        self._table = table
+        self.plain = frozenset(_plain_marks(key) for key in table)
+        self.matcher = re.compile(_names_pattern(table), re.I)
+
+    def __getitem__(self, key: str) -> str | None:
+        return self._table[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._table)
+
+    def __len__(self) -> int:
+        return len(self._table)
+
+
+def _party_names(graph: ContractGraph) -> _PartyNames:
     """Each way to name a party, with its id or None for a shared name."""
     seen: dict[str, set[str]] = {}
     for party in graph.nodes("party"):
@@ -1800,13 +1896,19 @@ def _party_names(graph: ContractGraph) -> dict[str, str | None]:
         for name in (*starts, *party.attrs.get("aliases", ())):
             key = re.sub(r"^the\s+", "", name.lower().strip(" ,."))
             seen.setdefault(key, set()).add(party.id)
-    return {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
+    return _PartyNames(
+        {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
+    )
 
 
-def _names_pattern(names: Mapping[str, str | None]) -> str:
+def _names_pattern(names: Mapping[str, str | None], text: str | None = None) -> str:
     """Try a full name before any of its shorter forms."""
     if not names:
         return ""
+    # Skip the larger grammar patterns if no name can match. Keep one set
+    # of alternatives per contract, even when questions mention different parties.
+    if isinstance(names, _PartyNames):
+        return names.matcher.pattern if text is None or names.matcher.search(text) else ""
     choices = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
     # When the possessive in "are Halden One's duties" rules out a verb pattern,
     # do not retry it against the shorter shared name "Halden".
@@ -1817,8 +1919,11 @@ def _question_parties(
     question: str, names: Mapping[str, str | None], asked_by: str | None
 ) -> tuple[str | None, str | None, str | None, str, bool]:
     """Find the payer and recipient before reading the topic and kind of duty."""
-    known = _names_pattern(names)
-    if passive := payment_questions.passive(question, names, known, asked_by):
+    known = _names_pattern(names, question)
+    # A pronoun or a short title such as "the Bank" can still be a payee
+    # even when no literal name occurs in the question.
+    payment_names = known or (r"(?!)" if names else "")
+    if passive := payment_questions.passive(question, names, payment_names, asked_by):
         return *passive, False
     party, ambiguous, question = _actor(question, names, known)
     # "What must it pay X, and what happens if it doesn't?" keeps the
@@ -1837,7 +1942,9 @@ def _question_parties(
         lead = question[: active.start()]
         if _CAN.search(lead) or _NOT_DONE.search(lead) or _BREACH.search(lead):
             active = None
-    payee, unclear, rest = payment_questions.recipient(command, names, known, asked_by, active)
+    payee, unclear, rest = payment_questions.recipient(
+        command, names, payment_names, asked_by, active
+    )
     if unclear:
         return None, None, ambiguous or unclear, question, False
     if (
@@ -1860,7 +1967,7 @@ def _actor(
 ) -> tuple[str | None, str | None, str]:
     """Return the actor or name to clarify, and read its whole name as one word."""
     if known is None:
-        known = _names_pattern(names)
+        known = _names_pattern(names, question)
     if not known:
         return None, None, question
     found = [
@@ -1966,8 +2073,8 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
 def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
     """Find the party named in a question about caps, even without a verb."""
     found = set()
-    if names:
-        for mention in re.finditer(rf"(?<!\w)({_names_pattern(names)})(?!\w)", question, re.I):
+    if known := _names_pattern(names, question):
+        for mention in re.finditer(rf"(?<!\w)({known})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
                 return None, mention[1]
@@ -1995,38 +2102,40 @@ def _contract_words(graph: ContractGraph) -> set[str]:
     return content(graph._cached(_plain_contract))
 
 
-def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | None]) -> str | None:
+def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = graph._cached(_plain_contract)
-    names = {_plain_marks(n): i for n, i in names.items()}
     question = _plain_marks(question)
     for match in _CAPITALS.finditer(question):
         name = match[0].removesuffix("'s").rstrip("'-")
         lower = name.lower()
-        if lower == "i" or lower.startswith("i'") or lower in names or lower in text:
+        if lower == "i" or lower.startswith("i'") or lower in names.plain or lower in text:
             continue
         # "Client Data and Personal Data", "the Buyer's Safety Officer": each part is known.
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
-        if len(parts) > 1 and all(p in names or p in text for p in parts):
+        if len(parts) > 1 and all(p in names.plain or p in text for p in parts):
             continue
         if " " not in name and all(
-            stem(w.lower()) in graph._cached(_contract_words) for w in name.split()
+            may_contain_stem(text, root) and root in graph._cached(_contract_words)
+            for root in map(stem, name.split())
         ):
             continue
         return name
     role = _ROLE_ASKED.search(question)
-    if role:
-        said = stem(role[1])
-        near = set(NEAR.get(said, ())) - {said}
-        named = re.search(rf"\b{re.escape(role[1])}s?\b", text, re.I)
-        if (
-            role[1].lower() not in names
-            and said not in _QUESTION_WORDS
-            and not named
-            and (not near or near.isdisjoint(graph._cached(_contract_words)))
-        ):
-            return f"the {role[1]}"
-    return None
+    if not role:
+        return None
+    said = stem(role[1])
+    word = role[1].lower()
+    if word in names.plain or said in _QUESTION_WORDS:
+        return None
+    if (word in text or not (word.isascii() and text.isascii())) and re.search(
+        rf"\b{re.escape(role[1])}s?\b", text, re.I
+    ):
+        return None
+    for near in NEAR.get(said, ()):
+        if near != said and may_contain_stem(text, near) and near in graph._cached(_contract_words):
+            return None
+    return f"the {role[1]}"
 
 
 # -- what a delay comes to -------------------------------------------------------
