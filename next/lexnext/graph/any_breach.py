@@ -98,6 +98,7 @@ _BREACH: Final = re.compile(
       | {_THIS}[^.;]{{0,60}}?\b(?:is|has\s+been|have\s+been|are)\s+(?:\w+\s+)?
           (?:breached|violated|broken)
       | events?\s+of\s+default
+      | {breach_refs.ALL_PROVISIONS.pattern}
     )""",
     _X,
 )
@@ -114,6 +115,17 @@ GIVES_REMEDY: Final = re.compile(
       |assume\s+the\s+liabilit(?:y|ies)|shall\s+promptly\s+pay
       |default\s+interest|permitted\s+to|responsible\s+for)\b""",
     _X,
+)
+_DEFINES: Final = re.compile(
+    r"\b(?:is|are|(?:will|shall)\s+be)\s+(?:in\s+default|an?\s+event\s+of\s+default)"
+    r"(?:\s+under\s+(?:this|the)\s+(?:\w+\s+){0,2}\w+)?\s+(?:if|when)\b",
+    re.I,
+)
+_CRITERIA: Final = re.compile(r"\s+(?:if|when)\b", re.I)
+_ADDITIONAL_GRANT: Final = re.compile(
+    r"\b(?:shall|must|will|may|can)\s+(?:(?:then|immediately|also|promptly)\s+){0,2}"
+    r"(?:pay|charge|claim|collect|notify|provide|return|deliver|assemble|cure)\b",
+    re.I,
 )
 # What stands before a breach that has not happened, or that is only told of.
 _NOT_ONE: Final = re.compile(
@@ -356,6 +368,19 @@ class Remedy:
         return self.everyone or (None if not self.who else False)
 
 
+def default_only(said: str) -> bool:
+    """Identify a default without an independent remedy, even inside a list."""
+    lower = said.lower()
+    return bool(
+        (
+            ("default" in lower and _DEFINES.search(said))
+            or ("pay" in lower and breach_refs.ALL_PROVISIONS.search(said))
+        )
+        and not GIVES_REMEDY.search(said)
+        and not _ADDITIONAL_GRANT.search(said)
+    )
+
+
 def can_fail(kind: str, said: str, act: str) -> bool:
     """Whether somebody can fail to perform a norm, or it only states how things are."""
     return kind in {"obligation", "prohibition"} and not (
@@ -443,6 +468,8 @@ class _Reader:
             found = False
             spoken: tuple[Who, int, tuple[Range, ...]] | None = None
             for match in _BREACH.finditer(said) if MAY_BREACH.search(lower) else ():
+                if "default" in match[0].lower() and _CRITERIA.match(said, match.end()):
+                    continue  # "is in default if" introduces the actual failure.
                 if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
                     continue
                 trigger = (start + match.start(), start + match.end())

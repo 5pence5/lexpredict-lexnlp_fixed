@@ -74,9 +74,20 @@ def whole(before: str, after: str) -> bool:
     return bool(_WHOLE.search(before) or IS_BROKEN.match(after))
 
 
+# "Fails to pay, perform or otherwise comply with any provision" does
+# not say which payment was missed. All three verbs share the object.
+ALL_PROVISIONS: Final = re.compile(
+    r"\bfail(?:s|ed|ure|ing)?\s+to\s+pay(?:\s*,\s*perform)?(?:\s*,)?\s+"
+    r"(?:and|or)\s+(?:otherwise\s+)?(?:comply\s+with|perform|observe)\s+"
+    r"any\s+(?:provision|term|obligation|covenant)\s+of\s+"
+    r"this\s+(?:agreement|contract|lease|licen[cs]e)\b"
+    r"(?!\s+(?:relating\s+to|concerning|regarding|as\s+to)\b)",
+    re.I,
+)
 OF_AGREEMENT: Final = re.compile(
     r"\bviolat(?:ion|es?)\s+(?:of\s+)?any\s+(?:provision|term|obligation)s?\s+"
-    r"(?:of|in|under)\s+this\s+(?:agreement|contract|lease|licen[cs]e)\b",
+    r"(?:of|in|under)\s+this\s+(?:agreement|contract|lease|licen[cs]e)\b"
+    rf"|{ALL_PROVISIONS.pattern}",
     re.I,
 )
 _SECTION: Final = r"(?:article|(?:sub-?)?(?:clause|section|paragraph)|schedule|exhibit)s?"
