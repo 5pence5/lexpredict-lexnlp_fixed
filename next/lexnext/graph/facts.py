@@ -101,6 +101,13 @@ class Deadline(Fact):
     trigger: Range | None = None  # the event the time runs from or to
     date: str | None = None  # ISO 8601
     caution: str | None = None  # e.g. the words and figures give different counts
+    minimum: float | None = None
+    """For a window, the shorter distance in the same unit as the longer one in value."""
+    lower_open: bool = False
+    upper_open: bool = False
+    """Whether the shorter or longer distance is excluded."""
+    clear_days: bool = False
+    """A required gap omits both endpoint days."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

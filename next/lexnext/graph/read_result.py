@@ -445,6 +445,7 @@ class _Reader:
             if (
                 limit.value is None
                 and limit.date is None
+                and limit.caution is None
                 and named.touches(limit.trigger or limit.range)
             ):
                 continue  # "by the Delivery Date": the definition holds the time
@@ -536,6 +537,15 @@ class _Reader:
                 trigger=trigger[0] if trigger else None,
             )
 
+    def _duration_caution(self, found: Found) -> str | None:
+        """Keep a warning even when the offset includes words before the disputed number."""
+        if self.cautions:
+            for part in self.parts(found, "offset"):
+                for item in self.durations.inside(part):
+                    if warning := self.cautions.get((item.start, item.end)):
+                        return warning
+        return None
+
     def deadline(self, found: Found) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""
         rule = found.value
@@ -544,13 +554,25 @@ class _Reader:
             return None
         way, limit = getattr(rule, "relation", None), getattr(rule, "limit", "max")
         offset = getattr(rule, "offset", None)
+        value, unit = _length(offset)
+        minimum, low_unit = _length(getattr(rule, "offset_min", None))
+        attributes = dict(found.attributes)
         common = self.common(found)
         trigger = self.parts(found, "trigger")
+        caution = self._duration_caution(found)
+        if limit == "range" and (minimum is None or value is None or low_unit != unit):
+            # The date in a disputed window is the event to count from.
+            value, minimum, unit = None, None, None
+            caution = "Check both limits of the deadline. The time filter leaves it out."
+        elif offset is None and way in ("after", "before", "notice") and limit != "prompt":
+            caution = "Check the deadline. The time filter needs a single length to count."
         relation: Relation
         if way == "notice":
-            relation, trigger = "at_least_before", ()
+            # No more than 30 days' notice sets an opening, not a minimum.
+            relation = "before" if limit == "max" and minimum is None else "at_least_before"
+            trigger = ()
         elif way == "before":
-            relation = "at_least_before" if limit == "min" else "before"
+            relation = "at_least_before" if limit == "min" or minimum is not None else "before"
         elif way == "by":
             relation = "by"
         elif limit == "min":
@@ -561,9 +583,8 @@ class _Reader:
             relation = read_relation(found.text)
         else:
             relation = "within"
-        value, unit = _length(offset)
         day = None
-        if offset is None:
+        if offset is None and way in (None, "by") and limit != "range":
             for date in self.dates.between(found.start - self.dates.longest, found.end + 2):
                 if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
                     day, common["end"] = _iso(date.value), max(found.end, date.end)
@@ -577,10 +598,11 @@ class _Reader:
             unit=unit,
             trigger=trigger[0] if trigger else None,
             date=day,
-            caution=next(
-                (self.cautions[p] for p in self.parts(found, "offset") if p in self.cautions),
-                None,
-            ),
+            caution=caution,
+            minimum=minimum,
+            lower_open=attributes.get("lower_open") is True,
+            upper_open=attributes.get("upper_open") is True,
+            clear_days=attributes.get("clear_days") is True,
         )
 
     def plain(self, place: Range, found: Found) -> Deadline:

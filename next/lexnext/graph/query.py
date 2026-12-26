@@ -47,7 +47,7 @@ class Query:
     within: Length | None = None
     """Only duties whose time limit is no longer than this."""
     ahead: Length | None = None
-    """Only duties to act at least this long before something else."""
+    """Only duties with this minimum notice before something else."""
     topic: frozenset[str] = frozenset()
     """Stems of the words the duty should be about."""
     clause: str | None = None
@@ -444,17 +444,47 @@ def _is_cap(graph: ContractGraph, duty: Node) -> bool:
     )
 
 
+def _shift_days(length: Length, shift: int) -> Length | None:
+    """Count an adjacent whole day, keeping business days on their own scale."""
+    if length.unit == "week":
+        length = Length(7 * length.value, "day")
+    if length.unit not in ("day", "business_day") or not length.value.is_integer():
+        return None  # a month less one day needs a calendar date
+    count = length.value + shift
+    return Length(count, length.unit) if count >= 0 else None
+
+
 def _length(node: Node) -> Length | None:
+    """Return the distance to compare, leaving the stated numbers in the graph."""
     value, unit = node.attrs.get("value"), node.attrs.get("unit")
     if value is None or unit not in UNITS:
         return None
+    name, scale = UNITS[unit]
+    minimum = node.attrs.get("minimum")
     try:
-        count = float(value)
+        high = Length(float(value) * scale, name)
+        low = Length(float(minimum) * scale, name) if minimum is not None else None
     except (ValueError, TypeError, OverflowError):
         return None
-    name, scale = UNITS[unit]
-    count *= scale
-    return Length(count, name) if isfinite(count) and count >= 0 else None
+    if not isfinite(high.value) or high.value < 0:
+        return None
+    if low is not None and not 0 <= low.value <= high.value:
+        return None
+    # Before an event the shorter notice sets the last day. After an event
+    # the longer allowance sets it. An excluded week boundary costs one day.
+    ahead = node.attrs.get("relation") == "at_least_before"
+    more = node.attrs.get("lower_open") is True
+    less = node.attrs.get("upper_open") is True
+    clear = node.attrs.get("clear_days") is True and (ahead or low is not None or more or less)
+    if not (clear or more or less):
+        return low if ahead and low is not None else high
+    if low is None:
+        return _shift_days(high, int(clear) + int(more) - int(less))
+    shorter = _shift_days(low, int(clear) + int(more))
+    longer = _shift_days(high, int(clear) - int(less))
+    if shorter is None or longer is None or shorter.value > longer.value:
+        return None
+    return shorter if ahead else longer
 
 
 def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
@@ -490,11 +520,24 @@ def _needs_leave(graph: ContractGraph, duty: Node) -> bool:
 
 
 def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
-    """Whether a duty must be done as long before an event as the question says."""
-    return any(
-        node.attrs.get("relation") == "at_least_before" and _length(node) == wanted
-        for node in graph.targets(duty.id, "due")
-    )
+    """Match the required minimum notice, including equivalent units."""
+    for node in graph.targets(duty.id, "due"):
+        if node.attrs.get("relation") != "at_least_before" or not (length := _length(node)):
+            continue
+        if length == wanted:
+            return True
+        if {length.unit, wanted.unit} in ({"week", "day"}, {"month", "year"}) and (
+            length.fits(wanted) == wanted.fits(length) == "yes"
+        ):
+            return True
+    return False
+
+
+def _time_caution(node: Node) -> str | None:
+    if node.attrs.get("value") is not None and _length(node) is None:
+        return "Check the deadline. The time filter cannot resolve this interval."
+    warning = node.attrs.get("caution")
+    return str(warning) if warning else None
 
 
 def _quote(graph: ContractGraph, span: Span, clause: str | None = None) -> Quote:
@@ -544,8 +587,8 @@ def _match(
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
-    cautions = (graph.node(edge.target).attrs.get("caution") for edge in due)
-    notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
+    cautions = (_time_caution(graph.node(edge.target)) for edge in due)
+    notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
@@ -801,7 +844,7 @@ class _Index:
 
 _LIMIT: Final = re.compile(
     r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|before\s+the\s+end\s+of"
-    r"|(?:in\s+)?(?:not?\s+(?:more|later)\s+than|up\s+to)"
+    r"|(?:in\s+)?(?:not?\s+(?:more|later)\s+than|up\s+to|at\s+most)"
     r"|(?<!no\s)(?<!not\s)(?P<strict>(?:in\s+)?(?:under|(?:less|fewer)\s+than))"
     r"|in|(?P<by>by))\s+"
     r"(?:(?:about|around|the|a|an)\s+(?=first|next|\d|\w+\s+(?:\w+\s+)?(?:hour|day|week|month)))?"
@@ -809,13 +852,17 @@ _LIMIT: Final = re.compile(
     re.I,
 )
 _AHEAD: Final = re.compile(
-    r"\b(?:at\s+least|no(?:t)?\s+(?:less|fewer|later)\s+than)\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
+    r"\b(?:at\s+least|not?\s+(?:less|fewer|later)\s+than"
+    r"|(?<!no\s)(?<!not\s)(?P<more>more\s+than))\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
     re.I,
 )
 _ONE_UNIT: Final = re.compile(rf"({TIME_UNIT})\b", re.I)
+_BEFORE_EVENT: Final = re.compile(r"\s+(?:before|prior\s+to)\b", re.I)
+_CLEAR: Final = re.compile(r"\bclear\b", re.I)
 # A time limit that is there but could not be read, or that runs the other way.
 _ODD_LIMIT: Final = re.compile(
-    r"\b(?:within|between|after|over|more\s+than|at\s+least|not?\s+(?:less|fewer)\s+than)\s+"
+    r"\b(?:within|between|after|over|under|up\s+to|at\s+(?:least|most)"
+    r"|more\s+than|(?:not?\s+)?(?:less|fewer)\s+than)\s+"
     rf"(?:\S+\s+){{1,7}}?(?:{TIME_UNIT})s?\b"
     r"(?!['\u2019]|\s+(?:late|overdue)\b)",
     re.I,
@@ -1161,7 +1208,12 @@ def _time_ahead(question: str) -> tuple[Length | None, str]:
     found = read_length(question, at=lead.end()) if lead else None
     if not lead or not found:
         return None, question
-    return found[0], f"{question[: lead.start()]} {question[found[1][1] :]}"
+    length, (start, end) = found
+    extra = int(bool(lead["more"])) + int(bool(_CLEAR.search(question, start, end)))
+    ahead = _shift_days(length, extra) if extra else length
+    if ahead is None:
+        return None, question
+    return ahead, f"{question[: lead.start()]} {question[end:]}"
 
 
 def _time_limit(question: str) -> tuple[Length | None, bool, str]:
@@ -1173,11 +1225,18 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
             continue
         found = read_length(question, at=lead.end())
         if found:
-            return (
-                found[0],
-                bool(lead["strict"]),
-                f"{question[: lead.start()]} {question[found[1][1] :]}",
-            )
+            length, (start, end) = found
+            if _BEFORE_EVENT.match(question, end):
+                # A maximum gap before the event cannot bound a duty after it.
+                return None, False, question
+            strict = bool(lead["strict"])
+            # Under 30 clear days excludes the 31st day after the event.
+            if strict and _CLEAR.search(question, start, end):
+                shifted = _shift_days(length, 1)
+                if shifted is None:
+                    return None, False, question
+                length = shifted
+            return length, strict, f"{question[: lead.start()]} {question[end:]}"
         one = _ONE_UNIT.match(question, lead.end())
         if one and lead[0].lower().split()[-1] in {"next", "first"}:
             unit, scale = UNITS[one[1].lower()]
