@@ -53,6 +53,33 @@ def test_a_day_before_the_end_moves_with_the_end() -> None:
     assert event.day == date(2024, 11, 30)
 
 
+def test_the_first_renewal_on_or_after_today_counts_even_beyond_2200() -> None:
+    ends = KeyDate("Ends", "2024-01-31", True, repeats=1)
+    (event,) = events([row(dates=(ends,))], date(2400, 2, 29))
+    assert event.day == date(2400, 2, 29)
+    assert "4513 times" in event.why[0]
+
+
+def test_a_short_month_does_not_shift_later_renewals() -> None:
+    ends = KeyDate("Ends", "2023-01-31", True, repeats=1)
+    (event,) = events([row(dates=(ends,))], date(2023, 3, 1))
+    assert event.day == date(2023, 3, 31)
+    assert "2 times" in event.why[0]
+
+
+def test_a_notice_day_can_pass_even_if_the_same_day_this_month_has_not() -> None:
+    stop = KeyDate("Last day", "2023-12-01", False, repeats=12, ends="2024-02-29")
+    (event,) = events([row(dates=(stop,))], date(2024, 12, 1))
+    assert event.day == date(2025, 11, 30)
+    assert "2 times" in event.why[0]
+
+
+def test_an_impossible_interval_is_not_counted_backwards() -> None:
+    ends = KeyDate("Ends", "2024-01-31", True, repeats=-1)
+    with pytest.raises(ValueError, match="positive"):
+        events([row(dates=(ends,))], TODAY)
+
+
 def test_a_repeat_beyond_the_calendar_is_a_doubt_and_no_crash() -> None:
     far = KeyDate("Ends", "2024-02-29", True, repeats=144_000)
     odd = KeyDate("Last day", "2024-02-29", True, repeats=12, ends="9999-12-31")
@@ -60,6 +87,23 @@ def test_a_repeat_beyond_the_calendar_is_a_doubt_and_no_crash() -> None:
         assert event.day == date(2024, 2, 29)
         assert not event.certain
         assert "could not be worked out" in event.why[0]
+
+
+def test_the_whole_calendar_range_uses_eight_digit_days() -> None:
+    first = KeyDate("First", "0001-01-01", True)
+    last = KeyDate("Last", "9999-12-31", True)
+    found = events([row(dates=(first, last))], date.min)
+    lines = unfolded(calendar_file(found, date.min, made=datetime(1, 1, 1, tzinfo=UTC)))
+    assert "DTSTAMP:00010101T000000Z" in lines
+    assert "DTSTART;VALUE=DATE:00010101" in lines
+    assert "DTSTART;VALUE=DATE:99991231" in lines
+    assert [line for line in lines if line.startswith("DTEND")] == ["DTEND;VALUE=DATE:00010102"]
+
+
+def test_a_reminder_before_the_beginning_of_time_is_omitted() -> None:
+    found = events([row()], TODAY)
+    lines = unfolded(calendar_file(found, TODAY, made=MADE, remind=(10**20, 7, 7)))
+    assert [line for line in lines if line.startswith("TRIGGER")] == ["TRIGGER:-P7D"]
 
 
 def test_contract_text_cannot_add_lines_to_the_calendar() -> None:

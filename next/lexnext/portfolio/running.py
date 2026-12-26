@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import signal
@@ -23,6 +24,7 @@ from pathlib import Path
 from typing import Any, Final, final
 
 import lexnext
+from lexnext._output import check_output
 from lexnext.core.api import default_engine
 from lexnext.core.batch import usable_cpus
 from lexnext.core.document import Document
@@ -95,10 +97,12 @@ def read_contracts(
     count = usable_cpus() if workers is None else workers
     if count < 1:
         raise ValueError("workers must be at least 1")
-    if not timeout > 0:
-        raise ValueError("timeout must be positive")
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("timeout must be positive and finite")
     listing = list_contracts(paths)
     where = None if journal is None else Path(journal)
+    if where is not None:
+        check_output(where, (item.path for item in listing.files))
     with Journal(where, _settings(locale, review)) as book:
         run = _Run(listing.files, book, _Pool(count, timeout, locale, review), on_progress)
         rows = run.rows()
@@ -366,7 +370,7 @@ class _Pool:
         busy = [slot for slot in self._slots if slot.work or not slot.ready]
         patience = min((slot.since + self._limit(slot) - now for slot in busy), default=0.0)
         by_connection = {slot.connection: slot for slot in busy}
-        for connection in wait(list(by_connection), max(0.0, patience)):
+        for connection in wait(list(by_connection), max(0.0, min(patience, _START_LIMIT))):
             slot = by_connection[connection]  # type: ignore[index]
             if (answer := self._receive(slot)) is not None:
                 yield answer

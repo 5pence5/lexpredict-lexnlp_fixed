@@ -11,6 +11,7 @@ import re
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 from typing import Final
 
 from lexnext.extractors.deadlines.compute import add_months
@@ -19,7 +20,7 @@ from .cells import KeyDate, Row, Source
 
 _LINE_BYTES: Final = 75
 _LONGEST_TITLE: Final = 120
-_LAST_YEAR: Final = 2200
+_HEADER: Final = b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//contract portfolio//EN\r\nX-LEXNEXT:"
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,8 +42,8 @@ class Event:
 def events(rows: Iterable[Row], today: date) -> list[Event]:
     """Return every known day, earliest first.
 
-    A contract that renews itself is moved on to its next end after ``today``. Contracts
-    that are in the folder twice count once.
+    A contract that renews itself is moved on to its next end on or after ``today``.
+    Contracts that are in the folder twice count once.
     """
     found = []
     for row in rows:
@@ -67,11 +68,17 @@ def events(rows: Iterable[Row], today: date) -> list[Event]:
 
 def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
     day = date.fromisoformat(item.day)
-    if not item.repeats or day >= today:
+    if item.repeats is None or day >= today:
         return day, ()
-    first, times = day, 0
+    if item.repeats <= 0:
+        raise ValueError("a renewal interval must be positive")
+    first = day
     end = date.fromisoformat(item.ends) if item.ends else day
-    while day < today and day.year < _LAST_YEAR:
+    # The earlier of the two counts cannot reach today from a prior month.
+    # Skip only those renewals, then check the exact day from the original dates.
+    elapsed = (today.year - first.year) * 12 + today.month - first.month
+    times = max(0, (elapsed - 1) // item.repeats)
+    while day < today:
         times += 1
         # Months differ in length. The earlier of the two ways to count is the safe one.
         months = times * item.repeats
@@ -106,19 +113,36 @@ def calendar_file(
     """
     if any(days < 0 for days in remind):
         raise ValueError("reminders must come before the event")
-    stamp = (made or datetime.now(UTC)).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+    when = (made or datetime.now(UTC)).astimezone(UTC)
+    stamp = f"{_ymd(when.date())}T{when:%H%M%S}Z"
+    reminders = sorted(set(remind), reverse=True)
     lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//contract portfolio//EN",
         "CALSCALE:GREGORIAN",
         "X-WR-CALNAME:Contract dates",
     ]
     for event in found:
         if event.day >= today:
-            lines += _event(event, stamp, today, remind)
+            lines += _event(event, stamp, today, reminders)
     lines.append("END:VCALENDAR")
-    return "".join(f"{folded}\r\n" for line in lines for folded in _fold(line)).encode()
+    body = "".join(f"{folded}\r\n" for line in lines for folded in _fold(line)).encode()
+    return _HEADER + hashlib.sha256(body).hexdigest().encode() + b"\r\n" + body
+
+
+def untouched_calendar(path: Path) -> bool:
+    """Return whether the header and everything after it are as we wrote them."""
+    try:
+        with path.open("rb") as source:
+            if source.read(len(_HEADER)) != _HEADER:
+                return False
+            mark = source.readline(_LINE_BYTES)
+            return mark == hashlib.file_digest(source, "sha256").hexdigest().encode() + b"\r\n"
+    except OSError:
+        return False
+
+
+def _ymd(day: date) -> str:
+    """Write all four year digits even where strftime drops leading zeroes."""
+    return day.isoformat().replace("-", "")
 
 
 def _event(event: Event, stamp: str, today: date, remind: Sequence[int]) -> Iterator[str]:
@@ -135,14 +159,14 @@ def _event(event: Event, stamp: str, today: date, remind: Sequence[int]) -> Iter
     yield "BEGIN:VEVENT"
     yield f"UID:{event.uid}@contract-portfolio"
     yield f"DTSTAMP:{stamp}"
-    yield f"DTSTART;VALUE=DATE:{event.day:%Y%m%d}"
+    yield f"DTSTART;VALUE=DATE:{_ymd(event.day)}"
     if event.day < date.max:
-        yield f"DTEND;VALUE=DATE:{event.day + timedelta(days=1):%Y%m%d}"
+        yield f"DTEND;VALUE=DATE:{_ymd(event.day + timedelta(days=1))}"
     yield f"SUMMARY:{_escape(title)}"
     yield f"DESCRIPTION:{_escape(chr(10).join(notes))}"
     yield "TRANSP:TRANSPARENT"
-    for days in sorted(set(remind), reverse=True):
-        if event.day - today >= timedelta(days=days):
+    for days in remind:
+        if days <= (event.day - today).days:
             yield "BEGIN:VALARM"
             yield "ACTION:DISPLAY"
             yield f"TRIGGER:-P{days}D"
