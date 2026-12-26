@@ -709,6 +709,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         """Return where the action stops once conditions and timing after it are cut off."""
         toks, stop = self.toks, end
         for p in reversed([p for p in inside if p.kind != "override"]):
+            if p.kind == "timing" and p.a > verb and toks[p.a - 1].low == "only":
+                continue  # 'enter only on the day of inspection' needs the restriction
             tail = p.b
             while (
                 tail < stop

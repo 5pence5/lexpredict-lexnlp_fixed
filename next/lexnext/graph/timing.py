@@ -169,8 +169,9 @@ _CALENDAR_POINT: Final = re.compile(
     r"(?:(?:the|this|next)\s+)?(?:"
     r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?=$|,|\s+at\b)"
     r"|(?:[\w-]+\s+){0,4}(?:date|deadline|anniversary|day)"
+    r"|(?:each|every|first|final|last)\s+(?:[\w-]+\s+){0,3}review\s+point"
     r"|closing|completion|expiry|expiration|termination"
-    r"|(?:start|end|beginning|close)\s+of)"
+    r"|(?:start|end|beginning|close|outset)\s+of)"
     r"\b",
     re.I,
 )
@@ -198,7 +199,7 @@ _ON_EVENT: Final = re.compile(
     re.I,
 )
 _NAMED_PERIOD: Final = re.compile(
-    r"(?:[\w-]+\s+){0,4}(?:time|timeline|timeframe|term|period|deadline|date)\b", re.I
+    r"(?:[\w-]+\s+){0,4}(?:time|timeline|timeframe|timetable|term|period|deadline|date)\b", re.I
 )
 _CHOICE: Final = r"\b(?:(?:earlier|later|sooner)\s+of|first\s+to\s+occur\s+of)\s+"
 _EITHER: Final = re.compile(_CHOICE + r"(?:(?!\b(?:shall|must|will)\b)[^.;]){0,100}$", re.I)

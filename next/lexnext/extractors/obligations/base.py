@@ -10,7 +10,7 @@ import unicodedata
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import CLOSED, cue_at
+from .phrases import CLOSED, TIME_NOUNS, cue_at
 from .records import Draft
 from .times import date_comma
 from .tokens import Token, tokenize
@@ -121,6 +121,15 @@ class TextReader:
                 return None
             if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
                 return j
+            if t.low == "set" and self._low(k) == "within" and self._low(j - 1) in TIME_NOUNS:
+                # 'within the deadline set by the Buyer', but 'within the deadline set the fee'.
+                following = self._low(j + 1)
+                if following == "by" or (
+                    following == "out"
+                    and self._low(j + 2) in ("in", "under", "by")
+                    and self._low(j + 3) not in ("writing", "full", "detail")
+                ):
+                    continue
             before_noun = lx.DETERMINERS | lx.PREPOSITIONS
             before_noun |= {"and", "or", "written", "prior", "'s", "purchase"}
             if t.low in lx.ACTION_VERBS | {"be", "have"} and self._low(j - 1) not in before_noun:

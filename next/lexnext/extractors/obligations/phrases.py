@@ -56,12 +56,13 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         during | until | through | for a period | for the period | for the term | for the
         duration | for the remainder | throughout | at all times | at any time | at any one time |
         at one time | at any and all | at any reasonable time | from time to time |
-        at such time | at the time | at the end | at the beginning | promptly |
+        at such time | at the time | at the end | at the beginning | at the outset | promptly |
         immediately | forthwith | as soon as |
         without delay | without undue delay | thereafter | periodically | at once | at the close |
         at the times | at reasonable times | at all reasonable times | for the same |
         upon expiration | concurrently with | simultaneously with | in advance | in arrears |
         following | from and after | effective | on the date | on the first | on the last |
+        on the day | on the same day | on the business day | on the working day |
         on the effective | as of | in advance of | while | for at least | for at most |
         for not less than | for no less than | for less than | for more than | for up to |
         for no more than | for not more than | for a minimum | for a maximum |
@@ -101,6 +102,23 @@ _FINITE = (
     | lx.MODALS
     | frozenset(["has", "have", "had", "does", "do", "did", "fails", "elects"])
 )
+_WINDOW = lx.word_set("deadline timeline timetable timeframe time-frame time-limit")
+TIME_NOUNS = _WINDOW | lx.word_set("time period limit limits frame window")
+_SPECIFIED = lx.word_set(
+    "prescribed required allowed specified stipulated defined set agreed provided permitted fixed "
+    "notified"
+)
+_AFTER_TIME = _SPECIFIED | lx.word_set("limit limits frame window")
+_RECIPIENT = lx.DETERMINERS | lx.PERSON_NOUNS | lx.word_set("us me you them him her it")
+_AFTER_NOUN = (
+    lx.PREPOSITIONS
+    | lx.ACTION_VERBS
+    | lx.CONJ
+    | lx.MODALS
+    | lx.word_set("if unless when that thereafter")
+)
+_DAY_NAMES = lx.word_set("payment delivery settlement review valuation renewal")
+_REVIEW_BREAK = lx.PREPOSITIONS | lx.CONJ | lx.MODALS
 
 
 @dataclass(slots=True)
@@ -113,6 +131,11 @@ class Phrase:
     cue: str
 
 
+def _noun_ends(toks: list[Token], j: int, b: int) -> bool:
+    """Exclude 'within the agreed time zone' and 'on the same day shift'."""
+    return j >= b or not toks[j].word or toks[j].low in _AFTER_NOUN
+
+
 def _time_unit(toks: list[Token], j: int, b: int, *, named: bool = False) -> int | None:
     """Locate the unit in a duration, excluding amounts such as '$500 per month'."""
     for k in range(j, min(b, j + 9)):
@@ -121,6 +144,24 @@ def _time_unit(toks: list[Token], j: int, b: int, *, named: bool = False) -> int
             break
         if w in LENGTHS or (named and w in UNITS):
             return k
+        if named and w in _WINDOW and (_noun_ends(toks, k + 1, b) or toks[k + 1].low in _SPECIFIED):
+            return k
+        if named and w == "time":
+            if k + 1 < b and toks[k + 1].low in _AFTER_TIME:
+                return k
+            if (
+                k + 3 < b
+                and toks[k + 1].low == "to"
+                and toks[k + 2].low == "be"
+                and toks[k + 3].low in _SPECIFIED
+            ):
+                return k
+            if (
+                k > j
+                and toks[k - 1].low in ("reasonable", "agreed", "permitted", "response")
+                and _noun_ends(toks, k + 1, b)
+            ):
+                return k
         if w == "second" and k > j and toks[k - 1].low in ("1", "one"):
             return k
         # Preserve a redacted number in 'within [***] days' or "upon ___ days' notice".
@@ -219,12 +260,35 @@ def notice_recipient(toks: list[Token], p: Phrase) -> tuple[int, int] | None:
     return None
 
 
+def _repeated_event(toks: list[Token], j: int, b: int) -> int | None:
+    """Keep 'at each Review Point' or 'on each payment date' together before a verb."""
+    if j >= b:
+        return None
+    if toks[j].low in ("each", "every"):
+        j += 1
+    elif j + 1 < b and toks[j].low == "the" and toks[j + 1].low in ("first", "final", "last"):
+        j += 2
+    else:
+        return None
+    for k in range(j, min(j + 4, b - 1)):
+        word = toks[k].low
+        if (word == "review" and toks[k + 1].low == "point") or (
+            word in _DAY_NAMES and toks[k + 1].low == "date"
+        ):
+            return k + 2 if _noun_ends(toks, k + 2, b) else None
+        if not toks[k].word or word in _REVIEW_BREAK:
+            break
+    return None
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
     if end := recurrence(toks, i, b):
         return "recurrence", "timing", end
     if low in ("by", "on", "at", "from", "between") and (end := calendar_end(toks, i + 1, b)):
+        return "calendar", "timing", end
+    if low in ("at", "on") and (end := _repeated_event(toks, i + 1, b)):
         return "calendar", "timing", end
     if low in ("on", "by", "upon") and (j := _giving_notice(toks, i, b)):
         return low, "timing", j
@@ -248,6 +312,8 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
             cue = " ".join(ws)
             if not _really(toks, i, j, b, cue):
                 return None
+            if cue == "on the same day" and (j == b or toks[j].low not in ("as", "when", "that")):
+                return ("calendar", "timing", j) if _noun_ends(toks, j, b) else None
             if kind == "timing" and cue not in CLOSED and (end := calendar_end(toks, j, b)):
                 return "calendar", "timing", end
             return cue, kind, j
@@ -292,6 +358,13 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
             return after_frequency(toks, i)
         case "within":
             return _time_unit(toks, j, b, named=True) is not None
+        case "on the day" | "on the working day" | "on the business day":
+            if j + 1 < b and toks[j + 1].low in lx.BE_FORMS:
+                return True  # 'on the day payment is made'
+            return nxt in (
+                "of", "the", "that", "when", "on", "designated", "specified", "fixed",
+                "following", "after", "before", "immediately",
+            )  # fmt: skip
         case "through" | "before" | "following" | "after" | "by":
             if cue == "through":
                 return any(
@@ -453,6 +526,22 @@ def _extension(toks: list[Token], k: int, b: int, alternative: int) -> int:
     return 0
 
 
+def _past_limit(toks: list[Token], k: int, b: int, cue: str) -> bool:
+    """Keep a following recipient or method outside the time limit."""
+    prev, word = toks[k - 1].low, toks[k].low
+    if (
+        cue == "within"
+        and word == "to"
+        and (prev in TIME_NOUNS or prev in LENGTHS)
+        and k + 1 < b
+        and (toks[k + 1].cap or toks[k + 1].low in _RECIPIENT)
+    ):
+        return True  # 'send notice within a reasonable time to the Seller'
+    if cue == "at the outset" and word == "which":
+        return True
+    return prev in LENGTHS and word in ("by", "because", "using", "with", "without")
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
@@ -486,12 +575,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
-        if (
-            kind == "timing"
-            and k > j
-            and toks[k - 1].low in LENGTHS
-            and t.low in ("by", "because", "using", "with", "without")
-        ):
+        if kind == "timing" and k > j and _past_limit(toks, k, b, cue):
             return k  # "extended for up to three years by written agreement"
         if (
             k > j + 1
@@ -501,8 +585,13 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
         ):
             return k  # "return, upon termination of this Agreement all copies"
-        if t.low == "and" and kind == "timing" and k + 1 < b and cue_at(toks, k + 1, b):
-            return k
+        if t.low == "and" and k + 1 < b:
+            follows_ref = (
+                cue in ("in accordance with", "pursuant to", "as set forth")
+                and toks[k + 1].low == "within"
+            )
+            if (kind == "timing" or follows_ref) and cue_at(toks, k + 1, b):
+                return k
         if t.text == "," and kind == "override":
             return k
         if t.text == "," and k + 1 < b:
