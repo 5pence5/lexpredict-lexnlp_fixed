@@ -258,7 +258,10 @@ def test_an_answer_lapses_when_its_record_changes(labels: dict) -> None:
     # The deadline and consequence also show this duty and who bears it.
     unchecked = {r["id"] for layer in records.LAYERS for r in labels[layer] if not r.get("checked")}
     assert unchecked == {"n1", "l1", "q1"}
-    assert left == [f"3 of {len(given['answers'])} records not checked yet"]
+    assert left == [
+        f"3 of {len(given['answers'])} records not checked yet",
+        "nobody has confirmed reading the whole contract with nothing missed",
+    ]
 
 
 @pytest.mark.parametrize(
@@ -304,6 +307,76 @@ def test_a_review_needs_a_name_and_the_right_text(labels: dict) -> None:
         review.apply(labels, [_review(labels, by=" ")])
     with pytest.raises(ValueError, match="current text"):
         review.apply(labels, [_review(labels, sha256="0")])
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"by": None},
+        {"by": False},
+        {"on": "2026-02-29"},
+        {"on": "2026-12-32"},
+        {"read_through": "false"},
+        {"read_through": 1},
+        {"answers": {}},
+        {"missed": None},
+        {"missed": [{"quote": "missing", "fixed": "false"}]},
+    ],
+)
+def test_malformed_review_never_grants_or_discards_a_check(labels: dict, change: dict) -> None:
+    before = copy.deepcopy(labels)
+    with pytest.raises(ValueError):
+        review.apply(labels, [_review(labels), _review(labels, **change)])
+    assert labels == before
+
+
+@pytest.mark.parametrize("right", ["false", "true", 1, 0, [], {}])
+def test_only_literal_booleans_and_null_are_verdicts(labels: dict, right: object) -> None:
+    given = _review(labels)
+    given["answers"][-1]["right"] = right
+    with pytest.raises(ValueError, match="true, false or null"):
+        review.apply(labels, [given])
+    assert not any(r.get("checked") for layer in records.LAYERS for r in labels[layer])
+
+
+@pytest.mark.parametrize("right", [None, False])
+@pytest.mark.parametrize("reversed_order", [True, False])
+def test_disagreements_remain_available_to_check(labels: dict, right: bool | None, reversed_order: bool) -> None:
+    answered = _review(labels)
+    other = _review(labels, by="Another Person")
+    answer = next(a for a in other["answers"] if a["record"] == "n1")
+    answer["right"] = right
+    other["answers"] = [answer]
+    assert review.apply(labels, [other, answered] if reversed_order else [answered, other])
+    assert labels["labelled_by"] == "ai"
+    assert labels["review"]["checked"] == len(answered["answers"]) - 1
+    assert [r["id"] for _, _, r, _ in quick.choose([labels], 10, 0)] == ["n1"]
+
+
+def test_reapplying_the_review_history_drops_outdated_checks(labels: dict) -> None:
+    given = _review(labels)
+    assert review.apply(labels, [given]) == []
+    labels["norms"][0]["type"] = "right"
+    assert review.apply(labels, [given])
+    assert labels["labelled_by"] == "ai"
+    assert "checked" not in labels["norms"][0]
+    assert review.apply(labels, [])
+    assert labels["review"] is None
+    assert not any(r.get("checked") for layer in records.LAYERS for r in labels[layer])
+
+
+def test_a_deleted_label_invalidates_an_earlier_nothing_missed_claim(labels: dict) -> None:
+    data, _ = json.JSONDecoder().raw_decode(review.page(labels, TEXT).split("const data = ", 1)[1])
+    # Separate reviewers can read the text and check individual records.
+    read = _review(labels, answers=[], record_set=data["record_set"])
+    individual = _review(labels, by="Another Person", read_through=False)
+    assert review.apply(labels, [read, individual]) == []
+    labels["consequences"].clear()
+    individual = _review(labels, by="Another Person", read_through=False)
+    assert review.apply(labels, [read, individual]) == [
+        "nobody has confirmed reading the whole contract with nothing missed"
+    ]
+    assert labels["labelled_by"] == "ai"
 
 
 def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
@@ -527,6 +600,27 @@ def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
     assert quick.tally([given]) == (
         "Picked at random: 1 right, 0 wrong, 1 not sure\nMost doubtful: 0 right, 1 wrong, 0 not sure"
     )
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"sha256": "different"}, "mix different texts"),
+        ({"record": "n1"}, "duplicate answer"),
+        ({"right": "false"}, "true, false or null"),
+        ({"picked": "other"}, "doubtful or random"),
+        ({"file": None}, "file id"),
+    ],
+)
+def test_quick_rejects_ambiguous_or_malformed_answers(labels: dict, change: dict, message: str) -> None:
+    prints = review.fingerprints(labels)
+    answers = [
+        dict(file="demo", sha256=labels["sha256"], record=i, print=prints[i], right=True, picked="random")
+        for i in ("n1", "n2")
+    ]
+    answers[1].update(change)
+    with pytest.raises(ValueError, match=message):
+        quick.split({"by": "A Person", "on": "2026-12-23", "quick": answers})
 
 
 def test_every_label_can_be_said_in_plain_words() -> None:
