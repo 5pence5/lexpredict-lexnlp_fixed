@@ -47,6 +47,26 @@ def test_a_repeated_figure_in_the_next_cell_is_separate() -> None:
 
 
 @pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Item\tPrice ($)\n3\t$ 42", ["$ 42"]),
+        ("Item\tPrice (£)\n3\tGBP -100", ["GBP -100"]),
+        ("3\t$ 79\tEUR 6", ["$ 79", "EUR 6"]),
+        ("3 $ 12 per day", ["$ 12"]),
+        ("See section 12\nGBP 12.50", ["GBP 12.50"]),
+        ("12\nGBP 12.50", ["12", "GBP 12.50"]),  # two amounts in one column
+        ("5 USD 20", ["USD 20"]),
+        ("5 USD 10 EUR 20 GBP", ["5 USD", "10 EUR", "20 GBP"]),
+        ("1 234\nEUR", ["1 234\nEUR"]),
+        ("$1,000 USD 15 days later", ["$1,000 USD"]),
+        ("10 USD 5% tax", ["10 USD", "5%"]),
+    ],
+)
+def test_the_currency_belongs_to_the_price_not_the_count(text: str, expected: list[str]) -> None:
+    assert [text[m.start : m.end] for m in Reader(text).mentions()] == expected
+
+
+@pytest.mark.parametrize(
     ("heading", "row", "expected"),
     [
         ("Item Quantity Unit price (£) Total (£)", "Chairs 12 45.00 540.00", ["45.00", "540.00"]),

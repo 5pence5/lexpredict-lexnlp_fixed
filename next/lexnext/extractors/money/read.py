@@ -1060,8 +1060,10 @@ class Reader:
             # In "$5 $6" and "$ - $ -" the second sign belongs to the next figure.
             signs = self.tokens[currency.end - 1].kind == self.tokens[end].kind == "sym"
             clash = clash or signs or self._new_paragraph(end)
+            if "\t" in self.text[self.tokens[end - 1].end : self.tokens[end].start]:
+                clash = True
             following = self.number_at(after.end) if after.end < len(self.tokens) else None
-            if following and self._new_paragraph(after.end):
+            if following and (self._cell_break(after.end) or self._count_follows(after.end)):
                 following = None  # "$3,500 USD", and then "16." opens the next clause
             if not clash and not (following and after.end == end + 1 and not self._adjacent(end)):
                 currency, end = replace(after, basis=after.basis), after.end
@@ -1248,11 +1250,9 @@ class Reader:
             return ("money", named.end, named) if named else None
         if word in {"shilling", "shillings"} and not self._east_africa():
             return "money", i + 1, _Currency("GBP", i + 1, "stated", factor=Decimal("0.05"))
-        if self.tokens[i].kind == "sym" and self._heads_next_line(i):
-            return None
         j = i + 1 if word == "of" and number.scaled else i
         currency_ = self.currency_at(j, before_number=False)
-        if currency_ and not self._starts_next_amount(currency_):
+        if currency_ and not self._starts_next_amount(j, currency_):
             return "money", currency_.end, currency_
         if word == "times" and following not in _NOT_MULTIPLES:
             return "multiple", i + 1, None
@@ -1291,11 +1291,10 @@ class Reader:
             self._african = bool(_EAST_AFRICA.search(self.text))
         return self._african
 
-    def _heads_next_line(self, i: int) -> bool:
-        """In "504,000" and then "£ 10,726,000" on the next line, the sign is not the first's."""
-        if i + 1 >= len(self.tokens) or self.tokens[i + 1].kind != "num":
-            return False
-        return "\n" in self.text[self.tokens[i - 1].end : self.tokens[i].start]
+    def _cell_break(self, i: int) -> bool:
+        """Tell whether a line or tab separates this token from the last."""
+        gap = self.text[self.tokens[i - 1].end : self.tokens[i].start]
+        return "\t" in gap or "\n" in gap or "\r" in gap
 
     def _shillings_and_pence(
         self, value: Decimal, i: int, *, shillings: bool
@@ -1325,10 +1324,33 @@ class Reader:
             return value + small.value / parts, small.end + 1
         return value, i
 
-    def _starts_next_amount(self, currency: _Currency) -> bool:
-        """In "5 USD 20", the code belongs to the 20."""
+    def _count_follows(self, i: int) -> bool:
+        """In "5 USD 30 days later", the 30 is a count, not the amount."""
+        unit = self.low(i + 1)
+        return (
+            unit in _COUNT_AFTER_PRICE
+            or unit in SUBUNITS
+            or unit in {"%", "％", "‰"}
+            or (unit == "per" and self.low(i + 2) in {"cent", "centum"})
+            or bool(re.fullmatch(r"(?:19|20)\d\d", self.low(i)))
+        )
+
+    def _starts_next_amount(self, first: int, currency: _Currency) -> bool:
+        """In "5 USD 20", the code belongs to the 20, even with space on both sides."""
         i = currency.end
-        return i < len(self.tokens) and self.tokens[i].kind == "num" and self._adjacent(i)
+        marker = self.tokens[first]
+        prefix = marker.kind == "sym" or marker.text in CURRENCIES or marker.text in _SYMBOLS
+        if prefix and "\t" in self.text[self.tokens[first - 1].end : marker.start]:
+            return True
+        if i >= len(self.tokens) or self.tokens[i].kind != "num":
+            return False
+        if self._adjacent(i) or (prefix and self._cell_break(first)):
+            return True
+        if self._adjacent(first) or self._cell_break(i) or self._count_follows(i):
+            return False
+        # "5 USD 10 EUR" gives both currencies after their amounts.
+        end = i + 1 + (self.low(i + 1) in _SCALES)
+        return prefix and not self.currency_at(end, before_number=False)
 
     def _reads_as_ratio(self, first: int, below: int) -> bool:
         if "." in self.tokens[first].text or "." in self.tokens[below].text:

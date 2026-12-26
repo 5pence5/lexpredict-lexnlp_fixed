@@ -53,6 +53,9 @@ _LAST_CELL_END = re.compile(
     rf"(?:[\d)%\-\u2013\u2014*\u2020\u2021|]|{_NOTHING})[ \t|]*$", re.IGNORECASE
 )
 _YEAR = re.compile(r"(?:19|20)\d\d$")
+_REFERENCE = re.compile(
+    r"(?:\b(?:section|clause|paragraph|schedule|article|annex|page|exhibit)|§)$", re.IGNORECASE
+)
 _GROUPED = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
 _DOLLAR = re.compile(r"(?:US|HK|[CAS])?\$")
 _SIGNS = (*"£€¥₹", "USD", "GBP", "EUR", "JPY", "CAD", "AUD", "CHF", "RMB", "INR")
@@ -226,6 +229,8 @@ def _row(line: str, begin: int) -> _Row | None:
     label = line[:label_end].strip()
     if not any(f.text != "-" for f in figures) or SENTENCE.search(label):
         return None
+    if len(figures) == 1 and not figures[0].sign and _REFERENCE.search(label):
+        return None  # "See section 12" just above the first price
     lone_year = len(figures) == 1 and _YEAR.match(figures[0].text) and not figures[0].sign
     if lone_year and (not label or _GOES_ON.search(label)):
         return None  # "October 2015", or "a report for the 2015"
