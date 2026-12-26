@@ -209,6 +209,8 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
             )
         ):
             cut = True  # The full stop also belongs to the clock abbreviation.
+        elif rules and t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i):
+            cut = True
         elif ends_sentence(toks, i):
             cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
         elif open_list and p.text != ":" and _outer(toks, cuts[-1], i):
@@ -226,6 +228,27 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
             open_list = False
     cuts.append(len(toks))
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
+
+
+def _failure_after_citation(toks: list[Token], a: int, i: int) -> bool:
+    """Find a lost stop in '... in Exhibit D Failure to file may result in ...'."""
+    if (
+        i - a < 5
+        or i + 4 >= len(toks)
+        or toks[i - 3].low not in lx.PREPOSITIONS
+        or toks[i - 2].low not in _CITES | {"appendix", "annex"}
+        or not (_SUBLABEL.fullmatch(toks[i - 1].text) or _CLAUSE_NO.fullmatch(toks[i - 1].text))
+        or toks[i + 1].low != "to"
+        or toks[i + 2].cap  # a heading such as "Failure to Pay"
+        or not any(t.low in lx.MODALS and t.text != "May" for t in toks[max(a, i - 48) : i - 3])
+    ):
+        return False
+    for k in range(i + 3, min(len(toks) - 1, i + 24)):
+        if toks[k].text in ".;:" or toks[k].label:
+            break
+        if toks[k].low in lx.MODALS and toks[k].text != "May":
+            return toks[k + 1].low in lx.EFFECTS | {"entitle"}
+    return False
 
 
 def _outer(toks: list[Token], a: int, i: int) -> bool:
