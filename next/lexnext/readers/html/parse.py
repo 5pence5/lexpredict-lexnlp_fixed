@@ -46,6 +46,28 @@ _REPLACES: Final = {  # a new one ends the last one, up to the element that hold
 _WALLS: Final = frozenset({"table", "td", "th", "caption"})
 _TITLE_LENGTH: Final = 300
 
+# Old plain filings use <TABLE>, <CAPTION> and <S> as column markers. An
+# attributed tag or a closing </s> still identifies HTML, even in a fragment.
+_TAGS: Final = (
+    _BLOCKS
+    | _EMPTY
+    | _LEFT_OUT
+    | INLINE
+    | _CELLS
+    | {"html", "title", "tr", "thead", "tbody", "tfoot", "time", "data", "kbd", "samp"}
+    | {"hgroup", "bdi", "bdo", "output", "picture"}
+) - {"table", "caption", "s"}
+_MARKUP: Final = re.compile(
+    r"(?i)<(?:!doctype\s|/s\s*>|(?:s|table|caption)\s+[a-z]|(?:"
+    + "|".join(sorted(_TAGS))
+    + r")(?:\s[^<>]*)?/?>)"
+)
+
+
+def has_markup(text: str) -> bool:
+    """Distinguish a web page or fragment from an old plain-text filing."""
+    return _MARKUP.search(text) is not None or ("<!--" in text and "-->" in text)
+
 
 @dataclass(slots=True)
 class Event:

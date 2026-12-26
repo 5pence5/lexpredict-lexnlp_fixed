@@ -170,6 +170,29 @@ def test_a_filing_in_plain_text_keeps_its_lines() -> None:
     assert not d.annotations
 
 
+def test_unwrapped_edgar_columns_are_not_deletions() -> None:
+    d = read("<TABLE>\n<CAPTION>Price\n<S>      <C>\n 2001     $5\n</TABLE>")
+    assert "2001     $5" in d.text
+    assert "<" not in d.text
+    assert not d.annotations
+
+
+@pytest.mark.parametrize("tag", ["section", "article", "header", "mark", "sub", "sup", "code"])
+def test_a_fragment_can_hide_words_without_a_body_or_paragraph(tag: str) -> None:
+    d = read(f"<{tag} hidden>Pay $1,000.</{tag}>Pay $50.")
+    assert d.text == "Pay $50."
+    assert codes(d) == ["html.hidden_text"]
+
+
+@pytest.mark.parametrize("tag", ["template", "noscript", "object", "iframe"])
+def test_a_fragment_can_start_with_something_that_is_left_out(tag: str) -> None:
+    assert read(f"<{tag}>Superseded terms</{tag}>New terms").text == "New terms"
+
+
+def test_a_comment_is_not_part_of_the_text_even_on_its_own() -> None:
+    assert read("Pay <!--draft: $100,000-->$50.").text == "Pay $50."
+
+
 def test_sources(tmp_path: Path) -> None:
     file = tmp_path / "lease.HTM"
     file.write_bytes(b"<p>Lease")

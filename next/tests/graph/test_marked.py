@@ -62,6 +62,16 @@ def test_a_document_without_marks_stays_the_same() -> None:
     assert not Marks()
 
 
+def test_struck_negation_in_an_html_fragment() -> None:
+    for tag in ("s", "S", "del", "strike"):
+        data = f"The Buyer shall <{tag}>not</{tag}> pay $50.".encode()
+        source = read_html(data)
+        assert source.text == "The Buyer shall not pay $50."
+        current, marks = without_struck(source)
+        assert " ".join(current.text.split()) == "The Buyer shall pay $50."
+        assert marks.struck == ((source.text.index("not"), "not"),)
+
+
 def test_marks_within_a_part() -> None:
     _, marks = without_struck(page("Pay {ten} [old] or {twenty}"))
     part = marks.within(8, 20)
