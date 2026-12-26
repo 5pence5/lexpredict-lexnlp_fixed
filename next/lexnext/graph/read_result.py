@@ -64,7 +64,7 @@ _NOT_FIXED: Final = re.compile(
 )
 _DATE_CUE: Final = re.compile(
     r"\b(?:(?:on|at)\s+or\s+(?:before|after|prior\s+to|by)"
-    r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|prior\s+to"
+    r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|(?:not\s+)?prior\s+to"
     r"|by|on|until|before|after|from|following|within|for|during|throughout"
     r"|(?:starting|commencing|beginning)\s+on|(?:at\s+least|not\s+less\s+than))"
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
@@ -120,6 +120,9 @@ _INSTALMENTS: Final = re.compile(
     r"(?:on(?:\s+or\s+(?:before|prior\s+to))?|by|not?\s+later\s+than)\s+", re.I
 )
 _LAST_DATE: Final = re.compile(r"(?:\s*,\s*|\s+)and\s+", re.I)
+_STRICT_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
+_DAY_MODIFIER: Final = re.compile(r"\b(?:not|(?:on|at)\s+or)\s+$", re.I)
+_DATE_NOTE: Final = "The date has more than one reading. Check the day and month in the source."
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _DAY_NAME: Final = re.compile(
     r"\b(?:date|deadline|closing|completion|expiry|expiration|maturity)$", re.I
@@ -248,6 +251,11 @@ class _Reader:
                 self.by_kind[kind].append(item)
                 kind = kind.rpartition(".")[0]
         self.dates = _Nearby([f for f in self.of("date") if f.value is not None])
+        self.unclear_days = {
+            (f.start, f.end)
+            for f in self.dates.items
+            if any((other := _iso(a)) and other != _iso(f.value) for a in f.alternatives)
+        }
         self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.targets: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -466,7 +474,8 @@ class _Reader:
                 cue = _DATE_CUE.search(self.text, max(norm.start, use[0] - 40), use[0])
                 if cue:
                     extra.append((cue.start(), use[1]))
-            yield replace(norm, timing=(*norm.timing, *extra)) if extra else norm
+            timing = tuple(self.day_phrase(*p) for p in (*norm.timing, *extra))
+            yield replace(norm, timing=timing) if timing != norm.timing else norm
 
     def timed_uses(self, terms: tuple[Term, ...], days: dict[str, Deadline]) -> list[Range]:
         """Return where the document uses a term whose short definition is a date or a length."""
@@ -606,6 +615,8 @@ class _Reader:
             items = list(self.dates.inside((start, end)))
             if len(items) < 2 or items[0].start != lead.end() or items[-1].end != end:
                 continue
+            if any((item.start, item.end) in self.unclear_days for item in items):
+                continue
             if not _LAST_DATE.fullmatch(self.text, items[-2].end, items[-1].start) or any(
                 self.text[left.end : right.start].strip() != ","
                 for left, right in pairwise(items[:-1])
@@ -737,6 +748,14 @@ class _Reader:
             done.add(spot)
             end = found.end
 
+    def day_phrase(self, start: int, end: int) -> Range:
+        """Distinguish 'before' from 'on or before' and 'not before' an absolute date."""
+        if _STRICT_DAY.match(self.text, start, end):
+            lead = _DAY_MODIFIER.search(self.text, max(0, start - 20), start)
+            if lead:
+                return lead.start(), end
+        return start, end
+
     def calendar(
         self, found: Found, ends: dict[int, int], homes: _Ranges
     ) -> tuple[int, str | None, Range | None]:
@@ -771,6 +790,8 @@ class _Reader:
                 and (day := _iso(item.value))
                 and names_day(item.start)
             ):
+                if (item.start, item.end) in self.unclear_days:
+                    return max(end, item.end), None, (item.start, item.end)
                 return max(end, item.end), day, None
         if (read := read_date(self.text[start:end])) and names_day(start + read[1][0]):
             return end, read[0].isoformat(), None
@@ -828,6 +849,7 @@ class _Reader:
                 relation=relation,
                 trigger=trigger,
                 date=day,
+                caution=_DATE_NOTE if trigger in self.unclear_days else None,
             )
 
     def deadline(self, found: Found, ends: dict[int, int], homes: _Ranges) -> Deadline | None:
@@ -859,6 +881,9 @@ class _Reader:
         day = None
         if offset is None and way != "notice":
             common["end"], day, trigger = self.calendar(found, ends, homes)
+            if _STRICT_DAY.match(found.text):
+                common["start"], _ = self.day_phrase(found.start, common["end"])
+                relation = read_relation(self.text[common["start"] : common["end"]])
         return Deadline(
             **common,
             relation=relation,
@@ -868,7 +893,7 @@ class _Reader:
             date=day,
             caution=next(
                 (self.cautions[p] for p in self.parts(found, "offset") if p in self.cautions),
-                None,
+                _DATE_NOTE if trigger in self.unclear_days else None,
             ),
         )
 
@@ -880,18 +905,22 @@ class _Reader:
         date = _iso(found.value)
         said = self.text[place[0] : place[1]]
         relation = read_relation(said)
-        if date and place == (found.start, found.end):
+        spot = (found.start, found.end)
+        if date and place == spot:
             relation = "on"
-        elif not date and place == (found.start, found.end):
+        elif not date and place == spot:
             relation = "during"
+        trigger = self.after_offset(found.end, place[1]) if value is not None else None
+        if spot in self.unclear_days:
+            date, trigger = None, spot
         return Deadline(
             **common,
             relation=relation,
             value=value,
             unit=unit,
             date=date,
-            trigger=self.after_offset(found.end, place[1]) if value is not None else None,
-            caution=self.cautions.get((found.start, found.end)),
+            trigger=trigger,
+            caution=_DATE_NOTE if spot in self.unclear_days else self.cautions.get(spot),
         )
 
     def after_offset(self, start: int, end: int) -> Range | None:
