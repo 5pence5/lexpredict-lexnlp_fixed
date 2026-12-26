@@ -14,7 +14,8 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
+from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
@@ -25,7 +26,7 @@ from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
-from .timing import TIME_UNIT, UNITS, Length, read_length
+from .timing import CLOCK, TIME_UNIT, UNITS, Length, last_day, read_cutoff, read_date, read_length
 from .topics import NEAR
 from .words import FAILURE, STOP, content, stem
 
@@ -66,6 +67,10 @@ class Query:
     """A name used for two parties. Do not search all parties in its place."""
     payee: str | None = None
     """Recipient id for a payment, including one linked to a breach if asking for consequences."""
+    calendar_problem: str | None = field(default=None, kw_only=True)
+    """Why a stated date cannot be used. Preserve the rest of the question for review."""
+    due_by: date | None = None
+    """Only duties with a calendar deadline falling on or before this day."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -185,6 +190,12 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     _check_party(graph, query.party)
     if query.payee is not None:
         _check_party(graph, query.payee)
+    if query.due_by is not None and (
+        not isinstance(query.due_by, date) or isinstance(query.due_by, datetime)
+    ):
+        raise TypeError("due_by must be a calendar date without a time")
+    if query.calendar_problem:
+        return Answer(query, reason=query.calendar_problem)
     if query.ambiguous_party and query.party is None:
         return Answer(
             query,
@@ -316,7 +327,11 @@ def _eligible(
         return None
     if query.ahead and not _is_ahead(graph, duty, query.ahead):
         return None
-    return _fits(graph, duty, query.within, query.strict_within) if query.within else ()
+    notes = _fits(graph, duty, query.within, query.strict_within) if query.within else ()
+    if notes is None or query.due_by is None:
+        return notes
+    dates = _due_by(graph, duty, query.due_by)
+    return None if dates is None else (*notes, *dates)
 
 
 @dataclass(frozen=True, slots=True)
@@ -557,6 +572,76 @@ def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tupl
             wording = "under" if strict else "within"
             possible = (f"Whether {length} is {wording} {limit} depends on the calendar.",)
     return possible
+
+
+_DATE_OPTION: Final = re.compile(r"\b(?:earlier|later)\s+of\b|\bwhichever\b|\bor\b", re.I)
+_DATE_CUE: Final = re.compile(r"\bon\s+or\s+(?:before|prior\s+to|by)\b", re.I)
+_FIXED_DAY: Final = re.compile(
+    r"(?:(?:on|by|before|prior\s+to|not?\s+later\s+than)\s+)?(?:the\s+)?"
+    r"(?:date\s+of\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?",
+    re.I,
+)
+_RELATIVE_DATE: Final = re.compile(
+    rf"\b(?:{TIME_UNIT})s?\s+(?:(?:before|prior\s+to|after|following|from|of)\s+(?:the\s+)?)?$",
+    re.I,
+)
+_OR_EARLIER: Final = re.compile(r"\b(?:or|(?:earlier|later)\s+of)\s+$", re.I)
+_OR_LATER: Final = re.compile(r"\s*,?\s*(?:or|whichever)\b", re.I)
+
+
+def _last_day(graph: ContractGraph, duty: Node, link: Edge) -> date | None:
+    """Return a fixed deadline, leaving out dates that anchor a window or an alternative."""
+    node = graph.node(link.target)
+    raw = node.attrs.get("date")
+    relation = link.attrs.get("relation", node.attrs.get("relation"))
+    if (
+        not isinstance(raw, str)
+        or relation not in ("by", "on", "before")
+        or node.attrs.get("value") is not None
+        or node.attrs.get("unit") is not None
+    ):
+        return None
+    try:
+        day = date.fromisoformat(raw)
+    except ValueError:
+        return None
+    label = _DATE_CUE.sub("by", node.label)
+    if day.isoformat() != raw or _DATE_OPTION.search(label):
+        return None
+    clock = bool(CLOCK.search(label))
+    # 'On the last day of the period beginning May 1' does not fall on May 1.
+    if (
+        (literal := read_date(label))
+        and not clock
+        and not _FIXED_DAY.fullmatch(label, 0, literal[1][0])
+    ):
+        return None
+    # Some readers stop the deadline at the first date, before "or ...".
+    span = link.evidence[0] if link.rule == "defined_term" and link.evidence else node.spans[0]
+    home = duty.spans[0]
+    if home.doc == span.doc and home.start <= span.start < home.end:
+        text = graph.documents[home.doc]
+        lead = text[max(home.start, span.start - 80) : span.start]
+        if _OR_EARLIER.search(lead) or _OR_LATER.match(text, span.end, home.end):
+            return None
+        if relation == "before" and _RELATIVE_DATE.search(lead):
+            return None
+        if link.rule == "defined_term":
+            clock |= bool(CLOCK.search(lead))
+    return last_day(day, before=relation == "before" and not clock)
+
+
+def _due_by(graph: ContractGraph, duty: Node, cutoff: date) -> tuple[str, ...] | None:
+    """Require at least one qualifying date and identify it in a longer schedule."""
+    links = graph.out(duty.id, "due")
+    dates = [
+        day.isoformat() for link in links if (day := _last_day(graph, duty, link)) and day <= cutoff
+    ]
+    if not dates:
+        return None
+    if len(links) == 1:
+        return ()
+    return (f"The calendar cutoff matched {_and(dict.fromkeys(dates))}.",)
 
 
 _LEAVE: Final = re.compile(
@@ -1010,7 +1095,10 @@ _DEBT: Final = re.compile(
 _AFTER_NAME: Final = re.compile(
     r"\s*(?:$|[?;,.!]|(?:if|for|by|when|within|under|on|upon|in|after|before)\b)", re.I
 )
-_NEGATIVE: Final = r"(?:not|never)\b(?!\s+(?:only|(?:more|less|later|earlier|fewer)\s+than)\b)"
+_NEGATIVE: Final = (
+    r"(?:not|never)\b(?!\s+(?:only|before|prior\s+to"
+    r"|(?:more|less|later|earlier|fewer|sooner)\s+than)\b)"
+)
 _NOT_DO: Final = re.compile(
     r"^\W*(?:what|which|who)\b[^?]*?\b(?:(?:must|shall|may|can|should|is|are|needs?\s+to)\s+"
     rf"(?:\S+\s+){{0,6}}?{_NEGATIVE}"
@@ -1092,7 +1180,9 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
-    query = _read_question(question, names, asked_by)
+    query, question = _interpret(question, names, asked_by)
+    if query.calendar_problem:
+        return find(graph, query)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
         reason = f'"{stranger}" was not found in this contract. It may use another name.'
@@ -1120,7 +1210,7 @@ def ask(
         return find(graph, query)
     if (
         not query.topic
-        and not (query.within or query.ahead)
+        and not (query.within or query.ahead or query.due_by)
         and not query.clause
         and not query.party
         and not query.payee
@@ -1130,7 +1220,7 @@ def ask(
         )
     if (
         not query.topic
-        and not (query.within or query.ahead)
+        and not (query.within or query.ahead or query.due_by)
         and not query.clause
         and query.kinds == ALL_KINDS
         and not query.payee
@@ -1285,7 +1375,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
     return (
-        query.within is not None
+        (query.within is not None or query.due_by is not None)
         and query.kinds == _MUST
         and not _MUST_ASK.search(question)
         and not _OBLIGATIONS.search(question)
@@ -1302,7 +1392,38 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
 
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
-    question, condition = _command_and_condition(" ".join(question.split()), names)
+    return _interpret(question, names, asked_by)[0]
+
+
+def _interpret(
+    question: str, names: Mapping[str, str | None], asked_by: str | None
+) -> tuple[Query, str]:
+    """Remove the cutoff before interpreting a month name as a party or a topic."""
+    plain = " ".join(question.split())
+    command, condition = _command_and_condition(plain, names)
+    asked = _question_part(command)
+    cutoff, remaining, problem = read_cutoff(asked)
+    if condition and read_cutoff(condition) != (None, condition, None):
+        problem = "A date in a condition cannot be used as a calendar cutoff."
+    elif cutoff and _FAILS_IN.search(asked):
+        problem = "A date in a failure condition cannot be used as a calendar cutoff."
+    if cutoff:
+        body = command.removesuffix(asked) + remaining
+        command = re.sub(r"\bfall(?:s|ing)?\s+due\b", "due", body, flags=re.I)
+        question = plain.replace(asked, remaining, 1)
+    query = _read_command(command, condition, names, asked_by, cutoff)
+    if problem:
+        query = replace(query, calendar_problem=problem, due_by=None)
+    return query, question
+
+
+def _read_command(
+    question: str,
+    condition: str,
+    names: Mapping[str, str | None],
+    asked_by: str | None,
+    cutoff: date | None,
+) -> Query:
     party, ambiguous, question = _actor(question, names)
     if condition and (unclear_event := _event_actor(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
@@ -1340,8 +1461,14 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
     if caps:
         if not party and not ambiguous:
             party, ambiguous = _mentioned(question, names)
-        return Query(party=party, ambiguous_party=ambiguous, clause=clause, caps=True)
-    kinds = _MUST if (payee and not breach) or (limit and not _CAN.search(question)) else ALL_KINDS
+        return Query(
+            party=party, ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff
+        )
+    kinds = (
+        _MUST
+        if (payee and not breach) or ((limit or cutoff) and not _CAN.search(question))
+        else ALL_KINDS
+    )
     if not breach or second:
         kinds, rest = _requested(rest, kinds)
     if party:
@@ -1356,6 +1483,7 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
         kinds=kinds,
         within=limit,
         strict_within=bool(limit and strict),
+        due_by=cutoff,
         ahead=ahead,
         topic=frozenset(topic),
         clause=clause,
