@@ -128,6 +128,20 @@ def _full_name(name: str) -> str:
     return re.sub(r"(?<=\w)[,.](?=\s|$)", "", _bare(name).casefold())
 
 
+def _quoted_alias(opening: str, label: str, closing: str) -> str | None:
+    """Check the spelling and quotes of a proposed alternative party name."""
+    alias = _bare(label)
+    if (
+        closing != _CLOSE[opening]
+        or alias.casefold() in _GENERIC
+        or sum(c.isalpha() for c in alias) < 3
+        or not alias[0].isupper()
+        or _ALTERNATIVE.search(alias)
+    ):
+        return None
+    return alias
+
+
 def _introduced(facts: Facts) -> tuple[Party, ...]:
     """Read an explicit quoted name for a party from a complete term declaration."""
     if not facts.terms or not facts.parties:
@@ -144,17 +158,11 @@ def _introduced(facts: Facts) -> tuple[Party, ...]:
     for term in facts.terms:
         said = " ".join(facts.text[term.start : term.end].split())
         intro = _INTRODUCES.fullmatch(said)
-        if not intro or intro["end"] != _CLOSE[intro["quote"]]:
+        if not intro:
             continue
-        alias = _bare(intro["label"])
-        key = alias.casefold()
-        if (
-            key != _bare(term.term).casefold()
-            or key in _GENERIC
-            or sum(c.isalpha() for c in alias) < 3
-            or not alias[0].isupper()
-            or _ALTERNATIVE.search(alias)
-        ):
+        alias = _quoted_alias(intro["quote"], intro["label"], intro["end"])
+        key = _bare(term.term).casefold()
+        if not alias or alias.casefold() != key:
             continue
         # Both the complete name and the term must be in this declaration.
         # A prefix, a group of parties or two indistinguishable names is unsafe.
