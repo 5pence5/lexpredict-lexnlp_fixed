@@ -175,3 +175,87 @@ def test_a_larger_offset_span_keeps_the_warning_about_the_digits():
     _, graph = _read(b)
     match = only(ask(graph, "What must the Supplier do under 20 days?").matches)
     assert "the digits give 20" in only(match.notes)
+
+
+@pytest.fixture(scope="module")
+def deliveries():
+    clauses = [
+        ("file the report", "more than 7 days before delivery", "before", "min"),
+        ("send the plan", "at least 7 days before delivery", "before", "min"),
+        ("pay", "within 7 days after delivery", "after", "max"),
+    ]
+    b = Builder(" ".join(f"The Supplier shall {action} {time}." for action, time, *_ in clauses))
+    for action, time, relation, limit in clauses:
+        b.add(
+            "obligation",
+            f"The Supplier shall {action} {time}",
+            actor="The Supplier",
+            action=action,
+            timing=time,
+        )
+        b.add("deadline", time, DeadlineRule(relation, limit, days(7)), trigger="delivery")
+        if time.startswith("more"):
+            b.found[-1] = replace(b.found[-1], attributes=(("lower_open", True),))
+    return build_graph(b.facts())
+
+
+@pytest.mark.parametrize(
+    "cue",
+    ["more than", "longer than", "greater than", "in excess of", "earlier than", "sooner than"],
+)
+def test_a_strict_notice_question_finds_only_the_longer_notice(deliveries, cue):
+    answer = ask(deliveries, f"What must the Supplier do {cue} 7 days before delivery?")
+    assert answer.query.ahead == Length(8, "day")
+    assert "file the report" in only(answer.matches).quote.text
+
+
+@pytest.mark.parametrize("cue", ["at least", "not under", "no fewer than", "no later than"])
+def test_an_inclusive_notice_question_keeps_the_endpoint(deliveries, cue):
+    answer = ask(deliveries, f"What must the Supplier do {cue} 7 days prior to delivery?")
+    assert answer.query.ahead == Length(7, "day")
+    assert "send the plan" in only(answer.matches).quote.text
+
+
+def test_a_question_about_notice_does_not_lose_the_subject(deliveries):
+    answer = ask(deliveries, "Must the Supplier give at least 7 days' written notice of delivery?")
+    assert answer.query.ahead == Length(7, "day")
+    assert not answer.matches
+
+
+@pytest.mark.parametrize("cue", ["no longer than", "not in excess of", "not greater than"])
+def test_an_allowance_after_delivery_cannot_answer_a_notice_question(deliveries, cue):
+    lead = f"What must the Supplier do {cue} 7 days"
+    assert "pay" in only(ask(deliveries, f"{lead} after delivery?").matches).quote.text
+    answer = ask(deliveries, f"{lead} before delivery?")
+    assert not answer.matches
+    assert "time limit" in answer.reason
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "no sooner than 7 days before delivery",
+        "not earlier than 7 days before delivery",
+        "sooner than a month before delivery",
+        "in excess of 7 days after delivery",
+        "longer than 7 days after filing but before delivery",
+        "more than 7 days but less than 9 days before delivery",
+        "at least 7 and at most 9 days after delivery",
+        "at most nine and no less than seven days before delivery",
+        "at least 7 days before or after delivery",
+        "at least 7 days\u2019 notice after delivery",
+        "within 7 days after delivery or 10 days before filing",
+        "within 7 days of delivery or within 10 days of filing",
+        "within the next week before delivery",
+        "7 days before delivery",
+        "7 days before delivery and what if they do not",
+        "7 days or less before delivery",
+        "twenty (7) days before delivery",
+        "exactly seven days after delivery",
+    ],
+)
+def test_a_limit_the_question_cannot_express_does_not_return_all_duties(deliveries, words):
+    answer = ask(deliveries, f"What must the Supplier do {words}?")
+    assert not answer.matches
+    assert not answer.closest
+    assert "time limit" in answer.reason

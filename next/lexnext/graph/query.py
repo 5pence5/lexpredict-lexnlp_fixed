@@ -844,32 +844,54 @@ class _Index:
 
 _LIMIT: Final = re.compile(
     r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|before\s+the\s+end\s+of"
-    r"|(?:in\s+)?(?:not?\s+(?:more|later)\s+than|up\s+to|at\s+most)"
+    r"|(?:in\s+)?(?:not?\s+(?:more|greater|longer|later)\s+than|not\s+in\s+excess\s+of"
+    r"|up\s+to|at\s+most)"
     r"|(?<!no\s)(?<!not\s)(?P<strict>(?:in\s+)?(?:under|(?:less|fewer)\s+than))"
     r"|in|(?P<by>by))\s+"
     r"(?:(?:about|around|the|a|an)\s+(?=first|next|\d|\w+\s+(?:\w+\s+)?(?:hour|day|week|month)))?"
     r"(?:(?:first|next)\s+)?",
     re.I,
 )
+_STRICT_AHEAD: Final = r"(?:(?:more|greater|longer|earlier|sooner)\s+than|in\s+excess\s+of)"
 _AHEAD: Final = re.compile(
-    r"\b(?:at\s+least|not?\s+(?:less|fewer|later)\s+than"
-    r"|(?<!no\s)(?<!not\s)(?P<more>more\s+than))\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
+    r"\b(?:at\s+least|not\s+under|not?\s+(?:less|fewer|later)\s+than"
+    rf"|(?<!no\s)(?<!not\s)(?P<more>{_STRICT_AHEAD}))\s+",
     re.I,
 )
 _ONE_UNIT: Final = re.compile(rf"({TIME_UNIT})\b", re.I)
-_BEFORE_EVENT: Final = re.compile(r"\s+(?:before|prior\s+to)\b", re.I)
-_CLEAR: Final = re.compile(r"\bclear\b", re.I)
-# A time limit that is there but could not be read, or that runs the other way.
-_ODD_LIMIT: Final = re.compile(
-    r"\b(?:within|between|after|over|under|up\s+to|at\s+(?:least|most)"
-    r"|more\s+than|(?:not?\s+)?(?:less|fewer)\s+than)\s+"
-    rf"(?:\S+\s+){{1,7}}?(?:{TIME_UNIT})s?\b"
-    r"(?!['\u2019]|\s+(?:late|overdue)\b)",
+_PRIOR: Final = r"(?:before|prior(?:\s+to)?|in\s+advance\s+of|preceding)\b"
+_BEFORE_EVENT: Final = re.compile(
+    rf"['\u2019]?\s+(?:(?:immediately\s+)?{_PRIOR}|(?=(?:written\s+)?notice\b))",
     re.I,
 )
+_NOTICE_AFTER: Final = re.compile(
+    r"['\u2019]?\s+(?:prior\s+)?(?:written\s+)?notice\s+(?:immediately\s+)?(?:after|following|from)\b",
+    re.I,
+)
+_CLEAR: Final = re.compile(r"\bclear\b", re.I)
+# A time limit that is there but could not be read, or that runs the other way.
+_COMPARISON: Final = (
+    r"\b(?:within|between|after|over|under|up\s+to|at\s+(?:least|most)"
+    rf"|(?:not?\s+)?(?:{_STRICT_AHEAD}|(?:less|fewer|later)\s+than))\s+"
+)
+_ODD_LIMIT: Final = re.compile(
+    rf"{_COMPARISON}(?:\S+\s+){{1,7}}?(?:{TIME_UNIT})s?\b"
+    r"(?!['\u2019](?!\s+(?:prior|written|notice)\b)|\s+(?:late|overdue)\b)",
+    re.I,
+)
+_RELATIVE: Final = rf"(?:{_PRIOR}|(?:after|following|from)\b)"
+_BARE_LIMIT: Final = re.compile(
+    rf"(?<!\S)\S+\s+(?:\(\d+\)\s+)?(?:(?:business|calendar|clear|working)\s+)?"
+    rf"(?:{TIME_UNIT})s?\s+(?:or\s+(?:more|less|fewer)\s+)?{_RELATIVE}",
+    re.I,
+)
+# Two limits can share a unit ("at least 7 and at most 10 days") or each name one.
 _SEVERAL_LIMITS: Final = re.compile(
-    rf"\b(?:{TIME_UNIT})s?\s*+(?:,?\s*(?:and|or|plus|to|through)\s+"
-    rf"|[-\u2013\u2014]\s*)(?:\S+\s+){{1,4}}?(?:{TIME_UNIT})s?\b",
+    rf"{_COMPARISON}(?:\S+\s+){{1,4}}(?:and|or|but)\s+{_COMPARISON}"
+    rf"(?:\S+\s+){{1,4}}(?:{TIME_UNIT})s?\b"
+    rf"|\b(?:{TIME_UNIT})s?\s*+(?:(?:(?:{_RELATIVE}|of\b)[^.;!?]{{0,60}}?)?,?\s*"
+    r"\b(?:and|or|nor|but|plus|to|through)\s+|[-\u2013\u2014]\s*)"
+    rf"(?:{_RELATIVE}|on\b|(?:\S+\s+){{1,6}}?(?:{TIME_UNIT})s?\b)",
     re.I,
 )
 _BREACH: Final = re.compile(
@@ -1007,12 +1029,9 @@ def ask(
         )
     if query.ambiguous_party:
         return find(graph, query)
-    asked = _question_part(question)
-    told = query.within or query.ahead or _FAILS_IN.search(asked)
-    odd = _SEVERAL_LIMITS.search(asked) if told else _ODD_LIMIT.search(asked)
-    if odd:
+    if unused := _unused_limit(_question_part(question), query):
         return Answer(
-            query, (), reason=f'The time limit "{odd[0]}" could not be used to search the contract.'
+            query, (), reason=f'The time limit "{unused}" could not be used to search the contract.'
         )
     if query.caps:
         return find(graph, query)
@@ -1202,18 +1221,38 @@ def _question_part(question: str) -> str:
     )[-1]
 
 
+def _unused_limit(question: str, query: Query) -> str | None:
+    """Return a time qualification that would otherwise be lost in a broader search."""
+    if query.within or query.ahead or _FAILS_IN.search(question):
+        extra = _SEVERAL_LIMITS.search(question)
+        return extra[0] if extra else None
+    if odd := _ODD_LIMIT.search(question):
+        return odd[0]
+    # "7 days before delivery" asks for a particular day. Neither a minimum
+    # notice nor a maximum delay can express that requirement.
+    if query.consequences and not _AND_IF_NOT.search(question):
+        return None
+    bare = _BARE_LIMIT.search(question)
+    return bare[0] if bare else None
+
+
 def _time_ahead(question: str) -> tuple[Length | None, str]:
     """Return how long before something a question asks about, and the question without it."""
-    lead = _AHEAD.search(question)
-    found = read_length(question, at=lead.end()) if lead else None
-    if not lead or not found:
-        return None, question
-    length, (start, end) = found
-    extra = int(bool(lead["more"])) + int(bool(_CLEAR.search(question, start, end)))
-    ahead = _shift_days(length, extra) if extra else length
-    if ahead is None:
-        return None, question
-    return ahead, f"{question[: lead.start()]} {question[end:]}"
+    for lead in _AHEAD.finditer(question):
+        found = read_length(question, at=lead.end())
+        if not found:
+            continue
+        length, (start, end) = found
+        # A later "before" in the sentence may describe a different event.
+        connector = _BEFORE_EVENT.match(question, end)
+        if not connector or _NOTICE_AFTER.match(question, end):
+            continue
+        extra = int(bool(lead["more"])) + int(bool(_CLEAR.search(question, start, end)))
+        ahead = _shift_days(length, extra) if extra else length
+        if ahead is None:
+            return None, question
+        return ahead, f"{question[: lead.start()]} {question[connector.end() :]}"
+    return None, question
 
 
 def _time_limit(question: str) -> tuple[Length | None, bool, str]:
@@ -1239,6 +1278,8 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
             return length, strict, f"{question[: lead.start()]} {question[end:]}"
         one = _ONE_UNIT.match(question, lead.end())
         if one and lead[0].lower().split()[-1] in {"next", "first"}:
+            if _BEFORE_EVENT.match(question, one.end()):
+                return None, False, question
             unit, scale = UNITS[one[1].lower()]
             return (
                 Length(scale, unit),
