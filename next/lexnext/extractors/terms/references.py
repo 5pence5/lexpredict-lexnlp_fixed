@@ -5,10 +5,11 @@
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from itertools import zip_longest
+from operator import attrgetter
 
 from .labels import letters, number
 from .mentions import ATTACHMENTS, Item, Mention, find_mentions, split_label
@@ -995,7 +996,10 @@ def _between(outline: Outline, first: tuple[str, ...], last: tuple[str, ...]) ->
     a, b = outline.by_id[first[0]], outline.by_id[last[0]]
     if a.parent != b.parent or a.start >= b.start:
         return last
-    return tuple(c.id for c in outline.children[a.parent] if a.start < c.start <= b.start)
+    siblings = outline.children[a.parent]
+    start = bisect_right(siblings, a.start, key=attrgetter("start"))
+    end = bisect_right(siblings, b.start, lo=start, key=attrgetter("start"))
+    return tuple(c.id for c in siblings[start:end])
 
 
 def _relation(text: str, pos: int) -> ReferenceRelation:
@@ -1026,10 +1030,18 @@ def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | Non
     for clause in outline.chain(here):
         if clause.kind != "clause":
             return None
-        beside = [c for c in outline.children.get(clause.parent, []) if c.kind == "clause"]
-        at = beside.index(clause) + step if clause in beside else -1
-        if 0 <= at < len(beside):
-            return beside[at]
+        beside = outline.children[clause.parent]
+        at = bisect_left(beside, clause.start, key=attrgetter("start"))
+        # Labels supplied by a reader can share their start.
+        while at < len(beside) and beside[at].id != clause.id:
+            at += 1
+        if at == len(beside):
+            continue
+        at += step
+        while 0 <= at < len(beside):
+            if beside[at].kind == "clause":
+                return beside[at]
+            at += step
     return None
 
 

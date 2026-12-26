@@ -470,7 +470,9 @@ class _Collector:
         firsts = [m.start() for m in lines if m["id"] == "A"]
         inside = sum(any(a.start() < at < b.start() for at in firsts) for a, b in pairwise(heads))
         # "I. SERVICE REQUIREMENT", with titles in capitals
-        loud = all(re.match(r"[ \t\xa0]+[A-Z]{3}[A-Z ,&-]{3}", text[m.end() :][:9]) for m in heads)
+        loud = all(
+            re.match(r"[ \t\xa0]+[A-Z]{3}[A-Z ,&-]{3}", text[m.end() : m.end() + 9]) for m in heads
+        )
         if len(heads) < 3 or not (inside >= 2 or loud):
             return []
         return [

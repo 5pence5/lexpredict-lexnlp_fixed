@@ -7,7 +7,7 @@ import re
 from bisect import bisect_right
 from typing import Final
 
-from lexnext.core.document import Block, Document, Label
+from lexnext.core.document import Block, Document, Intervals, Label
 from lexnext.structure.contents import contents
 from lexnext.structure.mentions import find_mentions
 from lexnext.structure.numbering import Clause, outline_text
@@ -77,11 +77,11 @@ def _outline(document: Document) -> Document:
         for index, (start, end) in enumerate(listed, 1)
     ]
     read = any(is_one_of(b.kind, ("paragraph",)) for b in document.blocks)
-    headings = [(b.start, b.end) for b in document.blocks if b.kind == "heading"]
+    headings = Intervals(b for b in document.blocks if b.kind == "heading")
     for clause in clauses:
         found.append(_clause(clause))
         title = _title(document.text, clause)
-        if title and not any(a < title[1] and title[0] < b for a, b in headings):
+        if title and not headings.overlapping(*title):
             start, end = title
             found.append(
                 Block(f"{_PREFIX}{clause.id}.heading", "heading", start, end, _PREFIX + clause.id)

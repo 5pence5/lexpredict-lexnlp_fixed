@@ -819,14 +819,13 @@ class _Builder:
 
     def _titles_a_count(self, i: int, mark: _Mark) -> bool:
         """Whether this is a title such as "2 Security" with 2.1 as the next number."""
-        after = next((m for m in self.marks[i + 1 :] if m.kind == "decimal" and m.line), None)
-        return (
-            mark.line
-            and after is not None
-            and after.number == (*mark.number, 1)
-            and _blank_line(self.text, mark.start)
-            and _is_title_like(self.text, mark.end)
-        )
+        if not mark.line or not _blank_line(self.text, mark.start):
+            return False
+        for k in range(i + 1, len(self.marks)):
+            after = self.marks[k]
+            if after.kind == "decimal" and after.line:
+                return after.number == (*mark.number, 1) and _is_title_like(self.text, mark.end)
+        return False
 
     def _opens_paragraph(self, mark: _Mark) -> bool:
         """Whether a blank line stands before the number and prose, or the title of "5.0", after."""
