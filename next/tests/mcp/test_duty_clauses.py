@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 import pytest
 
-from lexnext.mcp import Folders, Toolbox
+from lexnext.mcp import Folders, RefusedError, Toolbox
 
 
 @pytest.fixture
@@ -49,3 +49,22 @@ def test_matching_by_heading_keeps_all_and_only_those_places(duties):
     assert duties("charges") == [("2", "invoice")]
     assert duties("Delivery") == [("2", "goods"), ("Schedule 1, 2", "parts")]
     assert duties("section 2") == [("2", "invoice"), ("2", "goods")]
+
+
+@pytest.mark.parametrize(
+    "within",
+    ["-5 days", "5 to 10 days", "5 days or 7 days", "over 5 days", "five (15) days", "5 days ago"],
+)
+def test_an_invalid_time_is_not_searched_for_a_number(tmp_path, within):
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    with pytest.raises(RefusedError, match="within"):
+        tools.find_duties("duties.txt", within=within)
+
+
+def test_time_units_are_the_same_in_the_contract_and_the_question(tmp_path):
+    text = "The Supplier shall respond within 30 minutes of receiving the notice."
+    (tmp_path / "duties.txt").write_bytes(text.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    for within in ["within 30 minutes", "0.5 hours", "up to 1800 seconds", "thirty (30) minutes"]:
+        assert tools.find_duties("duties.txt", within=within)["total"] == 1
+    assert tools.find_duties("duties.txt", within="29 minutes")["total"] == 0

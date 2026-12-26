@@ -376,8 +376,10 @@ class Toolbox:
         wanted = frozenset(k.strip().lower() for k in kinds)
         if wanted - _DUTIES:
             raise RefusedError(f"kinds can be {', '.join(sorted(_DUTIES))}")
-        length = read_length(within) if within else None
-        if within and length is None:
+        duration = re.sub(r"^(?:within|up to|no more than)\s+", "", one_line(within), flags=re.I)
+        duration = duration.removesuffix(".").strip()
+        length = read_length(duration, at=0) if within else None
+        if within and (length is None or length[1][1] != len(duration)):
             raise RefusedError("within must be a length of time, such as 30 days")
         with self._lock:
             c = self._shelf.get(contract)
