@@ -43,8 +43,11 @@ Use `ask_many` for several questions about one document.
 2. **Read.** The model sees those passages with a number before each sentence, and the heading each passage stands under. It first lists the numbers of every sentence a full answer needs, then answers and names the numbers each statement rests on. The program cuts the quotes from the contract, so a quote is always genuine.
 3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
    For bans and consequences of a breach, the next best passages are read too, because these are often spread over several clauses.
-4. **Check.** The answer is checked against its sentences, see below.
-5. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+4. **Write.** The model gets only the chosen sentences, and writes the answer from them. This is meant for conditions and list items that a small model drops after reading several pages, but answers were not shown to be more complete with it. A question takes about a quarter longer. For consequences of a breach it sees the rest of the same clause too. Figures and empty spaces of the first answer are kept, and names when the question is who the parties are. When nothing was dropped, this step is left out. `complete=False` turns this and step 3 off.
+5. **Check.** The answer is checked against its sentences, see below.
+6. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
+
+For "which clause deals with this", the model only points. The program reads the number and the title from the outline of the contract, such as "Clause 14 (Insurance)".
 
 `search=` takes a better search: any object with `scores(text, spans, query)`, such as `lexnext.search.ClauseSearch` with a ranking model. It must run on this machine.
 
@@ -171,9 +174,26 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-The fairest test was run on 25 December 2026: 332 questions about 24 whole UK and US contracts that nobody had used before, scored once. What to compare was fixed first. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took a little over a minute a question. The contract answered 242 of the questions and was silent or blank on 90:
+The writing step and the clause names from the outline were meant to make answers more complete. **A fair test did not show that they do.** It was run on 25 and 26 December 2026: 312 questions about 24 whole contracts that nobody had used before, scored once, with a list of every item a full answer needs. The main comparison was fixed first. The contract answered 225 of the questions:
 
-| | Version before (`4d4c4633`, with hints) | This version (`24b7e3a9`) |
+| | Version before (`24b7e3a9`) | With the writing step (`f3f0a968`) |
+|---|---|---|
+| Main items found, of 744 | 487 (65%) | 497 (67%) |
+| Answers with every main item, of 225 | 106 | 112 |
+| Answers made up where the contract is silent or blank | 3 of 87 | 3 of 87 |
+| Wrong or made up, of the answers marked `answered` | 2 of 171 | 2 of 174 |
+| False statements in all answers | 30 | 10 |
+| Seconds a question | 75 | 96 |
+
+- The main result is a gain of 1.3 points, and its 95% interval runs from -1.2 to 3.9. That may be chance.
+- A third of what a full answer needs is missing. Most of it is missing from answers marked `answered`, so that mark does not mean complete.
+- Fewer statements were false. That looks clear, but it was tested only after the totals were known. It is the reason to keep the step, which costs about 20 seconds a question. `complete=False` turns it off, together with the question about what was left out.
+- What goes missing is often in another clause, or is the value of a defined term, or a grace period.
+- An AI wrote the reference answers and judged, as in the tests below.
+
+The test before that was run on 25 December 2026: 332 questions about 24 whole UK and US contracts that nobody had used before, scored once. What to compare was fixed first. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took a little over a minute a question. The contract answered 242 of the questions and was silent or blank on 90:
+
+| | Version before (`4d4c4633`, with hints) | Later version (`24b7e3a9`) |
 |---|---|---|
 | Handled right, of 332 | 249 (75%) | 272 (82%) |
 | Wrong or made up, of the answers marked `answered` | 8 of 220 | 2 of 207 |

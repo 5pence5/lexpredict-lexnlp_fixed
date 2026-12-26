@@ -20,6 +20,7 @@ class Fake:
 
     ``read`` answers requests that show the document, ``judge`` those of the second look.
     ``adds`` answers what was left out. By default nothing was.
+    ``writes`` writes the answer again. By default it gives nothing, and the first one stays.
     ``blind`` answers the look that does not see the claim. By default it agrees with ``judge``.
     """
 
@@ -30,6 +31,7 @@ class Fake:
         *,
         blind: Script | Said | None = None,
         adds: Script | Said | None = None,
+        writes: Script | Said | None = None,
         name: str = "fake",
         context_tokens: int = 8192,
         destination: Destination = HERE,
@@ -43,6 +45,7 @@ class Fake:
         self._read = read
         self._judge = judge
         self._adds = says() if adds is None else adds
+        self._writes = says() if writes is None else writes
         self._blind = blind
         self._lock = threading.Lock()
 
@@ -53,6 +56,8 @@ class Fake:
             return self._answer_blind(request)
         judging = request.system == prompts.JUDGE
         script = self._judge if judging else self._adds if is_completing(request) else self._read
+        if request.system == prompts.WRITING:
+            script = self._writes
         said = script(request) if callable(script) else script
         if judging and said in ("yes", "no", "unclear"):
             said = {"verdicts": [said] * request.document.count("Asked: ")}
@@ -86,12 +91,16 @@ class Fake:
 
     @property
     def reads(self) -> list[Request]:
-        others = (prompts.JUDGE, *BLINDS)
+        others = (prompts.JUDGE, prompts.WRITING, *BLINDS)
         return [r for r in self.requests if r.system not in others and not is_completing(r)]
 
     @property
     def completed(self) -> list[Request]:
         return [r for r in self.requests if is_completing(r)]
+
+    @property
+    def written(self) -> list[Request]:
+        return [r for r in self.requests if r.system == prompts.WRITING]
 
     @property
     def judged(self) -> list[Request]:
