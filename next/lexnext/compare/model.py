@@ -24,6 +24,7 @@ type Direction = Literal[
 SUBSTANTIVE_KINDS = frozenset(
     {
         "amount",
+        "unit",
         "percent",
         "number",
         "duration",

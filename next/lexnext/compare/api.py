@@ -487,7 +487,7 @@ class _Comparer:
 
         "NO WARRANTIES" or a table row that was taken for a heading says something itself.
         """
-        if self.old.headings[i] == self.new.headings[j]:
+        if not self.old.units[i].heading and not self.new.units[j].heading:
             return False
         parts = []
         for side, n in ((self.old, i), (self.new, j)):
@@ -495,6 +495,13 @@ class _Comparer:
             parts.append([t for t in side.tokens[n] if heading and t.start < heading[1]])
         shown = [side.text[slice(*u.heading)] if (u := side.units[n]).heading else ""
                  for side, n in ((self.old, i), (self.new, j))]  # fmt: skip
+        if self.old.headings[i] == self.new.headings[j]:
+            if shown[0] == shown[1]:
+                return False
+            # Normalising a title for alignment loses minus signs, currency
+            # symbols and comparisons. Compare what those signs mean as well.
+            left, right = ([t.key for t in part if self._operative(t)] for part in parts)
+            return left != right
         if all(_LABELLED.match(text) for text in shown) or all(_SENTENCE.match(t) for t in shown):
             return True
         a, b = (Counter(t.key for t in part) for part in parts)

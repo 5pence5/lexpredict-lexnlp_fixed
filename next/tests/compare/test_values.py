@@ -6,6 +6,7 @@ from decimal import Inexact, Rounded, localcontext
 
 import pytest
 
+from lexnext import extract
 from lexnext.compare import compare
 
 
@@ -162,3 +163,109 @@ def test_equivalent_figures_keep_the_same_key_at_low_precision(old: str, new: st
     with localcontext(prec=3) as context:
         context.traps[Inexact] = context.traps[Rounded] = True
         assert not compare(f"The total is {old}.", f"The total is {new}.").substantive
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "before", "after"),
+    [
+        ("-$200", "-$100", "-$200", "-$100"),
+        ("$-200", "$-100", "-$200", "-$100"),
+        ("\u2212£200", "£100", "-£200", "£100"),
+        ("USD -200", "USD 100", "-US$200", "US$100"),
+        ("-200 euros", "100 euros", "-€200", "€100"),
+        ("-5%", "5%", "-5%", "5%"),
+        ("\u22125.5 per cent", "-2.0 per cent", "-5.5%", "-2.0%"),
+    ],
+)
+def test_sign_is_part_of_the_figure_and_changes_its_direction(
+    old: str, new: str, before: str, after: str
+) -> None:
+    line = "The adjustment is {}."
+    [change] = compare(line.format(old), line.format(new)).substantive
+    assert change.kind == ("percent" if "%" in before else "amount")
+    assert change.direction == "increased"
+    assert (change.old_text, change.new_text) == (old, new)
+    assert (change.old_value, change.new_value) == (before, after)
+
+
+@pytest.mark.parametrize("kind", ["money", "percent"])
+def test_a_minus_just_outside_an_extracted_value_still_counts(kind: str) -> None:
+    value = "$100" if kind == "money" else "5%"
+    a, b = f"The adjustment is -{value}.", f"The adjustment is {value}."
+    old = extract(a, locale="en", kinds={kind})
+    new = extract(b, locale="en", kinds={kind})
+    assert old
+    assert new
+    [change] = compare(a, b, old_facts=old, new_facts=new).substantive
+    assert change.direction == "increased"
+    assert change.old_text == "-" + value
+
+
+@pytest.mark.parametrize("line", ["$10-${}", "£10 -£{}", "10%-{}%", "25-{} euros", "25-{}%"])
+def test_a_range_separator_does_not_negate_the_second_value(line: str) -> None:
+    old, new = (f"The allowed range is {line.format(n)}." for n in (30, 40))
+    [change] = compare(old, new).substantive
+    assert change.direction == "increased"
+    assert "-" not in change.new_text
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("€1.234,56", "€1,234.56"),
+        ("€1.234.567,50", "€1,234,567.50"),
+        ("$1 000", "$1,000"),
+        ("$1\u00a0000.00", "$1,000"),
+        ("2\u202f500,75 EUR", "2,500.75 EUR"),
+        ("1 001 dollars", "$1,001"),
+    ],
+)
+def test_separators_in_an_amount_do_not_split_it_into_two_values(old: str, new: str) -> None:
+    assert not compare(f"The fee is {old}.", f"The fee is {new}.").substantive
+
+
+def test_a_price_change_after_a_thousands_separator_keeps_its_cents() -> None:
+    [change] = compare("The fee is €1.234,56.", "The fee is €1.234,57.").substantive
+    assert change.kind == "amount"
+    assert change.direction == "increased"
+    assert (change.old_value, change.new_value) == ("€1,234.56", "€1,234.57")
+    assert (change.old_text, change.new_text) == ("€1.234,56", "€1.234,57")
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Total: -$20", "Total: $20"),
+        ("It costs \u2212€50.", "It costs €50."),
+        ("Rent: £150", "Rent: €150"),
+        ("Rate: -5%", "Rate: 5%"),
+        ("Maximum: <10", "Maximum: >10"),
+        ("Retainer: 5%", "Retainer: $5"),
+    ],
+)
+def test_a_heading_can_differ_only_by_an_operative_sign(old: str, new: str) -> None:
+    assert compare(old, new).substantive
+
+
+def test_heading_punctuation_alone_still_does_not_change_the_deal() -> None:
+    assert not compare("COST OF GOODS", "Cost of Goods.").changes
+    assert not compare("Total: €100", "Total: €100.").substantive
+
+
+@pytest.mark.parametrize(
+    ("before", "after"), [("5%", "$5"), ("20", "20%"), ("£30", "30"), ("30 days", "30%")]
+)
+def test_changing_the_unit_does_not_say_that_the_amount_went_up_or_down(
+    before: str, after: str
+) -> None:
+    template = "The retainer is {}."
+    [change] = compare(template.format(before), template.format(after)).substantive
+    assert change.kind == "unit"
+    assert change.direction == "changed"
+    assert change.rule == "value.unit"
+    assert change.explained
+    assert not change.effects
+    assert (change.old_text, change.new_text) == (before, after)
+    assert (change.old_value, change.new_value) == (before, after)
+    assert before in change.summary
+    assert after in change.summary

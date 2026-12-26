@@ -26,6 +26,12 @@ Every change has positions in both texts, in code points. `old` or `new` is `Non
 
 Use `old_facts` and `new_facts` to supply results from `extract()`. The comparator checks the text of each result against its version. With individual facts it can only check that each quotation still matches at the given positions. A mismatch raises `ValueError`, since a price from the wrong version could hide a change.
 
+### Amounts, units and dates
+
+The comparator keeps the digits of a price even if the caller has lowered Python's decimal precision. It recognises attached minus signs on amounts and percentages, including `-$100` and `$-100`. An adjacent currency helps it read groups such as `€1.234,56` and `1 000 USD`. Ambiguous punctuation still needs review.
+
+A change from 5% to $5 is a `unit` change with direction `changed`. Neither value is treated as larger. A date labelled “Effective Date” counts as a contract date. A separate “Last updated” line is a revision stamp.
+
 ## What matters most, and to whom
 
 ```python

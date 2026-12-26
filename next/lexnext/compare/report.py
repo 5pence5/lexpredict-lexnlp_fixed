@@ -14,6 +14,7 @@ from lexnext.markdown import plain
 
 _TITLES = {
     "amount": "Money",
+    "unit": "Unit of value",
     "percent": "Percentage",
     "number": "Number",
     "duration": "Time period",

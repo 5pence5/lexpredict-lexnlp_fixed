@@ -362,11 +362,31 @@ def _wording(
     refs = {id(t) for t in (*old, *new) if t.kind == "reference"}
     old = [t for t in old if id(t) not in refs]
     new = [t for t in new if id(t) not in refs]
+    if len(old) == len(new) == 1 and old[0].kind != new[0].kind:
+        before, after = old[0].value, new[0].value
+        if before is not None and after is not None:
+            return [
+                *findings,
+                Finding(
+                    "unit",
+                    "changed",
+                    True,
+                    "value.unit",
+                    old,
+                    new,
+                    show_value(before),
+                    show_value(after),
+                ),
+            ]
     a, b = _content(old), _content(new)
     # A content word on both sides did not change, only its place did.
     left, right = Counter(t.key for t in a), Counter(t.key for t in b)
     gone, came = left - right, right - left
-    marked = any(k.startswith(_MARKS) for k in (*gone, *came))
+    # "5%" and "$5" have identical letters and digits. Their signs matter
+    # even in a longer rewording where the two values could not be paired.
+    marked = any(k.startswith(_MARKS) for k in (*gone, *came)) or any(
+        t.value is not None and (t.key in gone or t.key in came) for t in (*a, *b)
+    )
     if not marked and (
         _spelled(old, setting.old_text) == _spelled(new, setting.new_text)
         or _singles(gone) == _singles(came)
