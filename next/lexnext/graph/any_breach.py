@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
-from . import breach_refs, duty_terms, late_payments
+from . import breach_refs, breach_reports, duty_terms, late_payments
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -472,6 +472,9 @@ class _Reader:
                     continue  # "is in default if" introduces the actual failure.
                 if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
                     continue
+                report = breach_reports.read(match, self.parties)
+                if report and not report.breaker:
+                    continue
                 trigger = (start + match.start(), start + match.end())
                 if self.terms.invoked((trigger[0], min(end, trigger[1] + 80))):
                     continue
@@ -480,7 +483,7 @@ class _Reader:
                 within = self.coverage((start, end), trigger)
                 if within is None:
                     continue
-                who = self.breaker((start, end), trigger)
+                who = (report and report.breaker) or self.breaker((start, end), trigger)
                 spoken = (who, end, within)
                 near = said[max(0, match.start() - _NEAR) : match.end() + _NEAR]
                 listed = opened is not None and start < opened[1] + _LIST

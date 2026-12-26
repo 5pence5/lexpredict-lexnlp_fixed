@@ -18,6 +18,7 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_reports,
     breach_topics,
     duty_terms,
     late_payments,
@@ -1037,24 +1038,13 @@ class _Builder:
                 places = shared[1]
             if places:
                 shared = (sentence, places)
-            limbs = [limb for place in places for limb in self.limbs(place)]
-            # Named failures go first, so that a catch-all does not take their links.
-            limbs.sort(key=lambda limb: bool(GENERAL_BREACH.search(self.says(limb))))
             if self.excuses(duty):
                 continue
-            shared_blame = None
-            if len(limbs) > 1:
-                shared_blame = next(
-                    (w for limb in limbs if (w := self.blame(duty, limb)).parties), None
-                )
-            for limb in limbs:
+            for limb, at_fault, missed in self.failure_parts(duty, places):
                 if claimed.get(duty.norm.id) == limb:
                     continue
-                at_fault = self.blame(duty, limb)
-                if not at_fault.parties and shared_blame:
-                    at_fault = shared_blame
                 before = len(self.g.into(duty.norm.id, "on_breach"))
-                self.link_failure(index, duty, limb, at_fault, weights)
+                self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)
                 if len(self.g.into(duty.norm.id, "on_breach")) == before:
                     loose.append((duty, limb, at_fault))
             said = self.says(duty.norm.range)
@@ -1068,6 +1058,31 @@ class _Builder:
                 loose += [(duty, c, UNKNOWN) for c in wrong]
         for remedy, place, at_fault in loose:
             self.leave_open(remedy, place, at_fault)
+
+    def failure_parts(
+        self, duty: _Duty, places: Sequence[Range]
+    ) -> Iterable[tuple[Range, Who, bool]]:
+        """Read each failure with its actor, keeping reports separate from other defaults."""
+        if not places:
+            return
+        named: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        general: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        for place in places:
+            for limb in self.limbs(place):
+                cue = GENERAL_BREACH.search(self.says(limb))
+                report = breach_reports.read(cue, self.parties) if cue else None
+                if report and not report.missed:
+                    if report.breaker:
+                        general.append((limb, report.breaker, report))
+                    continue
+                group = general if cue and not report else named
+                group.append((limb, self.blame(duty, limb), report))
+        # Named failures go first, so that a catch-all does not take their links.
+        parts = named + general
+        shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
+        for limb, actor, report in parts:
+            who = shared if shared and not report and not actor.parties else actor
+            yield limb, who, bool(report and report.missed)
 
     def make_good(self, remedy: _Duty) -> None:
         """Link "any defects must be replaced" to the warranty beside it."""
@@ -1325,6 +1340,7 @@ class _Builder:
                 said = NO_FAILURE.sub(lambda m: " " * len(m[0]), original)
             if (
                 (broken := GENERAL_BREACH.search(said))
+                and not breach_reports.read(broken, self.parties)
                 and not re.search(
                     r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", original, re.I
                 )
@@ -1369,6 +1385,8 @@ class _Builder:
         place: Range,
         at_fault: Who,
         weights: Mapping[str, int],
+        *,
+        missed_report: bool,
     ) -> None:
         source = self.failure_source(remedy, place, at_fault)
         if source is None:
@@ -1383,10 +1401,13 @@ class _Builder:
             if len(groups) == 1 and not via:
                 self.fail_defined_duties(remedy, place, groups[0], omitted)
             return
-        general = bool(
-            GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
-        ) and not (
-            breach_refs.EARLIER.search(said) or (SUCH_BREACH.search(said) and len(said) < _SHORT)
+        general = (
+            not missed_report
+            and bool(GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said))
+            and not (
+                breach_refs.EARLIER.search(said)
+                or (SUCH_BREACH.search(said) and len(said) < _SHORT)
+            )
         )
         refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
         if (
