@@ -214,6 +214,26 @@ _ENDS_IN_GROUP: Final = re.compile(
 _GROUP_NEXT: Final = re.compile(rf"{_SPACE_IN_FIGURE}\d{{3}}(?!\d)")
 _STARTS_WITH_GROUP: Final = re.compile(r"\d{3}(?!\d)")
 _GROUP_BEFORE: Final = re.compile(rf"(?<!\d)\d{{1,3}}{_SPACE_IN_FIGURE}$")
+_CURRENCY_CODE: Final = r"(?:USD|EUR|GBP|AUD|CAD|NZD|CHF|JPY|HKD|SGD|INR|CNY)"
+_CODE_BEFORE: Final = re.compile(rf"\b{_CURRENCY_CODE}\s*$", re.IGNORECASE)
+_CODE_NEXT: Final = re.compile(rf"\s*{_CURRENCY_CODE}\b", re.IGNORECASE)
+_SIGN_BEFORE: Final = re.compile(r"(?:\b(?:negative|minus)\s+|\u2212\s*|(?<!\S)-\s+)$", re.I)
+_CELL_OPEN: Final = re.compile(r"[\t|] *\( *$")
+_UNIT: Final = (
+    r"(?:(?:ordinary|preferred|common|business|working|calendar|contract|fiscal)\s+)?"
+    r"(?:share|unit|user|employee|item|seat|licence|license|transaction|delivery|"
+    r"hour|hr|day|week|month|quarter|year|yr|annum)"
+)
+_RATE_NEXT: Final = re.compile(
+    rf"\s*(?:(?:/|(?:per|each|every|an?|for\s+each)\s+)\s*{_UNIT}\b"
+    r"|(?:hourly|daily|weekly|monthly|quarterly|annually|yearly|pcm)\b)",
+    re.IGNORECASE,
+)
+_RATE_END: Final = re.compile(
+    rf"(?:\d|[%\u2030]|\b(?:{_SCALE}|dollars?|euros?|pounds?|per\s?cent|percent|"
+    rf"{_CURRENCY_CODE}|per\s+{_UNIT}))$",
+    re.IGNORECASE,
+)
 _BROKEN_WORD_BEFORE: Final = re.compile(
     r"[^\W_][-\u2010\u2011][^\S\n]*\n\s*$|\bnon(?:\s|[-\u2010-\u2015])+$", re.IGNORECASE
 )
@@ -247,7 +267,13 @@ def _cuts_at_start(text: str, start: int, end: int) -> bool:
     if first.isdigit() and left == "." and (far_left in "(-" or far_left.isspace()):
         return True  # ".5"
     before = _visible(text[max(0, start - _NEARBY) : start])
-    if first.isdigit() and _is_currency(before.rstrip(" \t\u00a0")[-1:]):
+    if first.isdigit() and (
+        _is_currency(before.rstrip(" \t\u00a0")[-1:]) or _CODE_BEFORE.search(before)
+    ):
+        return True
+    if (_SIGN_BEFORE.search(before) or _CELL_OPEN.search(before)) and (
+        first.isdigit() or _is_currency(first) or _CODE_NEXT.match(text, start, end)
+    ):
         return True
     if not (first.isalnum() or first in "%\u2030"):
         return False
@@ -287,6 +313,10 @@ def _cuts_at_end(text: str, start: int, end: int) -> bool:
     if broken and _is_word(last) and broken.group(1).islower():
         return True
     tail = _visible(text[max(start, end - _NEARBY) : end])
+    if (last.isdigit() and _CODE_NEXT.match(after)) or (
+        _RATE_NEXT.match(after) and _RATE_END.search(tail)
+    ):
+        return True
     if not (last.isalnum() or last == ")"):
         return False
     if _ENDS_IN_NUMBER.search(tail) and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
