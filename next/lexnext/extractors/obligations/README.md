@@ -20,6 +20,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
+- A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
 - An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.

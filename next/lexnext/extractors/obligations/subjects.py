@@ -6,9 +6,10 @@ from __future__ import annotations
 
 from . import lexicon as lx
 from .base import TextReader
-from .people import is_adverb
+from .people import _COMPANY, is_adverb
 from .phrases import cue_at
 from .records import Draft, Subject, Trigger
+from .tokens import after_number
 
 
 class SubjectReader(TextReader):
@@ -16,7 +17,9 @@ class SubjectReader(TextReader):
 
     def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
-        lo = self._after_number(lo, t.a)
+        first = after_number(self.toks, lo, t.a)
+        if first > lo and self.toks[first].low not in _COMPANY:
+            lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
         s = self._subject_of(t, lo, prev)
         joined = s and not s.person and not t.inverted and self._low(s.b - 2) in ("and", "but")
         if s and joined and self._low(s.b - 1) in lx.PRONOUNS:  # "... has read this and it shall"
@@ -45,18 +48,6 @@ class SubjectReader(TextReader):
                 if self.people.full_phrase(s, v) == v and self._low(s - 1) not in lx.PREPOSITIONS:
                     return Subject(s, v, s, True, self._neg(s))
         return None
-
-    def _after_number(self, lo: int, end: int) -> int:
-        """Pass over the "Section 10.2" that some clauses open with."""
-        if (
-            self._low(lo) in ("section", "clause", "article", "paragraph")
-            and lo + 2 < end
-            and self.toks[lo + 1].text[0].isdigit()
-        ):
-            k = lo + 2 + (self.toks[lo + 2].text in ".:")
-            if k < end and self.toks[k].cap:
-                return k
-        return lo
 
     def _after_opening(self, t: Trigger, lo: int) -> Subject | None:
         """Read "Upon termination of this Agreement Acme shall", where a comma is missing."""
