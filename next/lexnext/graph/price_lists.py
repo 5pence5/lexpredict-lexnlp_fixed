@@ -29,16 +29,26 @@ _RATE_LABEL: Final = re.compile(
     r"(?:\([a-z\d]{1,5}\)\s*)?[\w\u2019'/& -]{1,65}[:\-\u2013\u2014]?", re.I
 )
 _ROW_START: Final = re.compile(r"\s*(?:(?:\([a-z\d]{1,5}\)|\d{1,2}[.)]|-)\s*)?", re.I)
+_NEXT_ROW: Final = re.compile(r"(?:\s*and\b)?" + _ROW_START.pattern, re.I)
+_ALTERNATIVE: Final = re.compile(r"\s*(?:or|whichever|instead|alternatively)\b", re.I)
 _PAIR: Final = re.compile(r"\s*(?:(?:deposit|instal{1,2}ment)\s*)?\(\s*", re.I)
 _WHEN: Final = re.compile(
     r"\s*\)\s*(?:(?:to\s+be\s+paid|payable|due)\s+)?"
     r"(?:at|on|upon|within|after|before|by)\s+",
     re.I,
 )
+_CLOSE: Final = re.compile(r"\s*\)")
+_DUE: Final = re.compile(
+    r"\s*(?:(?:to\s+be\s+paid|payable|due)\s+)?"
+    r"(?P<cue>on\s+or\s+(?:before|after)|not?\s+(?:later|earlier)\s+than"
+    r"|at|on|upon|within|after|before|by)\s+",
+    re.I,
+)
 _END: Final = re.compile(r"[;\n]|\.(?=\s|$)")
 _ABBREVIATION: Final = re.compile(
     r"\b(?:jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|no|art|sec|para)$", re.I
 )
+_CLOCK_DATE: Final = re.compile(r"(?<=[ap]\.m)\.\s+(?:[a-z]{2,4}\s+)?on\b", re.I)
 _TOTAL: Final = re.compile(
     r"\b(?:the\s+)?(?:(?:total|contract|aggregate)\s+)?(?:fees?|price|cost|amount|sum|total)"
     r"(?:\s+for\s+[^.:;\n]{1,55})?(?:\s+(?:shall\s+be|is|are|of)|\s*:)\s*$",
@@ -61,7 +71,7 @@ class PriceList:
     note: str
 
 
-def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> PriceList | None:
+def _lead(text: str, norm: Norm, stop: int) -> Range | None:
     """Look for a colon in the action. Never cross the next duty."""
     if norm.kind != "obligation" or not norm.action:
         return None
@@ -71,6 +81,15 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
     colon = text.find(":", start, min(end + 3, start + 128, stop))
     if colon < 0 or _NEW_ACT.search(text, verb.end(), colon):
         return None
+    return start, colon
+
+
+def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> PriceList | None:
+    """Keep the printed rates or instalment amounts beside their labels."""
+    lead = _lead(text, norm, stop)
+    if not lead:
+        return None
+    start, colon = lead
     stop = min(stop, colon + _LIMIT)
     rows = [a for _, _, a in amounts.overlapping(colon + 1, stop)]
     if len(rows) < 2 or rows[0].start < colon + 1:
@@ -153,12 +172,16 @@ def _check(entries: list[Amount], total: Amount | None) -> str:
 def _row_end(text: str, value: Amount, stop: int) -> int | None:
     """Include the event in the price quotation, including a date or clause number."""
     when = _WHEN.match(text, value.end, stop)
-    if not when:
-        return None
-    start = when.end()
+    return _event_end(text, when.end(), stop) if when else None
+
+
+def _event_end(text: str, start: int, stop: int, *, timing: bool = False) -> int | None:
     limit = min(stop, start + 120)
     for mark in _END.finditer(text, start, limit):
-        if mark[0] == "." and _ABBREVIATION.search(text, start, mark.start()):
+        if mark[0] == "." and (
+            _ABBREVIATION.search(text, start, mark.start())
+            or (timing and _CLOCK_DATE.match(text, mark.start(), limit))
+        ):
             continue
         end = mark.end()
         break
@@ -170,6 +193,48 @@ def _row_end(text: str, value: Amount, stop: int) -> int | None:
     if not re.search(r"\w", event) or re.search(r"[%$£€]", event) or _NEW_ACT.search(event):
         return None
     return end
+
+
+def payment_times(text: str, norm: Norm, figures: Within[str], stop: int) -> tuple[Range, ...]:
+    """Read the times in repeated rows even if the price itself is redacted."""
+    lead = _lead(text, norm, stop)
+    if not lead:
+        return ()
+    start, colon = lead
+    if not re.match(r"(?:pay|remit)\b", text[start:colon], re.I) or _RATES.search(
+        text, start, colon
+    ):
+        return ()
+    prev = colon + 1
+    stop = min(stop, colon + _LIMIT)
+    rows = figures.overlapping(prev, stop)
+    shape = ""
+    times: list[Range] = []
+    i = 0
+    while i < len(rows):
+        left, right, kind = rows[i]
+        lead_in = _NEXT_ROW if times else _ROW_START
+        if left < prev or not lead_in.fullmatch(text, prev, left):
+            break
+        i += 1
+        if kind == "percent" and i < len(rows) and _PAIR.fullmatch(text, right, rows[i][0]):
+            # "25% ($250) upon delivery" gives one time, not two.
+            if rows[i][2] != "money" or not (close := _CLOSE.match(text, rows[i][1], stop)):
+                return ()
+            right, kind = close.end(), "pair"
+            i += 1
+        if shape and shape != kind:
+            return ()
+        shape = kind
+        when = _DUE.match(text, right, stop)
+        if not when or not (end := _event_end(text, when.end(), stop, timing=True)):
+            return ()
+        if _ALTERNATIVE.match(text, end, stop):
+            return ()
+        begin = when.start("cue")
+        times.append((begin, begin + len(text[begin:end].rstrip(" \t\r\n.;"))))
+        prev = end
+    return tuple(times) if len(times) >= 2 else ()
 
 
 def _instalments(

@@ -39,6 +39,7 @@ from .facts import (
 )
 from .fit import is_time_of_term
 from .intervals import Within
+from .price_lists import payment_times
 from .timing import (
     CHECK_CLOCK,
     CLOCK,
@@ -607,8 +608,17 @@ class _Reader:
                 )
 
     def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
-        """Add "from the Start Date" to a duty's timing, when the term is defined as a time."""
-        joined = joined_actions(norms) if uses else {}
+        """Keep times supplied by a definition or an explicit payment schedule."""
+        figures = None
+        starts = []
+        if ":" in self.text and (len(self.of("money")) >= 2 or len(self.of("percent")) >= 2):
+            figures = Within(
+                (item.start, item.end, kind)
+                for kind in ("money", "percent")
+                for item in self.of(kind)
+            )
+            starts = sorted(n.start for n in norms)
+        joined = joined_actions(norms) if uses or figures else {}
         for norm in norms:
             extra = []
             for use in _inside(uses, joined.get(norm.id, norm.range)):
@@ -619,6 +629,15 @@ class _Reader:
                 cue = _DATE_CUE.search(self.text, max(norm.start, use[0] - 40), use[0])
                 if cue:
                     extra.append((cue.start(), use[1]))
+            if figures and norm.id not in joined:
+                after = bisect_right(starts, norm.start)
+                stop = starts[after] if after < len(starts) else len(self.text)
+                for due in payment_times(self.text, norm, figures, stop):
+                    # "Upon completion" can be the precise condition and
+                    # payment event. A date inside a longer condition cannot.
+                    conditions = [c for c in norm.conditions if c != due]
+                    if not _touches(due, [*norm.timing, *conditions, *norm.exceptions, *extra]):
+                        extra.append(due)
             timing = tuple(self.day_phrase(*p) for p in (*norm.timing, *extra))
             yield replace(norm, timing=timing) if timing != norm.timing else norm
 
