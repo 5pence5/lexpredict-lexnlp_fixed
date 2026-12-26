@@ -23,7 +23,7 @@ from math import log
 from typing import Final
 
 from . import breach_refs, duty_terms
-from .any_breach import GIVES_REMEDY, can_fail, folded, sentences
+from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
 from .who import UNKNOWN, Parties, Who
@@ -385,7 +385,10 @@ def read_named(
             continue
         said = facts.text[start:end]
         taken: list[Range] = []
-        for one in _Reader.failures(said):
+        failures = _Reader.failures(said)
+        if failures and default_only(said):
+            continue
+        for one in failures:
             if any(a < one.end and one.start < b for a, b in taken):
                 continue
             if _Reader.turned_down(one, said):
@@ -516,6 +519,8 @@ class _Reader:
     @staticmethod
     def turned_down(one: _Failure, said: str) -> bool:
         """Whether a sentence gives no remedy for a failure it speaks of."""
+        if breach_refs.ALL_PROVISIONS.match(said, one.start):
+            return True
         rest = said[: one.start] + " " + said[one.end :]
         near = said[max(0, one.start - 200) : one.end + 260]
         if _DENIES.search(near) or not _GIVES.search(rest) or _MEANS.search(said[: one.start]):

@@ -101,6 +101,8 @@ picker.choose("Who has to pay?", most=3)
 
 Each pick has the literal words (`text`, `start`, `end`), what was found in them (`says`, such as "duty of The Buyer; time limit: within 30 days of receipt", or "left blank in this contract"), the clause number, the kind and a score.
 
+The clause number identifies the sentence or list item that matched. The quote can also include its heading and surrounding sentences.
+
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
 - For anything else it combines clause search with the subject of the question and returns whole paragraphs.
 - For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same action. A name and its role work alike. An ambiguous actor returns no picks. Missing facts or links can hide a duty.

@@ -6,5 +6,6 @@
 - **Joined promises and recurrence** patterns added on 2026-12-26 were written for this project under the MIT licence. Development examples guided the review.
 - **Template field** checks in `base.py` were written here on 2026-12-26 under the MIT licence. They use bracket positions and Unicode currency symbols from Python's standard library.
 - **Entitlement and notice recipients** in `triggers.py`, `engine.py` and `phrases.py` were written here on 2026-12-26 under the MIT licence. The checks use original examples and the development passages.
+- **Recipients of payments and disclosures** in `engine.py` use original word lists written here on 2026-12-26 under the MIT licence. They were checked on the same development material.
 
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.

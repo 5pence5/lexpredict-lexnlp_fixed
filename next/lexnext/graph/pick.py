@@ -18,16 +18,17 @@ from __future__ import annotations
 
 import math
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cached_property
+from itertools import pairwise
 from typing import Final, final
 
 from lexnext import ExtractionResult
 from lexnext.core.model import Extraction, Span
-from lexnext.extractors.terms import analyze
+from lexnext.extractors.terms import Clause, analyze
 from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
@@ -719,9 +720,11 @@ def _stems(text: str) -> list[str]:
 def _read(result: ExtractionResult) -> list[_Sentence]:
     text = result.document.text
     analysis = analyze(result.document)
-    pieces = place(text, analysis, cut(text, analysis))
+    positions = [clause.start for clause in analysis.clauses]
+    siblings = {b.start for a, b in pairwise(analysis.clauses) if a.parent == b.parent}
+    spans = _separate(cut(text, analysis), result, analysis.clauses, positions)
+    pieces = place(text, analysis, spans)
     labels = {clause.id: clause.full for clause in analysis.clauses}
-    numbered = sorted((clause.start, clause.full) for clause in analysis.clauses)
     opens = {
         p.span.start
         for p, q in zip(pieces, (None, *pieces), strict=False)
@@ -731,7 +734,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     out: list[_Sentence] = []
     for number, piece in enumerate(pieces):
         title = frozenset((*_stems(piece.path), *terms(piece.path)))
-        for span in _split(text, piece.span):
+        for span in _split(text, piece.span, siblings):
             words = text[span.start : span.end]
             if len(_LETTERS.findall(words)) < 2:  # page numbers, rules and empty lines
                 continue
@@ -742,7 +745,8 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
                     plain=" ".join(words.split()),
                     piece=number,
                     path=piece.path,
-                    clause=_after_heading(numbered, span) or labels.get(piece.clause or ""),
+                    clause=_citation(analysis.clauses, positions, span)
+                    or labels.get(piece.clause or ""),
                     words=frozenset((*_stems(words), *terms(words))),
                     title=title,
                     facts=[],
@@ -768,19 +772,60 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     return out
 
 
-def _after_heading(numbered: Sequence[tuple[int, str]], span: Span) -> str | None:
-    """Return the sub-clause that starts right after a heading, as in "7. Term 7.1 This ..."."""
-    first = bisect_right(numbered, (span.start, "\uffff"))
-    for start, label in numbered[first : first + 1]:
-        if start < min(span.end, span.start + _HEADING):
-            return label
-    return None
+def _separate(
+    spans: list[Span],
+    result: ExtractionResult,
+    clauses: Sequence[Clause],
+    positions: Sequence[int],
+) -> list[Span]:
+    """Separate short independent provisions joined for word search."""
+    # Search groups a label or heading with what follows it. A whole duty
+    # such as "1.1 Orla shall sign." can be just as short as a heading.
+    duties = sorted(f.start for f in result if f.kind in ALL_KINDS)
+    if not duties or len(clauses) < 2:
+        return spans
+    text = result.document.text
+    out = []
+    for span in spans:
+        start = span.start
+        first = max(1, bisect_right(positions, start))
+        for i in range(first, bisect_left(positions, span.end)):
+            left, right = clauses[i - 1], clauses[i]
+            if left.start < start or left.end > right.start:
+                continue
+            # A duty with its own opening in the next provision starts a
+            # new passage. Items sharing an earlier trigger stay together.
+            act = bisect_left(duties, right.start)
+            if (
+                act < len(duties)
+                and duties[act] < min(span.end, right.end)
+                and not text[left.end : right.start].strip()
+            ):
+                out.append(Span(start, left.end))
+                start = right.start
+        out.append(span if start == span.start else Span(start, span.end))
+    return out
 
 
-def _split(text: str, span: Span) -> Iterable[Span]:
+def _citation(clauses: Sequence[Clause], positions: Sequence[int], span: Span) -> str | None:
+    """Cite the numbered provision even when its heading shares the search passage."""
+    after = bisect_right(positions, span.start)
+    here = clauses[after - 1] if after and span.start < clauses[after - 1].end else None
+    # A heading can precede a chain of labels, as in "1. Title 1.1 (a)".
+    # Once inside it, follow children only. Stop at a neighbouring provision.
+    while after < len(clauses) and positions[after] < min(span.end, span.start + _HEADING):
+        child = clauses[after]
+        if here and here.start >= span.start and child.parent != here.id:
+            break
+        here = child
+        after += 1
+    return here.full if here else None
+
+
+def _split(text: str, span: Span, siblings: set[int]) -> Iterable[Span]:
     start = span.start
     for match in _STOPS.finditer(text, span.start, span.end):
-        closed = "\n" in match[0] and text[match.start() - 1] in ".;"
+        closed = "\n" in match[0] and (text[match.start() - 1] in ".;" or match.end() in siblings)
         if match.start() - start < (8 if closed else 30) or _ABBREVIATED.search(
             text, start, match.start()
         ):

@@ -27,6 +27,26 @@ SAYING = lx.word_set("""
     covenants
 """)
 
+_SUMS = lx.word_set(
+    "sum sums amount amounts payment payments fee fees money monies funds balance balances "
+    "debt debts rent interest royalty royalties commission commissions charges"
+)
+_SUM_WORDS = lx.word_set(
+    "the a an all any each such every full whole outstanding undisputed unpaid overdue accrued "
+    "uncontested remaining principal gross net applicable"
+)
+_NOT_MADE_AVAILABLE = lx.word_set(
+    "already that which also being made make not is are use reference warranty warranties "
+    "representation representations guarantee whether efforts regarding sure"
+)
+_INDIRECT = lx.word_set(
+    "belonging owned licensed relating pertaining related acceptable similar subject according "
+    "relevant proprietary limited applicable pursuant equivalent"
+)
+_CLAIMS = lx.word_set(
+    "claim claims loss losses demand demands action actions liability liabilities"
+)
+
 DANGLING = (
     lx.DETERMINERS | lx.PREPOSITIONS | lx.CONJ | {"no", "its", "§", "§§", "("}
 ) - lx.word_set("""
@@ -735,7 +755,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
     def _counter_end(self, k: int, end: int) -> int | None:
         """Return the end of a possible counterparty starting here."""
         toks, t = self.toks, self.toks[k]
-        if t.low in {"that", "engineer", "it", "they", "each", "you"} | lx.NEG_DETERMINERS:
+        if t.low in {"that", "engineer", "it", "they", "you"} | lx.NEG_DETERMINERS:
+            return None
+        if t.low == "each" and (k + 1 >= end or self._low(k + 1) not in lx.PERSON_NOUNS):
             return None
         if t.low in lx.MONTHS:
             return None
@@ -755,6 +777,32 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             return None
         return self._more_people(e, end) if toks[e - 1].low in lx.PERSON_NOUNS else e
 
+    def _directed_to(self, verb: int, k: int, found: int) -> bool:
+        """Check what 'to' introduces before treating a name as the recipient."""
+        word = self._low(k - 2)
+        if word in _INDIRECT:
+            return False
+        if word in ("due", "owed"):
+            # "Pay the sums due to X", unlike "report the sums due to X"
+            # or "pay Y an amount due to X".
+            return (
+                found < 0
+                and self._low(verb) in ("pay", "remit", "repay", "paid", "remitted", "repaid")
+                and 4 <= k - verb <= 10
+                and self._low(k - 3) in _SUMS
+                and all(t.low in _SUM_WORDS for t in self.toks[verb + 1 : k - 3])
+            )
+        if word in ("available", "accessible"):
+            # "Make records available to X", unlike "destroy records available to X".
+            if k - 3 > verb and self._low(k - 3) in ("make", "made"):
+                return self._low(k - 4) in ("and", "or", "to")
+            return (
+                self._low(verb) in ("make", "made")
+                and k - verb <= 12
+                and all(t.low not in _NOT_MADE_AVAILABLE for t in self.toks[verb + 1 : k - 2])
+            )
+        return True
+
     def _counterparties(self, verb: int, end: int, bearer: Span | None) -> list[Span]:
         toks = self.toks
         out: list[Span] = []
@@ -762,45 +810,54 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         k = verb + 1
         while k < min(end, verb + 60):
             t = toks[k]
+            before, prior = toks[k - 1].low, self._low(k - 2)
             direct = (
                 (k == verb + 1 and toks[verb].low not in lx.NOT_DIRECT)
-                or (k == found + 1 and toks[k - 1].low in ("and", "or", ","))
-                or toks[k - 1].low in lx.GERUNDS
+                or (k == found + 1 and before in ("and", "or", ","))
+                or (k == found + 2 and prior == "," and before == "and")
+                or before in lx.GERUNDS
                 or (
-                    toks[k - 1].low in lx.ACTION_VERBS
-                    and toks[k - 1].low
-                    not in ("order", "name", "record", "report", "support", "act")
-                    and toks[k - 1].low not in lx.NOT_DIRECT
+                    before in ("bind", "represent", "obligate", "compensate")
+                    and prior in ("and", "or", "nor", "and/or", "otherwise", "to", ",")
+                )
+                or (
+                    before in lx.ACTION_VERBS
+                    and before not in ("order", "name", "record", "report", "support", "act")
+                    and before not in lx.NOT_DIRECT
                 )
             )
-            if toks[k - 2].low in (
-                "belonging",
-                "owned",
-                "licensed",
-                "due",
-                "relating",
-                "pertaining",
-                "related",
-                "available",
-                "acceptable",
-                "owed",
-                "similar",
-                "subject",
-                "according",
-            ):
-                k += 1
-                continue
             if (
                 direct
-                or toks[k - 1].low in ("to", "against", "with", "upon", "harmless")
-                or (toks[k - 1].low == "of" and toks[k - 2].low in ("benefit", "behalf"))
-                or (toks[k - 1].low == "for" and self._for_whom(verb))
+                or (before == "to" and self._directed_to(verb, k, found))
+                or before in ("against", "with", "upon", "harmless")
+                or (before == "of" and prior in ("benefit", "behalf"))
+                or (before == "for" and self._for_whom(verb))
             ) and t.word:
                 if t.low == "each" and self._low(k + 1) == "other":
                     out.append(self._span(k, k + 2))
                     found = k = k + 2
                     continue
                 if e := self._counter_end(k, end):
+                    after = self._low(e) if e < end else ""
+                    if (
+                        (before == "against" and after in _CLAIMS)
+                        or (k == found + 2 and prior == "," and after in lx.MODALS)
+                        or (
+                            self._low(e - 1) in ("administration", "service", "processing")
+                            and after in ("fee", "fees", "charge", "charges")
+                        )
+                        or (
+                            before == "to"
+                            and prior in ("due", "owed")
+                            and (
+                                after.endswith("ing")
+                                or after in lx.BE_FORMS | lx.MODALS
+                                or after in ("has", "have", "failure", "breach", "default", "delay")
+                            )
+                        )
+                    ):
+                        k = e
+                        continue
                     s = self._span(k, e)
                     known = [bearer, *out] if bearer else out
                     if all(s.text.lower() != o.text.lower() for o in known):
