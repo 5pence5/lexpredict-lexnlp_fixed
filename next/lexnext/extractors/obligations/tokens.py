@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 
 from lexnext.scanning import Scanner
@@ -428,33 +429,54 @@ class Item:
     depth: int
 
 
+def _after_list(toks: list[Token], i: int, b: int) -> bool:
+    """Find an independent numbered duty after a complete list sentence."""
+    if "\n" not in toks[i].gap or i + 1 >= b or not ends_sentence(toks, i):
+        return False
+    who = i + 1
+    if toks[who].low in lx.PREPOSITIONS | lx.SUBORDINATORS:
+        for j in range(who + 1, min(b, who + 16)):
+            if toks[j].text == ",":
+                who = j + 1
+                break
+            if toks[j].label or toks[j].text in ".;:":
+                return False
+    if who < b and toks[who].low == "the" and not toks[who].cap:
+        who += 1
+    return who < b and _with_modal(toks, who)
+
+
 def items(toks: list[Token], a: int, b: int) -> list[Item]:
     """Labelled items in one block, nested by label style."""
     out: list[Item] = []
-    stack: list[tuple[str, int, str]] = []  # style, group, last label
+    stack: list[str] = []
+    active: dict[str, list[Item]] = defaultdict(list)
     groups = 0
     for i in range(a, b):
         lab = toks[i].label
         if not lab:
             continue
-        style = label_style(lab, next((s[2] for s in reversed(stack) if s[0] == "a"), None))
-        styles = [s[0] for s in stack]
+        letters = active["a"]
+        style = label_style(lab, toks[letters[-1].start].label if letters else None)
+        previous = active[style][-1] if active[style] else None
         first = lab.lower() in ("a", "i", "1") or lab.endswith(".1")
-        if style in styles and not (first and styles[-1] != style):
-            while stack[-1][0] != style:
-                stack.pop()
-            if first:
-                groups += 1
-                stack[-1] = (style, groups, lab)
-            else:
-                stack[-1] = (style, stack[-1][1], lab)
-        else:
+        depth = len(stack) + 1
+        if previous and (not first or stack[-1] == style):
+            depth = previous.depth
+        elif stack and not previous and _after_list(toks, i, b):
+            # "(b) return the goods. (2) The Seller shall pay" starts a new
+            # clause even when the earlier "(1)" is in a different sentence.
+            depth = 1
+        if previous is None or first:
             groups += 1
-            stack.append((style, groups, lab))
-        out.append(Item(i, b, stack[-1][1], len(stack)))
-    for k, it in enumerate(out):
-        for nx in out[k + 1 :]:
-            if nx.depth <= it.depth:
-                it.end = nx.start
-                break
+            group = groups
+        else:
+            group = previous.group
+        # The next label at this depth or higher closes each open item once.
+        while len(stack) >= depth:
+            active[stack.pop()].pop().end = i
+        item = Item(i, b, group, depth)
+        out.append(item)
+        stack.append(style)
+        active[style].append(item)
     return out
