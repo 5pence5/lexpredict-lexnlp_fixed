@@ -68,25 +68,33 @@ def _limit(limit: int) -> int:
     return max(1, min(limit, MOST))
 
 
-def _event_day(words: str) -> date:
+def _day(words: str, what: str) -> date:
     """Keep an event's clock time when supplied, for counting hours."""
     try:
         return datetime.fromisoformat(words) if "T" in words else date.fromisoformat(words)
     except (TypeError, ValueError):
         raise RefusedError(
-            "events need dates such as 2026-05-31 or timestamps such as 2026-05-31T14:30"
+            f"{what} needs a date such as 2026-05-31 or timestamp such as 2026-05-31T14:30"
         ) from None
 
 
-def _day(words: str, what: str, *, canonical: bool = False) -> date:
-    """Require a calendar day for a window or cutoff, with no clock or UTC offset."""
+def _window_day(words: str, what: str) -> date:
+    """Use local days for the window, even when a caller includes the time."""
+    day = _day(words, what)
+    return day.date() if isinstance(day, datetime) else day
+
+
+def _cutoff(words: str) -> date | None:
+    """Require one unambiguous calendar day for the fixed due_by filter."""
+    if words == "":
+        return None
     try:
         day = date.fromisoformat(words)
     except (TypeError, ValueError):
         day = None
     # fromisoformat also accepts compact dates and ISO week numbers.
-    if day is None or (canonical and day.isoformat() != words):
-        raise RefusedError(f"{what} needs a calendar date without a time (YYYY-MM-DD)")
+    if day is None or day.isoformat() != words:
+        raise RefusedError("due_by must be a calendar date in YYYY-MM-DD form")
     return day
 
 
@@ -322,17 +330,20 @@ class Toolbox:
     ) -> Item:
         """Return the contract's time limits, with a date where one can be worked out.
 
-        Use ISO dates for the inclusive window. Events may include a time after T,
-        with or without a UTC offset. Hourly limits keep the supplied offset.
+        The inclusive window uses each endpoint's local calendar day. Events may
+        include a time after T. Hourly limits keep the supplied UTC offset.
         """
-        given = {name: _event_day(day) for name, day in (events or {}).items()}
+        given = {name: _day(day, "each entry in events") for name, day in (events or {}).items()}
         if any(not isinstance(name, str) or not name.strip() for name in given):
             raise RefusedError("an event needs a name, in the words of the contract")
         if (window_start == "") != (window_end == ""):
             raise RefusedError("give both window_start and window_end")
         window = None
         if window_start != "":
-            window = (_day(window_start, "window_start"), _day(window_end, "window_end"))
+            window = (
+                _window_day(window_start, "window_start"),
+                _window_day(window_end, "window_end"),
+            )
             if not 0 <= (window[1] - window[0]).days <= 3_700:
                 raise RefusedError(
                     "window_end must be on or after window_start, at most 3,700 days later"
@@ -406,7 +417,7 @@ class Toolbox:
         length = read_length(duration, at=0) if within else None
         if within and (length is None or length[1][1] != len(duration)):
             raise RefusedError("within must be a length of time, such as 30 days")
-        cutoff = _day(due_by, "due_by", canonical=True) if due_by != "" else None
+        cutoff = _cutoff(due_by)
         with self._lock:
             c = self._shelf.get(contract)
             places = self._places(c, clause) if clause else ()

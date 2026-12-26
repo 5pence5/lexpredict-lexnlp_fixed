@@ -112,7 +112,7 @@ def test_find_duties_accepts_a_calendar_day_for_the_cutoff(tmp_path):
         assert "due_by" in refused.content[0].text
 
 
-def test_work_out_deadlines_accepts_times_only_for_events(tmp_path):
+def test_work_out_deadlines_keeps_event_times_in_a_calendar_window(tmp_path):
     text = "The Buyer shall pay within 5 hours after receipt of the invoice."
     (tmp_path / "terms.txt").write_text(text, encoding="utf-8")
     name = "work_out_deadlines"
@@ -122,7 +122,12 @@ def test_work_out_deadlines_accepts_times_only_for_events(tmp_path):
     assert not good.is_error
     (row,) = json.loads(good.content[0].text)["items"]
     assert row["date"] == "2027-07-01T04:15:00+01:00"
-    bad = call(tmp_path, name, args | {"window_start": event, "window_end": "2027-07-01"})
+    mixed = call(tmp_path, name, args | {"window_start": event, "window_end": "2027-07-01"})
+    assert not mixed.is_error
+    assert json.loads(mixed.content[0].text)["items"] == [row]
+    bad = call(
+        tmp_path, name, args | {"window_start": "2027-06-30T25:00", "window_end": "2027-07-01"}
+    )
     assert bad.is_error
     assert "window_start" in bad.content[0].text
     assert "TypeError" not in bad.content[0].text

@@ -747,7 +747,7 @@ def timeline(
         roll: What happens to due dates that are not business days. The
             contract's own clause is used when this is left out.
         window: First and last due date to list for deadlines that repeat.
-            Both endpoints must be dates without times. The
+            A datetime endpoint uses its local calendar date. The
             event may lie outside: "10 days after the end of each month" is due
             on 10 February in a window that starts on 1 February.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date
@@ -760,8 +760,9 @@ def timeline(
     if window is not None:
         if len(window) != 2:
             raise ValueError("a window needs a first day and a last day")
-        if any(not isinstance(day, date) or isinstance(day, datetime) for day in window):
-            raise TypeError("window endpoints must be calendar dates without times")
+        if any(not isinstance(day, date) for day in window):
+            raise TypeError("window endpoints must be dates or datetimes")
+        window = _local_day(window[0]), _local_day(window[1])
         if window[0] > window[1]:
             raise ValueError("the window ends before it begins")
     short = shorten(text)
@@ -811,7 +812,7 @@ def _in_window(
     first = window[0] - min(_MARGIN, window[0] - date.min)
     last = window[1] + min(_MARGIN, date.max - window[1])
     found = resolve((first, last))
-    due = [e for e in found if e.due and window[0].isoformat() <= _day(e) <= window[1].isoformat()]
+    due = [e for e in found if e.due and window[0] <= _local_day(e.due.date) <= window[1]]
     if due:
         return due
     # An uncountable event in the margin does not make the other dates in it due.
@@ -819,8 +820,11 @@ def _in_window(
     return missing or [replace(entries[0], missing=_NOT_IN_WINDOW)]
 
 
+def _local_day(day: date) -> date:
+    return day.date() if isinstance(day, datetime) else day
+
+
 def _day(entry: TimelineEntry) -> str:
     if entry.due is None:
         return ""
-    day = entry.due.date
-    return (day.date() if isinstance(day, datetime) else day).isoformat()
+    return _local_day(entry.due.date).isoformat()

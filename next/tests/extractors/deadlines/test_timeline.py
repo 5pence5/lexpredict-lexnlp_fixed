@@ -104,9 +104,16 @@ def test_hours() -> None:
         (datetime(2027, 6, 1, tzinfo=UTC), datetime(2027, 6, 30, tzinfo=UTC)),
     ],
 )
-def test_only_calendar_days_bound_a_window(text: str, bounds: tuple[date, date]) -> None:
+def test_window_uses_local_calendar_days(text: str, bounds: tuple[date, date]) -> None:
+    days = date(2027, 6, 1), date(2027, 6, 30)
+    assert timeline(text, window=bounds) == timeline(text, window=days)
+
+
+def test_invalid_window_precedes_counting() -> None:
+    with pytest.raises(ValueError, match="first day"):
+        timeline("Report on closing.", window=(date(2027, 6, 1),))
     with pytest.raises(TypeError, match="window endpoints"):
-        timeline(text, window=bounds)
+        timeline("Report on closing.", window=("2027-06-01", date(2027, 6, 1)))
 
 
 def test_timed_events_still_work_with_a_window_of_calendar_days() -> None:

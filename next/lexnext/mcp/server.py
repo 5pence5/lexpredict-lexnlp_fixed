@@ -200,10 +200,10 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         ] = None,
         clause: Clause = "",
         window_start: Annotated[
-            str, Field(description="First day for repeating limits (YYYY-MM-DD, no time).")
+            str, Field(description="First day for repeating limits. Timestamps use the local date.")
         ] = "",
         window_end: Annotated[
-            str, Field(description="Last day of that window, inclusive (YYYY-MM-DD, no time).")
+            str, Field(description="Last day, inclusive. Timestamps use the local date.")
         ] = "",
         calendar: Annotated[
             str,
