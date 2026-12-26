@@ -25,6 +25,9 @@ from lexnext.ai.quotes import (
 from lexnext.ai.reading import Mask, Passage, readable_runs
 from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
+    _UNITS,
+    _money_unit,
+    _Text,
     readings_date,
     readings_duration,
     readings_money,
@@ -449,6 +452,11 @@ def figures_agree(statement: str, evidence: str, question: str) -> bool:
     March". A sum, a difference or a converted unit does not agree. Nor does the
     same figure with another meaning: "$5" and "5 years", "$5" and "\u20ac5".
     """
+    # At the start of a value "minus $5" has one sign. In "$10 minus $5"
+    # the general number reader rightly allows it to be a subtraction.
+    statement = _UNARY_MINUS.sub(r"\1 negative ", statement)
+    evidence = _UNARY_MINUS.sub(r"\1 negative ", evidence)
+    question = _UNARY_MINUS.sub(r"\1 negative ", question)
     known = _figures(evidence) | _figures(question)
     if any(m.group(1) not in known for m in _CLAUSE_NUMBER.finditer(statement)):
         return False
@@ -463,6 +471,7 @@ def figures_agree(statement: str, evidence: str, question: str) -> bool:
                 return False
     return (
         _amounts_agree(statement, evidence, question)
+        and _terms_agree(statement, evidence, question)
         and _dates_agree(statement, evidence, question)
         and _number_words_agree(statement, evidence, question)
     )
@@ -520,6 +529,124 @@ def _amounts_agree(statement: str, evidence: str, question: str) -> bool:
         # "18 full months", or a table with the unit in its heading.
         loose = duration.count in bare and duration.unit in evidence.casefold()
         if not loose or duration.business or _OTHER_DAYS.search(evidence):
+            return False
+    return True
+
+
+_UNARY_MINUS: Final = re.compile(
+    r"(^|[:=]|\b(?:is|was|at|of|equals)\b)[^\S\n]*(?:minus|[-\u2212])[^\S\n]+(?=\S)",
+    re.IGNORECASE | re.MULTILINE,
+)
+type _Rate = tuple[str, ...]
+_BARE: Final = ""  # no unit on the figure, e.g. a table entry
+_ANY_UNIT: Final = "*"  # a claim that gives just the number
+_PERIODS: Final = {
+    "hourly": "hour",
+    "daily": "day",
+    "weekly": "week",
+    "monthly": "month",
+    "quarterly": "quarter",
+    "annual": "year",
+    "annually": "year",
+    "yearly": "year",
+    "annum": "year",
+}
+
+
+def _rate(doc: _Text, start: int, end: int) -> _Rate:
+    """Keep every denominator together, as in "$5 per user per month"."""
+    low = doc.low
+    parts: list[str] = []
+    # Bound lookahead even for repeated "per 10 users per 10 users ...".
+    while len(parts) < 8 and low[end] in {"per", "/", "a", "an", "each"}:
+        word = low[end + 1]
+        if (
+            low[end] in {"a", "an", "each"}
+            and word not in _UNITS
+            and word not in {"user", "unit", "share", "business", "calendar"}
+        ):
+            break
+        if word.isdecimal() or word in {
+            "business",
+            "calendar",
+            "working",
+            "square",
+            "preferred",
+            "common",
+        }:
+            parts.append(word)
+            end += 1
+            word = low[end + 1]
+        if not word.isalpha() or word in {"section", "clause", "article", "the", "this"}:
+            break
+        parts.append(_UNITS.get(word, _PERIODS.get(word, word)))
+        end += 2
+    if low[end] in _PERIODS:
+        parts.append(_PERIODS[low[end]])
+    # "monthly rent of $500", "an annual fee of $500".
+    if start >= 3 and low[start - 1] == "of" and low[start - 3] in _PERIODS:
+        parts.append(_PERIODS[low[start - 3]])
+    return tuple(parts)
+
+
+def _terms(text: str) -> Iterable[tuple[set[Decimal], tuple[str | None, ...], _Rate]]:
+    """Keep the number reader's alternative amounts and currencies for each mention."""
+    doc = _Text(text)
+    taken: set[int] = set()
+    for index, group in enumerate(doc.groups):
+        values = {value for item in group.items for value in item.signed()}
+        if not values:
+            continue
+        unit = _money_unit(doc, index, taken)
+        codes, end = unit or ((_BARE,), group.end)
+        if doc.low[end] in {"%", "percent", "pct"}:
+            codes, end = ("%",), end + 1
+        elif doc.low[end : end + 2] == ["per", "cent"]:
+            codes, end = ("%",), end + 2
+        elif doc.low[end] in {"bp", "bps"}:
+            codes, end = ("bp",), end + 1
+        elif doc.low[end] == "basis" and doc.low[end + 1] in {"point", "points"}:
+            codes, end = ("bp",), end + 2
+        elif doc.low[end] in _UNITS:
+            codes, end = (_UNITS[doc.low[end]],), end + 1
+        yield values, codes, _rate(doc, group.start, end)
+
+
+def _terms_agree(statement: str, evidence: str, question: str) -> bool:
+    """Do not borrow another amount's denominator or lose the sign of a bare number."""
+    known: dict[Decimal, dict[str | None, set[_Rate]]] = {}
+    rated = set()
+    for text in (evidence, question):
+        if not text:
+            continue
+        # The question supplies only figures absent from the quotes.
+        quoted = set(known)
+        for values, codes, rate in _terms(text):
+            for value in values:
+                if value in quoted or value.copy_negate() in quoted:
+                    continue
+                options = known.setdefault(value, {})
+                for code in (*codes, _ANY_UNIT):
+                    options.setdefault(code, set()).add(rate)
+                if rate:
+                    rated.add(value)
+                if "%" in codes and rate == ("year",):
+                    options["%"].add(())  # "5%" for "5% per annum"
+    for values, codes, rate in _terms(statement):
+        if values.isdisjoint(known):
+            if any(value.copy_negate() in known for value in values) or rate:
+                return False
+            continue
+        if not rate and values.isdisjoint(rated):
+            continue
+        for value in values:
+            options = known.get(value, {})
+            units = (_ANY_UNIT,) if codes == (_BARE,) else codes
+            if not any(unit in options for unit in units):
+                units = (_BARE,)
+            if any(rate in options.get(unit, ()) for unit in units):
+                break
+        else:
             return False
     return True
 
