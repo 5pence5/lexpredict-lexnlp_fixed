@@ -38,7 +38,16 @@ from .facts import (
     joined_actions,
 )
 from .fit import is_time_of_term
-from .timing import CLOCK, event_trigger, frequency_only, read_date, read_length, read_relation
+from .intervals import Within
+from .timing import (
+    CLOCK,
+    TIME_UNIT,
+    event_trigger,
+    frequency_only,
+    read_date,
+    read_length,
+    read_relation,
+)
 from .timing import UNITS as _UNITS
 from .who import _full_name, _quoted_alias
 
@@ -121,6 +130,20 @@ _INSTALMENTS: Final = re.compile(
     r"(?:on(?:\s+or\s+(?:before|prior\s+to))?|by|not?\s+later\s+than)\s+", re.I
 )
 _LAST_DATE: Final = re.compile(r"(?:\s*,\s*|\s+)and\s+", re.I)
+_PERIOD_END: Final = re.compile(
+    r"\b(?:(?:on|at)\s+or\s+(?:before|prior\s+to|by|after)"
+    r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|(?:not\s+)?prior\s+to"
+    r"|by|on|at|upon|before|after|following|until)\s+(?:the\s+)?(?:date\s+of\s+)?"
+    r"(?:end|expiry|expiration|close|last\s+day)\s+of\s+(?:(?:the|an?)\s+)?$",
+    re.I,
+)
+_PERIOD_TITLE: Final = re.compile(
+    r"\s+(?:(?:notice|cure|review|grace|waiting|payment|evaluation|initial)\s+)?(?:term|period)\b"
+    r"|(?<=s)(?=\s*(?:[,;.)]|$))",
+    re.I,
+)
+_ANOTHER_END: Final = re.compile(r"\s*,?\s*(?:or|whichever)\b", re.I)
+_BEFORE_PERIOD_END: Final = re.compile(rf"\b(?:{TIME_UNIT})s?\s+$", re.I)
 _STRICT_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
 _DAY_MODIFIER: Final = re.compile(r"\b(?:not|(?:on|at)\s+or)\s+$", re.I)
 _DATE_NOTE: Final = "The date has more than one reading. Check the day and month in the source."
@@ -642,6 +665,7 @@ class _Reader:
         ends = dict(parts)  # longest timing phrase at each start
         homes = _Ranges(n.range for n in norms)
         made = list(self.typed_limits(terms, uses, ends, homes))
+        self.period_ends(made, homes)
         self.instalments(ends, made)
         days = _Ranges(u for term in terms if term.id in dates for u in term.uses)
         taken = [d.range for d in made]
@@ -694,6 +718,64 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def period_ends(self, made: list[Deadline], homes: _Ranges) -> None:
+        """Keep the length of 'by the expiry of the 30-day period' with its deadline."""
+        index: Within[int] | None = None
+        remove = set()
+        for length in self.durations.items:
+            cue = _PERIOD_END.search(self.text, max(0, length.start - 100), length.start)
+            if not cue or not (title := _PERIOD_TITLE.match(self.text, length.end)):
+                continue
+            start, end = cue.start(), title.end()
+            if _ANOTHER_END.match(self.text, end) or _BEFORE_PERIOD_END.search(
+                self.text, max(0, start - 40), start
+            ):
+                continue
+            value, unit = _length(length.value)
+            if value is None:
+                continue
+            if index is None:
+                index = Within((d.start, d.end, i) for i, d in enumerate(made))
+            # A reader can mark the full phrase and the period inside it.
+            # Do not take a nested length from '5 days after the expiry of ...'.
+            overlap = index.overlapping(start, end)
+            outer = next((i for a, b, i in overlap if a == start and b >= end), None)
+            inner = next((i for a, b, i in overlap if a == length.start and b >= end), None)
+            if len(overlap) != (outer is not None) + (inner is not None):
+                continue
+            if outer is not None and (made[outer].date or made[outer].value is not None):
+                continue
+            if inner is not None:
+                counted = made[inner]
+                if counted.date or (counted.value, counted.unit) != (value, unit):
+                    continue
+                end = counted.end
+            if outer is None and not homes.covers((start, end)):
+                continue
+            base = outer if outer is not None else inner
+            original = made[base] if base is not None else self.plain((start, end), length)
+            trigger = original.trigger
+            if inner is not None and made[inner].trigger:
+                trigger = made[inner].trigger
+            limit = replace(
+                original,
+                start=start,
+                end=max(original.end, end),
+                relation=read_relation(cue[0]),
+                value=value,
+                unit=unit,
+                trigger=trigger,
+                caution=self.cautions.get((length.start, length.end), original.caution),
+            )
+            if base is None:
+                made.append(limit)
+            else:
+                made[base] = limit
+                if inner is not None and outer is not None:
+                    remove.add(inner)
+        if remove:
+            made[:] = [d for i, d in enumerate(made) if i not in remove]
 
     def instalments(self, ends: dict[int, int], made: list[Deadline]) -> None:
         """Keep each date in 'by 1 May, 1 June and 1 July 2027' under the same cue."""
