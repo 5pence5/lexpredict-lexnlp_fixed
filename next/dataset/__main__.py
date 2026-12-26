@@ -162,8 +162,26 @@ def quick_page(args: argparse.Namespace) -> int:
         raise SystemExit(f"Contracts outside the selected set: {', '.join(sorted(outside))}")
     files = {name: _contract(name) for name in args.ids or names}
     first = _questions(args.first, files, set(sources)) if args.first else {}
+    if args.disputed:
+        # Keep related claims together in source order. The checker's reason
+        # stays folded until the reviewer asks for it.
+        for name, (data, _) in files.items():
+            pending = [
+                (records.main_span(layer, r)["start"], r["id"])
+                for layer in records.LAYERS
+                if layer != "clauses"
+                for r in data[layer]
+                if "disputed" in r and not r.get("checked")
+            ]
+            for _, record in sorted(pending):
+                first[name, record] = ""
+        if not first:
+            raise SystemExit("No disputed labels left to check in this selection.")
+    sample = args.random
+    if sample is None:
+        sample = 0 if args.disputed else 20
     try:
-        html = quick.page(files, args.doubtful, args.random, first)
+        html = quick.page(files, args.doubtful, sample, first)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     args.out.write_text(html)
@@ -235,11 +253,13 @@ def main() -> int:
     command.add_argument("out", type=Path)
     command.add_argument("ids", nargs="*")
     command.add_argument("--split", choices=("dev", "test"), help="only read contracts from this split")
-    command.add_argument(
+    selection = command.add_mutually_exclusive_group()
+    selection.add_argument(
         "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
     )
-    command.add_argument("--doubtful", type=int, default=20)
-    command.add_argument("--random", type=int, default=20)
+    selection.add_argument("--disputed", action="store_true", help="all unchecked disputes in contract order")
+    command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
+    command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")

@@ -526,6 +526,29 @@ def test_quick_reads_only_selected_contracts_and_reports_stale_questions(
     assert [(c["file"], c["record"], c["ask"]) for c in cards] == [("demo", "p1", "Who signs?"), ("demo", "n2", "")]
 
 
+def test_disputed_queue_has_no_random_fill_or_checked_items(
+    labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(texts, "sources", lambda: {"demo": {"split": "dev"}, "other": {"split": "test"}})
+    monkeypatch.setattr(store, "labels", {"demo": labels}.__getitem__)
+    monkeypatch.setattr(store, "text", {"demo": TEXT}.__getitem__)
+    out = tmp_path / "queue.html"
+    args = ["dataset", "quick", str(out), "--split", "dev", "--disputed"]
+    monkeypatch.setattr(sys, "argv", args)
+    for norm in labels["norms"][:2]:
+        norm["disputed"] = "The claim is ambiguous."
+    checked = {"by": "Reviewer", "on": "2026-12-26"}
+    labels["norms"][0]["checked"] = checked
+    assert commands.main() == 0
+    page = out.read_text()
+    cards, _ = json.JSONDecoder().raw_decode(page.split("const cards = ", 1)[1])
+    assert [(c["file"], c["record"], c["ask"]) for c in cards] == [("demo", "n2", "")]
+    labels["norms"][1]["checked"] = checked
+    with pytest.raises(SystemExit, match="No disputed labels left"):
+        commands.main()
+    assert out.read_text() == page
+
+
 @pytest.mark.parametrize(
     ("args", "questions", "problem"),
     [
