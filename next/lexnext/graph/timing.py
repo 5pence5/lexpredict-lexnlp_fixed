@@ -192,7 +192,7 @@ _REFERENCE: Final = re.compile(
 )
 _ON_EVENT: Final = re.compile(
     r"(?:the\s+|each\s+)?(?:receipt|delivery|completion|execution|shipment|payment|signature"
-    r"|demand|time\s+(?:of|when))\b",
+    r"|signing|acceptance|approval|commencement|launch|termination|demand|time\s+(?:of|when))\b",
     re.I,
 )
 _NAMED_PERIOD: Final = re.compile(
