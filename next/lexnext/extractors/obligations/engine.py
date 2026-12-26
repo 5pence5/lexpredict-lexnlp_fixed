@@ -219,11 +219,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 clause=s.clause if s else t.a,
             )
         elif t.grantee:
+            if t.rule == "entitle":
+                if s is None or s.relative or (s.negative and t.negative):
+                    return None
+                if s.negative:
+                    t.kind = "prohibition"  # "Neither provision shall entitle the Seller ..."
             grantor = (s.a, s.b) if s and s.person else None
             d = Draft(
                 t,
                 s,
-                "right",
+                t.kind,
                 t.act,
                 0,
                 [],
@@ -427,6 +432,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 return k
             if tok.low == "failing" and self._low(k + 1) in ("which", "that"):
                 return k
+            if (
+                t.rule == "entitle"
+                and t.kind == "prohibition"
+                and not t.negative
+                and not depth
+                and tok.low in ("and/or", "nor", "or")
+                and self._low(k + 1) in ("prevent", "preclude", "prohibit", "restrict")
+                and any(self._low(j) == "from" for j in range(k + 3, min(end, k + 12)))
+            ):
+                return k  # "Neither provision shall entitle A to act nor prevent B from ..."
             if tok.label or tok.text == ":":
                 listing = True
             depth += (tok.text == "(") - (tok.text == ")")
