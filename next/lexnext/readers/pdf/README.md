@@ -58,9 +58,9 @@ from lexnext.readers.pdf import LocalModel, SecondOpinion, read_pdf
 doc = read_pdf("fax.pdf", engine=SecondOpinion(LocalModel("http://127.0.0.1:8080")))
 ```
 
-- **It never adds a word** where the usual engine saw none, and a number that looks nothing like what the engine saw is not taken over.
+- **Word boundaries.** The second reader can fix spacing. It cannot merge over an unmatched word or borrow a word from another line.
 - **Where both agree**, a word counts as sure: 0.2% of 11,600 such words were wrong.
-- **Where they differ**, the better reading is taken. The other one is in the attribute `other_reading` of the word's origin. A number whose digits differ is always marked as doubtful.
+- **Where they differ**, check `other_reading` on the word's origin. The reader keeps the first version for changes such as losing a negation, a minus sign, a percentage mark or a decimal point. Losing or gaining a digit also keeps the first reading, except for a leading `5` that looks like a dollar sign. Both digit and currency disagreements are marked as doubtful. A real correction can be missed, so check disputed amounts and clause numbers on the page.
 
 The share of amounts, dates and percentages that came out right, and in brackets how many wrong ones were in the text **without a mark**:
 
