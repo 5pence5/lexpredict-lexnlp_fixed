@@ -398,8 +398,8 @@ def read_named(
             if found:
                 place = (start + one.start, start + one.end)
                 terms = terms or duty_terms.Index(facts)
-                if terms.due_by(place, end):
-                    continue  # The definition supplies the missing payment reference.
+                if terms.due_by(place, end) or terms.invoked(place):
+                    continue  # The definition supplies the clause to check.
                 omitted = breach_refs.nearby(facts, (start, end), place)
                 if omitted is None:
                     continue

@@ -1004,7 +1004,11 @@ class _Builder:
         A defined event, such as an Event of Default, becomes the failures its
         clause lists.
         """
-        if self.event_source(place) or self.duty_terms.deadlines(place):
+        if (
+            self.event_source(place)
+            or self.duty_terms.deadlines(place)
+            or self.duty_terms.invoked(place)
+        ):
             return [place]
         listed = self.listed_events(place)
         if listed:
@@ -1182,6 +1186,10 @@ class _Builder:
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
         if omitted is None or self.elsewhere(said):
             return
+        if groups := self.duty_terms.invoked(place):
+            if len(groups) == 1 and not via:
+                self.fail_defined_duties(remedy, place, groups[0], omitted)
+            return
         general = bool(
             GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
         ) and not (
@@ -1268,6 +1276,60 @@ class _Builder:
                     0.8,
                     certain=sure and bool(duty.who.parties),
                 )
+
+    def fail_defined_duties(
+        self,
+        remedy: _Duty,
+        place: Range,
+        mention: tuple[int, int, Term],
+        omitted: breach_refs.Exclusions,
+    ) -> None:
+        """Read a breach of a named set of clauses without expanding to the agreement."""
+        a, b, term = mention
+        trigger = self.duty_terms.failure(place, (a, b))
+        if trigger is None or self.gives_chance(remedy):
+            return
+        if not remedy.norm.conditions and not ACTS_ON_BREACH.search(
+            self.says(remedy.norm.action or remedy.norm.range)
+        ):
+            return
+        refs = self.refs_in(*term.range)
+        if not refs or any(not r.targets for r in refs):
+            return
+        named = {t for r in refs for t in r.targets}
+        labels = duty_terms.labels(self.text, term, len(named))
+        if len(named) != len(labels) or {self.clauses[t].label for t in named} != labels:
+            return
+        if place in remedy.norm.conditions:
+            trigger = place  # Preserve an explicit "by Pike" and any printed exceptions.
+        actor = self.blame(remedy, trigger)
+        if (
+            not actor.parties
+            and remedy.norm.kind in {"right", "permission"}
+            and len(remedy.who.parties) == 1
+        ):
+            actor = self.parties.other_than([remedy.who])
+        able = self.able_to_fail(remedy, place, actor)
+        causes = {
+            d: r
+            for r in refs
+            for d in self.duties_under(r.targets)
+            if d in able and not omitted.excludes(d.norm.action or d.norm.range)
+        }
+        scope = "clause" if len(causes) > 1 else "duty"
+        for duty, ref in causes.items():
+            self.breach(
+                duty,
+                remedy,
+                scope,
+                "defined_duties",
+                trigger,
+                0.88,
+                (a, b),
+                term.range,
+                ref.range,
+                certain=not self.states_fact(duty),
+            )
 
     def fail_by_payment_date(
         self,
