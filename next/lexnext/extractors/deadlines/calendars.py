@@ -13,10 +13,12 @@ datetime.date(2024, 12, 27)
 
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
+from calendar import isleap
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import MAXYEAR, MINYEAR, date, datetime, timedelta
-from functools import partial
+from functools import cache, partial
 from typing import Protocol
 
 __all__ = [
@@ -47,6 +49,12 @@ def _no_holidays(_year: int) -> _Entries:
     return []
 
 
+@cache
+def _working_weekdays(weekend: frozenset[int], weekday: int, leap: bool) -> tuple[int, ...]:
+    """Zero-based days of the year before holidays are taken out."""
+    return tuple(i for i in range(365 + leap) if (weekday + i) % 7 not in weekend)
+
+
 class UnknownCalendarError(LookupError):
     """No built-in calendar has the requested code."""
 
@@ -70,18 +78,27 @@ class BusinessCalendar:
     _rule: _Rule = field(default=_no_holidays, repr=False)
     known: tuple[int, int] | None = None
     """First and last year for which the holidays are known. ``None`` when there is no limit."""
+    _by_observed_year: bool = field(default=False, repr=False, kw_only=True)
     _cache: dict[int, dict[date, str]] = field(
+        default_factory=dict, init=False, repr=False, compare=False
+    )
+    _open: dict[int, tuple[int, ...]] = field(
         default_factory=dict, init=False, repr=False, compare=False
     )
 
     def __post_init__(self) -> None:
-        if not self.weekend <= frozenset(range(7)):
+        weekend = frozenset(self.weekend)
+        if any(
+            isinstance(day, bool) or not isinstance(day, int) or not 0 <= day <= 6
+            for day in weekend
+        ):
             raise ValueError(
                 f"weekend days must be integers from 0 (Monday) to 6 (Sunday), "
                 f"got {set(self.weekend)}"
             )
-        if len(self.weekend) == 7:
+        if len(weekend) == 7:
             raise ValueError("a calendar needs at least one weekday that is not a weekend day")
+        object.__setattr__(self, "weekend", weekend)
 
     def holidays(self, year: int) -> dict[date, str]:
         """Return the holidays dated in ``year``, in date order.
@@ -122,13 +139,42 @@ class BusinessCalendar:
 
         ``n == 0`` returns ``d`` unchanged, even when it is not a business day.
         """
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("the number of business days must be an integer")
         if abs(n) > _MAX_COUNT:
             raise ValueError(f"cannot count more than {_MAX_COUNT} business days")
         d = _plain_date(d)
-        step = _ONE_DAY if n > 0 else -_ONE_DAY
-        for _ in range(abs(n)):
-            d = self._roll(d, step, include_start=False)
-        return d
+        if not n:
+            return d
+        if abs(n) == 1:
+            return self._roll(d, _ONE_DAY if n > 0 else -_ONE_DAY, include_start=False)
+
+        # Skip complete years, but still check the gap between successive open
+        # days across New Year. A whole year can be closed on a custom calendar.
+        step, left, year = (1 if n > 0 else -1), abs(n), d.year
+        previous = d.toordinal()
+        while MINYEAR <= year <= MAXYEAR:
+            start = date(year, 1, 1).toordinal()
+            opened = self._open_days(year)
+            offset = previous - start
+            if step > 0:
+                first = bisect_right(opened, offset)
+                available = len(opened) - first
+            else:
+                first = bisect_left(opened, offset) - 1
+                available = first + 1
+            if available:
+                if abs(start + opened[first] - previous) > _MAX_CLOSED_RUN:
+                    raise self._closed(date.fromordinal(previous))
+                if left <= available:
+                    return date.fromordinal(start + opened[first + step * (left - 1)])
+                left -= available
+                previous = start + (opened[-1] if step > 0 else opened[0])
+            edge = start + 364 + isleap(year) if step > 0 else start
+            if abs(edge - previous) >= _MAX_CLOSED_RUN:
+                raise self._closed(date.fromordinal(previous))
+            year += step
+        raise OverflowError("date value out of range")
 
     def business_days_between(self, a: date, b: date) -> int:
         """Count the business days in ``(a, b]``.
@@ -138,7 +184,25 @@ class BusinessCalendar:
         a, b = _plain_date(a), _plain_date(b)
         if b < a:
             return -self.business_days_between(b, a)
-        return sum(self.is_business_day(a + timedelta(days=i)) for i in range(1, (b - a).days + 1))
+        if a == b:
+            return 0
+        first, last = a.toordinal(), b.toordinal()
+        total = 0
+        for year in range(a.year, b.year + 1):
+            start = date(year, 1, 1).toordinal()
+            opened = self._open_days(year)
+            total += bisect_right(opened, last - start) - bisect_right(opened, first - start)
+        return total
+
+    def _open_days(self, year: int) -> tuple[int, ...]:
+        if (days := self._open.get(year)) is None:
+            start = date(year, 1, 1)
+            days = _working_weekdays(self.weekend, start.weekday(), isleap(year))
+            holidays = {day.toordinal() - start.toordinal() for day in self._holidays(year)}
+            if holidays:
+                days = tuple(i for i in days if i not in holidays)
+            self._open[year] = days
+        return days
 
     def _roll(self, d: date, step: timedelta, include_start: bool) -> date:
         start = _plain_date(d)
@@ -147,7 +211,10 @@ class BusinessCalendar:
             if self.is_business_day(d):
                 return d
             d += step
-        raise ValueError(
+        raise self._closed(start)
+
+    def _closed(self, start: date) -> ValueError:
+        return ValueError(
             f"calendar {self.code!r} has no business day within {_MAX_CLOSED_RUN} days of {start}"
         )
 
@@ -157,7 +224,8 @@ class BusinessCalendar:
         names: dict[date, list[str]] = {}
         # The observed day can lie in the previous year:
         # New Year's Day 2022 was observed on 31 December 2021.
-        for rule_year in (year, year + 1):
+        # An explicit date list already includes the observed day in its own year.
+        for rule_year in (year,) if self._by_observed_year else (year, year + 1):
             if not MINYEAR <= rule_year <= MAXYEAR:
                 continue
             for day, name in self._rule(rule_year):
@@ -186,6 +254,7 @@ def joint(*calendars: BusinessCalendar) -> BusinessCalendar:
         weekend=frozenset[int]().union(*(calendar.weekend for calendar in calendars)),
         _rule=rule,
         known=_shared_years(calendars),
+        _by_observed_year=True,
     )
 
 
@@ -213,6 +282,7 @@ def from_dates(
         frozenset(weekend),
         lambda y: by_year.get(y, []),
         (min(by_year), max(by_year)) if by_year else None,
+        _by_observed_year=True,
     )
 
 
@@ -232,7 +302,11 @@ def from_holidays_package(
         return [(day, obj.get(day) or "Holiday") for day in days if day in obj]
 
     return BusinessCalendar(
-        code, f"Holidays from an external object ({code})", frozenset(weekend), rule
+        code,
+        f"Holidays from an external object ({code})",
+        frozenset(weekend),
+        rule,
+        _by_observed_year=True,
     )
 
 
