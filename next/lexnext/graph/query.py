@@ -21,6 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
+from . import duty_terms
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -990,7 +991,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
             for s in edge.evidence
         ),
-        rule=edge.rule,
+        rule=NAMES_DUTY if duty_terms.names_duty(graph, edge, remedy) else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
     )
