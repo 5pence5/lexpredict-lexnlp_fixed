@@ -30,6 +30,8 @@ def _payment(when):
         "either (a) within 10 days of delivery or (b) within 30 days of approval",
         "either (i) within 10 days of delivery; or (ii) if delayed, by June 15, 2027",
         "either (a) by June 1, 2027; or (b) within 30 days of approval",
+        "either (1) by June 1, 2027; or (2) within 30 days of approval",
+        "either (1) within 10 days of demand; or (2) if delayed, within 30 days of approval",
         "either (a) within 10 days of receipt or (b) within the period set by the Buyer",
         "within 10 days of receipt or, if earlier, the date when the goods arrive",
         "within 30 days (or 60 days if extended) of delivery",

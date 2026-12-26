@@ -4,10 +4,11 @@
 import pytest
 
 from lexnext.extractors.obligations import extract
+from lexnext.extractors.obligations.tokens import tokenize
 
 
 @pytest.mark.parametrize("join", ["either", "either:", "either\u2014", "either -"])
-@pytest.mark.parametrize("marks", [("(a)", "(b)"), ("(i)", "(ii)")])
+@pytest.mark.parametrize("marks", [("(a)", "(b)"), ("(i)", "(ii)"), ("(1)", "(2)")])
 def test_only_the_fallback_time_depends_on_the_second_condition(
     join: str, marks: tuple[str, str]
 ) -> None:
@@ -74,3 +75,36 @@ def test_instalment_amounts_do_not_disappear_with_the_second_time() -> None:
     (duty,) = extract(text).norms
     assert duty.action.text == "pay (a) $10 within 10 days; and (b) $12"
     assert [p.text for p in duty.timing] == ["within 10 days", "within 15 days"]
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("within 10 days of demand", "by June 1, 2027"),
+        ("by 1 July 2027", "within 30 days after signing"),
+        ("within thirty (30) days", "by the Closing Date"),
+        ("on or before July 1, 2027", "after September 1, 2027"),
+    ],
+)
+def test_an_action_can_have_a_choice_of_numbered_times(first: str, second: str) -> None:
+    text = f"The Seller shall file the notice either (1) {first}; or (2) {second}."
+    assert [t.label for t in tokenize(text, rules=True) if t.label] == ["1", "2"]
+    assert not any(t.label for t in tokenize(text))
+    (duty,) = extract(text).norms
+    assert duty.action.text == "file the notice"
+    assert [t.text for t in duty.timing] == [first, second]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Orla shall either (1) deliver the goods; or (2) refund the price.",
+        "Orla shall either (1) within five days deliver or (2) within ten days refund.",
+        "Orla must deliver by either (1) registered post or (2) electronic mail.",
+        "Orla shall deliver either (1) by mail or (2) by hand.",
+        "Orla shall comply with clauses (1) or (2) within thirty (30) days.",
+        "Orla shall pay within thirty (30) or sixty (60) days.",
+    ],
+)
+def test_an_inline_number_or_choice_of_actions_is_not_a_list_of_times(text: str) -> None:
+    assert not any(t.label for t in tokenize(text, rules=True))
