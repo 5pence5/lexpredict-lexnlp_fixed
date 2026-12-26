@@ -51,7 +51,7 @@ class ActionFinisher:
     def __init__(self, text: str) -> None:
         self._reader = _Reader(text)
         self._starts = [t.start for t in self._reader.toks]
-        self._ends = [b for _, b in blocks(self._reader.toks)]
+        self._ends = [b for _, b in blocks(self._reader.toks, rules=True)]
 
     def finish(self, verb: int, action: Span) -> Span:
         """Return ``action``, or a longer one if its last word cannot end a phrase."""
@@ -65,7 +65,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         norms: list[Norm] = []
         effects: list[Consequence] = []
         last_bearer: tuple[int, int] | None = None
-        for a, b in blocks(self.toks):
+        for a, b in blocks(self.toks, rules=True):
             drafts = self._block(a, b)
             for d in drafts:
                 n, last_bearer = self._norm(d, len(norms), last_bearer)
