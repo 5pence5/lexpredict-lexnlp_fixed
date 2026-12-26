@@ -39,7 +39,7 @@ The column Ends gives the end of the first term. When a contract renews itself, 
 - **Broken files.** A file that is damaged, crashes the reader or takes longer than `--timeout` (900 seconds) gets a row that says so. The others go on.
 - **Speed.** Every processor core is used. `-w 2` uses two.
 - **Copies.** Files with exactly the same content are read once, and their dates and risks are listed once.
-- **Your changes.** A workbook that you saved in Excel is not replaced. The new one is called `contracts (2).xlsx`. CSV files are never replaced.
+- **Your changes.** Reruns refresh unchanged workbooks and calendars. If you edit one, the next report gets a numbered name such as `contracts (2).xlsx` or `contracts (2).ics`. Earlier exports without a check for edits are kept too. CSV files are never replaced.
 
 The workbook and the progress file hold passages of the contracts. Keep them where the contracts may be kept.
 
@@ -64,6 +64,12 @@ if __name__ == "__main__":  # the processes need this guard
     Path("contracts.xlsx").write_bytes(to_workbook(found, today))
     Path("contracts.ics").write_bytes(calendar_file(events(found.rows, today), today))
 ```
+
+When supplying `KeyDate` records, set `max_repeats` to the number of times a date
+can move forward. For a notice, supply `ends` and set `notice_months` to the number
+of calendar months to count back from the renewed end. Use zero for a fixed number
+of days or weeks. For example, 29 days and one month before 29 March 2024 both give
+29 February. Before 29 April they give 31 March and 29 March respectively.
 
 ## How good it is
 

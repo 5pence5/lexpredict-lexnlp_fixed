@@ -17,11 +17,12 @@ from pathlib import Path
 from typing import Any, Final, TextIO
 
 import lexnext
+from lexnext._output import check_output, replacing
 from lexnext.core.document import Document, line_and_column, line_starts
 from lexnext.core.errors import CoreError
 from lexnext.core.model import Extraction, Issue
 from lexnext.core.result import ExtractionResult
-from lexnext.files import open_document, readable_suffixes
+from lexnext.files import UnreadableFileError, _read_text, open_document, readable_suffixes
 
 NAME: Final = "lexnext"
 _MANY: Final = 12  # sub-kinds, before ``--list`` puts them together
@@ -123,7 +124,7 @@ class _Reporter:
 
     def problem(self, where: str, message: str) -> None:
         self.failed = True
-        print(f"{NAME}: {where}: {message}", file=sys.stderr)
+        print(f"{NAME}: {_printable(where)}: {_printable(message)}", file=sys.stderr)
 
     def issues(self, where: str, issues: Iterable[Issue]) -> None:
         for issue in issues:
@@ -131,13 +132,18 @@ class _Reporter:
             self.problem(where, f"{issue.message}{who}")
 
 
-def _documents(paths: Sequence[str], encoding: str, reporter: _Reporter) -> Iterator[Document]:
+def _documents(
+    paths: Sequence[str], encoding: str, reporter: _Reporter, output: Path | None
+) -> Iterator[Document]:
     if list(paths) == ["-"]:
-        used = "utf-8-sig" if encoding == "utf-8" else encoding
-        text = sys.stdin.buffer.read().decode(used)
-        yield Document(text, "-")
+        try:
+            yield Document(_read_text(sys.stdin.buffer.read, "standard input", encoding), "-")
+        except UnreadableFileError as error:
+            reporter.problem("-", str(error))
         return
     for path in _files(paths, reporter):
+        if output is not None:
+            check_output(output, (path,))
         try:
             yield open_document(path, encoding=encoding)
         except OSError as error:
@@ -156,7 +162,11 @@ def _show_value(result: ExtractionResult, e: Extraction[object]) -> str:
 
 def _flat(data: Any) -> str:
     if isinstance(data, dict):
-        shown = {k: v for k, v in data.items() if k != "type" and v not in (None, [], "", False)}
+        shown = {
+            k: v
+            for k, v in data.items()
+            if k != "type" and v is not False and v not in (None, [], "")
+        }
         if len(shown) == 1:
             return _flat(next(iter(shown.values())))
         return " ".join(f"{k}={_flat(v)}" for k, v in shown.items())
@@ -294,6 +304,10 @@ def _list(out: TextIO) -> None:
             out.write("\n")
 
 
+class _NothingReadError(Exception):
+    """No file could be opened. Keep the previous report and the per-file exit status."""
+
+
 def _run(args: argparse.Namespace, out: TextIO) -> int:
     reporter = _Reporter()
     several = len(args.paths) > 1 or any(Path(p).is_dir() for p in args.paths)
@@ -303,7 +317,10 @@ def _run(args: argparse.Namespace, out: TextIO) -> int:
     if args.min_confidence is not None:
         options |= {"min_confidence": args.min_confidence, "on_uncalibrated": "drop"}
     writer = _Writer(args.format, out, several=several)
-    documents = _documents(args.paths, args.encoding, reporter)
+    output = Path(args.output) if args.output else None
+    documents = _documents(args.paths, args.encoding, reporter, output)
+    if args.workers is not None and args.workers < 1:
+        raise ValueError("workers must be at least 1")
     workers = args.workers if several else 1
     if args.models is not None:
         from lexnext.with_models import engine_with_models, models_in  # noqa: PLC0415
@@ -318,6 +335,8 @@ def _run(args: argparse.Namespace, out: TextIO) -> int:
         reporter.issues(where, result.document.issues)
         reporter.issues(where, result.issues)
         writer.add(result)
+    if output is not None and not writer.count and reporter.failed:
+        raise _NothingReadError
     writer.finish()
     return 1 if reporter.failed else 0
 
@@ -343,8 +362,13 @@ def main(arguments: Sequence[str] | None = None) -> int:
             return _run(args, sys.stdout)
         # Excel shows "£" in a CSV file as "Â£" unless the file starts with this mark.
         encoding = "utf-8-sig" if args.format == "csv" else "utf-8"
-        with Path(args.output).open("w", encoding=encoding, newline="") as out:
+        with (
+            replacing(Path(args.output)) as stream,
+            io.TextIOWrapper(stream, encoding=encoding, newline="") as out,
+        ):
             return _run(args, out)
+    except _NothingReadError:
+        return 1
     except BrokenPipeError:
         # The reader, such as ``head``, has seen enough.
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
@@ -352,7 +376,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     except (CoreError, ValueError, OSError) as error:
-        print(f"{NAME}: {error}", file=sys.stderr)
+        print(f"{NAME}: {_printable(str(error))}", file=sys.stderr)
         return 2
 
 

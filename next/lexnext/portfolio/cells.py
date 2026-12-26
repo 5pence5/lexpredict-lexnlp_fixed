@@ -7,10 +7,13 @@ long run is still going.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, fields
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from typing import Any, Final, Literal
+
+from lexnext.extractors.deadlines.compute import add_months
 
 type State = Literal["found", "check", "blank", "none"]
 """``found``; ``check``: found, with a doubt; ``blank``: left open in the text; ``none``."""
@@ -119,6 +122,39 @@ class KeyDate:
     """It comes back after this many months, because the contract renews itself."""
     ends: str | None = None
     """The end of the term that this day is counted back from."""
+    notice_months: int | None = None
+    """Whole months of notice before counting any extra days. Zero for days or weeks.
+
+    The original cutoff and end fix the remaining days, including clear days.
+    For months, only "more than" adds an extra day. Older rows did not distinguish
+    a calendar month from 28 to 31 days.
+    """
+    max_repeats: int | None = None
+    """How many times this date can move on. A final term has no new notice to give."""
+
+    def __post_init__(self) -> None:
+        months = self.notice_months
+        limit = self.max_repeats
+        if months is None and limit is None:
+            return
+        if not isinstance(self.repeats, int) or isinstance(self.repeats, bool) or self.repeats <= 0:
+            raise ValueError("a repeating date needs a positive renewal interval")
+        if limit is not None and (
+            not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0
+        ):
+            raise ValueError("a renewal limit must be a positive whole number")
+        if months is None:
+            return
+        if not isinstance(months, int) or isinstance(months, bool):
+            raise TypeError("expected a whole number of months")
+        if self.ends is None:
+            raise ValueError("a repeating notice needs a term end")
+        end = date.fromisoformat(self.ends)
+        if not 0 <= months <= (end.year - 1) * 12 + end.month - 1:
+            raise ValueError("notice months out of range")
+        days = (add_months(end, -months) - date.fromisoformat(self.day)).days
+        if days < 0 or (months and days > 1):
+            raise ValueError("notice period does not match the cutoff")
 
 
 @dataclass(frozen=True, slots=True)
@@ -187,11 +223,13 @@ def row_from_json(data: Mapping[str, Any]) -> Row:
     return Row(
         file=_text(data["file"]),
         status=data["status"],
-        cells={key: _cell(value) for key, value in data["cells"].items()},
-        dates=tuple(_key_date(value) for value in data["dates"]),
-        problems=tuple(map(_text, data["problems"])),
-        same_as=data["same_as"],
-        findings=None if data["findings"] is None else tuple(map(_finding, data["findings"])),
+        cells={key: _cell(value) for key, value in _mapping(data["cells"]).items()},
+        dates=tuple(map(_key_date, _items(data["dates"]))),
+        problems=tuple(map(_text, _items(data["problems"]))),
+        same_as=_optional(data["same_as"], _text),
+        findings=None
+        if data["findings"] is None
+        else tuple(map(_finding, _items(data["findings"]))),
     )
 
 
@@ -214,51 +252,106 @@ def _text(value: object) -> str:
     return value
 
 
-def _source(data: Mapping[str, Any]) -> Source:
+def _optional[T](value: object, read: Callable[[object], T]) -> T | None:
+    return None if value is None else read(value)
+
+
+def _mapping(value: object) -> Mapping[str, Any]:
+    if not isinstance(value, Mapping):
+        raise TypeError("expected an object")
+    return value
+
+
+def _items(value: object) -> Sequence[object]:
+    if not isinstance(value, (list, tuple)):
+        raise TypeError("expected a list")
+    return value
+
+
+def _integer(value: object) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise TypeError("expected an integer")
+    return value
+
+
+def _flag(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise TypeError("expected true or false")
+    return value
+
+
+def _day(value: object) -> str:
+    text = _text(value)
+    date.fromisoformat(text)
+    return text
+
+
+def _number(value: object) -> str:
+    text = _text(value)
+    try:
+        if Decimal(text).is_finite():
+            return text
+    except InvalidOperation:
+        pass
+    raise ValueError("expected a finite decimal")
+
+
+def _source(value: object) -> Source:
+    data = _mapping(value)
+    start, end = _integer(data.get("start", 0)), _integer(data["end"])
+    if not 0 <= start <= end:
+        raise ValueError("invalid source positions")
     return Source(
-        int(data["start"]) if "start" in data else 0,
-        int(data["end"]),
+        start,
+        end,
         _text(data.get("quote", "")),
-        data.get("clause"),
-        data.get("page"),
+        _optional(data.get("clause"), _text),
+        _optional(data.get("page"), _integer),
     )
 
 
-def _cell(data: Mapping[str, Any]) -> Cell:
+def _cell(value: object) -> Cell:
+    data = _mapping(value)
     if data["state"] not in STATES:
         raise ValueError("unknown state")
     return Cell(
         shown=_text(data.get("shown", "")),
         state=data["state"],
-        why=tuple(map(_text, data.get("why", ()))),
-        sources=tuple(map(_source, data.get("sources", ()))),
-        day=data.get("day"),
-        number=data.get("number"),
+        why=tuple(map(_text, _items(data.get("why", ())))),
+        sources=tuple(map(_source, _items(data.get("sources", ())))),
+        day=_optional(data.get("day"), _day),
+        number=_optional(data.get("number"), _number),
     )
 
 
-def _key_date(data: Mapping[str, Any]) -> KeyDate:
-    date.fromisoformat(data["day"])
+def _key_date(value: object) -> KeyDate:
+    data = _mapping(value)
+    repeats = _optional(data.get("repeats"), _integer)
+    if repeats is not None and repeats <= 0:
+        raise ValueError("a renewal interval must be positive")
     return KeyDate(
+        notice_months=data.get("notice_months"),
+        max_repeats=data.get("max_repeats"),
         what=_text(data["what"]),
-        day=data["day"],
-        certain=bool(data.get("certain", False)),
-        why=tuple(map(_text, data.get("why", ()))),
+        day=_day(data["day"]),
+        certain=_flag(data.get("certain", False)),
+        why=tuple(map(_text, _items(data.get("why", ())))),
         source=_source(data["source"]) if "source" in data else None,
-        repeats=data.get("repeats"),
-        ends=data.get("ends"),
+        repeats=repeats,
+        ends=_optional(data.get("ends"), _day),
     )
 
 
-def _finding(data: Mapping[str, Any]) -> Finding:
+def _finding(value: object) -> Finding:
+    data = _mapping(value)
     return Finding(
         check=_text(data["check"]),
         group=_text(data["group"]),
         what=_text(data["what"]),
         why=_text(data.get("why", "")),
-        sure=bool(data["sure"]),
-        weight=int(data["weight"]),
-        sources=tuple(map(_source, data.get("sources", ()))),
+        sure=_flag(data["sure"]),
+        weight=_integer(data["weight"]),
+        sources=tuple(map(_source, _items(data.get("sources", ())))),
     )
 
 

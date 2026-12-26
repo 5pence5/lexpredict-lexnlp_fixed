@@ -15,6 +15,7 @@ from lexnext import (
     extract,
     extract_many,
 )
+from lexnext.core import batch
 
 from .fakes import batch_engine, broken_factory, custom_value_engine
 
@@ -53,6 +54,38 @@ def test_closing_stops_the_workers():
     results = extract_many((f"REF-{i}" for i in range(1000)), workers=2, **OPTIONS)
     next(results)
     results.close()
+    assert not multiprocessing.active_children()
+
+
+def test_the_last_idle_worker_can_die_just_before_a_send(monkeypatch):
+    start = batch._Pool._start
+    wait = batch.wait
+    attempts = 0
+
+    def lose_first_worker(pool):
+        nonlocal attempts
+        slot = start(pool)
+        attempts += 1
+
+        def broken_pipe(work):
+            slot.process.kill()
+            raise BrokenPipeError
+
+        if attempts == 1:
+            monkeypatch.setattr(slot.connection, "send", broken_pipe)
+        return slot
+
+    def checked_wait(connections, timeout):
+        # Waiting forever with no workers would hang this test as well as the batch.
+        assert connections or timeout == 0
+        return wait(connections, timeout)
+
+    monkeypatch.setattr(batch._Pool, "_start", lose_first_worker)
+    monkeypatch.setattr(batch, "wait", checked_wait)
+    texts = ["REF-1", "REF-2"]
+    results = list(extract_many(texts, workers=2, max_pending=1, **OPTIONS))
+    assert [result.document.text for result in results] == texts
+    assert attempts == 2
     assert not multiprocessing.active_children()
 
 
@@ -100,6 +133,12 @@ def test_argument_errors():
     with pytest.raises(RuntimeError, match="no engine"):
         list(extract_many(["x"], locale="en", workers=2, engine_factory=broken_factory))
     assert list(extract_many([], workers=2, **OPTIONS)) == []
+
+
+@pytest.mark.parametrize("seconds", [-1, 0, float("nan"), float("inf")])
+def test_a_timeout_must_be_positive_and_finite(seconds):
+    with pytest.raises(ValueError, match="timeout"):
+        extract_many(["REF-1"], timeout=seconds, **OPTIONS)
 
 
 def test_custom_values_can_be_written_by_the_caller():

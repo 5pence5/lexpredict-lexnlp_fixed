@@ -9,7 +9,16 @@ from xml.etree import ElementTree
 
 import pytest
 
-from lexnext.portfolio import Cell, Listing, Portfolio, Row, Source, to_csv, to_workbook
+from lexnext.portfolio import (
+    Cell,
+    Listing,
+    Portfolio,
+    Row,
+    Source,
+    calendar_file,
+    to_csv,
+    to_workbook,
+)
 from lexnext.portfolio.report import free_name
 
 from .samples import risks, row
@@ -95,3 +104,33 @@ def test_a_workbook_that_somebody_saved_is_kept(tmp_path: Path) -> None:
     with zipfile.ZipFile(path, "a") as archive:  # Excel adds this when it saves
         archive.writestr("docProps/app.xml", "<x/>")
     assert free_name(path).name == "out (2).xlsx"
+
+
+def test_an_edit_with_no_new_workbook_parts_is_kept(tmp_path: Path) -> None:
+    path = tmp_path / "out.xlsx"
+    original = to_workbook(portfolio(row()), TODAY)
+    with zipfile.ZipFile(io.BytesIO(original)) as source, zipfile.ZipFile(path, "w") as edited:
+        edited.comment = source.comment
+        for name in source.namelist():
+            data = source.read(name)
+            if name == "xl/worksheets/sheet1.xml":
+                data = data.replace(b"</worksheet>", b"<!-- personal notes --></worksheet>")
+            edited.writestr(name, data)
+    assert free_name(path).name == "out (2).xlsx"
+
+
+def test_a_calendar_can_be_refreshed_until_somebody_changes_it(tmp_path: Path) -> None:
+    path = tmp_path / "out.ics"
+    original = calendar_file([], TODAY)
+    path.write_bytes(original)
+    assert free_name(path) == path
+    path.write_bytes(original.replace(b"Contract dates", b"Personal dates"))
+    assert free_name(path).name == "out (2).ics"
+    path.with_name("out (2).ics").write_bytes(original)
+    assert free_name(path).name == "out (2).ics"
+
+
+def test_a_csv_is_never_replaced_even_if_its_contents_look_like_a_workbook(tmp_path: Path) -> None:
+    path = tmp_path / "out.csv"
+    path.write_bytes(to_workbook(portfolio(row()), TODAY))
+    assert free_name(path).name == "out (2).csv"

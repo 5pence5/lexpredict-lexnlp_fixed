@@ -3,7 +3,7 @@ from __future__ import annotations
 import io
 import zipfile
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from xml.etree import ElementTree
 
 import pytest
@@ -52,6 +52,35 @@ def test_values_keep_their_types_and_long_numbers_their_digits() -> None:
     )
     values = ["".join(cell.itertext()) for cell in sheet.iterfind(".//m:c", NS)]
     assert values == ["46143", "20000.50", "12,345,678,901,234,567", "1850-01-01"]
+
+
+def test_the_precision_limit_uses_the_original_digits_even_under_a_short_decimal_context() -> None:
+    with localcontext() as context:
+        context.prec = 4
+        sheet, _ = page(
+            Item(Decimal("100000000000000000000000000001")),
+            Item(Decimal("123456789012345.67")),
+            Item(Decimal("123456789012345.000")),
+        )
+    cells = sheet.findall(".//m:c", NS)
+    assert [cell.get("t") for cell in cells] == ["inlineStr", "inlineStr", None]
+    assert "".join(cells[0].itertext()) == "100,000,000,000,000,000,000,000,000,001"
+    assert "".join(cells[1].itertext()) == "123,456,789,012,345.67"
+    assert "".join(cells[2].itertext()) == "123456789012345.000"
+
+
+@pytest.mark.parametrize("number", ["1.2E+1000000", "1.234E-1000000"])
+def test_extreme_exponents_stay_short_and_exact(number: str) -> None:
+    sheet, _ = page(Item(Decimal(number)))
+    (cell,) = sheet.iterfind(".//m:c", NS)
+    assert cell.get("t") == "inlineStr"
+    assert "".join(cell.itertext()) == number
+
+
+@pytest.mark.parametrize("number", ["NaN", "Infinity", "-Infinity"])
+def test_workbook_numbers_must_be_finite(number: str) -> None:
+    with pytest.raises(ValueError, match="finite"):
+        page(Item(Decimal(number)))
 
 
 def test_odd_characters_give_sound_xml() -> None:

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from lexnext.portfolio import Listed, events, read_contracts, read_file
-from lexnext.portfolio.__main__ import main
+from lexnext.portfolio import Listed, Listing, Portfolio, Row, events, read_contracts, read_file
+from lexnext.portfolio.__main__ import _summary, main
 from lexnext.portfolio.running import _Pool
 
 from .samples import LEASE, RENEWING, SUPPLY, misbehave
@@ -315,6 +315,28 @@ def test_wrong_arguments_are_refused(tmp_path: Path) -> None:
         read_contracts([tmp_path], workers=0)
     with pytest.raises(ValueError, match="timeout"):
         read_contracts([tmp_path], timeout=float("nan"))
+    with pytest.raises(ValueError, match="timeout"):
+        read_contracts([tmp_path], timeout=float("inf"))
+
+
+def test_a_progress_file_cannot_be_one_of_the_files_being_read(tmp_path: Path) -> None:
+    source = tmp_path / "contract.txt"
+    source.touch()
+    with pytest.raises(ValueError, match="input file"):
+        read_contracts([tmp_path], journal=source, workers=1)
+    assert source.read_bytes() == b""
+
+
+def test_a_failed_duplicate_does_not_cancel_the_count_from_an_earlier_run() -> None:
+    rows = (
+        Row("a.txt", "read"),
+        Row("b.txt", "failed"),
+        Row("copy.txt", "failed", same_as="b.txt"),
+    )
+    text = _summary(Portfolio(rows, Listing(), read_now=0), [])
+    assert "1 of 3 files read, 1 of them in an earlier run" in text
+    assert "1 exactly the same as another file" in text
+    assert "2 not read" in text
 
 
 def test_the_command_writes_a_workbook_and_a_calendar(
@@ -331,9 +353,13 @@ def test_the_command_writes_a_workbook_and_a_calendar(
     assert b"DTSTART;VALUE=DATE:20270630" in (tmp_path / "deals.ics").read_bytes()
     assert main(order) == 0
     assert "1 of them in an earlier run" in capsys.readouterr().out
+    calendar = tmp_path / "deals.ics"
+    calendar.write_bytes(b"another calendar")
     (box / "old.doc").write_bytes(b"x")
     assert main(order) == 1
     assert "not read: old.doc" in capsys.readouterr().err
+    assert calendar.read_bytes() == b"another calendar"
+    assert b"DTSTART;VALUE=DATE:20270630" in (tmp_path / "deals (2).ics").read_bytes()
 
 
 def test_the_command_leaves_a_file_of_somebody_else_alone(

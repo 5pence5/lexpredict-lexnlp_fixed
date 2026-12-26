@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+from lexnext._output import check_output, write_whole
 from lexnext.core.errors import CoreError
 
 from .history import History, Version, read_history
@@ -86,6 +87,8 @@ def main(arguments: list[str] | None = None) -> int:
     if options.clause and how not in {"markdown", "json"}:
         parser.error("--clause gives markdown or json")
     try:
+        if options.output:
+            check_output(options.output, (options.contract, *options.amendments))
         history = read_history(options.contract, options.amendments, dates=dict(options.date))
         if options.clause:
             versions = history.clause(options.clause)
@@ -105,9 +108,9 @@ def main(arguments: list[str] | None = None) -> int:
                     f"Not carried out: {p.amendment}: {p.reason}\n" for p in version.unclear
                 )
         if isinstance(shown, bytes):
-            options.output.write_bytes(shown)
+            write_whole(options.output, shown)
         elif options.output:
-            options.output.write_text(shown, encoding="utf-8", newline="")
+            write_whole(options.output, shown.encode("utf-8"))
         else:
             if isinstance(sys.stdout, io.TextIOWrapper):  # line endings stay those of the contract
                 sys.stdout.reconfigure(encoding="utf-8", errors="replace", newline="")
