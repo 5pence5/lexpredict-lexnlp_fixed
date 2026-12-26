@@ -27,6 +27,27 @@ def test_a_fraction_is_not_read_as_its_last_figure():
     assert read_length("within 1/2 years") is None
 
 
+@pytest.mark.parametrize(
+    "words", ["\u017fix days", "twenty f\u0131ve hours", "two \u017feconds", "one m\u0131nute"]
+)
+def test_non_dictionary_lookalikes_do_not_raise_or_silently_change_counts(words):
+    assert read_length(words) is None
+
+
+@pytest.mark.parametrize(
+    ("words", "expected"),
+    [
+        ("THIRTY\u00a0FIVE DAYS", Length(35, "day")),
+        ("\u0661\u0662\u202fHOURS", Length(12, "hour")),
+        ("ONE SECOND\u00a0after notice", Length(1 / 3600, "hour")),
+    ],
+)
+def test_case_folding_preserves_unicode_spacing_and_digits(words, expected):
+    reading = read_length(words)
+    assert reading is not None
+    assert reading[0] == expected
+
+
 def test_years_and_months_compare_exactly():
     year = Length(1, "year")
     assert Length(12, "month").fits(year) == "yes"
