@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from itertools import pairwise
 
@@ -13,8 +14,10 @@ from lexnext.scanning import may_have_words
 from .identity import CompanyNames
 from .introduction import Draft, clean
 from .legal_forms import strip_form
+from .names import longer_name_end
 from .places import PLACE
 from .records import Alias, Value
+from .roles import is_role
 
 _NOTICE = re.compile(
     r"(?i)\bnotices?\b(?:\s*:|[^.]{0,250}?(?:address|writing|written|deliver|sent|mail))"
@@ -59,6 +62,47 @@ def _labels(
     return labels
 
 
+def _recipients(
+    text: str,
+    matches: Iterable[re.Match[str]],
+    labels: dict[tuple[str, ...], set[int]],
+    companies: CompanyNames,
+) -> list[_Recipient]:
+    """Keep headings in order, including those that only mark the end of a block."""
+    recipients: list[_Recipient] = []
+    for match in matches:
+        start, end = match.span(1)
+        candidates = frozenset(labels.get(_words(match[1]), ()))
+        owners = candidates
+        if resolved := companies.resolve(text, start, end):
+            owners = frozenset(resolved.parties)
+            end = resolved.end
+        # "If to Alder Holdings LLC" is not addressed to "Alder".
+        if (
+            end == match.end()
+            and text.startswith((" ", "\t"), end)
+            and not is_role(match[1])
+            and (tail := longer_name_end(text, end, match[1]))
+        ):
+            owners = frozenset()
+            end = tail
+        # A heading can give an affiliate as the mailing contact, e.g.
+        # "If to Seller:\nBirch Holdings LLC\n...". Keep the stated recipient
+        # unless a new heading or intervening text starts a different block.
+        if (
+            not owners
+            and recipients
+            and not recipients[-1].parties.isdisjoint(candidates)
+            and text[recipients[-1].end : start].strip() == ":"
+            and not text[end : end + 8].lstrip(" \t").startswith(":")
+        ):
+            continue
+        if _COPY_TO.search(text, max(match.pos, start - 140), start):
+            owners = frozenset()
+        recipients.append(_Recipient(start, end, owners))
+    return recipients
+
+
 def _side_by_side(text: str, left: _Recipient, right: _Recipient) -> bool:
     """Two headings on one line may precede interleaved columns of addresses."""
     return (
@@ -82,16 +126,7 @@ def notice_addresses(text: str, drafts: list[Draft], shorts: list[list[Alias]]) 
     companies = CompanyNames(drafts)
     for at in reversed(cues):
         region_end = min(len(text), at + 2600)
-        recipients = []
-        for match in pattern.finditer(text, at, region_end):
-            start, end = match.span(1)
-            owners = frozenset(labels.get(_words(match[1]), ()))
-            if resolved := companies.resolve(text, start, end):
-                owners = frozenset(resolved.parties)
-                end = resolved.end
-            if _COPY_TO.search(text, max(at, start - 140), start):
-                owners = frozenset()
-            recipients.append(_Recipient(start, end, owners))
+        recipients = _recipients(text, pattern.finditer(text, at, region_end), labels, companies)
         ambiguous = {
             item.start
             for left, right in pairwise(recipients)

@@ -58,8 +58,22 @@ def test_cannot_unmix_columns_when_the_text_loses_the_layout() -> None:
     assert addresses(text) == [None, None]
 
 
-def test_conflicting_company_ending_stops_the_search() -> None:
-    assert addresses(HEAD + f"Seller:\nBirch Works LLC\n{BUYER}") == [None, None]
+@pytest.mark.parametrize("other", ["Birch Works LLC", "Birch Works Holdings Inc."])
+def test_a_contact_under_an_explicit_heading_preserves_the_recipient(other: str) -> None:
+    assert addresses(HEAD + f"Seller:\n{other}\n{SELLER}") == [None, SELLER]
+    assert addresses(HEAD + f"Seller:\n{other}:\n{BUYER}") == [None, None]
+    assert addresses(HEAD + f"Seller:\n[***]\n{other}\n{BUYER}") == [None, None]
+
+
+@pytest.mark.parametrize("name", ["Alder Holdings LLC", "Alder Tools Capital, Inc."])
+def test_an_alias_at_the_start_of_another_company_name(name: str) -> None:
+    text = HEAD.replace('"Buyer"', '"Alder"') + f"If to {name}:\n{BUYER}"
+    assert addresses(text) == [None, None]
+
+
+def test_an_alias_can_introduce_the_full_recipient_on_the_next_line() -> None:
+    text = HEAD.replace('"Buyer"', '"Alder"') + f"If to Alder\nAlder Tools LLC\n{BUYER}"
+    assert addresses(text) == [BUYER, None]
 
 
 def test_one_address_for_an_explicit_group() -> None:

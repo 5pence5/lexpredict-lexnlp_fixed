@@ -14,8 +14,8 @@ from lexnext.scanning import Scanner, has_words
 
 from .identity import CompanyNames
 from .introduction import Draft
-from .legal_forms import FORM_RE, ORG_WORDS, strip_form
-from .names import BLANK_RE, has_form
+from .legal_forms import ORG_WORDS, strip_form
+from .names import BLANK_RE, longer_name_end
 from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
@@ -327,7 +327,7 @@ def find_mentions(
             continue  # "the Department of Energy" is not "the Department"
         if role and not _is_reference(text, match.start(), end):
             continue
-        if not role and end == match.end() and _longer_name(text, end, surface):
+        if not role and end == match.end() and longer_name_end(text, end, surface):
             continue
         if len(parties) > 1 and re.search(
             r"(?i)\b(?:each|such|any|either|another|no|every|that|one)\s+(?:other\s+)?$",
@@ -369,21 +369,6 @@ def _blocked_terms(
     if terms:
         choices = "|".join(_flex(term) for term in sorted(terms, key=lambda s: (-len(s), s)))
         yield from re.finditer(rf"(?<!\w)(?:{choices})(?:s|es)?(?!\w)", text, re.I)
-
-
-def _longer_name(text: str, end: int, surface: str) -> bool:
-    """Tell whether a name goes on into another company's name ("Acme" in "Acme Holdings, Inc.")."""
-    if has_form(surface):
-        return False
-    ahead = re.match(r"\s+(?:(?:[A-Z][\w\-]*|&),?\s+){1,3}", text[end : end + 60])
-    return bool(
-        ahead
-        and any(
-            FORM_RE.match(text, end + w.start())
-            for w in re.finditer(r"(?<=\s)[A-Z]", ahead[0] + "X")
-            if w.start() > 1
-        )
-    )
 
 
 def _is_reference(text: str, start: int, end: int) -> bool:
