@@ -123,6 +123,52 @@ def test_one_final_year_can_supply_a_leap_day():
     assert [d.date for d in b.facts().deadlines] == ["2028-02-29", "2028-03-01"]
 
 
+@pytest.mark.parametrize("duration", [True, False])
+@pytest.mark.parametrize("timing", [True, False])
+@pytest.mark.parametrize(
+    ("lead", "event", "relation"),
+    [
+        ("within 30 days after", "May 1, 2027", "within"),
+        ("within 30 days of", "the invoice dated May 1, 2027", "within"),
+        ("30 days before", "May 1, 2027", "before"),
+        ("at least 30 days prior to", "May 1, 2027", "at_least_before"),
+    ],
+)
+def test_a_calendar_anchor_is_not_a_due_date(timing, duration, lead, event, relation):
+    when = f"{lead} {event}"
+    b = Builder(f"The Buyer shall pay {when}.")
+    b.add("obligation", b.text, action="pay", **({"timing": when} if timing else {}))
+    if duration:
+        b.add("duration", "30 days", days(30))
+    b.add("date", "May 1, 2027", DateValue(2027, 5, 1))
+    facts = b.facts()
+    limit = only(facts.deadlines)
+    assert (limit.date, limit.relation, limit.value, limit.unit) == (None, relation, 30, "day")
+    assert b.text[slice(*limit.range)] == when
+    assert b.text[slice(*limit.trigger)] == event
+    assert only(build_graph(facts).edges("due")).target == limit.id
+
+
+def test_dates_inside_a_countdown_do_not_create_an_instalment_schedule():
+    text = "The Buyer shall pay within 30 days of June 1, 2027 and September 1, 2027."
+    limit = only(facts_from_result(lexnext.extract(text, locale="en")).deadlines)
+    assert (limit.date, limit.value, limit.unit) == (None, 30, "day")
+    assert text[slice(*limit.trigger)] == "June 1, 2027 and September 1, 2027"
+
+
+def test_a_separate_limit_can_apply_to_each_instalment():
+    text = (
+        "The Buyer shall pay by June 1, 2027 and September 1, 2027, each within 30 days of invoice."
+    )
+    facts = facts_from_result(lexnext.extract(text, locale="en"))
+    assert {(d.relation, d.date, d.value) for d in facts.deadlines} == {
+        ("by", "2027-06-01", None),
+        ("by", "2027-09-01", None),
+        ("within", None, 30),
+    }
+    assert len(list(build_graph(facts).edges("due"))) == 3
+
+
 @pytest.mark.parametrize(
     "when",
     [
