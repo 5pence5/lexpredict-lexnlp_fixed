@@ -21,7 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms, price_lists
+from . import breach_refs, duty_terms, payment_questions, price_lists
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -1290,12 +1290,6 @@ _IS_OWED: Final = re.compile(
     r"|indemnified|compensated)\b|\bprotect",
     re.I,
 )
-_DEBT: Final = re.compile(
-    r"\b(?:owes?(?:\s+to)?|(?:owed|paid|payable)\s+to)\s+(?P<article>the\s+)?", re.I
-)
-_AFTER_NAME: Final = re.compile(
-    r"\s*(?:$|[?;,.!]|(?:if|for|by|when|within|under|on|upon|in|after|before)\b)", re.I
-)
 _NEGATIVE: Final = (
     r"(?:not|never)\b(?!\s+(?:only|before|prior\s+to"
     r"|(?:more|less|later|earlier|fewer|sooner)\s+than)\b)"
@@ -1482,7 +1476,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         condition = question[: main.start()]
     else:
         return question, ""
-    if _DEBT.search(command) or re.search(r"\band\s+(?:what|who|which|how)\b", command, re.I):
+    if payment_questions.DEBT.search(command) or re.search(
+        r"\band\s+(?:what|who|which|how)\b", command, re.I
+    ):
         return question, ""
     if (
         _REQUIRED.search(command)
@@ -1623,12 +1619,9 @@ def _read_command(
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    party, ambiguous, question = _actor(question, names)
+    party, payee, ambiguous, question = _question_parties(question, names, asked_by)
     if condition and (unclear_event := _event_actor(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
-    payee, unclear, question = _payee(question, names)
-    if unclear:
-        party, ambiguous = None, ambiguous or unclear
     if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
         noun = assigned[1]
         if noun.lower() in {"tasks", "task", "jobs", "job"}:
@@ -1755,9 +1748,31 @@ def _names_pattern(names: Mapping[str, str | None]) -> str:
     return rf"(?>{choices})"
 
 
-def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None, str]:
-    """Return the actor or name to clarify, and read its whole name as one word."""
+def _question_parties(
+    question: str, names: Mapping[str, str | None], asked_by: str | None
+) -> tuple[str | None, str | None, str | None, str]:
+    """Find the payer and recipient before reading the topic and kind of duty."""
     known = _names_pattern(names)
+    if passive := payment_questions.passive(question, names, known, asked_by):
+        return passive
+    party, ambiguous, question = _actor(question, names, known)
+    active = payment_questions.DIRECT.search(question)
+    if active:
+        lead = question[: active.start()]
+        if _CAN.search(lead) or _NOT_DONE.search(lead) or _BREACH.search(lead):
+            active = None
+    payee, unclear, question = payment_questions.recipient(question, names, known, asked_by, active)
+    if unclear:
+        return None, None, ambiguous or unclear, question
+    return party, payee, ambiguous, question
+
+
+def _actor(
+    question: str, names: Mapping[str, str | None], known: str | None = None
+) -> tuple[str | None, str | None, str]:
+    """Return the actor or name to clarify, and read its whole name as one word."""
+    if known is None:
+        known = _names_pattern(names)
     if not known:
         return None, None, question
     found = [
@@ -1781,32 +1796,6 @@ def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, 
         rest = f"{question[: actor.start(1)]}it{question[actor.end(1) :]}"
         return party, name if party is None else None, rest
     return None, None, question
-
-
-def _payee(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None, str]:
-    """Read the recipient in “What does Pike owe Orla if ...?” independently of the actor."""
-    debt = _DEBT.search(question)
-    if not debt or not names:
-        return None, None, question
-    rest = question[debt.end() :]
-    known = re.match(_names_pattern(names), rest, re.I)
-    if known:
-        name = known[0]
-        party = names.get(name.lower())
-    elif debt["article"] and (short := re.match(r"[A-Z][a-z]{2,}", rest)):
-        # “The Bank” for “North Bank of Orla” is a clue only in the payment
-        # position. It cannot identify the actor or match without payment evidence.
-        name = short[0]
-        word = name.lower()
-        if not any(re.search(rf"\b{word}\s+(?:of|for)\b", n) for n in names):
-            return None, None, question
-        ids = {p for n, p in names.items() if word in n.split()}
-        party = ids.pop() if len(ids) == 1 else None
-    else:
-        return None, None, question
-    if not _AFTER_NAME.match(rest, len(name)):
-        return None, None, question
-    return party, name if party is None else None, question[: debt.start()] + rest[len(name) :]
 
 
 def _question_part(question: str) -> str:

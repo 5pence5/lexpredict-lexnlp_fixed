@@ -3,7 +3,18 @@ from dataclasses import asdict
 
 import pytest
 
-from lexnext.graph import ContractGraph, Edge, Facts, Query, ask, build_graph, find, read_question
+from lexnext import extract
+from lexnext.graph import (
+    ContractGraph,
+    Edge,
+    Facts,
+    Query,
+    ask,
+    build_graph,
+    facts_from_result,
+    find,
+    read_question,
+)
 
 from .helpers import norm, party
 
@@ -40,6 +51,21 @@ def graph():
     ("question", "payer", "payee", "wanted"),
     [
         ("What does Orla owe Pike?", "o", "p", ["fee"]),
+        ("What must Orla pay Pike?", "o", "p", ["fee"]),
+        ("What must Orla pay to Pike?", "o", "p", ["fee"]),
+        ("When must Orla pay Pike?", "o", "p", ["fee"]),
+        ("Does Orla have to pay Pike?", "o", "p", ["fee"]),
+        ("How much do we have to pay Halden?", "o", "h", ["refund"]),
+        ("How much is Pike owed by Orla?", "o", "p", ["fee"]),
+        ("How much is payable to Pike by Orla?", "o", "p", ["fee"]),
+        ("How much is owed by Orla to Pike?", "o", "p", ["fee"]),
+        ("What must be paid by Orla to Halden?", "o", "h", ["refund"]),
+        ("How much is paid to Pike by us?", "o", "p", ["fee"]),
+        ("How much is owed by us to Pike?", "o", "p", ["fee"]),
+        ("What is Pike owed?", None, "p", ["fee", "credit"]),
+        ("Who must pay Pike?", None, "p", ["fee", "credit"]),
+        ("Who pays Pike?", None, "p", ["fee", "credit"]),
+        ("What must Pike pay Orla?", "p", "o", []),
         ("What do we owe Halden?", "o", "h", ["refund"]),
         ("What is owed to Pike?", None, "p", ["fee", "credit"]),
         ("How much is payable to Pike?", None, "p", ["fee", "credit"]),
@@ -62,6 +88,84 @@ def test_a_shared_payee_requires_clarification_even_with_a_named_payer(graph):
     assert answer.query.ambiguous_party == "Company"
     assert "more than one party" in answer.reason
     assert not answer.matches
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("What must Orla pay me?", ["fee"]),
+        ("What does Orla owe us?", ["fee"]),
+        ("How much am I owed by Orla?", ["fee"]),
+        ("How much are we owed by Orla?", ["fee"]),
+        ("What is payable to me by Halden?", ["credit"]),
+        ("Who must pay us?", ["fee", "credit"]),
+    ],
+)
+def test_the_asker_can_be_the_recipient(graph, question, wanted):
+    answer = ask(graph, question, asked_by="p")
+    assert answer.query.payee == "p"
+    assert [m.duty for m in answer.matches] == wanted
+    assert not ask(graph, question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Who must pay the Company?",
+        "What must the Company pay Pike?",
+        "How much is owed by Orla to the Company?",
+        "How much is the Company owed by Halden?",
+        "What does Orla owe Pike and Halden?",
+        "What must Orla pay Pike or Halden?",
+        "How much is payable to Pike by Orla and Halden?",
+        "How much is owed by Orla to Pike and Halden?",
+        "How much is Pike owed by Halden or Orla?",
+    ],
+)
+def test_both_ends_of_the_payment_must_be_clear(graph, question):
+    answer = ask(graph, question)
+    assert answer.query.ambiguous_party
+    assert "more than one party" in answer.reason
+    assert not answer.matches
+
+
+def test_more_specific_verbs_keep_their_meaning(graph):
+    assert not ask(graph, "What must Orla refund Pike?")
+    assert [m.duty for m in ask(graph, "Must Orla refund Halden?").matches] == ["refund"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Does Orla have to pay Pike\u2019s employees?",
+        "Who must pay Pike invoices?",
+        "Can Orla refuse to pay Pike?",
+        "What must Orla not pay Pike?",
+        "What is Orla not required to pay Pike?",
+    ],
+)
+def test_indirect_mentions_and_negatives_do_not_turn_into_payment_duties(graph, question):
+    assert read_question(graph, question).payee is None
+
+
+def test_roles_and_time_filters_survive_extraction_and_serialisation():
+    text = (
+        'This Agreement is between Orla Limited (the "Buyer") and Pike Limited (the "Seller").\n\n'
+        "1. The Buyer shall pay the Seller a fee of $500 within 14 days.\n"
+        "2. The Seller must refund the Buyer $25 within 7 days.\n"
+        "3. The Buyer shall notify the Seller of a late payment.\n"
+        "4. The Buyer must pay all taxes."
+    )
+    stored = build_graph(facts_from_result(extract(text, locale="en"))).to_json()
+    graph = ContractGraph.from_json(stored)
+    (fee,) = ask(graph, "How much is the Seller owed by the Buyer?").matches
+    assert fee.who == ("Orla Limited",)
+    assert fee.quote.text == "The Buyer shall pay the Seller a fee of $500 within 14 days"
+    assert ask(graph, "When must Orla pay Pike?").matches == (fee,)
+    (refund,) = ask(graph, "How much must the Seller pay the Buyer within 7 days?").matches
+    assert refund.who == ("Pike Limited",)
+    assert refund.quote.text == "The Seller must refund the Buyer $25 within 7 days"
+    assert not ask(graph, "What must Orla pay the Seller within 10 days?")
 
 
 def test_existing_positional_queries_and_saved_graphs_still_work(graph):
