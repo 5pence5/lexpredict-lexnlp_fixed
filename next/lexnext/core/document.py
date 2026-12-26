@@ -97,7 +97,7 @@ class _Placed(Protocol):
     def end(self) -> int: ...
 
 
-class _Intervals[T: _Placed]:
+class Intervals[T: _Placed]:
     """Finds the items that touch a range without looking at all of them."""
 
     __slots__ = ("_items", "_reach", "_starts")
@@ -118,7 +118,9 @@ class _Intervals[T: _Placed]:
         return found
 
     def overlapping(self, start: int, end: int) -> list[T]:
-        """Return the items that share a position with the range, in order."""
+        """Return items that share a position with the range, in order of start."""
+        if end <= start:
+            return []
         found: list[T] = []
         index = bisect_left(self._starts, end) - 1
         while index >= 0 and self._reach[index] > start:
@@ -319,18 +321,18 @@ class Document:
                 branches.append((block.id, depth + 1))
         return answer
 
-    def _index(self, parent: str | None) -> _Intervals[Block]:
+    def _index(self, parent: str | None) -> Intervals[Block]:
         found = self._cache.get(("index", parent))
-        if not isinstance(found, _Intervals):
-            found = _Intervals(self.children(parent))
+        if not isinstance(found, Intervals):
+            found = Intervals(self.children(parent))
             self._cache[("index", parent)] = found
         return found
 
     def origins_of(self, start: int, end: int) -> tuple[Origin, ...]:
         """Return where a span came from in the original file."""
         found = self._cache.get("origins")
-        if not isinstance(found, _Intervals):
-            found = _Intervals(self.origins)
+        if not isinstance(found, Intervals):
+            found = Intervals(self.origins)
             self._cache["origins"] = found
         return tuple(found.overlapping(start, end))
 
