@@ -829,6 +829,17 @@ class _Builder:
     # -- what follows from a breach -------------------------------------------
 
     def link_breaches(self) -> None:
+        self.events: dict[str, tuple[Range, ...]] = {}
+        for term in sorted(self.f.terms, key=lambda t: (t.start, t.end, t.id)):
+            source = breach_refs.definition(self.text, term)
+            if not source or self.elsewhere(self.says(source)):
+                continue
+            # A failure to cure a defined default may itself be given a name.
+            if prior := self.event_source(source, cure_only=True):
+                if len(prior.path) < 4:
+                    self.events[term.id] = (*prior.path, source)
+            elif any(ref.targets for ref in self.refs_in(*source)):
+                self.events[term.id] = (source,)
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
@@ -985,6 +996,8 @@ class _Builder:
         A defined event, such as an Event of Default, becomes the failures its
         clause lists.
         """
+        if self.event_source(place):
+            return [place]
         listed = self.listed_events(place)
         if listed:
             return listed
@@ -1037,6 +1050,25 @@ class _Builder:
             and re.search(r"\b(?:default|breach|failure|event|cause)\b", term.term, re.I)
         )
 
+    def event_source(
+        self, place: Range, *, cure_only: bool = False
+    ) -> breach_refs.Invocation | None:
+        """Follow one named failure back to the clause its definition cites."""
+        if not self.events:
+            return None
+        event = None
+        seen = set()
+        for start, end, term in self.uses.overlapping(*place):
+            if term.id not in self.events or term.end > start or start < place[0] or end > place[1]:
+                continue
+            seen.add(term.id)
+            if len(seen) > 1:
+                return None
+            trigger = breach_refs.invocation(self.text, place, (start, end), cure_only=cure_only)
+            if trigger:
+                event = breach_refs.Invocation(trigger, self.events[term.id])
+        return event
+
     def faults(self, place: Range) -> str:
         """Return the words of a passage, with sums that are only owed blanked out."""
         return ONLY_OWED.sub(lambda m: " " * len(m[0]), self.says(place))
@@ -1061,7 +1093,8 @@ class _Builder:
             return []  # "liability for any breach shall not exceed £5" limits what others give
         out = [
             c for c in norm.conditions
-            if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c))) or self.listed_events(c))
+            if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
+                or self.event_source(c) or self.listed_events(c))
             and not NOT_AGREED.search(self.says(c))
             and not NO_DUTY.search(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
@@ -1070,6 +1103,8 @@ class _Builder:
             out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
         if out or norm.conditions:
             return out
+        if event := self.event_source(norm.range):
+            return [event.trigger]
         said = NO_FAILURE.sub(lambda m: " " * len(m[0]), self.faults(norm.range))
         if UNPAID.search(said) and INTEREST.search(said):
             return [norm.range]
@@ -1115,12 +1150,23 @@ class _Builder:
         at_fault: Who,
         weights: Mapping[str, int],
     ) -> None:
+        via: tuple[Range, ...] = ()
+        if event := self.event_source(place):
+            for step in reversed(event.path):
+                source = self.blame(remedy, step)
+                if not source.parties:
+                    continue
+                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
+                    return
+                at_fault = source
+            via = (*event.path[1:], place)
+            place = event.path[0]
         said = self.faults(place)
         cue = FAILURE.search(said)
         if self.elsewhere(said):
             return
         general = bool(GENERAL_BREACH.search(said)) and not (
-            SUCH_BREACH.search(said) and len(said) < _SHORT
+            breach_refs.EARLIER.search(said) or (SUCH_BREACH.search(said) and len(said) < _SHORT)
         )
         refs = self.failure_references(remedy, place)
         if (
@@ -1144,7 +1190,7 @@ class _Builder:
                 self.breach(duty, remedy, "clause", "set_standard", place, 0.8)
             return
         if refs:
-            self.fail_by_reference(remedy, place, refs, words, targets, at_fault)
+            self.fail_by_reference(remedy, place, refs, words, targets, at_fault, via)
             return
         if general:
             act = self.says(remedy.norm.action or remedy.norm.range)
@@ -1180,24 +1226,35 @@ class _Builder:
             if banned:
                 return
         if self.is_unpaid(index, remedy, said, words):
-            goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
-            if ANY_MONEY.search(said):
-                goods |= {"charge", "fee", "price", "rent", "invoice"}
-            # Interest that is itself unpaid counts, but interest does not run on interest.
-            every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
-            owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
-            for duty in self.which_sum(owed, goods, words):
-                owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
-                apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
-                named = 2 * len(apart & duty.words) >= len(apart) if apart else False
-                told = named or bool(ANY_SUM.search(said))
-                asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-                late = asked or bool(WHEN_LATE.search(said))
-                plain = owes and told and late
-                self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
+            self.fail_by_payment(remedy, place, said, words, targets, at_fault)
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def fail_by_payment(
+        self,
+        remedy: _Duty,
+        place: Range,
+        said: str,
+        words: set[str],
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> None:
+        goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
+        if ANY_MONEY.search(said):
+            goods |= {"charge", "fee", "price", "rent", "invoice"}
+        # Interest that is itself unpaid counts, but interest does not run on interest.
+        every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
+        owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        for duty in self.which_sum(owed, goods, words):
+            owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
+            apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+            named = 2 * len(apart & duty.words) >= len(apart) if apart else False
+            told = named or bool(ANY_SUM.search(said))
+            asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
+            late = asked or bool(WHEN_LATE.search(said))
+            plain = owes and told and late
+            self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
         """Return the duties that these parties may have failed in, in order."""
@@ -1403,6 +1460,7 @@ class _Builder:
                 after_late=any(UNPAID.search(self.says(c)) for c in norm.conditions),
                 pays=bool(
                     PAYS.search(action)
+                    or breach_refs.makes_payment(action)
                     or PAYMENT_MADE.search(said)
                     or (norm.action is None and PAYING.search(action))
                 ),
@@ -1444,6 +1502,7 @@ class _Builder:
         words: set[str],
         targets: dict[_Duty, None],
         at_fault: Who,
+        via: tuple[Range, ...],
     ) -> None:
         said = self.says(place)
         for ref in refs:
@@ -1463,7 +1522,11 @@ class _Builder:
                         or _RELEASE.search(self.says(d.norm.range))
                     ]  # fmt: skip
                     if UNPAID.search(said) and money:
-                        chosen = money
+                        goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
+                        if goods and any(self.payment(d).goods for d in money):
+                            chosen = [d for d in money if self.payment(d).goods & goods]
+                        else:
+                            chosen = money
                     elif top:
                         chosen = [d for d in here if share[id(d)] == top]
                     elif LATENESS.search(said) and any(d.timed for d in here):
@@ -1476,7 +1539,8 @@ class _Builder:
                 for duty in chosen:
                     fact = self.states_fact(duty)
                     self.breach(
-                        duty, remedy, scope, "cited_clause", place, 0.93, ref.range,
+                        duty, remedy, scope, "defined_failure" if via else "cited_clause",
+                        place, 0.88 if via else 0.93, ref.range, *via,
                         certain=sure and not fact,
                     )  # fmt: skip
                 if remedy.who.generic and remedy.norm.bearer and self.is_breacher(remedy):

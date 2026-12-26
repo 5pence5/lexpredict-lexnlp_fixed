@@ -179,3 +179,38 @@ def test_a_denied_breach_of_a_clause_is_not_an_event(condition):
         refs=[("clause 3", "c3")],
     )
     assert not list(build_graph(facts).edges("on_breach"))
+
+
+def test_a_named_sum_excludes_other_sums_in_the_cited_clause():
+    rent = "Pike shall pay rent"
+    deposit = "Pike shall pay a deposit"
+    section = f"3 {rent}. {deposit}."
+    failure = "If Pike fails to pay the rent under clause 3"
+    remedy = f"{failure}, Orla may change the locks"
+    facts = contract(
+        f"{section} 4 {remedy}.",
+        [
+            duty("rent", rent, "Pike", action="pay rent"),
+            duty("deposit", deposit, "Pike", action="pay a deposit"),
+            duty("locks", remedy, "Orla", kind="right", conditions=[failure]),
+        ],
+        clauses=[("3", section), ("4", f"4 {remedy}.")],
+        refs=[("clause 3", "c3")],
+    )
+    assert direct(facts) == {("rent", "locks"): (True, "duty", (failure, "clause 3"))}
+
+
+@pytest.mark.parametrize(
+    "subject", ["foregoing representations or warranties", "preceding covenants"]
+)
+def test_breach_of_earlier_promises_cannot_apply_to_every_duty(subject):
+    remedy = f"Pike shall indemnify Orla for any breach of the {subject}"
+    facts = contract(
+        f"Orla shall inspect the site. {remedy}. Pike must supply the records.",
+        [
+            duty("site", "Orla shall inspect the site", "Orla"),
+            duty("cover", remedy, "Pike"),
+            duty("records", "Pike must supply the records", "Pike"),
+        ],
+    )
+    assert not any(e.attrs["scope"] == "agreement" for e in build_graph(facts).edges("on_breach"))
