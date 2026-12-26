@@ -18,7 +18,7 @@ from importlib import import_module
 from pathlib import Path
 from typing import Any, Literal, Protocol
 
-from lexnext.models import open_model
+from lexnext.models import ModelFileError, open_model
 
 from .model import Range
 
@@ -87,19 +87,26 @@ class OnnxReader:
 
     def _scores(self, ids: list[int], first: int, last: int) -> Any:
         """Score every token, in the window where it stands furthest from an edge."""
+        np = import_module("numpy")
         starts = range(0, max(1, len(ids) - WINDOW + STEP), STEP)
 
         def score(at: int) -> Any:
             window = [first, *ids[at : at + WINDOW], last]
-            return self._model.run("tagger", ids=[window])[0][0, 1:-1]
+            scores = self._model.run("tagger", ids=[window])[0]
+            if (
+                scores.shape != (1, len(window), 1 + 2 * len(KINDS))
+                or not np.isfinite(scores).all()
+            ):
+                raise ModelFileError("tagger must give seven finite scores per token")
+            return scores[0, 1:-1]
 
         found = self._model.map(score, starts)
-        out = found[0]
-        for at, more in zip(starts[1:], found[1:], strict=True):
-            # Two windows share this stretch: each keeps the half nearer its middle.
-            half = (len(out) - at) // 2
-            out = import_module("numpy").concatenate([out[: at + half], more[half:]])
-        return out
+        if len(found) == 1:
+            return found[0]
+        # Each window keeps the nearer half of the overlap. Copy the scores only once.
+        half = (WINDOW - STEP) // 2
+        middle = [row[half : half + STEP] for row in found[1:-1]]
+        return np.concatenate([found[0][: half + STEP], *middle, found[-1][half:]])
 
 
 def _spans(places: Sequence[Range], scores: Any) -> Iterator[Sighting]:

@@ -12,7 +12,7 @@ import pytest
 from lexnext.extractors.terms import analyze, reader
 from lexnext.extractors.terms.plugin import TermsExtractor
 from lexnext.extractors.terms.reader import OnnxReader, Sighting, SightingKind
-from lexnext.models import ModelUnavailableError, Tokens
+from lexnext.models import ModelFileError, ModelUnavailableError, Tokens
 from lexnext.models.tools.pack import write_manifest
 
 
@@ -162,3 +162,38 @@ def test_long_texts_are_read_in_overlapping_windows(
     assert [s.start for s in seen] == want
     assert {text[s.start : s.end] for s in seen[:-1]} <= {"XY Z"}
     assert all(n <= 512 for n in network.windows)
+
+
+def test_each_join_keeps_the_scores_furthest_from_the_edge(monkeypatch: pytest.MonkeyPatch):
+    np = pytest.importorskip("numpy")
+
+    class Window(Network):
+        def run(self, network: str, ids: list[list[int]]) -> list[Any]:
+            [scores] = super().run(network, ids)
+            scores[:, :, 0] = len(self.windows) / 4
+            return [scores]
+
+    model = Window(np)
+    monkeypatch.setattr(reader, "open_model", lambda *_, **__: model)
+    # 510 tokens per window with a stride of 380. The first join is at 380 + 65.
+    scores = OnnxReader("anywhere")._scores([97] * 1271, 1, 2)
+    assert scores[:, 0].tolist() == [0.25] * 445 + [0.5] * 380 + [0.75] * 380 + [1.0] * 66
+
+
+@pytest.mark.parametrize("fault", ["missing_column", "missing_token", "nan"])
+def test_incomplete_term_scores_do_not_drop_references(monkeypatch: pytest.MonkeyPatch, fault: str):
+    np = pytest.importorskip("numpy")
+
+    class Broken(Network):
+        def run(self, network: str, ids: list[list[int]]) -> list[Any]:
+            [scores] = super().run(network, ids)
+            if fault == "missing_column":
+                return [scores[:, :, :-2]]
+            if fault == "missing_token":
+                return [scores[:, :-1]]
+            scores[0, 1, 0] = np.nan
+            return [scores]
+
+    monkeypatch.setattr(reader, "open_model", lambda *_, **__: Broken(np))
+    with pytest.raises(ModelFileError, match="tagger"):
+        OnnxReader("anywhere").read("See clause 12.")
