@@ -205,6 +205,18 @@ def test_other_times_can_be_time_limits() -> None:
     assert [i.kind for i in time_limits(result)] == ["period.event", "recurrence", "deadline"]
 
 
+def test_equal_overlaps_keep_the_first_rule_even_when_its_date_is_later() -> None:
+    text = "Report each month on 5 May 2026. Report each month on 8 May 2026."
+    # Each mark covers a recurrence and a date of ten characters each. Dates are read first.
+    marks = [TimeFind(*m.span(), "by") for m in re.finditer(r"each month on \d May 2026", text)]
+    dates = tuple(DateFind(*m.span(), "expiry", 0.9) for m in re.finditer(r"\d May 2026", text))
+    result = run(text, Facts(times=tuple(reversed(marks)), dates=dates))
+    assert [(e.kind, e.text) for e in time_limits(result)] == [
+        ("date.expiry", "5 May 2026"),
+        ("date.expiry", "8 May 2026"),
+    ]
+
+
 def test_a_date_gets_its_purpose() -> None:
     text = "This Agreement ends on 5 May 2030. The survey was done on 6 June 2020."
     at = text.index("5 May")

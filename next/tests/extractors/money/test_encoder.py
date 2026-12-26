@@ -140,3 +140,35 @@ def test_a_model_for_something_else(fake: FakeModel) -> None:
     fake.manifest.id = "obligations"
     with pytest.raises(ModelFileError):
         PurposeEncoder()
+
+
+def test_the_same_purpose_cannot_have_two_scores(fake: FakeModel) -> None:
+    fake.manifest.labels["purpose"] = ("rent", "rent", "fee")
+    with pytest.raises(ModelFileError, match="purpose"):
+        PurposeEncoder()
+
+
+def test_the_scores_must_match_the_purposes(fake: FakeModel) -> None:
+    fake.manifest.labels["purpose"] = ("fee", "rent")
+    start = TEXT.index("$500")
+    with pytest.raises(ModelFileError, match="purpose"):
+        PurposeEncoder().chances(TEXT, [(start, start + 4)])
+
+
+@pytest.mark.parametrize("fault", ["missing_view", "nan"])
+def test_each_view_needs_finite_scores(
+    fake: FakeModel, monkeypatch: pytest.MonkeyPatch, fault: str
+) -> None:
+    original = fake.run
+
+    def broken(network: str, ids: list[tuple[int, ...]]) -> list[Any]:
+        results = original(network, ids)
+        if fault == "missing_view":
+            return results[-2:]
+        results[-1][0][0][0] = float("nan")
+        return results
+
+    monkeypatch.setattr(fake, "run", broken)
+    start = TEXT.index("$500")
+    with pytest.raises(ModelFileError, match="purpose"):
+        PurposeEncoder()(TEXT, [(start, start + 4)])

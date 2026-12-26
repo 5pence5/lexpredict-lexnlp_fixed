@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final, Protocol
 
+from lexnext.core.document import Intervals
 from lexnext.extractors.deadlines.finds import FindRelation, TimeFind
 from lexnext.models import ModelFileError, open_model
 
@@ -198,9 +199,9 @@ def _party(group: list[Form]) -> PartyFind:
 
 
 def _times(read: Any, relations: Sequence[Sequence[float]]) -> Iterator[TimeFind]:
-    events: list[Stretch] = read("anchor")
+    events: Intervals[Stretch] = Intervals(read("anchor"))
     for one in read("deadline"):
-        inside = [e for e in events if e.start < one.end and one.start < e.end]
+        inside = events.overlapping(one.start, one.end)
         event = max(inside, key=lambda e: e.score * min(1.0, (e.end - e.start) / 8), default=None)
         row = relations[one.first]
         yield TimeFind(

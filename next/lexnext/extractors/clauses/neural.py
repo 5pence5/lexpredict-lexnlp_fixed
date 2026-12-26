@@ -60,7 +60,7 @@ class ClauseNetwork:
         self.types: Final = tuple(self._model.manifest.labels.get("types", ()))
         if not self.types or not {"encoder", "types", "tokenizer"} <= {*self._model.manifest.files}:
             raise ModelFileError(f"{Path(folder)} does not hold a clause model")
-        if {*self.types} != {*TYPES}:
+        if sorted(self.types) != sorted(TYPES):
             raise ModelFileError(f"{Path(folder)} knows other clause types than this version")
         self._numpy: Final[Any] = import_module("numpy")  # open_model has checked that it is there
 
@@ -88,6 +88,8 @@ class ClauseNetwork:
                 token += 1
             rows.append(words[inside].mean(0) if inside else rows[0])
         found = self._model.run("types", means=self._numpy.stack(rows))[0]
+        if found.shape != (len(rows), len(self.types)) or not self._numpy.isfinite(found).all():
+            raise ModelFileError("types must give one finite score per row and clause type")
         return [tuple(row) for row in found.tolist()]
 
 
