@@ -42,6 +42,7 @@ The start of the contract is `date.agreement` and `date.effective`, from the [de
 - **`worked_out`** is true when the date was counted from a length. `doubt` then says what is uncertain. "Three years from 1 March 2020" gives 28 February 2023, and the doubt says that it can also be read as 1 March 2023.
 - **`last_day`** on a renewal notice is the last day to give it, for an automatic renewal whose first term has a known end. Where a party has to ask for the renewal instead, it is called **`last_day_to_renew`**: the last day to ask. Check it against the contract: notice clauses often say when a notice counts as received.
 - **`RenewalValue.how`** is `automatic`, `optional` (a party may choose it), `agreed` (both must want it) or `none` (the contract rules it out).
+- “Will renew unless either party gives notice” is automatic. “Will renew only by mutual agreement” requires consent. A notice saying a lease will end does not, by itself, establish a general ban on renewal.
 
 An amendment is read as a paper of its own. Its answers do not replace those of the contract that it changes.
 

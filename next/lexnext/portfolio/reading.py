@@ -78,7 +78,7 @@ KINDS: Final = (
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 7
+READING_VERSION: Final = 8
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700

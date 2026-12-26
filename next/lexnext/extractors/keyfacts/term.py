@@ -213,7 +213,8 @@ _YEARLY: Final = re.compile(
     re.IGNORECASE,
 )
 _AUTOMATIC: Final = re.compile(
-    r"\bautomatic\w*|\b(?:shall|will)\s+(?:be\s+)?(?:deemed\s+)?(?:renew(?:ed)?|extend(?:ed)?|continue|roll)\b|\bthereafter\b|\bmonth[\s-]+to[\s-]+month\b|\byear[\s-]+to[\s-]+year\b",
+    r"\bautomatic\w*|\b(?:shall|will)\s+(?:be\s+)?(?:deemed\s+)?(?:renew(?:ed)?|extend(?:ed)?|continue|roll)\b|\bthereafter\b|\bmonth[\s-]+to[\s-]+month\b|\byear[\s-]+to[\s-]+year\b"
+    r"|\brenews\b(?=[^.;]{0,160}\b(?:unless|successive)\b)",
     re.IGNORECASE,
 )
 _CHOICE: Final = re.compile(
@@ -221,7 +222,13 @@ _CHOICE: Final = re.compile(
     re.IGNORECASE,
 )
 _BOTH: Final = re.compile(
-    r"\b(?:mutual\w*|(?:by|upon|with|in)\s+(?:the\s+)?(?:written\s+|prior\s+)*(?:common\s+|unanimous\s+|joint\s+|mutual\s+)*(?:agreement|consent|addendum|amendment)|parties\s+(?:\w+\s+){0,3}agree|negotiat\w+|good\s+faith|(?:signed|agreed(?:\s+(?:to|in\s+writing|upon))*)\s+by\s+(?:both|each|all|the)\s+(?:the\s+)?part(?:y|ies)|discretion\s+of\s+both)\b",
+    r"\b(?:mutual(?:ly)?\s+(?:prior\s+|written\s+)?(?:consent|agreement|approval|agree[ds]?)"
+    r"|(?:by|upon|with|without|in)\s+(?:the\s+)?(?:written\s+|prior\s+){0,2}"
+    r"(?:(?:common|unanimous|joint|mutual)\s+)?(?:agreement|consent|addendum|amendment)"
+    r"|parties\s+(?:\w+\s+){0,3}agree[ds]?|negotiat\w+|good\s+faith"
+    r"|(?:consent|approval|agreement|discretion)\s+of\s+(?:both|all|the)\s+(?:the\s+)?parties"
+    r"|(?:other|both)\s+part(?:y['’]s|ies['’])\s+(?:written\s+)?(?:consent|approval)"
+    r"|(?:signed|agreed(?:\s+(?:to|in\s+writing|upon)){0,3})\s+by\s+(?:both|each|all|the)\s+(?:the\s+)?part(?:y|ies))\b",
     re.IGNORECASE,
 )
 # "may be automatically extended" is no choice
@@ -234,7 +241,20 @@ _BACKGROUND: Final = re.compile(
     r"^\W*(?:(?:and\s+)?whereas\b)|\bevents?\s+of\s+default\b", re.IGNORECASE
 )
 _NO: Final = re.compile(
-    r"\b(?:not\s+(?:be\s+)?(?:automatically\s+)?(?:renew\w*|extend\w*)|no\s+(?:automatic\s+)?(?:right|option|renewal|extension)\b[^.;]{0,30})",
+    r"\b(?:(?:not|never|cannot)\s+(?:be\s+)?(?:automatically\s+)?(?:renew\w*|extend\w*)"
+    r"|no\s+(?:automatic\s+)?(?:renewal|extension)\b"
+    r"|no\s+(?:right|option)\s+(?:of|to)\s+(?:renew\w*|exten\w*)"
+    r"|(?:neither|no)\s+party\s+(?:may|shall|can)\s+(?:renew|extend))\b",
+    re.IGNORECASE,
+)
+_EXCEPT: Final = re.compile(r"\b(?:except|unless|without|but|however|only)\b", re.IGNORECASE)
+_NOTIFY: Final = re.compile(
+    r"\b(?:notice|notifi\w*|notify\w*)\b[^.;]{0,100}\bthat\b[^.;,]{0,70}$", re.IGNORECASE
+)
+_OPT_OUT: Final = re.compile(r"\bunless\b", re.IGNORECASE)
+_LEADING_EXCEPTION: Final = re.compile(r"^\W*unless\b[^,;]{0,300}[,;]", re.IGNORECASE)
+_ONE_SIDE: Final = re.compile(
+    r"\bat\s+(?:the\s+)?(?:(?:\w+['’]s|sole|absolute|exclusive)\s+){0,3}(?:option|discretion)\b",
     re.IGNORECASE,
 )
 _NOTICE: Final = re.compile(
@@ -896,7 +916,7 @@ _UNDECIDED: Final = re.compile(
     r"\b(?:if|whether|determine|consider\w*)\b[^,;]{0,80}$", re.IGNORECASE
 )
 _SPEAKS: Final = re.compile(
-    r"\b(?:shall|will|may|must|can|is|are|has|have|renews?|extends?|continues?|remains?|unless|option)\b",
+    r"\b(?:shall|will|may|must|can|cannot|is|are|has|have|renews?|extends?|continues?|remains?|unless|option)\b",
     re.IGNORECASE,
 )
 
@@ -921,6 +941,8 @@ def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind |
     if _BACKGROUND.search(words, 0, 200):
         return None
     for acts in _RENEWING.finditer(words):
+        if _NOTIFY.search(words, max(0, acts.start() - 185), acts.start()):
+            continue  # "give notice that the Lease is not renewed" describes a message
         if _elsewhere(words, acts) or _SAME.search(words, max(0, acts.start() - 130), acts.end()):
             continue
         if _UNDECIDED.search(words, max(0, acts.start() - 100), acts.start()):
@@ -935,6 +957,13 @@ def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind |
 
 
 def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> RenewalFind | None:
+    how = _how(words, acts)
+    if how is None:
+        return None
+    if how == "none":
+        return RenewalFind(RenewalValue("none"), 1)
+    if how == "automatic" and (stop := _OPT_OUT.search(words, acts.end())):
+        words = words[: stop.start()]  # "unless each party ..." says nothing about repetition
     part: tuple[int, int] | None = None
     length: DurationValue | None = None
     for item in times.lengths:
@@ -953,23 +982,38 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
     if repeat and (part is None or start + repeat.start() < part[0]):
         length = DurationValue(Decimal(1), "year" if repeat["year"] else "month")
         part = (start + repeat.start(), start + repeat.end())
-    how: Literal["automatic", "optional", "agreed", "none"]
-    refused = _NO.search(words)
-    if refused and not re.search(r"\bautomatic", words[: refused.start()], re.IGNORECASE):
-        return RenewalFind(RenewalValue("none"), 1)
-    if _BY_ITSELF.search(words) or (_AUTOMATIC.search(words) and not _CHOICE.search(words)):
-        if not (_ON_ITS_OWN.search(words) or _ITSELF.search(words, 0, acts.end())):
-            return None  # "Any protections shall be extended to the data"
-        how = "automatic"
-    elif _BOTH.search(words):
-        how = "agreed"
-    elif _CHOICE.search(words):
-        how = "optional"
-    else:
-        return None
     score = 4 * (how == "automatic") + 2 * (length is not None) + (how == "optional")
     repeats = _AGAIN.search(words, acts.start()) is not None
     return RenewalFind(RenewalValue(how, length, repeats), score, part)
+
+
+def _how(
+    words: str, acts: re.Match[str]
+) -> Literal["automatic", "optional", "agreed", "none"] | None:
+    """Distinguish consent to renew from a notice or agreement to stop renewal."""
+    refusal = _NO.search(words)
+    if refusal and refusal.start() < acts.end():
+        # "Will not renew unless both parties agree" still offers a way to renew.
+        if exception := _EXCEPT.search(words, refusal.end()):
+            if _BOTH.search(words, exception.start()):
+                return "agreed"
+            if _CHOICE.search(words, exception.end()) or _ONE_SIDE.search(words, exception.end()):
+                return "optional"
+        return "none"
+    # "Unless either party gives notice that it will not renew" describes opting out.
+    stop = _OPT_OUT.search(words, acts.end())
+    lead = _LEADING_EXCEPTION.match(words, 0, acts.start())
+    main = words[lead.end() if lead else 0 : stop.start() if stop else len(words)]
+    if _BOTH.search(main):
+        return "agreed"
+    automatic = _BY_ITSELF.search(main)
+    if not automatic and (_CHOICE.search(main) or _ONE_SIDE.search(main)):
+        return "optional"
+    if (automatic or _AUTOMATIC.search(words)) and (
+        _ON_ITS_OWN.search(words) or _ITSELF.search(words, 0, acts.end())
+    ):
+        return "automatic"
+    return None
 
 
 def _elsewhere(words: str, acts: re.Match[str]) -> bool:
