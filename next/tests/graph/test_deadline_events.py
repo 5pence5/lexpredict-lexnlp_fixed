@@ -93,6 +93,30 @@ def test_promptness_does_not_imply_a_particular_number_of_days(when):
     assert not find(graph, Query(within=Length(30, "day"))).matches
 
 
+@pytest.mark.parametrize("quality", ["prompt", "immediate", "timely"])
+def test_a_notice_adjective_is_not_a_zero_day_limit(quality):
+    text = f"The Seller shall give the Buyer {quality} written notice of any delay."
+    facts = facts_from_result(extract(text, locale="en"))
+    deadline = only(facts.deadlines)
+    assert text[slice(*deadline.range)] == quality
+    assert deadline.relation == "within"
+    assert deadline.value is None
+    assert deadline.date is None
+    graph = build_graph(facts)
+    match = only(find(graph, Query()).matches)
+    assert only(match.deadlines).text == quality
+    assert not find(graph, Query(within=Length(30, "day"))).matches
+    assert not find(graph, Query(due_by=date.max)).matches
+
+
+def test_the_outer_limit_on_a_prompt_notice_can_still_be_compared():
+    text = "The Buyer must give prompt written notice of the change within ten days of acceptance."
+    graph = build_graph(facts_from_result(extract(text, locale="en")))
+    match = only(find(graph, Query(within=Length(10, "day"))).matches)
+    assert [q.text for q in match.deadlines] == ["prompt", "ten days of acceptance"]
+    assert not find(graph, Query(within=Length(9, "day"))).matches
+
+
 def test_a_date_that_starts_the_need_for_a_prompt_response_is_not_its_cutoff():
     text = (
         'The "Effective Date" means July 1, 2027. '
@@ -130,6 +154,9 @@ def test_a_date_that_starts_the_need_for_a_prompt_response_is_not_its_cutoff():
         "with reasonable dispatch fees",
         "at the earliest opportunity cost",
         "in advance",
+        "prompt",
+        "timely",
+        "immediate",
     ],
 )
 def test_a_candidate_timing_part_alone_is_not_enough_to_create_a_deadline(words):

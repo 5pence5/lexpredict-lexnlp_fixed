@@ -119,6 +119,10 @@ _PROMPT: Final = (
 )
 _SOON: Final = re.compile(rf"\s*(?:{_PROMPT}|as\s+soon\s+as)\b", re.I)
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_PROMPT_NOTICE: Final = re.compile(
+    r"(?:prompt|immediate|timely)(?=\s+(?:(?:written|oral|formal|verbal)\s+)?(?:notice|notification)\b)",
+    re.I,
+)
 _PROMPT_LEAD: Final = re.compile(rf"\b{_PROMPT}\s+$", re.I)
 _PROMPT_EVENT: Final = re.compile(
     r"\s+(?:after|following|upon|from|(?P<before>before|prior\s+to))\s+(?=\w)",
@@ -1434,7 +1438,13 @@ class _Reader:
         trigger = None
         relation: Relation | None = None
         if where is None:
-            if whole and (soon := _SOON.match(said)):
+            if (
+                whole
+                and (notice := _PROMPT_NOTICE.match(self.text, place[0]))
+                and notice.end() == place[1]
+            ):
+                relation = "within"
+            elif whole and (soon := _SOON.match(said)):
                 if link := _PROMPT_EVENT.match(said, soon.end()):
                     trigger = place[0] + link.end(), place[1]
                     relation = "before" if link["before"] else "within"

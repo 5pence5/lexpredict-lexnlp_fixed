@@ -95,10 +95,13 @@ for _c, _k in _CUES:
 for _v in _TABLE.values():
     _v.sort(key=lambda x: -len(x[0]))
 
+_NOTICE_SPEED = lx.word_set("prompt immediate timely")
+_SEND_NOTICE = lx.word_set("give provide serve send deliver issue furnish")
+
 # Complete on their own, though some can also introduce an event.
 CLOSED = {
-    *PROMPTS, "recurrence", "calendar", "periodically", "thereafter", "from time to time",
-    "at all times", "at any time", "in advance", "in arrears", "in perpetuity",
+    *PROMPTS, *_NOTICE_SPEED, "recurrence", "calendar", "periodically", "thereafter",
+    "from time to time", "at all times", "at any time", "in advance", "in arrears", "in perpetuity",
     "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
@@ -121,6 +124,7 @@ _SPECIFIED = lx.word_set(
 )
 _AFTER_TIME = _SPECIFIED | lx.word_set("limit limits frame window")
 _RECIPIENT = lx.DETERMINERS | lx.PERSON_NOUNS | lx.word_set("us me you them him her it")
+_NOTICE_RECIPIENT = _RECIPIENT | lx.word_set("receiving disclosing other affected relevant to")
 _AFTER_NOUN = (
     lx.PREPOSITIONS
     | lx.ACTION_VERBS
@@ -193,6 +197,24 @@ def _notice(toks: list[Token], unit: int, b: int) -> bool:
         if toks[k].low in ("notice", "notification"):
             return True
         if toks[k].low not in ("prior", "written", "advance", "advanced", "formal", "oral"):
+            break
+    return False
+
+
+def _direct_notice(toks: list[Token], i: int, b: int) -> bool:
+    """Distinguish 'give the Buyer prompt notice' from 'explain the prompt notice policy'."""
+    j = i + 1
+    if j < b and toks[j].low in ("written", "oral", "formal", "verbal"):
+        j += 1
+    if j >= b or toks[j].low not in ("notice", "notification"):
+        return False
+    if not _noun_ends(toks, j + 1, b) and toks[j + 1].low != "so":
+        return False
+    for k in range(i - 1, max(-1, i - 9), -1):
+        word = toks[k]
+        if word.low in _SEND_NOTICE:
+            return True
+        if not word.word or (not word.cap and word.low not in _NOTICE_RECIPIENT):
             break
     return False
 
@@ -301,6 +323,8 @@ def _repeated_event(toks: list[Token], j: int, b: int) -> int | None:
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
+    if low in _NOTICE_SPEED and _direct_notice(toks, i, b):
+        return low, "timing", i + 1
     if end := recurrence(toks, i, b):
         return "recurrence", "timing", end
     if low in ("by", "on", "at", "from", "between") and (end := calendar_end(toks, i + 1, b)):
