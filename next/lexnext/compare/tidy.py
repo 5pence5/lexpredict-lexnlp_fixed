@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from lexnext import Span
+
 _LABEL = re.compile(
     r"(?i)^(?:article|section|clause)\s+(?:\d+(?:\.\d+)*|[ivx]+)[.:]?(?=\s|$)\s*"
     r"|^\d+(?:\.\d+)+\.?(?=\s|$)\s*"
@@ -25,7 +27,10 @@ _ALIAS = re.compile(
     r"[\"\u201c][A-Z][^\"\u201c\u201d]{1,40}[\"\u201d]?\)?\s*"
 )
 _POINTER = re.compile(r"(?i)\W*(?:as )?defined (?:below|above|herein)\W*")
-_VERSION_LINE = re.compile(r"(?i)\b(?:updated|revised|modified|version|effective)\b")
+_VERSION_LINE = re.compile(
+    r"(?i)\s*(?:(?:last\s+)?(?:updated|revised|modified)|version(?:\s+date)?)"
+    r"(?:\s+(?:on|as\s+of|dated))?\s*[:\-\u2013\u2014]?\s*"
+)
 _LOUD = re.compile(
     r"(?i)\b(?:no|not|never|without|shall|must|may|will|only|unless|except|if|waiv\w*|exclusive)\b|[$%\u00a3\u20ac]"
 )
@@ -34,6 +39,9 @@ _FACT = re.compile(
     r"\d|\b(?:Ltd|Limited|LLC|L\.L\.C|Inc|plc|PLC|LLP|L\.P|GmbH|Corp|LTD|LIMITED|INC)\b"
 )
 _STARTS = re.compile(r"(?:^|[\n.;:])[\s]*(?:\(?\w{1,4}[.)]\s*)?$")
+_LEAD_IN = re.compile(
+    r"(?i)\b(?:follows|following|whereas|terms|conditions|agreement|clauses|items|version):\s*$"
+)
 
 
 def _bare(text: str) -> str:
@@ -52,6 +60,22 @@ def _unlabelled(passage: str, text: str, at: int | None) -> str:
     full = passage + text[at + len(passage) : at + len(passage) + 2]
     match = _LABEL.match(full)
     return passage[match.end() :] if match else passage
+
+
+def item_number(text: str, span: Span) -> bool:
+    """Recognise an inline list item before ignoring a change between two numbers."""
+    words = text[span.start : span.end]
+    if _unlabelled(words, text, span.start):
+        return False
+    # A decimal count at the start of a sentence or after a colon can also
+    # look like a section number. Require evidence of a following item.
+    after = text[span.end : span.end + 40]
+    before = text[max(0, span.start - 60) : span.start]
+    if before.rstrip().endswith(":") and not after.startswith(")") and not _LEAD_IN.search(before):
+        return False
+    if re.match(r"[.)]\s+\S", after):
+        return True
+    return "." in words and bool(re.match(r'\s+["“A-Z]', after))
 
 
 def _misspelt(old: str, new: str, old_text: str, new_text: str) -> bool:
@@ -106,9 +130,14 @@ def tidied(
     return None
 
 
-def version_date(text: str, at: int) -> bool:
-    """Return whether a date only says when a published text was last updated."""
-    start = text.rfind("\n", 0, at) + 1
-    end = text.find("\n", at)
-    line = text[start : end if end >= 0 else len(text)]
-    return len(line) <= 70 and bool(_VERSION_LINE.search(line)) and start < 1500
+def version_date(text: str, span: Span) -> bool:
+    """Recognise a revision stamp on its own line, leaving effective dates alone."""
+    start = text.rfind("\n", 0, span.start) + 1
+    end = text.find("\n", span.end)
+    end = len(text) if end < 0 else end
+    return (
+        start < 1500
+        and end - start <= 70
+        and bool(_VERSION_LINE.fullmatch(text, start, span.start))
+        and text[span.end : end].strip() in {"", "."}
+    )

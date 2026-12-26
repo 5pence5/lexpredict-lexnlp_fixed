@@ -24,11 +24,13 @@ type Direction = Literal[
 SUBSTANTIVE_KINDS = frozenset(
     {
         "amount",
+        "unit",
         "percent",
         "number",
         "duration",
         "date",
         "modality",
+        "strike",
         "party",
         "scope",
         "condition",

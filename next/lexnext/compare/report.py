@@ -2,20 +2,25 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Sequence
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Iterator, Sequence
+from dataclasses import dataclass, replace
 from html import escape
 
 from lexnext import Span
 from lexnext.compare.model import Change, ClauseMatch, ClauseRef, Comparison
+from lexnext.core.document import Intervals
 from lexnext.markdown import plain
 
 _TITLES = {
     "amount": "Money",
+    "unit": "Unit of value",
     "percent": "Percentage",
     "number": "Number",
     "duration": "Time period",
     "date": "Date",
     "modality": "Duty or right",
+    "strike": "Strikethrough",
     "party": "Who",
     "identifier": "Address, position or reference number",
     "scope": "Scope",
@@ -156,40 +161,89 @@ summary{cursor:pointer}
 """
 
 
-def _marked(text: str, ref: ClauseRef, marks: Iterable[tuple[Span, str, str]]) -> str:
-    """Return the clause's text with its changes marked. Overlapping marks keep the first."""
+@dataclass(frozen=True, slots=True)
+class _Mark:
+    span: Span
+    style: str
+    tip: str
+    strike: str | None
+
+
+type _Column = dict[ClauseRef, list[_Mark]]
+
+
+def _column(comparison: Comparison, old: bool, links: dict[int, int]) -> _Column:
+    """Find the rows to mark and link to in one pass over the changes."""
+    rows: dict[ClauseRef, int] = {}
+    for number, match in enumerate(comparison.matches):
+        for ref in match.old if old else match.new:
+            rows.setdefault(ref, number)
+    clauses = Intervals(rows)
+    marks: _Column = defaultdict(list)
+    for change in comparison.changes:
+        span = change.old if old else change.new
+        if not span:
+            continue
+        style = ("gone" if old else "came") if change.substantive else "calm"
+        value = change.old_value if old else change.new_value
+        mark = _Mark(span, style, change.summary, value if change.kind == "strike" else None)
+        for ref in clauses.overlapping(span.start, span.end):
+            if ref.start <= span.start:
+                # The first row with the start of either passage wins, even after a move.
+                row = rows[ref]
+                links[id(change)] = min(row, links.get(id(change), row))
+            if change.substantive or change.kind not in {"moved", "renamed"}:
+                marks[ref].append(mark)
+    return marks
+
+
+def _visible(marks: Sequence[_Mark]) -> Iterator[_Mark]:
+    """Leave room for a change in strike even inside another mark, such as a synonym."""
+    priority = [m.span for m in marks if m.strike]
+    if not priority:
+        yield from marks
+        return
+    strikes = Intervals(priority)
+    for mark in marks:
+        if mark.strike:
+            yield mark
+            continue
+        start, end = mark.span.start, mark.span.end
+        for other in strikes.overlapping(start, end):
+            if start < other.start:
+                yield replace(mark, span=Span(start, other.start))
+            start = max(start, other.end)
+        if start < end:
+            yield replace(mark, span=Span(start, end))
+
+
+def _marked(text: str, ref: ClauseRef, marks: Sequence[_Mark]) -> str:
+    """Return the clause's text with its changes marked."""
     parts: list[str] = []
     position = ref.start
-    for span, style, tip in sorted(marks, key=lambda m: (m[0].start, -m[0].end)):
-        start, end = max(span.start, position), min(span.end, ref.end)
+    for mark in sorted(_visible(marks), key=lambda m: (m.span.start, -m.span.end)):
+        start, end = max(mark.span.start, position), min(mark.span.end, ref.end)
         if start >= end:
             continue
         parts.append(escape(text[position:start]))
-        parts.append(
-            f'<mark class="{style}" title="{escape(tip)}">{escape(text[start:end])}</mark>'
-        )
+        words = escape(text[start:end])
+        if mark.strike == "struck":
+            words = f"<s>{words}</s>"
+        parts.append(f'<mark class="{mark.style}" title="{escape(mark.tip)}">{words}</mark>')
         position = end
     parts.append(escape(text[position : ref.end]))
     return "".join(parts)
 
 
-def _row(comparison: Comparison, match: ClauseMatch, number: int) -> str:
+def _row(
+    comparison: Comparison, match: ClauseMatch, number: int, before: _Column, after: _Column
+) -> str:
     def cell(refs: tuple[ClauseRef, ...], old: bool) -> str:
         if not refs:
             return f'<div class="cell empty">Not in the {"old" if old else "new"} version</div>'
         text = comparison.old_text if old else comparison.new_text
-        blocks = []
-        for ref in refs:
-            marks = []
-            for change in comparison.changes:
-                span = change.old if old else change.new
-                if span is None or not (span.start < ref.end and ref.start < span.end):
-                    continue
-                if change.kind in {"moved", "renamed"} and not change.substantive:
-                    continue
-                style = ("gone" if old else "came") if change.substantive else "calm"
-                marks.append((span, style, change.summary))
-            blocks.append(_marked(text, ref, marks))
+        column = before if old else after
+        blocks = [_marked(text, ref, column.get(ref, ())) for ref in refs]
         return f'<div class="cell">{"<br><br>".join(blocks)}</div>'
 
     notes = []
@@ -227,14 +281,14 @@ def to_html(
     comparison: Comparison, title_text: str = "Contract comparison", party: str | None = None
 ) -> str:
     """Return a web page with the changes listed, most important first, and both versions."""
-    rows = [_row(comparison, m, n) for n, m in enumerate(comparison.matches)]
+    links: dict[int, int] = {}
+    before = _column(comparison, True, links)
+    after = _column(comparison, False, links)
+    rows = [_row(comparison, m, n, before, after) for n, m in enumerate(comparison.matches)]
 
     def link(change: Change) -> str:
-        for n, match in enumerate(comparison.matches):
-            for refs, span in ((match.new, change.new), (match.old, change.old)):
-                if span and any(r.start <= span.start < r.end for r in refs):
-                    return f"#c{n}"
-        return "#text"
+        row = links.get(id(change))
+        return f"#c{row}" if row is not None else "#text"
 
     def item(change: Change) -> str:
         return (

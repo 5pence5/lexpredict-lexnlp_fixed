@@ -16,8 +16,10 @@ from lexnext.compare.model import Change, Effect
 
 _WEIGHT = {
     "modality": 0.85,
+    "strike": 0.8,
     "party": 0.85,
     "amount": 0.8,
+    "unit": 0.8,
     "obligation_added": 0.8,
     "obligation_removed": 0.8,
     "percent": 0.75,
@@ -159,15 +161,17 @@ def _importance(change: Change) -> float:
 
 
 def _ratio(change: Change) -> float | None:
+    if change.kind in {"date", "unit"}:
+        return None
     found = []
     for value in (change.old_value, change.new_value):
         number = re.search(r"\d[\d,]*(?:\.\d+)?", value or "")
         found.append(float(number[0].replace(",", "")) if number else 0.0)
-    return found[1] / found[0] if all(found) and change.kind != "date" else None
+    return found[1] / found[0] if all(found) else None
 
 
 def _effects(change: Change, old: Reader, new: Reader) -> tuple[tuple[str, Effect], ...]:
-    if not change.substantive:
+    if not change.substantive or change.kind == "strike":
         return ()
     found = _effect(change, old, new)
     if found is None:

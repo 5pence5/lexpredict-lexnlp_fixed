@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from functools import lru_cache
 
 from lexnext import DateValue, DurationValue, Extraction, MoneyValue, NumberValue, PercentValue
@@ -80,6 +80,12 @@ _DIGITS = (
     r"|\d{1,3}(?:,\d{2,3})+(?:\.\d+)?"
     r"|\d+,\d{1,2}(?![\d,])|\d+(?:\.\d+)?|(?<![\d.])\.\d+)"
 )
+# A currency next to a single group of three makes "1 000" a price. In
+# plain prose those could be separate figures or part of a numbered list.
+_GROUPED_PRICE = (
+    r"\d{1,3}(?:\.\d{3})+,\d{1,2}(?!\d)"
+    r"|\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d++)?(?!\d)"
+)
 _MONTH = r"(?:" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\b\.?"
 _NUMBER = rf"(?:{_WORD_NUMBER}\s*\(\s*(?:{_DIGITS})\s*\)|(?:{_DIGITS})|{_WORD_NUMBER})"
 _SCALE = r"(?:\s*(?:million|billion|thousand|bn|mm|[mk])\b)?"
@@ -123,8 +129,9 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         "money",
         re.compile(
             rf"(?:{_WORD_NUMBER}\s*(?:U\.?S\.?\s+)?(?:dollars?|pounds?|euros?)?\s*\(\s*)?"
-            rf"(?P<symbol>{_SYMBOL})\s*(?P<amount>{_DIGITS})(?P<scale>{_SCALE})(?:\s*\))?"
-            rf"|(?P<amount2>{_NUMBER})(?P<scale2>{_SCALE})\s*(?:U\.?S\.?\s+)?"
+            rf"(?P<symbol>{_SYMBOL})\s*(?P<minus>[-\u2212])?"
+            rf"(?P<amount>{_GROUPED_PRICE}|{_DIGITS})(?P<scale>{_SCALE})(?:\s*\))?"
+            rf"|(?<!\d)(?P<amount2>{_GROUPED_PRICE}|{_NUMBER})(?P<scale2>{_SCALE})\s*(?:U\.?S\.?\s+)?"
             r"(?P<name>dollars?|pounds?(?:\s+sterling)?|euros?|USD|GBP|EUR)\b",
             re.I,
         ),
@@ -214,7 +221,7 @@ def _number(text: str) -> Decimal | None:
 
 def _digits(raw: str) -> Decimal:
     raw = re.sub(r"\s", "", raw)
-    if raw.count(".") > 1:
+    if raw.count(".") > 1 or 0 <= raw.find(".") < raw.rfind(","):
         raw = raw.replace(".", "").replace(",", ".")
     elif re.fullmatch(r"\d+,\d{1,2}", raw):
         raw = raw.replace(",", ".")
@@ -241,13 +248,25 @@ _BOTH = re.compile(
 )
 
 
+def _times(amount: Decimal, factor: int) -> Decimal:
+    """Scale a figure exactly, even when the caller uses a low decimal precision."""
+    if factor == 1:
+        return amount
+    with localcontext(prec=len(amount.as_tuple().digits) + len(str(factor))):
+        return amount * factor
+
+
 def _contradiction(text: str) -> str:
     """Return a mark for "sixty (30) days", where words and figures disagree."""
     both = _BOTH.match(text)
     if both is None:
         return ""
     words, figures = _spelled_number(both["words"]), _digits(both["digits"])
-    if words is None or words == figures or words in {figures * 1000, figures * 10**6}:
+    if (
+        words is None
+        or words == figures
+        or words in {_times(figures, 1000), _times(figures, 10**6)}
+    ):
         return ""
     return f"!{words}"
 
@@ -255,7 +274,7 @@ def _contradiction(text: str) -> str:
 def _scaled(number: str, scale: str | None) -> Decimal | None:
     amount = _number(number)
     factor = _SCALES.get((scale or "").strip().lower(), 1)
-    return None if amount is None else amount * factor
+    return None if amount is None else _times(amount, factor)
 
 
 def _date(match: re.Match[str]) -> DateValue | None:
@@ -300,7 +319,7 @@ def _value(kind: str, m: re.Match[str]) -> Value | None:
         if amount is None:
             return None
         if unit == "fortnight":
-            unit, amount = "week", amount * 2
+            unit, amount = "week", _times(amount, 2)
         business = (m["adj"] or "").lower() in {"business", "working", "banking"}
         return DurationValue(amount, unit, business=business)
     amount = _number(m[0])
@@ -311,8 +330,9 @@ def show_value(value: Value) -> str:
     """Write a value the way a person would."""
     if isinstance(value, MoneyValue):
         sign = {"USD": "US$", "GBP": "\u00a3", "EUR": "\u20ac", None: "$"}.get(value.currency)
-        amount = f"{value.amount:,f}"
-        return f"{sign}{amount}" if sign else f"{value.currency} {amount}"
+        amount = f"{value.amount.copy_abs():,f}"
+        price = f"{sign}{amount}" if sign else f"{value.currency} {amount}"
+        return "-" + price if value.amount < 0 else price
     if isinstance(value, PercentValue):
         return f"{value.percent:f}%"
     if isinstance(value, DurationValue):
@@ -392,6 +412,24 @@ def term_key(term: str) -> str:
     return "term:" + " ".join(stem(w) for w in term.lower().split())
 
 
+def _minus(text: str, start: int, at: int) -> bool:
+    """Recognise an attached minus, leaving the dash in $10-$20 as a separator."""
+    if at <= start or text[at - 1] not in "-\u2212":
+        return False
+    i = at - 2
+    if i >= start and text[i].isalnum():
+        return False
+    while i >= start and text[i] in " \t\u00a0\u202f":
+        i -= 1
+    return i < start or not (text[i].isdigit() or text[i] in "%)]")
+
+
+def _negative(value: MoneyValue | PercentValue) -> MoneyValue | PercentValue:
+    if isinstance(value, MoneyValue):
+        return replace(value, amount=value.amount.copy_abs().copy_negate())
+    return replace(value, percent=value.percent.copy_abs().copy_negate())
+
+
 class Tokenizer:
     """Tokenizes one document, given its defined terms and party names."""
 
@@ -425,15 +463,21 @@ class Tokenizer:
             return True
 
         for fact in self._facts:
-            if start <= fact.start and fact.end <= end and claim(fact.start, fact.end):
-                value = fact.value
-                assert isinstance(value, Value.__value__)  # noqa: S101
-                found.append(_valued(fact.start, fact.end, value))
+            if not start <= fact.start < fact.end <= end:
+                continue
+            value, left = fact.value, fact.start
+            assert isinstance(value, Value.__value__)  # noqa: S101
+            if isinstance(value, MoneyValue | PercentValue) and _minus(text, start, left):
+                value, left = _negative(value), left - 1
+            if claim(left, fact.end):
+                found.append(_valued(left, fact.end, value))
         for kind, pattern in _PATTERNS:
             if kind == "number" and self._terms:
                 self._find_terms(text, start, end, claim, found)
             for m in pattern.finditer(text, start, end):
                 a, b = m.span()
+                if kind in {"money", "percent"} and _minus(text, start, a):
+                    a -= 1
                 while b > a and text[b - 1].isspace():
                     b -= 1
                 if a == b or not claim(a, b):
@@ -510,6 +554,10 @@ class Tokenizer:
         value = _value(kind, m)
         if value is None:
             return None
+        if isinstance(value, MoneyValue | PercentValue) and (
+            a < m.start() or (kind == "money" and m["minus"])
+        ):
+            value = _negative(value)
         token = _valued(a, b, value)
         extra = _contradiction(m[0])
         if kind == "duration":
@@ -524,19 +572,25 @@ class Tokenizer:
 _SAME_LENGTH = {"year": (12, "month"), "quarter": (3, "month"), "week": (7, "day")}
 
 
+def _key(value: Decimal) -> str:
+    """Drop insignificant zeros without rounding, as Decimal.normalize() can do."""
+    digits = f"{value:f}"
+    return digits.rstrip("0").rstrip(".") if "." in digits else digits
+
+
 def _valued(a: int, b: int, value: Value) -> Token:
     if isinstance(value, MoneyValue):
-        return Token(a, b, f"money:{value.amount.normalize():f}:{value.currency}", "amount", value)
+        return Token(a, b, f"money:{_key(value.amount)}:{value.currency}", "amount", value)
     if isinstance(value, PercentValue):
-        return Token(a, b, f"percent:{value.percent.normalize():f}", "percent", value)
+        return Token(a, b, f"percent:{_key(value.percent)}", "percent", value)
     if isinstance(value, DurationValue):
         # A year is twelve months and a week seven days. A month is never a number of days.
         factor, unit = _SAME_LENGTH.get(value.unit, (1, value.unit))
-        key = f"duration:{(value.count * factor).normalize():f}:{unit}:{value.business}"
+        key = f"duration:{_key(_times(value.count, factor))}:{unit}:{value.business}"
         return Token(a, b, key, "duration", value)
     if isinstance(value, DateValue):
         return Token(a, b, f"date:{value.year}-{value.month}-{value.day}", "date", value)
-    return Token(a, b, f"number:{value.amount.normalize():f}", "number", value)
+    return Token(a, b, f"number:{_key(value.amount)}", "number", value)
 
 
 def _fold_phrases(tokens: list[Token]) -> list[Token]:

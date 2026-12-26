@@ -98,6 +98,90 @@ def test_a_sentence_with_a_made_up_figure_is_dropped() -> None:
     assert {c.rating for c in result.substantive} == {8}
 
 
+@pytest.mark.parametrize(
+    ("before", "after", "invented"),
+    [
+        ("30 days", "60 days", "$60"),
+        ("5%", "6%", "£6"),
+        ("€10", "€20", "£20"),
+        ("-£10", "-£20", "£20"),
+        ("45 business days", "60 business days", "60 days"),
+        ("30 days", "60 days", "60 months"),
+        ("30 days", "60 days", "sixty months"),
+        ("30 days", "60 days", "60%"),
+        ("March 1, 2025", "April 2, 2025", "April 1, 2025"),
+        ("5 days", "7 days", "12 days"),
+        ("Section 1.10", "Section 1.20", "Section 1.2"),
+    ],
+)
+def test_an_invented_quantity_cannot_put_a_change_aside(
+    before: str, after: str, invented: str
+) -> None:
+    old, new = (f"The agreement now specifies {s}." for s in (before, after))
+    plain = compare(old, new)
+    assert plain.substantive
+    fake = Fake(lambda _: say(f"The new figure is {invented}.", 0))
+    assert compare(old, new, second_look=SecondLook(fake)) == plain
+    assert fake.requests
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "spoken"),
+    [
+        ("€10", "€20", "€20"),
+        ("$10", "$20", "$20"),
+        ("€100.00", "€2,300.00", "€2,300"),
+        ("1.25%", "1.50%", "1.5%"),
+        ("5%", "6%", "6%"),
+        ("30 days", "60 days", "60 days"),
+        ("30 business days", "60 business days", "60 business days"),
+        ("March 1, 2025", "April 2, 2025", "April 2, 2025"),
+    ],
+)
+def test_a_supported_figure_keeps_its_rating_and_sentence(
+    before: str, after: str, spoken: str
+) -> None:
+    old, new = (f"The agreement now specifies {s}." for s in (before, after))
+    sentence = f"The new figure is {spoken}."
+    fake = Fake(lambda _: say(sentence, 9))
+    [change] = compare(old, new, second_look=SecondLook(fake)).substantive
+    assert change.in_practice == sentence
+    assert change.rating == 9
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        say("  ", 0),
+        say("a" * 221, 0),
+        say("a\x00b", 0),
+        say("\ud800", 0),
+        '{"effect":"One","verdict":8,"verdict":0}',
+        '{"effect":"One","verdict":0,"extra":1}',
+        "[" * 2000 + "]" * 2000,
+    ],
+)
+def test_a_reply_outside_the_schema_cannot_put_a_change_aside(reply: str) -> None:
+    result = compare(OLD, NEW, second_look=SecondLook(Fake(lambda _: reply)))
+    assert result == compare(OLD, NEW)
+    assert to_html(result).encode("utf-8")
+
+
+def test_a_change_longer_than_the_model_passage_remains_for_review() -> None:
+    new = "The Buyer shall collect the goods " + "on the following terms " * 50 + "unless late."
+    fake = Fake(lambda _: say("Only layout.", 0))
+    [change] = compare("", new, second_look=SecondLook(fake)).substantive
+    assert not change.set_aside
+    assert change.rating is None
+    assert not fake.requests
+
+
+@pytest.mark.parametrize("aside", [False, 2.5])
+def test_the_threshold_is_a_whole_number(aside: float) -> None:
+    with pytest.raises(ValueError, match="aside"):
+        SecondLook(Fake(by_clause), aside=aside)  # type: ignore[arg-type]
+
+
 @pytest.mark.parametrize("fatal", [True, False])
 def test_model_errors(fatal: bool) -> None:
     def fail(_: Request) -> str:

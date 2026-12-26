@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from lexnext import Document, Extraction, Span
+from lexnext import Document, Extraction, ExtractionResult, Span
 from lexnext.compare.align import Side, align
 from lexnext.compare.boundaries import unmoved, without
 from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
@@ -27,13 +27,14 @@ from lexnext.compare.model import (
     Direction,
 )
 from lexnext.compare.rephrase import rephrased
+from lexnext.compare.strikes import strikes
 from lexnext.compare.structure import Unit, roman, split
 from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
-from lexnext.compare.tidy import tidied, version_date
+from lexnext.compare.tidy import item_number, tidied, version_date
 from lexnext.compare.tokens import Token, Tokenizer, term_key
 
 _MAY_BE_FORM = CATCH_ALL | {
-    "clause.unmatched", "duty.sentence", "definition.words", "value.one_sided", "value.number",
+    "clause.unmatched", "duty.sentence", "definition.words",
     "law.place", "condition.words", "party.swapped", "reference.only",
 }  # fmt: skip
 _LABELLED = re.compile(r"[^:\n]{2,40}(?::| [-\u2013\u2014])\s+\S")
@@ -50,7 +51,7 @@ _TIDY = {
     "tidy.version": "Only the date of this version",
     "tidy.number": "Only the number of a clause",
 }
-_NUMBERED = re.compile(r"(?i)\W*(?:(?:article|section|clause)\s+)?\d")
+_NUMBERED = re.compile(r"(?i)\s*(?:(?:article|section|clause)\s+)?\(?\d+(?:\.\d+)*[.)]?\s*")
 _LETTERS = re.compile(r"[\W_]+")
 _FOLLOWS = 8
 _LINE = 100
@@ -92,19 +93,43 @@ def compare(
         new_facts: The same for the new text.
         same: Words known to be unchanged, each with ``old``, ``new`` and
             ``length``. A redlined Word file has them. They are then never
-            taken for a change, except where a reference now leads elsewhere.
+            taken for a wording change. A reference can still lead elsewhere
+            and the words may have been struck out or restored.
         judge: Asked about each difference that no rule could explain, for
             example by a language model. ``True`` means it alters meaning,
             ``False`` that it does not, and ``None`` leaves it unexplained.
         second_look: Usually a :class:`~lexnext.compare.SecondLook`, which has
             a language model read each change of substance again.
+
+    Raises:
+        ValueError: Facts do not quote their version, or the unchanged passages
+            do not fit both texts or give conflicting locations.
     """
     first = old if isinstance(old, Document) else Document(old)
     second = new if isinstance(new, Document) else Document(new)
-    result = _Comparer(first, second, template, list(old_facts), list(new_facts), same).run()
+    before = _facts(first.text, old_facts, "old_facts")
+    after = _facts(second.text, new_facts, "new_facts")
+    result = _Comparer(first, second, template, before, after, same).run()
     if judge:
         result = _judged(result, judge)
     return second_look(result) if second_look else result
+
+
+def _facts(text: str, facts: Iterable[Extraction[object]], name: str) -> list[Extraction[object]]:
+    """Check the source before a stale value can hide a change to a price."""
+    if isinstance(facts, ExtractionResult) and facts.document.text != text:
+        raise ValueError(f"{name} was extracted from a different text")
+    checked = list(facts)
+    for fact in checked:
+        start, end = fact.start, fact.end
+        if (
+            type(start) is not int
+            or type(end) is not int
+            or not 0 <= start < end <= len(text)
+            or text[start:end] != fact.text
+        ):
+            raise ValueError(f"{name} contains a fact that does not match this version")
+    return checked
 
 
 def _letters(text: str) -> str:
@@ -195,6 +220,7 @@ class _Comparer:
         same: Iterable[Stretch] = (),
     ) -> None:
         self.known = Known(same, old.text, new.text)
+        self.documents = old, new
         self.old_text, self.new_text = old.text, new.text
         self.old_facts, self.new_facts = old_facts, new_facts
         old_units, new_units = split(old), split(new)
@@ -258,12 +284,14 @@ class _Comparer:
         self._join_neighbours()
         self._join_replaced()
         self.changes = [c for c in self.changes if c.substantive or not self._says_nothing(c)]
+        matches = self._matches()
+        self.changes.extend(strikes(*self.documents, matches, self.known))
         self.changes.sort(key=self._order)
         self._assess()
         return Comparison(
             self.old_text,
             self.new_text,
-            self._matches(),
+            matches,
             tuple(self.changes),
             tuple(self.renamed),
             self._impacts(),
@@ -459,7 +487,7 @@ class _Comparer:
 
         "NO WARRANTIES" or a table row that was taken for a heading says something itself.
         """
-        if self.old.headings[i] == self.new.headings[j]:
+        if not self.old.units[i].heading and not self.new.units[j].heading:
             return False
         parts = []
         for side, n in ((self.old, i), (self.new, j)):
@@ -467,6 +495,13 @@ class _Comparer:
             parts.append([t for t in side.tokens[n] if heading and t.start < heading[1]])
         shown = [side.text[slice(*u.heading)] if (u := side.units[n]).heading else ""
                  for side, n in ((self.old, i), (self.new, j))]  # fmt: skip
+        if self.old.headings[i] == self.new.headings[j]:
+            if shown[0] == shown[1]:
+                return False
+            # Normalising a title for alignment loses minus signs, currency
+            # symbols and comparisons. Compare what those signs mean as well.
+            left, right = ([t.key for t in part if self._operative(t)] for part in parts)
+            return left != right
         if all(_LABELLED.match(text) for text in shown) or all(_SENTENCE.match(t) for t in shown):
             return True
         a, b = (Counter(t.key for t in part) for part in parts)
@@ -664,7 +699,10 @@ class _Comparer:
 
     def _drop_unmoved(self) -> None:
         """Take out words that only seem to have changed clause because a line broke elsewhere."""
-        hunks = [h for group, _, _ in self.differences for h in group]
+        # A sequence of price changes from 20, 30, 40 to 10, 20, 30 can look
+        # like the deletion of 40 and insertion of 10 in one long text.
+        # Keep direct replacements in the clauses that have already matched.
+        hunks = [h for group, _, _ in self.differences for h in group if not _replaced_values(h)]
         hunks += [r.hunk for r in self.residues]
         lost = {t.start for h in hunks for t in h.before}
         gained = {t.start for h in hunks for t in h.after}
@@ -874,9 +912,14 @@ class _Comparer:
                 rule = "reference.same_text"
             if not c.substantive:
                 continue
-            if c.kind == "date" and at_old is not None and at_new is not None:
-                if version_date(self.old_text, at_old) and version_date(self.new_text, at_new):
+            if c.kind == "date" and c.old and c.new:
+                if version_date(self.old_text, c.old) and version_date(self.new_text, c.new):
                     rule = "tidy.version"
+            elif c.kind == "number" and c.rule in {"value.number", "value.one_sided"}:
+                if (not c.old or item_number(self.old_text, c.old)) and (
+                    not c.new or item_number(self.new_text, c.new)
+                ):
+                    rule = "tidy.form"
             elif c.rule in _MAY_BE_FORM:
                 rule = tidied(c.old_text, c.new_text, self.old_text, self.new_text, at_old, at_new)
                 rule = rule or self._only_a_number(c)
@@ -897,7 +940,7 @@ class _Comparer:
         passage = change.old_text or change.new_text
         if (change.old_text and change.new_text) or len(passage) > 40:
             return None
-        if not _NUMBERED.match(passage):
+        if not _NUMBERED.fullmatch(passage):
             return None
         here = self.old_text if change.old else self.new_text
         span = change.old or change.new
@@ -1258,6 +1301,19 @@ class _Comparer:
         if term is None or term.lower() in self.parties or term.lower() == "agreement":
             return None
         return term
+
+
+def _replaced_values(hunk: Hunk) -> bool:
+    """Return whether one set of figures replaced another in place."""
+    a, b = hunk.before, hunk.after
+    return (
+        len(a) == len(b)
+        and any(t.value is not None for t in a)
+        and all(
+            x.key == y.key or (x.value is not None and y.value is not None)
+            for x, y in zip(a, b, strict=True)
+        )
+    )
 
 
 def _whole(unit: Unit, matched: Mapping[int, int]) -> bool:
