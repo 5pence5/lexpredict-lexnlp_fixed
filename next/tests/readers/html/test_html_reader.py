@@ -196,6 +196,46 @@ def test_list_numbers_are_written_out() -> None:
 
 
 @pytest.mark.parametrize(
+    ("settings", "labels"),
+    [
+        ("reversed", ["4.", "8.", "7.", "6."]),
+        ("reversed start=0", ["0.", "8.", "7.", "6."]),
+        ("reversed start=12 type=A", ["L.", "H.", "G.", "F."]),
+        ("reversed start=invalid type=i", ["iv.", "viii.", "vii.", "vi."]),
+        ("start=-1", ["-1.", "8.", "9.", "10."]),
+    ],
+)
+def test_a_list_can_count_down_and_restart(settings: str, labels: list[str]) -> None:
+    d = read(f"<ol {settings}><li>Price<li value=8>Freight<li>Delivery<li>Term</ol>")
+    assert d.text.split()[::2] == labels
+
+
+def test_reversed_lists_count_their_own_items_that_take_up_space() -> None:
+    d = read(
+        "<ol reversed><li>Goods<ol reversed type=A><li>Price<li>Freight</ol>"
+        "<li hidden>Excluded<li style='visibility:hidden'>Invisible"
+        "<li style='list-style:none'>Delivery<li>Term"
+    )
+    assert d.text.split() == [
+        "4.",
+        "Goods",
+        "B.",
+        "Price",
+        "A.",
+        "Freight",
+        "Delivery",
+        "1.",
+        "Term",
+    ]
+
+
+def test_a_reversed_list_keeps_marks_with_their_words() -> None:
+    d = read("<ol reversed><li><del>Old</del>New<li>End</ol>")
+    assert d.text == "2.\tOldNew\n\n1.\tEnd"
+    assert marked(d, "emphasis.strike") == ["Old"]
+
+
+@pytest.mark.parametrize(
     "page",
     [
         '<p><font style="padding-right:41px">6.6</font><u>Primary</u> bank</p>',

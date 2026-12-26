@@ -83,6 +83,38 @@ class Event:
 
 
 @dataclass(slots=True)
+class _List:
+    kind: str
+    number: int | None
+    step: int
+    count: int = 0
+    waiting: list[tuple[Event, str]] = field(default_factory=list)
+
+    def mark(self, event: Event, kind: str, value: int | None) -> None:
+        """Count one item, even if it has no printed marker."""
+        self.count += 1
+        if value is not None:
+            self.number = value
+        if self.number is None:
+            # A reversed list without a start begins at its final item count.
+            self.waiting.append((event, kind))
+        else:
+            _label(event, kind, self.number)
+            self.number += self.step
+
+    def finish(self) -> None:
+        """Fill the unnumbered prefix once the length of this list is known."""
+        for index, (event, kind) in enumerate(self.waiting):
+            _label(event, kind, self.count - index)
+
+
+def _label(event: Event, kind: str, number: int) -> None:
+    shown = bullet(kind, number)
+    if shown:
+        event.text = shown + "\t"
+
+
+@dataclass(slots=True)
 class _Open:
     tag: str
     look: Look
@@ -93,8 +125,7 @@ class _Open:
     hidden: bool = False  # no text or layout to write
     event: bool = False  # it has an ``end`` to write
     gap_after: bool = False
-    list_type: str = ""
-    number: int = 1
+    listing: _List | None = None
 
     def inside(self, parent: _Open) -> None:
         """Inherit visibility unless specified. An excluded parent hides all its children."""
@@ -179,8 +210,12 @@ class PageParser(HTMLParser):
             self._add(Event("text", " ", top.look))
         if tag in _LISTS:
             usual = "decimal" if tag == "ol" else "disc"
-            opened.list_type = style.list_type or given.get("type", "") or usual
-            opened.number = _number(given.get("start", ""), 1)
+            kind = style.list_type or given.get("type", "") or usual
+            step = -1 if tag == "ol" and "reversed" in given else 1
+            first = _number(given.get("start", ""))
+            if first is None and step == 1:
+                first = 1
+            opened.listing = _List(kind, first, step)
         if event is not None:
             self._add(event, always=True)
         self._stack.append(opened)
@@ -200,7 +235,7 @@ class PageParser(HTMLParser):
             if not self._tables[-1].rows:
                 self._tables[-1].rows.append([])
             self._tables[-1].rows[-1].append("")
-            return Event("cell", size=min(_number(given.get("colspan", ""), 1), 1000))
+            return Event("cell", size=min(_number(given.get("colspan", "")) or 1, 1000))
         if tag in _HEADINGS:
             return Event("heading", size=int(tag[1]))
         if (tag in _BLOCKS and style.block is not False) or style.block:
@@ -209,14 +244,13 @@ class PageParser(HTMLParser):
 
     def _bullet(self, style: Style, given: dict[str, str]) -> None:
         """Write the number that a browser prints before an item of a list."""
-        holder = next((e for e in reversed(self._stack[:-1]) if e.tag in _LISTS), None)
+        holder = next((e.listing for e in reversed(self._stack) if e.listing is not None), None)
         if holder is None:
             return
-        holder.number = _number(given.get("value", ""), holder.number)
-        shown = bullet(style.list_type or given.get("type", "") or holder.list_type, holder.number)
-        holder.number += 1
-        if shown:
-            self._add(Event("text", shown + "\t", self._stack[-1].look, True, True))
+        kind = style.list_type or given.get("type", "") or holder.kind
+        event = Event("text", look=self._stack[-1].look, keeps_space=True, generated=True)
+        holder.mark(event, kind, _number(given.get("value", "")))
+        self._add(event)
 
     def handle_endtag(self, tag: str) -> None:
         """Close an element."""
@@ -296,6 +330,8 @@ class PageParser(HTMLParser):
             later.look = _without(later.look, entry.look, self._stack[index - 1].look)
 
     def _end(self, entry: _Open) -> None:
+        if entry.listing is not None:
+            entry.listing.finish()
         if entry.gap_after:
             self._add(Event("text", " ", PLAIN))
         if not entry.event:
@@ -361,9 +397,9 @@ def _without(look: Look, ended: Look, base: Look) -> Look:
     )  # fmt: skip
 
 
-def _number(value: str, usual: int) -> int:
+def _number(value: str) -> int | None:
     found = re.match(r"\s*([+-]?\d{1,6})(?!\d)", value)
-    return int(found[1]) if found else usual
+    return int(found[1]) if found else None
 
 
 def bullet(kind: str, number: int) -> str:
