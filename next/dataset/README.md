@@ -98,6 +98,8 @@ A contract becomes `ai+human` only when named people have marked every record ri
 
 Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks from these files. A wrong or unsure answer leaves the record open even if someone else approved it. A change to a linked claim can reopen related records. After changing the set of labels, ask a reader to confirm again that nothing is missing.
 
+For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
+
 To correct a label, edit `passes/<id>.final.json` and run `finish`.
 
 ## Sources and terms

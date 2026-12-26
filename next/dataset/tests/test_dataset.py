@@ -321,6 +321,12 @@ def test_a_review_needs_a_name_and_the_right_text(labels: dict) -> None:
         {"answers": {}},
         {"missed": None},
         {"missed": [{"quote": "missing", "fixed": "false"}]},
+        {"missed": [{"quote": "missing", "note": ["text"]}]},
+        {"missed": [{"quote": "missing", "start": 4}]},
+        {"missed": [{"quote": "missing", "start": True, "end": 8}]},
+        {"missed": [{"quote": "missing", "start": 2, "end": 8}]},
+        {"answers": [{"record": "n1", "print": "v1", "right": True, "note": {}}]},
+        {"record_set": None},
     ],
 )
 def test_malformed_review_never_grants_or_discards_a_check(labels: dict, change: dict) -> None:
@@ -382,6 +388,17 @@ def test_a_deleted_label_invalidates_an_earlier_nothing_missed_claim(labels: dic
 def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
     labels["labelled_by"] = "ai+human"
     assert any("no person has checked" in p for p in records.check(labels, TEXT))
+
+
+def test_legacy_partial_reviews_contribute_answers_without_certifying_an_unknown_edition(labels: dict) -> None:
+    given = _review(labels)
+    remainder = _review(labels, by="Another Person", read_through=False, answers=given["answers"][-1:])
+    given["answers"].pop()
+    assert review.apply(labels, [given, remainder]) == [
+        "nobody has confirmed reading the whole contract with nothing missed"
+    ]
+    assert labels["review"]["checked"] == labels["review"]["of"]
+    assert labels["labelled_by"] == "ai"
 
 
 def test_contract_text_cannot_break_out_of_the_page(labels: dict) -> None:
