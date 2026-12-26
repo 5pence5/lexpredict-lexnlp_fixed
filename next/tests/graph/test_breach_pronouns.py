@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MIT
+"""Who defaulted when a contract speaks of 'you', 'we' or 'the other party'."""
+
+from dataclasses import replace
+
+import pytest
+
+from lexnext.graph import describe
+
+from .helpers import party
+from .test_any_breach import garden
+from .test_duty_terms import saved
+from .test_graph_links import duty
+
+PERSONAL = [
+    "if you breach this Agreement",
+    "where we are in breach of this Agreement",
+    "if Orla considers that you breach this Agreement",
+    "if Orla considers that you have not complied with the terms of this Agreement",
+    "upon any breach of this Agreement by you",
+    "in the event of your material breach of this Agreement",
+    "upon our serious breach of this Agreement",
+]
+LIST = "if it considers that you have not complied with:\n\nany of the terms and conditions"
+
+
+def claim(event, *, tagged=True, aliases=(), first=False):
+    grant = "Orla may recover damages"
+    phrase = f"{event}, {grant}" if first else f"{grant} {event}"
+    items = [duty("milk", "Lark must supply milk", "Lark", action="supply milk")]
+    if tagged:
+        items.append(
+            duty(
+                "claim", phrase, "Orla", kind="right", action="recover damages", conditions=[event]
+            )
+        )
+    facts = garden(f"Lark Ltd agrees. Lark must supply milk. {phrase}", *items)
+    parties = (*facts.parties, party(facts.text, "l", "Lark Ltd", "Lark"))
+    pronoun = "we" if " we " in event or " our " in event else "you"
+    named = tuple(
+        replace(p, aliases=(*p.aliases, pronoun)) if p.id in aliases else p for p in parties
+    )
+    return saved(replace(facts, parties=named))
+
+
+def stated(graph):
+    return {
+        source
+        for source in ("pay", "mow", "milk")
+        if any(c.stated for c in describe(graph, source).consequences)
+    }
+
+
+@pytest.mark.parametrize("tagged", [True, False])
+@pytest.mark.parametrize("event", [*PERSONAL, LIST])
+def test_an_unknown_or_ambiguous_addressee_never_means_every_other_party(event, tagged):
+    for aliases in ((), ("p", "l")):
+        graph = claim(event, tagged=tagged, aliases=aliases)
+        assert not list(graph.edges("on_breach"))
+        assert not stated(graph)
+
+
+@pytest.mark.parametrize("first", [True, False])
+@pytest.mark.parametrize("event", PERSONAL)
+def test_the_mapped_party_alone_is_responsible_even_if_another_party_decides(event, first):
+    graph = claim(event, first=first, aliases=("p",))
+    (edge,) = graph.into("claim", "on_breach")
+    assert edge.source == "mow"
+    assert edge.attrs == {"scope": "agreement", "certain": True}
+    assert graph.quote(edge.evidence[0]) == event
+    assert stated(graph) == {"mow"}
+
+
+@pytest.mark.parametrize(
+    ("event", "why"),
+    [
+        (LIST, "you have not complied with:\n\nany of the terms and conditions"),
+        ("upon any breach of this Agreement by you", "breach of this Agreement by you"),
+        ("if Orla considers that you breach this Agreement", "you breach this Agreement"),
+        ("upon our serious breach of this Agreement", "our serious breach of this Agreement"),
+    ],
+)
+def test_an_untagged_remedy_quotes_the_responsible_party_together_with_the_trigger(event, why):
+    graph = claim(event, tagged=False, aliases=("l",))
+    assert stated(graph) == {"milk"}
+    (answer,) = describe(graph, "milk").consequences
+    assert answer.why[0].text == why
+    assert answer.why[0].span.start == graph.documents["d"].index(why)
