@@ -5,7 +5,9 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 from itertools import pairwise
+from operator import attrgetter, itemgetter
 
 from lexnext.scanning import Scanner, has_words
 
@@ -469,56 +471,52 @@ def find_references(
     edges = [0, *(m.end() for m in _SENTENCE.finditer(text)), len(text)]
     cursor = 0
     for left, right in pairwise(edges):
-        inside: list[Mention] = []
-        while cursor < len(mentions) and mentions[cursor].start < left:
+        start = cursor
+        while cursor < len(mentions) and mentions[cursor].start < right:
             cursor += 1
-        probe = cursor
-        while probe < len(mentions) and mentions[probe].start < right:
-            inside.append(mentions[probe])
-            probe += 1
-        found: list[Reference] = [
+        inside = mentions[start:cursor]
+        found = [
             Reference(m.start(), m.end(), everyone, "collective", 0.95)
             for m in _ALL.finditer(text, left, right)
         ]
         for match in _EITHER_ROLE.finditer(text, left, right):
+            # The mentions are ordered and do not overlap.
+            next_name = bisect_right(inside, match.start(), key=attrgetter("end"))
             if (
                 re.sub(r"\s+", " ", match[0]) not in defined
-                and not any(m.start < match.end() and match.start() < m.end for m in inside)
+                and (next_name == len(inside) or inside[next_name].start >= match.end())
                 and (match[0].endswith("arty") or match[0] in {"Recipient", "Discloser"})
             ):
                 found.append(Reference(match.start(), match.end(), everyone, "either_role", 0.6))
         singles = [m for m in inside if len(m.party_ids) == 1]
+        shared = sorted(r.end for r in found)
         for match in _OTHER.finditer(text, left, right):
-            named = [m for m in singles if m.end <= match.start() and match.start() - m.end < 220]
-            index = singles.index(named[-1]) if named else 0
-            if (
-                len(ids) == 2
-                and named
+            index = bisect_right(singles, match.start(), key=attrgetter("end")) - 1
+            last = bisect_right(shared, match.start()) - 1
+            named = (
+                index >= 0
+                and match.start() - singles[index].end < 220
+                and (last < 0 or shared[last] < singles[index].end)
                 and len(_joined(text, singles, index)) == 1
-                and not any(
-                    f.kind == "collective" and named[-1].end < f.start < match.start()
-                    for f in found
-                )
-            ):
-                other = tuple(i for i in ids if i != named[-1].party_ids[0])
+            )
+            if len(ids) == 2 and named:
+                other = tuple(i for i in ids if i != singles[index].party_ids[0])
                 found.append(Reference(match.start(), match.end(), other, "other_party", 0.75))
             else:
-                found.append(Reference(match.start(), match.end(), everyone, "other_party", 0.5))
-        for match in _SUCH.finditer(text, left, right):
-            named = [m for m in singles if m.end <= match.start()]
-            shared = [
-                f
-                for f in found
-                if f.kind in {"collective", "either_role", "other_party"} and f.end <= match.start()
-            ]
-            if shared and (not named or shared[-1].start > named[-1].start):
-                found.append(
-                    Reference(match.start(), match.end(), shared[-1].party_ids, "such_party", 0.7)
-                )
-            elif named:
-                found.append(
-                    Reference(match.start(), match.end(), named[-1].party_ids, "such_party", 0.7)
-                )
+                # The sole known party cannot be its own counterparty. Among three
+                # or more, a singular "other party" after a name is ambiguous.
+                possible = everyone if len(ids) > 1 and not named else ()
+                found.append(Reference(match.start(), match.end(), possible, "other_party", 0.5))
+        # "Such party" refers to the most recent antecedent in the text, regardless
+        # of the order in which the different kinds of references were found.
+        if _SUCH.search(text, left, right):
+            earlier: list[Mention | Reference] = [*inside, *found]
+            earlier.sort(key=attrgetter("end"))
+            for match in _SUCH.finditer(text, left, right):
+                at = bisect_right(earlier, match.start(), key=attrgetter("end"))
+                if at:
+                    parties = earlier[at - 1].party_ids
+                    found.append(Reference(match.start(), match.end(), parties, "such_party", 0.7))
         found.extend(_pronouns(text, left, right, singles, found, everyone))
         out.extend(found)
     out.sort(key=lambda r: (r.start, r.end))
@@ -526,11 +524,17 @@ def find_references(
 
 
 _BESIDE = re.compile(
-    r"(?:['’]s)?,?\s{0,6}(?:(?:and|or|and/or|as\s{1,6}well\s{1,6}as),?\s{1,6})?(?=(?:any\s{1,6}of\s{1,6}|each\s{1,6}of\s{1,6}|all\s{1,6}of\s{1,6})?its\s{1,6}(?:respective\s{1,6}|permitted\s{1,6})?"
+    r"(?:['’]s)?,?\s{0,6}(?:\(\s{0,6})?(?:(?:and|or|and/or|as\s{1,6}well\s{1,6}as),?\s{1,6})?(?=(?:(?:any|each|all)\s{1,6}of\s{1,6})?(?P<its>its)\s{1,6}(?:respective\s{1,6}|permitted\s{1,6})?"
     r"(?:successors?|affiliates?|assign(?:s|ees)|officers?|directors?|employees?|agents?|counsel|representatives?|subsidiaries|parent|licensors?|licensees?|contractors?|subcontractors?|shareholders?|heirs|customers?)\b)"
 )
 _RIVAL_NOUN = re.compile(
     r"(?i)\b(?:any|each|every|third|another|no)\s+(?!party\b)[a-z]|\b(?:affiliates?|customers?|subsidiar(?:y|ies)|compan(?:y|ies)|person|entity|sublicensees?|distributors?)\b"
+)
+_PROMISE = r"(?:represents?|warrants?|undertakes?|covenants?)"
+_ASSURANCE = re.compile(
+    rf"\s*(?:hereby\s+)?{_PROMISE}(?:\s+and\s+{_PROMISE})?\s+(?:to|with)\s+(?:the\s+)?"
+    r"(?:(?-i:[A-Z])[\w'’.-]*\s+){1,8}(?:as\s+of\s+the\s+date\s+hereof\s+)?that\s+",
+    re.I,
 )
 
 
@@ -554,49 +558,53 @@ def _pronouns(
     everyone: tuple[str, ...],
 ) -> list[Reference]:
     """Resolve "it" and "its" when one party is the subject and nothing else competes."""
+    if not _PRONOUN.search(text, left, right):
+        return []
     out = []
-    subjects = [
-        (m.start, m.end, tuple(i for i in everyone if i in _joined(text, singles, k)))
-        for k, m in enumerate(singles)
-        if _SUBJECT_VERB.match(text, m.end, right)
-    ]
+    subjects = []
+    beside = {}
+    for index, mention in enumerate(singles):
+        if _SUBJECT_VERB.match(text, mention.end, right):
+            joined = _joined(text, singles, index)
+            subjects.append((mention.end, tuple(i for i in everyone if i in joined)))
+        if match := _BESIDE.match(text, mention.end, right):
+            beside[match.start("its")] = mention.party_ids
     subjects += [
-        (r.start, r.end, everyone)
+        (r.end, everyone)
         for r in shared
         if r.kind == "collective"
         and re.match(r"(?i)(?:each|either|neither)", text[r.start : r.end])
         and _SUBJECT_VERB.match(text, r.end, right)
     ]
-    subjects.sort()
-    beside = {}
-    for mention in singles:
-        if match := _BESIDE.match(text, mention.end, right):
-            beside[match.end()] = mention.party_ids
+    subjects.sort(key=itemgetter(0))
+    named: list[Mention | Reference] = [*singles, *shared]
+    named.sort(key=attrgetter("start"))
     for match in _PRONOUN.finditer(text, left, right):
-        near = next((ids for at, ids in beside.items() if 0 <= match.start() - at <= 8), None)
-        if near:
-            out.append(Reference(match.start(), match.end(), near, "pronoun", 0.85))
+        pos = match.start()
+        if near := beside.get(pos):
+            out.append(Reference(pos, match.end(), near, "pronoun", 0.85))
             continue
-        if _NOT_PARTY_IT.match(text, match.start()):
+        if _NOT_PARTY_IT.match(text, pos):
             continue
-        before = [s for s in subjects if s[1] <= match.start()]
+        before = bisect_right(subjects, pos, key=itemgetter(0))
         if not before:
             continue
-        subject = before[-1]
-        between = text[subject[1] : match.start()]
-        rivals = [
-            m
-            for m in singles
-            if subject[1] <= m.start < match.start() and not set(m.party_ids) <= set(subject[2])
-        ]
-        if (
-            len(between) > 200
-            or _RIVAL_NOUN.search(between)
-            or (_THING.search(between) and match[0].lower() != "its")
-        ):
+        end, parties = subjects[before - 1]
+        if pos - end > 200:
             continue
-        if rivals and not re.search(r"\b(?:that|if|when|and)\s*$", between[-12:]):
+        between = text[end:pos]
+        thing = _THING.search(between)
+        if _RIVAL_NOUN.search(between) or (thing and match[0].lower() != "its"):
             continue
-        score = 0.8 if not rivals and len(between) < 100 and not _THING.search(between) else 0.6
-        out.append(Reference(match.start(), match.end(), subject[2], "pronoun", score))
+        # "Buyer shall tell Seller that it must pay" does not settle who owes payment.
+        start = bisect_left(named, end, key=attrgetter("start"))
+        stop = bisect_left(named, pos, start, key=attrgetter("start"))
+        rivals = any(
+            not m.party_ids or not set(m.party_ids) <= set(parties) for m in named[start:stop]
+        )
+        # In "Buyer warrants to Seller that it ...", Buyer gives the warranty.
+        if rivals and not _ASSURANCE.fullmatch(between):
+            continue
+        score = 0.8 if not rivals and len(between) < 100 and not thing else 0.6
+        out.append(Reference(pos, match.end(), parties, "pronoun", score))
     return out
