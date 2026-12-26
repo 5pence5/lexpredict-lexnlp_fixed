@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
 from lexnext.extractors.money import analyse
 from lexnext.extractors.money.meaning import PURPOSES
-from lexnext.extractors.money.purpose import Feature, PurposeModel, load_model
+from lexnext.extractors.money.purpose import Amount, Feature, PurposeModel, features, load_model
+from lexnext.extractors.money.read import tokenize
 
 CLAUSES = {
     "The Executive shall receive an annual base salary of $300,000.": "compensation",
@@ -22,6 +25,24 @@ CLAUSES = {
         "insurance"
     ),
 }
+
+
+@pytest.mark.parametrize(
+    ("value", "size", "half"),
+    [
+        ("0E+70", 1, False),
+        ("0.099999999999999999999999", 1, False),
+        ("0.499999999999999999999999", 2, False),
+        ("0.5", 2, True),
+        ("-1.25", 3, False),
+        ("1e400", 403, True),
+    ],
+)
+def test_exact_size_and_threshold_features(value: str, size: int, half: bool) -> None:
+    amount = Amount(0, 2, 2, "percent", Decimal(value))
+    names = {f.name for f in features(tokenize("1%"), {}, amount, {}, "exact")}
+    assert f"size=percent{size}" in names
+    assert ("half" in names) == half
 
 
 @pytest.mark.parametrize("text", CLAUSES)

@@ -17,6 +17,16 @@ for item in found.terms:
 print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # USD 110,000.00
 ```
 
+## Reading an amount
+
+Since version 1.12.0 the reader keeps an attached minus or the word `negative` in the reported span and applies it to the value, alternatives and formula. For example, `-$500`, `$-500` and `USD -500` all have a value of −500. Older versions could flag the sign and leave a positive value. If you used `minus_sign_before` to negate a value yourself, remove that step when upgrading.
+
+In `$5-$10` the hyphen separates the endpoints. In `- $5` a separated hyphen can be a list marker. Parentheses around an amount in a sentence do not change its sign. Check ambiguous punctuation, especially in scanned tables.
+
+In a recognised money or percentage column, parentheses enclosing a complete figure are read as accounting negatives. For example, `($1,234)` under `Amount (CAD)` is CAD −1,234. The heading settles an ambiguous `$`. An explicit `USD` beside a figure still names US dollars. Check the table legend when parentheses stand for a different convention.
+
+Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$1 000.00`. A tab or line break between groups ends the amount. A nearby count such as the 500 shares in `$5 500 shares` stays separate.
+
 ## What a term holds
 
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
@@ -31,7 +41,8 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 |---|---|
 | `words_and_figures_differ`, `currencies_differ` | The document contradicts itself. The first reading is used, and the other is in `alternatives` |
 | `point_read_as_thousands` | "€1.500" was read as 1,500 |
-| `minus_sign_before` | A minus sign stands before the amount. The value is still positive |
+| `minus_sign_before` | A sign or the word "negative" was read. The value already includes the sign |
+| `accounting_parentheses` | The figure in a table is enclosed in parentheses. Its value has been read as negative |
 | `scale_from_heading` | "In thousands" or "£m" stands over the table, not beside the figure |
 | `irregular_digit_grouping` | Commas or points in odd places, such as "$80.000.00" |
 | `part_not_read`, `too_deeply_nested` | The formula leaves something out |
@@ -39,6 +50,12 @@ print(found.terms[0].term.evaluate({"Net Sales": money(3_000_000, "USD")}))  # U
 | `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
 | `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
 | `total_differs` | Instalments do not add up to the stated total |
+
+## Payment schedules
+
+Since version 1.13.0, each payment and the stated total keep the units given in the text. In two monthly instalments of £5 per user per month, each payment has a frequency of `month` and a price of £5 per user per month. `schedule.total()` gives £10 per user. A price per share or per hour also keeps its unit when the payments are added. To find the amount due, you still need the number of shares or hours.
+
+Check `schedule.issues` before using the sum. If currencies or units differ between payments or disagree with the stated total, the reader reports `currencies_differ` or `units_differ` and `total()` returns `None`. It also returns `None` for blanks, formulas and conflicting intervals such as annual instalments priced per month. When amounts in compatible units disagree by more than a cent per payment, `total_differs` flags the discrepancy and `total()` gives the sum of the payments.
 
 ## Caps on liability, and interest set by law
 

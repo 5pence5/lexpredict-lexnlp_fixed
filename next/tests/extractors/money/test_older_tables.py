@@ -41,6 +41,26 @@ def test_two_currencies_with_footnotes() -> None:
     ]
 
 
+def test_negative_entries_under_adjacent_currency_headings() -> None:
+    for separator in ("\n", "\r\n", "\r"):
+        table = separator.join(
+            (
+                "Date Amount (USD)[1] Amount (GBP)2",
+                "",
+                "20 May 2031 (7,052.29) -4,887.01",
+                "30 May 2032 1,014,755.57 401,824.57",
+                "Notes follow.",
+                "30 May 2033 2,000.00 5,000.00",
+            )
+        )
+        assert read(table) == [
+            ("-7052.29", "USD"),
+            ("-4887.01", "GBP"),
+            ("1014755.57", "USD"),
+            ("401824.57", "GBP"),
+        ]
+
+
 def test_cents_are_about_one_column() -> None:
     table = cells(
         *("The bond is $500.", "Column 1", "Column 2", "Tons a year", "Rate expressed in cents"),

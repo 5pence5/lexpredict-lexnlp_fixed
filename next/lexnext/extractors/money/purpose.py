@@ -62,9 +62,10 @@ def features(
     yield Feature(f"form={form}", 1.0)
     yield Feature(f"bound={bound}", 0.5)
     if amount.value is not None:
-        value = float(amount.value) * (100 if form == "percent" else 1)
-        yield Feature(f"size={form}{len(str(int(abs(value))))}", 1.0)
-        if form == "percent" and value >= 50:
+        magnitude = amount.value.adjusted() + (2 if form == "percent" else 0)
+        digits = max(1, magnitude + 1) if amount.value else 1
+        yield Feature(f"size={form}{digits}", 1.0)
+        if form == "percent" and amount.value >= Decimal("0.5"):
             yield Feature("half", 1.0)
     best = max(opinions.values(), default=0.0)
     for name, score in opinions.items():

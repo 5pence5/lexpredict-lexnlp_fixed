@@ -34,8 +34,8 @@ class Payment:
 class PaymentSchedule:
     """Payments that belong together.
 
-    ``stated_total`` is what the text says they add up to. When the lines come to something else,
-    ``issues`` contains ``total_differs``.
+    The reader checks the payments against one another and any stated total. See
+    ``issues`` for ``currencies_differ``, ``units_differ`` or ``total_differs``.
     """
 
     payments: tuple[Payment, ...]
@@ -48,18 +48,12 @@ class PaymentSchedule:
         return sum(p.count for p in self.payments)
 
     def total(self) -> Quantity | None:
-        """Return the sum of all payments, or ``None`` if one is unknown or currencies differ.
+        """Sum known payments in compatible units, otherwise return ``None``.
 
-        Bare percentages add up to a percentage.
+        Monthly instalments cover one month each. A price per share stays per share,
+        and bare percentages add up to a percentage.
         """
-        amounts = [
-            (p.amount.quantity, p.count) for p in self.payments if isinstance(p.amount, Const)
-        ]
-        if len(amounts) != len(self.payments) or len({q.currency for q, _ in amounts}) != 1:
-            return None
-        with localcontext(CONTEXT):
-            value = sum((q.value * n for q, n in amounts), Decimal(0))
-        return replace(amounts[0][0], value=value, per=None)
+        return _sum(self.payments, self.stated_total)[0]
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +67,7 @@ class Found:
 
 _INSTALMENTS = word_set("installment installments instalment instalments payment payments")
 _FREQUENCIES = {
+    "daily": "day",
     "monthly": "month",
     "quarterly": "quarter",
     "annual": "year",
@@ -85,6 +80,7 @@ _FREQUENCIES = {
     "biannual": "half-year",
     "annually": "year",
 }
+_INTERVALS = frozenset(_FREQUENCIES.values())
 _HALVES = {"annual": "half-year", "annually": "half-year", "monthly": "half-month"}
 _BETWEEN = word_set("equal consecutive successive substantially semi bi - ,")
 _BETWEEN |= frozenset(_FREQUENCIES)
@@ -94,6 +90,48 @@ _DUE = word_set(
 )
 _ENDS = frozenset({";", "(", ")"})
 _LINK_LIMIT = 45
+
+
+def _sum(
+    payments: tuple[Payment, ...], stated: Quantity | None
+) -> tuple[Quantity | None, str | None]:
+    """Count only the period named by the payment frequency, keeping all other units."""
+    basis = stated
+    with localcontext(CONTEXT):
+        value = Decimal(0)
+        for payment in payments:
+            if not isinstance(payment.amount, Const):
+                return None, None
+            q = payment.amount.quantity
+            if q.per and payment.frequency and payment.frequency in _INTERVALS:
+                units = q.per.split(" per ")
+                if payment.frequency in units:
+                    units.remove(payment.frequency)
+                    q = replace(q, per=" per ".join(units) or None)
+                elif _INTERVALS.intersection(units):
+                    return None, "units_differ"  # no guessed conversion from months to years
+            if basis is None:
+                basis = q
+            if q.currency != basis.currency:
+                return None, "currencies_differ"
+            if (q.per, q.form, q.counts) != (basis.per, basis.form, basis.counts):
+                return None, "units_differ"
+            value += q.value * payment.count
+    if not payments or basis is None:
+        return None, None
+    return replace(basis, value=value), None
+
+
+def _schedule(payments: tuple[Payment, ...], stated: Quantity | None = None) -> PaymentSchedule:
+    total, issue = _sum(payments, stated)
+    # A cent of rounding on each payment is normal.
+    if (
+        stated
+        and total
+        and abs(total.value - stated.value) > sum(p.count for p in payments) * Decimal("0.01")
+    ):
+        issue = "total_differs"
+    return PaymentSchedule(payments, stated, (issue,) if issue else ())
 
 
 class ScheduleReader:
@@ -113,11 +151,21 @@ class ScheduleReader:
         self.tokens = reader.tokens
         self.low = reader.low
         self.money = [
-            m for m in mentions if m.form == "money" and m.first not in skip and not m.range_end
+            self._with_unit(m)
+            for m in mentions
+            if m.form == "money" and m.first not in skip and not m.range_end
         ]
         self.by_first = {m.first: m for m in self.money}
         self.starts = {m.first for m in self.money} | {m.first for m, _ in self.shares}
         self.by_last = {m.last: m for m in self.money}
+
+    def _with_unit(self, mention: Mention) -> Mention:
+        """Read through the unit before looking for a date, keeping the figure's own span."""
+        last, per = self.grammar.period_at(mention.last)
+        if not per:
+            return mention
+        quantity = replace(mention.quantity, per=per) if mention.quantity else None
+        return replace(mention, quantity=quantity, last=last, per=per)
 
     def _shares(
         self, mentions: Sequence[Mention], formulas: Sequence[Formula]
@@ -167,7 +215,7 @@ class ScheduleReader:
         if count is None or not 2 <= count <= 1200 or (plain and not is_instalment):
             return None
         sentence = self.tokens[i].sentence
-        last, issues = i + 1, []
+        last = i + 1
         amount: Expr | None = None
         total = self._total_before(first, sentence)
         j = i + 1
@@ -180,13 +228,21 @@ class ScheduleReader:
             amount, last = self.grammar.blank(each), each.last
         elif total and total.quantity:
             amount = Div(Const(total.quantity), Const(Quantity(Decimal(count))))
+        if each and each.per and self.low(last) in {"each", "every", "a", "an"}:
+            after, period = self.grammar.period_at(last)
+            if period in _INTERVALS:  # "£5 per user each month"
+                frequency, last = frequency or period, after
         if self.low(last) == "each":
             last += 1
-        when = last
+        when = last + (self.low(last) == ",")
         while when < last + 4 and self.low(when) in {"to", "be", "made", "payable", "paid", "due"}:
             when += 1
         if frequency is None and (said := self._frequency(when)):
             frequency, last = said, when + 1  # "eight equal payments to be made quarterly"
+        if frequency is None and each and each.per:
+            intervals = _INTERVALS.intersection(each.per.split(" per "))
+            if len(intervals) == 1:  # "two instalments of $250 per month"
+                frequency = next(iter(intervals))
         due, end = self._due_after(last, sentence)
         payment = Payment(
             amount,
@@ -197,14 +253,8 @@ class ScheduleReader:
             self.tokens[end - 1].end,
         )
         stated = total.quantity if total else None
-        if stated and each and each.quantity:
-            gap = abs(each.quantity.value * count - stated.value)
-            if each.quantity.currency != stated.currency:
-                issues.append("currencies_differ")
-            elif gap > count * Decimal("0.01"):  # a cent of rounding on each payment is normal
-                issues.append("total_differs")
         begin = total.first if total else first
-        return Found(begin, end, PaymentSchedule((payment,), stated, tuple(issues)))
+        return Found(begin, end, _schedule((payment,), stated))
 
     def _frequency(self, i: int) -> str | None:
         """Return how often: "monthly", and "semi-annual" in one token or three."""
@@ -287,6 +337,9 @@ class ScheduleReader:
         run: list[tuple[int, Payment, int]] = []
         total = Decimal(0)
         for m, expr in self.shares:
+            if self.grammar.period_at(m.last)[1]:
+                run, total = [], Decimal(0)  # a rate interrupts the list of shares
+                continue
             sentence = self.tokens[m.first].sentence
             at = self._first_due(m.last, sentence)
             due, end = self._due_after(at, sentence) if at else (None, m.last)
@@ -298,8 +351,7 @@ class ScheduleReader:
             run.append((m.first, Payment(expr, 1, None, due, start, stop), end))
             total += m.quantity.value
             if total == 1 and len(run) > 1:
-                payments = tuple(payment for _, payment, _ in run)
-                found.append(Found(run[0][0], end, PaymentSchedule(payments)))
+                self._close(run, found)
                 run, total = [], Decimal(0)
         return found
 
@@ -314,30 +366,28 @@ class ScheduleReader:
 
     def _money_lists(self) -> list[Found]:
         found: list[Found] = []
-        run: list[tuple[Mention, str, int]] = []
+        run: list[tuple[int, Payment, int]] = []
         for m in self.money:
-            due, end = self._due_after(m.last, self.tokens[m.first].sentence)
-            begin = m.first
+            # In "On signing: £5 and on delivery: £10", the second event belongs to £10.
+            due, begin = self._due_before(m.first)
+            end = m.last
             if due is None:
-                due, begin = self._due_before(m.first)
-                end = m.last
+                due, end = self._due_after(m.last, self.tokens[m.first].sentence)
             if run and (due is None or begin - run[-1][2] > 25):
                 self._close(run, found)
                 run = []
             if due is not None:
-                run.append((replace(m, first=begin), due, end))
+                amount: Expr = Const(m.quantity) if m.quantity else self.grammar.blank(m)
+                start, stop = self.tokens[begin].start, self.tokens[end - 1].end
+                run.append((begin, Payment(amount, 1, None, due, start, stop), end))
         self._close(run, found)
         return found
 
-    def _close(self, run: list[tuple[Mention, str, int]], found: list[Found]) -> None:
+    def _close(self, run: list[tuple[int, Payment, int]], found: list[Found]) -> None:
         if len(run) < 2:
             return
-        lines = []
-        for m, due, end in run:
-            amount: Expr = Const(m.quantity) if m.quantity else self.grammar.blank(m)
-            start = self.tokens[m.first].start
-            lines.append(Payment(amount, 1, None, due, start, self.tokens[end - 1].end))
-        found.append(Found(run[0][0].first, run[-1][2], PaymentSchedule(tuple(lines))))
+        payments = tuple(payment for _, payment, _ in run)
+        found.append(Found(run[0][0], run[-1][2], _schedule(payments)))
 
     def _due_before(self, first: int) -> tuple[str | None, int]:
         """Read "Upon signing: $500,000" and "on 1 May 2027, $20,000"."""
