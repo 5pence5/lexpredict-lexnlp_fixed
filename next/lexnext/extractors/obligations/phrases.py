@@ -286,6 +286,63 @@ def _about_time(toks: list[Token], j: int, b: int) -> bool:
     )
 
 
+def _alternative_period(toks: list[Token], start: int, b: int) -> int:
+    """Find the closing comma in 'or, if delayed, within 60 days'."""
+    for k in range(start, min(b - 1, start + 40)):
+        if toks[k].text in ".;:" or toks[k].label:
+            break
+        if toks[k].text != "," or date_comma(toks, k):
+            continue
+        j = k + 1
+        if toks[j].low in lx.MODALS or toks[j].low in lx.ACTION_VERBS:
+            break  # "or, if requested, give 30 days' notice" introduces another act.
+        hit = cue_at(toks, j, b)
+        if (
+            (hit and hit[1] == "timing")
+            or _date_at(toks, j, b)
+            or _time_amount(toks, j, b)
+            or any(t.low == "period" for t in toks[j : min(b, j + 4)])
+        ):
+            return k
+        break
+    return 0
+
+
+def _object_at(toks: list[Token], start: int, b: int) -> bool:
+    return toks[start].low in lx.DETERMINERS or any(
+        t.low in lx.THING_NOUNS for t in toks[start : min(b, start + 2)]
+    )
+
+
+def _resumes_action(toks: list[Token], k: int, b: int) -> bool:
+    """Find the object after 'maintain, subject to the budget, all insurance'."""
+    start = k + 1
+    if not _object_at(toks, start, b):
+        return False
+    # Keep "subject to the Budget, the Plan and the Cap, ..." intact.
+    joined = False
+    for q in range(start, min(k + 12, b - 1)):
+        t = toks[q]
+        if t.text in ".;:()" or cue_at(toks, q, b):
+            break
+        if t.text == ",":
+            return not (joined and _object_at(toks, q + 1, b))
+        joined = joined or t.low in ("and", "or")
+    return True
+
+
+def _extension(toks: list[Token], k: int, b: int, alternative: int) -> int:
+    """Keep an alternative deadline, its cap and its proviso in the same condition."""
+    n = toks[k + 1].low
+    if toks[k - 1].low == "or" and n == "if":
+        return _alternative_period(toks, k + 2, b)
+    if alternative and k + 3 < b:
+        words = (n, toks[k + 2].low, toks[k + 3].low)
+        if words in (("not", "to", "exceed"), ("so", "long", "as")):
+            return k + 3
+    return 0
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         if cue == "recurrence" and j < b and toks[j].low in ("from", "of"):
@@ -300,7 +357,10 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")
     finite = False
+    alternative = 0
     for k in range(j, b):
+        if k <= alternative:
+            continue
         t = toks[k]
         finite = finite or t.low in _FINITE or (k > j and t.low.endswith(("ed", "es", "ts")))
         if t.text == ":" and not (k + 1 < b and toks[k + 1].label):
@@ -321,6 +381,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             k > j + 1
             and not finite
             and t.low in ("a", "an", "all", "any", "the")
+            and not toks[k - 1].label
             and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
         ):
             return k  # "return, upon termination of this Agreement all copies"
@@ -331,6 +392,20 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
         if t.text == "," and k + 1 < b:
             n = toks[k + 1].low
             other = cue_at(toks, k + 1, b)
+            if clause and date_comma(toks, k) and k >= 2 and _date_at(toks, k - 2, k):
+                continue
+            if (
+                cue == "subject to"
+                and not front
+                and j >= 4
+                and toks[j - 3].text == ","
+                and toks[j - 4].low in lx.ACTION_VERBS
+                and _resumes_action(toks, k, b)
+            ):
+                return k  # "maintain, subject to the cap, all insurance until Closing"
+            if clause and (through := _extension(toks, k, b, alternative)):
+                alternative = through
+                continue
             if other and k > j + 1:
                 return k
             if (
