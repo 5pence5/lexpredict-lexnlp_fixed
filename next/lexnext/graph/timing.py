@@ -90,10 +90,15 @@ _MONTHS: Final = [
     "november",
     "december",
 ]
-_MONTH: Final = "|".join(_MONTHS)
+_MONTH_NUM: Final = {word: i for i, m in enumerate(_MONTHS, 1) for word in (m, m[:3])}
+_MONTH_NUM["sept"] = 9
+_MONTH: Final = "(?a:" + "|".join(sorted(_MONTH_NUM, key=len, reverse=True)) + r")\.?"
+_YEAR_SEP: Final = r"(?:\s*+,\s*+|\s++)"
 _DATE: Final = re.compile(
-    rf"\b(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?({_MONTH})\s*,?\s*(\d{{4}})"
-    rf"|({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(\d{{4}})|(\d{{4}})-(\d{{2}})-(\d{{2}}))\b",
+    rf"(?<![\w./-])(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:(?:day\s+)?of\s+)?({_MONTH}){_YEAR_SEP}(\d{{4}})"
+    rf"|({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?{_YEAR_SEP}(\d{{4}})"
+    r"|(\d{4}|\d{1,2})(?P<sep>[-/])(\d{1,2})(?P=sep)(\d{4}|\d{1,2}))"
+    r"(?!\w|[./-]\d)",
     re.I,
 )
 _RELATIONS: Final = (
@@ -220,13 +225,21 @@ def read_length(text: str, *, at: int | None = None) -> tuple[Length, Range] | N
 def read_date(text: str) -> tuple[date, Range] | None:
     """Return the first full calendar date in a text, and where it is."""
     for match in _DATE.finditer(text):
-        day, month, year, us_month, us_day, us_year, y, m, d = match.groups()
+        day, month, year, us_month, us_day, us_year, a, _, b, c = match.groups()
         try:
-            if y:
-                found = date(int(y), int(m), int(d))
+            if not a:
+                name = (month or us_month).lower().rstrip(".")
+                found = date(int(year or us_year), _MONTH_NUM[name], int(day or us_day))
+            elif len(a) == 4 and len(c) <= 2:
+                found = date(int(a), int(b), int(c))
+            elif len(c) == 4 and len(a) <= 2:
+                # Without a locale only one ordering may be possible.
+                first, second = int(a), int(b)
+                if first != second and max(first, second) <= 12:
+                    continue
+                found = date(int(c), min(first, second), max(first, second))
             else:
-                name = (month or us_month).lower()
-                found = date(int(year or us_year), _MONTHS.index(name) + 1, int(day or us_day))
+                continue
         except ValueError:
             continue
         return found, match.span()
