@@ -2,22 +2,24 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 from pathlib import Path
 from typing import Final, final
 
-from lexnext import Document, ExtractionResult, extract, open_document
+from lexnext import Document, ExtractionResult, extract
 from lexnext.compare import Comparison, compare
 from lexnext.extractors.terms import Analysis, analyze
+from lexnext.files import _read_text
 from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
 from lexnext.review import Review, review
 from lexnext.search import ClauseSearch
 from lexnext.structure.outline import is_one_of, outline
 
-from .folders import MOST_BYTES, Folders, RefusedError
+from .folders import Folders, RefusedError
 from .show import Item, cut, lean, one_line
 
 MOST_CHARACTERS: Final = 3_000_000
@@ -29,6 +31,7 @@ _WORD: Final = re.compile(
     r"^(?:the\s+)?(?:clauses?|sections?|articles?|paragraphs?|paras?\.?|§+|no\.?)\s*", re.IGNORECASE
 )
 _PAGE: Final = re.compile(r"\bpage=(\d+)")
+type _Edition = tuple[Path, str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,17 +56,20 @@ def _key(label: str) -> str:
 class Contract:
     """A contract that was read once. Everything else is worked out when first needed."""
 
-    def __init__(self, name: str, document: Document, locale: str | None = None) -> None:
+    def __init__(
+        self,
+        name: str,
+        document: Document,
+        locale: str | None = None,
+        *,
+        version: str | None = None,
+    ) -> None:
         """Take a document and the name to call it by."""
         self.name: Final = name
         self.document: Final = document
         self.text: Final = document.text
+        self.version: Final = version or document.sha256[:8]
         self._locale: Final = locale
-
-    @property
-    def version(self) -> str:
-        """A short mark of the text, which changes when the file does."""
-        return self.document.sha256[:8]
 
     @cached_property
     def result(self) -> ExtractionResult:
@@ -163,10 +169,19 @@ class PdfRefusedError(RefusedError):
     """A PDF cannot be read, and trying again would not help."""
 
 
-def _open(path: Path) -> Document:
+def _open(path: Path, data: bytes) -> Document:
     """Read a file. A PDF gets much less time than it would in a program of one's own."""
-    if path.suffix.lower() != ".pdf":
-        return open_document(path)
+    suffix = path.suffix.lower()
+    if suffix == ".docx":
+        from lexnext.readers.word import read_docx  # noqa: PLC0415 - only for Word
+
+        return replace(read_docx(data), source_id=str(path))
+    if suffix in (".htm", ".html"):
+        from lexnext.readers.html import read_html  # noqa: PLC0415 - only for HTML
+
+        return replace(read_html(data), source_id=str(path))
+    if suffix != ".pdf":
+        return Document(_read_text(lambda: data, path.name, "utf-8"), str(path))
     from lexnext.readers.pdf import (  # noqa: PLC0415 - only for this
         Limits,
         PdfMissingError,
@@ -175,7 +190,8 @@ def _open(path: Path) -> Document:
     )
 
     try:
-        return read_pdf(path, limits=Limits(seconds=PDF_SECONDS, page_seconds=PDF_PAGE_SECONDS))
+        document = read_pdf(data, limits=Limits(seconds=PDF_SECONDS, page_seconds=PDF_PAGE_SECONDS))
+        return replace(document, source_id=str(path))
     except PdfMissingError as error:
         raise RefusedError(str(error)) from None
     except PdfReadError as error:
@@ -193,24 +209,27 @@ class Shelf:
         """Take the allowed folders, and the language and country when they are known."""
         self.folders: Final = folders
         self.locale: Final = locale
-        self._kept: Final[OrderedDict[tuple[Path, int, int], Contract]] = OrderedDict()
-        self._failed: Final[dict[tuple[Path, int, int], str]] = {}
+        self._kept: Final[OrderedDict[_Edition, Contract]] = OrderedDict()
+        self._failed: Final[OrderedDict[_Edition, str]] = OrderedDict()
 
     def get(self, name: str) -> Contract:
         """Return a contract, read again when the file has changed."""
-        path = self.folders.find(name)
-        state = path.stat()
-        key = (path, state.st_mtime_ns, state.st_size)
+        path, data = self.folders.read(name)
+        digest = hashlib.sha256(data).hexdigest()
+        key = (path, digest)
         if key not in self._kept:
-            self._check_size(state.st_size)
             if key in self._failed:  # it may have taken minutes, so do not try again
+                self._failed.move_to_end(key)
                 raise RefusedError(self._failed[key])
             try:
-                document = self._fit(_open(path))
+                document = self._fit(_open(path, data))
             except PdfRefusedError as error:
                 self._failed[key] = str(error)
+                if len(self._failed) > _KEPT:
+                    self._failed.popitem(last=False)
                 raise
-            self._keep(key, Contract(self.folders.name(path), document, self.locale))
+            contract = Contract(self.folders.name(path), document, self.locale, version=digest[:8])
+            self._keep(key, contract)
         self._kept.move_to_end(key)
         return self._kept[key]
 
@@ -223,33 +242,28 @@ class Shelf:
         """Compare a Word file before its tracked changes with the same file after them."""
         from lexnext.readers.word import read_versions  # noqa: PLC0415 - only for this
 
-        path = self.folders.find(name)
+        path, data = self.folders.read(name)
         if path.suffix.lower() != ".docx":
             raise RefusedError(
                 "only a Word file can hold tracked changes; name the older version in old"
             )
-        self._check_size(path.stat().st_size)
-        versions = read_versions(path)
+        versions = read_versions(data)
         shown = self.folders.name(path)
-        first = Contract(shown, self._fit(versions.old), self.locale)
-        second = Contract(shown, self._fit(versions.new), self.locale)
+        version = hashlib.sha256(data).hexdigest()[:8]
+        first = Contract(shown, self._fit(versions.old), self.locale, version=f"{version}-before")
+        second = Contract(shown, self._fit(versions.new), self.locale, version=version)
         if first.text == second.text:
             raise RefusedError(
                 "this file has no tracked changes to the text; name the older version in old"
             )
         return first, second, compare(versions.old, versions.new, same=versions.same)
 
-    def _keep(self, key: tuple[Path, int, int], contract: Contract) -> None:
+    def _keep(self, key: _Edition, contract: Contract) -> None:
         for known in [k for k in self._kept if k[0] == key[0]]:
             del self._kept[known]
         self._kept[key] = contract
         while len(self._kept) > _KEPT:
             self._kept.popitem(last=False)
-
-    @staticmethod
-    def _check_size(size: int) -> None:
-        if size > MOST_BYTES:
-            raise RefusedError(f"the file is larger than {MOST_BYTES // 1_000_000} MB")
 
     @staticmethod
     def _fit(document: Document) -> Document:

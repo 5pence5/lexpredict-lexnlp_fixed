@@ -42,8 +42,8 @@ def manifest() -> dict[str, Any]:
         "version": "3.0.0-dev.0",
         "description": "Lets Claude read the contracts in folders you choose, with exact quotes.",
         "long_description": (
-            "Finds parties, dates, money, duties, deadlines and defined terms in Word, PDF and "
-            "text contracts, compares versions, and points out risks and gaps. It only reads, "
+            "Finds parties, dates, money, duties, deadlines and defined terms in Word, PDF, HTML "
+            "and text contracts, compares versions, and points out risks and gaps. It only reads, "
             "only in the folders you choose, and connects to nothing itself. What Claude asks "
             "for from a contract does become part of your conversation with Claude."
         ),

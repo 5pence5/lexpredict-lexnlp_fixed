@@ -79,22 +79,27 @@ def open_document(path: str | Path, *, encoding: str = "utf-8") -> Document:
             f"cannot read {suffix} files; supported: {', '.join(readable_suffixes())}"
             f"{_ADVICE.get(suffix, '')}"
         )
+    return Document(_read_text(file.read_bytes, file.name, encoding), str(path))
+
+
+def _read_text(read: Callable[[], bytes], source: str, encoding: str) -> str:
+    """Apply the same encoding, byte positions and checks to files and standard input."""
     try:
         # A mark at the start of a UTF-8 file is not part of its text.
         used = "utf-8-sig" if codecs.lookup(encoding).name == "utf-8" else encoding
-    except LookupError:
-        raise UnreadableFileError(f"unknown encoding {encoding!r}") from None
-    data = file.read_bytes()
-    try:
+        data = read()
         text = data.decode(used)
+    except LookupError:
+        # Some registered codecs, such as base64, do not decode bytes to text.
+        raise UnreadableFileError(f"unknown encoding {encoding!r} for text") from None
     except UnicodeDecodeError as error:
         name = "UTF-8" if used == "utf-8-sig" else encoding
         utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
         likely = "utf-16" if utf16 else "cp1252"
         advice = f"; try the encoding {likely!r}" if likely != encoding else ""
         raise UnreadableFileError(
-            f"{file.name} is not {name} text (first problem at byte {error.start}){advice}"
+            f"{source} is not {name} text (first problem at byte {error.start}){advice}"
         ) from None
     if "\0" in text:
-        raise UnreadableFileError(f"{file.name} looks like a binary file, not text")
-    return Document(text, str(path))
+        raise UnreadableFileError(f"{source} looks like a binary file, not text")
+    return text

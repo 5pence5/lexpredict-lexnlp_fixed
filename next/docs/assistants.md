@@ -86,6 +86,8 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 
 ## How far to trust it
 
+Check `version` before combining quotes or positions from different answers. It is a short mark of the file contents, so it can change even if only the formatting changed. The tools check the current bytes on every request and reuse the analysis of unchanged files. A tracked Word comparison labels its original view with `-before`. Its accepted view has the version shown by `open_contract`.
+
 The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md), the [review](../lexnext/review/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits, reviews and comparisons work in English only. None of this is legal advice.
 
 How well Claude answers with these tools has not been measured yet, and the one-file setup has been checked with the bundle tools but not in Claude Desktop itself.
