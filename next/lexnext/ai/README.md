@@ -174,9 +174,26 @@ A question about 200 pages takes as long as one about 20, because only the close
 
 An exact quote does not make an answer right, so answers were judged against the whole contract. The judge was an AI that did not know which version it was reading, not a lawyer.
 
-The fairest test was run on 25 December 2026: 332 questions about 24 whole UK and US contracts that nobody had used before, scored once. What to compare was fixed first. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took a little over a minute a question. The contract answered 242 of the questions and was silent or blank on 90:
+The writing step and the clause names from the outline were meant to make answers more complete. **A fair test did not show that they do.** It was run on 25 and 26 December 2026: 312 questions about 24 whole contracts that nobody had used before, scored once, with a list of every item a full answer needs. The main comparison was fixed first. The contract answered 225 of the questions:
 
-| | Version before (`4d4c4633`, with hints) | This version (`24b7e3a9`) |
+| | Version before (`24b7e3a9`) | With the writing step (`f3f0a968`) |
+|---|---|---|
+| Main items found, of 744 | 487 (65%) | 497 (67%) |
+| Answers with every main item, of 225 | 106 | 112 |
+| Answers made up where the contract is silent or blank | 3 of 87 | 3 of 87 |
+| Wrong or made up, of the answers marked `answered` | 2 of 171 | 2 of 174 |
+| False statements in all answers | 30 | 10 |
+| Seconds a question | 75 | 96 |
+
+- The main result is a gain of 1.3 points, and its 95% interval runs from -1.2 to 3.9. That may be chance.
+- A third of what a full answer needs is missing. Most of it is missing from answers marked `answered`, so that mark does not mean complete.
+- Fewer statements were false. That looks clear, but it was tested only after the totals were known. It is the reason to keep the step, which costs about 20 seconds a question. `complete=False` turns it off, together with the question about what was left out.
+- What goes missing is often in another clause, or is the value of a defined term, or a grace period.
+- An AI wrote the reference answers and judged, as in the tests below.
+
+The test before that was run on 25 December 2026: 332 questions about 24 whole UK and US contracts that nobody had used before, scored once. What to compare was fixed first. `gemma4:e4b-it-qat` ran in Ollama on four CPU cores and took a little over a minute a question. The contract answered 242 of the questions and was silent or blank on 90:
+
+| | Version before (`4d4c4633`, with hints) | Later version (`24b7e3a9`) |
 |---|---|---|
 | Handled right, of 332 | 249 (75%) | 272 (82%) |
 | Wrong or made up, of the answers marked `answered` | 8 of 220 | 2 of 207 |
