@@ -8,7 +8,7 @@ the right and cut conditions, exceptions and timing out of it.
 
 from __future__ import annotations
 
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from dataclasses import replace
 
 from . import lexicon as lx
@@ -50,11 +50,11 @@ class ActionFinisher:
     def __init__(self, text: str) -> None:
         self._reader = _Reader(text)
         self._starts = [t.start for t in self._reader.toks]
-        self._blocks = blocks(self._reader.toks)
+        self._ends = [b for _, b in blocks(self._reader.toks)]
 
     def finish(self, verb: int, action: Span) -> Span:
         """Return ``action``, or a longer one if its last word cannot end a phrase."""
-        return self._reader.finish(self._starts, self._blocks, verb, action)
+        return self._reader.finish(self._starts, self._ends, verb, action)
 
 
 class _Reader(TriggerReader, ListReader, JudgeReader):
@@ -76,9 +76,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             norms = [replace(n, id=f"n{k}") for k, n in enumerate(norms, 1)]
         return Result(tuple(norms), tuple(effects))
 
-    def finish(
-        self, starts: list[int], sentences: list[tuple[int, int]], verb: int, action: Span
-    ) -> Span:
+    def finish(self, starts: list[int], ends: list[int], verb: int, action: Span) -> Span:
         """Run an action on to its end, as the rules would, if it stops at a word like "the"."""
         last = bisect_left(starts, action.end) - 1
         v = bisect_left(starts, verb)
@@ -87,7 +85,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             self._low(last) in DANGLING or self._low(last).endswith(("'s", "s'"))
         ):
             return action
-        b = next((b for _, b in sentences if b > v), len(self.toks))
+        index = bisect_right(ends, v)
+        b = ends[index] if index < len(ends) else len(self.toks)
         end = self._right_edge(Trigger(v, v + 1, "obligation", v, ""), b, None)
         end = self._without_tail(phrases(self.toks, v + 1, end), v, a, end)
         return self._span(a, end) if end > last + 1 else action

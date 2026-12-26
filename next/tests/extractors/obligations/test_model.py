@@ -112,6 +112,14 @@ def test_windows_cover_all_words_in_order():
     assert not list(windows(" \n "))
 
 
+def test_a_long_sentence_splits_on_exact_word_boundaries():
+    text = "The Buyer shall pay.\n\n" + ("Unit " * 30_000).rstrip()
+    cuts = list(windows(text))
+    assert len(cuts) > 90
+    assert [text[a:b] for a, b in cuts[:2]] == ["The Buyer shall pay.", "Unit " * (WINDOW // 5)]
+    assert "".join(text[a:b] for a, b in cuts[1:]) == text[text.index("Unit") :]
+
+
 @pytest.mark.parametrize("cut", range(0, len(TEXT), 7))
 def test_cut_text_is_safe(cut):
     for text in (TEXT[:cut], TEXT[cut:]):

@@ -68,10 +68,15 @@ def windows(text: str) -> Iterator[Range]:
         if stop - start > WINDOW and end > start:
             yield start, end
             start = toks[a].start
-        while stop - start > 2 * WINDOW:  # a very long sentence
-            cut = next((t.start for t in toks[a:b] if t.start >= start + WINDOW), stop)
-            if cut >= stop:
+        # A long unbroken paragraph can need hundreds of cuts. Visit each
+        # candidate once, without copying the whole sentence for each cut.
+        pos = a
+        while stop - start > 2 * WINDOW:
+            while pos < b and toks[pos].start < start + WINDOW:
+                pos += 1
+            if pos == b:
                 break
+            cut = toks[pos].start
             yield start, cut
             start = cut
         end = stop
@@ -189,12 +194,14 @@ def extract(text: str, model: Model, settings: Settings | None = None) -> Result
     ]
     known = sorted((n.verb.start, n.verb.end) for n in norms)
     paired = {id(g) for g in pairs.values()}
-    finisher = ActionFinisher(text)
+    finisher = None
     for g in guesses:
         if g.score < s.add or id(g) in paired or _already_done(text, g):
             continue
         at = bisect_left(known, g.verb)
         if not any(_touch(g.verb, v) for v in known[max(0, at - 1) : at + 1]):
+            if finisher is None:
+                finisher = ActionFinisher(text)
             norms.append(_finished(text, as_norm(text, g), finisher))
     norms.sort(key=lambda n: (n.verb.start, n.span.start))
     norms = _with_actors(text, norms)
@@ -231,6 +238,8 @@ def _with_actors(text: str, norms: list[Norm]) -> list[Norm]:
     In "The Tenant shall keep the garden tidy and will duly pay", the second
     norm has no actor of its own, so it takes the one before it in the sentence.
     """
+    if not any(n.rule == "model" for n in norms):
+        return norms
     toks = tokenize(text)
     ends = [toks[b - 1].end for _, b in blocks(toks)]
     out: list[Norm] = []
