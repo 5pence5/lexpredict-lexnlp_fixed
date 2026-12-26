@@ -59,7 +59,7 @@ For Claude Desktop, edit the config as [above](#claude-desktop-by-hand) with tha
 
 ## Options
 
-Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
+Name as many folders as you like. The language guess recognises short English prices such as “Pay $5 per share”. For long English price lists or wording shared with other languages, such as “€5 per week”, pass `--locale en`. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
 
 ## What Claude can do with it
 
@@ -90,7 +90,11 @@ Check `version` before combining quotes or positions from different answers. It 
 
 Text in Word and HTML can be crossed out. The tool keeps the original words and shows the affected passages under `struck`, with their positions. Verify the revision before relying on a quote or a date that includes this wording.
 
+When `get_facts` finds a rate, the usual `quote` and `at` still point to the figure. In “£5 per user per month”, `quote` is “£5”, `per` is “user per month” and `rate` gives the full wording with its own `quote` and `at`. Check that wording before calculating a total. If a unit is too long to show in full, `per` is omitted and you can read the original passage using the positions in `rate`.
+
 Use `check_quotes` to verify the exact words, including the sign, currency and scale of a figure. In a quote like “the Buyer shall ... pay”, `left_out` previews what the dots hide. A warning can flag a missing “not” or a condition outside the quote. Use the two positions in `context_at` as `start` and `end` in `read_clause` to see the surrounding passage. A result of `"in pieces"` means the words must be quoted separately.
+
+Check the full `rate.quote` when the price is given per unit. For “£5 per user per month”, `check_quotes` rejects “£5” and “£5 per user” as incomplete. Keep parentheses around a figure in a table, where “(£5)” can mean a negative amount. A more complex price may match literally with a warning about an omitted unit or sign. Read the surrounding passage before using it.
 
 The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md), the [review](../lexnext/review/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits, reviews and comparisons work in English only. None of this is legal advice.
 
