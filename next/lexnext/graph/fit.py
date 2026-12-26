@@ -134,7 +134,7 @@ _CUMULATIVE: Final = re.compile(
 )
 _COMPLETED_ITEM: Final = re.compile(
     r"\b(?:"
-    r"(?:goods|products?|units?|items?)\s+(?:sold|produced|manufactured)"
+    r"(?:goods|products?|units?|items?)\s+(?:sold|produced|manufactured|shipped)"
     r"|(?:work|services?)\s+(?:performed|done|rendered)"
     r"|(?:fees?|expenses?|costs?|charges?|obligations?)\s+(?:incurred|accrued|earned)"
     r"|(?:claims?|losses|liabilit(?:y|ies))\s+(?:arising|incurred|suffered)"
@@ -151,6 +151,7 @@ _ARRANGE: Final = re.compile(
     r"(?:(?:all|the|its|our|their|any|of|such)\s+){0,4}$",
     re.I,
 )
+_RECEIPT_OF: Final = re.compile(r"\b(?:receipt\s+of|receiving)\s+(?:[\w'-]+\s+){0,3}$", re.I)
 _ITEM_PERIOD: Final = re.compile(
     r"(?:during|throughout|after|following|before|prior\s+to|from)\b", re.I
 )
@@ -233,12 +234,13 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
         return False
     # 'Bill for work done during April' describes the work. 'Have the work
     # done during April' and 'bill for work done by 1 May' can time the duty.
-    if (
-        (on_day or _ITEM_PERIOD.match(said))
-        and (item := _COMPLETED_ITEM.search(lead))
-        and not _ARRANGE.search(lead, 0, item.start())
-    ):
-        return False
+    if (item := _COMPLETED_ITEM.search(lead)) and not _ARRANGE.search(lead, 0, item.start()):
+        if on_day or _ITEM_PERIOD.match(said):
+            return False
+        # In "pay within 30 days of receipt of invoices issued by 1 May",
+        # the calendar date limits issuance, not payment.
+        if deadline.date and _RECEIPT_OF.search(lead, 0, item.start()):
+            return False
     if lead.strip() and (_TAKES_EFFECT.search(lead) or _EFFECTIVE_FROM.match(said)):
         return False  # when a change takes effect is not when somebody must act
     return not (said.lower() == "immediately" and _NOT_AT_ONCE.match(after))

@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Distinguish an action's deadline from the dates of things it mentions."""
 
+from datetime import date
+
 import pytest
 
 from lexnext import extract
-from lexnext.graph import Deadline, Facts, build_graph, facts_from_result
+from lexnext.graph import Deadline, Facts, Length, Query, build_graph, facts_from_result, find
 
 from .helpers import at, norm
 
@@ -151,6 +153,39 @@ def test_the_return_deadline_belongs_only_to_the_return_duty(mark):
 
 def test_an_invoice_is_itself_due_on_the_day_it_must_be_issued():
     assert linked("The invoice shall be issued on July 1, 2027.") == ["on July 1, 2027"]
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        "invoices issued by 30 June 2027",
+        "the invoices issued by the Seller on or before 30 June 2027",
+        "goods shipped before 30 June 2027",
+    ],
+)
+def test_a_date_describing_what_is_received_does_not_limit_payment(item):
+    text = f"The Buyer shall pay within 30 days of receipt of {item}."
+    facts = facts_from_result(extract(text, locale="en"))
+    assert any(d.date == "2027-06-30" for d in facts.deadlines)
+    graph = build_graph(facts)
+    assert len(list(graph.edges("due"))) == 1
+    assert find(graph, Query(within=Length(30, "day"))).matches
+    assert not find(graph, Query(due_by=date(2027, 6, 30))).matches
+
+
+@pytest.mark.parametrize(
+    "order",
+    [
+        "issue invoices by 30 June 2027",
+        "pay for work done by 30 June 2027",
+        "pay within 30 days of receipt of invoices, but no later than 30 June 2027",
+    ],
+)
+def test_an_explicit_action_deadline_still_matches_the_calendar_cutoff(order):
+    facts = facts_from_result(extract(f"The Seller shall {order}.", locale="en"))
+    graph = build_graph(facts)
+    assert find(graph, Query(due_by=date(2027, 6, 30))).matches
+    assert not find(graph, Query(due_by=date(2027, 6, 29))).matches
 
 
 def test_a_warning_after_a_lost_stop_does_not_set_the_reporting_deadline():
