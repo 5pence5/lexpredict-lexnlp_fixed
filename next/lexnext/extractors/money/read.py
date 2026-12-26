@@ -271,6 +271,10 @@ class _Number:
 
 _LONGEST_NUMBER = 40  # characters. Longer runs of digits are identifiers or damaged text.
 _DIGIT_SPACES = frozenset(" \u00a0\u2007\u2009\u202f")
+_DIGIT_GROUP = re.compile(r"\d{3}(?:[.,]\d{1,2})?")
+_COUNT_AFTER_PRICE = word_set(
+    "shares units items days weeks months years hours minutes seconds percent pct bp bps basis"
+)
 _LARGEST = Decimal(10) ** 30
 _LARGEST_X = 1000  # "1000x". Anything above is an identifier.
 
@@ -595,20 +599,7 @@ class Reader:
         if with_currency and text.isdecimal() and end == i + 1:
             text, end = self._mend(i)
         if text.isdecimal() and len(text) <= 3 and end == i + 1:
-            joined = text
-            while (
-                end < min(len(self.tokens), i + 9)
-                and re.fullmatch(r"\d{3}", self.tokens[end].text)
-                and (
-                    self.text[self.tokens[end - 1].end : self.tokens[end].start]
-                    in {" ", "\u00a0", "\u202f"}
-                )
-            ):
-                joined, end = joined + self.tokens[end].text, end + 1
-            if end - i > spaced:
-                text = joined
-            else:
-                end = i + 1
+            text, end = self._spaced_digits(i, with_currency, spaced)
         read = read_digits(text, self.comma_decimal)
         if read is None:
             return None
@@ -649,6 +640,36 @@ class Reader:
         return _Number(
             value, end, fraction=fraction, scaled=bool(scale), issues=issues, alternatives=others
         )
+
+    def _spaced_digits(self, i: int, with_currency: bool, spaced: int) -> tuple[str, int]:
+        """Read grouped digits, including the final cents in "1 234 567,89 €"."""
+        first = joined = self.tokens[i].text
+        end = i + 1
+        while (
+            end < len(self.tokens)
+            and len(joined) <= _LONGEST_NUMBER
+            and self.text[self.tokens[end - 1].end : self.tokens[end].start] in _DIGIT_SPACES
+            and _DIGIT_GROUP.fullmatch(self.tokens[end].text)
+        ):
+            group = self.tokens[end].text
+            joined += group
+            end += 1
+            if len(group) > 3:
+                break
+        if end - i <= spaced:
+            return first, i + 1
+        if with_currency:
+            # A second quantity can look like another group in "$5 500 shares" or "$5 100%".
+            after = self.low(end)
+            if (
+                after in _COUNT_AFTER_PRICE
+                or after in {"%", "％", "‰"}
+                or (after == "per" and self.low(end + 1) in {"cent", "centum"})
+                or (after in {"s", "d"} and self._adjacent(end))
+                or (after == "/" and self.low(end + 1).isdecimal())
+            ):
+                return first, i + 1
+        return joined, end
 
     def _mend(self, i: int) -> tuple[str, int]:
         """Join a figure that a scanner split: "£71 .8 million" and "$1 ,250"."""
@@ -937,8 +958,7 @@ class Reader:
             closing = self._placeholder_end(i - 1)  # "[£insert figure]"
             return self._make(i, closing - 1, "money", None, currency) if closing else None
         blank = self.tokens[j].kind == "blank"
-        spaced = 2 if currency.code in {"USD", "GBP"} else 1  # "$5 500 shares"
-        number = None if blank else self.number_at(j, with_currency=True, spaced=spaced)
+        number = None if blank else self.number_at(j, with_currency=True)
         if number is not None and number.words:
             return None
         end = j + 1 if number is None else number.end
