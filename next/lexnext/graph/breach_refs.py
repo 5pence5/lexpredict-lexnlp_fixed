@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from .facts import Facts, Range, Term
-from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED
+from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED, SUCH_BREACH
 
 # "This clause 3" already says which clause. Leave numbered references alone.
 LOCAL: Final = re.compile(r"\bthis\s+(?:clause|section|paragraph)\b(?!\s*(?:\d|\([a-z0-9]))", re.I)
@@ -72,6 +72,38 @@ def whole(before: str, after: str) -> bool:
     if _NARROW.match(after):
         return False
     return bool(_WHOLE.search(before) or IS_BROKEN.match(after))
+
+
+_STANDARD: Final = r"(?:efforts?|endeavou?rs?|(?:reasonable|reasonably\s+practicable)\s+steps)"
+_PAST: Final = r"(?:used|made|employed|exerted|exercised|(?:under)?taken)"
+_EFFORT: Final = re.compile(rf"\b(?:{_STANDARD}|endeavou?r(?:ed|ing))\b", re.I)
+_ATTEMPT: Final = re.compile(
+    r"\W*(?:(?:[\w'\u2019-]+\s+){0,5}(?:shall|will|must|agrees?\s+to|undertakes?\s+to)\s+)?"
+    r"(?:(?:also|have|hereby|continue\s+to|be\s+required\s+to)\s+){0,2}"
+    rf"(?:(?:use|make|employ|exert|exercise|(?:under)?take|{_PAST})"
+    rf"\s+(?:[\w-]+\s+){{0,6}}{_STANDARD}|endeavou?r(?:s|ed|ing)?\s+to)\b",
+    re.I,
+)
+_TRIED: Final = re.compile(
+    rf"\b(?:(?:ha(?:s|ve|d|ving)\s+{_PAST}|despite|in\s+spite\s+of)"
+    rf"\s+(?:[\w'\u2019-]+\s+){{0,6}}{_STANDARD}|ha(?:s|ve|d)\s+endeavou?red)\b",
+    re.I,
+)
+_UNTRIED: Final = re.compile(
+    r"\b(?:fail(?:s|ed|ing|ure)?\s+to|not|never|without)\s+(?:yet\s+)?$", re.I
+)
+
+
+def unmet_goal(act: str, failure: str) -> bool:
+    """Distinguish failing to complete a transfer from failing to try to complete it."""
+    lower = act.lower()
+    if "effort" not in lower and "endeavo" not in lower and "steps" not in lower:
+        return False
+    if not _ATTEMPT.match(act):
+        return False
+    if (tried := _TRIED.search(failure)) and not _UNTRIED.search(failure, 0, tried.start()):
+        return True
+    return not (_EFFORT.search(failure) or SUCH_BREACH.search(failure))
 
 
 # "Fails to pay, perform or otherwise comply with any provision" does

@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, duty_terms
+from . import breach_refs, breach_topics, duty_terms
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -412,6 +412,10 @@ def read_named(
                     d.norm.id
                     for d in found[0]
                     if not omitted.excludes(d.norm.action or d.norm.range)
+                    and (
+                        one.how != "not_done"
+                        or breach_topics.consistent(said[one.start : one.end], d.act, d.norm.kind)
+                    )
                 )
                 if not ids:
                     continue
@@ -614,10 +618,13 @@ class _Reader:
         blamed = set(who.parties) if not who.generic else set()
         if one.how == "same":
             return self.just_stated(blamed, a, b)
+        failure = self.text[a:b] if one.how == "not_done" else ""
 
         def fits(d: _Duty) -> bool:
             """Whether this can be a failure of a duty, going by who and where."""
             if d.norm.start <= a < d.norm.end:
+                return False
+            if failure and breach_refs.unmet_goal(d.act, failure):
                 return False
             if blamed and not (
                 self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)
