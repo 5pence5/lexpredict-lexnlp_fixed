@@ -64,6 +64,22 @@ def said(text: str, sure: float = 0.99) -> list[tuple[str, float]]:
     return [(text[i : i + 3], sure) for i in range(0, len(text), 3)]
 
 
+@pytest.mark.parametrize("rating", [-0.1, 1.1, float("nan"), float("inf"), -float("inf")])
+def test_invalid_ratings_do_not_look_like_a_confident_reading(rating: float) -> None:
+    with pytest.raises(ValueError, match="confidence"):
+        page("amount", rating=rating)
+    with pytest.raises(ValueError, match="confidence"):
+        word_risk(rating)
+
+
+def test_ocr_boxes_need_four_finite_corners() -> None:
+    (word,) = page("amount")
+    with pytest.raises(ValueError, match="corners"):
+        OcrWord(word.text, 0.9, word.corners[:-1], word.line)
+    with pytest.raises(ValueError, match="corners"):
+        OcrWord(word.text, 0.9, ((float("nan"), 0), *word.corners[1:]), word.line)
+
+
 def read(words: Sequence[OcrWord], text: str, sure: float = 0.99) -> list[OcrWord]:
     return settle(words, said_words(said(text, sure)))
 
@@ -109,6 +125,83 @@ def test_spaces_are_mended() -> None:
     assert [w.text for w in out] == ["rent", "is", "payable", "on", "each", "day"]
     assert out[1].corners[1][0] < out[2].corners[0][0]
     assert out[4].corners[1][0] == 230
+
+
+@pytest.mark.parametrize("between", ["not", "$12345", "unless"])
+def test_word_merges_cannot_delete_unmatched_text(between: str) -> None:
+    words = page(f"The Buyer shall {between} pay today")
+    out = read(words, "The Buyer shallpay today")
+    assert [w.text for w in out] == [w.text for w in words]
+    assert [w.corners for w in out] == [w.corners for w in words]
+
+
+def test_a_merge_cannot_absorb_a_word_from_another_line() -> None:
+    first, last, amount = page("Non agreement", "$12345")
+    words = [first, amount, last]
+    out = read(words, "Nonagreement $12345")
+    assert [(w.text, w.line) for w in out] == [(w.text, w.line) for w in words]
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("shallpay", "shall not pay"),
+        ("cannot", "can"),
+        ("can", "cannot"),
+        ("may", "maynot"),
+        ("must", "mustn't"),
+        ("without", "with"),
+    ],
+)
+def test_correcting_a_word_cannot_invent_or_reverse_a_negation(first: str, second: str) -> None:
+    original = page(f"The Seller {first} agree today")
+    out = read(original, f"The Seller {second} agree today")
+    assert [w.text for w in out] == [w.text for w in original]
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("USD150000", "USD"),
+        ("£1250", "1250"),
+        ("1250EUR", "1250"),
+        ("USD1450", "1450"),
+        ("USD", "USD45"),
+        ("Fees", "Fees99"),
+        ("1/4", "14"),
+        ("12%", "%"),
+        ("125%", "125"),
+        ("-$200", "$200"),
+        ("($100)", "$100"),
+        ("$1.00", "$100"),
+        ("$100", "$1.00"),
+        ("1.5%", "15%"),
+        ("1,5%", "15%"),
+        ("USD1,250.00", "USD125000"),
+        ("$100", "$10"),
+        ("$100", "$1000"),
+    ],
+)
+def test_the_second_reader_cannot_change_the_scale_or_sign(first: str, second: str) -> None:
+    out = read(page(f"The price is {first} in all"), f"The price is {second} in all")
+    assert out[3].text == first
+    assert out[3].other == second
+    assert word_risk(out[3].confidence) >= DOUBTFUL
+
+
+def test_a_nearly_impossible_substitution_cannot_make_an_amount_disappear() -> None:
+    original = page("The price is $450 per item", rating=0.76)
+    out = read(original, "The price is $460 per item", sure=0.03)
+    assert out[3].text == "$450"
+    assert out[3].other == "$460"
+    assert out[3].confidence >= 0.35  # below this the reader would discard the word
+
+
+def test_the_preferred_grouping_does_not_hide_a_currency_disagreement() -> None:
+    out = read(page("The price is €1,000 per item"), "The price is £1000 per item")
+    assert out[3].text == "€1,000"
+    assert out[3].other == "£1000"
+    assert word_risk(out[3].confidence) >= DOUBTFUL
 
 
 def test_cells_of_a_table_find_their_own_row() -> None:
@@ -190,6 +283,51 @@ def test_answer_without_probabilities_is_an_error(server: str) -> None:
         LocalModel("file:///etc/passwd")
 
 
+def test_invalid_token_scores_and_partial_readings_are_rejected(server: str) -> None:
+    np = pytest.importorskip("numpy")
+    from lexnext.readers.pdf import LocalModel, SecondReaderError
+
+    picture = np.zeros((4, 4, 3), np.uint8)
+    model = LocalModel(server)
+    for score in [0.01, 1200, float("nan"), -float("inf"), True, "0"]:
+        tokens = [{"token": "private", "logprob": score}]
+        _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+        with pytest.raises(SecondReaderError) as error:
+            model.transcribe(picture)
+        assert "private" not in str(error.value)
+    for tokens in [
+        [],
+        [{"token": 100, "logprob": -0.1}],
+        [{"token": "€", "logprob": -1, "bytes": [226]}],
+    ]:
+        _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+        with pytest.raises(SecondReaderError):
+            model.transcribe(picture)
+    _Server.answer = {
+        "choices": [
+            {"finish_reason": "length", "logprobs": {"content": [{"token": "1", "logprob": 0}]}}
+        ]
+    }
+    with pytest.raises(SecondReaderError):
+        model.transcribe(picture)
+
+
+def test_currency_split_across_utf8_tokens_keeps_the_lowest_confidence(server: str) -> None:
+    np = pytest.importorskip("numpy")
+    from lexnext.readers.pdf import LocalModel
+
+    tokens = [
+        {"token": "Pay �", "bytes": [80, 97, 121, 32, 226], "logprob": -0.7},
+        {"token": "�", "bytes": [130], "logprob": -1.6},
+        {"token": "�45", "bytes": [172, 52, 53], "logprob": -0.01},
+        {"token": " today.", "logprob": 0.0},
+    ]
+    _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+    words = said_words(LocalModel(server).transcribe(np.zeros((4, 4, 3), np.uint8)))
+    assert [w.text for w in words] == ["Pay", "€45", "today."]
+    assert [w.confidence for w in words] == pytest.approx([0.496585, 0.201897, 1.0], abs=1e-6)
+
+
 def test_other_reading_reaches_the_document() -> None:
     pytest.importorskip("pypdfium2")
     pytest.importorskip("cv2")
@@ -238,6 +376,8 @@ def test_number_that_looks_quite_different_is_not_taken_over() -> None:
 def test_currency_sign_of_the_better_reading_is_taken() -> None:
     out = read(page("The price is \u20ac403,370 in all"), "The price is \u00a3403,370 in all")
     assert out[3].text == "\u00a3403,370"
+    assert out[3].other == "\u20ac403,370"
+    assert word_risk(out[3].confidence) >= DOUBTFUL
 
 
 def test_formula_marks_are_taken_out() -> None:

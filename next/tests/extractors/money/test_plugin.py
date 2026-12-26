@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lexnext import Registry
+from lexnext import Annotation, Document, Registry
 from lexnext.extractors.money import MoneyTerm, analyse, from_dict, to_dict
 from lexnext.extractors.money.plugin import MoneyExtractor, register
 from lexnext.testing import check_extractor, check_hostile, check_scaling, engine_for
@@ -38,6 +38,28 @@ def test_kinds_and_links() -> None:
     cap = next(e for e in result if e.kind == "payment.cap")
     assert isinstance(cap.value, MoneyTerm)
     assert cap.value.is_cap
+
+
+def test_positions_inside_values_still_point_to_their_words_after_a_page_gap() -> None:
+    engine = engine_for(MoneyExtractor(), _values)
+    text = "Introduction.\n[…]\n" + SAMPLES[0]
+    text += " Pay $5,000 at Closing, $3,000 on 1 May 2027 and $2,000 on 1 June 2027."
+    start = text.index("[")
+    doc = Document(text, annotations=(Annotation("reading.gap", start, start + 3),))
+    result = engine.extract(doc, locale="en")
+    (cap,) = result.of_kind("payment.cap")
+    (schedule,) = result.of_kind("payment.schedule")
+    assert isinstance(cap.value, MoneyTerm)
+    assert [text[v.start : v.end] for v in cap.value.inputs] == ["the Price"]
+    assert [(p.start, p.end) for p in schedule.value.payments] == [
+        (p.start, p.end) for p in schedule.parts
+    ]
+    # Purpose scores depend on the available context. Ids use absolute positions.
+    section = engine.extract(text[start + 3 :], locale="en")
+    assert [e.attributes for e in result] == [e.attributes for e in section]
+    whole = engine.extract(text, locale="en")
+    assert [e.id for e in result] == [e.id for e in whole]
+    assert result.relations == whole.relations
 
 
 def test_shares_of_votes_are_not_payments() -> None:

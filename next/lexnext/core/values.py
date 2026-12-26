@@ -244,6 +244,8 @@ class ValueType:
     cls: type[Any]
     to_json: Callable[[Any], dict[str, Json]]
     from_json: Callable[[dict[str, Json]], Any]
+    shift: Callable[[Any, int], Any] | None = None
+    """Add a source offset if the value itself holds positions, such as a payment schedule."""
 
 
 def value_type(tag: str, cls: type[Any]) -> ValueType:

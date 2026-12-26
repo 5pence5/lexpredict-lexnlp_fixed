@@ -76,6 +76,8 @@ def register(registry: Registry) -> None:
 A reader is a function that returns a `Document`: `read_docx(source, *, revisions="final") -> Document`.
 Fill `blocks` with the kinds in [KINDS.md](KINDS.md#blocks) (and a `Label` for clause numbers), `annotations` (comments, notes, tracked changes), `origins` (where the text was in the file) and `issues` (warnings).
 
+Use the annotation `reading.gap` for a break where text on either side must be read independently, such as a missing PDF page. Each extractor and linker gets a separate `Document` for each run. The engine converts results, parts and evidence back to the positions in the whole text. If a custom value also stores positions, register it with `ValueType(..., shift=...)`. That function takes the value and an offset in code points and returns a copy with that offset added to its positions.
+
 ## Checks
 
     cd next
