@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from lexnext.cli import _safe_cell, main
+from lexnext.cli import _flat, _safe_cell, main
 
 from .core.fakes import engine, finder
 from .readers.pdf.makepdf import paragraph, pdf
@@ -166,6 +166,35 @@ def test_as_a_module(tmp_path):
     assert done.returncode == 0
 
 
+@pytest.mark.parametrize("codec", ["nonsense", "base64"])
+@pytest.mark.parametrize("source", ["-", "terms.txt"])
+def test_invalid_text_encodings_give_a_read_error(cli, tmp_path, monkeypatch, source, codec):
+    (tmp_path / "terms.txt").write_text(ENGLISH)
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(ENGLISH.encode())))
+    status, shown, error = cli(source, "--encoding", codec)
+    assert (status, shown) == (1, "")
+    assert codec in error
+
+
+def test_standard_input_uses_the_same_text_checks_and_positions_as_a_file(cli, monkeypatch):
+    def read(data):
+        monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(data)))
+        return cli("-", "--encoding", "UTF8", "-f", "json")
+
+    status, out, _ = read(ENGLISH.encode("utf-8-sig"))
+    assert status == 0
+    assert json.loads(out)["extractions"][0]["start"] == ENGLISH.index("REF")
+    assert "binary file" in read(b"this is REF\x00")[2]
+    assert "try the encoding 'utf-16'" in read(ENGLISH.encode("utf-16"))[2]
+
+
+def test_diagnostics_show_an_unusual_path_on_one_line(cli):
+    status, _, err = cli("missing\n\x1b[31mcontract.txt")
+    assert status == 1
+    assert "\x1b" not in err
+    assert len(err.splitlines()) == 1
+
+
 def test_many_sub_kinds_take_one_entry(monkeypatch, capsys):
     names = [f"clause.type{number}" for number in range(20)]
     fake = engine(*(finder(f"t.{name}", "x", kind=name, locale="en") for name in names))
@@ -237,6 +266,11 @@ def test_a_csv_file_opens_in_excel(cli, tmp_path):
     assert data.startswith(b"\xef\xbb\xbf")
     assert "£REF" in data.decode("utf-8-sig")
     assert not cli("a.txt", "-f", "csv")[1].startswith("\ufeff")
+
+
+def test_a_zero_is_still_a_value_in_the_table_and_csv() -> None:
+    assert _flat({"type": "duration", "amount": 0, "unit": "days"}) == "amount=0 unit=days"
+    assert _flat({"amount": 0.0, "estimated": False}) == "0.0"
 
 
 def test_a_file_in_another_language_does_not_stop_the_folder(cli, tmp_path):

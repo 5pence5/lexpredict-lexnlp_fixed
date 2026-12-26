@@ -22,7 +22,7 @@ from lexnext.core.document import Document, line_and_column, line_starts
 from lexnext.core.errors import CoreError
 from lexnext.core.model import Extraction, Issue
 from lexnext.core.result import ExtractionResult
-from lexnext.files import open_document, readable_suffixes
+from lexnext.files import UnreadableFileError, _read_text, open_document, readable_suffixes
 
 NAME: Final = "lexnext"
 _MANY: Final = 12  # sub-kinds, before ``--list`` puts them together
@@ -124,7 +124,7 @@ class _Reporter:
 
     def problem(self, where: str, message: str) -> None:
         self.failed = True
-        print(f"{NAME}: {where}: {message}", file=sys.stderr)
+        print(f"{NAME}: {_printable(where)}: {_printable(message)}", file=sys.stderr)
 
     def issues(self, where: str, issues: Iterable[Issue]) -> None:
         for issue in issues:
@@ -136,9 +136,10 @@ def _documents(
     paths: Sequence[str], encoding: str, reporter: _Reporter, output: Path | None
 ) -> Iterator[Document]:
     if list(paths) == ["-"]:
-        used = "utf-8-sig" if encoding == "utf-8" else encoding
-        text = sys.stdin.buffer.read().decode(used)
-        yield Document(text, "-")
+        try:
+            yield Document(_read_text(sys.stdin.buffer.read, "standard input", encoding), "-")
+        except UnreadableFileError as error:
+            reporter.problem("-", str(error))
         return
     for path in _files(paths, reporter):
         if output is not None:
@@ -161,7 +162,11 @@ def _show_value(result: ExtractionResult, e: Extraction[object]) -> str:
 
 def _flat(data: Any) -> str:
     if isinstance(data, dict):
-        shown = {k: v for k, v in data.items() if k != "type" and v not in (None, [], "", False)}
+        shown = {
+            k: v
+            for k, v in data.items()
+            if k != "type" and v is not False and v not in (None, [], "")
+        }
         if len(shown) == 1:
             return _flat(next(iter(shown.values())))
         return " ".join(f"{k}={_flat(v)}" for k, v in shown.items())
@@ -369,7 +374,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     except (CoreError, ValueError, OSError) as error:
-        print(f"{NAME}: {error}", file=sys.stderr)
+        print(f"{NAME}: {_printable(str(error))}", file=sys.stderr)
         return 2
 
 
