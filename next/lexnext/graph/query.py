@@ -553,7 +553,8 @@ def _match(
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
-    cautions = (graph.node(edge.target).attrs.get("caution") for edge in due)
+    amounts = graph.out(duty.id, "amount")
+    cautions = (graph.node(edge.target).attrs.get("caution") for edge in (*due, *amounts))
     notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
@@ -580,7 +581,7 @@ def _match(
         quote=_quote(graph, duty.spans[0], label),
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
-        amounts=_quotes(graph, graph.out(duty.id, "amount")),
+        amounts=_quotes(graph, amounts),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),
         gives_way_to=tuple(
@@ -1368,23 +1369,23 @@ def cost_of_delay(
     ``units_late`` counts the unit the contract uses ("for each day", "per week"). A
     percentage needs ``base``, the sum it is a percentage of, in the currency of
     any monetary rate or cap. Two different currencies or two different named
-    bases require further information. No rounding, no compounding.
+    bases require further information. A disputed or incomplete figure cannot
+    settle the cost either. No rounding, no compounding.
     """
     amount = graph.node(amount_id)
     attrs = amount.attrs
     if units_late < 0:
         raise ValueError("units_late must not be negative")
+    if amount.kind != "amount" or attrs.get("caution"):
+        return None
+    context = Context()  # Parsing a malformed saved value must not set the caller's flags.
     try:
-        value = Decimal(str(attrs["value"]))
-        cap = Decimal(str(attrs["cap"])) if "cap" in attrs else None
+        value = Decimal(str(attrs["value"]), context=context)
+        cap = Decimal(str(attrs["cap"]), context=context) if "cap" in attrs else None
     except (KeyError, DecimalException):
         return None
     kind, per, money = attrs.get("kind"), attrs.get("per"), attrs.get("currency")
-    if (
-        amount.kind != "amount"
-        or not value.is_finite()
-        or (cap is not None and not cap.is_finite())
-    ):
+    if not value.is_finite() or (cap is not None and not cap.is_finite()):
         return None
     if kind not in {"fixed", "rate", "percent"} or (kind == "rate" and not per):
         return None
@@ -1404,7 +1405,10 @@ def cost_of_delay(
     if percentage or (cap is not None and cap_unit == "percent"):
         if base is None:
             return None
-        base = Decimal(base)
+        try:
+            base = Decimal(base, context=context)
+        except (DecimalException, TypeError):
+            return None
         if not base.is_finite():
             return None
     try:

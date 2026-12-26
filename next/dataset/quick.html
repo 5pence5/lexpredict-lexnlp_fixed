@@ -67,9 +67,10 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 {
 const cards = /*DATA*/null;
 const $ = id => document.getElementById(id);
-const key = "quick-check:" + cards.map(c => c.print).join("").slice(0, 200);
+const revision = /*REVISION*/null;
+const key = "quick-check:" + revision;
 const idOf = c => c.file + " " + c.record;
-let state = { at: 0, name: "", answers: {} };
+let state = { revision, at: 0, name: "", answers: {} };
 const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* storage is off: answers last until the page closes */ } };
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
@@ -125,19 +126,20 @@ $("save").onclick = () => {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 addEventListener("keydown", e => {
-  if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || state.at >= cards.length) return;
+  if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.repeat || e.ctrlKey || e.metaKey || e.altKey || state.at >= cards.length) return;
   const k = e.key.toLowerCase();
   if (k === "y") answer(true); else if (k === "n") answer(false); else if (k === "u") answer(null); else if (k === "arrowleft") go(-1); else if (k === "arrowright" && !$("next").hidden) go(1);
 });
-const earlier = () => {                              // answers given on an older version of this page
-  const ids = new Set(cards.map(idOf)), answers = {}; let name = "";
-  for (const k of Object.keys(localStorage).filter(k => k.startsWith("quick-check:"))) {
-    const old = JSON.parse(localStorage.getItem(k)); name ||= old.name;
-    for (const [id, a] of Object.entries(old.answers)) if (ids.has(id)) answers[id] = a;
+function start(saved) {
+  // The same record ID can denote a different claim in another edition.
+  // Never reuse an answer, reviewer name or position across editions.
+  if (saved?.revision !== revision) {
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* as above */ }
   }
-  return Object.keys(answers).length ? { at: 0, name, answers } : null;
-};
-const start = saved => { try { saved = saved && saved.answers ? saved : JSON.parse(localStorage.getItem(key)) || earlier(); } catch { /* as above */ } if (saved) Object.assign(state, saved); $("name").value = state.name; draw(); };
+  if (saved?.revision === revision && saved.answers) Object.assign(state, saved);
+  $("name").value = state.name;
+  draw();
+}
 const hot = window.claude?.hot;
 hot?.snapshot(() => state);
 if (hot?.ready) hot.ready(start); else start(hot?.data);

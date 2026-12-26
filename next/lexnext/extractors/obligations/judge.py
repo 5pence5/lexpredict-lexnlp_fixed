@@ -60,8 +60,6 @@ class JudgeReader(TextReader):
             )
         ):
             return None
-        if t.rule == "promise-not" and self._low(t.verb + 1) == "for":
-            return None  # "accountable to Parliament and not to ministers for ..."
         spared = (
             (verb == "incur" and near & {"liability", "liabilities"})
             or verb in ("penalized", "penalised")
@@ -124,8 +122,6 @@ class JudgeReader(TextReader):
         ):
             kind = "exemption"  # "shall not be in breach if ..."
         special = not t.rule.startswith("modal")
-        if t.rule == "promise-not" and (not s.inherited or verb in ("exceed", "be")):
-            return None
         if special and not t.modal and self._warranty(s.a, t.a):
             return None
         score = 0.95 if s.person else 0.75
