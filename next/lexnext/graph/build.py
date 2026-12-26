@@ -20,6 +20,7 @@ from . import (
     breach_refs,
     breach_reports,
     breach_topics,
+    confidentiality,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -1021,6 +1022,41 @@ class _Builder:
                 *missed.conditions,
             )
 
+    def titled_section(self, home: str | None) -> Clause | None:
+        """Return the closest clause with a title of its own."""
+        while home:
+            section = self.clauses[home]
+            if section.heading:
+                return section
+            home = section.parent
+        return None
+
+    def link_injunctions(self) -> None:
+        """Apply a grant enforcing 'the foregoing restrictions' within its section."""
+        for case in confidentiality.grants(self.text):
+            home = self.clause_at(case.event[0], case.grant[1])
+            section = self.titled_section(home)
+            if not section or not (title := confidentiality.title(self.text, section)):
+                continue
+            sources = [
+                d
+                for d in self.duties_under([section.id])
+                if d.norm.end <= case.event[0]
+                and confidentiality.protects(self.text, d.norm, case.event)
+                and self.titled_section(d.clause) == section
+            ]
+            for where, kind in ((case.grant, "injunction"), (case.award, "award_costs")):
+                if not where or self.clause_at(*where) != home:
+                    break
+                if not (remedy := self.stated.around(*where)):
+                    continue
+                if remedy.clause != home or not case.supports(self.text, remedy.norm, where):
+                    break  # A qualified or denied injunction cannot establish a costs award.
+                for duty in sources:
+                    self.breach(
+                        duty, remedy, "clause", kind, case.event, 0.85, title, case.grant, where
+                    )
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -1033,6 +1069,7 @@ class _Builder:
             duty.timed = duty.timed or bool(duty.norm.timing)
             duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
         standards = self.link_required_standards()
+        self.link_injunctions()
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):

@@ -34,6 +34,7 @@ _DENIED_REMEDY: Final = re.compile(
     r"|no\s+(?:right|entitlement|authority|duty|obligation)\s+to\s+"
     r"|(?:no|neither)\s+party\s+(?:may|can|shall)\s+)"
     r"(?:immediately\s+)?(?:terminate|cancel|rescind|suspend|withhold|accelerate|enforce"
+    r"|be\s+enforced\s+(?:by|through|with)\b"
     r"|recover|deduct|offset|set[\s-]off|re-?enter|repossess|sue|claim|charge|collect"
     r"|damages|compensation|interest|indemnify|indemnification|seek\s+(?:an?\s+)?injunction)\b",
     re.I,
