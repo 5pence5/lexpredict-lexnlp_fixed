@@ -427,6 +427,29 @@ def test_origin_and_locate() -> None:
         result.origin(0, len(result.text) + 1)
 
 
+def test_repeated_lookups_keep_the_contract_distinct_from_a_schedule() -> None:
+    result = run(FIRST)
+    for _ in range(2):
+        main = result.find("1")
+        item = result.find("Schedule 1 > 1")
+        assert main is not None
+        assert item is not None
+        assert main != item
+        assert result.text[slice(*item)].startswith("1. The Services are cleaning")
+        assert result.find("Clause 2.1") == result.find("2.1")
+        assert result.find("3(c)") == result.find("3")
+        assert result.find("3(c)", exact=True) is None
+        assert result.find("3(b)") != result.find("3")
+    assert dataclasses.replace(result, clauses=()).find("1") is None
+    assert result.find("1") == main
+
+
+def test_the_same_label_twice_stays_ambiguous() -> None:
+    result = run(base=BASE.replace("2.3 The Supplier", "2.1 The Supplier"))
+    assert result.find("2.1") is None
+    assert result.find("2.1(a)") is None
+
+
 def full_base() -> Facts:
     def at(words: str, start: int = 0) -> tuple[int, int]:
         begin = BASE.index(words, start)

@@ -106,6 +106,7 @@ class Consolidated:
     clauses: tuple[Clause, ...] = ()  # with ranges in ``text``
     _starts: tuple[int, ...] = field(init=False, repr=False, compare=False)
     _sources: dict[str, _Sources] = field(init=False, repr=False, compare=False)
+    _outline: _Outline | None = field(default=None, init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         by_doc: dict[str, list[Segment]] = {}
@@ -119,8 +120,12 @@ class Consolidated:
         """Where a range of the consolidated text was copied from. Added white space is left out."""
         if not 0 <= start <= end <= len(self.text):
             raise ValueError(f"range {start}:{end} is not inside the text")
+        if start == end:
+            return []
         out: list[Origin] = []
-        for s in self.segments[max(0, bisect_right(self._starts, start) - 1) :]:
+        first = max(0, bisect_right(self._starts, start) - 1)
+        for index in range(first, len(self.segments)):
+            s = self.segments[index]
             if s.start >= end:
                 break
             low, high = max(start, s.start), min(end, s.end)
@@ -148,7 +153,10 @@ class Consolidated:
         For "9.2(c)" with no such paragraph this gives clause 9.2, unless ``exact``
         is set. ``None`` means that nothing fits, or that several places fit equally well.
         """
-        work = _Work(Facts(doc=self.doc, text=self.text, clauses=self.clauses))
+        work = self._outline
+        if work is None:
+            work = _Outline(self)
+            object.__setattr__(self, "_outline", work)
         found: _Mark | None = None
         wanted = label or ""
         while wanted:
@@ -287,7 +295,8 @@ class _Work:
                 count += 1
                 name = f"{prefix}{c.id}~{count}"
             taken.add(name)
-            made[c.id] = _Mark(*at, clause=dataclasses.replace(c, id=name), parent=parent)
+            record = c if name == c.id else dataclasses.replace(c, id=name)
+            made[c.id] = _Mark(*at, clause=record, parent=parent)
         for c in records:
             if c.id in made and c.parent in made:
                 made[c.id].parent = made[c.parent]
@@ -382,6 +391,10 @@ class _Work:
             pos += len(p.text)
         return tuple(out)
 
+    def labelled(self, label: str) -> list[_Mark]:
+        key = _key(label)
+        return [m for m in self.clauses if _key(m.label) == key]
+
     def children(self, parent: _Mark | None) -> list[_Mark]:
         found = [m for m in self.clauses if m.parent is parent]
         return sorted(found, key=lambda m: (m.start, m.end))
@@ -394,6 +407,19 @@ class _Work:
                 step = step.parent
             m.gone = step is top
         self.clauses = [m for m in self.clauses if not m.gone]
+
+
+class _Outline(_Work):
+    """Look up labels repeatedly once the wording no longer moves."""
+
+    def __init__(self, result: Consolidated) -> None:
+        super().__init__(Facts(doc=result.doc, text=result.text, clauses=result.clauses))
+        self._labels: dict[str, list[_Mark]] = {}
+        for m in self.clauses:
+            self._labels.setdefault(_key(m.label), []).append(m)
+
+    def labelled(self, label: str) -> list[_Mark]:
+        return self._labels.get(_key(label), [])
 
 
 def _move(m: _Mark, start: int, end: int, size: int, *, owns: bool) -> None:
@@ -455,8 +481,7 @@ def _below(m: _Mark, top: _Mark) -> bool:
 
 def _look_up(work: _Work, label: str) -> list[_Mark]:
     """Clauses that a cited label could mean."""
-    whole = _key(label.replace(" > ", ""))
-    direct = [m for m in work.clauses if _key(m.label) == _key(label)]
+    direct = work.labelled(label)
     if " > " not in label:
         # Clause 4 of a schedule is not what "clause 4" of the agreement means.
         main = [m for m in direct if _ATTACHMENT.match(label) or not _in_attachment(m)]
@@ -465,10 +490,8 @@ def _look_up(work: _Work, label: str) -> list[_Mark]:
         return direct
     head, _, tail = label.rpartition(" > ")
     tops = _look_up(work, head)
-    found = [
-        m for m in work.clauses if any(_below(m, t) for t in tops) and _key(m.label) == _key(tail)
-    ]
-    return found or [m for m in work.clauses if _key(m.label) == whole]
+    found = [m for m in work.labelled(tail) if any(_below(m, t) for t in tops)]
+    return found or work.labelled(label.replace(" > ", ""))
 
 
 def _clause(work: _Work, label: str) -> _Mark:
