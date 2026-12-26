@@ -99,7 +99,7 @@ On a fax a comma looks like a full stop and `$` like `S`. Where an amount as rea
 
 Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network, unless you set up a second reader.
 
-To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. The reader does the rest: straightening, bold type, rules, columns, tables and numbering.
+To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. Each word has a confidence from 0 to 1 and four finite pixel coordinates in clockwise order from the top left. The reader handles straightening, bold type, rules, columns, tables and numbering.
 
 PDFium cannot be used by two threads at once, so with `limits=None` threads take turns when they open pages, and only OCR runs side by side. With the usual limits each file has its own process, so threads can read many files at once.
 

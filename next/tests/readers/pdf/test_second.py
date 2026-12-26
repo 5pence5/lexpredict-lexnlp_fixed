@@ -64,6 +64,22 @@ def said(text: str, sure: float = 0.99) -> list[tuple[str, float]]:
     return [(text[i : i + 3], sure) for i in range(0, len(text), 3)]
 
 
+@pytest.mark.parametrize("rating", [-0.1, 1.1, float("nan"), float("inf"), -float("inf")])
+def test_invalid_ratings_do_not_look_like_a_confident_reading(rating: float) -> None:
+    with pytest.raises(ValueError, match="confidence"):
+        page("amount", rating=rating)
+    with pytest.raises(ValueError, match="confidence"):
+        word_risk(rating)
+
+
+def test_ocr_boxes_need_four_finite_corners() -> None:
+    (word,) = page("amount")
+    with pytest.raises(ValueError, match="corners"):
+        OcrWord(word.text, 0.9, word.corners[:-1], word.line)
+    with pytest.raises(ValueError, match="corners"):
+        OcrWord(word.text, 0.9, ((float("nan"), 0), *word.corners[1:]), word.line)
+
+
 def read(words: Sequence[OcrWord], text: str, sure: float = 0.99) -> list[OcrWord]:
     return settle(words, said_words(said(text, sure)))
 

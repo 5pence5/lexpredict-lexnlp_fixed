@@ -17,7 +17,7 @@ np = pytest.importorskip("numpy")
 
 from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf, reading_risk  # noqa: E402
 from lexnext.readers.pdf._bent import flatten  # noqa: E402
-from lexnext.readers.pdf.ocr import _bend  # noqa: E402
+from lexnext.readers.pdf.ocr import _bend, read_picture  # noqa: E402
 
 SCALE = 200 / 72
 
@@ -57,6 +57,45 @@ def test_words_keep_their_place_and_confidence() -> None:
     assert place["confidence"] == pytest.approx(0.98)
     assert float(place["y0"]) == pytest.approx(93, abs=1.5)  # type: ignore[arg-type]
     assert dict(doc.metadata)["page.1.source"] == "ocr"
+
+
+@pytest.mark.parametrize("interleaved", [False, True])
+def test_repeated_words_keep_their_own_bold_type_after_dropping_a_speck(interleaved: bool) -> None:
+    picture = np.full((150, 400, 3), 255, dtype=np.uint8)
+
+    def box(word: str, x: int, y: int, width: int, thickness: int, line: int = 1) -> OcrWord:
+        picture[y + 4 : y + 18, x + 2 : x + 2 + thickness] = 0
+        corners = (x, y), (x + width, y), (x + width, y + 20), (x, y + 20)
+        return OcrWord(word, 0.55, corners, line)
+
+    words = [
+        box("Fees", 0, 30, 8, 1),  # speck at the edge
+        box("Fees", 35, 30, 55, 7),
+        box("paid", 100, 30, 55, 1),
+        box("today", 165, 30, 55, 1),
+    ]
+    words.insert(2 if interleaved else 4, box("Buyer", 35, 73, 55, 1, 2))
+    page = read_picture(picture, words, 1, 1)
+    assert [(w.text, w.x0) for w in page.words if w.bold] == [("Fees", 35)]
+
+
+def test_numeric_scalars_from_an_ocr_engine_keep_their_risk_and_positions() -> None:
+    class Numeric(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            out = []
+            for w in super().read(picture):
+                corners = tuple((np.float32(x), np.float32(y)) for x, y in w.corners)
+                score = np.float32(0.6) if w.text == "thirty" else w.confidence
+                out.append(replace(w, confidence=score, corners=corners))
+            return out
+
+    doc = read_pdf(pdf(PAGE), ocr="always", engine=Numeric(*LINES), limits=None)
+    at = doc.text.index("thirty")
+    assert reading_risk(doc, at, at + 6) == 0.38
+    marked = [a for a in doc.annotations if a.kind == "reading.doubtful"]
+    assert [doc.text[a.start : a.end] for a in marked] == ["thirty"]
+    (origin,) = doc.origins_of(at, at + 6)
+    assert isinstance(dict(origin.attributes)["x0"], float)
 
 
 def test_misread_label_is_mended_in_the_label_not_in_the_text() -> None:
