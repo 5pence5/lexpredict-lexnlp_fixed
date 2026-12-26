@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from lexnext import Document, Span
+from lexnext import Annotation, Document, Span
 from lexnext.search import ClauseSearch
 from lexnext.search.words import WordIndex, legal_words, terms
 from tests.clock import least_seconds
@@ -142,6 +142,26 @@ def test_same_text_with_a_reader_document():
     question = "When must we pay?"
     plain = ClauseSearch().search(CONTRACT, question)
     assert ClauseSearch().search(Document(CONTRACT), question)[0].span == plain[0].span
+
+
+def test_cached_definitions_change_when_the_reader_marks_a_term_in_bold():
+    text = (
+        "1. Rent. The Tenant pays the Rental Sum for occupation.\n\n"
+        "2. Pets. Nobody may keep dogs here.\n\n"
+        "3. Definitions\nThe Client shall pay ten pounds per week (Rental Sum)."
+    )
+    start = text.rindex("Rental Sum")
+    plain = Document(text)
+    bold = Document(
+        text, annotations=(Annotation("emphasis.bold", start, start + len("Rental Sum")),)
+    )
+    expected = ClauseSearch().search(bold, "tenant")
+    assert any(h.reason == "definition" and h.detail == "Rental Sum" for h in expected)
+    for first, second in ((plain, bold), (bold, plain)):
+        search = ClauseSearch()
+        initial = search.search(first, "tenant")
+        assert search.search(second, "tenant") == ClauseSearch().search(second, "tenant")
+        assert search.search(first, "tenant") == initial
 
 
 def test_repeat_questions_give_the_same_answer():

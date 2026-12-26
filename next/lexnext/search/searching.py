@@ -6,11 +6,11 @@ from __future__ import annotations
 import math
 from collections import OrderedDict
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from threading import Lock
 from typing import Final, Literal, Protocol, final
 
-from lexnext.core.document import Document
+from lexnext.core.document import Annotation, Block, Document
 from lexnext.core.model import Span
 from lexnext.extractors.terms import Analysis, analyze
 
@@ -65,6 +65,17 @@ class Hit:
 
 
 @dataclass(frozen=True, slots=True)
+class _Key:
+    """Text identifies likely matches. The reader's structure must also agree."""
+
+    text: str
+    # Repeated questions can compare these immutable tuples by identity.
+    # Hashing or printing every block on every question would scan the contract again.
+    blocks: tuple[Block, ...] = field(default=(), hash=False)
+    annotations: tuple[Annotation, ...] = field(default=(), hash=False)
+
+
+@dataclass(frozen=True, slots=True)
 class _Indexed:
     pieces: tuple[Piece, ...]
     links: Links
@@ -91,7 +102,7 @@ class ClauseSearch:
         self._ranker: Final = ranker
         self._keep: Final = keep
         self._most: Final = most
-        self._known: Final[OrderedDict[str, _Indexed]] = OrderedDict()
+        self._known: Final[OrderedDict[_Key, _Indexed]] = OrderedDict()
         self._lock: Final = Lock()
 
     def __repr__(self) -> str:
@@ -152,15 +163,17 @@ class ClauseSearch:
         return [found[number] for number in range(len(spans))]
 
     def _index(self, source: str | Document) -> _Indexed:
-        text = source if isinstance(source, str) else source.text
-        # The blocks of a reader change the clauses, so the text alone is not the key.
-        blocks = "" if isinstance(source, str) else repr(source.blocks)
-        key = f"{len(text)}:{text}{blocks}"
+        # Blocks affect the outline, emphasis can turn a phrase into a definition.
+        key = (
+            _Key(source)
+            if isinstance(source, str)
+            else _Key(source.text, source.blocks, source.annotations)
+        )
         with self._lock:
             if key in self._known:
                 self._known.move_to_end(key)
                 return self._known[key]
-        made = _index(text, analyze(source))
+        made = _index(key.text, analyze(source, faults=False))
         with self._lock:
             self._known[key] = made
             while len(self._known) > self._keep:
