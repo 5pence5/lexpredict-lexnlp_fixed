@@ -88,6 +88,18 @@ def test_party_names_are_fresh(graph):
     assert read_question(graph, name).ambiguous_party == "Supplier"
 
 
+@pytest.mark.parametrize("name", ["Jeanne-Françoise", "Søren", "Arden & Sons", "Acme (RI)"])
+def test_only_the_whole_literal_party_name_is_used(graph, name):
+    graph.mark("p", aliases=[name])
+    assert read_question(graph, f"What must {name.upper()} do?").party == "p"
+    assert read_question(graph, f"What must {name}ford do?").party is None
+
+
+def test_a_case_insensitive_match_can_require_clarification(graph):
+    graph.mark("p", aliases=["\u017fmith"])  # Long s matches s with re.I.
+    assert read_question(graph, "What must Smith do?").ambiguous_party == "Smith"
+
+
 def test_indexes_are_reused_without_saving_questions_or_changing_copies(graph, monkeypatch):
     before = graph.to_json()
     binary = pickle.dumps(graph)

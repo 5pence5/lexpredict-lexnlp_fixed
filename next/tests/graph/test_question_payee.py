@@ -99,6 +99,8 @@ def test_a_shared_payee_requires_clarification_even_with_a_named_payer(graph):
         ("How much are we owed by Orla?", ["fee"]),
         ("What is payable to me by Halden?", ["credit"]),
         ("Who must pay us?", ["fee", "credit"]),
+        ("What is owed to me?", ["fee", "credit"]),
+        ("How much are we owed?", ["fee", "credit"]),
     ],
 )
 def test_the_asker_can_be_the_recipient(graph, question, wanted):

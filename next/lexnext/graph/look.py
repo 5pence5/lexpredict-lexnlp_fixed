@@ -19,7 +19,7 @@ from typing import Final
 from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
-from .topics import FORMS, RELATED, subject
+from .topics import FORMS, RELATED, matching_positions, subject
 from .words import GENERAL_BREACH, UNPAID
 
 MOST: Final = 5
@@ -116,25 +116,33 @@ class _Place:
     words: set[str] = field(default_factory=set)
 
 
+@dataclass(slots=True)
+class _Passages:
+    places: list[_Place]
+    by_word: dict[str, list[int]]
+    by_doc: dict[str, list[_Place]]
+
+    def weight(self, word: str) -> float:
+        forms = {word, *RELATED.get(word, ())}
+        seen = max(len(self.by_word.get(w, ())) for w in forms)
+        return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
+
+
 class Look:
     """The sentences of a contract, ready to be searched. Built when first needed."""
 
     def __init__(self, graph: ContractGraph) -> None:
         self.graph = graph
-        self._places: list[_Place] | None = None
-        self._remedies: list[tuple[_Place, bool, bool, bool]] | None = None
-        self._counts: dict[str, int] = {}
 
     @property
     def places(self) -> list[_Place]:
         """Every sentence, with its clause and the stems of its words."""
-        if self._places is None:
-            self._places, self._counts = self.graph._cached(Look._read)
-        return self._places
+        return self.graph._cached(Look._read).places
 
     @staticmethod
-    def _read(graph: ContractGraph) -> tuple[list[_Place], dict[str, int]]:
+    def _read(graph: ContractGraph) -> _Passages:
         out: list[_Place] = []
+        by_doc: dict[str, list[_Place]] = {}
         # An amendment's own text is no longer what is in force, so it is not searched.
         known = {n.spans[0].doc for n in graph.nodes("duty") if n.spans}
         known |= {n.spans[0].doc for n in graph.nodes("clause") if n.spans}
@@ -154,16 +162,13 @@ class Look:
                 where = clause.spans[0]
                 for i in range(bisect_left(starts, where.start), bisect_left(starts, where.end)):
                     mine[i].clause = clause
+            by_doc[doc] = mine
             out += mine
-        counts: dict[str, int] = {}
-        for place in out:
+        by_word: dict[str, list[int]] = {}
+        for i, place in enumerate(out):
             for word in place.words:
-                counts[word] = counts.get(word, 0) + 1
-        return out, counts
-
-    def _weight(self, word: str) -> float:
-        seen = max(self._counts.get(w, 0) for w in {word, *RELATED.get(word, ())})
-        return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
+                by_word.setdefault(word, []).append(i)
+        return _Passages(out, by_word, by_doc)
 
     @staticmethod
     def _share(weights: dict[str, float], place: _Place) -> float:
@@ -188,9 +193,15 @@ class Look:
         scope: Scope | None = None,
     ) -> list[tuple[Span, str | None]]:
         """Passages that share words with a topic, or that say the kind of thing asked for."""
+        if not (topic or prohibits or caps or within):
+            return []
         scored: list[tuple[float, _Place]] = []
-        places = self.places
-        weights = {w: self._weight(w) for w in topic}
+        index = self.graph._cached(Look._read)
+        places = index.places
+        # A cap or time period can earn points even with no words in common.
+        if topic and not (caps or within):
+            places = [places[i] for i in matching_positions(index.by_word, topic)]
+        weights = {w: index.weight(w) for w in topic}
         for place in places:
             if scope and not scope.includes(place.span, place.clause):
                 continue
@@ -203,18 +214,17 @@ class Look:
                 score += 0.3
             if within and (found := read_length(place.text)) and found[0] == within:
                 score += 0.3
-            scored.append((score, place))
+            if score:
+                scored.append((score, place))
         best = max((s for s, _ in scored), default=0.0)
-        return self._top([(s, p) for s, p in scored if s and s >= 0.5 * best])
+        return self._top([(s, p) for s, p in scored if s >= 0.5 * best])
 
     def remedies(self) -> list[tuple[_Place, bool, bool, bool]]:
         """Passages about a failure or a remedy.
 
         Each comes with whether it speaks of both, of any breach, and of late payment.
         """
-        if self._remedies is None:
-            self._remedies = self.graph._cached(Look._find_remedies)
-        return self._remedies
+        return self.graph._cached(Look._find_remedies)
 
     @staticmethod
     def _find_remedies(graph: ContractGraph) -> list[tuple[_Place, bool, bool, bool]]:
@@ -246,7 +256,8 @@ class Look:
         pays = "pay" in words
         scored: list[tuple[float, _Place]] = []
         candidates = self.remedies()
-        weights = {w: self._weight(w) for w in words}
+        index = graph._cached(Look._read)
+        weights = {w: index.weight(w) for w in words}
         for place, both, whole, unpaid in candidates:
             where = place.span
             if where.doc != own.doc or (own.start <= where.start and where.end <= own.end + 1):
@@ -270,10 +281,11 @@ class Look:
     def next_says(self, duty: Node) -> tuple[Span, str | None] | None:
         """Return the sentence right after a duty that says what its failure leads to."""
         own = duty.spans[0]
-        mine = [p for p in self.places if p.span.doc == own.doc]
-        after = next((p for p in mine if p.span.start >= own.end), None)
-        if after is None or not _THAT_FAILURE.search(after.text):
+        mine = self.graph._cached(Look._read).by_doc.get(own.doc, [])
+        i = bisect_left(mine, own.end, key=lambda p: p.span.start)
+        if i == len(mine) or not _THAT_FAILURE.search(mine[i].text):
             return None
+        after = mine[i]
         between = self.graph.documents[own.doc][own.end : after.span.start]
         if re.search(r"[.;]\s*\S", between) or len(between) > _SAME_SENTENCE:
             return None
