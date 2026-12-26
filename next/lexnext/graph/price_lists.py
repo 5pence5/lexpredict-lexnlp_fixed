@@ -9,6 +9,7 @@ quotation comes from the source, even if the arithmetic disagrees.
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Final
@@ -20,9 +21,13 @@ _PAY: Final = re.compile(r"(?:pay|remit|be\s+paid|charge|be\s+charged)\b", re.I)
 _RATES: Final = re.compile(
     r"\bfollowing\s+(?:(?:hourly|daily|weekly|monthly|annual)\s+)?rates?\s*$", re.I
 )
+_QUALIFIER: Final = (
+    r"if|unless|except|or|whichever|provided\s+that|subject\s+to|only\s+when|"
+    r"instead|alternatively|on\s+condition\s+that"
+)
 _NEW_ACT: Final = re.compile(
-    r"\b(?:shall|will|may(?=\s+[a-z])|must|agrees?|pays?|charges?|refunds?|if|unless|except|or|"
-    r"examples?|illustrative|estimates?|estimated|alternative|instead|excluding|reimbursements?)\b",
+    rf"\b(?:shall|will|may(?=\s+[a-z])|must|agrees?|pays?|charges?|refunds?|{_QUALIFIER}|"
+    r"examples?|illustrative|estimates?|estimated|alternative|excluding|reimbursements?)\b",
     re.I,
 )
 _RATE_LABEL: Final = re.compile(
@@ -30,13 +35,8 @@ _RATE_LABEL: Final = re.compile(
 )
 _ROW_START: Final = re.compile(r"\s*(?:(?:\([a-z\d]{1,5}\)|\d{1,2}[.)]|-)\s*)?", re.I)
 _NEXT_ROW: Final = re.compile(r"(?:\s*and\b)?" + _ROW_START.pattern, re.I)
-_ALTERNATIVE: Final = re.compile(r"\s*(?:or|whichever|instead|alternatively)\b", re.I)
+_ALTERNATIVE: Final = re.compile(rf"\s*(?:(?:and|but)\s+)?(?:{_QUALIFIER})\b", re.I)
 _PAIR: Final = re.compile(r"\s*(?:(?:deposit|instal{1,2}ment)\s*)?\(\s*", re.I)
-_WHEN: Final = re.compile(
-    r"\s*\)\s*(?:(?:to\s+be\s+paid|payable|due)\s+)?"
-    r"(?:at|on|upon|within|after|before|by)\s+",
-    re.I,
-)
 _CLOSE: Final = re.compile(r"\s*\)")
 _DUE: Final = re.compile(
     r"\s*(?:(?:to\s+be\s+paid|payable|due)\s+)?"
@@ -69,6 +69,16 @@ class PriceList:
     span: Range
     entries: tuple[Amount, ...]
     note: str
+    events: tuple[Range | None, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class _Schedule:
+    """A run of similar rows. A share and a price in the same row have one time."""
+
+    shape: str
+    times: tuple[Range, ...]
+    end: int
 
 
 def _lead(text: str, norm: Norm, stop: int) -> Range | None:
@@ -96,9 +106,13 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
         return None
     if _RATES.search(text, start, colon):
         return _rates(text, start, colon, rows)
-    if len(rows) < 4 or not re.match(r"(?:pay|remit)\b", text[start:colon], re.I):
+    if not re.match(r"(?:pay|remit)\b", text[start:colon], re.I):
         return None
-    return _instalments(text, norm, colon, stop, rows, amounts)
+    figures = [(a.start, a.end, "money" if a.kind == "fixed" else a.kind) for a in rows]
+    schedule = _schedule(text, colon, stop, figures)
+    if not schedule:
+        return None
+    return _instalments(text, norm, colon, schedule, rows, amounts)
 
 
 def _rates(text: str, start: int, colon: int, rows: list[Amount]) -> PriceList | None:
@@ -146,7 +160,7 @@ def _total(text: str, norm: Norm, amounts: Within[Amount]) -> tuple[int, Amount]
     return None
 
 
-def _check(entries: list[Amount], total: Amount | None) -> str:
+def _check(entries: list[Amount], total: Amount | None, shape: str) -> str:
     """Compare the printed figures exactly, without any float or decimal rounding."""
     unknown = "Check the instalments against the original payment schedule."
     values = []
@@ -158,6 +172,14 @@ def _check(entries: list[Amount], total: Amount | None) -> str:
         ):
             return unknown
         values.append(Fraction(a.value))
+    if shape == "money":
+        if not total:
+            return "Read each instalment with its payment event."
+        if values[-1] != sum(values[:-1]):
+            return "The printed instalments do not add up to the stated total."
+        return "The instalments add up to the stated total. Count each payment once."
+    if shape == "percent":
+        return "Check the base for each percentage and the event that makes it payable."
     expected = values.pop() if total else sum(values[1::2])
     shares = values[::2]
     if sum(shares) != 100:
@@ -169,18 +191,12 @@ def _check(entries: list[Amount], total: Amount | None) -> str:
     return "The percentages and amounts describe the same instalments. Count each payment once."
 
 
-def _row_end(text: str, value: Amount, stop: int) -> int | None:
-    """Include the event in the price quotation, including a date or clause number."""
-    when = _WHEN.match(text, value.end, stop)
-    return _event_end(text, when.end(), stop) if when else None
-
-
-def _event_end(text: str, start: int, stop: int, *, timing: bool = False) -> int | None:
+def _event_end(text: str, start: int, stop: int) -> int | None:
     limit = min(stop, start + 120)
     for mark in _END.finditer(text, start, limit):
         if mark[0] == "." and (
             _ABBREVIATION.search(text, start, mark.start())
-            or (timing and _CLOCK_DATE.match(text, mark.start(), limit))
+            or _CLOCK_DATE.match(text, mark.start(), limit)
         ):
             continue
         end = mark.end()
@@ -205,9 +221,16 @@ def payment_times(text: str, norm: Norm, figures: Within[str], stop: int) -> tup
         text, start, colon
     ):
         return ()
-    prev = colon + 1
     stop = min(stop, colon + _LIMIT)
-    rows = figures.overlapping(prev, stop)
+    schedule = _schedule(text, colon, stop, figures.overlapping(colon + 1, stop))
+    return schedule.times if schedule else ()
+
+
+def _schedule(
+    text: str, colon: int, stop: int, rows: Sequence[tuple[int, int, str]]
+) -> _Schedule | None:
+    """Use identical row boundaries for the quoted amounts and the time reader."""
+    prev = colon + 1
     shape = ""
     times: list[Range] = []
     i = 0
@@ -216,64 +239,76 @@ def payment_times(text: str, norm: Norm, figures: Within[str], stop: int) -> tup
         lead_in = _NEXT_ROW if times else _ROW_START
         if left < prev or not lead_in.fullmatch(text, prev, left):
             break
+        if kind not in ("money", "percent") or right > stop:
+            return None
         i += 1
         if kind == "percent" and i < len(rows) and _PAIR.fullmatch(text, right, rows[i][0]):
             # "25% ($250) upon delivery" gives one time, not two.
             if rows[i][2] != "money" or not (close := _CLOSE.match(text, rows[i][1], stop)):
-                return ()
+                return None
             right, kind = close.end(), "pair"
             i += 1
         if shape and shape != kind:
-            return ()
+            return None
         shape = kind
         when = _DUE.match(text, right, stop)
-        if not when or not (end := _event_end(text, when.end(), stop, timing=True)):
-            return ()
+        if not when or not (end := _event_end(text, when.end(), stop)):
+            return None
         if _ALTERNATIVE.match(text, end, stop):
-            return ()
+            return None
         begin = when.start("cue")
         times.append((begin, begin + len(text[begin:end].rstrip(" \t\r\n.;"))))
         prev = end
-    return tuple(times) if len(times) >= 2 else ()
+    if len(times) < 2:
+        return None
+    # Do not report a mismatch when one further instalment is visible but
+    # the amount reader stopped early or did not return a typed figure.
+    gap = _NEXT_ROW.match(text, prev, min(stop, prev + 48))
+    if gap and re.match(
+        r"(?:\d+(?:\.\d+)?\s*%|[$£€]|[A-Z]{3} +\d)", text[gap.end() : min(stop, gap.end() + 24)]
+    ):
+        return None
+    return _Schedule(shape, tuple(times), prev)
 
 
 def _instalments(
-    text: str, norm: Norm, colon: int, stop: int, rows: list[Amount], amounts: Within[Amount]
+    text: str,
+    norm: Norm,
+    colon: int,
+    schedule: _Schedule,
+    rows: list[Amount],
+    amounts: Within[Amount],
 ) -> PriceList | None:
-    """Keep rows such as '25% ($250) on signing' and '75% ($750) on delivery' together."""
-    prev = colon + 1
-    entries: list[Amount] = []
-    for i in range(0, len(rows) - 1, 2):
-        share, value = rows[i : i + 2]
-        if share.kind != "percent" or not _ROW_START.fullmatch(text, prev, share.start):
-            break
-        if (
-            value.kind != "fixed"
-            or share.end > value.start
-            or not _PAIR.fullmatch(text, share.end, value.start)
-        ):
-            return None
-        if not value.currency or (entries and value.currency != entries[-1].currency):
-            return None
-        end = _row_end(text, value, stop)
-        if end is None:
-            return None
-        entries.extend((share, value))
-        prev = end
-    if len(entries) < 4:
+    """Keep each printed figure and its event together, even if the value is blank."""
+    width = 2 if schedule.shape == "pair" else 1
+    events: list[Range | None] = [time for time in schedule.times for _ in range(width)]
+    entries = rows[: len(events)]
+    if any(
+        a.start < end and start < a.end
+        for a in entries
+        for start, end in (*norm.conditions, *norm.exceptions)
+    ):
         return None
-    # Do not claim a percentage mismatch when another instalment has been
-    # cut off or is missing its own printed amount.
-    gap = _ROW_START.match(text, prev, min(stop, prev + 48))
-    if gap and re.match(r"\d+(?:\.\d+)?\s*%", text[gap.end() : gap.end() + 20]):
+    currency = entries[-1].currency
+    if schedule.shape != "percent" and (
+        not currency or any(a.currency != currency for a in entries if a.kind == "fixed")
+    ):
         return None
     start = norm.start
     total = None
-    if before := _total(text, norm, amounts):
+    if currency and (before := _total(text, norm, amounts)):
         start, total = before
-        if total.currency != entries[-1].currency:
+        if total.currency != currency:
             return None
-    note = _check(entries, total)
+    note = _check(entries, total, schedule.shape)
     if total:
         entries.insert(0, total)
-    return PriceList("instalments", (norm.start, colon + 1), (start, prev), tuple(entries), note)
+        events.insert(0, None)
+    return PriceList(
+        "instalments",
+        (norm.start, colon + 1),
+        (start, schedule.end),
+        tuple(entries),
+        note,
+        tuple(events),
+    )
