@@ -134,7 +134,7 @@ A model that fails gets one more try.
 - A model on another machine is refused until you pass `allow_send_to` with its exact host name. Another computer in your office counts as another machine.
 - Ollama also offers cloud models at the same local address. They are recognised and refused in the same way.
 - Redirects are never followed. A proxy is never used for this machine.
-- `Asker(model).preview(text, questions)` returns what would be sent, without sending it.
+- `Asker(model).preview(text, questions)` shows the planned first requests without sending them. Later requests can include other passages, headings and nearby clauses. The same masking and host checks apply to every request.
 - `answer.calls` records each request: which model, which host, how much text, and a hash of it.
 - Errors and request records hold no document text. Answers do, so treat them as confidential as the document.
 

@@ -315,8 +315,9 @@ class Asker:
     ) -> tuple[Request, ...]:
         """Return the first requests exactly as they would be sent, without sending them.
 
-        With ``closest`` some of them may turn out not to be needed. Later requests, for
-        corrections and the second look, hold only text that is already in these.
+        With ``closest`` some of them may turn out not to be needed. A later request
+        can include other parts of the document, such as the rest of a clause.
+        Masking and the checks on where text is sent apply to every request.
         """
         document = _document(document)
         questions = _questions(questions)

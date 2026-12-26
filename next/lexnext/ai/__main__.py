@@ -34,7 +34,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--hide", action="append", default=[], metavar="NAME", help="hide a name from the model"
     )
-    parser.add_argument("--dry-run", action="store_true", help="print what would be sent, and stop")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="print the first requests without sending them"
+    )
     parser.add_argument("--json", action="store_true", help="print full results as JSON lines")
     options = parser.parse_args(arguments)
     model: Model
@@ -56,6 +58,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
         text = open_document(options.file).text
         asker = Asker(model, mask=options.hide)
         if options.dry_run:
+            print(
+                "Preview of the first requests only. Later requests may include other passages.",
+                file=sys.stderr,
+            )
             for request in asker.preview(text, options.question):
                 print(request.system, request.document, request.task, sep="\n\n")
             return 0
