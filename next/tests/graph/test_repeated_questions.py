@@ -100,6 +100,24 @@ def test_a_case_insensitive_match_can_require_clarification(graph):
     assert read_question(graph, "What must Smith do?").ambiguous_party == "Smith"
 
 
+def test_unmentioned_names_do_not_require_stemming_the_whole_document(graph, monkeypatch):
+    from lexnext.graph import query
+
+    def unexpected(_graph):
+        pytest.fail("the missing stem already rules out this party")
+
+    monkeypatch.setattr(query, "_contract_words", unexpected)
+    assert "Supplier" in ask(graph, "What must the Supplier do?").reason
+    assert "landlord" in ask(graph, "What does the landlord owe?").reason
+
+
+@pytest.mark.parametrize("word", ["Keep", "Notices", "Notify", "Sender", "Owners"])
+def test_related_spellings_are_not_reported_as_missing_names(word):
+    graph = ContractGraph({"d": "An owner kept the books and sent a notice."})
+    assert "another name" not in ask(graph, f"What must {word} do?").reason
+    assert "another name" not in ask(graph, "What must the landlord pay?").reason
+
+
 def test_indexes_are_reused_without_saving_questions_or_changing_copies(graph, monkeypatch):
     before = graph.to_json()
     binary = pickle.dumps(graph)

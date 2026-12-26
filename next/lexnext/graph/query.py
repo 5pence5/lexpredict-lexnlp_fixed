@@ -49,7 +49,7 @@ from .topics import (
     subject,
     wording,
 )
-from .words import FAILURE, STOP, content, stem
+from .words import FAILURE, STOP, content, may_contain_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -2101,23 +2101,26 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | Non
         if len(parts) > 1 and all(p in names or p in text for p in parts):
             continue
         if " " not in name and all(
-            stem(w.lower()) in graph._cached(_contract_words) for w in name.split()
+            may_contain_stem(text, root) and root in graph._cached(_contract_words)
+            for root in map(stem, name.split())
         ):
             continue
         return name
     role = _ROLE_ASKED.search(question)
-    if role:
-        said = stem(role[1])
-        near = set(NEAR.get(said, ())) - {said}
-        named = re.search(rf"\b{re.escape(role[1])}s?\b", text, re.I)
-        if (
-            role[1].lower() not in names
-            and said not in _QUESTION_WORDS
-            and not named
-            and (not near or near.isdisjoint(graph._cached(_contract_words)))
-        ):
-            return f"the {role[1]}"
-    return None
+    if not role:
+        return None
+    said = stem(role[1])
+    word = role[1].lower()
+    if word in names or said in _QUESTION_WORDS:
+        return None
+    if (word in text or not (word.isascii() and text.isascii())) and re.search(
+        rf"\b{re.escape(role[1])}s?\b", text, re.I
+    ):
+        return None
+    for near in NEAR.get(said, ()):
+        if near != said and may_contain_stem(text, near) and near in graph._cached(_contract_words):
+            return None
+    return f"the {role[1]}"
 
 
 # -- what a delay comes to -------------------------------------------------------
