@@ -1,8 +1,8 @@
 """Guesses the language of a text, so that ``extract(text)`` works on its own.
 
-It counts very common short words. That is enough to tell apart the languages
-of contracts, needs no model, and always gives the same answer. The words were
-written for this package. When the text does not settle it, there is no guess.
+It counts very common short words and checks for English prices when only 'per'
+points to Italian. The words were written for this package. When the text does
+not settle it, there is no guess.
 """
 
 from __future__ import annotations
@@ -30,6 +30,29 @@ _WORDS: Final = {
 _SETS: Final = {language: frozenset(words.split()) for language, words in _WORDS.items()}
 _TOKEN: Final = re.compile(r"[^\W\d_]+")
 _WINDOW: Final = 4000
+_ENGLISH_RATE: Final = re.compile(
+    r"\bper\s+(?:(?:(?:ordinary|common|preferred)\s+)?share|"
+    r"(?:user\s+per\s+|calendar\s+)?month|hour|day|week|quarter|year)\b"
+)
+_CURRENCY: Final = r"(?:[$£€]|\b(?:usd|gbp|eur|aud|cad|nzd)\b)"
+_PRICE: Final = re.compile(rf"{_CURRENCY}\s*(?:[+\u2212-]\s*)?\d|\d\s*(?:{_CURRENCY}|%|bps\b)")
+_PRICE_LABELS: Final = frozenset(
+    {"pay", "payment", "price", "list", "fee", "charge", "rate", "rent", "interest", "and", "or"}
+)
+
+
+def _english_prices(text: str) -> bool:
+    """Recognise a short English price list even when its only common word is 'per'."""
+    words = text.lower()
+    rest, rates = _ENGLISH_RATE.subn(" ", words)
+    if not rates:
+        return False
+    rest, prices = _PRICE.subn(" ", rest)
+    labels = {m[0].removesuffix("s") for m in _TOKEN.finditer(rest)}
+    if not labels and "week" in words:  # "€5 per week" could equally be Dutch
+        return False
+    # A borrowed phrase in "Prezzo €5 per share" does not change the language.
+    return prices > 0 and labels <= _PRICE_LABELS
 
 
 def guess_language(text: str) -> str | None:
@@ -52,4 +75,6 @@ def guess_language(text: str) -> str | None:
     (best, language), (second, _) = ranked[0], ranked[1]
     if best / total < 0.12 or best < 1.3 * second:
         return None
+    if language == "it" and best == counts["per"] and len(pieces) == 1 and _english_prices(text):
+        return "en"
     return language

@@ -2,22 +2,26 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 from pathlib import Path
 from typing import Final, final
 
-from lexnext import Document, ExtractionResult, extract, open_document
+from lexnext import Annotation, Document, ExtractionResult, extract
 from lexnext.compare import Comparison, compare
+from lexnext.core.document import Intervals
 from lexnext.extractors.terms import Analysis, analyze
+from lexnext.files import _read_text
 from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
 from lexnext.review import Review, review
 from lexnext.search import ClauseSearch
 from lexnext.structure.outline import is_one_of, outline
 
-from .folders import MOST_BYTES, Folders, RefusedError
+from .folders import Folders, RefusedError
+from .quotes import QuoteText
 from .show import Item, cut, lean, one_line
 
 MOST_CHARACTERS: Final = 3_000_000
@@ -29,6 +33,7 @@ _WORD: Final = re.compile(
     r"^(?:the\s+)?(?:clauses?|sections?|articles?|paragraphs?|paras?\.?|§+|no\.?)\s*", re.IGNORECASE
 )
 _PAGE: Final = re.compile(r"\bpage=(\d+)")
+type _Edition = tuple[Path, str]
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,17 +58,20 @@ def _key(label: str) -> str:
 class Contract:
     """A contract that was read once. Everything else is worked out when first needed."""
 
-    def __init__(self, name: str, document: Document, locale: str | None = None) -> None:
+    def __init__(
+        self,
+        name: str,
+        document: Document,
+        locale: str | None = None,
+        *,
+        version: str | None = None,
+    ) -> None:
         """Take a document and the name to call it by."""
         self.name: Final = name
         self.document: Final = document
         self.text: Final = document.text
+        self.version: Final = version or document.sha256[:8]
         self._locale: Final = locale
-
-    @property
-    def version(self) -> str:
-        """A short mark of the text, which changes when the file does."""
-        return self.document.sha256[:8]
 
     @cached_property
     def result(self) -> ExtractionResult:
@@ -124,9 +132,34 @@ class Contract:
             )
         return tuple(out)
 
+    @cached_property
+    def quote_text(self) -> QuoteText:
+        """The words for checking quotes and their positions in this edition."""
+        return QuoteText(self)
+
+    @cached_property
+    def _index(self) -> Intervals[Place]:
+        return Intervals(self.places)
+
+    @cached_property
+    def _strikes(self) -> Intervals[Annotation]:
+        return Intervals(a for a in self.document.annotations if a.kind == "emphasis.strike")
+
+    def struck(self, start: int, end: int) -> Item:
+        """Show the struck words inside a passage and their original positions."""
+        marks = self._strikes.overlapping(start, end)
+        if not marks:
+            return {}
+        shown = []
+        for mark in marks[:20]:
+            a, b = max(mark.start, start), min(mark.end, end)
+            words, left_out = cut(one_line(self.text[a:b]), 160)
+            shown.append(lean(at=[a, b], quote=words, cut=True if left_out else None))
+        return lean(struck=shown, more_struck=len(marks) - 20 if len(marks) > 20 else None)
+
     def place_of(self, start: int, end: int) -> Place | None:
         """Return the smallest clause that holds a passage."""
-        holding = [p for p in self.places if p.start <= start and end <= p.end]
+        holding = reversed(self._index.containing(start, end))
         return min(holding, key=lambda p: p.end - p.start, default=None)
 
     def places_named(self, label: str) -> tuple[Place, ...]:
@@ -147,6 +180,7 @@ class Contract:
             at=[start, end],
             clause=place.label if place else None,
             page=self.page(start, end),
+            **self.struck(start, end),
         )
 
     def page(self, start: int, end: int) -> int | None:
@@ -163,10 +197,19 @@ class PdfRefusedError(RefusedError):
     """A PDF cannot be read, and trying again would not help."""
 
 
-def _open(path: Path) -> Document:
+def _open(path: Path, data: bytes) -> Document:
     """Read a file. A PDF gets much less time than it would in a program of one's own."""
-    if path.suffix.lower() != ".pdf":
-        return open_document(path)
+    suffix = path.suffix.lower()
+    if suffix == ".docx":
+        from lexnext.readers.word import read_docx  # noqa: PLC0415 - only for Word
+
+        return replace(read_docx(data), source_id=str(path))
+    if suffix in (".htm", ".html"):
+        from lexnext.readers.html import read_html  # noqa: PLC0415 - only for HTML
+
+        return replace(read_html(data), source_id=str(path))
+    if suffix != ".pdf":
+        return Document(_read_text(lambda: data, path.name, "utf-8"), str(path))
     from lexnext.readers.pdf import (  # noqa: PLC0415 - only for this
         Limits,
         PdfMissingError,
@@ -175,11 +218,15 @@ def _open(path: Path) -> Document:
     )
 
     try:
-        return read_pdf(path, limits=Limits(seconds=PDF_SECONDS, page_seconds=PDF_PAGE_SECONDS))
+        document = read_pdf(data, limits=Limits(seconds=PDF_SECONDS, page_seconds=PDF_PAGE_SECONDS))
+        return replace(document, source_id=str(path))
     except PdfMissingError as error:
         raise RefusedError(str(error)) from None
     except PdfReadError as error:
         raise PdfRefusedError(str(error)) from None
+
+
+type _Compared = tuple[Contract, Contract, Comparison]
 
 
 @final
@@ -193,63 +240,81 @@ class Shelf:
         """Take the allowed folders, and the language and country when they are known."""
         self.folders: Final = folders
         self.locale: Final = locale
-        self._kept: Final[OrderedDict[tuple[Path, int, int], Contract]] = OrderedDict()
-        self._failed: Final[dict[tuple[Path, int, int], str]] = {}
+        self._kept: Final[OrderedDict[_Edition, Contract]] = OrderedDict()
+        self._failed: Final[OrderedDict[_Edition, str]] = OrderedDict()
+        # One ordered pair of editions, or one Word file with tracked changes.
+        self._last: tuple[tuple[_Edition, ...], _Compared] | None = None
 
     def get(self, name: str) -> Contract:
         """Return a contract, read again when the file has changed."""
-        path = self.folders.find(name)
-        state = path.stat()
-        key = (path, state.st_mtime_ns, state.st_size)
+        return self._load(name)[1]
+
+    def _load(self, name: str) -> tuple[_Edition, Contract]:
+        path, data = self.folders.read(name)
+        digest = hashlib.sha256(data).hexdigest()
+        key = (path, digest)
         if key not in self._kept:
-            self._check_size(state.st_size)
             if key in self._failed:  # it may have taken minutes, so do not try again
+                self._failed.move_to_end(key)
                 raise RefusedError(self._failed[key])
             try:
-                document = self._fit(_open(path))
+                document = self._fit(_open(path, data))
             except PdfRefusedError as error:
                 self._failed[key] = str(error)
+                if len(self._failed) > _KEPT:
+                    self._failed.popitem(last=False)
                 raise
-            self._keep(key, Contract(self.folders.name(path), document, self.locale))
+            contract = Contract(self.folders.name(path), document, self.locale, version=digest[:8])
+            self._keep(key, contract)
         self._kept.move_to_end(key)
-        return self._kept[key]
+        return key, self._kept[key]
 
-    def compare(self, old: str, new: str) -> tuple[Contract, Contract, Comparison]:
+    def compare(self, old: str, new: str) -> _Compared:
         """Compare two files."""
-        first, second = self.get(old), self.get(new)
-        return first, second, compare(first.document, second.document)
+        before, first = self._load(old)
+        after, second = self._load(new)
+        key = (before, after)
+        if self._last is None or self._last[0] != key:
+            self._last = key, (first, second, compare(first.document, second.document))
+        return self._last[1]
 
-    def redline(self, name: str) -> tuple[Contract, Contract, Comparison]:
+    def redline(self, name: str) -> _Compared:
         """Compare a Word file before its tracked changes with the same file after them."""
         from lexnext.readers.word import read_versions  # noqa: PLC0415 - only for this
 
-        path = self.folders.find(name)
+        path, data = self.folders.read(name)
         if path.suffix.lower() != ".docx":
             raise RefusedError(
                 "only a Word file can hold tracked changes; name the older version in old"
             )
-        self._check_size(path.stat().st_size)
-        versions = read_versions(path)
+        digest = hashlib.sha256(data).hexdigest()
+        key = ((path, digest),)
+        if self._last is not None and self._last[0] == key:
+            return self._last[1]
+        versions = read_versions(data)
         shown = self.folders.name(path)
-        first = Contract(shown, self._fit(versions.old), self.locale)
-        second = Contract(shown, self._fit(versions.new), self.locale)
-        if first.text == second.text:
+        version = digest[:8]
+        first = Contract(shown, self._fit(versions.old), self.locale, version=f"{version}-before")
+        second = Contract(shown, self._fit(versions.new), self.locale, version=version)
+        formatted = any(a.kind == "revision.format" for a in versions.new.annotations)
+        if first.text == second.text and not formatted:
             raise RefusedError(
                 "this file has no tracked changes to the text; name the older version in old"
             )
-        return first, second, compare(versions.old, versions.new, same=versions.same)
+        changes = compare(versions.old, versions.new, same=versions.same)
+        if first.text == second.text and not changes.changes:
+            raise RefusedError(
+                "this file has tracked formatting changes only; check those changes in Word"
+            )
+        self._last = key, (first, second, changes)
+        return self._last[1]
 
-    def _keep(self, key: tuple[Path, int, int], contract: Contract) -> None:
+    def _keep(self, key: _Edition, contract: Contract) -> None:
         for known in [k for k in self._kept if k[0] == key[0]]:
             del self._kept[known]
         self._kept[key] = contract
         while len(self._kept) > _KEPT:
             self._kept.popitem(last=False)
-
-    @staticmethod
-    def _check_size(size: int) -> None:
-        if size > MOST_BYTES:
-            raise RefusedError(f"the file is larger than {MOST_BYTES // 1_000_000} MB")
 
     @staticmethod
     def _fit(document: Document) -> Document:

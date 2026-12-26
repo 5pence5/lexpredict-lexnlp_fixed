@@ -32,6 +32,8 @@ from typing import Final
 
 from lexnext.core.model import Span
 
+from . import currency
+
 MIN_LETTERS: Final = 2
 """A quote with fewer letters and digits than this proves nothing."""
 
@@ -205,6 +207,10 @@ _NUMBER_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s*\)?[\s-]*$", re.
 _STARTS_WITH_NUMBER_WORD: Final = re.compile(rf"{_NUMBER_WORD}\b", re.IGNORECASE)
 _RANGE_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s+to\s+$", re.IGNORECASE)
 _RANGE_NEXT: Final = re.compile(rf"\s+to\s+(?:\d|{_NUMBER_WORD}\b)", re.IGNORECASE)
+_ANOTHER_RATE: Final = re.compile(
+    r"\s+(?:and|or)\s+\d[\d.,]*\s*(?:[%\u2030]|(?:percent|per\s+cent|basis\s+points?|bps)\b)",
+    re.IGNORECASE,
+)
 _NUMBER_WORD_BEFORE: Final = re.compile(
     rf"\b(?:{_NUMBER_WORD}[\s-]+|{_SCALE}\s+and\s+)$", re.IGNORECASE
 )
@@ -214,6 +220,24 @@ _ENDS_IN_GROUP: Final = re.compile(
 _GROUP_NEXT: Final = re.compile(rf"{_SPACE_IN_FIGURE}\d{{3}}(?!\d)")
 _STARTS_WITH_GROUP: Final = re.compile(r"\d{3}(?!\d)")
 _GROUP_BEFORE: Final = re.compile(rf"(?<!\d)\d{{1,3}}{_SPACE_IN_FIGURE}$")
+_CURRENCY_CODE: Final = r"(?:USD|EUR|GBP|AUD|CAD|NZD|CHF|JPY|HKD|SGD|INR|CNY)"
+_CODE: Final = re.compile(rf"{_CURRENCY_CODE}\b", re.IGNORECASE)
+_CELL_OPEN: Final = re.compile(r"[\t|] *\( *$")
+_UNIT: Final = (
+    r"(?:(?:ordinary|preferred|common|business|working|calendar|contract|fiscal)\s+)?"
+    r"(?:share|unit|user|employee|item|seat|licence|license|transaction|delivery|"
+    r"hour|hr|day|week|month|quarter|year|yr|annum)"
+)
+_RATE_NEXT: Final = re.compile(
+    rf"\s*(?:(?:/|(?:per|each|every|an?|for\s+each)\s+)\s*{_UNIT}\b"
+    r"|(?:hourly|daily|weekly|monthly|quarterly|annually|yearly|pcm)\b)",
+    re.IGNORECASE,
+)
+_RATE_END: Final = re.compile(
+    rf"(?:\d|[%\u2030]|\b(?:{_SCALE}|dollars?|euros?|pounds?|per\s?cent|percent|"
+    rf"{_CURRENCY_CODE}|per\s+{_UNIT}))$",
+    re.IGNORECASE,
+)
 _BROKEN_WORD_BEFORE: Final = re.compile(
     r"[^\W_][-\u2010\u2011][^\S\n]*\n\s*$|\bnon(?:\s|[-\u2010-\u2015])+$", re.IGNORECASE
 )
@@ -247,11 +271,13 @@ def _cuts_at_start(text: str, start: int, end: int) -> bool:
     if first.isdigit() and left == "." and (far_left in "(-" or far_left.isspace()):
         return True  # ".5"
     before = _visible(text[max(0, start - _NEARBY) : start])
-    if first.isdigit() and _is_currency(before.rstrip(" \t\u00a0")[-1:]):
+    head = _visible(text[start : min(end, start + _NEARBY)])
+    if currency.cut_before(before, head, number=bool(_ENDS_IN_NUMBER.search(before))):
+        return True
+    if _CELL_OPEN.search(before) and (first.isdigit() or _is_currency(first) or _CODE.match(head)):
         return True
     if not (first.isalnum() or first in "%\u2030"):
         return False
-    head = _visible(text[start : min(end, start + _NEARBY)])
     broken = _BROKEN_WORD_BEFORE.search(before)
     if broken and (first.islower() or first.isdigit() or broken.group()[:3].lower() == "non"):
         return True
@@ -287,10 +313,16 @@ def _cuts_at_end(text: str, start: int, end: int) -> bool:
     if broken and _is_word(last) and broken.group(1).islower():
         return True
     tail = _visible(text[max(start, end - _NEARBY) : end])
+    number = bool(_ENDS_IN_NUMBER.search(tail))
+    if currency.cut_after(tail, after, number=number):
+        return True
+    if _RATE_NEXT.match(after) and _RATE_END.search(tail):
+        return True
     if not (last.isalnum() or last == ")"):
         return False
-    if _ENDS_IN_NUMBER.search(tail) and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
-        return True
+    if number and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
+        # In "the greater of £250,000 and 150%" the rate cannot scale the cash amount.
+        return not (_ANOTHER_RATE.match(after) and currency.cash_at_end(tail))
     if _ENDS_IN_NUMBER_WORD.search(tail) and _NUMBER_WORD_NEXT.match(after):
         return True
     if _ENDS_IN_SCALE.search(tail) and _AND_NUMBER_NEXT.match(after):
@@ -716,6 +748,11 @@ _NUMBER_FIRST: Final = re.compile(
     r"(?:(?:article|section|clause|schedule|exhibit|annex|appendix|part) \w+(?:\.\d+)*|[\d.]+)",
     re.IGNORECASE,
 )
+
+
+def condition_words(text: str) -> set[str]:
+    """Return the words that can reverse or qualify a statement, including short ones."""
+    return {" ".join(m[0].casefold().split()) for m in _CUES.finditer(text)}
 
 
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:

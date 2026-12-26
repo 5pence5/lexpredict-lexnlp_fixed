@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import os
+import stat
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Final, final
 
 from .show import file_name
 
-SUFFIXES: Final = (".docx", ".md", ".pdf", ".text", ".txt")
+SUFFIXES: Final = (".docx", ".htm", ".html", ".md", ".pdf", ".text", ".txt")
 MOST_BYTES: Final = 60_000_000
 _MOST_SEEN: Final = 50_000
 """Files looked at in one listing, so that a huge folder cannot keep the server busy."""
@@ -84,6 +85,29 @@ class Folders:
             shown = "; ".join([*names][:5])
             raise RefusedError(f"several files have that name, so give one of these: {shown}")
         return places[0]
+
+    def read(self, name: str) -> tuple[Path, bytes]:
+        """Read one allowed revision, so a reader and its cache see the same bytes."""
+        path = self.find(name)
+        changed = "the file changed while it was being read; try again"
+        with path.open("rb") as source:
+            before = os.fstat(source.fileno())
+            if not stat.S_ISREG(before.st_mode) or self._inside(path) != path:
+                raise RefusedError(changed)
+            if before.st_size > MOST_BYTES:
+                raise RefusedError(f"the file is larger than {MOST_BYTES // 1_000_000} MB")
+            data = source.read(before.st_size + 1)
+            after = os.fstat(source.fileno())
+        if (
+            len(data) != before.st_size
+            or after.st_size != before.st_size
+            or after.st_mtime_ns != before.st_mtime_ns
+            or after.st_ctime_ns != before.st_ctime_ns
+            or self._inside(path) != path
+            or not os.path.samestat(before, path.stat())
+        ):
+            raise RefusedError(changed)
+        return path, data
 
     def name(self, path: Path) -> str:
         """Return the shortest name that :meth:`find` takes for a file.
