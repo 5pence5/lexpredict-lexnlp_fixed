@@ -10,7 +10,7 @@ from typing import Final, Literal
 
 from lexnext import DurationValue
 
-from .term import Lasting
+from .term import Lasting, lengths_in
 from .values import FirstRefusalValue
 
 
@@ -78,7 +78,7 @@ def find_first_refusal(
         if right["offer"]
         else "match"
     )
-    for item in lengths:
+    for item in lengths_in(lengths, right.start(), end):
         if (
             right.start() <= item.start
             and item.end <= end
