@@ -3,7 +3,19 @@ from dataclasses import replace
 
 import pytest
 
-from lexnext.graph import Edge, Facts, Query, Span, ask, build_graph, find, read_question
+from lexnext.graph import (
+    Edge,
+    Facts,
+    Length,
+    Node,
+    Query,
+    Span,
+    ask,
+    build_graph,
+    find,
+    read_question,
+)
+from lexnext.graph.words import content
 
 from .helpers import at, clause, norm, party
 
@@ -87,7 +99,7 @@ def test_passages_select_the_whole_duty_in_the_right_document(graph):
 
 
 def test_fallback_does_not_recommend_the_wrong_clause(graph):
-    answer = find(graph, Query(clause="2", topic=frozenset({"deliver", "part"})))
+    answer = find(graph, Query(clause="2", topic=frozenset(content("deliver parts"))))
     assert not answer
     assert not answer.look_at
     assert not answer.closest
@@ -96,3 +108,62 @@ def test_fallback_does_not_recommend_the_wrong_clause(graph):
 def test_extra_containment_edges_do_not_repeat_the_family(graph):
     graph.add_edge(Edge("c2(a)(i)", "c2(a)", "contains", "import"))
     assert [m.duty for m in find(graph, Query(clause="2")).matches] == ["a", "b"]
+
+
+def due(graph, duty, value, unit):
+    key = f"{duty}-{value}-{unit}"
+    attrs = {"value": value, "unit": unit, "relation": "within"}
+    graph.add_node(Node(key, "deadline", key, graph.node(duty).spans, attrs=attrs))
+    graph.add_edge(Edge(duty, key, "due", "timing"))
+
+
+def test_nearby_prohibitions_still_have_to_fit_the_limits(graph):
+    for key in ("a", "b"):
+        graph.mark(key, kind="prohibition")
+    graph.drop_edges("c2(a)", "contains")
+    graph.drop_edges("c2(a)(i)", "contains")
+    graph.add_edge(Edge("c2(a)", "a", "contains", "position"))
+    query = Query(kinds=frozenset({"prohibition"}), topic=frozenset({"inspect"}))
+    assert [m.duty for m in find(graph, query).matches] == ["a", "b"]
+    assert [m.duty for m in find(graph, replace(query, clause="2(a)")).matches] == ["a"]
+    due(graph, "a", 3, "day")
+    due(graph, "b", 2, "month")
+    query = replace(query, within=Length(7, "day"))
+    assert [m.duty for m in find(graph, query).matches] == ["a"]
+
+
+def test_related_duties_cannot_replace_a_match_outside_the_scope(graph):
+    graph.add_edge(Edge("a", "c", "on_breach", "example", attrs={"scope": "duty"}))
+    query = Query(topic=frozenset(content("deliver")), consequences=True)
+    assert [m.duty for m in find(graph, query).matches] == ["a"]
+    assert [m.duty for m in find(graph, replace(query, clause="Schedule 1")).matches] == ["c"]
+    due(graph, "a", 3, "week")
+    due(graph, "c", 2, "day")
+    assert [m.duty for m in find(graph, replace(query, within=Length(7, "day"))).matches] == ["c"]
+
+
+def test_a_definite_time_match_beats_an_earlier_uncertain_one(graph):
+    query = Query(within=Length(30, "day"))
+    due(graph, "a", 1, "month")
+    assert "calendar" in find(graph, query).matches[0].notes[0]
+    due(graph, "a", 2, "week")
+    assert not find(graph, query).matches[0].notes
+
+
+def test_the_other_partys_failure_does_not_count_against_pike(graph):
+    graph.add_node(Node("o", "party", "Orla"))
+    graph.drop_edges("a", "bound")
+    graph.add_edge(Edge("a", "o", "bound", "actor"))
+    graph.add_edge(Edge("a", "c", "on_breach", "example", attrs={"scope": "duty"}))
+    query = Query(party="p", topic=frozenset(content("deliver")), consequences=True)
+    assert not find(graph, query).matches
+
+
+def test_an_unlinked_failure_cannot_add_a_match_from_another_schedule(graph):
+    graph.add_node(Node("breach", "condition", "If Pike fails to inspect", graph.node("c").spans))
+    graph.add_edge(Edge("c", "breach", "if", "trigger"))
+    query = Query(topic=frozenset({"inspect"}), consequences=True)
+    assert {m.duty for m in find(graph, query).matches} == {"a", "c"}
+    assert [m.duty for m in find(graph, replace(query, clause="2")).matches] == ["a"]
+    due(graph, "a", 3, "day")
+    assert [m.duty for m in find(graph, replace(query, within=Length(5, "day"))).matches] == ["a"]

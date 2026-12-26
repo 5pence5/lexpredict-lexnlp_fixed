@@ -176,25 +176,12 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     index = _Index(graph)
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
-        if duty.attrs["kind"] not in query.kinds and not (
-            query.kinds == _MUST_NOT and _needs_leave(graph, duty)
-        ):
-            continue
-        if not scope.allows(duty):
+        notes = _eligible(graph, duty, query, scope)
+        if notes is None:
             continue
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
-        if query.caps and not _is_cap(graph, duty):
-            continue
-        notes: tuple[str, ...] = ()
-        if query.ahead and not _is_ahead(graph, duty, query.ahead):
-            continue
-        if query.within:
-            fit = _fits(graph, duty, query.within)
-            if fit is None:
-                continue
-            notes = fit
         score = index.score(duty.id, query.topic) if query.topic else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
@@ -203,9 +190,9 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
         fits = [f for f in fits if f[0] >= near * best]
         if query.kinds == _MUST_NOT:
-            fits = _bans_beside(graph, fits, query)
+            fits = _bans_beside(graph, fits, query, scope)
         if query.consequences:
-            fits = _causes(graph, fits, query)
+            fits = _causes(graph, fits, query, scope)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
@@ -219,7 +206,27 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     if loose:
         return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
     places = _places(graph, query, scope, show.look)
-    return Answer(query, reason=NOT_FOUND, look_at=places, closest=_closest(graph, query, places))
+    return Answer(
+        query, reason=NOT_FOUND, look_at=places, closest=_closest(graph, query, places, scope)
+    )
+
+
+def _eligible(
+    graph: ContractGraph, duty: Node, query: Query, scope: Scope
+) -> tuple[str, ...] | None:
+    """Apply the same limits to direct hits, neighbours and duties found through remedies.
+
+    A remedy may belong to the other party, so the caller checks who is responsible.
+    """
+    if duty.attrs["kind"] not in query.kinds and not (
+        query.kinds == _MUST_NOT and _needs_leave(graph, duty)
+    ):
+        return None
+    if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
+        return None
+    if query.ahead and not _is_ahead(graph, duty, query.ahead):
+        return None
+    return _fits(graph, duty, query.within) if query.within else ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -241,12 +248,14 @@ class _Show:
         graph, query = self.graph, self.query
         if not query.consequences or not query.topic:
             return [self.match(f) for f in fits]
-        said = [f[1] for f in fits if _by_its_words(graph, index, f[1], query)]
-        made = [self.match(f) for f in fits if f[1] not in said]
+        said = [(f[1], f[2]) for f in fits if _by_its_words(graph, index, f[1], query)]
+        ids = {d.id for d, _ in said}
+        made = [self.match(f) for f in fits if f[1].id not in ids]
         known = {f[1].id for f in fits} | {c.duty for m in made for c in m.consequences}
         other = _follows(graph, index, query, known, self.scope)
         own, more = (
-            [_match(graph, d, False, (BY_ITS_WORDS,)) for d in duties] for duties in (said, other)
+            [_match(graph, d, False, (BY_ITS_WORDS, *notes)) for d, notes in duties]
+            for duties in (said, other)
         )
         return [*own, *made, *more]
 
@@ -262,26 +271,27 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
 
-def _closest(graph: ContractGraph, query: Query, places: tuple[Quote, ...]) -> tuple[Match, ...]:
+def _closest(
+    graph: ContractGraph, query: Query, places: tuple[Quote, ...], scope: Scope
+) -> tuple[Match, ...]:
     """Return the duties in the passages that come first, when none fits the query well."""
     found = []
     for place in places[:2]:
         for duty in graph.nodes("duty"):
+            if not place.span.contains(duty.spans[0]):
+                continue
             bound = {e.target for e in graph.out(duty.id, "bound")}
-            if (
-                duty.attrs["kind"] in query.kinds
-                and bound
-                and (not query.party or query.party in bound)
-                and place.span.contains(duty.spans[0])
-                and (not query.within or _fits(graph, duty, query.within) is not None)
-            ):
-                found.append(_match(graph, duty, False, ()))
+            if not bound or (query.party and query.party not in bound):
+                continue
+            notes = _eligible(graph, duty, query, scope)
+            if notes is not None:
+                found.append(_match(graph, duty, False, notes))
     return tuple(found[:3])
 
 
 def _follows(
     graph: ContractGraph, index: _Index, query: Query, known: set[str], scope: Scope
-) -> list[Node]:
+) -> list[tuple[Node, tuple[str, ...]]]:
     """Return what follows from a failure that is described in the words of the question.
 
     "If the Provider does not sign, the Council may stop paying" answers a question
@@ -289,17 +299,17 @@ def _follows(
     """
     scored = []
     for duty in graph.nodes("duty"):
-        if duty.id in known or graph.into(duty.id, "on_breach") or not scope.allows(duty):
+        if duty.id in known or graph.into(duty.id, "on_breach"):
             continue
         failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
         at_fault = duty.attrs.get("at_fault")
         if not failed or (query.party and at_fault and query.party not in at_fault):
             continue
         score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
-        if score >= _SAME_FAILURE:
-            scored.append((score, duty))
-    best = max((s for s, _ in scored), default=0.0)
-    return [d for s, d in scored if s >= 0.8 * best]
+        if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
+            scored.append((score, duty, notes))
+    best = max((s for s, _, _ in scored), default=0.0)
+    return [(d, notes) for s, d, notes in scored if s >= 0.8 * best]
 
 
 _SAME_FAILURE: Final = 0.5
@@ -353,7 +363,7 @@ def _unlinked(graph: ContractGraph, matches: list[Match]) -> tuple[Match, ...]:
 type _Fit = tuple[float, Node, tuple[str, ...], bool]
 
 
-def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
+def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Add the other bans in the same list as one that fits: "shall not (a) ..., (b) ..."."""
 
     def lists(duty: Node) -> tuple[str | None, tuple[Edge, ...]]:
@@ -370,11 +380,13 @@ def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_
             continue
         home, who = lists(duty)
         if (home, tuple(e.target for e in who)) in homes:
-            fits.append((query.minimum_topic, duty, (), True))
+            notes = _eligible(graph, duty, query, scope)
+            if notes is not None:
+                fits.append((query.minimum_topic, duty, notes, True))
     return fits
 
 
-def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
+def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Swap a remedy for the duty whose breach triggers it.
 
     "What interest runs if we pay late?" matches the interest clause by its words,
@@ -382,6 +394,7 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
     """
     out: dict[str, _Fit] = {}
     best = max(f[0] for f in fits)
+    ids = {f[1].id for f in fits}
     # A plain duty that fits best is what is asked about, so no remedy stands in for it.
     plain = any(f[0] == best and not graph.into(f[1].id, "on_breach") for f in fits)
     for score, duty, notes, named in fits:
@@ -392,12 +405,21 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
         ]
         if causes and plain and score < best:
             continue
-        known = [c for c in causes if any(f[1].id == c.id for f in fits)]
+        known = [c for c in causes if c.id in ids]
+        replaced = False
+        relevant = False
         for cause in known or causes:
             bound = {e.target for e in graph.out(cause.id, "bound")}
-            if not query.party or not bound or query.party in bound:
-                out.setdefault(cause.id, (score, cause, (), bool(bound)))
-        if not causes:
+            if query.party and bound and query.party not in bound:
+                continue
+            relevant = True
+            earlier = _eligible(graph, cause, query, scope)
+            if earlier is not None:
+                out.setdefault(cause.id, (score, cause, earlier, bool(bound)))
+                replaced = True
+        # If the triggering duty lies outside the requested clause or time, keep
+        # the direct hit. A failure by a different party still rules it out.
+        if not causes or (relevant and not replaced):
             out[duty.id] = (score, duty, notes, named)
     return list(out.values())
 
@@ -415,6 +437,7 @@ def _length(node: Node) -> Length | None:
 
 def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | None:
     """Return notes about a fit, or ``None`` when no time limit of the duty is short enough."""
+    possible = None
     for edge in graph.out(duty.id, "due"):
         node = graph.node(edge.target)
         relation = node.attrs.get("relation")
@@ -426,9 +449,9 @@ def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | 
         fit = length.fits(limit)
         if fit == "yes":
             return ()
-        if fit == "depends":
-            return (f"Whether {length} is within {limit} depends on the calendar.",)
-    return None
+        if fit == "depends" and possible is None:
+            possible = (f"Whether {length} is within {limit} depends on the calendar.",)
+    return possible
 
 
 _LEAVE: Final = re.compile(
@@ -869,12 +892,13 @@ def ask(
     stranger = _stranger(graph, read_clause(question)[1], names)
     query = read_question(graph, question, asked_by=asked_by)
     if stranger:
+        scope = Scope(graph, query.clause, query.passages)
         return Answer(
             query,
             (),
             reason=f'"{stranger}" was not found in this contract. It may use another name.',
-            look_at=(places := _places(graph, query, Scope(graph, query.clause, query.passages))),
-            closest=_closest(graph, query, places),
+            look_at=(places := _places(graph, query, scope)),
+            closest=_closest(graph, query, places, scope),
         )
     told = query.within or query.ahead or _FAILS_IN.search(question)
     odd = None if told else _ODD_LIMIT.search(question)
