@@ -12,6 +12,7 @@ from typing import Final, final
 
 from lexnext import Document, ExtractionResult, extract
 from lexnext.compare import Comparison, compare
+from lexnext.core.document import _Intervals
 from lexnext.extractors.terms import Analysis, analyze
 from lexnext.files import _read_text
 from lexnext.graph import ContractGraph, FactPicker, build_graph, facts_from_result
@@ -20,6 +21,7 @@ from lexnext.search import ClauseSearch
 from lexnext.structure.outline import is_one_of, outline
 
 from .folders import Folders, RefusedError
+from .quotes import QuoteText
 from .show import Item, cut, lean, one_line
 
 MOST_CHARACTERS: Final = 3_000_000
@@ -130,9 +132,18 @@ class Contract:
             )
         return tuple(out)
 
+    @cached_property
+    def quote_text(self) -> QuoteText:
+        """The words for checking quotes and their positions in this edition."""
+        return QuoteText(self)
+
+    @cached_property
+    def _index(self) -> _Intervals[Place]:
+        return _Intervals(self.places)
+
     def place_of(self, start: int, end: int) -> Place | None:
         """Return the smallest clause that holds a passage."""
-        holding = [p for p in self.places if p.start <= start and end <= p.end]
+        holding = reversed(self._index.containing(start, end))
         return min(holding, key=lambda p: p.end - p.start, default=None)
 
     def places_named(self, label: str) -> tuple[Place, ...]:

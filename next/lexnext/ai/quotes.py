@@ -205,6 +205,11 @@ _NUMBER_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s*\)?[\s-]*$", re.
 _STARTS_WITH_NUMBER_WORD: Final = re.compile(rf"{_NUMBER_WORD}\b", re.IGNORECASE)
 _RANGE_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s+to\s+$", re.IGNORECASE)
 _RANGE_NEXT: Final = re.compile(rf"\s+to\s+(?:\d|{_NUMBER_WORD}\b)", re.IGNORECASE)
+_CASH_END: Final = re.compile(r"([^\w\s])\s*\d[\d., \u00a0\u202f]*$")
+_ANOTHER_RATE: Final = re.compile(
+    r"\s+(?:and|or)\s+\d[\d.,]*\s*(?:[%\u2030]|(?:percent|per\s+cent|basis\s+points?|bps)\b)",
+    re.IGNORECASE,
+)
 _NUMBER_WORD_BEFORE: Final = re.compile(
     rf"\b(?:{_NUMBER_WORD}[\s-]+|{_SCALE}\s+and\s+)$", re.IGNORECASE
 )
@@ -290,7 +295,12 @@ def _cuts_at_end(text: str, start: int, end: int) -> bool:
     if not (last.isalnum() or last == ")"):
         return False
     if _ENDS_IN_NUMBER.search(tail) and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
-        return True
+        # In "the greater of £250,000 and 150%" the rate cannot scale the cash amount.
+        return not (
+            _ANOTHER_RATE.match(after)
+            and (cash := _CASH_END.search(tail))
+            and _is_currency(cash[1])
+        )
     if _ENDS_IN_NUMBER_WORD.search(tail) and _NUMBER_WORD_NEXT.match(after):
         return True
     if _ENDS_IN_SCALE.search(tail) and _AND_NUMBER_NEXT.match(after):
@@ -716,6 +726,11 @@ _NUMBER_FIRST: Final = re.compile(
     r"(?:(?:article|section|clause|schedule|exhibit|annex|appendix|part) \w+(?:\.\d+)*|[\d.]+)",
     re.IGNORECASE,
 )
+
+
+def condition_words(text: str) -> set[str]:
+    """Return the words that can reverse or qualify a statement, including short ones."""
+    return {" ".join(m[0].casefold().split()) for m in _CUES.finditer(text)}
 
 
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:

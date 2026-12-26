@@ -6,12 +6,9 @@ Nothing here needs the ``mcp`` package, writes a file or uses the network.
 from __future__ import annotations
 
 import re
-from bisect import bisect_left
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from datetime import date, datetime
-from heapq import nsmallest
-from itertools import pairwise
 from threading import RLock
 from typing import Final, final
 
@@ -30,6 +27,7 @@ from lexnext.review import Point
 
 from .contracts import Contract, Place, Shelf
 from .folders import Folders, RefusedError
+from .quotes import check_quotes
 from .show import (
     Item,
     count_unseen,
@@ -39,7 +37,6 @@ from .show import (
     page,
     paragraphs,
     plain,
-    visible,
 )
 
 MOST: Final = 100
@@ -53,15 +50,6 @@ _NOT_SILENT: Final = (
     "Nothing found does not mean that the contract is silent. "
     "Read the passages in look_at, or the clauses themselves, before saying so."
 )
-_QUOTE_MARKS: Final = str.maketrans(
-    {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"}
-)
-_MOST_PIECES: Final = 10
-_LONGEST_PASSAGE: Final = 3_000
-"""Characters from the first piece of a quote to the last."""
-_LONGEST_UNNUMBERED: Final = 500
-"""The same, where no clause number shows that the pieces belong together."""
-_GAP: Final = re.compile(r"\s*(?:\[?\.\.\.\]?|\[?\u2026\]?)\s*")
 
 
 def _limit(limit: int) -> int:
@@ -476,11 +464,10 @@ class Toolbox:
             raise RefusedError("give 1 to 50 quotes")
         with self._lock:
             c = self._shelf.get(contract)
-            text, places = _bare(c.text)
             return {
                 "contract": c.name,
                 "version": c.version,
-                "items": [self._check(c, quote, text, places) for quote in quotes],
+                "items": check_quotes(c, quotes),
             }
 
     # -- parts of an answer ---------------------------------------------------------------------
@@ -669,92 +656,6 @@ class Toolbox:
             neutral=None if change.substantive else True,
             same_change_in=len(group) if len(group) > 1 else None,
         )
-
-    @staticmethod
-    def _check(c: Contract, quote: str, text: str, places: Sequence[int]) -> Item:
-        pieces = [bare for part in _GAP.split(quote) if (bare := _bare(part)[0].strip())]
-        shown = cut(one_line(quote), 200)[0]
-        if not pieces:
-            return {"asked": shown, "found": False}
-        if len(pieces) > _MOST_PIECES:
-            raise RefusedError(f'a quote may have at most {_MOST_PIECES} pieces around "..."')
-        found = [[m.span() for m in _whole(piece).finditer(text)] for piece in pieces]
-        if len(pieces) == 1 and found[0]:
-            at, after = found[0][0]
-            where = c.quote(places[at], places[after - 1] + 1)
-            return {"asked": shown, "found": True} | lean(
-                at=where["at"],
-                clause=where.get("clause"),
-                page=where.get("page"),
-                times=len(found[0]) if len(found[0]) > 1 else None,
-            )
-        ways = [[(places[a], places[b - 1] + 1) for a, b in way] for way in _ways(found)]
-        if len(pieces) > 1 and ways:
-            together = next((way for way in ways if _one_passage(c, way)), None)
-            spans = together or ways[0]
-            parts = [c.quote(a, b) for a, b in spans]
-            between = (c.text[a[1] : b[0]] for a, b in pairwise(spans))
-            return {"asked": shown, "found": True if together else "in pieces"} | lean(
-                at=[p["at"] for p in parts],
-                clause=", ".join(dict.fromkeys(p["clause"] for p in parts if "clause" in p)),
-                page=parts[0].get("page"),
-                left_out=[cut(one_line(words), 300)[0] for words in between],
-                warning=None
-                if together
-                else "These pieces are not one passage. Joined, they may say what the contract "
-                "does not. Quote them apart, each with its own clause.",
-            )
-        near = c.search.search(c.document, quote[:2_000], limit=1)
-        return {"asked": shown, "found": False} | lean(
-            closest=c.quote(near[0].span.start, near[0].span.end) if near else None
-        )
-
-
-def _ways(found: Sequence[Sequence[tuple[int, int]]]) -> list[list[tuple[int, int]]]:
-    """Return the closest ways to find pieces one after the other, the closest first."""
-    starts = [[a for a, _ in spans] for spans in found]
-    ways: list[list[tuple[int, int]]] = []
-    for first in found[0]:
-        way = [first]
-        for spans, begins in zip(found[1:], starts[1:], strict=True):
-            index = bisect_left(begins, way[-1][1])
-            if index == len(spans):
-                break
-            way.append(spans[index])
-        if len(way) < len(found):
-            break  # and later ones end too soon as well
-        ways.append(way)
-    return nsmallest(20, ways, key=lambda way: way[-1][1] - way[0][0])
-
-
-def _one_passage(c: Contract, spans: Sequence[tuple[int, int]]) -> bool:
-    """Whether pieces stand close together, in one clause or in a clause and its sub-clause."""
-    length = spans[-1][1] - spans[0][0]
-    whole = c.place_of(spans[0][0], spans[-1][1])
-    if length > (_LONGEST_PASSAGE if whole else _LONGEST_UNNUMBERED):
-        return False
-    return whole in {c.place_of(a, b) for a, b in spans}
-
-
-def _whole(piece: str) -> re.Pattern[str]:
-    """Match whole words and numbers only, so that "10 days" is not found in "110 days"."""
-    before = r"(?<!\w)(?<!\d[.,])" if piece[0].isalnum() else ""
-    after = r"(?!\w)(?![.,]\d)" if piece[-1].isalnum() else ""
-    return re.compile(before + re.escape(piece) + after)
-
-
-def _bare(text: str) -> tuple[str, list[int]]:
-    """Return text with plain quote marks and single spaces, and where each character was."""
-    out: list[str] = []
-    places: list[int] = []
-    for index, char in enumerate(visible(text).translate(_QUOTE_MARKS)):
-        if char.isspace():
-            if out and out[-1] == " ":
-                continue
-            char = " "  # noqa: PLW2901
-        out.append(char)
-        places.append(index)
-    return "".join(out), places
 
 
 def _stem(words: str) -> str:

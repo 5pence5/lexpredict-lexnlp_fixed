@@ -150,6 +150,8 @@ def test_a_cut_figure_is_refused(document: str, quote: str) -> None:
     ("document", "quote"),
     [
         ("the Buyer's duty", "the Buyer"),
+        ("the greater of £250,000 and 150% of fees", "£250,000"),
+        ("the lesser of $10 or 2 percent of fees", "$10"),
         ("Services\u2014The Seller shall", "The Seller shall"),
         ("Fees- The Buyer shall pay", "The Buyer shall pay"),
         ("within thirty (30) days", "thirty (30) days"),
