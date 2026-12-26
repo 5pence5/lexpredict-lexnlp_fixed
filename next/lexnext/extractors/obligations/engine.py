@@ -266,6 +266,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         else:
             if s is None:
                 return None
+            opening = None
+            if item and item.start <= s.clause <= item.start + 1:
+                opening = self._firsts[item.group].start
+                if self._dependent_item(opening, s):
+                    return None
             if (
                 not any(self._low(q) in ("which", "that", "who") for q in range(s.a + 1, s.b))
                 or s.person
@@ -283,11 +288,19 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if s.clause > lo and not s.inherited and not s.relative:
                 s.clause = self._clause_back(s.clause, lo)
             if judged is None:
+                # A description like "(b) what equipment is to be supplied" still
+                # belongs to the list. Cutting at its subject leaves just "(b)".
                 if (
                     out
                     and not s.relative
                     and out[-1].trig.verb < s.clause < out[-1].end
                     and not out[-1].spread
+                    and not (
+                        opening is not None
+                        and t.passive
+                        and out[-1].trig.verb < opening
+                        and self._low(opening - 1) in (":", "—")
+                    )
                 ):
                     out[-1].end = s.clause
                 if self._ghost and self._ghost.trig is t:
@@ -355,6 +368,21 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ahead = phrases(toks, self._left_edge(t, a, prev), t.a, True)
             d.fronted = [p for p in ahead if p.kind == "condition"]
         return d
+
+    def _dependent_item(self, opening: int, s: Subject) -> bool:
+        """Recognise alternatives in a question and descriptions of a thing in a list."""
+        head = opening - 1
+        if self._low(head) in (":", "—", "\u2013", "-"):
+            head -= 1
+        # "Decide whether (a) A must pay or (b) B must ship" imposes neither outcome.
+        if self._low(head) == "whether":
+            return True
+        # In "records that: (a) are ... (b) must ...", the records are the subject.
+        return (
+            s.inherited
+            and self._low(head) in ("that", "which")
+            and self._low(head - 1) in lx.THING_NOUNS
+        )
 
     def _listed_conditions(self, its: list[Item], a: int) -> set[int]:
         """Return the tokens that state a condition in a list like "If (A) ..., or (B) ...,"."""

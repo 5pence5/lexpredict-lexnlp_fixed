@@ -301,6 +301,8 @@ class SubjectReader(TextReader):
         if first in lx.SUBORDINATORS or self._subordinate_opening(start, e):
             if best is None or best <= start + self._opening_len(start, e):
                 return None
+            if first == "whether" and self._low(best - 1) in ("or", "whether"):
+                return None  # "whether A must pay or B must deliver"
             if self._finite_between(start, best):
                 return Subject(best, e, best, True, self._neg(best))
             return None
