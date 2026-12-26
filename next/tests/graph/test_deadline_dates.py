@@ -8,7 +8,7 @@ from lexnext import DateValue
 from lexnext.graph import build_graph, facts_from_result
 from lexnext.graph.timing import read_date
 
-from .test_read_result import Builder, DeadlineRule, EventTime, Named, only
+from .test_read_result import Builder, DeadlineRule, EventTime, Named, days, only
 
 
 @pytest.mark.parametrize(
@@ -202,6 +202,64 @@ def test_a_defined_date_keeps_both_the_date_and_the_direction(lead, relation):
     assert link.attrs["relation"] == relation
     assert graph.node(link.target).attrs["date"] == "2027-05-01"
     assert [text[p.start : p.end] for p in link.evidence] == ["Closing Date", "1 May 2027"]
+
+
+@pytest.mark.parametrize(
+    "meaning",
+    [
+        '"Start Date" means 12 June 2027',
+        "\u2018Start Date\u2019 shall mean 12 June 2027.",
+        '12 June 2027 (the "Start Date")',
+        "Start Date: 12 June 2027",
+    ],
+)
+@pytest.mark.parametrize("typed", [True, False])
+def test_a_short_date_definition_needs_no_calendar_extractor(meaning, typed):
+    duty = "The Buyer shall work from the Start Date"
+    b = Builder(f"{meaning}\n{duty}. Payments may take 5 days.")
+    term = b.add("term.definition", "Start Date", Named("Start Date"), meaning=meaning)
+    b.link("term.refers_to", b.add("term.use", "the Start Date"), term)
+    b.add("obligation", duty, action="work")
+    if typed:
+        b.add("period.event", "from the Start Date", EventTime("from"), trigger="the Start Date")
+    # An unrelated duration does not imply that a date extractor was installed.
+    b.add("duration", "5 days", days(5))
+    facts = b.facts()
+    day = only(facts.deadlines)
+    assert day.date == "2027-06-12"
+    assert day.relation == "on"
+    assert b.text[slice(*day.range)] == "12 June 2027"
+    edge = only(build_graph(facts).edges("due"))
+    assert edge.rule == "defined_term"
+    assert edge.attrs["relation"] == "after"
+
+
+@pytest.mark.parametrize(
+    "meaning",
+    [
+        "the day following 12 June 2027",
+        "a date between 12 June 2027 and 3 July 2027",
+        "12 June 2027 or 3 July 2027",
+        "the date of receipt of the invoice dated 12 June 2027",
+    ],
+)
+@pytest.mark.parametrize("typed", [True, False])
+def test_a_date_mentioned_in_a_definition_need_not_be_the_named_day(meaning, typed):
+    definition = f'"Start Date" means {meaning}'
+    duty = "The Buyer shall pay by the Start Date"
+    b = Builder(f"{definition}. {duty}.")
+    term = b.add("term.definition", "Start Date", Named("Start Date"), meaning=definition)
+    b.link("term.refers_to", b.add("term.use", "the Start Date"), term)
+    b.add("obligation", duty, action="pay", timing="by the Start Date")
+    b.add("deadline", "by the Start Date", DeadlineRule("by"), trigger="the Start Date")
+    if typed:
+        b.add("date", "12 June 2027", DateValue(2027, 6, 12))
+        if "3 July" in meaning:
+            b.add("date", "3 July 2027", DateValue(2027, 7, 3))
+    graph = build_graph(b.facts())
+    due = graph.node(only(graph.edges("due")).target)
+    assert due.label == "by the Start Date"
+    assert due.attrs.get("date") is None
 
 
 def test_a_period_does_not_collapse_to_its_start_date():
