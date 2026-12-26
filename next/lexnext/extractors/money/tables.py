@@ -15,6 +15,7 @@ import re
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from decimal import Decimal
+from itertools import chain
 from typing import TYPE_CHECKING
 
 from .columns import column_tables
@@ -96,6 +97,9 @@ def table_cells(text: str) -> Iterator[Cell]:
     """Yield the figures that a table shows to be money, in order."""
     only = _only_currency(text)
     tables = list(column_tables(text, only)) if "|" in text or "\t" in text else []
+    if len(tables) == 1 and tables[0][:2] == (0, len(text)):
+        yield from tables[0][2]
+        return
     if tables or only:
         starts = [start for start, _, _ in tables]
         tables += [
@@ -104,7 +108,7 @@ def table_cells(text: str) -> Iterator[Cell]:
         tables.sort(key=lambda table: table[0])
     starts = [start for start, _, _ in tables]
     cells = {cell.start: cell for _, _, own in tables for cell in own}
-    for cell in (*_by_line(text), *line_runs(text, only)):
+    for cell in chain(_by_line(text), line_runs(text, only)):
         if not _inside(tables, starts, cell.start):
             cells.setdefault(cell.start, cell)
     yield from (cells[start] for start in sorted(cells))

@@ -855,6 +855,12 @@ class Reader:
 
     def quantity_at(self, i: int, *, nested: bool = False) -> Mention | None:
         """Return the quantity starting exactly at token ``i``."""
+        return self._quantity_or_number(i, nested=nested)[0]
+
+    def _quantity_or_number(
+        self, i: int, *, nested: bool = False
+    ) -> tuple[Mention | None, _Number | None]:
+        """Keep a bare number for a possible range instead of reading its digits twice."""
         first = i
         if self._negative_at(i):
             i += 1
@@ -862,14 +868,19 @@ class Reader:
         if token.low == "[" and not nested:
             found = self._bracketed_percent(i)
         elif token.kind == "punct" or (token.kind == "sym" and token.low in {"%", "¢", "‰"}):
-            return None
+            return None, None
         else:
-            found = self._money_from_sign(i) or self._from_number(i, nested=nested)
+            found = self._money_from_sign(i)
+            if found is None:
+                number = self.number_at(i)
+                found = self._from_number(i, number, nested=nested)
+                if found is None:
+                    return None, number
         if found and first != i and "minus_sign_before" not in found.issues:
             found = self._negative(found, first)
-        if found is None or nested:
-            return found
-        return self._join_bracketed(found)
+        if found and not nested:
+            found = self._join_bracketed(found)
+        return found, None
 
     def _negative_at(self, i: int) -> bool:
         """Tell an attached sign in "-$5" from a list marker, range or subtraction."""
@@ -952,9 +963,8 @@ class Reader:
             number = self._maybe_thousands(first, last, code, number)
             quantity = Quantity(number.value * factor, code, None, form)
             others = tuple(replace(quantity, value=v * factor) for v in number.alternatives)
-            others += tuple(
-                replace(quantity, currency=c) for c in (currency.readings if currency else ())
-            )
+            if currency and currency.readings:
+                others += tuple(Quantity(quantity.value, c, None, form) for c in currency.readings)
             issues = (*number.issues, *issues)
         return Mention(
             self.tokens[first].start,
@@ -1119,9 +1129,8 @@ class Reader:
             plain = plain and self.tokens[k].kind == "word"
         return None
 
-    def _from_number(self, i: int, *, nested: bool = False) -> Mention | None:
+    def _from_number(self, i: int, number: _Number | None, *, nested: bool) -> Mention | None:
         blank = self.tokens[i].kind == "blank"
-        number = None if blank else self.number_at(i)
         if not blank and number is None:
             return None
         end = i + 1 if number is None else number.end
@@ -1478,28 +1487,35 @@ class Reader:
 
     def mentions(self) -> Iterator[Mention]:
         """Return every quantity, in order and without overlaps."""
-        cells = list(table_cells(self.text))
-        if not cells:
-            yield from self._written()
-            return
-        found = list(self._written())
-        starts = [m.start for m in found]
-        for cell in cells:
-            k = bisect_left(starts, cell.end) - 1
-            near = found[k] if k >= 0 and found[k].end > cell.start else None
-            if near is None:
-                own = self._from_table(cell)
-                if own:
-                    found.insert(k + 1, own)
-                    starts.insert(k + 1, own.start)
-            elif (
-                cell.value is None
-                and near.form == "money"
-                and near.quantity
-                and not _in_full(near.quantity.value, cell.scale)
-            ):
-                found[k] = _rescaled(near, cell.scale)
-        yield from found
+        # Both readers produce spans in order. Keep one written amount pending so its
+        # heading can still supply a scale. Inserting cells into a long list costs a
+        # shift of every written amount that follows, once for every bare figure.
+        written = self._written()
+        upcoming = next(written, None)
+        near: Mention | None = None
+        for cell in table_cells(self.text):
+            while upcoming and upcoming.start < cell.end:
+                if near:
+                    yield near
+                near = upcoming
+                upcoming = next(written, None)
+            if near and near.end > cell.start:
+                if (
+                    cell.value is None
+                    and near.form == "money"
+                    and near.quantity
+                    and not _in_full(near.quantity.value, cell.scale)
+                ):
+                    near = _rescaled(near, cell.scale)
+            elif own := self._from_table(cell):
+                if near:
+                    yield near
+                near = own
+        if near:
+            yield near
+        if upcoming:
+            yield upcoming
+        yield from written
 
     def _from_table(self, cell: Cell) -> Mention | None:
         """Turn a bare figure that its table shows to be money into a mention."""
@@ -1528,14 +1544,18 @@ class Reader:
             if self._plain_word(i):
                 i += 1
                 continue
-            found = self.quantity_at(i)
-            number = None if found else self.number_at(i + self._negative_at(i))
+            found, number = self._quantity_or_number(i)
+            if found is None and number is None:
+                twice = self._twice_at(i)
+                if twice:
+                    yield twice
+                i += 1
+                continue
             pair = self._range_at(i, found, number)
             if pair:
                 yield from pair
                 i = pair[1].last
                 continue
-            found = found or self._twice_at(i)
             if found:
                 yield found
                 i = found.last
