@@ -21,7 +21,8 @@ import re
 from bisect import bisect_right
 from collections import Counter
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import cached_property
 from typing import Final, final
 
 from lexnext import ExtractionResult
@@ -31,9 +32,20 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
+from .build import _timed_duties
 from .facts import Party
-from .query import ALL_KINDS, Query, _mentioned, _names_pattern, _read_question, _time_limit
-from .read_result import _stated_parties
+from .locations import Scope
+from .model import ContractGraph
+from .query import (
+    ALL_KINDS,
+    Query,
+    _eligible,
+    _mentioned,
+    _names_pattern,
+    _read_question,
+    _time_limit,
+)
+from .read_result import _stated_parties, facts_from_result
 from .topics import NEAR
 from .wants import (
     BARRED,
@@ -230,6 +242,10 @@ class FactPicker:
             return ()
         if not ask.terms and self._missing_name(question):
             return ()
+        if _timed_request(ask.duty, ask.wants):
+            if not (timed := self._in_time(ask.duty)):
+                return ()
+            ask = replace(ask, timed=timed)
         ranked = self._rank(ask)
         out: list[PickedFact] = []
         best = ranked[0][0] if ranked else 0.0
@@ -256,6 +272,21 @@ class FactPicker:
                 )
             )
         return tuple(out)
+
+    @cached_property
+    def _timeline(self) -> ContractGraph:
+        """Read links once, only for a direct question with a time constraint."""
+        return _timed_duties(facts_from_result(self._result))
+
+    def _in_time(self, query: Query) -> frozenset[str]:
+        graph = self._timeline
+        scope = Scope(graph, query.clause, query.passages)
+        return frozenset(
+            duty.id
+            for duty in graph.nodes("duty")
+            if any(e.target == query.party for e in graph.out(duty.id, "bound"))
+            and _eligible(graph, duty, query, scope) is not None
+        )
 
     def _missing_name(self, question: str) -> bool:
         """Avoid answering for Pike when asked about an unmentioned Pike Holdings Ltd."""
@@ -484,6 +515,16 @@ class FactPicker:
         return 0.0
 
 
+def _timed_request(query: Query, wants: tuple[Want, ...]) -> bool:
+    """Only filter direct lists of one actor's duties by their linked time limits."""
+    return bool(
+        query.party
+        and query.kinds != ALL_KINDS
+        and not wants
+        and (query.within or query.ahead or query.due_by)
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class _Question:
     text: str
@@ -496,6 +537,7 @@ class _Question:
     breach: bool
     barred: bool
     where: bool
+    timed: frozenset[str] | None = None
 
     @classmethod
     def read(
@@ -534,9 +576,7 @@ class _Question:
             if (
                 duty.consequences
                 or duty.payee
-                or duty.clause
-                or duty.ahead
-                or duty.due_by
+                or ((duty.clause or duty.ahead or duty.due_by) and not _timed_request(duty, wants))
                 or duty.calendar_problem
             ):
                 # Preserve the original search when an answer can span several
@@ -769,12 +809,15 @@ def _acts(
     """Require the actor of this action, not a recipient or a neighbouring list item."""
     who = getattr(fact.value, "actor", None)
     duty = ask.duty
-    if not isinstance(who, str) or not duty.party:
+    if not duty.party:
         return False
     action = next((p for p in fact.parts if p.role == "action"), None)
     if action and (action.end <= span.start or span.end <= action.start):
         return False
-    if not _actor_matches(who, duty.party, names, parties):
+    if ask.timed is not None:
+        if fact.id not in ask.timed:
+            return False
+    elif not isinstance(who, str) or not _actor_matches(who, duty.party, names, parties):
         return False
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
@@ -785,12 +828,12 @@ def _acts(
             if p.role in {"action", "condition", "exception", "timing", "counterparty"}
             and fact.start <= p.start < p.end <= fact.end
         )
-        if ask.others and not ask.others <= _named(f"{who} {body}", names):
+        if ask.others and not ask.others <= _named(f"{who or ''} {body}", names):
             return False
         words = {stem(w) for w in _words(body) if w not in names}
         if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
-    if duty.within is None:
+    if ask.timed is not None or duty.within is None:
         return True
     # A list can carry several separate time limits, all in the same sentence.
     # Check this duty's timing, never a duration in an adjacent item or condition.

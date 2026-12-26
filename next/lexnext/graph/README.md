@@ -98,9 +98,9 @@ Each pick has the literal words (`text`, `start`, `end`), what was found in them
 
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
 - For anything else it combines clause search with the subject of the question and returns whole paragraphs.
-- For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same extracted action. A name and its role work alike. An ambiguous actor returns no picks. These checks can miss duties when a party, action or time limit was missed, or the time is defined elsewhere.
+- For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same action. A name and its role work alike. An ambiguous actor returns no picks. Missing facts or links can hide a duty.
 - For “What is the cap on the Supplier's liability to the Buyer?” the picker looks for an extracted upper limit tied to the Supplier. It can also return limits shared by all parties. A general question about liability can find an untyped limit if the wording and amount appear together. Check any exceptions in the surrounding clauses.
-- For calendar dates the picker searches for the words and figures in the question. Use `ask` to compare dates or follow links between clauses.
+- Direct time filters also compare complete calendar dates, as in “Under clause 4, what must the Buyer do by 30 September 2028?” The picker links deadlines on the first such request and reuses the links. If a passage refers to “Reply Time” or “Closing Date”, check the definition too. Use `ask` to see the evidence for those links. For incomplete dates and broader questions the picker searches for the words and figures.
 - When nothing fits it returns nothing. That does not prove that the contract is silent, and a pick does not prove that it is not. For questions outside those eight it still shows something for about four in ten questions that the contract does not answer.
 - The score only compares picks of one question.
 - It works on English contracts.
