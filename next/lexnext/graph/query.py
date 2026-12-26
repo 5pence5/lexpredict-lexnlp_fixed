@@ -595,26 +595,35 @@ def _length(node: Node) -> Length | None:
     return shorter if ahead else longer
 
 
+def _within(
+    graph: ContractGraph, duty: Node, edge: Edge, limit: Length, strict: bool
+) -> tuple[str, ...] | None:
+    """Return () for a definite fit, notes for a possible fit and None otherwise."""
+    if edge.kind != "due" or edge.source != duty.id:
+        return None
+    node = graph.node(edge.target)
+    if edge.attrs.get("relation") in ("after", "not_before"):
+        return None  # "after the Delivery Period" does not set an upper limit
+    if node.attrs.get("relation") not in _TIME_LIMITS or (length := _length(node)) is None:
+        return None
+    fit = length.fits(limit, strict=strict)
+    if fit == "yes":
+        return ()
+    if fit == "depends":
+        wording = "under" if strict else "within"
+        return (f"Whether {length} is {wording} {limit} depends on the calendar.",)
+    return None
+
+
 def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
-    """Return notes about a fit, or ``None`` when no time limit of the duty is short enough."""
+    """Prefer any definite match to the first match that depends on the calendar."""
     possible = None
     for edge in graph.out(duty.id, "due"):
-        node = graph.node(edge.target)
-        relation = node.attrs.get("relation")
-        length = _length(node)
-        if edge.attrs.get("relation") in (
-            "after",
-            "not_before",
-        ):  # "after the Delivery Period" is no limit
-            continue
-        if relation not in _TIME_LIMITS or length is None:
-            continue
-        fit = length.fits(limit, strict=strict)
-        if fit == "yes":
+        fit = _within(graph, duty, edge, limit, strict)
+        if fit == ():
             return ()
-        if fit == "depends" and possible is None:
-            wording = "under" if strict else "within"
-            possible = (f"Whether {length} is {wording} {limit} depends on the calendar.",)
+        if possible is None:
+            possible = fit
     return possible
 
 
