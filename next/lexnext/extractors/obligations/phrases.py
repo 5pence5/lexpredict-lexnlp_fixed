@@ -7,7 +7,16 @@ from dataclasses import dataclass
 from typing import Literal
 
 from . import lexicon as lx
-from .times import LENGTHS, NUMBERS, UNITS, calendar_end, date_comma, named_date, recurrence
+from .times import (
+    LENGTHS,
+    NUMBERS,
+    UNITS,
+    after_frequency,
+    calendar_end,
+    date_comma,
+    named_date,
+    recurrence,
+)
 from .tokens import Token
 
 WHOLE = frozenset(("without consent", "without approval"))
@@ -51,7 +60,7 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         immediately | forthwith | as soon as |
         without delay | without undue delay | thereafter | periodically | at once | at the close |
         at the times | at reasonable times | at all reasonable times | for the same |
-        upon expiration | concurrently with | simultaneously with | in advance |
+        upon expiration | concurrently with | simultaneously with | in advance | in arrears |
         following | from and after | effective | on the date | on the first | on the last |
         on the effective | as of | in advance of | while | for at least | for not less than |
         for a minimum | beginning on | commencing on | starting on | during normal |
@@ -76,7 +85,7 @@ for _v in _TABLE.values():
 # These are complete on their own and never take the words after them.
 CLOSED = {
     "promptly", "immediately", "forthwith", "recurrence", "calendar", "periodically", "thereafter",
-    "from time to time", "at all times", "at any time", "in advance", "without delay",
+    "from time to time", "at all times", "at any time", "in advance", "in arrears", "without delay",
     "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
@@ -173,6 +182,8 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
             return any(t.low in UNITS for t in toks[j : min(b, j + 4)])
         case "in advance":
             return nxt != "of"
+        case "in arrears":
+            return after_frequency(toks, i)
         case "within":
             return any(t.low in UNITS for t in toks[j : min(b, j + 10)]) or _time_amount(toks, j, b)
         case "through" | "before" | "following" | "after" | "by":

@@ -107,3 +107,22 @@ def test_a_frequency_between_verb_and_object_does_not_cut_the_action_short() -> 
     (duty,) = extract(text).norms
     assert duty.action.text == "pay the Seller on a timely basis all sums owed"
     assert [p.text for p in duty.timing] == ["on a timely basis"]
+
+
+@pytest.mark.parametrize(
+    ("schedule", "frequency"),
+    [
+        ("monthly in arrears", "monthly"),
+        ("on the first day of each month (in arrears)", "on the first day of each month"),
+    ],
+)
+def test_payments_in_arrears_keep_their_frequency(schedule: str, frequency: str) -> None:
+    (duty,) = extract(f"The Buyer shall pay the Fee {schedule}.").norms
+    assert duty.action.text == "pay the Fee"
+    assert [p.text for p in duty.timing] == [frequency, "in arrears"]
+
+
+def test_an_overdue_amount_stays_in_the_action() -> None:
+    (duty,) = extract("The Buyer shall pay all sums in arrears.").norms
+    assert duty.action.text == "pay all sums in arrears"
+    assert not duty.timing

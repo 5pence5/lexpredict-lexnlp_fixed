@@ -66,6 +66,18 @@ def _rate(toks: list[Token], i: int) -> bool:
     )
 
 
+def after_frequency(toks: list[Token], i: int) -> bool:
+    """Distinguish 'monthly (in arrears)' from 'pay all sums in arrears'."""
+    k = i - 1 - (i > 0 and toks[i - 1].low == "(")
+    if k < 0:
+        return False
+    if toks[k].low in _FREQUENCIES:
+        return True
+    return toks[k].low in LENGTHS and any(
+        t.low in ("each", "every", "per") for t in toks[max(0, k - 4) : k]
+    )
+
+
 def _interval(toks: list[Token], k: int, b: int, counted: bool) -> int | None:
     """Find 'each year', 'twice a month' or 'once in any period of six months'."""
     prep = toks[k].low in ("in", "for", "during", "within")
