@@ -5,19 +5,21 @@ from __future__ import annotations
 
 import math
 from collections import OrderedDict
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field, replace
 from threading import Lock
 from typing import Final, Literal, Protocol, final
 
-from lexnext.core.document import Document
+from lexnext.core.document import Annotation, Block, Document
 from lexnext.core.model import Span
-from lexnext.extractors.terms import Analysis, analyze
+from lexnext.core.reading import continuous
+from lexnext.extractors.terms import analyze
 
 from .pieces import Links, Piece, cut, link, place
 from .words import WordIndex, legal_words, terms
 
 type Reason = Literal["words", "model", "definition", "reference", "nearby"]
+type _Incoming = dict[tuple[int, Reason], list[tuple[int, str]]]
 
 _LEGAL: Final = 0.3
 _WIDE_CLAUSE: Final = 40
@@ -45,7 +47,7 @@ class Ranker(Protocol):
     """A model that reads a question with a passage. It must run on this machine."""
 
     def scores(self, question: str, passages: Sequence[str]) -> Sequence[float]:
-        """Return one number for each passage, higher when it is needed for the answer."""
+        """Return one finite number for each passage, higher when it helps answer the question."""
         ...
 
 
@@ -65,9 +67,22 @@ class Hit:
 
 
 @dataclass(frozen=True, slots=True)
+class _Key:
+    """Text identifies likely matches. The reader's structure must also agree."""
+
+    text: str
+    # Repeated questions can compare these immutable tuples by identity.
+    # Hashing or printing every block on every question would scan the contract again.
+    blocks: tuple[Block, ...] = field(default=(), hash=False)
+    annotations: tuple[Annotation, ...] = field(default=(), hash=False)
+
+
+@dataclass(frozen=True, slots=True)
 class _Indexed:
     pieces: tuple[Piece, ...]
-    links: Links
+    breaks: frozenset[int]
+    groups: tuple[tuple[int, ...], ...]
+    incoming: _Incoming
     passages: tuple[str, ...]
     words: WordIndex
 
@@ -91,7 +106,7 @@ class ClauseSearch:
         self._ranker: Final = ranker
         self._keep: Final = keep
         self._most: Final = most
-        self._known: Final[OrderedDict[str, _Indexed]] = OrderedDict()
+        self._known: Final[OrderedDict[_Key, _Indexed]] = OrderedDict()
         self._lock: Final = Lock()
 
     def __repr__(self) -> str:
@@ -109,13 +124,19 @@ class ClauseSearch:
 
         ``limit`` is the most hits, ``characters`` the most text in all of them. A
         clause that does not fit is passed over, and shorter ones may follow it.
-        An empty list means that no word was shared, not that the contract is silent.
+        An empty list says nothing about whether the contract is silent.
         """
+        if (
+            not question.strip()
+            or (limit is not None and limit <= 0)
+            or (characters is not None and characters <= 0)
+        ):
+            return []
         known = self._index(source)
         scores, reasons = self._score(known, question)
         hits: list[Hit] = []
         used = 0
-        for index in sorted(range(len(scores)), key=lambda i: (-scores[i], i)):
+        for index in sorted(range(len(scores)), key=scores.__getitem__, reverse=True):
             if scores[index] <= 0 or (limit is not None and len(hits) >= limit):
                 break
             piece = known.pieces[index]
@@ -125,19 +146,23 @@ class ClauseSearch:
             hits.append(Hit(piece.span, scores[index], piece.path, *reasons[index]))
         return hits
 
-    def scores(self, text: str, spans: Sequence[Span], query: str) -> list[float]:
+    def scores(self, text: str | Document, spans: Sequence[Span], query: str) -> list[float]:
         """Score any pieces of ``text``: 0 for nothing to do with it, higher is better.
 
         A span gets the score of the best clause that it holds or is part of. A
         clause only partly inside counts for the part that is.
         """
+        if not query.strip() or not any(spans):
+            return [0.0] * len(spans)
         known = self._index(text)
         scores, _ = self._score(known, query)
         first = 0
         order = sorted(range(len(spans)), key=lambda i: spans[i].start)
-        found: dict[int, float] = {}
+        found = [0.0] * len(spans)
         for number in order:
             span = spans[number]
+            if not span:
+                continue
             while first < len(known.pieces) and known.pieces[first].span.end <= span.start:
                 first += 1
             best = 0.0
@@ -145,22 +170,26 @@ class ClauseSearch:
                 piece = known.pieces[index].span
                 if piece.start >= span.end:
                     break
+                if scores[index] <= best:
+                    continue
                 shared = min(piece.end, span.end) - max(piece.start, span.start)
-                smaller = min(len(piece), len(span)) or 1
-                best = max(best, scores[index] * min(1.0, shared / smaller))
+                smaller = min(len(piece), len(span))
+                best = max(best, scores[index] * (shared / smaller))
             found[number] = best
-        return [found[number] for number in range(len(spans))]
+        return found
 
     def _index(self, source: str | Document) -> _Indexed:
-        text = source if isinstance(source, str) else source.text
-        # The blocks of a reader change the clauses, so the text alone is not the key.
-        blocks = "" if isinstance(source, str) else repr(source.blocks)
-        key = f"{len(text)}:{text}{blocks}"
+        # Blocks affect the outline, emphasis can turn a phrase into a definition.
+        key = (
+            _Key(source)
+            if isinstance(source, str)
+            else _Key(source.text, source.blocks, source.annotations)
+        )
         with self._lock:
             if key in self._known:
                 self._known.move_to_end(key)
                 return self._known[key]
-        made = _index(text, analyze(source))
+        made = _index(source)
         with self._lock:
             self._known[key] = made
             while len(self._known) > self._keep:
@@ -176,20 +205,28 @@ class ClauseSearch:
         scores, reasons = _spread(known, base, _BY_WORDS)
         if self._ranker is None or not base:
             return scores, reasons
-        chosen = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[: self._most]
+        chosen = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)[: self._most]
         read = self._ranker.scores(question, [known.passages[i] for i in chosen])
         if len(read) != len(chosen):
             raise ValueError("the ranker must return one score for each passage")
+        if not all(math.isfinite(value) for value in read):
+            raise ValueError("the ranker must return finite scores")
         best = max(read)
         steps = [-_FAR] * len(base)
+        good = [0.0] * len(base)
         for index, value in zip(chosen, read, strict=True):
             steps[index] = max(-_FAR, (float(value) - float(best)) / _SPREAD)
-        good = [_squash(step + 2) for step in steps]
+            good[index] = _squash(steps[index] + 2)
         lifted, reasons = _spread(known, good, _BY_MODEL, "model")
-        final = [
-            _squash(step + _WORDS_BESIDE_MODEL * word + total - own)
-            for step, word, total, own in zip(steps, base, lifted, good, strict=True)
-        ]
+        final = [0.0] * len(base)
+        for i, step in enumerate(steps):
+            # A score floor is no evidence. Unread pieces need a word match or
+            # a link from a passage the model did read.
+            if good[i] == 0 and reasons[i][0] == "model":
+                if base[i] == 0:
+                    continue
+                reasons[i] = ("words", "")
+            final[i] = _squash(step + _WORDS_BESIDE_MODEL * base[i] + lifted[i] - good[i])
         return final, reasons
 
 
@@ -200,14 +237,52 @@ def _squash(value: float) -> float:
     return 1 / (1 + math.exp(-value))
 
 
-def _index(text: str, analysis: Analysis) -> _Indexed:
-    spans = cut(text, analysis)
-    pieces = tuple(place(text, analysis, spans))
+def _index(source: str | Document) -> _Indexed:
+    # Titles, clause numbers and links are local to a continuous run of pages.
+    # Score the resulting passages together so that the budget and ranks still
+    # belong to the whole contract.
+    sections: Iterable[tuple[int, str | Document]] = (
+        ((0, source),) if isinstance(source, str) else continuous(source)
+    )
+    pieces: list[Piece] = []
+    groups: list[tuple[int, ...]] = []
+    incoming: _Incoming = {}
+    breaks = {0}
+    for start, section in sections:
+        analysis = analyze(section, faults=False)
+        spans = cut(analysis.text, analysis)
+        first = len(pieces)
+        by_clause: dict[str, list[int]] = {}
+        for piece in place(analysis.text, analysis, spans):
+            if piece.top is not None:
+                by_clause.setdefault(piece.top, []).append(len(pieces))
+            if start:
+                span = Span(start + piece.span.start, start + piece.span.end)
+                pieces.append(replace(piece, span=span))
+            else:
+                pieces.append(piece)
+        breaks.add(len(pieces))
+        groups.extend(tuple(group) for group in by_clause.values() if len(group) < _WIDE_CLAUSE)
+        incoming.update(_incoming(link(analysis, spans), first))
+    text = source if isinstance(source, str) else source.text
     passages = tuple(
         (f"{p.path}\n" if p.path else "") + " ".join(text[p.span.start : p.span.end].split())
         for p in pieces
     )
-    return _Indexed(pieces, link(analysis, spans), passages, WordIndex(passages))
+    return _Indexed(
+        tuple(pieces), frozenset(breaks), tuple(groups), incoming, passages, WordIndex(passages)
+    )
+
+
+def _incoming(links: Links, first: int) -> _Incoming:
+    """Group the clauses that can lift a hit. Keep the first link in case of a tie."""
+    incoming: _Incoming = {}
+    for source, target, term in links.definitions:
+        incoming.setdefault((first + target, "definition"), []).append((first + source, term))
+    for source, target, label in links.references:
+        incoming.setdefault((first + target, "reference"), []).append((first + source, label))
+        incoming.setdefault((first + source, "reference"), []).append((first + target, label))
+    return incoming
 
 
 def _scaled(values: Sequence[float]) -> list[float]:
@@ -221,43 +296,34 @@ def _spread(
     """Let good clauses lift what stands beside them and what they lean on."""
     count = len(base)
     scores = list(base)
-    best: list[tuple[float, Reason, str]] = [(value, own, "") for value in base]
+    best = list(base)
+    reasons: list[tuple[Reason, str]] = [(own, "")] * count
 
     def lift(index: int, by: float, reason: Reason, detail: str = "") -> None:
         scores[index] += by
-        if by > best[index][0]:
-            best[index] = (by, reason, detail)
+        if by > best[index]:
+            best[index] = by
+            reasons[index] = (reason, detail)
 
-    groups: dict[str, list[int]] = {}
-    for index, piece in enumerate(known.pieces):
-        if piece.top is not None:
-            groups.setdefault(piece.top, []).append(index)
-    for members in groups.values():
-        if len(members) < _WIDE_CLAUSE:
-            top = max(base[i] for i in members)
+    for members in known.groups:
+        top = max(map(base.__getitem__, members))
+        if top:
             for index in members:
                 lift(index, weights.clause * top, "nearby")
     for index in range(count):
-        beside = max(base[index - 1] if index else 0.0, base[index + 1] if index + 1 < count else 0)
-        lift(index, weights.beside * beside, "nearby")
+        beside = max(
+            base[index - 1] if index not in known.breaks else 0.0,
+            base[index + 1] if index + 1 not in known.breaks else 0.0,
+        )
+        if beside:
+            lift(index, weights.beside * beside, "nearby")
 
-    brought: dict[tuple[int, Reason], tuple[float, str]] = {}
-    for source, target, term in known.links.definitions:
-        _keep_best(brought, (target, "definition"), base[source], term)
-    for source, target, label in known.links.references:
-        _keep_best(brought, (target, "reference"), base[source], label)
-        _keep_best(brought, (source, "reference"), base[target], label)
-    for (index, reason), (value, detail) in brought.items():
-        weight = weights.definition if reason == "definition" else weights.reference
-        lift(index, weight * value, reason, detail)
-    return scores, [(reason, detail) for _, reason, detail in best]
-
-
-def _keep_best(
-    into: dict[tuple[int, Reason], tuple[float, str]],
-    key: tuple[int, Reason],
-    value: float,
-    detail: str,
-) -> None:
-    if value > into.get(key, (0.0, ""))[0]:
-        into[key] = (value, detail)
+    for (index, reason), links in known.incoming.items():
+        value, detail = 0.0, ""
+        for source, name in links:
+            if base[source] > value:
+                value, detail = base[source], name
+        if value:
+            weight = weights.definition if reason == "definition" else weights.reference
+            lift(index, weight * value, reason, detail)
+    return scores, reasons

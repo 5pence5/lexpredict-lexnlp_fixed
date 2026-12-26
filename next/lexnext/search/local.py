@@ -3,12 +3,13 @@
 
 from __future__ import annotations
 
+import math
 import os
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Final, final
 
-from lexnext.models import LocalModel, find_model, open_model
+from lexnext.models import LocalModel, ModelFileError, find_model, open_model
 from lexnext.models.runtime import FOLDER_VARIABLE
 
 NAME: Final = "clause-search"
@@ -32,6 +33,11 @@ class LocalRanker:
         if folder is None and not (root and (Path(root) / NAME).is_dir()):
             folder = _OURS
         self._model: Final[LocalModel] = open_model(find_model(NAME, folder), threads=threads)
+        manifest = self._model.manifest
+        labels = manifest.labels.get("score")
+        if not {"encoder", "head"} <= manifest.files.keys() or labels != ("needed",):
+            raise ModelFileError("This is not a model for clause search")
+        self._limit: Final = min(LONGEST, manifest.max_tokens)
 
     def __repr__(self) -> str:
         return f"LocalRanker({self._model.manifest.id} {self._model.manifest.version})"
@@ -43,23 +49,39 @@ class LocalRanker:
 
     def scores(self, question: str, passages: Sequence[str]) -> list[float]:
         """Return one score for each passage. Only their order and distance mean something."""
-        asked = self._ids([question])[0]
-        if len(asked) > _QUESTION:
-            asked = (*asked[: _QUESTION - 1], asked[-1])
+        if len(passages) == 0:
+            return []
+        distinct = dict.fromkeys(passages)
+        first, *rest = self._model.first_ids([question, *distinct])
+        asked = _prefix(first, min(_QUESTION, self._limit - 2))
+        # Each text has a start and an end mark. A pair uses just one start mark.
+        room = self._limit - len(asked) + 1
+        pairs = {
+            text: (*asked, *_prefix(tokens, room)[1:])
+            for text, tokens in zip(distinct, rest, strict=True)
+        }
+        # Different passages can have the same first tokens. Read each pair once.
+        unique = dict.fromkeys(pairs.values())
+        values = dict(zip(unique, self._model.map(self._score, unique), strict=True))
+        return [values[pairs[text]] for text in passages]
 
-        def read(passage: tuple[int, ...]) -> float:
-            # Each text comes with a start mark and an end mark; a pair has one start mark.
-            rest = passage[1:]
-            if len(asked) + len(rest) > LONGEST:
-                rest = (*rest[: LONGEST - len(asked) - 1], rest[-1])
-            hidden = self._model.run("encoder", ids=[[*asked, *rest]])[0]
-            return float(self._model.run("head", first=hidden[:, 0])[0][0][0])
+    def _score(self, pair: tuple[int, ...]) -> float:
+        encoded = self._model.run("encoder", ids=[pair])
+        if (
+            len(encoded) != 1
+            or encoded[0].ndim != 3
+            or encoded[0].shape[:2] != (1, len(pair))
+            or not encoded[0].shape[2]
+        ):
+            raise ModelFileError("the clause search encoder must return one vector per token")
+        outputs = self._model.run("head", first=encoded[0][:, 0])
+        if len(outputs) != 1 or outputs[0].shape != (1, 1) or not math.isfinite(outputs[0][0, 0]):
+            raise ModelFileError("the clause search head must return one finite score per pair")
+        return float(outputs[0][0, 0])
 
-        return self._model.map(read, self._ids(passages))
 
-    def _ids(self, texts: Sequence[str]) -> list[tuple[int, ...]]:
-        """Return the tokens of each text. Of a text over the model's limit, the first part."""
-        first: dict[int, tuple[int, ...]] = {}
-        for piece in self._model.tokenize(texts):
-            first.setdefault(piece.text, piece.ids)
-        return [first[number] for number in range(len(texts))]
+def _prefix(ids: tuple[int, ...], limit: int) -> tuple[int, ...]:
+    """Keep the beginning and the end mark, as in training."""
+    if len(ids) < 2:
+        raise ModelFileError("the clause search tokenizer must add start and end marks")
+    return ids if len(ids) <= limit else (*ids[: limit - 1], ids[-1])

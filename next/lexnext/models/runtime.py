@@ -122,6 +122,10 @@ class LocalModel:
             raise ModelFileError(f"{file.path} is not the file that the description names")
         return data
 
+    def first_ids(self, texts: Sequence[str]) -> list[tuple[int, ...]]:
+        """Return token IDs for the first piece of each text, without building spans."""
+        return [tuple(first.ids) for first in self._tokenizer.encode_batch(list(texts))]
+
     def tokenize(self, texts: Sequence[str]) -> list[Tokens]:
         """Cut texts into tokens. A text over the model's limit gives several pieces."""
         out = []
