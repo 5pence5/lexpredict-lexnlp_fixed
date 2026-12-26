@@ -79,3 +79,89 @@ def test_a_right_and_an_exemption_keep_their_own_verbs() -> None:
 )
 def test_a_condition_or_a_statement_of_fact_is_no_new_duty(text: str) -> None:
     assert not extract(text).norms
+
+
+@pytest.mark.parametrize("negative", ["never", "not", "never to", "not to", "to never", "to not"])
+def test_each_item_keeps_its_own_negative_and_time(negative: str) -> None:
+    text = (
+        "The Buyer shall: (a) pay the rent no later than Tuesday; "
+        f"(b) {negative} sell the Goods; and (c) not later than 1 May send notice."
+    )
+    norms = extract(text).norms
+    assert [(n.label, n.kind, n.action.text, [t.text for t in n.timing]) for n in norms] == [
+        ("(a)", "obligation", "pay the rent", ["no later than Tuesday"]),
+        ("(b)", "prohibition", "sell the Goods", []),
+        ("(c)", "obligation", "send notice", ["not later than 1 May"]),
+    ]
+    assert all(n.bearer and n.bearer.text == "The Buyer" for n in norms)
+
+
+@pytest.mark.parametrize("negative", ["never to", "not to", "to never", "to not"])
+def test_a_ban_followed_by_a_positive_promise(negative: str) -> None:
+    text = f"The Seller agrees {negative} sell the Goods and to insure them."
+    ban, duty = extract(text).norms
+    assert (ban.kind, ban.trigger.text, ban.action.text) == (
+        "prohibition",
+        f"agrees {negative}",
+        "sell the Goods",
+    )
+    assert (duty.kind, duty.trigger.text, duty.action.text) == (
+        "obligation",
+        "agrees",
+        "insure them",
+    )
+
+
+@pytest.mark.parametrize("negative", ["never to", "not to", "to never", "to not"])
+def test_joined_actions_keep_the_same_label_and_no_duplicate(negative: str) -> None:
+    norms = extract(
+        f"The Buyer agrees: (a) to pay the Fee and {negative} disclose the Data; "
+        "(b) to allow the Seller to inspect and to copy the records."
+    ).norms
+    assert [(n.label, n.kind, n.action.text) for n in norms] == [
+        ("(a)", "obligation", "pay the Fee"),
+        ("(a)", "prohibition", "disclose the Data"),
+        ("(b)", "obligation", "allow the Seller to inspect and to copy the records"),
+    ]
+
+
+def test_a_list_ends_when_its_parent_section_changes() -> None:
+    norms = extract(
+        "The Tenant covenants with the Landlord:\n"
+        "4.1 To pay the rent.\n4.2 Never to keep pets.\n4.3 To never sell or to lease the Land.\n"
+        "5.1 Upon repayment in full of the First Charge unless the Tenant pays.\n"
+        "5.2 To obtain a release, contact the Landlord."
+    ).norms
+    assert [(n.kind, n.label, n.action.text) for n in norms] == [
+        ("obligation", "4.1", "pay the rent"),
+        ("prohibition", "4.2", "keep pets"),
+        ("prohibition", "4.3", "sell or to lease the Land"),
+    ]
+    assert all(n.bearer and n.bearer.text == "The Tenant" for n in norms)
+
+
+def test_skipping_a_time_does_not_make_an_adjective_a_command() -> None:
+    text = (
+        "The Applicant shall:\n4.1 insure the Goods.\n4.2 pay the Fee.\n"
+        "4.3 During this period, grant-funded assets remain under review."
+    )
+    assert [n.verb.text for n in extract(text).norms] == ["insure", "pay"]
+
+
+def test_a_nested_ban_lasts_only_to_the_end_of_its_item() -> None:
+    norms = extract(
+        "The Tenant agrees to:\n1. Never to:\n(a) assign this Lease.\n"
+        "(b) sell the Premises.\n2. To pay the rent."
+    ).norms
+    assert [(n.kind, n.action.text) for n in norms] == [
+        ("prohibition", "assign this Lease"),
+        ("prohibition", "sell the Premises"),
+        ("obligation", "pay the rent"),
+    ]
+
+
+@pytest.mark.parametrize("tail", ["-", "\u2013", "(a)", "1. Never to:", "(a) to pay and not to"])
+def test_a_list_may_end_mid_item(tail: str) -> None:
+    text = f"The Buyer agrees:\n{tail}"
+    expected = ["pay"] if "pay" in tail else []
+    assert [n.verb.text for n in extract(text).norms] == expected

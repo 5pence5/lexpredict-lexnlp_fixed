@@ -151,26 +151,6 @@ class TriggerReader(TextReader):
             return end, NEGATED_ACTION[kind]
         return k, kind
 
-    def _modifiers(
-        self, k: int, b: int, mid: list[tuple[int, int]], *, plain: bool = False
-    ) -> tuple[int, int]:
-        """Read modifiers, keeping the end of any negative for the trigger."""
-        first = len(mid)
-        k = self._skip(k, b, mid, plain)
-        end = self._negative_end(k, b)
-        if end:
-            if e := self._others_too(end, b):
-                mid.append((end, e))
-                k = e
-            else:
-                k = end
-            return self._skip(k, b, mid, plain), end
-        # "shall, in no event, ..." but not "may, unless X is not available, ...".
-        for start, stop in mid[first:]:
-            if self._negative_end(start, stop) == stop:
-                return k, stop
-        return k, 0
-
     def _done(self, t: Trigger, b: int) -> Trigger | None:
         """Move from the end of the trigger to the verb."""
         if self._loose:
@@ -632,7 +612,7 @@ class TriggerReader(TextReader):
             k += 2
         j, neg = self._modifiers(k, b, mid)
         g = j + (self.toks[min(j, b - 1)].text == ":")
-        if g + 1 < b and self.toks[g].label and self._low(g + 1) in ("to", "not"):
+        if g + 1 < b and self.toks[g].label and self._low(g + 1) in ("to", "not", "never"):
             return Trigger(i, i + 1, "obligation", g, "promise", list_next=True, mid=mid)
         if self._low(j) != "to":
             return None

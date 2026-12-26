@@ -100,7 +100,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 continue
             seen.add(self.toks[x.verb].start)
             who, other = x.lead.actor, x.lead.other
-            kind = FLIP[x.lead.kind] if x.negative else x.lead.kind
+            kind = x.lead.kind
+            if x.negative and kind in ("obligation", "right"):
+                kind = FLIP[kind]
             s = Subject(*who, who[0], True) if who else None
             t = trigger_of(x, kind)
             early = phrases(self.toks, *x.fronted, True) if x.fronted else []
@@ -172,6 +174,14 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             prev = self._ghost
         near = bisect_left(its, t.a, key=lambda x: x.start)
         item = next((its[n] for n in range(near - 1, -1, -1) if t.a < its[n].end), None)
+        if (
+            t.rule == "promise-not"
+            and item
+            and prev
+            and prev.spread
+            and item.group == prev.spread[0].group
+        ):
+            return None  # The list reader splits "and not to" inside the item.
         lo = self._left_edge(t, a, prev)
         unit = lo
         if item and lo <= item.start:
@@ -298,6 +308,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         if t.list_next:
             k = t.verb
             while k < b and not toks[k].label:
+                if t.rule in ("promise", "modal-list") and self._mark(k):
+                    # Let the multi-sentence reader start at "1. Never to:".
+                    # Jumping ahead to "(a)" would lose that prohibition.
+                    return None
                 k += 1
                 if k - t.verb > 12:
                     return None
@@ -467,10 +481,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             for it in d.spread:
                 start = it.start + 1
                 end = it.end
-                start += self._low(start) == "to"
-                neg = self._low(start) == "not"
-                start += neg and self._low(start + 1) == "to"
-                verb = self._skip(start + neg, end, [])
+                mid: list[tuple[int, int]] = []
+                verb, neg = self._list_action(start, end, mid)
                 if verb >= end or not self.toks[verb].word:
                     continue
                 if self._own_clause(start, end):
@@ -478,25 +490,32 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 act = verb
                 if self._low(verb) == "be" and verb + 1 < end:
                     verb += 1
-                neg = neg or self._low(verb + 1) == "no"
-                kind = FLIP[d.kind] if neg and d.kind in ("obligation", "right") else d.kind
-                out.append(
-                    self._build(
-                        d,
-                        count + len(out),
-                        kind,
-                        verb,
-                        act,
-                        end,
-                        resolved,
-                        self.toks[it.start].text,
-                    )
+                neg = neg or (
+                    verb + 1 < end
+                    and self._low(verb + 1) == "no"
+                    and not cue_at(self.toks, verb + 1, end)
                 )
+                label = self.toks[it.start].text
+                for v, stop, negative in self._actions(verb, end, neg, listed=True):
+                    kind = d.kind
+                    if negative and kind in ("obligation", "right"):
+                        kind = FLIP[kind]
+                    item = d
+                    if mid and v == verb:
+                        item = replace(d, trig=replace(d.trig, mid=d.trig.mid + mid))
+                    action = act if v == verb else v
+                    out.append(
+                        self._build(item, count + len(out), kind, v, action, stop, resolved, label)
+                    )
             self._share_ending(d.spread, out)
         else:
             for kind, verb, act, end in self._joined(d):
                 n = count + len(out)
-                out.append(self._build(d, n, kind, verb, act, end, resolved, d.label))
+                item = d
+                if d.kind == "prohibition" and kind == "obligation":
+                    # Only "agrees" is shared in "agrees not to sell and to insure".
+                    item = replace(d, trig=replace(d.trig, b=d.trig.a + 1))
+                out.append(self._build(item, n, kind, verb, act, end, resolved, d.label))
         return out, last
 
     def _share_ending(self, spread: list[Item], out: list[Norm]) -> None:
@@ -515,26 +534,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
 
     def _joined(self, d: Draft) -> list[tuple[NormKind, int, int, int]]:
         """Split "agrees to provide a contact and to update it" into its two duties."""
-        verb, act = d.trig.verb, d.act
-        out: list[tuple[NormKind, int, int, int]] = []
-        kind = d.kind
-        if d.kind == "obligation" and self._low(d.trig.b - 1) == "to":
-            for j in range(verb + 1, d.end - 2):
-                if self._low(j) == "to" and self._low(j - 1) not in ("and", "or", "not"):
-                    if self._low(j + 1) in lx.ACTION_VERBS:
-                        break  # "agrees to allow the Buyer to inspect and to copy"
-                    continue
-                neg = self._low(j + 1) == "not"
-                to = j + 1 + neg
-                if (
-                    self._low(j) in ("and", "or")
-                    and self._low(to) == "to"
-                    and self._low(to + 1) in lx.ACTION_VERBS
-                ):
-                    out.append((kind, verb, act, j))
-                    kind = "prohibition" if neg else "obligation"
-                    verb = act = to + 1
-        return [*out, (kind, verb, act, d.end)]
+        verb = d.trig.verb
+        ban = d.kind == "prohibition"
+        if (d.kind == "obligation" and self._low(d.trig.b - 1) == "to") or (
+            ban and d.trig.rule == "promise"
+        ):
+            return [
+                ("prohibition" if neg else "obligation", v, d.act if v == verb else v, end)
+                for v, end, neg in self._actions(verb, d.end, ban, listed=False)
+            ]
+        return [(d.kind, verb, d.act, d.end)]
 
     def _named_before(self, i: int) -> tuple[int, int] | None:
         """Find who "it" is in "If the University receives a request, it shall"."""

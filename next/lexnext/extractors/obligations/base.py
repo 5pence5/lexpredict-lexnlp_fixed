@@ -265,6 +265,49 @@ class TextReader:
                 break
         return k
 
+    def _modifiers(
+        self, k: int, b: int, mid: list[tuple[int, int]], *, plain: bool = False
+    ) -> tuple[int, int]:
+        """Read modifiers, keeping the end of any negative for the trigger."""
+        first = len(mid)
+        k = self._skip(k, b, mid, plain)
+        end = self._negative_end(k, b)
+        if end:
+            if e := self._others_too(end, b):
+                mid.append((end, e))
+                k = e
+            else:
+                k = end
+            return self._skip(k, b, mid, plain), end
+        # "shall, in no event, ..." but not "may, unless X is not available, ...".
+        for start, stop in mid[first:]:
+            if self._negative_end(start, stop) == stop:
+                return k, stop
+        return k, 0
+
+    def _list_action(self, k: int, b: int, mid: list[tuple[int, int]]) -> tuple[int, bool]:
+        """Find the verb in an item like 'never to sell' or 'to never sell'."""
+        k, before = self._modifiers(k, b, mid)
+        if k < b and self.toks[k].low == "to":
+            k, after = self._modifiers(k + 1, b, mid)
+            return k, bool(before or after)
+        return k, bool(before)
+
+    def _another_action(self, join: int, b: int, banned: bool) -> tuple[int, bool] | None:
+        """Read the second infinitive after 'and', 'or', or a list separator."""
+        k = join + 1
+        before = self._low(k) in ("not", "never")
+        to = k + before
+        if self._low(to) != "to":
+            return None
+        after = self._low(to + 1) in ("not", "never")
+        if banned and self._low(join) == "or" and not (before or after):
+            return None  # "not to sell or to lease" shares the ban
+        verb = to + 1 + after
+        if verb < b and self.toks[verb].word:
+            return verb, before or after
+        return None
+
     def _others_too(self, k: int, b: int) -> int | None:
         """Find the end of "and shall procure that its agents shall not" after "shall not"."""
         if self._low(k - 1) != "not":

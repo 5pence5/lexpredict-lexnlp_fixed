@@ -20,6 +20,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
+- An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
 - In “the fee shall be paid by the Buyer by 7 May”, the bearer is “the Buyer” and the timing is “by 7 May”. “Shall not later than 7 May pay” imposes a duty. “Shall not pay until 7 May” is a ban.
