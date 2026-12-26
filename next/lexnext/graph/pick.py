@@ -31,7 +31,9 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
+from .facts import Party
 from .query import ALL_KINDS, Query, _names_pattern, _read_question, _time_limit
+from .read_result import _stated_parties
 from .topics import NEAR
 from .wants import (
     BARRED,
@@ -47,6 +49,7 @@ from .wants import (
     Subject,
     Want,
 )
+from .who import _first_parties
 from .words import STOP, stem
 
 type Fact = Extraction[object]
@@ -190,7 +193,8 @@ class FactPicker:
         count = Counter(w for s in self._sentences for w in s.words)
         self._total: Final = len(self._sentences) or 1
         self._count: Final = count
-        self._names: Final = _names(result)
+        self._parties: Final = _stated_parties(result)
+        self._names: Final = _names(self._parties)
         self._terms: Final = _defined(result)
 
     def choose(self, question: str, *, most: int = 5) -> tuple[PickedFact, ...]:
@@ -341,7 +345,8 @@ class FactPicker:
                 (
                     f.kind
                     for f in s.facts
-                    if f.kind in ask.duty.kinds and _acts(f, s.span, ask, self._names)
+                    if f.kind in ask.duty.kinds
+                    and _acts(f, s.span, ask, self._names, self._parties)
                 ),
                 "",
             )
@@ -576,18 +581,14 @@ def _label(name: str) -> str:
     return " ".join(name.lower().replace("\u2019", "'").split()).removeprefix("the ")
 
 
-def _names(result: ExtractionResult) -> dict[str, str | None]:
-    """Index every unique party name or role by extraction id. Mark shared names."""
+def _names(parties: tuple[Party, ...]) -> dict[str, str | None]:
+    """Index every declared party name or role by party id. Mark shared names."""
     names: dict[str, str | None] = {}
-    for fact in result.extractions:
-        if fact.kind != "party":
-            continue
-        value = fact.value
-        name = getattr(value, "name", None)
-        for way in (name, getattr(value, "role", None), *getattr(value, "aliases", ())):
+    for party in parties:
+        for way in (party.name, *party.aliases):
             if not isinstance(way, str) or len(key := _label(way)) < 3:
                 continue
-            if names.setdefault(key, fact.id) != fact.id:
+            if names.setdefault(key, party.id) != party.id:
                 names[key] = None
     return names
 
@@ -619,11 +620,15 @@ def _norm(facts: Sequence[Fact]) -> str:
     return ""
 
 
-def _actor_matches(who: str, actor: str, names: dict[str, str | None]) -> bool:
+def _actor_matches(
+    who: str, actor: str, names: dict[str, str | None], parties: tuple[Party, ...]
+) -> bool:
     label = _label(who)
     if label in names:
         return names[label] == actor
     if _EACH.fullmatch(label):
+        return True
+    if actor in _first_parties(who, parties):
         return True
     # "Either the Buyer or the Supplier". Never split a registered full name.
     pair = re.split(r" (?:or|and|nor) ", re.sub(r"^(?:either|neither|both) ", "", label))
@@ -631,7 +636,13 @@ def _actor_matches(who: str, actor: str, names: dict[str, str | None]) -> bool:
     return len(pair) == 2 and None not in ids and actor in ids
 
 
-def _acts(fact: Fact, span: Span, ask: _Question, names: dict[str, str | None]) -> bool:
+def _acts(
+    fact: Fact,
+    span: Span,
+    ask: _Question,
+    names: dict[str, str | None],
+    parties: tuple[Party, ...],
+) -> bool:
     """Require the actor of this action, not a recipient or a neighbouring list item."""
     who = getattr(fact.value, "actor", None)
     duty = ask.duty
@@ -640,7 +651,7 @@ def _acts(fact: Fact, span: Span, ask: _Question, names: dict[str, str | None]) 
     action = next((p for p in fact.parts if p.role == "action"), None)
     if action and (action.end <= span.start or span.end <= action.start):
         return False
-    if not _actor_matches(who, duty.party, names):
+    if not _actor_matches(who, duty.party, names, parties):
         return False
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
