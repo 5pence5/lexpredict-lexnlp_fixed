@@ -1832,10 +1832,13 @@ class _Builder:
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
                 for duty in chosen:
                     fact = self.states_fact(duty)
+                    goal = not all_duties and breach_refs.unmet_goal(
+                        self.says(duty.norm.action or duty.norm.range), said
+                    )
                     self.breach(
                         duty, remedy, scope, "defined_failure" if via else "cited_clause",
                         place, 0.88 if via else 0.93, ref.range, *via,
-                        certain=sure and not fact,
+                        certain=sure and not fact and not goal,
                     )  # fmt: skip
                 if remedy.who.generic and remedy.norm.bearer and self.is_breacher(remedy):
                     self.narrow(remedy, chosen)
@@ -1881,7 +1884,15 @@ class _Builder:
             and SUCH_BREACH.search(said)
             and 0 <= remedy.norm.start - last.norm.end < _NEXT
         ):
-            self.breach(last, remedy, "duty", "previous_duty", place, 0.85)
+            self.breach(
+                last,
+                remedy,
+                "duty",
+                "previous_duty",
+                place,
+                0.85,
+                certain=self.is_plain(last, remedy, place, at_fault),
+            )
             return
         if SAME_THING.search(said):
             near = [
@@ -1977,9 +1988,12 @@ class _Builder:
         They are when the text says who failed, that party alone owes the duty, and the
         two stand together. On real contracts, shared words alone were mostly chance.
         """
-        if SUCH_BREACH.search(self.says(place)):
-            before = self.duties[: self.duties.index(remedy)]
-            return bool(before) and before[-1] is duty
+        said = self.says(place)
+        if breach_refs.unmet_goal(self.says(duty.norm.action or duty.norm.range), said):
+            return False
+        if SUCH_BREACH.search(said):
+            index = self.order[remedy]
+            return index > 0 and self.duties[index - 1] is duty
         near = duty.clause == remedy.clause or self.siblings(duty, remedy)
         return near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
 

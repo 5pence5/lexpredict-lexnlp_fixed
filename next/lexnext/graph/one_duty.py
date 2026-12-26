@@ -614,10 +614,13 @@ class _Reader:
         blamed = set(who.parties) if not who.generic else set()
         if one.how == "same":
             return self.just_stated(blamed, a, b)
+        failure = self.text[a:b] if one.how == "not_done" else ""
 
         def fits(d: _Duty) -> bool:
             """Whether this can be a failure of a duty, going by who and where."""
             if d.norm.start <= a < d.norm.end:
+                return False
+            if failure and breach_refs.unmet_goal(d.act, failure):
                 return False
             if blamed and not (
                 self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)
