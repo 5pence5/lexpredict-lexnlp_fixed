@@ -80,6 +80,23 @@ def test_a_link_is_the_reason_when_no_word_is_shared():
     assert second.reason in {"reference", "nearby"}
 
 
+def test_shared_target_keeps_the_strongest_reference_and_the_first_on_a_tie():
+    text = (
+        "1. Use. The Agent sees new red labels under clause 5.\n\n"
+        "2. Golf. The course will have six holes to play.\n\n"
+        "3. Use. The Agent sees blue labels under clause 5.1.\n\n"
+        "4. Care. The grass shall be kept green by watering.\n\n"
+        "5. Form.\n5.1 The Council shall record all permitted activities."
+    )
+    search = ClauseSearch()
+    tied = search.search(text, "Agent")
+    assert tied[0].score == tied[1].score
+    assert [text[h.span.start] for h in tied[:2]] == ["1", "3"]
+    for hits, label in ((tied, "5"), (search.search(text, "blue"), "5.1")):
+        target = next(h for h in hits if text[h.span.start] == "5")
+        assert (target.reason, target.detail) == ("reference", label)
+
+
 def test_hits_are_exact_and_in_order():
     hits = ClauseSearch().search(CONTRACT, "When must we pay the fees?", limit=None)
     assert [h.score for h in hits] == sorted((h.score for h in hits), reverse=True)

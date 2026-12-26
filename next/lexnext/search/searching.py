@@ -18,6 +18,7 @@ from .pieces import Links, Piece, cut, link, place
 from .words import WordIndex, legal_words, terms
 
 type Reason = Literal["words", "model", "definition", "reference", "nearby"]
+type _Incoming = dict[tuple[int, Reason], list[tuple[int, str]]]
 
 _LEGAL: Final = 0.3
 _WIDE_CLAUSE: Final = 40
@@ -78,7 +79,8 @@ class _Key:
 @dataclass(frozen=True, slots=True)
 class _Indexed:
     pieces: tuple[Piece, ...]
-    links: Links
+    groups: tuple[tuple[int, ...], ...]
+    incoming: _Incoming
     passages: tuple[str, ...]
     words: WordIndex
 
@@ -132,7 +134,7 @@ class ClauseSearch:
         scores, reasons = self._score(known, question)
         hits: list[Hit] = []
         used = 0
-        for index in sorted(range(len(scores)), key=lambda i: (-scores[i], i)):
+        for index in sorted(range(len(scores)), key=scores.__getitem__, reverse=True):
             if scores[index] <= 0 or (limit is not None and len(hits) >= limit):
                 break
             piece = known.pieces[index]
@@ -154,9 +156,11 @@ class ClauseSearch:
         scores, _ = self._score(known, query)
         first = 0
         order = sorted(range(len(spans)), key=lambda i: spans[i].start)
-        found: dict[int, float] = {}
+        found = [0.0] * len(spans)
         for number in order:
             span = spans[number]
+            if not span:
+                continue
             while first < len(known.pieces) and known.pieces[first].span.end <= span.start:
                 first += 1
             best = 0.0
@@ -164,11 +168,13 @@ class ClauseSearch:
                 piece = known.pieces[index].span
                 if piece.start >= span.end:
                     break
+                if scores[index] <= best:
+                    continue
                 shared = min(piece.end, span.end) - max(piece.start, span.start)
-                smaller = min(len(piece), len(span)) or 1
-                best = max(best, scores[index] * min(1.0, shared / smaller))
+                smaller = min(len(piece), len(span))
+                best = max(best, scores[index] * (shared / smaller))
             found[number] = best
-        return [found[number] for number in range(len(spans))]
+        return found
 
     def _index(self, source: str | Document) -> _Indexed:
         # Blocks affect the outline, emphasis can turn a phrase into a definition.
@@ -197,7 +203,7 @@ class ClauseSearch:
         scores, reasons = _spread(known, base, _BY_WORDS)
         if self._ranker is None or not base:
             return scores, reasons
-        chosen = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[: self._most]
+        chosen = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)[: self._most]
         read = self._ranker.scores(question, [known.passages[i] for i in chosen])
         if len(read) != len(chosen):
             raise ValueError("the ranker must return one score for each passage")
@@ -232,11 +238,27 @@ def _squash(value: float) -> float:
 def _index(text: str, analysis: Analysis) -> _Indexed:
     spans = cut(text, analysis)
     pieces = tuple(place(text, analysis, spans))
+    by_clause: dict[str, list[int]] = {}
+    for index, piece in enumerate(pieces):
+        if piece.top is not None:
+            by_clause.setdefault(piece.top, []).append(index)
+    groups = tuple(tuple(group) for group in by_clause.values() if len(group) < _WIDE_CLAUSE)
     passages = tuple(
         (f"{p.path}\n" if p.path else "") + " ".join(text[p.span.start : p.span.end].split())
         for p in pieces
     )
-    return _Indexed(pieces, link(analysis, spans), passages, WordIndex(passages))
+    return _Indexed(pieces, groups, _incoming(link(analysis, spans)), passages, WordIndex(passages))
+
+
+def _incoming(links: Links) -> _Incoming:
+    """Group the clauses that can lift a hit. Keep the first link in case of a tie."""
+    incoming: _Incoming = {}
+    for source, target, term in links.definitions:
+        incoming.setdefault((target, "definition"), []).append((source, term))
+    for source, target, label in links.references:
+        incoming.setdefault((target, "reference"), []).append((source, label))
+        incoming.setdefault((source, "reference"), []).append((target, label))
+    return incoming
 
 
 def _scaled(values: Sequence[float]) -> list[float]:
@@ -250,43 +272,31 @@ def _spread(
     """Let good clauses lift what stands beside them and what they lean on."""
     count = len(base)
     scores = list(base)
-    best: list[tuple[float, Reason, str]] = [(value, own, "") for value in base]
+    best = list(base)
+    reasons: list[tuple[Reason, str]] = [(own, "")] * count
 
     def lift(index: int, by: float, reason: Reason, detail: str = "") -> None:
         scores[index] += by
-        if by > best[index][0]:
-            best[index] = (by, reason, detail)
+        if by > best[index]:
+            best[index] = by
+            reasons[index] = (reason, detail)
 
-    groups: dict[str, list[int]] = {}
-    for index, piece in enumerate(known.pieces):
-        if piece.top is not None:
-            groups.setdefault(piece.top, []).append(index)
-    for members in groups.values():
-        if len(members) < _WIDE_CLAUSE:
-            top = max(base[i] for i in members)
+    for members in known.groups:
+        top = max(map(base.__getitem__, members))
+        if top:
             for index in members:
                 lift(index, weights.clause * top, "nearby")
     for index in range(count):
         beside = max(base[index - 1] if index else 0.0, base[index + 1] if index + 1 < count else 0)
-        lift(index, weights.beside * beside, "nearby")
+        if beside:
+            lift(index, weights.beside * beside, "nearby")
 
-    brought: dict[tuple[int, Reason], tuple[float, str]] = {}
-    for source, target, term in known.links.definitions:
-        _keep_best(brought, (target, "definition"), base[source], term)
-    for source, target, label in known.links.references:
-        _keep_best(brought, (target, "reference"), base[source], label)
-        _keep_best(brought, (source, "reference"), base[target], label)
-    for (index, reason), (value, detail) in brought.items():
-        weight = weights.definition if reason == "definition" else weights.reference
-        lift(index, weight * value, reason, detail)
-    return scores, [(reason, detail) for _, reason, detail in best]
-
-
-def _keep_best(
-    into: dict[tuple[int, Reason], tuple[float, str]],
-    key: tuple[int, Reason],
-    value: float,
-    detail: str,
-) -> None:
-    if value > into.get(key, (0.0, ""))[0]:
-        into[key] = (value, detail)
+    for (index, reason), links in known.incoming.items():
+        value, detail = 0.0, ""
+        for source, name in links:
+            if base[source] > value:
+                value, detail = base[source], name
+        if value:
+            weight = weights.definition if reason == "definition" else weights.reference
+            lift(index, weight * value, reason, detail)
+    return scores, reasons
