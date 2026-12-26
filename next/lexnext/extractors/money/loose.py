@@ -23,6 +23,7 @@ from .layout import (
     SENTENCE,
     UNIT,
     Cell,
+    Figure,
     heading_unit,
     scale_of,
 )
@@ -106,12 +107,8 @@ def _stacked(run: list[_Line], only: Currency | None) -> Iterator[tuple[int, int
             if not found:
                 continue
             start = run[place].start
-            if heading and not found["sign"]:
-                cells.append(_cell(start, found, *heading))
-            elif found["sign"] and heading and heading[1]:
-                sign, end = start + found.start("sign"), start + found.end("number")
-                code = CODES.get(found["sign"].lower())
-                cells.append(Cell(sign, end, None, code, heading[1]))
+            if heading and (cell := Figure.read(start, found).cell(*heading)):
+                cells.append(cell)
         i = body + size * rows
         yield run[first].start, run[i - 1].start + len(run[i - 1].text), cells
 
@@ -150,11 +147,10 @@ def _captioned(
             row = range(place + 1, place + size + 1)
             if any(figures[k] is None and not _DASH.match(run[k].text) for k in row):
                 break
-            cells += [
-                _cell(run[k].start, found, code, scale)
-                for k in row
-                if (found := figures[k]) and not found["sign"]
-            ]
+            for k in row:
+                found = figures[k]
+                if found and (cell := Figure.read(run[k].start, found).cell(code, scale)):
+                    cells.append(cell)
             place += size + 1
         if place >= body + 2 * (size + 1):
             return place, cells
@@ -237,13 +233,6 @@ def _rows(
             break
         rows += 1
     return rows
-
-
-def _cell(start: int, found: re.Match[str], code: str | None, scale: int) -> Cell:
-    value = Decimal(found["number"].replace(",", ""))
-    return Cell(
-        start + found.start("number"), start + found.end("number"), value.scaleb(scale), code, scale
-    )
 
 
 # --------------------------------------------------------------------------- figures on one line

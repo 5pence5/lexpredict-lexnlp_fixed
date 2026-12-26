@@ -23,6 +23,8 @@ Since version 1.12.0 the reader keeps an attached minus or the word `negative` i
 
 In `$5-$10` the hyphen separates the endpoints. In `- $5` a separated hyphen can be a list marker. Parentheses around an amount in a sentence do not change its sign. Check ambiguous punctuation, especially in scanned tables.
 
+In a recognised money or percentage column, parentheses enclosing a complete figure are read as accounting negatives. For example, `($1,234)` under `Amount (CAD)` is CAD −1,234. The heading settles an ambiguous `$`. An explicit `USD` beside a figure still names US dollars. Check the table legend when parentheses stand for a different convention.
+
 Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$1 000.00`. A tab or line break between groups ends the amount. A nearby count such as the 500 shares in `$5 500 shares` stays separate.
 
 ## What a term holds
@@ -40,6 +42,7 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 | `words_and_figures_differ`, `currencies_differ` | The document contradicts itself. The first reading is used, and the other is in `alternatives` |
 | `point_read_as_thousands` | "€1.500" was read as 1,500 |
 | `minus_sign_before` | A sign or the word "negative" was read. The value already includes the sign |
+| `accounting_parentheses` | The figure in a table is enclosed in parentheses. Its value has been read as negative |
 | `scale_from_heading` | "In thousands" or "£m" stands over the table, not beside the figure |
 | `irregular_digit_grouping` | Commas or points in odd places, such as "$80.000.00" |
 | `part_not_read`, `too_deeply_nested` | The formula leaves something out |

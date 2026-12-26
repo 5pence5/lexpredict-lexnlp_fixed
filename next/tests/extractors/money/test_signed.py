@@ -48,6 +48,8 @@ def test_negative_amount_keeps_the_sign_in_every_reading(phrase: str, value: str
         ("-$5--$3", "-5", "-3"),
         ("from -5% to -3%", "-0.05", "-0.03"),
         ("between −5 and −2 percent", "-0.05", "-0.02"),
+        ("from 5\nto 8 percent", "0.05", "0.08"),
+        ("between -1\nand 1 percent", "-0.01", "0.01"),
         ("-5%–-2%", "-0.05", "-0.02"),
         ("between -25 and 5 bps", "-0.0025", "0.0005"),
         ("-1.5 to -1 million dollars", "-1500000", "-1000000"),
@@ -112,3 +114,115 @@ def test_signs_reach_the_engine_with_or_without_terms() -> None:
         assert alternative.amount == -500
     assert rate.text == "negative 1%"
     assert rate.value == PercentValue(Decimal("-1"))
+
+
+@pytest.mark.parametrize("separator", ["\t", " | "])
+@pytest.mark.parametrize(
+    ("printed", "value"),
+    [
+        ("(1,234)", "-1234"),
+        ("($1,234)", "-1234"),
+        ("$ (1,234)", "-1234"),
+        ("(5)", "-5"),
+        ("−1,234", "-1234"),
+        ("-1 234,56", "-1234.56"),
+        ("(1.234,56)", "-1234.56"),
+        ("(1\u202f234,56)", "-1234.56"),
+        ("($ 1 234.56)", "-1234.56"),
+        ("12 345 678", "12345678"),
+        ("$-500", "-500"),
+    ],
+)
+def test_signed_table_cell_keeps_its_span_and_header(
+    separator: str, printed: str, value: str
+) -> None:
+    text = ("Item|Quantity|Amount (CAD)\nReturn|(75)|" + printed + "*\nSales|80|$2,000").replace(
+        "|", separator
+    )
+    found = analyse(text)
+    first, second = found.mentions
+    assert text[first.start : first.end] == printed
+    assert first.quantity == money(Decimal(value), "CAD")
+    assert first.currency_basis == "table"
+    assert not first.alternatives
+    if "(" in printed:
+        assert first.issues == ("accounting_parentheses",)
+    elif first.quantity.value < 0:
+        assert first.issues == ("minus_sign_before",)
+    assert second.quantity == money(2000, "CAD")
+    assert [t.term.evaluate() for t in found.terms] == [first.quantity, second.quantity]
+
+
+def test_mixed_columns_and_an_explicit_currency() -> None:
+    text = "Item | Amount (CAD) | Change (%)\nA | (€1 234,56) | (2.5%)\nB | $250 | -1.25"
+    a, b, c, d = analyse(text).mentions
+    assert a.quantity == money("-1234.56", "EUR")
+    assert a.currency_basis == "stated"
+    assert b.quantity is not None
+    assert b.quantity.percent == Decimal("-2.5")
+    assert c.quantity == money(250, "CAD")
+    assert d.quantity is not None
+    assert d.quantity.percent == Decimal("-1.25")
+
+
+def test_a_tab_separates_a_count_from_a_negative_price_and_rate() -> None:
+    text = (
+        "Item\tQuantity\tAmount (CAD thousands)\tChange (%)\n"
+        "M\t25\t-$720.84\t-2.74%\n"
+        "K\t12\t(55.25)\t−18.78%\n"
+        "B\t1000\t34.90\t(1.43%)"
+    )
+    found = analyse(text)
+    assert [text[m.start : m.end] for m in found.mentions] == [
+        "-$720.84",
+        "-2.74%",
+        "(55.25)",
+        "−18.78%",
+        "34.90",
+        "(1.43%)",
+    ]
+    assert [t.term.evaluate().value for t in found.terms] == [
+        -720840,
+        Decimal("-0.0274"),
+        -55250,
+        Decimal("-0.1878"),
+        34900,
+        Decimal("-0.0143"),
+    ]
+    assert all(m.range_end is None for m in found.mentions)
+
+
+def test_a_negative_figure_printed_in_full_does_not_borrow_another_million() -> None:
+    text = "Item | Amount ($m)\nA | ($1,000,000)\nB | -2,000,000\nC | ($12.5)\nD | $-1.25"
+    found = analyse(text)
+    assert [m.quantity.value for m in found.mentions if m.quantity] == [
+        -1_000_000,
+        -2_000_000,
+        -12_500_000,
+        -1_250_000,
+    ]
+    assert ["scale_from_heading" in m.issues for m in found.mentions] == [False, False, True, True]
+
+
+def test_a_point_keeps_the_same_meaning_on_both_sides_of_zero() -> None:
+    text = "Item | Balance (€)\nA | (1.250)\nB | 1.250\nC | -1.250"
+    found = analyse(text)
+    assert [m.quantity.value for m in found.mentions if m.quantity] == [-1250, 1250, -1250]
+    assert [m.alternatives[0].value for m in found.mentions] == [
+        Decimal("-1.25"),
+        Decimal("1.25"),
+        Decimal("-1.25"),
+    ]
+
+
+def test_accounting_parentheses_require_a_table() -> None:
+    text = "The minimum ($1,000)\nThe maximum ($3,000)"
+    assert [m.quantity for m in analyse(text).mentions] == [money(1000, "USD"), money(3000, "USD")]
+    for template in [
+        "Item Amount ($)\nLoss (1,000)\nProfit 2,000",
+        "Item Amount ($)\nLoss ($1,000)\nProfit $2,000",
+        "Amount ($) | (1,000) | 2,000\nCosts ($) | 200 | 300",
+        "Budget ($)\n(1,000)\n2,000\n",
+    ]:
+        found = analyse(template)
+        assert [m.quantity for m in found.mentions[:2]] == [money(-1000, "USD"), money(2000, "USD")]

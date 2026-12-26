@@ -6,6 +6,8 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal
 
+from .digits import read_digits
+
 __all__ = [
     "CODES",
     "FIGURE",
@@ -16,8 +18,11 @@ __all__ = [
     "PRICED",
     "SCALE_WORDS",
     "SENTENCE",
+    "SPACED",
     "UNIT",
     "Cell",
+    "Figure",
+    "figure_pattern",
     "heading_unit",
     "scale_of",
 ]
@@ -35,7 +40,11 @@ CODES |= {
 }
 UNIT = r"US\$|C\$|A\$|HK\$|S\$|[$£€¥₹]|\b(?:USD|GBP|EUR|JPY|CAD|AUD|CHF|RMB|INR)\b"
 _WORDS = r"\b(?:dollars|pounds|euros?)\b"
-NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+"
+NUMBER = (
+    r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:\.\d{3})+,\d{1,2}"
+    r"|\d+(?:\.\d+|,\d{1,2})?|\.\d+"
+)
+SPACED = r"\d{1,3}(?:[ \u00a0\u2007\u2009\u202f]\d{3})+(?:[.,]\d{1,2})?"
 _SCALE = {"thousand": 3, "million": 6, "billion": 9}
 _NOUGHTS = r"['\u2019]?000s?\b"  # "£'000"
 _SHORT_SCALE = rf"(?:{_NOUGHTS}|(?:thousand|million|billion)s?\b|mm?\b|k\b)"
@@ -60,8 +69,19 @@ NOT_MONEY = re.compile(
     r"volume|sq|square|feet|weight|headcount|item)\b|%|#",
     re.IGNORECASE,
 )
+
+
+def figure_pattern(body: str) -> str:
+    """Match one figure with optional currency, sign and balanced accounting parentheses."""
+    return (
+        r"(?:\+[ \t]*)?(?P<amount>(?P<open>\([ \t]*)?(?P<minus>[-\u2212])?"
+        rf"(?:(?P<sign>{UNIT})[ \t]*(?P<inner>\([ \t]*)?(?P<after>[-\u2212])?)?"
+        rf"{body}(?:[ \t]*(?P<percent>%))?(?(open)[ \t]*\)|(?(inner)[ \t]*\))))"
+    )
+
+
 FIGURE = re.compile(
-    rf"\(?(?P<sign>{UNIT})?[ \t]*\(?(?P<number>{NUMBER})\)?[*\u2020\u2021]*"
+    figure_pattern(rf"(?P<number>{SPACED}|{NUMBER})") + r"[*\u2020\u2021]*"
     r"(?P<rest>[ \t]*(?:$|/(?!\d)|\(|(?:per|each|a|an|p\.a\.|pcm|plus|\+)(?![^\W\d_])).*)?$",
     re.IGNORECASE,
 )
@@ -80,8 +100,8 @@ LONGEST_LINE = 400
 class Cell:
     """A figure in a table that is money because of what the table says elsewhere.
 
-    ``value`` is ``None`` when the figure already has its currency beside it and only ``scale``,
-    from "in thousands", is new.
+    ``value`` is ``None`` when the written figure already gives the amount. The heading can
+    still supply a scale or resolve a shared symbol such as "$".
     """
 
     start: int
@@ -91,6 +111,50 @@ class Cell:
     """The ISO code, or ``None`` for a bare "$"."""
     scale: int = 0
     form: str = "money"  # or "percent"
+    accounting: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Figure:
+    """The printed figure, with its sign but without any footnote mark."""
+
+    start: int
+    end: int
+    text: str
+    sign: str | None
+    minus: bool
+    accounting: bool
+    percent: bool = False
+
+    @classmethod
+    def read(cls, base: int, match: re.Match[str]) -> Figure:
+        """Turn a match within a row or a column into a figure at document offsets."""
+        return cls(
+            base + match.start("amount"),
+            base + match.end("amount"),
+            match["number"] or "-",
+            match["sign"],
+            bool(match["minus"] or match["after"]),
+            bool(match["open"] or match["inner"]),
+            bool(match["percent"]),
+        )
+
+    def cell(self, code: str | None, scale: int, form: str = "money") -> Cell | None:
+        """Use a heading only where the figure does not already say what it means."""
+        if self.text == "-" or (self.percent and (not self.accounting or form != "percent")):
+            return None
+        if self.sign and not self.accounting:
+            resolves = code and self.sign in {"$", "¥"}
+            return Cell(self.start, self.end, None, code, scale) if scale or resolves else None
+        read = read_digits("".join(self.text.split()), comma_decimal=False)
+        if not read:
+            return None
+        value = read[0]
+        if self.minus or self.accounting:
+            value = value.copy_negate()
+        if form == "percent":
+            code, scale = None, 0
+        return Cell(self.start, self.end, value.scaleb(scale), code, scale, form, self.accounting)
 
 
 def scale_of(caption: str) -> int:

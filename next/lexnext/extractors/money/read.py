@@ -28,6 +28,7 @@ from .currencies import (
     names_index,
     symbols_index,
 )
+from .digits import LONGEST_NUMBER, read_digits
 from .expr import Quantity
 from .phrases import BACK_STOPS, NAME_ENDS
 from .tables import Cell, table_cells
@@ -249,15 +250,6 @@ _DENOMINATORS = {
 _HYPHENS = frozenset("-‐‑–—")
 _ORDINAL_ENDINGS = frozenset({"st", "nd", "rd", "th"})
 
-_WESTERN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?")
-_INDIAN = re.compile(r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?")
-_CENTS_AFTER_COMMA = re.compile(r"\d{1,3}(?:,\d{3})+,\d{2}")
-_CONTINENTAL = re.compile(r"\d{1,3}(?:\.\d{3})+,\d{1,2}|\d{1,3}(?:\.\d{3}){2,}")
-_SWISS = re.compile(r"\d{1,3}(?:['’]\d{3})+(?:\.\d+)?")
-_POINT = re.compile(r"\d*\.\d+|\d+")
-_POINTS_ONLY = re.compile(r"\d{1,3}(?:\.\d{3})+\.\d{2}")
-_COMMA_DECIMAL = re.compile(r"\d+,\d{1,2}")
-
 
 @dataclass(frozen=True, slots=True)
 class _Number:
@@ -270,7 +262,6 @@ class _Number:
     alternatives: tuple[Decimal, ...] = ()
 
 
-_LONGEST_NUMBER = 40  # characters. Longer runs of digits are identifiers or damaged text.
 _DIGIT_SPACES = frozenset(" \u00a0\u2007\u2009\u202f")
 _DIGIT_GROUP = re.compile(r"\d{3}(?:[.,]\d{1,2})?")
 _COUNT_AFTER_PRICE = word_set(
@@ -278,43 +269,6 @@ _COUNT_AFTER_PRICE = word_set(
 )
 _LARGEST = Decimal(10) ** 30
 _LARGEST_X = 1000  # "1000x". Anything above is an identifier.
-
-
-def read_digits(
-    text: str, comma_decimal: bool
-) -> tuple[Decimal, tuple[Decimal, ...], tuple[str, ...]] | None:
-    """Return the value of a digit string, other readings, and anything odd about it."""
-    if len(text) > _LONGEST_NUMBER:
-        return None
-    if _POINT.fullmatch(text):
-        value = Decimal(text)
-        whole, _, tail = text.partition(".")
-        if len(tail) == 3 and whole not in {"", "0"} and len(whole) <= 3 and comma_decimal:
-            return Decimal(whole + tail), (value,), ()
-        return value, (), ()
-    if _WESTERN.fullmatch(text):
-        value = Decimal(text.replace(",", ""))
-        if comma_decimal and text.count(",") == 1 and "." not in text:
-            return value, (Decimal(text.replace(",", ".")),), ()
-        return value, (), ()
-    if _INDIAN.fullmatch(text):
-        return Decimal(text.replace(",", "")), (), ()
-    if _CONTINENTAL.fullmatch(text):
-        return Decimal(text.replace(".", "").replace(",", ".")), (), ()
-    if _SWISS.fullmatch(text):
-        return Decimal(text.replace("'", "").replace("’", "")), (), ()
-    if _COMMA_DECIMAL.fullmatch(text):
-        return Decimal(text.replace(",", ".")), (), ()
-    if _POINTS_ONLY.fullmatch(text):  # "$80.000.00"
-        whole, _, cents = text.rpartition(".")
-        return Decimal(f"{whole.replace('.', '')}.{cents}"), (), ("irregular_digit_grouping",)
-    if _CENTS_AFTER_COMMA.fullmatch(text):  # "$250,000,00"
-        whole, _, cents = text.rpartition(",")
-        return Decimal(f"{whole.replace(',', '')}.{cents}"), (), ("irregular_digit_grouping",)
-    plain = text.replace(",", "")
-    if _POINT.fullmatch(plain):
-        return Decimal(plain), (), ("irregular_digit_grouping",)
-    return None
 
 
 # ------------------------------------------------------------------------------------------------
@@ -583,7 +537,7 @@ class Reader:
     def _digits(self, i: int, with_currency: bool, spaced: int) -> _Number | None:
         text, end = self.tokens[i].text, i + 1
         # Scanned contracts split groups: "$30, 000". French style uses spaces: "1 000 000".
-        if len(text) > _LONGEST_NUMBER:
+        if len(text) > LONGEST_NUMBER:
             return None
         while (
             with_currency
@@ -594,7 +548,7 @@ class Reader:
             and re.fullmatch(r"\d{3}(?:\.\d+)?", self.tokens[end + 1].text)
         ):
             group = self.tokens[end + 1].text
-            if len(text) + 1 + len(group) > _LONGEST_NUMBER:
+            if len(text) + 1 + len(group) > LONGEST_NUMBER:
                 return None
             text, end = f"{text},{group}", end + 2
         if with_currency and text.isdecimal() and end == i + 1:
@@ -614,7 +568,7 @@ class Reader:
             and self.tokens[end + 1].text.isdecimal()
         ):
             denominator = self.tokens[end + 1].text
-            if len(denominator) > _LONGEST_NUMBER:
+            if len(denominator) > LONGEST_NUMBER:
                 return None
             below = Decimal(denominator)
             years = 1900 <= value <= 2100 and below == value + 1
@@ -648,7 +602,7 @@ class Reader:
         end = i + 1
         while (
             end < len(self.tokens)
-            and len(joined) <= _LONGEST_NUMBER
+            and len(joined) <= LONGEST_NUMBER
             and self.text[self.tokens[end - 1].end : self.tokens[end].start] in _DIGIT_SPACES
             and _DIGIT_GROUP.fullmatch(self.tokens[end].text)
         ):
@@ -695,8 +649,8 @@ class Reader:
         ):
             top, below = self.tokens[i].text, self.tokens[i + 2].text
             if (
-                len(top) <= _LONGEST_NUMBER
-                and len(below) <= _LONGEST_NUMBER
+                len(top) <= LONGEST_NUMBER
+                and len(below) <= LONGEST_NUMBER
                 and top.isdecimal()
                 and below.isdecimal()
             ):
@@ -899,7 +853,7 @@ class Reader:
             if before.low in _HYPHENS and i > 1:
                 return self.tokens[i - 2].kind == "num" or self.low(i - 2) == "%"
             return before.low in {"(", "[", ":", ",", "=", "<", ">", "≤", "≥", "+", "×", "|"}
-        if "\n" in self.text[before.end : sign.start]:
+        if self._cell_break(i):
             return True
         if before.kind == "word":
             # Leave subtraction from a named input such as EBITDA or SOFR to the formula grammar.
@@ -986,7 +940,7 @@ class Reader:
         texts = [t.text for t in self.tokens[first:last] if t.kind == "num"]
         if len(texts) != 1 or not re.fullmatch(r"[1-9]\d{0,2}\.\d{3}", texts[0]):
             return n
-        if n.value != Decimal(texts[0]):
+        if n.value.copy_abs() != Decimal(texts[0]):
             return n
         return replace(
             n,
@@ -1109,7 +1063,7 @@ class Reader:
             if self.low(k + 1) != letter:
                 break
             digits = self.tokens[k].text
-            if len(digits) > _LONGEST_NUMBER or not digits.isdecimal():
+            if len(digits) > LONGEST_NUMBER or not digits.isdecimal():
                 break
             figure = int(digits)
             if figure >= most:
@@ -1138,7 +1092,11 @@ class Reader:
         end = i + 1 if number is None else number.end
         first_end = end
         # "five hundred (500) dollars"
-        inner = self.bracketed_number(end)
+        inner = (
+            self.bracketed_number(end)
+            if self.low(end) == "(" and (not self._cell_break(end) or (number and number.words))
+            else None
+        )
         issues: tuple[str, ...] = ()
         if inner is not None:
             second, end = inner
@@ -1522,13 +1480,13 @@ class Reader:
                 near = upcoming
                 upcoming = next(written, None)
             if near and near.end > cell.start:
-                if (
-                    cell.value is None
-                    and near.form == "money"
-                    and near.quantity
-                    and not _in_full(near.quantity.value, cell.scale)
-                ):
-                    near = _rescaled(near, cell.scale)
+                if cell.accounting and cell.start <= near.start and near.end <= cell.end:
+                    # A complete cell such as "($100)" supplies a sign that prose lacks.
+                    near = self._from_table(cell) or near
+                elif cell.value is None and near.form == "money" and near.quantity:
+                    if cell.scale and not _in_full(near.quantity.value, cell.scale):
+                        near = _rescaled(near, cell.scale)
+                    near = _column_currency(near, cell.code)
             elif own := self._from_table(cell):
                 if near:
                     yield near
@@ -1549,15 +1507,23 @@ class Reader:
             return None
         if self.tokens[last - 1].end != cell.end:
             return None
-        if cell.form == "percent":
-            return self._make(first, last, "percent", _Number(cell.value, last))
-        currency = (
-            _Currency(cell.code, last, "table")
-            if cell.code
-            else replace(self._settle("$", last), basis="table")
-        )
-        issues = ("scale_from_heading",) if cell.scale else ()
-        return self._make(first, last, "money", _Number(cell.value, last), currency, issues)
+        issues: tuple[str, ...] = ("scale_from_heading",) if cell.scale else ()
+        if cell.accounting:
+            issues = (*issues, "accounting_parentheses")
+        elif cell.value.is_signed():
+            issues = (*issues, "minus_sign_before")
+        currency = None
+        if cell.form == "money":
+            if cell.accounting:
+                currency = self.currency_at(first + (self.low(first) == "("), before_number=True)
+            if currency is None:
+                currency = (
+                    _Currency(cell.code, last, "table")
+                    if cell.code
+                    else replace(self._settle("$", last), basis="table")
+                )
+        found = self._make(first, last, cell.form, _Number(cell.value, last), currency, issues)
+        return _column_currency(found, cell.code)
 
     def _written(self) -> Iterator[Mention]:
         """Return the quantities that say what they are beside the number."""
@@ -1625,6 +1591,7 @@ class Reader:
         if (
             j >= len(self.tokens)
             or not self._same_sentence(i, j)
+            or (joiner in _HYPHENS and (self._cell_break(end) or self._cell_break(j)))
             or (low and low.form in {"multiple", "ratio"})
         ):
             return None
@@ -1719,6 +1686,29 @@ class Reader:
 def _ratio(text: str) -> Decimal:
     top, below = text.split("/")
     return Decimal(top) / Decimal(below)
+
+
+def _column_currency(mention: Mention, code: str | None) -> Mention:
+    """Let an explicit column unit settle an ambiguous sign, as in "$5" under "Price (CAD)"."""
+    if (
+        not code
+        or not mention.quantity
+        or mention.currency_basis not in {"assumed", "country", "law"}
+    ):
+        return mention
+    if mention.currency != code and not any(q.currency == code for q in mention.alternatives):
+        return mention
+    return replace(
+        mention,
+        currency=code,
+        currency_basis="table",
+        quantity=replace(mention.quantity, currency=code),
+        alternatives=tuple(
+            replace(q, currency=code)
+            for q in mention.alternatives
+            if q.currency == mention.currency
+        ),
+    )
 
 
 def _in_full(printed: Decimal, scale: int) -> bool:
