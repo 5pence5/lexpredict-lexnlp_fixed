@@ -110,6 +110,7 @@ _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("window", "window"),
     ("several events", "choice"),
     ("alternative end", "choice"),
+    ("alternative lengths", "choice"),
     ("more than once", "conflict"),
     ("more than one end", "conflict"),
     ("check both limits", "conflict"),
@@ -503,6 +504,8 @@ class _Resolver:
             meaning = "earliest"
         end = max(quantity.end, link.trigger[1]) if link.trigger else quantity.end
         blank = TimelineEntry(quantity.limit_start, end, trigger, meaning, None)
+        if link.rule == "alternative-periods":
+            return [replace(blank, missing="the text gives alternative lengths for the period")]
         if quantity.unresolved_from is not None:
             return [
                 replace(

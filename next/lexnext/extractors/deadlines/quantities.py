@@ -96,6 +96,7 @@ _ORDINAL: Final = (
 _DIGITS: Final = r"\d{1,3}(?:,\d{3})+(?!\d)|\d{1,5}(?:\.\d{1,2})?"
 # "[insert number] years" and "[XX days, agreed with the authority]" are blanks in a template.
 _BLANK: Final = (
+    r"\[\s*(?:tb[acd]|to\s+be\s+(?:agreed|confirmed|determined))\s*\]|(?-i:\bTB[ACD]\b)|"
     r"\[\s*(?:insert|enter|fill|specify|state|number|no\.|xx+)[^\[\]\n]{0,40}\]|(?-i:(?<!\w)X{2,3})(?!\w)|"
     r"\[[\s*_●•·.X-]{0,12}\]|\*{2,6}|_{2,40}|●|[….]{4,60}|…{1,60}"
 )
@@ -141,7 +142,7 @@ _NEXT: Final = (
 QUANTITY: Final = re.compile(
     r"(?=[\dtsfenohax(*.\[_●…½])"  # the first characters possible, which is quick to check
     rf"(?:(?<![\w$£€.,/%-])|(?<=\b[Ww]ithin))(?:"
-    rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
+    rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?P<join>to|or|-|\u2013|and|through)\s{{0,3}})?"
     rf"(?P<count>{COUNT}{RESTATED}|\(\s*\d{{1,3}}\s*\)|half\s+an?|an?)"
     rf"|(?P<nth>{NTH}|{_NEXT}))"
     rf"(?:\s+or\s+(?P<open>more|longer|less|fewer))?(?:[\s-]{{0,4}}|\s{{5,30}}){_QUALIFIER}{_UNIT}",
@@ -290,7 +291,11 @@ def find_quantities(text: str) -> list[Quantity]:
         if (
             match["low"]
             and written == match["count"]
-            and (low is None or count is None or (low >= count and not between))
+            and (
+                low is None
+                or count is None
+                or (low >= count and not between and match["join"].lower() != "or")
+            )
         ):
             # "10 and 5 days" is not a range: keep the amount next to the unit.
             start, low = match.start("count"), None

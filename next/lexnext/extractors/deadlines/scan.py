@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left
 from dataclasses import dataclass, replace
+from decimal import Decimal
 from operator import attrgetter
 from typing import Final, Literal
 
@@ -110,7 +111,7 @@ _NOTICE_OF_EVENT: Final = re.compile(
 
 _MAX: Final = (
     r"within|in(?!\s+the\b)|no\s+later\s+than|not\s+(?:be\s+)?later\s+than|no\s+more\s+than|not\s+more\s+than|not\s+(?:to\s+)?exceed(?:ing)?|"
-    r"(?:up|out)\s+to|less\s+than|fewer\s+than|under|on\s+or\s+(?:before|prior\s+to)(?:\s+(?:the|that))?|by(?:\s+the)?|not\s+longer\s+than|"
+    r"(?:up|out)\s+to|at\s+most|less\s+than|fewer\s+than|under|on\s+or\s+(?:before|prior\s+to)(?:\s+(?:the|that))?|by(?:\s+the)?|not\s+longer\s+than|"
     r"no\s+longer\s+than|no\s+greater\s+than|not\s+greater\s+than|maximum\s+of|prior\s+to\s+the\s+expir(?:ation|y)\s+of|later\s+than"
 )
 _MIN: Final = (
@@ -136,14 +137,20 @@ _EXCLUSIVE: Final = re.compile(
     r"(?:more|greater|longer|less|fewer|earlier|later|sooner)\s+than\b", re.IGNORECASE
 )
 _STRICT_LENGTH: Final = re.compile(
-    r"\b(?:(?P<lower>more|greater|longer)|less|fewer)\s+than\s+$", re.IGNORECASE
+    r"\b(?:(?P<lower>(?:more|greater|longer)\s+than|in\s+excess\s+of)|(?:less|fewer)\s+than|under)\s+$",
+    re.IGNORECASE,
+)
+_STRICT_DATE: Final = re.compile(
+    r"\b(?:(?P<negative>no|not(?:\s+be)?)\s+)?(?P<which>earlier|sooner|later)\s+than\s+$",
+    re.IGNORECASE,
 )
 _NEGATED: Final = re.compile(
     r"\b(?:in\s+no\s+(?:event|case)|not|never|cannot|no\s+\w+)\b(?!.*\b(?:if|unless|where|when|until|provided)\b)[^.;]*$",
     re.IGNORECASE | re.DOTALL,
 )
 _FLIPS: Final = re.compile(
-    r"(?P<over>more|greater|longer|in\s+excess|exceed)|(?P<under>less|fewer)\s+than", re.IGNORECASE
+    r"(?P<over>more|greater|longer|in\s+excess|exceed)|(?P<under>(?:less|fewer)\s+than|under\b)",
+    re.IGNORECASE,
 )
 _CLOCK: Final = (
     r"(?:(?:\d{1,2}(?:[:.]\d\d)?\s*(?:[ap]\.?\s?m\b\.?|noon|midnight)|\d{1,2}[:.]\d\d|noon|midnight|"
@@ -960,19 +967,70 @@ def _with_bounds(text: str, item: PeriodItem, dates: list[DateMention]) -> Perio
     return replace(item, link=replace(link, trigger=(start, first.end), bounds=(first, last)))
 
 
-def _strict_length(text: str, quantity: Quantity, link: Link | None) -> Quantity:
+def _strict_length(text: str, quantity: Quantity, link: Link | None) -> PeriodItem:
     """Exclude the limit for “more than”, unless negated as in “not more than”."""
     if not link or quantity.low is not None or link.limit not in ("min", "max"):
-        return quantity
-    strict = _STRICT_LENGTH.search(text, max(0, quantity.start - 36), quantity.start)
+        return PeriodItem(quantity, link)
+    start = max(0, quantity.start - 36)
+    if dated := _STRICT_DATE.search(text, start, quantity.start):
+        if not dated["negative"] and not _NEGATED.search(text, max(0, start - 60), dated.start()):
+            lower = _lower_bound(dated[0], before=link.relation in ("before", "notice"))
+            link = replace(link, limit="min" if lower else "max")
+            quantity = replace(
+                quantity, lower_open=lower, upper_open=not lower, qualifier=dated.start()
+            )
+        return PeriodItem(quantity, link)
+    strict = _STRICT_LENGTH.search(text, start, quantity.start)
     if strict and bool(strict["lower"]) == (link.limit == "min"):
-        return replace(
+        quantity = replace(
             quantity,
             lower_open=link.limit == "min",
             upper_open=link.limit == "max",
             qualifier=strict.start(),
         )
-    return quantity
+    return PeriodItem(quantity, link)
+
+
+_OR: Final = re.compile(r"\bor\b", re.IGNORECASE)
+_OR_GAP: Final = re.compile(
+    r"(?:\s*,)?\s+or(?:\s+alternatively|,\s*[^.;,]{1,50},)?\s+(?:within\s+)?", re.IGNORECASE
+)
+_CHOICE_LEAD: Final = re.compile(r"\b(?:within|either)\s+$", re.IGNORECASE)
+
+
+def _alternatives(text: str, items: list[PeriodItem]) -> None:
+    """Keep the choice in '30 or 60 days' distinct from '30 to 60 days'."""
+    for i, item in enumerate(items):
+        q = item.quantity
+        link = item.link
+        previous = items[i - 1] if i else None
+        if q.low is not None and q.count is not None and _OR.search(text, q.start, q.end):
+            prefix = _LISTED.search(text, max(0, q.start - 60), q.start)
+            choices: tuple[Decimal, ...] = (q.low, q.count)
+            start = q.start
+            if prefix:
+                start = prefix.start()
+                if not _CHOICE_LEAD.search(text, max(0, start - 30), start):
+                    continue  # preserve explicit reporting milestones in a numbered list
+                more = (read_count(m[0])[0] for m in _LISTED_ONE.finditer(text, *prefix.span()))
+                choices = (*(number for number in more if number is not None), *choices)
+            q = replace(
+                q, start=start, low=None, count=None, choices=choices, unresolved_from=start
+            )
+        elif (
+            previous
+            and (not previous.link or not previous.link.trigger)
+            and q.start - previous.quantity.end <= 120
+            and _OR_GAP.fullmatch(text, previous.quantity.end, q.start)
+        ):
+            items[i - 1] = replace(previous, link=None)
+            q = replace(q, unresolved_from=previous.quantity.limit_start)
+            link = link or previous.link
+        else:
+            continue
+        if link:
+            link = replace(link, limit="range", rule="alternative-periods")
+        items[i] = PeriodItem(q, link)
 
 
 def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
@@ -1033,7 +1091,8 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
         if link is None and quantity.ordinal and _OF_NEXT.match(text, quantity.end):
             dropped.add(quantity.start)
             continue  # "the first day of the month in which"
-        periods.append(PeriodItem(_strict_length(text, quantity, link), link))
+        periods.append(_strict_length(text, quantity, link))
+    _alternatives(text, periods)
     periods = [part for item in periods for part in _listed(text, item)]
     periods = sorted([*periods, *_anniversaries(text)], key=lambda p: p.quantity.start)
     if len(dates) >= 2:

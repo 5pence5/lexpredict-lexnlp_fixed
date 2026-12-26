@@ -7,6 +7,7 @@ from decimal import Inexact, Rounded, localcontext
 import pytest
 
 from lexnext import DurationValue, RangeValue, extract
+from lexnext.extractors.deadlines.plugin import DeadlineRule
 from lexnext.extractors.deadlines.timeline import timeline
 
 
@@ -162,3 +163,79 @@ def test_delivery_before_a_date_is_a_deadline_even_with_a_definite_article() -> 
     assert not result.of_kind("period.lookback")
     (deadline,) = result.of_kind("deadline")
     assert dict(deadline.attributes)["clear_days"] is True
+
+
+@pytest.mark.parametrize(
+    ("words", "meaning", "due"),
+    [
+        ("earlier than 30 days before", "latest", date(2028, 11, 30)),
+        ("no earlier than 30 days before", "earliest", date(2028, 12, 1)),
+        ("later than 30 days before", "earliest", date(2028, 12, 2)),
+        ("no later than 30 days before", "latest", date(2028, 12, 1)),
+        ("earlier than 30 days after", "latest", date(2029, 1, 29)),
+        ("later than 30 days after", "earliest", date(2029, 1, 31)),
+        ("not later than 30 days after", "latest", date(2029, 1, 30)),
+        ("at most 30 days before", "earliest", date(2028, 12, 1)),
+        ("at most 30 days after", "latest", date(2029, 1, 30)),
+        ("under 30 days after", "latest", date(2029, 1, 29)),
+        ("in excess of 30 days after", "earliest", date(2029, 1, 31)),
+    ],
+)
+def test_distinguish_a_limit_on_the_date_from_one_on_the_distance(
+    words: str, meaning: str, due: date
+) -> None:
+    (entry,) = timeline(f"Seller shall deliver the goods {words} December 31, 2028.")
+    assert entry.meaning == meaning
+    assert entry.due
+    assert entry.due.date == due
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "30 or 60 days",
+        "sixty or thirty days",
+        "either 30, 60 or 90 days",
+        "30 days or 60 days",
+        "30 days, or within 60 days",
+        "30 days or, if rejected, 60 days",
+        "one month or 45 days",
+    ],
+)
+def test_a_choice_of_lengths_does_not_create_an_enforceable_window(words: str) -> None:
+    text = f"Buyer must respond within {words} after December 31, 2028."
+    (entry,) = timeline(text)
+    assert entry.due is None
+    assert entry.missing_code == "choice"
+    assert " or" in text[entry.start : entry.end]
+    (deadline,) = extract(text, locale="en", kinds={"deadline"}).of_kind("deadline")
+    assert " or" in deadline.text
+    assert isinstance(deadline.value, DeadlineRule)
+    assert deadline.value.offset is None
+
+
+def test_the_duration_lists_both_alternatives_in_source_order() -> None:
+    text = "Pay within either sixty or thirty business days after delivery."
+    (duration,) = extract(text, locale="en", kinds={"duration"}).of_kind("duration")
+    assert duration.value is None
+    assert duration.attribute("choices") == "60, 30"
+    assert duration.text == "sixty or thirty business days"
+
+
+def test_two_independent_events_keep_their_own_durations() -> None:
+    text = "Pay within 30 days after delivery, or 5 days after receipt, whichever is sooner."
+    result = extract(text, locale="en", kinds={"deadline"})
+    deadlines = [e.value for e in result if isinstance(e.value, DeadlineRule)]
+    assert [d.offset.count for d in deadlines if d.offset] == [30, 5]
+
+
+@pytest.mark.parametrize("blank", ["[TBD]", "[TBC]", "TBA", "[to be determined]", "[to be agreed]"])
+def test_unfilled_period_does_not_turn_its_trigger_into_a_deadline(blank: str) -> None:
+    text = f"The Supplier shall deliver the goods within {blank} days after December 31, 2028."
+    (entry,) = timeline(text)
+    assert entry.missing_code == "blank"
+    assert entry.due is None
+    (deadline,) = extract(text, locale="en", kinds={"deadline"}).of_kind("deadline")
+    assert blank in deadline.text
+    assert isinstance(deadline.value, DeadlineRule)
+    assert deadline.value.offset is None
