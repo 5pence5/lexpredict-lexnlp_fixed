@@ -276,25 +276,33 @@ _WEAK_REACH: Final = 150
 _SHORT: Final = frozenset(["hour", "minute", "second"])
 
 
-def add(start: date, length: DurationValue) -> date | None:
-    """Return the day the same length later, or ``None`` when it cannot be counted."""
-    if length.business or length.count != length.count.to_integral_value():
-        if length.unit == "year" and not length.business and (length.count * 12) % 1 == 0:
-            return add(start, DurationValue(length.count * 12, "month"))
-        return None
-    count = int(length.count)
-    if count > 1200:
-        return None
-    if length.unit in ("day", "week"):
-        return start + timedelta(days=count * (7 if length.unit == "week" else 1))
-    months = {"month": 1, "quarter": 3, "year": 12}.get(length.unit)
+def _move(day: date, unit: str, count: int) -> date | None:
+    """Move by signed whole units. Clamp month ends and decline dates outside years 1 to 9999."""
+    if unit in ("day", "week"):
+        number = day.toordinal() + count * (7 if unit == "week" else 1)
+        return date.fromordinal(number) if 1 <= number <= date.max.toordinal() else None
+    months = {"month": 1, "quarter": 3, "year": 12}.get(unit)
     if months is None:
         return None
-    total = start.year * 12 + start.month - 1 + count * months
-    year, month = divmod(total, 12)
-    if year > 9999:
+    year, month = divmod(day.year * 12 + day.month - 1 + count * months, 12)
+    if not 1 <= year <= 9999:
         return None
-    return date(year, month + 1, min(start.day, calendar.monthrange(year, month + 1)[1]))
+    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
+
+
+def add(start: date, length: DurationValue) -> date | None:
+    """Return the day the same length later, or ``None`` when it cannot be counted."""
+    count = length.count
+    if length.business or not 0 <= count <= 1200:
+        return None
+    if count == count.to_integral_value():
+        return _move(start, length.unit, int(count))
+    # A finite decimal fraction of a year can represent whole months only in quarters.
+    if length.unit != "year" or not Decimal("0.25") <= count <= 100:
+        return None
+    top, bottom = count.as_integer_ratio()
+    months, part = divmod(top * 12, bottom)
+    return None if part else _move(start, "month", months)
 
 
 def whole(value: DateValue | None) -> date | None:
@@ -311,23 +319,13 @@ def _value(day: date) -> DateValue:
 def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
     """Return the last day to give notice, so that the notice is at least as long as asked."""
     day = whole(end)
-    if day is None or notice.business or notice.count != notice.count.to_integral_value():
+    count = notice.count
+    limit = 9998 if notice.unit in ("day", "week") else 1200
+    if day is None or notice.business or not 0 <= count <= limit:
         return None
-    count = int(notice.count)
-    if notice.unit in ("day", "week"):
-        return (
-            day - timedelta(days=count * (7 if notice.unit == "week" else 1))
-            if count < 9999
-            else None
-        )
-    months = {"month": 1, "quarter": 3, "year": 12}.get(notice.unit)
-    if months is None or count > 1200:
+    if count != count.to_integral_value():
         return None
-    total = day.year * 12 + day.month - 1 - count * months
-    year, month = divmod(total, 12)
-    if year < 1:
-        return None
-    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
+    return _move(day, notice.unit, -int(count))
 
 
 # "ten (10) Contract Years", which are not calendar years but last as long
@@ -790,7 +788,7 @@ def _count(
             or "the sentence names no start for the length, so the contract's own date is used"
         )
     day = whole(origin)
-    until = add(day, length) if day else None
+    until = add(day, length) if day and length.count > 0 else None
     if until is None:
         return EndFind(
             EndValue("length", length=length, start=origin), strength + 2, doubt, part=part
