@@ -86,12 +86,20 @@ class Event:
 class _Open:
     tag: str
     look: Look
-    hidden: bool
     keeps_space: bool
-    event: bool  # it has an ``end`` to write
+    displayed: bool = True
+    visible: bool | None = None
+    excluded: bool = False  # display: none here or on an ancestor
+    hidden: bool = False  # no text or layout to write
+    event: bool = False  # it has an ``end`` to write
     gap_after: bool = False
     list_type: str = ""
     number: int = 1
+
+    def inside(self, parent: _Open) -> None:
+        """Inherit visibility unless specified. An excluded parent hides all its children."""
+        self.excluded = parent.excluded or not self.displayed
+        self.hidden = self.excluded or (parent.hidden if self.visible is None else not self.visible)
 
 
 @dataclass(slots=True)
@@ -109,7 +117,7 @@ class PageParser(HTMLParser):
         self.events: list[Event] = []
         self.title = ""
         self.codes: set[str] = set()
-        self._stack = [_Open("", PLAIN, False, False, False)]
+        self._stack = [_Open("", PLAIN, False)]
         self._tables: list[_Table] = []
         self._skipping: list[str] = []
         self._in_title = False
@@ -127,16 +135,9 @@ class PageParser(HTMLParser):
             if tag in _LEFT_OUT and len(self._skipping) < MAX_DEPTH:
                 self._skipping.append(tag)
             return
-        if tag == "br":
-            self._add(Event("line"))
+        if tag in _EMPTY and tag not in {"br", "hr"}:
             return
         given = {name: value or "" for name, value in reversed(attrs)}
-        if tag in _EMPTY:
-            if tag == "hr":
-                self._close_paragraph()
-                self._add(Event("block"))
-                self._add(Event("end"))
-            return
         self._open(tag, given)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -153,16 +154,27 @@ class PageParser(HTMLParser):
             self.codes.add("html.too_deep")
             return
         top = self._stack[-1]
-        hidden = top.hidden or style.hidden or "hidden" in given
-        if style.hidden or "hidden" in given:
+        displayed = style.displayed if style.displayed is not None else "hidden" not in given
+        if not displayed or style.visible is False:
             self.codes.add("html.hidden_text")
         keeps = top.keeps_space if style.keeps_space is None else style.keeps_space
         if tag in {"pre", "listing", "xmp", "plaintext"}:
             keeps = True
         look = style.on(top.look)
-        event = self._event_of(tag, style, given)
-        gap = tag in INLINE and event is None and not hidden
-        opened = _Open(tag, look, hidden, keeps, event is not None, gap and style.gap_after)
+        opened = _Open(tag, look, keeps, displayed, style.visible)
+        opened.inside(top)
+        if tag in {"br", "hr"}:
+            if not opened.hidden:
+                if tag == "br":
+                    self._add(Event("line"), always=True)
+                elif style.block is not False:
+                    self._add(Event("block"), always=True)
+                    self._add(Event("end"), always=True)
+            return
+        event = None if opened.hidden else self._event_of(tag, style, given)
+        gap = tag in INLINE and event is None and not opened.hidden
+        opened.event = event is not None
+        opened.gap_after = gap and style.gap_after
         if gap and style.gap_before:
             self._add(Event("text", " ", top.look))
         if tag in _LISTS:
@@ -172,7 +184,7 @@ class PageParser(HTMLParser):
         if event is not None:
             self._add(event, always=True)
         self._stack.append(opened)
-        if tag == "li" and not hidden:
+        if tag == "li" and not opened.excluded:
             self._bullet(style, given)
 
     def _event_of(self, tag: str, style: Style, given: dict[str, str]) -> Event | None:
@@ -251,7 +263,8 @@ class PageParser(HTMLParser):
             return
         for entry in above:  # <p><u>one</p><p>two</u></p> underlines both
             if entry.tag in _AFTER_A_CLOSED_BLOCK and not entry.event:
-                entry.hidden, entry.keeps_space = base.hidden, base.keeps_space
+                entry.inside(self._stack[-1])
+                entry.keeps_space = base.keeps_space
                 self._stack.append(entry)
 
     def _close_inline(self, tag: str) -> None:
@@ -265,6 +278,10 @@ class PageParser(HTMLParser):
         else:
             return
         inside = self._stack[index + 1 :]
+        parent = self._stack[index - 1]
+        for later in inside:
+            later.inside(parent)
+            parent = later
         if any(e.tag not in INLINE for e in inside):
             # It ends inside a later block, as in <u><p>one</u> two</p>.
             for later in inside:

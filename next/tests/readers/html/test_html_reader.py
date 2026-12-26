@@ -132,6 +132,45 @@ def test_hidden_digits_obey_style_priority(style: str, amount: str) -> None:
     assert ("html.hidden_text" in codes(d)) == (amount == "$100")
 
 
+@pytest.mark.parametrize(
+    "hidden",
+    [
+        "<section hidden>50</section>",
+        "<div style='display: none'><b style='visibility:visible'>50</b></div>",
+        "<table hidden><tr><td>50</td></tr></table>",
+        "<article style='visibility: hidden'>50</article>",
+        "<br hidden>",
+        "<hr style='display:none'>",
+    ],
+)
+def test_hidden_layout_does_not_split_an_amount(hidden: str) -> None:
+    d = read(f"<div>Pay $1{hidden}00.</div>")
+    assert d.text == "Pay $100."
+    assert [b.kind for b in d.blocks] == ["paragraph"]
+    assert codes(d) == ["html.hidden_text"]
+
+
+def test_a_visible_child_can_override_visibility_but_not_display_none() -> None:
+    child = '<b style="visibility:visible">not </b>'
+    outer = f'<div style="visibility:hidden">draft {child} terms</div>'
+    omitted = f'<div style="display:none">{child}</div>'
+    d = read(f"<div>The Buyer shall {outer}{omitted}pay.</div>")
+    assert d.text == "The Buyer shall not pay."
+    assert marked(d, "emphasis.bold") == ["not"]
+
+
+def test_an_inline_display_can_override_the_hidden_attribute() -> None:
+    d = read('<p>The Buyer shall <span hidden style="display:inline">not </span>pay.</p>')
+    assert d.text == "The Buyer shall not pay."
+
+
+def test_a_format_that_continues_after_a_paragraph_keeps_its_own_visibility() -> None:
+    d = read("<p>Pay <b hidden>ten</p><p>million</b> dollars.</p>")
+    assert d.text.split() == ["Pay", "dollars."]
+    d = read("<p hidden>Pay <b>ten</p><p>million</b> dollars.</p>")
+    assert d.text.split() == ["million", "dollars."]
+
+
 def test_tables_have_rows_and_cells() -> None:
     d = read(
         "<table><tr><td>Rent</td><td>$</td><td>100</td></tr>"

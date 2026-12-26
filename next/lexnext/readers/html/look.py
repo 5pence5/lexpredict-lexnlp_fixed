@@ -58,7 +58,8 @@ class Style:
     underline: bool = False
     double_underline: bool = False
     strike: bool = False
-    hidden: bool = False
+    displayed: bool | None = None
+    visible: bool | None = None
     block: bool | None = None
     keeps_space: bool | None = None
     list_type: str | None = None
@@ -143,6 +144,7 @@ def _style(tag: str, text: str) -> Style:
         underline and "double" in given.get("text-decoration-style", "").split()
     )
     display = given.get("display", "")
+    visibility = given.get("visibility")
     space = given.get("white-space", "")
     return Style(
         bold=_is_bold(given.get("font-weight", "")) if "font-weight" in given
@@ -152,7 +154,9 @@ def _style(tag: str, text: str) -> Style:
         underline=double or "solid" in below or underline,
         double_underline=double,
         strike=strike,
-        hidden=display == "none" or given.get("visibility") in {"hidden", "collapse"},
+        displayed=None if display in {"", "revert", "revert-layer"} else display != "none",
+        visible=False if visibility in {"hidden", "collapse"}
+        else True if visibility in {"visible", "initial"} else None,
         block=None if not display else display in {"block", "list-item", "flex", "grid"},
         keeps_space=None if not space else space.startswith(("pre", "break-spaces")),
         list_type=given.get("list-style-type") or _first_known(given.get("list-style", "")),
