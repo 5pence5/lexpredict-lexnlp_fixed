@@ -146,16 +146,29 @@ _PERIOD_END: Final = re.compile(
     r"\b(?:(?:on|at)\s+or\s+(?:before|prior\s+to|by|after)"
     r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|(?:not\s+)?prior\s+to"
     r"|by|on|at|upon|before|after|following|until)\s+(?:the\s+)?(?:date\s+of\s+)?"
-    r"(?:end|expiry|expiration|close|last\s+day)\s+of\s+(?:(?:the|an?)\s+)?$",
+    r"(?:end|expiry|expiration|close|last\s+day)\s+of\s+(?:(?:the|an?)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
 _PERIOD_TITLE: Final = re.compile(
     r"\s+(?:(?:notice|cure|review|grace|waiting|payment|evaluation|initial)\s+)?(?:term|period)\b"
-    r"|(?<=s)(?=\s*(?:[,;.)]|$))",
+    r"|(?<=s)(?=\s*(?:[,;.)]|$))"
+    r"|(?=\s+(?:after|following|from|subsequent\s+to|commencing|beginning|starting)\s+)",
     re.I,
 )
 _ANOTHER_END: Final = re.compile(r"\s*,?\s*(?:or|whichever)\b", re.I)
 _BEFORE_PERIOD_END: Final = re.compile(rf"\b(?:{TIME_UNIT})s?\s+$", re.I)
+_LIMIT_START: Final = re.compile(
+    rf"\b(?:{_FIRST_DAY.pattern}|not\s+until|from|after|following|during|throughout"
+    r"|(?P<bar>before|prior\s+to|until)"
+    r"|(?:commencing|beginning|starting)(?:\s+(?:on|from))?)\s+(?:the\s+)?$",
+    re.I,
+)
+_PERIOD_START: Final = re.compile(
+    r"\b(?P<cue>on|upon|at|by|from|after|before|prior\s+to|following|until)\s+"
+    r"(?P<event>(?:the\s+)?(?:start|beginning|commencement|first\s+day)\s+of\s+"
+    r"(?:(?:the|an?)\s+)?)$",
+    re.I,
+)
 _STRICT_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
 _DAY_MODIFIER: Final = re.compile(r"\b(?:not|(?:on|at)\s+or)\s+$", re.I)
 _RECEIPT: Final = (
@@ -715,7 +728,22 @@ class _Reader:
                 continue  # "by the Delivery Date": the definition holds the time
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
-            yield limit
+            yield self.relative_use(limit)
+
+    def relative_use(self, limit: Deadline) -> Deadline:
+        """Keep a qualifying lead omitted from a counted offset."""
+        if limit.value is None:
+            return limit
+        left = max(0, limit.start - 80)
+        # 'Not before the 30th day following delivery' sets a first day.
+        lead = _LIMIT_START.search(self.text, left, limit.start)
+        if not lead or _BEFORE_PERIOD_END.search(self.text, left, lead.start()):
+            return limit
+        if lead["bar"] and lead.start() in self.barred:
+            return replace(limit, start=lead.start(), relation="not_before")
+        if limit.relation not in {"within", "after"} or _STRICT_DAY.match(lead[0]):
+            return limit
+        return replace(limit, start=lead.start(), relation=read_relation(lead[0]))
 
     def deadlines(
         self,
@@ -729,7 +757,7 @@ class _Reader:
         ends = dict(parts)  # longest timing phrase at each start
         homes = _Ranges(n.range for n in norms)
         made = list(self.typed_limits(terms, uses, ends, homes))
-        self.period_ends(made, homes)
+        self.period_boundaries(made, homes)
         self.instalments(ends, made)
         days = _Ranges(u for term in terms if term.id in dates for u in term.uses)
         taken = [d.range for d in made]
@@ -807,19 +835,24 @@ class _Reader:
             **common, relation=read_relation(receipt["cue"]), trigger=(receipt.start("event"), end)
         )
 
-    def period_ends(self, made: list[Deadline], homes: _Ranges) -> None:
-        """Keep the length of 'by the expiry of the 30-day period' with its deadline."""
-        index: Within[int] | None = None
-        remove = set()
+    def period_phrases(self) -> Iterator[tuple[Found, re.Match[str], int]]:
+        """Locate a single explicit boundary such as 'at the end of the 30-day period'."""
         for length in self.durations.items:
-            cue = _PERIOD_END.search(self.text, max(0, length.start - 100), length.start)
+            left = max(0, length.start - 100)
+            cue = _PERIOD_END.search(self.text, left, length.start) or _PERIOD_START.search(
+                self.text, left, length.start
+            )
             if not cue or not (title := _PERIOD_TITLE.match(self.text, length.end)):
                 continue
-            start, end = cue.start(), title.end()
-            if _ANOTHER_END.match(self.text, end) or _BEFORE_PERIOD_END.search(
-                self.text, max(0, start - 40), start
-            ):
-                continue
+            if not _ANOTHER_END.match(self.text, title.end()):
+                yield length, cue, title.end()
+
+    def period_boundaries(self, made: list[Deadline], homes: _Ranges) -> None:
+        """Read the start or expiry of a stated period as one event."""
+        index: Within[int] | None = None
+        remove = set()
+        for length, cue, stop in self.period_phrases():
+            start, end = cue.start(), stop
             value, unit = _length(length.value)
             if value is None:
                 continue
@@ -830,6 +863,14 @@ class _Reader:
             overlap = index.overlapping(start, end)
             outer = next((i for a, b, i in overlap if a == start and b >= end), None)
             inner = next((i for a, b, i in overlap if a == length.start and b >= end), None)
+            if _BEFORE_PERIOD_END.search(self.text, max(0, start - 40), start):
+                if inner is not None and any(
+                    (event := made[i].trigger) and event[0] <= length.start < event[1]
+                    for a, _, i in overlap
+                    if a < start
+                ):
+                    remove.add(inner)
+                continue
             if len(overlap) != (outer is not None) + (inner is not None):
                 continue
             if any(
@@ -851,13 +892,19 @@ class _Reader:
                 continue
             base = outer if outer is not None else inner
             original = made[base] if base is not None else self.plain((start, end), length)
+            end = max(original.end, end)
             trigger = original.trigger
-            if inner is not None and made[inner].trigger:
+            if cue.re is _PERIOD_START:
+                # 'At the start of the 30-day period' does not give the
+                # party 30 days to act.
+                trigger = cue.start("event"), end
+                value = unit = None
+            elif inner is not None and made[inner].trigger:
                 trigger = made[inner].trigger
             limit = replace(
                 original,
                 start=start,
-                end=max(original.end, end),
+                end=end,
                 relation=read_relation(cue[0]),
                 value=value,
                 unit=unit,

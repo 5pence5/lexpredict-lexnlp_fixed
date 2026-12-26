@@ -129,7 +129,7 @@ _LEADS: Final[tuple[tuple[str, Relation], ...]] = (
     (r"for|during|throughout|through|until|while|between", "during"),
     (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to)",
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to|until)",
         "not_before",
     ),
     (r"after|from|following|starting|commencing|beginning|more\s+than", "after"),
