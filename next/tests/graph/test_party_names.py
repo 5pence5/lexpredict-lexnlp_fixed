@@ -44,6 +44,106 @@ def test_dropping_an_article_cannot_give_a_shared_role_to_one_party():
     assert ask(graph, "What must the Supplier do?").query.ambiguous_party == "Supplier"
 
 
+def _declarations(*sentences, alias="Operator", other="Orla Works", owner="Pike Tools, Inc."):
+    duty = f"{alias} shall deliver the goods."
+    text = f"{owner} and {other} agree. {' '.join(sentences)} {duty}"
+    terms = []
+    for i, sentence in enumerate(sentences):
+        start, end = at(text, sentence)
+        terms.append(Term(id=f"t{i}", start=start, end=end, term=alias))
+    return Facts(
+        doc="supply",
+        text=text,
+        parties=(party(text, "p", owner), party(text, "o", other)),
+        terms=tuple(terms),
+        norms=(norm(text, "deliver", duty, bearer=alias),),
+    )
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        'Pike Tools Inc., hereinafter referred to as "Operator"',
+        "PIKE, TOOLS INC. (hereafter called \u2018the Operator\u2019)",
+        "Pike Tools, Inc., hereinafter known as the “Operator”",
+        "The Pike Tools, Inc. (hereinafter\n\n\u2018Operator\u2019).",
+    ],
+)
+def test_a_quoted_declaration_can_give_a_party_another_name(declaration):
+    facts = _declarations(declaration)
+    graph = build_graph(facts)
+    assert facts.parties[0].aliases == ()
+    assert graph.node("p").attrs["aliases"] == ("Operator",)
+    (edge,) = graph.out("t0", "names")
+    assert edge.target == "p"
+    assert graph.quote(edge.evidence[0]) == declaration
+    assert [e.target for e in graph.out("deliver", "bound")] == ["p"]
+    assert [m.duty for m in ask(graph, "What must the Operator do?").matches] == ["deliver"]
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        'Pike Tools, hereinafter called "Operator"',
+        'Pike Tools Holdings, Inc., hereinafter called "Operator"',
+        'Pike Tools Inc. and Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc. agrees. Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc., as reported by Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc., hereinafter called "Another Company"',
+        'Pike Tools Inc., hereinafter called "Operator" only for this appendix',
+        'Pike Tools Inc., hereinafter called "Operator',
+        'Pike Tools Inc., hereinafter called "Operator”',
+        'Pike Tools Inc. (hereinafter called "Operator"',
+        'Pike Tools Inc., hereinafter called "Operator")',
+    ],
+)
+def test_a_partial_or_malformed_declaration_cannot_name_an_actor(declaration):
+    graph = build_graph(_declarations(declaration))
+    assert not graph.out("t0", "names")
+    assert not graph.out("deliver", "bound")
+
+
+@pytest.mark.parametrize("alias", ["Ltd", "Agreement", "AB", "The Parties"])
+def test_short_or_generic_labels_are_not_added_to_a_party(alias):
+    facts = _declarations(f'Pike Tools Inc., hereinafter called "{alias}"', alias=alias)
+    assert Parties(facts).lookup(alias) is None
+
+
+def test_a_generic_owner_or_colliding_full_name_cannot_support_a_new_name():
+    sentence = 'Pike Tools Inc., hereinafter called "Operator"'
+    for facts in (
+        _declarations(sentence, other="Pike Tools Inc."),
+        _declarations('Buyer, hereinafter called "Operator"', owner="Buyer"),
+        _declarations(sentence, "Operator means whoever runs the equipment."),
+    ):
+        graph = build_graph(facts)
+        assert not graph.out("t0", "names")
+        assert not graph.out("deliver", "bound")
+
+
+def test_different_owners_of_the_same_declared_role_require_clarification():
+    graph = build_graph(
+        _declarations(
+            'Pike Tools Inc., hereinafter called "Operator"',
+            'Orla Works, hereinafter called "the Operator"',
+        )
+    )
+    assert not graph.out("deliver", "bound")
+    assert not tuple(graph.edges("names"))
+    answer = ask(graph, "What must the Operator do?")
+    assert answer.query.ambiguous_party == "Operator"
+    assert not answer.matches
+
+
+def test_a_declaration_cannot_take_a_role_already_given_to_another_party():
+    facts = _declarations('Pike Tools Inc., hereinafter called "Operator"')
+    pike, orla = facts.parties
+    graph = build_graph(replace(facts, parties=(pike, replace(orla, aliases=("Operator",)))))
+    assert not graph.out("t0", "names")
+    assert not graph.out("deliver", "bound")
+    assert ask(graph, "What must the Operator do?").query.ambiguous_party == "Operator"
+
+
 @pytest.mark.parametrize("other", ["Supplier", "The Supplier"])
 def test_two_parties_claiming_the_same_mention_cannot_be_settled_by_order(other):
     text = "Orla and Pike agree. The Supplier must sign."
