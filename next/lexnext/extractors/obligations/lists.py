@@ -370,8 +370,15 @@ class ListReader(SubjectReader):
                 known = known or (toks[verb].word and word not in NO_VERBS)
             if not known:
                 return None
-            if self._low(verb + 1) in lx.MODALS | {"of", ":", "."}:
+            if self._low(verb + 1) in lx.MODALS | {"of", ":"}:
                 return None  # "Notice of ...", "Use: ..."
+            if self._low(verb + 1) == "." and (
+                mark is None
+                or toks[verb].cap
+                or word not in lx.ACTION_VERBS
+                or self._low(k - 1) == "or"
+            ):
+                return None  # "3. report." is an action. "3. Reports." can be a heading.
         if verb >= end or not toks[verb].word:
             return None
         act = verb

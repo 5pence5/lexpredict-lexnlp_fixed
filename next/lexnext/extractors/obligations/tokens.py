@@ -126,7 +126,7 @@ def tokenize(text: str, *, rules: bool = False) -> list[Token]:
             found = pattern.finditer(text, last)
             continue
         label = None
-        if s in labels and not _is_reference(text, s, out):
+        if s in labels and not _is_reference(text, s, out, rules=rules):
             e = labels[s]
             label = text[s:e].strip("()")
         elif s in bare:
@@ -148,7 +148,7 @@ def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     return out
 
 
-def _is_reference(text: str, s: int, out: list[Token]) -> bool:
+def _is_reference(text: str, s: int, out: list[Token], *, rules: bool = False) -> bool:
     """Return True for "(a)" in "Section 2(a)", "clause (b)" and "clauses (a) or (b)"."""
     if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
         return True
@@ -166,8 +166,14 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
         and out[i].text[0].isalnum()
         and not out[i].cap
     ):
-        # "thirty (30) days" is a number and not a label
-        return True
+        # "thirty (30) days" is a number. In "(1) boxes; and (2) labels"
+        # a conjunction can instead introduce the next numbered item.
+        if not (rules and out[i].low == "and" and i > 0):
+            return True
+        number = int(text[s + 1 : text.find(")", s)])
+        prior = next((t for t in reversed(out[-80:-1]) if t.label or t.text in ".:"), None)
+        if prior is None or prior.label != str(number - 1):
+            return True
     while i >= 0 and (
         out[i].low in ("and", "or", ",", "to", "through", "(", ")") or len(out[i].low) <= 2
     ):
