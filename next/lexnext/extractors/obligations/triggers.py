@@ -94,12 +94,6 @@ class TriggerReader(TextReader):
             return self._grant(i, b)
         if low == "indemnifies":  # "Licensor indemnifies Licensee against all claims"
             return Trigger(i, i + 1, "obligation", i, "indemnify")
-        if (
-            low == "not"
-            and self._low(i + 1) == "to"
-            and self._low(i - 1) in ("and", "or", "but", ",")
-        ):
-            return self._done(Trigger(i, i + 2, "prohibition", i + 2, "promise-not"), b)
         if low == "need" and self._low(i + 1) == "not":
             return self._done(Trigger(i, i + 2, "exemption", i + 2, "need-not"), b)
         if low in ("do", "does") and self._low(i + 1) == "not":
