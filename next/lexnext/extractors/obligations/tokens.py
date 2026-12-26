@@ -79,6 +79,12 @@ _CLAUSE_WORDS = frozenset({"section", "article", "clause", "paragraph", "§"})
 _SUBLABEL = re.compile(r"\d{1,2}|[a-zA-Z]|[ivxIVX]{2,6}")
 _CONTINUES = _CITES | lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | {",", ":", ";"}
 _TITLE_LINKS = frozenset({"and", "of", "for", "the", "-", "—", "–"})
+_TIME_OPTION = re.compile(
+    r"\(\d{1,2}\)\s+(?:(?:if|where)\s+[^,.;:]{1,64},\s+)?"
+    r"(?:within|before|after|on\s+or\s+(?:before|after)|not?\s+later\s+than"
+    r"|by\s+(?:\d{1,4}|[a-z]+\s+\d{1,2}|the\s+(?:\w+\s+){0,3}date))\b",
+    re.I,
+)
 
 
 @dataclass(slots=True)
@@ -148,6 +154,34 @@ def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     return out
 
 
+def _time_option(text: str, s: int, out: list[Token]) -> bool:
+    """Recognize 'send the form either (1) within ... or (2) by ...' after an action."""
+    if out[-1].low not in ("either", "or") or not _TIME_OPTION.match(text, s):
+        return False
+    if out[-1].low == "either":
+        return (
+            len(out) > 1
+            and out[-2].word
+            and out[-2].low not in lx.MODALS
+            and text.startswith("(1)", s)
+        )
+    if not text.startswith("(2)", s):
+        return False
+    for j in range(len(out) - 2, max(0, len(out) - 80), -1):
+        if out[j].label:
+            either = j - 1 - (out[j - 1].text in (":", "—", "–", "-"))
+            return (
+                out[j].label == "1"
+                and either > 0
+                and out[either].low == "either"
+                and out[either - 1].low not in lx.MODALS
+                and _TIME_OPTION.match(text, out[j].start) is not None
+            )
+        if out[j].text == ".":
+            break
+    return False
+
+
 def _is_reference(text: str, s: int, out: list[Token], *, rules: bool = False) -> bool:
     """Return True for "(a)" in "Section 2(a)", "clause (b)" and "clauses (a) or (b)"."""
     if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
@@ -168,6 +202,8 @@ def _is_reference(text: str, s: int, out: list[Token], *, rules: bool = False) -
     ):
         # "thirty (30) days" is a number. In "(1) boxes; and (2) labels"
         # a conjunction can instead introduce the next numbered item.
+        if rules and _time_option(text, s, out):
+            return False
         if not (rules and out[i].low == "and" and i > 0):
             return True
         number = int(text[s + 1 : text.find(")", s)])
