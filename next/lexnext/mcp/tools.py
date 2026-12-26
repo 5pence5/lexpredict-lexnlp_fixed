@@ -23,7 +23,7 @@ from lexnext.core.model import is_kind
 from lexnext.extractors.deadlines.calendars import available_calendars, get_calendar
 from lexnext.extractors.deadlines.timeline import TimelineEntry, timeline
 from lexnext.extractors.terms import Definition
-from lexnext.graph import Consequence, Match, Query, Quote, find
+from lexnext.graph import Consequence, Match, Query, Quote, Span, find
 from lexnext.graph.timing import read_length
 from lexnext.graph.words import content
 from lexnext.review import Point
@@ -381,6 +381,8 @@ class Toolbox:
             raise RefusedError("within must be a length of time, such as 30 days")
         with self._lock:
             c = self._shelf.get(contract)
+            places = self._places(c, clause) if clause else ()
+            (doc,) = c.graph.documents  # one contract per graph
             answer = find(
                 c.graph,
                 Query(
@@ -388,7 +390,7 @@ class Toolbox:
                     kinds=wanted or _DUTIES,
                     within=length[0] if length else None,
                     topic=frozenset(content(about)),
-                    clause=self._places(c, clause)[0].label if clause else None,
+                    passages=tuple(Span(doc, p.start, p.end) for p in places),
                     caps=only_liability_caps,
                     consequences=if_not_done,
                 ),
