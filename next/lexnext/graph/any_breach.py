@@ -446,6 +446,8 @@ class _Reader:
                 if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
                     continue
                 trigger = (start + match.start(), start + match.end())
+                if self.terms.invoked((trigger[0], min(end, trigger[1] + 80))):
+                    continue
                 if _WARRANTY_ONLY.match(self.text, trigger[0], end):
                     continue
                 within = self.coverage((start, end), trigger)
