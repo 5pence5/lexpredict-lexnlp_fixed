@@ -77,6 +77,7 @@ def embed(template: Path, content: Any) -> str:
     # Bind saved browser progress to the whole page, including every question
     # and its source text. Insert the data last in case it contains a marker.
     template_text = template.read_text().replace("/*REVISION*/null", json.dumps(digest(safe)))
+    template_text = template_text.replace("/*RESUME*/", Path(__file__).with_name("resume.js").read_text())
     return template_text.replace("/*DATA*/null", safe)
 
 

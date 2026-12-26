@@ -231,15 +231,25 @@ def split(answers: Mapping[str, Any]) -> list[dict[str, Any]]:
 
 def tally(answers: Iterable[Mapping[str, Any]], *, current: Mapping[str, Mapping[str, str]] | None = None) -> str:
     """Count each person's verdict once, excluding superseded labels when rebuilding."""
-    seen = set()
+    seen: dict[tuple[str, str, str, str, str], tuple[str, bool | None]] = {}
     for given in answers:
         for submission in split(given):
             name = submission["id"]
             for a in submission["answers"]:
                 if current is not None and current.get(name, {}).get(a["record"]) != a["print"]:
                     continue
-                seen.add((submission["by"].strip(), name, a["record"], a["print"], a["picked"], a["right"]))
-    count = Counter((picked, verdict) for *_, picked, verdict in seen)
+                key = (submission["by"].strip(), name, submission["sha256"], a["record"], a["print"])
+                picked, verdict = a["picked"], a["right"]
+                if key in seen:
+                    # Overlapping downloads are common when resuming. A targeted
+                    # question is no longer a blind sample for the same person.
+                    kind, previous = seen[key]
+                    if kind == "doubtful":
+                        picked = kind
+                    if previous != verdict:
+                        verdict = None
+                seen[key] = picked, verdict
+    count = Counter(seen.values())
     lines = []
     for picked, name in (("random", "Picked at random"), ("doubtful", "Most doubtful")):
         right, wrong, unsure = (count[picked, verdict] for verdict in (True, False, None))

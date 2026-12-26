@@ -74,7 +74,7 @@ The one outside check is CUAD, whose labels were made by people under lawyers' s
 
 ## Have a person check it
 
-**In a few minutes:** `python -m next.dataset quick page.html` makes a page for a phone. It shows 20 of the most doubtful labels, then 20 picked at random, each in plain words beside the contract's text. Only the random ones say how good the rest of the set is, and 20 gives a rough idea at best. Add `--first next/dataset/quick.txt` to start with labels whose answer settles many others like them. Save the answers as `reviews/quick.<name>.json` and run `finish`.
+**In a few minutes:** `python -m next.dataset quick page.html` makes a page for a phone. It shows 20 of the most doubtful labels, then 20 picked at random, each in plain words beside the contract's text. Only the random ones say how good the rest of the set is, and 20 gives a rough idea at best. Add `--first next/dataset/quick.txt` to start with labels whose answer settles many others like them. Save the downloaded `quick.<name>.<page>.json` in `reviews/` and run `finish`.
 
 To keep the test contracts out of a review, use `--split dev`. The following command shows only the named development questions. Leave out `--random 0` to include a random sample from the same split.
 
@@ -82,13 +82,15 @@ To keep the test contracts out of a review, use `--split dev`. The following com
 python -m next.dataset quick page.html --split dev --first next/dataset/quick.txt --random 0
 ```
 
-Quick checks resume on the same page when browser storage is available. Save your answers before replacing the page. A changed question or label starts a fresh check.
-
 **To review outstanding disputes**, run `python -m next.dataset quick disputes.html --split dev --disputed`. This groups unchecked disputes by contract in the order they appear in the text. The reason for a dispute is hidden until you expand it. Add `--random 20` for a separate sample of 20 other unchecked labels. The disputes are a targeted selection and cannot tell you the error rate of the whole dataset.
 
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
 Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
+
+To switch devices, take the original HTML page and your latest JSON download with you. Open the blank page, select **Resume** or **Resume from file** and choose the JSON. Quick checks continue at the next unanswered card. A file for a different edition leaves the page unchanged. Older downloads without a page revision can still go to `finish` for checks against individual labels.
+
+Quick downloads include a short page identifier so that different batches have distinct file names. Keep the `quick.` prefix. If downloads overlap, the tally counts each person once per version of a label. Conflicting answers count as unsure. If a person also saw the label in a targeted check, their answer goes in the targeted group.
 
 When the contract or question changes, old answers may no longer apply. Export your answers from the original page before replacing it. On the whole-contract page, select a label to highlight its wording in the contract. Changing the layer clears the selection.
 

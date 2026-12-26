@@ -385,9 +385,17 @@ def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
 
 
 def test_contract_text_cannot_break_out_of_the_page(labels: dict) -> None:
-    html = review.page(labels, TEXT + "</script><script>alert(1)</script>/*REVISION*/null")
+    html = review.page(labels, TEXT + "</script><script>alert(1)</script>/*REVISION*/null/*RESUME*/")
     assert "<script>alert" not in html
-    assert "/*REVISION*/null" in html
+    assert "/*REVISION*/null/*RESUME*/" in html
+
+
+def test_review_pages_carry_their_own_file_reader(labels: dict) -> None:
+    for html in (review.page(labels, TEXT), quick.page({"demo": (labels, TEXT)})):
+        assert "/*RESUME*/" not in html
+        assert html.count("function offerResume(") == 1
+        assert '<input id="file" type="file"' in html
+        assert "<script src" not in html
 
 
 def _revision(html: str) -> str:
@@ -623,6 +631,19 @@ def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
     assert quick.tally([given]) == (
         "Picked at random: 1 right, 0 wrong, 1 not sure\nMost doubtful: 0 right, 1 wrong, 0 not sure"
     )
+
+
+def test_repeat_downloads_count_one_verdict_per_reviewer_and_claim() -> None:
+    answer = {"file": "demo", "sha256": "a", "record": "n1", "print": "v1", "picked": "random", "right": True}
+    first = {"by": "A", "on": "2026-12-23", "quick": [answer]}
+    other = dict(first, by="B")
+    targeted = dict(first, by=" A ", quick=[dict(answer, picked="doubtful", right=False)])
+    stale = dict(first, quick=[dict(answer, print="v0", right=False)])
+    pages = [first, other, first, targeted, first, stale]
+    for downloads in (pages, pages[::-1]):
+        assert quick.tally(downloads, current={"demo": {"n1": "v1"}}) == (
+            "Picked at random: 1 right, 0 wrong, 0 not sure\nMost doubtful: 0 right, 0 wrong, 1 not sure"
+        )
 
 
 @pytest.mark.parametrize(
