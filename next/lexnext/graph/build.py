@@ -335,6 +335,7 @@ class _Builder:
         self.payments: dict[_Duty, _Payment] = {}
         self.broken: dict[_Duty, bool] = {}
         self.stating: dict[_Duty, bool] = {}
+        self.assurances: dict[str, previous.Assurance | None] = {}
         self.uses = _Within((s, e, t) for t in facts.terms for s, e in t.uses)
         self.deadlines = _Within((d.start, d.end, d) for d in facts.deadlines)
         self.amounts = _Within((a.start, a.end, a) for a in facts.amounts)
@@ -1729,6 +1730,7 @@ class _Builder:
         }
         scope = "clause" if len(causes) > 1 else "duty"
         for duty, ref in causes.items():
+            basis = self.clause_promise(duty)
             self.breach(
                 duty,
                 remedy,
@@ -1739,7 +1741,8 @@ class _Builder:
                 (a, b),
                 term.range,
                 ref.range,
-                certain=not self.states_fact(duty),
+                *(basis or ()),
+                certain=basis is not None,
             )
 
     def fail_by_payment_date(
@@ -2012,6 +2015,29 @@ class _Builder:
             known = self.stating[duty] = bool(STATES_FACT.search(act))
         return known
 
+    def clause_promise(self, duty: _Duty, *, whole: bool = True) -> tuple[Range, ...] | None:
+        """Supply the undertaking for a list item, or return None for a mere statement."""
+        if not self.states_fact(duty):
+            return ()
+        norm = duty.norm
+        if not whole or norm.kind != "obligation" or not norm.action or not norm.bearer:
+            return None
+        if norm.conditions or norm.exceptions:
+            return None
+        home = self.clause_at(*norm.action)
+        if not home or not (parent := self.clauses[home].parent):
+            return None
+        if parent not in self.assurances:
+            items = [self.clauses[i] for i in self.children[parent]]
+            nested = any(self.children.get(item.id) for item in items)
+            self.assurances[parent] = (
+                None if nested else previous.assurance(self.text, self.clauses[parent], items)
+            )
+        shared = self.assurances[parent]
+        if shared and norm.bearer == shared.who and norm.action[0] in shared.starts:
+            return (shared.lead,)
+        return None
+
     def payment(self, duty: _Duty) -> _Payment:
         """Read what a duty says about paying. The same duty is asked about many times."""
         known = self.payments.get(duty)
@@ -2100,14 +2126,14 @@ class _Builder:
                 )
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
                 for duty in chosen:
-                    fact = self.states_fact(duty)
+                    basis = self.clause_promise(duty, whole=all_duties and not via)
                     goal = not all_duties and breach_refs.unmet_goal(
                         self.says(duty.norm.action or duty.norm.range), said
                     )
                     self.breach(
                         duty, remedy, scope, "defined_failure" if via else "cited_clause",
-                        place, 0.88 if via else 0.93, ref.range, *via,
-                        certain=sure and not fact and not goal,
+                        place, 0.88 if via else 0.93, ref.range, *via, *(basis or ()),
+                        certain=sure and basis is not None and not goal,
                     )  # fmt: skip
                 if remedy.who.generic and remedy.norm.bearer and self.is_breacher(remedy):
                     self.narrow(remedy, chosen)
