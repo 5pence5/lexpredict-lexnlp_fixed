@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Iterable, Sequence, Set
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -21,7 +22,7 @@ from lexnext.ai.quotes import (
     omits_a_condition,
     sentence_around,
 )
-from lexnext.ai.reading import Mask, Passage
+from lexnext.ai.reading import Mask, Passage, readable_runs
 from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
     readings_date,
@@ -96,12 +97,36 @@ class Checker:
         self.view: Final = view
         self.finder: Final = QuoteFinder(view.text)
         self.mask: Final = mask
+        self.runs: Final = readable_runs(view)
+        self._starts: Final = tuple(s.start for s in self.runs or ())
 
     # Quotes
 
+    def _run(self, span: Span) -> Span | None:
+        """Return the uninterrupted run of pages holding a quote, if any."""
+        if self.runs is None:
+            return Span(0, len(self.view.text))
+        index = bisect_right(self._starts, span.start) - 1
+        if index >= 0 and self.runs[index].contains(span):
+            return self.runs[index]
+        return None
+
+    def heading(self, span: Span) -> str | None:
+        """Return a heading only from the same run of pages as the quote."""
+        run = self._run(span)
+        return heading_before(self.view.text, span.start, since=run.start) if run else None
+
+    def _context(self, span: Span, around: Span) -> Span:
+        if self.runs is None:
+            return around
+        run = self._run(span)
+        if run is None:
+            return span
+        return Span(max(run.start, around.start), min(run.end, around.end))
+
     def _prove(self, match: Match, places: int) -> Proof:
         text = self.view.text
-        sentence = sentence_around(text, match.span)
+        sentence = self._context(match.span, sentence_around(text, match.span))
         widened = omits_a_condition(text, match.span, sentence)
         shown = sentence if widened else match.span
         source = self.view.to_source(shown.start, shown.end)
@@ -111,6 +136,9 @@ class Checker:
             start += 1
         while original[end - 1].isspace():
             end -= 1
+        since = 0
+        if self.runs is not None and (run := self._run(match.span)):
+            since = self.view.to_source(run.start, run.end).start
         quote = Quote(
             start,
             end,
@@ -119,7 +147,7 @@ class Checker:
             widened,
             places,
             match.over_page_break,
-            clause_number(original, Span(start, end)),
+            clause_number(original, Span(start, end), since=since),
         )
         return Proof(quote, shown, sentence)
 
@@ -134,8 +162,24 @@ class Checker:
             found = self.finder.find(quote, within=within)
             if isinstance(found, Failure):
                 problems.append(Problem(found.code, quote))
+            elif self.runs is not None:
+                whole = tuple(m for m in found if self._run(m.span) is not None)
+                if whole:
+                    places.append(whole)
+                else:
+                    problems.append(Problem("reading_gap", quote))
             else:
                 places.append(found)
+        if self.runs is not None and len(places) > 1 and not problems:
+            # The same words can occur in several runs. Pick one that holds all
+            # the quotes for this claim, rather than joining unrelated fragments.
+            common = {self._run(m.span) for m in places[0]}
+            for matches in places[1:]:
+                common.intersection_update(self._run(m.span) for m in matches)
+            if not common:
+                return [], [Problem("reading_gap")]
+            chosen = min(run for run in common if run is not None)
+            places = [tuple(m for m in group if chosen.contains(m.span)) for group in places]
         return places, problems
 
     # Statements
@@ -199,11 +243,15 @@ class Checker:
         self, item: Pointed, numbers: Sequence[int], pieces: Sequence[Span], question: str
     ) -> Verified[Statement] | list[Problem]:
         spans = sorted({pieces[number - 1] for number in numbers}, key=lambda s: s.start)
+        if self.runs is not None:
+            whole = Span(spans[0].start, max(s.end for s in spans))
+            if self._run(whole) is None:
+                return [Problem("reading_gap")]
         proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
         said = " ".join(item.said.split())
         text = self.view.text
         # The number of the clause may be in the answer, and stands above the quote.
-        headings = {heading_before(text, p.shown.start) or "" for p in proofs}
+        headings = {self.heading(p.shown) or "" for p in proofs}
         parts = [text[p.sentence.start : p.sentence.end] for p in proofs]
         evidence = "\n\n".join((*sorted(headings), *parts))
         if not figures_agree(said, evidence, question):
@@ -263,7 +311,7 @@ class Checker:
                 # The value must also hold with more of the text around it. Short stretches
                 # are there because a long one may state the value a second time.
                 for distance in _AROUND:
-                    around = near(text, span, distance)
+                    around = self._context(span, near(text, span, distance))
                     checked = check_stated(
                         value, text[span.start : span.end], text[around.start : around.end]
                     )

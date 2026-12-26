@@ -743,10 +743,10 @@ _HEADING: Final = re.compile(
 _LONGEST_WAY: Final = 6000
 
 
-def heading_before(text: str, position: int) -> str | None:
+def heading_before(text: str, position: int, *, since: int = 0) -> str | None:
     """Return the last line before a position that looks like a numbered heading."""
     found = None
-    for match in _HEADING.finditer(text, max(0, position - _LONGEST_WAY), position):
+    for match in _HEADING.finditer(text, max(since, position - _LONGEST_WAY), position):
         number, title = match.groups()
         if title[0].isupper() or not title[0].isalpha():
             found = " ".join(f"{number} {title}".split())
@@ -760,7 +760,7 @@ _OWN_NUMBER: Final = re.compile(
 )
 
 
-def clause_number(text: str, span: Span) -> str | None:
+def clause_number(text: str, span: Span, *, since: int = 0) -> str | None:
     """Return the number of the clause a quote stands in, such as "12.3" or "Section 4".
 
     It is read from the layout, so it can be missing, or be that of a clause above or beside
@@ -770,8 +770,8 @@ def clause_number(text: str, span: Span) -> str | None:
     if own:
         return " ".join(own[1].split())
     # The number may stand just before the quote, on the same line.
-    line = text.rfind("\n", 0, span.start) + 1
-    heading = heading_before(text, min(span.end, max(span.start, line) + 80))
+    line = text.rfind("\n", since, span.start) + 1
+    heading = heading_before(text, min(span.end, max(span.start, line) + 80), since=since)
     found = heading and _NUMBER_FIRST.match(heading)
     return found[0].rstrip(" .):") if found else None
 

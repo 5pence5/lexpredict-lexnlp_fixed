@@ -11,7 +11,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from lexnext import Document
+from lexnext import Annotation, Document, Span
 from lexnext.ai import Mask, prompts
 from lexnext.ai.reading import (
     Passage,
@@ -20,9 +20,42 @@ from lexnext.ai.reading import (
     cost,
     make_windows,
     most_relevant,
+    passages_in,
+    readable_runs,
     split_passages,
 )
 from tests.ai.fakes import filler
+
+
+def test_split_passages_after_masking_around_overlapping_gaps() -> None:
+    left, right = "Alder shall pay", "the balance."
+    doc = Document(
+        left + "\n\n[…]\n\n" + right,
+        annotations=(
+            Annotation("reading.gap", len(left) + 2, len(left) + 7),
+            Annotation("reading.gap", len(left), len(left) + 4),
+        ),
+    )
+    view = Mask({"Alder": "Buyer One"}).view(doc)
+    runs = readable_runs(view)
+    assert runs is not None
+    parts = passages_in(view.text, runs)
+    assert [p.number for p in parts] == [1, 2]
+    assert [view.text[p.span.start : p.span.end] for p in parts] == ["Buyer One shall pay", right]
+    assert view.to_source(parts[1].span.start, parts[1].span.end) == Span(
+        len(left) + 7, len(doc.text)
+    )
+    # The text alone contains no evidence that a page is missing.
+    assert readable_runs(Mask(()).view(Document(doc.text))) is None
+
+
+def test_a_masked_name_cannot_bridge_a_missing_page() -> None:
+    doc = Document("Alder\n\nLabs pays.", annotations=(Annotation("reading.gap", 5, 7),))
+    view = Mask({"Alder Labs": "Buyer"}).view(doc)
+    runs = readable_runs(view)
+    assert runs is not None
+    assert [view.text[s.start : s.end].strip() for s in runs] == ["pays."]
+
 
 PIECES = st.sampled_from(
     [

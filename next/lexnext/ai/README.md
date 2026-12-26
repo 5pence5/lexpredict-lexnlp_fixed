@@ -113,6 +113,8 @@ An answer that quotes none of these facts counts for less. A firm one becomes `c
 
 ## What is checked
 
+If the reader marks missing pages, pass the whole `Document` to keep the breaks. Each claim or field needs evidence from one uninterrupted run of pages. This also applies when the model points to numbered sentences or a name is masked. Separate claims can cite different runs. A plain string lacks these annotations. A literal `[…]` in the contract does not mark a missing page.
+
 1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies a short passage. The program checks every word in order, with the same case and punctuation. Spacing and the shape of quotation marks and dashes may differ. A quote may pass over a page number, running header or ruled line in the middle of a sentence (`over_page_break`). A repeated line needs a header label or title to qualify. The returned passage always includes the intervening text. Check it when the page layout is ambiguous.
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
