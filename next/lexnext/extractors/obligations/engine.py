@@ -644,7 +644,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         return Norm(
             id=f"n{n + 1}",
             kind=kind,
-            span=Span(lo, hi, self.text[lo:hi]),
+            span=self._quote(lo, hi),
             trigger=trigger,
             verb=Span(toks[verb].start, toks[verb].end, toks[verb].text),
             action=action,
@@ -870,7 +870,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         lo, hi = min(p.start for p in parts), max(p.end for p in parts)
         return Consequence(
             id=f"c{n + 1}",
-            span=Span(lo, hi, self.text[lo:hi]),
+            span=self._quote(lo, hi),
             cue=c,
             effect=e,
             condition=w,
