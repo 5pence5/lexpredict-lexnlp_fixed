@@ -107,6 +107,43 @@ def test_misread_label_is_mended_in_the_label_not_in_the_text() -> None:
     assert "l.1\t" in doc.text
 
 
+@pytest.mark.parametrize(
+    ("numbers", "indent", "expected"),
+    [
+        (["1.", "2.1", "3.", "4."], 0, "2"),
+        (["1.", "2.1", "3.", "4."], 24, "2.1"),
+        (["2.", "2.1", "2.2", "3."], 0, "2.1"),
+        (["1.", "2.1", "2.2", "3."], 0, "2.1"),
+        (["1.", "2.1", "4.", "5."], 0, "2.1"),
+    ],
+)
+def test_disputed_clause_numbers_need_support_from_both_neighbours(
+    numbers: list[str], indent: int, expected: str
+) -> None:
+    class Two(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            return [
+                replace(w, confidence=0.6, other="2.") if w.text == "2.1" else w
+                for w in super().read(picture)
+            ]
+
+    lines = [
+        (
+            72 + (indent if n == "2.1" else 0),
+            100 + 35 * i,
+            f"{n} The Supplier must return the goods.",
+        )
+        for i, n in enumerate(numbers)
+    ]
+    doc = read_pdf(pdf(PAGE), ocr="always", engine=Two(*lines), limits=None)
+    label = next(b.label for b in doc.blocks if b.label and b.label.text == "2.1")
+    assert label.full == expected
+    assert label.origin == ("inferred" if expected == "2" else "typed")
+    start = doc.text.index("2.1")
+    (origin,) = doc.origins_of(start, start + 3)
+    assert dict(origin.attributes)["other_reading"] == "2."
+
+
 def test_digital_pages_are_not_sent_to_ocr() -> None:
     class Never:
         def read(self, picture: Any) -> list[OcrWord]:

@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Final
 
-from ._labels import Found, Hint, decode, readings
+from ._labels import Found, Hint, Reading, decode, readings
 from ._page import Line, Table, Word, middle
 
 _LEADERS: Final = re.compile(r"(?:\.\s?){5,}|\u2026{2,}|_{8,}\s*\d+$")
@@ -153,6 +153,7 @@ def _read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
             before[index] = None
     hints: list[Hint] = []
     counted = _counted(lines)
+    alternatives = _supported_labels(lines)
     for index, line in enumerate(lines):
         chance = _chance(before[index], line)
         if index in counted:
@@ -166,6 +167,7 @@ def _read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
                 scanned=line.words[0].confidence is not None,
                 introduced=index > 0 and lines[index - 1].text.endswith((":", ":-")),
                 fenced=index in contents,
+                alternative=alternatives.get(index),
             )
         )
     found = decode(hints)
@@ -175,6 +177,39 @@ def _read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
 
 
 _COUNTED: Final = re.compile(r"\(?(\d{1,3})[.)]\s")
+
+
+def _supported_labels(lines: Sequence[Line]) -> dict[int, Reading]:
+    """Offer a disputed number to the decoder only in an uninterrupted count.
+
+    For 1., 2.1, 3. the second reader's 2. may be right. In 1., 2.1,
+    2.2, 3. it has no such support. Keep the printed words either way.
+    """
+    if not any(line.words[0].other for line in lines):
+        return {}
+    numbered = [
+        i
+        for i, line in enumerate(lines)
+        if re.fullmatch(r"\d{1,3}(?:\.\d{1,3})*\.?", line.words[0].text)
+    ]
+    out = {}
+    for left, index, right in zip(numbered, numbered[1:], numbered[2:], strict=False):
+        line = lines[index]
+        word = line.words[0]
+        if not word.other or not re.fullmatch(r"\d{1,3}\.", word.other):
+            continue
+        if not word.text.startswith(word.other) or word.text == word.other:
+            continue
+        n = int(word.other[:-1])
+        if lines[left].words[0].text != f"{n - 1}." or lines[right].words[0].text != f"{n + 1}.":
+            continue
+        if any(
+            lines[i].region != line.region or abs(lines[i].x0 - line.x0) > 1.5
+            for i in (left, right)
+        ):
+            continue
+        out[index] = Reading("1", (n,), word.text, len(word.text), str(n), 0.8, repaired=True)
+    return out
 
 
 def _counted(lines: Sequence[Line]) -> set[int]:
