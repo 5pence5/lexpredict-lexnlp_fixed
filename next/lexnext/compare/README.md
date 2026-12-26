@@ -85,7 +85,8 @@ On the command line: `--second-look your-model`. Any model of `lexnext.ai` works
 
 - Changes rated 2 or lower are **set aside**, not removed. They stay in `substantive`, come last in `ranked()`, are listed by `result.set_aside`, and have their own part in the reports. Set the limit with `SecondLook(model, aside=...)`.
 - What the rules call `neutral` is not looked at again.
-- When a model gives no usable answer, the change stays as the rules reported it. A sentence with a figure that neither text holds is dropped.
+- A change longer than the 900 characters shown to the model stays unrated. A reply outside the requested format leaves the change as the rules reported it.
+- The comparator checks numbers, amounts, percentages, durations and dates against the two passages separately. It drops a sentence with an unsupported figure and never lets that reply put a change aside. This can reject a valid paraphrase. It cannot verify what the model says about the legal effect.
 - The sentence is the model's reading. Check it against the words, which are always shown with it.
 
 ## Plugging in
