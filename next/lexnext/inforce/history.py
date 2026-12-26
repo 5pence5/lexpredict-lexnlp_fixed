@@ -16,7 +16,14 @@ from typing import Any, Literal
 from lexnext import extract
 from lexnext.core.document import Document
 from lexnext.files import open_document
-from lexnext.graph.amend_apply import Change, Consolidated, Origin, Problem, consolidate
+from lexnext.graph.amend_apply import (
+    Change,
+    Consolidated,
+    Origin,
+    Problem,
+    consolidate,
+    instruction_date,
+)
 from lexnext.graph.amend_read import Amendment, dates_in, read_amendments
 from lexnext.graph.facts import Facts
 from lexnext.graph.marked import Marks, without_struck
@@ -171,7 +178,12 @@ class History:
     def dates(self) -> tuple[datetime.date, ...]:
         """Every date on which something changes, in order."""
         found = {a.effective_date or f.date for f, a in self.pairs}
-        found |= {i.effective for _, a in self.pairs for i in a.instructions}
+        found |= {
+            instruction_date(a.effective_date or f.date, i)
+            for f, a in self.pairs
+            for i in a.instructions
+            if i.effective
+        }
         return tuple(sorted(datetime.date.fromisoformat(d) for d in found if d))
 
     @property
@@ -281,11 +293,10 @@ class _Views:
         return Quote(doc, start, end, self.texts[doc][start:end])
 
     def effective(self, doc: str, item: Change | Problem) -> str | None:
-        if item.instruction.effective:
-            return item.instruction.effective
         at = item.instruction.range[0]
         parts = self.dated[doc]
-        return next((d for (a, b), d in parts if a <= at < b), parts[0][1])
+        date = next((d for (a, b), d in parts if a <= at < b), parts[0][1])
+        return instruction_date(date, item.instruction)
 
     def words(self, origins: Sequence[Origin]) -> str:
         return "".join(self.texts[doc][a:b] for doc, a, b in origins)

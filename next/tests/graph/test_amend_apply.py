@@ -664,6 +664,42 @@ def test_an_instruction_waits_for_its_own_date():
     assert [p.code for p in done.problems] == ["not_in_effect"]
 
 
+def test_a_delayed_instruction_builds_on_the_wording_in_force_when_it_starts():
+    base = facts("base", BASE)
+    deferred = amendment(
+        SECOND.removesuffix(".") + " effective 1 January 2030.\n\n2. Clause 2.2 is deleted."
+    )
+    middle = amendment(FIRST, "a2", "2 May 2025")
+    pairs = [deferred, middle]
+    before = consolidate(base, pairs, datetime.date(2029, 12, 31))
+    assert [c.label for c in before.changes] == ["2.2", "2.1"]
+    assert [p.reason for p in before.problems] == ["It takes effect on 2030-01-01"]
+    for date in (datetime.date(2030, 1, 1), None):
+        result = consolidate(base, pairs, date)
+        assert not result.problems
+        assert [c.doc for c in result.changes] == ["a1", "a2", "a1"]
+        assert "within 60 days" in result.text
+        assert result.changes[-1].before[0][0] == "a2"
+        check(result, {f.doc: f.text for f, _ in pairs} | {"base": BASE})
+
+
+def test_instructions_due_together_stay_in_the_order_given():
+    base = facts("base", BASE)
+    first = amendment(FIRST.removesuffix(".") + " effective 1 January 2030.")
+    second = amendment(SECOND, "a2", "1 January 2030")
+    result = consolidate(base, [first, second])
+    assert not result.problems
+    assert "within 60 days" in result.text
+
+
+def test_a_delayed_instruction_still_needs_an_amendment_date():
+    fact, read = amendment(FIRST.removesuffix(".") + " effective 1 January 2030.")
+    pair = fact, dataclasses.replace(read, effective_date=None)
+    result = consolidate(facts("base", BASE), [pair], datetime.date(2031, 1, 1))
+    assert only(result).code == "no_effective_date"
+    assert not result.changes
+
+
 def test_clauses_added_after_the_same_clause_keep_their_order():
     new = 'New clause 2.2{0} is inserted after clause 2.2: "2.2{0} Clause {0}."'
     one = amendment("\n\n".join(f"{n}. " + new.format(x) for n, x in enumerate("AB", 1)))

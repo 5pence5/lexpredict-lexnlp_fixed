@@ -212,6 +212,32 @@ def test_a_missing_amendment_is_noticed() -> None:
     assert not read_history(CONTRACT, [FIRST, SECOND]).warnings
 
 
+def test_a_change_waits_for_both_its_own_day_and_the_amendment() -> None:
+    delayed = FIRST.replace("in its place.", "in its place effective 1 January 2025.")
+    history = read_history(CONTRACT, [delayed])
+    assert history.dates == (datetime.date(2023, 3, 1), datetime.date(2025, 1, 1))
+    (future,) = history.on("2024-12-31").later
+    assert future.effective == "2025-01-01"
+    price = history.clause("2.1")[-1]
+    assert price.since == price.changes[0].effective == "2025-01-01"
+    override = read_history(CONTRACT, [delayed], dates={"amendment 1": "2026-01-01"})
+    assert override.dates == (datetime.date(2026, 1, 1),)
+    price = override.clause("2.1")[-1]
+    assert price.since == price.changes[0].effective == "2026-01-01"
+    unknown = read_history(CONTRACT, [undated(delayed)])
+    assert not unknown.dates
+    assert not unknown.on("2026-01-01").changes
+    assert unknown.on().changes[0].effective is None
+
+
+def test_an_impossible_instruction_date_does_not_apply_the_change_immediately() -> None:
+    amendment = SECOND.replace("hereby deleted.", "hereby deleted effective 31 February 2026.")
+    version = read_history(CONTRACT, [FIRST, amendment]).on()
+    assert version.clause("3.2(c)") == "(c) collect empty Crates."
+    (point,) = version.doubts("3.2(c)")
+    assert "calendar date" in point.reason
+
+
 def test_missing_numbers_are_written_as_ranges() -> None:
     text = SECOND.replace("SECOND", "SIXTH").replace("Second", "Sixth")
     (said,) = read_history(CONTRACT, [FIRST, text]).warnings

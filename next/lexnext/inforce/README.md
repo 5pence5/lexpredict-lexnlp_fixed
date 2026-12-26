@@ -43,6 +43,8 @@ Many amendments say "delete the stricken text and add the double-underlined text
 
 An amendment whose date cannot be read is left out on any date, and a warning says so. Give the date with `dates={"amendment-1.docx": "2024-03-01"}`, or `--date amendment-1.docx=2024-03-01`.
 
+An instruction that names a later day waits until that day. It acts on the wording then in force, including changes made by intervening amendments. Instructions due on the same day follow the order of the files and then the order in each file. A change cannot take effect before its amendment here. Check any intended retroactive effect separately.
+
 ## How well it works
 
 ### Changes marked in a copy

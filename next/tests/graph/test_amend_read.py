@@ -633,10 +633,17 @@ def test_the_amendments_own_last_words_are_not_contract_text(closing):
 def test_an_instruction_can_have_its_own_date():
     for body in (
         "Clause 2.2 is deleted effective 1 January 2030.",
+        "Clause 2.2 of the Agreement is deleted effective 1 January 2030.",
         "With effect from 1 January 2030, clause 2.2 is deleted.",
     ):
         (found,) = read_amendment(UK.format(f"1. {body}")).instructions
         assert (found.op, found.effective) == ("delete_clause", "2030-01-01")
+
+
+def test_a_date_in_the_new_wording_is_not_the_day_of_the_change():
+    body = '1. Clause 2.2 is replaced by "2.2 This Agreement is effective 1 January 2030."'
+    (found,) = read_amendment(UK.format(body)).instructions
+    assert (found.op, found.effective) == ("replace_clause", None)
 
 
 def test_renumbering_the_rest_is_reported():

@@ -2290,11 +2290,18 @@ class _Reader:
                 continue
             first = not said[: m.start()].strip(' \t\n"“(,')
             later = m.start() > verb - start and m[0][:2].lower() != "as"
+            # "Section 1 of the Agreement is deleted effective ..." gives the day
+            # of deletion. A document named *after* the verb may have its own date.
             named = re.search(
-                r"\b(?:Agreement|dated|entered|made)\b", said[max(0, m.start() - 200) : m.start()]
+                r"\b(?:agreement|dated|entered|made)\b",
+                said[max(verb - start, m.start() - 200) : m.start()],
+                re.IGNORECASE,
             )
             if first or (later and not named):
-                return [replace(i, effective=_iso(date)) for i in found] + extra
+                day = _iso(date)
+                if day is None:
+                    return [_unsure(i, "invalid_date") for i in found] + extra
+                return [replace(i, effective=day) for i in found] + extra
         return found + extra
 
     def _meaning(self, start: int, end: int) -> Range | None:

@@ -777,6 +777,7 @@ def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
 _WHY_NOT = {
     "qualified_change": "The change is limited, conditional or has an exception",
     "conditional_change": "The change only happens on a condition",
+    "invalid_date": "The stated effective date of the change is not a calendar date",
     "unclear_change": "It is unclear which words or which clause the change means",
     "other_document": "It changes another document and not this contract",
     "marked_copy": "The changes are only marked in a copy, as underlined and struck-out words, and "
@@ -1823,7 +1824,8 @@ def consolidate(
     An amendment without a known date keeps its place after the one before it.
     With ``as_of``, amendments that take effect later, or whose date is not
     known, are not applied, and each of their instructions is reported. So is a
-    single instruction with a later date of its own.
+    single instruction with a later date of its own. That instruction acts
+    on the wording in force on its own date, including intervening amendments.
     """
     texts = {base.doc: base.text}
     for facts, _ in amendments:
@@ -1834,20 +1836,20 @@ def consolidate(
     problems: list[Problem] = []
     renumbered = False
     for facts, amendment, date in _in_order(amendments):
-        applier = _Applier(work, facts, amendment)
         blocked: tuple[Code, str] | None = None
         if as_of is not None and date is None:
             blocked = "no_effective_date", "The date this amendment takes effect is not known"
         elif as_of is not None and date is not None and date > as_of.isoformat():
             blocked = "not_in_effect", f"It takes effect on {date}"
+        if blocked:
+            problems.extend(
+                Problem(instruction=i, doc=facts.doc, code=blocked[0], reason=blocked[1])
+                for i in amendment.instructions
+            )
+            continue
+        applier = _Applier(work, facts, amendment)
         uncertain = renumbered
         for i in amendment.instructions:
-            stop = blocked
-            if not stop and as_of is not None and (i.effective or "") > as_of.isoformat():
-                stop = "not_in_effect", f"It takes effect on {i.effective}"
-            if stop:
-                problems.append(Problem(instruction=i, doc=facts.doc, code=stop[0], reason=stop[1]))
-                continue
             renumbered = renumbered or i.rule == "renumbered_rest"
             try:
                 for d in applier.apply(i):
@@ -1866,6 +1868,13 @@ def consolidate(
     return _finish(base, work, done, problems)
 
 
+def instruction_date(date: str | None, instruction: Instruction) -> str | None:
+    """Return the first day both the amendment and its instruction apply."""
+    if date and instruction.effective:
+        return max(date, instruction.effective)
+    return date
+
+
 def _in_order(
     amendments: Sequence[tuple[Facts, Amendment]],
 ) -> list[tuple[Facts, Amendment, str | None]]:
@@ -1874,7 +1883,14 @@ def _in_order(
     for n, (facts, amendment) in enumerate(amendments):
         date = amendment.effective_date or facts.date
         previous = date or previous
-        keyed.append((previous, n, (facts, amendment, date)))
+        groups: dict[str | None, list[Instruction]] = {}
+        for i in amendment.instructions:
+            groups.setdefault(instruction_date(date, i), []).append(i)
+        for day, items in groups.items():
+            part = amendment
+            if len(groups) > 1:
+                part = dataclasses.replace(amendment, instructions=tuple(items))
+            keyed.append((day or previous, n, (facts, part, day)))
     keyed.sort(key=lambda k: k[:2])
     return [k[2] for k in keyed]
 
