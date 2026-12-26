@@ -25,7 +25,7 @@ from . import (
     price_lists,
     price_tables,
 )
-from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
+from .any_breach import MAY_BREACH, as_data, default_only, folded, read_remedies, sentences
 from .facts import (
     Amount,
     Clause,
@@ -1175,7 +1175,8 @@ class _Builder:
         """Whether a norm can be what follows from a breach at all."""
         act = self.says(duty.norm.action or duty.norm.range)
         trigger = IS_A_BREACH.search(act) or IS_AN_EVENT.match(self.says(duty.norm.range))
-        return not (trigger or NO_REMEDY.search(act))
+        whole = not duty.norm.action or duty.norm.action == duty.norm.range
+        return not (trigger or NO_REMEDY.search(act) or (whole and default_only(act)))
 
     def elsewhere(self, said: str) -> bool:
         """Whether it speaks of a default under another contract than this one."""
