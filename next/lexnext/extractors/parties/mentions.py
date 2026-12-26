@@ -5,18 +5,22 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
+from collections.abc import Iterator
 from itertools import pairwise
+from operator import attrgetter, itemgetter
 
 from lexnext.scanning import Scanner, has_words
 
+from .identity import CompanyNames
 from .introduction import Draft
-from .legal_forms import FORM_RE, ORG_WORDS, strip_form
-from .names import BLANK_RE, has_form
+from .legal_forms import ORG_WORDS, strip_form
+from .names import BLANK_RE, longer_name_end
 from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
 
-_DEFINED = Scanner(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
+_DEFINED = Scanner(r"[\"“]\s*(?:(?i:the)\s+)?([A-Z][^\"”“]{2,70}?)\s*,?\s*[\"”]")
 _AFTER_OK = frozenset(
     [
         "shall",
@@ -94,7 +98,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
         # "Wire" is the trade of the Wire Makers Union, and not a name for it.
         least = 1 if words[-1:] and words[-1].lower() in {"union", "federation"} else 0
         for size in range(len(words) - 1, least, -1):
-            options.append(" ".join(words[:size]).rstrip(",&"))
+            options.append(" ".join(words[:size]).rstrip(" ,&"))
         initials = "".join(
             w[0]
             for w in re.findall(r"[A-Za-z][\w.]*", draft.name)
@@ -111,8 +115,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
                 options.append(core_initials.upper())
     known = {a.text.lower() for a in draft.aliases}
     out: list[Alias] = []
-    for form in dict.fromkeys(options):
-        option = form
+    for option in dict.fromkeys(options):
         low = option.lower()
         if (
             len(option) < 3
@@ -125,34 +128,39 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
             continue
-        hits = []
-        if has_words(text, option.split()):
-            pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")
-            hits = [
-                m
-                for m in pattern.finditer(text, draft.end)
-                if not text[max(0, m.start() - 80) : m.start()].rstrip().endswith("http://")
-            ]
-        if not hits:
-            alternatives = [option.title(), option.upper()]
-            for other in alternatives:
-                if not has_words(text, other.split()):
+        for spelling in dict.fromkeys((option, option.title(), option.upper())):
+            if not has_words(text, spelling.split()):
+                continue
+            pattern = re.compile(rf"(?<![\w.@/]){_flex(spelling)}(?![\w@]|\.\w)")
+            for hit in pattern.finditer(text, draft.end):
+                if text[max(0, hit.start() - 80) : hit.start()].rstrip().endswith("http://"):
                     continue
-                hits = list(
-                    re.finditer(rf"(?<![\w.@/]){_flex(other)}(?![\w@]|\.\w)", text[draft.end :])
-                )
-                if hits:
-                    option = other
-                    first = hits[0]
-                    out.append(
-                        Alias(
-                            option, draft.end + first.start(), draft.end + first.end(), False, False
-                        )
-                    )
-                    break
-            continue
-        out.append(Alias(option, hits[0].start(), hits[0].end(), False, False))
+                out.append(Alias(spelling, *hit.span(), is_role=False, stated=False))
+                break
+            else:
+                continue
+            break
     return out
+
+
+def used_short_names(
+    text: str, ids: list[str], candidates: list[list[Alias]], mentions: list[Mention]
+) -> list[list[Alias]]:
+    """Keep the first independent use of each inferred name, outside longer party names."""
+    if not any(candidates):
+        return candidates
+    seen: dict[tuple[str, str], Alias] = {}
+    for mention in mentions:
+        if mention.kind != "short_name" or len(mention.party_ids) != 1:
+            continue
+        name = " ".join(text[mention.start : mention.end].split())
+        key = mention.party_ids[0], name.casefold()
+        if key not in seen:
+            seen[key] = Alias(name, mention.start, mention.end, is_role=False, stated=False)
+    return [
+        [used for alias in group if (used := seen.get((party, alias.text.casefold())))]
+        for party, group in zip(ids, candidates, strict=True)
+    ]
 
 
 _COMMON = frozenset(
@@ -209,11 +217,22 @@ _OFFICE = re.compile(
 _OF_ANOTHER = re.compile(r"\s+(?:of|for)\s+(?:the\s+)?[A-Z]\w*")
 
 
-def find_mentions(
+def _names_a_subject(text: str, title: str) -> bool:
+    """'ALDER TOOLS' may use 'Alder shall' later. 'Alder County' alone is no evidence."""
+    if not has_words(text, title.split()):
+        return False
+    return any(
+        _SUBJECT_VERB.match(text, m.end()) or text[m.end() : m.end() + 2] in {"'s", "’s"}
+        for m in re.finditer(rf"(?<![\w.@/]){_flex(title)}(?![\w@]|\.\w)", text)
+    )
+
+
+def _surfaces(
     text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
-) -> list[Mention]:
-    """Find every use of a party's name or labels, leaving out other defined terms."""
+) -> dict[str, tuple[set[str], MentionKind, bool]]:
+    """Collect spellings to look for and which parties use them."""
     surfaces: dict[str, tuple[set[str], MentionKind, bool]] = {}
+    with_ending: set[str] = set()
 
     def add(form: str, party: str, kind: MentionKind, role: bool) -> None:
         key = re.sub(r"\s+", " ", form).strip()
@@ -240,6 +259,9 @@ def find_mentions(
             ):
                 for form in {core, core.upper(), core.title() if core.isupper() else core}:
                     add(form, party, "short_name", False)
+            elif core != draft.name and len(core) >= 2 and " " not in core:
+                # "North" alone is too common. "North, Incorporated" is a full name.
+                with_ending.update((core, core.upper()))
         for alias in draft.aliases:
             for form in {
                 alias.text,
@@ -253,76 +275,100 @@ def find_mentions(
             add(alias.text, party, "short_name", False)
             if len(alias.text) > 4:
                 add(alias.text.upper(), party, "short_name", False)
-    if not surfaces:
-        return []
+                if alias.text.isupper() and _names_a_subject(text, alias.text.title()):
+                    add(alias.text.title(), party, "short_name", False)
+    for form in sorted(with_ending):
+        surfaces.setdefault(form, (set(), "short_name", False))
+    return surfaces
+
+
+def find_mentions(
+    text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
+) -> list[Mention]:
+    """Find every use of a party's name or labels, leaving out other defined terms."""
+    surfaces = _surfaces(text, drafts, ids, extra)
     order = [s for s in sorted(surfaces, key=len, reverse=True) if has_words(text, s.split())]
     if not order:
         return []
     pattern = re.compile(
         rf"(?<![\w@/])(?<!\w[.\-])(?:{'|'.join(_flex(s) for s in order)})(?!\w)(?!\.(?:com|net|org)\b)(?![\-@]\w)"
     )
-    lookup = {re.sub(r"\s+", " ", s): v for s, v in surfaces.items()}
+    companies = CompanyNames(drafts)
     own_names = " | ".join((d.name or "").lower() for d in drafts)
-    blocked = _blocked_terms(text, lookup)
+    blocked = _blocked_terms(text, surfaces)
+    term = next(blocked, None)
+    order_of = {party: i for i, party in enumerate(ids)}
     out = []
+    consumed = 0
     for match in pattern.finditer(text):
+        if match.start() < consumed:
+            continue
         surface = re.sub(r"\s+", " ", match[0])
-        parties, kind, role = lookup[surface]
-        if blocked and any(
-            b.match(text, max(0, match.start() - back)) and match.start() - back >= 0
-            for b, back in blocked.get(surface, ())
-        ):
+        parties, kind, role = surfaces[surface]
+        end = match.end()
+        if resolved := companies.resolve(text, match.start(), end):
+            consumed = resolved.end
+            if not resolved.parties:
+                continue
+            parties = {ids[i] for i in resolved.parties}
+            kind = "name" if resolved.is_name else "alias"
+            end = resolved.end
+        if not parties:
+            continue
+        while term and term.end() <= match.start():
+            term = next(blocked, None)
+        if term and term.start() <= match.start() and end <= term.end():
             continue
         if (
             _OFFICE.fullmatch(surface)
-            and (other := _OF_ANOTHER.match(text, match.end()))
+            and (other := _OF_ANOTHER.match(text, end))
             and re.sub(r"\s+", " ", surface + other[0]).lower() not in own_names
         ):
             continue  # "the Department of Energy" is not "the Department"
-        if role and not _is_reference(text, match.start(), match.end()):
+        if role and not _is_reference(text, match.start(), end):
             continue
-        if not role and _longer_name(text, match.end(), surface):
+        if not role and end == match.end() and longer_name_end(text, end, surface):
             continue
         if len(parties) > 1 and re.search(
             r"(?i)\b(?:each|such|any|either|another|no|every|that|one)\s+(?:other\s+)?$",
             text[max(0, match.start() - 16) : match.start()],
         ):
             continue
-        out.append(Mention(match.start(), match.end(), tuple(sorted(parties, key=ids.index)), kind))
+        out.append(
+            Mention(match.start(), end, tuple(sorted(parties, key=order_of.__getitem__)), kind)
+        )
     return out
 
 
 def _blocked_terms(
     text: str, surfaces: dict[str, tuple[set[str], MentionKind, bool]]
-) -> dict[str, list[tuple[re.Pattern[str], int]]]:
-    """Collect defined terms that contain a party label ("Supplier Indemnitees")."""
-    out: dict[str, list[tuple[re.Pattern[str], int]]] = {}
-    terms = {re.sub(r"\s+", " ", m[1]).strip(" .,") for m in _DEFINED.finditer(text)}
-    for term in terms:
-        if term in surfaces:
+) -> Iterator[re.Match[str]]:
+    """Find uses of longer defined terms that contain a party label.
+
+    Use the actual extent of each occurrence. "Records of Supplier" may have
+    extra spaces before "Supplier" or be printed in capitals where it is used.
+    """
+    known = {name.casefold() for name, (parties, _, _) in surfaces.items() if parties}
+    lengths = sorted({len(name.split()) for name in known})
+    terms = set()
+    for match in _DEFINED.finditer(text):
+        if re.search(r"\n\s*\n", match[1]):
             continue
-        for surface in surfaces:
-            at = f" {term} ".find(f" {surface} ")
-            if at >= 0 and term != surface:
-                out.setdefault(surface, []).append(
-                    (re.compile(rf"{_flex(term)}(?:s|es)?(?!\w)"), at)
-                )
-    return out
-
-
-def _longer_name(text: str, end: int, surface: str) -> bool:
-    """Tell whether a name goes on into another company's name ("Acme" in "Acme Holdings, Inc.")."""
-    if has_form(surface):
-        return False
-    ahead = re.match(r"\s+(?:(?:[A-Z][\w\-]*|&),?\s+){1,3}", text[end : end + 60])
-    return bool(
-        ahead
-        and any(
-            FORM_RE.match(text, end + w.start())
-            for w in re.finditer(r"(?<=\s)[A-Z]", ahead[0] + "X")
-            if w.start() > 1
-        )
-    )
+        term = " ".join(match[1].split()).strip(" .,")
+        if term.endswith(")") and "(" not in term:
+            term = term[:-1].rstrip()  # a closing quote printed just outside the parentheses
+        if term.casefold() in known:
+            continue
+        words = term.casefold().split()
+        if any(
+            " ".join(words[i : i + size]) in known
+            for size in lengths
+            for i in range(len(words) - size + 1)
+        ):
+            terms.add(term)
+    if terms:
+        choices = "|".join(_flex(term) for term in sorted(terms, key=lambda s: (-len(s), s)))
+        yield from re.finditer(rf"(?<!\w)(?:{choices})(?:s|es)?(?!\w)", text, re.I)
 
 
 def _is_reference(text: str, start: int, end: int) -> bool:
@@ -427,56 +473,52 @@ def find_references(
     edges = [0, *(m.end() for m in _SENTENCE.finditer(text)), len(text)]
     cursor = 0
     for left, right in pairwise(edges):
-        inside: list[Mention] = []
-        while cursor < len(mentions) and mentions[cursor].start < left:
+        start = cursor
+        while cursor < len(mentions) and mentions[cursor].start < right:
             cursor += 1
-        probe = cursor
-        while probe < len(mentions) and mentions[probe].start < right:
-            inside.append(mentions[probe])
-            probe += 1
-        found: list[Reference] = [
+        inside = mentions[start:cursor]
+        found = [
             Reference(m.start(), m.end(), everyone, "collective", 0.95)
             for m in _ALL.finditer(text, left, right)
         ]
         for match in _EITHER_ROLE.finditer(text, left, right):
+            # The mentions are ordered and do not overlap.
+            next_name = bisect_right(inside, match.start(), key=attrgetter("end"))
             if (
                 re.sub(r"\s+", " ", match[0]) not in defined
-                and not any(m.start < match.end() and match.start() < m.end for m in inside)
+                and (next_name == len(inside) or inside[next_name].start >= match.end())
                 and (match[0].endswith("arty") or match[0] in {"Recipient", "Discloser"})
             ):
                 found.append(Reference(match.start(), match.end(), everyone, "either_role", 0.6))
         singles = [m for m in inside if len(m.party_ids) == 1]
+        shared = sorted(r.end for r in found)
         for match in _OTHER.finditer(text, left, right):
-            named = [m for m in singles if m.end <= match.start() and match.start() - m.end < 220]
-            index = singles.index(named[-1]) if named else 0
-            if (
-                len(ids) == 2
-                and named
+            index = bisect_right(singles, match.start(), key=attrgetter("end")) - 1
+            last = bisect_right(shared, match.start()) - 1
+            named = (
+                index >= 0
+                and match.start() - singles[index].end < 220
+                and (last < 0 or shared[last] < singles[index].end)
                 and len(_joined(text, singles, index)) == 1
-                and not any(
-                    f.kind == "collective" and named[-1].end < f.start < match.start()
-                    for f in found
-                )
-            ):
-                other = tuple(i for i in ids if i != named[-1].party_ids[0])
+            )
+            if len(ids) == 2 and named:
+                other = tuple(i for i in ids if i != singles[index].party_ids[0])
                 found.append(Reference(match.start(), match.end(), other, "other_party", 0.75))
             else:
-                found.append(Reference(match.start(), match.end(), everyone, "other_party", 0.5))
-        for match in _SUCH.finditer(text, left, right):
-            named = [m for m in singles if m.end <= match.start()]
-            shared = [
-                f
-                for f in found
-                if f.kind in {"collective", "either_role", "other_party"} and f.end <= match.start()
-            ]
-            if shared and (not named or shared[-1].start > named[-1].start):
-                found.append(
-                    Reference(match.start(), match.end(), shared[-1].party_ids, "such_party", 0.7)
-                )
-            elif named:
-                found.append(
-                    Reference(match.start(), match.end(), named[-1].party_ids, "such_party", 0.7)
-                )
+                # The sole known party cannot be its own counterparty. Among three
+                # or more, a singular "other party" after a name is ambiguous.
+                possible = everyone if len(ids) > 1 and not named else ()
+                found.append(Reference(match.start(), match.end(), possible, "other_party", 0.5))
+        # "Such party" refers to the most recent antecedent in the text, regardless
+        # of the order in which the different kinds of references were found.
+        if _SUCH.search(text, left, right):
+            earlier: list[Mention | Reference] = [*inside, *found]
+            earlier.sort(key=attrgetter("end"))
+            for match in _SUCH.finditer(text, left, right):
+                at = bisect_right(earlier, match.start(), key=attrgetter("end"))
+                if at:
+                    parties = earlier[at - 1].party_ids
+                    found.append(Reference(match.start(), match.end(), parties, "such_party", 0.7))
         found.extend(_pronouns(text, left, right, singles, found, everyone))
         out.extend(found)
     out.sort(key=lambda r: (r.start, r.end))
@@ -484,11 +526,17 @@ def find_references(
 
 
 _BESIDE = re.compile(
-    r"(?:['’]s)?,?\s{0,6}(?:(?:and|or|and/or|as\s{1,6}well\s{1,6}as),?\s{1,6})?(?=(?:any\s{1,6}of\s{1,6}|each\s{1,6}of\s{1,6}|all\s{1,6}of\s{1,6})?its\s{1,6}(?:respective\s{1,6}|permitted\s{1,6})?"
+    r"(?:['’]s)?,?\s{0,6}(?:\(\s{0,6})?(?:(?:and|or|and/or|as\s{1,6}well\s{1,6}as),?\s{1,6})?(?=(?:(?:any|each|all)\s{1,6}of\s{1,6})?(?P<its>its)\s{1,6}(?:respective\s{1,6}|permitted\s{1,6})?"
     r"(?:successors?|affiliates?|assign(?:s|ees)|officers?|directors?|employees?|agents?|counsel|representatives?|subsidiaries|parent|licensors?|licensees?|contractors?|subcontractors?|shareholders?|heirs|customers?)\b)"
 )
 _RIVAL_NOUN = re.compile(
     r"(?i)\b(?:any|each|every|third|another|no)\s+(?!party\b)[a-z]|\b(?:affiliates?|customers?|subsidiar(?:y|ies)|compan(?:y|ies)|person|entity|sublicensees?|distributors?)\b"
+)
+_PROMISE = r"(?:represents?|warrants?|undertakes?|covenants?)"
+_ASSURANCE = re.compile(
+    rf"\s*(?:hereby\s+)?{_PROMISE}(?:\s+and\s+{_PROMISE})?\s+(?:to|with)\s+(?:the\s+)?"
+    r"(?:(?-i:[A-Z])[\w'’.-]*\s+){1,8}(?:as\s+of\s+the\s+date\s+hereof\s+)?that\s+",
+    re.I,
 )
 
 
@@ -512,49 +560,53 @@ def _pronouns(
     everyone: tuple[str, ...],
 ) -> list[Reference]:
     """Resolve "it" and "its" when one party is the subject and nothing else competes."""
+    if not _PRONOUN.search(text, left, right):
+        return []
     out = []
-    subjects = [
-        (m.start, m.end, tuple(i for i in everyone if i in _joined(text, singles, k)))
-        for k, m in enumerate(singles)
-        if _SUBJECT_VERB.match(text, m.end, right)
-    ]
+    subjects = []
+    beside = {}
+    for index, mention in enumerate(singles):
+        if _SUBJECT_VERB.match(text, mention.end, right):
+            joined = _joined(text, singles, index)
+            subjects.append((mention.end, tuple(i for i in everyone if i in joined)))
+        if match := _BESIDE.match(text, mention.end, right):
+            beside[match.start("its")] = mention.party_ids
     subjects += [
-        (r.start, r.end, everyone)
+        (r.end, everyone)
         for r in shared
         if r.kind == "collective"
         and re.match(r"(?i)(?:each|either|neither)", text[r.start : r.end])
         and _SUBJECT_VERB.match(text, r.end, right)
     ]
-    subjects.sort()
-    beside = {}
-    for mention in singles:
-        if match := _BESIDE.match(text, mention.end, right):
-            beside[match.end()] = mention.party_ids
+    subjects.sort(key=itemgetter(0))
+    named: list[Mention | Reference] = [*singles, *shared]
+    named.sort(key=attrgetter("start"))
     for match in _PRONOUN.finditer(text, left, right):
-        near = next((ids for at, ids in beside.items() if 0 <= match.start() - at <= 8), None)
-        if near:
-            out.append(Reference(match.start(), match.end(), near, "pronoun", 0.85))
+        pos = match.start()
+        if near := beside.get(pos):
+            out.append(Reference(pos, match.end(), near, "pronoun", 0.85))
             continue
-        if _NOT_PARTY_IT.match(text, match.start()):
+        if _NOT_PARTY_IT.match(text, pos):
             continue
-        before = [s for s in subjects if s[1] <= match.start()]
+        before = bisect_right(subjects, pos, key=itemgetter(0))
         if not before:
             continue
-        subject = before[-1]
-        between = text[subject[1] : match.start()]
-        rivals = [
-            m
-            for m in singles
-            if subject[1] <= m.start < match.start() and not set(m.party_ids) <= set(subject[2])
-        ]
-        if (
-            len(between) > 200
-            or _RIVAL_NOUN.search(between)
-            or (_THING.search(between) and match[0].lower() != "its")
-        ):
+        end, parties = subjects[before - 1]
+        if pos - end > 200:
             continue
-        if rivals and not re.search(r"\b(?:that|if|when|and)\s*$", between[-12:]):
+        between = text[end:pos]
+        thing = _THING.search(between)
+        if _RIVAL_NOUN.search(between) or (thing and match[0].lower() != "its"):
             continue
-        score = 0.8 if not rivals and len(between) < 100 and not _THING.search(between) else 0.6
-        out.append(Reference(match.start(), match.end(), subject[2], "pronoun", score))
+        # "Buyer shall tell Seller that it must pay" does not settle who owes payment.
+        start = bisect_left(named, end, key=attrgetter("start"))
+        stop = bisect_left(named, pos, start, key=attrgetter("start"))
+        rivals = any(
+            not m.party_ids or not set(m.party_ids) <= set(parties) for m in named[start:stop]
+        )
+        # In "Buyer warrants to Seller that it ...", Buyer gives the warranty.
+        if rivals and not _ASSURANCE.fullmatch(between):
+            continue
+        score = 0.8 if not rivals and len(between) < 100 and not thing else 0.6
+        out.append(Reference(pos, match.end(), parties, "pronoun", score))
     return out

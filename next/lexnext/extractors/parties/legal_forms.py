@@ -23,8 +23,8 @@ Incorporated|Inc|Corporation|Corp|Company|Co|Limited\s+Liability\s+Company|Limit
 _JOINED = re.sub(r"\n\|?", "|", _FORMS.strip())
 # Forms that are also ordinary words are only read as forms when capitalised.
 FORM_RE = re.compile(
-    rf"(?:LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
-    r"|LIMITED\s+LIABILITY\s+COMPANY|LIMITED\s+(?:LIABILITY\s+)?PARTNERSHIP|SDN\.?\s*BHD|NATIONAL\s+ASSOCIATION|(?<=[,\w]\s)(?:inc|llc|ltd|corp|gmbh))(?!\w|-[A-Za-z])\.?"
+    rf"(?:LIMITED\s+(?:LIABILITY\s+COMPANY|(?:LIABILITY\s+)?PARTNERSHIP)|{_JOINED}|{'|'.join(f.upper() for f in ('Incorporated', 'Inc', 'Corporation', 'Corp', 'Company', 'Co', 'Limited', 'Ltd', 'Unlimited', 'Private', 'GmbH', 'Pte', 'Pty', 'Pvt', 'ApS', 'Oy'))}"
+    r"|SDN\.?\s*BHD|NATIONAL\s+ASSOCIATION|(?<=[,\w]\s)(?:inc|llc|ltd|corp|gmbh))(?!\w|-[A-Za-z])\.?"
 )
 
 # Words that show a name belongs to an organisation although it has no ending.
@@ -177,9 +177,11 @@ def name_key(name: str) -> tuple[str, str]:
     name = re.sub(r"(?i)^the\s+", "", name.strip())
     core = strip_form(name)
     ending = name[len(core) :].lower()
-    form = "".join(_FORM_WORDS.get(w, w) for w in re.findall(r"[a-z]+", ending.replace(".", "")))
+    words = re.findall(r"[a-z]+", ending.replace(".", ""))
+    # Read "Limited Liability Company" as one form before shortening its individual words.
+    form = _FORM_WORDS.get("".join(words)) or "".join(_FORM_WORDS.get(w, w) for w in words)
     plain = "".join(c for c in normalize("NFKD", core) if not combining(c))
-    return re.sub(r"\W", "", plain).lower(), _FORM_WORDS.get(form, form)
+    return re.sub(r"\W", "", plain).lower(), form
 
 
 def same_name(a: str, b: str) -> bool:

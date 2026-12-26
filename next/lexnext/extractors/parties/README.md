@@ -1,6 +1,6 @@
 # Parties
 
-One record for each party to a contract, with every later mention resolved to it.
+One record for each party found in a contract, with links from later mentions.
 
 ```python
 from lexnext.extractors.parties import extract_parties
@@ -22,6 +22,23 @@ and signatories. Values carry their position in the text. Through the engine the
   who is meant, `party_ids` is empty.
 - `capacity_source` says whether the role word gives the capacity. If it is `text` or `title`, the
   capacity was worked out, and is often wrong (see below).
+
+## How to read the links
+
+If a contract names both Alder LLC and South Alder LLC, the label after South Alder LLC belongs
+to the longer name. If it names Alder Labs LLC and Alder Labs Inc., "Alder Labs, Incorporated"
+identifies the second company. "Alder Labs" alone needs an explicit label to tell them apart.
+This distinction also matters when reading signatures and notices.
+
+Check `alias.stated` to tell a label in the contract from a short name the reader inferred.
+An inferred name points to its first independent use. Repeating the full company name on
+a signature page is insufficient. A longer defined term such as "Buyer Records" can contain a
+role word without referring to the party.
+
+An address with `source == "notices"` is a mailing destination. The contract can name an
+affiliate as the contact. A blank or redacted field should stay empty when the only address
+belongs to the next recipient or to someone receiving a copy. Check side-by-side columns
+against the original document when the text has lost its layout.
 
 ## Choose how to find the parties
 
