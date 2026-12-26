@@ -119,8 +119,12 @@ def links(layer: str, record: dict[str, Any]) -> Iterator[tuple[str, str]]:
     """Each (field, id) a record points at."""
     for field in LAYERS[layer][4]:
         value = record.get(field)
-        for target in value if isinstance(value, list) else [value] if value else []:
-            yield field, target
+        if value:
+            if isinstance(value, list):
+                for target in value:
+                    yield field, target
+            else:
+                yield field, value
 
 
 def digest(text: str) -> str:
@@ -174,7 +178,34 @@ def _shape(layer: str, record: Any) -> list[str]:
     return problems
 
 
-def _graph(data: dict[str, Any]) -> list[str]:
+def _subtrees(clauses: list[dict[str, Any]]) -> dict[str, tuple[int, int]]:
+    """Number each clause just before its descendants, without relying on source order.
+
+    Parents that are absent are reported by the link check. Treat their
+    children as roots here. The only unreachable clauses then lead to a cycle.
+    """
+    parents = {c["id"]: c.get("parent") for c in clauses}
+    children: dict[str, list[str]] = {}
+    pending: list[tuple[str, int | None]] = []
+    for name, parent in parents.items():
+        if parent in parents:
+            children.setdefault(parent, []).append(name)
+        else:
+            pending.append((name, None))
+    ranges: dict[str, tuple[int, int]] = {}
+    position = 0
+    while pending:
+        name, start = pending.pop()
+        if start is None:
+            pending.append((name, position))
+            position += 1
+            pending.extend((child, None) for child in children.get(name, ()))
+        else:
+            ranges[name] = (start, position)
+    return ranges
+
+
+def _graph(data: dict[str, Any], subtrees: dict[str, tuple[int, int]] | None = None) -> list[str]:
     """Ids used twice, links to nothing, and clauses inside themselves."""
     problems = []
     ids: dict[str, str] = {}
@@ -184,21 +215,20 @@ def _graph(data: dict[str, Any]) -> list[str]:
                 problems.append(f"{layer} {record['id']}: id already used in {ids[record['id']]}")
             ids[record["id"]] = layer
     for layer in LAYERS:
+        targets = LAYERS[layer][4]
+        if not targets:
+            continue
         for record in data[layer]:
             for field, target in links(layer, record):
-                if ids.get(target) != LAYERS[layer][4][field]:
+                if ids.get(target) != targets[field]:
                     problems.append(
-                        f"{layer} {record['id']}: {field} points at {target!r}, not found in {LAYERS[layer][4][field]}"
+                        f"{layer} {record['id']}: {field} points at {target!r}, not found in {targets[field]}"
                     )
-    parents = {c["id"]: c.get("parent") for c in data["clauses"]}
-    for clause, step in parents.items():
-        seen = {clause}
-        while step in parents and step is not None:
-            if step in seen:
-                problems.append(f"clauses {clause}: is inside itself")
-                break
-            seen.add(step)
-            step = parents[step]
+    if subtrees is None:
+        subtrees = _subtrees(data["clauses"])
+    for clause in data["clauses"]:
+        if clause["id"] not in subtrees:
+            problems.append(f"clauses {clause['id']}: is inside itself")
     for link in data["consequences"]:
         if not link.get("norm"):
             problems.append(f"consequences {link['id']}: needs the norm that follows")
@@ -241,10 +271,11 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
         end = stop["start"]
     if problems:
         return out, problems
-    problems += _graph(out)
+    subtrees = _subtrees(out["clauses"])
+    problems += _graph(out, subtrees)
     if problems:
         return out, problems
-    _clause_ends(out["clauses"], text, end)
+    _clause_ends(out["clauses"], text, end, subtrees)
     _mentions(out, quotes)
     for layer in LAYERS:
         out[layer].sort(
@@ -257,22 +288,32 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
     return out, problems
 
 
-def _clause_ends(clauses: list[dict[str, Any]], text: str, end: int) -> None:
+def _clause_ends(clauses: list[dict[str, Any]], text: str, end: int, subtrees: dict[str, tuple[int, int]]) -> None:
     """A clause runs to the next clause that isn't inside it."""
-    parents = {c["id"]: c.get("parent") for c in clauses}
-    ordered = sorted(clauses, key=lambda c: c["at"]["start"])
-    for i, clause in enumerate(ordered):
-        stop = end if clause["at"]["start"] < end else len(text.rstrip())
-        for later in ordered[i + 1 :]:
-            step = parents[later["id"]]
-            while step is not None and step != clause["id"]:
-                step = parents[step]
-            if step is None:
-                stop = min(stop, later["at"]["start"]) if later["at"]["start"] > clause["at"]["start"] else stop
-                break
+    opened: list[dict[str, Any]] = []
+    last = len(text.rstrip())
+
+    def close(next_start: int) -> None:
+        clause = opened.pop()
         start = clause["at"]["start"]
+        stop = end if start < end else last
+        if next_start > start:
+            stop = min(stop, next_start)
         body = text[start:stop].rstrip()
         clause["at"] = {"start": start, "end": start + len(body), "quote": body}
+
+    # At any point the still-open clauses form a chain of ancestors.
+    # Close each once, even on a long run of nested paragraphs.
+    for clause in sorted(clauses, key=lambda c: c["at"]["start"]):
+        here = subtrees[clause["id"]][0]
+        while opened:
+            first, after = subtrees[opened[-1]["id"]]
+            if first <= here < after:
+                break
+            close(clause["at"]["start"])
+        opened.append(clause)
+    while opened:
+        close(last)
 
 
 def _mentions(out: dict[str, Any], quotes: Quotes) -> None:
