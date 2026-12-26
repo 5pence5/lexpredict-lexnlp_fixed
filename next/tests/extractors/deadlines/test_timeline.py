@@ -198,6 +198,35 @@ def test_far_dates_do_not_crash() -> None:
     assert entry.missing
 
 
+def test_repeating_deadlines_can_reach_the_last_calendar_day() -> None:
+    window = (date.max, date.max)
+    (entry,) = timeline("The Buyer shall pay by the last day of each month.", window=window)
+    assert entry.due is not None
+    assert entry.due.date == date.max
+    # The December payment cannot be counted. No earlier one falls inside this window.
+    (later,) = timeline(
+        "The Buyer shall pay within 3 days after the end of each month.", window=window
+    )
+    assert later.due is None
+    assert later.missing_code == "uncountable"
+
+
+@pytest.mark.parametrize(
+    ("when", "name", "day"),
+    [
+        ("by the first day of the month after delivery", "delivery", date.max),
+        ("within 3 days after the day before delivery", "delivery", date.min),
+        ("before June 1, 2026", "June 1, 2026", date.min),
+    ],
+)
+def test_unrepresentable_dates_leave_a_reason(when: str, name: str, day: date) -> None:
+    (entry,) = timeline(f"The Seller shall pay {when}.", {name: day})
+    assert entry.due is None
+    assert entry.missing_code == "uncountable"
+    assert entry.missing
+    assert "calendar range" in entry.missing
+
+
 def _values(registry: Registry) -> None:
     register(registry)
 
