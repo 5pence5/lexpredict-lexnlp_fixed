@@ -136,7 +136,8 @@ version 1.11.0
     actor='Either party'
     subject='Either party'
     trigger='may'
-    action="terminate this Agreement by giving at least 90 days' written notice"
+    action='terminate this Agreement'
+    timing="by giving at least 90 days' written notice"
 50:5 permission 'The Customer may terminate immediately if the Supplier  ... reach within 14 days of notice' {"actor": "The Customer", "label": null, "parties": [], "parties_named": null, "trigger": "may", "type": "obligation.norm", "verb": "terminate"}
     actor='The Customer'
     subject='The Customer'
