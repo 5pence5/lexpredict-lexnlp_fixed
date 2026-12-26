@@ -145,6 +145,7 @@ class Amount(Fact):
     cap_unit: Literal["percent", "currency"] | None = None
     cap_currency: str | None = None  # the cap may name a different currency
     cap_base: Range | None = None  # what the cap percentage is of
+    caution: str | None = None  # a reason to read the wording before using the figure
 
 
 _TYPES: dict[str, type[Fact]] = {

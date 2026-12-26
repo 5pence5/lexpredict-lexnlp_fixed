@@ -105,6 +105,9 @@ _PER: Final = re.compile(
     re.I,
 )
 _UP_TO: Final = re.compile(r"\b(?:up\s+to|maximum\s+of|not\s+exceed(?:ing)?)\b", re.I)
+_BUSINESS_DAY: Final = re.compile(
+    r"\b(?:per|a|each|every)\s+(?:full\s+)?(?:business|working)[ -]day\b", re.I
+)
 _LIABILITY_OF: Final = re.compile(
     r"^(?:the\s+)?(.{2,60}?)['\u2019]s?\s+(?:\w+\s+){0,3}liability\b", re.I
 )
@@ -660,10 +663,13 @@ class _Reader:
     def amounts(self) -> Iterator[Amount]:
         """Read what each sum means, then the bare figures that nothing explains."""
         found: list[Amount] = []
+        explained = []
         for item in (*self.of("payment"), *self.of("measure")):
             formula = getattr(item.value, "formula", None)
             if formula is None:
                 continue
+            # A figure inside an unresolved branch is not an independent fixed charge.
+            explained.append((item.start, item.end))
             found += self.meant(item, formula, getattr(item.value, "bound", "exact"))
         found.sort(key=lambda a: (a.start, -a.end))
         out: list[Amount] = []
@@ -678,7 +684,7 @@ class _Reader:
                     continue
             out.append(amount)
         yield from out
-        taken = _Ranges(a.range for a in out)
+        taken = _Ranges(explained)
         for name in ("money", "percent"):
             for item in self.of(name):
                 if item.kind == name and not taken.touches((item.start, item.end)):
@@ -707,9 +713,11 @@ class _Reader:
                 if spot is not None and one.value is not None:
                     figures.remove(spot)
                     made += 1
+                    amount = self.amount(item, one, limit)
                     yield replace(
-                        self.amount(item, one, limit),
+                        amount,
                         id=f"{item.id}/{made}", start=spot.start, end=spot.end,
+                        caution=amount.caution or "Check which alternative sets the amount.",
                     )  # fmt: skip
             if made:
                 return
@@ -724,13 +732,20 @@ class _Reader:
         base = (
             said.base if said.base and 0 <= said.base[0] < said.base[1] <= len(self.text) else None
         )
+        per = said.per
+        if per == "day" and _BUSINESS_DAY.search(item.text):
+            per = "business_day"
+        caution = _check_amount(item.value)
+        if said.base and not base:
+            caution = caution or "Check the sum the percentage applies to."
         return Amount(
             **self.common(item),
             kind=limit or kind,
             value=said.value,
             currency=said.currency,
-            per=said.per,
+            per=per,
             base=base,
+            caution=caution,
         )
 
     def bare(self, item: Found) -> Amount | None:
@@ -779,7 +794,22 @@ def _capped(rate: Amount, cap: Amount) -> Amount:
         cap_unit="currency" if cap.currency else "percent",
         cap_currency=cap.currency,
         cap_base=cap.base,
+        caution=rate.caution or cap.caution,
     )
+
+
+def _check_amount(term: object) -> str | None:
+    """Keep the reader's reservations with the number, including in a saved graph."""
+    issues = getattr(term, "issues", ())
+    if "words_and_figures_differ" in issues:
+        return "Check the amount. The words and figures disagree."
+    if "currencies_differ" in issues:
+        return "Check the amount. The currencies disagree."
+    if issues:
+        return "Check the amount (" + ", ".join(i.replace("_", " ") for i in issues) + ")."
+    if getattr(term, "bound", "exact") not in {"exact", "at_least", "at_most"}:
+        return "Check the amount. The wording does not set an exact sum."
+    return None
 
 
 def _number(value: Decimal) -> str:
@@ -821,11 +851,6 @@ def _per(name: object) -> Unit | None:
     return unit if times == 1 else None
 
 
-def _known(name: object) -> bool:
-    """Whether this is the name of a unit of time."""
-    return str(name or "").lower().replace(" ", "_").replace("working_", "business_") in _UNITS
-
-
 def _read_sum(formula: object) -> _Sum:
     """Read the parts of a formula tree by their names, so that no extractor is imported."""
     kind = type(formula).__name__
@@ -842,20 +867,38 @@ def _read_sum(formula: object) -> _Sum:
         if not percent and not currency:
             return _Sum()
         each = getattr(quantity, "per", None)
-        return _Sum(_number(number), currency, _per(each), rate=_known(each))
-    if kind not in {"Mul", "Add"}:
+        return _Sum(_number(number), currency, _per(each), rate=bool(each))
+    # Only a simple product can be represented by the graph's value, unit and
+    # base. Dropping any other operand (e.g. VAT in "£50 plus VAT") changes it.
+    if kind != "Mul":
         return _Sum()
     items = getattr(formula, "items", ())
-    stated = [s for i in items if (s := _read_sum(i)).value is not None]
-    if len(stated) != 1:
+    constants = [i for i in items if type(i).__name__ == "Const"]
+    if len(constants) != 1:
         return _Sum()
-    out = stated[0]
+    out = _read_sum(constants[0])
+    if out.value is None:
+        return out
+    counted = False
     for item in items:
-        if type(item).__name__ != "Var" or kind == "Add":
+        if item is constants[0]:
             continue
+        if type(item).__name__ != "Var":
+            return _Sum()
         counts = getattr(item, "counts", None)
-        if _known(counts):
-            out = replace(out, per=out.per or _per(counts), rate=True)
-        elif out.currency is None and out.base is None and getattr(item, "end", None):
+        if counts:
+            unit = _per(counts)
+            if counted or (out.rate and out.per != unit):
+                return _Sum()
+            counted = True
+            out = replace(out, per=unit, rate=True)
+        elif (
+            not out.currency
+            and out.base is None
+            and getattr(item, "end", None)
+            and getattr(item, "hint", None) not in {"blank", "rate", "percentage"}
+        ):
             out = replace(out, base=(item.start, item.end))
+        else:
+            return _Sum()
     return out
