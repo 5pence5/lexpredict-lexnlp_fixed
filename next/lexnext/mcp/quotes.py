@@ -181,14 +181,22 @@ def _omissions(contract: Contract, spans: Sequence[Span]) -> Item:
     omitted = {
         word for a, b in pairwise(spans) for word in condition_words(contract.text[a.end : b.start])
     }
+    warnings = []
+    struck = contract.struck(sentence.start, sentence.end)
+    if struck:
+        warnings.append("Some words here are struck out. Check which revision applies.")
     if omitted:
         words = ", ".join(sorted(omitted)[:5])
-        warning = f"The omitted words include {words!r}. Read the full passage before quoting."
+        warnings.append(
+            f"The omitted words include {words!r}. Read the full passage before quoting."
+        )
     elif omits_a_condition(contract.text, outer, sentence):
-        warning = "The surrounding sentence may qualify or reverse the quote. Read it in full."
-    else:
+        warnings.append(
+            "The surrounding sentence may qualify or reverse the quote. Read it in full."
+        )
+    if not warnings:
         return {}
-    return {"warning": warning, "context_at": [sentence.start, sentence.end]}
+    return {"warning": " ".join(warnings), "context_at": [sentence.start, sentence.end], **struck}
 
 
 def _joined(contract: Contract, spans: list[Span], together: bool) -> Item:

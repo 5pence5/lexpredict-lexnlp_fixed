@@ -11,6 +11,8 @@ from lexnext.mcp import Folders, RefusedError, Toolbox
 from lexnext.mcp.contracts import Contract
 from lexnext.mcp.quotes import check_quotes
 
+from ..readers.word.build import docx, para, run
+
 
 def contract(text: str) -> Contract:
     return Contract("test.txt", Document(text))
@@ -111,3 +113,46 @@ def test_terms_with_and_without_a_cut_in_the_same_document() -> None:
 def test_too_many_ellipses_are_reported() -> None:
     with pytest.raises(RefusedError, match="at most 10"):
         check_quotes(contract("Pay on time."), [" ... ".join(["Pay"] * 11)])
+
+
+@pytest.mark.parametrize("suffix", [".html", ".docx"])
+def test_the_quote_includes_a_struck_negation(tmp_path: Path, suffix: str) -> None:
+    file = tmp_path / ("terms" + suffix)
+    if suffix == ".html":
+        file.write_bytes(b"<p>The Buyer shall <s>not</s> pay $500.</p>")
+    else:
+        file.write_bytes(
+            docx(para(run("The Buyer shall ") + run("not", "<w:strike/>") + run(" pay $500.")))
+        )
+    tools = Toolbox(Folders([tmp_path]))
+    whole, short, fragment = tools.check_quotes(
+        file.name, ["The Buyer shall not pay $500.", "The Buyer shall ... pay $500.", "pay $500"]
+    )["items"]
+    struck = [{"at": [16, 19], "quote": "not"}]
+    for answer in (whole, short, fragment):
+        assert answer["found"] is True
+        assert answer["struck"] == struck
+        assert "struck out" in answer["warning"]
+    assert "not" in short["warning"]
+    assert tools.read_clause(file.name)["struck"] == struck
+    assert tools.read_clause(file.name, start=17, end=22)["struck"] == [
+        {"at": [17, 19], "quote": "ot"}
+    ]
+    assert "struck" not in tools.read_clause(file.name, start=20)
+
+
+def test_words_crossed_out_in_an_amount_are_visible_in_facts(tmp_path: Path) -> None:
+    file = tmp_path / "terms.html"
+    file.write_bytes(b"<p>Pay <strike>$500</strike> or $700.</p>")
+    first, other = Toolbox(Folders([tmp_path])).get_facts(file.name, ["money"])["items"]
+    assert first["struck"] == [{"at": [4, 8], "quote": "$500"}]
+    assert "struck" not in other
+
+
+def test_report_when_only_the_first_strikes_are_shown() -> None:
+    text = "word " * 25
+    changes = tuple(Annotation("emphasis.strike", i, i + 4) for i in range(0, len(text), 5))
+    source = Contract("t.docx", Document(text, annotations=changes))
+    quote = source.quote(0, len(text))
+    assert len(quote["struck"]) == 20
+    assert quote["more_struck"] == 5

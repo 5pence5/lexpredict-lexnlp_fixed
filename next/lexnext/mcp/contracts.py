@@ -10,7 +10,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Final, final
 
-from lexnext import Document, ExtractionResult, extract
+from lexnext import Annotation, Document, ExtractionResult, extract
 from lexnext.compare import Comparison, compare
 from lexnext.core.document import _Intervals
 from lexnext.extractors.terms import Analysis, analyze
@@ -141,6 +141,22 @@ class Contract:
     def _index(self) -> _Intervals[Place]:
         return _Intervals(self.places)
 
+    @cached_property
+    def _strikes(self) -> _Intervals[Annotation]:
+        return _Intervals(a for a in self.document.annotations if a.kind == "emphasis.strike")
+
+    def struck(self, start: int, end: int) -> Item:
+        """Show the struck words inside a passage and their original positions."""
+        marks = self._strikes.overlapping(start, end)
+        if not marks:
+            return {}
+        shown = []
+        for mark in marks[:20]:
+            a, b = max(mark.start, start), min(mark.end, end)
+            words, left_out = cut(one_line(self.text[a:b]), 160)
+            shown.append(lean(at=[a, b], quote=words, cut=True if left_out else None))
+        return lean(struck=shown, more_struck=len(marks) - 20 if len(marks) > 20 else None)
+
     def place_of(self, start: int, end: int) -> Place | None:
         """Return the smallest clause that holds a passage."""
         holding = reversed(self._index.containing(start, end))
@@ -164,6 +180,7 @@ class Contract:
             at=[start, end],
             clause=place.label if place else None,
             page=self.page(start, end),
+            **self.struck(start, end),
         )
 
     def page(self, start: int, end: int) -> int | None:
@@ -263,11 +280,17 @@ class Shelf:
         version = hashlib.sha256(data).hexdigest()[:8]
         first = Contract(shown, self._fit(versions.old), self.locale, version=f"{version}-before")
         second = Contract(shown, self._fit(versions.new), self.locale, version=version)
-        if first.text == second.text:
+        formatted = any(a.kind == "revision.format" for a in versions.new.annotations)
+        if first.text == second.text and not formatted:
             raise RefusedError(
                 "this file has no tracked changes to the text; name the older version in old"
             )
-        return first, second, compare(versions.old, versions.new, same=versions.same)
+        changes = compare(versions.old, versions.new, same=versions.same)
+        if first.text == second.text and not changes.changes:
+            raise RefusedError(
+                "this file has tracked formatting changes only; check those changes in Word"
+            )
+        return first, second, changes
 
     def _keep(self, key: _Edition, contract: Contract) -> None:
         for known in [k for k in self._kept if k[0] == key[0]]:

@@ -37,7 +37,8 @@ The facts are found by rules, not by a lawyer. They can be wrong or incomplete, 
 matters in the text. An empty answer never means that the contract is silent.
 
 "at" is the start and end of a passage, counted in characters of the text as read. In quotes, \
-line ends and wide gaps are single spaces; "cut" means that the passage goes on. Lists give \
+line ends and wide gaps are single spaces; "cut" means that the passage goes on. "struck" marks \
+words crossed out in the source. Check which revision applies before relying on them. Lists give \
 "total", and "next_offset" when there is more."""
 
 _READS: Final = ToolAnnotations(

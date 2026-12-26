@@ -239,6 +239,7 @@ class Toolbox:
                 at=[first, stop],
                 page=c.page(first, stop),
                 text=paragraphs(c.text[first:stop]),
+                **c.struck(first, stop),
                 next_start=stop if stop < last else None,
                 same_number=others,
                 refers_to=self._references(c, first, stop),
