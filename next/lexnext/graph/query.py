@@ -825,7 +825,7 @@ def _matched_rows(
     for link in due:
         if query.within and (
             _within(graph, duty, link, query.within, query.strict_within) != ()
-            or _time_caution(graph.node(link.target))
+            or _time_caution(graph, duty, link)
         ):
             continue
         if query.due_by and not ((day := _last_day(graph, duty, link)) and day <= query.due_by):
