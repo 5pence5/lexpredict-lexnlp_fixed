@@ -101,6 +101,11 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
         raise ValueError("\n".join(errors))
     out, first, second = drafts
     asked = store.disputes(name)
+    current = {item["id"] for layer in records.LAYERS for item in out[layer]}
+    if missing := asked["disputed"].keys() - current:
+        raise ValueError(
+            f"{name}.check.json: disputed records missing from the final draft: {', '.join(sorted(missing))}"
+        )
     found = [{i for layer in compare.pairs(out, passed).values() for i in layer} for passed in (first, second)]
     for layer in records.LAYERS:
         for record in out[layer]:
@@ -108,7 +113,7 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
             record["found_by"] = "".join(sides) or "settling"
             if question := asked["disputed"].get(record["id"]):
                 record["disputed"] = " Should be: ".join(question.values())
-    data = store.prepare(name, source, out, source_text=text)
+    data = store.prepare(name, source, out, source_text=text, guide=asked.get("guide", store.GUIDE))
     outstanding = review.apply(data, submissions)
     if submissions:
         for problem in outstanding:
@@ -116,6 +121,39 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
     if problems := records.check(data, text):
         raise ValueError("\n".join(problems))
     return data
+
+
+def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
+    """Flag lost review inputs and identify approvals that a rebuild would remove."""
+    if not path.exists():
+        return
+    try:
+        old = store.read_json(path)
+    except ValueError:
+        # A rebuild can restore a damaged output from the original drafts.
+        print(f"{path.name}: cannot compare review history with the unreadable label file.")
+        return
+    if old.get("labelled_by") == "human":
+        raise ValueError("cannot replace human labels with labels rebuilt from AI drafts")
+
+    def ids(labels: dict, key: str) -> set[str]:
+        return {
+            row["id"]
+            for layer in records.LAYERS
+            if isinstance(labels.get(layer), list)
+            for row in labels[layer]
+            if isinstance(row, dict) and isinstance(row.get("id"), str) and key in row
+        }
+
+    if old.get("review") and not submitted:
+        print(f"{path.name}: no review downloads found for this previously reviewed contract.")
+    if reopened := ids(old, "checked") - ids(data, "checked"):
+        print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
+    if removed := ids(old, "disputed") - ids(data, "disputed"):
+        check = f"{data['id']}.check.json"
+        if not (store.DRAFTS / check).exists():
+            raise ValueError(f"missing {check} would drop {len(removed)} disputes. Restore the third check first.")
+        print(f"{path.name}: removing {len(removed)} disputes: {', '.join(sorted(removed))}")
 
 
 def finish(args: argparse.Namespace) -> int:
@@ -137,6 +175,7 @@ def finish(args: argparse.Namespace) -> int:
             if pages and name in groups:
                 current[name] = review.fingerprints(data)
             if change := store.pending(data):
+                _review_changes(change[0], data, submitted=bool(groups.get(name)))
                 changes.append(change)
         except (ValueError, OSError) as error:
             errors.append(f"{name}: {error}")
