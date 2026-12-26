@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Final
 
+from lexnext._durations import duration_text, notice_text
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue
@@ -490,12 +491,21 @@ def _notice(result: ExtractionResult) -> _Written:
         if doubt := e.attribute("doubt"):
             yield e, f"{what}: check the period ({doubt})"
             continue
-        line = f"{what}: {_long(e.value, clear=bool(e.attribute('clear_days')))} before the end"
+        line = f"{what}: {notice_text(e)} before the end"
+        first = e.attribute("first_day_to_renew" if asked else "first_day")
         last = e.attribute("last_day_to_renew" if asked else "last_day")
         if isinstance(last, str) and not doubted:
-            day = date.fromisoformat(last)
-            line += f", so by {day.day} {_MONTHS[day.month - 1]} {day.year} (check how it is given)"
+            if isinstance(first, str):
+                line += f", from {_notice_day(first)} through {_notice_day(last)}"
+            else:
+                line += f", so by {_notice_day(last)}"
+            line += " (check how it is given)"
         yield e, line
+
+
+def _notice_day(iso: str) -> str:
+    day = date.fromisoformat(iso)
+    return f"{day.day} {_MONTHS[day.month - 1]} {day.year}"
 
 
 def _excerpt(e: Extraction[object]) -> str:
@@ -735,16 +745,8 @@ _RULES: Final[tuple[_Ruled, ...]] = (
 )
 
 
-def _long(value: object, *, clear: bool = False) -> str:
-    if not isinstance(value, DurationValue):
-        return str(value)
-    count = f"{value.count:f}"
-    if "." in count:
-        count = count.rstrip("0").rstrip(".")
-    unit = f"business {value.unit}" if value.business else value.unit
-    if clear:
-        unit = f"clear {unit}"
-    return f"{count} {unit}{'' if value.count == 1 else 's'}"
+def _long(value: object) -> str:
+    return duration_text(value) if isinstance(value, DurationValue) else str(value)
 
 
 def _to_check(

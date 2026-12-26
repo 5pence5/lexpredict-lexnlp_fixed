@@ -40,6 +40,8 @@ class Lasting:
     """A reason this quantity cannot safely set a date."""
     clear: bool = False
     """Both end days must be left out of the interval."""
+    maximum: DurationValue | None = None
+    """The longer duration if this is a window."""
 
 
 def lengths_in(lengths: Sequence[Lasting], start: int, end: int) -> Sequence[Lasting]:
@@ -93,17 +95,6 @@ class RenewalFind:
     value: RenewalValue
     score: int
     part: tuple[int, int] | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class NoticeFind:
-    """The lead time for a notice and any reason to withhold a calculated deadline."""
-
-    value: DurationValue
-    start: int
-    end: int
-    doubt: str | None = None
-    clear: bool = False
 
 
 _PAPER: Final = (
@@ -288,20 +279,11 @@ _ONE_SIDE: Final = re.compile(
     r"\bat\s+(?:the\s+)?(?:(?:\w+['’]s|sole|absolute|exclusive)\s+){0,3}(?:option|discretion)\b",
     re.IGNORECASE,
 )
-_NOTICE: Final = re.compile(
-    r"\b(?:notice|notif\w+|advis\w+|inform\w*|notification|non-?renewal|intent\w*|written|terminat\w+|cancel\w*|declin\w+|contrary|exercis\w+)\b",
-    re.IGNORECASE,
-)
-_NOTICE_LENGTH: Final = re.compile(
+NOTICE_LENGTH: Final = re.compile(
     r"\s*[)\]]?\s*(?:['’]\s*)?(?:calendar\s+|business\s+)?(?:days?\s+)?(?:or\s+more\s+)?(?:advance|written|prior|before|notice|in\s+advance|ahead|preceding|previous)\b",
     re.IGNORECASE,
 )
 _DRAWN: Final = re.compile(r"(?:the\s+)?[-_]{3,}\s*", re.IGNORECASE)
-# Ending the contract at any time, and not at the end of a term
-_ANY_TIME: Final = re.compile(
-    r"\b(?:at\s+any\s+time|for\s+any\s+reason|without\s+cause|(?:event|case)\s+of\s+(?:a\s+|any\s+)?(?:\w+\s+)?(?:breach|default)|for\s+convenience|for\s+any\s+(?:or\s+no\s+)?reason|cancell?ed\s+by\s+(?:either|any))\b",
-    re.IGNORECASE,
-)
 # How far into a sentence "the plan" or "this warrant" can still be what it is about
 _WEAK_REACH: Final = 150
 _SHORT: Final = frozenset(["hour", "minute", "second"])
@@ -1002,7 +984,7 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
             r"\W{0,3}(?:renewal|extension|successive|additional)", words[b:]
         ):
             continue
-        if not _NOTICE_LENGTH.match(words, b) and not _COUNTS_NOT.search(words, max(0, a - 50), a):
+        if not NOTICE_LENGTH.match(words, b) and not _COUNTS_NOT.search(words, max(0, a - 50), a):
             length, part = item.value, (item.start, item.end)
             break
     repeat = _YEARLY.search(words, acts.start())
@@ -1057,38 +1039,6 @@ def _elsewhere(words: str, acts: re.Match[str]) -> bool:
     )
 
 
-def read_notice(text: str, start: int, end: int, times: Times, *, own: bool) -> NoticeFind | None:
-    """Return how long before a renewal notice must be given, with its position.
-
-    ``own`` says that the sentence is the one about renewal. Elsewhere the notice must
-    be counted back from the end of a term.
-    """
-    words = text[start:end]
-    if _NOTICE.search(words) is None:
-        return None
-    windows = lengths_in(times.windows, start, end)
-    for item in (*windows, *lengths_in(times.lengths, start, end)):
-        if item.end > end or item.value is None or item.value.unit in _SHORT:
-            continue
-        a, b = item.start - start, item.end - start
-        if not _NOTICE_LENGTH.match(words, b):
-            continue
-        if item not in windows and _OPENS.search(words, max(0, a - 60), a):
-            continue
-        back = _COUNTED_BACK.search(words, a, b + 160)
-        free = _ANY_TIME.search(words, max(0, a - 160), b + 80)
-        if (back and not (free and _LEAVES.search(words, 0, a))) or (own and not free):
-            return NoticeFind(item.value, item.start, item.end, item.doubt, item.clear)
-    return None
-
-
-# "beginning thirty (30) days prior to the anniversary": the first day to ask, not the last
-_OPENS: Final = re.compile(
-    r"\b(?:beginning|commencing|starting|opening|at\s+any\s+time\s+within|(?:not?|never)\s+(?:earlier|sooner|more)\s+than)\s+"
-    r"(?:(?:on|from|at|the|date|day|that|which|is|a|an|period|of)\s+){0,6}(?:[\w-]+\s*)?[(\[]?$",
-    re.IGNORECASE,
-)
-_LEAVES: Final = re.compile(r"\b(?:right\s+to|may)\s+(?:terminate|cancel)\b", re.IGNORECASE)
 _LOAN: Final = re.compile(
     r"\b(?:loan|credit|note|indenture|debenture|mortgage|forbearance|lender|borrower)\b",
     re.IGNORECASE,
@@ -1100,9 +1050,6 @@ def is_loan(text: str) -> bool:
     return len(_LOAN.findall(text, 0, 1500)) > 2
 
 
-_COUNTED_BACK: Final = re.compile(
-    r"\b(?:end|expir\w+|conclusion|anniversary|renewal)\b", re.IGNORECASE
-)
 # Speaks of the end of a term, and not of ending the contract at any time
 _AT_THE_END: Final = re.compile(
     r"\b(?:renew\w*|nonrenewal|(?:end|expir\w+|conclusion|anniversary|completion)\s+(?:date\s+)?of|then[\s-]current|expiration\s+date|initial\s+term)\b",

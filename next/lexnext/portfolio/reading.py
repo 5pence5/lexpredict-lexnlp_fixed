@@ -16,6 +16,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Final, final
 
+from lexnext._durations import duration_text, notice_text
 from lexnext.core.model import Extraction, Span
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue, MoneyValue, TextValue
@@ -345,8 +346,12 @@ class _Reader:
         purpose = ", to ask for a renewal" if asked else ""
         if doubt := fact.attribute("doubt"):
             return self._cell(f"Check the notice period{purpose}", [fact], [str(doubt)])
-        shown = show_length(fact.value, clear=bool(fact.attribute("clear_days")))
-        return self._cell(f"{shown} before the end{purpose}", [fact])
+        shown = f"{notice_text(fact)} before the end{purpose}"
+        first = fact.attribute("first_day_to_renew" if asked else "first_day")
+        last = fact.attribute("last_day_to_renew" if asked else "last_day")
+        if isinstance(first, str) and isinstance(last, str):
+            shown += f" ({first} through {last})"
+        return self._cell(shown, [fact])
 
     @property
     def _end(self) -> Fact | None:
@@ -708,13 +713,9 @@ def show_date(value: DateValue) -> str:
     return " ".join(str(part) for part in (value.day, month, value.year) if part)
 
 
-def show_length(value: DurationValue, *, clear: bool = False) -> str:
+def show_length(value: DurationValue) -> str:
     """Write a length of time as "30 business days"."""
-    unit = value.unit if value.count == 1 else f"{value.unit}s"
-    count = f"{value.count:f}"
-    if "." in count:
-        count = count.rstrip("0").rstrip(".")
-    return f"{count} {'clear ' if clear else ''}{'business ' if value.business else ''}{unit}"
+    return duration_text(value)
 
 
 # The people who marked the test contracts saw no such rule in many of these places.

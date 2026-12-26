@@ -8,8 +8,10 @@ from collections.abc import Iterator
 from decimal import Decimal
 from typing import Final
 
+from lexnext._durations import duration_text, notice_text
 from lexnext.core.model import Extraction
 from lexnext.core.values import DurationValue
+from lexnext.extractors.keyfacts.notice import opens_window
 
 from .contract import EVERYONE, Contract, Sentence, rx
 from .model import Point
@@ -32,16 +34,11 @@ def days(value: DurationValue) -> float:
     return float(value.count) * size * (1.4 if value.business else 1)
 
 
-def said(value: DurationValue, *, clear: bool = False) -> str:
+def said(value: DurationValue) -> str:
     """Return a length of time in plain words."""
-    count = value.count
-    if count == Decimal("0.5") and not clear and not value.business:
+    if value.count == Decimal("0.5") and not value.business:
         return f"half a {value.unit}"
-    number = f"{count:f}"
-    if "." in number:
-        number = number.rstrip("0").rstrip(".")
-    kind = ("clear " if clear else "") + ("business " if value.business else "")
-    return f"{number} {kind}{value.unit}{'' if count == Decimal(1) else 's'}"
+    return duration_text(value)
 
 
 # -- renewal ------------------------------------------------------------------------
@@ -122,12 +119,10 @@ def renewal(contract: Contract) -> Iterator[Point]:
         following = contract.sentence_after(sentence)
         period = _renewal_fact(contract, "contract.renewal_notice", sentence, following)
         doubt = rule.attribute("doubt") if rule else None
-        clear = False
         used: tuple[Sentence, ...] = (sentence,)
         notice: DurationValue | None
         if period and isinstance(period.value, DurationValue):
             notice = period.value
-            clear = bool(period.attribute("clear_days"))
             doubt = period.attribute("doubt") or doubt
             if following and period.start >= following.start:
                 used = (sentence, following)
@@ -163,7 +158,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
             weight = 78
         elif notice is not None:
             early = days(notice)
-            when = said(notice, clear=clear)
+            when = notice_text(period) if period else said(notice)
             title = f"Renews by itself{each} unless someone gives notice {when} before the end."
             why = "Put the last day for notice in a calendar. After it, the contract runs on."
             weight = 78 if early >= 60 or (size and days(size) > 370) else 68
@@ -190,7 +185,7 @@ def _notice(contract: Contract, sentence: Sentence) -> DurationValue | None:
         # "periods of one year unless a party gives notice": the notice has a length of its own.
         after = re.split(r"\b(?:unless|provided|except)\b", after, maxsplit=1, flags=re.I)[0]
         before = contract.text[max(sentence.start, start - 200) : start]
-        if _A_TERM.match(after):
+        if _A_TERM.match(after) or opens_window(before, len(before)):
             continue  # "for one (1) year periods, unless notice is given ..."
         if _BEFORE.search(after) and (_STOP.search(before) or _STOP.search(after)):
             return value

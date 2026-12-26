@@ -33,6 +33,7 @@ from .exclusive import find_exclusivity, find_non_compete
 from .insurance import find_insurance
 from .law import find_laws, is_wider
 from .liability import find_exclusion
+from .notice import NoticeFind, read_notice
 from .ownership import find_ownership
 from .pointed import read_pointed_end
 from .pointer import EndPointer, Pointed
@@ -43,15 +44,12 @@ from .term import (
     Dated,
     EndFind,
     Lasting,
-    NoticeFind,
     RenewalFind,
     Times,
     ends_a_term,
     is_loan,
-    last_day,
     own_lengths,
     read_end,
-    read_notice,
     read_renewal,
 )
 from .title import find_title
@@ -356,7 +354,11 @@ def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
         if d.value is None or isinstance(d.value, DurationValue):
             lengths.append(Lasting(at.start, at.end, d.value, doubt, clear))
         elif isinstance(d.value, RangeValue) and isinstance(d.value.low, DurationValue):
-            windows.append(Lasting(at.start, at.end, d.value.low, doubt, clear))
+            high = d.value.high if isinstance(d.value.high, DurationValue) else None
+            low = d.value.low
+            if high and (low.unit, low.business) != (high.unit, high.business):
+                doubt = "the two limits use different units or calendars"
+            windows.append(Lasting(at.start, at.end, low, doubt, clear, high))
     return lengths, windows
 
 
@@ -451,8 +453,6 @@ def _term(
         return
     if found_notice := _notice(text, sentences, index, times):
         notice, span = found_notice
-        day = None if notice.doubt else last_day(until, notice.value, clear=notice.clear)
-        by = "last_day" if renewal.value.how == "automatic" else "last_day_to_renew"
         yield Candidate(
             kind=NOTICE,
             start=span.start,
@@ -460,11 +460,7 @@ def _term(
             value=notice.value,
             rule_id="notice",
             parts=(Part("time", notice.start, notice.end),),
-            attributes={
-                **({by: day.isoformat()} if day else {}),
-                **({"doubt": notice.doubt} if notice.doubt else {}),
-                **({"clear_days": True} if notice.clear else {}),
-            },
+            attributes=notice.attributes(until, automatic=renewal.value.how == "automatic"),
         )
 
 

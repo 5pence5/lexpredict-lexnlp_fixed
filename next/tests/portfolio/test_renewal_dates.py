@@ -83,3 +83,73 @@ def test_clear_days_exclude_both_endpoints() -> None:
     row = read_row(result, "clear.txt")
     assert row.cell("notice").shown == "30 clear days before the end"
     assert [d.day for d in row.dates] == ["2028-11-30", "2028-12-31"]
+
+
+@pytest.mark.parametrize(
+    "window",
+    [
+        "between 30 and 90 days",
+        "not less than thirty (30) days nor more than ninety (90) days",
+        "not more than ninety (90) nor less than thirty (30) days",
+        "no earlier than 90 days and no later than 30 days",
+        "at least 30 but no more than 90 days",
+    ],
+)
+@pytest.mark.parametrize("automatic", [True, False])
+def test_a_notice_can_also_be_too_early(window: str, automatic: bool) -> None:
+    lead = AUTO if automatic else "The Tenant may renew this Agreement by giving written notice "
+    text = f"{END}{lead}{window}{BEFORE}"
+    result = extract(text, locale="en")
+    (notice,) = result.of_kind("contract.renewal_notice")
+    suffix = "" if automatic else "_to_renew"
+    assert notice.attribute("first_day" + suffix) == "2028-10-02"
+    assert notice.attribute("last_day" + suffix) == "2028-12-01"
+    (part,) = notice.parts
+    assert "30" in text[part.start : part.end]
+    assert "90" in text[part.start : part.end]
+    assert "from 2 October 2028 through 1 December 2028" in str(summarize(result))
+    row = read_row(result, "window.txt")
+    assert "2028-10-02 through 2028-12-01" in row.cell("notice").shown
+    assert [d.day for d in row.dates] == ["2028-12-01", "2028-12-31"]
+
+
+def test_both_endpoints_can_be_excluded() -> None:
+    result = extract(f"{END}{AUTO}more than 30 days but less than 90 days{BEFORE}", locale="en")
+    (notice,) = result.of_kind("contract.renewal_notice")
+    assert notice.attribute("first_day") == "2028-10-03"
+    assert notice.attribute("last_day") == "2028-11-30"
+    (point,) = review(result).of("renewal")
+    assert "more than 30 days and less than 90 days" in point.title
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "at least 90 days but no more than 30 days",
+        "no earlier than 30 days and no later than 90 days",
+        "at least thirty (60) days and no more than ninety (90) days",
+        "at least thirty (30) days and no more than sixty (90) days",
+        "at least one month and no more than 90 days",
+        "more than 30 days but less than 31 days",
+        "30 or 60 days",
+        "30 days or 60 days",
+    ],
+)
+def test_do_not_schedule_an_unsettled_window(words: str) -> None:
+    result = extract(f"{END}{AUTO}{words}{BEFORE}", locale="en")
+    (notice,) = result.of_kind("contract.renewal_notice")
+    assert notice.attribute("doubt")
+    assert notice.attribute("first_day") is None
+    assert notice.attribute("last_day") is None
+    row = read_row(result, "check.txt")
+    assert row.cell("notice").state == "check"
+    assert [d.day for d in row.dates] == ["2028-12-31"]
+
+
+@pytest.mark.parametrize("opening", ["within", "during the last", "at most", "no earlier than"])
+def test_a_window_opening_cannot_set_a_cutoff(opening: str) -> None:
+    result = extract(f"{END}{AUTO}{opening} 30 days{BEFORE}", locale="en")
+    assert not list(result.of_kind("contract.renewal_notice"))
+    (point,) = review(result).of("renewal")
+    assert "30 days" not in point.title
+    assert "No last day" in point.why

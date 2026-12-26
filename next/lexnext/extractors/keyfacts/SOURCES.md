@@ -8,5 +8,6 @@ No code, table or word list was copied. The patterns were written for this libra
 - Place names come from the parties extractor: see [its sources](../parties/SOURCES.md).
 
 - **Renewal and notice wording** added on 2026-12-26 was written for this library. The bundled public agreements were checked for regressions, including the notice of termination in the HUD 811 lease.
+- **Notice window numbers** use the library’s English number reader in `extractors/deadlines/quantities.py`. The new tests use invented dates and clauses.
 
 All text in `tests/extractors/keyfacts/` is invented.
