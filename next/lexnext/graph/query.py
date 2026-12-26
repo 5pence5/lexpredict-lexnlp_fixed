@@ -15,22 +15,25 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
-from decimal import Decimal, InvalidOperation
-from math import log
-from typing import Final, cast
+from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
+from functools import lru_cache
+from math import isfinite, log
+from typing import Final
 
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
-from .facts import Unit
+from .locations import Scope, citation, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
-from .timing import Length, read_length
+from .timing import TIME_UNIT, UNITS, Length, read_length
 from .topics import NEAR
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
 _MUST_NOT: Final = frozenset({"prohibition"})
+_MAY: Final = frozenset({"permission", "right"})
+_NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
 
 
@@ -48,13 +51,19 @@ class Query:
     topic: frozenset[str] = frozenset()
     """Stems of the words the duty should be about."""
     clause: str | None = None
-    """Only duties in this clause, by label, and in the clauses under it."""
+    """Only duties in this clause and those under it, e.g. 2(a) or Schedule 1, 2."""
     caps: bool = False
     """Only limits on what a party can be made to pay."""
     consequences: bool = False
     """Also say what applies when each duty is not performed."""
     minimum_topic: float = 0.4
     """How much of the topic a duty must cover."""
+    passages: tuple[Span, ...] = ()
+    """Only duties stated inside one of these passages. Empty means everywhere."""
+    strict_within: bool = False
+    """Exclude a time limit equal to ``within``, for "under" or "less than"."""
+    ambiguous_party: str | None = None
+    """A name used for two parties. Do not search all parties in its place."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,34 +176,27 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     Raises ``ValueError`` if ``query.party`` is not the id of a party in the graph.
     """
     _check_party(graph, query.party)
-    index = _Index(graph)
-    inside = _clause_family(graph, query.clause) if query.clause else None
-    if query.clause and inside is None:
+    if query.ambiguous_party and query.party is None:
+        return Answer(
+            query,
+            reason=(
+                f'"{query.ambiguous_party}" could refer to more than one party. '
+                "Use a full name or a role that identifies one party."
+            ),
+        )
+    scope = Scope(graph, query.clause, query.passages)
+    if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
+    index = _Index(graph) if query.topic else None
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
-        if duty.attrs["kind"] not in query.kinds and not (
-            query.kinds == _MUST_NOT and _needs_leave(graph, duty)
-        ):
+        notes = _eligible(graph, duty, query, scope)
+        if notes is None:
             continue
-        if inside is not None:
-            home = graph.clause_of(duty.id)
-            if home is None or home.id not in inside:
-                continue
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
-        if query.caps and not _is_cap(graph, duty):
-            continue
-        notes: tuple[str, ...] = ()
-        if query.ahead and not _is_ahead(graph, duty, query.ahead):
-            continue
-        if query.within:
-            fit = _fits(graph, duty, query.within)
-            if fit is None:
-                continue
-            notes = fit
-        score = index.score(duty.id, query.topic) if query.topic else 1.0
+        score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
@@ -202,13 +204,13 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
         fits = [f for f in fits if f[0] >= near * best]
         if query.kinds == _MUST_NOT:
-            fits = _bans_beside(graph, fits, query)
+            fits = _bans_beside(graph, fits, query, scope)
         if query.consequences:
-            fits = _causes(graph, fits, query)
+            fits = _causes(graph, fits, query, scope)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
-    show = _Show(graph, query, Look(graph), confirm)
+    show = _Show(graph, query, Look(graph), confirm, scope)
     made, loose = show.matches(index, named), [show.match(f) for f in unnamed]
     check = _unlinked(graph, [*made, *loose]) if query.consequences else ()
     apart = [m.quote.span for m in check]  # these are shown by themselves
@@ -217,8 +219,28 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         return Answer(query, tuple(made), tuple(loose), check=check)
     if loose:
         return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
-    places = _places(graph, query, show.look)
-    return Answer(query, reason=NOT_FOUND, look_at=places, closest=_closest(graph, query, places))
+    places = _places(graph, query, scope, show.look)
+    return Answer(
+        query, reason=NOT_FOUND, look_at=places, closest=_closest(graph, query, places, scope)
+    )
+
+
+def _eligible(
+    graph: ContractGraph, duty: Node, query: Query, scope: Scope
+) -> tuple[str, ...] | None:
+    """Apply the same limits to direct hits, neighbours and duties found through remedies.
+
+    A remedy may belong to the other party, so the caller checks who is responsible.
+    """
+    if duty.attrs["kind"] not in query.kinds and not (
+        query.kinds == _MUST_NOT and _needs_leave(graph, duty)
+    ):
+        return None
+    if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
+        return None
+    if query.ahead and not _is_ahead(graph, duty, query.ahead):
+        return None
+    return _fits(graph, duty, query.within, query.strict_within) if query.within else ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -229,22 +251,25 @@ class _Show:
     query: Query
     look: Look
     confirm: Confirm | None
+    scope: Scope
 
     def match(self, fit: _Fit) -> Match:
         _, duty, notes, _ = fit
         return _match(self.graph, duty, self.query.consequences, notes, self.look, self.confirm)
 
-    def matches(self, index: _Index, fits: list[_Fit]) -> list[Match]:
+    def matches(self, index: _Index | None, fits: list[_Fit]) -> list[Match]:
         """Return the matches. An event described in the words of the question goes first."""
         graph, query = self.graph, self.query
-        if not query.consequences or not query.topic:
+        if not query.consequences or index is None:
             return [self.match(f) for f in fits]
-        said = [f[1] for f in fits if _by_its_words(graph, index, f[1], query)]
-        made = [self.match(f) for f in fits if f[1] not in said]
+        said = [(f[1], f[2]) for f in fits if _by_its_words(graph, index, f[1], query)]
+        ids = {d.id for d, _ in said}
+        made = [self.match(f) for f in fits if f[1].id not in ids]
         known = {f[1].id for f in fits} | {c.duty for m in made for c in m.consequences}
-        other = _follows(graph, index, query, known)
+        other = _follows(graph, index, query, known, self.scope)
         own, more = (
-            [_match(graph, d, False, (BY_ITS_WORDS,)) for d in duties] for duties in (said, other)
+            [_match(graph, d, False, (BY_ITS_WORDS, *notes)) for d, notes in duties]
+            for duties in (said, other)
         )
         return [*own, *made, *more]
 
@@ -260,24 +285,27 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
 
-def _closest(graph: ContractGraph, query: Query, places: tuple[Quote, ...]) -> tuple[Match, ...]:
+def _closest(
+    graph: ContractGraph, query: Query, places: tuple[Quote, ...], scope: Scope
+) -> tuple[Match, ...]:
     """Return the duties in the passages that come first, when none fits the query well."""
     found = []
     for place in places[:2]:
         for duty in graph.nodes("duty"):
+            if not place.span.contains(duty.spans[0]):
+                continue
             bound = {e.target for e in graph.out(duty.id, "bound")}
-            if (
-                duty.attrs["kind"] in query.kinds
-                and bound
-                and (not query.party or query.party in bound)
-                and place.span.contains(duty.spans[0])
-                and (not query.within or _fits(graph, duty, query.within) is not None)
-            ):
-                found.append(_match(graph, duty, False, ()))
+            if not bound or (query.party and query.party not in bound):
+                continue
+            notes = _eligible(graph, duty, query, scope)
+            if notes is not None:
+                found.append(_match(graph, duty, False, notes))
     return tuple(found[:3])
 
 
-def _follows(graph: ContractGraph, index: _Index, query: Query, known: set[str]) -> list[Node]:
+def _follows(
+    graph: ContractGraph, index: _Index, query: Query, known: set[str], scope: Scope
+) -> list[tuple[Node, tuple[str, ...]]]:
     """Return what follows from a failure that is described in the words of the question.
 
     "If the Provider does not sign, the Council may stop paying" answers a question
@@ -292,10 +320,10 @@ def _follows(graph: ContractGraph, index: _Index, query: Query, known: set[str])
         if not failed or (query.party and at_fault and query.party not in at_fault):
             continue
         score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
-        if score >= _SAME_FAILURE:
-            scored.append((score, duty))
-    best = max((s for s, _ in scored), default=0.0)
-    return [d for s, d in scored if s >= 0.8 * best]
+        if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
+            scored.append((score, duty, notes))
+    best = max((s for s, _, _ in scored), default=0.0)
+    return [(d, notes) for s, d, notes in scored if s >= 0.8 * best]
 
 
 _SAME_FAILURE: Final = 0.5
@@ -309,13 +337,16 @@ def _without(match: Match, spans: list[Span]) -> Match:
 NOT_FOUND: Final = "No answer was found. The contract may still have one."
 
 
-def _places(graph: ContractGraph, query: Query, look: Look | None = None) -> tuple[Quote, ...]:
+def _places(
+    graph: ContractGraph, query: Query, scope: Scope, look: Look | None = None
+) -> tuple[Quote, ...]:
     """Where a person should look for what was not found."""
     found = (look or Look(graph)).about(
         query.topic,
         prohibits=query.kinds == frozenset({"prohibition"}),
         caps=query.caps,
-        within=query.within,
+        within=None if query.strict_within else query.within,
+        scope=scope,
     )
     return tuple(_quote(graph, span, clause) for span, clause in found)
 
@@ -346,7 +377,7 @@ def _unlinked(graph: ContractGraph, matches: list[Match]) -> tuple[Match, ...]:
 type _Fit = tuple[float, Node, tuple[str, ...], bool]
 
 
-def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
+def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Add the other bans in the same list as one that fits: "shall not (a) ..., (b) ..."."""
 
     def lists(duty: Node) -> tuple[str | None, tuple[Edge, ...]]:
@@ -363,11 +394,13 @@ def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_
             continue
         home, who = lists(duty)
         if (home, tuple(e.target for e in who)) in homes:
-            fits.append((query.minimum_topic, duty, (), True))
+            notes = _eligible(graph, duty, query, scope)
+            if notes is not None:
+                fits.append((query.minimum_topic, duty, notes, True))
     return fits
 
 
-def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
+def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Swap a remedy for the duty whose breach triggers it.
 
     "What interest runs if we pay late?" matches the interest clause by its words,
@@ -375,6 +408,7 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
     """
     out: dict[str, _Fit] = {}
     best = max(f[0] for f in fits)
+    ids = {f[1].id for f in fits}
     # A plain duty that fits best is what is asked about, so no remedy stands in for it.
     plain = any(f[0] == best and not graph.into(f[1].id, "on_breach") for f in fits)
     for score, duty, notes, named in fits:
@@ -385,12 +419,21 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query) -> list[_Fit]:
         ]
         if causes and plain and score < best:
             continue
-        known = [c for c in causes if any(f[1].id == c.id for f in fits)]
+        known = [c for c in causes if c.id in ids]
+        replaced = False
+        relevant = False
         for cause in known or causes:
             bound = {e.target for e in graph.out(cause.id, "bound")}
-            if not query.party or not bound or query.party in bound:
-                out.setdefault(cause.id, (score, cause, (), bool(bound)))
-        if not causes:
+            if query.party and bound and query.party not in bound:
+                continue
+            relevant = True
+            earlier = _eligible(graph, cause, query, scope)
+            if earlier is not None:
+                out.setdefault(cause.id, (score, cause, earlier, bool(bound)))
+                replaced = True
+        # If the triggering duty lies outside the requested clause or time, keep
+        # the direct hit. A failure by a different party still rules it out.
+        if not causes or (relevant and not replaced):
             out[duty.id] = (score, duty, notes, named)
     return list(out.values())
 
@@ -401,23 +444,22 @@ def _is_cap(graph: ContractGraph, duty: Node) -> bool:
     )
 
 
-def _clause_family(graph: ContractGraph, label: str) -> set[str] | None:
-    wanted = re.sub(r"\s+", "", label).lower()
-    found = [n.id for n in graph.nodes("clause") if re.sub(r"\s+", "", n.label).lower() == wanted]
-    if not found:
-        return None
-    for item in found:
-        found.extend(n.id for n in graph.targets(item, "contains") if n.kind == "clause")
-    return set(found)
-
-
 def _length(node: Node) -> Length | None:
     value, unit = node.attrs.get("value"), node.attrs.get("unit")
-    return Length(float(value), cast("Unit", unit)) if value is not None and unit else None
+    if value is None or unit not in UNITS:
+        return None
+    try:
+        count = float(value)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    name, scale = UNITS[unit]
+    count *= scale
+    return Length(count, name) if isfinite(count) and count >= 0 else None
 
 
-def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | None:
+def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
     """Return notes about a fit, or ``None`` when no time limit of the duty is short enough."""
+    possible = None
     for edge in graph.out(duty.id, "due"):
         node = graph.node(edge.target)
         relation = node.attrs.get("relation")
@@ -426,12 +468,13 @@ def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | 
             continue
         if relation not in _TIME_LIMITS or length is None:
             continue
-        fit = length.fits(limit)
+        fit = length.fits(limit, strict=strict)
         if fit == "yes":
             return ()
-        if fit == "depends":
-            return (f"Whether {length} is within {limit} depends on the calendar.",)
-    return None
+        if fit == "depends" and possible is None:
+            wording = "under" if strict else "within"
+            possible = (f"Whether {length} is {wording} {limit} depends on the calendar.",)
+    return possible
 
 
 _LEAVE: Final = re.compile(
@@ -459,8 +502,7 @@ def _quote(graph: ContractGraph, span: Span, clause: str | None = None) -> Quote
 
 
 def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
-    clause = graph.clause_of(node_id)
-    return clause.label if clause else None
+    return citation(graph, graph.clause_of(node_id))
 
 
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
@@ -502,6 +544,8 @@ def _match(
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
+    cautions = (graph.node(edge.target).attrs.get("caution") for edge in due)
+    notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
@@ -522,13 +566,14 @@ def _match(
         duty=duty.id,
         kind=str(duty.attrs["kind"]),
         who=_names(graph, duty.id),
-        quote=_quote(graph, duty.spans[0], clause.label if clause else None),
+        quote=_quote(graph, duty.spans[0], citation(graph, clause)),
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, graph.out(duty.id, "amount")),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),
         gives_way_to=tuple(
-            _quote(graph, graph.node(e.source).spans[0], graph.node(e.source).label) for e in first
+            _quote(graph, graph.node(e.source).spans[0], citation(graph, graph.node(e.source)))
+            for e in first
         ),
         consequences=tuple(remedies),
         confidence=round(min([duty.confidence, *used]), 3),
@@ -632,7 +677,7 @@ def _innermost(graph: ContractGraph, span: Span) -> str | None:
     """Return the label of the smallest clause around a passage."""
     around = [n for n in graph.nodes("clause") if n.spans and n.spans[0].contains(span)]
     best = min(around, key=lambda n: n.spans[0].end - n.spans[0].start, default=None)
-    return best.label if best else None
+    return citation(graph, best)
 
 
 def _confirmed(
@@ -699,25 +744,29 @@ class _Index:
     """How well each duty's words cover a topic."""
 
     def __init__(self, graph: ContractGraph) -> None:
+        # Headings, conditions and the terms used in a list often repeat. Keep
+        # the stems only for this search. ContractGraph can change between calls.
+        stems = lru_cache(maxsize=128)(content)
         self.words: dict[str, dict[str, float]] = {}
         before: Node | None = None
         for duty in graph.nodes("duty"):
-            words = dict.fromkeys(content(graph.quote(duty.spans[0])), 1.0)
+            text = graph.quote(duty.spans[0])
+            words = dict.fromkeys(stems(text), 1.0)
             for part in graph.targets(duty.id, "if"):  # it may stand above a list of duties
-                words |= dict.fromkeys(content(part.label), 1.0)
-            if before is not None and _POINTS_AT_IT.search(graph.quote(duty.spans[0])):
+                words |= dict.fromkeys(stems(part.label), 1.0)
+            if before is not None and _POINTS_AT_IT.search(text):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
             before = duty
             clause: Node | None = graph.clause_of(duty.id)
             depth = 0
             while clause is not None and depth < 4:
-                for word in content(str(clause.attrs.get("heading", ""))):
+                for word in stems(str(clause.attrs.get("heading", ""))):
                     words.setdefault(word, 0.7)
                 clause, depth = graph.clause_of(clause.id), depth + 1
             for term in graph.targets(duty.id, "uses"):
                 if not graph.out(term.id, "names"):
-                    for word in content(graph.quote(term.spans[0])[:400]):
+                    for word in stems(graph.quote(term.spans[0])[:400]):
                         words.setdefault(word, 0.6)
             self.words[duty.id] = words
         self.total = len(self.words)
@@ -751,8 +800,10 @@ class _Index:
 # -- plain questions -------------------------------------------------------------
 
 _LIMIT: Final = re.compile(
-    r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|in\s+under|in\s+less\s+than"
-    r"|(?<!no\s)(?<!not\s)less\s+than|in(?!\s+an?\s)|under|before\s+the\s+end\s+of)\s+"
+    r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|before\s+the\s+end\s+of"
+    r"|(?:in\s+)?(?:not?\s+(?:more|later)\s+than|up\s+to)"
+    r"|(?<!no\s)(?<!not\s)(?P<strict>(?:in\s+)?(?:under|(?:less|fewer)\s+than))"
+    r"|in|(?P<by>by))\s+"
     r"(?:(?:about|around|the|a|an)\s+(?=first|next|\d|\w+\s+(?:\w+\s+)?(?:hour|day|week|month)))?"
     r"(?:(?:first|next)\s+)?",
     re.I,
@@ -761,13 +812,17 @@ _AHEAD: Final = re.compile(
     r"\b(?:at\s+least|no(?:t)?\s+(?:less|fewer|later)\s+than)\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
     re.I,
 )
-_ONE_UNIT: Final = re.compile(r"(hour|day|week|month|year)\b", re.I)
+_ONE_UNIT: Final = re.compile(rf"({TIME_UNIT})\b", re.I)
 # A time limit that is there but could not be read, or that runs the other way.
 _ODD_LIMIT: Final = re.compile(
-    r"\bin\s+(?:no|not)\s+less\s+than\b|\b(?:in|after)\s+(?:more\s+than|at\s+least)\s+[\w,.]+\s+"
-    r"(?:\w+\s+)?(?:hour|day|week|month|year)s?\b(?!['\u2019])"
-    r"|\bwithin\s+(?:\S+\s+){0,4}?(?:\d\S*|few|several|half|hundred|thousand|dozen)\s+"
-    r"(?:\S+\s+){0,3}?(?:hour|day|week|month|year)s?\b",
+    r"\b(?:within|between|after|over|more\s+than|at\s+least|not?\s+(?:less|fewer)\s+than)\s+"
+    rf"(?:\S+\s+){{1,7}}?(?:{TIME_UNIT})s?\b"
+    r"(?!['\u2019]|\s+(?:late|overdue)\b)",
+    re.I,
+)
+_SEVERAL_LIMITS: Final = re.compile(
+    rf"\b(?:{TIME_UNIT})s?\s*+(?:,?\s*(?:and|or|plus|to|through)\s+"
+    rf"|[-\u2013\u2014]\s*)(?:\S+\s+){{1,4}}?(?:{TIME_UNIT})s?\b",
     re.I,
 )
 _BREACH: Final = re.compile(
@@ -807,14 +862,16 @@ _MUST_ASK: Final = re.compile(
 # "What must X pay" is about X, so another party's duty is no answer to it.
 _MUST_DO: Final = re.compile(r"\bwhat\s+(?:must|shall)\b", re.I)
 _HELPS: Final = (
-    r"(?:must|shall|should|would|could|has|have|did|is|are|does|do|can|may|will"
-    r"|(?:does|do|did|is|are|ca|wo|must|should|would|could|has|have)n['\u2019]t|cannot)"
+    r"(?:must|shall|should|would|could|has|have|did|is|are|does|do|can|may|will|need"
+    r"|(?:does|do|did|is|are|ca|wo|must|should|would|could|has|have|need)n['\u2019]t|cannot)"
 )
 _ACTS: Final = (
     rf"(?:{_HELPS}|needs?|fails?|owes?|gets?|goes|ships?|pays?|delivers?|misses|breach(?:es|ed)"
     r"|defaults?)"
 )
-_OWN: Final = r"(?:\w+\s+)?(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies)|deadlines?)"
+_TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
+_RIGHTS: Final = r"(?:rights?|permissions?)"
+_OWN: Final = rf"(?:\w+\s+)?(?:{_TASKS}|{_RIGHTS}|deadlines?)"
 # The asker or the party named is on the receiving side.
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
@@ -827,11 +884,29 @@ _NOT_DO: Final = re.compile(
     r"|(?:must|ca|should|is|are)n['\u2019]t\b|cannot\b|prohibited|forbidden|barred)",
     re.I,
 )
+_NOT_REQUIRED: Final = re.compile(
+    r"^\W*(?:what|which|who)\b[^?]*?\b(?:need\s+(?:\S+\s+){0,6}?not\b"
+    r"|needn['\u2019]t\b|(?:not\s+|(?:is|are|does|do)n['\u2019]t\s+(?:\S+\s+){0,6}?)"
+    r"(?:(?:be\s+)?(?:required|obliged|obligated)|(?:need|have)\s+to)\b)",
+    re.I,
+)
 _MAY_DO: Final = re.compile(
     r"^\W*(?:what|which)\s+(?:\w+\s+){0,2}?(?:(?:may|can|could)\b"
     r"|(?:is|are)\s+(?:\S+\s+){1,6}?(?:allowed|permitted|entitled|free)\b)",
     re.I,
 )
+_LIST: Final = re.compile(r"^\W*(?:what|which|list|show|give)\b", re.I)
+_REQUIRED: Final = re.compile(
+    r"^\W*(?:what|which|who)\b[^?]*?\b(?:must|shall|obliged|required|needs?\s+to)\b"
+    r"|^\W*(?:what|which)\s+(?:does|do)\b[^?]*?\bhave\s+to\b",
+    re.I,
+)
+_OBLIGATIONS: Final = re.compile(
+    rf"(?<!import )(?<!export )(?<!customs )(?<!stamp )(?<!excise )\b{_TASKS}\b", re.I
+)
+_PERMISSIONS: Final = re.compile(r"\b(?:rights|permissions)\b", re.I)
+_BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
+_ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+to\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -854,9 +929,6 @@ _QUESTION_WORDS: Final = frozenset(
 _CAPITALS: Final = re.compile(
     r"(?<![.?!]\s)(?<!^)\b[A-Z][\w&'-]*(?:\s+(?:of\s+|and\s+)?[A-Z][\w&'-]*)*"
 )
-_CLAUSE: Final = re.compile(
-    r"\b(?:clause|section|paragraph|article)\s+(\d+(?:\.\d+)*(?:\([a-z0-9]+\))*|[IVXL]+)\b", re.I
-)
 
 
 def ask(
@@ -872,18 +944,25 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = _party_names(graph)
-    stranger = _stranger(graph, question, names)
-    query = read_question(graph, question, asked_by=asked_by)
+    query = _read_question(question, names, asked_by)
+    stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
+        reason = f'"{stranger}" was not found in this contract. It may use another name.'
+        if query.ambiguous_party:
+            return Answer(query, reason=reason)
+        scope = Scope(graph, query.clause, query.passages)
         return Answer(
             query,
             (),
-            reason=f'"{stranger}" was not found in this contract. It may use another name.',
-            look_at=(places := _places(graph, query)),
-            closest=_closest(graph, query, places),
+            reason=reason,
+            look_at=(places := _places(graph, query, scope)),
+            closest=_closest(graph, query, places, scope),
         )
-    told = query.within or query.ahead or _FAILS_IN.search(question)
-    odd = None if told else _ODD_LIMIT.search(question)
+    if query.ambiguous_party:
+        return find(graph, query)
+    asked = _question_part(question)
+    told = query.within or query.ahead or _FAILS_IN.search(asked)
+    odd = _SEVERAL_LIMITS.search(asked) if told else _ODD_LIMIT.search(asked)
     if odd:
         return Answer(
             query, (), reason=f'The time limit "{odd[0]}" could not be used to search the contract.'
@@ -903,6 +982,7 @@ def ask(
         not query.topic
         and not (query.within or query.ahead)
         and not query.clause
+        and query.kinds == ALL_KINDS
         and not _MUST_ASK.search(question)
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
@@ -941,18 +1021,25 @@ def _and(names: Iterable[str]) -> str:
 
 def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
     """How ``ask`` understands a question."""
-    names = _party_names(graph)
-    ahead, rest = _time_ahead(question)
-    limit, rest = (None, rest) if ahead else _time_limit(question)
-    party = _actor(question, names) or (
-        asked_by
-        if asked_by and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
-        else None
-    )
-    rest = re.sub(rf"(?<=\s){_OWN}\b", " ", rest) if party else rest
-    clause = _CLAUSE.search(rest)
+    return _read_question(question, _party_names(graph), asked_by)
+
+
+def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
+    question = " ".join(question.split())
+    asked = _question_part(question)
+    ahead, rest = _time_ahead(asked)
+    limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
+    rest = question.removesuffix(asked) + rest
+    party, ambiguous = _actor(question, names)
+    if (
+        not party
+        and not ambiguous
+        and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
+    ):
+        party = asked_by
+    clause, rest = read_clause(rest)
     if clause:
-        rest = rest[: clause.start()] + rest[clause.end() :]
+        rest = re.sub(r"^\s*(?:under|in|from|per)\s*,?\s*(?=what|which|who)", "", rest, flags=re.I)
     breach = bool(_BREACH.search(question))
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
@@ -962,28 +1049,53 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         rest = rest[: second.start()]
     caps = bool(_CAP_ASK.search(question))
     if caps:
-        return Query(party=party or _mentioned(question, names), caps=True, consequences=False)
+        if not party and not ambiguous:
+            party, ambiguous = _mentioned(question, names)
+        return Query(party=party, ambiguous_party=ambiguous, clause=clause, caps=True)
     kinds = _MUST if limit and not _CAN.search(question) else ALL_KINDS
-    if not breach and _NOT_DO.search(rest):
-        kinds = frozenset({"prohibition"})
-    elif not breach and limit and _MAY_DO.search(rest):
-        kinds = frozenset({"permission", "right"})
+    if not breach or second:
+        kinds, rest = _requested(rest, kinds)
+    if party:
+        rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
     party_words = content(" ".join(names))
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     topic = content(plain, party_words | _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
     return Query(
         party=party,
+        ambiguous_party=ambiguous,
         kinds=kinds,
         within=limit,
+        strict_within=bool(limit and strict),
         ahead=ahead,
         topic=frozenset(topic),
-        clause=clause[1] if clause else None,
+        clause=clause,
         consequences=breach,
     )
 
 
-def _party_names(graph: ContractGraph) -> dict[str, str]:
-    """Each way to name a party, with its id. Drops names that fit two parties."""
+def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
+    """Read a request for a list, preserving the subject of the duties.
+
+    A yes/no question like "Can I sell?" can also be answered by a prohibition.
+    "What can I do if ...?" can need the other party's duty as well as my rights.
+    """
+    if _NOT_REQUIRED.search(rest):
+        return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
+    if _NOT_DO.search(rest):
+        return _MUST_NOT, _BANS.sub(" ", rest)
+    if _LIST.search(rest) and _OBLIGATIONS.search(rest) and _PERMISSIONS.search(rest):
+        return _MUST | _MAY, _OBLIGATIONS.sub(" ", _PERMISSIONS.sub(" ", rest))
+    if _REQUIRED.search(rest) or (_LIST.search(rest) and _OBLIGATIONS.search(rest)):
+        return _MUST, _OBLIGATIONS.sub(" ", rest)
+    if not re.search(r"\bif\b", rest, re.I) and (
+        _MAY_DO.search(rest) or (_LIST.search(rest) and _PERMISSIONS.search(rest))
+    ):
+        return _MAY, _ALLOWED.sub(" ", _PERMISSIONS.sub(" ", rest))
+    return default, rest
+
+
+def _party_names(graph: ContractGraph) -> dict[str, str | None]:
+    """Each way to name a party, with its id or None for a shared name."""
     seen: dict[str, set[str]] = {}
     for party in graph.nodes("party"):
         words = re.sub(r"^the\s+", "", party.label, flags=re.I).split()
@@ -995,14 +1107,24 @@ def _party_names(graph: ContractGraph) -> dict[str, str]:
         for name in (*starts, *party.attrs.get("aliases", ())):
             key = re.sub(r"^the\s+", "", name.lower().strip(" ,."))
             seen.setdefault(key, set()).add(party.id)
-    return {n: next(iter(ids)) for n, ids in seen.items() if len(ids) == 1 and len(n) > 1}
+    return {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
 
 
-def _actor(question: str, names: Mapping[str, str]) -> str | None:
-    """Return the party whose duties are asked about, not one that is only mentioned."""
-    known = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+def _names_pattern(names: Mapping[str, str | None]) -> str:
+    """Try a full name before any of its shorter forms."""
+    if not names:
+        return ""
+    choices = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    # When the possessive in "are Halden One's duties" rules out a verb pattern,
+    # do not retry it against the shorter shared name "Halden".
+    return rf"(?>{choices})"
+
+
+def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Return the party whose duties are asked about or the name to clarify."""
+    known = _names_pattern(names)
     if not known:
-        return None
+        return None, None
     found = [
         match
         for pattern in (
@@ -1014,45 +1136,76 @@ def _actor(question: str, names: Mapping[str, str]) -> str | None:
         if (match := re.search(pattern, question, re.I))
     ]
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
-        return names[min(found, key=lambda m: m.start(1))[1].lower()]
+        name = min(found, key=lambda m: m.start(1))[1]
+        party = names.get(name.lower())
+        return party, name if party is None else None
     owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})\b", question, re.I)
-    others = set(names.values()) - {names[owed[1].lower()]} if owed else set()
-    return others.pop() if len(others) == 1 else None
+    if owed and names.get(owed[1].lower()) is None:
+        return None, owed[1]
+    others = set(names.values()) - {None, names[owed[1].lower()]} if owed else set()
+    return (others.pop() if len(others) == 1 else None), None
+
+
+def _question_part(question: str) -> str:
+    """Leave out an earlier sentence that gives a time as background to the question."""
+    return re.split(
+        r"(?<=[.!?])\s+(?=(?:what|who|which|how|when|must|can|may|do|does|is|are)\b)",
+        question,
+        flags=re.I,
+    )[-1]
 
 
 def _time_ahead(question: str) -> tuple[Length | None, str]:
     """Return how long before something a question asks about, and the question without it."""
     lead = _AHEAD.search(question)
-    found = read_length(question[lead.end() :]) if lead else None
-    if not lead or not found or found[1][0] != 0:
+    found = read_length(question, at=lead.end()) if lead else None
+    if not lead or not found:
         return None, question
-    return found[0], f"{question[: lead.start()]} {question[lead.end() + found[1][1] :]}"
+    return found[0], f"{question[: lead.start()]} {question[found[1][1] :]}"
 
 
-def _time_limit(question: str) -> tuple[Length | None, str]:
-    """Return the time limit a question sets, and the question without it."""
+def _time_limit(question: str) -> tuple[Length | None, bool, str]:
+    """Return the time limit, whether equality is excluded and the remaining words."""
+    asks_for_duty = _MUST_ASK.search(question)
     for lead in _LIMIT.finditer(question):
-        tail = question[lead.end() :]
-        found = read_length(tail)
-        if found and found[1][0] == 0:
-            return found[0], f"{question[: lead.start()]} {tail[found[1][1] :]}"
-        one = _ONE_UNIT.match(tail)
+        if lead["by"] and not asks_for_duty:
+            # "What if we overstay by a week?" measures the delay itself.
+            continue
+        found = read_length(question, at=lead.end())
+        if found:
+            return (
+                found[0],
+                bool(lead["strict"]),
+                f"{question[: lead.start()]} {question[found[1][1] :]}",
+            )
+        one = _ONE_UNIT.match(question, lead.end())
         if one and lead[0].lower().split()[-1] in {"next", "first"}:
-            unit = cast("Unit", one[1].lower())
-            return Length(1, unit), f"{question[: lead.start()]} {tail[one.end() :]}"
-    return None, question
+            unit, scale = UNITS[one[1].lower()]
+            return (
+                Length(scale, unit),
+                bool(lead["strict"]),
+                f"{question[: lead.start()]} {question[one.end() :]}",
+            )
+    return None, False, question
 
 
-def _mentioned(question: str, names: Mapping[str, str]) -> str | None:
-    found = {i for n, i in names.items() if re.search(rf"\b{re.escape(n)}\b", question, re.I)}
-    return found.pop() if len(found) == 1 else None
+def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Find the party named in a question about caps, even without a verb."""
+    found = set()
+    if names:
+        for mention in re.finditer(rf"\b({_names_pattern(names)})\b", question, re.I):
+            party = names.get(mention[1].lower())
+            if party is None:
+                return None, mention[1]
+            found.add(party)
+    return (found.pop() if len(found) == 1 else None), None
 
 
 def _plain_marks(text: str) -> str:
     return text.translate({0x2019: "'", 0x2018: "'", 0x2010: "-", 0x2011: "-", 0x2013: "-"})
 
 
-def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str]) -> str | None:
+def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | None]) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = _plain_marks(" ".join(" ".join(graph.documents.values()).split()).lower())
     names = {_plain_marks(n): i for n, i in names.items()}
@@ -1087,24 +1240,58 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str]) -> 
 # -- what a delay comes to -------------------------------------------------------
 
 
+def _same_base(graph: ContractGraph, amount: Node) -> bool:
+    """Check whether a single input can stand for both percentages in the printed formula."""
+    rate, cap = amount.attrs.get("base"), amount.attrs.get("cap_base")
+    if not rate or not cap or rate == cap:
+        return True
+    if not amount.spans:
+        return False
+    text = graph.documents[amount.spans[0].doc]
+
+    def name(place: tuple[int, int]) -> str:
+        return " ".join(text[slice(*place)].casefold().split()).removeprefix("the ")
+
+    return name(rate) == name(cap)
+
+
+def _charge(value: Decimal, periods: int, base: Decimal | None) -> Decimal:
+    """Compute a product with room for every digit regardless of the caller's precision."""
+    count = Decimal(periods)
+    precision = len(value.as_tuple().digits) + len(count.as_tuple().digits)
+    if base is not None:
+        precision += len(base.as_tuple().digits)
+    context = Context(prec=precision, Emax=MAX_EMAX, Emin=MIN_EMIN)
+    context.traps[Inexact] = True
+    total = context.multiply(value, count)
+    return total if base is None else context.multiply(total, base).scaleb(-2, context)
+
+
 def cost_of_delay(
     graph: ContractGraph, amount_id: str, units_late: int, base: Decimal | None = None
 ) -> Decimal | None:
     """Return what an amount comes to after a delay, or ``None`` if the text does not settle it.
 
     ``units_late`` counts the unit the contract uses ("for each day", "per week"). A
-    percentage needs ``base``, the sum it is a percentage of. No rounding, no compounding.
+    percentage needs ``base``, the sum it is a percentage of, in the currency of
+    any monetary rate or cap. Two different currencies or two different named
+    bases require further information. No rounding, no compounding.
     """
-    attrs = graph.node(amount_id).attrs
+    amount = graph.node(amount_id)
+    attrs = amount.attrs
     if units_late < 0:
         raise ValueError("units_late must not be negative")
     try:
         value = Decimal(str(attrs["value"]))
         cap = Decimal(str(attrs["cap"])) if "cap" in attrs else None
-    except (KeyError, InvalidOperation):
+    except (KeyError, DecimalException):
         return None
-    kind, per, money = attrs.get("kind"), attrs.get("per"), "currency" in attrs
-    if not value.is_finite() or not (cap is None or cap.is_finite()):
+    kind, per, money = attrs.get("kind"), attrs.get("per"), attrs.get("currency")
+    if (
+        amount.kind != "amount"
+        or not value.is_finite()
+        or (cap is not None and not cap.is_finite())
+    ):
         return None
     if kind not in {"fixed", "rate", "percent"} or (kind == "rate" and not per):
         return None
@@ -1112,15 +1299,27 @@ def cost_of_delay(
         return None  # a sum in no known currency
     if units_late == 0:
         return Decimal(0)
-    total = value * (units_late if per else 1)
-    if kind == "percent" or not money:
+    percentage = kind == "percent" or not money
+    cap_unit = attrs.get("cap_unit")
+    if cap is not None:
+        if cap_unit not in {"currency", "percent"}:
+            return None
+        if money and (currency := attrs.get("cap_currency")) and currency != money:
+            return None
+        if percentage and cap_unit == "percent" and not _same_base(graph, amount):
+            return None
+    if percentage or (cap is not None and cap_unit == "percent"):
         if base is None:
             return None
-        total = total * base / 100
-    if cap is None:
-        return total
-    if attrs.get("cap_unit") == "currency":
+        base = Decimal(base)
+        if not base.is_finite():
+            return None
+    try:
+        total = _charge(value, units_late if per else 1, base if percentage else None)
+        if cap is None:
+            return total
+        if cap_unit == "percent":
+            cap = _charge(cap, 1, base)
         return min(total, cap)
-    if attrs.get("cap_unit") == "percent" and base is not None:
-        return min(total, cap * base / 100)
-    return None
+    except DecimalException:
+        return None
