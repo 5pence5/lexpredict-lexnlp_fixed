@@ -28,7 +28,9 @@ Use `old_facts` and `new_facts` to supply results from `extract()`. The comparat
 
 ### Amounts, units and dates
 
-The comparator keeps the digits of a price even if the caller has lowered Python's decimal precision. It recognises attached minus signs on amounts and percentages, including `-$100` and `$-100`. An adjacent currency helps it read groups such as `€1.234,56` and `1 000 USD`. Ambiguous punctuation still needs review.
+The comparator keeps the digits of a price even if the caller has lowered Python's decimal precision. It recognises signed amounts and percentages, including `-$100`, `$-100` and `negative 5%`. An adjacent currency helps it read groups such as `€1.234,56` and `1 000 USD`.
+
+In tables with tabs or vertical bars between cells, a heading can supply the unit and scale. Under `Amount (CAD)`, a change from `500` to `($600)` is a decrease from CAD 500 to CAD −600. Parentheses enclosing a complete price or percentage in a table indicate a negative value. In a sentence, parentheses around a price leave its sign alone. Check the table legend when parentheses have a different meaning, and check figures in tables that lost their columns during reading.
 
 A change from 5% to $5 is a `unit` change with direction `changed`. Neither value is treated as larger. A date labelled “Effective Date” counts as a contract date. A separate “Last updated” line is a revision stamp.
 

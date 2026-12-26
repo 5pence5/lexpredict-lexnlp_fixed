@@ -77,7 +77,18 @@ def roman(text: str) -> int | None:
     return total
 
 
-def _paragraphs(text: str) -> list[tuple[int, int]]:
+def _wrapping(lines: list[tuple[int, int]], table_rows: set[int]) -> tuple[float, int, bool]:
+    """Infer the width of wrapped prose without counting the lengths of price rows."""
+    lengths = sorted(b - a for a, b in lines if b - a > 40 and a not in table_rows)
+    width = median(lengths) if lengths else 0.0
+    # Lines wrapped at a greater width all end just short of the same length.
+    limit = lengths[len(lengths) * 95 // 100] if lengths else 0
+    full = [n for n in lengths if 0.85 * limit <= n <= 1.05 * limit]
+    wide = not 0 < width <= 110 and limit <= _WIDEST and len(full) >= 0.3 * len(lengths)
+    return width, limit, wide
+
+
+def _paragraphs(text: str, table_rows: set[int]) -> list[tuple[int, int]]:
     """Return paragraph spans, joining hard-wrapped lines and dropping page numbers."""
     pages = page_numbers(text)
     lines: list[tuple[int, int]] = []
@@ -85,19 +96,21 @@ def _paragraphs(text: str) -> list[tuple[int, int]]:
     for line in text.split("\n"):
         lines.append((position, position + len(line)))
         position += len(line) + 1
-    lengths = sorted(b - a for a, b in lines if b - a > 40)
-    width = median(lengths) if lengths else 0.0
+    width, limit, wide = _wrapping(lines, table_rows)
     wrapped = 0 < width <= 110
-    # Lines wrapped at a greater width all end just short of the same length.
-    limit = lengths[len(lengths) * 95 // 100] if lengths else 0
-    full = [n for n in lengths if 0.85 * limit <= n <= 1.05 * limit]
-    wide = not wrapped and limit <= _WIDEST and len(full) >= 0.3 * len(lengths)
     found: list[tuple[int, int]] = []
     fresh = True
     resume = False
     for first, last in lines:
         a, b = first, last
         line = text[a:b]
+        if first in table_rows:
+            # A price sign can change the apparent wrapping width. Neither version's
+            # price should join its heading or a different row.
+            a += len(line) - len(line.lstrip())
+            found.append((a, a + len(line.strip())))
+            fresh, resume = True, False
+            continue
         if not line.strip():
             fresh = True
             continue
@@ -246,13 +259,15 @@ def _style(match: re.Match[str], previous: dict[str, int]) -> tuple[str, int, st
     return f"{wrap}{case}", letters, shown
 
 
-def split_text(text: str) -> list[Unit]:  # noqa: PLR0915
+def split_text(text: str, *, figures: frozenset[int] = frozenset()) -> list[Unit]:  # noqa: PLR0915
     """Split plain text into clause paragraphs."""
     units: list[Unit] = []
     stack: list[tuple[str, int, Unit]] = []
     last_num = 0
-    for start, end in _paragraphs(text):
-        match = _LABEL.match(text, start)
+    table_rows = {text.rfind("\n", 0, start) + 1 for start in figures}
+    for start, end in _paragraphs(text, table_rows):
+        # A loss such as "(50)" in the first column can look like a clause label.
+        match = None if start in figures else _LABEL.match(text, start)
         if match and match["bullet"]:
             # "- 3.3.1. Fees": the number counts, not the bullet in front of it.
             inner = re.compile(r"\s+").match(text, match.end())
@@ -309,6 +324,8 @@ def split_text(text: str) -> list[Unit]:  # noqa: PLR0915
         unit.heading, unit.title_only = _heading(text, unit.body, end, match is not None)
         if style == "num0" and not unit.heading and _is_short_line(text[unit.body : end]):
             unit.heading, unit.title_only = (unit.body, end), True
+        if table_rows and text.rfind("\n", 0, start) + 1 in table_rows:
+            unit.heading, unit.title_only = None, False  # a short price row can look like a title
         if unit.title_only and not match:
             # An unnumbered heading starts a section of its own.
             stack = [entry for entry in stack[:1] if entry[0] == "schedule"]
@@ -420,8 +437,8 @@ def from_blocks(document: Document) -> list[Unit]:  # noqa: PLR0915
     return units
 
 
-def split(document: Document) -> list[Unit]:
+def split(document: Document, *, figures: frozenset[int] = frozenset()) -> list[Unit]:
     """Return the clause paragraphs of a document, in order."""
     if any(b.kind.startswith(("clause", "paragraph")) for b in document.blocks):
         return from_blocks(document)
-    return split_text(document.text)
+    return split_text(document.text, figures=figures)
