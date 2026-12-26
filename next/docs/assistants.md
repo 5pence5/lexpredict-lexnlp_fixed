@@ -59,7 +59,7 @@ For Claude Desktop, edit the config as [above](#claude-desktop-by-hand) with tha
 
 ## Options
 
-Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
+Name as many folders as you like. For short English price lists, pass `--locale en` so repeated phrases like “per share” do not lead to a wrong language guess. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
 
 ## What Claude can do with it
 
@@ -89,6 +89,8 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 Check `version` before combining quotes or positions from different answers. It is a short mark of the file contents, so it can change even if only the formatting changed. The tools check the current bytes on every request and reuse the analysis of unchanged files. A tracked Word comparison labels its original view with `-before`. Its accepted view has the version shown by `open_contract`.
 
 Text in Word and HTML can be crossed out. The tool keeps the original words and shows the affected passages under `struck`, with their positions. Verify the revision before relying on a quote or a date that includes this wording.
+
+When `get_facts` finds a rate, the usual `quote` and `at` still point to the figure. In “£5 per user per month”, `quote` is “£5”, `per` is “user per month” and `rate` gives the full wording with its own `quote` and `at`. Check that wording before calculating a total. If a unit is too long to show in full, `per` is omitted and you can read the original passage using the positions in `rate`.
 
 Use `check_quotes` to verify the exact words, including the sign, currency and scale of a figure. In a quote like “the Buyer shall ... pay”, `left_out` previews what the dots hide. A warning can flag a missing “not” or a condition outside the quote. Use the two positions in `context_at` as `start` and `end` in `read_clause` to see the surrounding passage. A result of `"in pieces"` means the words must be quoted separately.
 

@@ -56,7 +56,11 @@ def test_over_standard_input_and_output(folder):
         assert not tool.annotations.open_world_hint
         assert tool.description
     assert json.loads(opened.content[0].text)["contract"] == UK
-    assert json.loads(found.content[0].text)["items"][0]["quote"].startswith("£120,000")
+    amounts = json.loads(found.content[0].text)["items"]
+    assert amounts[0]["quote"].startswith("£120,000")
+    (monthly,) = [item for item in amounts if item.get("per") == "month"]
+    assert monthly["quote"] == "£10,000"
+    assert monthly["rate"]["quote"] == "£10,000 per month"
     assert refused.is_error
     assert "secret" not in refused.content[0].text
     assert wrong.is_error

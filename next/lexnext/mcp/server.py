@@ -142,6 +142,9 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
     ) -> Item:
         """List facts of given kinds, each with its value, exact quote, position and clause.
 
+        For a price or percentage given as a rate, "per" names the unit and "rate" quotes
+        the figure with that unit. Check the rate before treating a price as a total.
+
         finding.drafting lists drafting problems, such as broken cross-references, undefined
         terms and blanks. For duties find_duties says more, for dates work_out_deadlines.
         """
