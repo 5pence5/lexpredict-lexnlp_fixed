@@ -692,20 +692,19 @@ def read_contract_time(
     ]
     rolls.sort(key=lambda rule: rule.start)
     counted = _defined_periods(text, periods)
-    # Several periods can end at the same event. The earliest start covers
-    # every date that was inside at least one of them.
-    inside: dict[int, int] = {}
+    # A date can be the end of more than one trigger. Keep the widest for each end.
+    trigger_start: dict[int, int] = {}
     for item in periods:
         if item.link and item.link.trigger and item.link.relation != "notice":
             start, end = item.link.trigger
-            inside[end] = min(start, inside.get(end, start))
+            trigger_start[end] = min(start, trigger_start.get(end, start))
 
     defined = []
     for mention in dates:
         value = mention.value
         if value is None or value.year is None or value.month is None or value.day is None:
             continue
-        if (bound := inside.get(mention.end)) is not None and bound <= mention.start:
+        if trigger_start.get(mention.end, mention.end) <= mention.start:
             continue  # "90 days after March 2, 2026 (the "Outside Date")"
         after = _TERM_AFTER.match(text, mention.end)
         before = (
