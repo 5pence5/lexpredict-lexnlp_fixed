@@ -453,6 +453,8 @@ class _Builder:
                 named = self.parties.lookup(fact.term)
                 if named:
                     self.link(fact.id, named, "names", "same_name", [fact.range])
+                for member in self.parties.collective(fact.term).parties:
+                    self.link(fact.id, member, "names", "collective", [fact.range])
 
     def bind(self) -> None:
         previous: _Duty | None = None

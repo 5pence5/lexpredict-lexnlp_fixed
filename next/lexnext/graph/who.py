@@ -85,6 +85,17 @@ _INTRODUCES: Final = re.compile(
     re.I,
 )
 _CLOSE: Final = {'"': '"', "'": "'", "\u2018": "\u2019", "\u201c": "\u201d"}
+_COLLECTIVE: Final = re.compile(
+    r"""(?:^|["'\u2019\u201d],\s+(?:and\s+)?)(?P<each>each of )?"""
+    r"""(?P<left>[^;"\u2018\u2019\u201c\u201d]{1,100}?) and """
+    r"""(?P<right>[^;"\u2018\u2019\u201c\u201d]{1,100}?) (?(each)is|are each) """
+    r"(?:(?:hereafter|hereinafter) )?"
+    r"""(?:called|referred to as|known as) an? (?P<q1>["'\u2018\u201c])"""
+    r"""(?P<one>[\w -]{3,60})(?P<e1>["'\u2019\u201d]),? and (?:collectively|together) """
+    r"""(?:as )?(?:the )?(?P<q2>["'\u2018\u201c])(?P<many>[\w -]{3,60})"""
+    r"""(?P<e2>["'\u2019\u201d])\.?$""",
+    re.I,
+)
 _GENERIC: Final = frozenset(
     {
         "party",
@@ -161,6 +172,35 @@ def _introduced(facts: Facts) -> tuple[Party, ...]:
     )
 
 
+def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[str, ...]]:
+    """Recognise a plural name only for exactly the parties declared to share the role."""
+    groups: dict[str, tuple[str, ...]] = {}
+    if not any(len(ids) > 1 for ids in names.values()):
+        return groups
+
+    def members(name: str) -> tuple[str, ...]:
+        key = _bare(name).casefold()
+        ids = names.get(key)
+        return tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
+
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    for term in sorted(facts.terms, key=lambda t: t.end):
+        label = _bare(term.term).casefold()
+        if label in names or counts[label] != 1 or not label.endswith("s"):
+            continue
+        said = " ".join(facts.text[term.start : term.end].split())
+        match = _COLLECTIVE.search(said)
+        if not match or any(_CLOSE[match[q]] != match[e] for q, e in (("q1", "e1"), ("q2", "e2"))):
+            continue
+        role = _bare(match["one"]).casefold()
+        if role in _GENERIC or role + "s" != label or _bare(match["many"]).casefold() != label:
+            continue
+        left, right = members(match["left"]), members(match["right"])
+        if left and right and set(left).isdisjoint(right) and set(left + right) == names.get(role):
+            groups[label] = left + right
+    return groups
+
+
 def _pronouns(party: Party, text: str) -> list[str]:
     """Read “we/us/our” or “(Provider, us or we)” only where the party is introduced."""
     groups = [a for a in party.aliases if _ALTERNATIVE.search(a)]
@@ -209,6 +249,17 @@ class Parties:
                     names.setdefault(bare.casefold(), set()).add(party.id)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
+        self._groups = _collectives(facts, names)
+        labels = "|".join(map(re.escape, self._groups)).replace(r"\ ", r"\s+")
+        self._group = (
+            re.compile(
+                r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
+                rf"({labels})(?!\w|['\u2019])",
+                re.I,
+            )
+            if labels
+            else None
+        )
         found: dict[Range, str | None] = {}
         for party in facts.parties:
             for mention in party.mentions:
@@ -260,6 +311,13 @@ class Parties:
     def lookup(self, name: str) -> str | None:
         """Return the party with exactly this name or role name."""
         return self._names.get(_bare(name).casefold())
+
+    def collective(self, name: str) -> Who:
+        """Return the members of an expressly named group, if there is one."""
+        if not self._groups:
+            return UNKNOWN
+        ids = self._groups.get(_bare(name).casefold())
+        return Who(ids, "collective", 0.9) if ids else UNKNOWN
 
     @property
     def names(self) -> dict[str, str]:
@@ -314,6 +372,8 @@ class Parties:
         if where is None:
             return UNKNOWN
         text = self._text[where[0] : where[1]]
+        if self._group and (group := self._group.fullmatch(text.rstrip())):
+            return self.collective(group[1])
         few = _FIRST_FEW.search(text)
         if few:
             return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
@@ -353,6 +413,12 @@ class Parties:
         text = self._text[where[0] : where[1]]
         hits: list[tuple[int, Who]] = []
         named = self._inside(*where)
+        if (
+            self._group
+            and (group := self._group.match(text))
+            and not _COMPOUND.match(text, group.end())
+        ):
+            hits.append((group.start(1), self.collective(group[1])))
         if named:
             first = named[0]
             offset = first[0] - where[0]
