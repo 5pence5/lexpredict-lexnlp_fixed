@@ -11,12 +11,97 @@ from .phrases import cue_at
 from .records import Draft, Subject, Trigger
 from .tokens import after_number
 
+_HEADINGS = lx.word_set(
+    "responsibilities duties requirements obligations restrictions terms conditions rules "
+    "provisions arrangements"
+)
+
 
 class SubjectReader(TextReader):
     """Finds the subject of a trigger, or that the clause lays down no rule."""
 
+    def _named_actor(self, start: int, end: int) -> bool:
+        """Include plural roles such as 'Regional operators' at the start of a paragraph."""
+        last = self.toks[end - 1]
+        return self._name_like(start, end) or (
+            end > start + 1
+            and not last.cap
+            and last.low.endswith("s")
+            and last.low[:-1] in lx.PERSON_NOUNS
+            and last.low not in lx.THING_NOUNS
+            and self._name_like(start, end - 1)
+        )
+
+    def _paragraph_actor(self, lo: int, end: int) -> int | None:
+        """Find a complete name after a heading or the final item of an unpunctuated list."""
+        toks = self.toks
+        if end >= len(toks) or toks[end].gap.count("\n") >= 2:
+            return None  # A detached "Agree to:" after a heading has no named subject.
+        for q in range(max(lo + 1, end - 8), end):
+            word, before = toks[q], toks[q - 1]
+            if (
+                word.gap.count("\n") < 2
+                or not word.cap
+                or not word.text[0].isalpha()
+                or word.low in _COMPANY
+            ):
+                continue
+            if (
+                before.low in lx.DETERMINERS | lx.CONJ | lx.PREPOSITIONS | lx.RELATIVES
+                or before.low.endswith(("'", "'s"))
+            ):
+                continue  # "the", "Orla and" and "the University of" all need the next line.
+            item = lo > 0 and toks[lo - 1].label is not None
+            if (
+                not item
+                and (not lo or "\n" in toks[lo].gap)
+                and toks[lo].low in lx.DETERMINERS
+                and word.low not in lx.DETERMINERS
+            ):
+                continue
+            heading = (
+                before.word
+                and not before.cap
+                and (before.low.endswith("s") or before.low in lx.THING_NOUNS)
+            )
+            if not (
+                before.low in _HEADINGS
+                or heading
+                or (item and (before.text == ")" or (before.word and not before.cap)))
+            ):
+                continue
+            if self.people.full_phrase(q, end) == end or self._named_actor(q, end):
+                return q
+        return None
+
+    def _wrapped_actor(self, lo: int, end: int) -> int:
+        """Rejoin an article or company suffix split off by a paragraph break."""
+        toks = self.toks
+        if not lo or lo >= end or toks[lo].gap.count("\n") < 2:
+            return lo
+        if toks[lo - 1].low in lx.DETERMINERS and self.people.full_phrase(lo - 1, end) == end:
+            return lo - 1
+        if toks[lo].low not in _COMPANY or end != lo + 1:
+            return lo
+        start = lo
+        while start > max(0, lo - 6) and toks[start - 1].cap and toks[start - 1].word:
+            start -= 1
+            if "\n" in toks[start].gap:
+                break
+        if (
+            start < lo
+            and (not start or "\n" in toks[start].gap)
+            and toks[lo - 1].low not in _HEADINGS
+            and self.people.full_phrase(start, end) == end
+        ):
+            return start
+        return lo
+
     def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        if not t.inverted and (actor := self._paragraph_actor(lo, t.a)) is not None:
+            return Subject(actor, t.a, actor, True, self._neg(actor))
+        lo = self._wrapped_actor(lo, t.a)
         first = after_number(self.toks, lo, t.a)
         if first > lo and self.toks[first].low not in _COMPANY:
             lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.

@@ -51,7 +51,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import NEAR
+from .topics import FORMS, RELATED, wording
 from .wants import (
     BARRED,
     BREACH,
@@ -505,11 +505,12 @@ class FactPicker:
         for word, near in ask.words.items():
             weight = self._rarity(word)
             total += weight
-            if word in s.words:
+            forms = FORMS.get(word)
+            if word in s.words or (forms and not forms.isdisjoint(s.words)):
                 got += weight
             elif near & s.words:
                 got += _NEAR_WORD * weight
-            elif word in s.title:
+            elif word in s.title or (forms and not forms.isdisjoint(s.title)):
                 got += _IN_TITLE * weight
             elif near & s.title:
                 got += _NEAR_TITLE * weight
@@ -681,9 +682,10 @@ class _Question:
         cap_names: dict[str, str | None],
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
+        search = plain if DEFINED.search(plain) else wording(plain)
         words = {
-            stem(w): NEAR.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
-            for w in _words(plain)
+            stem(w): RELATED.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
+            for w in _words(search)
             if stem(w) not in _FILLER and len(w) > 1
         }
         wants = tuple(w for w in WANTS if w.asked.search(plain) and not w.unless.search(plain))
@@ -701,7 +703,6 @@ class _Question:
         breach = bool(BREACH.search(plain))
         duty = Query()
         others = frozenset[str]()
-        search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
             if "cap" in names_asked:
@@ -719,8 +720,8 @@ class _Question:
             elif duty.party and duty.kinds != ALL_KINDS and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
-                words = {w: words.get(w, NEAR.get(w, frozenset())) for w in sorted(duty.topic)}
-                search = " ".join(w for w in _words(plain) if stem(w) in words)
+                words = {w: words.get(w, RELATED.get(w, frozenset())) for w in sorted(duty.topic)}
+                search = " ".join(w for w in _words(search) if stem(w) in words)
                 others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".
         return cls(
@@ -774,7 +775,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     tops = {clause.start for clause in analysis.clauses if clause.parent is None}
     out: list[_Sentence] = []
     for number, piece in enumerate(pieces):
-        title = frozenset((*_stems(piece.path), *terms(piece.path)))
+        title = frozenset((*_stems(wording(piece.path)), *terms(piece.path)))
         for span in _split(text, piece.span, siblings):
             words = text[span.start : span.end]
             if len(_LETTERS.findall(words)) < 2:  # page numbers, rules and empty lines
@@ -788,7 +789,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
                     path=piece.path,
                     clause=_citation(analysis.clauses, positions, span)
                     or labels.get(piece.clause or ""),
-                    words=frozenset((*_stems(words), *terms(words))),
+                    words=frozenset((*_stems(wording(words)), *terms(words))),
                     title=title,
                     facts=[],
                     first=span.start in opens or span.start in tops,
@@ -1055,7 +1056,7 @@ def _acts(
         )
         if ask.others and not ask.others <= _named(f"{who or ''} {body}", names):
             return False
-        words = {stem(w) for w in _words(body) if w not in names}
+        words = {stem(w) for w in _words(wording(body)) if w not in names}
         if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
     if ask.eligible is not None or duty.within is None:

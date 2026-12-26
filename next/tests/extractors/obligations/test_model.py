@@ -154,8 +154,88 @@ def test_an_action_cut_off_after_a_small_word_is_finished():
     text = "Upkeep duly rests with the Tenant of the Farm."
     cut = found(text, ("rests", 0.9, {"action": "rests with the"}))
     whole = found(text, ("rests", 0.9, {"action": "rests"}))
+    assert cut["rests"].rule == "model"
     assert cut["rests"].action.text == "rests with the Tenant of the Farm"
     assert whole["rests"].action.text == "rests"
+
+
+@pytest.mark.parametrize("join", [" and", ", and", " but"])
+def test_an_unpaired_guess_keeps_the_next_actors_duty_out_of_its_action(join):
+    text = f"Upkeep rests with the Tenant and Agent{join} the Buyer shall pay the fee."
+    duty = found(text, ("rests", 0.9, {"action": "rests with the"}))["rests"]
+    assert duty.rule == "model"
+    assert duty.action.text == "rests with the Tenant and Agent"
+    assert duty.span.end == duty.action.end
+
+
+@pytest.mark.parametrize(
+    ("action", "cut"),
+    [
+        ("dispatch the order", "dispatch the"),
+        ("notify the Buyer\u2019s agent", "notify the Buyer\u2019s"),
+        ("send a copy to the Board", "send a copy to"),
+        ("pay the fee of $1,250.75", "pay the fee of"),
+        ("send a copy of Section 3.2", "send a copy of"),
+    ],
+)
+def test_paired_action_can_take_a_missing_object_from_the_rule(action, cut):
+    text = f"The Seller shall {action} in a timely manner."
+    verb = action.split()[0]
+    duty = found(text, (verb, 0.9, {"action": cut}))[verb]
+    assert duty.rule != "model"
+    assert duty.action.text == text[duty.action.start : duty.action.end] == action
+    assert [t.text for t in duty.timing] == ["in a timely manner"]
+    assert duty.span.text == text[:-1]
+
+
+@pytest.mark.parametrize(
+    ("action", "guess"),
+    [
+        ("issue a notice under Section 3.2", "issue a notice"),
+        ("dispatch the order, which shall include three copies", "dispatch the"),
+        ("pay the costs of repair: (a) fees for services and (b) tax", "pay the"),
+    ],
+)
+def test_a_longer_rule_cannot_overrule_a_complete_phrase_or_extend_into_a_clause(action, guess):
+    text = f"The Seller shall {action}."
+    verb = guess.split()[0]
+    duty = found(text, (verb, 0.9, {"action": guess}))[verb]
+    assert duty.rule != "model"
+    assert duty.action.text == guess
+
+
+def test_the_next_duty_does_not_complete_a_paired_guess():
+    text = "The Seller shall dispatch the order and the Buyer shall pay the fee."
+    duty = found(text, ("dispatch", 0.9, {"action": "dispatch the"}))["dispatch"]
+    assert duty.action.text == "dispatch the order"
+    assert duty.span.text == "The Seller shall dispatch the order"
+
+
+def test_a_model_timing_phrase_cannot_be_added_to_a_dangling_action():
+    text = "The Seller shall dispatch the goods at sundown."
+
+    class Reader:
+        def guess(self, text):
+            at = text.index("dispatch")
+            cut = (at, at + len("dispatch the"))
+            time = (text.index("at sundown"), len(text) - 1)
+            return [Guess(0.9, "obligation", (at, at + 8), action=cut, timing=[time])]
+
+    (rule,) = extract(text, Reader()).norms
+    assert rule.action.text == "dispatch the goods"
+    assert [t.text for t in rule.timing] == ["at sundown"]
+
+
+def test_standalone_guesses_still_quote_the_model_fragment():
+    text = "The Seller shall dispatch the order promptly."
+    told = Told(("dispatch", 0.9, {"action": "dispatch the"}))
+    registry = Registry()
+    registry.add_value("obligation.norm", NormValue)
+    registry.add(GuessExtractor(told))
+    (guess,) = extract_all(text, locale="en", engine=Engine(registry)).extractions
+    (action,) = guess.parts_of("action")
+    assert text[action.start : action.end] == "dispatch the"
+    assert not list(guess.parts_of("timing"))
 
 
 def test_pieces_of_a_condition_are_joined_and_stray_words_dropped():
