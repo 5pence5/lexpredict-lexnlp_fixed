@@ -75,7 +75,7 @@ def read_apart(
         raise RuntimeError(message) from error
     lines: queue.Queue[bytes] = queue.Queue()
     threads = [
-        threading.Thread(target=_send, args=(process.stdin, len(head).to_bytes(4) + head + data)),
+        threading.Thread(target=_send, args=(process.stdin, len(head).to_bytes(4) + head, data)),
         threading.Thread(target=_receive, args=(process.stdout, lines)),
     ]
     for thread in threads:
@@ -90,9 +90,10 @@ def read_apart(
             thread.join()
 
 
-def _send(pipe: IO[bytes], data: bytes) -> None:
+def _send(pipe: IO[bytes], header: bytes, data: bytes) -> None:
     try:
         with pipe:
+            pipe.write(header)
             pipe.write(data)
     except OSError:  # it stopped before it had read everything
         return
@@ -144,10 +145,12 @@ def serve(name: str) -> None:
         out.flush()
 
     try:
-        line = json.dumps(work(sys.stdin.buffer.read(), head["options"], alive)).encode()
+        answer = work(sys.stdin.buffer.read(), head["options"], alive)
+        line = json.dumps(answer, separators=(",", ":")).encode()
     except Exception:  # running out of memory too
         line = json.dumps({"error": CRASHED}).encode()
-    out.write(line + b"\n")
+    out.write(line)
+    out.write(b"\n")
     out.flush()
 
 
@@ -164,10 +167,18 @@ def _limit_memory(size: int) -> None:
 
 def as_json(document: Document) -> dict[str, Any]:
     """Return a document as plain data."""
-    out: dict[str, Any] = {"text": document.text, "metadata": document.metadata}
-    for name in ("blocks", "annotations", "origins", "issues"):
-        out[name] = [dataclasses.asdict(item) for item in getattr(document, name)]
-    return out
+    # There can be an origin for every word. Send the constructor arguments
+    # without recursively copying every coordinate and attribute pair.
+    return {
+        "text": document.text,
+        "metadata": document.metadata,
+        "blocks": [dataclasses.asdict(b) for b in document.blocks],
+        "annotations": [
+            (a.kind, a.start, a.end, a.text, dict(a.attributes)) for a in document.annotations
+        ],
+        "origins": [(o.start, o.end, o.locator, dict(o.attributes)) for o in document.origins],
+        "issues": [dataclasses.asdict(i) for i in document.issues],
+    }
 
 
 def document_from(data: dict[str, Any], source_id: str | None) -> Document:
@@ -176,12 +187,8 @@ def document_from(data: dict[str, Any], source_id: str | None) -> Document:
         data["text"],
         source_id,
         blocks=tuple(_block(b) for b in data["blocks"]),
-        annotations=tuple(
-            Annotation(**{**a, "attributes": _pairs(a["attributes"])}) for a in data["annotations"]
-        ),
-        origins=tuple(
-            Origin(**{**o, "attributes": _pairs(o["attributes"])}) for o in data["origins"]
-        ),
+        annotations=tuple(Annotation(*a) for a in data["annotations"]),
+        origins=tuple(Origin(*o) for o in data["origins"]),
         issues=tuple(Issue(**i) for i in data["issues"]),
         metadata=_pairs(data["metadata"]),
     )
