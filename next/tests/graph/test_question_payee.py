@@ -301,3 +301,132 @@ def test_a_short_institution_name_cannot_be_used_as_an_actor_or_to_choose_betwee
     answer = ask(_licence("Central Bank Ltd"), "What does Pike owe the Bank?")
     assert answer.query.ambiguous_party == "Bank"
     assert not answer.matches
+
+
+@pytest.fixture(scope="module")
+def loans():
+    entries = [
+        ("loan", "Orla shall pay Pike $500.", "Orla", "Pike", "obligation"),
+        ("deposit", "Orla shall pay Halden $200.", "Orla", "Halden", "obligation"),
+        ("stop", "Pike may suspend work.", "Pike", None, "permission"),
+        ("fee", "Orla must credit Pike $15.", "Orla", "Pike", "obligation"),
+        ("bond", "Halden may cash the bond.", "Halden", None, "right"),
+        ("ban", "Orla shall not copy the plans.", "Orla", None, "prohibition"),
+        ("fine", "Orla shall pay Pike $30.", "Orla", "Pike", "obligation"),
+        ("notice", "Orla must notify Pike of late payments.", "Orla", "Pike", "obligation"),
+    ]
+    text = " ".join(entry[1] for entry in entries)
+    graph = build_graph(
+        Facts(
+            doc="terms",
+            text=text,
+            parties=(
+                party(text, "o", "Orla"),
+                party(text, "p", "Pike", "Company"),
+                party(text, "h", "Halden", "Company"),
+            ),
+            norms=tuple(
+                norm(text, key, clause, bearer=who, counterparties=(to,) if to else (), kind=kind)
+                for key, clause, who, to, kind in entries
+            ),
+        )
+    )
+    for source, target in (("loan", "stop"), ("loan", "fee"), ("deposit", "bond"), ("ban", "fine")):
+        graph.add_edge(
+            Edge(
+                source,
+                target,
+                "on_breach",
+                "previous_duty",
+                attrs={"scope": "duty", "certain": False},
+            )
+        )
+    return ContractGraph.from_json(graph.to_json())
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What happens if Orla fails to pay Pike?",
+        "What if Orla does not pay Pike?",
+        "What if Orla doesn't pay Pike?",
+        "What if Orla pays Pike late?",
+        "What if Orla is late paying Pike?",
+        "What if we fail to pay Pike?",
+        "What happens if Orla misses a payment to Pike?",
+        "What happens if Orla does not pay Pike within 14 days?",
+        "What can Pike do if Orla doesn't pay Pike?",
+        "What must Orla pay Pike and what happens if it doesn't?",
+    ],
+)
+def test_when_payment_itself_fails_keep_all_remedies_for_the_original_debt(loans, question):
+    answer = ask(loans, question, asked_by="o")
+    assert answer.query.party == "o"
+    assert answer.query.payee == "p"
+    assert answer.query.payee_on_duty
+    assert answer.query.consequences
+    assert find(loans, Query(**asdict(answer.query))) == answer
+    (debt,) = answer.matches
+    assert debt.duty == "loan"
+    assert [c.duty for c in debt.consequences] == ["stop", "fee"]
+    assert all(not c.stated for c in debt.consequences)
+
+
+def test_payment_as_a_remedy_still_requires_the_right_recipient(loans):
+    answer = ask(loans, "What does Orla owe Pike if they copy the plans?")
+    assert not answer.query.payee_on_duty
+    (duty,) = answer.matches
+    assert duty.duty == "ban"
+    assert [c.duty for c in duty.consequences] == ["fine"]
+    assert not ask(loans, "What does Orla owe Halden if they copy the plans?")
+
+
+def test_a_shared_or_different_creditor_cannot_trigger_the_same_remedies(loans):
+    assert not ask(loans, "What happens if Orla fails to pay the Company?")
+    (deposit,) = ask(loans, "What if Orla fails to pay Halden?").matches
+    assert deposit.duty == "deposit"
+    assert [c.duty for c in deposit.consequences] == ["bond"]
+
+
+@pytest.mark.parametrize(
+    ("debt", "certain", "others", "fits"),
+    [
+        ("pay each invoice", True, False, True),
+        ("pay each invoice", False, False, False),
+        ("pay each invoice", True, True, False),
+        ("pay each invoice to the Agent", True, False, False),
+        ("pay each invoice within 10 days to the Agent", True, False, False),
+        ("pay all taxes", True, False, False),
+    ],
+)
+def test_a_remedy_can_identify_an_unpaid_invoice_but_cannot_establish_the_payee(
+    debt, certain, others, fits
+):
+    first = f"Pike shall {debt}."
+    stop = "Orla may suspend work."
+    text = f"{first} {stop} Halden keeps accounts."
+    parties = (party(text, "o", "Orla"), party(text, "p", "Pike"))
+    if others:
+        parties += (party(text, "h", "Halden"),)
+    graph = build_graph(
+        Facts(
+            doc="sale",
+            text=text,
+            parties=parties,
+            norms=(
+                norm(text, "invoice", first, bearer="Pike"),
+                norm(text, "stop", stop, bearer="Orla", kind="permission"),
+            ),
+        )
+    )
+    graph.add_edge(
+        Edge("invoice", "stop", "on_breach", "unpaid", attrs={"scope": "duty", "certain": certain})
+    )
+    answer = ask(graph, "What if Pike fails to pay Orla?")
+    assert bool(answer.matches) is fits
+    if fits:
+        (payment,) = answer.matches
+        assert "does not name the payee" in " ".join(payment.notes)
+        assert [c.duty for c in payment.consequences] == ["stop"]
+    assert not ask(graph, "What does Pike owe Orla?")
+    assert not graph.out("invoice", "owed_to")
