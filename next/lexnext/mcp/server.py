@@ -193,7 +193,8 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
             dict[str, str] | None,
             Field(
                 description="Days on which events happened, by the contract's own words, as in "
-                'dates_needed: {"receipt of the invoice": "2026-05-01"}. Ask the person for them.',
+                'dates_needed: {"receipt of the invoice": "2026-05-01"}. For hourly limits give '
+                "the time too, e.g. 2026-05-01T10:30:00+01:00. Ask the person for these.",
                 max_length=50,
             ),
         ] = None,
@@ -215,7 +216,8 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         """List a contract's time limits, with the calendar date where one can be worked out.
 
         "steps" shows the counting and "check" what may be wrong: tell the person both. Without a
-        date, no_date says why. dates_needed names the events whose day would give more dates.
+        date, no_date says why. dates_needed names the events to supply, including any first or
+        last condition. events_not_matched lists names that matched nowhere in the contract.
         """
         return tools.work_out_deadlines(
             contract, events, clause, window_start, window_end, calendar, offset, limit

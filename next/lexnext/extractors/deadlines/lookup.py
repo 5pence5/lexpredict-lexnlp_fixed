@@ -68,19 +68,21 @@ class GivenEvents:
     """The dates supplied by the caller, longest name first when several suit."""
 
     def __init__(self, events: Mapping[str, date]) -> None:
-        given = sorted(
-            ((" ".join(name.lower().split()), day) for name, day in events.items()),
-            key=lambda pair: -len(pair[0]),
-        )
+        names = {raw: " ".join(raw.lower().split()) for raw in events}
+        self._keys = {name: choice_name(name.removeprefix("the ")) for name in names.values()}
+        self._originals = {raw: self._keys[name] for raw, name in names.items()}
+        self._matched: set[tuple[str, str]] = set()
+        given = sorted(names.items(), key=lambda pair: -len(pair[1]))
         self._exact: dict[tuple[str, str], Given] = {}
         self._plain: list[Given] = []
         lengths = set()
-        for name, day in given:
+        for raw, name in given:
+            day = events[raw]
             if not name:
                 raise ValueError("an event needs a name")
             if not isinstance(day, date):
                 raise TypeError("an event needs a date or datetime")
-            key = choice_name(name.removeprefix("the "))
+            key = self._keys[name]
             if key in self._exact:
                 old_name, old_day = self._exact[key]
                 # Local times with different offsets can compare equal in a repeated hour.
@@ -91,10 +93,18 @@ class GivenEvents:
             if not key[1]:
                 lengths.add(len(key[0]))
         self._lengths = sorted(lengths, reverse=True)
-        for name, _ in given:
-            key = choice_name(name.removeprefix("the "))
+        for _, name in given:
+            key = self._keys[name]
             if not key[1]:
                 self._plain.append((name, self._exact[key][1]))
+
+    def record(self, name: str) -> None:
+        """Remember a match, including equivalent names and conflicting dates."""
+        self._matched.add(self._keys[name])
+
+    def unmatched(self) -> tuple[str, ...]:
+        """Return unused names as supplied by the caller, in order."""
+        return tuple(raw for raw, key in self._originals.items() if key not in self._matched)
 
     def match(self, words: str, text: str, start: int, end: int) -> Given | None:
         """Find this event, including any continuation in the contract."""

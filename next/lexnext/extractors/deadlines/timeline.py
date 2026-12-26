@@ -224,6 +224,13 @@ class _Resolver:
     roll: Roll | None
     terms: tuple[TermRule, ...] = ()
 
+    def _given(self, name: str, day: date | None, doubt: str | None = None) -> _Days:
+        self.events.record(name)
+        if day is None:
+            return [], f'the event "{name}" was given more than once with different dates'
+        step = f'"{name}" was given as {day.isoformat()}'
+        return [_Day(day, (step,), doubts=(doubt,) if doubt else (), told=True)], None
+
     def event_dates(
         self, start: int, end: int, window: tuple[date, date] | None, depth: int = 0
     ) -> _Days:
@@ -232,7 +239,7 @@ class _Resolver:
             return [], _UNKNOWN
         words = " ".join(self.text[start:end].split())
         if given := self.events.match(words, self.text, start, end):
-            return _given(*given)
+            return self._given(*given)
         if event_type(words) == "choice":
             return [], "depends on which of several events comes first or last"
         for attempt in (self._counted, self._beside):
@@ -244,7 +251,7 @@ class _Resolver:
                 if _BEFORE_NAME.fullmatch(words[: match.start()]) and _AFTER_NAME.match(
                     words[match.end() :]
                 ):
-                    return _given(name, day)
+                    return self._given(name, day)
                 partly = partly or name
         for look_up in (self._written, self._defined, self._term):
             if (days := look_up(start, end, window, depth)) is not None:
@@ -268,7 +275,7 @@ class _Resolver:
             tail = words[at + len(name) :]
             if at >= 0 and _BEFORE_NAME.fullmatch(words[:at]) and _DETAIL.match(tail):
                 doubt = f'the contract adds "{tail.strip()[:120]}" to the event that was given'
-                return _given(name, day, doubt)
+                return self._given(name, day, doubt)
         return None
 
     def _counted(
@@ -773,13 +780,6 @@ def _is_start(term: str) -> bool:
 _GAPS: Final = frozenset([("before", "latest"), ("before", "on"), ("after", "earliest")])
 
 
-def _given(name: str, day: date | None, doubt: str | None = None) -> _Days:
-    if day is None:
-        return [], f'the event "{name}" was given more than once with different dates'
-    step = f'"{name}" was given as {day.isoformat()}'
-    return [_Day(day, (step,), doubts=(doubt,) if doubt else (), told=True)], None
-
-
 def _day_before(day: _Day) -> _Day:
     last = day.date - timedelta(days=1)
     return replace(day, date=last, steps=(*day.steps, f"the day before is {last.isoformat()}"))
@@ -868,6 +868,26 @@ def timeline(
         One entry per deadline, or one per occurrence when it repeats. An entry
         without a date says what is missing.
     """
+    entries, _ = timeline_with_unmatched(
+        text, events, calendar=calendar, roll=roll, window=window, day_first=day_first
+    )
+    return entries
+
+
+def timeline_with_unmatched(
+    text: str,
+    events: Mapping[str, date] | None = None,
+    *,
+    calendar: BusinessCalendar | None = None,
+    roll: Roll | None = None,
+    window: tuple[date, date] | None = None,
+    day_first: bool = False,
+) -> tuple[tuple[TimelineEntry, ...], tuple[str, ...]]:
+    """Return the timeline and any supplied event names it did not match.
+
+    A match need not give a due date. Two names can give conflicting dates
+    for one event, or an hourly period may still need the time of day.
+    """
     check_roll(roll)
     if window is not None:
         window = _local_day(window[0]), _local_day(window[1])
@@ -898,7 +918,8 @@ def timeline(
         entry for item in found.cues for entry in _in_window(window, partial(resolver.cue, item))
     ]
     entries = [replace(e, start=short.start(e.start), end=short.end(e.end)) for e in entries]
-    return tuple(sorted(entries, key=lambda e: (e.start, _day(e))))
+    ordered = tuple(sorted(entries, key=lambda e: (e.start, _day(e))))
+    return ordered, resolver.events.unmatched()
 
 
 def _in_window(
