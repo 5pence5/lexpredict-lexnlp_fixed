@@ -820,8 +820,8 @@ def _with_any_breach(
 ) -> list[Consequence]:
     """Add the clauses that cover any breach by the party who owes this duty.
 
-    A model is not asked about these: it reads one pair of passages at a time, and turns
-    most of them down because the remedy does not name the duty.
+    These do not need a second reading. If a model already rejected this very link,
+    keep that answer even when the same words also match a general rule.
     """
     own = duty.spans[0]
     place = duty.attrs.get("action")
@@ -838,13 +838,19 @@ def _with_any_breach(
         span = Span(own.doc, remedy.start, remedy.end)
         trigger = Span(own.doc, *remedy.trigger)
         rule = LATE_PAYMENT if remedy.late else ANY_BREACH if covers else MAYBE_ANY_BREACH
+        scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
         same = _same_remedy(out, span, trigger)
         for i in same:
-            if covers and not out[i].stated:
-                out[i] = replace(out[i], rule=rule, certain=True, confirmed=None)
+            item = out[i]
+            if covers and not item.stated and item.confirmed is not False:
+                # A shared word might have suggested a single duty. It is the
+                # wider trigger that now supports the answer and sets its scope.
+                why = item.why
+                if not any(q.span.contains(trigger) for q in why):
+                    why = (*why, _quote(graph, trigger, _innermost(graph, trigger)))
+                out[i] = replace(item, rule=rule, scope=scope, certain=True, why=why)
         if not same:
             label = _innermost(graph, trigger)
-            scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
             out.append(
                 Consequence(
                     "", scope, (), (), (),
@@ -907,7 +913,10 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             for e in caps
         ),
         quote=_quote(graph, remedy.spans[0], clause),
-        why=tuple(_quote(graph, s, clause) for s in edge.evidence),
+        why=tuple(
+            _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
+            for s in edge.evidence
+        ),
         rule=edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
