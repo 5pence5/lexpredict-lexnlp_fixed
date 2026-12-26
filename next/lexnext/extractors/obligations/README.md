@@ -73,6 +73,8 @@ Speed: about 0.5 million characters a second on one core.
 
 A small language model finds many of the norms that the rules miss. It is not part of the package. It needs a folder with its files and three more packages. [lexnext/models](../../models/README.md) loads it and checks its files.
 
+When the text names a party, the full name or role takes precedence over a shorter alias inside it. A role used for two parties leaves the list empty even if one party scores highly. With either wording, the original actor remains available in the text.
+
 ```
 pip install onnxruntime numpy "tokenizers<1"
 ```
