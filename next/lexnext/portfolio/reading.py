@@ -79,7 +79,7 @@ KINDS: Final = (
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 8
+READING_VERSION: Final = 9
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -677,7 +677,11 @@ class _Reader:
             why = (*cell.why, _WHEN_GIVEN)
             source = self._sentence(notice)
             stop = "Last day to stop the renewal"
-            found.append(KeyDate(stop, last, False, why, source, repeats, cell.day))
+            notice_months = None
+            if repeats and isinstance(notice.value, DurationValue):
+                # A calculated last day always uses a whole number of these units.
+                notice_months = int(notice.value.count) * _UNIT_MONTHS.get(notice.value.unit, 0)
+            found.append(KeyDate(stop, last, False, why, source, repeats, cell.day, notice_months))
         ask = notice.attribute("last_day_to_renew") if notice else None
         if notice and isinstance(ask, str):
             why = (*cell.why, _WHEN_GIVEN)
@@ -693,6 +697,7 @@ _TEXT_MISSING: Final = frozenset(
 # Margin numbers and rows of dashes are no words of the contract.
 _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed"})
 _MOST_MONTHS: Final = 12 * 100
+_UNIT_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
 _NEXT_UNKNOWN: Final = "it may have been renewed; for how long was not understood"
 _WHEN_GIVEN: Final = "see how and when a notice counts as given"
 _ASKED: Final = frozenset({"optional", "agreed"})
@@ -855,8 +860,13 @@ def _exclusion(value: object) -> str | None:
 
 def _months(value: DurationValue) -> int | None:
     """Return a length in months, when it is a whole number of them and a believable one."""
-    count = value.count * {"year": 12, "quarter": 3, "month": 1}.get(value.unit, 0)
-    return int(count) if 0 < count <= _MOST_MONTHS and count == int(count) else None
+    scale = _UNIT_MONTHS.get(value.unit)
+    if not scale or not Decimal("0.25") <= value.count <= _MOST_MONTHS:
+        return None
+    # A quarter-year is the smallest finite decimal fraction giving whole months.
+    top, bottom = value.count.as_integer_ratio()
+    months, rest = divmod(top * scale, bottom)
+    return months if not rest and months <= _MOST_MONTHS else None
 
 
 _MONTHS: Final = [

@@ -12,6 +12,8 @@ from dataclasses import dataclass, field, fields
 from datetime import date
 from typing import Any, Final, Literal
 
+from lexnext.extractors.deadlines.compute import add_months
+
 type State = Literal["found", "check", "blank", "none"]
 """``found``; ``check``: found, with a doubt; ``blank``: left open in the text; ``none``."""
 type RowStatus = Literal["read", "partly", "failed"]
@@ -119,6 +121,30 @@ class KeyDate:
     """It comes back after this many months, because the contract renews itself."""
     ends: str | None = None
     """The end of the term that this day is counted back from."""
+    notice_months: int | None = None
+    """Whole months of notice before counting any extra days. Zero for days or weeks.
+
+    The original cutoff and end fix the remaining days, including clear days.
+    For months, only "more than" adds an extra day. Older rows did not distinguish
+    a calendar month from 28 to 31 days.
+    """
+
+    def __post_init__(self) -> None:
+        months = self.notice_months
+        if months is None:
+            return
+        if not isinstance(months, int) or isinstance(months, bool):
+            raise TypeError("expected a whole number of months")
+        if not isinstance(self.repeats, int) or isinstance(self.repeats, bool) or self.repeats <= 0:
+            raise ValueError("a repeating notice needs a positive renewal interval")
+        if self.ends is None:
+            raise ValueError("a repeating notice needs a term end")
+        end = date.fromisoformat(self.ends)
+        if not 0 <= months <= (end.year - 1) * 12 + end.month - 1:
+            raise ValueError("notice months out of range")
+        days = (add_months(end, -months) - date.fromisoformat(self.day)).days
+        if days < 0 or (months and days > 1):
+            raise ValueError("notice period does not match the cutoff")
 
 
 @dataclass(frozen=True, slots=True)
@@ -240,6 +266,7 @@ def _cell(data: Mapping[str, Any]) -> Cell:
 def _key_date(data: Mapping[str, Any]) -> KeyDate:
     date.fromisoformat(data["day"])
     return KeyDate(
+        notice_months=data.get("notice_months"),
         what=_text(data["what"]),
         day=data["day"],
         certain=bool(data.get("certain", False)),

@@ -33,6 +33,8 @@ The review of risks and gaps misses a lot. **A contract with no points there is 
 
 The column Ends gives the end of the first term. When a contract renews itself, the page Dates and the calendar count on to the next end that is still to come, and to the last day to stop the renewal. These days are always marked to be checked: the program cannot know whether somebody has ended the contract since, and clauses differ on when a notice counts as given. Where a term can be read to end on either of two days, the earlier one is used.
 
+Notice is counted back from the end of each renewed term in the units the contract uses. For example, one month and 30 days before 30 March 2027 both give 28 February. Before 30 April, they give 30 March and 31 March respectively. A calendar generated on the last day to give notice includes that day.
+
 ## Long runs
 
 - **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
