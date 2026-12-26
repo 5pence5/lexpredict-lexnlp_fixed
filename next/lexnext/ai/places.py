@@ -7,6 +7,7 @@ only points, and the names are read from the outline of the document.
 
 from __future__ import annotations
 
+from bisect import bisect_right
 from collections.abc import Sequence
 from functools import cached_property
 from typing import TYPE_CHECKING, Final
@@ -68,18 +69,31 @@ class Places:
             found |= set(fits[-1:])
         return tuple(sorted(found))
 
+    def continues(self, span: Span, following: Span) -> bool:
+        """Whether the next piece in the request follows directly in the same clause."""
+        clause = self._clause(span)
+        return (
+            clause is not None
+            and span.end <= following.start < following.end <= clause.end
+            and not self._text[span.end : following.start].strip()
+        )
+
     def _clause(self, span: Span) -> Clause | None:
         start = span.start
         while start < span.end and self._text[start].isspace():
             start += 1
-        here = self._outline.at(start)
         # A sentence can begin with the title that stands above the number of its clause.
-        for clause in self._outline.clauses:
-            if start < clause.start < min(span.end, start + _LONGEST_HEADING):
-                before = self._text[start : clause.start]
-                if before.isupper() and "." not in before:
-                    return clause
-        return here
+        clauses = self._outline.clauses
+        first = bisect_right(clauses, start, key=lambda c: c.start)
+        end = min(span.end, start + _LONGEST_HEADING)
+        for index in range(first, len(clauses)):
+            clause = clauses[index]
+            if clause.start >= end:
+                break
+            before = self._text[start : clause.start]
+            if before.isupper() and "." not in before:
+                return clause
+        return self._outline.at(start)
 
     def _named(self, clause: Clause) -> str:
         chain = self._outline.chain(clause)

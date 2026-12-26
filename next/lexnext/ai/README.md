@@ -44,7 +44,7 @@ Use `ask_many` for several questions about one document.
 3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
    For bans and consequences of a breach, the next best passages are read too, because these are often spread over several clauses.
 4. **Write.** The model gets only the chosen sentences, and writes the answer from them. This is meant for conditions and list items that a small model drops after reading several pages, but answers were not shown to be more complete with it. A question takes about a quarter longer. For consequences of a breach it sees the rest of the same clause too. Figures and empty spaces of the first answer are kept, and names when the question is who the parties are. When nothing was dropped, this step is left out. `complete=False` turns this and step 3 off.
-5. **Check.** The answer is checked against its sentences, see below.
+5. **Check.** The answer is checked against its sentences. If a rewrite is refused, the first answer can still be returned after a separate check confirms it. Only the quotes of statements that pass count towards agreement with a hint.
 6. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
 For "which clause deals with this", the model only points. The program reads the number and the title from the outline of the contract, such as "Clause 14 (Insurance)".
@@ -134,7 +134,7 @@ A model that fails gets one more try.
 - A model on another machine is refused until you pass `allow_send_to` with its exact host name. Another computer in your office counts as another machine.
 - Ollama also offers cloud models at the same local address. They are recognised and refused in the same way.
 - Redirects are never followed. A proxy is never used for this machine.
-- `Asker(model).preview(text, questions)` returns what would be sent, without sending it.
+- `Asker(model).preview(text, questions)` shows the planned first requests without sending them. Later requests can include other passages, headings and nearby clauses. The same masking and host checks apply to every request.
 - `answer.calls` records each request: which model, which host, how much text, and a hash of it.
 - Errors and request records hold no document text. Answers do, so treat them as confidential as the document.
 
@@ -168,7 +168,9 @@ From the command line:
 
 A question about 200 pages takes as long as one about 20, because only the closest passages are read. Fields are read from the whole document, in several requests if needed.
 
-`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` reads only one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` starts with one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+
+`answer.read` gives the ranges in the original document read for that question, including successful follow-up readings. Each field has its own record. A second reading for a date does not count towards a fee. Check `read_all` before drawing conclusions from a missing answer.
 
 ## How well it works
 
