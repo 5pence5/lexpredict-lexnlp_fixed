@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from functools import lru_cache
 
 from lexnext import DateValue, DurationValue, Extraction, MoneyValue, NumberValue, PercentValue
@@ -241,13 +241,25 @@ _BOTH = re.compile(
 )
 
 
+def _times(amount: Decimal, factor: int) -> Decimal:
+    """Scale a figure exactly, even when the caller uses a low decimal precision."""
+    if factor == 1:
+        return amount
+    with localcontext(prec=len(amount.as_tuple().digits) + len(str(factor))):
+        return amount * factor
+
+
 def _contradiction(text: str) -> str:
     """Return a mark for "sixty (30) days", where words and figures disagree."""
     both = _BOTH.match(text)
     if both is None:
         return ""
     words, figures = _spelled_number(both["words"]), _digits(both["digits"])
-    if words is None or words == figures or words in {figures * 1000, figures * 10**6}:
+    if (
+        words is None
+        or words == figures
+        or words in {_times(figures, 1000), _times(figures, 10**6)}
+    ):
         return ""
     return f"!{words}"
 
@@ -255,7 +267,7 @@ def _contradiction(text: str) -> str:
 def _scaled(number: str, scale: str | None) -> Decimal | None:
     amount = _number(number)
     factor = _SCALES.get((scale or "").strip().lower(), 1)
-    return None if amount is None else amount * factor
+    return None if amount is None else _times(amount, factor)
 
 
 def _date(match: re.Match[str]) -> DateValue | None:
@@ -300,7 +312,7 @@ def _value(kind: str, m: re.Match[str]) -> Value | None:
         if amount is None:
             return None
         if unit == "fortnight":
-            unit, amount = "week", amount * 2
+            unit, amount = "week", _times(amount, 2)
         business = (m["adj"] or "").lower() in {"business", "working", "banking"}
         return DurationValue(amount, unit, business=business)
     amount = _number(m[0])
@@ -524,19 +536,25 @@ class Tokenizer:
 _SAME_LENGTH = {"year": (12, "month"), "quarter": (3, "month"), "week": (7, "day")}
 
 
+def _key(value: Decimal) -> str:
+    """Drop insignificant zeros without rounding, as Decimal.normalize() can do."""
+    digits = f"{value:f}"
+    return digits.rstrip("0").rstrip(".") if "." in digits else digits
+
+
 def _valued(a: int, b: int, value: Value) -> Token:
     if isinstance(value, MoneyValue):
-        return Token(a, b, f"money:{value.amount.normalize():f}:{value.currency}", "amount", value)
+        return Token(a, b, f"money:{_key(value.amount)}:{value.currency}", "amount", value)
     if isinstance(value, PercentValue):
-        return Token(a, b, f"percent:{value.percent.normalize():f}", "percent", value)
+        return Token(a, b, f"percent:{_key(value.percent)}", "percent", value)
     if isinstance(value, DurationValue):
         # A year is twelve months and a week seven days. A month is never a number of days.
         factor, unit = _SAME_LENGTH.get(value.unit, (1, value.unit))
-        key = f"duration:{(value.count * factor).normalize():f}:{unit}:{value.business}"
+        key = f"duration:{_key(_times(value.count, factor))}:{unit}:{value.business}"
         return Token(a, b, key, "duration", value)
     if isinstance(value, DateValue):
         return Token(a, b, f"date:{value.year}-{value.month}-{value.day}", "date", value)
-    return Token(a, b, f"number:{value.amount.normalize():f}", "number", value)
+    return Token(a, b, f"number:{_key(value.amount)}", "number", value)
 
 
 def _fold_phrases(tokens: list[Token]) -> list[Token]:

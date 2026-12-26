@@ -13,6 +13,7 @@ import re
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 
 from lexnext import DurationValue, MoneyValue, NumberValue, PercentValue
 from lexnext.compare.hunks import Hunk
@@ -34,8 +35,14 @@ from lexnext.compare.model import Direction
 from lexnext.compare.structure import Unit
 from lexnext.compare.tokens import STEMMED, Token, Value, show_value, stem
 
-_DAYS = {"minute": 1 / 1440, "hour": 1 / 24, "day": 1.0, "week": 7.0, "month": 30.4,
-         "quarter": 91.3, "year": 365.0}  # fmt: skip
+_DAYS = {
+    "minute": Fraction(1, 1440),
+    "hour": Fraction(1, 24),
+    "week": Fraction(7),
+    "month": Fraction(304, 10),
+    "quarter": Fraction(913, 10),
+    "year": Fraction(365),
+}
 _AT_ONCE = frozenset({"immediately", "promptly", "forthwith", "instantly"})
 _ENDLESS = frozenset({"perpetual", "perpetually", "indefinitely", "indefinite", "forever"})
 _MODALS = {"shall": 2, "may": 1, "may not": 0}
@@ -121,9 +128,9 @@ def _parties(tokens: Sequence[Token], setting: Setting) -> list[str]:
     return found
 
 
-def _length(value: DurationValue) -> float:
-    scale = 1.4 if value.business and value.unit == "day" else 1.0
-    return float(value.count) * _DAYS.get(value.unit, 1.0) * scale
+def _length(value: DurationValue) -> Fraction:
+    scale = Fraction(7, 5) if value.business and value.unit == "day" else 1
+    return Fraction(value.count) * _DAYS.get(value.unit, 1) * scale
 
 
 def _compare(old: Value, new: Value) -> Direction:

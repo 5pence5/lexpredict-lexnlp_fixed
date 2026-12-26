@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Inexact, Rounded, localcontext
+
 import pytest
 
 from lexnext.compare import compare
@@ -117,3 +119,46 @@ def test_explicit_revision_stamps_are_still_layout(label: str) -> None:
     result = compare(old, new)
     assert not result.substantive
     assert [c.rule for c in result.neutral] == ["tidy.version"]
+
+
+@pytest.mark.parametrize(
+    ("kind", "line"),
+    [
+        ("amount", "The Buyer shall pay \u00a3{} in fees."),
+        ("amount", "The cap is USD {} million."),
+        ("percent", "The rate is {}% of revenue."),
+        ("duration", "The Tenant shall pay within {} days."),
+        ("duration", "The term is {} weeks."),
+        ("number", "The site can have {} page views."),
+    ],
+)
+@pytest.mark.parametrize("digits", [4, 28])
+def test_the_decimal_context_cannot_hide_a_change_in_the_last_digit(
+    kind: str, line: str, digits: int
+) -> None:
+    a, b = ("1" * digits + ending for ending in (".01", ".02"))
+    with localcontext(prec=digits) as context:
+        context.traps[Inexact] = context.traps[Rounded] = True
+        [change] = compare(line.format(a), line.format(b)).substantive
+        assert context.prec == digits
+    assert change.kind == kind
+    assert change.direction == "increased"
+    assert a in change.old_text
+    assert b in change.new_text
+    assert change.old_value != change.new_value
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("$1234.5600", "$1,234.56"),
+        ("\u00a31.234567 million", "\u00a31,234,567"),
+        ("1234.560%", "1234.56%"),
+        ("12345 weeks", "86415 days"),
+        ("12345 years", "148140 months"),
+    ],
+)
+def test_equivalent_figures_keep_the_same_key_at_low_precision(old: str, new: str) -> None:
+    with localcontext(prec=3) as context:
+        context.traps[Inexact] = context.traps[Rounded] = True
+        assert not compare(f"The total is {old}.", f"The total is {new}.").substantive
