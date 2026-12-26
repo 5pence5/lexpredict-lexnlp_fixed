@@ -674,14 +674,19 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
 
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
     # A condition has no clause of its own: it sits in its duty's clause.
-    return tuple(
-        _quote(
-            graph,
-            graph.node(e.target).spans[0],
-            _clause_label(graph, e.target) or _clause_label(graph, e.source),
-        )
-        for e in edges
-    )
+    out = []
+    tables: set[Span] = set()
+    for edge in edges:
+        span = graph.node(edge.target).spans[0]
+        if edge.rule == "price_table" and edge.evidence and edge.evidence[-1].contains(span):
+            # One quotation keeps the headings and row names with their values.
+            span = edge.evidence[-1]
+            if span in tables:
+                continue
+            tables.add(span)
+        label = _clause_label(graph, edge.target) or _clause_label(graph, edge.source)
+        out.append(_quote(graph, span, label))
+    return tuple(out)
 
 
 def _names(graph: ContractGraph, duty_id: str) -> tuple[str, ...]:
@@ -715,6 +720,12 @@ def _match(
     cautions = (graph.node(edge.target).attrs.get("caution") for edge in (*due, *amounts))
     notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
+    if table := [e.confidence for e in amounts if e.rule == "price_table"]:
+        used.append(min(table))
+        notes = (
+            *notes,
+            "Read the table headings and rows together to identify the applicable figures.",
+        )
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
     if breach:
@@ -1766,6 +1777,8 @@ def cost_of_delay(
         raise ValueError("units_late must not be negative")
     if amount.kind != "amount" or attrs.get("caution"):
         return None
+    if any(edge.rule == "price_table" for edge in graph.into(amount_id, "amount")):
+        return None  # a threshold, share or total alone cannot fix the delay charge
     context = Context()  # Parsing a malformed saved value must not set the caller's flags.
     try:
         value = Decimal(str(attrs["value"]), context=context)

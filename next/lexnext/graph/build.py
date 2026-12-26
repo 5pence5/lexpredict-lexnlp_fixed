@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, late_payments
+from . import breach_refs, late_payments, price_tables
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -674,6 +674,7 @@ class _Builder:
 
     def link_amounts(self) -> None:
         found: set[str] = set()
+        tables: dict[str, price_tables.PriceTable | None] = {}
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -702,6 +703,8 @@ class _Builder:
             norm = duty.norm
             if norm.id in found:
                 continue
+            if self.link_schedule(norm, tables):
+                continue
             where = self.joined.get(norm.id, norm.range)
             for start, end, term in self.uses.overlapping(*where):
                 if not isinstance(term, Term) or any(
@@ -722,6 +725,31 @@ class _Builder:
                         norm.id, stated.id, "amount", "defined_term",
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
+
+    def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
+        """Keep an explicit price schedule with its action, reading each table at most once."""
+        if not self.f.references or not self.f.amounts:
+            return False
+        request = price_tables.request(self.text, norm, self.joined.get(norm.id), self.references)
+        if not request:
+            return False
+        subject, ref = request
+        clause = self.clauses[ref.targets[0]]
+        if clause.start < norm.end and norm.start < clause.end:
+            return False
+        if clause.id not in tables:
+            tables[clause.id] = price_tables.read_table(self.text, clause, self.amounts)
+        table = tables[clause.id]
+        if not table or table.subject != subject:
+            return False
+        for cell in table.entries:
+            self.link(
+                norm.id, cell.id, "amount", "price_table",
+                [ref.range, cell.range, table.span],
+                0.8 * min(cell.confidence, ref.confidence, clause.confidence),
+                {"via": clause.id},
+            )  # fmt: skip
+        return True
 
     def is_priced(self, duty: _Duty) -> bool:
         """Whether a defined sum in a duty is what it pays, and not what it pays back."""
