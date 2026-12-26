@@ -1298,6 +1298,24 @@ class _Reader:
     def meant(self, item: Found, formula: object, bound: str) -> Iterator[Amount]:
         limit = cast("AmountKind | None", {"at_most": "cap", "at_least": "floor"}.get(bound))
         name = type(formula).__name__
+        if _has_blank(formula):
+            if name == "Var":
+                figure = next(
+                    (
+                        f
+                        for f in self.result.within(item.start, item.end)
+                        if f.kind in _FIGURES and dict(f.attributes).get("blank") is True
+                    ),
+                    None,
+                )
+                yield self.blank(item, limit, figure, getattr(formula, "unit", None))
+            else:
+                # "The higher of $___ and $75" must not leave $75 as the
+                # only quoted candidate, even when the caller omitted money.
+                unresolved = self.amount(item, _Sum(), limit)
+                note = "Part of the formula is blank or redacted. Check the complete wording."
+                yield replace(unresolved, caution=_with_note(unresolved.caution, note))
+            return
         branches = getattr(formula, "items", ()) if name in {"Max", "Min"} else ()
         sums = [_read_sum(b) for b in branches]
         if name == "Min" and len(sums) == 2:
@@ -1369,14 +1387,47 @@ class _Reader:
 
     def bare(self, item: Found) -> Amount | None:
         """Return a figure on its own, judged by the words beside it."""
+        before = self.text[max(0, item.start - 30) : item.start]
+        if item.value is None and dict(item.attributes).get("blank") is True:
+            return self.blank(item, "cap" if _UP_TO.search(before) else None, item)
         value, currency = _figure(item.value)
         if value is None:
             return None
-        before = self.text[max(0, item.start - 30) : item.start]
         kind: AmountKind = "fixed" if currency else "percent"
         if _UP_TO.search(before):
             kind = "cap"
         amount = Amount(**self.common(item), kind=kind, value=value, currency=currency)
+        return self.rate_after(amount)
+
+    def blank(
+        self, item: Found, limit: AmountKind | None, figure: Found | None, unit: object = None
+    ) -> Amount:
+        """Keep a printed unit, with a warning where the currency was inferred."""
+        attrs = dict(figure.attributes) if figure else {}
+        named = "%" if figure and figure.kind == "percent" else attrs.get("currency")
+        unit = named if unit is None else unit
+        note = "The figure is blank or redacted."
+        kind: AmountKind = "formula"
+        currency = None
+        if named and unit != named:
+            note += " The units disagree."
+        elif unit == "%":
+            kind = "percent"
+        elif isinstance(unit, str) and re.fullmatch("[A-Z]{3}", unit):
+            currency, kind = unit, "fixed"
+            basis = attrs.get("currency_basis")
+            if basis == "assumed":
+                note += f" Check the assumed currency ({currency})."
+            elif basis == "country":
+                note += f" The locale supplies the currency ({currency})."
+            elif basis != "stated":
+                note += f" Check the currency ({currency})."
+        amount = Amount(
+            **self.common(item),
+            kind=limit or kind,
+            currency=currency,
+            caution=_with_note(_check_amount(item.value), note),
+        )
         return self.rate_after(amount)
 
     def rate_after(self, amount: Amount) -> Amount:
@@ -1435,6 +1486,29 @@ def _capped(rate: Amount, cap: Amount, text: str) -> Amount:
         cap_base=cap.base,
         caution=caution,
     )
+
+
+def _has_blank(formula: object) -> bool:
+    """Read only formula operands. A caller may have asked for payment terms alone."""
+    pending = [formula]
+    while pending:
+        part = pending.pop()
+        match type(part).__name__:
+            case "Var":
+                if getattr(part, "hint", None) == "blank":
+                    return True
+            case "Mul" | "Add" | "Max" | "Min" | "Avg":
+                pending.extend(getattr(part, "items", ()))
+            case "Sub" | "Div":
+                pending.extend((getattr(part, "left", None), getattr(part, "right", None)))
+            case "Tiered":
+                pending.append(getattr(part, "base", None))
+                pending.extend(getattr(row, "rate", None) for row in getattr(part, "brackets", ()))
+    return False
+
+
+def _with_note(caution: str | None, note: str) -> str:
+    return f"{caution} {note}" if caution else note
 
 
 def _check_amount(term: object) -> str | None:
