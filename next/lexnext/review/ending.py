@@ -143,8 +143,8 @@ def renewal(contract: Contract) -> Iterator[Point]:
         doubt = rule.attribute("doubt") if rule else None
         used: tuple[Sentence, ...] = (sentence,)
         notice: DurationValue | None
-        if period and isinstance(period.value, DurationValue):
-            notice = period.value
+        if period and (isinstance(period.value, DurationValue) or period.attribute("doubt")):
+            notice = period.value if isinstance(period.value, DurationValue) else None
             doubt = period.attribute("doubt") or period.attribute("date_doubt") or doubt
             if following and period.start >= following.start:
                 used = (sentence, following)
@@ -152,6 +152,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
             notice = _notice(contract, sentence)
         if (
             notice is None
+            and not doubt
             and following is not None
             and _STOP.search(following.text)
             and not _FOR_CAUSE.search(following.text)

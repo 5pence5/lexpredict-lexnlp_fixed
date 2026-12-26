@@ -43,6 +43,16 @@ def test_local_lengths_include_ties_at_the_start_and_stop_before_the_next_senten
             assert lengths_in(lengths, start, end) == [x for x in lengths if start <= x.start < end]
 
 
+def test_a_choice_without_a_single_length_still_deserves_a_warning() -> None:
+    text = "Notice of non-renewal 30 or 60 days before the end of the term."
+    item = Lasting(text.index("30"), text.index(" before"), None, "two alternative lengths")
+    notice = read_notice(text, 0, len(text), Times([], [item]), own=True)
+    assert notice
+    assert notice.attributes(DateValue(2028, 12, 31), automatic=True) == {
+        "doubt": "two alternative lengths"
+    }
+
+
 @pytest.mark.parametrize("unit", ["day", "week", "month", "quarter", "year"])
 def test_a_term_must_fit_in_the_calendar(unit: str) -> None:
     length = DurationValue(Decimal(1), unit)

@@ -350,6 +350,8 @@ def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
                 doubt = "the words and figures disagree about the length of time"
         elif d.attribute("choices"):
             doubt = "the text gives alternative lengths of time"
+        elif d.attribute("check_limits"):
+            doubt = "the two limits do not give a single countable period"
         clear = bool(d.attribute("clear_days"))
         if d.value is None or isinstance(d.value, DurationValue):
             lengths.append(Lasting(at.start, at.end, d.value, doubt, clear))

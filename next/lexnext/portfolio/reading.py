@@ -349,13 +349,15 @@ class _Reader:
 
     def notice(self) -> Cell:
         fact = self._notice_to_stop
-        if fact is None or not isinstance(fact.value, DurationValue):
+        if fact is None:
             return Cell()
         renewal = self._renewal.value if self._renewal else None
         asked = isinstance(renewal, RenewalValue) and renewal.how in _ASKED
         purpose = ", to ask for a renewal" if asked else ""
         if doubt := fact.attribute("doubt"):
             return self._cell(f"Check the notice period{purpose}", [fact], [str(doubt)])
+        if not isinstance(fact.value, DurationValue):
+            return Cell()
         shown = f"{notice_text(fact)} before the end{purpose}"
         if date_doubt := fact.attribute("date_doubt"):
             return self._cell(shown, [fact], [str(date_doubt)])

@@ -39,7 +39,7 @@ _LEAVES: Final = re.compile(r"\b(?:right\s+to|may)\s+(?:terminate|cancel)\b", re
 class NoticeFind:
     """The lead time for a notice and any reason to withhold a calculated deadline."""
 
-    value: DurationValue
+    value: DurationValue | None
     start: int
     end: int
     doubt: str | None = None
@@ -52,6 +52,8 @@ class NoticeFind:
         """Calculate dates only when the words support a single consistent interval."""
         if self.doubt:
             return {"doubt": self.doubt}
+        if self.value is None:
+            return {"doubt": _UNSETTLED}
         result: dict[str, str | bool] = {}
         suffix = "" if automatic else "_to_renew"
         if self.clear:
@@ -94,9 +96,9 @@ _LOWER: Final = re.compile(rf"(?:{_MINIMUM}|{_STRICT})", re.I)
 _EXCLUSIVE: Final = re.compile(rf"(?:{_STRICT}|{_BELOW})", re.I)
 _BOUND: Final = re.compile(rf"\b(?P<bound>{_LIMIT})\s+$", re.I)
 _FIRST: Final = (
-    rf"(?P<number>{COUNT}{RESTATED})"
+    rf"(?P<number>{COUNT}{RESTATED}|an?)"
     r"(?:[\s-]{1,3}(?P<kind>(?:(?:business|working|banking|trading|calendar|clear)\s+){0,2})"
-    r"(?P<unit>day|week|month|quarter|year)s?)?"
+    r"(?P<unit>second|minute|hour|day|week|month|quarter|year)s?)?"
 )
 _PAIR: Final = re.compile(
     rf"\b(?P<left>{_LIMIT})\s+{_FIRST}"
@@ -256,6 +258,8 @@ def read_notice(text: str, start: int, end: int, times: Times, *, own: bool) -> 
             value = DurationValue(count, first["unit"].lower())
             return NoticeFind(value, start + lead.start(), item.end, _DIFFERENT)
         if item.value is None or item.value.unit in ("hour", "minute", "second"):
+            if item.doubt:
+                return NoticeFind(None, item.start, item.end, item.doubt)
             continue
         if notice := _limits(words, start, item, item.value):
             return notice
