@@ -19,7 +19,6 @@ from .cells import KeyDate, Row, Source
 
 _LINE_BYTES: Final = 75
 _LONGEST_TITLE: Final = 120
-_LAST_YEAR: Final = 2200
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,8 +40,8 @@ class Event:
 def events(rows: Iterable[Row], today: date) -> list[Event]:
     """Return every known day, earliest first.
 
-    A contract that renews itself is moved on to its next end after ``today``. Contracts
-    that are in the folder twice count once.
+    A contract that renews itself is moved on to its next end on or after ``today``.
+    Contracts that are in the folder twice count once.
     """
     found = []
     for row in rows:
@@ -67,18 +66,38 @@ def events(rows: Iterable[Row], today: date) -> list[Event]:
 
 def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
     day = date.fromisoformat(item.day)
-    if not item.repeats or day >= today:
+    if item.repeats is None or day >= today:
         return day, ()
-    first, times = day, 0
+    if item.repeats <= 0:
+        raise ValueError("a renewal interval must be positive")
+    first = day
     end = date.fromisoformat(item.ends) if item.ends else day
-    while day < today and day.year < _LAST_YEAR:
-        times += 1
-        # Months differ in length. The earlier of the two ways to count is the safe one.
-        months = times * item.repeats
-        try:
-            day = min(add_months(first, months), add_months(end, months) - (end - first))
-        except (ValueError, OverflowError):  # after the last year that a date can have
-            return first, ("it repeats, but the next day could not be worked out",)
+    notice = item.notice_months
+    try:
+        # Count months backwards from each renewed end, then any remaining days.
+        # Undo those days on both sides before skipping months. A 29-day notice
+        # before March 1 and April 1 can fall on January 31 and March 3.
+        anchor = first if notice is None else add_months(end, -notice)
+        days = anchor - first
+        # Clamp the estimate so even a review in year 9999 can find a past cap.
+        target = min(today, date.max - days) + days
+        elapsed = (target.year - anchor.year) * 12 + target.month - anchor.month
+        times = max(0, (elapsed - 1) // item.repeats)
+        if item.max_repeats is not None:
+            times = min(times, item.max_repeats - 1)
+        while day < today:
+            times += 1
+            months = times * item.repeats
+            renewed = add_months(end, months)
+            if notice is None:
+                # Older rows give only the dates. Keep the earlier estimate.
+                day = min(add_months(first, months), renewed - (end - first))
+            else:
+                day = add_months(renewed, -notice) - days
+            if times == item.max_repeats:
+                break  # keep the last past event for the workbook
+    except (ValueError, OverflowError):  # after the last year that a date can have
+        return first, ("it repeats, but the next day could not be worked out",)
     counted = "once" if times == 1 else f"{times} times"
     return day, (f"moved on from {first.isoformat()}, as if it was renewed {counted}",)
 
