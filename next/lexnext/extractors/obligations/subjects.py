@@ -6,17 +6,106 @@ from __future__ import annotations
 
 from . import lexicon as lx
 from .base import TextReader
-from .people import is_adverb
+from .people import _COMPANY, is_adverb
 from .phrases import cue_at
 from .records import Draft, Subject, Trigger
+from .tokens import after_number
+
+_HEADINGS = lx.word_set(
+    "responsibilities duties requirements obligations restrictions terms conditions rules "
+    "provisions arrangements"
+)
+_EMBEDDED = lx.word_set("which who whom if unless whether when where whenever while until")
 
 
 class SubjectReader(TextReader):
     """Finds the subject of a trigger, or that the clause lays down no rule."""
 
+    def _named_actor(self, start: int, end: int) -> bool:
+        """Include plural roles such as 'Regional operators' at the start of a paragraph."""
+        last = self.toks[end - 1]
+        return self._name_like(start, end) or (
+            end > start + 1
+            and not last.cap
+            and last.low.endswith("s")
+            and last.low[:-1] in lx.PERSON_NOUNS
+            and last.low not in lx.THING_NOUNS
+            and self._name_like(start, end - 1)
+        )
+
+    def _paragraph_actor(self, lo: int, end: int) -> int | None:
+        """Find a complete name after a heading or the final item of an unpunctuated list."""
+        toks = self.toks
+        if end >= len(toks) or toks[end].gap.count("\n") >= 2:
+            return None  # A detached "Agree to:" after a heading has no named subject.
+        for q in range(max(lo + 1, end - 8), end):
+            word, before = toks[q], toks[q - 1]
+            if (
+                word.gap.count("\n") < 2
+                or not word.cap
+                or not word.text[0].isalpha()
+                or word.low in _COMPANY
+            ):
+                continue
+            if (
+                before.low in lx.DETERMINERS | lx.CONJ | lx.PREPOSITIONS | lx.RELATIVES
+                or before.low.endswith(("'", "'s"))
+            ):
+                continue  # "the", "Orla and" and "the University of" all need the next line.
+            item = lo > 0 and toks[lo - 1].label is not None
+            if (
+                not item
+                and (not lo or "\n" in toks[lo].gap)
+                and toks[lo].low in lx.DETERMINERS
+                and word.low not in lx.DETERMINERS
+            ):
+                continue
+            heading = (
+                before.word
+                and not before.cap
+                and (before.low.endswith("s") or before.low in lx.THING_NOUNS)
+            )
+            if not (
+                before.low in _HEADINGS
+                or heading
+                or (item and (before.text == ")" or (before.word and not before.cap)))
+            ):
+                continue
+            if self.people.full_phrase(q, end) == end or self._named_actor(q, end):
+                return q
+        return None
+
+    def _wrapped_actor(self, lo: int, end: int) -> int:
+        """Rejoin an article or company suffix split off by a paragraph break."""
+        toks = self.toks
+        if not lo or lo >= end or toks[lo].gap.count("\n") < 2:
+            return lo
+        if toks[lo - 1].low in lx.DETERMINERS and self.people.full_phrase(lo - 1, end) == end:
+            return lo - 1
+        if toks[lo].low not in _COMPANY or end != lo + 1:
+            return lo
+        start = lo
+        while start > max(0, lo - 6) and toks[start - 1].cap and toks[start - 1].word:
+            start -= 1
+            if "\n" in toks[start].gap:
+                break
+        if (
+            start < lo
+            and (not start or "\n" in toks[start].gap)
+            and toks[lo - 1].low not in _HEADINGS
+            and self.people.full_phrase(start, end) == end
+        ):
+            return start
+        return lo
+
     def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
-        lo = self._after_number(lo, t.a)
+        if not t.inverted and (actor := self._paragraph_actor(lo, t.a)) is not None:
+            return Subject(actor, t.a, actor, True, self._neg(actor))
+        lo = self._wrapped_actor(lo, t.a)
+        first = after_number(self.toks, lo, t.a)
+        if first > lo and self.toks[first].low not in _COMPANY:
+            lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
         s = self._subject_of(t, lo, prev)
         joined = s and not s.person and not t.inverted and self._low(s.b - 2) in ("and", "but")
         if s and joined and self._low(s.b - 1) in lx.PRONOUNS:  # "... has read this and it shall"
@@ -45,18 +134,6 @@ class SubjectReader(TextReader):
                 if self.people.full_phrase(s, v) == v and self._low(s - 1) not in lx.PREPOSITIONS:
                     return Subject(s, v, s, True, self._neg(s))
         return None
-
-    def _after_number(self, lo: int, end: int) -> int:
-        """Pass over the "Section 10.2" that some clauses open with."""
-        if (
-            self._low(lo) in ("section", "clause", "article", "paragraph")
-            and lo + 2 < end
-            and self.toks[lo + 1].text[0].isdigit()
-        ):
-            k = lo + 2 + (self.toks[lo + 2].text in ".:")
-            if k < end and self.toks[k].cap:
-                return k
-        return lo
 
     def _after_opening(self, t: Trigger, lo: int) -> Subject | None:
         """Read "Upon termination of this Agreement Acme shall", where a comma is missing."""
@@ -111,11 +188,15 @@ class SubjectReader(TextReader):
                 depth += (toks[j].text == ")") - (toks[j].text == "(")
                 j -= 1
             head = self._low(j + 1)
-            if j > lo and head not in ("and", "or", "but"):
+            # A name like "Alder Labs, L.L.C., shall ..." spans the first comma.
+            # Ask the noun reader before setting the words between commas aside.
+            if (
+                j > lo
+                and head not in ("and", "or", "but")
+                and self.people.phrase(j - 1, e - 1) != e - 1
+            ):
                 inner = (j + 1, e - 1)
                 e = j
-            elif (j <= lo and not self._starts_np(j)) or j <= lo:
-                e -= 1
             else:
                 e -= 1
         if e > lo and toks[e - 1].text == ")":
@@ -270,6 +351,14 @@ class SubjectReader(TextReader):
                 start = best
             return Subject(start, e, clause, person, self._neg(start), promisor=promisor)
         first = toks[start].low
+        if (
+            best == start
+            and (prev is None or cs > lo or (lo and (toks[lo - 1].label or before == ";")))
+            and any(self._low(j) in ("and", "or") for j in range(start + 1, e - 1))
+        ):
+            # A complete group at the start of a fresh clause acts together.
+            # In "pay A and B shall sign" the same words start with a payee.
+            return Subject(start, e, clause, True, self._neg(start))
         if prev is not None and cs == lo:
             for k in range(e - 1, lo, -1):
                 if (
@@ -277,6 +366,8 @@ class SubjectReader(TextReader):
                     and self._starts_np(k + 1)
                     and self.people.full_phrase(k + 1, e) == e
                 ):
+                    if toks[k].low == "and" and self._embedded_pair(lo, k):
+                        return None
                     return Subject(k + 1, e, k, True, self._neg(k + 1))
         if prev is None and self._has_finite(start, e):
             for k in range(e - 1, start, -1):
@@ -306,6 +397,8 @@ class SubjectReader(TextReader):
         if first in lx.SUBORDINATORS or self._subordinate_opening(start, e):
             if best is None or best <= start + self._opening_len(start, e):
                 return None
+            if first == "whether" and self._low(best - 1) in ("or", "whether"):
+                return None  # "whether A must pay or B must deliver"
             if self._finite_between(start, best):
                 return Subject(best, e, best, True, self._neg(best))
             return None
@@ -360,6 +453,25 @@ class SubjectReader(TextReader):
         ):
             return Subject(best, e, best - 1, True, self._neg(best))
         return Subject(start, e, clause, self._is_person(start, e), self._neg(start))
+
+    def _embedded_pair(self, lo: int, join: int) -> bool:
+        """In "if Pike and Orla can agree", Orla has no separate permission."""
+        for cue in range(join - 2, max(lo - 1, join - 14), -1):
+            if self._low(cue) not in _EMBEDDED:
+                continue
+            if self._low(cue) == "which" and self._low(cue - 1) in ("during", "within"):
+                return False  # "five days during which ... may respond"
+            start = cue + 1
+            if (
+                self._low(cue) == "whether"
+                and self._low(start) == "or"
+                and self._low(start + 1) == "not"
+            ):
+                start += 2
+            return start < join and (
+                self.people.full_phrase(start, join) == join or self._name_like(start, join)
+            )
+        return False
 
     def _has_finite(self, a: int, b: int) -> bool:
         return any(

@@ -11,10 +11,10 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from types import MappingProxyType
-from typing import Any
+from typing import Any, cast
 
 SCHEMA_VERSION = 1
 
@@ -155,6 +155,28 @@ class ContractGraph:
         self._out: dict[str, list[Edge]] = defaultdict(list)
         self._in: dict[str, list[Edge]] = defaultdict(list)
         self._seen: set[tuple[str, str, str]] = set()
+        self._indexes: tuple[tuple[tuple[str, str], ...], dict[object, object]] | None = None
+
+    def _cached[T](self, build: Callable[[ContractGraph], T]) -> T:
+        """Reuse a derived index until the graph or its source text changes.
+
+        A small fixed set of builders supply the keys. No question, answer
+        or inference is cached. A reader sees only fully constructed indexes.
+        """
+        # The documents dict is public, so callers can replace its contents
+        # without passing through a graph method. Retain references, not copies.
+        documents = tuple(self.documents.items())
+        current = self._indexes
+        if current is None or documents != current[0]:
+            current = self._indexes = (documents, {})
+        indexes = current[1]
+        if build not in indexes:
+            indexes[build] = build(self)
+        return cast("T", indexes[build])
+
+    def __getstate__(self) -> dict[str, Any]:
+        """Keep transient indexes out of copies and pickles."""
+        return {**vars(self), "_indexes": None}
 
     def add_document(self, doc: str, text: str) -> None:
         """Add another text that spans may point into."""
@@ -166,6 +188,7 @@ class ContractGraph:
         if node.id in self._nodes:
             raise ValueError(f"duplicate node id: {node.id}")
         self._check_spans(node.spans)
+        self._indexes = None
         self._nodes[node.id] = node
         return node
 
@@ -178,6 +201,7 @@ class ContractGraph:
         key = (edge.source, edge.target, edge.kind)
         if key in self._seen:
             return False
+        self._indexes = None
         self._seen.add(key)
         self._out[edge.source].append(edge)
         self._in[edge.target].append(edge)
@@ -186,11 +210,13 @@ class ContractGraph:
     def mark(self, node_id: str, **attrs: Any) -> Node:
         """Set attributes on a node that is already in the graph."""
         node = self._nodes[node_id]
+        self._indexes = None
         self._nodes[node_id] = replace(node, attrs={**node.attrs, **attrs})
         return self._nodes[node_id]
 
     def drop_edges(self, source: str, kind: str) -> None:
         """Remove one kind of link from a node, so that better ones can be added."""
+        self._indexes = None
         for edge in self.out(source, kind):
             self._out[source].remove(edge)
             self._in[edge.target].remove(edge)

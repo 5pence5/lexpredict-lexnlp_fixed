@@ -22,13 +22,26 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from .any_breach import GIVES_REMEDY, can_fail, sentences
+from . import breach_refs, breach_topics, duty_terms, requirements
+from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
 from .who import UNKNOWN, Parties, Who
 from .words import FAILURE, NO_FAILURE, PAYS, content
 
 _X: Final = re.I | re.X
+# Before trying each pattern below, check for a stem required by every
+# alternative. _MISSED is common to _SAME, _UNPAID and _NOT_DONE.
+_MISSED: Final = re.compile(r"fail|refus|neglect|omit|omiss|not\b|n['\u2019]t")
+_NO: Final = re.compile(r"no\s")
+_MAY_REPEAT: Final = re.compile(
+    r"attempt|otherwise|else|breach|violat|non|assignment|transfer|purported"
+)
+_MAY_OWE: Final = re.compile(r"due|late|delinquent|unpaid|arrear|delay|miss|underpa|non-?payment")
+_MAY_BAN: Final = re.compile(
+    r"authori|improper|prohibited|permitted|impermissible|allowed|violat|breach|provided|without"
+)
+_MAY_BREAK: Final = re.compile(r"breach|violat|contraven|non|default|disregard|deviat|contrary")
 _MONEY: Final = (
     r"(?:payments?|amounts?|sums?|invoices?|balances?|fees?|charges?|royalt(?:y|ies)"
     r"|instal?lments?|rents?|mon(?:ies|ey|eys)|dues|premiums?|price|deposit)"
@@ -349,12 +362,73 @@ type _Found = tuple[Sequence[_Duty], float]
 type _Fits = Callable[[_Duty], bool]
 
 
-def read_named(facts: Facts, parties: Parties, bound: Mapping[str, Iterable[str]]) -> list[Named]:
+def read_named(
+    facts: Facts,
+    parties: Parties,
+    bound: Mapping[str, Iterable[str]],
+    *,
+    parts: Sequence[Range] | None = None,
+    terms: duty_terms.Index | None = None,
+) -> list[Named]:
     """Return the passages that name a failure, with the duties it is a failure of.
 
     ``bound`` says which parties owe each duty.
     """
-    return _Reader(facts, parties, bound).read()
+    if not facts.norms:
+        return []
+    # The duty indexes can be expensive for long contracts. Only build them
+    # once a sentence offers a remedy for a particular failure.
+    reader = None
+    standards = requirements.Index(facts, bound)
+    out: list[Named] = []
+    for start, end in sentences(facts.text) if parts is None else parts:
+        if end - start > _TOO_LONG:
+            continue
+        said = facts.text[start:end]
+        taken: list[Range] = []
+        if cue := requirements.CAUSE.match(facts.text, start, end):
+            stop = facts.text.find(";", cue.end(), end)
+            stop = stop if stop >= 0 else end
+            if claim := standards.read(cue, stop):
+                out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
+            taken.append((0, cue.end() - start))
+        failures = _Reader.failures(said)
+        if failures and default_only(said):
+            continue
+        for one in failures:
+            if any(a < one.end and one.start < b for a, b in taken):
+                continue
+            if _Reader.turned_down(one, said):
+                continue
+            if reader is None:
+                reader = _Reader(facts, parties, bound)
+                if not reader.duties:
+                    return []
+            found = reader.match(one, (start, end))
+            if found:
+                place = (start + one.start, start + one.end)
+                terms = terms or duty_terms.Index(facts)
+                if terms.due_by(place, end) or terms.invoked(place):
+                    continue  # The definition supplies the clause to check.
+                if terms.events.overlapping(*place) and not GIVES_REMEDY.search(said):
+                    continue  # Naming the failure does not itself impose a remedy.
+                omitted = breach_refs.nearby(facts, (start, end), place)
+                if omitted is None:
+                    continue
+                ids = tuple(
+                    d.norm.id
+                    for d in found[0]
+                    if not omitted.excludes(d.norm.action or d.norm.range)
+                    and (
+                        one.how != "not_done"
+                        or breach_topics.consistent(said[one.start : one.end], d.act, d.norm.kind)
+                    )
+                )
+                if not ids:
+                    continue
+                taken.append((one.start, one.end))
+                out.append(Named(start, end, place, ids, one.how, found[1]))
+    return out
 
 
 class _Homes:
@@ -451,34 +525,20 @@ class _Reader:
         rare = log(1 + len(self.duties) / (seen + 0.5))
         return rare * (0.2 if word in _LOOSE else 1.0)
 
-    def read(self) -> list[Named]:
-        out: list[Named] = []
-        for start, end in sentences(self.text) if self.duties else ():
-            said = self.text[start:end]
-            if len(said) > _TOO_LONG:
-                continue
-            taken: list[Range] = []
-            for one in self.failures(said):
-                if any(a < one.end and one.start < b for a, b in taken):
-                    continue
-                if self.turned_down(one, said):
-                    continue
-                found = self.match(one, (start, end))
-                if found:
-                    taken.append((one.start, one.end))
-                    ids = tuple(d.norm.id for d in found[0])
-                    place = (start + one.start, start + one.end)
-                    out.append(Named(start, end, place, ids, one.how, found[1]))
-        return out
-
     # -- what went wrong ------------------------------------------------------
 
     @staticmethod
     def turned_down(one: _Failure, said: str) -> bool:
         """Whether a sentence gives no remedy for a failure it speaks of."""
+        if breach_refs.ALL_PROVISIONS.match(said, one.start):
+            return True
         rest = said[: one.start] + " " + said[one.end :]
         near = said[max(0, one.start - 200) : one.end + 260]
         if _DENIES.search(near) or not _GIVES.search(rest) or _MEANS.search(said[: one.start]):
+            return True
+        if breach_refs.denies_remedy(near, min(one.start, 200)) or foreign_terms(
+            said, (one.start, one.end)
+        ):
             return True
         if one.how == "same":
             return False
@@ -497,36 +557,44 @@ class _Reader:
             return True
         return not GIVES_REMEDY.search(rest) and not (_ANY.search(lead) and _ENDS_UP.search(rest))
 
-    def failures(self, said: str) -> list[_Failure]:
+    @classmethod
+    def failures(cls, said: str) -> list[_Failure]:
         """Return each failure that a sentence speaks of."""
+        lower = folded(said)
+        missed = _MISSED.search(lower)
+        same = missed or _MAY_REPEAT.search(lower)
         out = [
             _Failure("same", *m.span())
-            for m in _SAME.finditer(said)
+            for m in (_SAME.finditer(said) if same else ())
             if not _NOT_FINITE.search(said, 0, m.start())
         ]
-        for m in _UNPAID.finditer(said):
+        negative = missed or _NO.search(lower)
+        unpaid = negative or _MAY_OWE.search(lower)
+        for m in _UNPAID.finditer(said) if unpaid else ():
             sum_ = m[0]
             if _SUM_FOLLOWS.search(sum_):  # "fails to pay" is followed by what
-                sum_ += self.cut(said[m.end() : m.end() + 60])
+                sum_ += cls.cut(said[m.end() : m.end() + 60])
             out.append(_Failure("unpaid", *m.span(), sum_))
-        out += self.not_done(said)
-        for m in _UNALLOWED.finditer(said):
+        if negative or "fall" in lower:
+            out += cls.not_done(said)
+        for m in _UNALLOWED.finditer(said) if _MAY_BAN.search(lower) else ():
             end = m.start() + min(len(m[0]), _LONGEST)
-            out.append(_Failure("banned", m.start(), end, self.cut(m["what"] or m["use"])))
-        for m in _BROKEN.finditer(said):
-            what = self.cut(m["what"])
+            out.append(_Failure("banned", m.start(), end, cls.cut(m["what"] or m["use"])))
+        for m in _BROKEN.finditer(said) if _MAY_BREAK.search(lower) else ():
+            what = cls.cut(m["what"])
             if (_TOPIC.match(what) and not _NOT_HERE.search(what)) or _CITED.search(what):
                 out.append(_Failure("broken", m.start(), m.start("what") + len(what), what))
         return out
 
-    def not_done(self, said: str) -> list[_Failure]:
+    @classmethod
+    def not_done(cls, said: str) -> list[_Failure]:
         """Return what a sentence says somebody did not do, or was not done."""
         out: list[_Failure] = []
         at = 0
         while (m := _NOT_DONE.search(said, at)) is not None:
             at = m.start() + 4
             key = next(k for k in ("do", "not", "none", "longer", "below") if m[k] is not None)
-            what = self.cut(m[key])
+            what = cls.cut(m[key])
             if key in {"not", "do", "none"} and _NO_FAILING.search(what):
                 continue
             if _MADE_GOOD.search(said, 0, m.start()) or _MISSTATED.match(said, m.start()):
@@ -559,10 +627,13 @@ class _Reader:
         blamed = set(who.parties) if not who.generic else set()
         if one.how == "same":
             return self.just_stated(blamed, a, b)
+        failure = self.text[a:b] if one.how == "not_done" else ""
 
         def fits(d: _Duty) -> bool:
             """Whether this can be a failure of a duty, going by who and where."""
             if d.norm.start <= a < d.norm.end:
+                return False
+            if failure and breach_refs.unmet_goal(d.act, failure):
                 return False
             if blamed and not (
                 self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)

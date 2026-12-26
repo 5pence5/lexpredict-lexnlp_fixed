@@ -60,13 +60,11 @@ class JudgeReader(TextReader):
             )
         ):
             return None
-        if t.rule == "promise-not" and self._low(t.verb + 1) == "for":
-            return None  # "accountable to Parliament and not to ministers for ..."
         spared = (
             (verb == "incur" and near & {"liability", "liabilities"})
             or verb in ("penalized", "penalised")
             or (verb == "held" and near & {"liable", "responsible"})
-            or t.rule == "be-under-duty"
+            or (t.rule == "be-under-duty" and s.negative)
         )
         if spared:
             return "exemption", who, score
@@ -124,8 +122,6 @@ class JudgeReader(TextReader):
         ):
             kind = "exemption"  # "shall not be in breach if ..."
         special = not t.rule.startswith("modal")
-        if t.rule == "promise-not" and (not s.inherited or verb in ("exceed", "be")):
-            return None
         if special and not t.modal and self._warranty(s.a, t.a):
             return None
         score = 0.95 if s.person else 0.75
@@ -375,6 +371,12 @@ class JudgeReader(TextReader):
 
     def _warranty(self, a: int, i: int) -> bool:
         """Return whether this is inside "represents and warrants that ...", which states facts."""
+        if (
+            self._low(i) in ("do", "does")
+            and self._low(a - 1) == "that"
+            and self._low(a - 2) in lx.ACK_VERBS
+        ):
+            return True
         for k in range(i - 1, max(-1, i - 160), -1):
             t = self.toks[k]
             if t.low in lx.WARRANT_VERBS and self._low(k + 1) not in ("to", "a", "the", "or"):
@@ -388,9 +390,13 @@ class JudgeReader(TextReader):
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
         for j in range(k + 1, min(b, k + 40)):
             t = self.toks[j]
+            if t.low == "may" and self._month_of_may(j):
+                continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS | lx.RELATIVES | lx.SUBORDINATORS:
                 return None
             if t.low == "by":
+                if (cue := cue_at(self.toks, j, b)) and cue[1] == "timing":
+                    continue
                 e = self.people.full_phrase(j + 1, b)
                 if (
                     e is None

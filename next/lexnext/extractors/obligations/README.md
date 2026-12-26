@@ -20,10 +20,16 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
+- A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
+- An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
+- In “may withdraw by giving the Tenant thirty days' notice”, `counterparties` includes “the Tenant” and `timing` keeps the full notice requirement. A phrase like “upon receipt of notice to the Tenant” does not identify the sender of that notice.
+- In “the fee shall be paid by the Buyer by 7 May”, the bearer is “the Buyer” and the timing is “by 7 May”. “Shall not later than 7 May pay” imposes a duty. “Shall not pay until 7 May” is a ban.
 - A `Consequence` is what follows from a failure when nobody is told to act: "Overdue sums bear interest at 5%."
 - Definitions, facts, predictions and "shall be deemed" clauses are left out on purpose.
+
+Keep the trigger with the action. “Is never permitted to sell” is a prohibition and “is never required to sell” is an exemption. “Has the right not to renew” grants a right to refrain. The trigger includes “not to” and the action starts at “renew”. Reading the action alone can reverse the meaning.
 
 ## How it works
 
@@ -70,6 +76,8 @@ Speed: about 0.5 million characters a second on one core.
 
 A small language model finds many of the norms that the rules miss. It is not part of the package. It needs a folder with its files and three more packages. [lexnext/models](../../models/README.md) loads it and checks its files.
 
+When the text names a party, the full name or role takes precedence over a shorter alias inside it. A role used for two parties leaves the list empty even if one party scores highly. With either wording, the original actor remains available in the text.
+
 ```
 pip install onnxruntime numpy "tokenizers<1"
 ```
@@ -86,7 +94,9 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `3.1.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+For a repeated prediction at the same verb, the combined reader takes the highest score. On a match it keeps negative wording from the rules and can restore a time limit that the model shortened or omitted. Other conditions can still be missed. Review the surrounding clause before relying on a duty or permission. Invalid probabilities, incompatible score dimensions and spans outside the text raise errors.
+
+The version ends in the first eight signs of the model's fingerprint, such as `3.2.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
 ### Which party it falls on
 

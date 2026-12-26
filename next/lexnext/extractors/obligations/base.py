@@ -4,11 +4,15 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
+
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import CLOSED, cue_at, date_comma
+from .phrases import CLOSED, PROMPTS, TIME_NOUNS, cue_at, prompt_anchor
 from .records import Draft
+from .times import date_comma
 from .tokens import Token, tokenize
 
 LIST_OPENERS = lx.word_set("""
@@ -24,13 +28,24 @@ PLAIN_VERBS = lx.word_set("""
 FORCES = lx.MODALS | lx.PROMISE_VERBS
 """Words that can bind someone."""
 
+_CLOSE_FIELD = re.compile(r"[ \t]*\]")
+_EMPTY_FIELD = re.compile(r"[ \t]*\[[ \t]*\]")
+_OPEN_FIELD = re.compile(r"\[[ \t]*\Z")
+
+NEGATIVES = (
+    ("in", "no", "event"), ("under", "no", "circumstances"), ("at", "no", "time"),
+    ("in", "no", "case"), ("in", "no", "way"), ("on", "no", "account"),
+    ("in", "no", "circumstances"), ("under", "no", "circumstance"),
+)  # fmt: skip
+"""Phrases that can stand before or after a modal."""
+
 
 class TextReader:
     """Holds one text and moves over its tokens."""
 
     def __init__(self, text: str) -> None:
         self.text = text
-        self.toks: list[Token] = tokenize(text)
+        self.toks: list[Token] = tokenize(text, rules=True)
         self.people = People(self.toks)
         self._loose = False
         self._ghost: Draft | None = None
@@ -82,16 +97,39 @@ class TextReader:
                     return j
         return None
 
+    def _month_of_may(self, i: int) -> bool:
+        """Check both orders of a date, including '7 May' without a year."""
+        if self._low(i) != "may":
+            return False
+        day = i - 1
+        if self._low(day) == "of":
+            if self._low(day - 1) in ("day", "month"):
+                return True
+            day -= 1
+        day -= self._low(day) in ("st", "nd", "rd", "th")
+        return self._low(i + 1)[:1].isdigit() or (self.toks[i].cap and self._low(day).isdigit())
+
     def _phrase_before_verb(self, k: int, b: int) -> int | None:
         """Find the end of "at its own expense" in "shall at its own expense deliver"."""
         for j in range(k + 2, min(b, k + 16)):
             t = self.toks[j]
-            if t.text in ".;:" or t.label:
+            if t.low == "may" and self._month_of_may(j):
+                continue
+            if t.text in ".;:" or t.label or t.low in lx.MODALS:
                 return None
-            if t.text == "," or t.low == "nor":
+            if self._comma(j) or t.low == "nor":
                 return None
             if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
                 return j
+            if t.low == "set" and self._low(k) == "within" and self._low(j - 1) in TIME_NOUNS:
+                # 'within the deadline set by the Buyer', but 'within the deadline set the fee'.
+                following = self._low(j + 1)
+                if following == "by" or (
+                    following == "out"
+                    and self._low(j + 2) in ("in", "under", "by")
+                    and self._low(j + 3) not in ("writing", "full", "detail")
+                ):
+                    continue
             before_noun = lx.DETERMINERS | lx.PREPOSITIONS
             before_noun |= {"and", "or", "written", "prior", "'s", "purchase"}
             if t.low in lx.ACTION_VERBS | {"be", "have"} and self._low(j - 1) not in before_noun:
@@ -110,28 +148,68 @@ class TextReader:
                 return j
         return None
 
+    def _negative_end(self, k: int, b: int) -> int | None:
+        """Find a negative applying to the verb, including 'at no time'."""
+        if k >= b:
+            return None
+        word = self.toks[k].low
+        if (
+            word == "not"
+            and self._low(k + 1) == "only"
+            and any(self._low(j) == "but" for j in range(k + 2, min(b, k + 60)))
+        ):
+            return None  # "must not only inspect but also repair"
+        if word in ("not", "never"):
+            return k + 1
+        if word == "no" and k + 1 < b and self.toks[k + 1].low == "longer":
+            return k + 2
+        if (
+            k + 2 < b
+            and self.toks[k + 1].low == "no"
+            and (word, "no", self.toks[k + 2].low) in NEGATIVES
+        ):
+            return k + 3
+        return None
+
+    def _time_before_action(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Pass 'not later than ...' without making the action a prohibition."""
+        end = self._phrase_before_verb(k, b)
+        if end is None:
+            end = next((j for j in range(k + 3, min(b, k + 30)) if self._comma(j)), b)
+        mid.append((k, end))
+        return end + (end < b and self._comma(end))
+
+    def _timed_adverb(self, k: int, cue: str, end: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Keep a following event together with 'immediately' or 'promptly'."""
+        if prompt_anchor(self.toks, end, b, cue):
+            end = self._phrase_before_verb(end, b) or next(
+                (j for j in range(end, min(b, end + 40)) if self._comma(j)), end
+            )
+        mid.append((k, end))
+        return end + (end > k + 1 and end < b and self._comma(end))
+
     def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
         """Pass over adverbs and inserted phrases between a modal and its verb."""
         while k < b:
             t = self.toks[k]
-            if t.low == "not" or t.label:
-                break
             hit = cue_at(self.toks, k, b)
-            if hit and hit[2] == k + 1 and is_adverb(t):
-                mid.append((k, k + 1))
-                k += 1
-                if self._low(k) in ("after", "upon", "following") and hit[0] in (
-                    "promptly",
-                    "immediately",
-                    "forthwith",
-                ):
-                    e = self._phrase_before_verb(k, b) or next(
-                        (j for j in range(k, min(b, k + 40)) if self.toks[j].text == ","), None
-                    )
-                    if e is None:
-                        break
-                    mid[-1] = (k - 1, e)
-                    k = e + (self.toks[e].text == ",")
+            if (
+                hit
+                and hit[0] in ("recurrence", "calendar")
+                and self._low(hit[2]) not in ("of", "from", "for")
+            ):
+                mid.append((k, hit[2]))
+                k = hit[2] + (hit[2] < b and self._comma(hit[2]))
+            elif (
+                hit
+                and hit[1] == "timing"
+                and (t.low in ("no", "not") or hit[0] in ("recurrence", "calendar"))
+            ):
+                k = self._time_before_action(k, b, mid)
+            elif t.label or self._negative_end(k, b):
+                break
+            elif hit and (hit[0] in PROMPTS or (hit[2] == k + 1 and is_adverb(t))):
+                k = self._timed_adverb(k, hit[0], hit[2], b, mid)
             elif (
                 is_adverb(t)
                 or t.low == "and/or"
@@ -161,7 +239,12 @@ class TextReader:
                 if e is None:
                     break
                 k = e + 1
-            elif hit and hit[1] == "timing" and self._low(hit[2]) == "to" and hit[0] in CLOSED:
+            elif (
+                hit
+                and hit[1] == "timing"
+                and hit[0] in CLOSED
+                and (self._low(hit[2]) == "to" or (not plain and hit[0] == "from time to time"))
+            ):
                 mid.append((k, hit[2]))  # "the right at any time to inspect"
                 k = hit[2]
             elif (
@@ -189,6 +272,7 @@ class TextReader:
                     "for",
                     "on",
                     "after",
+                    "before",
                     "prior",
                     "until",
                     "as",
@@ -209,6 +293,34 @@ class TextReader:
             else:
                 break
         return k
+
+    def _modifiers(
+        self, k: int, b: int, mid: list[tuple[int, int]], *, plain: bool = False
+    ) -> tuple[int, int]:
+        """Read modifiers, keeping the end of any negative for the trigger."""
+        first = len(mid)
+        k = self._skip(k, b, mid, plain)
+        end = self._negative_end(k, b)
+        if end:
+            if e := self._others_too(end, b):
+                mid.append((end, e))
+                k = e
+            else:
+                k = end
+            return self._skip(k, b, mid, plain), end
+        # "shall, in no event, ..." but not "may, unless X is not available, ...".
+        for start, stop in mid[first:]:
+            if self._negative_end(start, stop) == stop:
+                return k, stop
+        return k, 0
+
+    def _list_action(self, k: int, b: int, mid: list[tuple[int, int]]) -> tuple[int, bool]:
+        """Find the verb in an item like 'never to sell' or 'to never sell'."""
+        k, before = self._modifiers(k, b, mid)
+        if k < b and self.toks[k].low == "to":
+            k, after = self._modifiers(k + 1, b, mid)
+            return k, bool(before or after)
+        return k, bool(before)
 
     def _others_too(self, k: int, b: int) -> int | None:
         """Find the end of "and shall procure that its agents shall not" after "shall not"."""
@@ -326,4 +438,28 @@ class TextReader:
         if opened > 0 and b < len(toks) and toks[b].text == ")":
             b += 1
         s, e = toks[a].start, toks[b - 1].end
-        return Span(s, e, self.text[s:e])
+        # Brackets sit in the gaps between tokens. Include a closing mark
+        # only for a field opened here, never a bracket around the sentence.
+        if (close := _CLOSE_FIELD.match(self.text, e)) and self.text.rfind(
+            "[", s, e
+        ) > self.text.rfind("]", s, e):
+            e = close.end()
+        elif empty := _EMPTY_FIELD.match(self.text, e):
+            # An unfilled price like "US$[ ]" ends at the currency token.
+            last = toks[b - 1].text
+            if unicodedata.category(last[-1]) == "Sc" or re.fullmatch("[A-Z]{3}", last):
+                e = empty.end()
+        return self._quote(s, e)
+
+    def _quote(self, start: int, end: int) -> Span:
+        """Keep the opening bracket of a field that ends inside this quotation."""
+        # The actor in "[Tenant] must pay" stays "Tenant", while the full
+        # quotation starts at the bracket. A choice around the whole duty
+        # has no closing bracket inside the quotation.
+        if (
+            (opening := _OPEN_FIELD.search(self.text, max(0, start - 32), start))
+            and (close := self.text.find("]", start, end)) >= 0
+            and self.text.find("[", start, close) < 0
+        ):
+            start = opening.start()
+        return Span(start, end, self.text[start:end])

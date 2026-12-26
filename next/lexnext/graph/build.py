@@ -9,15 +9,53 @@ them as probabilities.
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from .any_breach import as_data, read_remedies
-from .facts import Amount, Clause, Deadline, Fact, Facts, Norm, Range, Reference, Term
+from . import (
+    breach_refs,
+    breach_reports,
+    breach_topics,
+    confidentiality,
+    duty_terms,
+    late_payments,
+    payment_defaults,
+    previous,
+    price_lists,
+    price_tables,
+    requirements,
+    service_levels,
+    submissions,
+)
+from .any_breach import (
+    MAY_BREACH,
+    OTHER_PARTY,
+    agreement_actor,
+    as_data,
+    default_only,
+    folded,
+    foreign_terms,
+    limited_terms,
+    read_remedies,
+    relative_actor,
+    sentences,
+)
+from .facts import (
+    Amount,
+    Clause,
+    Deadline,
+    Fact,
+    Facts,
+    Norm,
+    Range,
+    Reference,
+    Term,
+    joined_actions,
+)
 from .fit import (
     is_its_sum,
     is_its_time,
@@ -26,8 +64,11 @@ from .fit import (
     is_used_against,
     nearest_time,
 )
+from .intervals import Smallest as _Smallest
+from .intervals import Within as _Within
 from .model import ContractGraph, Edge, Node, Span
 from .one_duty import read_named
+from .timing import read_relation
 from .who import UNKNOWN, Parties, Who
 from .words import (
     ACTS_ON_BREACH,
@@ -215,6 +256,14 @@ def build_graph(
     return _Builder(facts, options or BuildOptions(), judge).run()
 
 
+def _timed_duties(facts: Facts) -> ContractGraph:
+    """Link actors and deadlines for passage searches without computing remedies."""
+    facts.check()
+    builder = _Builder(facts, BuildOptions())
+    builder.link_duties()
+    return builder.g
+
+
 def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
     left_out = {"id", "start", "end", "confidence", "rule", *skip}
     return {
@@ -222,50 +271,6 @@ def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
         for f in fields(fact)
         if f.name not in left_out and (value := getattr(fact, f.name)) not in (None, (), "")
     }
-
-
-class _Within[T]:
-    """Finds the facts that overlap a range, without scanning them all."""
-
-    def __init__(self, items: Iterable[tuple[int, int, T]]) -> None:
-        self._items = sorted(items, key=lambda i: (i[0], i[1]))
-        self._starts = [i[0] for i in self._items]
-        self._longest = max((e - s for s, e, _ in self._items), default=0)
-
-    def overlapping(self, start: int, end: int) -> list[tuple[int, int, T]]:
-        first = bisect_right(self._starts, start - self._longest - 1)
-        last = bisect_right(self._starts, end - 1)
-        return [i for i in self._items[first:last] if i[1] > start]
-
-
-class _Smallest[T]:
-    """Finds the smallest of many ranges around a place, without scanning them all."""
-
-    def __init__(self, items: Sequence[tuple[int, int, T]]) -> None:
-        """Take ranges, the preferred one of two equally long ones first."""
-        self._by_size = sorted(items, key=lambda i: i[1] - i[0])
-        opens: dict[int, list[int]] = defaultdict(list)
-        closes: dict[int, list[int]] = defaultdict(list)
-        for i, (start, end, _) in enumerate(self._by_size):
-            if start < end:
-                opens[start].append(i)
-                closes[end].append(i)
-        self._cuts = sorted(opens.keys() | closes.keys())
-        self._around: list[tuple[int, ...]] = []
-        now: set[int] = set()
-        for cut in self._cuts:
-            now.difference_update(closes.get(cut, ()))
-            now.update(opens.get(cut, ()))
-            self._around.append(tuple(sorted(now)))
-
-    def around(self, start: int, end: int) -> T | None:
-        """Return the smallest range that holds this one, which must not be empty."""
-        place = bisect_right(self._cuts, start) - 1
-        if place >= 0:
-            for i in self._around[place]:
-                if end <= self._by_size[i][1]:
-                    return self._by_size[i][2]
-        return None
 
 
 @dataclass(slots=True, eq=False)
@@ -307,15 +312,22 @@ class _Builder:
                 self.children[clause.parent].append(clause.id)
         self.homes = _Smallest([(c.start, c.end, c.id) for c in reversed(facts.clauses)])
         self.parties = Parties(facts)
+        self.joined = joined_actions(facts.norms)
         self.duties = [
             _Duty(n, self.clause_at(n.start, n.end))
-            for n in sorted(facts.norms, key=lambda n: (n.start, n.end))
+            for n in sorted(facts.norms, key=lambda n: (n.start, n.action or n.range, n.end))
         ]
+        self.duty_starts = [d.norm.start for d in self.duties]
+        self.dated = {d.id for d in facts.deadlines if d.value is not None or d.date is not None}
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
             if duty.clause:
                 self.by_clause[duty.clause].append(duty)
-        self.stated = _Smallest([(d.norm.start, d.norm.end, d) for d in self.duties])
+        # Two duties may quote the same sentence. Prefer the local action
+        # for a sum, date or reference, retaining the shared lead as fallback.
+        places = [(*self.joined[d.norm.id], d) for d in self.duties if d.norm.id in self.joined]
+        places.extend((d.norm.start, d.norm.end, d) for d in self.duties)
+        self.stated = _Smallest(places)
         self.triggers = _Within((s, e, d) for d in self.duties for s, e in d.norm.conditions)
         self.order = {duty: i for i, duty in enumerate(self.duties)}
         self.with_word: dict[str, list[_Duty]] = defaultdict(list)
@@ -323,6 +335,7 @@ class _Builder:
         self.payments: dict[_Duty, _Payment] = {}
         self.broken: dict[_Duty, bool] = {}
         self.stating: dict[_Duty, bool] = {}
+        self.assurances: dict[str, previous.Assurance | None] = {}
         self.uses = _Within((s, e, t) for t in facts.terms for s, e in t.uses)
         self.deadlines = _Within((d.start, d.end, d) for d in facts.deadlines)
         self.amounts = _Within((a.start, a.end, a) for a in facts.amounts)
@@ -379,11 +392,14 @@ class _Builder:
 
     # -- the build -----------------------------------------------------------
 
-    def run(self) -> ContractGraph:
+    def link_duties(self) -> None:
         self.add_nodes()
         self.contain()
         self.bind()
         self.link_times()
+
+    def run(self) -> ContractGraph:
+        self.link_duties()
         self.link_amounts()
         self.link_references()
         self.link_terms()
@@ -394,22 +410,25 @@ class _Builder:
 
     def note_remedies(self) -> None:
         """Keep the clauses that say what follows. They are joined to a duty when asked."""
-        found = [as_data(r) for r in read_remedies(self.f, self.parties)]
+        parts = sentences(self.text)
+        remedies = read_remedies(self.f, self.parties, parts=parts, terms=self.duty_terms)
+        found = [as_data(r) for r in remedies]
         if found:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
-        named = [n.as_data() for n in read_named(self.f, self.parties, bound)]
+        matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
+        named = [n.as_data() for n in matches]
         if named:
             self.g.mark(self.document, named_remedies=named)
 
     def add_nodes(self) -> None:
         f = self.f
-        attrs = {k: v for k, v in (("title", f.title), ("date", f.date)) if v}
+        meta = {k: v for k, v in (("title", f.title), ("date", f.date)) if v}
         self.document = f"doc:{f.doc}"
-        self.g.add_node(Node(self.document, "document", f.title or f.doc, attrs=attrs))
+        self.g.add_node(Node(self.document, "document", f.title or f.doc, attrs=meta))
         for clause in f.clauses:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
-        for party in f.parties:
+        for party in self.parties.entries:
             self.node(party, "party", party.name, skip=("mentions", "name"))
         for term in f.terms:
             self.node(term, "term", term.term, skip=("uses", "term"))
@@ -417,11 +436,17 @@ class _Builder:
             self.node(deadline, "deadline", self.says(deadline.range))
         for amount in f.amounts:
             self.node(amount, "amount", self.says(amount.range))
-        for norm in f.norms:
+        for duty in self.duties:
+            norm = duty.norm
             label = self.says(norm.action or norm.range)
-            attrs = {"kind": norm.kind}
+            attrs: dict[str, object] = {"kind": norm.kind}
             if norm.action:
-                attrs["action"] = list(norm.action)  # type: ignore[assignment]
+                attrs["action"] = norm.action
+            if norm.id in self.joined:
+                attrs["joined"] = True
+                attrs["timing"] = norm.timing
+            if norm.bearer:
+                attrs["bearer"] = norm.bearer
             self.g.add_node(
                 Node(norm.id, "duty", label, (self.span(norm.range),), norm.confidence, attrs)
             )
@@ -453,6 +478,8 @@ class _Builder:
                 named = self.parties.lookup(fact.term)
                 if named:
                     self.link(fact.id, named, "names", "same_name", [fact.range])
+                for member in self.parties.collective(fact.term).parties:
+                    self.link(fact.id, member, "names", "collective", [fact.range])
 
     def bind(self) -> None:
         previous: _Duty | None = None
@@ -465,9 +492,7 @@ class _Builder:
                     before.append((sentence[0], norm.bearer[0]))
             if previous and previous.clause == duty.clause:
                 before.append(previous.who)
-            who = self.parties.resolve(norm.bearer, before)
-            if not who.parties:
-                who = self.parties.doer(norm.action or norm.range)
+            who = self.parties.bearer(norm, before)
             duty.who = who
             for party in who.parties:
                 self.bound(duty, party, who)
@@ -483,6 +508,8 @@ class _Builder:
 
     def what_it_asks(self, norm: Norm) -> str:
         """Return the words of a duty without its time limits and conditions."""
+        if norm.id in self.joined and norm.action:
+            return self.says(norm.action)
         said = list(self.says(norm.range))
         for start, end in (*norm.timing, *norm.conditions, *norm.exceptions):
             for i in range(max(start, norm.start), min(end, norm.end)):
@@ -521,8 +548,12 @@ class _Builder:
 
     def link_times(self) -> None:
         homes: dict[str, _Duty | None] = {}
+        by_duty: dict[_Duty, list[Deadline]] = defaultdict(list)
         for deadline in self.f.deadlines:
-            homes[deadline.id] = self.smallest_home(deadline)
+            home = self.smallest_home(deadline)
+            homes[deadline.id] = home
+            if home is not None:
+                by_duty[home].append(deadline)
         for duty in self.duties:
             norm = duty.norm
             for place in norm.timing:
@@ -549,19 +580,20 @@ class _Builder:
                     for found in nearest_time(self.text, term, times):
                         if found.relation == "during" and not self.lasts(place, start):
                             continue
+                        relation = self.relation_at(place, start)
+                        if found.date and relation == "before" and norm.kind == "prohibition":
+                            relation = "not_before"
                         duty.timed = True
                         self.link(
                             norm.id, found.id, "due", "defined_term",
                             [(start, end), found.range], 0.92 * found.confidence,
-                            {"via": term.id, "relation": self.relation_at(place, start)},
+                            {"via": term.id, "relation": relation},
                         )  # fmt: skip
             if not duty.timed:
-                for deadline in self.f.deadlines:
-                    if (
-                        homes[deadline.id] is duty
-                        and not self.inside_any(deadline, (*norm.conditions, *norm.exceptions))
-                        and is_its_time(self.text, norm, deadline)
-                    ):
+                for deadline in by_duty.get(duty, ()):
+                    if not self.inside_any(
+                        deadline, (*norm.conditions, *norm.exceptions)
+                    ) and is_its_time(self.text, norm, deadline):
                         duty.timed = True
                         self.link(
                             norm.id, deadline.id, "due", "same_words", [deadline.range],
@@ -578,10 +610,12 @@ class _Builder:
             if homes[deadline.id] or self.g.into(deadline.id, "due"):
                 continue
             end = self.sentence(deadline.start)[1]
-            after = [d for d in self.duties if deadline.end <= d.norm.start < end]
-            if not after:
+            i = bisect_left(self.duty_starts, deadline.end)
+            if i == len(self.duties) or self.duty_starts[i] >= end:
                 continue
-            duty = min(after, key=lambda d: (d.norm.start, d.norm.end))
+            # Joined duties can share a start but end in a different order.
+            stop = bisect_right(self.duty_starts, self.duty_starts[i], i + 1)
+            duty = min(self.duties[i:stop], key=lambda d: d.norm.end)
             between = self.text[deadline.end : duty.norm.start]
             if self.has_own_time(duty) or not _OPENS.fullmatch(between):
                 continue
@@ -598,10 +632,9 @@ class _Builder:
             if lead is None:
                 continue
             style, last = None, 0
-            for duty in self.duties:
+            for i in range(bisect_left(self.duty_starts, lead.end()), len(self.duties)):
+                duty = self.duties[i]
                 start = duty.norm.start
-                if start < lead.end():
-                    continue
                 label = _ITEM.search(self.text, max(lead.end(), start - 8), start)
                 if label is None:
                     if style is None:
@@ -627,21 +660,24 @@ class _Builder:
 
     def has_own_time(self, duty: _Duty) -> bool:
         """Whether a duty has a length of time or a date, not only "promptly"."""
-        ids = {e.target for e in self.g.out(duty.norm.id, "due")}
-        return any(
-            d.id in ids and (d.value is not None or d.date is not None) for d in self.f.deadlines
-        )
+        return any(e.target in self.dated for e in self.g.out(duty.norm.id, "due"))
 
     def link_same_act(self, homes: Mapping[str, _Duty | None]) -> None:
         """Give "The works will be completed by 1 May" to the duty just before it too."""
+        by_end: list[_Duty] | None = None
         for deadline in self.f.deadlines:
             start = self.sentence(deadline.start)[0]
             if not _SAME_ACT.search(self.text, start, deadline.start):
                 continue
-            before = [d for d in self.duties if d.norm.end <= start]
-            if not before:
+            if by_end is None:
+                # Pick the first of equal ranges, just as for an opening time.
+                by_end = sorted(
+                    self.duties, key=lambda d: (d.norm.end, d.norm.start, -self.order[d])
+                )
+            i = bisect_right(by_end, start, key=lambda d: d.norm.end)
+            if not i:
                 continue
-            duty = max(before, key=lambda d: (d.norm.end, d.norm.start))
+            duty = by_end[i - 1]
             home = homes[deadline.id]
             if duty.timed or self.text[duty.norm.end : start].strip(" \n.;,)]"):
                 continue
@@ -660,20 +696,7 @@ class _Builder:
 
     def relation_at(self, place: Range, use: int) -> str:
         """How "by the Delivery Date" uses a date that is defined somewhere else."""
-        lead = self.text[place[0] : use].lower()
-        for words, relation in (
-            (("not before", "from", "after", "following"), "after"),
-            (("before", "prior"), "before"),
-            (("by", "no later", "not later"), "by"),
-            (("within", "in "), "within"),
-            (("during", "for", "throughout"), "during"),
-            (("on",), "on"),
-        ):
-            if any(re.search(rf"\b{w}", lead) for w in words):
-                if relation == "before" and re.search(r"\bon or before\b", lead):
-                    return "by"
-                return relation
-        return "within"
+        return read_relation(self.text[place[0] : use])
 
     def link_survival(self, homes: Mapping[str, _Duty | None]) -> None:
         for deadline in self.f.deadlines:
@@ -693,10 +716,24 @@ class _Builder:
                         )  # fmt: skip
 
     def link_amounts(self) -> None:
-        homes = {a.id: self.smallest_home(a) for a in self.f.amounts}
         found: set[str] = set()
+        tables: dict[str, price_tables.PriceTable | None] = {}
+        if len(self.f.amounts) > 1:
+            for duty in self.duties:
+                if duty.norm.id not in self.joined and self.link_price_list(duty):
+                    found.add(duty.norm.id)
         for amount in self.f.amounts:
-            home = homes[amount.id]
+            home = self.smallest_home(amount)
+            if home is None and amount.kind == "rate" and amount.cap is not None:
+                # A proviso that limits a rate may itself open another norm.
+                # Keep the rate with the action that states the charge.
+                quoted = self.stated.around(amount.start, amount.start + 1)
+                if (
+                    quoted
+                    and (action := quoted.norm.action)
+                    and action[0] <= amount.start < action[1]
+                ):
+                    home = quoted
             if home is None:
                 continue
             norm = home.norm
@@ -713,7 +750,10 @@ class _Builder:
             norm = duty.norm
             if norm.id in found:
                 continue
-            for start, end, term in self.uses.overlapping(*norm.range):
+            if self.link_schedule(norm, tables):
+                continue
+            where = self.joined.get(norm.id, norm.range)
+            for start, end, term in self.uses.overlapping(*where):
                 if not isinstance(term, Term) or any(
                     s <= start < e for s, e in (*norm.conditions, *norm.exceptions, *norm.timing)
                 ):
@@ -721,7 +761,8 @@ class _Builder:
                 if norm.kind == "exemption" or not self.is_priced(duty):
                     continue
                 if re.search(
-                    r"\b(?:part|portion|share)\s+of\s+(?:the\s+)?$", self.text[:start][-24:]
+                    r"\b(?:part|portion|share)\s+of\s+(?:the\s+)?$",
+                    self.text[max(0, start - 24) : start],
                 ):
                     continue
                 for stated in self.defined_in(term, Amount):
@@ -731,6 +772,49 @@ class _Builder:
                         norm.id, stated.id, "amount", "defined_term",
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
+
+    def link_price_list(self, duty: _Duty) -> bool:
+        """Check an explicit list before treating its first figure as a standalone price."""
+        n = self.order[duty] + 1
+        stop = self.duty_starts[n] if n < len(self.duties) else len(self.text)
+        prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
+        if not prices:
+            return False
+        for i, entry in enumerate(prices.entries):
+            attrs: dict[str, object] = {"caution": prices.note}
+            if prices.events and (event := prices.events[i]):
+                attrs["payment_time"] = event
+            self.link(
+                duty.norm.id, entry.id, "amount", prices.rule,
+                [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
+                attrs,
+            )  # fmt: skip
+        return True
+
+    def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
+        """Keep an explicit price schedule with its action, reading each table at most once."""
+        if not self.f.references or not self.f.amounts:
+            return False
+        request = price_tables.request(self.text, norm, self.joined.get(norm.id), self.references)
+        if not request:
+            return False
+        subject, ref = request
+        clause = self.clauses[ref.targets[0]]
+        if clause.start < norm.end and norm.start < clause.end:
+            return False
+        if clause.id not in tables:
+            tables[clause.id] = price_tables.read_table(self.text, clause, self.amounts)
+        table = tables[clause.id]
+        if not table or table.subject != subject:
+            return False
+        for cell in table.entries:
+            self.link(
+                norm.id, cell.id, "amount", "price_table",
+                [ref.range, cell.range, table.span],
+                0.8 * min(cell.confidence, ref.confidence, clause.confidence),
+                {"via": clause.id},
+            )  # fmt: skip
+        return True
 
     def is_priced(self, duty: _Duty) -> bool:
         """Whether a defined sum in a duty is what it pays, and not what it pays back."""
@@ -797,13 +881,230 @@ class _Builder:
                 if home:
                     self.link(home, term.id, "uses", "stated", [(start, end)], term.confidence)
         for duty in self.duties:
-            for start, end, used in self.uses.overlapping(*duty.norm.range):
+            norm = duty.norm
+            where = self.joined.get(norm.id, norm.range)
+            for start, end, used in self.uses.overlapping(*where):
                 if isinstance(used, Term):
                     self.link(duty.norm.id, used.id, "uses", "stated", [(start, end)])
 
     # -- what follows from a breach -------------------------------------------
 
+    def read_failure_terms(self) -> None:
+        """Index defaults in order so a later event can refer to an earlier one."""
+        self.events: dict[str, tuple[Range, ...]] = {}
+        for term in sorted(self.f.terms, key=lambda t: (t.start, t.end, t.id)):
+            source = breach_refs.definition(self.text, term)
+            if not source or self.elsewhere(self.says(source)):
+                continue
+            # A failure to cure a defined default may itself be given a name.
+            if prior := self.event_source(source, cure_only=True):
+                if len(prior.path) < 4:
+                    self.events[term.id] = (*prior.path, source)
+            elif any(ref.targets for ref in self.refs_in(*source)):
+                self.events[term.id] = (source,)
+
+    def link_payment_default(self) -> dict[str, Range]:
+        """Connect a defined default to the underlying debt before guessing by topic."""
+        event = payment_defaults.read(self.f, self.parties)
+        if not event:
+            return {}
+        debts = [
+            d
+            for d in self.duties
+            if d.who.parties == (event.debtor,) and event.promised(self.text, d.norm, self.parties)
+        ]
+        if len(debts) != 1:
+            return {}
+        linked = {}
+        for remedy in self.duties:
+            if (
+                remedy.who.parties == (event.creditor,)
+                and event.allows(self.text, remedy.norm)
+                and not self.gives_chance(remedy)
+                and not breach_refs.denies_remedy(self.says(remedy.norm.range))
+            ):
+                self.breach(
+                    debts[0],
+                    remedy,
+                    "duty",
+                    "payment_default",
+                    event.definition,
+                    0.88,
+                    event.event,
+                    event.grant,
+                )
+                linked[remedy.norm.id] = event.event
+        return linked
+
+    def link_required_standards(self) -> set[str]:
+        """Bind 'these requirements' locally before a general topic match takes over."""
+        claims = [
+            (d, cue)
+            for d in self.duties
+            if (cue := requirements.CAUSE.match(self.text, *d.norm.range))
+        ]
+        if not claims:
+            return set()
+        sources = {d.norm.id: d for d in self.duties}
+        index = requirements.Index(self.f, {key: d.who.parties for key, d in sources.items()})
+        for remedy, cue in claims:
+            claim = index.read(cue, remedy.norm.end)
+            if not claim:
+                continue
+            children = sorted(
+                (self.clauses[k] for k in self.children.get(remedy.clause, ()))
+                if remedy.clause
+                else (),
+                key=lambda c: c.start,
+            )
+            lead = claim.timetable(self.text, remedy.norm.end, children)
+            direct = [sources[key] for key in claim.duties]
+            listed = (
+                [
+                    duty
+                    for clause in children
+                    for duty in self.by_clause.get(clause.id, ())
+                    if duty.norm.kind == "obligation"
+                    and duty.timed
+                    and not duty.denied
+                    and requirements.in_item(self.text, clause, duty.norm.action or duty.norm.range)
+                ]
+                if lead
+                else []
+            )
+            if len({p for d in direct + listed for p in d.who.parties}) > 1:
+                lead = None
+            scope = "clause" if lead else "duty"
+            for duty in direct:
+                self.breach(
+                    duty, remedy, scope, "these_requirements", claim.trigger, 0.88, claim.before
+                )
+            if lead:
+                for duty in listed:
+                    self.breach(
+                        duty,
+                        remedy,
+                        scope,
+                        "these_requirements",
+                        claim.trigger,
+                        0.82,
+                        claim.before,
+                        lead,
+                    )
+        return {d.norm.id for d, _ in claims}
+
+    def link_service_level(self, remedy: _Duty) -> None:
+        """Require one performance promise by the actor who failed to meet that very measure."""
+        missed = service_levels.missed(self.text, remedy.norm)
+        if not missed or not (actor := self.parties.lookup(missed.actor)):
+            return
+        terms = [
+            term
+            for a, b, term in self.uses.overlapping(*missed.measure)
+            if isinstance(term, Term) and (a, b) == missed.measure
+        ]
+        if len(terms) != 1:
+            return
+        matches = [
+            (d, use)
+            for use in terms[0].uses
+            if (d := self.stated.around(*use))
+            and d.who.parties == (actor,)
+            and service_levels.promised(self.text, d.norm, use)
+        ]
+        if len(matches) == 1:
+            source, measure = matches[0]
+            self.breach(
+                source,
+                remedy,
+                "duty",
+                "service_level",
+                missed.trigger,
+                0.88,
+                measure,
+                terms[0].range,
+                *missed.conditions,
+            )
+
+    def titled_section(self, home: str | None) -> Clause | None:
+        """Return the closest clause with a title of its own."""
+        while home:
+            section = self.clauses[home]
+            if section.heading:
+                return section
+            home = section.parent
+        return None
+
+    def link_injunctions(self) -> None:
+        """Apply a grant enforcing 'the foregoing restrictions' within its section."""
+        for case in confidentiality.grants(self.text):
+            home = self.clause_at(case.event[0], case.grant[1])
+            section = self.titled_section(home)
+            if not section or not (title := confidentiality.title(self.text, section)):
+                continue
+            sources = [
+                d
+                for d in self.duties_under([section.id])
+                if d.norm.end <= case.event[0]
+                and confidentiality.protects(self.text, d.norm, case.event)
+                and self.titled_section(d.clause) == section
+            ]
+            for where, kind in ((case.grant, "injunction"), (case.award, "award_costs")):
+                if not where or self.clause_at(*where) != home:
+                    break
+                if not (remedy := self.stated.around(*where)):
+                    continue
+                if remedy.clause != home or not case.supports(self.text, remedy.norm, where):
+                    break  # A qualified or denied injunction cannot establish a costs award.
+                for duty in sources:
+                    self.breach(
+                        duty, remedy, "clause", kind, case.event, 0.85, title, case.grant, where
+                    )
+
+    def link_invoice_rejection(self, remedy: _Duty) -> bool:
+        """Keep a refusal tied to the specified sender, invoice form and supporting document."""
+        case = submissions.rejection(self.text, remedy.norm)
+        if not case:
+            return False
+        sender = self.parties.lookup(self.says(case.sender))
+        holder = self.parties.lookup(self.says(case.holder))
+        if not sender or not holder or holder == sender or remedy.who.parties != (holder,):
+            return True
+        for duty in self.able_to_fail(remedy, case.fault, Who((sender,), "named", 0.9)):
+            if duty.who.parties != (sender,) or duty.who.rule != "named":
+                continue
+            if required := case.requires(self.text, duty.norm, holder, self.parties):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "invoice_rejection",
+                    case.fault,
+                    0.9,
+                    case.sender,
+                    *required,
+                )
+        return True
+
+    def link_late_filing(self, remedy: _Duty) -> bool:
+        """Keep an unnamed filer unresolved if more than one deadline fits."""
+        late = submissions.late_filing(self.text, remedy.norm)
+        if not late:
+            return False
+        matches = []
+        for duty in self.able_to_fail(remedy, late.fault, UNKNOWN):
+            source = late.submission(self.text, duty.norm, local=duty.clause == remedy.clause)
+            if source:
+                matches.append((duty, source))
+        if len(matches) == 1:
+            duty, source = matches[0]
+            self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
+        return True
+
     def link_breaches(self) -> None:
+        self.duty_terms = duty_terms.Index(self.f)
+        self.read_failure_terms()
+        claimed = self.link_payment_default()
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
@@ -811,9 +1112,22 @@ class _Builder:
                 self.with_word[word].append(duty)
             duty.timed = duty.timed or bool(duty.norm.timing)
             duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
+        standards = self.link_required_standards()
+        self.link_injunctions()
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
+            if (
+                duty.norm.id in standards
+                or self.excuses(duty)
+                or self.link_invoice_rejection(duty)
+                or self.link_late_filing(duty)
+            ):
+                continue
+            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+                continue
+            if self.f.terms:
+                self.link_service_level(duty)
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":
@@ -822,18 +1136,11 @@ class _Builder:
                 places = shared[1]
             if places:
                 shared = (sentence, places)
-            limbs = [limb for place in places for limb in self.limbs(place)]
-            # Named failures go first, so that a catch-all does not take their links.
-            limbs.sort(key=lambda limb: bool(GENERAL_BREACH.search(self.says(limb))))
-            blamed = [w for limb in limbs if (w := self.blame(duty, limb)).parties]
-            if self.excuses(duty):
-                continue
-            for limb in limbs:
-                at_fault = self.blame(duty, limb)
-                if not at_fault.parties and len(limbs) > 1 and blamed:
-                    at_fault = blamed[0]
+            for limb, at_fault, missed in self.failure_parts(duty, places):
+                if claimed.get(duty.norm.id) == limb:
+                    continue
                 before = len(self.g.into(duty.norm.id, "on_breach"))
-                self.link_failure(index, duty, limb, at_fault, weights)
+                self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)
                 if len(self.g.into(duty.norm.id, "on_breach")) == before:
                     loose.append((duty, limb, at_fault))
             said = self.says(duty.norm.range)
@@ -847,6 +1154,31 @@ class _Builder:
                 loose += [(duty, c, UNKNOWN) for c in wrong]
         for remedy, place, at_fault in loose:
             self.leave_open(remedy, place, at_fault)
+
+    def failure_parts(
+        self, duty: _Duty, places: Sequence[Range]
+    ) -> Iterable[tuple[Range, Who, bool]]:
+        """Read each failure with its actor, keeping reports separate from other defaults."""
+        if not places:
+            return
+        named: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        general: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        for place in places:
+            for limb in self.limbs(place):
+                cue = GENERAL_BREACH.search(self.says(limb))
+                report = breach_reports.read(cue, self.parties) if cue else None
+                if report and not report.missed:
+                    if report.breaker:
+                        general.append((limb, report.breaker, report))
+                    continue
+                group = general if cue and not report else named
+                group.append((limb, self.blame(duty, limb), report))
+        # Named failures go first, so that a catch-all does not take their links.
+        parts = named + general
+        shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
+        for limb, actor, report in parts:
+            who = shared if shared and not report and not actor.parties else actor
+            yield limb, who, bool(report and report.missed)
 
     def make_good(self, remedy: _Duty) -> None:
         """Link "any defects must be replaced" to the warranty beside it."""
@@ -875,7 +1207,11 @@ class _Builder:
     def leave_open(self, remedy: _Duty, place: Range, at_fault: Who) -> None:
         """Ask the judge what a failure is a failure of, or mark its remedy as unlinked."""
         known = {e.source for e in self.g.into(remedy.norm.id, "on_breach")}
-        if self.judge is not None:
+        if (
+            self.judge is not None
+            and (omitted := breach_refs.exclusions(self.f, place, *remedy.norm.exceptions))
+            is not None
+        ):
             passage = Passage(
                 remedy.norm.id,
                 self.says(place),
@@ -894,6 +1230,7 @@ class _Builder:
                 and d.norm.kind in _BINDING
                 and d.norm.id not in known
                 and self.may_fail(d, at_fault)
+                and not omitted.excludes(d.norm.action or d.norm.range)
             }
             chosen = list(dict.fromkeys(self.judge(passage, tuple(offered.values()))))
             strange = [c for c in chosen if c not in offered]
@@ -960,6 +1297,12 @@ class _Builder:
         A defined event, such as an Event of Default, becomes the failures its
         clause lists.
         """
+        if (
+            self.event_source(place)
+            or self.duty_terms.deadlines(place)
+            or self.duty_terms.invoked(place)
+        ):
+            return [place]
         listed = self.listed_events(place)
         if listed:
             return listed
@@ -1012,6 +1355,25 @@ class _Builder:
             and re.search(r"\b(?:default|breach|failure|event|cause)\b", term.term, re.I)
         )
 
+    def event_source(
+        self, place: Range, *, cure_only: bool = False
+    ) -> breach_refs.Invocation | None:
+        """Follow one named failure back to the clause its definition cites."""
+        if not self.events:
+            return None
+        event = None
+        seen = set()
+        for start, end, term in self.uses.overlapping(*place):
+            if term.id not in self.events or term.end > start or start < place[0] or end > place[1]:
+                continue
+            seen.add(term.id)
+            if len(seen) > 1:
+                return None
+            trigger = breach_refs.invocation(self.text, place, (start, end), cure_only=cure_only)
+            if trigger:
+                event = breach_refs.Invocation(trigger, self.events[term.id])
+        return event
+
     def faults(self, place: Range) -> str:
         """Return the words of a passage, with sums that are only owed blanked out."""
         return ONLY_OWED.sub(lambda m: " " * len(m[0]), self.says(place))
@@ -1020,12 +1382,15 @@ class _Builder:
         """Whether a norm can be what follows from a breach at all."""
         act = self.says(duty.norm.action or duty.norm.range)
         trigger = IS_A_BREACH.search(act) or IS_AN_EVENT.match(self.says(duty.norm.range))
-        return not (trigger or NO_REMEDY.search(act))
+        whole = not duty.norm.action or duty.norm.action == duty.norm.range
+        return not (trigger or NO_REMEDY.search(act) or (whole and default_only(act)))
 
     def elsewhere(self, said: str) -> bool:
         """Whether it speaks of a default under another contract than this one."""
         found = ELSEWHERE.search(said)
-        return found is not None and " ".join(found[1].split()).lower() not in self.f.title.lower()
+        if found:
+            return " ".join(found[1].split()).lower() not in self.f.title.lower()
+        return foreign_terms(said, (0, len(said)))
 
     def failures(self, duty: _Duty) -> list[Range]:
         """Return the passages of a duty that describe somebody's failure."""
@@ -1034,40 +1399,58 @@ class _Builder:
             return []
         if _IS_CAP.match(self.says(norm.action or norm.range)) and not norm.conditions:
             return []  # "liability for any breach shall not exceed £5" limits what others give
+        original = self.says(norm.range)
+        lower = folded(original)
+        if "interest" in lower and late_payments.denied(original):
+            return []
         out = [
             c for c in norm.conditions
-            if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c))) or self.listed_events(c))
-            and not NOT_AGREED.search(self.says(c))
-            and not NO_DUTY.search(self.says(c))
+            if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
+                or self.event_source(c) or self.listed_events(c))
+            and (not NOT_AGREED.search(self.says(c)) or agreement_actor(self.says(c)))
+            and breach_refs.can_fail(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
-        if not out and OWING.search(self.says(norm.range)):
-            out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
-        if out or norm.conditions:
+        if norm.conditions:
+            if not out and OWING.search(original):
+                out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
             return out
-        said = self.faults(norm.range)
-        if UNPAID.search(said) and INTEREST.search(said):
-            return [norm.range]
-        cue = FAILURE.search(said)
+        if event := self.event_source(norm.range):
+            return [event.trigger]
+        faults = self.faults(norm.range)
+        said = NO_FAILURE.sub(lambda m: " " * len(m[0]), faults)
+        if INTEREST.search(said) and UNPAID.search(said):
+            return [late_payments.trigger(self.text, norm.range)]
         if (
-            cue
-            and MONEY_BACK.search(said)
+            MONEY_BACK.search(said)
+            and (cue := FAILURE.search(said))
             and (BARE_BREACH.search(cue[0]) or UNPAID.search(said) or CAUSED_BY.search(said))
         ):
-            return [(norm.start + cue.start(), norm.end)]
-        said = self.says(norm.range)
-        broken = GENERAL_BREACH.search(NO_FAILURE.sub(lambda m: " " * len(m[0]), said))
-        tells = re.search(r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", said, re.I)
-        if broken and not tells and norm.kind != "prohibition" and not NO_DUTY.search(said):
-            return [(norm.start + broken.start(), norm.end)]
-        act = self.says(norm.action or norm.range)
-        cue = FAILURE.search(self.text, norm.start, norm.end)
+            broad = GENERAL_BREACH.search(said)
+            start = (
+                broad.start()
+                if broad and broad.start() <= cue.start() < broad.end()
+                else cue.start()
+            )
+            return [(norm.start + start, norm.end)]
+        if norm.kind != "prohibition" and MAY_BREACH.search(lower):
+            if faults != original:
+                said = NO_FAILURE.sub(lambda m: " " * len(m[0]), original)
+            if (
+                (broken := GENERAL_BREACH.search(said))
+                and not breach_reports.read(broken, self.parties)
+                and not re.search(
+                    r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", original, re.I
+                )
+                and not NO_DUTY.search(original)
+            ):
+                return [(norm.start + broken.start(), norm.end)]
         if (
-            cue
-            and norm.kind in {"right", "permission"}
-            and REFUSES.search(act)
-            and not NO_DUTY.search(said)
-            and not NOT_AGREED.search(said)
+            norm.kind in {"right", "permission"}
+            and REFUSES.search(self.says(norm.action or norm.range))
+            and (cue := FAILURE.search(self.text, norm.start, norm.end))
+            and not NO_DUTY.search(original)
+            and not NOT_AGREED.search(original)
         ):
             return [(cue.start(), norm.end)]
         start, _ = self.sentence(norm.start)
@@ -1076,6 +1459,47 @@ class _Builder:
             return [(norm.start - len(lead.lstrip()), norm.start)]
         return []
 
+    def failure_source(
+        self, remedy: _Duty, place: Range, at_fault: Who
+    ) -> tuple[Range, tuple[Range, ...], Who] | None:
+        """Resolve a named event only if the definition and its use blame the same party."""
+        via: tuple[Range, ...] = ()
+        if event := self.event_source(place):
+            for step in reversed(event.path):
+                source = self.blame(remedy, step)
+                if not source.parties:
+                    continue
+                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
+                    return None
+                at_fault = source
+            via = (*event.path[1:], place)
+            place = event.path[0]
+        return place, via, at_fault
+
+    def failure_targets(
+        self,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        omitted: breach_refs.Exclusions,
+        general: re.Match[str] | None,
+    ) -> tuple[dict[_Duty, None], Who]:
+        """Respect an explicit actor before inferring a default by the opposite party."""
+        if general:
+            trigger = place[0] + general.start(), place[0] + general.end()
+            if named := relative_actor(self.text, trigger, self.parties, holder=remedy.who):
+                _, at_fault = named
+                if not at_fault.parties:
+                    return {}, UNKNOWN
+            if not at_fault.parties and len(remedy.who.parties) == 1:
+                at_fault = self.parties.other_than([remedy.who])
+        targets = self.able_to_fail(remedy, place, at_fault)
+        if omitted.clauses:
+            targets = dict.fromkeys(
+                d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
+            )
+        return targets, at_fault
+
     def link_failure(
         self,
         index: int,
@@ -1083,56 +1507,69 @@ class _Builder:
         place: Range,
         at_fault: Who,
         weights: Mapping[str, int],
+        *,
+        missed_report: bool,
     ) -> None:
+        source = self.failure_source(remedy, place, at_fault)
+        if source is None:
+            return
+        place, via, at_fault = source
         said = self.faults(place)
         cue = FAILURE.search(said)
-        if self.elsewhere(said):
+        omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
+        if omitted is None or self.elsewhere(said):
             return
-        general = bool(GENERAL_BREACH.search(said)) and not (
-            SUCH_BREACH.search(said) and len(said) < _SHORT
+        if groups := self.duty_terms.invoked(place):
+            if len(groups) == 1 and not via:
+                self.fail_defined_duties(remedy, place, groups[0], omitted)
+            return
+        broad = GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
+        general = (
+            not missed_report
+            and broad is not None
+            and not limited_terms(said, broad.span())
+            and not (
+                breach_refs.EARLIER.search(said)
+                or (SUCH_BREACH.search(said) and len(said) < _SHORT)
+            )
         )
-        if general and self.gives_chance(remedy):
+        refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
+        if not (general or refs or via) and (actor := agreement_actor(said)):
+            self.fail_terms(remedy, place, actor, omitted)
             return
-        if not at_fault.parties and UNPAID.search(said):
+        if (
+            general or (refs and remedy.norm.kind in {"permission", "right"})
+        ) and self.gives_chance(remedy):
+            return
+        if not at_fault.parties and late_payments.unpaid(said):
             at_fault = self.late_payer(remedy)
-        if general and not at_fault.parties and len(remedy.who.parties) == 1:
-            at_fault = self.parties.other_than([remedy.who])
-        targets = self.able_to_fail(remedy, place, at_fault)
+        targets, at_fault = self.failure_targets(
+            remedy, place, at_fault, omitted, broad if general and not refs else None
+        )
+        if (
+            not refs
+            and not via
+            and breach_refs.EARLIER.search(said)
+            and (prior := previous.promises(self.text, remedy.norm, place))
+        ):
+            self.fail_previous_list(remedy, prior, targets, at_fault)
+            return
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
         topic = said[: limit.start()] if limit else said
         words = content(topic, self.party_words) or content(said, self.party_words)
         words -= content(" ".join(m[0] for m in FAILURE.finditer(said)))
-        refs = [r for r in self.refs_in(*place) if r.targets] or self.this_article(remedy, place)
         standards = [] if refs or general else self.standards(remedy, place, targets)
         if standards:
             for duty in standards:
                 self.breach(duty, remedy, "clause", "set_standard", place, 0.8)
             return
         if refs:
-            self.fail_by_reference(remedy, place, refs, words, targets, at_fault)
+            self.fail_by_reference(remedy, place, refs, words, targets, at_fault, via)
             return
         if general:
-            act = self.says(remedy.norm.action or remedy.norm.range)
-            sure = (
-                bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
-                and not SOME_DUTIES.search(said)
-                and bool(ACTS_ON_BREACH.search(act))
-            )
-            for duty in targets:
-                if self.states_fact(duty):
-                    continue
-                if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
-                    self.breach(
-                        duty,
-                        remedy,
-                        "agreement",
-                        "general_breach",
-                        place,
-                        0.8,
-                        certain=sure and bool(duty.who.parties),
-                    )
+            self.fail_agreement(remedy, place, said, targets, at_fault)
             return
         if NO_CONSENT.search(said):
             banned = [
@@ -1147,24 +1584,242 @@ class _Builder:
             if banned:
                 return
         if self.is_unpaid(index, remedy, said, words):
-            goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
-            if ANY_MONEY.search(said):
-                goods |= {"charge", "fee", "price", "rent", "invoice"}
-            # Interest that is itself unpaid counts, but interest does not run on interest.
-            every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
-            owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
-            for duty in self.which_sum(owed, goods, words):
-                owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
-                apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
-                named = 2 * len(apart & duty.words) >= len(apart) if apart else False
-                told = named or bool(ANY_SUM.search(said))
-                asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-                late = asked or bool(WHEN_LATE.search(said))
-                plain = owes and told and late
-                self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
+            if dates := self.duty_terms.deadlines(place):
+                if len(dates) == 1:
+                    self.fail_by_payment_date(remedy, place, dates[0], targets, at_fault)
+                return
+            self.fail_by_payment(remedy, place, said, words, targets, at_fault)
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def fail_previous_list(
+        self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
+    ) -> None:
+        """Link the acts in an immediately preceding list introduced as warranties or covenants."""
+        if self.f.clauses and self.clause_at(prior.lead[0], prior.trigger[1]) is None:
+            return
+        if (
+            remedy.norm.kind not in {"obligation", "permission", "right"}
+            or not remedy.who.parties
+            or self.gives_chance(remedy)
+            or not ACTS_ON_BREACH.search(self.says(remedy.norm.action or remedy.norm.range))
+        ):
+            return
+        speaker = self.parties.subject(prior.speaker)
+        if not speaker.parties or speaker.alternatives:
+            return
+        if prior.actor:
+            at_fault = self.parties.subject(prior.actor)
+        elif not at_fault.parties:
+            at_fault = (
+                remedy.who
+                if remedy.norm.kind == "obligation"
+                else self.parties.other_than([remedy.who])
+            )
+        if set(at_fault.parties).isdisjoint(speaker.parties):
+            return
+        for duty in targets:
+            if (
+                duty.norm.kind == prior.kind
+                and (duty.norm.action or duty.norm.range)[0] in prior.starts
+                and self.may_fail(duty, speaker)
+                and not self.states_fact(duty)
+            ):
+                self.breach(
+                    duty, remedy, "clause", "previous_list", prior.trigger, 0.87, prior.lead
+                )
+
+    def fail_terms(
+        self, remedy: _Duty, place: Range, name: str, omitted: breach_refs.Exclusions
+    ) -> None:
+        """Require the named party and keep a local failure narrower than a shared lead."""
+        norm = remedy.norm
+        if actor := self.parties.lookup(name):
+            who = Who((actor,), "named", 0.9)
+        elif OTHER_PARTY.fullmatch(name):
+            who = self.parties.other_than([remedy.who], singular=not name.lower().endswith("s"))
+        else:
+            return
+        if not who.parties or place not in norm.conditions or self.gives_chance(remedy):
+            return
+        if norm.exceptions and not omitted.clauses:
+            return
+        if place[1] <= norm.start and any(
+            norm.start <= c[0] and FAILURE.search(self.says(c)) for c in norm.conditions
+        ):
+            return  # e.g. a right of entry only on a failure to repair
+        targets = {
+            d: None
+            for d in self.able_to_fail(remedy, place, who)
+            if not omitted.excludes(d.norm.action or d.norm.range)
+        }
+        self.fail_agreement(remedy, place, self.says(place), targets, who, express=True)
+
+    def fail_agreement(
+        self,
+        remedy: _Duty,
+        place: Range,
+        said: str,
+        targets: dict[_Duty, None],
+        at_fault: Who,
+        *,
+        express: bool = False,
+    ) -> None:
+        """Link a general breach to duties of the parties at fault."""
+        act = self.says(remedy.norm.action or remedy.norm.range)
+        sure = (
+            (express or bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said))))
+            and not SOME_DUTIES.search(said)
+            and bool(ACTS_ON_BREACH.search(act))
+        )
+        extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
+        for duty in targets:
+            if self.states_fact(duty):
+                continue
+            if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
+                self.breach(
+                    duty,
+                    remedy,
+                    "agreement",
+                    "general_breach",
+                    place,
+                    0.8,
+                    *extra,
+                    certain=sure and bool(duty.who.parties),
+                )
+
+    def fail_defined_duties(
+        self,
+        remedy: _Duty,
+        place: Range,
+        mention: tuple[int, int, Term],
+        omitted: breach_refs.Exclusions,
+    ) -> None:
+        """Read a breach of a named set of clauses without expanding to the agreement."""
+        a, b, term = mention
+        trigger = self.duty_terms.failure(place, (a, b))
+        if trigger is None or self.gives_chance(remedy):
+            return
+        if not remedy.norm.conditions and not ACTS_ON_BREACH.search(
+            self.says(remedy.norm.action or remedy.norm.range)
+        ):
+            return
+        refs = self.refs_in(*term.range)
+        if not refs or any(not r.targets for r in refs):
+            return
+        named = {t for r in refs for t in r.targets}
+        labels = duty_terms.labels(self.text, term, len(named))
+        if len(named) != len(labels) or {self.clauses[t].label for t in named} != labels:
+            return
+        if place in remedy.norm.conditions:
+            trigger = place  # Preserve an explicit "by Pike" and any printed exceptions.
+        actor = self.blame(remedy, trigger)
+        if (
+            not actor.parties
+            and remedy.norm.kind in {"right", "permission"}
+            and len(remedy.who.parties) == 1
+        ):
+            actor = self.parties.other_than([remedy.who])
+        able = self.able_to_fail(remedy, place, actor)
+        causes = {
+            d: r
+            for r in refs
+            for d in self.duties_under(r.targets)
+            if d in able and not omitted.excludes(d.norm.action or d.norm.range)
+        }
+        scope = "clause" if len(causes) > 1 else "duty"
+        for duty, ref in causes.items():
+            basis = self.clause_promise(duty)
+            self.breach(
+                duty,
+                remedy,
+                scope,
+                "defined_duties",
+                trigger,
+                0.88,
+                (a, b),
+                term.range,
+                ref.range,
+                *(basis or ()),
+                certain=basis is not None,
+            )
+
+    def fail_by_payment_date(
+        self,
+        remedy: _Duty,
+        place: Range,
+        mention: tuple[int, int, Term],
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> None:
+        """Trace a missed defined deadline to a single cited payment."""
+        a, b, date = mention
+        refs = self.refs_in(*date.range)
+        if len(refs) != 1 or len(refs[0].targets) != 1 or self.gives_chance(remedy):
+            return
+        ref = refs[0]
+        payer = self.duty_terms.payer(date, ref.range)
+        if not payer:
+            return
+        who = self.parties.subject(payer)
+        if who.parties and at_fault.parties and not set(who.parties).intersection(at_fault.parties):
+            return
+        goods = {
+            m[1].lower()
+            for where in (date.range, place)
+            for m in PAY_GOODS.finditer(self.text, *where)
+        }
+        candidates = [
+            d
+            for d in self.duties_under(ref.targets)
+            if d in targets
+            and d.norm.kind == "obligation"
+            and self.may_fail(d, who)
+            and self.payment(d).pays
+            and not self.payment(d).after_late
+            and goods <= self.payment(d).goods
+        ]
+        if len(candidates) == 1:
+            self.breach(
+                candidates[0],
+                remedy,
+                "duty",
+                "defined_payment_date",
+                place,
+                0.9,
+                (a, b),
+                date.range,
+                ref.range,
+            )
+
+    def fail_by_payment(
+        self,
+        remedy: _Duty,
+        place: Range,
+        said: str,
+        words: set[str],
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> None:
+        goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
+        if ANY_MONEY.search(said):
+            goods |= {"charge", "fee", "price", "rent", "invoice"}
+        # Interest that is itself unpaid counts, but interest does not run on interest.
+        every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
+        owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        words = late_payments.sum_words(said, words)
+        apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+        any_sum = bool(ANY_SUM.search(said))
+        asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
+        late = asked or bool(WHEN_LATE.search(said))
+        group = late_payments.local_group(self.f, place)
+        for duty in self.which_sum(owed, goods, words):
+            owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
+            named = 2 * len(apart & duty.words) >= len(apart) if apart else False
+            local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
+            plain = owes and (named or any_sum) and late and local
+            self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
         """Return the duties that these parties may have failed in, in order."""
@@ -1199,7 +1854,36 @@ class _Builder:
         if len(owed) < 2 or not apart or len(goods) > 1:
             return owed
         shared = [len(apart & d.words) for d in owed]
-        return [d for d, n in zip(owed, shared, strict=True) if n == max(shared)]
+        best = max(shared)
+        return [d for d, n in zip(owed, shared, strict=True) if n == best]
+
+    def failure_references(self, remedy: _Duty, place: Range) -> list[Reference]:
+        """Read "this clause" locally, including when the reference points at a parent.
+
+        A clause that only gives a remedy for the surrounding covenants can
+        itself be the final subclause in that group.
+        """
+        refs = [r for r in self.refs_in(*place) if r.targets]
+        match = breach_refs.LOCAL.search(self.text, *place)
+        if match:
+            before, after = self.text[place[0] : match.start()], self.text[match.end() : place[1]]
+            home = self.clause_at(*match.span())
+            if home and breach_refs.whole(before, after):
+                has_duty = any(
+                    d.norm.kind in _BINDING
+                    and (d.norm.action or d.norm.range)[1] <= match.start()
+                    and d is not remedy
+                    for d in self.by_clause.get(home, ())
+                )
+                target = home if has_duty else self.clauses[home].parent
+                if target and (has_duty or breach_refs.COLLECTIVE.search(before)):
+                    refs = [r for r in refs if r.end <= match.start() or r.start >= match.end()]
+                    refs.append(
+                        Reference(
+                            id="this", start=match.start(), end=match.end(), targets=(target,)
+                        )
+                    )
+        return refs or self.this_article(remedy, place)
 
     def this_article(self, remedy: _Duty, place: Range) -> list[Reference]:
         """Read "the insurance required by this Article" as a reference to the whole of it."""
@@ -1223,7 +1907,7 @@ class _Builder:
 
     def is_unpaid(self, index: int, remedy: _Duty, said: str, words: set[str]) -> bool:
         """Whether a failure is late payment, said outright or clear from what is around it."""
-        if UNPAID.search(said):
+        if late_payments.unpaid(said):
             return True
         if words or not re.search(r"\blate\b", said, re.I):
             return False  # it says what is late
@@ -1331,6 +2015,29 @@ class _Builder:
             known = self.stating[duty] = bool(STATES_FACT.search(act))
         return known
 
+    def clause_promise(self, duty: _Duty, *, whole: bool = True) -> tuple[Range, ...] | None:
+        """Supply the undertaking for a list item, or return None for a mere statement."""
+        if not self.states_fact(duty):
+            return ()
+        norm = duty.norm
+        if not whole or norm.kind != "obligation" or not norm.action or not norm.bearer:
+            return None
+        if norm.conditions or norm.exceptions:
+            return None
+        home = self.clause_at(*norm.action)
+        if not home or not (parent := self.clauses[home].parent):
+            return None
+        if parent not in self.assurances:
+            items = [self.clauses[i] for i in self.children[parent]]
+            nested = any(self.children.get(item.id) for item in items)
+            self.assurances[parent] = (
+                None if nested else previous.assurance(self.text, self.clauses[parent], items)
+            )
+        shared = self.assurances[parent]
+        if shared and norm.bearer == shared.who and norm.action[0] in shared.starts:
+            return (shared.lead,)
+        return None
+
     def payment(self, duty: _Duty) -> _Payment:
         """Read what a duty says about paying. The same duty is asked about many times."""
         known = self.payments.get(duty)
@@ -1340,8 +2047,10 @@ class _Builder:
             action = self.says(norm.action or norm.range)
             known = self.payments[duty] = _Payment(
                 after_late=any(UNPAID.search(self.says(c)) for c in norm.conditions),
-                pays=bool(
+                pays=not late_payments.other_act(action)
+                and bool(
                     PAYS.search(action)
+                    or breach_refs.makes_payment(action)
                     or PAYMENT_MADE.search(said)
                     or (norm.action is None and PAYING.search(action))
                 ),
@@ -1383,38 +2092,48 @@ class _Builder:
         words: set[str],
         targets: dict[_Duty, None],
         at_fault: Who,
+        via: tuple[Range, ...],
     ) -> None:
         said = self.says(place)
+        unpaid = late_payments.unpaid(said)
         for ref in refs:
+            before = self.text[place[0] : ref.start]
+            all_duties = breach_refs.whole(before, self.text[ref.end : place[1]])
             for clause_id in ref.targets:
                 here = [d for d in self.duties_under([clause_id]) if d in targets]
                 if not here:
                     continue
                 chosen = here
-                if len(here) > 1:
-                    share = {id(d): len(words & d.words) for d in here}
-                    top = max(share.values())
-                    whole = BARE_BREACH.search(said) and top < 2
-                    money = [
+                if not all_duties and unpaid:
+                    chosen = [
                         d for d in here
                         if self.is_payment(d, set(), at_fault)
                         or _RELEASE.search(self.says(d.norm.range))
                     ]  # fmt: skip
-                    if UNPAID.search(said) and money:
-                        chosen = money
-                    elif top and not whole:
+                    goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
+                    if goods and any(self.payment(d).goods for d in chosen):
+                        chosen = [d for d in chosen if self.payment(d).goods & goods]
+                elif len(here) > 1 and not all_duties:
+                    share = {id(d): len(words & d.words) for d in here}
+                    top = max(share.values())
+                    if top:
                         chosen = [d for d in here if share[id(d)] == top]
                     elif LATENESS.search(said) and any(d.timed for d in here):
                         chosen = [d for d in here if d.timed]
                 scope = "clause" if len(chosen) > 1 else "duty"
-                before = self.text[place[0] : ref.start]
-                sure = bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
+                sure = all_duties or (
+                    bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
+                )
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
                 for duty in chosen:
-                    fact = self.states_fact(duty)
+                    basis = self.clause_promise(duty, whole=all_duties and not via)
+                    goal = not all_duties and breach_refs.unmet_goal(
+                        self.says(duty.norm.action or duty.norm.range), said
+                    )
                     self.breach(
-                        duty, remedy, scope, "cited_clause", place, 0.93, ref.range,
-                        certain=sure and not fact,
+                        duty, remedy, scope, "defined_failure" if via else "cited_clause",
+                        place, 0.88 if via else 0.93, ref.range, *via, *(basis or ()),
+                        certain=sure and basis is not None and not goal,
                     )  # fmt: skip
                 if remedy.who.generic and remedy.norm.bearer and self.is_breacher(remedy):
                     self.narrow(remedy, chosen)
@@ -1460,7 +2179,15 @@ class _Builder:
             and SUCH_BREACH.search(said)
             and 0 <= remedy.norm.start - last.norm.end < _NEXT
         ):
-            self.breach(last, remedy, "duty", "previous_duty", place, 0.85)
+            self.breach(
+                last,
+                remedy,
+                "duty",
+                "previous_duty",
+                place,
+                0.85,
+                certain=self.is_plain(last, remedy, place, at_fault),
+            )
             return
         if SAME_THING.search(said):
             near = [
@@ -1556,11 +2283,21 @@ class _Builder:
         They are when the text says who failed, that party alone owes the duty, and the
         two stand together. On real contracts, shared words alone were mostly chance.
         """
-        if SUCH_BREACH.search(self.says(place)):
-            before = self.duties[: self.duties.index(remedy)]
-            return bool(before) and before[-1] is duty
-        near = duty.clause == remedy.clause or self.siblings(duty, remedy)
-        return near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
+        said = self.says(place)
+        if SUCH_BREACH.search(said):
+            index = self.order[remedy]
+            plain = index > 0 and self.duties[index - 1] is duty
+        else:
+            near = duty.clause == remedy.clause or self.siblings(duty, remedy)
+            plain = (
+                near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
+            )
+        if not plain:
+            return False
+        act = self.says(duty.norm.action or duty.norm.range)
+        return not breach_refs.unmet_goal(act, said) and breach_topics.consistent(
+            said, act, duty.norm.kind
+        )
 
     def pays_for_breach(self, duty: _Duty) -> bool:
         """Whether a duty is the price of a breach. "Still not open" is not about the price."""

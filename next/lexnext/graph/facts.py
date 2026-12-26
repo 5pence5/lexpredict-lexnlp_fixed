@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from bisect import bisect_left
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
@@ -23,7 +24,9 @@ type Range = tuple[int, int]
 
 type NormKind = Literal["obligation", "prohibition", "permission", "right", "exemption"]
 type Unit = Literal["hour", "day", "business_day", "week", "month", "year"]
-type Relation = Literal["within", "before", "after", "by", "on", "at_least_before", "during"]
+type Relation = Literal[
+    "within", "before", "after", "by", "on", "not_before", "at_least_before", "during"
+]
 type AmountKind = Literal["fixed", "percent", "rate", "cap", "floor", "formula"]
 type RefRelation = Literal["refers_to", "subject_to", "notwithstanding", "breach_of"]
 
@@ -91,6 +94,40 @@ class Norm(Fact):
     timing: tuple[Range, ...] = ()
 
 
+def joined_actions(norms: tuple[Norm, ...]) -> dict[str, Range]:
+    """Find the local words of separate promises that quote the same opening.
+
+    A later promise may quote every earlier one to include the subject. Keep
+    each verb through its own deadline, stopping at the next verb even when
+    both records quote the full sentence. Overlapping actions, such as two
+    readings of "may, but need not, pay", are not separate promises.
+    """
+    groups: dict[int, list[Norm]] = {}
+    for n in norms:
+        if n.action and n.start <= n.action[0] < n.action[1] <= n.end:
+            groups.setdefault(n.start, []).append(n)
+    local = {}
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        starts = sorted({n.action[0] for n in group if n.action})
+        first_end = min(n.action[1] for n in group if n.action)
+        for n in group:
+            if n.action is None:
+                continue
+            start, end = n.action
+            # Flattened lists can put a complete earlier action and a fresh
+            # subject in the same bearer span. Prefer the verb's own words
+            # only, as the trailing text can introduce the next item.
+            if n.bearer and n.bearer[0] <= starts[0] and first_end < n.bearer[1] <= start:
+                local[n.id] = n.action
+                continue
+            after = bisect_left(starts, end)
+            if first_end <= start or after < len(starts):
+                local[n.id] = (start, min(n.end, starts[after]) if after < len(starts) else n.end)
+    return local
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Deadline(Fact):
     """A time limit: a length of time, a calendar date, or both."""
@@ -99,7 +136,15 @@ class Deadline(Fact):
     value: float | None = None
     unit: Unit | None = None
     trigger: Range | None = None  # the event the time runs from or to
-    date: str | None = None  # ISO 8601
+    date: str | None = None  # the written ISO date, interpreted with relation
+    caution: str | None = None  # e.g. the words and figures give different counts
+    minimum: float | None = None
+    """For a window, the shorter distance in the same unit as the longer one in value."""
+    lower_open: bool = False
+    upper_open: bool = False
+    """Whether the shorter or longer distance is excluded."""
+    clear_days: bool = False
+    """A required gap omits both endpoint days."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -113,6 +158,9 @@ class Amount(Fact):
     base: Range | None = None  # what a percentage is of
     cap: str | None = None  # the most a rate can reach
     cap_unit: Literal["percent", "currency"] | None = None
+    cap_currency: str | None = None  # the cap may name a different currency
+    cap_base: Range | None = None  # what the cap percentage is of
+    caution: str | None = None  # a reason to read the wording before using the figure
 
 
 _TYPES: dict[str, type[Fact]] = {
@@ -124,7 +172,7 @@ _TYPES: dict[str, type[Fact]] = {
     "deadlines": Deadline,
     "amounts": Amount,
 }
-_RANGE_FIELDS = {"bearer", "action", "trigger", "base"}
+_RANGE_FIELDS = {"bearer", "action", "trigger", "base", "cap_base"}
 _RANGE_LIST_FIELDS = {"mentions", "uses", "counterparties", "conditions", "exceptions", "timing"}
 
 
@@ -173,14 +221,18 @@ class Facts:
             ):
                 raise ValueError(f"{where}: parent {fact.parent!r} does not exist")
         parents = {c.id: c.parent for c in self.clauses}
+        checked: set[str] = set()
         for clause_id, parent in parents.items():
+            if clause_id in checked:
+                continue
             path = {clause_id}
             step = parent
-            while step is not None:
+            while step is not None and step not in checked:
                 if step in path:
                     raise ValueError(f"Clause {clause_id!r}: is its own ancestor")
                 path.add(step)
                 step = parents[step]
+            checked.update(path)
 
     def to_dict(self) -> dict[str, Any]:
         """Return plain data that JSON can hold."""

@@ -16,12 +16,12 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Protocol
 
-from lexnext.models import Tokens, open_model
+from lexnext.models import ModelFileError, Tokens, open_model
 
 from .bearers import Judge, ModelJudge
-from .engine import ActionFinisher
+from .engine import DANGLING, ActionFinisher
 from .engine import extract as extract_rules
-from .lexicon import IRREGULAR_PARTICIPLES
+from .lexicon import IRREGULAR_PARTICIPLES, MODALS
 from .model import Norm, NormKind, Result, Span
 from .tokens import blocks, tokenize
 
@@ -68,10 +68,15 @@ def windows(text: str) -> Iterator[Range]:
         if stop - start > WINDOW and end > start:
             yield start, end
             start = toks[a].start
-        while stop - start > 2 * WINDOW:  # a very long sentence
-            cut = next((t.start for t in toks[a:b] if t.start >= start + WINDOW), stop)
-            if cut >= stop:
+        # A long unbroken paragraph can need hundreds of cuts. Visit each
+        # candidate once, without copying the whole sentence for each cut.
+        pos = a
+        while stop - start > 2 * WINDOW:
+            while pos < b and toks[pos].start < start + WINDOW:
+                pos += 1
+            if pos == b:
                 break
+            cut = toks[pos].start
             yield start, cut
             start = cut
         end = stop
@@ -108,13 +113,29 @@ class OnnxModel:
         return sorted(out, key=lambda g: g.verb)
 
     def _read(self, piece: Tokens, places: list[Range]) -> list[Guess]:
+        if not places:
+            return []
         hidden, verbs = self._model.run("encoder", ids=[piece.ids])
+        if verbs.shape != (1, len(places), len(KINDS) + 1):
+            raise ModelFileError("expected a non-verb score and four kinds for each token")
+        if not (verbs.min() >= 0 and verbs.max() <= 1):
+            raise ModelFileError("verb scores must be probabilities")
         sure = (1 - verbs[0, :, 0]).tolist()
         hits = [t for t, (a, b) in enumerate(places) if b > a and sure[t] > FLOOR]
         out: list[Guess] = []
         for k in range(0, len(hits), 64):
             at = hits[k : k + 64]
             [parts] = self._model.run("parts", hidden=hidden, row=[0] * len(at), at=at)
+            if (
+                parts.ndim != 4
+                or parts.shape[0] != len(at)
+                or parts.shape[1] < len(places)
+                or parts.shape[2:] != (7, 3)
+            ):
+                raise ModelFileError("expected seven parts with three scores per token and verb")
+            marks = parts[:, : len(places)]
+            if not (marks.min() >= 0 and marks.max() <= 1):
+                raise ModelFileError("part scores must be probabilities")
             out += [_read(verbs[0, t], parts[n], t, places) for n, t in enumerate(at)]
         return out
 
@@ -128,7 +149,9 @@ def _read(verb: Any, parts: Any, at: int, places: list[Range]) -> Guess:
         for i, mark in enumerate(marks):
             if not mark or places[i][1] <= places[i][0]:
                 continue
-            if runs and i - runs[-1][1] <= (mark == 2):
+            # Only an inside mark extends a run. A new start can be adjacent
+            # to the previous action, even when there is no outside token.
+            if mark == 2 and runs and i - runs[-1][1] <= 1:
                 runs[-1][1] = i + 1
             else:
                 runs.append([i, i + 1])
@@ -170,6 +193,42 @@ class Settings:
     keep: float = 0.4
     """A norm the rules found is kept from this score on."""
 
+    def __post_init__(self) -> None:
+        if not 0 <= self.add <= 1 or not 0 <= self.keep <= 1:
+            raise ValueError("model cutoffs must be finite probabilities")
+
+
+def _check_guess(text: str, g: Guess) -> None:
+    """Reject invalid model evidence before using any offset to quote the source."""
+    if not 0 <= g.score <= 1:
+        raise ValueError("a norm score must be a finite probability")
+    if g.kind not in KINDS:
+        raise ValueError("unknown kind of norm")
+    for place in (
+        g.verb,
+        g.trigger,
+        g.actor,
+        g.action,
+        *g.counterparties,
+        *g.conditions,
+        *g.exceptions,
+        *g.timing,
+    ):
+        if place is not None:
+            a, b = place
+            if not (isinstance(a, int) and isinstance(b, int) and 0 <= a < b <= len(text)):
+                raise ValueError("a model span must quote a nonempty part of the text")
+
+
+def _by_verb(text: str, guesses: list[Guess]) -> list[Guess]:
+    """Keep the strongest reading of each verb, breaking ties in input order."""
+    best: dict[Range, Guess] = {}
+    for g in guesses:
+        _check_guess(text, g)
+        if g.verb not in best or g.score > best[g.verb].score:
+            best[g.verb] = g
+    return [best[verb] for verb in sorted(best)]
+
 
 def extract(text: str, model: Model, settings: Settings | None = None) -> Result:
     """Find norms with the model, and use the rules to confirm them and to name the actor.
@@ -180,7 +239,7 @@ def extract(text: str, model: Model, settings: Settings | None = None) -> Result
     """
     s = settings or Settings()
     rules = extract_rules(text)
-    guesses = model.guess(text)
+    guesses = _by_verb(text, model.guess(text))
     pairs = _pair(rules.norms, guesses)
     norms = [
         _with_parts(text, rules.norms[i], g)
@@ -189,13 +248,17 @@ def extract(text: str, model: Model, settings: Settings | None = None) -> Result
     ]
     known = sorted((n.verb.start, n.verb.end) for n in norms)
     paired = {id(g) for g in pairs.values()}
-    finisher = ActionFinisher(text)
+    finisher = None
+    triggers: list[int] = []
     for g in guesses:
         if g.score < s.add or id(g) in paired or _already_done(text, g):
             continue
         at = bisect_left(known, g.verb)
         if not any(_touch(g.verb, v) for v in known[max(0, at - 1) : at + 1]):
-            norms.append(_finished(text, as_norm(text, g), finisher))
+            if finisher is None:
+                finisher = ActionFinisher(text)
+                triggers = sorted(n.trigger.start for n in rules.norms)
+            norms.append(_finished(text, _as_norm(text, g), finisher, triggers))
     norms.sort(key=lambda n: (n.verb.start, n.span.start))
     norms = _with_actors(text, norms)
     numbered = tuple(replace(n, id=f"n{k}") for k, n in enumerate(norms, 1))
@@ -206,9 +269,14 @@ GAP = 20
 STOP = re.compile(r"[.;:]")
 CUE = re.compile(r"(?:if|when|where|unless|upon|on|as|subject|once|except|without)\b", re.I)
 _PRONOUNS = frozenset(("it", "they", "he", "she", "who"))
+_NEGATIVE = re.compile(
+    r"\b(?:not|never|no|neither|nor|cannot|without|unless|except|refrain)\b|n['\u2019]t\b", re.I
+)
 _DONE = re.compile(
     r"\b(?:shall|will|must|may)\s+(?:not\s+)?have\s+(?:\w+ly\s+)?(\w+(?:ed|en)\s+)?$", re.I
 )
+_JOIN = r"\b(?:and|or|but|while)\b"
+_NEXT_DUTY = re.compile(rf"(?:{_JOIN}|,(?!\d))\s*(?:(?!{_JOIN})[\w'\u2019-]+\s+){{0,5}}$", re.I)
 
 
 def _already_done(text: str, g: Guess) -> bool:
@@ -218,11 +286,56 @@ def _already_done(text: str, g: Guess) -> bool:
     return ended and _DONE.search(text[max(0, g.verb[0] - 60) : g.verb[0]]) is not None
 
 
-def _finished(text: str, norm: Norm, finisher: ActionFinisher) -> Norm:
+def _finished(text: str, norm: Norm, finisher: ActionFinisher, triggers: list[int]) -> Norm:
     action = finisher.finish(norm.verb.start, norm.action)
     if action == norm.action:
         return norm
+    # An unpaired guess can stop just before a duty that only the rules saw.
+    # Keep 'rests with the Tenant' out of 'and the Buyer shall pay'.
+    i = bisect_left(triggers, norm.action.end)
+    if i < len(triggers) and triggers[i] < action.end:
+        join = _NEXT_DUTY.search(text, norm.action.end, triggers[i])
+        if not join:
+            return norm
+        action = _until(action, join.start())
+        if action.end <= norm.action.end or _dangling(action.text):
+            return norm
     return replace(norm, action=action, span=_around(text, [norm.span, action]))
+
+
+def _until(action: Span, stop: int) -> Span:
+    words = action.text[: stop - action.start].rstrip().removesuffix(",").rstrip()
+    return Span(action.start, action.start + len(words), words)
+
+
+def _dangling(words: str) -> bool:
+    last = words.rsplit(maxsplit=1)
+    if not last:
+        return False
+    word = last[-1].lower().replace("\u2019", "'")
+    return word in DANGLING or word.endswith(("'s", "s'"))
+
+
+def _complete_object(guess: Norm, longer: Span) -> Span:
+    """Finish 'send the' only when the rule supplies a single, complete continuation."""
+    short = guess.action
+    if short.start != longer.start or short.end >= longer.end or not _dangling(short.text):
+        return short
+    marked = (*guess.conditions, *guess.exceptions, *guess.timing)
+    stop = min((s.start for s in marked if short.end <= s.start < longer.end), default=longer.end)
+    if stop < longer.end:
+        longer = _until(longer, stop)
+    # A longer rule can have swallowed a separate duty or a list. Do not
+    # try to trim that text at punctuation inside an amount or reference.
+    extra = longer.text[len(short.text.rstrip()) :]
+    if not extra[:1].isspace() or len(extra) > WINDOW or _dangling(longer.text):
+        return short
+    if any(
+        t.label or t.text in (".", ";", ":", "?", "!") or t.low in MODALS or "\n\n" in t.gap
+        for t in tokenize(extra, rules=True)
+    ):
+        return short
+    return longer
 
 
 def _with_actors(text: str, norms: list[Norm]) -> list[Norm]:
@@ -231,6 +344,8 @@ def _with_actors(text: str, norms: list[Norm]) -> list[Norm]:
     In "The Tenant shall keep the garden tidy and will duly pay", the second
     norm has no actor of its own, so it takes the one before it in the sentence.
     """
+    if not any(n.rule == "model" for n in norms):
+        return norms
     toks = tokenize(text)
     ends = [toks[b - 1].end for _, b in blocks(toks)]
     out: list[Norm] = []
@@ -299,27 +414,59 @@ def _around(text: str, spans: list[Span]) -> Span:
     return Span(a, b, text[a:b])
 
 
+def _qualifiers(rule: tuple[Span, ...], seen: tuple[Span, ...]) -> tuple[Span, ...]:
+    """Keep the whole limit when a model sees only part of it, as in 'not later than'."""
+    if not seen or not rule:
+        return seen or rule
+    return tuple(
+        dict.fromkeys(
+            next((s for s in rule if s.start <= part.start and part.end <= s.end), part)
+            for part in seen
+        )
+    )
+
+
 def _with_parts(text: str, norm: Norm, g: Guess) -> Norm:
-    actor = norm.bearer or (_spans(text, [g.actor])[0] if g.actor else None)
-    seen = as_norm(text, g)
+    seen = _as_norm(text, g)
+    # The rule supplies the kind. Its negative must survive a shorter guess
+    # ("has the right not to renew"), even if it is outside the model's action.
+    trigger = norm.trigger
+    if (
+        g.trigger
+        and _touch(g.trigger, (trigger.start, trigger.end))
+        and not _NEGATIVE.search(trigger.text)
+        and not _NEGATIVE.search(seen.trigger.text)
+    ):
+        trigger = seen.trigger
+    action = norm.action
+    if g.action and _touch(g.verb, g.action) and not _NEGATIVE.search(action.text):
+        action = _complete_object(seen, norm.action)
+    conditions = _qualifiers(
+        tuple(p for p in norm.conditions if _NEGATIVE.search(p.text)), seen.conditions
+    )
     new = replace(
         norm,
-        trigger=norm.trigger if g.trigger is None else seen.trigger,
+        trigger=trigger,
         verb=seen.verb,
-        action=norm.action if g.action is None else seen.action,
-        bearer=actor,
+        action=action,
+        bearer=norm.bearer or seen.bearer,
         exceptions=norm.exceptions or seen.exceptions,
-        counterparties=_spans(text, g.counterparties),
-        conditions=_spans(text, _whole(text, g.conditions)),
-        timing=_spans(text, g.timing),
-        confidence=round(g.score, 2),
+        counterparties=seen.counterparties,
+        conditions=conditions,
+        timing=_qualifiers(norm.timing, seen.timing),
+        confidence=seen.confidence,
     )
-    spans = [new.trigger, new.action, *new.conditions, *new.exceptions, *new.timing]
+    spans = [new.trigger, new.verb, new.action, *new.conditions, *new.exceptions, *new.timing]
     return replace(new, span=_around(text, [*spans, *(s for s in (new.bearer, new.subject) if s)]))
 
 
 def as_norm(text: str, g: Guess) -> Norm:
     """Turn one guess into a norm, as it stands."""
+    _check_guess(text, g)
+    return _as_norm(text, g)
+
+
+def _as_norm(text: str, g: Guess) -> Norm:
     verb = _spans(text, [g.verb])[0]
     trigger = _spans(text, [g.trigger or g.verb])[0]
     action = _spans(text, [g.action or g.verb])[0]
@@ -327,7 +474,13 @@ def as_norm(text: str, g: Guess) -> Norm:
     lists = [
         _spans(text, r) for r in (_whole(text, g.conditions), _whole(text, g.exceptions), g.timing)
     ]
-    around = [trigger, action, *(s for one in lists for s in one), *([actor] if actor else [])]
+    around = [
+        trigger,
+        verb,
+        action,
+        *(s for one in lists for s in one),
+        *([actor] if actor else []),
+    ]
     return Norm(
         id="",
         kind=g.kind,

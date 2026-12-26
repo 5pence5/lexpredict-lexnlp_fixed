@@ -235,12 +235,26 @@ def stem(word: str) -> str:
     return word
 
 
+_IRREGULAR_STEMS: Final = frozenset(stem(w) for w in _IRREGULAR)
+
+
+def may_contain_stem(text: str, root: str) -> bool:
+    """Rule out absent stems before indexing a lowercased contract.
+
+    Stemming only strips suffixes except for the irregular forms, e.g. "kept"
+    can supply "keep" even when those four letters never occur together.
+    """
+    return root in _IRREGULAR_STEMS or root in text
+
+
 def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
     dropped = set(drop)
     out = set()
-    for match in _WORD.finditer(_SHORT_FORM.sub(" ", text)):
-        for piece in (match[0], *match[0].split("-")):
+    if "'" in text or "\u2019" in text:
+        text = _SHORT_FORM.sub(" ", text)
+    for token in _WORD.findall(text):
+        for piece in (token, *token.split("-")) if "-" in token else (token,):
             word = piece.lower()
             if word not in STOP and len(word) > 1:
                 root = stem(word)
@@ -291,6 +305,7 @@ NO_FAILURE: Final = re.compile(
 NOT_AGREED: Final = re.compile(
     r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)"
     r"|\b(?:agreement|settlement|consensus|resolution)\s+(?:is|has|was|can|could)\s*(?:not|n['\u2019]t)"
+    r"(?!\s+(?:been\s+)?(?:paid|made\s+when\s+due)\b)"
     r"|\bfail\w*\s+(?:to\s+(?:agree|settle)|(?:such|an?|any)\s+(?:\w+\s+)?(?:agreement|settlement))\b",
     re.I,
 )
@@ -437,6 +452,9 @@ UNPAID: Final = re.compile(
             \b(?:late|outstanding|in\s+arrears)
       | (?:pays?|paid|paying)\s+(?:\w+\s+){0,3}?late
       | payments?\s+(?:\w+\s+){0,3}?(?:late\b|not\s+(?:made|received))
+      | payments?\s+(?:(?:due|payable)\s+)?(?:under|pursuant\s+to)\s+(?:this|the)\s+
+            (?:agreement|contract|lease|licen[cs]e|mortgage|settlement)\s+
+            (?:is|are|has|have)\s+not\s+(?:been\s+)?(?:made|received)
     )""",
     re.I | re.X,
 )

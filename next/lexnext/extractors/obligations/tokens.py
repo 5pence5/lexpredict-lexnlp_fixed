@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 
 from lexnext.scanning import Scanner
@@ -18,6 +19,14 @@ _TOKEN = re.compile(
     r"|[^\W\d_][^\W_]*(?:\.[a-z]{2,})+(?:['’]s)?"  # Example.com
     r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*|\(e?s\)|\[e?s\])?"  # words, 's, (s)
     r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
+)
+# A colon in "by 17:30" must not start a list. Leave the model's window boundaries
+# alone: its input was split using the original tokens.
+_RULE_TOKEN = re.compile(
+    r"\d{1,2}:\d{2}(?::\d{2})?(?![\d:])"
+    r"|(?i:utc|gmt|am|pm)(?=-\d)"
+    r"|(?i:jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.(?=\s+\d)"
+    r"|" + _TOKEN.pattern
 )
 # Page furniture left behind by filings: footers and lone page numbers.
 _NOISE = re.compile(
@@ -65,6 +74,17 @@ _CITES = frozenset(
     ]
 )
 _ROMAN = {"i": 1, "v": 5, "x": 10}
+_CLAUSE_NO = re.compile(r"\d{1,3}(?:\.\d{1,3}){0,3}")
+_CLAUSE_WORDS = frozenset({"section", "article", "clause", "paragraph", "§"})
+_SUBLABEL = re.compile(r"\d{1,2}|[a-zA-Z]|[ivxIVX]{2,6}")
+_CONTINUES = _CITES | lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | {",", ":", ";"}
+_TITLE_LINKS = frozenset({"and", "of", "for", "the", "-", "—", "–"})
+_TIME_OPTION = re.compile(
+    r"\(\d{1,2}\)\s+(?:(?:if|where)\s+[^,.;:]{1,64},\s+)?"
+    r"(?:within|before|after|on\s+or\s+(?:before|after)|not?\s+later\s+than"
+    r"|by\s+(?:\d{1,4}|[a-z]+\s+\d{1,2}|the\s+(?:\w+\s+){0,3}date))\b",
+    re.I,
+)
 
 
 @dataclass(slots=True)
@@ -94,24 +114,25 @@ class Token:
         return any(c.isupper() or c == "_" for c in text)
 
 
-def tokenize(text: str) -> list[Token]:
+def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
     bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
     out: list[Token] = []
     last, d = 0, 0
-    found = _TOKEN.finditer(text)
+    pattern = _RULE_TOKEN if rules else _TOKEN
+    found = pattern.finditer(text)
     while m := next(found, None):
         s, e = m.span()
         while d < len(dead) and dead[d][1] <= s:
             d += 1
         if d < len(dead) and dead[d][0] <= s:
             last = dead[d][1]
-            found = _TOKEN.finditer(text, last)
+            found = pattern.finditer(text, last)
             continue
         label = None
-        if s in labels and not _is_reference(text, s, out):
+        if s in labels and not _is_reference(text, s, out, rules=rules):
             e = labels[s]
             label = text[s:e].strip("()")
         elif s in bare:
@@ -129,11 +150,39 @@ def tokenize(text: str) -> list[Token]:
             out.append(Token(s, e, tok, low, text[last:s], label))
         last = e
         if e != m.end():
-            found = _TOKEN.finditer(text, e)
+            found = pattern.finditer(text, e)
     return out
 
 
-def _is_reference(text: str, s: int, out: list[Token]) -> bool:
+def _time_option(text: str, s: int, out: list[Token]) -> bool:
+    """Recognize 'send the form either (1) within ... or (2) by ...' after an action."""
+    if out[-1].low not in ("either", "or") or not _TIME_OPTION.match(text, s):
+        return False
+    if out[-1].low == "either":
+        return (
+            len(out) > 1
+            and out[-2].word
+            and out[-2].low not in lx.MODALS
+            and text.startswith("(1)", s)
+        )
+    if not text.startswith("(2)", s):
+        return False
+    for j in range(len(out) - 2, max(0, len(out) - 80), -1):
+        if out[j].label:
+            either = j - 1 - (out[j - 1].text in (":", "—", "–", "-"))
+            return (
+                out[j].label == "1"
+                and either > 0
+                and out[either].low == "either"
+                and out[either - 1].low not in lx.MODALS
+                and _TIME_OPTION.match(text, out[j].start) is not None
+            )
+        if out[j].text == ".":
+            break
+    return False
+
+
+def _is_reference(text: str, s: int, out: list[Token], *, rules: bool = False) -> bool:
     """Return True for "(a)" in "Section 2(a)", "clause (b)" and "clauses (a) or (b)"."""
     if s and (text[s - 1].isalnum() or text[s - 1] == ")"):
         return True
@@ -151,8 +200,16 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
         and out[i].text[0].isalnum()
         and not out[i].cap
     ):
-        # "thirty (30) days" is a number and not a label
-        return True
+        # "thirty (30) days" is a number. In "(1) boxes; and (2) labels"
+        # a conjunction can instead introduce the next numbered item.
+        if rules and _time_option(text, s, out):
+            return False
+        if not (rules and out[i].low == "and" and i > 0):
+            return True
+        number = int(text[s + 1 : text.find(")", s)])
+        prior = next((t for t in reversed(out[-80:-1]) if t.label or t.text in ".:"), None)
+        if prior is None or prior.label != str(number - 1):
+            return True
     while i >= 0 and (
         out[i].low in ("and", "or", ",", "to", "through", "(", ")") or len(out[i].low) <= 2
     ):
@@ -165,7 +222,24 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
     )
 
 
-def blocks(toks: list[Token]) -> list[tuple[int, int]]:
+def ends_citation(toks: list[Token], a: int, b: int) -> bool:
+    """Recognize a final citation such as 'Section 2(a)' or 'paragraph (3) above'."""
+    if b > a and toks[b - 1].low in ("above", "below", "hereof"):
+        b -= 1
+    end = b
+    while (
+        b - a >= 3
+        and toks[b - 1].text == ")"
+        and _SUBLABEL.fullmatch(toks[b - 2].text)
+        and toks[b - 3].text == "("
+    ):
+        b -= 3
+    if b > a and (_SUBLABEL.fullmatch(toks[b - 1].text) or _CLAUSE_NO.fullmatch(toks[b - 1].text)):
+        b -= 1
+    return a < b < end and toks[b - 1].low in _CITES | {"annex", "appendix"}
+
+
+def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
     """Split into sentences. A labelled list stays with the words that introduce it."""
     cuts = [0]
     open_list = False
@@ -175,13 +249,28 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
         p, t = toks[i - 1], toks[i]
         cut = False
         if "\n" in t.gap:
-            title = not listed and _is_title(toks, line, i)
+            title = (not listed and _is_title(toks, line, i)) or (
+                rules and not open_list and _numbered_rule(toks, line, i)
+            )
             line, listed = i, open_list and not title
             if title:
                 cuts.append(i)
                 open_list = bool(t.label)
                 continue
-        if ends_sentence(toks, i):
+        if (
+            rules
+            and p.low in ("p.m.", "a.m.")
+            and t.cap
+            and t.gap
+            and (
+                t.low in lx.SENTENCE_STARTERS
+                or (i + 1 < len(toks) and toks[i + 1].low in lx.MODALS)
+            )
+        ):
+            cut = True  # The full stop also belongs to the clock abbreviation.
+        elif rules and t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i):
+            cut = True
+        elif ends_sentence(toks, i):
             cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
         elif open_list and p.text != ":" and _outer(toks, cuts[-1], i):
             cut = True
@@ -200,6 +289,27 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
 
 
+def _failure_after_citation(toks: list[Token], a: int, i: int) -> bool:
+    """Find a lost stop in '... in Exhibit D Failure to file may result in ...'."""
+    if (
+        i - a < 5
+        or i + 4 >= len(toks)
+        or toks[i - 3].low not in lx.PREPOSITIONS
+        or toks[i - 2].low not in _CITES | {"appendix", "annex"}
+        or not (_SUBLABEL.fullmatch(toks[i - 1].text) or _CLAUSE_NO.fullmatch(toks[i - 1].text))
+        or toks[i + 1].low != "to"
+        or toks[i + 2].cap  # a heading such as "Failure to Pay"
+        or not any(t.low in lx.MODALS and t.text != "May" for t in toks[max(a, i - 48) : i - 3])
+    ):
+        return False
+    for k in range(i + 3, min(len(toks) - 1, i + 24)):
+        if toks[k].text in ".;:" or toks[k].label:
+            break
+        if toks[k].low in lx.MODALS and toks[k].text != "May":
+            return toks[k + 1].low in lx.EFFECTS | {"entitle"}
+    return False
+
+
 def _outer(toks: list[Token], a: int, i: int) -> bool:
     """Return whether the next clause starts at ``i``, after a list: "22.2 The Buyer", "D. The"."""
     t = toks[i]
@@ -214,6 +324,115 @@ def _outer(toks: list[Token], a: int, i: int) -> bool:
         (first is not None and first.isupper())
         or not any(q.label and q.label.isupper() for q in toks[a:i])
     )
+
+
+def _subclauses(toks: list[Token], start: int, end: int) -> int:
+    """Pass over the bracketed part of a clause number such as "1.2(b)(ii)"."""
+    end = min(end, start + 12)
+    while (
+        start + 2 < end
+        and toks[start].text == "("
+        and _SUBLABEL.fullmatch(toks[start + 1].text)
+        and toks[start + 2].text == ")"
+    ):
+        start += 3
+    return start
+
+
+def after_number(toks: list[Token], lo: int, end: int) -> int:
+    """Find the subject after "Section 1.2(a)" or "1. DELIVERY 1.1"."""
+    if lo >= end:
+        return lo
+    number = lo + (toks[lo].low in _CLAUSE_WORDS)
+    explicit = number > lo
+    k = lo
+    if number < end and toks[number].text[0].isdigit():
+        k = number + 1
+        if k < end and toks[k].text in ".:":
+            k += 1
+        # Some flattened contracts have lost every line break. Require
+        # both a short capitalised heading and its own subclause number.
+        for j in range(k, min(end, k + 11)):
+            token = toks[j]
+            if (
+                j > k
+                and token.text.startswith(toks[number].text + ".")
+                and _CLAUSE_NO.fullmatch(token.text)
+            ):
+                k = j + 1
+                explicit = True
+                break
+            if token.low in lx.MODALS or not (token.text.isupper() or token.low in _TITLE_LINKS):
+                break
+    elif toks[lo].text != "(" or "\n" not in toks[lo].gap:
+        return lo
+    first = _subclauses(toks, k, end)
+    return first if (explicit or first > k) and first < end and toks[first].cap else lo
+
+
+def _with_modal(toks: list[Token], start: int) -> bool:
+    """Check for an explicit subject and modal before a line or punctuation break."""
+    if (
+        start >= len(toks)
+        or not toks[start].cap
+        or "\n" in toks[start].gap
+        or toks[start].low in lx.MONTHS
+    ):
+        return False
+    for j in range(start + 1, min(start + 9, len(toks))):
+        word = toks[j]
+        if "\n" in word.gap or not word.word or word.text[0].isdigit():
+            break
+        if word.low in lx.MODALS or (
+            word.low == "need" and j + 1 < len(toks) and toks[j + 1].low == "not"
+        ):
+            return toks[j - 1].low not in lx.CONJ
+        if word.low in lx.SUBORDINATORS or not (
+            word.cap or word.low in lx.PERSON_NOUNS or word.low in _TITLE_LINKS
+        ):
+            break
+    return False
+
+
+def _numbered_rule(toks: list[Token], a: int, i: int) -> bool:
+    """Keep "DELIVERY" and a previous numbered duty out of "1.2 Orla shall ..."."""
+    if toks[i - 1].low in _CONTINUES:
+        return False
+    if toks[i].text == "(" and toks[a].text[0].isdigit() and i - a <= 18:
+        # "(1)" below a numbered title may have been read as a number in
+        # words, as in "thirty (30) days". Leave the latter together.
+        who = _subclauses(toks, i, len(toks))
+        return who > i and _with_modal(toks, who) and not any(t.low in lx.MODALS for t in toks[a:i])
+    number = i + (toks[i].low in _CLAUSE_WORDS)
+    if number + 1 >= len(toks) or not _CLAUSE_NO.fullmatch(toks[number].text):
+        return False
+    start = number + 1 + (toks[number + 1].text in (".", ")"))
+    start = _subclauses(toks, start, len(toks))
+    if (
+        start >= len(toks)
+        or not toks[start].cap
+        or toks[start].low in lx.MODALS
+        or "\n" in toks[start].gap
+    ):
+        return False
+    if (
+        i - a <= 10
+        and toks[a].cap
+        and toks[a].low not in lx.SUBORDINATORS | lx.PREPOSITIONS
+        and not any(t.low in lx.MODALS for t in toks[a:i])
+    ):
+        return all(t.cap or t.low in _TITLE_LINKS for t in toks[a:i]) or (
+            (toks[i].gap.count("\n") >= 2 or _with_modal(toks, start))
+            and all(t.word for t in toks[a:i])
+        )
+    # Require consecutive numbers and a fresh modal so a wrapped amount
+    # such as "1.2 percent" stays with its price.
+    earlier = a + (toks[a].low in _CLAUSE_WORDS)
+    if earlier >= i or not _CLAUSE_NO.fullmatch(toks[earlier].text):
+        return False
+    left, _, before = toks[earlier].text.rpartition(".")
+    right, _, now = toks[number].text.rpartition(".")
+    return left == right and int(now) == int(before) + 1 and _with_modal(toks, start)
 
 
 def _is_title(toks: list[Token], a: int, i: int) -> bool:
@@ -292,33 +511,54 @@ class Item:
     depth: int
 
 
+def _after_list(toks: list[Token], i: int, b: int) -> bool:
+    """Find an independent numbered duty after a complete list sentence."""
+    if "\n" not in toks[i].gap or i + 1 >= b or not ends_sentence(toks, i):
+        return False
+    who = i + 1
+    if toks[who].low in lx.PREPOSITIONS | lx.SUBORDINATORS:
+        for j in range(who + 1, min(b, who + 16)):
+            if toks[j].text == ",":
+                who = j + 1
+                break
+            if toks[j].label or toks[j].text in ".;:":
+                return False
+    if who < b and toks[who].low == "the" and not toks[who].cap:
+        who += 1
+    return who < b and _with_modal(toks, who)
+
+
 def items(toks: list[Token], a: int, b: int) -> list[Item]:
     """Labelled items in one block, nested by label style."""
     out: list[Item] = []
-    stack: list[tuple[str, int, str]] = []  # style, group, last label
+    stack: list[str] = []
+    active: dict[str, list[Item]] = defaultdict(list)
     groups = 0
     for i in range(a, b):
         lab = toks[i].label
         if not lab:
             continue
-        style = label_style(lab, next((s[2] for s in reversed(stack) if s[0] == "a"), None))
-        styles = [s[0] for s in stack]
+        letters = active["a"]
+        style = label_style(lab, toks[letters[-1].start].label if letters else None)
+        previous = active[style][-1] if active[style] else None
         first = lab.lower() in ("a", "i", "1") or lab.endswith(".1")
-        if style in styles and not (first and styles[-1] != style):
-            while stack[-1][0] != style:
-                stack.pop()
-            if first:
-                groups += 1
-                stack[-1] = (style, groups, lab)
-            else:
-                stack[-1] = (style, stack[-1][1], lab)
-        else:
+        depth = len(stack) + 1
+        if previous and (not first or stack[-1] == style):
+            depth = previous.depth
+        elif stack and not previous and _after_list(toks, i, b):
+            # "(b) return the goods. (2) The Seller shall pay" starts a new
+            # clause even when the earlier "(1)" is in a different sentence.
+            depth = 1
+        if previous is None or first:
             groups += 1
-            stack.append((style, groups, lab))
-        out.append(Item(i, b, stack[-1][1], len(stack)))
-    for k, it in enumerate(out):
-        for nx in out[k + 1 :]:
-            if nx.depth <= it.depth:
-                it.end = nx.start
-                break
+            group = groups
+        else:
+            group = previous.group
+        # The next label at this depth or higher closes each open item once.
+        while len(stack) >= depth:
+            active[stack.pop()].pop().end = i
+        item = Item(i, b, group, depth)
+        out.append(item)
+        stack.append(style)
+        active[style].append(item)
     return out

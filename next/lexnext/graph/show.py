@@ -101,6 +101,10 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
     if match.kind == "exemption" and match.amounts:
         verb = "has limited liability"  # it is bound, up to a sum
     yield f"- **{plain(who)}** {verb}: {_cite(match.quote)}"
+    if match.matched_action:
+        yield f"  - Matched action: {_cite(match.matched_action)}"
+    for row in match.matched_instalments:
+        yield f"  - Matching instalment: {_cite(row)}"
     for title, quotes in (
         ("Time", match.deadlines),
         ("Amount", match.amounts),

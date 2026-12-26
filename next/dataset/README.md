@@ -18,6 +18,8 @@
 
 ```bash
 python -m next.dataset check                      # every quote and link is sound
+python -m next.dataset check --split dev          # only the development contracts
+python -m next.dataset finish --split dev --dry-run  # preview the rebuild without writing
 python -m next.dataset review uk-c2c-extension-notice page.html   # check labels by hand
 python -m next.dataset scoreboard set.jsonl       # flat spans, in the scoreboard's format
 ```
@@ -30,6 +32,20 @@ Run these from the repository root with Python 3.12 or later. Nothing needs inst
 - `disputed` gives the reason when the third check or the audit questioned a record.
 - `mentions` and `uses` are found by matching words, not by reading.
 - `compare.py` scores a program's output against these files, links included.
+
+### Recover an interrupted batch
+
+Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to check a batch of drafts. The checker uses the contract id before the first dot in each filename. It continues after a missing or malformed file, so one run can identify problems in several contracts. Correct invalid quotes against the numbered text, keep one copy of each JSON key and leave a blank amount's value out. Use `0` only for a printed zero.
+
+Use `python -m next.dataset check-draft --impact /path/to/<id>.candidate.json` to compare a proposed draft with the current labels without copying anything into `passes/`. It lists changed fields by record id, new or removed records and changes to linked claims. It also flags approvals that would no longer match and disputes that would lose their record. Keep ids stable for a meaningful comparison. The command never writes files, applies a correction or counts as a review.
+
+If a quote starts in a different unit, the checker lists up to four exact starts to inspect, looking at the neighbouring units first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
+
+Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
+
+The preview lists checks that would be lost and warns when a previously reviewed contract has no submissions. Recover missing downloads before rebuilding. A dispute must include its reason in `why`. The rebuild lists historical disputes whose ids are no longer in the final draft. Check for a typo or a deliberately removed record. The original check file stays intact. Restore a lost `passes/<id>.check.json` before removing existing disputes. To record that all disputes have been resolved, retain the check file and set its `disputed` field to `{}`. The AI rebuild cannot replace entirely human labels.
+
+The rebuild checks the entire selected batch before the first write. Each file is replaced individually. If a write is interrupted, run the preview again to see which files remain, then rerun the rebuild. `check` reports a missing finished file even when the rest of the selection is complete.
 
 ## How the labels were made
 
@@ -74,13 +90,35 @@ The one outside check is CUAD, whose labels were made by people under lawyers' s
 
 ## Have a person check it
 
-**In a few minutes:** `python -m next.dataset quick page.html` makes a page for a phone. It shows 20 of the most doubtful labels, then 20 picked at random, each in plain words beside the contract's text. Only the random ones say how good the rest of the set is, and 20 gives a rough idea at best. Add `--first next/dataset/quick.txt` to start with labels whose answer settles many others like them. Save the answers as `reviews/quick.<name>.json` and run `finish`.
+**In a few minutes:** `python -m next.dataset quick page.html` makes a page for a phone. It shows 20 of the most doubtful labels, then 20 picked at random, each in plain words beside the contract's text. Only the random ones say how good the rest of the set is, and 20 gives a rough idea at best. Add `--first next/dataset/quick.txt` to start with labels whose answer settles many others like them. Save the downloaded `quick.<name>.<page>.json` in `reviews/` and run `finish`.
+
+To keep the test contracts out of a review, use `--split dev`. The following command shows only the named development questions. Leave out `--random 0` to include a random sample from the same split.
+
+```bash
+python -m next.dataset quick page.html --split dev --first next/dataset/quick.txt --random 0
+```
+
+**To review outstanding disputes**, run `python -m next.dataset quick disputes.html --split dev --disputed`. This groups unchecked disputes by contract in the order they appear in the text. The reason for a dispute is hidden until you expand it. Add `--random 20` for a separate sample of 20 other unchecked labels. The disputes are a targeted selection and cannot tell you the error rate of the whole dataset.
+
+Add `--context` to include **Read full contract** on each card. It opens the entire text at the same highlighted words. This puts a copy of each selected contract in the HTML file. Without this option the page contains only excerpts.
 
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
+Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
+
+To switch devices, take the original HTML page and your latest JSON download with you. Open the blank page, select **Resume** or **Resume from file** and choose the JSON. Quick checks continue at the next unanswered card. A file for a different edition leaves the page unchanged. Older downloads without a page revision can still go to `finish` for checks against individual labels.
+
+Quick downloads include a short page identifier so that different batches have distinct file names. Keep the `quick.` prefix. If downloads overlap, the tally counts each person once per version of a label. Conflicting answers count as unsure. If a person also saw the label in a targeted check, their answer goes in the targeted group.
+
+When the contract or question changes, old answers may no longer apply. Export your answers from the original page before replacing it. On the whole-contract page, select a label to highlight its wording in the contract. Changing the layer clears the selection.
+
 A contract becomes `ai+human` only when named people have marked every record right and one of them has confirmed reading it all with nothing missed. If a record changes afterwards, it needs checking again. `OPEN_QUESTIONS.md` lists the labels most worth a lawyer's time.
 
-To correct a label, edit `passes/<id>.final.json` and run `finish`.
+Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks from these files. A wrong or unsure answer leaves the record open even if someone else approved it. A change to a linked claim can reopen related records. After changing the set of labels, ask a reader to confirm again that nothing is missing.
+
+For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
+
+To correct a label, edit `passes/<id>.final.json`, preview the changes with `finish --dry-run` and run `finish`.
 
 ## Sources and terms
 

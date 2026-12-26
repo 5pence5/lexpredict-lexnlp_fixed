@@ -10,12 +10,15 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
+from typing import Literal
 
 from . import lexicon as lx
 from .model import NormKind
 from .people import is_adverb
+from .phrases import cue_at
 from .records import Trigger
 from .subjects import SubjectReader
+from .times import NUMBERS
 from .tokens import ends_sentence, label_style
 
 PROMISES = lx.word_set("""
@@ -36,10 +39,52 @@ OPENERS = lx.word_set("""
     within on at by before after from if during upon when where in as throughout promptly
 """)
 """Words that can stand before the "to" of a promise: "Within two months to send a plan"."""
+CONTROL_VERBS = lx.word_set("""
+    allow permit authorize authorise require direct instruct cause enable invite compel
+    ask request encourage appoint order
+""")
+"""In "allow the Buyer to inspect and to copy", the Buyer does both."""
+JOINS = ("and", "or", "but")
+SEPARATORS = (*JOINS, ",", ";")
 REACH = 400
 """How many words after its last item a list may still go on."""
 MISFITS = 2
 """How many items in a row may be something else before the list counts as over."""
+
+_DUTIES = lx.word_set("responsibilities duties obligations tasks")
+_DUTY_DESCRIPTORS = NUMBERS | lx.word_set(
+    "the these following specific additional other main key only all each of such"
+)
+_PERFORM = lx.word_set("perform discharge undertake meet fulfill fulfil assume accept")
+
+
+def _assignment(force: str, between: list[str]) -> Literal["heading", "action"] | None:
+    """Distinguish having or performing duties from passing them on or being released."""
+    stop = len(between) - 1
+    if stop >= 2 and between[stop - 1] == "and" and between[stop - 2] in _DUTIES:
+        stop -= 2  # "duties and responsibilities"
+    while stop and (between[stop - 1] in _DUTY_DESCRIPTORS or between[stop - 1].isdecimal()):
+        stop -= 1
+    verbs = [w for w in between[:stop] if w != "also"]
+    if force in ("has", "have"):
+        if not verbs or verbs in (["assumed"], ["accepted"], ["undertaken"]):
+            return "heading"
+        if verbs[:1] != ["to"]:
+            return None
+        verbs = verbs[1:]
+    elif verbs in (["have"], ["be", "responsible", "for"]):
+        return "heading"
+    elif verbs[:3] in (["be", "required", "to"], ["be", "obliged", "to"]):
+        verbs = verbs[3:]
+    if verbs[:1] in (["not"], ["never"]):
+        verbs = verbs[1:]  # "shall not perform", unlike "shall not have"
+    if (
+        verbs in (["carry", "out"], ["take", "on"])
+        or (len(verbs) == 1 and verbs[0] in _PERFORM)
+        or (len(verbs) >= 3 and verbs[-2] == "and" and verbs[-1] in _PERFORM)
+    ):
+        return "action"
+    return None
 
 
 @dataclass(slots=True)
@@ -53,6 +98,25 @@ class Lead:
     other: tuple[int, int] | None
     first: int
     """Where the first item starts."""
+    heading: bool = False
+    """A bare heading, such as 'must have these duties', adds no separate action."""
+
+
+@dataclass(slots=True)
+class Action:
+    """One joined action, with the words that modify just this infinitive."""
+
+    verb: int
+    end: int
+    negative: bool
+    negative_words: tuple[int, int] | None = None
+    mid: tuple[tuple[int, int], ...] = ()
+    act: int | None = None
+
+    @property
+    def start(self) -> int:
+        """Include 'be' before a passive verb."""
+        return self.act if self.act is not None else self.verb
 
 
 @dataclass(slots=True)
@@ -60,11 +124,7 @@ class Entry:
     """One duty from a list."""
 
     lead: Lead
-    negative: bool
-    verb: int
-    act: int
-    end: int
-    fronted: tuple[int, int] | None
+    action: Action
     label: str | None
 
 
@@ -134,10 +194,18 @@ class ListReader(SubjectReader):
         label, misfits = None, 0
         seen = k
         while k < len(toks) and k - last < REACH:
-            if any(toks[j].text == ":" and self._lead(j) for j in range(seen, k)):
+            if any(toks[j].text == ":" and self._new_list(j) for j in range(seen, k)):
                 return  # another list has begun
             seen = k
             mark = self._mark(k)
+            if style is not None and mark and "\n" in toks[k].gap:
+                if label and "." in label and label[0].isdigit() and mark[0].isdigit():
+                    # A new section's 5.1 does not continue a list of 4.1, 4.2, ...
+                    parent = label.rpartition(".")[0]
+                    if "." in mark and not mark.startswith(parent + "."):
+                        return
+                elif not marked and mark.isdigit() and self._low(k + 1) == ".":
+                    return  # an unnumbered list followed by "12. Interest"
             if (mark is None) if marked else not (k == lead.first or "\n" in toks[k].gap):
                 k += 1
                 continue
@@ -159,31 +227,118 @@ class ListReader(SubjectReader):
                 k += 1
                 continue
             style, label, last, misfits = this, mark, k, 0
-            k = max(entry.end, k + 1)
-            yield from self._parts_of(entry)
+            k = max(entry.action.end, k + 1)
+            for part in self._actions(entry.action, listed=True):
+                yield Entry(lead, part, mark)
 
-    def _parts_of(self, entry: Entry) -> Iterator[Entry]:
-        """Split "To keep the land tidy and not to burn waste" into its duties."""
-        end = entry.end
-        for j in range(entry.verb + 1, end - 2):
-            if self._low(j) not in ("and", "or", ";", ","):
+    def _actions(self, current: Action, *, listed: bool) -> Iterator[Action]:
+        """Keep the opening and any intervening modifiers with their own action."""
+        end = current.end
+        for j in range(current.verb + 1, end - 2):
+            if j <= current.verb:
                 continue
-            neg = self._low(j + 1) == "not"
-            to = j + 1 + neg
-            if self._low(to) != "to" or (not neg and self._low(to + 1) not in lx.ACTION_VERBS):
+            word = self._low(j)
+            if word == "to" and (not listed or self._low(current.verb) in CONTROL_VERBS):
+                before = j - 1 - (self._low(j - 1) in ("not", "never"))
+                after = j + 1 + (self._low(j + 1) in ("not", "never"))
+                if self._low(before) not in SEPARATORS and self._low(after) in lx.ACTION_VERBS:
+                    break  # "allow the Seller to inspect and to copy"
+            if word not in SEPARATORS:
                 continue
-            yield replace(entry, end=j)
-            entry = replace(entry, negative=neg, verb=to + 1, act=to + 1, end=end, fronted=None)
-        yield entry
+            another = self._another_action(j, end)
+            if another is None:
+                continue
+            if word == "or" and not another.negative:
+                continue  # "pay or to give security" does not require both.
+            if word in (",", ";") and not another.negative:
+                closing = self._series_end(j, end)
+                if not listed and not closing:
+                    continue  # A comma and "to" alone can introduce the purpose of an action.
+                if closing == "or":
+                    continue  # "not to sell, to lease, or to assign"
+            yield replace(current, end=j)
+            current = another
+        yield current
+
+    def _another_action(self, join: int, b: int) -> Action | None:
+        """Read a second infinitive without borrowing its modifiers for the first."""
+        k = join + 1
+        mid: list[tuple[int, int]] = []
+        if self._low(join) in JOINS and self._low(k) != "to":
+            k = self._before_infinitive(k, b, mid)
+        before = self._low(k) in ("not", "never")
+        to = k + before
+        if to + 1 >= b or self._low(to) != "to":
+            return None
+        limit = min(b, to + 40)
+        verb, after = self._modifiers(to + 1, limit, mid)
+        if verb >= limit or not self.toks[verb].word:
+            return None
+        token = self.toks[verb]
+        negative = bool(before or after)
+        if token.cap and not self.toks[to].cap and not token.text.isupper():
+            return None  # "to Finance and not to Support"
+        if token.low not in lx.ACTION_VERBS:
+            if not negative or token.low in NO_VERBS | {"be", "exceed"}:
+                return None
+            if token.low in lx.THING_NOUNS or self.people.noun(verb) or token.low.endswith("s"):
+                return None  # "to the Bank and not to creditors"
+        words = (k, after or to + 1) if negative else None
+        return Action(verb, b, negative, words, tuple(mid))
+
+    def _before_infinitive(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Pass over 'and, if asked, to' or 'and within 30 days to'."""
+        first = k + (self._low(k) == ",")
+        if first >= b or not (hit := cue_at(self.toks, first, b)):
+            return k
+        limit = min(b, first + 40)
+        for j in range(hit[2], limit):
+            if self.toks[j].label or self.toks[j].text in ".;:":
+                break
+            if hit[1] == "timing":
+                if self._low(j) in JOINS:
+                    break  # "and at all times secure and to pay" ends at "secure".
+                if self._low(j + (self._low(j) in ("not", "never"))) == "to":
+                    mid.append((first, j))
+                    return j
+            if self._comma(j):
+                if self._low(j + 1) in ("to", "not", "never"):
+                    mid.append((first, j))
+                    return j + 1
+                break
+        return k
+
+    def _series_end(self, separator: int, end: int) -> str | None:
+        """Find the final conjunction in "to pay, to insure, and to notify"."""
+        mark = self._low(separator)
+        for j in range(separator + 1, min(end, separator + 60)):
+            tok = self.toks[j]
+            if tok.label or tok.text in ".:" or (tok.text == ";" and mark != ";"):
+                break
+            if tok.low in JOINS and (mark == "," or self._low(j - 1) in (",", ";")):
+                final = self._another_action(j, end)
+                if final:
+                    return tok.low
+        return None
+
+    def _promise_goes_on(self, separator: int, end: int) -> bool:
+        """Continue past a semicolon only for a series of joined infinitives."""
+        joined = self._low(separator + 1) in JOINS
+        next_act = self._another_action(separator + joined, end)
+        return bool(next_act and (joined or next_act.negative or self._series_end(separator, end)))
 
     def _opens(self, k: int, lead: Lead) -> bool:
         """Return whether another list opens on this line."""
         for j in range(k, min(k + 25, len(self.toks))):
             if j > k and (self._mark(j) or "\n" in self.toks[j].gap):
                 return False
-            if self.toks[j].text == ":" and j > lead.first and self._lead(j):
+            if self.toks[j].text == ":" and j > lead.first and self._new_list(j):
                 return True
         return False
+
+    def _new_list(self, colon: int) -> bool:
+        """End the previous actor's list even when the next actor is unclear."""
+        return self._duties(colon) or self._lead(colon) is not None
 
     def _entry(self, lead: Lead, k: int, mark: str | None) -> Entry | None:
         toks = self.toks
@@ -192,37 +347,45 @@ class ListReader(SubjectReader):
             first += 1 + (toks[k].label is None and self._low(k + 1) == ".")
         if lead.promise:
             first = self._after_heading(first)
-        neg = self._low(first) == "not"
-        to = self._item_verb(first + neg, neg)
-        bare = to is None
-        if to is None:
-            start = first + neg
-            while start < len(toks) - 1 and is_adverb(toks[start]):
-                start += 1
-            word = self._low(start)
-            known = word in lx.ACTION_VERBS
-            if self._duties(lead.trigger[1]):
-                known = known or word.endswith("ing")
-            elif not lead.promise and (mark or k == lead.first) and start < len(toks):
-                known = known or (toks[start].word and toks[start].low not in NO_VERBS)
-            if not known or (lead.promise and neg):
-                return None
-            if self._low(start + 1) in lx.MODALS | {"of", ":", "."}:
-                return None  # "Notice of ...", "Use: ..."
-            to = start - 1
-        verb = self._skip(to + 1, len(toks), [])
-        if verb >= len(toks) or not toks[verb].word:
+        if first >= len(toks):
             return None
-        end = verb + 1
+        end = first + 1
         while end < len(toks) and not (
             self._mark(end) or ends_sentence(toks, end) or "\n" in toks[end].gap[1:]
         ):
             end += 1
+        prefix = self._low(first) in ("not", "never")
+        to = self._item_verb(first + prefix, prefix)
+        mid: list[tuple[int, int]] = []
+        if to is not None and to < end:
+            verb, neg = self._list_action(to, end, mid)
+            neg = neg or prefix
+        else:
+            verb, neg = self._list_action(first, end, mid)
+            word = self._low(verb)
+            known = word in lx.ACTION_VERBS
+            if self._duties(lead.trigger[1]):
+                known = known or word.endswith("ing")
+            elif not lead.promise and (mark or k == lead.first) and verb < end and not mid:
+                known = known or (toks[verb].word and word not in NO_VERBS)
+            if not known:
+                return None
+            if self._low(verb + 1) in lx.MODALS | {"of", ":"}:
+                return None  # "Notice of ...", "Use: ..."
+            if self._low(verb + 1) == "." and (
+                mark is None
+                or toks[verb].cap
+                or word not in lx.ACTION_VERBS
+                or self._low(k - 1) == "or"
+            ):
+                return None  # "3. report." is an action. "3. Reports." can be a heading.
+        if verb >= end or not toks[verb].word:
+            return None
         act = verb
         if self._low(verb) == "be" and verb + 1 < end:
             verb += 1
-        early = (first + neg, to) if not bare and to > first + neg else None
-        return Entry(lead, neg, verb, act, end, early, mark)
+        early = ((first, act),) if mid or (to is not None and first + prefix < to < end) else ()
+        return Entry(lead, Action(verb, end, neg, mid=early, act=act), mark)
 
     def _after_heading(self, k: int) -> int:
         """Pass over an item's heading, as in "Dealings: not to assign" or "Rent" on its line."""
@@ -233,7 +396,7 @@ class ListReader(SubjectReader):
             colon = toks[j].text == ":"
             if colon or "\n" in toks[j].gap:
                 at = j + colon
-                to = at + (self._low(at) == "not")
+                to = at + (self._low(at) in ("not", "never"))
                 return at if self._low(to) == "to" else k
             if not toks[j].word:
                 break
@@ -245,14 +408,14 @@ class ListReader(SubjectReader):
         if k >= len(self.toks):
             return None
         k = self._after_heading(k)
-        neg = self._low(k) == "not"
+        neg = self._low(k) in ("not", "never")
         k += neg
         if self._low(k) != "to" or self._low(k + 1) != ":":
             return None
         first = k + 2
         if first >= len(self.toks) or self._mark(first) is None:
             return None
-        kind: NormKind = "prohibition" if neg else "obligation"
+        kind: NormKind = "prohibition" if neg else lead.kind
         return replace(lead, kind=kind, promise=False, first=first)
 
     def _mark(self, k: int) -> str | None:
@@ -287,21 +450,29 @@ class ListReader(SubjectReader):
             ):
                 break
             if low in ("has", "have") and self._duties(colon):
+                before = self._low(i - 1 - (self._low(i - 1) == "also"))
+                if low == "have" and before in ("will", "shall", "must"):
+                    continue  # "Orla will have the following duties" starts at "will".
+                if before in lx.MODALS | {"not", "never", "could", "might", "would", "to"}:
+                    return None
                 break
         else:
             return None
         promise = low in PROMISES
         between = [self._low(j) for j in range(i + 1, colon)]
-        negative = "not" in between
+        negative = "not" in between or "never" in between
+        assignment = _assignment(low, between) if self._duties(colon) else "action"
+        if assignment is None:
+            return None
         if any(w in lx.MODALS or w == "that" for w in between):
             return None
         if promise:
-            if not (between[:1] == ["with"] or between in ([], ["to"], ["not", "to"])) and (
-                "follows" not in between
-            ):
+            if not (
+                between[:1] == ["with"] or between in ([], ["to"], ["not", "to"], ["never", "to"])
+            ) and ("follows" not in between):
                 return None
         elif low != "free" and not (
-            between in ([], ["not"], ["also"])
+            between in ([], ["not"], ["never"], ["also"])
             or between[:1] == [","]
             or self._duties(colon)
             or self._only_when(i + 1, colon)
@@ -315,16 +486,18 @@ class ListReader(SubjectReader):
         k = list_at + 1
         while k < len(toks) and not toks[k].word and self._mark(k) is None:
             k += 1
-        if k < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1 : k + 2][0].gap:
+        if k + 1 < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1].gap:
             k += 1  # "agree to: -" and then the first line
         actor = self._who(i)
+        if actor and self._duties(colon) and self._neg(actor[0]):
+            return None
         if actor is None and not (promise and toks[i].cap and "\n" in toks[i].gap):
             return None
         other = None
         if between[:1] == ["with"]:
             stop = self.people.full_phrase(i + 2, colon)
             other = (i + 2, stop) if stop else None
-        return Lead((i, colon), kind, promise, actor, other, k)
+        return Lead((i, colon), kind, promise, actor, other, k, heading=assignment == "heading")
 
     def _only_when(self, a: int, colon: int) -> bool:
         """Return whether only a time stands before the colon: "will within seven days of it:"."""
@@ -336,7 +509,7 @@ class ListReader(SubjectReader):
 
     def _duties(self, colon: int) -> bool:
         """Return whether the lead-in ends "the following responsibilities:"."""
-        return self._low(colon - 1) in ("responsibilities", "duties", "obligations", "tasks")
+        return self._low(colon - 1) in _DUTIES
 
     def _who(self, i: int) -> tuple[int, int] | None:
         """Return the actor that ends right before the words of force at ``i``."""
@@ -344,10 +517,20 @@ class ListReader(SubjectReader):
         e = i
         while e > 0 and (toks[e - 1].low in PROMISES | {"and", "also"} or is_adverb(toks[e - 1])):
             e -= 1
-        for s in range(max(0, e - 8), e):
+        lo = max(0, e - 8)
+        if (actor := self._paragraph_actor(lo, e)) is not None:
+            return actor, e
+        for s in range(lo, e):
             if s and toks[s - 1].low == "the" and not toks[s].gap.count("\n"):
                 continue
             if self.people.full_phrase(s, e) == e:
+                return s, e
+            if (
+                (not s or (toks[s].gap.count("\n") >= 2 and toks[s - 1].text == "."))
+                and "\n" not in toks[e].gap
+                and toks[s].text[0].isalpha()
+                and self._named_actor(s, e)
+            ):
                 return s, e
         if self._low(e - 1) == ")" and self._low(e - 2) == "name":  # "(Supplier name) agrees to:"
             return next(
@@ -372,4 +555,5 @@ class ListReader(SubjectReader):
 def trigger_of(entry: Entry, kind: NormKind) -> Trigger:
     """Return the trigger for one item: the verb of force in the lead-in."""
     a = entry.lead.trigger[0]
-    return Trigger(a, a + 1, kind, entry.verb, "far-list")
+    start, end = entry.action.negative_words or (a, a + 1)
+    return Trigger(start, end, kind, entry.action.verb, "far-list")

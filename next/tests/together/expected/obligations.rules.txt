@@ -1,4 +1,4 @@
-version 1.9.0
+version 1.11.0
 ## amendment-one-line
 1:407 obligation 'Licensee shall pay Licensor a royalty of the higher of  ... es and (b) €15,000 per quarter' {"actor": "Licensee", "label": null, "parties": [], "parties_named": null, "trigger": "shall", "type": "obligation.norm", "verb": "pay"}
     actor='Licensee'
@@ -16,7 +16,9 @@ version 1.9.0
     actor='Licensor'
     subject='Licensor'
     trigger='shall be entitled to'
-    action="inspect Licensee's records twice a year on ten days' notice"
+    action="inspect Licensee's records"
+    timing='twice a year'
+    timing="on ten days' notice"
 1:814 prohibition 'Licensee shall not charge for an audit' {"actor": "Licensee", "label": null, "parties": [], "parties_named": null, "trigger": "shall not", "type": "obligation.norm", "verb": "charge"}
     actor='Licensee'
     subject='Licensee'
@@ -134,7 +136,8 @@ version 1.9.0
     actor='Either party'
     subject='Either party'
     trigger='may'
-    action="terminate this Agreement by giving at least 90 days' written notice"
+    action='terminate this Agreement'
+    timing="by giving at least 90 days' written notice"
 50:5 permission 'The Customer may terminate immediately if the Supplier  ... reach within 14 days of notice' {"actor": "The Customer", "label": null, "parties": [], "parties_named": null, "trigger": "may", "type": "obligation.norm", "verb": "terminate"}
     actor='The Customer'
     subject='The Customer'
@@ -155,7 +158,8 @@ version 1.9.0
     actor='Buyer'
     subject='Buyer'
     trigger='shall'
-    action='submit purchase orders at least forty- five (45) days before the requested delivery date'
+    action='submit purchase orders'
+    timing='at least forty- five (45) days before the requested delivery date'
 21:52 obligation 'Seller must accept or reject each order within three (3) business days after receipt' {"actor": "Seller", "label": null, "parties": [], "parties_named": null, "trigger": "must", "type": "obligation.norm", "verb": "accept"}
     actor='Seller'
     subject='Seller'
@@ -173,12 +177,13 @@ version 1.9.0
     trigger='shall be entitled to'
     action='a credit of 1.5% of the price of the late Products for  ...  delay, up to a maximum of 10%'
     condition='If Seller fails to deliver on time'
+    timing='for each week of delay'
 32:65 permission 'Seller may increase the price once per calendar year by ... ge in the Consumer Price Index' {"actor": "Seller", "label": null, "parties": [], "parties_named": null, "trigger": "may", "type": "obligation.norm", "verb": "increase"}
     actor='Seller'
     subject='Seller'
     trigger='may'
-    action='increase the price'
-    timing='once per calendar year by no more than the lesser of (i ... ge in the Consumer Price Index'
+    action='increase the price once per calendar year by no more th ... ge in the Consumer Price Index'
+    timing='once per calendar year'
 36:37 obligation 'Buyer agrees to purchase not less than $1.2 million of  ... onths after the Effective Date' {"actor": "Buyer", "label": null, "parties": [], "parties_named": null, "trigger": "agrees to", "type": "obligation.norm", "verb": "purchase"}
     actor='Buyer'
     subject='Buyer'

@@ -14,11 +14,12 @@ say what counts as a breach.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
+from . import breach_refs, breach_reports, duty_terms, indemnities, late_payments
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -39,6 +40,89 @@ _PART: Final = (
     r"(?:obligations?|dut(?:y|ies)|terms?|provisions?|covenants?|conditions?|agreements?"
     r"|undertakings?|promises?|requirements?|responsibilities|commitments?|stipulations?)"
 )
+_NAME: Final = r"[\w'\u2019-]+(?:\s+[\w'\u2019-]+){0,5}?"
+_IF: Final = (
+    r"\b(?:if|where|when|in\s+the\s+event\s+that)\s+"
+    rf"(?:(?:{_NAME}\s+(?:determines?|finds?|considers?|decides?)"
+    r"|it\s+(?:appears|is\s+(?:established|determined|clear))"
+    r"|there\s+is\s+(?:reasonable\s+)?evidence)\s+that\s+)?"
+)
+_OF_THIS: Final = rf"\s+(?:of|in|under|contained\s+in)\s+this\s+{_CONTRACT}"
+_ALL_TERMS: Final = (
+    r"(?:any\s+(?:of\s+)?(?:(?:the|its|their)\s+)?|(?:its|their|the|an?|every|each|all)\s+)"
+    rf"(?:(?:material|substantial)\s+)?{_PART}(?:\s+(?:or|and)\s+{_PART})?{_OF_THIS}"
+)
+# These named parties can come before or after the default. Require a complete
+# condition to avoid reading 'the terms ... relating to X' as every obligation.
+_TERMS: Final = re.compile(
+    rf"{_IF}(?:(?P<actor>{_NAME})\s+(?:(?:has|have)\s+)?"
+    r"(?:(?:fail(?:s|ed)?\s+to|(?:does|do)\s+not)\s+"
+    r"(?:perform|fulfill?|observe|comply\s+with|carry\s+out)"
+    r"|not\s+(?:performed|fulfilled|complied\s+with|observed)|breach(?:es|ed)?"
+    r"|(?:is|are)\s+(?:materially\s+)?in\s+(?:material\s+)?breach\s+of)"
+    rf"\s+{_ALL_TERMS}"
+    rf"|{_ALL_TERMS}\s+(?:is|are)\s+not\s+(?:being\s+)?"
+    rf"(?:performed|fulfilled|observed|complied\s+with)\s+by\s+(?P<by>{_NAME})"
+    r"|default\s+(?:(?:shall|will)\s+(?:at\s+any\s+time\s+)?be|is)\s+made\s+by\s+"
+    rf"(?P<debtor>{_NAME})\s+in\s+the\s+(?:performance|observance)\s+of\s+{_ALL_TERMS})"
+    r"(?=\s*[,.;]|\s+or\s+if\b|\s*$)",
+    re.I,
+)
+_RELATIVE_ACTOR: Final = re.compile(
+    r"(?:(?:the\s+)?(?:other|either|any|each|a)\s+party|it|we|you|they|he|she|I)", re.I
+)
+OTHER_PARTY: Final = re.compile(r"the\s+other(?:\s+part(?:y|ies))?", re.I)
+_THIRD_PARTY: Final = re.compile(
+    r"(?:[\w-]+['\u2019]s?|its|their|your|our|an?)\s+(?:authori[sz]ed\s+)?"
+    r"(?:employees?|agents?|representatives?|staff|personnel|customers?|affiliates?"
+    r"|(?:sub-?)?contractors?)",
+    re.I,
+)
+_AFTER_DEFAULT: Final = re.compile(
+    rf"(?:\s+of\s+{_THIS})?\s*,\s*(?:then\s+)?(?P<holder>{_NAME})\s+"
+    r"(?:may|shall|will|can|is\s+entitled\s+to)\b",
+    re.I,
+)
+_SPEAKER: Final = re.compile(
+    rf"\b(?P<actor>you|we|your|our|{OTHER_PARTY.pattern}|{_THIRD_PARTY.pattern})\s+"
+    r"(?:commit(?:s|ted)?\s+(?:(?:a|any)\s+)?)?"
+    r"(?:(?:have|has|had|is|are|was|were|in|any|material(?:ly)?|serious(?:ly)?|substantial(?:ly)?"
+    r"|still|also|otherwise)\s+){0,4}"
+    r"(?P<fault>breach(?:es|ed|ing)?|default(?:s|ed)?|violat(?:es?|ed|ion)|fail(?:s|ed|ure)?"
+    r"|refus(?:es?|ed|al)|(?:has|have|does|do|did)\s+not)\b",
+    re.I,
+)
+_BY_SPEAKER: Final = re.compile(
+    r"\b(?P<fault>breach(?:ed)?|default|violation)"
+    rf"(?:\s+of\s+(?:this|the)\s+{_CONTRACT})?\s+by\s+"
+    rf"(?P<actor>us|you|{_THIRD_PARTY.pattern}|{OTHER_PARTY.pattern})\b",
+    re.I,
+)
+_ELSEWHERE: Final = re.compile(
+    rf"\b(?:{_PART}|breach(?:es)?|default)\s+(?:of|under|in|contained\s+in)\s+"
+    rf"(?:(?:an?|another|(?:the|any)\s+(?:other|previous|prior|separate))"
+    rf"\s+(?:(?!(?:this|of|under|and|or)\b)[\w-]+\s+){{0,3}}?{_CONTRACT}"
+    rf"|the\s+{_CONTRACT}\s+(?:dated|between|with)"
+    r"|the\s+(?:subcontract|sublease))\b",
+    re.I,
+)
+_LOCAL_CONTRACT: Final = re.compile(rf"\bthis\s+{_CONTRACT}\b", re.I)
+_ADJECTIVE: Final = (
+    rf"(?!(?:{_PART}|the|an?|any|every|some|other|all|each|of|to|under|and|or|its|their|our|your"
+    r"|his|her|that|such|this|own|material|substantial|serious|fundamental|contractual|remaining"
+    r"|respective|applicable)\b)"
+    r"[\w-]+"
+)
+_QUALIFIED: Final = re.compile(
+    r"\b(?:an?|the|any|each|all|every|its|their|our|your|his|her|other|material)\s+"
+    rf"(?:{_ADJECTIVE}\s+){{1,3}}{_PART}\b"
+    rf"|\b{_PART}(?:{_OF_THIS})?\s+"
+    r"(?:relat(?:ed|ing)\s+to|(?:in|with)\s+respect\s+(?:of|to)|regarding|concerning|governing)\b"
+    rf"|\b(?:{_PART}|breach(?:es)?|default)\s+(?:of|under|in)\s+"
+    r"(?:(?!(?:this|of|under|and|or)\b)\w+\s+){0,5}?"
+    r"(?:act|statute|law|legislation|regulation)s?\b",
+    re.I,
+)
 _OF_IT: Final = (
     r"(?:(?:in|of|under|with|to|by|contained\s+in|set\s+(?:forth|out)\s+in|imposed\s+by"
     rf"|pursuant\s+to)\s+)?{_THIS}"
@@ -57,7 +141,8 @@ _WHOLE: Final = (
     rf"(?:\s*(?:,|or|and|,\s*or|,\s*and)\s*(?:\w+\s+){{0,2}}?"
     rf"(?:{_PART}|representations?|warrant(?:y|ies)))*)"
     rf"(?:\s+(?:to\s+be\s+performed\s+)?{_OF_IT}"
-    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|\(|[.;]|$))))"
+    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|except|excluding|other\s+than|save"
+    r"|\(|[.;]|$))))"
 )
 _X: Final = re.I | re.X
 _BREACH: Final = re.compile(
@@ -96,6 +181,7 @@ _BREACH: Final = re.compile(
       | {_THIS}[^.;]{{0,60}}?\b(?:is|has\s+been|have\s+been|are)\s+(?:\w+\s+)?
           (?:breached|violated|broken)
       | events?\s+of\s+default
+      | {breach_refs.ALL_PROVISIONS.pattern}
     )""",
     _X,
 )
@@ -112,6 +198,17 @@ GIVES_REMEDY: Final = re.compile(
       |assume\s+the\s+liabilit(?:y|ies)|shall\s+promptly\s+pay
       |default\s+interest|permitted\s+to|responsible\s+for)\b""",
     _X,
+)
+_DEFINES: Final = re.compile(
+    r"\b(?:is|are|(?:will|shall)\s+be)\s+(?:in\s+default|an?\s+event\s+of\s+default)"
+    r"(?:\s+under\s+(?:this|the)\s+(?:\w+\s+){0,2}\w+)?\s+(?:if|when)\b",
+    re.I,
+)
+_CRITERIA: Final = re.compile(r"\s+(?:if|when)\b", re.I)
+_ADDITIONAL_GRANT: Final = re.compile(
+    r"\b(?:shall|must|will|may|can)\s+(?:(?:then|immediately|also|promptly)\s+){0,2}"
+    r"(?:pay|charge|claim|collect|notify|provide|return|deliver|assemble|cure)\b",
+    re.I,
 )
 # What stands before a breach that has not happened, or that is only told of.
 _NOT_ONE: Final = re.compile(
@@ -204,7 +301,7 @@ _ANY_SUM: Final = re.compile(
     _X,
 )
 _INTEREST: Final = re.compile(
-    r"""\b(?:(?:bears?|accrues?|charge[ds]?|pay|paid|payable|incur|subject\s+to|together\s+with|add|plus
+    r"""\b(?:(?:bears?|accrues?|charge[ds]?|claim|collect|recover|demand|pay|paid|payable|incur|subject\s+to|together\s+with|add|plus
           |assess(?:ed)?|entitled\s+to|with|carry|attract)\s+(?:\w+\s+){0,4}?interest
       |interest\s+(?:\w+\s+){0,5}?(?:at|equal|of|on|from|will|shall)
       |(?:late|finance|service)\s+(?:payment\s+)?(?:charge|fee)s?|surcharge)\b""",
@@ -266,7 +363,7 @@ _STATES: Final = re.compile(
 )
 _NARROW: Final = re.compile(
     r"\bthis\s+(article|section|clause|paragraph|sub-?section|sub-?clause|schedule|exhibit)\b"
-    r"|\b(?:article|section|clause|paragraph)s?\s+\(?\d",
+    r"|\b(?:article|(?:sub-?)?(?:section|clause)|paragraph|schedule|exhibit)s?\s+\(?\d",
     re.I,
 )
 # "Any breach of the warranties made by it in this Agreement" is no failure to do anything.
@@ -314,7 +411,7 @@ class Remedy:
     trigger: Range
     """The words that say what has to go wrong."""
     who: tuple[str, ...]
-    """Who has to be in breach. Empty when that is not clear, and for late payment."""
+    """Who has to be in breach. Empty when that is not clear."""
     everyone: bool = False
     """Whether it covers a breach by any party, so it need not be known who must act."""
     late: bool = False
@@ -332,18 +429,106 @@ class Remedy:
             return False
         if duty[0] < self.end and self.start < duty[1]:
             return False  # its own words are not what it is a remedy for
-        if self.late:
-            if _INTEREST.search(said):
-                return False
-            return kind == "obligation" and bool(PAYS.search(act) or _TO_PAY.search(act))
         if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
             return False
+        if self.late:
+            if late_payments.INTEREST_DUE.search(said) or late_payments.other_act(act):
+                return False
+            if kind != "obligation" or not (
+                PAYS.search(act) or _TO_PAY.search(act) or breach_refs.makes_payment(act)
+            ):
+                return False
+            if not self.who:
+                return True
+            # A late-payment answer is shown as stated. An unknown bearer
+            # cannot establish that it is this named payer's debt.
+            return bool(set(bearers).intersection(self.who))
         bound = set(bearers)
         if bound:
             return bool(bound & set(self.who))
         if _NO_ACT.search(act):
             return False
         return self.everyone or (None if not self.who else False)
+
+
+def agreement_actor(said: str) -> str | None:
+    """Return the party expressly failing to perform this contract's terms."""
+    match = _TERMS.fullmatch(said.strip(" \t\r\n,.;"))
+    if not match:
+        return None
+    return match["actor"] or match["by"] or match["debtor"]
+
+
+def _holder(text: str, parties: Parties, sentence: Range, default: Range) -> Who:
+    """Find the holder on either side of a condition about 'the other party'."""
+    if after := _AFTER_DEFAULT.match(text, default[1], sentence[1]):
+        if actor := parties.lookup(after["holder"]):
+            return Who((actor,), "named", 0.9)
+        if _RELATIVE_ACTOR.fullmatch(after["holder"]):
+            return parties.subject(after.span("holder"))
+        return UNKNOWN
+    return parties.subject((sentence[0], min(default[0], sentence[0] + 200)))
+
+
+def relative_actor(
+    text: str,
+    trigger: Range,
+    parties: Parties,
+    *,
+    sentence: Range | None = None,
+    holder: Who = UNKNOWN,
+) -> tuple[Range, Who] | None:
+    """Read 'you', 'we' and 'the other party' together with the default.
+
+    An unassigned pronoun is still an explicit subject. It cannot be replaced
+    by a nearby name or by every party other than the holder of the right.
+    """
+    start, end = trigger
+    for form in (_SPEAKER, _BY_SPEAKER):
+        for match in form.finditer(text, max(0, start - 70), end + 60):
+            if start < match.end("fault") and match.start("fault") < end:
+                pronoun = match["actor"].lower()
+                span = min(start, match.start()), max(end, match.end())
+                if OTHER_PARTY.fullmatch(pronoun):
+                    if sentence:
+                        holder = _holder(text, parties, sentence, span)
+                    return span, parties.other_than([holder], singular=not pronoun.endswith("s"))
+                if _THIRD_PARTY.fullmatch(pronoun):
+                    return span, UNKNOWN
+                name = "you" if pronoun in {"you", "your"} else "we"
+                actor = parties.lookup(name)
+                who = Who((actor,), "named", 0.9) if actor else UNKNOWN
+                return span, who
+    return None
+
+
+def foreign_terms(text: str, trigger: Range) -> bool:
+    """Leave the duties of another agreement to that agreement."""
+    start, end = trigger
+    other = _ELSEWHERE.search(text, start, end + 120)
+    return bool(
+        other and other.start() < end and not _LOCAL_CONTRACT.search(text, start, other.start())
+    )
+
+
+def limited_terms(text: str, trigger: Range) -> bool:
+    """Keep a subject like 'the payment terms' out of blanket coverage."""
+    start, end = trigger
+    found = _QUALIFIED.search(text, start, end + 120)
+    return bool(found and found.start() < end)
+
+
+def default_only(said: str) -> bool:
+    """Identify a default without an independent remedy, even inside a list."""
+    lower = said.lower()
+    return bool(
+        (
+            ("default" in lower and _DEFINES.search(said))
+            or ("pay" in lower and breach_refs.ALL_PROVISIONS.search(said))
+        )
+        and not GIVES_REMEDY.search(said)
+        and not _ADDITIONAL_GRANT.search(said)
+    )
 
 
 def can_fail(kind: str, said: str, act: str) -> bool:
@@ -353,9 +538,32 @@ def can_fail(kind: str, said: str, act: str) -> bool:
     )
 
 
-def read_remedies(facts: Facts, parties: Parties | None = None) -> list[Remedy]:
+def read_remedies(
+    facts: Facts,
+    parties: Parties | None = None,
+    *,
+    parts: Sequence[Range] | None = None,
+    terms: duty_terms.Index | None = None,
+) -> list[Remedy]:
     """Return the passages of a contract that say what follows from any breach of it."""
-    return _Reader(facts, parties or Parties(facts)).read()
+    return _Reader(facts, parties or Parties(facts), terms or duty_terms.Index(facts)).read(parts)
+
+
+def folded(text: str) -> str:
+    """For quick substring tests only. Keep using original text for all positions.
+
+    The case-insensitive patterns also accept the dotted and dotless forms
+    of i, long s and Kelvin sign. Case folding handles the last two.
+    """
+    if not text.isascii():
+        text = text.replace("\u0130", "i").replace("\u0131", "i")
+    return text.casefold()
+
+
+# Each branch of _BREACH and GENERAL_BREACH needs one of these stems.
+MAY_BREACH: Final = re.compile(
+    r"breach|violat|break|broken|contraven|non|default|fail|refus|neglect|not\b"
+)
 
 
 def sentences(text: str) -> list[Range]:
@@ -394,33 +602,52 @@ def from_data(data: Mapping[str, object]) -> Remedy:
 
 
 class _Reader:
-    def __init__(self, facts: Facts, parties: Parties) -> None:
+    def __init__(self, facts: Facts, parties: Parties, terms: duty_terms.Index) -> None:
         self.facts = facts
         self.text = facts.text
         self.parties = parties
+        self.terms = terms
 
-    def read(self) -> list[Remedy]:
+    def read(self, parts: Sequence[Range] | None = None) -> list[Remedy]:
         out: list[Remedy] = []
         before: tuple[Who, int, tuple[Range, ...]] | None = None
         opened: Range | None = None  # the last sentence that opens a list of events
-        for start, end in sentences(self.text):
+        for start, end in sentences(self.text) if parts is None else parts:
             said = self.text[start:end]
+            lower = folded(said)
             found = False
             spoken: tuple[Who, int, tuple[Range, ...]] | None = None
-            for match in _BREACH.finditer(said):
-                if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
+            for match in _BREACH.finditer(said) if MAY_BREACH.search(lower) else ():
+                if "default" in match[0].lower() and _CRITERIA.match(said, match.end()):
+                    continue  # "is in default if" introduces the actual failure.
+                if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]) or (
+                    "indemnif" in lower and indemnities.local(match)
+                ):
+                    continue
+                report = breach_reports.read(match, self.parties)
+                if report and not report.breaker:
                     continue
                 trigger = (start + match.start(), start + match.end())
+                if self.terms.invoked((trigger[0], min(end, trigger[1] + 80))):
+                    continue
                 if _WARRANTY_ONLY.match(self.text, trigger[0], end):
                     continue
-                within = self.part_covered(start, trigger, end)
+                within = self.coverage((start, end), trigger)
                 if within is None:
                     continue
-                who = self.breaker((start, end), trigger)
+                # The decision maker in 'if Orla determines that ... was not
+                # performed by Pike' may be closer to the verb than the defaulter.
+                trigger, who = (
+                    self.terms_actor((start, end), trigger)
+                    or relative_actor(self.text, trigger, self.parties, sentence=(start, end))
+                    or (trigger, (report and report.breaker) or self.breaker((start, end), trigger))
+                )
                 spoken = (who, end, within)
                 near = said[max(0, match.start() - _NEAR) : match.end() + _NEAR]
                 listed = opened is not None and start < opened[1] + _LIST
                 if not (listed or GIVES_REMEDY.search(near) or GIVES_REMEDY.search(said[:260])):
+                    continue
+                if breach_refs.denies_remedy(near, min(match.start(), _NEAR)):
                     continue
                 if _LIMITS.search(said[: match.start()]) or _DENIES.search(
                     said[max(0, match.start() - 160) : match.end() + _AFTER]
@@ -431,27 +658,50 @@ class _Reader:
             if not found and before and start - before[1] < _FOLLOWS:
                 # "If it is not cured in that time, ..." is about the breach just spoken of.
                 same = _SAME_GOES.search(said) or _THEN.search(said)
-                if same and GIVES_REMEDY.search(said) and not _DENIES.search(said):
+                if (
+                    same
+                    and GIVES_REMEDY.search(said)
+                    and not _DENIES.search(said)
+                    and not breach_refs.denies_remedy(said)
+                ):
                     trigger = (start + same.start(), start + same.end())
                     who = before[0]
                     out.append(self.remedy((start, end), trigger, who, before[2]))
                     before = (who, end, before[2])
             if spoken:
                 before = spoken
-            if not found and _ANY_OF.search(said) and _ENDS_IT.search(said):
+            opening = ":" in said or "following" in lower or "event" in lower or "below" in lower
+            if not found and opening and _ANY_OF.search(said) and _ENDS_IT.search(said):
                 opened = (start, end) if self.home(start) is not None else None
             elif opened and self.home(start) != self.home(opened[0]):
                 opened = None
-            late = _LATE.search(said)
-            if (
-                late
-                and _INTEREST.search(said)
-                and _ANY_SUM.search(said)
-                and not _NO_INTEREST.search(said)
+            if ("interest" in lower or "charge" in lower or "fee" in lower) and (
+                interest := self.interest((start, end), said)
             ):
-                trigger = (start + late.start(), start + late.end())
-                out.append(Remedy(*self.trimmed((start, end), trigger), trigger, (), late=True))
+                out.append(interest)
         return out
+
+    def interest(self, sentence: Range, said: str) -> Remedy | None:
+        """Read the unpaid sum and any restriction on its payer or its source."""
+        if (
+            not _INTEREST.search(said)
+            or _NO_INTEREST.search(said)
+            or late_payments.denied(said)
+            or breach_refs.denies_remedy(said)
+        ):
+            return None
+        place = late_payments.trigger(self.text, sentence)
+        late = _LATE.search(self.text, *place)
+        if not late or not _ANY_SUM.search(self.text, *place) or self.terms.deadlines(place):
+            return None
+        trigger = late.span()
+        within = self.coverage(place, trigger)
+        if within is None:
+            return None
+        if not within and (group := late_payments.local_group(self.facts, place)):
+            within = (group,)
+        payer = late_payments.payer(self.text, sentence, trigger, self.parties)
+        return Remedy(*self.trimmed(sentence, trigger), trigger, payer, late=True, within=within)
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:
         return Remedy(
@@ -464,11 +714,32 @@ class _Reader:
         lead = min((s for s in starts if s - place[0] < 80), default=place[0])
         return (lead, place[1])
 
-    def part_covered(self, start: int, trigger: Range, end: int) -> tuple[Range, ...] | None:
+    def coverage(self, place: Range, trigger: Range) -> tuple[Range, ...] | None:
+        """Keep the included clauses after any stated exclusions."""
+        if foreign_terms(self.text, trigger):
+            return None
+        omitted = breach_refs.nearby(self.facts, place, trigger)
+        if omitted is None:
+            return None
+        within = self.part_covered(place[0], trigger, place[1], omitted)
+        return omitted.remaining(within, len(self.text)) if within is not None else None
+
+    def part_covered(
+        self, start: int, trigger: Range, end: int, omitted: breach_refs.Exclusions
+    ) -> tuple[Range, ...] | None:
         """Which parts of the contract are meant: none for all of it, ``None`` if not clear."""
         tail = self.text[trigger[0] : min(end, trigger[1] + 60)]
-        named = _NARROW.search(tail)
+        named = next(
+            (
+                m
+                for m in _NARROW.finditer(tail)
+                if not omitted.cites((trigger[0] + m.start(), trigger[0] + m.end()))
+            ),
+            None,
+        )
         if named is None or re.search(r"[;.]\s", tail[: named.start()]):
+            if limited_terms(self.text, trigger):
+                return None
             around = self.text[max(start, trigger[0] - 250) : min(end, trigger[1] + 150)]
             return self.article(trigger[0]) if _ONE_SUBJECT.search(around) else ()
         if re.search(_THIS + r"(?!\s+agreement)", tail[: named.start()], re.I):
@@ -489,6 +760,20 @@ class _Reader:
         """Return the largest numbered part that holds a position."""
         homes = [c.range for c in self.facts.clauses if c.start <= position < c.end]
         return (min(homes, key=lambda c: c[0] - c[1]),) if homes else None
+
+    def terms_actor(self, sentence: Range, trigger: Range) -> tuple[Range, Who] | None:
+        """Keep the full condition when it explicitly names the party in default."""
+        start, end = sentence
+        a, b = trigger
+        match = _TERMS.search(self.text, max(start, a - 180), min(end, b + 150))
+        if not match or match.start() > a or b > match.end():
+            return None
+        name = match["actor"] or match["by"] or match["debtor"]
+        if actor := self.parties.lookup(name):
+            return match.span(), Who((actor,), "named", 0.9)
+        if _RELATIVE_ACTOR.fullmatch(name):
+            return None
+        return match.span(), UNKNOWN
 
     def breaker(self, sentence: Range, trigger: Range) -> Who:
         """Who has to be in breach."""

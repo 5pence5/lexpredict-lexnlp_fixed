@@ -192,16 +192,19 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         events: Annotated[
             dict[str, str] | None,
             Field(
-                description="Days on which events happened, by the contract's own words, as in "
-                'dates_needed: {"receipt of the invoice": "2026-05-01"}. Ask the person for them.',
+                description="Dates by event name from dates_needed, such as "
+                '{"receipt of the invoice": "2026-05-01"}. For hours include a time, such as '
+                "2026-05-01T14:30 or 2026-05-01T14:30+01:00. Ask the person for them.",
                 max_length=50,
             ),
         ] = None,
         clause: Clause = "",
         window_start: Annotated[
-            str, Field(description="First day, for time limits that repeat, such as 2026-01-01.")
+            str, Field(description="First day for repeating limits. Timestamps use the local date.")
         ] = "",
-        window_end: Annotated[str, Field(description="Last day of that window.")] = "",
+        window_end: Annotated[
+            str, Field(description="Last day, inclusive. Timestamps use the local date.")
+        ] = "",
         calendar: Annotated[
             str,
             Field(
@@ -243,11 +246,23 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         ] = False,
         offset: Offset = 0,
         limit: Annotated[int, Field(ge=1, le=50, description="The most to return.")] = 20,
+        due_by: Annotated[
+            str,
+            Field(
+                max_length=10,
+                description="Only fixed deadlines on or before this calendar day (YYYY-MM-DD).",
+            ),
+        ] = "",
     ) -> Item:
         """Ask who must, may or must not do what, by when, for how much and on what conditions.
 
         Every filter narrows the answer, so start with one or two. "follows" is stated in the
         contract; "may_follow" holds passages to read, which are often not about that duty.
+        For joined promises, read "matched_action" with the full quote and its conditions.
+        For a payment schedule, "matched_instalments" quotes individual rows that meet due_by
+        or within. Read them with the schedule and notes. Use read_clause with the positions
+        in "shortened_amounts" for long quotations. Use work_out_deadlines to count days
+        from events.
         """
         return tools.find_duties(
             contract,
@@ -260,6 +275,7 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
             if_not_done,
             offset,
             limit,
+            due_by,
         )
 
     @tool("Review a contract")

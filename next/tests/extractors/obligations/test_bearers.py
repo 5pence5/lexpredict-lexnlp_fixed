@@ -50,6 +50,28 @@ def test_a_name_in_the_text_decides():
     assert bearers(text, deliver=(0.1, 0.9)) == {"deliver": (("Acme Ltd",), True)}
 
 
+def test_a_longer_exact_name_beats_an_alias_inside_it():
+    parties = [KnownParty("West plc", ("Bank",)), KnownParty("North Bank Ltd")]
+    text = "North Bank Ltd shall pay. The Bank shall inspect. All goods shall be shipped."
+    assert bearers(text, parties, pay=(0.99, 0.01), inspect=(0.01, 0.99), shipped=(0.2, 0.8)) == {
+        "pay": (("North Bank Ltd",), True),
+        "inspect": (("West plc",), True),
+        "shipped": (("North Bank Ltd",), False),
+    }
+
+
+def test_the_model_cannot_decide_which_party_a_shared_role_names():
+    class Unneeded:
+        def scores(self, *args):
+            pytest.fail("each name is either explicit or shared")
+
+    text = "The Supplier shall sell. The Agent shall pay."
+    parties = [KnownParty("Alpha", ("Supplier", "Agent")), KnownParty("Beta", ("the Agent",))]
+    seller, payer = find_bearers(text, parties, extract(text).norms, Unneeded())
+    assert seller.parties == ("Alpha",)
+    assert payer is None
+
+
 def test_the_model_decides_where_nobody_is_named():
     text = "The Fee shall be paid monthly."
     assert bearers(text, paid=(0.1, 0.9)) == {"paid": (("Birch plc",), False)}
@@ -63,6 +85,30 @@ def test_you_is_the_same_party_everywhere():
     text = "You must pay the Fee. You must return the Goods. You must insure them."
     found = bearers(text, pay=(0.1, 0.9), **{"return": (0.6, 0.5)}, insure=(0.1, 0.8))
     assert set(found.values()) == {(("Birch plc",), False)}
+
+
+def test_a_party_missing_from_the_first_vote_can_still_be_chosen():
+    class Sparse:
+        def scores(self, *args):
+            return [{0: 0.1}, {1: 0.9}, {1: 0.9}]
+
+    text = "You must pay the Fee. You must return the Goods. You must insure them."
+    found = find_bearers(text, PARTIES, extract(text).norms, Sparse())
+    assert [b.parties for b in found] == [("Birch plc",)] * 3
+
+
+@pytest.mark.parametrize(
+    "score",
+    [{-1: 0.9}, {2: 0.9}, {1: float("nan")}, {0: float("inf")}, {0: -0.2}, {0: 1.1}],
+)
+def test_a_bad_party_or_score_is_never_a_vote(score):
+    class Invalid:
+        def scores(self, *args):
+            return [score]
+
+    text = "The Fee shall be paid."
+    with pytest.raises(ValueError, match="bearer score"):
+        find_bearers(text, PARTIES, extract(text).norms, Invalid())
 
 
 @pytest.mark.parametrize("who", ["Each party", "Neither party", "The Parties", "Both parties"])
