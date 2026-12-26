@@ -17,30 +17,74 @@ def show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _impact(name: str, text: str, proposed: dict) -> None:
+    """Report the impact of a candidate without copying it into the live passes."""
+    current = store.labels(name)
+    if current.get("id") != name:
+        raise ValueError("the current label file has the wrong contract id")
+    if errors := records.check(current, text):
+        raise ValueError("cannot compare against invalid current labels\n" + "\n".join(errors))
+    report = review.impact(current, proposed)
+    if not any(report.values()):
+        print("No changes to current records.")
+        return
+    for key, fields in report["edits"].items():
+        print(f"  {key} would change: {', '.join(fields)}")
+    for field, action in (
+        ("added", "New records"),
+        ("removed", "Removed records"),
+        ("linked", "Changed through linked claims"),
+        ("lost_checks", "Approvals that would no longer match"),
+        ("lost_disputes", "Disputes that would lose their record"),
+    ):
+        if ids := report[field]:
+            print(f"  {action}: {', '.join(ids)}")
+
+
 def check_draft(args: argparse.Namespace) -> int:
     failed = 0
     for path in args.files:
         name = path.name.split(".")[0]
         try:
-            draft = json.loads(path.read_text())
-        except json.JSONDecodeError as error:
-            print(f"{path.name}: not valid JSON: {error}")
+            draft = store.read_json(path)
+            text = store.text(name)
+        except ValueError as error:
+            print(error)
             failed = 1
             continue
-        out, problems = records.build(draft, store.text(name))
+        except OSError as error:
+            print(f"{path.name}: cannot read the contract text: {error}")
+            failed = 1
+            continue
+        out, problems = records.build(draft, text)
         print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
         print("\n".join(problems) if problems else "No problems.")
         failed |= bool(problems)
+        if getattr(args, "impact", False) and not problems:
+            try:
+                _impact(name, text, out)
+            except ValueError as error:
+                print(f"{path.name}: {error}")
+                failed = 1
     return failed
 
 
-def check(_args: argparse.Namespace) -> int:
+def _selected(sources: dict, args: argparse.Namespace) -> dict:
+    split = getattr(args, "split", None)
+    return {name: entry for name, entry in sources.items() if not split or entry["split"] == split}
+
+
+def check(args: argparse.Namespace) -> int:
     failed = 0
-    for name in store.names():
-        path = store.LABELS / f"{name}.json"
-        if not path.exists():
-            continue
-        for problem in records.check(json.loads(path.read_text()), store.text(name)):
+    for name in _selected(texts.sources(), args):
+        try:
+            data = store.labels(name)
+            problems = records.check(data, store.text(name))
+            if data.get("id") != name:
+                problems.append("the contract id does not match the file name")
+        except (ValueError, OSError) as error:
+            problems = [str(error)]
+        for problem in problems:
             print(f"{name}: {problem}")
             failed = 1
     print("Problems found." if failed else "Every label file is sound.")
@@ -57,60 +101,198 @@ def agree(args: argparse.Namespace) -> int:
     return 0
 
 
-def _built(name: str, side: str) -> dict:
+def _built(name: str, side: str, text: str) -> dict:
     draft = store.draft(name, side)
     if draft is None:
-        raise SystemExit(f"There is no draft {name}.{side}.json")
-    out, problems = records.build(draft, store.text(name))
+        raise ValueError(f"There is no draft {name}.{side}.json")
+    out, problems = records.build(draft, text)
     if problems:
-        raise SystemExit(f"{name}.{side}.json has problems. Run check-draft on it.")
+        raise ValueError("\n".join(f"{name}.{side}.json: {problem}" for problem in problems))
     return out
 
 
 def diff(args: argparse.Namespace) -> int:
-    print(compare.differences(_built(args.id, args.a), _built(args.id, args.b)))
+    text = store.text(args.id)
+    print(compare.differences(_built(args.id, args.a, text), _built(args.id, args.b, text)))
     return 0
 
 
-def finish(_args: argparse.Namespace) -> int:
-    """Turn every settled draft into a label file, noting which pass found each record."""
-    for name, source in texts.sources().items():
-        out, first, second = (_built(name, side) for side in ("final", "a", "b"))
-        asked = store.disputes(name)
-        found = [
-            set(ids)
-            for passed in (first, second)
-            for ids in [{i for layer in compare.pairs(out, passed).values() for i in layer}]
-        ]
-        for layer in records.LAYERS:
-            for record in out[layer]:
-                sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
-                record["found_by"] = "".join(sides) or "settling"
-                if question := asked["disputed"].get(record["id"]):
-                    record["disputed"] = " Should be: ".join(question.values())
-        store.write(name, source, out)
-        for left in review.apply(data := store.labels(name), store.reviews(name)):
-            if data["review"]:
-                print(f"{name}: {left}")
-        store.save(data)
-    if given := store.quick_reviews():
-        print(quick.tally(given))
-    return check(_args)
+def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
+    """Check one contract and its review history in memory."""
+    text = store.text(name)
+    drafts = []
+    errors = []
+    for side in ("final", "a", "b"):
+        try:
+            drafts.append(_built(name, side, text))
+        except ValueError as error:
+            errors.append(str(error))
+    if errors:
+        raise ValueError("\n".join(errors))
+    out, first, second = drafts
+    asked = store.disputes(name)
+    current = {item["id"] for layer in records.LAYERS for item in out[layer]}
+    if missing := asked["disputed"].keys() - current:
+        # A correction can remove the disputed record. Preserve its history
+        # without transferring the earlier judgement to another label.
+        print(f"{name}.check.json: disputes without a current record: {', '.join(sorted(missing))}")
+    found = [{i for layer in compare.pairs(out, passed).values() for i in layer} for passed in (first, second)]
+    for layer in records.LAYERS:
+        for record in out[layer]:
+            sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
+            record["found_by"] = "".join(sides) or "settling"
+            if question := asked["disputed"].get(record["id"]):
+                record["disputed"] = " Should be: ".join(question.values())
+    data = store.prepare(name, source, out, source_text=text, guide=asked.get("guide", store.GUIDE))
+    outstanding = review.apply(data, submissions)
+    if submissions:
+        for problem in outstanding:
+            print(f"{name}: {problem}")
+    if problems := records.check(data, text):
+        raise ValueError("\n".join(problems))
+    return data
+
+
+def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
+    """Flag lost review inputs and identify approvals that a rebuild would remove."""
+    if not path.exists():
+        return
+    try:
+        old = store.read_json(path)
+    except ValueError:
+        # A rebuild can restore a damaged output from the original drafts.
+        print(f"{path.name}: cannot compare review history with the unreadable label file.")
+        return
+    if old.get("labelled_by") == "human":
+        raise ValueError("cannot replace human labels with labels rebuilt from AI drafts")
+
+    def ids(labels: dict, key: str) -> set[str]:
+        return {
+            row["id"]
+            for layer in records.LAYERS
+            if isinstance(labels.get(layer), list)
+            for row in labels[layer]
+            if isinstance(row, dict) and isinstance(row.get("id"), str) and key in row
+        }
+
+    if old.get("review") and not submitted:
+        print(f"{path.name}: no review downloads found for this previously reviewed contract.")
+    if reopened := ids(old, "checked") - ids(data, "checked"):
+        print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
+    if removed := ids(old, "disputed") - ids(data, "disputed"):
+        check = f"{data['id']}.check.json"
+        if not (store.DRAFTS / check).exists():
+            raise ValueError(f"missing {check} would drop existing disputes. Restore the third check first.")
+        print(f"{path.name}: removing disputes for {', '.join(sorted(removed))}")
+
+
+def finish(args: argparse.Namespace) -> int:
+    """Rebuild every selected contract, checking the entire batch before writing anything."""
+    sources = texts.sources()
+    try:
+        groups, pages = store.submissions()
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    if unknown := groups.keys() - sources.keys():
+        raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
+    selected = _selected(sources, args)
+    changes = []
+    current = {}
+    errors = []
+    for name, source in selected.items():
+        try:
+            data = _settled(name, source, groups.get(name, []))
+            if pages and name in groups:
+                current[name] = review.fingerprints(data)
+            if change := store.pending(data):
+                _review_changes(change[0], data, submitted=bool(groups.get(name)))
+                changes.append(change)
+        except (ValueError, OSError) as error:
+            errors.append(f"{name}: {error}")
+    if errors:
+        raise SystemExit("\n".join([*errors, "No label files were written."]))
+    if pages:
+        print(quick.tally(pages, current=current))
+    if getattr(args, "dry_run", False):
+        for path, _ in changes:
+            print(f"Would write {path.name}")
+        print(f"Checked {len(selected)} contracts. Files to update: {len(changes)}. No label files were written.")
+        return 0
+    for path, content in changes:
+        store.replace_label(path, content)
+    return check(args)
+
+
+def _contract(name: str) -> tuple[dict, str]:
+    data, text = store.labels(name), store.text(name)
+    if data.get("id") != name or data.get("sha256") != records.digest(text):
+        raise SystemExit(f"The labels do not match the current text of {name}.")
+    return data, text
 
 
 def review_page(args: argparse.Namespace) -> int:
-    args.out.write_text(review.page(store.labels(args.id), store.text(args.id)))
+    args.out.write_text(review.page(*_contract(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
     return 0
 
 
+def _questions(path: Path, files: dict[str, tuple[dict, str]], known: set[str]) -> dict[tuple[str, str], str]:
+    """Keep named questions for the selected contracts. Report stale labels."""
+    first = {}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        words = line.split(maxsplit=2)
+        if len(words) < 2:
+            raise SystemExit(f"{path}:{number}: expected a contract and a label")
+        name, label, *question = words
+        if name not in known:
+            raise SystemExit(f"{path}:{number}: unknown contract {name}")
+        if name not in files:
+            continue
+        if (name, label) in first:
+            raise SystemExit(f"{path}:{number}: duplicate question for {name} {label}")
+        data, _ = files[name]
+        if not any(r["id"] == label for layer in records.LAYERS if layer != "clauses" for r in data[layer]):
+            print(f"{path}:{number}: skipping {name} {label}, no such quick label", file=sys.stderr)
+            continue
+        first[name, label] = " ".join(question)
+    if not first:
+        raise SystemExit(f"{path}: no matching questions for the selected contracts")
+    return first
+
+
 def quick_page(args: argparse.Namespace) -> int:
-    files = {name: (store.labels(name), store.text(name)) for name in args.ids or store.names()}
-    lines = args.first.read_text().splitlines() if args.first else []
-    named = [line.split(maxsplit=2) for line in lines if line.strip() and not line.startswith("#")]
-    first = {(name, label): " ".join(question) for name, label, *question in named}
-    args.out.write_text(quick.page(files, args.doubtful, args.random, first))
-    print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
+    sources = texts.sources()
+    names = [name for name, source in sources.items() if not args.split or source["split"] == args.split]
+    if outside := set(args.ids) - set(names):
+        raise SystemExit(f"Contracts outside the selected set: {', '.join(sorted(outside))}")
+    files = {name: _contract(name) for name in args.ids or names}
+    first = _questions(args.first, files, set(sources)) if args.first else {}
+    if args.disputed:
+        # Keep related claims together in source order. The checker's reason
+        # stays folded until the reviewer asks for it.
+        for name, (data, _) in files.items():
+            pending = [
+                (records.main_span(layer, r)["start"], r["id"])
+                for layer in records.LAYERS
+                if layer != "clauses"
+                for r in data[layer]
+                if "disputed" in r and not r.get("checked")
+            ]
+            for _, record in sorted(pending):
+                first[name, record] = ""
+        if not first:
+            raise SystemExit("No disputed labels left to check in this selection.")
+    sample = args.random
+    if sample is None:
+        sample = 0 if args.disputed else 20
+    try:
+        html = quick.page(files, args.doubtful, sample, first, context=args.context)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    args.out.write_text(html)
+    print(f"Open {args.out}. Save the quick.<name>.<page>.json download in {store.REVIEWS}, then run finish.")
     return 0
 
 
@@ -160,13 +342,22 @@ def main() -> int:
         return command
 
     add("show", show, "print a contract with numbered units").add_argument("id")
-    add("check-draft", check_draft, "check drafts and list what to fix").add_argument("files", nargs="+", type=Path)
-    add("check", check, "check every finished label file")
+    command = add("check-draft", check_draft, "check drafts and list what to fix")
+    command.add_argument("files", nargs="+", type=Path)
+    command.add_argument(
+        "--impact", action="store_true", help="compare valid drafts to current labels and flag affected checks"
+    )
+    command = add("check", check, "check every expected label file")
+    command.add_argument("--split", choices=("dev", "test"), help="only check contracts in this split")
     command = add("diff", diff, "show where two drafts of one contract differ")
     command.add_argument("id")
     command.add_argument("-a", default="a")
     command.add_argument("-b", default="b")
-    add("finish", finish, "turn the settled drafts into label files")
+    command = add("finish", finish, "turn the settled drafts into label files")
+    command.add_argument(
+        "--dry-run", action="store_true", help="list the label files that would change without writing"
+    )
+    command.add_argument("--split", choices=("dev", "test"), help="only rebuild contracts in this split")
     command = add("agree", agree, "measure how far two sets of drafts agree")
     command.add_argument("ids", nargs="*")
     command.add_argument("-a", default="a")
@@ -177,11 +368,15 @@ def main() -> int:
     command = add("quick", quick_page, "make a phone page for checking the most doubtful labels")
     command.add_argument("out", type=Path)
     command.add_argument("ids", nargs="*")
-    command.add_argument(
+    command.add_argument("--split", choices=("dev", "test"), help="only read contracts from this split")
+    selection = command.add_mutually_exclusive_group()
+    selection.add_argument(
         "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
     )
-    command.add_argument("--doubtful", type=int, default=20)
-    command.add_argument("--random", type=int, default=20)
+    selection.add_argument("--disputed", action="store_true", help="all unchecked disputes in contract order")
+    command.add_argument("--context", action="store_true", help="embed the full text of contracts shown on cards")
+    command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
+    command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")
@@ -190,7 +385,10 @@ def main() -> int:
         "--cache", type=Path, default=Path("/tmp/contract-sources")
     )
     args = parser.parse_args()
-    return args.action(args)
+    try:
+        return args.action(args)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
 
 
 if __name__ == "__main__":

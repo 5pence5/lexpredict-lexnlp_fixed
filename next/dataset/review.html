@@ -11,12 +11,14 @@ body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); back
 header { padding: 12px 20px; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
 h1 { font-size: 18px; margin: 0; flex: 1 1 280px; }
 .tag { font-size: 14px; color: var(--soft); }
-main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); height: calc(100vh - 66px); }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); }
+@media (min-width: 801px) { body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; } }
 #text { overflow: auto; padding: 24px 28px; white-space: pre-wrap; font-family: Georgia, serif; font-size: 17px; background: var(--paper); }
 #side { overflow: auto; padding: 16px; border-left: 1px solid var(--line); }
 mark { background: var(--mark); color: inherit; border-radius: 2px; } mark.link { background: var(--link); }
 select, input, textarea, button { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
 button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+button:disabled { color: var(--soft); background: var(--back); border-color: var(--line); cursor: default; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; cursor: pointer; }
 .card.on { border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
 .card h2 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; gap: 8px; }
@@ -24,21 +26,37 @@ button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:fo
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; } .yes[aria-pressed=true] { background: var(--yes); color: var(--paper); } .no[aria-pressed=true] { background: var(--no); color: var(--paper); }
 .wrong-note { width: 100%; margin-top: 8px; } .note { font-size: 14px; color: var(--soft); }
 .help { font-size: 14px; color: var(--soft); margin: 8px 0; }
-@media (max-width: 800px) { main { display: block; height: auto; } #text { height: 45vh; position: sticky; top: 0; border-bottom: 1px solid var(--line); padding: 14px; } #side { border: 0; } }
+.card, #text, h1, #resume { overflow-wrap: anywhere; }
+#resume, #warning, #load-error { flex-basis: 100%; margin: 0; }
+#warning, #load-error { color: var(--no); }
+@media (max-width: 800px) {
+  main { display: block; }
+  #text { height: 38vh; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); padding: 14px; }
+  #side { border: 0; }
+  #side :is(.card, button, input, select) { scroll-margin-top: calc(38vh + 10px); }
+  .card dl { grid-template-columns: minmax(0, 1fr); }
+  .card dt { margin-top: 4px; font-weight: 600; }
+  .card button { min-height: 44px; flex: 1; }
+}
 </style>
 <header>
   <h1 id="title"></h1>
   <span class="tag" id="count" role="status"></span>
   <label>Your name <input id="name" autocomplete="name" size="16"></label>
+  <button id="load">Resume from file</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
   <button id="save">Download answers</button>
+  <p class="help" id="resume" hidden><span id="restored"></span> <button id="reset">Start a new review</button></p>
+  <p id="warning" role="alert" hidden>Progress cannot be saved in this browser. Download your answers before closing.</p>
+  <p id="load-error" role="alert" hidden></p>
 </header>
 <main>
   <section id="text" tabindex="0" aria-label="Contract"></section>
   <section id="side" aria-label="Labels to check">
     <label>Show <select id="layer"></select></label>
     <label><input type="checkbox" id="todo"> Only unchecked</label>
-    <p class="help">Press Y for right, N for wrong, and J or K to move. If a label is missing, select the words in the contract and press Add missed.</p>
-    <div class="row"><button id="miss">Add missed</button></div>
+    <p class="help">Select a label to highlight the source words. Use Y or N to answer and J or K to move. To flag a missing label, select its words in the contract first.</p>
+    <div class="row"><button id="miss">Add missing label</button></div>
     <div id="missed"></div>
     <div id="list"></div>
     <label><input type="checkbox" id="through"> I read the whole contract and nothing is missing</label>
@@ -54,11 +72,35 @@ const main = { definitions: "term", norms: "action" };
 const byId = {}; const where = {};
 for (const layer in layers) for (const r of labels[layer]) { byId[r.id] = r; where[r.id] = layer; }
 const key = "contract-review:" + labels.id + ":" + labels.sha256;
-let state = { answers: {}, missed: [], through: false, name: "" };
-try { Object.assign(state, JSON.parse(localStorage.getItem(key)) || {}); } catch { /* storage is off: answers last until the page closes */ }
-for (const id in state.answers) if (!byId[id] || state.answers[id].print !== prints[id]) delete state.answers[id];
+const revision = /*REVISION*/null;
+/*RESUME*/
+const empty = () => ({ revision, answers: {}, missed: [], through: false, name: "" });
+let state = empty();
+const blank = () => !Object.keys(state.answers).length && !state.missed.length && !state.through;
+function showProgress() {
+  $("load").hidden = !blank();
+  if ($("load").hidden) $("load-error").hidden = true;
+  $("save").disabled = blank();
+}
+function resumed() {
+  $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
+  $("resume").hidden = false;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved) {
+    for (const [id, a] of Object.entries(saved.answers || {})) {
+      if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") continue;
+      state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
+    }
+    if (Array.isArray(saved.missed)) state.missed = saved.missed;
+    state.through = saved.revision === revision && saved.through === true && !state.missed.length;
+    if (!blank() && typeof saved.name === "string") state.name = saved.name;
+    if (!blank()) resumed();
+  }
+} catch { $("warning").hidden = false; }
 let current = null;
-const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* as above */ } };
+const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const short = s => { s = s.replace(/\s+/g, " "); return s.length > 220 ? s.slice(0, 150) + " … " + s.slice(-60) : s; };
 const spot = (layer, r) => r[main[layer] || "at"];
@@ -85,7 +127,11 @@ function paint(id) {
     if (isMain && !first) first = m;
     box.append(m);
   }
-  if (first) first.scrollIntoView({ block: "center" });
+  if (first) {
+    // Move the source inside its pane without scrolling the selected card away on phones.
+    const top = first.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    box.scrollTop += top - box.clientHeight / 3;
+  }
 }
 
 function details(id) {
@@ -104,12 +150,15 @@ function details(id) {
 function answer(id, right) {
   const old = state.answers[id];
   if (old && old.right === right) delete state.answers[id];
-  else state.answers[id] = { right, print: prints[id], note: old ? old.note : "" };
-  keep(); draw(); choose(id, false);
+  else state.answers[id] = { right, print: prints[id], note: "" };
+  const changed = current !== id;
+  current = id;
+  keep(); draw(); choose(id, changed);
 }
 
 const doubt = r => (r.disputed ? 2 : 0) + (r.found_by === "ab" ? 0 : 1);  // most doubtful first
 function draw() {
+  showProgress();
   const picked = $("layer").value, list = $("list");
   list.replaceChildren();
   for (const r of [...labels[picked]].sort((a, b) => doubt(b) - doubt(a))) {
@@ -132,11 +181,17 @@ function draw() {
       card.append(note);
     }
     card.onclick = () => choose(r.id);
+    card.onkeydown = e => {
+      if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(r.id); }
+    };
     list.append(card);
   }
+  if (!list.children.length) list.append(make("p", { role: "status", textContent: "All labels in this layer have answers. Choose another layer or clear Only unchecked." }));
   const all = Object.keys(byId).length, done = Object.keys(state.answers).length;
   $("count").textContent = done + " of " + all + " checked";
   const missed = $("missed"); missed.replaceChildren();
+  $("through").disabled = state.missed.length > 0;
+  $("through").checked = state.through;
   state.missed.forEach((m, i) => {
     const note = make("input", { className: "wrong-note", value: m.note, placeholder: "What is it?" });
     note.setAttribute("aria-label", "What is it?"); note.oninput = () => { m.note = note.value; keep(); };
@@ -145,7 +200,9 @@ function draw() {
 }
 
 function choose(id, scroll = true) {
+  const hidePrevious = $("todo").checked && current !== id && state.answers[current];
   current = id;
+  if (hidePrevious) draw();
   for (const c of document.querySelectorAll("#list .card")) { c.classList.toggle("on", c.dataset.id === id); if (c.dataset.id === id) c.scrollIntoView({ block: "nearest" }); }
   if (scroll) paint(id);
 }
@@ -157,26 +214,60 @@ function step(by) {
 
 $("title").textContent = labels.title;
 for (const layer in layers) if (labels[layer].length) $("layer").append(make("option", { value: layer, textContent: layer + " (" + labels[layer].length + ")" }));
-$("layer").onchange = $("todo").onchange = () => { draw(); };
+$("layer").onchange = () => { current = null; paint(null); draw(); };
+$("todo").onchange = () => {
+  if ($("todo").checked && state.answers[current]) { current = null; paint(null); }
+  draw();
+};
+$("reset").onclick = () => {
+  if (!confirm("Clear the answers saved in this browser for this contract? Download them first if you need a copy.")) return;
+  state = empty(); current = null; $("name").value = ""; $("todo").checked = false;
+  $("resume").hidden = $("load-error").hidden = true; keep(); paint(null); draw();
+};
 $("name").value = state.name; $("name").oninput = () => { state.name = $("name").value; keep(); };
-$("through").checked = state.through; $("through").onchange = () => { state.through = $("through").checked; keep(); };
+$("through").onchange = () => { state.through = $("through").checked; keep(); showProgress(); };
 $("miss").onclick = () => {
   const s = getSelection();
-  if (!s.rangeCount || s.isCollapsed || !$("text").contains(s.anchorNode) || !$("text").contains(s.focusNode)) { $("count").textContent = "Select words in the contract first"; return; }
+  if (!s.rangeCount || s.isCollapsed || !s.toString().trim() || !$("text").contains(s.anchorNode) || !$("text").contains(s.focusNode)) { $("count").textContent = "Select words in the contract first"; return; }
   const range = s.getRangeAt(0), before = document.createRange();
   before.selectNodeContents($("text")); before.setEnd(range.startContainer, range.startOffset);
   const start = Array.from(before.toString()).length, quote = range.toString();
+  state.through = false;
   state.missed.push({ start, end: start + Array.from(quote).length, quote, note: "" }); keep(); draw();
 };
+offerResume(blank, doc => {
+  if (doc.id !== labels.id || doc.sha256 !== labels.sha256 || doc.record_set !== data.record_set ||
+      !Array.isArray(doc.answers) || !Array.isArray(doc.missed) || typeof doc.read_through !== "boolean" ||
+      (doc.read_through ? doc.missed.length : !doc.missed.length && !doc.answers.length)) return;
+  const saved = empty();
+  saved.name = doc.by;
+  saved.through = doc.read_through;
+  for (const a of doc.answers) {
+    if (!validAnswer(a, false) || !Object.hasOwn(prints, a.record) || a.print !== prints[a.record] ||
+        Object.hasOwn(saved.answers, a.record)) return;
+    saved.answers[a.record] = { print: a.print, right: a.right, note: a.note };
+  }
+  for (const { start, end, quote, note } of doc.missed) {
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
+        typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
+    saved.missed.push({ start, end, quote, note });
+  }
+  return saved;
+}, saved => {
+  state = saved;
+  current = null;
+  $("name").value = state.name;
+  resumed(); keep(); paint(null); draw();
+});
 $("save").onclick = () => {
   if (!$("name").value.trim()) { $("count").textContent = "Add your name first"; $("name").focus(); return; }
   const now = new Date(), two = n => String(n).padStart(2, "0");
-  const out = { id: labels.id, sha256: labels.sha256, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
+  const out = { revision, id: labels.id, sha256: labels.sha256, record_set: data.record_set, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
   const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: labels.id + "." + out.by.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 document.addEventListener("keydown", e => {
-  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === "j") step(1); else if (k === "k") step(-1);
   else if (current && (k === "y" || k === "n")) { const id = current; answer(id, k === "y"); if (k === "y" && state.answers[id]) step(1); }
