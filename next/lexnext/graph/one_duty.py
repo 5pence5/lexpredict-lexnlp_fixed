@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, duty_terms
+from . import breach_refs, breach_topics, duty_terms
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -412,6 +412,10 @@ def read_named(
                     d.norm.id
                     for d in found[0]
                     if not omitted.excludes(d.norm.action or d.norm.range)
+                    and (
+                        one.how != "not_done"
+                        or breach_topics.consistent(said[one.start : one.end], d.act, d.norm.kind)
+                    )
                 )
                 if not ids:
                     continue
