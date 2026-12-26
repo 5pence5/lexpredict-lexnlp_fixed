@@ -265,6 +265,14 @@ class SubjectReader(TextReader):
                 start = best
             return Subject(start, e, clause, person, self._neg(start), promisor=promisor)
         first = toks[start].low
+        if (
+            best == start
+            and (prev is None or cs > lo or (lo and (toks[lo - 1].label or before == ";")))
+            and any(self._low(j) in ("and", "or") for j in range(start + 1, e - 1))
+        ):
+            # A complete group at the start of a fresh clause acts together.
+            # In "pay A and B shall sign" the same words start with a payee.
+            return Subject(start, e, clause, True, self._neg(start))
         if prev is not None and cs == lo:
             for k in range(e - 1, lo, -1):
                 if (

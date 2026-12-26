@@ -818,6 +818,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         word = self._low(k - 2)
         if word in _INDIRECT:
             return False
+        if word in ("election", "appointment") and self._low(k - 3) == "for":
+            return False  # "nominate a candidate for election to the Board"
         if word in ("due", "owed"):
             # "Pay the sums due to X", unlike "report the sums due to X"
             # or "pay Y an amount due to X".
