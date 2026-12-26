@@ -60,11 +60,25 @@ _NOT_FIXED: Final = re.compile(
     re.I | re.S,
 )
 _DATE_CUE: Final = re.compile(
-    r"\b(?:on\s+or\s+before|on\s+or\s+after|(?:no|not)\s+later\s+than|by|on|until|before|after|from"
+    r"\b(?:on\s+or\s+before|on\s+or\s+after|not\s+before|not?\s+(?:later|earlier)\s+than"
+    r"|by|on|until|before|after|from"
     r"|within|for|during|starting\s+on|(?:at\s+least|not\s+less\s+than))"
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
+_FIRST_DAY: Final = re.compile(r"(?:on\s+or\s+after|not\s+before|not?\s+earlier\s+than)\b", re.I)
+_BEFORE_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
+_OR_DAY: Final = re.compile(
+    r"(?:\s*+,)?\s++or\s+(?:(?:by|on|before|prior\s+to|no\s+later\s+than)\s+)?", re.I
+)
+_OTHER_DAY: Final = "Check which date applies. The contract gives more than one possibility."
+_EVENT_CHOICE: Final = re.compile(r"\b(?:earlier|later)\s+of\b", re.I)
+_CLOCK: Final = re.compile(
+    r"\b(?:noon|midnight|close\s+of\s+business|\d{1,2}(?::\d{2}|(?:[:.]\d{2})?\s*[ap]\.?m))\b",
+    re.I,
+)
+_AT_CLOCK: Final = re.compile(rf"(?:\s*+,)?\s++at\s+{_CLOCK.pattern}", re.I)
+_CHECK_CLOCK: Final = "Check the time and time zone. A date alone cannot describe this cutoff."
 _THEN_CAP: Final = re.compile(
     r"[^.;\n]{0,60}\b(?:up\s+to|maximum|exceed(?:ing)?|capped|cap\s+of)\b[^.;\n]{0,20}", re.I
 )
@@ -185,6 +199,14 @@ class _Reader:
                 self.by_kind[kind].append(item)
                 kind = kind.rpartition(".")[0]
         self.dates = _Nearby([f for f in self.of("date") if f.value is not None])
+        # Older extractors can give separate deadlines for "by May 3 or by May 6".
+        self.date_choices = {
+            (day.start, day.end)
+            for a, b in pairwise(self.dates.items)
+            if a.kind == b.kind == "date" and _OR_DAY.fullmatch(self.text, a.end, b.start)
+            for day in (a, b)
+        }
+        self.barred = {p.start for f in self.of("prohibition") for p in f.parts_of("timing")}
         self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.targets: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -546,6 +568,42 @@ class _Reader:
                         return warning
         return None
 
+    def _direct_date(self, found: Found) -> tuple[str | None, int, str | None]:
+        """Keep the written day, unless choosing it would settle an unresolved question."""
+        if getattr(found.value, "event", None) == "choice" or _EVENT_CHOICE.search(found.text):
+            return None, found.end, _OTHER_DAY
+        day = None
+        end = found.end
+        for item in self.dates.between(found.start - self.dates.longest, found.end + 2):
+            if item.start >= found.end + 2 or item.end <= found.start:
+                continue
+            end = max(end, item.end)  # a cue may include only the first word of the date
+            value = _iso(item.value)
+            if (
+                item.alternatives
+                or (item.start, item.end) in self.date_choices
+                or (day and value and day != value)
+            ):
+                return None, end, _OTHER_DAY
+            day = value or day
+        if day is None:
+            day, _, caution = _written_day(found.text)
+            return day, end, caution
+        return day, end, None
+
+    def _date_conditions(
+        self, place: Range, day: str, relation: Relation
+    ) -> tuple[Relation, str | None, str | None]:
+        """Preserve a first allowed day and flag a time of day that needs checking."""
+        if _FIRST_DAY.match(self.text, *place) or (
+            relation == "before" and place[0] in self.barred
+        ):
+            relation = "not_before"
+        if _CLOCK.search(self.text, *place) or _AT_CLOCK.match(self.text, place[1]):
+            # Before 4 pm on Friday still allows part of Friday.
+            return relation, None if relation == "before" else day, _CHECK_CLOCK
+        return relation, day, None
+
     def deadline(self, found: Found) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""
         rule = found.value
@@ -574,7 +632,14 @@ class _Reader:
         elif way == "before":
             relation = "at_least_before" if limit == "min" or minimum is not None else "before"
         elif way == "by":
-            relation = "by"
+            if limit == "min":
+                relation = "not_before"
+            elif limit == "exact":
+                relation = "on"
+            elif _BEFORE_DAY.match(found.text):
+                relation = "before"
+            else:
+                relation = "by"
         elif limit == "min":
             relation = "after"
         elif role == "survival":
@@ -585,12 +650,13 @@ class _Reader:
             relation = "within"
         day = None
         if offset is None and way in (None, "by") and limit != "range":
-            for date in self.dates.between(found.start - self.dates.longest, found.end + 2):
-                if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
-                    day, common["end"] = _iso(date.value), max(found.end, date.end)
+            day, common["end"], warning = self._direct_date(found)
+            if day is not None:
+                place = found.start, common["end"]
+                relation, day, warning = self._date_conditions(place, day, relation)
+                if day is not None:
                     trigger = ()
-            if day is None and (read := read_date(found.text)):
-                day = read[0].isoformat()  # no date extractor is installed
+            caution = warning or caution
         return Deadline(
             **common,
             relation=relation,
@@ -613,9 +679,15 @@ class _Reader:
         date = _iso(found.value)
         said = self.text[place[0] : place[1]]
         relation = read_relation(said)
-        if date and place == (found.start, found.end):
-            relation = "on"
-        elif not date and place == (found.start, found.end):
+        caution = self.cautions.get((found.start, found.end))
+        if date:
+            if place == (found.start, found.end):
+                relation = "on"
+            if found.alternatives or (found.start, found.end) in self.date_choices:
+                date, caution = None, _OTHER_DAY
+            else:
+                relation, date, caution = self._date_conditions(place, date, relation)
+        elif place == (found.start, found.end):
             relation = "during"
         return Deadline(
             **common,
@@ -623,7 +695,7 @@ class _Reader:
             value=value,
             unit=unit,
             date=date,
-            caution=self.cautions.get((found.start, found.end)),
+            caution=caution,
         )
 
     def from_words(
@@ -632,21 +704,24 @@ class _Reader:
         """Read a limit from the text itself, for when no extractor read it."""
         said = self.text[place[0] : place[1]]
         length = read_length(said)
-        day = None if length else read_date(said)
-        where = length[1] if length else day[1] if day else None
+        day, where, caution = (None, length[1], None) if length else _written_day(said)
         if where is None and not always:
             return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
+        relation = read_relation(self.text[spot[0] : spot[1]])
+        if day:
+            relation, day, caution = self._date_conditions(spot, day, relation)
         return Deadline(
             id=f"time-{spot[0]}-{spot[1]}",  # a list and its first item start together
             start=spot[0],
             end=spot[1],
             confidence=0.7,
             rule="graph.timing",
-            relation=read_relation(self.text[spot[0] : spot[1]]),
+            relation=relation,
             value=length[0].value if length else None,
             unit=length[0].unit if length else None,
-            date=day[0].isoformat() if day else None,
+            date=day,
+            caution=caution,
         )
 
     def cured(self, norms: tuple[Norm, ...]) -> tuple[Norm, ...]:
@@ -824,6 +899,16 @@ def _length(value: object) -> tuple[float | None, Unit | None]:
         return float(count), "business_day"
     name, times = _UNITS[unit]
     return float(count) * times, name
+
+
+def _written_day(words: str) -> tuple[str | None, Range | None, str | None]:
+    """Read a day without a date extractor, keeping any choice open."""
+    if not (found := read_date(words)):
+        return None, None, None
+    day, place = found
+    if _EVENT_CHOICE.search(words) or read_date(words[place[1] :]):
+        return None, (0, len(words)), _OTHER_DAY
+    return day.isoformat(), place, None
 
 
 def _iso(value: object) -> str | None:
