@@ -21,6 +21,33 @@ EARLIER: Final = re.compile(
     r"|covenants?|obligations?|undertakings?|restrictions?|promises?|provisions?|requirements?)\b",
     re.I,
 )
+# A negated failure can be a trigger. A negated right to act on that
+# failure cannot support a claim that the remedy is available.
+_MAY_DENY: Final = re.compile(r"no|never|neither|n['\u2019]t", re.I)
+_DENIED_REMEDY: Final = re.compile(
+    r"\b(?:(?:(?:shall|will|may|must|can|is|are)\s+(?:not|never)|cannot"
+    r"|(?:wo|ca|sha|is|are)n['\u2019]t"
+    r"|(?:do|does)(?:\s+not|n['\u2019]t)(?=\s+(?:entitle|give|grant|have)\b))\s+"
+    r"(?:(?:of|by)\s+itself\s+)?(?:(?:be\s+)?(?:entitled|permitted|allowed)\s+to\s+"
+    r"|(?:have|give|grant)\s+(?:\w+\s+){0,4}?(?:the|any|a)\s+right\s+to\s+"
+    r"|entitle\s+(?:\w+\s+){1,5}?to\s+)?"
+    r"|no\s+(?:right|entitlement|authority)\s+to\s+"
+    r"|(?:no|neither)\s+party\s+(?:may|can|shall)\s+)"
+    r"(?:immediately\s+)?(?:terminate|cancel|rescind|suspend|withhold|accelerate|enforce"
+    r"|recover|deduct|offset|set[\s-]off|re-?enter|repossess|sue|claim|charge|collect"
+    r"|damages|compensation|interest|indemnification|seek\s+(?:an?\s+)?injunction)\b",
+    re.I,
+)
+
+
+def denies_remedy(said: str, at: int | None = None) -> bool:
+    """Test a denial in the same limb as the failure, leaving other grants alone."""
+    if at is not None and ";" in said:
+        end = said.find(";", at)
+        said = said[said.rfind(";", 0, at) + 1 : end if end >= 0 else None]
+    return bool(_MAY_DENY.search(said) and _DENIED_REMEDY.search(said))
+
+
 # All the words between the failure and the reference must be generic.
 # "Fail to perform the obligations arising under the terms of ..." qualifies.
 # "Fail to perform the reporting obligations under ..." does not.
