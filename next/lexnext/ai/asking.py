@@ -129,7 +129,6 @@ class _Session:
     document: Document
     checker: Checker
     windows: tuple[Window, ...]
-    complete: bool
     budget: int
     seal: str
     leads: tuple[Lead, ...] = ()
@@ -141,8 +140,8 @@ class _Session:
     guidance: Guidance = field(default_factory=Guidance)
     """What is known about questions of this sort."""
     places: Places = field(default_factory=lambda: Places(""))
-    beside: list[Span] = field(default_factory=list)
-    """Clauses that were read whole because something in them was found."""
+    extra: list[Span] = field(default_factory=list)
+    """Passages or sentences read in successful follow-up requests."""
     task: str = ""
     """What is asked about the closest passages, with the hints."""
     calls: list[Call] = field(default_factory=list)
@@ -419,7 +418,6 @@ class Asker:
             document=document,
             checker=Checker(view, self.mask),
             windows=windows,
-            complete=len(shown) == len(passages),
             budget=self._budget,
             seal=seal,
             leads=leads(view, facts),
@@ -453,11 +451,9 @@ class Asker:
         most = len(passages) if self.rounds is None else self.rounds
         first, later = min(_FIRST_ROUND, self._budget), min(_LATER_ROUND, self._budget)
         windows = in_rounds(text, passages, scores, [first] + [later] * (most - 1))
-        read = sum(len(window.passages) for window in windows)
         return replace(
             session,
             windows=windows,
-            complete=read == len(passages),
             hints=given,
             searched=hints is not None,
             guidance=guidance,
@@ -671,11 +667,7 @@ class Asker:
                 # Also when it is doubtful. Reading on then seldom finds a better answer.
                 kept = settled + self._sound(session, hidden, more)
                 break
-        read, read_all = _coverage(replace(session, complete=True), outcomes)
-        # What was planned but not needed was not read.
-        done = {p for o in outcomes for p in o.window.passages}
-        planned = {p for window in session.windows for p in window.passages}
-        read_all = read_all and session.complete and planned <= done
+        read, read_all = _coverage(session, outcomes)
         status = _status(outcomes, bool(kept), refused and not kept, read_all)
         blank = bool(kept) and all(is_empty_field(s.text) for s in kept)
         if not blank:
@@ -755,6 +747,7 @@ class Asker:
             return ()
         except ValueError:
             return ()
+        session.extra.extend(window.spans)
         pieces = _pieces(session.checker.view.text, window)
         marked += [pieces[n - 1] for n in outcome.unused]
         more: list[Verified[Statement]] = []
@@ -799,7 +792,6 @@ class Asker:
         pieces = merge_spans((*shown, *added))
         if sum(p.end - p.start for p in pieces) > _MOST_TO_WRITE_FROM:
             return before
-        session.beside.extend(beside)
         request = Request(
             prompts.WRITING,
             prompts.show_pieces(text, pieces, session.seal),
@@ -818,6 +810,8 @@ class Asker:
             return before
         except ValueError:
             return before
+        if beside:
+            session.extra.extend(pieces)
         if problems or not written:
             return before
         first = [p.shown for s in found for p in s.proofs]
@@ -983,7 +977,7 @@ class Asker:
             codes.append("withheld_in_part")
         if session.planted:
             codes.append("speaks_to_ai")
-        if self.read == "relevant" and not session.complete:
+        if not read_all and not any(o.failure for o in outcomes):
             codes.append("read_in_part")
         return Answer(
             question=question,
@@ -1022,6 +1016,7 @@ class Asker:
         if len(windows) != 1:
             return None
         results = self._read_window(session, windows[0], task + note, schema, examine, "again")
+        session.extra.extend(s for o in results if not o.failure for s in o.window.spans)
         if len(results) != 1 or results[0].problems or results[0].failure or not results[0].good:
             return None
         return results[0]
@@ -1175,8 +1170,10 @@ class Asker:
         group: tuple[Field, ...],
         parts: Sequence[Mapping[str, list[_Outcome[Found]]]],
     ) -> tuple[FieldResult, ...]:
+        # Calls belong to the group, but a second reading for one field does not help another.
         return tuple(
-            self._settle(session, f, [o for part in parts for o in part[f.name]]) for f in group
+            self._settle(replace(session, extra=[]), f, [o for part in parts for o in part[f.name]])
+            for f in group
         )
 
     def _read_fields(
@@ -1320,7 +1317,7 @@ class Asker:
             codes.append("withheld_in_part")
         if session.planted:
             codes.append("speaks_to_ai")
-        if self.read == "relevant" and not session.complete:
+        if not read_all and not any(o.failure for o in outcomes):
             codes.append("read_in_part")
         return FieldResult(
             name=wanted.name,
@@ -1600,14 +1597,27 @@ def _codes[T](outcomes: Iterable[_Outcome[T]]) -> list[str]:
     return codes
 
 
+_NONSPACE: Final = re.compile(r"\S")
+
+
+def _covers(text: str, shown: Sequence[Span]) -> bool:
+    """Whether the gaps between the merged spans are all whitespace."""
+    end = 0
+    for span in shown:
+        if _NONSPACE.search(text, end, span.start):
+            return False
+        end = span.end
+    return _NONSPACE.search(text, end) is None
+
+
 def _coverage[T](
     session: _Session, outcomes: Sequence[_Outcome[T]]
 ) -> tuple[tuple[Span, ...], bool]:
     """Return what was read, in source positions, and whether it was everything."""
     view = session.checker.view
     windows = [s for o in outcomes if not o.failure for s in o.window.spans]
-    shown = merge_spans((*windows, *session.beside))
-    complete = session.complete and not any(o.failure for o in outcomes)
+    shown = merge_spans((*windows, *session.extra))
+    complete = not any(o.failure for o in outcomes) and _covers(view.text, shown)
     return tuple(view.to_source(s.start, s.end) for s in shown), complete
 
 

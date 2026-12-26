@@ -168,7 +168,9 @@ From the command line:
 
 A question about 200 pages takes as long as one about 20, because only the closest passages are read. Fields are read from the whole document, in several requests if needed.
 
-`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` reads only one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` starts with one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+
+`answer.read` gives the ranges in the original document read for that question, including successful follow-up readings. Each field has its own record. A second reading for a date does not count towards a fee. Check `read_all` before drawing conclusions from a missing answer.
 
 ## How well it works
 

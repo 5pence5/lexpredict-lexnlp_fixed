@@ -180,8 +180,9 @@ class Answer:
     status: Status
     statements: tuple[Statement, ...]
     read: tuple[Span, ...]
-    """The parts of the document that a model read."""
+    """Source spans read for this question, including successful follow-up readings."""
     read_all: bool
+    """Whether these readings covered all the text apart from whitespace."""
     issues: tuple[Issue, ...]
     calls: tuple[Call, ...]
     document_sha256: str
