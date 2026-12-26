@@ -118,8 +118,16 @@ def test_a_notice_can_also_be_too_early(window: str, automatic: bool) -> None:
     assert [d.day for d in row.dates] == ["2028-12-01", "2028-12-31"]
 
 
-def test_both_endpoints_can_be_excluded() -> None:
-    result = extract(f"{END}{AUTO}more than 30 days but less than 90 days{BEFORE}", locale="en")
+@pytest.mark.parametrize(
+    "window",
+    [
+        "more than 30 days but less than 90 days",
+        "in excess of 30 days but under 90 days",
+        "under 90 days and more than 30 days",
+    ],
+)
+def test_both_endpoints_can_be_excluded(window: str) -> None:
+    result = extract(f"{END}{AUTO}{window}{BEFORE}", locale="en")
     (notice,) = result.of_kind("contract.renewal_notice")
     assert notice.attribute("first_day") == "2028-10-03"
     assert notice.attribute("last_day") == "2028-11-30"
@@ -164,7 +172,16 @@ def test_do_not_schedule_an_unsettled_window(words: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "opening", ["within", "during the last", "at most", "no earlier than", "not before"]
+    "opening",
+    [
+        "within",
+        "during the last",
+        "at most",
+        "no earlier than",
+        "not before",
+        "under",
+        "not in excess of",
+    ],
 )
 def test_a_window_opening_cannot_set_a_cutoff(opening: str) -> None:
     result = extract(f"{END}{AUTO}{opening} 30 days{BEFORE}", locale="en")

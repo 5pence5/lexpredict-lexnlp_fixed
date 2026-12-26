@@ -84,13 +84,13 @@ _ALTERNATIVES: Final = "the text gives alternative notice periods"
 _UNSETTLED: Final = "the two notice limits do not give a single window"
 _DIFFERENT: Final = "the two limits use different units or calendars"
 _CONFLICT: Final = "the words and figures disagree about a limit"
-_MINIMUM: Final = r"at\s+least|(?:a\s+)?minimum\s+of|not?\s+(?:less|fewer|later)\s+than"
-_STRICT: Final = r"(?:more|greater|earlier|sooner|longer)\s+than"
+_MINIMUM: Final = r"at\s+least|(?:a\s+)?minimum\s+of|not?\s+(?:less|fewer|later)\s+than|not\s+under"
+_STRICT: Final = r"(?:more|greater|earlier|sooner|longer)\s+than|in\s+excess\s+of"
 _MAXIMUM: Final = (
     r"at\s+most|up\s+to|not\s+before|(?:a\s+)?maximum\s+of"
-    r"|not?\s+(?:more|greater|earlier|sooner|longer)\s+than"
+    r"|not?\s+(?:more|greater|earlier|sooner|longer)\s+than|not\s+in\s+excess\s+of"
 )
-_BELOW: Final = r"(?:less|later|fewer)\s+than"
+_BELOW: Final = r"(?:less|later|fewer)\s+than|under"
 _LIMIT: Final = rf"(?:{_MINIMUM}|{_STRICT}|{_MAXIMUM}|{_BELOW})"
 _LOWER: Final = re.compile(rf"(?:{_MINIMUM}|{_STRICT})", re.I)
 _EXCLUSIVE: Final = re.compile(rf"(?:{_STRICT}|{_BELOW})", re.I)
