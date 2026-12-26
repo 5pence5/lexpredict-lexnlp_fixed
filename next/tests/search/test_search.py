@@ -1,3 +1,4 @@
+import math
 import random
 
 import pytest
@@ -185,6 +186,27 @@ def test_words():
     first, second = index.scores(terms("default notice"))
     assert first > second == 0
     assert WordIndex([]).scores(["notice"]) == []
+
+
+def test_word_scores_count_each_passage_once_and_every_use_inside_it():
+    texts = ["notice rent rent fees", "rent notice", "rent", "tenant tenant", "the"]
+    index = WordIndex(texts)
+    query = terms("rent, fees, fees, tenant, notice and absent")
+    words = [terms(text) for text in texts]
+    average = sum(map(len, words)) / len(words)
+    expected = []
+    for passage in words:
+        score = 0.0
+        for word in sorted(set(query)):
+            count = passage.count(word)
+            present = sum(word in other for other in words)
+            weight = math.log(1 + (len(words) - present + 0.5) / (present + 0.5))
+            norm = 1.2 * (0.25 + 0.75 * len(passage) / average)
+            score += weight * count * 2.2 / (count + norm)
+        expected.append(score)
+    assert index.scores(query) == expected
+    assert index.scores(query[::-1]) == expected
+    assert WordIndex(["", "the"]).scores(query) == [0.0, 0.0]
 
 
 def test_awkward_text_does_not_break_it():

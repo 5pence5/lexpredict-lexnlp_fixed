@@ -6,7 +6,8 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from functools import cache
 from typing import Final
 
 _WORD: Final = re.compile(r"[^\W_]+")
@@ -86,7 +87,11 @@ def stem(word: str) -> str:
 
 def terms(text: str) -> list[str]:
     """Return the words of a text that carry meaning, without their endings."""
-    return [stem(w) for w in _WORD.findall(text.casefold()) if w not in _COMMON]
+    return _terms(text, stem)
+
+
+def _terms(text: str, root: Callable[[str], str]) -> list[str]:
+    return [root(w) for w in _WORD.findall(text.casefold()) if w not in _COMMON]
 
 
 def _table() -> tuple[tuple[frozenset[str], tuple[str, ...]], ...]:
@@ -108,26 +113,36 @@ class WordIndex:
     """BM25 over a fixed list of texts."""
 
     def __init__(self, texts: Sequence[str]) -> None:
-        self._counts: Final = [Counter(terms(text)) for text in texts]
-        self._sizes: Final = [sum(count.values()) for count in self._counts]
-        self._average: Final = (sum(self._sizes) / len(texts) if texts else 0) or 1.0
-        self._present: Final = Counter(word for count in self._counts for word in count)
+        # Keep only a passage number for a word that occurs just once in the contract.
+        self._where: Final[dict[str, int | dict[int, int]]] = {}
+        root = cache(stem)  # reuse spellings only while indexing this contract
+        sizes = []
+        for index, text in enumerate(texts):
+            counts = Counter(_terms(text, root))
+            sizes.append(sum(counts.values()))
+            for word, often in counts.items():
+                previous = self._where.get(word)
+                if previous is None:
+                    self._where[word] = index if often == 1 else {index: often}
+                elif isinstance(previous, int):
+                    self._where[word] = {previous: 1, index: often}
+                else:
+                    previous[index] = often
+        average = (sum(sizes) / len(texts) if texts else 0) or 1.0
+        self._norms: Final = [1.2 * (0.25 + 0.75 * size / average) for size in sizes]
 
     def scores(self, words: Sequence[str]) -> list[float]:
         """Return one score per text, 0 where no word is shared."""
-        total = len(self._counts)
+        total = len(self._norms)
+        out = [0.0] * total
         # Sorted, because adding in the order of a set changes the last digits between runs.
-        rarity = {
-            word: math.log(1 + (total - self._present[word] + 0.5) / (self._present[word] + 0.5))
-            for word in sorted(set(words))
-            if word in self._present
-        }
-        out = []
-        for count, size in zip(self._counts, self._sizes, strict=True):
-            score = 0.0
-            for word, weight in rarity.items():
-                if often := count.get(word):
-                    norm = 1.2 * (0.25 + 0.75 * size / self._average)
-                    score += weight * often * 2.2 / (often + norm)
-            out.append(score)
+        for word in sorted(set(words)):
+            places = self._where.get(word)
+            if places is None:
+                continue
+            hits = ((places, 1),) if isinstance(places, int) else places.items()
+            present = len(hits)
+            weight = math.log(1 + (total - present + 0.5) / (present + 0.5))
+            for index, often in hits:
+                out[index] += weight * often * 2.2 / (often + self._norms[index])
         return out
