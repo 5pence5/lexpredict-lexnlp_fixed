@@ -16,6 +16,7 @@ import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from math import log
 from typing import Final, cast
 
@@ -173,7 +174,7 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     scope = Scope(graph, query.clause, query.passages)
     if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
-    index = _Index(graph)
+    index = _Index(graph) if query.topic else None
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
         notes = _eligible(graph, duty, query, scope)
@@ -182,7 +183,7 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
-        score = index.score(duty.id, query.topic) if query.topic else 1.0
+        score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
@@ -243,10 +244,10 @@ class _Show:
         _, duty, notes, _ = fit
         return _match(self.graph, duty, self.query.consequences, notes, self.look, self.confirm)
 
-    def matches(self, index: _Index, fits: list[_Fit]) -> list[Match]:
+    def matches(self, index: _Index | None, fits: list[_Fit]) -> list[Match]:
         """Return the matches. An event described in the words of the question goes first."""
         graph, query = self.graph, self.query
-        if not query.consequences or not query.topic:
+        if not query.consequences or index is None:
             return [self.match(f) for f in fits]
         said = [(f[1], f[2]) for f in fits if _by_its_words(graph, index, f[1], query)]
         ids = {d.id for d, _ in said}
@@ -719,25 +720,29 @@ class _Index:
     """How well each duty's words cover a topic."""
 
     def __init__(self, graph: ContractGraph) -> None:
+        # Headings, conditions and the terms used in a list often repeat. Keep
+        # the stems only for this search. ContractGraph can change between calls.
+        stems = lru_cache(maxsize=128)(content)
         self.words: dict[str, dict[str, float]] = {}
         before: Node | None = None
         for duty in graph.nodes("duty"):
-            words = dict.fromkeys(content(graph.quote(duty.spans[0])), 1.0)
+            text = graph.quote(duty.spans[0])
+            words = dict.fromkeys(stems(text), 1.0)
             for part in graph.targets(duty.id, "if"):  # it may stand above a list of duties
-                words |= dict.fromkeys(content(part.label), 1.0)
-            if before is not None and _POINTS_AT_IT.search(graph.quote(duty.spans[0])):
+                words |= dict.fromkeys(stems(part.label), 1.0)
+            if before is not None and _POINTS_AT_IT.search(text):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
             before = duty
             clause: Node | None = graph.clause_of(duty.id)
             depth = 0
             while clause is not None and depth < 4:
-                for word in content(str(clause.attrs.get("heading", ""))):
+                for word in stems(str(clause.attrs.get("heading", ""))):
                     words.setdefault(word, 0.7)
                 clause, depth = graph.clause_of(clause.id), depth + 1
             for term in graph.targets(duty.id, "uses"):
                 if not graph.out(term.id, "names"):
-                    for word in content(graph.quote(term.spans[0])[:400]):
+                    for word in stems(graph.quote(term.spans[0])[:400]):
                         words.setdefault(word, 0.6)
             self.words[duty.id] = words
         self.total = len(self.words)

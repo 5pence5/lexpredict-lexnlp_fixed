@@ -159,6 +159,20 @@ def test_the_other_partys_failure_does_not_count_against_pike(graph):
     assert not find(graph, query).matches
 
 
+def test_non_topic_searches_do_not_read_every_duty(graph, monkeypatch):
+    calls = []
+    original = graph.quote
+
+    def quote(span):
+        calls.append(span)
+        return original(span)
+
+    monkeypatch.setattr(graph, "quote", quote)
+    (result,) = find(graph, Query(clause="2(b)")).matches
+    assert calls == [result.quote.span]
+    assert result.duty == "b"
+
+
 def test_an_unlinked_failure_cannot_add_a_match_from_another_schedule(graph):
     graph.add_node(Node("breach", "condition", "If Pike fails to inspect", graph.node("c").spans))
     graph.add_edge(Edge("c", "breach", "if", "trigger"))

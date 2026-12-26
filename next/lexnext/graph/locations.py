@@ -59,7 +59,12 @@ def _key(label: str) -> str:
 
 def _family(graph: ContractGraph, label: str) -> set[str]:
     wanted = _key(label)
-    pending = [n.id for n in graph.nodes("clause") if _key(citation(graph, n) or "") == wanted]
+    possible = {wanted, wanted.rsplit(",", 1)[-1]}
+    pending = [
+        n.id
+        for n in graph.nodes("clause")
+        if _key(n.label) in possible and _key(citation(graph, n) or "") == wanted
+    ]
     found = set(pending)
     for item in pending:
         for child in graph.targets(item, "contains"):
