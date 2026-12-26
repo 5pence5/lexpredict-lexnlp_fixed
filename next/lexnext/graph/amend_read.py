@@ -1196,9 +1196,11 @@ _QUALIFIED = re.compile(
     r"\bexcept\b(?!\s+as\s+(?:\w+\s+){0,2}(?:amended|modified|provided|set|stated|herein|specified)\b)"
     r"|\bother\s+than\b|\bsave\s+(?:for|as|that|in)\b|\bwith\s+the\s+exception\s+of\b|\bexcluding\b"
     r"|\bbut\s+(?:not|only)\b|\bapart\s+from\b|\bunless\b|\bif\b(?!\s+any\b)|\bin\s+the\s+event\b"
-    r"|\bprovided\s*,?\s+(?:that|however)\b|\bsubject\s+to\s+(?:the\s+)?(?:\w+\s+)?"
-    r"(?:receipt|payment|completion|approval|consent|satisfaction|condition)\b"
-    r"|\b(?:up)?on\s+(?:the\s+)?(?:receipt|payment|completion|expiry|occurrence|satisfaction|delivery)\b"
+    r"|\bprovided\s*,?\s+(?:that|however)\b|\b(?:subject\s+to|contingent\s+(?:up)?on)\b"
+    r"|\b(?:when|once|as\s+soon\s+as)\b"
+    r"|\b(?:(?:up)?on|after|following)\s+(?:the\s+)?"
+    r"(?:(?:prior|written|final|regulatory|\w+['’]s)\s+){0,3}"
+    r"(?:receipt|payment|completion|expiry|occurrence|satisfaction|delivery|closing|approval|consent)\b"
     r"|\bonly\s+(?:to|in|for|if|when|where|with)\b|\bsolely\b|\bto\s+the\s+extent\b"
     r"|\bfor\s+(?:the|a)\s+(?:\w+\s+)?period\b|\bfor\s+(?:the\s+)?purposes?\s+of\b(?!\s+(?:this|clarity))"
     r"|\buntil\b|\btemporarily\b|(?:^\W*|\b(?:deleted|replaced|amended|removed|entirety)\s+)"
@@ -2257,7 +2259,7 @@ class _Reader:
             return found
         said = self.said[start:end]
         for i in found:
-            for span in (i.new, i.old):
+            for span in (i.new, i.old, i.anchor):
                 if span and span[0] < end and span[1] > start:  # wording is not about the change
                     a, b = max(0, span[0] - start), min(end, span[1]) - start
                     said = said[:a] + " " * (b - a) + said[b:]
@@ -2290,11 +2292,18 @@ class _Reader:
                 continue
             first = not said[: m.start()].strip(' \t\n"“(,')
             later = m.start() > verb - start and m[0][:2].lower() != "as"
+            # "Section 1 of the Agreement is deleted effective ..." gives the day
+            # of deletion. A document named *after* the verb may have its own date.
             named = re.search(
-                r"\b(?:Agreement|dated|entered|made)\b", said[max(0, m.start() - 200) : m.start()]
+                r"\b(?:agreement|dated|entered|made)\b",
+                said[max(verb - start, m.start() - 200) : m.start()],
+                re.IGNORECASE,
             )
             if first or (later and not named):
-                return [replace(i, effective=_iso(date)) for i in found] + extra
+                day = _iso(date)
+                if day is None:
+                    return [_unsure(i, "invalid_date") for i in found] + extra
+                return [replace(i, effective=day) for i in found] + extra
         return found + extra
 
     def _meaning(self, start: int, end: int) -> Range | None:
@@ -4314,6 +4323,11 @@ _MEANS_TO_AMEND = re.compile(
     r"|\bfollowing\s+(?:amendments?|changes?|modifications?|variations?)\s+(?:to|of|in|apply|are|is|shall)\b",
     re.IGNORECASE,
 )
+_CHANGES_DEFINITION = re.compile(
+    r"(?im)^[^\S\n]*(?:[(\w]{1,4}[.)][ \t]+)?(?:the[ \t]+)?definition[ \t]+of[ \t]+"
+    r"[\"“][^\"”\n]{1,100}[\"”][ \t]+(?:is|shall[ \t]+be)[ \t]+(?:hereby[ \t]+)?"
+    r"(?:deleted|replaced|amended|restated)\b"
+)
 _PERFORMS = re.compile(
     rf"\b(?:{_NUMBERED}|{_NAMED})\s+(?:{_NUM_LABEL})[^.;:\n]{{0,120}}?\b(?:(?:is|are|shall\s+be|be)\s+"
     r"(?:(?:hereby|further|also)\s+)*(?:amended|modified|deleted|replaced|added|restated|varied|revised)"
@@ -4355,6 +4369,8 @@ def _weight(text: str, start: int, end: int) -> tuple[int, bool]:
         weight += 2
     if _MEANS_TO_AMEND.search(head):
         weight += 1
+    if title is not None and _CHANGES_DEFINITION.search(text, start, end):
+        return weight, True
     for m in _PERFORMS.finditer(text, start, end):
         lead = text[max(start, m.start() - 60) : m.start()]
         if not _MAY_HAPPEN.search(lead.rpartition(".")[2] + m[0]):

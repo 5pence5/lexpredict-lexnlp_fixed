@@ -6,7 +6,6 @@ from __future__ import annotations
 import dataclasses
 import datetime
 import re
-from bisect import bisect_right
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
@@ -16,7 +15,14 @@ from typing import Any, Literal
 from lexnext import extract
 from lexnext.core.document import Document
 from lexnext.files import open_document
-from lexnext.graph.amend_apply import Change, Consolidated, Origin, Problem, consolidate
+from lexnext.graph.amend_apply import (
+    Change,
+    Consolidated,
+    Origin,
+    Problem,
+    consolidate,
+    instruction_date,
+)
 from lexnext.graph.amend_read import Amendment, dates_in, read_amendments
 from lexnext.graph.facts import Facts
 from lexnext.graph.marked import Marks, without_struck
@@ -118,15 +124,13 @@ class Version:
         return self.text[slice(*place)].strip() if place else None
 
     def _exact(self, label: str) -> Range | None:
-        shorter = re.sub(r"\s*\([^()]*\)$", "", label)
-        place = self.consolidated.find(label)
-        if place and shorter != label and place == self.consolidated.find(shorter):
-            return None
-        return place
+        return self.consolidated.find(label, exact=True)
 
     def doubts(self, label: str) -> tuple[OpenPoint, ...]:
         """Return the unclear instructions that may touch a clause or a part of it."""
-        place = self._exact(label)
+        return self._doubts(self._exact(label))
+
+    def _doubts(self, place: Range | None) -> tuple[OpenPoint, ...]:
         if place is None:
             return ()
         return tuple(p for p in self.unclear if p.at and p.at[0] < place[1] and place[0] < p.at[1])
@@ -171,7 +175,12 @@ class History:
     def dates(self) -> tuple[datetime.date, ...]:
         """Every date on which something changes, in order."""
         found = {a.effective_date or f.date for f, a in self.pairs}
-        found |= {i.effective for _, a in self.pairs for i in a.instructions}
+        found |= {
+            instruction_date(a.effective_date or f.date, i)
+            for f, a in self.pairs
+            for i in a.instructions
+            if i.effective
+        }
         return tuple(sorted(datetime.date.fromisoformat(d) for d in found if d))
 
     @property
@@ -183,30 +192,37 @@ class History:
 
     def on(self, date: datetime.date | str | None = None) -> Version:
         """Return the wording in force on ``date``, or with every amendment for ``None``."""
-        if isinstance(date, str):
-            date = datetime.date.fromisoformat(date)
+        if date is not None:
+            date = _day(date)
         result = consolidate(self.base, self.pairs, date)
         texts = {f.doc: f.text for f, _ in self.pairs} | {self.base.doc: self.base.text}
         return _Views(self, texts, result).version(date)
 
-    def clause(self, label: str) -> tuple[ClauseVersion, ...]:
-        """Return the wording of one clause over time, one entry for each change."""
-        first = self.dates[0] - datetime.timedelta(days=1) if self.dates else None
+    def clause(
+        self, label: str, *, through: datetime.date | str | None = None
+    ) -> tuple[ClauseVersion, ...]:
+        """Return the clause as signed and its changes through the given day, inclusive."""
+        limit = _day(through) if through is not None else None
         out: list[ClauseVersion] = []
-        for date in (first, *self.dates):
+        previous: Version | None = None
+        earlier: Range | None = None
+        for date in (None, *self.dates):
+            if limit and date and date > limit:
+                break
             version = self.on(date) if date else _original(self)
-            text = version.clause(label)
-            doubts = version.doubts(label)
-            if out and out[-1].text == text and len(out[-1].doubts) == len(doubts):
-                continue
-            since = date.isoformat() if date and date != first else None
             place = version._exact(label)
-            made = tuple(
-                c
-                for c in version.changes
-                if since and c.effective == since and _touches(version, c, place)
-            )
-            out.append(ClauseVersion(since, text, made, doubts))
+            text = version.text[slice(*place)].strip() if place else None
+            doubts = version._doubts(place)
+            since = date.isoformat() if date else None
+            made = _changes(previous, earlier, version, place, since) if previous and since else ()
+            if (
+                made
+                or not out
+                or text != out[-1].text
+                or _issues(doubts) != _issues(out[-1].doubts)
+            ):
+                out.append(ClauseVersion(since, text, made, doubts))
+            previous, earlier = version, place
         return tuple(out)
 
 
@@ -214,30 +230,38 @@ def _original(history: History) -> Version:
     return History(history.base, ()).on()
 
 
-def _touches(version: Version, change: AppliedChange, place: Range | None) -> bool:
-    if place is None:
-        return False
-    if change.at is not None:
-        return change.at[0] < place[1] and place[0] < change.at[1]
-    spot = where_removed(version, change.number)
-    return spot is not None and place[0] <= spot <= place[1]
+def _issues(points: tuple[OpenPoint, ...]) -> list[OpenPoint]:
+    """Compare outstanding instructions independently of their position in a version."""
+    return [dataclasses.replace(p, number=0, at=None) for p in points]
 
 
-def where_removed(version: Version, number: int) -> int | None:
-    """Find where in the text the words stood that a change took out."""
-    before = version.consolidated.changes[number - 1].before
-    if not before:
-        return None
-    doc, start, _ = before[0]
-    best: tuple[int, int] | None = None
-    for s in version.consolidated.segments:
-        if s.doc == doc and s.source < start:
-            finish = min(start, s.source + s.end - s.start)
-            if best is None or finish > best[0]:
-                best = (finish, s.start + finish - s.source)
-    if best is None and doc != version.contract:
-        return None
-    return best[1] if best else 0
+def _changes(
+    previous: Version, earlier: Range | None, version: Version, place: Range | None, since: str
+) -> tuple[AppliedChange, ...]:
+    """Use the previous wording for deletions, never the clause beside the resulting gap."""
+    if not earlier and not place:
+        return ()
+    # Two replacements can copy the same words from the same amendment. Use
+    # the clauses at the time of the edit to tell the occurrences apart.
+    inside = {
+        c.id
+        for v, bounds in ((previous, earlier), (version, place))
+        if bounds
+        for c in v.consolidated.clauses
+        if (c.start, c.end) == bounds
+    }
+    out = []
+    for change in version.changes:
+        if change.effective != since:
+            continue
+        raw = version.consolidated.changes[change.number - 1]
+        if (
+            (change.at and place and change.at[0] < place[1] and place[0] < change.at[1])
+            or not inside.isdisjoint(raw.touched)
+            or (not raw.before and raw.clause in inside)
+        ):
+            out.append(change)
+    return tuple(out)
 
 
 _ACTIONS = {
@@ -281,11 +305,10 @@ class _Views:
         return Quote(doc, start, end, self.texts[doc][start:end])
 
     def effective(self, doc: str, item: Change | Problem) -> str | None:
-        if item.instruction.effective:
-            return item.instruction.effective
         at = item.instruction.range[0]
         parts = self.dated[doc]
-        return next((d for (a, b), d in parts if a <= at < b), parts[0][1])
+        date = next((d for (a, b), d in parts if a <= at < b), parts[0][1])
+        return instruction_date(date, item.instruction)
 
     def words(self, origins: Sequence[Origin]) -> str:
         return "".join(self.texts[doc][a:b] for doc, a, b in origins)
@@ -384,13 +407,16 @@ def read_history(
     base = reader(opened, name)
     taken = {base.doc}
     pairs: list[tuple[Facts, Amendment]] = []
-    given = {k: _day(v) for k, v in (dates or {}).items()}
+    given = {k: _day(v).isoformat() for k, v in (dates or {}).items()}
     names: list[str] = []
     for n, source in enumerate(amendments, 1):
         opened, name, marks = _open(source, f"amendment {n}")
         facts = reader(opened, name)
         if facts.doc in taken:
-            facts = dataclasses.replace(facts, doc=f"{facts.doc} ({n})")
+            suffix = n
+            while f"{facts.doc} ({suffix})" in taken:
+                suffix += 1
+            facts = dataclasses.replace(facts, doc=f"{facts.doc} ({suffix})")
         taken.add(facts.doc)
         names.append(facts.doc)
         parts = read_amendments(facts.text, marks)
@@ -409,10 +435,10 @@ def read_history(
     return History(base, tuple(pairs), tuple(warnings))
 
 
-def _day(value: datetime.date | str) -> str:
-    return (
-        value if isinstance(value, datetime.date) else datetime.date.fromisoformat(value)
-    ).isoformat()
+def _day(value: datetime.date | str) -> datetime.date:
+    if isinstance(value, datetime.datetime):
+        return value.date()
+    return value if isinstance(value, datetime.date) else datetime.date.fromisoformat(value)
 
 
 _NUMBERS = {
@@ -513,17 +539,3 @@ def _warnings(base: Facts, pairs: Sequence[tuple[Facts, Amendment]], dated: set[
             out.append(f"No instruction to change the contract was found in {name}.")
         seen.add(name)
     return list(dict.fromkeys(out))
-
-
-def spans_by_document(version: Version, start: int, end: int) -> list[tuple[int, int, str | None]]:
-    """Cut a range of the text into runs that come from one document each."""
-    segments = version.consolidated.segments
-    starts = [s.start for s in segments]
-    out: list[tuple[int, int, str | None]] = []
-    for s in segments[max(0, bisect_right(starts, start) - 1) :]:
-        if s.start >= end:
-            break
-        low, high = max(start, s.start), min(end, s.end)
-        if low < high:
-            out.append((low, high, s.doc))
-    return out
