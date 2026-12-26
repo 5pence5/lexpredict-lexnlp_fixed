@@ -116,6 +116,12 @@ def joined_actions(norms: tuple[Norm, ...]) -> dict[str, Range]:
             if n.action is None:
                 continue
             start, end = n.action
+            # Flattened lists can put a complete earlier action and a fresh
+            # subject in the same bearer span. Prefer the verb's own words
+            # only, as the trailing text can introduce the next item.
+            if n.bearer and n.bearer[0] <= starts[0] and first_end < n.bearer[1] <= start:
+                local[n.id] = n.action
+                continue
             after = bisect_left(starts, end)
             if first_end <= start or after < len(starts):
                 local[n.id] = (start, min(n.end, starts[after]) if after < len(starts) else n.end)
