@@ -156,6 +156,42 @@ def test_a_party_name_does_not_remove_actions_or_part_of_a_topic():
 
 
 @pytest.mark.parametrize(
+    ("name", "question", "expected"),
+    [
+        ("The Institute of Art and Design in West Orla", "What is {} required not to do?", "ban"),
+        ("The Institute of Art and Design in West Orla", "What is {} permitted to do?", "may"),
+        ("The Institute of Art and Design in West Orla", "What must {} never do?", "ban"),
+        ("Never Late Ltd", "What must {} do?", "must"),
+        ("Never Late Ltd", "What is {} never allowed to do?", "ban"),
+        ("[Name of buyer]", "What is required of {}?", "must"),
+        ("(Name of seller)", "What are {}'s obligations?", "must"),
+    ],
+)
+def test_a_party_name_is_one_subject_whatever_its_length_or_punctuation(name, question, expected):
+    duty = "Orla shall inspect the goods."
+    ban = "Orla must not sell the goods."
+    right = "Orla may keep the goods."
+    text = f"{name} is called Orla. {duty} {ban} {right}"
+    graph = build_graph(
+        Facts(
+            doc="sale",
+            text=text,
+            parties=(party(text, "o", name, "Orla"),),
+            norms=(
+                norm(text, "must", duty, bearer="Orla"),
+                norm(text, "ban", ban, bearer="Orla", kind="prohibition"),
+                norm(text, "may", right, bearer="Orla", kind="permission"),
+            ),
+        )
+    )
+    answer = ask(graph, question.format(name))
+    assert answer.query.party == "o"
+    assert not answer.query.consequences
+    assert not answer.query.topic
+    assert [m.duty for m in answer.matches] == [expected]
+
+
+@pytest.mark.parametrize(
     "tail",
     [
         "when Pike never pays",
