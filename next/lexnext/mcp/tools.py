@@ -617,6 +617,7 @@ class Toolbox:
             | lean(who=self._called(c, m.who))
             | self._quote(c, m.quote)
             | lean(
+                matched_action=self._quote(c, m.matched_action) if m.matched_action else None,
                 time_limits=words(m.deadlines),
                 amounts=words(m.amounts),
                 conditions=words(m.conditions),

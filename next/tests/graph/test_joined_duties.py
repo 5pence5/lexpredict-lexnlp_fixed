@@ -14,6 +14,7 @@ from lexnext.graph import (
     build_graph,
     facts_from_result,
     find,
+    to_markdown,
 )
 
 from .helpers import at, norm
@@ -48,6 +49,18 @@ def test_match_each_action_separately(promises, question, actions):
     for m in matches:
         assert m.quote.text == promises.quote(m.quote.span)
         assert m.quote.text.startswith("The Buyer agrees")
+        assert m.matched_action.text == promises.node(m.duty).label
+        assert promises.quote(m.matched_action.span) == m.matched_action.text
+        assert m.quote.span.contains(m.matched_action.span)
+
+
+def test_the_reader_can_verify_a_match_even_if_the_quote_contains_a_ban():
+    text = "The Buyer agrees not to sell the Goods and to insure them."
+    answer = ask(read(text), "Who must insure them?")
+    (match,) = answer.matches
+    assert match.quote.text == text.rstrip(".")
+    assert match.matched_action.text == "insure them"
+    assert 'Matched action: "insure them"' in to_markdown(answer)
 
 
 def test_the_trigger_may_belong_to_an_earlier_action():

@@ -83,3 +83,15 @@ def test_an_answer_keeps_disagreement_between_words_and_digits(tmp_path):
     assert "digits give 30" in first["notes"][0]
     assert "notes" not in second
     assert tools.find_duties("fees.txt", within="10 days")["items"] == [second]
+
+
+def test_find_duties_distinguishes_actions_in_the_same_sentence(tmp_path):
+    text = "The Buyer agrees to pay the rent and to insure the Goods."
+    (tmp_path / "terms.txt").write_text(text, encoding="utf-8")
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    for topic, action in [("rent", "pay the rent"), ("insure", "insure the Goods")]:
+        (row,) = tools.find_duties("terms.txt", about=topic)["items"]
+        assert row["quote"] == text[slice(*row["at"])]
+        matched = row["matched_action"]
+        assert matched["quote"] == text[slice(*matched["at"])] == action
+        assert action in row["quote"]

@@ -140,6 +140,11 @@ class Match:
     notes: tuple[str, ...] = ()
     look_at: tuple[Quote, ...] = ()
     """Where to check, when consequences were asked for and none was found for this duty."""
+    matched_action: Quote | None = None
+    """Which action the match concerns when several promises share an opening.
+
+    Read it with the whole quote, which may contain a negative or a condition.
+    """
 
 
 @dataclass(frozen=True, slots=True)
@@ -562,11 +567,14 @@ def _match(
     shown = [c.quote.span for c in remedies]
     places = look.after_failure(duty) if lost else []
     places = [p for p in places if not any(p[0].overlaps(s) for s in shown)]
+    action = duty.attrs.get("action") if duty.attrs.get("joined") else None
+    label = citation(graph, clause)
     return Match(
         duty=duty.id,
         kind=str(duty.attrs["kind"]),
         who=_names(graph, duty.id),
-        quote=_quote(graph, duty.spans[0], citation(graph, clause)),
+        quote=_quote(graph, duty.spans[0], label),
+        matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, graph.out(duty.id, "amount")),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
