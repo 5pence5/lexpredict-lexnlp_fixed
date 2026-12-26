@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_right
 from dataclasses import dataclass, field
-from decimal import Decimal
+from itertools import chain
 from typing import TYPE_CHECKING
 
 from .columns import column_tables
@@ -26,8 +26,11 @@ from .layout import (
     NUMBER,
     SCALE_WORDS,
     SENTENCE,
+    SPACED,
     UNIT,
     Cell,
+    Figure,
+    figure_pattern,
     heading_unit,
     scale_of,
 )
@@ -38,21 +41,21 @@ if TYPE_CHECKING:
 
 __all__ = ["Cell", "table_cells"]
 
-_SPACED = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+"  # "127 197 491", where a bar marks the columns
 _NOTHING = r"(?:N/A|NA|nil|none|TBD|TBC|not[ \t]+applicable)\b"
 _CELL = re.compile(
-    rf"(?:\+[ \t]*)?(?P<sign>{UNIT})?[ \t]*(?P<open>\()?(?P<sign2>{UNIT})?[ \t]*"
-    rf"(?:(?P<number>{NUMBER})(?![\w,.]*\w)|(?P<dash>[-\u2013\u2014]+(?!\w)|{_NOTHING}))\)?"
-    r"[ \t]*(?P<percent>%)?"
-    r"[*\u2020\u2021]*(?=\s|\||$)",
+    figure_pattern(rf"(?:(?P<number>{NUMBER})(?![\w,.]*\w)|[-\u2013\u2014]+(?!\w)|{_NOTHING})")
+    + r"[*\u2020\u2021]*(?=\s|\||$)",
     re.IGNORECASE,
 )
-_SPACED_CELL = re.compile(rf"(?P<number>{_SPACED})(?=[ \t]*(?:\||$))")
+_SPACED_CELL = re.compile(figure_pattern(rf"(?P<number>{SPACED})") + r"(?=[ \t]*(?:\||$))")
 _LAST_CELL_END = re.compile(
     rf"(?:[\d)%\-\u2013\u2014*\u2020\u2021|]|{_NOTHING})[ \t|]*$", re.IGNORECASE
 )
 _YEAR = re.compile(r"(?:19|20)\d\d$")
-_GROUPED = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|\d{1,3}(?:,\d{3})+(?:\.\d+)?$|\d+\.\d\d$")
+_REFERENCE = re.compile(
+    r"(?:\b(?:section|clause|paragraph|schedule|article|annex|page|exhibit)|§)$", re.IGNORECASE
+)
+_GROUPED = re.compile(rf"{SPACED}$|\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?$|\d+[.,]\d\d$")
 _DOLLAR = re.compile(r"(?:US|HK|[CAS])?\$")
 _SIGNS = (*"£€¥₹", "USD", "GBP", "EUR", "JPY", "CAD", "AUD", "CHF", "RMB", "INR")
 _RATE_AFTER = re.compile(
@@ -75,20 +78,10 @@ _SHORT_LINE = 40  # a line between rows, such as "Later payments"
 
 
 @dataclass(slots=True)
-class _Figure:
-    start: int
-    end: int
-    text: str
-    sign: str | None
-    percent: bool
-    after_sign: int  # where the figure starts, past any sign
-
-
-@dataclass(slots=True)
 class _Row:
     start: int
     label: str
-    figures: list[_Figure] = field(default_factory=list)
+    figures: list[Figure] = field(default_factory=list)
     rate: bool = False  # "£45 per hour"
 
 
@@ -96,6 +89,9 @@ def table_cells(text: str) -> Iterator[Cell]:
     """Yield the figures that a table shows to be money, in order."""
     only = _only_currency(text)
     tables = list(column_tables(text, only)) if "|" in text or "\t" in text else []
+    if len(tables) == 1 and tables[0][:2] == (0, len(text)):
+        yield from tables[0][2]
+        return
     if tables or only:
         starts = [start for start, _, _ in tables]
         tables += [
@@ -104,7 +100,7 @@ def table_cells(text: str) -> Iterator[Cell]:
         tables.sort(key=lambda table: table[0])
     starts = [start for start, _, _ in tables]
     cells = {cell.start: cell for _, _, own in tables for cell in own}
-    for cell in (*_by_line(text), *line_runs(text, only)):
+    for cell in chain(_by_line(text), line_runs(text, only)):
         if not _inside(tables, starts, cell.start):
             cells.setdefault(cell.start, cell)
     yield from (cells[start] for start in sorted(cells))
@@ -184,7 +180,7 @@ def _row(line: str, begin: int) -> _Row | None:
     line, rate = _RATE_AFTER.subn("", line.rstrip())
     if len(line) > LONGEST_LINE or not _LAST_CELL_END.search(line):
         return None
-    figures: list[_Figure] = []
+    figures: list[Figure] = []
     label_end = 0
     at = 0
     while at < len(line):
@@ -193,23 +189,12 @@ def _row(line: str, begin: int) -> _Row | None:
             continue
         spaced = _SPACED_CELL.match(line, at) if line[:at].rstrip(" ").endswith("|") else None
         if spaced:
-            start, end = begin + at, begin + spaced.end()
-            figures.append(_Figure(start, end, spaced["number"], None, False, start))
+            figures.append(Figure.read(begin, spaced))
             at = spaced.end()
             continue
         found = _CELL.match(line, at)
         if found and found.end() > at:
-            start = found.start("number") if found["number"] else found.start("dash")
-            figures.append(
-                _Figure(
-                    begin + at,
-                    begin + (found.end("number") if found["number"] else found.end("dash")),
-                    found["number"] or "-",
-                    found["sign"] or found["sign2"],
-                    bool(found["percent"]),
-                    begin + start,
-                )
-            )
+            figures.append(Figure.read(begin, found))
             at = found.end()
             continue
         figures.clear()  # a word: everything so far belongs to the label
@@ -222,6 +207,8 @@ def _row(line: str, begin: int) -> _Row | None:
     label = line[:label_end].strip()
     if not any(f.text != "-" for f in figures) or SENTENCE.search(label):
         return None
+    if len(figures) == 1 and not figures[0].sign and _REFERENCE.search(label):
+        return None  # "See section 12" just above the first price
     lone_year = len(figures) == 1 and _YEAR.match(figures[0].text) and not figures[0].sign
     if lone_year and (not label or _GOES_ON.search(label)):
         return None  # "October 2015", or "a report for the 2015"
@@ -235,12 +222,12 @@ def _read(rows: list[_Row], heading: list[str]) -> Iterator[Cell]:
     scale = scale_of(caption)
     signs = {f.sign.lower() for row in rows for f in row.figures if f.sign}
     if len(signs) == 1:
-        yield from _by_example(rows, signs.pop(), scale)
+        yield from _by_example(rows, signs.pop(), scale, bool(HEADING_UNIT.search(caption)))
     elif not signs:
         yield from _by_heading(rows, heading, scale)
 
 
-def _by_example(rows: list[_Row], sign: str, scale: int) -> Iterator[Cell]:
+def _by_example(rows: list[_Row], sign: str, scale: int, has_unit: bool) -> Iterator[Cell]:
     """Use the rows that print the currency to say which columns of the others are money."""
     if len(rows) < 2:
         return
@@ -268,15 +255,15 @@ def _by_example(rows: list[_Row], sign: str, scale: int) -> Iterator[Cell]:
             columns = None
         for k, figure in enumerate(row.figures):
             if figure.sign:
-                if scale:
-                    yield Cell(figure.start, figure.end, None, code, scale)
+                if (scale or has_unit) and (cell := figure.cell(code, scale)):
+                    yield cell
             elif columns and size - 1 - k in columns:
                 cell = _cell(figure, code, scale)
                 if cell:
                     yield cell
 
 
-def _is_note(figures: list[_Figure], k: int) -> bool:
+def _is_note(figures: list[Figure], k: int) -> bool:
     """Tell a footnote mark, the "1" of "$3,150 1 $2,400", from a figure."""
     here = figures[k]
     return (
@@ -287,7 +274,7 @@ def _is_note(figures: list[_Figure], k: int) -> bool:
     )
 
 
-def _without_notes(figures: list[_Figure]) -> list[_Figure]:
+def _without_notes(figures: list[Figure]) -> list[Figure]:
     return [f for k, f in enumerate(figures) if not _is_note(figures, k)]
 
 
@@ -330,10 +317,7 @@ def _by_heading(rows: list[_Row], heading: list[str], scale: int) -> Iterator[Ce
                 yield cell
 
 
-def _cell(figure: _Figure, code: str | None, scale: int, form: str = "money") -> Cell | None:
-    if figure.percent or len(figure.text) == 1:  # "Year 1", or a dash
+def _cell(figure: Figure, code: str | None, scale: int, form: str = "money") -> Cell | None:
+    if len(figure.text) == 1 and not figure.minus and not figure.accounting:
         return None
-    value = Decimal(re.sub(r"[,\s]", "", figure.text))
-    if form == "percent":
-        return Cell(figure.after_sign, figure.end, value, None, 0, form)
-    return Cell(figure.after_sign, figure.end, value.scaleb(scale), code, scale)
+    return figure.cell(code, scale, form)

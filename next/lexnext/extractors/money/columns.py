@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from .layout import (
@@ -25,6 +24,7 @@ from .layout import (
     PRICED,
     UNIT,
     Cell,
+    Figure,
     heading_unit,
     scale_of,
 )
@@ -123,20 +123,21 @@ def _unit_rows(rows: list[list[_Box]]) -> Iterator[Cell]:
             continue
         code, scale = CODES.get(heading_unit(unit)), scale_of(label.text)
         for box, m in figures:
-            if m and not m["sign"]:
-                value = Decimal(m["number"].replace(",", "")).scaleb(scale)
-                start, end = box.start + m.start("number"), box.start + m.end("number")
-                yield Cell(start, end, value, code, scale)
+            if m and (cell := Figure.read(box.start, m).cell(code, scale)):
+                yield cell
 
 
 def _column(
     boxes: Sequence[_Box], heading: str, caption: str, only: Currency | None
 ) -> Iterator[Cell]:
     unit = HEADING_UNIT.search(heading)
+    figures = [Figure.read(box.start, m) for box in boxes if (m := FIGURE.match(box.text))]
     if unit and unit["share"]:
-        unit = None
-    figures = [(box, m) for box in boxes if (m := FIGURE.match(box.text))]
-    signs = {m["sign"].lower() for _, m in figures if m["sign"]}
+        for figure in figures:
+            if not figure.sign and (cell := figure.cell(None, 0, "percent")):
+                yield cell
+        return
+    signs = {figure.sign.lower() for figure in figures if figure.sign}
     if unit:
         code = CODES.get(heading_unit(unit))
     elif len(signs) == 1 and not NOT_MONEY.search(heading):
@@ -149,14 +150,11 @@ def _column(
     else:
         return
     scale = scale_of(heading) or scale_of(caption)
-    for box, m in figures:
-        start, end = box.start + m.start("number"), box.start + m.end("number")
-        if m["sign"]:
-            if scale:
-                yield Cell(box.start + m.start("sign"), end, None, code, scale)
-        elif unit or len(m["number"]) > 1:  # a lone digit may be a footnote
-            value = Decimal(m["number"].replace(",", ""))
-            yield Cell(start, end, value.scaleb(scale), code, scale)
+    for figure in figures:
+        if not unit and not figure.sign and len(figure.text) == 1:
+            continue  # a lone digit may be a footnote
+        if cell := figure.cell(code, scale):
+            yield cell
 
 
 def _named(unit: str) -> str | None:
