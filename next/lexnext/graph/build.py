@@ -16,7 +16,15 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, duty_terms, late_payments, previous, price_lists, price_tables
+from . import (
+    breach_refs,
+    duty_terms,
+    late_payments,
+    payment_defaults,
+    previous,
+    price_lists,
+    price_tables,
+)
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -873,9 +881,43 @@ class _Builder:
             elif any(ref.targets for ref in self.refs_in(*source)):
                 self.events[term.id] = (source,)
 
+    def link_payment_default(self) -> dict[str, Range]:
+        """Connect a defined default to the underlying debt before guessing by topic."""
+        event = payment_defaults.read(self.f, self.parties)
+        if not event:
+            return {}
+        debts = [
+            d
+            for d in self.duties
+            if d.who.parties == (event.debtor,) and event.promised(self.text, d.norm, self.parties)
+        ]
+        if len(debts) != 1:
+            return {}
+        linked = {}
+        for remedy in self.duties:
+            if (
+                remedy.who.parties == (event.creditor,)
+                and event.allows(self.text, remedy.norm)
+                and not self.gives_chance(remedy)
+                and not breach_refs.denies_remedy(self.says(remedy.norm.range))
+            ):
+                self.breach(
+                    debts[0],
+                    remedy,
+                    "duty",
+                    "payment_default",
+                    event.definition,
+                    0.88,
+                    event.event,
+                    event.grant,
+                )
+                linked[remedy.norm.id] = event.event
+        return linked
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
+        claimed = self.link_payment_default()
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
@@ -907,6 +949,8 @@ class _Builder:
                     (w for limb in limbs if (w := self.blame(duty, limb)).parties), None
                 )
             for limb in limbs:
+                if claimed.get(duty.norm.id) == limb:
+                    continue
                 at_fault = self.blame(duty, limb)
                 if not at_fault.parties and shared_blame:
                     at_fault = shared_blame
