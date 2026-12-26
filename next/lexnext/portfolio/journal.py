@@ -15,6 +15,8 @@ from collections.abc import Collection
 from pathlib import Path
 from typing import IO, Any, Final, Self, final
 
+from lexnext._output import write_whole
+
 from .cells import Row, row_from_json, row_to_json
 
 _MARK: Final = "contract-progress/1"
@@ -56,7 +58,7 @@ class Journal:
         try:
             with path.open(encoding="utf-8", errors="replace") as lines:
                 first = lines.readline()
-                if not first.strip():
+                if not first:
                     return None
                 head = _load(first)
                 if head is None or head.get("format") != _MARK:
@@ -121,17 +123,6 @@ def _open_private(path: Path, mode: str) -> IO[str]:
         return os.open(name, flags, 0o600)
 
     return open(path, mode, encoding="utf-8", opener=opener)
-
-
-def write_whole(path: Path, data: bytes) -> None:
-    """Write a file so that a crash leaves either the old one or the new one."""
-    draft = path.with_name(f"{path.name}.{os.getpid()}.part")
-    try:
-        with open(draft, "wb", opener=lambda n, f: os.open(n, f, 0o600)) as out:
-            out.write(data)
-        draft.replace(path)
-    finally:
-        draft.unlink(missing_ok=True)
 
 
 __all__ = ["Journal", "NotAJournalError", "write_whole"]

@@ -21,6 +21,8 @@ Without installing, use `python -m lexnext`.
 
 In a folder, a file that cannot be read, or is in a language that nothing here reads, is named on standard error. The others still go through.
 
+Give `-o` a name separate from all the inputs, including files found in a folder. The extraction, comparison and amendment commands write a temporary file beside the report and replace the report when writing succeeds. If no input opens, or you interrupt the run, the previous report stays in place. A partial batch still writes the results it could read.
+
 CSV cells that a spreadsheet could take for a formula start with an apostrophe.
 
 ## A spreadsheet of many contracts

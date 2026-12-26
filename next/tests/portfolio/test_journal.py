@@ -39,7 +39,7 @@ def test_rows_of_other_settings_are_not_used(tmp_path: Path) -> None:
 
 def test_a_file_of_somebody_else_is_left_alone(tmp_path: Path) -> None:
     path = tmp_path / "p.jsonl"
-    for text in ("my notes\n", '{"a": 1}\n', "[1]\n"):
+    for text in ("my notes\n", '{"a": 1}\n', "[1]\n", "\n\nmy notes\n", "  \t\nmy notes\n"):
         path.write_text(text)
         with pytest.raises(NotAJournalError):
             Journal(path, "v1")

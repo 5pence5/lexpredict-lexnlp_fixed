@@ -70,6 +70,56 @@ def test_json_and_output_file(cli, tmp_path):
     assert len(json.loads((tmp_path / "out.json").read_text())) == 2
 
 
+@pytest.mark.parametrize("given", ["terms.txt", ".", "link.txt"])
+def test_the_report_cannot_replace_one_of_the_inputs(cli, tmp_path, given):
+    source = tmp_path / "terms.txt"
+    source.write_text(ENGLISH)
+    if given == "link.txt":
+        (tmp_path / given).hardlink_to(source)
+    status, out, err = cli(given, "-o", "terms.txt", "-w", "1")
+    assert status == 2
+    assert out == ""
+    assert "input" in err
+    assert source.read_text() == ENGLISH
+
+
+@pytest.mark.parametrize("failure", [KeyboardInterrupt, OSError])
+def test_an_interrupted_export_keeps_the_previous_result(cli, tmp_path, monkeypatch, failure):
+    source = tmp_path / "terms.txt"
+    source.write_text(ENGLISH)
+    report = tmp_path / "report.json"
+    report.write_text("previous report")
+
+    def fail(self, result):
+        self.out.write("unfinished report")
+        raise failure()
+
+    monkeypatch.setattr("lexnext.cli._Writer.add", fail)
+    status, _, _ = cli("terms.txt", "-o", "report.json")
+    assert status == (130 if failure is KeyboardInterrupt else 2)
+    assert report.read_text() == "previous report"
+    assert set(tmp_path.iterdir()) == {source, report}
+
+
+def test_a_failure_to_open_any_input_does_not_erase_a_report(cli, tmp_path):
+    report = tmp_path / "report.json"
+    report.write_text("previous report")
+    assert cli("missing.txt", "-o", "report.json")[0] == 1
+    assert report.read_text() == "previous report"
+    # A partial run still delivers all the documents it could read.
+    (tmp_path / "ok.txt").write_text(ENGLISH)
+    assert cli("missing.txt", "ok.txt", "-o", "report.json", "-w", "1")[0] == 1
+    assert [d["document"]["source_id"] for d in json.loads(report.read_text())] == ["ok.txt"]
+
+
+def test_a_report_created_inside_the_input_folder_is_not_itself_an_input(cli, tmp_path):
+    (tmp_path / "terms.txt").write_text(ENGLISH)
+    assert cli(".", "-o", "report.txt", "-w", "1")[0] == 0
+    data = (tmp_path / "report.txt").read_text()
+    assert "terms.txt" in data
+    assert "report.txt" not in data
+
+
 def test_csv_cannot_run_formulas(cli, tmp_path):
     (tmp_path / "a.txt").write_text(ENGLISH + "=REF()", newline="\n")
     rows = list(csv.DictReader(io.StringIO(cli("a.txt", "-f", "csv")[1])))
