@@ -7,7 +7,15 @@ import pytest
 
 from lexnext import Engine, Registry
 from lexnext import extract as extract_all
-from lexnext.extractors.obligations.neural import WINDOW, Guess, _whole, extract, windows
+from lexnext.extractors.obligations.neural import (
+    WINDOW,
+    Guess,
+    Settings,
+    _whole,
+    as_norm,
+    extract,
+    windows,
+)
 from lexnext.extractors.obligations.plugin import GuessExtractor, NormValue, ObligationExtractor
 from lexnext.models import ModelUnavailableError
 
@@ -66,6 +74,67 @@ def test_the_model_says_where_the_words_are_and_the_rules_who_acts():
     text = "The Tenant shall sweep the yard daily."
     norm = found(text, ("sweep", 0.9, {"action": "sweep the yard"}))["sweep"]
     assert (norm.action.text, norm.bearer.text) == ("sweep the yard", "The Tenant")
+
+
+@pytest.mark.parametrize(
+    ("whole", "short", "kind"),
+    [
+        ("is never permitted to", "permitted to", "prohibition"),
+        ("has the right not to", "has the right", "right"),
+        ("is not required to", "required to", "exemption"),
+        ("shall not", "shall", "prohibition"),
+        ("can\u2019t", "can", "prohibition"),
+    ],
+)
+def test_a_model_cannot_cut_the_negative_out_of_the_trigger(whole, short, kind):
+    text = f"The Buyer {whole} sell the Goods."
+    rule = found(text, ("sell", 0.9, {"trigger": short}))["sell"]
+    assert rule.kind == kind
+    assert rule.trigger.text == whole
+
+
+def test_a_negative_later_in_an_action_or_condition_still_applies():
+    text = "The Buyer must ensure that the Seller does not disclose the Data."
+    rule = found(text, ("ensure", 0.9, {"action": "ensure that the Seller"}))["ensure"]
+    assert rule.action.text == "ensure that the Seller does not disclose the Data"
+    text = "The Buyer shall pay if the Seller has not objected."
+    rule = found(text, ("pay", 0.9, {}))["pay"]
+    assert [s.text for s in rule.conditions] == ["if the Seller has not objected"]
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_keep_a_time_limit_when_the_model_sees_only_its_date_or_misses_it(partial):
+    text = "The Tenant shall pay the fee no later than 7 May."
+    times = [(text.index("7 May"), len(text) - 1)] if partial else []
+
+    class Reader:
+        def guess(self, text):
+            at = text.index("pay")
+            return [Guess(0.8, "obligation", (at, at + 3), timing=times)]
+
+    (rule,) = extract(text, Reader()).norms
+    assert [s.text for s in rule.timing] == ["no later than 7 May"]
+    assert rule.span.text == text[:-1]
+
+
+def test_two_predictions_for_a_verb_give_one_duty_at_the_stronger_score():
+    model = Told(("rests", 0.9, {}), ("rests", 0.75, {}))
+    (rule,) = extract("Upkeep rests with the Tenant.", model).norms
+    assert rule.confidence == 0.9
+
+
+@pytest.mark.parametrize("score", [float("nan"), float("inf"), -0.1, 1.01])
+def test_invalid_probabilities_do_not_count_as_confident_predictions(score):
+    with pytest.raises(ValueError, match="score"):
+        extract(TEXT, Told(("rests", score, {})))
+    with pytest.raises(ValueError, match="cutoffs"):
+        Settings(keep=score)
+
+
+@pytest.mark.parametrize("place", [(-1, 2), (2, 2), (4, 3), (1, len(TEXT) + 1)])
+def test_a_model_must_quote_actual_positions(place):
+    with pytest.raises(ValueError, match="span"):
+        as_norm(TEXT, Guess(0.8, "right", (0, 3), timing=[place]))
 
 
 def test_an_actor_carries_over_within_a_sentence_only():

@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Final, Protocol
 
-from lexnext.models import LocalModel, Tokens
+from lexnext.models import LocalModel, ModelFileError, Tokens
 
 from .model import Norm
 
@@ -368,6 +368,8 @@ class ModelJudge:
         [sure] = self._model.run(
             "pairs", hidden=hidden, verb=[v for v, _ in pairs], party=[p for _, p in pairs]
         )
+        if len(sure) != len(pairs) or any(len(row) == 0 for row in sure):
+            raise ModelFileError("expected one bearer score per verb and party")
         width = len(piece.parties)
         return [
             (number, {k: float(sure[row * width + k][0]) for k in range(width)})

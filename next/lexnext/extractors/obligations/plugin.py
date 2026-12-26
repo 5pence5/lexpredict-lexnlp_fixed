@@ -98,7 +98,7 @@ class GuessExtractor:
     with a low score are wrong. For norms to rely on, use ``ObligationExtractor``.
     """
 
-    spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.0.0")
+    spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.1.0")
 
     def __init__(self, model: neural.Model | str | Path) -> None:
         version, self._model = _lazy(self.spec.version, model)
