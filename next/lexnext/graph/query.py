@@ -39,7 +39,7 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import FORMS, NEAR, RELATED
+from .topics import FORMS, NEAR, RELATED, SYNONYMS, subject, wording
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -451,7 +451,7 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
     if not failed or graph.into(duty.id, "on_breach"):
         return False
-    words = dict.fromkeys(content(" ".join(failed)), 1.0)
+    words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
 
@@ -489,7 +489,7 @@ def _follows(
         at_fault = duty.attrs.get("at_fault")
         if not failed or (query.party and at_fault and query.party not in at_fault):
             continue
-        score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
+        score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
             scored.append((score, duty, notes))
     best = max((s for s, _, _ in scored), default=0.0)
@@ -1164,7 +1164,7 @@ class _Index:
 
     def __init__(self, graph: ContractGraph) -> None:
         # Headings, conditions and the terms used in a list often repeat.
-        stems = lru_cache(maxsize=128)(content)
+        stems = lru_cache(maxsize=128)(subject)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
         before: Node | None = None
@@ -1249,7 +1249,7 @@ class _Index:
             if direct < 1.0 and word in FORMS:
                 for form in FORMS[word]:
                     direct = max(direct, words.get(form, 0.0))
-            near = max((0.75 * words.get(f, 0.0) for f in NEAR.get(word, ())), default=0.0)
+            near = max((0.75 * words.get(f, 0.0) for f in SYNONYMS.get(word, ())), default=0.0)
             got += weight * max(direct, near)
         return got / total if total else 0.0
 
@@ -1767,7 +1767,15 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     if names:
         rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
-    return content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    plain = wording(plain)
+    words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if not words and re.search(
+        r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
+    ):
+        # "What must I give?" is about an act. "Give me my duties" is a list,
+        # and "give to the Buyer" can mean anything the Buyer is to receive.
+        words.add("give")
+    return words
 
 
 def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
