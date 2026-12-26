@@ -24,6 +24,17 @@ WHOLE = frozenset(("without consent", "without approval"))
 
 type PhraseKind = Literal["condition", "exception", "timing", "override"]
 
+PROMPTS = (
+    "promptly", "immediately", "forthwith", "at once", "without delay", "without undue delay",
+    "without unreasonable delay", "without unnecessary delay", "at the earliest opportunity",
+    "at the first opportunity", "at the earliest reasonable opportunity", "in a timely manner",
+    "in a timely fashion", "with reasonable dispatch", "with all reasonable dispatch",
+    "with reasonable despatch", "with all reasonable despatch", "as expeditiously as possible",
+    "as expeditiously as practicable", "as expeditiously as reasonably possible",
+    "as expeditiously as reasonably practicable", "as quickly as possible",
+    "as quickly as practicable", "on a timely basis",
+)  # fmt: skip
+
 _CUES_BY_KIND: dict[PhraseKind, str] = {
     "exception": """
         except | unless and until | unless | save as | save for | save where | save that |
@@ -56,9 +67,8 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         during | until | through | for a period | for the period | for the term | for the
         duration | for the remainder | throughout | at all times | at any time | at any one time |
         at one time | at any and all | at any reasonable time | from time to time |
-        at such time | at the time | at the end | at the beginning | at the outset | promptly |
-        immediately | forthwith | as soon as |
-        without delay | without undue delay | thereafter | periodically | at once | at the close |
+        at such time | at the time | at the end | at the beginning | at the outset |
+        as soon as | thereafter | periodically | at the close |
         at the times | at reasonable times | at all reasonable times | for the same |
         upon expiration | concurrently with | simultaneously with | in advance | in arrears |
         following | from and after | effective | on the date | on the first | on the last |
@@ -66,8 +76,9 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         on the effective | as of | in advance of | while | for at least | for at most |
         for not less than | for no less than | for less than | for more than | for up to |
         for no more than | for not more than | for a minimum | for a maximum |
-        beginning on | commencing on | starting on | during normal | in perpetuity | for a term
-    """,
+        beginning on | commencing on | starting on | during normal | in perpetuity | for a term |
+    """
+    + " | ".join(PROMPTS),
     "override": """
         notwithstanding | for the avoidance of doubt | without limiting | without limitation
         | without prejudice | in accordance with | pursuant to | by way of | for purposes of
@@ -84,11 +95,11 @@ for _c, _k in _CUES:
 for _v in _TABLE.values():
     _v.sort(key=lambda x: -len(x[0]))
 
-# These are complete on their own and never take the words after them.
+# Complete on their own, though some can also introduce an event.
 CLOSED = {
-    "promptly", "immediately", "forthwith", "recurrence", "calendar", "periodically", "thereafter",
-    "from time to time", "at all times", "at any time", "in advance", "in arrears", "without delay",
-    "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
+    *PROMPTS, "recurrence", "calendar", "periodically", "thereafter", "from time to time",
+    "at all times", "at any time", "in advance", "in arrears", "in perpetuity",
+    "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
 STARTS_TAIL = frozenset(
@@ -349,6 +360,13 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
 def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
     prev = toks[i - 1].low if i else ""
     nxt = toks[j].low if j < b else ""
+    if cue.endswith((" dispatch", " despatch", " opportunity")):
+        # The seller may charge reasonable dispatch fees or incur an opportunity cost.
+        return (
+            _noun_ends(toks, j, b)
+            or nxt in lx.DETERMINERS
+            or (prev in lx.MODALS and j + 1 < b and toks[j + 1].low in lx.DETERMINERS)
+        )
     match cue:
         case "throughout":
             return any(t.low in UNITS for t in toks[j : min(b, j + 4)])
@@ -542,17 +560,33 @@ def _past_limit(toks: list[Token], k: int, b: int, cue: str) -> bool:
     return prev in LENGTHS and word in ("by", "because", "using", "with", "without")
 
 
+def prompt_anchor(toks: list[Token], j: int, b: int, cue: str) -> int | None:
+    """Find the event in 'without delay upon receipt' or 'in a timely manner before payment'."""
+    if j >= b or cue not in PROMPTS:
+        return None
+    if toks[j].low in ("upon", "after", "following"):
+        return j + 1
+    if cue == "on a timely basis" and toks[j].low == "from":
+        return j + 1
+    if cue != "immediately":  # 'the price immediately prior to Closing' can be historical
+        if toks[j].low == "before":
+            return j + 1
+        if toks[j].low == "prior" and j + 1 < b and toks[j + 1].low == "to":
+            return j + 2
+    return None
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
             return _end(toks, j + 1, b, "after", "timing", front)
         if cue == "calendar" and j < b and toks[j].low == "on" and named_date(toks, j + 1, b):
             return _end(toks, j + 1, b, "on", "timing", front)
-        if j < b and cue in ("promptly", "immediately", "forthwith"):
+        if j < b and cue in PROMPTS:
             if start := _giving_notice(toks, j, b):
                 return _end(toks, start, b, "on", "timing", front)
-            if toks[j].low in ("upon", "after", "following"):
-                return _end(toks, j + 1, b, "after", "timing", front)
+            if event := prompt_anchor(toks, j, b, cue):
+                return _end(toks, event, b, "after", "timing", front)
         return j
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")
