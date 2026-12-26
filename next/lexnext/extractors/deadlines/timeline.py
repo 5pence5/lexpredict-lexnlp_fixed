@@ -815,9 +815,11 @@ def _in_window(
     due = [e for e in found if e.due and window[0] <= _local_day(e.due.date) <= window[1]]
     if due:
         return due
-    # An uncountable event in the margin does not make the other dates in it due.
-    missing = [entry for entry in found if entry.due is None]
-    return missing or [replace(entries[0], missing=_NOT_IN_WINDOW)]
+    # Preserve the reason for an uncountable series. An overflowing occurrence
+    # in the margin of a countable series does not belong in this window.
+    if found and all(entry.due is None for entry in found):
+        return found[:1]
+    return [replace(entries[0], missing=_NOT_IN_WINDOW)]
 
 
 def _local_day(day: date) -> date:
