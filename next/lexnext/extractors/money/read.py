@@ -270,6 +270,7 @@ class _Number:
 
 
 _LONGEST_NUMBER = 40  # characters. Longer runs of digits are identifiers or damaged text.
+_DIGIT_SPACES = frozenset(" \u00a0\u2007\u2009\u202f")
 _LARGEST = Decimal(10) ** 30
 _LARGEST_X = 1000  # "1000x". Anything above is an identifier.
 
@@ -577,16 +578,20 @@ class Reader:
     def _digits(self, i: int, with_currency: bool, spaced: int) -> _Number | None:
         text, end = self.tokens[i].text, i + 1
         # Scanned contracts split groups: "$30, 000". French style uses spaces: "1 000 000".
-        if with_currency or self.low(i + 1) == ",":
-            while (
-                self.low(end) == ","
-                and self._adjacent(end)
-                and end + 1 < len(self.tokens)
-                and re.fullmatch(r"\d{3}(?:\.\d+)?", self.tokens[end + 1].text)
-                and not self._adjacent(end + 1)
-                and with_currency
-            ):
-                text, end = f"{text},{self.tokens[end + 1].text}", end + 2
+        if len(text) > _LONGEST_NUMBER:
+            return None
+        while (
+            with_currency
+            and self.low(end) == ","
+            and self._adjacent(end)
+            and end + 1 < len(self.tokens)
+            and self.text[self.tokens[end].end : self.tokens[end + 1].start] in _DIGIT_SPACES
+            and re.fullmatch(r"\d{3}(?:\.\d+)?", self.tokens[end + 1].text)
+        ):
+            group = self.tokens[end + 1].text
+            if len(text) + 1 + len(group) > _LONGEST_NUMBER:
+                return None
+            text, end = f"{text},{group}", end + 2
         if with_currency and text.isdecimal() and end == i + 1:
             text, end = self._mend(i)
         if text.isdecimal() and len(text) <= 3 and end == i + 1:
@@ -616,7 +621,10 @@ class Reader:
             and end + 1 < len(self.tokens)
             and self.tokens[end + 1].text.isdecimal()
         ):
-            below = Decimal(self.tokens[end + 1].text)
+            denominator = self.tokens[end + 1].text
+            if len(denominator) > _LONGEST_NUMBER:
+                return None
+            below = Decimal(denominator)
             years = 1900 <= value <= 2100 and below == value + 1
             if not below or not text.isdecimal() or years:
                 return None  # "2019/2020" is a financial year
@@ -664,8 +672,15 @@ class Reader:
             and self._adjacent(i + 2)
         ):
             top, below = self.tokens[i].text, self.tokens[i + 2].text
-            if top.isdecimal() and below.isdecimal() and 0 < int(top) < int(below):
-                return Decimal(top) / Decimal(below)
+            if (
+                len(top) <= _LONGEST_NUMBER
+                and len(below) <= _LONGEST_NUMBER
+                and top.isdecimal()
+                and below.isdecimal()
+            ):
+                numerator, denominator = Decimal(top), Decimal(below)
+                if 0 < numerator < denominator:
+                    return numerator / denominator
         return None
 
     def _scale(self, i: int, with_currency: bool) -> int | None:
@@ -986,10 +1001,13 @@ class Reader:
         value, i = pounds.value, pounds.end
         for letter, most, parts in (("s", 20, 20), ("d", 12, 240)):
             k = i + (self.low(i) == ",")
-            if k >= len(self.tokens) or not self.tokens[k].text.isdecimal():
+            if self.low(k + 1) != letter:
                 break
-            figure = int(self.tokens[k].text)
-            if figure >= most or self.low(k + 1) != letter:
+            digits = self.tokens[k].text
+            if len(digits) > _LONGEST_NUMBER or not digits.isdecimal():
+                break
+            figure = int(digits)
+            if figure >= most:
                 break
             value, i = value + Decimal(figure) / parts, k + 2
             i += self.low(i) == "." and self._adjacent(i)
