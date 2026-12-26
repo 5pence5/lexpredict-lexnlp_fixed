@@ -27,13 +27,24 @@ _FEWEST: Final = 5  # words; what is shorter is a heading
 _ENOUGH: Final = 1.5
 _SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
 _NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
-_ENDS: Final = re.compile(r"(?<=[.;])\s+(?=[\"\u201c'(\[]?[A-Z(\[\d])|\s*\n\s*\n\s*")
+# Start a paragraph break once per run of whitespace. A long, padded
+# line in a PDF need not be rescanned at every possible starting space.
+_ENDS: Final = re.compile(
+    r"(?<=[.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|(?<!\s)[^\S\n]*+\n[^\S\n]*+\n\s*+"
+)
 _FAILS: Final = re.compile(
     r"\b(?:fail\w*|breach\w*|default\w*|non-?(?:payment|compliance|performance|delivery)|unpaid"
     r"|overdue|in\s+arrears|past\s+due|late(?:r\s+than)?|delay\w*|refus\w+|neglect\w*|violat\w+"
     r"|contraven\w+|not\s+(?:been\s+|be\s+|so\s+)?(?:perform|pa(?:y|id)|compl|deliver|ma[dk]e|cure|remed"
     r"|observ|receiv|provid|return|sign|obtain|agree)\w*)\b"
-    r"|\b(?:if|where|unless|should)\b[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)|\botherwise\b",
+    r"|\botherwise\b",
+    re.I,
+)
+# If a later "if" is followed by a negative, the first one in the same
+# clause is too. Commit to the first and test its suffix just once.
+_NEGATIVE_CONDITION: Final = re.compile(
+    r"(?:\A|[.;])(?>[^.;]*?(\b(?:if|where|unless|should)\b))"
+    r"[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)",
     re.I,
 )
 _ANY_DUTY: Final = re.compile(  # "if the provisions of this Agreement were not performed"
@@ -53,9 +64,12 @@ _REMEDY: Final = re.compile(
 _PROHIBITS: Final = re.compile(
     r"\b(?:not|no|nor|neither|never|cannot|without|prohibit\w*|forbidden|refrain\w*)\b", re.I
 )
+# As above, a single possible opening per clause suffices in each direction.
 _CAPS: Final = re.compile(
-    r"\b(?:liab(?:le|ility)|damages)\b(?=[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum|more\s+than"
-    r"|aggregate|total)\b)|\b(?:exceed|limit|maximum|aggregate|total)\w*\b(?=[^.;]*\bliabilit(?:y|ies)\b)",
+    r"(?:\A|[.;])(?:"
+    r"(?>[^.;]*?\b(?:liab(?:le|ility)|damages)\b)[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum"
+    r"|more\s+than|aggregate|total)\b"
+    r"|(?>[^.;]*?\b(?:exceed|limit|maximum|aggregate|total)\w*\b)[^.;]*\bliabilit(?:y|ies)\b)",
     re.I,
 )
 
@@ -81,7 +95,11 @@ def glimpse(text: str) -> str:
     if len(text) <= _SHOWN:
         return text
     fails = _FAILS.search(text)
-    start = max(0, fails.start() - _SHOWN // 4) if fails else 0
+    conditional = _NEGATIVE_CONDITION.search(text)
+    first = fails.start() if fails else len(text)
+    if conditional:
+        first = min(first, conditional.start(1))
+    start = max(0, first - _SHOWN // 4) if first < len(text) else 0
     start = min(start, len(text) - _SHOWN)
     start = text.rfind(" ", 0, start) + 1 if start else 0
     cut = text[start : start + _SHOWN]
@@ -194,15 +212,21 @@ class Look:
         Each comes with whether it speaks of both, of any breach, and of late payment.
         """
         if self._remedies is None:
-            self._remedies = []
-            for place in self.places:
-                fails, helps = bool(_FAILS.search(place.text)), bool(_REMEDY.search(place.text))
-                if not fails and not helps:
-                    continue
-                whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
-                unpaid = bool(UNPAID.search(place.text))
-                self._remedies.append((place, fails and helps, whole, unpaid))
+            self._remedies = self.graph._cached(Look._find_remedies)
         return self._remedies
+
+    @staticmethod
+    def _find_remedies(graph: ContractGraph) -> list[tuple[_Place, bool, bool, bool]]:
+        out = []
+        for place in Look(graph).places:
+            fails = bool(_FAILS.search(place.text) or _NEGATIVE_CONDITION.search(place.text))
+            helps = bool(_REMEDY.search(place.text))
+            if not fails and not helps:
+                continue
+            whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
+            unpaid = bool(UNPAID.search(place.text))
+            out.append((place, fails and helps, whole, unpaid))
+        return out
 
     def after_failure(self, duty: Node, most: int = MOST) -> list[tuple[Span, str | None]]:
         """Passages that may say what follows when a duty is not performed.
