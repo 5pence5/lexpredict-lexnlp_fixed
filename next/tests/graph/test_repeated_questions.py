@@ -124,3 +124,27 @@ def test_parallel_first_reads_agree_with_independent_graphs(graph):
     expected = [ask(ContractGraph.from_json(graph.to_json()), q) for q in questions]
     with ThreadPoolExecutor(max_workers=4) as pool:
         assert list(pool.map(lambda q: ask(graph, q), questions * 8)) == expected * 8
+
+
+def test_candidates_include_related_words_and_respect_a_zero_threshold(graph):
+    # "Bill" only appears as the related term "invoice".
+    assert hits(graph, "bill") == ["review"]
+    assert not hits(graph, "unseen")
+    query = Query(topic=frozenset({"unseen"}), minimum_topic=0)
+    assert [m.duty for m in find(graph, query).matches] == ["post", "review"]
+
+
+@pytest.mark.parametrize("question", ["bill", "post invoice", "post", "review", "share", "unknown"])
+def test_considering_all_duties_produces_the_same_answer(graph, question, monkeypatch):
+    from lexnext.graph.query import _Index
+
+    query = Query(topic=frozenset(content(question)))
+    actual = find(graph, query)
+    monkeypatch.setattr(_Index, "candidates", lambda self, topic: graph.nodes("duty"))
+    assert actual == find(graph, query)
+
+
+def test_compounds_and_contractions_keep_their_words():
+    assert content("Orla's work-order") == content("Orla\u2019s work-order")
+    assert content("work-order") == {"work-ord", "work", "order"}
+    assert content("won't pay") == {"pay"}

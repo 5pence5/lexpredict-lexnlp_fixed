@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
-from collections.abc import Iterable, Set
+from collections.abc import Set
 from dataclasses import dataclass, field
 from itertools import pairwise
 from math import log
@@ -147,15 +147,15 @@ class Look:
         seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})
         return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
 
-    def _share(self, words: Iterable[str], place: _Place) -> float:
+    @staticmethod
+    def _share(weights: dict[str, float], place: _Place) -> float:
         """How much of some words a passage has, by how rare each one is in the contract."""
         got = total = 0.0
-        for word in words:
-            weight = self._weight(word)
+        for word, weight in weights.items():
             total += weight
             if word in place.words:
                 got += weight
-            elif place.words & set(NEAR.get(word, ())):
+            elif not place.words.isdisjoint(NEAR.get(word, ())):
                 got += 0.75 * weight
         return got / total if total else 0.0
 
@@ -170,10 +170,12 @@ class Look:
     ) -> list[tuple[Span, str | None]]:
         """Passages that share words with a topic, or that say the kind of thing asked for."""
         scored: list[tuple[float, _Place]] = []
-        for place in self.places:
+        places = self.places
+        weights = {w: self._weight(w) for w in topic}
+        for place in places:
             if scope and not scope.includes(place.span, place.clause):
                 continue
-            score = self._share(topic, place)
+            score = self._share(weights, place)
             if caps:
                 score = 1.0 if _CAPS.search(place.text) else 0.0
             elif not topic and prohibits:
@@ -218,7 +220,9 @@ class Look:
         words = content(graph.quote(own))
         pays = "pay" in words
         scored: list[tuple[float, _Place]] = []
-        for place, both, whole, unpaid in self.remedies():
+        candidates = self.remedies()
+        weights = {w: self._weight(w) for w in words}
+        for place, both, whole, unpaid in candidates:
             where = place.span
             if where.doc != own.doc or (own.start <= where.start and where.end <= own.end + 1):
                 continue
@@ -231,7 +235,7 @@ class Look:
             elif home and home in homes[:2]:
                 score += 1.5
             if both:
-                score += 1 + 3 * self._share(words, place)
+                score += 1 + 3 * self._share(weights, place)
                 score += 1.5 if whole else 0
                 score += 2 if pays and unpaid else 0
             if score >= _ENOUGH:

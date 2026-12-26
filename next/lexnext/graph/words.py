@@ -239,8 +239,10 @@ def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
     dropped = set(drop)
     out = set()
-    for match in _WORD.finditer(_SHORT_FORM.sub(" ", text)):
-        for piece in (match[0], *match[0].split("-")):
+    if "'" in text or "\u2019" in text:
+        text = _SHORT_FORM.sub(" ", text)
+    for token in _WORD.findall(text):
+        for piece in (token, *token.split("-")) if "-" in token else (token,):
             word = piece.lower()
             if word not in STOP and len(word) > 1:
                 root = stem(word)

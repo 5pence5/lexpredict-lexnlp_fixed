@@ -194,7 +194,10 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     index = graph._cached(_Index) if query.topic else None
     fits: list[_Fit] = []
-    for duty in graph.nodes("duty"):
+    duties = (
+        index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
+    )
+    for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
             continue
@@ -792,17 +795,26 @@ class _Index:
                     for word in stems(graph.quote(term.spans[0])[:400]):
                         words.setdefault(word, 0.6)
             self.words[duty.id] = words
-        self.total = len(self.words)
-        self.counts: dict[str, int] = {}
-        for words in self.words.values():
-            for word in words:
-                self.counts[word] = self.counts.get(word, 0) + 1
+        self.duties = tuple(graph.node(key) for key in self.words)
+        self.by_word: dict[str, list[int]] = {}
+        for i, terms in enumerate(self.words.values()):
+            for word in terms:
+                self.by_word.setdefault(word, []).append(i)
+
+    def candidates(self, topic: frozenset[str]) -> Iterable[Node]:
+        """Yield duties that can score above zero, in the original order."""
+        found: set[int] = set()
+        for word in topic:
+            found.update(self.by_word.get(word, ()))
+            for near in NEAR.get(word, ()):
+                found.update(self.by_word.get(near, ()))
+        return (self.duties[i] for i in sorted(found))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
         forms = {word, *NEAR.get(word, ())}
-        seen = max((self.counts.get(f, 0) for f in forms), default=0)
-        return log(1 + self.total / (seen + 0.5))
+        seen = max(len(self.by_word.get(f, ())) for f in forms)
+        return log(1 + len(self.duties) / (seen + 0.5))
 
     def score(self, duty_id: str, topic: frozenset[str]) -> float:
         words = self.words[duty_id]
@@ -1243,7 +1255,15 @@ def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | No
 
 
 def _plain_marks(text: str) -> str:
-    return text.translate({0x2019: "'", 0x2018: "'", 0x2010: "-", 0x2011: "-", 0x2013: "-"})
+    if text.isascii():
+        return text
+    return (
+        text.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("\u2010", "-")
+        .replace("\u2011", "-")
+        .replace("\u2013", "-")
+    )
 
 
 def _plain_contract(graph: ContractGraph) -> str:
@@ -1268,9 +1288,8 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | Non
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
         if len(parts) > 1 and all(p in names or p in text for p in parts):
             continue
-        if (
-            all(stem(w.lower()) in graph._cached(_contract_words) for w in name.split())
-            and " " not in name
+        if " " not in name and all(
+            stem(w.lower()) in graph._cached(_contract_words) for w in name.split()
         ):
             continue
         return name
@@ -1283,7 +1302,7 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | Non
             role[1].lower() not in names
             and said not in _QUESTION_WORDS
             and not named
-            and not near.intersection(graph._cached(_contract_words))
+            and (not near or near.isdisjoint(graph._cached(_contract_words)))
         ):
             return f"the {role[1]}"
     return None
