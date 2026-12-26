@@ -61,8 +61,9 @@ doc = read_pdf("fax.pdf", engine=SecondOpinion(LocalModel("http://127.0.0.1:8080
 - **Word boundaries.** The second reader can fix spacing. It cannot merge over an unmatched word or borrow a word from another line.
 - **Where both agree**, a word counts as sure: 0.2% of 11,600 such words were wrong.
 - **Where they differ**, check `other_reading` on the word's origin. The reader keeps the first version for changes such as losing a negation, a minus sign, a percentage mark or a decimal point. Losing or gaining a digit also keeps the first reading, except for a leading `5` that looks like a dollar sign. Both digit and currency disagreements are marked as doubtful. A real correction can be missed, so check disputed amounts and clause numbers on the page.
+- **Disputed clause numbers.** Suppose the first reader sees `2.1`, the second sees `2.`, and the numbers on either side are `1.` and `3.` at the same margin. The clause can have `label.full == "2"` and `label.origin == "inferred"`. The text still says `2.1`. A following `2.2` rules out that repair.
 
-The share of amounts, dates and percentages that came out right, and in brackets how many wrong ones were in the text **without a mark**:
+The table below records earlier measurements, before these checks on disagreements. It shows the share of amounts, dates and percentages that came out right. Brackets give the number of wrong ones in the text **without a mark**.
 
 | Pages | Values | Engine alone, before | Engine alone, now | With the second reader |
 |---|---|---|---|---|
