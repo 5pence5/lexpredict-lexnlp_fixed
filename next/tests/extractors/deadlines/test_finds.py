@@ -89,6 +89,16 @@ def test_the_model_decides_where_the_event_ends() -> None:
     assert text[found.start : found.end] == "5 days after receipt of the final claim"
 
 
+def test_the_amount_belongs_to_the_mark_and_not_its_event() -> None:
+    text = "Pay within 7 days of the 30 days of testing. Reply 5 days after delivery."
+    payment = _find(
+        text, "within 7 days of the 30 days of testing", "within", "the 30 days of testing"
+    )
+    reply = _find(text, "5 days after delivery", "after", "delivery")
+    found = read_finds(text, iter([reply, payment]))
+    assert [f.value.offset.count for f in found] == [5, 7]
+
+
 @pytest.mark.parametrize(
     ("at", "relation", "event", "expected"),
     [
