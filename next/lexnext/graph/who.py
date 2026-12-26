@@ -22,7 +22,11 @@ _ALL: Final = re.compile(
     r"|breaching|non-\w+)\s+(?:of\s+(?:the|them)\s*)?(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b(?!['\u2019]s)",
     re.I,
 )
-_FIRST_FEW: Final = re.compile(r"\bfirst\s+(two|three|four)\s+parties\b", re.I)
+_FIRST_FEW: Final = re.compile(
+    r"(?:(?:each|either|neither|both|all)(?:\s+of)?\s+)?"
+    r"(?:the\s+)?first\s+(two|three|four)\s+parties",
+    re.I,
+)
 _COUNT: Final = {"two": 2, "three": 3, "four": 4}
 _OTHER: Final = re.compile(
     r"\b(?:the\s+)?other\s+(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b|\b(?:the|those)\s+others?\s*$",
@@ -121,6 +125,20 @@ def _bare(name: str) -> str:
     name = " ".join(name.split())
     article = _ARTICLE.match(name)
     return name[article.end() :] if article else name
+
+
+def _first_parties(text: str, parties: tuple[Party, ...]) -> tuple[str, ...]:
+    """Read only a complete reference to a group in introduction order."""
+    few = _FIRST_FEW.fullmatch(text.strip())
+    if not few:
+        return ()
+    count = _COUNT[few[1].lower()]
+    ordered = sorted(parties, key=lambda p: p.start)
+    if count > len(ordered) or (
+        count < len(ordered) and ordered[count - 1].start == ordered[count].start
+    ):
+        return ()
+    return tuple(p.id for p in ordered[:count])
 
 
 def _full_name(name: str) -> str:
@@ -382,9 +400,8 @@ class Parties:
         text = self._text[where[0] : where[1]]
         if self._group and (group := self._group.fullmatch(text.rstrip())):
             return self.collective(group[1])
-        few = _FIRST_FEW.search(text)
-        if few:
-            return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
+        if first := _first_parties(text, self.entries):
+            return Who(first, "listed_order", 0.8)
         if _OTHER.search(text):
             return self.other_than(before)
         if re.fullmatch(r"\s*(?:we\s+both|both\s+of\s+us)\s*", text, re.I):

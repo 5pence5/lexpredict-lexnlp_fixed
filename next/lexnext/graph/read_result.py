@@ -187,6 +187,12 @@ def facts_from_result(result: ExtractionResult, *, doc: str = "contract", title:
     return _Reader(result).read(doc, title)
 
 
+def _stated_parties(result: ExtractionResult) -> tuple[Party, ...]:
+    """Names for passage search, without short forms inferred from later mentions."""
+    reader = _Reader(result)
+    return reader.defined_parties(tuple(reader.parties(short_names=False)))
+
+
 def _confidence(found: Found) -> float:
     if found.confidence is not None:
         return found.confidence
@@ -383,13 +389,13 @@ class _Reader:
                 out[meant[0]].append((item.start, item.end))
         return out
 
-    def parties(self) -> Iterator[Party]:
+    def parties(self, *, short_names: bool = True) -> Iterator[Party]:
         pronouns = self.pronouns()
         for item in self.of("party"):
             value = item.value
             names = (
                 *getattr(value, "aliases", ()),
-                *getattr(value, "short_names", ()),
+                *(getattr(value, "short_names", ()) if short_names else ()),
                 getattr(value, "role", None),
             )
             mentions = [
