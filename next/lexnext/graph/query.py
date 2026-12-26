@@ -534,6 +534,8 @@ def _match(
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
+    cautions = (graph.node(edge.target).attrs.get("caution") for edge in due)
+    notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)

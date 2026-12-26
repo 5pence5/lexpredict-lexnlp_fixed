@@ -68,3 +68,18 @@ def test_time_units_are_the_same_in_the_contract_and_the_question(tmp_path):
     for within in ["within 30 minutes", "0.5 hours", "up to 1800 seconds", "thirty (30) minutes"]:
         assert tools.find_duties("duties.txt", within=within)["total"] == 1
     assert tools.find_duties("duties.txt", within="29 minutes")["total"] == 0
+
+
+def test_an_answer_keeps_disagreement_between_words_and_digits(tmp_path):
+    text = (
+        "1. The Buyer shall pay within ten (30) days of receiving the invoice.\n"
+        "2. The Buyer shall sign the receipt within five (5) days of delivery."
+    )
+    (tmp_path / "fees.txt").write_bytes(text.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    answer = tools.find_duties("fees.txt", within="30 days")
+    first, second = answer["items"]
+    assert "words give 10" in first["notes"][0]
+    assert "digits give 30" in first["notes"][0]
+    assert "notes" not in second
+    assert tools.find_duties("fees.txt", within="10 days")["items"] == [second]

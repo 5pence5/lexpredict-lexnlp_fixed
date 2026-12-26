@@ -128,6 +128,15 @@ class _Reader:
         for relation in result.relations:
             self.sources[relation.kind, relation.target_id].append(relation.source_id)
             self.targets[relation.kind, relation.source_id].append(relation.target_id)
+        self.cautions: dict[Range, str] = {}
+        for period in self.of("duration"):
+            words = dict(period.attributes).get("words_say")
+            digits = getattr(period.value, "count", None)
+            if words is not None and digits is not None:
+                self.cautions[period.start, period.end] = (
+                    f"Check the deadline. The words give {words} and the digits give {digits}. "
+                    "The time filter uses the digits."
+                )
 
     def read(self, doc: str, title: str) -> Facts:
         parties = tuple(self.parties())
@@ -484,6 +493,10 @@ class _Reader:
             unit=unit,
             trigger=trigger[0] if trigger else None,
             date=day,
+            caution=next(
+                (self.cautions[p] for p in self.parts(found, "offset") if p in self.cautions),
+                None,
+            ),
         )
 
     def plain(self, place: Range, found: Found) -> Deadline:
@@ -498,7 +511,14 @@ class _Reader:
             relation = "on"
         elif not date and place == (found.start, found.end):
             relation = "during"
-        return Deadline(**common, relation=relation, value=value, unit=unit, date=date)
+        return Deadline(
+            **common,
+            relation=relation,
+            value=value,
+            unit=unit,
+            date=date,
+            caution=self.cautions.get((found.start, found.end)),
+        )
 
     def from_words(
         self, place: Range, whole: Range | None, *, always: bool = False

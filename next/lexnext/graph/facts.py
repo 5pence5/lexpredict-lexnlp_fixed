@@ -100,6 +100,7 @@ class Deadline(Fact):
     unit: Unit | None = None
     trigger: Range | None = None  # the event the time runs from or to
     date: str | None = None  # ISO 8601
+    caution: str | None = None  # e.g. the words and figures give different counts
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
