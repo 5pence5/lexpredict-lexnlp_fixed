@@ -66,8 +66,31 @@ _DATE_CUE: Final = re.compile(
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
+_CHARGES: Final = (
+    r"(?:the |such )?(?:total |aggregate )?"
+    r"(?:payments?|sum|amount|charges?|damages|penalt(?:y|ies)|fees?) "
+)
 _THEN_CAP: Final = re.compile(
-    r"[^.;\n]{0,60}\b(?:up\s+to|maximum|exceed(?:ing)?|capped|cap\s+of)\b[^.;\n]{0,20}", re.I
+    r"(?:(?:of delay|on (?:that|such|the) (?:sum|amount|balance)|including taxes"
+    r"|or (?:any )?part (?:thereof|of (?:a|an) \w+)) )?"
+    r"(?:but |provided (?:that )?|subject to |with |for )?"
+    r"(?:up to|(?:no|not) more than|not (?:to )?exceed(?:ing)?"
+    rf"|(?:{_CHARGES})?(?:shall |will )(?:in no (?:case|event)|not) exceed"
+    rf"|(?:in no (?:case|event)|under no circumstances) (?:shall |will )?(?:{_CHARGES})?"
+    r"(?:exceed|more than)"
+    r"|(?:up to )?(?:a |the )?(?:maximum|cap)(?: (?:total|aggregate|payment|amount)){0,2}"
+    r"(?: in the aggregate)? of|capped at)"
+)
+"""Only join an explicit limit on the rate. A second promise can have its own cap."""
+_AND_LIMIT: Final = re.compile(r"\s+and\s+(?:a\s+)?maximum\s+of\s+", re.I)
+_LIMIT_FOR: Final = re.compile(
+    r"\s+(?:for|in)\s+(?!(?:the\s+)?(?:total|aggregate|all|any|each|every)\b)\w", re.I
+)
+_CHECK_LIMIT: Final = "Check how often the limit applies before calculating a total."
+_RESET: Final = re.compile(
+    r"\s+(?:for|in|on|during)\s+(?:any|each|every|a single)\s+(?:single\s+)?"
+    r"(?:business\s+|calendar\s+)?(?:day|week|month|quarter|year|incident|event|breach)\b",
+    re.I,
 )
 _SOON: Final = re.compile(
     r"\s*(?:before|prior\s+to|by|immediately|promptly|forthwith|at\s+once|as\s+soon\s+as"
@@ -100,11 +123,16 @@ _NAME: Final = re.compile(
     r"\s+[A-Z][\w.]*",
 )
 _PER: Final = re.compile(
-    r"^\W{0,3}(?:\w+\W+){0,8}?(?:per|a|an|each|every)\s+(?:full\s+|calendar\s+|part\s+of\s+a\s+)?"
-    r"(hour|day|week|month|year|annum)\b",
+    r"[ \t]+(?:(?:for\s+)?(?:each|every)|per|an?)\s+"
+    r"(?:(?:full|additional|extra|calendar|part\s+of\s+a)\s+)?",
     re.I,
 )
-_UP_TO: Final = re.compile(r"\b(?:up\s+to|maximum\s+of|not\s+exceed(?:ing)?)\b", re.I)
+_SINGLE: Final = re.compile(
+    r"(?:business[ -]day|working[ -]day|second|minute|hour|day|week|fortnight|month|quarter"
+    r"|year|annum)\b",
+    re.I,
+)
+_UP_TO: Final = re.compile(r"\b(?:up\s+to|maximum\s+of|not\s+exceed(?:ing)?)\s*$", re.I)
 _BUSINESS_DAY: Final = re.compile(
     r"\b(?:per|a|each|every)\s+(?:full\s+)?(?:business|working)[ -]day\b", re.I
 )
@@ -677,11 +705,20 @@ class _Reader:
             last = out[-1] if out else None
             if last and last.start <= amount.start and amount.end <= last.end:
                 continue
-            if last and last.per and last.cap is None and amount.kind == "cap" and amount.value:
-                between = self.text[last.end : amount.start]
-                if _THEN_CAP.fullmatch(between):
-                    out[-1] = _capped(last, amount)
+            if (
+                last
+                and last.kind == "rate"
+                and last.per
+                and last.cap is None
+                and amount.kind == "cap"
+                and 0 < amount.start - last.end <= 120
+                and _joins_cap(self.text[last.end : amount.start])
+            ):
+                if amount.value is not None and not amount.per:
+                    out[-1] = _capped(last, amount, self.text)
                     continue
+                note = _CHECK_LIMIT if amount.per else "Check the missing value of the limit."
+                out[-1] = replace(last, caution=last.caution or note)
             out.append(amount)
         yield from out
         taken = _Ranges(explained)
@@ -700,7 +737,20 @@ class _Reader:
         if name == "Min" and len(sums) == 2:
             rate, cap = sums if sums[0].rate else reversed(sums)
             if rate.rate and not cap.rate and cap.value is not None:
-                yield _capped(self.amount(item, rate, limit), self.amount(item, cap, "cap"))
+                charge = self.amount(item, rate, limit)
+                ceiling = self.amount(item, cap, "cap")
+                # "£10 a day and a maximum of £50 in costs" gives a second
+                # allowance. "A maximum of £50 in total" limits the first.
+                if (
+                    rate is sums[0]
+                    and (join := _AND_LIMIT.search(item.text))
+                    and 0 < join.start() < join.end() < len(item.text)
+                    and _LIMIT_FOR.match(self.text, item.end)
+                ):
+                    yield replace(charge, end=item.start + join.start())
+                    yield replace(ceiling, id=f"{item.id}/cap", start=item.start + join.end())
+                    return
+                yield _capped(charge, ceiling, self.text)
                 return
         if branches:
             # "The greater of X and Y": each is stated, and each may be what applies.
@@ -721,7 +771,8 @@ class _Reader:
                     )  # fmt: skip
             if made:
                 return
-        yield self.amount(item, _Sum() if branches else _read_sum(formula), limit)
+        amount = self.amount(item, _Sum() if branches else _read_sum(formula), limit)
+        yield self.rate_after(amount)
 
     def amount(self, item: Found, said: _Sum, limit: AmountKind | None) -> Amount:
         kind: AmountKind = "fixed" if said.currency else "percent"
@@ -736,6 +787,8 @@ class _Reader:
         if per == "day" and _BUSINESS_DAY.search(item.text):
             per = "business_day"
         caution = _check_amount(item.value)
+        if limit and said.rate and not per:
+            caution = caution or _CHECK_LIMIT
         if said.base and not base:
             caution = caution or "Check the sum the percentage applies to."
         return Amount(
@@ -753,21 +806,31 @@ class _Reader:
         value, currency = _figure(item.value)
         if value is None:
             return None
-        after = self.text[item.end : item.end + 80].split("\n")[0]
         before = self.text[max(0, item.start - 30) : item.start]
-        per = _PER.search(after)
         kind: AmountKind = "fixed" if currency else "percent"
-        if per:
-            kind = "rate"
-        elif _UP_TO.search(before):
+        if _UP_TO.search(before):
             kind = "cap"
-        return Amount(
-            **self.common(item),
-            kind=kind,
-            value=value,
-            currency=currency,
-            per=_per(per[1]) if per else None,
-        )
+        amount = Amount(**self.common(item), kind=kind, value=value, currency=currency)
+        return self.rate_after(amount)
+
+    def rate_after(self, amount: Amount) -> Amount:
+        """Look for a unit if the reader stopped at the number in '£20 for each extra week'."""
+        if amount.kind not in {"fixed", "percent"}:
+            return amount
+        after = self.text[amount.end : amount.end + 80].partition("\n")[0]
+        intro = _PER.match(after)
+        if intro is None:
+            return amount
+        if unit := _SINGLE.match(after, intro.end()):
+            per = _per(unit[0].replace("-", " "))
+            end = unit.end()
+        elif read := read_length(after, at=intro.end()):
+            # "Every two weeks" cannot be expressed as an amount per single week.
+            length, (_, end) = read
+            per = length.unit if length.value == 1 else None
+        else:
+            return amount
+        return replace(amount, kind="rate", per=per, end=amount.end + end)
 
 
 @dataclass(frozen=True, slots=True)
@@ -786,7 +849,17 @@ def _touches(place: Range, others: Iterable[Range]) -> bool:
     return any(s < place[1] and place[0] < e for s, e in others)
 
 
-def _capped(rate: Amount, cap: Amount) -> Amount:
+def _joins_cap(between: str) -> bool:
+    if "\n" in between:
+        return False
+    gap = " ".join(between.casefold().replace(",", " ").split())
+    return bool(_THEN_CAP.fullmatch(gap))
+
+
+def _capped(rate: Amount, cap: Amount, text: str) -> Amount:
+    caution = rate.caution or cap.caution
+    if not caution and _RESET.match(text, cap.end):
+        caution = _CHECK_LIMIT
     return replace(
         rate,
         end=max(rate.end, cap.end),
@@ -794,7 +867,7 @@ def _capped(rate: Amount, cap: Amount) -> Amount:
         cap_unit="currency" if cap.currency else "percent",
         cap_currency=cap.currency,
         cap_base=cap.base,
-        caution=rate.caution or cap.caution,
+        caution=caution,
     )
 
 

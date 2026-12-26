@@ -64,7 +64,13 @@ def is_its_sum(text: str, duty: Norm, amount: Amount) -> bool:
     said = text[amount.start : amount.end]
     if _FACE_VALUE.search(before) or _CONTRASTED.search(before):
         return False
-    if _OTHER_UNIT.search(said) and not (_MONEY.search(said) or _SUM_NAME.search(said)):
+    # The unit in "USD 100 per day" measures the rate. Currency codes need
+    # no second confirmation from a nearby symbol or the word "dollars".
+    if (
+        not amount.currency
+        and _OTHER_UNIT.search(said)
+        and not (_MONEY.search(said) or _SUM_NAME.search(said))
+    ):
         return False
     if amount.kind != "percent":
         return True
