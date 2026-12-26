@@ -84,6 +84,8 @@ python -m next.dataset quick page.html --split dev --first next/dataset/quick.tx
 
 **To review outstanding disputes**, run `python -m next.dataset quick disputes.html --split dev --disputed`. This groups unchecked disputes by contract in the order they appear in the text. The reason for a dispute is hidden until you expand it. Add `--random 20` for a separate sample of 20 other unchecked labels. The disputes are a targeted selection and cannot tell you the error rate of the whole dataset.
 
+Add `--context` to include **Read full contract** on each card. It opens the entire text at the same highlighted words. This puts a copy of each selected contract in the HTML file. Without this option the page contains only excerpts.
+
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
 Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.

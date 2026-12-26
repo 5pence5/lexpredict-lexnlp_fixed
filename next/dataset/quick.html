@@ -32,7 +32,9 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 #back, #load { border: 0; background: none; color: inherit; padding: 0; min-height: 36px; text-decoration: underline; } #back:disabled { visibility: hidden; }
 #resume, #warning, #title { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
 #warning, #load-error { color: var(--bad); }
-#reset { font-size: inherit; padding: 2px 8px; margin: 4px 0; min-height: 36px; }
+#reset, #expand { font-size: inherit; padding: 2px 8px; margin: 4px 0; min-height: 36px; }
+#source-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--soft); }
+#expand { color: var(--good); min-height: 42px; margin-bottom: 8px; }
 #next, #stop { width: 100%; margin-top: 8px; }
 #next { background: var(--good); color: var(--on); }
 #stop { border: 0; color: var(--soft); }
@@ -52,8 +54,12 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
   <p id="load-error" role="alert" hidden></p>
   <section id="card">
     <p id="ask-first" hidden></p>
-    <h1 id="claim" tabindex="-1"></h1>
+    <h1 id="claim" tabindex="-1" aria-live="polite" aria-atomic="true"></h1>
     <dl id="details"></dl>
+    <div id="source-line" hidden>
+      <span id="source-ref"></span>
+      <button id="expand" aria-controls="text" aria-expanded="false">Read full contract</button>
+    </div>
     <p id="text" tabindex="0" aria-label="Contract text"></p>
     <details id="more"><summary>What the AI said about this one</summary><p id="dispute"></p><p id="aside"></p></details>
     <div id="fix" hidden><label for="note">What should it be? (optional)</label><input id="note" autocomplete="off"></div>
@@ -77,6 +83,8 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 "use strict";
 {
 const cards = /*DATA*/null;
+const sources = new Map();
+for (const c of cards) if (c.source != null) sources.set(c.file, c.source);
 const $ = id => document.getElementById(id);
 const revision = /*REVISION*/null;
 /*RESUME*/
@@ -86,6 +94,28 @@ const empty = () => ({ revision, at: 0, name: "", answers: {} });
 let state = empty();
 const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+function passage(c, full) {
+  let [before, words, after] = c.text;
+  if (full) {
+    // Labels count Unicode code points. String.slice alone counts UTF-16 units.
+    const source = Array.from(sources.get(c.file));
+    before = source.slice(0, c.start).join("");
+    after = source.slice(c.start + Array.from(words).length).join("");
+  }
+  const mark = el("mark", words);
+  $("text").replaceChildren(before, mark, after);
+  $("text").scrollTop = mark.offsetTop - 60;
+  $("source-line").hidden = !sources.has(c.file);
+  $("source-ref").textContent = "Source · " + c.record;
+  $("expand").setAttribute("aria-expanded", full);
+  $("expand").textContent = full ? "Back to excerpt" : "Read full contract";
+}
+$("expand").onclick = () => {
+  passage(cards[state.at], $("expand").getAttribute("aria-expanded") !== "true");
+  $("text").focus({ preventScroll: true });
+  $("text").scrollIntoView({ block: "center" });
+};
 
 function draw() {
   const over = state.at >= cards.length, done = Object.keys(state.answers).length;
@@ -98,9 +128,7 @@ function draw() {
   $("ask-first").textContent = c.ask; $("ask-first").hidden = !c.ask;
   $("claim").textContent = c.claim;
   $("details").replaceChildren(...c.details.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
-  const mark = el("mark", c.text[1]);
-  $("text").replaceChildren(c.text[0], mark, c.text[2]);
-  $("text").scrollTop = mark.offsetTop - 60;
+  passage(c, false);
   $("more").hidden = !c.dispute && !c.note; $("more").open = false;
   $("dispute").textContent = c.dispute ? "A checker questioned it: " + c.dispute : "";
   $("aside").textContent = c.note ? "The labeller noted: " + c.note : "";

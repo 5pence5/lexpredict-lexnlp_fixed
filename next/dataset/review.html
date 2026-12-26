@@ -18,6 +18,7 @@ main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); 
 mark { background: var(--mark); color: inherit; border-radius: 2px; } mark.link { background: var(--link); }
 select, input, textarea, button { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
 button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+button:disabled { color: var(--soft); background: var(--back); border-color: var(--line); cursor: default; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; cursor: pointer; }
 .card.on { border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
 .card h2 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; gap: 8px; }
@@ -94,7 +95,7 @@ try {
     }
     if (Array.isArray(saved.missed)) state.missed = saved.missed;
     state.through = saved.revision === revision && saved.through === true && !state.missed.length;
-    if (typeof saved.name === "string") state.name = saved.name;
+    if (!blank() && typeof saved.name === "string") state.name = saved.name;
     if (!blank()) resumed();
   }
 } catch { $("warning").hidden = false; }

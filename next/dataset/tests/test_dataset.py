@@ -533,6 +533,21 @@ def test_quick_check_can_start_with_named_labels(labels: dict) -> None:
     assert [p[3] for p in picked] == ["doubtful", "random", "random"]
 
 
+def test_full_context_travels_once_per_contract_and_only_for_selected_cards(labels: dict) -> None:
+    files = {"demo": (labels, TEXT), "unused": (dict(labels, id="unused"), "Unselected text")}
+    questions = {("demo", "n1"): "", ("demo", "n2"): ""}
+    for context in (True, False):
+        html = quick.page(files, first=questions, at_random=0, context=context)
+        cards, _ = json.JSONDecoder().raw_decode(html.split("const cards = ", 1)[1])
+        assert "Unselected text" not in html
+        assert [c.get("source") for c in cards] == [TEXT if context else None, None]
+        for c in cards:
+            if context:
+                assert TEXT.startswith(c["text"][1], c["start"])
+            else:
+                assert "start" not in c
+
+
 def test_quick_reads_only_selected_contracts_and_reports_stale_questions(
     labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

@@ -181,11 +181,11 @@ def quick_page(args: argparse.Namespace) -> int:
     if sample is None:
         sample = 0 if args.disputed else 20
     try:
-        html = quick.page(files, args.doubtful, sample, first)
+        html = quick.page(files, args.doubtful, sample, first, context=args.context)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     args.out.write_text(html)
-    print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
+    print(f"Open {args.out}. Save the quick.<name>.<page>.json download in {store.REVIEWS}, then run finish.")
     return 0
 
 
@@ -258,6 +258,7 @@ def main() -> int:
         "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
     )
     selection.add_argument("--disputed", action="store_true", help="all unchecked disputes in contract order")
+    command.add_argument("--context", action="store_true", help="embed the full text of contracts shown on cards")
     command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
     command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
