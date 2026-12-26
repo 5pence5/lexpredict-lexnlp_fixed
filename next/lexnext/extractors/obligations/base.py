@@ -10,7 +10,7 @@ import unicodedata
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import CLOSED, TIME_NOUNS, cue_at
+from .phrases import CLOSED, PROMPTS, TIME_NOUNS, cue_at, prompt_anchor
 from .records import Draft
 from .times import date_comma
 from .tokens import Token, tokenize
@@ -179,14 +179,9 @@ class TextReader:
         mid.append((k, end))
         return end + (end < b and self._comma(end))
 
-    def _timed_adverb(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+    def _timed_adverb(self, k: int, cue: str, end: int, b: int, mid: list[tuple[int, int]]) -> int:
         """Keep a following event together with 'immediately' or 'promptly'."""
-        end = k + 1
-        if self._low(end) in ("after", "upon", "following") and self._low(k) in (
-            "promptly",
-            "immediately",
-            "forthwith",
-        ):
+        if prompt_anchor(self.toks, end, b, cue):
             end = self._phrase_before_verb(end, b) or next(
                 (j for j in range(end, min(b, end + 40)) if self._comma(j)), end
             )
@@ -213,8 +208,8 @@ class TextReader:
                 k = self._time_before_action(k, b, mid)
             elif t.label or self._negative_end(k, b):
                 break
-            elif hit and hit[2] == k + 1 and is_adverb(t):
-                k = self._timed_adverb(k, b, mid)
+            elif hit and (hit[0] in PROMPTS or (hit[2] == k + 1 and is_adverb(t))):
+                k = self._timed_adverb(k, hit[0], hit[2], b, mid)
             elif (
                 is_adverb(t)
                 or t.low == "and/or"
