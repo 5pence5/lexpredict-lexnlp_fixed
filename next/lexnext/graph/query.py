@@ -1048,11 +1048,11 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
     question = " ".join(question.split())
+    party, ambiguous, question = _actor(question, names)
     asked = _question_part(question)
     ahead, rest = _time_ahead(asked)
     limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
     rest = question.removesuffix(asked) + rest
-    party, ambiguous = _actor(question, names)
     if (
         not party
         and not ambiguous
@@ -1147,32 +1147,36 @@ def _names_pattern(names: Mapping[str, str | None]) -> str:
     return rf"(?>{choices})"
 
 
-def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    """Return the party whose duties are asked about or the name to clarify."""
+def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None, str]:
+    """Return the actor or name to clarify, and read its whole name as one word."""
     known = _names_pattern(names)
     if not known:
-        return None, None
+        return None, None, question
     found = [
         match
         for pattern in (
-            rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s)\b",
-            rf"\b({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
-            rf"\b({known})(?:['\u2019]s?)?\s+{_OWN}\b",
+            rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s|\w)",
+            rf"(?<!\w)({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
+            rf"(?<!\w)({known})(?:['\u2019]s?)?\s+{_OWN}\b",
             rf"\b(?:{_OWN}\s+(?:of|for)|required\s+of|"
             rf"(?:permitted|allowed|prohibited|forbidden)\s+for|"
-            rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})\b",
+            rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})(?!\w)",
         )
         if (match := re.search(pattern, question, re.I))
     ]
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
-        name = min(found, key=lambda m: m.start(1))[1]
+        actor = min(found, key=lambda m: m.start(1))
+        name = actor[1]
         party = names.get(name.lower())
-        return party, name if party is None else None
-    owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})\b", question, re.I)
+        # Neither a long name nor a word such as “Never” in it should decide
+        # whether “What is ... required not to do?” asks for a ban.
+        rest = f"{question[: actor.start(1)]}it{question[actor.end(1) :]}"
+        return party, name if party is None else None, rest
+    owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})(?!\w)", question, re.I)
     if owed and names.get(owed[1].lower()) is None:
-        return None, owed[1]
+        return None, owed[1], question
     others = set(names.values()) - {None, names[owed[1].lower()]} if owed else set()
-    return (others.pop() if len(others) == 1 else None), None
+    return (others.pop() if len(others) == 1 else None), None, question
 
 
 def _question_part(question: str) -> str:
@@ -1222,7 +1226,7 @@ def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | No
     """Find the party named in a question about caps, even without a verb."""
     found = set()
     if names:
-        for mention in re.finditer(rf"\b({_names_pattern(names)})\b", question, re.I):
+        for mention in re.finditer(rf"(?<!\w)({_names_pattern(names)})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
                 return None, mention[1]
