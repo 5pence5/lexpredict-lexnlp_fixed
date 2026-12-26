@@ -183,6 +183,9 @@ def test_the_rate_has_its_own_quote_and_positions(tmp_path: Path, newline: str) 
         rate = item["rate"]
         assert rate["quote"] == one_line(wording)
         assert text[slice(*rate["at"])] == wording
+        (full,) = tools.check_quotes(file.name, [rate["quote"]])["items"]
+        assert full["found"] is True
+        assert "warning" not in full
     assert file.read_bytes() == text.encode()
 
 

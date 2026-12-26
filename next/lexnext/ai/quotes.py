@@ -220,6 +220,24 @@ _ENDS_IN_GROUP: Final = re.compile(
 _GROUP_NEXT: Final = re.compile(rf"{_SPACE_IN_FIGURE}\d{{3}}(?!\d)")
 _STARTS_WITH_GROUP: Final = re.compile(r"\d{3}(?!\d)")
 _GROUP_BEFORE: Final = re.compile(rf"(?<!\d)\d{{1,3}}{_SPACE_IN_FIGURE}$")
+_CURRENCY_CODE: Final = r"(?:USD|EUR|GBP|AUD|CAD|NZD|CHF|JPY|HKD|SGD|INR|CNY)"
+_CODE: Final = re.compile(rf"{_CURRENCY_CODE}\b", re.IGNORECASE)
+_CELL_OPEN: Final = re.compile(r"[\t|] *\( *$")
+_UNIT: Final = (
+    r"(?:(?:ordinary|preferred|common|business|working|calendar|contract|fiscal)\s+)?"
+    r"(?:share|unit|user|employee|item|seat|licence|license|transaction|delivery|"
+    r"hour|hr|day|week|month|quarter|year|yr|annum)"
+)
+_RATE_NEXT: Final = re.compile(
+    rf"\s*(?:(?:/|(?:per|each|every|an?|for\s+each)\s+)\s*{_UNIT}\b"
+    r"|(?:hourly|daily|weekly|monthly|quarterly|annually|yearly|pcm)\b)",
+    re.IGNORECASE,
+)
+_RATE_END: Final = re.compile(
+    rf"(?:\d|[%\u2030]|\b(?:{_SCALE}|dollars?|euros?|pounds?|per\s?cent|percent|"
+    rf"{_CURRENCY_CODE}|per\s+{_UNIT}))$",
+    re.IGNORECASE,
+)
 _BROKEN_WORD_BEFORE: Final = re.compile(
     r"[^\W_][-\u2010\u2011][^\S\n]*\n\s*$|\bnon(?:\s|[-\u2010-\u2015])+$", re.IGNORECASE
 )
@@ -255,6 +273,8 @@ def _cuts_at_start(text: str, start: int, end: int) -> bool:
     before = _visible(text[max(0, start - _NEARBY) : start])
     head = _visible(text[start : min(end, start + _NEARBY)])
     if currency.cut_before(before, head, number=bool(_ENDS_IN_NUMBER.search(before))):
+        return True
+    if _CELL_OPEN.search(before) and (first.isdigit() or _is_currency(first) or _CODE.match(head)):
         return True
     if not (first.isalnum() or first in "%\u2030"):
         return False
@@ -295,6 +315,8 @@ def _cuts_at_end(text: str, start: int, end: int) -> bool:
     tail = _visible(text[max(start, end - _NEARBY) : end])
     number = bool(_ENDS_IN_NUMBER.search(tail))
     if currency.cut_after(tail, after, number=number):
+        return True
+    if _RATE_NEXT.match(after) and _RATE_END.search(tail):
         return True
     if not (last.isalnum() or last == ")"):
         return False

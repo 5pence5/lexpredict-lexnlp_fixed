@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Final
 
 from lexnext import Span
 from lexnext.ai.quotes import condition_words, cuts_a_word, omits_a_condition, sentence_around
+from lexnext.extractors.money.analysis import amounts
 
 from .folders import RefusedError
 from .show import Item, cut, lean, one_line, visible
@@ -24,6 +25,10 @@ _QUOTE_MARKS: Final = str.maketrans(
 _MOST_PIECES: Final = 10
 _LONGEST_PASSAGE: Final = 3_000
 _LONGEST_UNNUMBERED: Final = 500
+_FIGURE_WINDOW: Final = 256
+_CELL_LEFT: Final = re.compile(r"(^|[\t|\r\n])[^\S\t\r\n]*(\()[^\S\t\r\n]*\Z")
+_CELL_RIGHT: Final = re.compile(r"[^\S\t\r\n]{0,64}(\))[^\S\t\r\n]{0,64}([\t|\r\n]|\Z)")
+_SIGN_WORD: Final = re.compile(r"\b(?:negative|minus)[^\S\r\n]*\Z", re.IGNORECASE)
 _GAP: Final = re.compile(r"\[?(?:\.\.\.|\u2026)\]?")
 _SPACE: Final = re.compile(r"\s+")
 _APART: Final = (
@@ -63,6 +68,19 @@ class QuoteText:
         i = bisect_right(self._gaps, start)
         return i < len(self._gaps) and self._gaps[i] < end
 
+    def _whole(self, start: int, end: int) -> bool:
+        """Check word and figure boundaries only on consecutive pages."""
+        if not self._gaps:
+            return not cuts_a_word(self._source, start, end)
+        i = bisect_right(self._gaps, start)
+        left = self._gaps[i - 1] if i else 0
+        right = self._gaps[i] if i < len(self._gaps) else len(self._source)
+        if end > right:
+            return False
+        left = max(left, start - _FIGURE_WINDOW)
+        right = min(right, end + _FIGURE_WINDOW)
+        return not cuts_a_word(self._source[left:right], start - left, end - left)
+
     def occurrences(self, piece: str) -> array[int]:
         """Return the starts of whole matches, including overlapping phrases."""
         found = array("I")
@@ -74,7 +92,7 @@ class QuoteText:
                 or (end < len(self.text) and piece[-1].isalnum() and self.text[end].isalnum())
             ):
                 left, right = self._original(start), self._original(end - 1) + 1
-                if not self.crosses_gap(left, right) and not cuts_a_word(self._source, left, right):
+                if self._whole(left, right):
                     found.append(start)
             start = self.text.find(piece, start + 1)
         return found
@@ -167,6 +185,60 @@ def _one_passage(contract: Contract, spans: Sequence[Span]) -> bool:
     return whole in places
 
 
+def _cell_parentheses(text: str, figure: Span) -> Span | None:
+    """Recognize a parenthesized cell even without a column heading."""
+    left = _CELL_LEFT.search(text, max(0, figure.start - _FIGURE_WINDOW), figure.start)
+    right = _CELL_RIGHT.match(text, figure.end)
+    if left and right and (left[1] in {"\t", "|"} or right[2] in {"\t", "|"}):
+        return Span(left.start(2), right.end(1))
+    return None
+
+
+def _figure_omissions(contract: Contract, spans: Sequence[Span]) -> list[str]:
+    """Check the edges of each piece, including the words before an ellipsis."""
+    text = contract.text
+    rate = sign = parentheses = False
+    for span in spans:
+        edges = (span.end,) if len(span) <= _FIGURE_WINDOW // 2 else (span.start, span.end)
+        for edge in edges:
+            base = max(0, edge - _FIGURE_WINDOW)
+            for amount in amounts(text[base : edge + _FIGURE_WINDOW]):
+                figure = Span(base + amount.start, base + amount.end)
+                if not span.overlaps(figure):
+                    continue
+                if (
+                    amount.per
+                    and span.end < base + amount.rate_end
+                    and not contract.quote_text.crosses_gap(figure.start, base + amount.rate_end)
+                ):
+                    rate = True
+                # A sign can precede words ("negative five hundred dollars") too.
+                if figure.start <= span.start and _SIGN_WORD.search(
+                    text, max(0, span.start - 64), span.start
+                ):
+                    sign = True
+                cell = (
+                    figure
+                    if "accounting_parentheses" in amount.issues
+                    else _cell_parentheses(text, figure)
+                )
+                if (
+                    cell
+                    and not span.contains(cell)
+                    and span.overlaps(Span(cell.start + 1, cell.end - 1))
+                    and not contract.quote_text.crosses_gap(cell.start, cell.end)
+                ):
+                    parentheses = True
+    warnings = []
+    if rate:
+        warnings.append("The quote leaves out part of a rate. Check the unit and period.")
+    if sign:
+        warnings.append("Check the sign of the figure. The quote leaves out 'negative' or 'minus'.")
+    if parentheses:
+        warnings.append("The quote omits parentheses that may mark a negative figure in a table.")
+    return warnings
+
+
 def _omissions(contract: Contract, spans: Sequence[Span]) -> Item:
     """Warn when a literal quote leaves out a qualification or a negative."""
     outer = Span(spans[0].start, spans[-1].end)
@@ -174,7 +246,7 @@ def _omissions(contract: Contract, spans: Sequence[Span]) -> Item:
     omitted = {
         word for a, b in pairwise(spans) for word in condition_words(contract.text[a.end : b.start])
     }
-    warnings = []
+    warnings = _figure_omissions(contract, spans)
     struck = contract.struck(sentence.start, sentence.end)
     if struck:
         warnings.append("Some words here are struck out. Check which revision applies.")

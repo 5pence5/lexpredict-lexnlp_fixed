@@ -94,6 +94,8 @@ When `get_facts` finds a rate, the usual `quote` and `at` still point to the fig
 
 Use `check_quotes` to verify the exact words, including the sign, currency and scale of a figure. In a quote like “the Buyer shall ... pay”, `left_out` previews what the dots hide. A warning can flag a missing “not” or a condition outside the quote. Use the two positions in `context_at` as `start` and `end` in `read_clause` to see the surrounding passage. A result of `"in pieces"` means the words must be quoted separately.
 
+Check the full `rate.quote` when the price is given per unit. For “£5 per user per month”, `check_quotes` rejects “£5” and “£5 per user” as incomplete. Keep parentheses around a figure in a table, where “(£5)” can mean a negative amount. A more complex price may match literally with a warning about an omitted unit or sign. Read the surrounding passage before using it.
+
 The facts come from rules, which miss things and get things wrong. The READMEs of the [extractors](../KINDS.md), the [graph](../lexnext/graph/README.md), the [review](../lexnext/review/README.md) and the [comparison](../lexnext/compare/README.md) give the measured figures. A checked quote is really in the contract, but it may not support what Claude says about it. Duties, terms, time limits, reviews and comparisons work in English only. None of this is legal advice.
 
 How well Claude answers with these tools has not been measured yet, and the one-file setup has been checked with the bundle tools but not in Claude Desktop itself.
