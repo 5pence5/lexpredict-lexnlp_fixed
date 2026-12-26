@@ -24,7 +24,7 @@ from lexnext.ai import (
 from lexnext.ai.asking import _repeats
 from lexnext.ai.evidence import is_empty_field
 from lexnext.ai.quotes import clause_number, sentences
-from lexnext.ai.reading import split_passages
+from lexnext.ai.reading import Passage, cost, split_passages
 from lexnext.ai.results import Answer
 from lexnext.ai.searching import WordSearch, contract_words, in_rounds
 from lexnext.core.model import Extraction, Provenance, Span
@@ -579,6 +579,52 @@ def test_rounds_share_out_every_passage_once() -> None:
     assert all(
         [p.number for p in w.passages] == sorted(p.number for p in w.passages) for w in windows
     )
+
+
+@given(
+    st.lists(st.tuples(st.integers(1, 120), st.integers(-2, 2)), max_size=50),
+    st.lists(st.integers(1, 120), max_size=16),
+)
+def test_the_best_passage_that_still_fits_is_chosen(
+    items: list[tuple[int, int]], sizes: list[int]
+) -> None:
+    text = ""
+    passages = []
+    for number, (length, _) in enumerate(items, 1):
+        start = len(text)
+        text += "x" * length + "\n\n"
+        passages.append(Passage(number, Span(start, len(text))))
+    scores = [float(score) for _, score in items]
+    windows = in_rounds(text, passages, scores, sizes)
+
+    # Try every remaining passage in order, including equal scores and oversized ones.
+    waiting = sorted(passages, key=lambda p: -scores[p.number - 1])
+    expected = []
+    for size in sizes:
+        chosen = []
+        room = size
+        for p in waiting:
+            if not chosen or cost(text, p) <= room:
+                chosen.append(p.number)
+                room -= cost(text, p)
+        if chosen:
+            expected.append(sorted(chosen))
+        waiting = [p for p in waiting if p.number not in chosen]
+    assert [[p.number for p in w.passages] for w in windows] == expected
+
+
+@pytest.mark.parametrize("score", [float("nan"), float("inf"), float("-inf")])
+def test_nonfinite_search_scores_cannot_choose_the_reading_order(score: float) -> None:
+    passages = split_passages(FEE)
+    with pytest.raises(ValueError, match="finite"):
+        in_rounds(FEE, passages, [score], [600])
+
+
+def test_an_unnecessarily_large_round_limit_still_reads_each_passage_once() -> None:
+    model = Fake(NOTHING)
+    answer = ask(TEXT, "What is the fee?", model=model, rounds=10**25, hints=None)
+    assert answer.read_all
+    assert len(model.reads) == 1
 
 
 def test_a_list_comes_with_the_line_that_introduces_it() -> None:

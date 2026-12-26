@@ -450,7 +450,7 @@ class Asker:
             scores = brought_forward(scores, places, session.checker.view, given)
         guidance = guidance_for(question)
         note = prompts.hint_note(described(given, self.mask)) if hints else ""
-        most = len(passages) if self.rounds is None else self.rounds
+        most = len(passages) if self.rounds is None else min(len(passages), self.rounds)
         first, later = min(_FIRST_ROUND, self._budget), min(_LATER_ROUND, self._budget)
         windows = in_rounds(text, passages, scores, [first] + [later] * (most - 1))
         return replace(
