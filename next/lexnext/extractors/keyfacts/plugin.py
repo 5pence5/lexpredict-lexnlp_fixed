@@ -358,7 +358,18 @@ def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
             low = d.value.low
             if high and (low.unit, low.business) != (high.unit, high.business):
                 doubt = "the two limits use different units or calendars"
-            windows.append(Lasting(at.start, at.end, low, doubt, clear, high))
+            windows.append(
+                Lasting(
+                    at.start,
+                    at.end,
+                    low,
+                    doubt,
+                    clear,
+                    high,
+                    lower_open=not d.value.low_inclusive,
+                    upper_open=not d.value.high_inclusive,
+                )
+            )
     return lengths, windows
 
 

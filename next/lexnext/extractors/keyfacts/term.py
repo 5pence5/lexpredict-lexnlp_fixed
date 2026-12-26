@@ -43,6 +43,8 @@ class Lasting:
     """Both end days must be left out of the interval."""
     maximum: DurationValue | None = None
     """The longer duration if this is a window."""
+    lower_open: bool = False
+    upper_open: bool = False
 
 
 def lengths_in(lengths: Sequence[Lasting], start: int, end: int) -> Sequence[Lasting]:

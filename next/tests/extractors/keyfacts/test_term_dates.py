@@ -7,7 +7,27 @@ from decimal import Decimal, Inexact, Rounded, localcontext
 import pytest
 
 from lexnext import DateValue, DurationValue
-from lexnext.extractors.keyfacts.term import Lasting, add, last_day, lengths_in
+from lexnext.extractors.keyfacts.notice import read_notice
+from lexnext.extractors.keyfacts.term import Lasting, Times, add, last_day, lengths_in
+
+
+def test_notice_keeps_the_excluded_ends_of_a_single_duration_range() -> None:
+    text = "Give notice less than 90 days and more than 30 days before expiration."
+    window = Lasting(
+        text.index("90"),
+        text.index(" before"),
+        DurationValue(Decimal(30), "day"),
+        maximum=DurationValue(Decimal(90), "day"),
+        lower_open=True,
+        upper_open=True,
+    )
+    times = Times([], [], windows=[window])
+    notice = read_notice(text, 0, len(text), times, own=True)
+    assert notice
+    assert notice.strict and notice.maximum_strict
+    attrs = notice.attributes(DateValue(2028, 12, 31), automatic=True)
+    assert attrs["first_day"] == "2028-10-03"
+    assert attrs["last_day"] == "2028-11-30"
 
 
 def test_local_lengths_include_ties_at_the_start_and_stop_before_the_next_sentence() -> None:

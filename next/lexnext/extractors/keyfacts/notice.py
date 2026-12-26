@@ -207,6 +207,17 @@ def _limits(words: str, offset: int, item: Lasting, value: DurationValue) -> Not
         first = _NUMBER.match(words, a, b)
         if first and read_count(first[0])[1] is not None:
             doubt = _CONFLICT
+        if item.lower_open or item.upper_open:
+            return NoticeFind(
+                value,
+                item.start,
+                item.end,
+                doubt,
+                item.clear,
+                item.lower_open,
+                item.maximum,
+                item.upper_open,
+            )
     bound = _BOUND.search(words, max(0, a - 40), a)
     strict = bool(bound and _EXCLUSIVE.fullmatch(bound["bound"]))
     return NoticeFind(value, item.start, item.end, doubt, item.clear, strict, item.maximum)
