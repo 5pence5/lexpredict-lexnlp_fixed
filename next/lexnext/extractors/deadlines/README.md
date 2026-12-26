@@ -56,6 +56,7 @@ for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
 
 - It uses the contract's own Business Day definition, its clause for days that are not Business Days, and its defined dates. You can pass a `calendar` or `roll` to replace them.
 - A deadline can start from another one: "five days after the expiration of 60 days following the Effective Date".
+- Give a `datetime` for a period in hours or minutes. A time zone lets the count follow elapsed time across a clock change. For example, 24 hours after 1:30 a.m. on the New York spring change is 2:30 a.m. the next day. Use `fold=1` for the second occurrence of a repeated hour. A local time skipped by a clock change needs correction. Calendar days still count from the local date.
 - It works out the end of the contract's own term ("begin on the Effective Date and continue for three years"), so that "60 days before the expiration of the Initial Term" gets a date. That assumes no renewal and no early end, and says so.
 - Every date comes with its `steps` and `assumptions`. Those that may be wrong for this contract are also in `doubts`: a holiday calendar that is missing, a notice that counts as given later than it was sent, a term that can be read as ending on either of two days. `entry.certain` is true only for a date without doubts.
 - When something is missing, the entry says what in `missing`, with a fixed `missing_code` such as `event_date`, and gives no date.

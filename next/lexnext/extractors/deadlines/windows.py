@@ -13,6 +13,7 @@ from datetime import date
 from lexnext.core.values import DurationValue
 
 from .calendars import BusinessCalendar, get_calendar
+from .compute import calendar_count
 from .contract import Roll
 
 type Window = tuple[date, date]
@@ -96,13 +97,16 @@ def _events(
     inclusive: bool,
     calendar: BusinessCalendar | None,
 ) -> Window:
-    unit, amount = length.unit, length.count
+    if length.unit in {"hour", "minute", "second"}:
+        return window  # the forward count needs a time of day
+    n, unit = calendar_count(length)
+    if not n:
+        return window
+    if n < 0:
+        n, before = -n, not before
     if unit in {"quarter", "year"}:
-        amount *= 3 if unit == "quarter" else 12
+        n *= 3 if unit == "quarter" else 12
         unit = "month"
-    if not amount or amount != amount.to_integral_value():
-        return window  # the forward count reports any unsupported fractional period
-    n = int(amount)
     sign = 1 if before else -1
     if length.business:
         # When the due date is a working day, several preceding closed days can

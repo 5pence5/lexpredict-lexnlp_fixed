@@ -18,7 +18,7 @@ import re
 from calendar import monthrange
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
 from functools import partial
 from typing import Final, Literal
@@ -26,7 +26,7 @@ from typing import Final, Literal
 from lexnext.core.values import DurationValue
 
 from .calendars import BusinessCalendar, get_calendar
-from .compute import DueDate, add_months, count_from, roll_date, unknown_years
+from .compute import DueDate, add_months, check_roll, count_from, roll_date, unknown_years
 from .contract import (
     ContractTime,
     Roll,
@@ -93,6 +93,7 @@ class TimelineEntry:
 # Matched in order against the text of ``missing``.
 _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("need a datetime", "event_time"),
+    ("event time does not exist", "event_time"),
     ("does not name the event", "event_unnamed"),
     ("window", "window"),
     ("several events", "choice"),
@@ -196,6 +197,17 @@ class _Day:
 
 type _Days = tuple[list[_Day], str | None]
 _UNKNOWN: Final = "the date of the event is not known"
+
+
+def _instant(when: date) -> date:
+    """Compare range ends by elapsed time, even when the same local hour occurs twice."""
+    if (
+        isinstance(when, datetime)
+        and not isinstance(when.tzinfo, timezone)
+        and when.utcoffset() is not None
+    ):
+        return when.astimezone(UTC)
+    return when
 
 
 @dataclass(frozen=True, slots=True)
@@ -525,12 +537,21 @@ class _Resolver:
         for given in days:
             try:
                 day = self._deemed(given, link)
+                if (
+                    isinstance(given.date, datetime)
+                    and not isinstance(day.date, datetime)
+                    and length.unit in ("hour", "minute", "second")
+                ):
+                    raise ValueError(
+                        f"the notice counts as given on {day.date.isoformat()}, "
+                        "but periods in hours need a datetime on that day"
+                    )
                 due = self._count(day.date, length, item, calendar, roll)
                 other = None
                 if low:
                     # "60 to 30 days before": the longer period gives the earlier day.
                     other = self._count(day.date, low, item, calendar, None)
-                    if other.date > due.date:
+                    if _instant(other.date) > _instant(due.date):
                         due, other = other, due
             except (ValueError, OverflowError) as error:
                 entries.append(replace(blank, missing=str(error)))
@@ -793,8 +814,11 @@ def timeline(
         One entry per deadline, or one per occurrence when it repeats. An entry
         without a date says what is missing.
     """
-    if window is not None and window[0] > window[1]:
-        raise ValueError("the window ends before it begins")
+    check_roll(roll)
+    if window is not None:
+        window = _local_day(window[0]), _local_day(window[1])
+        if window[0] > window[1]:
+            raise ValueError("the window ends before it begins")
     short = shorten(text)
     text = short.text
     found = scan(text, day_first=day_first)
@@ -839,7 +863,7 @@ def _in_window(
         found = resolve(window)
     except (OverflowError, ValueError) as error:
         return [replace(entries[0], missing=str(error))]
-    due = [e for e in found if e.due and window[0].isoformat() <= _day(e) <= window[1].isoformat()]
+    due = [e for e in found if e.due and window[0] <= _local_day(e.due.date) <= window[1]]
     if due:
         return due
     if found and all(entry.due is None for entry in found):
@@ -847,8 +871,11 @@ def _in_window(
     return [replace(entries[0], missing=_NOT_IN_WINDOW)]
 
 
+def _local_day(day: date) -> date:
+    return day.date() if isinstance(day, datetime) else day
+
+
 def _day(entry: TimelineEntry) -> str:
     if entry.due is None:
         return ""
-    day = entry.due.date
-    return (day.date() if isinstance(day, datetime) else day).isoformat()
+    return _local_day(entry.due.date).isoformat()
