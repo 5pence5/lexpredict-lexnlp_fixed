@@ -5,22 +5,23 @@
 from __future__ import annotations
 
 from . import lexicon as lx
-from .base import TextReader
+from .base import NEGATIVES, TextReader
 from .model import NormKind
 from .people import is_adverb
 from .phrases import cue_at
 from .records import Trigger
 
-NEG_FRONTS = (
-    ("in", "no", "event"), ("under", "no", "circumstances"), ("at", "no", "time"),
-    ("in", "no", "case"),
-    ("on", "no", "account"), ("in", "no", "circumstances"), ("under", "no", "circumstance"),
-    ("nor",),
-)  # fmt: skip
+NEG_FRONTS = (*NEGATIVES, ("nor",))
 FLIP: dict[NormKind, NormKind] = {
     "obligation": "prohibition", "right": "prohibition", "prohibition": "right",
     "exemption": "obligation",
 }  # fmt: skip
+
+NEGATED_ACTION: dict[NormKind, NormKind] = {
+    "obligation": "prohibition", "right": "right", "prohibition": "obligation",
+    "exemption": "right",
+}  # fmt: skip
+"""'Permitted not to pay' gives a right to refrain. Keep 'not' in the trigger."""
 
 
 ENABLES = lx.word_set("authorises authorizes authorise authorize entitles entitle")
@@ -71,8 +72,9 @@ class TriggerReader(TextReader):
                 if self._low(j) in ("right", "rights"):
                     m: list[tuple[int, int]] = []
                     q = self._skip(j + 1, b, m)
+                    q, reserve = self._infinitive(q, b, "right")
                     if self._low(q) == "to":
-                        return self._done(Trigger(i, q + 1, "right", q + 1, "reserve", mid=m), b)
+                        return self._done(Trigger(i, q + 1, reserve, q + 1, "reserve", mid=m), b)
         if low in ("assumes", "assume") and self._low(i - 1) not in lx.MODALS | {"to", "not"}:
             for j in range(i + 1, min(b, i + 6)):
                 if self._low(j) in ("responsibility", "liability", "risk") and self._low(j + 1) in (
@@ -110,6 +112,8 @@ class TriggerReader(TextReader):
                         return self._noun_action(Trigger(i, j + 2, spared, j + 2, "assume"), b)
             if self._low(i + 2) in ("have", "need") and self._low(i + 3) == "to":
                 return self._done(Trigger(i, i + 4, "exemption", i + 4, "need-not"), b)
+            if self._low(i + 2) == "have":
+                return self._have(i, i + 3, b, "", True)
         elif (
             low in ("have", "has", "need", "needs")
             and self._low(i + 1) == "to"
@@ -131,21 +135,30 @@ class TriggerReader(TextReader):
                 who, to = (to + 1, e), e
             elif self._low(i + 1) not in ("your", "our", "their") and "'" not in self._low(j - 1):
                 return None
+            to, kind = self._infinitive(to, b, "obligation")
             if self._low(to) != "to":
                 return None
-            t = self._done(Trigger(i, to + 1, "obligation", to + 1, "task"), b)
+            t = self._done(Trigger(i, to + 1, kind, to + 1, "task"), b)
             if t:
                 t.inverted = who
             return t
         return None
 
+    def _infinitive(self, k: int, b: int, kind: NormKind) -> tuple[int, NormKind]:
+        """Keep 'required not to' separate from 'not required to'."""
+        end = self._negative_end(k, b)
+        if end and end < b and self.toks[end].low == "to":
+            return end, NEGATED_ACTION[kind]
+        return k, kind
+
     def _done(self, t: Trigger, b: int) -> Trigger | None:
         """Move from the end of the trigger to the verb."""
         if self._loose:
             return t
-        if self._low(t.verb) == "not" and t.kind in ("obligation", "right"):
-            t.kind, t.b, t.verb = "prohibition", t.verb + 1, t.verb + 1
-        k = self._skip(t.verb, b, t.mid)
+        k, neg = self._modifiers(t.verb, b, t.mid)
+        if neg:
+            t.kind = NEGATED_ACTION[t.kind]
+            t.b = neg
         if self._low(k) == "to" and k > t.verb:
             k = self._skip(k + 1, b, t.mid)
         if k >= b:
@@ -165,8 +178,8 @@ class TriggerReader(TextReader):
         return t
 
     def _modal(self, i: int, b: int) -> Trigger | None:
-        toks, low = self.toks, self._low(i)
-        if low == "may" and toks[i].cap and self._low(i + 1)[:1].isdigit():
+        low = self._low(i)
+        if low == "may" and self.toks[i].cap and self._month_of_may(i):
             return None
         if low in ("will", "can", "must") and self._low(i - 1) in (
             "at",
@@ -178,8 +191,10 @@ class TriggerReader(TextReader):
         ):
             return None
         kind: NormKind = "right" if low in ("may", "can") else "obligation"
-        k, neg = i + 1, low == "cannot"
-        end = i + 1
+        k = i + 1
+        # "If service should no longer be available" describes a possibility.
+        if low == "should" and self._low(k) == "no" and self._low(k + 1) == "longer":
+            return None
         if low in ("shall", "will", "may") and any(
             self._low(j) == "nothing" for j in range(max(0, i - 14), i)
         ):
@@ -194,26 +209,9 @@ class TriggerReader(TextReader):
                 if t:
                     t.inverted = inv
                 return t
-        if self._low(k) == "not" or (is_adverb(toks[min(k, b - 1)]) and self._low(k + 1) == "not"):
-            neg = True
-            end = k = k + 1 if self._low(k) == "not" else k + 2
-        elif self._low(k) == "never":
-            neg, end, k = True, k + 1, k + 1
-        elif self._low(k) == ",":
-            mid: list[tuple[int, int]] = []
-            j = self._skip(k, b, mid)
-            if self._low(j) == "not":
-                t = self._after_modal(i, j + 1, j + 1, b, kind, low, True)
-                if t:
-                    t.mid = mid + t.mid
-                return t
-        elif (
-            self._low(k) == "in"
-            and self._low(k + 1) == "no"
-            and self._low(k + 2) in ("event", "way", "case")
-        ):
-            neg, end, k = True, k + 3, k + 3
-        return self._after_modal(i, end, k, b, "prohibition" if low == "cannot" else kind, low, neg)
+        return self._after_modal(
+            i, k, k, b, "prohibition" if low == "cannot" else kind, low, low == "cannot"
+        )
 
     def _negative_front(self, i: int) -> int | None:
         around = range(max(0, i - 25 - _LONGEST_FRONT), i)
@@ -265,10 +263,9 @@ class TriggerReader(TextReader):
         self, a: int, end: int, k: int, b: int, kind: NormKind, modal: str, neg: bool
     ) -> Trigger | None:
         mid: list[tuple[int, int]] = []
-        if e := self._others_too(k, b):
-            mid.append((k, e))
-            k = e
-        k = self._skip(k, b, mid)
+        k, marker = self._modifiers(k, b, mid)
+        if marker:
+            end, neg = marker, True
         if k >= b:
             return None
         if self.toks[k].text in "—–" and k + 1 < b and self.toks[k + 1].label:
@@ -344,22 +341,17 @@ class TriggerReader(TextReader):
     def _be(self, a: int, k: int, b: int, modal: str, neg: bool) -> Trigger | None:  # noqa: PLR0915
         be = k - 1
         mid: list[tuple[int, int]] = []
-        if self._low(k) == "not":
-            neg = True
-            k += 1
-        k = self._skip(k, b, mid, plain=True)
+        k, marker = self._modifiers(k, b, mid, plain=True)
+        neg = neg or bool(marker)
         w = self._low(k)
         n = self._low(k + 1)
         t: Trigger | None = None
-        if w == "under" and n in ("no", "any", "an") and self._low(k + 2) in lx.HAVE_DUTY:
+        if w == "under" and n in ("no", "any", "an", "a") and self._low(k + 2) in lx.HAVE_DUTY:
             kind: NormKind = "exemption" if neg or n == "no" else "obligation"
-            to = k + 3 + (self._low(k + 3) == "to")
-            t = Trigger(a, to, kind, to, "be-under-duty")
-            if self._low(k + 3) != "to" or self._low(k + 2).startswith("liab"):
-                t.b, t.verb = k + 1, k + 2
-                t.act = k + 1
-                return t
-            return self._done(t, b)
+            to, kind = self._infinitive(k + 3, b, kind)
+            if self._low(to) != "to" or self._low(k + 2).startswith("liab"):
+                return Trigger(a, k + 1, kind, k + 2, "be-under-duty", act=k + 1)
+            return self._done(Trigger(a, to + 1, kind, to + 1, "be-under-duty"), b)
         if w == "in" and n == "charge" and self._low(k + 2) == "of":
             return self._noun_action(
                 Trigger(a, k + 3, "exemption" if neg else "obligation", k + 3, "be-responsible"), b
@@ -370,11 +362,11 @@ class TriggerReader(TextReader):
             return None
         if w in ("granted", "given") and n in ("the", "an", "a"):  # "is granted the authority to"
             for j in range(k + 2, min(b, k + 7)):
-                if self._low(j) in ("right", "authority", "option", "power") and (
-                    self._low(j + 1) == "to"
-                ):
+                if self._low(j) in ("right", "authority", "option", "power"):
                     held: NormKind = "prohibition" if neg else "right"
-                    return self._done(Trigger(a, j + 2, held, j + 2, "be-granted"), b)
+                    to, held = self._infinitive(j + 1, b, held)
+                    if self._low(to) == "to":
+                        return self._done(Trigger(a, to + 1, held, to + 1, "be-granted"), b)
         for table, kind in (
             (lx.BE_RIGHT, "right"),
             (lx.BE_DUTY, "obligation"),
@@ -403,17 +395,19 @@ class TriggerReader(TextReader):
                 "or",
             ):  # "responsible and liable for"
                 j = next((q for q in range(j, min(b, j + 5)) if self._low(q) in ("for", "to")), j)
+            kd = kind
+            if neg:
+                kd = "exemption" if w in lx.BE_DUTY else FLIP[kind]
+            j, kd = self._infinitive(j, b, kd)
             link = self._low(j)
             if j + 1 < b and self.toks[j].label and self._low(j + 1) == "to":
-                told: NormKind = FLIP[kind] if neg else kind  # "shall be entitled (a) to terminate"
-                return Trigger(a, k + 1, told, j, f"be-{w}", list_next=True, mid=mid + m)
+                return Trigger(a, k + 1, kd, j, f"be-{w}", list_next=True, mid=mid + m)
             if link not in ("to", "for", "from", "of") and not (
                 link in ("by", "with") and w == "bound"
             ):
                 if w in ("liable", "responsible", "accountable") and (
                     modal or link in ("if", "unless")
                 ):
-                    kd: NormKind = "exemption" if neg else "obligation"
                     return Trigger(a, k, kd, k, "be-liable", modal=modal, mid=mid)
                 if w in lx.BE_RELIEF or w == "permitted":
                     break
@@ -426,9 +420,6 @@ class TriggerReader(TextReader):
                 )
             if w == "bound" and link != "to":
                 return None
-            kd = kind
-            if neg:
-                kd = "exemption" if w in lx.BE_DUTY else FLIP[kd]
             t = Trigger(a, j + 1, kd, j + 1, f"be-{w}", mid=mid + m)
             if link == "of" and w == "free":
                 t.kind = "exemption"
@@ -525,7 +516,8 @@ class TriggerReader(TextReader):
         mid: list[tuple[int, int]] = []
         if self._low(k) == "had":
             return None  # "has had the opportunity to", a fact
-        k = self._skip(k, b, mid)
+        k, marker = self._modifiers(k, b, mid)
+        neg = neg or bool(marker)
         no = False
         for j in range(k, min(b, k + 11)):
             w = self._low(j)
@@ -539,6 +531,7 @@ class TriggerReader(TextReader):
                 return None
             if (
                 (w in ("been", "the") and self._low(j + 1) == "meaning")
+                or (w in ("has", "have") and self._low(j + 1) == "had")
                 or w in lx.RELATIVES
                 or (w == "of" and self._low(j - 1) not in ("period", "days"))
             ):
@@ -558,10 +551,10 @@ class TriggerReader(TextReader):
                     kind = "prohibition" if kind == "right" else "exemption"
                 m: list[tuple[int, int]] = []
                 q = self._skip(j + 1, b, m) if n not in ("to", "for", "of") else j + 1
-                link = self._low(q)
-                if link in ("whatsoever", "whatever"):
+                if self._low(q) in ("whatsoever", "whatever"):
                     q += 1
-                    link = self._low(q)
+                q, kind = self._infinitive(q, b, kind)
+                link = self._low(q)
                 if link == "to" and q + 1 < b and self.toks[q + 1].low not in lx.DETERMINERS:
                     return self._done(Trigger(a, q + 1, kind, q + 1, f"have-{w}", mid=mid + m), b)
                 if (
@@ -617,11 +610,9 @@ class TriggerReader(TextReader):
         k = i + 1
         if self._low(k) in ("and", ",") and self._low(k + 1) in lx.PROMISE_VERBS | lx.WARRANT_VERBS:
             k += 2
-        j = self._skip(k, b, mid)
-        neg = self._low(j) == "not" or any(self._low(q) == "never" for q in range(i + 1, j))
-        j += self._low(j) == "not"
+        j, neg = self._modifiers(k, b, mid)
         g = j + (self.toks[min(j, b - 1)].text == ":")
-        if g + 1 < b and self.toks[g].label and self._low(g + 1) in ("to", "not"):
+        if g + 1 < b and self.toks[g].label and self._low(g + 1) in ("to", "not", "never"):
             return Trigger(i, i + 1, "obligation", g, "promise", list_next=True, mid=mid)
         if self._low(j) != "to":
             return None
