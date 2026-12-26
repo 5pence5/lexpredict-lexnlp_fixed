@@ -13,7 +13,7 @@ from datetime import date
 from fractions import Fraction
 from math import isfinite
 from operator import le, lt
-from typing import Final, cast
+from typing import Final
 
 from .facts import Range, Relation, Unit
 
@@ -107,20 +107,27 @@ _DATE: Final = re.compile(
     r"(?!\w|[./-]\d)",
     re.I,
 )
-_RELATIONS: Final = (
-    (r"\b(?:notice|notification)\b", "at_least_before"),
+_LEADS: Final[tuple[tuple[str, Relation], ...]] = (
+    (r"for|during|throughout|through|until|while|between", "during"),
+    (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"\b(?:at\s+least|not\s+less\s+than|no\s+(?:fewer|less)\s+than).*\b(?:before|prior)\b",
-        "at_least_before",
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+before"
+        r"|after|from|following|starting|commencing|beginning|more\s+than",
+        "after",
     ),
-    (r"\bmore\s+than\b", "after"),
-    (r"^\s*(?:for|during|throughout)\b", "during"),
-    (r"\b(?:within|in|inside|not?\s+(?:later|more)\s+than)\b", "within"),
-    (r"\bon\s+or\s+before\b|\bby\b", "by"),
-    (r"^\s*(?:before|prior\s+to)\b", "before"),
-    (r"^\s*(?:on)\b", "on"),
-    (r"\b(?:after|from|following)\b", "within"),
-)  # fmt: skip
+    (r"before|prior\s+to|in\s+advance\s+of", "before"),
+    (r"on|at(?!\s+(?:least|most)\b)|upon|as\s+of|(?:concurrently|simultaneously)\s+with", "on"),
+    (r"within|inside|in|not?\s+more\s+than", "within"),
+)
+_RELATIONS: Final = [(re.compile(rf"\s*(?:{lead})\b", re.I), rel) for lead, rel in _LEADS]
+_NOTICE: Final = re.compile(
+    r"\b(?:hour|day|week|month|year)(?:s['\u2019]?|['\u2019]s)?\s+"
+    r"(?:(?:prior|written|advance|advanced|formal|oral)\s+){0,3}(?:notice|notification)\b",
+    re.I,
+)
+_BEFORE: Final = re.compile(r"\b(?:before|prior\s+to|in\s+advance\s+of)\b", re.I)
+_MINIMUM: Final = re.compile(r"\s*(?:at\s+least|not?\s+(?:less|fewer)\s+than)\b", re.I)
+_LATEST: Final = re.compile(r"\s*(?:by\s+)?not?\s+later\s+than\b", re.I)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
     "hour": (1 / 24, 1 / 24),
@@ -254,7 +261,15 @@ def read_date(text: str) -> tuple[date, Range] | None:
 
 def read_relation(text: str) -> Relation:
     """How a phrase uses its length or date: "within", "by", "during" and so on."""
+    if _NOTICE.search(text):
+        return "at_least_before"  # 'ten days' notice', unlike 'ten days after notice'
+    if _MINIMUM.match(text):
+        return "at_least_before" if _BEFORE.search(text) else "after"
+    if _LATEST.match(text) and read_length(text):
+        return "at_least_before" if _BEFORE.search(text) else "within"
     for pattern, relation in _RELATIONS:
-        if re.search(pattern, text, re.I):
-            return cast("Relation", relation)
+        if pattern.match(text):
+            return relation
+    if _BEFORE.search(text):
+        return "before"
     return "within"

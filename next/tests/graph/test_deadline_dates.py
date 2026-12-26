@@ -8,7 +8,7 @@ from lexnext import DateValue
 from lexnext.graph import build_graph, facts_from_result
 from lexnext.graph.timing import read_date
 
-from .test_read_result import Builder, DeadlineRule, EventTime, only
+from .test_read_result import Builder, DeadlineRule, EventTime, Named, only
 
 
 @pytest.mark.parametrize(
@@ -109,3 +109,63 @@ def test_a_date_on_an_invoice_is_not_the_date_of_receipt():
     due = only(b.facts().deadlines)
     assert due.date is None
     assert b.text[slice(*due.trigger)] == event
+
+
+@pytest.mark.parametrize(
+    ("lead", "relation"),
+    [
+        ("on", "on"),
+        ("before", "before"),
+        ("on or before", "by"),
+        ("on or prior to", "by"),
+        ("on or after", "after"),
+        ("not later than", "by"),
+        ("no earlier than", "after"),
+        ("after", "after"),
+        ("from", "after"),
+    ],
+)
+def test_a_defined_date_keeps_both_the_date_and_the_direction(lead, relation):
+    text = f'"Closing Date" means 1 May 2027. The Buyer shall pay {lead} the Closing Date.'
+    facts = facts_from_result(lexnext.extract(text, locale="en"))
+    graph = build_graph(facts)
+    link = only(graph.edges("due"))
+    assert link.rule == "defined_term"
+    assert link.attrs["relation"] == relation
+    assert graph.node(link.target).attrs["date"] == "2027-05-01"
+    assert [text[p.start : p.end] for p in link.evidence] == ["Closing Date", "1 May 2027"]
+
+
+def test_a_period_does_not_collapse_to_its_start_date():
+    meaning = '"Term" means the period commencing 1 May 2027'
+    duty = "The Buyer shall insure the Goods during the Term"
+    b = Builder(f"{meaning}. {duty}.")
+    term = b.add("term.definition", "Term", Named("Term"), meaning=meaning)
+    b.add("date", "1 May 2027", DateValue(2027, 5, 1))
+    b.link("term.refers_to", b.add("term.use", "the Term"), term)
+    b.add("obligation", duty, action="insure the Goods", timing="during the Term")
+    b.add("period.event", "during the Term", EventTime("during"), trigger="the Term")
+    graph = build_graph(b.facts())
+    due = graph.node(only(graph.edges("due")).target)
+    assert due.label == "during the Term"
+    assert due.attrs.get("date") is None
+
+
+def test_a_date_in_another_term_does_not_hide_the_event():
+    meaning = '"Agreement" means the sale agreement dated 1 May 2027'
+    duty = "The Buyer shall pay on termination of the Agreement"
+    b = Builder(f"{meaning}. {duty}.")
+    term = b.add("term.definition", "Agreement", Named("Agreement"), meaning=meaning)
+    b.add("date", "1 May 2027", DateValue(2027, 5, 1))
+    b.link("term.refers_to", b.add("term.use", "the Agreement"), term)
+    b.add("obligation", duty, action="pay", timing="on termination of the Agreement")
+    b.add(
+        "period.event",
+        "on termination of the Agreement",
+        EventTime("upon"),
+        trigger="termination of the Agreement",
+    )
+    graph = build_graph(b.facts())
+    due = graph.node(only(graph.edges("due")).target)
+    assert due.label == "on termination of the Agreement"
+    assert due.attrs.get("date") is None

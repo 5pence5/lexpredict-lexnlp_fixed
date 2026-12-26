@@ -3,7 +3,7 @@
 import pytest
 
 from lexnext.graph import Length
-from lexnext.graph.timing import read_length
+from lexnext.graph.timing import read_length, read_relation
 from tests.clock import least_seconds
 
 
@@ -53,6 +53,30 @@ def test_years_and_months_compare_exactly():
     assert Length(12, "month").fits(year) == "yes"
     assert year.fits(Length(12, "month")) == "yes"
     assert Length(13, "month").fits(year) == "no"
+
+
+@pytest.mark.parametrize(
+    ("words", "relation"),
+    [
+        ("no more than 30 days after payment", "within"),
+        ("more than 30 days after payment", "after"),
+        ("for more than 30 days", "during"),
+        ("within 30 days of receiving notice", "within"),
+        ("upon 30 days' written notice", "at_least_before"),
+        ("no later than 30 days prior to termination", "at_least_before"),
+        ("no later than 30 days after notice", "within"),
+        ("at least 30 days after notice", "after"),
+        ("no later than 1 May 2027", "by"),
+        ("by the date stated in the notice", "by"),
+        ("on or after 1 May 2027", "after"),
+        ("after 1 May 2027", "after"),
+        ("at 11.30 am on 1 May 2027", "on"),
+        ("until the date stated in the notice", "during"),
+        ("before delivery by the Supplier", "before"),
+    ],
+)
+def test_direction_depends_on_the_lead_and_what_the_number_measures(words, relation):
+    assert read_relation(words) == relation
 
 
 @pytest.mark.parametrize("text", ["one" + " " * 60_000, "one " * 20_000, "1,000," * 15_000])
