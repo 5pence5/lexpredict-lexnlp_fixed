@@ -1084,9 +1084,12 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    party_words = content(" ".join(names))
+    # Remove the actual mention before stemming. In "sell to the Seller" the
+    # verb and the role have the same stem. Only the role should disappear.
+    if names:
+        rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
-    topic = content(plain, party_words | _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    topic = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
     return Query(
         party=party,
         ambiguous_party=ambiguous,
