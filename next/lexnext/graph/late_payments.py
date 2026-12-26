@@ -6,9 +6,10 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from .facts import Range
+from .breach_refs import makes_payment
+from .facts import Facts, Range
 from .who import Parties
-from .words import FAILURE, UNPAID
+from .words import FAILURE, PAYMENT_MADE, PAYS, UNPAID
 
 _DENIED: Final = re.compile(
     r"\b(?:no|without|free\s+of)\s+(?:default\s+)?interest\b"
@@ -55,6 +56,70 @@ _WITHHELD: Final = re.compile(
     r"(?:payments?|amounts?|sums?)\s+(?:properly\s+)?(?:withheld|disputed|retained)\b",
     re.I,
 )
+_EVENT: Final = re.compile(r"\W*in\s+(?:the\s+)?event\s+(?:of|that)\b", re.I)
+_GENERIC: Final = re.compile(
+    r"\b(?:any|each|every|all|an?)\s+(?:(?:late|unpaid|overdue|outstanding)\s+)?"
+    r"(?:payments?|amounts?|sums?)\b",
+    re.I,
+)
+_WIDE: Final = re.compile(
+    r"\b(?:this|the)\s+(?:agreement|contract|lease|licen[cs]e|mortgage|memorandum)\b"
+    r"|\b(?:under|in)\s+any\s+(?:provision|clause|section|article)\b",
+    re.I,
+)
+_SECTION: Final = re.compile(r"\bpayments?\b", re.I)
+_REMEDY: Final = re.compile(r"\b(?:late|overdue|default|interest|penalties|breach)\b", re.I)
+_CAPTION: Final = re.compile(
+    r"\s*(?:\d+(?:\.\d+)*\.?\s*)?(?:late|overdue)\s+payments?(?:[ \t]*[:.]|\s*\n)\s*",
+    re.I,
+)
+INTEREST_DUE: Final = re.compile(
+    r"\b(?:interest|(?:late|finance)\s+(?:payment\s+)?(?:charge|fee)s?|surcharge)\b", re.I
+)
+
+
+def sum_words(said: str, words: set[str]) -> set[str]:
+    """Keep 'the event fee' distinct from 'in the event of any late fee'."""
+    if (lead := _EVENT.match(said)) and not re.search(r"\bevents?\b", said[lead.end() :], re.I):
+        return words - {"event"}
+    return words
+
+
+def local_group(facts: Facts, place: Range) -> Range | None:
+    """Find a payments section containing both the remedy and a payment.
+
+    An unqualified "any payment" in such a section leaves other sections
+    in doubt. A sum expressly due under the whole agreement is different.
+    """
+    if not _GENERIC.search(facts.text, *place) or _WIDE.search(facts.text, *place):
+        return None
+    groups = (
+        c.range
+        for c in facts.clauses
+        if c.start <= place[0]
+        and place[1] <= c.end
+        and _SECTION.search(c.heading)
+        and not _REMEDY.search(c.heading)
+    )
+    home = min(groups, key=lambda c: c[1] - c[0], default=None)
+    if home is None:
+        return None
+    for n in facts.norms:
+        if n.kind != "obligation" or n.start < home[0] or n.end > home[1]:
+            continue
+        if n.start < place[1] and place[0] < n.end:
+            continue
+        a, b = n.action or n.range
+        action = facts.text[a:b]
+        if INTEREST_DUE.search(action) or other_act(action):
+            continue
+        if (
+            PAYS.search(action)
+            or makes_payment(action)
+            or PAYMENT_MADE.search(facts.text, *n.range)
+        ):
+            return home
+    return None
 
 
 def denied(said: str) -> bool:
@@ -80,6 +145,9 @@ def other_act(action: str) -> bool:
 def trigger(text: str, place: Range) -> Range:
     """Find the unpaid sum in 'may charge interest on any late payment under 3.1'."""
     start, end = place
+    caption = _CAPTION.match(text, start, end)
+    if caption and UNPAID.search(text, caption.end(), end):
+        start = caption.end()
     lead = _ON.search(text, start, end)
     if lead and not FAILURE.search(text, start, lead.start()):
         start = lead.end()

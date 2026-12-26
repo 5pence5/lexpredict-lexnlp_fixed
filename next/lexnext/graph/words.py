@@ -293,6 +293,7 @@ NO_FAILURE: Final = re.compile(
 NOT_AGREED: Final = re.compile(
     r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)"
     r"|\b(?:agreement|settlement|consensus|resolution)\s+(?:is|has|was|can|could)\s*(?:not|n['\u2019]t)"
+    r"(?!\s+(?:been\s+)?(?:paid|made\s+when\s+due)\b)"
     r"|\bfail\w*\s+(?:to\s+(?:agree|settle)|(?:such|an?|any)\s+(?:\w+\s+)?(?:agreement|settlement))\b",
     re.I,
 )
@@ -439,6 +440,9 @@ UNPAID: Final = re.compile(
             \b(?:late|outstanding|in\s+arrears)
       | (?:pays?|paid|paying)\s+(?:\w+\s+){0,3}?late
       | payments?\s+(?:\w+\s+){0,3}?(?:late\b|not\s+(?:made|received))
+      | payments?\s+(?:(?:due|payable)\s+)?(?:under|pursuant\s+to)\s+(?:this|the)\s+
+            (?:agreement|contract|lease|licen[cs]e|mortgage|settlement)\s+
+            (?:is|are|has|have)\s+not\s+(?:been\s+)?(?:made|received)
     )""",
     re.I | re.X,
 )

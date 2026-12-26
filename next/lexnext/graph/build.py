@@ -1238,14 +1238,17 @@ class _Builder:
         # Interest that is itself unpaid counts, but interest does not run on interest.
         every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
         owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        words = late_payments.sum_words(said, words)
+        apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+        any_sum = bool(ANY_SUM.search(said))
+        asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
+        late = asked or bool(WHEN_LATE.search(said))
+        group = late_payments.local_group(self.f, place)
         for duty in self.which_sum(owed, goods, words):
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
-            apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
-            told = named or bool(ANY_SUM.search(said))
-            asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-            late = asked or bool(WHEN_LATE.search(said))
-            plain = owes and told and late
+            local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
+            plain = owes and (named or any_sum) and late and local
             self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
@@ -1281,7 +1284,8 @@ class _Builder:
         if len(owed) < 2 or not apart or len(goods) > 1:
             return owed
         shared = [len(apart & d.words) for d in owed]
-        return [d for d, n in zip(owed, shared, strict=True) if n == max(shared)]
+        best = max(shared)
+        return [d for d, n in zip(owed, shared, strict=True) if n == best]
 
     def failure_references(self, remedy: _Duty, place: Range) -> list[Reference]:
         """Read "this clause" locally, including when the reference points at a parent.
