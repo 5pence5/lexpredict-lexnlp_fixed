@@ -45,7 +45,9 @@ _NUMBERS: Final = {
     **{w: 20 + 10 * i for i, w in enumerate(_TENS)},
 }
 _NUMBER: Final = "|".join(sorted(map(re.escape, _NUMBERS), key=len, reverse=True))
-_WORDS: Final = rf"(?:{_NUMBER}|hundred|thousand)\b"
+# Only the dictionary keys use ASCII case folding. With unrestricted re.I a
+# long s matches the letter s but lower() cannot recover the dictionary key.
+_WORDS: Final = rf"(?a:{_NUMBER}|hundred|thousand)\b"
 _HALF: Final = r"(?:[\s-]++and[\s-]++a[\s-]++half\b)"
 UNITS: Final[dict[str, tuple[Unit, float]]] = {
     "second": ("hour", 1 / 3600),
@@ -60,8 +62,12 @@ UNITS: Final[dict[str, tuple[Unit, float]]] = {
     "year": ("year", 1),
     "annum": ("year", 1),
 }
-_SECOND: Final = r"second(?=s\b|\s*+(?:$|[.,:;!?)]|(?:of|after|before|from|following|prior|per)\b))"
-TIME_UNIT: Final = "|".join(_SECOND if k == "second" else k for k in UNITS if k != "business_day")
+_SECOND: Final = (
+    r"(?a:second)(?=s\b|\s*+(?:$|[.,:;!?)]|(?:of|after|before|from|following|prior|per)\b))"
+)
+TIME_UNIT: Final = "|".join(
+    _SECOND if k == "second" else f"(?a:{k})" for k in UNITS if k != "business_day"
+)
 _LENGTH: Final = re.compile(
     rf"""(?<![\w.,/+\u2212-])(?:
           (?P<half>half\s++an?)\b
