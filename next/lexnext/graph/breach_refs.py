@@ -31,11 +31,11 @@ _DENIED_REMEDY: Final = re.compile(
     r"(?:(?:of|by)\s+itself\s+)?(?:(?:be\s+)?(?:entitled|permitted|allowed)\s+to\s+"
     r"|(?:have|give|grant)\s+(?:\w+\s+){0,4}?(?:the|any|a)\s+right\s+to\s+"
     r"|entitle\s+(?:\w+\s+){1,5}?to\s+)?"
-    r"|no\s+(?:right|entitlement|authority)\s+to\s+"
+    r"|no\s+(?:right|entitlement|authority|duty|obligation)\s+to\s+"
     r"|(?:no|neither)\s+party\s+(?:may|can|shall)\s+)"
     r"(?:immediately\s+)?(?:terminate|cancel|rescind|suspend|withhold|accelerate|enforce"
     r"|recover|deduct|offset|set[\s-]off|re-?enter|repossess|sue|claim|charge|collect"
-    r"|damages|compensation|interest|indemnification|seek\s+(?:an?\s+)?injunction)\b",
+    r"|damages|compensation|interest|indemnify|indemnification|seek\s+(?:an?\s+)?injunction)\b",
     re.I,
 )
 

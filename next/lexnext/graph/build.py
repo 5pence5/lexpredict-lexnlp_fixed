@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, duty_terms, late_payments, price_lists, price_tables
+from . import breach_refs, duty_terms, late_payments, previous, price_lists, price_tables
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -1201,6 +1201,23 @@ class _Builder:
             return [(norm.start - len(lead.lstrip()), norm.start)]
         return []
 
+    def failure_source(
+        self, remedy: _Duty, place: Range, at_fault: Who
+    ) -> tuple[Range, tuple[Range, ...], Who] | None:
+        """Resolve a named event only if the definition and its use blame the same party."""
+        via: tuple[Range, ...] = ()
+        if event := self.event_source(place):
+            for step in reversed(event.path):
+                source = self.blame(remedy, step)
+                if not source.parties:
+                    continue
+                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
+                    return None
+                at_fault = source
+            via = (*event.path[1:], place)
+            place = event.path[0]
+        return place, via, at_fault
+
     def link_failure(
         self,
         index: int,
@@ -1209,17 +1226,10 @@ class _Builder:
         at_fault: Who,
         weights: Mapping[str, int],
     ) -> None:
-        via: tuple[Range, ...] = ()
-        if event := self.event_source(place):
-            for step in reversed(event.path):
-                source = self.blame(remedy, step)
-                if not source.parties:
-                    continue
-                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
-                    return
-                at_fault = source
-            via = (*event.path[1:], place)
-            place = event.path[0]
+        source = self.failure_source(remedy, place, at_fault)
+        if source is None:
+            return
+        place, via, at_fault = source
         said = self.faults(place)
         cue = FAILURE.search(said)
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
@@ -1248,6 +1258,14 @@ class _Builder:
             targets = dict.fromkeys(
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
+        if (
+            not refs
+            and not via
+            and breach_refs.EARLIER.search(said)
+            and (prior := previous.promises(self.text, remedy.norm, place))
+        ):
+            self.fail_previous_list(remedy, prior, targets, at_fault)
+            return
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
@@ -1286,6 +1304,43 @@ class _Builder:
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def fail_previous_list(
+        self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
+    ) -> None:
+        """Link the acts in an immediately preceding list introduced as warranties or covenants."""
+        if self.f.clauses and self.clause_at(prior.lead[0], prior.trigger[1]) is None:
+            return
+        if (
+            remedy.norm.kind not in {"obligation", "permission", "right"}
+            or not remedy.who.parties
+            or self.gives_chance(remedy)
+            or not ACTS_ON_BREACH.search(self.says(remedy.norm.action or remedy.norm.range))
+        ):
+            return
+        speaker = self.parties.subject(prior.speaker)
+        if not speaker.parties or speaker.alternatives:
+            return
+        if prior.actor:
+            at_fault = self.parties.subject(prior.actor)
+        elif not at_fault.parties:
+            at_fault = (
+                remedy.who
+                if remedy.norm.kind == "obligation"
+                else self.parties.other_than([remedy.who])
+            )
+        if set(at_fault.parties).isdisjoint(speaker.parties):
+            return
+        for duty in targets:
+            if (
+                duty.norm.kind == prior.kind
+                and (duty.norm.action or duty.norm.range)[0] in prior.starts
+                and self.may_fail(duty, speaker)
+                and not self.states_fact(duty)
+            ):
+                self.breach(
+                    duty, remedy, "clause", "previous_list", prior.trigger, 0.87, prior.lead
+                )
 
     def fail_agreement(
         self,
