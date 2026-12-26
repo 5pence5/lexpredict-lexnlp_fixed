@@ -33,6 +33,8 @@ from .words import FAILURE, STOP, content, stem
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
 _MUST_NOT: Final = frozenset({"prohibition"})
+_MAY: Final = frozenset({"permission", "right"})
+_NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
 
 
@@ -832,14 +834,16 @@ _MUST_ASK: Final = re.compile(
 # "What must X pay" is about X, so another party's duty is no answer to it.
 _MUST_DO: Final = re.compile(r"\bwhat\s+(?:must|shall)\b", re.I)
 _HELPS: Final = (
-    r"(?:must|shall|should|would|could|has|have|did|is|are|does|do|can|may|will"
-    r"|(?:does|do|did|is|are|ca|wo|must|should|would|could|has|have)n['\u2019]t|cannot)"
+    r"(?:must|shall|should|would|could|has|have|did|is|are|does|do|can|may|will|need"
+    r"|(?:does|do|did|is|are|ca|wo|must|should|would|could|has|have|need)n['\u2019]t|cannot)"
 )
 _ACTS: Final = (
     rf"(?:{_HELPS}|needs?|fails?|owes?|gets?|goes|ships?|pays?|delivers?|misses|breach(?:es|ed)"
     r"|defaults?)"
 )
-_OWN: Final = r"(?:\w+\s+)?(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies)|deadlines?)"
+_TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
+_RIGHTS: Final = r"(?:rights?|permissions?)"
+_OWN: Final = rf"(?:\w+\s+)?(?:{_TASKS}|{_RIGHTS}|deadlines?)"
 # The asker or the party named is on the receiving side.
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
@@ -852,11 +856,29 @@ _NOT_DO: Final = re.compile(
     r"|(?:must|ca|should|is|are)n['\u2019]t\b|cannot\b|prohibited|forbidden|barred)",
     re.I,
 )
+_NOT_REQUIRED: Final = re.compile(
+    r"^\W*(?:what|which|who)\b[^?]*?\b(?:need\s+(?:\S+\s+){0,6}?not\b"
+    r"|needn['\u2019]t\b|(?:not\s+|(?:is|are|does|do)n['\u2019]t\s+(?:\S+\s+){0,6}?)"
+    r"(?:(?:be\s+)?(?:required|obliged|obligated)|(?:need|have)\s+to)\b)",
+    re.I,
+)
 _MAY_DO: Final = re.compile(
     r"^\W*(?:what|which)\s+(?:\w+\s+){0,2}?(?:(?:may|can|could)\b"
     r"|(?:is|are)\s+(?:\S+\s+){1,6}?(?:allowed|permitted|entitled|free)\b)",
     re.I,
 )
+_LIST: Final = re.compile(r"^\W*(?:what|which|list|show|give)\b", re.I)
+_REQUIRED: Final = re.compile(
+    r"^\W*(?:what|which|who)\b[^?]*?\b(?:must|shall|obliged|required|needs?\s+to)\b"
+    r"|^\W*(?:what|which)\s+(?:does|do)\b[^?]*?\bhave\s+to\b",
+    re.I,
+)
+_OBLIGATIONS: Final = re.compile(
+    rf"(?<!import )(?<!export )(?<!customs )(?<!stamp )(?<!excise )\b{_TASKS}\b", re.I
+)
+_PERMISSIONS: Final = re.compile(r"\b(?:rights|permissions)\b", re.I)
+_BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
+_ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+to\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -926,6 +948,7 @@ def ask(
         not query.topic
         and not (query.within or query.ahead)
         and not query.clause
+        and query.kinds == ALL_KINDS
         and not _MUST_ASK.search(question)
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
@@ -972,8 +995,9 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         if asked_by and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
         else None
     )
-    rest = re.sub(rf"(?<=\s){_OWN}\b", " ", rest) if party else rest
     clause, rest = read_clause(rest)
+    if clause:
+        rest = re.sub(r"^\s*(?:under|in|from|per)\s*,?\s*(?=what|which|who)", "", rest, flags=re.I)
     breach = bool(_BREACH.search(question))
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
@@ -985,10 +1009,10 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
     if caps:
         return Query(party=party or _mentioned(question, names), clause=clause, caps=True)
     kinds = _MUST if limit and not _CAN.search(question) else ALL_KINDS
-    if not breach and _NOT_DO.search(rest):
-        kinds = frozenset({"prohibition"})
-    elif not breach and limit and _MAY_DO.search(rest):
-        kinds = frozenset({"permission", "right"})
+    if not breach or second:
+        kinds, rest = _requested(rest, kinds)
+    if party:
+        rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
     party_words = content(" ".join(names))
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     topic = content(plain, party_words | _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
@@ -1001,6 +1025,27 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         clause=clause,
         consequences=breach,
     )
+
+
+def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
+    """Read a request for a list, preserving the subject of the duties.
+
+    A yes/no question like "Can I sell?" can also be answered by a prohibition.
+    "What can I do if ...?" can need the other party's duty as well as my rights.
+    """
+    if _NOT_REQUIRED.search(rest):
+        return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
+    if _NOT_DO.search(rest):
+        return _MUST_NOT, _BANS.sub(" ", rest)
+    if _LIST.search(rest) and _OBLIGATIONS.search(rest) and _PERMISSIONS.search(rest):
+        return _MUST | _MAY, _OBLIGATIONS.sub(" ", _PERMISSIONS.sub(" ", rest))
+    if _REQUIRED.search(rest) or (_LIST.search(rest) and _OBLIGATIONS.search(rest)):
+        return _MUST, _OBLIGATIONS.sub(" ", rest)
+    if not re.search(r"\bif\b", rest, re.I) and (
+        _MAY_DO.search(rest) or (_LIST.search(rest) and _PERMISSIONS.search(rest))
+    ):
+        return _MAY, _ALLOWED.sub(" ", _PERMISSIONS.sub(" ", rest))
+    return default, rest
 
 
 def _party_names(graph: ContractGraph) -> dict[str, str]:
