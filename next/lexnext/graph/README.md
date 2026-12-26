@@ -105,7 +105,8 @@ Each pick has the literal words (`text`, `start`, `end`), what was found in them
 The clause number identifies the sentence or list item that matched. The quote can also include its heading and surrounding sentences.
 
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
-- For anything else it combines clause search with the subject of the question and returns whole paragraphs.
+- For other questions it combines clause search with the subject of the question and usually returns whole paragraphs.
+- For a short list with one actor and one kind of duty, “What must the Buyer do?” can return the whole list under its opening clause. “What must the Buyer sign?” can quote just the numbered item and cite it separately. If the items share a condition or offer alternatives, the quote can include the other items for context.
 - For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same action. A name and its role work alike. An ambiguous actor returns no picks. Missing facts or links can hide a duty.
 - For “What must the Buyer pay the Seller?” the picker checks the payment to the Seller, including any clause or time limit in the question. It quotes the sentences containing the matching actions in contract order. If the recipient is missing from the extracted payment, the picker can miss it. Use `ask` to distinguish a debt from the remedies for its nonpayment.
 - For an excerpt without a party list, the picker can still check who acts in the quoted duty, such as “Orla” in “Orla shall notify Pike”. It cannot infer that “each party” includes Orla or that Orla and “the Supplier” are the same person from those words alone.
