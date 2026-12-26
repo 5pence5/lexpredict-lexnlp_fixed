@@ -17,16 +17,15 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from functools import lru_cache
-from math import log
-from typing import Final, cast
+from math import isfinite, log
+from typing import Final
 
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
-from .facts import Unit
 from .locations import Scope, citation, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
-from .timing import Length, read_length
+from .timing import TIME_UNIT, UNITS, Length, read_length
 from .topics import NEAR
 from .words import FAILURE, STOP, content, stem
 
@@ -61,6 +60,8 @@ class Query:
     """How much of the topic a duty must cover."""
     passages: tuple[Span, ...] = ()
     """Only duties stated inside one of these passages. Empty means everywhere."""
+    strict_within: bool = False
+    """Exclude a time limit equal to ``within``, for "under" or "less than"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -229,7 +230,7 @@ def _eligible(
         return None
     if query.ahead and not _is_ahead(graph, duty, query.ahead):
         return None
-    return _fits(graph, duty, query.within) if query.within else ()
+    return _fits(graph, duty, query.within, query.strict_within) if query.within else ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -334,7 +335,7 @@ def _places(
         query.topic,
         prohibits=query.kinds == frozenset({"prohibition"}),
         caps=query.caps,
-        within=query.within,
+        within=None if query.strict_within else query.within,
         scope=scope,
     )
     return tuple(_quote(graph, span, clause) for span, clause in found)
@@ -435,10 +436,18 @@ def _is_cap(graph: ContractGraph, duty: Node) -> bool:
 
 def _length(node: Node) -> Length | None:
     value, unit = node.attrs.get("value"), node.attrs.get("unit")
-    return Length(float(value), cast("Unit", unit)) if value is not None and unit else None
+    if value is None or unit not in UNITS:
+        return None
+    try:
+        count = float(value)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    name, scale = UNITS[unit]
+    count *= scale
+    return Length(count, name) if isfinite(count) and count >= 0 else None
 
 
-def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | None:
+def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
     """Return notes about a fit, or ``None`` when no time limit of the duty is short enough."""
     possible = None
     for edge in graph.out(duty.id, "due"):
@@ -449,11 +458,12 @@ def _fits(graph: ContractGraph, duty: Node, limit: Length) -> tuple[str, ...] | 
             continue
         if relation not in _TIME_LIMITS or length is None:
             continue
-        fit = length.fits(limit)
+        fit = length.fits(limit, strict=strict)
         if fit == "yes":
             return ()
         if fit == "depends" and possible is None:
-            possible = (f"Whether {length} is within {limit} depends on the calendar.",)
+            wording = "under" if strict else "within"
+            possible = (f"Whether {length} is {wording} {limit} depends on the calendar.",)
     return possible
 
 
@@ -778,8 +788,10 @@ class _Index:
 # -- plain questions -------------------------------------------------------------
 
 _LIMIT: Final = re.compile(
-    r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|in\s+under|in\s+less\s+than"
-    r"|(?<!no\s)(?<!not\s)less\s+than|in(?!\s+an?\s)|under|before\s+the\s+end\s+of)\s+"
+    r"\b(?:(?:time\s+)?limits?\s+of|within|inside(?:\s+of)?|before\s+the\s+end\s+of"
+    r"|(?:in\s+)?(?:not?\s+(?:more|later)\s+than|up\s+to)"
+    r"|(?<!no\s)(?<!not\s)(?P<strict>(?:in\s+)?(?:under|(?:less|fewer)\s+than))"
+    r"|in|(?P<by>by))\s+"
     r"(?:(?:about|around|the|a|an)\s+(?=first|next|\d|\w+\s+(?:\w+\s+)?(?:hour|day|week|month)))?"
     r"(?:(?:first|next)\s+)?",
     re.I,
@@ -788,13 +800,17 @@ _AHEAD: Final = re.compile(
     r"\b(?:at\s+least|no(?:t)?\s+(?:less|fewer|later)\s+than)\s+(?=[^?]{1,40}\b(?:before|prior)\b)",
     re.I,
 )
-_ONE_UNIT: Final = re.compile(r"(hour|day|week|month|year)\b", re.I)
+_ONE_UNIT: Final = re.compile(rf"({TIME_UNIT})\b", re.I)
 # A time limit that is there but could not be read, or that runs the other way.
 _ODD_LIMIT: Final = re.compile(
-    r"\bin\s+(?:no|not)\s+less\s+than\b|\b(?:in|after)\s+(?:more\s+than|at\s+least)\s+[\w,.]+\s+"
-    r"(?:\w+\s+)?(?:hour|day|week|month|year)s?\b(?!['\u2019])"
-    r"|\bwithin\s+(?:\S+\s+){0,4}?(?:\d\S*|few|several|half|hundred|thousand|dozen)\s+"
-    r"(?:\S+\s+){0,3}?(?:hour|day|week|month|year)s?\b",
+    r"\b(?:within|between|after|over|more\s+than|at\s+least|not?\s+(?:less|fewer)\s+than)\s+"
+    rf"(?:\S+\s+){{1,7}}?(?:{TIME_UNIT})s?\b"
+    r"(?!['\u2019]|\s+(?:late|overdue)\b)",
+    re.I,
+)
+_SEVERAL_LIMITS: Final = re.compile(
+    rf"\b(?:{TIME_UNIT})s?\s*+(?:,?\s*(?:and|or|plus|to|through)\s+"
+    rf"|[-\u2013\u2014]\s*)(?:\S+\s+){{1,4}}?(?:{TIME_UNIT})s?\b",
     re.I,
 )
 _BREACH: Final = re.compile(
@@ -927,8 +943,9 @@ def ask(
             look_at=(places := _places(graph, query, scope)),
             closest=_closest(graph, query, places, scope),
         )
-    told = query.within or query.ahead or _FAILS_IN.search(question)
-    odd = None if told else _ODD_LIMIT.search(question)
+    asked = _question_part(question)
+    told = query.within or query.ahead or _FAILS_IN.search(asked)
+    odd = _SEVERAL_LIMITS.search(asked) if told else _ODD_LIMIT.search(asked)
     if odd:
         return Answer(
             query, (), reason=f'The time limit "{odd[0]}" could not be used to search the contract.'
@@ -987,9 +1004,12 @@ def _and(names: Iterable[str]) -> str:
 
 def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
     """How ``ask`` understands a question."""
+    question = " ".join(question.split())
     names = _party_names(graph)
-    ahead, rest = _time_ahead(question)
-    limit, rest = (None, rest) if ahead else _time_limit(question)
+    asked = _question_part(question)
+    ahead, rest = _time_ahead(asked)
+    limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
+    rest = question.removesuffix(asked) + rest
     party = _actor(question, names) or (
         asked_by
         if asked_by and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
@@ -1020,6 +1040,7 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         party=party,
         kinds=kinds,
         within=limit,
+        strict_within=bool(limit and strict),
         ahead=ahead,
         topic=frozenset(topic),
         clause=clause,
@@ -1086,27 +1107,47 @@ def _actor(question: str, names: Mapping[str, str]) -> str | None:
     return others.pop() if len(others) == 1 else None
 
 
+def _question_part(question: str) -> str:
+    """Leave out an earlier sentence that gives a time as background to the question."""
+    return re.split(
+        r"(?<=[.!?])\s+(?=(?:what|who|which|how|when|must|can|may|do|does|is|are)\b)",
+        question,
+        flags=re.I,
+    )[-1]
+
+
 def _time_ahead(question: str) -> tuple[Length | None, str]:
     """Return how long before something a question asks about, and the question without it."""
     lead = _AHEAD.search(question)
-    found = read_length(question[lead.end() :]) if lead else None
-    if not lead or not found or found[1][0] != 0:
+    found = read_length(question, at=lead.end()) if lead else None
+    if not lead or not found:
         return None, question
-    return found[0], f"{question[: lead.start()]} {question[lead.end() + found[1][1] :]}"
+    return found[0], f"{question[: lead.start()]} {question[found[1][1] :]}"
 
 
-def _time_limit(question: str) -> tuple[Length | None, str]:
-    """Return the time limit a question sets, and the question without it."""
+def _time_limit(question: str) -> tuple[Length | None, bool, str]:
+    """Return the time limit, whether equality is excluded and the remaining words."""
+    asks_for_duty = _MUST_ASK.search(question)
     for lead in _LIMIT.finditer(question):
-        tail = question[lead.end() :]
-        found = read_length(tail)
-        if found and found[1][0] == 0:
-            return found[0], f"{question[: lead.start()]} {tail[found[1][1] :]}"
-        one = _ONE_UNIT.match(tail)
+        if lead["by"] and not asks_for_duty:
+            # "What if we overstay by a week?" measures the delay itself.
+            continue
+        found = read_length(question, at=lead.end())
+        if found:
+            return (
+                found[0],
+                bool(lead["strict"]),
+                f"{question[: lead.start()]} {question[found[1][1] :]}",
+            )
+        one = _ONE_UNIT.match(question, lead.end())
         if one and lead[0].lower().split()[-1] in {"next", "first"}:
-            unit = cast("Unit", one[1].lower())
-            return Length(1, unit), f"{question[: lead.start()]} {tail[one.end() :]}"
-    return None, question
+            unit, scale = UNITS[one[1].lower()]
+            return (
+                Length(scale, unit),
+                bool(lead["strict"]),
+                f"{question[: lead.start()]} {question[one.end() :]}",
+            )
+    return None, False, question
 
 
 def _mentioned(question: str, names: Mapping[str, str]) -> str | None:

@@ -33,6 +33,7 @@ from .facts import (
     Term,
     Unit,
 )
+from .timing import UNITS as _UNITS
 from .timing import read_date, read_length, read_relation
 
 type Found = Extraction[object]
@@ -62,18 +63,6 @@ _DATE_CUE: Final = re.compile(
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
-_UNITS: Final[dict[str, tuple[Unit, float]]] = {
-    "second": ("hour", 1 / 3600),
-    "minute": ("hour", 1 / 60),
-    "hour": ("hour", 1),
-    "day": ("day", 1),
-    "business_day": ("business_day", 1),
-    "week": ("week", 1),
-    "month": ("month", 1),
-    "quarter": ("month", 3),
-    "year": ("year", 1),
-    "annum": ("year", 1),
-}
 _THEN_CAP: Final = re.compile(
     r"[^.;\n]{0,60}\b(?:up\s+to|maximum|exceed(?:ing)?|capped|cap\s+of)\b[^.;\n]{0,20}", re.I
 )
