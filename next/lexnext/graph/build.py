@@ -230,6 +230,14 @@ def build_graph(
     return _Builder(facts, options or BuildOptions(), judge).run()
 
 
+def _timed_duties(facts: Facts) -> ContractGraph:
+    """Link actors and deadlines for passage searches without computing remedies."""
+    facts.check()
+    builder = _Builder(facts, BuildOptions())
+    builder.link_duties()
+    return builder.g
+
+
 def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
     left_out = {"id", "start", "end", "confidence", "rule", *skip}
     return {
@@ -357,11 +365,14 @@ class _Builder:
 
     # -- the build -----------------------------------------------------------
 
-    def run(self) -> ContractGraph:
+    def link_duties(self) -> None:
         self.add_nodes()
         self.contain()
         self.bind()
         self.link_times()
+
+    def run(self) -> ContractGraph:
+        self.link_duties()
         self.link_amounts()
         self.link_references()
         self.link_terms()
