@@ -91,7 +91,8 @@ Each pick has the literal words (`text`, `start`, `end`), what was found in them
 
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
 - For anything else it combines clause search with the subject of the question and returns whole paragraphs.
-- For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same extracted action. A name and its role work alike. A shared name needs clarification. These checks can miss duties when a party, action or time limit was missed, or the time is defined elsewhere. Use `ask` to follow links between clauses.
+- For a direct list such as “What must the Supplier do within a week?” the picker checks the actor, kind and time limit on the same extracted action. A name and its role work alike. An ambiguous actor returns no picks. These checks can miss duties when a party, action or time limit was missed, or the time is defined elsewhere.
+- For calendar dates the picker searches for the words and figures in the question. Use `ask` to compare dates or follow links between clauses.
 - When nothing fits it returns nothing. That does not prove that the contract is silent, and a pick does not prove that it is not. For questions outside those eight it still shows something for about four in ten questions that the contract does not answer.
 - The score only compares picks of one question.
 - It works on English contracts.
