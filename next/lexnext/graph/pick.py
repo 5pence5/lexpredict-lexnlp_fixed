@@ -31,7 +31,7 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from .query import ALL_KINDS, Query, _read_question, _time_limit
+from .query import ALL_KINDS, Query, _names_pattern, _read_question, _time_limit
 from .timing import read_date
 from .topics import NEAR
 from .wants import (
@@ -135,6 +135,12 @@ _FILLER: Final = frozenset(
 _EACH: Final = re.compile(
     r"(?:(?:a|any|each|every|either|neither|no) party|(?:(?:both|all) )?parties)", re.I
 )
+_LONG_NAME: Final = re.compile(
+    r"\b(?i:must|shall|does|may|can)\s+(?:(?i:the)\s+)?"
+    r"([A-Z][\w&.'\u2019-]*(?:,?\s+[A-Z][\w&.'\u2019-]*){0,6},?\s+"
+    r"(?i:plc|ltd|llp|llc|inc|corp|limited|incorporated|corporation|group|holdings|foundation))"
+    r"\.?\s+(?=[a-z])"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,6 +204,8 @@ class FactPicker:
         ask = _Question.read(question, self._names, self._terms)
         if not self._sentences or ask.duty.ambiguous_party:
             return ()
+        if not ask.terms and self._missing_name(question):
+            return ()
         ranked = self._rank(ask)
         out: list[PickedFact] = []
         best = ranked[0][0] if ranked else 0.0
@@ -224,6 +232,19 @@ class FactPicker:
                 )
             )
         return tuple(out)
+
+    def _missing_name(self, question: str) -> bool:
+        """Avoid answering for Pike when asked about an unmentioned Pike Holdings Ltd."""
+        source = None
+        for mention in _LONG_NAME.finditer(question):
+            name = _label(mention[1])
+            if name in self._names:
+                continue
+            if source is None:
+                source = _label(self._text)
+            if name not in source:
+                return True
+        return False
 
     def _facts(self, span: Span) -> list[Fact]:
         """The facts of a sentence and of the lines that finish it, each once."""  # noqa: D401
@@ -390,6 +411,7 @@ class _Question:
     wants: tuple[Want, ...]
     subjects: tuple[Subject, ...]
     duty: Query
+    others: frozenset[str]
     terms: frozenset[str]
     breach: bool
     barred: bool
@@ -419,6 +441,7 @@ class _Question:
             found = exact or {n for n, t in fits.items() if len(t) == longest}
         breach = bool(BREACH.search(plain))
         duty = Query()
+        others = frozenset[str]()
         search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
@@ -431,6 +454,7 @@ class _Question:
                 # Ranking on the legal name alone just picks the introduction.
                 words = {w: words.get(w, NEAR.get(w, frozenset())) for w in sorted(duty.topic)}
                 search = " ".join(w for w in _words(plain) if stem(w) in words)
+                others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".
         return cls(
             text=search,
@@ -438,6 +462,7 @@ class _Question:
             wants=() if found else wants,
             subjects=tuple(s for s in SUBJECTS if s.asked.search(plain)),
             duty=duty,
+            others=others,
             terms=frozenset(found),
             breach=breach,
             barred=bool(BARRED.search(plain)),
@@ -560,6 +585,14 @@ def _names(result: ExtractionResult) -> dict[str, str | None]:
     return names
 
 
+def _named(text: str, names: dict[str, str | None]) -> frozenset[str]:
+    """Recognise whole names, including when an alias occurs inside a longer name."""
+    pattern = rf"(?<!\w){_names_pattern(names)}(?!\w)"
+    return frozenset(
+        owner for m in re.finditer(pattern, _label(text)) if (owner := names.get(m[0]))
+    )
+
+
 def _defined(result: ExtractionResult) -> dict[str, frozenset[str]]:
     return {
         _term(f): frozenset(_stems(_term(f)))
@@ -602,17 +635,19 @@ def _acts(fact: Fact, span: Span, ask: _Question, names: dict[str, str | None]) 
         return False
     if not _actor_matches(who, duty.party, names):
         return False
-    if action and ask.words and duty.kinds != ALL_KINDS and not ask.wants:
+    if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
         # establish that a sale is required. Check the words of this act.
         body = " ".join(
             fact.text[p.start - fact.start : p.end - fact.start]
             for p in fact.parts
-            if p.role in {"action", "condition", "exception", "timing"}
+            if p.role in {"action", "condition", "exception", "timing", "counterparty"}
             and fact.start <= p.start < p.end <= fact.end
         )
+        if ask.others and not ask.others <= _named(f"{who} {body}", names):
+            return False
         words = {stem(w) for w in _words(body) if w not in names}
-        if not any(w in words or near & words for w, near in ask.words.items()):
+        if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
     if duty.within is None:
         return True
