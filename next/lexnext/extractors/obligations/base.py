@@ -24,6 +24,13 @@ PLAIN_VERBS = lx.word_set("""
 FORCES = lx.MODALS | lx.PROMISE_VERBS
 """Words that can bind someone."""
 
+NEGATIVES = (
+    ("in", "no", "event"), ("under", "no", "circumstances"), ("at", "no", "time"),
+    ("in", "no", "case"), ("in", "no", "way"), ("on", "no", "account"),
+    ("in", "no", "circumstances"), ("under", "no", "circumstance"),
+)  # fmt: skip
+"""Phrases that can stand before or after a modal."""
+
 
 class TextReader:
     """Holds one text and moves over its tokens."""
@@ -86,7 +93,7 @@ class TextReader:
         """Find the end of "at its own expense" in "shall at its own expense deliver"."""
         for j in range(k + 2, min(b, k + 16)):
             t = self.toks[j]
-            if t.text in ".;:" or t.label:
+            if t.text in ".;:" or t.label or t.low in lx.MODALS:
                 return None
             if t.text == "," or t.low == "nor":
                 return None
@@ -110,11 +117,34 @@ class TextReader:
                 return j
         return None
 
+    def _negative_end(self, k: int, b: int) -> int | None:
+        """Find a negative applying to the verb, including 'at no time'."""
+        if k >= b:
+            return None
+        word = self.toks[k].low
+        if (
+            word == "not"
+            and self._low(k + 1) == "only"
+            and any(self._low(j) == "but" for j in range(k + 2, min(b, k + 60)))
+        ):
+            return None  # "must not only inspect but also repair"
+        if word in ("not", "never"):
+            return k + 1
+        if word == "no" and k + 1 < b and self.toks[k + 1].low == "longer":
+            return k + 2
+        if (
+            k + 2 < b
+            and self.toks[k + 1].low == "no"
+            and (word, "no", self.toks[k + 2].low) in NEGATIVES
+        ):
+            return k + 3
+        return None
+
     def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
         """Pass over adverbs and inserted phrases between a modal and its verb."""
         while k < b:
             t = self.toks[k]
-            if t.low == "not" or t.label:
+            if t.label or self._negative_end(k, b):
                 break
             hit = cue_at(self.toks, k, b)
             if hit and hit[2] == k + 1 and is_adverb(t):
@@ -161,7 +191,12 @@ class TextReader:
                 if e is None:
                     break
                 k = e + 1
-            elif hit and hit[1] == "timing" and self._low(hit[2]) == "to" and hit[0] in CLOSED:
+            elif (
+                hit
+                and hit[1] == "timing"
+                and hit[0] in CLOSED
+                and (self._low(hit[2]) == "to" or (not plain and hit[0] == "from time to time"))
+            ):
                 mid.append((k, hit[2]))  # "the right at any time to inspect"
                 k = hit[2]
             elif (

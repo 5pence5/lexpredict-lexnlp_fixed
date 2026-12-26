@@ -66,7 +66,7 @@ class JudgeReader(TextReader):
             (verb == "incur" and near & {"liability", "liabilities"})
             or verb in ("penalized", "penalised")
             or (verb == "held" and near & {"liable", "responsible"})
-            or t.rule == "be-under-duty"
+            or (t.rule == "be-under-duty" and s.negative)
         )
         if spared:
             return "exemption", who, score
@@ -375,6 +375,12 @@ class JudgeReader(TextReader):
 
     def _warranty(self, a: int, i: int) -> bool:
         """Return whether this is inside "represents and warrants that ...", which states facts."""
+        if (
+            self._low(i) in ("do", "does")
+            and self._low(a - 1) == "that"
+            and self._low(a - 2) in lx.ACK_VERBS
+        ):
+            return True
         for k in range(i - 1, max(-1, i - 160), -1):
             t = self.toks[k]
             if t.low in lx.WARRANT_VERBS and self._low(k + 1) not in ("to", "a", "the", "or"):

@@ -25,6 +25,8 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 - A `Consequence` is what follows from a failure when nobody is told to act: "Overdue sums bear interest at 5%."
 - Definitions, facts, predictions and "shall be deemed" clauses are left out on purpose.
 
+Keep the trigger with the action. “Is never permitted to sell” is a prohibition and “is never required to sell” is an exemption. “Has the right not to renew” grants a right to refrain. The trigger includes “not to” and the action starts at “renew”. Reading the action alone can reverse the meaning.
+
 ## How it works
 
 `tokens.py` splits the text and finds list labels. `triggers.py` finds the words that give force ("shall not", "hereby grants"). `subjects.py` finds who they apply to, with the help of `people.py`. `judge.py` turns away definitions, facts and predictions. `phrases.py` finds conditions, exceptions and timing. `engine.py` runs these and builds the records. `lists.py` reads lists that run over many sentences. There is no model and no randomness, unless you add the optional model below.
@@ -86,7 +88,7 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `3.1.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+The version ends in the first eight signs of the model's fingerprint, such as `3.2.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
 ### Which party it falls on
 
