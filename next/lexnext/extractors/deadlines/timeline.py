@@ -110,6 +110,7 @@ _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("does not say when the term begins", "event_date"),
 )
 _NOT_IN_WINDOW: Final = "does not occur in the window"
+_OUTSIDE_CALENDAR: Final = "the date is outside the supported calendar range"
 _MEANING: Final[dict[tuple[str, str], Meaning]] = {
     ("after", "max"): "latest",
     ("after", "min"): "earliest",
@@ -328,8 +329,8 @@ class _Resolver:
         for day in days:
             try:
                 result = change(day.date)
-            except (ValueError, OverflowError) as error:
-                reason = str(error)
+            except (ValueError, OverflowError):
+                reason = _OUTSIDE_CALENDAR
                 continue
             step = f"{place} is {result.isoformat()}"
             moved.append(replace(day, date=result, steps=(*day.steps, step)))
@@ -721,12 +722,11 @@ class _Resolver:
         used = calendar or get_calendar("WEEKENDS")
         entries = []
         for event in days:
-            day = event
-            if item.link.rule == "before-date":
-                if event.date.toordinal() == 1:
-                    entries.append(replace(blank, missing="the day before is out of range"))
-                    continue
-                day = _day_before(event)
+            try:
+                day = _day_before(event) if item.link.rule == "before-date" else event
+            except OverflowError:
+                entries.append(replace(blank, missing=_OUTSIDE_CALENDAR))
+                continue
             due, steps, extra, unsure = day.date, day.steps, day.notes, day.doubts
             if not used.is_business_day(due):
                 if roll is None:
@@ -850,7 +850,8 @@ def timeline(
     Args:
         text: The contract.
         events: Days on which events happened, by the words the contract uses,
-            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. A day
+            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. For
+            hourly limits supply a ``datetime`` with or without a UTC offset. A day
             also applies with the usual words around it ("the date of the
             Buyer's receipt of the invoice"), but not to another event that
             mentions it ("the month in which the invoice is received").
@@ -858,7 +859,8 @@ def timeline(
             is used when this is left out, and weekends only when it has none.
         roll: What happens to due dates that are not business days. The
             contract's own clause is used when this is left out.
-        window: First and last due date to list for deadlines that repeat. The
+        window: First and last due date to list for deadlines that repeat.
+            A datetime endpoint uses its local calendar date. The
             event may lie outside: "10 days after the end of each month" is due
             on 10 February in a window that starts on 1 February.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date
@@ -890,6 +892,10 @@ def timeline_with_unmatched(
     """
     check_roll(roll)
     if window is not None:
+        if len(window) != 2:
+            raise ValueError("a window needs a first day and a last day")
+        if any(not isinstance(day, date) for day in window):
+            raise TypeError("window endpoints must be dates or datetimes")
         window = _local_day(window[0]), _local_day(window[1])
         if window[0] > window[1]:
             raise ValueError("the window ends before it begins")

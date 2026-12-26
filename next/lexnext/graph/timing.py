@@ -107,11 +107,29 @@ _DATE: Final = re.compile(
     r"(?!\w|[./-]\d)",
     re.I,
 )
+_DATE_START: Final = (
+    rf"(?:{_MONTH}\s+\d|\d{{1,2}}(?:st|nd|rd|th)?\s+(?:(?:day\s+)?of\s+)?{_MONTH}(?!\w)"
+    r"|\d{1,4}[-/.]\d{1,2}[-/.]\d|\d{4}(?=\s*(?:[?.!,]|$)))"
+)
+_CUTOFF: Final = re.compile(
+    r"\b(?:on\s+or\s+(?:before|prior\s+to)|(?:by\s+)?not?\s+later\s+than|by"
+    r"|(?P<strict>before|prior\s+to)"
+    r"|(?P<other>not\s+(?:before|prior\s+to)|not?\s+(?:earlier|sooner)\s+than|on\s+or\s+after"
+    r"|on|after|from|between|until|since|through|as\s+of))\s+(?:the\s+)?"
+    r"(?P<qualified>(?:earlier|later|start|end|beginning|close)\s+of\s+)?"
+    rf"(?={_DATE_START})",
+    re.I,
+)
+_COUNT_TO_DATE: Final = re.compile(rf"\b(?:{TIME_UNIT})s?\s+$", re.I)
+_NOT_DUE: Final = re.compile(r"\b(?:not|never)\s+(?:(?:due|payable)\s+)?$", re.I)
+_ALSO_DATE: Final = re.compile(
+    rf"\s*(?:,?\s*(?:and|or|to|until|through)\s+|[-\u2013\u2014]\s*){_DATE_START}", re.I
+)
 _LEADS: Final[tuple[tuple[str, Relation], ...]] = (
     (r"for|during|throughout|through|until|while|between", "during"),
     (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+before"
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to)"
         r"|after|from|following|starting|commencing|beginning|more\s+than",
         "after",
     ),
@@ -308,6 +326,44 @@ def read_date(text: str) -> tuple[date, Range] | None:
             continue
         return found, match.span()
     return None
+
+
+def last_day(day: date, *, before: bool) -> date | None:
+    """Return the last calendar day allowed by 'before' or 'by' a given date."""
+    if not before:
+        return day
+    return date.fromordinal(day.toordinal() - 1) if day > date.min else None
+
+
+def read_cutoff(text: str) -> tuple[date | None, str, str | None]:
+    """Read one explicit upper date limit and return the remaining words or a problem."""
+    cue = _CUTOFF.search(text)
+    if not cue:
+        return None, text, None
+    if (
+        cue["other"]
+        or cue["qualified"]
+        or _COUNT_TO_DATE.search(text, 0, cue.start())
+        or _NOT_DUE.search(text, 0, cue.start())
+    ):
+        return None, text, 'Calendar searches need an upper limit such as "by" or "before" a date.'
+    if CLOCK.search(text):
+        return None, text, "Calendar searches can compare dates only to the day."
+    raw = _DATE.match(text, cue.end())
+    parsed = read_date(raw[0]) if raw else None
+    if not raw or not parsed:
+        return None, text, "Use a complete, unambiguous date such as 2027-06-30."
+    if (
+        _DATE.search(text, 0, cue.start())
+        or _DATE.search(text, raw.end())
+        or _ALSO_DATE.match(text, raw.end())
+        or _CUTOFF.search(text, raw.end())
+    ):
+        return None, text, "Use a single calendar cutoff for this search."
+    cutoff = last_day(parsed[0], before=bool(cue["strict"]))
+    if cutoff is None:
+        return None, text, "The requested cutoff precedes the earliest calendar date."
+    return cutoff, f"{text[: cue.start()]} {text[raw.end() :]}", None
 
 
 def frequency_only(text: str) -> bool:

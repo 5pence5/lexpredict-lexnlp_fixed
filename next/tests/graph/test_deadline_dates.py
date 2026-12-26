@@ -55,6 +55,37 @@ def test_a_typed_date_keeps_its_known_order():
     assert only(b.facts().deadlines).date == "2027-07-04"
 
 
+@pytest.mark.parametrize("locale", ["en", "en-US", "en-GB"])
+def test_the_graph_does_not_choose_between_two_supplied_date_readings(locale):
+    text = "The Buyer shall pay by 04/05/2027."
+    facts = facts_from_result(lexnext.extract(text, locale=locale))
+    limit = only(facts.deadlines)
+    assert limit.date is None
+    assert "more than one reading" in limit.caution
+    assert text[slice(*limit.range)] == "by 04/05/2027"
+    assert text[slice(*limit.trigger)] == "04/05/2027"
+
+
+@pytest.mark.parametrize(
+    ("lead", "relation"),
+    [
+        ("before", "before"),
+        ("prior to", "before"),
+        ("on or before", "by"),
+        ("on or prior to", "by"),
+        ("not before", "after"),
+        ("not prior to", "after"),
+    ],
+)
+@pytest.mark.parametrize("day", ["July 1, 2027", "1 July 2027", "2027-07-01"])
+def test_an_absolute_date_preserves_the_whole_direction(lead, relation, day):
+    text = f"The Buyer shall pay {lead} {day}."
+    facts = facts_from_result(lexnext.extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert (limit.relation, limit.date) == (relation, "2027-07-01")
+    assert text[slice(*limit.range)] == f"{lead} {day}"
+
+
 @pytest.mark.parametrize(
     ("lead", "relation", "dates"),
     [
@@ -235,6 +266,8 @@ def test_a_date_on_an_invoice_is_not_the_date_of_receipt():
         ("on or after", "after"),
         ("not later than", "by"),
         ("no earlier than", "after"),
+        ("not before", "after"),
+        ("not prior to", "after"),
         ("after", "after"),
         ("from", "after"),
     ],

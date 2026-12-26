@@ -29,10 +29,12 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #no { border-color: var(--bad); color: var(--bad); } #yes { border-color: var(--good); color: var(--good); }
 #no[aria-pressed=true] { background: var(--bad); color: var(--on); } #yes[aria-pressed=true] { background: var(--good); color: var(--on); } #unsure[aria-pressed=true] { background: var(--soft); color: var(--on); }
-#back { border: 0; background: none; color: inherit; padding: 0; min-height: 32px; text-decoration: underline; } #back:disabled { visibility: hidden; }
+#back, #load { border: 0; background: none; color: inherit; padding: 0; min-height: 36px; text-decoration: underline; } #back:disabled { visibility: hidden; }
 #resume, #warning, #title { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
-#warning { color: var(--bad); }
-#reset { font-size: inherit; padding: 2px 8px; margin: 4px 0; min-height: 36px; }
+#warning, #load-error { color: var(--bad); }
+#reset, #expand { font-size: inherit; padding: 2px 8px; margin: 4px 0; min-height: 36px; }
+#source-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--soft); }
+#expand { color: var(--good); min-height: 42px; margin-bottom: 8px; }
 #next, #stop { width: 100%; margin-top: 8px; }
 #next { background: var(--good); color: var(--on); }
 #stop { border: 0; color: var(--soft); }
@@ -42,16 +44,22 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 </head>
 <body>
 <header><div>
-  <div id="where"><button id="back">Back</button><strong>Check AI labels</strong><span id="count" role="status"></span></div>
+  <div id="where"><button id="load" aria-label="Resume from downloaded answers">Resume</button><button id="back" hidden>Back</button><strong>Check AI labels</strong><span id="count" role="status"></span></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
   <progress id="bar" value="0" aria-label="Review progress"></progress>
 </div></header>
 <main>
   <p id="resume" hidden><span id="restored"></span> <button id="reset">Start a new review</button></p>
   <p id="warning" role="alert" hidden>Progress cannot be saved in this browser. Export your answers before closing.</p>
+  <p id="load-error" role="alert" hidden></p>
   <section id="card">
     <p id="ask-first" hidden></p>
-    <h1 id="claim" tabindex="-1"></h1>
+    <h1 id="claim" tabindex="-1" aria-live="polite" aria-atomic="true"></h1>
     <dl id="details"></dl>
+    <div id="source-line" hidden>
+      <span id="source-ref"></span>
+      <button id="expand" aria-controls="text" aria-expanded="false">Read full contract</button>
+    </div>
     <p id="text" tabindex="0" aria-label="Contract text"></p>
     <details id="more"><summary>What the AI said about this one</summary><p id="dispute"></p><p id="aside"></p></details>
     <div id="fix" hidden><label for="note">What should it be? (optional)</label><input id="note" autocomplete="off"></div>
@@ -75,8 +83,11 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 "use strict";
 {
 const cards = /*DATA*/null;
+const sources = new Map();
+for (const c of cards) if (c.source != null) sources.set(c.file, c.source);
 const $ = id => document.getElementById(id);
 const revision = /*REVISION*/null;
+/*RESUME*/
 const key = "quick-check:" + revision;
 const idOf = c => c.file + " " + c.record;
 const empty = () => ({ revision, at: 0, name: "", answers: {} });
@@ -84,8 +95,31 @@ let state = empty();
 const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
+function passage(c, full) {
+  let [before, words, after] = c.text;
+  if (full) {
+    // Labels count Unicode code points. String.slice alone counts UTF-16 units.
+    const source = Array.from(sources.get(c.file));
+    before = source.slice(0, c.start).join("");
+    after = source.slice(c.start + Array.from(words).length).join("");
+  }
+  const mark = el("mark", words);
+  $("text").replaceChildren(before, mark, after);
+  $("text").scrollTop = mark.offsetTop - 60;
+  $("source-line").hidden = !sources.has(c.file);
+  $("source-ref").textContent = "Source · " + c.record;
+  $("expand").setAttribute("aria-expanded", full);
+  $("expand").textContent = full ? "Back to excerpt" : "Read full contract";
+}
+$("expand").onclick = () => {
+  passage(cards[state.at], $("expand").getAttribute("aria-expanded") !== "true");
+  $("text").focus({ preventScroll: true });
+  $("text").scrollIntoView({ block: "center" });
+};
+
 function draw() {
   const over = state.at >= cards.length, done = Object.keys(state.answers).length;
+  $("load").hidden = !!done; $("back").hidden = !done;
   $("card").hidden = $("ask").hidden = over; $("stop").hidden = over || !done; $("end").hidden = !over;
   $("back").disabled = !state.at; $("bar").max = cards.length; $("bar").value = over ? done : state.at;
   if (over) { $("next").hidden = true; $("count").textContent = done + " checked"; finish(); return; }
@@ -94,9 +128,7 @@ function draw() {
   $("ask-first").textContent = c.ask; $("ask-first").hidden = !c.ask;
   $("claim").textContent = c.claim;
   $("details").replaceChildren(...c.details.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
-  const mark = el("mark", c.text[1]);
-  $("text").replaceChildren(c.text[0], mark, c.text[2]);
-  $("text").scrollTop = mark.offsetTop - 60;
+  passage(c, false);
   $("more").hidden = !c.dispute && !c.note; $("more").open = false;
   $("dispute").textContent = c.dispute ? "A checker questioned it: " + c.dispute : "";
   $("aside").textContent = c.note ? "The labeller noted: " + c.note : "";
@@ -108,6 +140,7 @@ function draw() {
 function go(by) { state.left = null; state.at = Math.max(0, Math.min(cards.length, state.at + by)); keep(); draw(); scrollTo(0, 0); }
 function answer(right) {
   const c = cards[state.at], old = state.answers[idOf(c)];
+  $("load-error").hidden = true;
   state.answers[idOf(c)] = { right, note: right ? "" : old ? old.note : "" }; keep();
   if (right) go(1); else { draw(); $("note").focus({ preventScroll: true }); $("fix").scrollIntoView({ block: "center" }); }
 }
@@ -115,7 +148,7 @@ function finish() {
   const got = Object.values(state.answers), n = v => got.filter(a => a.right === v).length;
   $("sum").textContent = n(true) + " right, " + n(false) + " wrong, " + n(null) + " not sure. Use Back to keep checking. Copy or download your answers to share them.";
   const now = new Date(), two = x => String(x).padStart(2, "0");
-  $("out").value = JSON.stringify({ by: state.name.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()),
+  $("out").value = JSON.stringify({ revision, by: state.name.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()),
     quick: cards.filter(c => state.answers[idOf(c)]).map(c => ({ file: c.file, sha256: c.sha256, record: c.record, print: c.print, picked: c.picked, ...state.answers[idOf(c)] })) });
   $("save").hidden = self !== top;                    // a page shown inside another site can't download
 }
@@ -127,7 +160,7 @@ $("note").oninput = () => { state.answers[idOf(cards[state.at])].note = $("note"
 $("name").oninput = () => { state.name = $("name").value; keep(); finish(); };
 $("reset").onclick = () => {
   if (!confirm("Clear the answers saved in this browser for this review? Export them first if you need a copy.")) return;
-  state = empty(); $("name").value = ""; $("resume").hidden = true;
+  state = empty(); $("name").value = ""; $("resume").hidden = $("load-error").hidden = true;
   $("out").value = ""; $("told").textContent = ""; keep(); draw(); scrollTo(0, 0);
 };
 $("copy").onclick = async () => {
@@ -137,7 +170,7 @@ $("copy").onclick = async () => {
 };
 $("save").onclick = () => {
   if (!named()) return;
-  const link = Object.assign(el("a", ""), { href: URL.createObjectURL(new Blob([$("out").value], { type: "application/json" })), download: "quick." + state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" });
+  const link = Object.assign(el("a", ""), { href: URL.createObjectURL(new Blob([$("out").value], { type: "application/json" })), download: "quick." + state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + "." + revision.slice(0, 10) + ".json" });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 addEventListener("keydown", e => {
@@ -168,6 +201,19 @@ function start(saved) {
   $("name").value = state.name;
   draw();
 }
+offerResume(() => !Object.keys(state.answers).length, doc => {
+  if (!Array.isArray(doc.quick) || !doc.quick.length || doc.quick.length > cards.length) return;
+  const saved = empty();
+  saved.name = doc.by;
+  // A quick download contains the answered prefix, in the order shown.
+  for (const a of doc.quick) {
+    const c = cards[saved.at++];
+    if (!validAnswer(a, true) || a.file !== c.file || a.sha256 !== c.sha256 ||
+        a.record !== c.record || a.print !== c.print || a.picked !== c.picked) return;
+    saved.answers[idOf(c)] = { right: a.right, note: a.note };
+  }
+  return saved;
+}, saved => { start(saved); keep(); scrollTo(0, 0); });
 const hot = window.claude?.hot;
 hot?.snapshot(() => state);
 if (hot?.ready) hot.ready(start); else start(hot?.data);

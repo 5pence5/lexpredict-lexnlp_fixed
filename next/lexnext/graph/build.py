@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs
+from . import breach_refs, late_payments, price_tables
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -674,6 +674,7 @@ class _Builder:
 
     def link_amounts(self) -> None:
         found: set[str] = set()
+        tables: dict[str, price_tables.PriceTable | None] = {}
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -702,6 +703,8 @@ class _Builder:
             norm = duty.norm
             if norm.id in found:
                 continue
+            if self.link_schedule(norm, tables):
+                continue
             where = self.joined.get(norm.id, norm.range)
             for start, end, term in self.uses.overlapping(*where):
                 if not isinstance(term, Term) or any(
@@ -722,6 +725,31 @@ class _Builder:
                         norm.id, stated.id, "amount", "defined_term",
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
+
+    def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
+        """Keep an explicit price schedule with its action, reading each table at most once."""
+        if not self.f.references or not self.f.amounts:
+            return False
+        request = price_tables.request(self.text, norm, self.joined.get(norm.id), self.references)
+        if not request:
+            return False
+        subject, ref = request
+        clause = self.clauses[ref.targets[0]]
+        if clause.start < norm.end and norm.start < clause.end:
+            return False
+        if clause.id not in tables:
+            tables[clause.id] = price_tables.read_table(self.text, clause, self.amounts)
+        table = tables[clause.id]
+        if not table or table.subject != subject:
+            return False
+        for cell in table.entries:
+            self.link(
+                norm.id, cell.id, "amount", "price_table",
+                [ref.range, cell.range, table.span],
+                0.8 * min(cell.confidence, ref.confidence, clause.confidence),
+                {"via": clause.id},
+            )  # fmt: skip
+        return True
 
     def is_priced(self, duty: _Duty) -> bool:
         """Whether a defined sum in a duty is what it pays, and not what it pays back."""
@@ -883,7 +911,11 @@ class _Builder:
     def leave_open(self, remedy: _Duty, place: Range, at_fault: Who) -> None:
         """Ask the judge what a failure is a failure of, or mark its remedy as unlinked."""
         known = {e.source for e in self.g.into(remedy.norm.id, "on_breach")}
-        if self.judge is not None:
+        if (
+            self.judge is not None
+            and (omitted := breach_refs.exclusions(self.f, place, *remedy.norm.exceptions))
+            is not None
+        ):
             passage = Passage(
                 remedy.norm.id,
                 self.says(place),
@@ -902,6 +934,7 @@ class _Builder:
                 and d.norm.kind in _BINDING
                 and d.norm.id not in known
                 and self.may_fail(d, at_fault)
+                and not omitted.excludes(d.norm.action or d.norm.range)
             }
             chosen = list(dict.fromkeys(self.judge(passage, tuple(offered.values()))))
             strange = [c for c in chosen if c not in offered]
@@ -1063,25 +1096,28 @@ class _Builder:
             return []
         if _IS_CAP.match(self.says(norm.action or norm.range)) and not norm.conditions:
             return []  # "liability for any breach shall not exceed £5" limits what others give
+        original = self.says(norm.range)
+        lower = folded(original)
+        if "interest" in lower and late_payments.denied(original):
+            return []
         out = [
             c for c in norm.conditions
             if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
                 or self.event_source(c) or self.listed_events(c))
             and not NOT_AGREED.search(self.says(c))
-            and not NO_DUTY.search(self.says(c))
+            and breach_refs.can_fail(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
         if norm.conditions:
-            if not out and OWING.search(self.says(norm.range)):
+            if not out and OWING.search(original):
                 out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
             return out
         if event := self.event_source(norm.range):
             return [event.trigger]
-        original = self.says(norm.range)
         faults = self.faults(norm.range)
         said = NO_FAILURE.sub(lambda m: " " * len(m[0]), faults)
         if INTEREST.search(said) and UNPAID.search(said):
-            return [norm.range]
+            return [late_payments.trigger(self.text, norm.range)]
         if (
             MONEY_BACK.search(said)
             and (cue := FAILURE.search(said))
@@ -1094,7 +1130,7 @@ class _Builder:
                 else cue.start()
             )
             return [(norm.start + start, norm.end)]
-        if norm.kind != "prohibition" and MAY_BREACH.search(folded(original)):
+        if norm.kind != "prohibition" and MAY_BREACH.search(lower):
             if faults != original:
                 said = NO_FAILURE.sub(lambda m: " " * len(m[0]), original)
             if (
@@ -1140,21 +1176,28 @@ class _Builder:
             place = event.path[0]
         said = self.faults(place)
         cue = FAILURE.search(said)
-        if self.elsewhere(said):
+        omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
+        if omitted is None or self.elsewhere(said):
             return
-        general = bool(GENERAL_BREACH.search(said)) and not (
+        general = bool(
+            GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
+        ) and not (
             breach_refs.EARLIER.search(said) or (SUCH_BREACH.search(said) and len(said) < _SHORT)
         )
-        refs = self.failure_references(remedy, place)
+        refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
         if (
             general or (refs and remedy.norm.kind in {"permission", "right"})
         ) and self.gives_chance(remedy):
             return
-        if not at_fault.parties and UNPAID.search(said):
+        if not at_fault.parties and late_payments.unpaid(said):
             at_fault = self.late_payer(remedy)
         if general and not refs and not at_fault.parties and len(remedy.who.parties) == 1:
             at_fault = self.parties.other_than([remedy.who])
         targets = self.able_to_fail(remedy, place, at_fault)
+        if omitted.clauses:
+            targets = dict.fromkeys(
+                d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
+            )
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
@@ -1223,14 +1266,17 @@ class _Builder:
         # Interest that is itself unpaid counts, but interest does not run on interest.
         every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
         owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        words = late_payments.sum_words(said, words)
+        apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+        any_sum = bool(ANY_SUM.search(said))
+        asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
+        late = asked or bool(WHEN_LATE.search(said))
+        group = late_payments.local_group(self.f, place)
         for duty in self.which_sum(owed, goods, words):
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
-            apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
-            told = named or bool(ANY_SUM.search(said))
-            asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-            late = asked or bool(WHEN_LATE.search(said))
-            plain = owes and told and late
+            local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
+            plain = owes and (named or any_sum) and late and local
             self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
@@ -1266,7 +1312,8 @@ class _Builder:
         if len(owed) < 2 or not apart or len(goods) > 1:
             return owed
         shared = [len(apart & d.words) for d in owed]
-        return [d for d, n in zip(owed, shared, strict=True) if n == max(shared)]
+        best = max(shared)
+        return [d for d, n in zip(owed, shared, strict=True) if n == best]
 
     def failure_references(self, remedy: _Duty, place: Range) -> list[Reference]:
         """Read "this clause" locally, including when the reference points at a parent.
@@ -1318,7 +1365,7 @@ class _Builder:
 
     def is_unpaid(self, index: int, remedy: _Duty, said: str, words: set[str]) -> bool:
         """Whether a failure is late payment, said outright or clear from what is around it."""
-        if UNPAID.search(said):
+        if late_payments.unpaid(said):
             return True
         if words or not re.search(r"\blate\b", said, re.I):
             return False  # it says what is late
@@ -1435,7 +1482,8 @@ class _Builder:
             action = self.says(norm.action or norm.range)
             known = self.payments[duty] = _Payment(
                 after_late=any(UNPAID.search(self.says(c)) for c in norm.conditions),
-                pays=bool(
+                pays=not late_payments.other_act(action)
+                and bool(
                     PAYS.search(action)
                     or breach_refs.makes_payment(action)
                     or PAYMENT_MADE.search(said)
@@ -1482,6 +1530,7 @@ class _Builder:
         via: tuple[Range, ...],
     ) -> None:
         said = self.says(place)
+        unpaid = late_payments.unpaid(said)
         for ref in refs:
             before = self.text[place[0] : ref.start]
             all_duties = breach_refs.whole(before, self.text[ref.end : place[1]])
@@ -1490,21 +1539,19 @@ class _Builder:
                 if not here:
                     continue
                 chosen = here
-                if len(here) > 1 and not all_duties:
-                    share = {id(d): len(words & d.words) for d in here}
-                    top = max(share.values())
-                    money = [
+                if not all_duties and unpaid:
+                    chosen = [
                         d for d in here
                         if self.is_payment(d, set(), at_fault)
                         or _RELEASE.search(self.says(d.norm.range))
                     ]  # fmt: skip
-                    if UNPAID.search(said) and money:
-                        goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
-                        if goods and any(self.payment(d).goods for d in money):
-                            chosen = [d for d in money if self.payment(d).goods & goods]
-                        else:
-                            chosen = money
-                    elif top:
+                    goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
+                    if goods and any(self.payment(d).goods for d in chosen):
+                        chosen = [d for d in chosen if self.payment(d).goods & goods]
+                elif len(here) > 1 and not all_duties:
+                    share = {id(d): len(words & d.words) for d in here}
+                    top = max(share.values())
+                    if top:
                         chosen = [d for d in here if share[id(d)] == top]
                     elif LATENESS.search(said) and any(d.timed for d in here):
                         chosen = [d for d in here if d.timed]

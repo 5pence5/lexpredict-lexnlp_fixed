@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
+from . import breach_refs, late_payments
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -57,7 +58,8 @@ _WHOLE: Final = (
     rf"(?:\s*(?:,|or|and|,\s*or|,\s*and)\s*(?:\w+\s+){{0,2}}?"
     rf"(?:{_PART}|representations?|warrant(?:y|ies)))*)"
     rf"(?:\s+(?:to\s+be\s+performed\s+)?{_OF_IT}"
-    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|\(|[.;]|$))))"
+    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|except|excluding|other\s+than|save"
+    r"|\(|[.;]|$))))"
 )
 _X: Final = re.I | re.X
 _BREACH: Final = re.compile(
@@ -204,7 +206,7 @@ _ANY_SUM: Final = re.compile(
     _X,
 )
 _INTEREST: Final = re.compile(
-    r"""\b(?:(?:bears?|accrues?|charge[ds]?|pay|paid|payable|incur|subject\s+to|together\s+with|add|plus
+    r"""\b(?:(?:bears?|accrues?|charge[ds]?|claim|collect|recover|demand|pay|paid|payable|incur|subject\s+to|together\s+with|add|plus
           |assess(?:ed)?|entitled\s+to|with|carry|attract)\s+(?:\w+\s+){0,4}?interest
       |interest\s+(?:\w+\s+){0,5}?(?:at|equal|of|on|from|will|shall)
       |(?:late|finance|service)\s+(?:payment\s+)?(?:charge|fee)s?|surcharge)\b""",
@@ -266,7 +268,7 @@ _STATES: Final = re.compile(
 )
 _NARROW: Final = re.compile(
     r"\bthis\s+(article|section|clause|paragraph|sub-?section|sub-?clause|schedule|exhibit)\b"
-    r"|\b(?:article|section|clause|paragraph)s?\s+\(?\d",
+    r"|\b(?:article|(?:sub-?)?(?:section|clause)|paragraph|schedule|exhibit)s?\s+\(?\d",
     re.I,
 )
 # "Any breach of the warranties made by it in this Agreement" is no failure to do anything.
@@ -314,7 +316,7 @@ class Remedy:
     trigger: Range
     """The words that say what has to go wrong."""
     who: tuple[str, ...]
-    """Who has to be in breach. Empty when that is not clear, and for late payment."""
+    """Who has to be in breach. Empty when that is not clear."""
     everyone: bool = False
     """Whether it covers a breach by any party, so it need not be known who must act."""
     late: bool = False
@@ -332,12 +334,20 @@ class Remedy:
             return False
         if duty[0] < self.end and self.start < duty[1]:
             return False  # its own words are not what it is a remedy for
-        if self.late:
-            if _INTEREST.search(said):
-                return False
-            return kind == "obligation" and bool(PAYS.search(act) or _TO_PAY.search(act))
         if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
             return False
+        if self.late:
+            if late_payments.INTEREST_DUE.search(said) or late_payments.other_act(act):
+                return False
+            if kind != "obligation" or not (
+                PAYS.search(act) or _TO_PAY.search(act) or breach_refs.makes_payment(act)
+            ):
+                return False
+            if not self.who:
+                return True
+            # A late-payment answer is shown as stated. An unknown bearer
+            # cannot establish that it is this named payer's debt.
+            return bool(set(bearers).intersection(self.who))
         bound = set(bearers)
         if bound:
             return bool(bound & set(self.who))
@@ -433,7 +443,7 @@ class _Reader:
                 trigger = (start + match.start(), start + match.end())
                 if _WARRANTY_ONLY.match(self.text, trigger[0], end):
                     continue
-                within = self.part_covered(start, trigger, end)
+                within = self.coverage((start, end), trigger)
                 if within is None:
                     continue
                 who = self.breaker((start, end), trigger)
@@ -463,16 +473,28 @@ class _Reader:
                 opened = (start, end) if self.home(start) is not None else None
             elif opened and self.home(start) != self.home(opened[0]):
                 opened = None
-            if (
-                ("interest" in lower or "charge" in lower or "fee" in lower)
-                and (late := _LATE.search(said))
-                and _INTEREST.search(said)
-                and _ANY_SUM.search(said)
-                and not _NO_INTEREST.search(said)
+            if ("interest" in lower or "charge" in lower or "fee" in lower) and (
+                interest := self.interest((start, end), said)
             ):
-                trigger = (start + late.start(), start + late.end())
-                out.append(Remedy(*self.trimmed((start, end), trigger), trigger, (), late=True))
+                out.append(interest)
         return out
+
+    def interest(self, sentence: Range, said: str) -> Remedy | None:
+        """Read the unpaid sum and any restriction on its payer or its source."""
+        if not _INTEREST.search(said) or _NO_INTEREST.search(said) or late_payments.denied(said):
+            return None
+        place = late_payments.trigger(self.text, sentence)
+        late = _LATE.search(self.text, *place)
+        if not late or not _ANY_SUM.search(self.text, *place):
+            return None
+        trigger = late.span()
+        within = self.coverage(place, trigger)
+        if within is None:
+            return None
+        if not within and (group := late_payments.local_group(self.facts, place)):
+            within = (group,)
+        payer = late_payments.payer(self.text, sentence, trigger, self.parties)
+        return Remedy(*self.trimmed(sentence, trigger), trigger, payer, late=True, within=within)
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:
         return Remedy(
@@ -485,10 +507,27 @@ class _Reader:
         lead = min((s for s in starts if s - place[0] < 80), default=place[0])
         return (lead, place[1])
 
-    def part_covered(self, start: int, trigger: Range, end: int) -> tuple[Range, ...] | None:
+    def coverage(self, place: Range, trigger: Range) -> tuple[Range, ...] | None:
+        """Keep the included clauses after any stated exclusions."""
+        omitted = breach_refs.nearby(self.facts, place, trigger)
+        if omitted is None:
+            return None
+        within = self.part_covered(place[0], trigger, place[1], omitted)
+        return omitted.remaining(within, len(self.text)) if within is not None else None
+
+    def part_covered(
+        self, start: int, trigger: Range, end: int, omitted: breach_refs.Exclusions
+    ) -> tuple[Range, ...] | None:
         """Which parts of the contract are meant: none for all of it, ``None`` if not clear."""
         tail = self.text[trigger[0] : min(end, trigger[1] + 60)]
-        named = _NARROW.search(tail)
+        named = next(
+            (
+                m
+                for m in _NARROW.finditer(tail)
+                if not omitted.cites((trigger[0] + m.start(), trigger[0] + m.end()))
+            ),
+            None,
+        )
         if named is None or re.search(r"[;.]\s", tail[: named.start()]):
             around = self.text[max(start, trigger[0] - 250) : min(end, trigger[1] + 150)]
             return self.article(trigger[0]) if _ONE_SUBJECT.search(around) else ()

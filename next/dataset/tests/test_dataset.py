@@ -321,6 +321,12 @@ def test_a_review_needs_a_name_and_the_right_text(labels: dict) -> None:
         {"answers": {}},
         {"missed": None},
         {"missed": [{"quote": "missing", "fixed": "false"}]},
+        {"missed": [{"quote": "missing", "note": ["text"]}]},
+        {"missed": [{"quote": "missing", "start": 4}]},
+        {"missed": [{"quote": "missing", "start": True, "end": 8}]},
+        {"missed": [{"quote": "missing", "start": 2, "end": 8}]},
+        {"answers": [{"record": "n1", "print": "v1", "right": True, "note": {}}]},
+        {"record_set": None},
     ],
 )
 def test_malformed_review_never_grants_or_discards_a_check(labels: dict, change: dict) -> None:
@@ -384,10 +390,29 @@ def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
     assert any("no person has checked" in p for p in records.check(labels, TEXT))
 
 
+def test_legacy_partial_reviews_contribute_answers_without_certifying_an_unknown_edition(labels: dict) -> None:
+    given = _review(labels)
+    remainder = _review(labels, by="Another Person", read_through=False, answers=given["answers"][-1:])
+    given["answers"].pop()
+    assert review.apply(labels, [given, remainder]) == [
+        "nobody has confirmed reading the whole contract with nothing missed"
+    ]
+    assert labels["review"]["checked"] == labels["review"]["of"]
+    assert labels["labelled_by"] == "ai"
+
+
 def test_contract_text_cannot_break_out_of_the_page(labels: dict) -> None:
-    html = review.page(labels, TEXT + "</script><script>alert(1)</script>/*REVISION*/null")
+    html = review.page(labels, TEXT + "</script><script>alert(1)</script>/*REVISION*/null/*RESUME*/")
     assert "<script>alert" not in html
-    assert "/*REVISION*/null" in html
+    assert "/*REVISION*/null/*RESUME*/" in html
+
+
+def test_review_pages_carry_their_own_file_reader(labels: dict) -> None:
+    for html in (review.page(labels, TEXT), quick.page({"demo": (labels, TEXT)})):
+        assert "/*RESUME*/" not in html
+        assert html.count("function offerResume(") == 1
+        assert '<input id="file" type="file"' in html
+        assert "<script src" not in html
 
 
 def _revision(html: str) -> str:
@@ -508,6 +533,21 @@ def test_quick_check_can_start_with_named_labels(labels: dict) -> None:
     assert [p[3] for p in picked] == ["doubtful", "random", "random"]
 
 
+def test_full_context_travels_once_per_contract_and_only_for_selected_cards(labels: dict) -> None:
+    files = {"demo": (labels, TEXT), "unused": (dict(labels, id="unused"), "Unselected text")}
+    questions = {("demo", "n1"): "", ("demo", "n2"): ""}
+    for context in (True, False):
+        html = quick.page(files, first=questions, at_random=0, context=context)
+        cards, _ = json.JSONDecoder().raw_decode(html.split("const cards = ", 1)[1])
+        assert "Unselected text" not in html
+        assert [c.get("source") for c in cards] == [TEXT if context else None, None]
+        for c in cards:
+            if context:
+                assert TEXT.startswith(c["text"][1], c["start"])
+            else:
+                assert "start" not in c
+
+
 def test_quick_reads_only_selected_contracts_and_reports_stale_questions(
     labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -623,6 +663,19 @@ def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:
     assert quick.tally([given]) == (
         "Picked at random: 1 right, 0 wrong, 1 not sure\nMost doubtful: 0 right, 1 wrong, 0 not sure"
     )
+
+
+def test_repeat_downloads_count_one_verdict_per_reviewer_and_claim() -> None:
+    answer = {"file": "demo", "sha256": "a", "record": "n1", "print": "v1", "picked": "random", "right": True}
+    first = {"by": "A", "on": "2026-12-23", "quick": [answer]}
+    other = dict(first, by="B")
+    targeted = dict(first, by=" A ", quick=[dict(answer, picked="doubtful", right=False)])
+    stale = dict(first, quick=[dict(answer, print="v0", right=False)])
+    pages = [first, other, first, targeted, first, stale]
+    for downloads in (pages, pages[::-1]):
+        assert quick.tally(downloads, current={"demo": {"n1": "v1"}}) == (
+            "Picked at random: 1 right, 0 wrong, 0 not sure\nMost doubtful: 0 right, 0 wrong, 1 not sure"
+        )
 
 
 @pytest.mark.parametrize(

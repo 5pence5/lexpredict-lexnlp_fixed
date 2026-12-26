@@ -18,6 +18,7 @@ main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); 
 mark { background: var(--mark); color: inherit; border-radius: 2px; } mark.link { background: var(--link); }
 select, input, textarea, button { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
 button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+button:disabled { color: var(--soft); background: var(--back); border-color: var(--line); cursor: default; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; cursor: pointer; }
 .card.on { border-color: var(--main); box-shadow: 0 0 0 1px var(--main); }
 .card h2 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; gap: 8px; }
@@ -26,8 +27,8 @@ button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:fo
 .wrong-note { width: 100%; margin-top: 8px; } .note { font-size: 14px; color: var(--soft); }
 .help { font-size: 14px; color: var(--soft); margin: 8px 0; }
 .card, #text, h1, #resume { overflow-wrap: anywhere; }
-#resume, #warning { flex-basis: 100%; margin: 0; }
-#warning { color: var(--no); }
+#resume, #warning, #load-error { flex-basis: 100%; margin: 0; }
+#warning, #load-error { color: var(--no); }
 @media (max-width: 800px) {
   main { display: block; }
   #text { height: 38vh; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); padding: 14px; }
@@ -42,9 +43,12 @@ button { cursor: pointer; } button:focus-visible, .card:focus-visible, select:fo
   <h1 id="title"></h1>
   <span class="tag" id="count" role="status"></span>
   <label>Your name <input id="name" autocomplete="name" size="16"></label>
+  <button id="load">Resume from file</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
   <button id="save">Download answers</button>
   <p class="help" id="resume" hidden><span id="restored"></span> <button id="reset">Start a new review</button></p>
   <p id="warning" role="alert" hidden>Progress cannot be saved in this browser. Download your answers before closing.</p>
+  <p id="load-error" role="alert" hidden></p>
 </header>
 <main>
   <section id="text" tabindex="0" aria-label="Contract"></section>
@@ -69,22 +73,30 @@ const byId = {}; const where = {};
 for (const layer in layers) for (const r of labels[layer]) { byId[r.id] = r; where[r.id] = layer; }
 const key = "contract-review:" + labels.id + ":" + labels.sha256;
 const revision = /*REVISION*/null;
+/*RESUME*/
 const empty = () => ({ revision, answers: {}, missed: [], through: false, name: "" });
 let state = empty();
+const blank = () => !Object.keys(state.answers).length && !state.missed.length && !state.through;
+function showProgress() {
+  $("load").hidden = !blank();
+  if ($("load").hidden) $("load-error").hidden = true;
+  $("save").disabled = blank();
+}
+function resumed() {
+  $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
+  $("resume").hidden = false;
+}
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (saved) {
     for (const [id, a] of Object.entries(saved.answers || {})) {
-      if (!byId[id] || a?.print !== prints[id] || typeof a.right !== "boolean") continue;
+      if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") continue;
       state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
     }
     if (Array.isArray(saved.missed)) state.missed = saved.missed;
     state.through = saved.revision === revision && saved.through === true && !state.missed.length;
-    if (typeof saved.name === "string") state.name = saved.name;
-    if (Object.keys(state.answers).length || state.missed.length || state.through) {
-      $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
-      $("resume").hidden = false;
-    }
+    if (!blank() && typeof saved.name === "string") state.name = saved.name;
+    if (!blank()) resumed();
   }
 } catch { $("warning").hidden = false; }
 let current = null;
@@ -146,6 +158,7 @@ function answer(id, right) {
 
 const doubt = r => (r.disputed ? 2 : 0) + (r.found_by === "ab" ? 0 : 1);  // most doubtful first
 function draw() {
+  showProgress();
   const picked = $("layer").value, list = $("list");
   list.replaceChildren();
   for (const r of [...labels[picked]].sort((a, b) => doubt(b) - doubt(a))) {
@@ -209,10 +222,10 @@ $("todo").onchange = () => {
 $("reset").onclick = () => {
   if (!confirm("Clear the answers saved in this browser for this contract? Download them first if you need a copy.")) return;
   state = empty(); current = null; $("name").value = ""; $("todo").checked = false;
-  $("resume").hidden = true; keep(); paint(null); draw();
+  $("resume").hidden = $("load-error").hidden = true; keep(); paint(null); draw();
 };
 $("name").value = state.name; $("name").oninput = () => { state.name = $("name").value; keep(); };
-$("through").onchange = () => { state.through = $("through").checked; keep(); };
+$("through").onchange = () => { state.through = $("through").checked; keep(); showProgress(); };
 $("miss").onclick = () => {
   const s = getSelection();
   if (!s.rangeCount || s.isCollapsed || !s.toString().trim() || !$("text").contains(s.anchorNode) || !$("text").contains(s.focusNode)) { $("count").textContent = "Select words in the contract first"; return; }
@@ -222,10 +235,34 @@ $("miss").onclick = () => {
   state.through = false;
   state.missed.push({ start, end: start + Array.from(quote).length, quote, note: "" }); keep(); draw();
 };
+offerResume(blank, doc => {
+  if (doc.id !== labels.id || doc.sha256 !== labels.sha256 || doc.record_set !== data.record_set ||
+      !Array.isArray(doc.answers) || !Array.isArray(doc.missed) || typeof doc.read_through !== "boolean" ||
+      (doc.read_through ? doc.missed.length : !doc.missed.length && !doc.answers.length)) return;
+  const saved = empty();
+  saved.name = doc.by;
+  saved.through = doc.read_through;
+  for (const a of doc.answers) {
+    if (!validAnswer(a, false) || !Object.hasOwn(prints, a.record) || a.print !== prints[a.record] ||
+        Object.hasOwn(saved.answers, a.record)) return;
+    saved.answers[a.record] = { print: a.print, right: a.right, note: a.note };
+  }
+  for (const { start, end, quote, note } of doc.missed) {
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
+        typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
+    saved.missed.push({ start, end, quote, note });
+  }
+  return saved;
+}, saved => {
+  state = saved;
+  current = null;
+  $("name").value = state.name;
+  resumed(); keep(); paint(null); draw();
+});
 $("save").onclick = () => {
   if (!$("name").value.trim()) { $("count").textContent = "Add your name first"; $("name").focus(); return; }
   const now = new Date(), two = n => String(n).padStart(2, "0");
-  const out = { id: labels.id, sha256: labels.sha256, record_set: data.record_set, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
+  const out = { revision, id: labels.id, sha256: labels.sha256, record_set: data.record_set, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
   const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: labels.id + "." + out.by.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };

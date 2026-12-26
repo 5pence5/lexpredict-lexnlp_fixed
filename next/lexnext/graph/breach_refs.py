@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from .facts import Range, Term
-from .words import IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED
+from .facts import Facts, Range, Term
+from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED
 
 # "This clause 3" already says which clause. Leave numbered references alone.
 LOCAL: Final = re.compile(r"\bthis\s+(?:clause|section|paragraph)\b(?!\s*(?:\d|\([a-z0-9]))", re.I)
@@ -45,6 +45,107 @@ def whole(before: str, after: str) -> bool:
     if _NARROW.match(after):
         return False
     return bool(_WHOLE.search(before) or IS_BROKEN.match(after))
+
+
+OF_AGREEMENT: Final = re.compile(
+    r"\bviolat(?:ion|es?)\s+(?:of\s+)?any\s+(?:provision|term|obligation)s?\s+"
+    r"(?:of|in|under)\s+this\s+(?:agreement|contract|lease|licen[cs]e)\b",
+    re.I,
+)
+_SECTION: Final = r"(?:article|(?:sub-?)?(?:clause|section|paragraph)|schedule|exhibit)s?"
+_NUMBER: Final = r"(?:\d+(?:\.\d+)*[a-z]?(?:\([a-z0-9]+\))*|(?:\([a-z0-9]+\))+)"
+# Only carve out entire clauses. "Except payments withheld under clause 3"
+# also mentions clause 3, but does not exclude every payment in it.
+_EXCLUDED: Final = re.compile(
+    r"\b(?:other\s+than|except(?:ing)?|excluding|save|with\s+the\s+exception\s+of)\s+"
+    r"(?:(?:for|any|the|its|a|those|of|in|under|contained|set|out|forth|arising|specified|imposed|by"
+    r"|breach(?:es)?|defaults?|obligations?|duties|requirements?|terms?|provisions?|covenants?)\s+){0,8}"
+    rf"(?P<cites>{_SECTION}\s+{_NUMBER}"
+    rf"(?:\s*(?:,(?:\s*(?:and|or))?|\band\b|\bor\b)\s*(?:{_SECTION}\s+)?{_NUMBER})*)",
+    re.I,
+)
+_THROUGH: Final = re.compile(
+    rf"\s*(?:to|through|[-\u2013\u2014])\s*(?:{_SECTION}\s+)?{_NUMBER}", re.I
+)
+
+
+def can_fail(said: str) -> bool:
+    """Keep an independent failure before "except for a breach of clause 3"."""
+    denied = NO_DUTY.search(said)
+    if denied is None:
+        return True
+    if not _EXCLUDED.match(said, denied.start()):
+        return False
+    rest = _EXCLUDED.sub(" ", said)
+    return not NO_DUTY.search(rest) and bool(FAILURE.search(NO_FAILURE.sub(" ", rest)))
+
+
+@dataclass(frozen=True, slots=True)
+class Exclusions:
+    """The words of a named exception and the clauses it excludes."""
+
+    citations: tuple[Range, ...] = ()
+    clauses: tuple[Range, ...] = ()
+
+    def cites(self, place: Range) -> bool:
+        """Whether the reference is part of an exception."""
+        return any(a < place[1] and place[0] < b for a, b in self.citations)
+
+    def excludes(self, place: Range) -> bool:
+        """Whether the duty belongs to an excluded clause."""
+        return any(a < place[1] and place[0] < b for a, b in self.clauses)
+
+    def remaining(self, within: tuple[Range, ...], size: int) -> tuple[Range, ...] | None:
+        """Subtract the exclusions. Empty means everywhere, None means nowhere."""
+        if not self.clauses:
+            return within
+        kept: list[Range] = []
+        for start, end in within or ((0, size),):
+            at = start
+            for a, b in self.clauses:
+                if a >= end:
+                    break
+                if at < a:
+                    kept.append((at, a))
+                at = max(at, b)
+            if at < end:
+                kept.append((at, end))
+        return tuple(kept) or None
+
+
+def exclusions(facts: Facts, *places: Range) -> Exclusions | None:
+    """Don't treat a clause mentioned only as an exception as the duty broken."""
+    cited: list[Range] = []
+    targets: set[str] = set()
+    for start, end in places:
+        for m in _EXCLUDED.finditer(facts.text, start, end):
+            a, b = m.span("cites")
+            if _THROUGH.match(facts.text, b, end):
+                return None  # The two endpoints do not identify every clause in between.
+            refs = [r for r in facts.references if a < r.end and r.start < b]
+            named = {t for r in refs for t in r.targets}
+            if len(named) < len(re.findall(_NUMBER, m["cites"], re.I)) or any(
+                not r.targets for r in refs
+            ):
+                return None  # One or more excluded clauses are unknown.
+            cited.append((a, b))
+            targets.update(named)
+    clauses = sorted(c.range for c in facts.clauses if c.id in targets) if targets else []
+    return Exclusions(tuple(cited), tuple(clauses))
+
+
+_MAIN: Final = re.compile(r"\b(?:shall|may|will|must)\b|;", re.I)
+
+
+def nearby(facts: Facts, sentence: Range, trigger: Range) -> Exclusions | None:
+    """Look beside the trigger, stopping at a new promise or list item."""
+    start = max(sentence[0], trigger[0] - 140)
+    end = min(sentence[1], trigger[1] + 140)
+    if _MAIN.search(facts.text, start, trigger[0]):
+        start = trigger[0]
+    if stop := _MAIN.search(facts.text, trigger[0], end):
+        end = stop.start()
+    return exclusions(facts, (start, end))
 
 
 # Only a defined failure can carry the cause of a remedy from another sentence.

@@ -77,6 +77,7 @@ def embed(template: Path, content: Any) -> str:
     # Bind saved browser progress to the whole page, including every question
     # and its source text. Insert the data last in case it contains a marker.
     template_text = template.read_text().replace("/*REVISION*/null", json.dumps(digest(safe)))
+    template_text = template_text.replace("/*RESUME*/", Path(__file__).with_name("resume.js").read_text())
     return template_text.replace("/*DATA*/null", safe)
 
 
@@ -105,6 +106,8 @@ def validate(review: Mapping[str, Any]) -> None:
         raise ValueError("a review needs the reviewer's name and the date")
     if not isinstance(review.get("read_through", False), bool):
         raise ValueError("read_through must be true or false")
+    if "record_set" in review and (not isinstance(review["record_set"], str) or not review["record_set"].strip()):
+        raise ValueError("record_set must be a fingerprint")
     answers, missed = review.get("answers", []), review.get("missed", [])
     if not isinstance(answers, list) or not isinstance(missed, list):
         raise ValueError("answers and missed must be lists")
@@ -119,11 +122,19 @@ def validate(review: Mapping[str, Any]) -> None:
         seen.add(answer["record"])
         if "right" not in answer or (answer["right"] is not None and not isinstance(answer["right"], bool)):
             raise ValueError(f"{answer['record']}: right must be true, false or null")
+        if not isinstance(answer.get("note", ""), str):
+            raise ValueError(f"{answer['record']}: note must be text")
     for item in missed:
         if not isinstance(item, dict) or not isinstance(item.get("quote"), str) or not item["quote"].strip():
             raise ValueError("each missed item needs a quote")
         if not isinstance(item.get("fixed", False), bool):
             raise ValueError("fixed must be true or false")
+        if not isinstance(item.get("note", ""), str):
+            raise ValueError("a missed item's note must be text")
+        if "start" in item or "end" in item:
+            start, end = item.get("start"), item.get("end")
+            if type(start) is not int or type(end) is not int or start < 0 or end - start != len(item["quote"]):
+                raise ValueError("a missed item's offsets must span its quote")
 
 
 def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
@@ -143,8 +154,11 @@ def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
         by, on = review["by"].strip(), review["on"]
         if review.get("id") != data["id"] or review.get("sha256") != data["sha256"]:
             raise ValueError(f"this review is not for the current text of {data['id']}")
-        current = review.get("record_set", record_set) == record_set
-        for answer in review.get("answers", []):
+        answers = review.get("answers", [])
+        # Older downloads lack a record-set stamp. Only an exhaustive set
+        # of matching answers can establish which edition was read.
+        current = review["record_set"] == record_set if "record_set" in review else len(answers) == len(known)
+        for answer in answers:
             key = answer["record"]
             if prints.get(key) != answer["print"]:
                 current = False

@@ -61,6 +61,52 @@ def test_an_invalid_time_is_not_searched_for_a_number(tmp_path, within):
         tools.find_duties("duties.txt", within=within)
 
 
+@pytest.mark.parametrize(
+    "due_by",
+    [
+        "2027-02-29",
+        "30/06/2027",
+        "2027-06",
+        "2027-6-3",
+        "20270630",
+        "2027-W26-3",
+        "2027-06-30T00:00",
+        " ",
+        20270630,
+        None,
+    ],
+)
+def test_an_invalid_cutoff_is_refused_before_opening_the_file(tmp_path, due_by):
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    with pytest.raises(RefusedError, match=r"due_by.*YYYY-MM-DD"):
+        tools.find_duties("duties.txt", due_by=due_by)
+
+
+def test_fixed_deadlines_keep_their_quotes_and_payment_schedules(tmp_path):
+    text = """1. The Supplier shall deliver the goods before July 1, 2027.
+2. The Supplier shall issue a receipt on July 1, 2027.
+3. The Buyer shall pay on June 15 and July 15, 2027.
+4. The Buyer shall pay within 15 days of June 15, 2027.
+5. The Buyer shall pay on June 30, 2027.
+"""
+    (tmp_path / "duties.txt").write_text(text, encoding="utf-8")
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    cutoff = "2027-06-30"
+    assert tools.find_duties("duties.txt")["total"] == 5
+    matches = tools.find_duties("duties.txt", due_by=cutoff)["items"]
+    assert [m["clause"] for m in matches] == ["1", "3", "5"]
+    for row in matches:
+        assert row["quote"] == text[slice(*row["at"])]
+    payment = matches[1]
+    assert payment["time_limits"] == ["on June 15", "July 15, 2027"]
+    assert "2027-06-15" in " ".join(payment["notes"])
+    assert "2027-07-15" not in " ".join(payment["notes"])
+    assert tools.find_duties("duties.txt", due_by=cutoff, about="pay")["items"] == matches[1:]
+    earlier = tools.find_duties("duties.txt", due_by="2027-06-29")
+    assert earlier["items"] == [payment]
+    assert tools.find_duties("duties.txt", due_by=cutoff, within="15 days")["total"] == 0
+
+
 def test_time_units_are_the_same_in_the_contract_and_the_question(tmp_path):
     text = "The Supplier shall respond within 30 minutes of receiving the notice."
     (tmp_path / "duties.txt").write_bytes(text.encode())
