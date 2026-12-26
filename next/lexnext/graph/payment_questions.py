@@ -25,6 +25,11 @@ _AFTER_NAME: Final = re.compile(
 )
 
 
+def could_name_recipient(question: str) -> bool:
+    """Skip building links for passage searches without a payment and a recipient."""
+    return bool(DIRECT.search(question) or DEBT.search(question) or _PASSIVE_PAY.search(question))
+
+
 def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> str | None:
     word = name.lower()
     if name in ("Us", "us", "me", "Me", "we", "We", "I") and asked_by:
