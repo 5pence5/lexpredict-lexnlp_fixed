@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Follow a breach of 'the foregoing warranties' to the promises they introduce."""
+"""Read the shared language that makes a list of items into promises."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Final
 
 from lexnext.structure.labels import readings
 
-from .facts import Norm, Range
+from .facts import Clause, Norm, Range
 
 _PREVIOUS: Final = re.compile(
     r"(?:(?:(?:if|when|where)\s+)?(?P<actor>[\w'\u2019-]+(?:\s+[\w'\u2019-]+){0,5})"
@@ -33,6 +33,52 @@ _UNCERTAIN: Final = re.compile(
 _ITEM: Final = re.compile(r"[:,;]\s*(?:(?:and|or)\s+)?\(([a-z0-9]{1,6})\)\s*", re.I)
 _LABEL: Final = re.compile(r"\([a-z0-9]{1,6}\)", re.I)
 _LIMIT: Final = 5000
+_ASSURE: Final = re.compile(
+    r"\s*(?:\d+(?:\.\d+)*[.)]?\s+)?(?P<lead>(?P<who>[\w-]+(?:\s+[\w-]+){0,4}?)"
+    r"\s+(?:must|shall)\s+ensure\s+that\s+[^.;:]{1,250}:)\s*",
+    re.I,
+)
+_NUMBER: Final = re.compile(r"\s*(?:\(([a-z\d]{1,6})\)|([a-z\d]{1,6})[.)])\s+", re.I)
+_JOIN: Final = re.compile(r"[,;]\s*(and\s+)?$", re.I)
+
+
+@dataclass(frozen=True, slots=True)
+class Assurance:
+    """An undertaking to ensure that each of several assertions is true."""
+
+    lead: Range
+    who: Range
+    starts: frozenset[int]
+
+
+def assurance(text: str, section: Clause, items: list[Clause]) -> Assurance | None:
+    """Require a direct, consecutively numbered list with an explicit final 'and'."""
+    if len(items) < 2:
+        return None
+    items = sorted(items, key=lambda c: c.start)
+    opening = _ASSURE.fullmatch(text, section.start, items[0].start)
+    if not opening or _UNCERTAIN.search(opening[0]):
+        return None
+    starts = set()
+    style = None
+    for index, item in enumerate(items, 1):
+        number = _NUMBER.match(text, *item.range)
+        if item.heading or not number:
+            return None
+        values = readings(number[1] or number[2])
+        if index == 1:
+            style = next((name for name, n in values if n == 1), None)
+        if not style or (style, index) not in values:
+            return None
+        if index < len(items):
+            end = items[index].start
+            join = _JOIN.search(text, max(item.start, end - 20), end)
+            if not join or bool(join[1]) != (index == len(items) - 1):
+                return None
+            if text[item.end : join.start()].strip():
+                return None
+        starts.add(number.end())
+    return Assurance(opening.span("lead"), opening.span("who"), frozenset(starts))
 
 
 @dataclass(frozen=True, slots=True)
