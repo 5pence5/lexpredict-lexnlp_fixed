@@ -18,8 +18,17 @@ np = pytest.importorskip("numpy")
 from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf, reading_risk  # noqa: E402
 from lexnext.readers.pdf._bent import flatten  # noqa: E402
 from lexnext.readers.pdf.ocr import _bend, read_picture  # noqa: E402
+from lexnext.readers.pdf.second import _png  # noqa: E402
 
 SCALE = 200 / 72
+
+
+def test_picture_sent_to_the_second_reader_keeps_rgb_order_and_row_boundaries() -> None:
+    picture = np.arange(17 * 19 * 3, dtype=np.uint8).reshape((17, 19, 3))
+    for page in (picture, picture[:, ::-1]):
+        data = np.frombuffer(_png(page), np.uint8)
+        decoded = cv2.imdecode(data, cv2.IMREAD_COLOR)
+        assert np.array_equal(decoded[:, :, ::-1], page)
 
 
 class FakeEngine:

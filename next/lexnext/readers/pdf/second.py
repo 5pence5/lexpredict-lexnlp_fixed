@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import codecs
+import io
 import json
 import math
 import struct
@@ -192,12 +193,20 @@ class SecondOpinion:
 def _png(picture: Picture) -> bytes:
     """Write an RGB picture as a PNG file."""
     high, wide = picture.shape[:2]
-    rows = b"".join(b"\0" + picture[y, :, :3].tobytes() for y in range(high))
+    # A page at reading resolution can be tens of megabytes. Compress the rows as
+    # they arrive so we need only one uncompressed row in addition to the picture.
+    encoder = zlib.compressobj(1)
+    compressed = io.BytesIO()
+    for row in picture:
+        compressed.write(encoder.compress(b"\0" + row[:, :3].tobytes()))
+    compressed.write(encoder.flush())
     parts = (
         (b"IHDR", struct.pack(">IIBBBBB", wide, high, 8, 2, 0, 0, 0)),
-        (b"IDAT", zlib.compress(rows, 1)),
+        (b"IDAT", compressed.getvalue()),
         (b"IEND", b""),
     )
-    return b"\x89PNG\r\n\x1a\n" + b"".join(
-        struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d)) for k, d in parts
-    )
+    output = [b"\x89PNG\r\n\x1a\n"]
+    for kind, data in parts:
+        crc = zlib.crc32(data, zlib.crc32(kind))
+        output.extend((struct.pack(">I", len(data)), kind, data, struct.pack(">I", crc)))
+    return b"".join(output)
