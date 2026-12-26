@@ -37,6 +37,7 @@ from .show import (
     page,
     paragraphs,
     plain,
+    render_page,
 )
 
 MOST: Final = 100
@@ -151,16 +152,17 @@ class Toolbox:
                 raise RefusedError(
                     "name at least one kind, such as money; open_contract lists them under facts"
                 )
-            ids = {e.id for k in asked for e in c.result.of_kind(k)}
+            kinds_wanted = frozenset(asked)
+            prefixes = tuple(k + "." for k in kinds_wanted)
             inside = self._places(c, clause) if clause else ()
             found = [
-                self._fact(c, e)
+                e
                 for e in c.result
-                if e.id in ids
+                if (e.kind in kinds_wanted or e.kind.startswith(prefixes))
                 and (not clause or any(p.start <= e.start and e.end <= p.end for p in inside))
             ]
             out = {"contract": c.name, "version": c.version}
-            out |= page(found, max(0, offset), _limit(limit))
+            out |= render_page(found, max(0, offset), _limit(limit), lambda e: self._fact(c, e))
             if not found:
                 out["note"] = "None found. That does not mean that the contract has none."
             return out
@@ -252,12 +254,16 @@ class Toolbox:
             c = self._shelf.get(contract)
             head = {"contract": c.name, "version": c.version}
             if not term.strip():
-                names: dict[str, str | None] = {}
+                names: dict[str, Definition] = {}
                 for d in c.terms.definitions:
-                    place = c.place_of(d.start, d.end)
-                    names.setdefault(one_line(d.term), place.label if place else None)
-                items = [lean(term=name, clause=where) for name, where in names.items()]
-                return head | page(items, max(0, offset), 200)
+                    names.setdefault(one_line(d.term), d)
+
+                def show(entry: tuple[str, Definition]) -> Item:
+                    name, definition = entry
+                    place = c.place_of(definition.start, definition.end)
+                    return lean(term=name, clause=place.label if place else None)
+
+                return head | render_page(names.items(), max(0, offset), 200, show)
             found = self._definitions(c, term)
             if not found:
                 near = [
@@ -338,7 +344,9 @@ class Toolbox:
             return lean(
                 contract=c.name,
                 version=c.version,
-                **page([self._deadline(c, e) for e in entries], max(0, offset), _limit(limit)),
+                **render_page(
+                    entries, max(0, offset), _limit(limit), lambda e: self._deadline(c, e)
+                ),
                 dates_needed=[name for name, _ in needed.most_common(30)],
                 events_not_matched=unused,
                 repeats="Some repeat. Give window_start and window_end to list each date."
@@ -382,12 +390,17 @@ class Toolbox:
                     consequences=if_not_done,
                 ),
             )
-            items = [self._duty(c, m) for m in answer.matches]
-            items += [self._duty(c, m) | {"who_unclear": True} for m in answer.unnamed]
+            items = [(m, False) for m in answer.matches]
+            items.extend((m, True) for m in answer.unnamed)
+
+            def show(item: tuple[Match, bool]) -> Item:
+                match, unclear = item
+                return self._duty(c, match) | ({"who_unclear": True} if unclear else {})
+
             return lean(
                 contract=c.name,
                 version=c.version,
-                **page(items, max(0, offset), max(1, min(limit, 50))),
+                **render_page(items, max(0, offset), max(1, min(limit, 50)), show),
                 other_remedies=[self._duty(c, m) for m in answer.check[:5]],
                 look_at=[self._quote(c, q) for q in answer.look_at[:5]],
                 note=_NOT_SILENT
@@ -404,7 +417,9 @@ class Toolbox:
             if (c.result.locale or "en").split("-")[0] != "en":
                 raise RefusedError("only contracts in English can be reviewed")
             # One list, sure points first, so that one offset goes through both.
-            shown = page([self._point(c, p) for p in c.review], max(0, offset), _limit(limit))
+            shown = render_page(
+                c.review, max(0, offset), _limit(limit), lambda p: self._point(c, p)
+            )
             sure = len(c.review.points)
             last = max(0, offset) + len(shown["items"])
             split = max(0, min(sure, last) - max(0, offset))
@@ -439,14 +454,19 @@ class Toolbox:
             groups = list(result.grouped(party or None))
             if include_neutral:
                 groups += [(change,) for change in result.neutral]
-            items = [self._change(first, second, group) for group in groups]
+            shown = render_page(
+                groups,
+                max(0, offset),
+                _limit(limit),
+                lambda group: self._change(first, second, group),
+            )
             return lean(
                 old=first.name if old else f"{first.name}, before its tracked changes",
                 new=second.name if old else f"{second.name}, after its tracked changes",
                 old_version=first.version,
                 new_version=second.version,
                 counts=self._counts(result),
-                **page(items, max(0, offset), _limit(limit)),
+                **shown,
                 renamed=[f"{one_line(a)} -> {one_line(b)}" for a, b in result.renamed_terms][:30],
                 changed_terms=[
                     {
