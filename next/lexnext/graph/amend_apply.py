@@ -104,6 +104,7 @@ class Consolidated:
     changes: tuple[Change, ...] = ()
     problems: tuple[Problem, ...] = ()
     clauses: tuple[Clause, ...] = ()  # with ranges in ``text``
+    term_ranges: tuple[tuple[str, Range], ...] = ()  # candidates checked against the new wording
     _starts: tuple[int, ...] = field(init=False, repr=False, compare=False)
     _sources: dict[str, _Sources] = field(init=False, repr=False, compare=False)
     _outline: _Outline | None = field(default=None, init=False, repr=False, compare=False)
@@ -414,6 +415,7 @@ class _Outline(_Work):
 
     def __init__(self, result: Consolidated) -> None:
         super().__init__(Facts(doc=result.doc, text=result.text, clauses=result.clauses))
+        self.terms = [_Mark(*at, term=term) for term, at in result.term_ranges]
         self._labels: dict[str, list[_Mark]] = {}
         for m in self.clauses:
             self._labels.setdefault(_key(m.label), []).append(m)
@@ -745,38 +747,46 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
 _TERM_PREFIX = r"(?:(?:\(\w{1,5}\)|\d{1,4}(?:\.\d+)*[.)]?|[a-z][.)])[ \t]+)?"
 _TERM_VERB = (
     r"(?:\s*(?:,\s*)?(?:in\s+(?:relation\s+to|respect\s+of)\s+[^.;:\n]{1,100}?,?\s+)?"
-    r"(?:(?:shall|will)\s+)?(?:means?|(?:has|have)\s+(?:the\s+)?meaning|"
-    r"(?:is|be)\s+defined|refers?\s+to|denotes?)\b|[ \t]*[:=])"
+    r"(?:(?:shall|will)\s+)?(?:only\s+)?(?:means?|includes?|(?:has|have)\s+"
+    r"(?:the\s+)?(?:same\s+)?(?:meaning|definition)|(?:is|be)\s+(?:defined|the|as\s+set\s+out)"
+    r"|refers?\s+to|denotes?)\b|[ \t]*[:=])"
+)
+_TERM_HEAD = re.compile(
+    rf"[ \t]*{_TERM_PREFIX}(?:(?:the\s+)?(?:term|expression|word)\s+)?"
+    rf"(?:{_QUOTES}(?P<quoted>[^\"“”\n]{{1,150}}?){_QUOTES}"
+    r"(?:\s+(?:of|as used|when used)\s+[^.;:\n]{1,80}?)?"
+    r"|(?P<plain>[\w'’&./() -]{1,150}?))"
+    rf"{_TERM_VERB}",
+    re.IGNORECASE,
 )
 
 
 def _defines(text: str, start: int, end: int, term: str) -> bool:
     """Check the current wording. A recorded term can be an alias or have been renamed."""
-    name = _loose_pattern(term.strip()).pattern
-    opening = re.compile(
-        rf"[ \t]*{_TERM_PREFIX}(?:(?:the\s+)?(?:term|expression|word)\s+)?"
-        rf"(?P<quote>{_QUOTES})?(?:the\s+)?{name}(?(quote){_QUOTES}){_TERM_VERB}",
-        re.IGNORECASE,
-    )
-    return opening.match(text, start, end) is not None
+    opening = _TERM_HEAD.match(text, start, end)
+    if opening is None:
+        return False
+    name = _name(opening["quoted"] or opening["plain"]).rstrip(",").replace("’", "'")
+    wanted = _name(term).replace("’", "'")
+    return name in {wanted, f"the {wanted}"}
 
 
 def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
     text = work.text
     low, high = (within.start, within.end) if within else (0, len(text))
     wanted = _name(term)
-    known = {
+    candidates = {
         (m.start, m.end)
         for m in work.terms
         if m.term and _name(m.term) == wanted and low <= m.start and m.end <= high
     }
+    known = {(a, b) for a, b in candidates if _defines(text, a, b, term)}
+    if candidates and not known:
+        raise _NotApplied(
+            "term_ambiguous", f'The recorded words do not start a definition of "{term}"'
+        )
     if len(known) == 1:
-        start, end = known.pop()
-        if not _defines(text, start, end, term):
-            raise _NotApplied(
-                "term_ambiguous", f'The recorded words do not start a definition of "{term}"'
-            )
-        return _whole_definition(work, start, end, high)
+        return _whole_definition(work, *known.pop(), high)
     if not known:
         opening = re.compile(
             rf"(?m)^[^\S\n]*{_TERM_PREFIX}{_QUOTES}{_loose_pattern(term).pattern}"
@@ -1552,10 +1562,13 @@ class _Applier:
         ordered = sum(a <= b for a, b in pairwise(names))
         if len(names) > 1 and ordered >= _MOSTLY * (len(names) - 1):
             own = _letters(term)
-            later = [name > own for name in names]
-            # as few terms as possible on the wrong side of the new one
-            wrong = [sum(later[:n]) + later[n:].count(False) for n in range(len(names) + 1)]
-            best = wrong.index(min(wrong))
+            # Moving past one term puts it on either the right or the wrong
+            # side. Keep the first position with the fewest mistakes.
+            best = cost = lowest = 0
+            for n, name in enumerate(names, 1):
+                cost += 1 if name > own else -1
+                if cost < lowest:
+                    best, lowest = n, cost
             if best < len(names):
                 return listed[best][0], "Placed in alphabetical order"
             last = self._definition_end(listed[-1][0], m.end)
@@ -1577,7 +1590,9 @@ class _Applier:
         found = {
             t.start: t.term
             for t in self.work.terms
-            if t.term and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+            if t.term
+            and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+            and _defines(text, t.start, t.end, t.term)
         }
         return sorted(found.items())
 
@@ -2041,6 +2056,7 @@ def _finish(
         changes=tuple(changes),
         problems=tuple(problems),
         clauses=tuple(clauses),
+        term_ranges=tuple((t.term, (t.start, t.end)) for t in work.terms if t.term),
     )
 
 

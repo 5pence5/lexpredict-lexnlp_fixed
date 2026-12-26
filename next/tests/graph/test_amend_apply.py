@@ -334,6 +334,40 @@ def test_an_overlong_record_cannot_remove_the_next_clause() -> None:
     assert result.text == BASE.replace('"Term" means three years.', "")
 
 
+def test_a_definition_and_an_alias_are_distinct_after_the_words_have_moved() -> None:
+    alias = 'Alpha Limited (the "Buyer")'
+    entry = "Buyer means the person purchasing under this contract."
+    text = f"{alias}\n\n1. Terms\n\n{entry}\n\n2. Payment\n\nPay the sum."
+    start = text.index(entry)
+    terms = (
+        Term(id="alias", start=0, end=len(alias), term="Buyer"),
+        Term(id="entry", start=start, end=start + len(entry), term="Buyer"),
+    )
+    base = dataclasses.replace(facts("base", text), terms=terms)
+    edit = amendment('1. In clause 1, the word "person" is replaced by "company".')
+    result = consolidate(base, [edit])
+    at = result.find(None, "Buyer")
+    assert at is not None
+    assert result.text[slice(*at)] == entry.replace("person", "company")
+    assert result.text.startswith(alias)
+    assert result.find("2", "Buyer") == result.find("2")
+
+
+def test_two_real_definitions_are_still_ambiguous() -> None:
+    entry = '"Fee" means one pound.'
+    text = f"{entry}\n\n{entry}"
+    other = text.rindex(entry)
+    terms = (
+        Term(id="first", start=0, end=len(entry), term="Fee"),
+        Term(id="second", start=other, end=len(text), term="Fee"),
+    )
+    base = dataclasses.replace(facts("base", text), terms=terms)
+    result = consolidate(base, [amendment('1. The definition of "Fee" is deleted.')])
+    assert result.text == text
+    assert result.problems[0].code == "term_ambiguous"
+    assert result.find(None, "Fee") is None
+
+
 # -------------------------------------------------------- what is not applied
 
 

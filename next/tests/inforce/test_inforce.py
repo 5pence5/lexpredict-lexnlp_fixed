@@ -383,6 +383,8 @@ def test_an_unquoted_mortgage_definition_ends_at_the_next_entry() -> None:
     assert deleted.before == before[start:end]
     assert version.text == before[:start] + before[end:]
     assert len(version.consolidated.clauses) == len(history.base.clauses)
+    assert version.consolidated.find(None, "Bankrupt") is None
+    assert history.on("2025-01-01").consolidated.find(None, "Bankrupt") == (start, end)
 
 
 def test_an_id_with_a_suffix_is_still_a_distinct_source() -> None:
