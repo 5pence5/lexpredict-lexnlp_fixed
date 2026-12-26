@@ -29,7 +29,15 @@ from . import (
     requirements,
     service_levels,
 )
-from .any_breach import MAY_BREACH, as_data, default_only, folded, read_remedies, sentences
+from .any_breach import (
+    MAY_BREACH,
+    agreement_actor,
+    as_data,
+    default_only,
+    folded,
+    read_remedies,
+    sentences,
+)
 from .facts import (
     Amount,
     Clause,
@@ -1309,7 +1317,7 @@ class _Builder:
             c for c in norm.conditions
             if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
                 or self.event_source(c) or self.listed_events(c))
-            and not NOT_AGREED.search(self.says(c))
+            and (not NOT_AGREED.search(self.says(c)) or agreement_actor(self.says(c)))
             and breach_refs.can_fail(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
@@ -1410,6 +1418,9 @@ class _Builder:
             )
         )
         refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
+        if not (general or refs or via) and (actor := agreement_actor(said)):
+            self.fail_terms(remedy, place, actor, omitted)
+            return
         if (
             general or (refs and remedy.norm.kind in {"permission", "right"})
         ) and self.gives_chance(remedy):
@@ -1507,6 +1518,28 @@ class _Builder:
                     duty, remedy, "clause", "previous_list", prior.trigger, 0.87, prior.lead
                 )
 
+    def fail_terms(
+        self, remedy: _Duty, place: Range, name: str, omitted: breach_refs.Exclusions
+    ) -> None:
+        """Require the named party and keep a local failure narrower than a shared lead."""
+        norm = remedy.norm
+        actor = self.parties.lookup(name)
+        if not actor or place not in norm.conditions or self.gives_chance(remedy):
+            return
+        if norm.exceptions and not omitted.clauses:
+            return
+        if place[1] <= norm.start and any(
+            norm.start <= c[0] and FAILURE.search(self.says(c)) for c in norm.conditions
+        ):
+            return  # e.g. a right of entry only on a failure to repair
+        who = Who((actor,), "named", 0.9)
+        targets = {
+            d: None
+            for d in self.able_to_fail(remedy, place, who)
+            if not omitted.excludes(d.norm.action or d.norm.range)
+        }
+        self.fail_agreement(remedy, place, self.says(place), targets, who, express=True)
+
     def fail_agreement(
         self,
         remedy: _Duty,
@@ -1514,14 +1547,17 @@ class _Builder:
         said: str,
         targets: dict[_Duty, None],
         at_fault: Who,
+        *,
+        express: bool = False,
     ) -> None:
         """Link a general breach to duties of the parties at fault."""
         act = self.says(remedy.norm.action or remedy.norm.range)
         sure = (
-            bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
+            (express or bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said))))
             and not SOME_DUTIES.search(said)
             and bool(ACTS_ON_BREACH.search(act))
         )
+        extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
         for duty in targets:
             if self.states_fact(duty):
                 continue
@@ -1533,6 +1569,7 @@ class _Builder:
                     "general_breach",
                     place,
                     0.8,
+                    *extra,
                     certain=sure and bool(duty.who.parties),
                 )
 

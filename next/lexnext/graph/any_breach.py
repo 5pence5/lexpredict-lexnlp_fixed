@@ -40,6 +40,36 @@ _PART: Final = (
     r"(?:obligations?|dut(?:y|ies)|terms?|provisions?|covenants?|conditions?|agreements?"
     r"|undertakings?|promises?|requirements?|responsibilities|commitments?|stipulations?)"
 )
+_NAME: Final = r"[\w'\u2019-]+(?:\s+[\w'\u2019-]+){0,5}?"
+_IF: Final = (
+    r"\b(?:if|where|when|in\s+the\s+event\s+that)\s+"
+    rf"(?:(?:{_NAME}\s+(?:determines?|finds?|considers?|decides?)"
+    r"|it\s+(?:appears|is\s+(?:established|determined|clear))"
+    r"|there\s+is\s+(?:reasonable\s+)?evidence)\s+that\s+)?"
+)
+_OF_THIS: Final = rf"\s+(?:of|in|under|contained\s+in)\s+this\s+{_CONTRACT}"
+_ALL_TERMS: Final = (
+    r"(?:any\s+(?:of\s+)?(?:(?:the|its|their)\s+)?|(?:its|their|the|an?|every|each|all)\s+)"
+    rf"(?:(?:material|substantial)\s+)?{_PART}(?:\s+(?:or|and)\s+{_PART})?{_OF_THIS}"
+)
+# These named parties can come before or after the default. Require a complete
+# condition to avoid reading 'the terms ... relating to X' as every obligation.
+_TERMS: Final = re.compile(
+    rf"{_IF}(?:(?P<actor>{_NAME})\s+(?:(?:has|have)\s+)?"
+    r"(?:(?:fail(?:s|ed)?\s+to|(?:does|do)\s+not)\s+"
+    r"(?:perform|fulfill?|observe|comply\s+with|carry\s+out)"
+    r"|not\s+(?:performed|fulfilled|complied\s+with|observed)|breach(?:es|ed)?)"
+    rf"\s+{_ALL_TERMS}"
+    rf"|{_ALL_TERMS}\s+(?:is|are)\s+not\s+(?:being\s+)?"
+    rf"(?:performed|fulfilled|observed|complied\s+with)\s+by\s+(?P<by>{_NAME})"
+    r"|default\s+(?:(?:shall|will)\s+(?:at\s+any\s+time\s+)?be|is)\s+made\s+by\s+"
+    rf"(?P<debtor>{_NAME})\s+in\s+the\s+(?:performance|observance)\s+of\s+{_ALL_TERMS})"
+    r"(?=\s*[,.;]|\s+or\s+if\b|\s*$)",
+    re.I,
+)
+_RELATIVE_ACTOR: Final = re.compile(
+    r"(?:(?:the\s+)?(?:other|either|any|each|a)\s+party|it|we|you|they|he|she|I)", re.I
+)
 _OF_IT: Final = (
     r"(?:(?:in|of|under|with|to|by|contained\s+in|set\s+(?:forth|out)\s+in|imposed\s+by"
     rf"|pursuant\s+to)\s+)?{_THIS}"
@@ -368,6 +398,14 @@ class Remedy:
         return self.everyone or (None if not self.who else False)
 
 
+def agreement_actor(said: str) -> str | None:
+    """Return the party expressly failing to perform this contract's terms."""
+    match = _TERMS.fullmatch(said.strip(" \t\r\n,.;"))
+    if not match:
+        return None
+    return match["actor"] or match["by"] or match["debtor"]
+
+
 def default_only(said: str) -> bool:
     """Identify a default without an independent remedy, even inside a list."""
     lower = said.lower()
@@ -483,7 +521,12 @@ class _Reader:
                 within = self.coverage((start, end), trigger)
                 if within is None:
                     continue
-                who = (report and report.breaker) or self.breaker((start, end), trigger)
+                # The decision maker in 'if Orla determines that ... was not
+                # performed by Pike' may be closer to the verb than the defaulter.
+                trigger, who = self.terms_actor((start, end), trigger) or (
+                    trigger,
+                    (report and report.breaker) or self.breaker((start, end), trigger),
+                )
                 spoken = (who, end, within)
                 near = said[max(0, match.start() - _NEAR) : match.end() + _NEAR]
                 listed = opened is not None and start < opened[1] + _LIST
@@ -598,6 +641,20 @@ class _Reader:
         """Return the largest numbered part that holds a position."""
         homes = [c.range for c in self.facts.clauses if c.start <= position < c.end]
         return (min(homes, key=lambda c: c[0] - c[1]),) if homes else None
+
+    def terms_actor(self, sentence: Range, trigger: Range) -> tuple[Range, Who] | None:
+        """Keep the full condition when it explicitly names the party in default."""
+        start, end = sentence
+        a, b = trigger
+        match = _TERMS.search(self.text, max(start, a - 180), min(end, b + 150))
+        if not match or match.start() > a or b > match.end():
+            return None
+        name = match["actor"] or match["by"] or match["debtor"]
+        if actor := self.parties.lookup(name):
+            return match.span(), Who((actor,), "named", 0.9)
+        if _RELATIVE_ACTOR.fullmatch(name):
+            return None
+        return match.span(), UNKNOWN
 
     def breaker(self, sentence: Range, trigger: Range) -> Who:
         """Who has to be in breach."""
