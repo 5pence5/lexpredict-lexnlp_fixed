@@ -175,7 +175,10 @@ class TextReader:
         while k < b:
             t = self.toks[k]
             hit = cue_at(self.toks, k, b)
-            if t.low in ("no", "not") and hit and hit[1] == "timing":
+            if hit and hit[0] == "recurrence" and self._low(hit[2]) not in ("of", "from", "for"):
+                mid.append((k, hit[2]))
+                k = hit[2] + (hit[2] < b and self._comma(hit[2]))
+            elif hit and hit[1] == "timing" and (t.low in ("no", "not") or hit[0] == "recurrence"):
                 k = self._time_before_action(k, b, mid)
             elif t.label or self._negative_end(k, b):
                 break
