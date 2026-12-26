@@ -44,6 +44,182 @@ def test_dropping_an_article_cannot_give_a_shared_role_to_one_party():
     assert ask(graph, "What must the Supplier do?").query.ambiguous_party == "Supplier"
 
 
+def _declarations(*sentences, alias="Operator", other="Orla Works", owner="Pike Tools, Inc."):
+    duty = f"{alias} shall deliver the goods."
+    text = f"{owner} and {other} agree. {' '.join(sentences)} {duty}"
+    terms = []
+    for i, sentence in enumerate(sentences):
+        start, end = at(text, sentence)
+        terms.append(Term(id=f"t{i}", start=start, end=end, term=alias))
+    return Facts(
+        doc="supply",
+        text=text,
+        parties=(party(text, "p", owner), party(text, "o", other)),
+        terms=tuple(terms),
+        norms=(norm(text, "deliver", duty, bearer=alias),),
+    )
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        'Pike Tools Inc., hereinafter referred to as "Operator"',
+        "PIKE, TOOLS INC. (hereafter called \u2018the Operator\u2019)",
+        "Pike Tools, Inc., hereinafter known as the “Operator”",
+        "The Pike Tools, Inc. (hereinafter\n\n\u2018Operator\u2019).",
+    ],
+)
+def test_a_quoted_declaration_can_give_a_party_another_name(declaration):
+    facts = _declarations(declaration)
+    graph = build_graph(facts)
+    assert facts.parties[0].aliases == ()
+    assert graph.node("p").attrs["aliases"] == ("Operator",)
+    (edge,) = graph.out("t0", "names")
+    assert edge.target == "p"
+    assert graph.quote(edge.evidence[0]) == declaration
+    assert [e.target for e in graph.out("deliver", "bound")] == ["p"]
+    assert [m.duty for m in ask(graph, "What must the Operator do?").matches] == ["deliver"]
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        'Pike Tools, hereinafter called "Operator"',
+        'Pike Tools Holdings, Inc., hereinafter called "Operator"',
+        'Pike Tools Inc. and Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc. agrees. Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc., as reported by Orla Works, hereinafter called "Operator"',
+        'Pike Tools Inc., hereinafter called "Another Company"',
+        'Pike Tools Inc., hereinafter called "Operator" only for this appendix',
+        'Pike Tools Inc., hereinafter called "Operator',
+        'Pike Tools Inc., hereinafter called "Operator”',
+        'Pike Tools Inc. (hereinafter called "Operator"',
+        'Pike Tools Inc., hereinafter called "Operator")',
+    ],
+)
+def test_a_partial_or_malformed_declaration_cannot_name_an_actor(declaration):
+    graph = build_graph(_declarations(declaration))
+    assert not graph.out("t0", "names")
+    assert not graph.out("deliver", "bound")
+
+
+@pytest.mark.parametrize("alias", ["Ltd", "Agreement", "AB", "The Parties"])
+def test_short_or_generic_labels_are_not_added_to_a_party(alias):
+    facts = _declarations(f'Pike Tools Inc., hereinafter called "{alias}"', alias=alias)
+    assert Parties(facts).lookup(alias) is None
+
+
+def test_a_generic_owner_or_colliding_full_name_cannot_support_a_new_name():
+    sentence = 'Pike Tools Inc., hereinafter called "Operator"'
+    for facts in (
+        _declarations(sentence, other="Pike Tools Inc."),
+        _declarations('Buyer, hereinafter called "Operator"', owner="Buyer"),
+        _declarations(sentence, "Operator means whoever runs the equipment."),
+    ):
+        graph = build_graph(facts)
+        assert not graph.out("t0", "names")
+        assert not graph.out("deliver", "bound")
+
+
+def test_different_owners_of_the_same_declared_role_require_clarification():
+    graph = build_graph(
+        _declarations(
+            'Pike Tools Inc., hereinafter called "Operator"',
+            'Orla Works, hereinafter called "the Operator"',
+        )
+    )
+    assert not graph.out("deliver", "bound")
+    assert not tuple(graph.edges("names"))
+    answer = ask(graph, "What must the Operator do?")
+    assert answer.query.ambiguous_party == "Operator"
+    assert not answer.matches
+
+
+def test_a_declaration_cannot_take_a_role_already_given_to_another_party():
+    facts = _declarations('Pike Tools Inc., hereinafter called "Operator"')
+    pike, orla = facts.parties
+    graph = build_graph(replace(facts, parties=(pike, replace(orla, aliases=("Operator",)))))
+    assert not graph.out("t0", "names")
+    assert not graph.out("deliver", "bound")
+    assert ask(graph, "What must the Operator do?").query.ambiguous_party == "Operator"
+
+
+@pytest.mark.parametrize(
+    ("subject", "bearer"),
+    [("Tenant(s)", "Tenant"), ("Pike, Inc.", "Pike"), ("Pike Works Ltd", "Pike Works")],
+)
+def test_a_bearer_can_end_at_a_shorter_unambiguous_name(subject, bearer):
+    duty = f"The {subject} must maintain the premises."
+    text = f"{subject} and Orla agree. {duty}"
+    facts = Facts(
+        doc="lease",
+        text=text,
+        parties=(party(text, "p", subject, bearer), party(text, "o", "Orla")),
+        norms=(norm(text, "maintain", duty, bearer=f"The {bearer}"),),
+    )
+    assert [e.target for e in build_graph(facts).out("maintain", "bound")] == ["p"]
+
+
+@pytest.mark.parametrize("alias", [(), ("Tenant",)])
+def test_a_bearer_cut_between_two_different_names_is_left_unassigned(alias):
+    duty = "The Tenant(s) must sign."
+    text = f"Orla and Pike agree. {duty}"
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(
+                party(text, "p", "Pike", "Tenant(s)", *alias),
+                party(text, "o", "Orla", "Tenant"),
+            ),
+            norms=(norm(text, "sign", duty, bearer="The Tenant"),),
+        )
+    )
+    assert not graph.out("sign", "bound")
+
+
+@pytest.mark.parametrize(
+    ("predicate", "expected"),
+    [
+        ("cannot be evicted", []),
+        ("must not be charged a fee by Pike", ["p"]),
+        ("may not be unfairly dismissed by Pike", ["p"]),
+        ("shall not be entitled to a rebate", ["o"]),
+        ("may not be permitted to sublet", ["o"]),
+        ("must not charge a fee", ["o"]),
+    ],
+)
+def test_the_person_protected_by_a_ban_is_not_the_one_who_must_observe_it(predicate, expected):
+    duty = f"The Tenant(s) {predicate}."
+    text = f"Orla and Pike agree. {duty}"
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(party(text, "o", "Orla", "Tenant", "Tenant(s)"), party(text, "p", "Pike")),
+            norms=(norm(text, "n", duty, bearer="The Tenant", kind="prohibition"),),
+        )
+    )
+    assert [e.target for e in graph.out("n", "bound")] == expected
+
+
+def test_one_passive_ban_cannot_change_the_actor_of_a_second_action():
+    text = "Orla cannot be evicted by Pike and must not sublet the premises."
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(party(text, "o", "Orla"), party(text, "p", "Pike")),
+            norms=tuple(
+                norm(text, key, text, bearer="Orla", action=action, kind="prohibition")
+                for key, action in (("ban", "be evicted by Pike"), ("let", "sublet the premises"))
+            ),
+        )
+    )
+    assert [e.target for e in graph.out("ban", "bound")] == ["p"]
+    assert [e.target for e in graph.out("let", "bound")] == ["o"]
+
+
 @pytest.mark.parametrize("other", ["Supplier", "The Supplier"])
 def test_two_parties_claiming_the_same_mention_cannot_be_settled_by_order(other):
     text = "Orla and Pike agree. The Supplier must sign."

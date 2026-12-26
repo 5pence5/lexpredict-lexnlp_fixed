@@ -13,7 +13,7 @@ from datetime import date
 from fractions import Fraction
 from math import isfinite
 from operator import le, lt
-from typing import Final, cast
+from typing import Final
 
 from .facts import Range, Relation, Unit
 
@@ -45,7 +45,9 @@ _NUMBERS: Final = {
     **{w: 20 + 10 * i for i, w in enumerate(_TENS)},
 }
 _NUMBER: Final = "|".join(sorted(map(re.escape, _NUMBERS), key=len, reverse=True))
-_WORDS: Final = rf"(?:{_NUMBER}|hundred|thousand)\b"
+# Only the dictionary keys use ASCII case folding. With unrestricted re.I a
+# long s matches the letter s but lower() cannot recover the dictionary key.
+_WORDS: Final = rf"(?a:{_NUMBER}|hundred|thousand)\b"
 _HALF: Final = r"(?:[\s-]++and[\s-]++a[\s-]++half\b)"
 UNITS: Final[dict[str, tuple[Unit, float]]] = {
     "second": ("hour", 1 / 3600),
@@ -60,8 +62,12 @@ UNITS: Final[dict[str, tuple[Unit, float]]] = {
     "year": ("year", 1),
     "annum": ("year", 1),
 }
-_SECOND: Final = r"second(?=s\b|\s*+(?:$|[.,:;!?)]|(?:of|after|before|from|following|prior|per)\b))"
-TIME_UNIT: Final = "|".join(_SECOND if k == "second" else k for k in UNITS if k != "business_day")
+_SECOND: Final = (
+    r"(?a:second)(?=s\b|\s*+(?:$|[.,:;!?)]|(?:of|after|before|from|following|prior|per)\b))"
+)
+TIME_UNIT: Final = "|".join(
+    _SECOND if k == "second" else f"(?a:{k})" for k in UNITS if k != "business_day"
+)
 _LENGTH: Final = re.compile(
     rf"""(?<![\w.,/+\u2212-])(?:
           (?P<half>half\s++an?)\b
@@ -90,26 +96,89 @@ _MONTHS: Final = [
     "november",
     "december",
 ]
-_MONTH: Final = "|".join(_MONTHS)
+_MONTH_NUM: Final = {word: i for i, m in enumerate(_MONTHS, 1) for word in (m, m[:3])}
+_MONTH_NUM["sept"] = 9
+_MONTH: Final = "(?a:" + "|".join(sorted(_MONTH_NUM, key=len, reverse=True)) + r")\.?"
+_YEAR_SEP: Final = r"(?:\s*+,\s*+|\s++)"
 _DATE: Final = re.compile(
-    rf"\b(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?({_MONTH})\s*,?\s*(\d{{4}})"
-    rf"|({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(\d{{4}})|(\d{{4}})-(\d{{2}})-(\d{{2}}))\b",
+    rf"(?<![\w./-])(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:(?:day\s+)?of\s+)?({_MONTH}){_YEAR_SEP}(\d{{4}})"
+    rf"|({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?{_YEAR_SEP}(\d{{4}})"
+    r"|(\d{4}|\d{1,2})(?P<sep>[-/])(\d{1,2})(?P=sep)(\d{4}|\d{1,2}))"
+    r"(?!\w|[./-]\d)",
     re.I,
 )
-_RELATIONS: Final = (
-    (r"\b(?:notice|notification)\b", "at_least_before"),
+_LEADS: Final[tuple[tuple[str, Relation], ...]] = (
+    (r"for|during|throughout|through|until|while|between", "during"),
+    (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"\b(?:at\s+least|not\s+less\s+than|no\s+(?:fewer|less)\s+than).*\b(?:before|prior)\b",
-        "at_least_before",
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+before"
+        r"|after|from|following|starting|commencing|beginning|more\s+than",
+        "after",
     ),
-    (r"\bmore\s+than\b", "after"),
-    (r"^\s*(?:for|during|throughout)\b", "during"),
-    (r"\b(?:within|in|inside|not?\s+(?:later|more)\s+than)\b", "within"),
-    (r"\bon\s+or\s+before\b|\bby\b", "by"),
-    (r"^\s*(?:before|prior\s+to)\b", "before"),
-    (r"^\s*(?:on)\b", "on"),
-    (r"\b(?:after|from|following)\b", "within"),
-)  # fmt: skip
+    (r"before|prior\s+to|in\s+advance\s+of", "before"),
+    (r"on|at(?!\s+(?:least|most)\b)|upon|as\s+of|(?:concurrently|simultaneously)\s+with", "on"),
+    (r"within|inside|in|not?\s+more\s+than", "within"),
+)
+_RELATIONS: Final = [(re.compile(rf"\s*(?:{lead})\b", re.I), rel) for lead, rel in _LEADS]
+_NOTICE: Final = re.compile(
+    r"\b(?:hour|day|week|month|year)(?:s['\u2019]?|['\u2019]s)?\s+"
+    r"(?:(?:prior|written|advance|advanced|formal|oral)\s+){0,3}(?:notice|notification)\b",
+    re.I,
+)
+_BEFORE: Final = re.compile(r"\b(?:before|prior\s+to|in\s+advance\s+of)\b", re.I)
+_MINIMUM: Final = re.compile(r"\s*(?:at\s+least|not?\s+(?:less|fewer)\s+than)\b", re.I)
+_LATEST: Final = re.compile(r"\s*(?:by\s+)?not?\s+later\s+than\b", re.I)
+_SCHEDULE: Final = re.compile(
+    r"\s*(?:(?P<minimum>at\s+least|not?\s+less\s+than)\s+)?(?:once\s+)?(?:each|every)\s+", re.I
+)
+_OCCURRENCES: Final = re.compile(
+    r"\s*(?:(?:at\s+(?:least|most)|(?:not?\s+)?(?:more|fewer|less)"
+    r"(?:\s+(?:often|frequently))?\s+than)\s+)?"
+    r"(?:once|twice|(?:[\w-]+\s+|\(\d+\)\s+){1,4}times?)\s+"
+    r"(?:(?:in|for|within|during)\s+)?(?:an?|per|each|every|any|the)\b",
+    re.I,
+)
+_PER_PERIOD: Final = re.compile(r"\s+(?:per|each|every)\s+", re.I)
+CLOCK: Final = re.compile(
+    r"\b(?:\d{1,2}:\d{2}(?::\d{2})?(?![\d:])|\d{1,2}(?:\.\d{2})?\s*[ap]\.?m\b|noon\b|midnight\b"
+    r"|(?:close\s+of\s+business|end\s+of\s+day)\b)",
+    re.I,
+)
+_CALENDAR_POINT: Final = re.compile(
+    r"(?:(?:the|this|next)\s+)?(?:"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?=$|,|\s+at\b)"
+    r"|(?:[\w-]+\s+){0,4}(?:date|deadline|anniversary|day)"
+    r"|closing|completion|expiry|expiration|termination"
+    r"|(?:start|end|beginning|close)\s+of)"
+    r"\b",
+    re.I,
+)
+_EVENT_WORD: Final = re.compile(
+    r"\b(?:acceptance|approval|award|cancellation|closing|closeout|commencement|completion"
+    r"|confirmation|consultation|consideration|default|delivery|demand|disclosure|event"
+    r"|execution|expiry|expiration|filing|notice|payment|receipt|registration|release|renewal"
+    r"|request|review|sale|settlement|shipment|signature|signing|submission|termination"
+    r"|transfer|is|has|are|have|was|were)\b",
+    re.I,
+)
+_DOCUMENT_PART: Final = re.compile(
+    r"(?:(?:the\s+)?(?:end|start|beginning)\s+of\s+)?(?:(?:the|this)\s+)?"
+    r"(?:sections?|sub-?sections?|sub-?paragraphs?|paragraphs?|clauses?|articles?|pages?|lines?)\b",
+    re.I,
+)
+_REFERENCE: Final = re.compile(
+    r"(?:which\b|the\s+date\s+covered\b|the\s+time\s+whether\b)|"
+    r".{0,60}\b(?:shall|must)\b|\d+:\d+\s+(?:ratio|scale|proportion)\b",
+    re.I,
+)
+_ON_EVENT: Final = re.compile(
+    r"(?:the\s+|each\s+)?(?:receipt|delivery|completion|execution|shipment|payment|signature"
+    r"|demand|time\s+(?:of|when))\b",
+    re.I,
+)
+_NAMED_PERIOD: Final = re.compile(
+    r"(?:[\w-]+\s+){0,4}(?:time|timeline|timeframe|term|period|deadline|date)\b", re.I
+)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
     "hour": (1 / 24, 1 / 24),
@@ -220,22 +289,88 @@ def read_length(text: str, *, at: int | None = None) -> tuple[Length, Range] | N
 def read_date(text: str) -> tuple[date, Range] | None:
     """Return the first full calendar date in a text, and where it is."""
     for match in _DATE.finditer(text):
-        day, month, year, us_month, us_day, us_year, y, m, d = match.groups()
+        day, month, year, us_month, us_day, us_year, a, _, b, c = match.groups()
         try:
-            if y:
-                found = date(int(y), int(m), int(d))
+            if not a:
+                name = (month or us_month).lower().rstrip(".")
+                found = date(int(year or us_year), _MONTH_NUM[name], int(day or us_day))
+            elif len(a) == 4 and len(c) <= 2:
+                found = date(int(a), int(b), int(c))
+            elif len(c) == 4 and len(a) <= 2:
+                # Without a locale only one ordering may be possible.
+                first, second = int(a), int(b)
+                if first != second and max(first, second) <= 12:
+                    continue
+                found = date(int(c), min(first, second), max(first, second))
             else:
-                name = (month or us_month).lower()
-                found = date(int(year or us_year), _MONTHS.index(name) + 1, int(day or us_day))
+                continue
         except ValueError:
             continue
         return found, match.span()
     return None
 
 
+def frequency_only(text: str) -> bool:
+    """Return whether a count is only a frequency or a service rate."""
+    if _SCHEDULE.match(text):
+        return False  # 'every six months' sets an interval
+    length = _LENGTH.match(text)
+    return bool(_OCCURRENCES.match(text) or (length and _PER_PERIOD.match(text, length.end())))
+
+
+def _clock(text: str) -> bool:
+    """Check time-of-day bounds even for digits outside the ASCII range."""
+    match = CLOCK.match(text)
+    if not match:
+        return False
+    values = [int(n) for n in re.findall(r"\d+", match[0])]
+    if not values:
+        return True
+    if any(n >= 60 for n in values[1:]):
+        return False
+    return values[0] < 24 if ":" in match[0] else 1 <= values[0] <= 12
+
+
+def _names_event(cue: str, relation: Relation, body: str) -> bool:
+    """Do not turn 'by the Buyer', 'on the first floor' or a cross-reference into a time."""
+    if cue == "as of" or _DOCUMENT_PART.match(body) or _REFERENCE.match(body):
+        return False
+    return bool(
+        relation == "before"
+        or _CALENDAR_POINT.match(body)
+        or _clock(body)
+        or (relation in ("within", "during") and _NAMED_PERIOD.match(body))
+        or (relation in ("after", "during") and _EVENT_WORD.search(body, 0, 100))
+        or (relation == "on" and _ON_EVENT.match(body))
+        or cue in ("simultaneously with", "concurrently with")
+    )
+
+
+def event_trigger(text: str) -> Range | None:
+    """Read the anchor in a duty's timing phrase if no date or length was found."""
+    for pattern, relation in _RELATIONS:
+        if lead := pattern.match(text):
+            body = text[lead.end() :].lstrip()
+            cue = " ".join(lead[0].lower().split())
+            if body and _names_event(cue, relation, body):
+                return len(text) - len(body), len(text)
+            break
+    return None
+
+
 def read_relation(text: str) -> Relation:
     """How a phrase uses its length or date: "within", "by", "during" and so on."""
+    if schedule := _SCHEDULE.match(text):
+        return "within" if schedule["minimum"] else "on"
+    if _NOTICE.search(text):
+        return "at_least_before"  # 'ten days' notice', unlike 'ten days after notice'
+    if _MINIMUM.match(text):
+        return "at_least_before" if _BEFORE.search(text) else "after"
+    if _LATEST.match(text) and read_length(text):
+        return "at_least_before" if _BEFORE.search(text) else "within"
     for pattern, relation in _RELATIONS:
-        if re.search(pattern, text, re.I):
-            return cast("Relation", relation)
+        if pattern.match(text):
+            return relation
+    if _BEFORE.search(text):
+        return "before"
     return "within"

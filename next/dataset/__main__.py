@@ -74,7 +74,15 @@ def diff(args: argparse.Namespace) -> int:
 
 def finish(_args: argparse.Namespace) -> int:
     """Turn every settled draft into a label file, noting which pass found each record."""
-    for name, source in texts.sources().items():
+    sources = texts.sources()
+    try:
+        groups, pages = store.submissions()
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    if unknown := groups.keys() - sources.keys():
+        raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
+    pending = {}
+    for name, source in sources.items():
         out, first, second = (_built(name, side) for side in ("final", "a", "b"))
         asked = store.disputes(name)
         found = [
@@ -88,13 +96,23 @@ def finish(_args: argparse.Namespace) -> int:
                 record["found_by"] = "".join(sides) or "settling"
                 if question := asked["disputed"].get(record["id"]):
                     record["disputed"] = " Should be: ".join(question.values())
-        store.write(name, source, out)
-        for left in review.apply(data := store.labels(name), store.reviews(name)):
-            if data["review"]:
-                print(f"{name}: {left}")
+        data = store.prepare(name, source, out)
+        try:
+            left = review.apply(data, groups.get(name, []))
+        except ValueError as error:
+            raise SystemExit(f"{name}: {error}") from error
+        if name in groups:
+            for problem in left:
+                print(f"{name}: {problem}")
+        if problems := records.check(data, store.text(name)):
+            raise SystemExit(f"{name}: " + "\n".join(problems))
+        pending[name] = data
+    if pages:
+        current = {name: review.fingerprints(pending[name]) for name in groups}
+        print(quick.tally(pages, current=current))
+    # Do not replace any previous label file until all drafts and reviews pass.
+    for data in pending.values():
         store.save(data)
-    if given := store.quick_reviews():
-        print(quick.tally(given))
     return check(_args)
 
 
@@ -144,8 +162,26 @@ def quick_page(args: argparse.Namespace) -> int:
         raise SystemExit(f"Contracts outside the selected set: {', '.join(sorted(outside))}")
     files = {name: _contract(name) for name in args.ids or names}
     first = _questions(args.first, files, set(sources)) if args.first else {}
+    if args.disputed:
+        # Keep related claims together in source order. The checker's reason
+        # stays folded until the reviewer asks for it.
+        for name, (data, _) in files.items():
+            pending = [
+                (records.main_span(layer, r)["start"], r["id"])
+                for layer in records.LAYERS
+                if layer != "clauses"
+                for r in data[layer]
+                if "disputed" in r and not r.get("checked")
+            ]
+            for _, record in sorted(pending):
+                first[name, record] = ""
+        if not first:
+            raise SystemExit("No disputed labels left to check in this selection.")
+    sample = args.random
+    if sample is None:
+        sample = 0 if args.disputed else 20
     try:
-        html = quick.page(files, args.doubtful, args.random, first)
+        html = quick.page(files, args.doubtful, sample, first)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     args.out.write_text(html)
@@ -217,11 +253,13 @@ def main() -> int:
     command.add_argument("out", type=Path)
     command.add_argument("ids", nargs="*")
     command.add_argument("--split", choices=("dev", "test"), help="only read contracts from this split")
-    command.add_argument(
+    selection = command.add_mutually_exclusive_group()
+    selection.add_argument(
         "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
     )
-    command.add_argument("--doubtful", type=int, default=20)
-    command.add_argument("--random", type=int, default=20)
+    selection.add_argument("--disputed", action="store_true", help="all unchecked disputes in contract order")
+    command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
+    command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
     add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")

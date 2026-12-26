@@ -55,7 +55,11 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 - In “agrees not to sell and to insure”, the second match keeps the full quote for context. Its `matched_action` points to “insure”. Read both together. The action alone can omit a negative or condition. Rebuild saved graphs from source to search joined promises separately.
 - “What is Orla never permitted to do?” looks for prohibitions. “What is Orla never required to do?” looks for exemptions. “What is Orla required never to do?” asks about prohibitions again.
 - “Which duties fall on Orla?” asks for Orla's obligations. “Which prohibitions and exemptions apply to Orla?” looks for both kinds. “Which duties fall to us?” uses the party id passed as `asked_by`.
+- “What must Orla do if Pike fails to pay?” asks about Orla's duties. “What happens if Pike fails to pay?” asks about Pike's failure. For the first question `ask` also checks the linked condition after searching. If the condition was missed or worded differently, the answer can be incomplete. This extra check is specific to `ask`.
+- “What does Orla owe Pike?” reads Orla as `Query.party` and Pike as `Query.payee`. This searches for a payment that names Pike as its recipient. It requires an `owed_to` link in the payment itself. Missing links or indirect wording can leave out a debt. With `consequences=True` it also finds duties linked to such a payment on breach. Check `Consequence.stated` before relying on that link.
 - If two parties share a name or a role, use the full name. A question like “What must Halden pay?” with both Halden One and Halden Two sets `Query.ambiguous_party`. Both `ask` and `find` then return a reason to clarify the name.
+- A definition such as “Pike Tools Ltd, hereinafter called ‘the Operator’” can supply a missing party alias. The graph checks the full name and the quoted label against the extracted party and term. The `names` link points back to that declaration.
+- Two parties can each be a “Vendor” and have a joint duty under “the Vendors”. The graph uses the plural only when the definition names the group and its members match exactly the parties with that role. “The Vendor” alone is still ambiguous.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
 - `within` includes a deadline equal to the limit. Set `strict_within=True` for “under 30 days”. If a month might fit depending on the calendar, the match says so in `notes`. The same field warns when the words and digits of a deadline disagree. The time filter follows the digits.
 - `Query(clause="2(a)")` searches that paragraph and its children in the main contract. Use `Query(clause="Schedule 1, 2(a)")` to search inside the schedule. `Query(passages=(Span("terms", 30, 180),))` selects duties stated wholly in that range of document `terms`. When both filters are present, both must match.
@@ -100,6 +104,8 @@ Measured once on 12 US contracts that it was not tuned on (CUAD), with 288 quest
 | Characters shown for a question | 1,594 | 2,284 | 208 |
 
 The gain comes from the eight common questions (first pick right for 64 of 92, search 38). For the others the first pick is as often right as with search, 66 of 120. An earlier version did worse than search on those (30 against 50 of 120, on 12 other contracts), and was changed for that reason before this measurement.
+
+For a local check, run `python -m tests.graph.score_picks -v` from `next/`. This uses the invented contracts and duty questions in the graph development split. The picker reads the raw text. A passage counts if it covers at least half of a labelled action, including actions that are specific consequences. The report shows how often the first pick helps, how much the first five cover and how much text they show. This checks retrieval only. The development figures are separate from the CUAD results above.
 
 ## Amendments
 

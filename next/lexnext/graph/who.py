@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
+from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Final
 
-from .facts import Facts, Party, Range
+from .facts import Facts, Norm, Party, Range
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -32,6 +33,14 @@ _OF_THEM: Final = re.compile(r"\b(?:each|either|neither|both|all|any|none|one)\s
 # "May be terminated by the Buyer": the party that acts comes after the verb.
 _DONE_BY: Final = re.compile(
     r"\bbe\s+(?:\w+\s+){0,3}?\w+(?:ed|en|de|ld|nt|ought|aid)\s+(?:[\w-]+\s+){0,4}?by\s+", re.I
+)
+# The tenant in “the tenant cannot be evicted” is protected by the ban.
+_PROTECTED: Final = re.compile(
+    r"(?:\((?:s|es|ies)\))?\s+(?:(?:must|shall|may|can|will|should)\s+(?:not|never)"
+    r"|cannot|(?:ca|must|sha|wo|should)n['\u2019]t)\s+(?:\w+ly\s+)?be\s+(?:\w+ly\s+)?"
+    r"(?P<act>billed|charged|denied|dismissed|evicted|excluded|expelled|fined|harassed|penali[sz]ed"
+    r"|prevented|refused|removed|sued|threatened)\b",
+    re.I,
 )
 _OWNER: Final = re.compile(r"\b(?:owner|holder|creator)\s+of\s+", re.I)
 _ROLE: Final = re.compile(
@@ -68,12 +77,128 @@ _PRONOUN_TAIL: Final = re.compile(
     r"""["'\u201d\u2019]?\s*(?:[,/]|\bor\b)\s*([^()\n]{1,50})\)""", re.I
 )
 _END_OF_INTRO: Final = re.compile(r"[.;!?]\s|\n\s*\n|\b(?:agrees?|shall|must|will|may)\b", re.I)
+_INTRODUCES: Final = re.compile(
+    r"(?P<full>[^;]{3,200}?)(?:,\s*|\s*(?P<open>\()\s*)"
+    r"(?:hereinafter|hereafter)\s+(?:(?:called|known as|referred to as)\s+)?(?:the\s+)?"
+    r"""(?P<quote>["'\u2018\u201c])(?P<label>[\w -]{3,80})(?P<end>["'\u2019\u201d])"""
+    r"(?(open)\s*\))[,.;]?",
+    re.I,
+)
+_CLOSE: Final = {'"': '"', "'": "'", "\u2018": "\u2019", "\u201c": "\u201d"}
+_COLLECTIVE: Final = re.compile(
+    r"""(?:^|["'\u2019\u201d],\s+(?:and\s+)?)(?P<each>each of )?"""
+    r"""(?P<left>[^;"\u2018\u2019\u201c\u201d]{1,100}?) and """
+    r"""(?P<right>[^;"\u2018\u2019\u201c\u201d]{1,100}?) (?(each)is|are each) """
+    r"(?:(?:hereafter|hereinafter) )?"
+    r"""(?:called|referred to as|known as) an? (?P<q1>["'\u2018\u201c])"""
+    r"""(?P<one>[\w -]{3,60})(?P<e1>["'\u2019\u201d]),? and (?:collectively|together) """
+    r"""(?:as )?(?:the )?(?P<q2>["'\u2018\u201c])(?P<many>[\w -]{3,60})"""
+    r"""(?P<e2>["'\u2019\u201d])\.?$""",
+    re.I,
+)
+_GENERIC: Final = frozenset(
+    {
+        "party",
+        "parties",
+        "agreement",
+        "contract",
+        "either",
+        "both",
+        "all",
+        "you",
+        "our",
+        "ltd",
+        "limited",
+        "inc",
+        "llc",
+        "plc",
+        "corp",
+    }
+)
 
 
 def _bare(name: str) -> str:
     name = " ".join(name.split())
     article = _ARTICLE.match(name)
     return name[article.end() :] if article else name
+
+
+def _full_name(name: str) -> str:
+    """Ignore a comma or full stop at a word end, retaining company suffixes."""
+    return re.sub(r"(?<=\w)[,.](?=\s|$)", "", _bare(name).casefold())
+
+
+def _introduced(facts: Facts) -> tuple[Party, ...]:
+    """Read an explicit quoted name for a party from a complete term declaration."""
+    if not facts.terms or not facts.parties:
+        return facts.parties
+    owners: dict[str, set[str]] = {}
+    for party in facts.parties:
+        name = _full_name(party.name)
+        if len(name.split()) >= 2 and sum(c.isalpha() for c in name) >= 4:
+            owners.setdefault(name, set()).add(party.id)
+    if not owners:
+        return facts.parties
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    declared: dict[str, list[tuple[str, str]]] = {}
+    for term in facts.terms:
+        said = " ".join(facts.text[term.start : term.end].split())
+        intro = _INTRODUCES.fullmatch(said)
+        if not intro or intro["end"] != _CLOSE[intro["quote"]]:
+            continue
+        alias = _bare(intro["label"])
+        key = alias.casefold()
+        if (
+            key != _bare(term.term).casefold()
+            or key in _GENERIC
+            or sum(c.isalpha() for c in alias) < 3
+            or not alias[0].isupper()
+            or _ALTERNATIVE.search(alias)
+        ):
+            continue
+        # Both the complete name and the term must be in this declaration.
+        # A prefix, a group of parties or two indistinguishable names is unsafe.
+        candidates = owners.get(_full_name(intro["full"]))
+        if candidates and len(candidates) == 1:
+            declared.setdefault(key, []).append((next(iter(candidates)), alias))
+    extra: dict[str, list[str]] = {}
+    for key, links in declared.items():
+        if len(links) == counts[key]:  # no other definition of this term
+            for owner, alias in links:
+                extra.setdefault(owner, []).append(alias)
+    return tuple(
+        replace(p, aliases=tuple(dict.fromkeys((*p.aliases, *extra[p.id])))) if p.id in extra else p
+        for p in facts.parties
+    )
+
+
+def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[str, ...]]:
+    """Recognise a plural name only for exactly the parties declared to share the role."""
+    groups: dict[str, tuple[str, ...]] = {}
+    if not any(len(ids) > 1 for ids in names.values()):
+        return groups
+
+    def members(name: str) -> tuple[str, ...]:
+        key = _bare(name).casefold()
+        ids = names.get(key)
+        return tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
+
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    for term in sorted(facts.terms, key=lambda t: t.end):
+        label = _bare(term.term).casefold()
+        if label in names or counts[label] != 1 or not label.endswith("s"):
+            continue
+        said = " ".join(facts.text[term.start : term.end].split())
+        match = _COLLECTIVE.search(said)
+        if not match or any(_CLOSE[match[q]] != match[e] for q, e in (("q1", "e1"), ("q2", "e2"))):
+            continue
+        role = _bare(match["one"]).casefold()
+        if role in _GENERIC or role + "s" != label or _bare(match["many"]).casefold() != label:
+            continue
+        left, right = members(match["left"]), members(match["right"])
+        if left and right and set(left).isdisjoint(right) and set(left + right) == names.get(role):
+            groups[label] = left + right
+    return groups
 
 
 def _pronouns(party: Party, text: str) -> list[str]:
@@ -113,16 +238,28 @@ class Parties:
 
     def __init__(self, facts: Facts) -> None:
         self._text = facts.text
-        self.ids = tuple(p.id for p in facts.parties)
+        self.entries = _introduced(facts)
+        self.ids = tuple(p.id for p in self.entries)
         names: dict[str, set[str]] = {}
         as_given: set[str] = set()
-        for party in facts.parties:
+        for party in self.entries:
             for name in (party.name, *party.aliases, *_pronouns(party, facts.text)):
                 if bare := _bare(name):
                     as_given.add(bare)
                     names.setdefault(bare.casefold(), set()).add(party.id)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
+        self._groups = _collectives(facts, names)
+        labels = "|".join(map(re.escape, self._groups)).replace(r"\ ", r"\s+")
+        self._group = (
+            re.compile(
+                r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
+                rf"({labels})(?!\w|['\u2019])",
+                re.I,
+            )
+            if labels
+            else None
+        )
         found: dict[Range, str | None] = {}
         for party in facts.parties:
             for mention in party.mentions:
@@ -175,6 +312,13 @@ class Parties:
         """Return the party with exactly this name or role name."""
         return self._names.get(_bare(name).casefold())
 
+    def collective(self, name: str) -> Who:
+        """Return the members of an expressly named group, if there is one."""
+        if not self._groups:
+            return UNKNOWN
+        ids = self._groups.get(_bare(name).casefold())
+        return Who(ids, "collective", 0.9) if ids else UNKNOWN
+
     @property
     def names(self) -> dict[str, str]:
         """Name without its capitals to party id."""
@@ -191,6 +335,16 @@ class Parties:
             s, e, party = self._mentions[k]
             if s >= end:
                 break
+            # The bearer can end at “tenant” inside “tenant(s)”. Keep it only
+            # if the shorter spelling independently names the very same party.
+            if (
+                party is not None
+                and e > end
+                and not self._text[end].isalnum()
+                and self._text[end] != "_"
+                and self.lookup(self._text[s:end]) == party
+            ):
+                e = end
             if e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
@@ -218,6 +372,8 @@ class Parties:
         if where is None:
             return UNKNOWN
         text = self._text[where[0] : where[1]]
+        if self._group and (group := self._group.fullmatch(text.rstrip())):
+            return self.collective(group[1])
         few = _FIRST_FEW.search(text)
         if few:
             return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
@@ -257,6 +413,12 @@ class Parties:
         text = self._text[where[0] : where[1]]
         hits: list[tuple[int, Who]] = []
         named = self._inside(*where)
+        if (
+            self._group
+            and (group := self._group.match(text))
+            and not _COMPOUND.match(text, group.end())
+        ):
+            hits.append((group.start(1), self.collective(group[1])))
         if named:
             first = named[0]
             offset = first[0] - where[0]
@@ -294,6 +456,16 @@ class Parties:
         if direct or (who.generic and _ALL.match(self._text, start, where[1])):
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
+
+    def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
+        """Prefer the doer of a forbidden act over the person protected from it."""
+        if norm.kind == "prohibition" and norm.bearer:
+            tail = norm.bearer[1], (norm.action or norm.range)[1]
+            protected = _PROTECTED.match(self._text, *tail)
+            if protected and (not norm.action or norm.action[0] <= protected.start("act")):
+                return self.doer(tail)
+        who = self.resolve(norm.bearer, before)
+        return who if who.parties else self.doer(norm.action or norm.range)
 
     def _antecedent(self, before: Sequence[Range | Who]) -> Who:
         for place in before:
