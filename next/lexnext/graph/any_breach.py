@@ -14,7 +14,7 @@ say what counts as a breach.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
@@ -353,9 +353,28 @@ def can_fail(kind: str, said: str, act: str) -> bool:
     )
 
 
-def read_remedies(facts: Facts, parties: Parties | None = None) -> list[Remedy]:
+def read_remedies(
+    facts: Facts, parties: Parties | None = None, *, parts: Sequence[Range] | None = None
+) -> list[Remedy]:
     """Return the passages of a contract that say what follows from any breach of it."""
-    return _Reader(facts, parties or Parties(facts)).read()
+    return _Reader(facts, parties or Parties(facts)).read(parts)
+
+
+def folded(text: str) -> str:
+    """For quick substring tests only. Keep using original text for all positions.
+
+    The case-insensitive patterns also accept the dotted and dotless forms
+    of i, long s and Kelvin sign. Case folding handles the last two.
+    """
+    if not text.isascii():
+        text = text.replace("\u0130", "i").replace("\u0131", "i")
+    return text.casefold()
+
+
+# Each branch of _BREACH and GENERAL_BREACH needs one of these stems.
+MAY_BREACH: Final = re.compile(
+    r"breach|violat|break|broken|contraven|non|default|fail|refus|neglect|not\b"
+)
 
 
 def sentences(text: str) -> list[Range]:
@@ -399,15 +418,16 @@ class _Reader:
         self.text = facts.text
         self.parties = parties
 
-    def read(self) -> list[Remedy]:
+    def read(self, parts: Sequence[Range] | None = None) -> list[Remedy]:
         out: list[Remedy] = []
         before: tuple[Who, int, tuple[Range, ...]] | None = None
         opened: Range | None = None  # the last sentence that opens a list of events
-        for start, end in sentences(self.text):
+        for start, end in sentences(self.text) if parts is None else parts:
             said = self.text[start:end]
+            lower = folded(said)
             found = False
             spoken: tuple[Who, int, tuple[Range, ...]] | None = None
-            for match in _BREACH.finditer(said):
+            for match in _BREACH.finditer(said) if MAY_BREACH.search(lower) else ():
                 if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
                     continue
                 trigger = (start + match.start(), start + match.end())
@@ -438,13 +458,14 @@ class _Reader:
                     before = (who, end, before[2])
             if spoken:
                 before = spoken
-            if not found and _ANY_OF.search(said) and _ENDS_IT.search(said):
+            opening = ":" in said or "following" in lower or "event" in lower or "below" in lower
+            if not found and opening and _ANY_OF.search(said) and _ENDS_IT.search(said):
                 opened = (start, end) if self.home(start) is not None else None
             elif opened and self.home(start) != self.home(opened[0]):
                 opened = None
-            late = _LATE.search(said)
             if (
-                late
+                ("interest" in lower or "charge" in lower or "fee" in lower)
+                and (late := _LATE.search(said))
                 and _INTEREST.search(said)
                 and _ANY_SUM.search(said)
                 and not _NO_INTEREST.search(said)

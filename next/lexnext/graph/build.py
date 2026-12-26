@@ -17,7 +17,7 @@ from itertools import pairwise
 from typing import Final
 
 from . import breach_refs
-from .any_breach import as_data, read_remedies
+from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
     Clause,
@@ -372,11 +372,12 @@ class _Builder:
 
     def note_remedies(self) -> None:
         """Keep the clauses that say what follows. They are joined to a duty when asked."""
-        found = [as_data(r) for r in read_remedies(self.f, self.parties)]
+        parts = sentences(self.text)
+        found = [as_data(r) for r in read_remedies(self.f, self.parties, parts=parts)]
         if found:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
-        named = [n.as_data() for n in read_named(self.f, self.parties, bound)]
+        named = [n.as_data() for n in read_named(self.f, self.parties, bound, parts=parts)]
         if named:
             self.g.mark(self.document, named_remedies=named)
 
@@ -828,13 +829,17 @@ class _Builder:
             limbs = [limb for place in places for limb in self.limbs(place)]
             # Named failures go first, so that a catch-all does not take their links.
             limbs.sort(key=lambda limb: bool(GENERAL_BREACH.search(self.says(limb))))
-            blamed = [w for limb in limbs if (w := self.blame(duty, limb)).parties]
             if self.excuses(duty):
                 continue
+            shared_blame = None
+            if len(limbs) > 1:
+                shared_blame = next(
+                    (w for limb in limbs if (w := self.blame(duty, limb)).parties), None
+                )
             for limb in limbs:
                 at_fault = self.blame(duty, limb)
-                if not at_fault.parties and len(limbs) > 1 and blamed:
-                    at_fault = blamed[0]
+                if not at_fault.parties and shared_blame:
+                    at_fault = shared_blame
                 before = len(self.g.into(duty.norm.id, "on_breach"))
                 self.link_failure(index, duty, limb, at_fault, weights)
                 if len(self.g.into(duty.norm.id, "on_breach")) == before:
@@ -1066,19 +1071,20 @@ class _Builder:
             and not NO_DUTY.search(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
-        if not out and OWING.search(self.says(norm.range)):
-            out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
-        if out or norm.conditions:
+        if norm.conditions:
+            if not out and OWING.search(self.says(norm.range)):
+                out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
             return out
         if event := self.event_source(norm.range):
             return [event.trigger]
-        said = NO_FAILURE.sub(lambda m: " " * len(m[0]), self.faults(norm.range))
-        if UNPAID.search(said) and INTEREST.search(said):
+        original = self.says(norm.range)
+        faults = self.faults(norm.range)
+        said = NO_FAILURE.sub(lambda m: " " * len(m[0]), faults)
+        if INTEREST.search(said) and UNPAID.search(said):
             return [norm.range]
-        cue = FAILURE.search(said)
         if (
-            cue
-            and MONEY_BACK.search(said)
+            MONEY_BACK.search(said)
+            and (cue := FAILURE.search(said))
             and (BARE_BREACH.search(cue[0]) or UNPAID.search(said) or CAUSED_BY.search(said))
         ):
             broad = GENERAL_BREACH.search(said)
@@ -1088,19 +1094,23 @@ class _Builder:
                 else cue.start()
             )
             return [(norm.start + start, norm.end)]
-        said = self.says(norm.range)
-        broken = GENERAL_BREACH.search(NO_FAILURE.sub(lambda m: " " * len(m[0]), said))
-        tells = re.search(r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", said, re.I)
-        if broken and not tells and norm.kind != "prohibition" and not NO_DUTY.search(said):
-            return [(norm.start + broken.start(), norm.end)]
-        act = self.says(norm.action or norm.range)
-        cue = FAILURE.search(self.text, norm.start, norm.end)
+        if norm.kind != "prohibition" and MAY_BREACH.search(folded(original)):
+            if faults != original:
+                said = NO_FAILURE.sub(lambda m: " " * len(m[0]), original)
+            if (
+                (broken := GENERAL_BREACH.search(said))
+                and not re.search(
+                    r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", original, re.I
+                )
+                and not NO_DUTY.search(original)
+            ):
+                return [(norm.start + broken.start(), norm.end)]
         if (
-            cue
-            and norm.kind in {"right", "permission"}
-            and REFUSES.search(act)
-            and not NO_DUTY.search(said)
-            and not NOT_AGREED.search(said)
+            norm.kind in {"right", "permission"}
+            and REFUSES.search(self.says(norm.action or norm.range))
+            and (cue := FAILURE.search(self.text, norm.start, norm.end))
+            and not NO_DUTY.search(original)
+            and not NOT_AGREED.search(original)
         ):
             return [(cue.start(), norm.end)]
         start, _ = self.sentence(norm.start)
