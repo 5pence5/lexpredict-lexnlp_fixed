@@ -164,3 +164,134 @@ def test_separate_bans_survive_repeated_bullets(bullet: str) -> None:
         ("prohibition", "sell the Goods"),
         ("prohibition", "assign the Rights"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("middle", "condition", "exception", "time"),
+    [
+        ("and, if requested, to", "if requested", None, None),
+        ("and if requested, to", "if requested", None, None),
+        ("and, unless the Seller objects, to", None, "unless the Seller objects", None),
+        ("and, within 30 days, to", None, None, "within 30 days"),
+        ("and within 30 days to", None, None, "within 30 days"),
+        ("and to promptly", None, None, "promptly"),
+        ("and to not later than 1 May", None, None, "not later than 1 May"),
+        ("and not later than 1 May to", None, None, "not later than 1 May"),
+        ("and, by March 2, 2027, to", None, None, "by March 2, 2027"),
+    ],
+)
+@pytest.mark.parametrize(
+    "template",
+    [
+        "The Buyer agrees to pay the Fee {} insure the Goods.",
+        "The Buyer agrees: (a) to pay the Fee {} insure the Goods.",
+        "The Buyer agrees to:\n1. To pay the Fee {} insure the Goods.",
+    ],
+)
+def test_a_qualifier_after_and_belongs_to_the_next_action(
+    template: str,
+    middle: str,
+    condition: str | None,
+    exception: str | None,
+    time: str | None,
+) -> None:
+    text = template.format(middle)
+    fee, insurance = extract(text).norms
+    assert (fee.kind, fee.action.text) == ("obligation", "pay the Fee")
+    assert (insurance.kind, insurance.action.text) == ("obligation", "insure the Goods")
+    assert not fee.timing
+    assert not fee.conditions
+    assert not fee.exceptions
+    for parts, expected in (
+        (insurance.conditions, condition),
+        (insurance.exceptions, exception),
+        (insurance.timing, time),
+    ):
+        assert [p.text for p in parts] == ([expected] if expected else [])
+        for p in parts:
+            assert text[p.start : p.end] == p.text
+
+
+def test_local_modifiers_do_not_move_between_duties() -> None:
+    text = (
+        "The Buyer agrees to promptly pay the Fee and, unless the Seller consents, "
+        "not to sell the Goods and, upon delivery, to insure them."
+    )
+    fee, ban, insurance = extract(text).norms
+    assert [p.text for p in fee.timing] == ["promptly"]
+    assert not fee.exceptions
+    assert not fee.conditions
+    assert (ban.kind, ban.trigger.text, ban.action.text) == (
+        "prohibition",
+        "not to",
+        "sell the Goods",
+    )
+    assert [p.text for p in ban.exceptions] == ["unless the Seller consents"]
+    assert not ban.conditions
+    assert not ban.timing
+    assert (insurance.kind, insurance.action.text) == ("obligation", "insure them")
+    assert [p.text for p in insurance.conditions] == ["upon delivery"]
+    assert not insurance.exceptions
+    assert not insurance.timing
+
+
+def test_a_joined_ban_in_a_numbered_promise_keeps_its_label() -> None:
+    text = (
+        "The Buyer agrees to:\n1. To pay the Fee and not to sell the Goods and to insure them.\n"
+        "2. Not to assign this Contract."
+    )
+    assert [(n.label, n.kind, n.action.text) for n in extract(text).norms] == [
+        ("1", "obligation", "pay the Fee"),
+        ("1", "prohibition", "sell the Goods"),
+        ("1", "obligation", "insure them"),
+        ("2", "prohibition", "assign this Contract"),
+    ]
+
+
+def test_repeated_bans_continue_past_a_semicolon_before_a_final_comma() -> None:
+    text = (
+        "The Tenant agrees not to waste water; not to use the equipment for other purposes, "
+        "and not to place signs on the Premises without consent."
+    )
+    rules = extract(text).norms
+    assert [n.action.text for n in rules] == [
+        "waste water",
+        "use the equipment for other purposes",
+        "place signs on the Premises",
+    ]
+    assert all(n.kind == "prohibition" for n in rules)
+    assert [p.text for p in rules[-1].exceptions] == ["without consent"]
+
+
+def test_a_time_phrase_cannot_reach_across_another_join() -> None:
+    text = (
+        "The Tenant agrees to keep the Boat in good order and at all times securely "
+        "moored and to pay the Fee."
+    )
+    keep, pay = extract(text).norms
+    assert [p.text for p in keep.timing] == ["at all times"]
+    assert keep.action.text.endswith("securely moored")
+    assert pay.action.text == "pay the Fee"
+    assert not pay.timing
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        "provide a copy to Alice and not to Bob",
+        "report to Finance and not to Support",
+        "pay the Fee to the Bank and not to creditors",
+        "permit the Seller not to inspect and to copy the files",
+        "permit the Seller to never inspect and to copy the files",
+    ],
+)
+def test_a_recipient_or_a_nested_verb_is_not_a_new_promise(action: str) -> None:
+    (rule,) = extract(f"The Buyer agrees to {action}.").norms
+    assert rule.action.text == action
+
+
+def test_a_negative_can_be_followed_by_for() -> None:
+    text = "The Buyer agrees to return the Goods and not to pay for delivery."
+    delivery, ban = extract(text).norms
+    assert (delivery.kind, delivery.action.text) == ("obligation", "return the Goods")
+    assert (ban.kind, ban.action.text) == ("prohibition", "pay for delivery")

@@ -9,11 +9,12 @@ the right and cut conditions, exceptions and timing out of it.
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
+from collections.abc import Iterator
 from dataclasses import replace
 
 from . import lexicon as lx
 from .judge import JudgeReader
-from .lists import ListReader, trigger_of
+from .lists import Action, ListReader, trigger_of
 from .model import Consequence, Norm, NormKind, Result, Span
 from .people import is_adverb
 from .phrases import STARTS_TAIL, Phrase, cue_at, phrases
@@ -96,19 +97,20 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         seen = {n.verb.start for n in known}
         out: list[Norm] = []
         for x in self._entries():
-            if self.toks[x.verb].start in seen:
+            part = x.action
+            if self.toks[part.verb].start in seen:
                 continue
-            seen.add(self.toks[x.verb].start)
+            seen.add(self.toks[part.verb].start)
             who, other = x.lead.actor, x.lead.other
             kind = x.lead.kind
-            if x.negative and kind in ("obligation", "right"):
+            if part.negative and kind in ("obligation", "right"):
                 kind = FLIP[kind]
             s = Subject(*who, who[0], True) if who else None
             t = trigger_of(x, kind)
-            early = phrases(self.toks, *x.fronted, True) if x.fronted else []
+            early = [p for start, end in part.mid for p in phrases(self.toks, start, end, True)]
             score = 0.85 if who else 0.6
-            d = Draft(t, s, kind, x.act, x.end, early, who, [other] if other else [], score)
-            out.append(self._build(d, 0, kind, x.verb, x.act, x.end, None, x.label))
+            d = Draft(t, s, kind, part.start, part.end, early, who, [other] if other else [], score)
+            out.append(self._build(d, 0, kind, part.verb, part.start, part.end, None, x.label))
         return out
 
     def _twin(self, d: Draft, b: int) -> Draft | None:
@@ -174,18 +176,6 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             prev = self._ghost
         near = bisect_left(its, t.a, key=lambda x: x.start)
         item = next((its[n] for n in range(near - 1, -1, -1) if t.a < its[n].end), None)
-        if t.rule == "promise-not" and prev:
-            if item and prev.spread and item.group == prev.spread[0].group:
-                return None  # The list reader splits "and not to" inside the item.
-            if (
-                t.a < prev.end
-                and self._joins_infinitives(prev)
-                and t.verb == t.a + 2
-                and self._low(t.verb) in lx.ACTION_VERBS | {"exceed"}
-            ):
-                # Keep the whole series together until _actions has seen every
-                # infinitive. Otherwise "and not to ..." swallows the next duty.
-                return None
         lo = self._left_edge(t, a, prev)
         unit = lo
         if item and lo <= item.start:
@@ -505,29 +495,31 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     and not cue_at(self.toks, verb + 1, end)
                 )
                 label = self.toks[it.start].text
-                for v, stop, negative in self._actions(verb, end, neg, listed=True):
+                first = Action(verb, end, neg, mid=tuple(mid), act=act)
+                for part in self._actions(first, listed=True):
                     kind = d.kind
-                    if negative and kind in ("obligation", "right"):
+                    if part.negative and kind in ("obligation", "right"):
                         kind = FLIP[kind]
                     item = d
-                    if mid and v == verb:
-                        item = replace(d, trig=replace(d.trig, mid=d.trig.mid + mid))
-                    action = act if v == verb else v
+                    v, stop = part.verb, part.end
+                    if part.mid or part.negative_words:
+                        a, b = part.negative_words or (d.trig.a, d.trig.b)
+                        trig = replace(d.trig, a=a, b=b, mid=[*d.trig.mid, *part.mid])
+                        item = replace(d, trig=trig)
                     out.append(
-                        self._build(item, count + len(out), kind, v, action, stop, resolved, label)
+                        self._build(
+                            item, count + len(out), kind, v, part.start, stop, resolved, label
+                        )
                     )
             self._share_ending(d.spread, out)
         else:
-            for kind, verb, act, end in self._joined(d):
+            for item in self._joined(d):
                 n = count + len(out)
-                item = d
-                if kind == "prohibition" and verb != d.trig.verb:
-                    # Keep the local "not to" or "to never", not an earlier "agrees to".
-                    item = replace(d, trig=replace(d.trig, a=verb - 2, b=verb, rule="promise-not"))
-                elif d.kind == "prohibition" and kind == "obligation":
-                    # Only "agrees" is shared in "agrees not to sell and to insure".
-                    item = replace(d, trig=replace(d.trig, b=d.trig.a + 1))
-                out.append(self._build(item, n, kind, verb, act, end, resolved, d.label))
+                out.append(
+                    self._build(
+                        item, n, item.kind, item.trig.verb, item.act, item.end, resolved, item.label
+                    )
+                )
         return out, last
 
     def _share_ending(self, spread: list[Item], out: list[Norm]) -> None:
@@ -544,23 +536,28 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 span = Span(norm.span.start, hi, self.text[norm.span.start : hi])
                 out[n] = replace(norm, span=span, exceptions=norm.exceptions + shared)
 
-    def _joins_infinitives(self, d: Draft) -> bool:
-        """Return whether another infinitive can share this opening."""
-        return not d.spread and (
-            (d.kind == "obligation" and self._low(d.trig.b - 1) == "to")
-            or (d.kind == "prohibition" and d.trig.rule == "promise")
-        )
-
-    def _joined(self, d: Draft) -> list[tuple[NormKind, int, int, int]]:
-        """Split "agrees to provide a contact and to update it" into its two duties."""
-        verb = d.trig.verb
+    def _joined(self, d: Draft) -> Iterator[Draft]:
+        """Split joined promises once, keeping the opening and the local negative distinct."""
+        t = d.trig
         ban = d.kind == "prohibition"
-        if self._joins_infinitives(d):
-            return [
-                ("prohibition" if neg else "obligation", v, d.act if v == verb else v, end)
-                for v, end, neg in self._actions(verb, d.end, ban, listed=False)
-            ]
-        return [(d.kind, verb, d.act, d.end)]
+        if not (
+            (d.kind == "obligation" and self._low(t.b - 1) == "to") or (ban and t.rule == "promise")
+        ):
+            yield d
+            return
+        for part in self._actions(Action(t.verb, d.end, ban), listed=False):
+            if part.verb == t.verb:
+                yield d if part.end == d.end else replace(d, end=part.end)
+                continue
+            # "agrees, if asked, to promptly pay and to insure" shares the
+            # condition before "to", while "promptly" modifies only "pay".
+            mid = [p for p in t.mid if p[0] < t.b]
+            mid.extend(part.mid)
+            kind: NormKind = "prohibition" if part.negative else "obligation"
+            a, b = part.negative_words or (t.a, t.a + 1 if ban else t.b)
+            rule = "promise-not" if part.negative else t.rule
+            trig = replace(t, a=a, b=b, kind=kind, verb=part.verb, rule=rule, mid=mid)
+            yield replace(d, trig=trig, kind=kind, act=part.start, end=part.end)
 
     def _named_before(self, i: int) -> tuple[int, int] | None:
         """Find who "it" is in "If the University receives a request, it shall"."""
