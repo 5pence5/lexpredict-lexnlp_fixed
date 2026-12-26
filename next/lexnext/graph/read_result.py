@@ -34,6 +34,7 @@ from .facts import (
     Relation,
     Term,
     Unit,
+    joined_actions,
 )
 from .timing import UNITS as _UNITS
 from .timing import read_date, read_length, read_relation
@@ -391,9 +392,10 @@ class _Reader:
 
     def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
         """Add "from the Start Date" to a duty's timing, when the term is defined as a time."""
+        joined = joined_actions(norms) if uses else {}
         for norm in norms:
             extra = []
-            for use in _inside(uses, norm.range):
+            for use in _inside(uses, joined.get(norm.id, norm.range)):
                 if norm.start == use[0] or _touches(
                     use, [*norm.timing, *norm.conditions, *norm.exceptions]
                 ):

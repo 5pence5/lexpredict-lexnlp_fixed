@@ -748,13 +748,27 @@ class _Index:
         # the stems only for this search. ContractGraph can change between calls.
         stems = lru_cache(maxsize=128)(content)
         self.words: dict[str, dict[str, float]] = {}
+        self.actors: dict[str, set[str]] = {}
         before: Node | None = None
         for duty in graph.nodes("duty"):
-            text = graph.quote(duty.spans[0])
+            # A quote can start at a shared actor and run across other
+            # promises. Search this action, not every earlier one it quotes.
+            span = duty.spans[0]
+            joined = duty.attrs.get("joined")
+            text = duty.label if joined else graph.quote(span)
             words = dict.fromkeys(stems(text), 1.0)
+            if bearer := duty.attrs.get("bearer"):
+                actor = stems(graph.quote(Span(span.doc, *bearer)))
+                self.actors[duty.id] = actor
+                words.update(dict.fromkeys(actor, 1.0))
+            if joined:
+                for timing in duty.attrs.get("timing", ()):
+                    words.update(dict.fromkeys(stems(graph.quote(Span(span.doc, *timing))), 1.0))
+                for part in graph.targets(duty.id, "unless"):
+                    words.update(dict.fromkeys(stems(part.label), 1.0))
             for part in graph.targets(duty.id, "if"):  # it may stand above a list of duties
                 words |= dict.fromkeys(stems(part.label), 1.0)
-            if before is not None and _POINTS_AT_IT.search(text):
+            if before is not None and not joined and _POINTS_AT_IT.search(text):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
             before = duty
@@ -782,7 +796,18 @@ class _Index:
         return log(1 + self.total / (seen + 0.5))
 
     def score(self, duty_id: str, topic: frozenset[str]) -> float:
-        return self.cover(self.words[duty_id], topic)
+        words = self.words[duty_id]
+        actor = self.actors.get(duty_id)
+        # Without a parties clause, "Buyer" can remain in the topic. It
+        # answers "what must Buyer do?" but cannot alone answer "pay what?".
+        if (
+            actor
+            and not actor.isdisjoint(topic)
+            and (rest := topic - actor)
+            and not self.cover(words, rest)
+        ):
+            return 0.0
+        return self.cover(words, topic)
 
     def cover(self, words: Mapping[str, float], topic: frozenset[str]) -> float:
         """How much of a topic some words cover."""

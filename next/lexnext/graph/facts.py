@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from bisect import bisect_left
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
@@ -89,6 +90,34 @@ class Norm(Fact):
     conditions: tuple[Range, ...] = ()
     exceptions: tuple[Range, ...] = ()
     timing: tuple[Range, ...] = ()
+
+
+def joined_actions(norms: tuple[Norm, ...]) -> dict[str, Range]:
+    """Find the local words of separate promises that quote the same opening.
+
+    A later promise may quote every earlier one to include the subject. Keep
+    each verb through its own deadline, stopping at the next verb even when
+    both records quote the full sentence. Overlapping actions, such as two
+    readings of "may, but need not, pay", are not separate promises.
+    """
+    groups: dict[int, list[Norm]] = {}
+    for n in norms:
+        if n.action and n.start <= n.action[0] < n.action[1] <= n.end:
+            groups.setdefault(n.start, []).append(n)
+    local = {}
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        starts = sorted({n.action[0] for n in group if n.action})
+        first_end = min(n.action[1] for n in group if n.action)
+        for n in group:
+            if n.action is None:
+                continue
+            start, end = n.action
+            after = bisect_left(starts, end)
+            if first_end <= start or after < len(starts):
+                local[n.id] = (start, min(n.end, starts[after]) if after < len(starts) else n.end)
+    return local
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
