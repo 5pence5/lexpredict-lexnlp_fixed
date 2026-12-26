@@ -20,6 +20,7 @@ from lexnext.scanning import Scanner
 
 from .dates import DateMention, RecurringMention, find_dates, find_recurring
 from .quantities import COUNT, NTH, RESTATED, Quantity, find_quantities, read_count
+from .stated_time import CLOCK_AFTER, CLOCK_ON, clock_end
 from .trigger import ABBREVIATIONS, ACTIONS, event_at, event_end, trim
 
 type Relation = Literal["after", "before", "notice", "by"]
@@ -41,6 +42,8 @@ class Link:
     """Whether the event's own day counts: "from and including", "beginning on"."""
     bounds: tuple[DateMention, DateMention] | None = None
     """Both written dates of a period such as "12 weeks from 1 April to 24 June"."""
+    clock: tuple[int, int] | None = None
+    """The time of day, including any written time zone, in a fixed deadline."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -652,8 +655,8 @@ _AT_DATE: Final = re.compile(
     r"(?P<minimum>(?:not|no)\s+(?:(?:earlier|sooner)\s+than|before|prior\s+to)|not\s+until|on\s+or\s+after)"
     r"|(?P<maximum>(?:no|not)\s+(?:be\s+)?later\s+than|on\s+or\s+(?:before|prior\s+to)|by)"
     r"|(?P<before>before|prior\s+to|until)"
-    r"|(?P<due>due(?:\s+date|\s+and\s+payable)?|payable)(?:\s+(?:on|is))?(?:\s*:)?"
-    r"|on)\s+(?P<the>the\s+)?\Z",
+    r"|(?P<due>due(?:\s+date|\s+and\s+payable)?|payable)(?:\s+(?:on|is|at))?(?:\s*:)?"
+    rf"|(?P<at>at)|on)\s+(?:{CLOCK_ON})?(?P<the>the\s+)?\Z",
     re.IGNORECASE,
 )
 _DUE_NOW: Final = re.compile(
@@ -710,6 +713,8 @@ def _dated_limit(
 ) -> tuple[int, int, Limit, str] | None:
     """Decide whether the words attach a duty or a restriction to this date."""
     start, end = match.span("cue")
+    if match["at"] and not match["clock"]:
+        return None
     floor = max(_sentence_start(text, start), start - 160)
     before = text[floor:start]
     if before.count('"') % 2 or before.count("“") > before.count("”"):
@@ -760,7 +765,10 @@ def _dated_cues(text: str, dates: list[DateMention], cues: list[CueItem]) -> lis
         match = _AT_DATE.search(text, max(0, mention.start - 80), mention.start)
         if not match:
             continue
+        clock = match.span("clock") if match["clock"] else None
         at = match.start("the") if match["the"] else mention.start
+        if clock:
+            at = clock[0]
         covered.add(at)
         if mention.start < skip_to or not (
             limit := _dated_limit(text, match, found[-1] if found else None)
@@ -770,20 +778,25 @@ def _dated_cues(text: str, dates: list[DateMention], cues: list[CueItem]) -> lis
         # Include any further qualification, such as a clock time or a choice.
         # Start on the final digit so punctuation inside the date cannot cut it.
         stop = mention.end
-        if not (_NEXT_DUTY.match(text, stop) or _AFTER_DATE.match(text, stop)) and (
+        if (suffix := CLOCK_AFTER.match(text, stop)) and (timed := event_at(text, suffix.end())):
+            stop = clock_end(text, timed[1])
+            # Two clock times on the same date must not resolve to just one.
+            clock = (clock[0] if clock else timed[0], stop)
+        elif not (_NEXT_DUTY.match(text, stop) or _AFTER_DATE.match(text, stop)) and (
             event := event_at(text, stop - 1)
         ):
             stop = max(stop, event[1])
         # "By X or by Y" is a choice, not two independent calendar entries.
         following = i + 1
-        while following < len(dates) and _OR_DATE.fullmatch(
-            text, dates[following - 1].end, dates[following].start
+        while following < len(dates) and (
+            _OR_DATE.fullmatch(text, dates[following - 1].end, dates[following].start)
+            or _OR_DATE.fullmatch(text, stop, dates[following].start)
         ):
             skip_to = stop = dates[following].end
             following += 1
             rule = "alternative-date"
         trigger = (at, stop)
-        found.append(CueItem(start, end, Link("by", bound, trigger, rule)))
+        found.append(CueItem(start, end, Link("by", bound, trigger, rule, clock=clock)))
     return [
         cue
         for cue in cues

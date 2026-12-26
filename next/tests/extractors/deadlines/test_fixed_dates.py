@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 
 import pytest
 
@@ -173,3 +173,73 @@ def test_calendar_does_not_require_delivery_during_a_prohibition() -> None:
     data = calendar_file([event], today)
     assert b"DTSTART;VALUE=DATE:20280601" in data
     assert b"SUMMARY:Not before" in data
+
+
+@pytest.mark.parametrize(
+    ("words", "meaning", "instant"),
+    [
+        ("by 5pm on 2028-03-31", "latest", "2028-03-31T17:00:00"),
+        ("no later than 3:17 p.m. on 31 Mar. 2028", "latest", "2028-03-31T15:17:00"),
+        ("at 12:05 am on 31 March 2028", "on", "2028-03-31T00:05:00"),
+        ("on 03/31/2028, at noon GMT", "on", "2028-03-31T12:00:00+00:00"),
+        ("no earlier than 12 pm on 31 March 2028", "earliest", "2028-03-31T12:00:00"),
+        ("by March 31, 2028 at 14:00 UTC-08:00", "latest", "2028-03-31T14:00:00-08:00"),
+        ("by 17:05:45 UTC+05:30 on 31/03/2028", "latest", "2028-03-31T17:05:45+05:30"),
+    ],
+)
+def test_exact_clock_and_zone(words: str, meaning: str, instant: str) -> None:
+    text = f"Buyer must pay {words}."
+    (entry,) = timeline(text)
+    assert text[entry.start : entry.end].rstrip(".") == words.rstrip(".")
+    assert entry.due
+    assert entry.meaning == meaning
+    assert entry.due.date.isoformat() == instant
+    assert entry.certain == (datetime.fromisoformat(instant).tzinfo is not None)
+    result = lexnext.extract(text, locale="en", kinds={"date", "deadline"})
+    (link,) = result.relations
+    assert link.kind == "anchored_to"
+
+
+def test_keep_time_when_rolling_a_non_business_day() -> None:
+    text = "The report is due on 2028-04-01, at 10:00 UTC."
+    (entry,) = timeline(text, roll="next")
+    assert entry.due
+    assert entry.due.date == datetime(2028, 4, 3, 10, tzinfo=UTC)
+
+
+@pytest.mark.parametrize(
+    "time",
+    [
+        "midnight",
+        "5pm ET",
+        "5pm (Pacific Time)",
+        "00:10 p.m.",
+        "5pm UTC+24:00",
+        "11:70",
+        "25:00",
+        "1 pm UTC-03:70",
+        "close of business",
+    ],
+)
+@pytest.mark.parametrize("pattern", ["by {} on 2028-03-31", "by 31 March 2028, at {}"])
+def test_unsupported_or_invalid_clock_never_becomes_an_all_day_limit(
+    time: str, pattern: str
+) -> None:
+    text = f"Buyer shall pay {pattern.format(time)}."
+    (entry,) = timeline(text)
+    assert time in text[entry.start : entry.end]
+    assert entry.due is None
+    assert entry.missing_code == "event_time"
+
+
+@pytest.mark.parametrize("words", ["before 5 pm on 2028-04-01", "before 2028-04-01 at 5 pm"])
+def test_strict_instant_does_not_mean_the_previous_day(words: str) -> None:
+    (entry,) = timeline(f"Buyer must pay {words}.")
+    assert entry.due is None
+    assert entry.missing_code == "event_time"
+
+
+def test_alternative_to_a_clock_is_not_a_second_deadline() -> None:
+    (entry,) = timeline("Buyer must pay by March 31, 2028 at 5 pm UTC-08:00 or by 3 April 2028.")
+    assert entry.due is None
+    assert entry.missing_code == "choice"

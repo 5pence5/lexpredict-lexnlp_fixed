@@ -42,6 +42,7 @@ from .gaps import shorten
 from .lookup import Definitions, GivenEvents, dates_starting, periods_at
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, alternative_end, scan
+from .stated_time import read_clock
 from .term import TermRule, choose_terms, find_terms, term_named
 from .windows import Window, before_period_end, before_roll, event_window, shift_days, whole_months
 
@@ -95,6 +96,7 @@ class TimelineEntry:
 # Matched in order against the text of ``missing``.
 _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("need a datetime", "event_time"),
+    ("time of day", "event_time"),
     ("event time does not exist", "event_time"),
     ("does not name the event", "event_unnamed"),
     ("window", "window"),
@@ -705,6 +707,25 @@ class _Resolver:
             notes = (*notes, f'"{term} day" is not defined, so "{rule.term}" is used')
         return rule.calendar(), notes
 
+    def _at_time(self, start: int, end: int, clock: tuple[int, int]) -> _Days:
+        """Resolve a fixed date and clock together, never dropping a zone."""
+        stated = [d for d in dates_starting(self.found.dates, start, end) if d.end <= end]
+        if len(stated) != 1:
+            return [], _UNKNOWN
+        mention = stated[0]
+        if max(mention.end, clock[1]) < end:
+            return [], _UNKNOWN
+        day = plain_date(mention.value) if mention.value else None
+        if day is None:
+            return [], "the date is incomplete"
+        when = read_clock(self.text[slice(*clock)])
+        if when is None:
+            return [], "check the time of day and its time zone"
+        doubts = _other_reading(mention, self.text)
+        if when.tzinfo is None:
+            doubts = (*doubts, "the time of day has no time zone")
+        return [_Day(datetime.combine(day, when), doubts=doubts)], None
+
     def cue(self, item: CueItem, window: tuple[date, date] | None) -> list[TimelineEntry]:
         if item.link.limit == "prompt" or item.link.trigger is None:
             return []
@@ -719,7 +740,14 @@ class _Resolver:
             window = before_roll(window, roll, calendar)
             if item.link.rule == "before-date":
                 window = shift_days(window, 1)
-        days, reason = self.event_dates(*item.link.trigger, window)
+        if item.link.clock:
+            if item.link.rule == "before-date":
+                return [
+                    replace(blank, missing="the limit is strictly before the stated time of day")
+                ]
+            days, reason = self._at_time(*item.link.trigger, item.link.clock)
+        else:
+            days, reason = self.event_dates(*item.link.trigger, window)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
         used = calendar or get_calendar("WEEKENDS")
@@ -739,6 +767,8 @@ class _Resolver:
                 else:
                     try:
                         moved = roll_date(due, roll, used)
+                        if item.link.clock and isinstance(due, datetime):
+                            moved = datetime.combine(moved, due.timetz())
                     except (ValueError, OverflowError) as error:
                         entries.append(replace(blank, missing=str(error)))
                         continue
