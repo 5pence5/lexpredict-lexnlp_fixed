@@ -30,6 +30,7 @@ FORCES = lx.MODALS | lx.PROMISE_VERBS
 
 _CLOSE_FIELD = re.compile(r"[ \t]*\]")
 _EMPTY_FIELD = re.compile(r"[ \t]*\[[ \t]*\]")
+_OPEN_FIELD = re.compile(r"\[[ \t]*\Z")
 
 NEGATIVES = (
     ("in", "no", "event"), ("under", "no", "circumstances"), ("at", "no", "time"),
@@ -444,4 +445,17 @@ class TextReader:
             last = toks[b - 1].text
             if unicodedata.category(last[-1]) == "Sc" or re.fullmatch("[A-Z]{3}", last):
                 e = empty.end()
-        return Span(s, e, self.text[s:e])
+        return self._quote(s, e)
+
+    def _quote(self, start: int, end: int) -> Span:
+        """Keep the opening bracket of a field that ends inside this quotation."""
+        # The actor in "[Tenant] must pay" stays "Tenant", while the full
+        # quotation starts at the bracket. A choice around the whole duty
+        # has no closing bracket inside the quotation.
+        if (
+            (opening := _OPEN_FIELD.search(self.text, max(0, start - 32), start))
+            and (close := self.text.find("]", start, end)) >= 0
+            and self.text.find("[", start, close) < 0
+        ):
+            start = opening.start()
+        return Span(start, end, self.text[start:end])
