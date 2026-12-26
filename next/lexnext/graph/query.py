@@ -879,14 +879,16 @@ _IS_OWED: Final = re.compile(
     r"|indemnified|compensated)\b|\bprotect",
     re.I,
 )
+_NEGATIVE: Final = r"(?:not|never)\b(?!\s+(?:only|(?:more|less|later|earlier|fewer)\s+than)\b)"
 _NOT_DO: Final = re.compile(
-    r"^\W*(?:what|which)\b[^?]*?\b(?:(?:must|shall|may|can|should|is|are)\s+(?:\S+\s+){0,6}?not\b"
+    r"^\W*(?:what|which|who)\b[^?]*?\b(?:(?:must|shall|may|can|should|is|are|needs?\s+to)\s+"
+    rf"(?:\S+\s+){{0,6}}?{_NEGATIVE}"
     r"|(?:must|ca|should|is|are)n['\u2019]t\b|cannot\b|prohibited|forbidden|barred)",
     re.I,
 )
 _NOT_REQUIRED: Final = re.compile(
-    r"^\W*(?:what|which|who)\b[^?]*?\b(?:need\s+(?:\S+\s+){0,6}?not\b"
-    r"|needn['\u2019]t\b|(?:not\s+|(?:is|are|does|do)n['\u2019]t\s+(?:\S+\s+){0,6}?)"
+    rf"^\W*(?:what|which|who)\b[^?]*?\b(?:need\s+(?:(?!to\b)\S+\s+){{0,6}}?{_NEGATIVE}"
+    r"|needn['\u2019]t\b|(?:(?:not|never)\s+|(?:is|are|does|do)n['\u2019]t\s+(?:\S+\s+){0,6}?)"
     r"(?:(?:be\s+)?(?:required|obliged|obligated)|(?:need|have)\s+to)\b)",
     re.I,
 )
@@ -1079,10 +1081,12 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     A yes/no question like "Can I sell?" can also be answered by a prohibition.
     "What can I do if ...?" can need the other party's duty as well as my rights.
     """
-    if _NOT_REQUIRED.search(rest):
+    # A negative in a condition belongs to the condition, not the command.
+    command = re.split(r"\b(?:if|when|unless|where|because)\b", rest, maxsplit=1, flags=re.I)[0]
+    if _NOT_REQUIRED.search(command):
         return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
-    if _NOT_DO.search(rest):
-        return _MUST_NOT, _BANS.sub(" ", rest)
+    if _NOT_DO.search(command):
+        return _MUST_NOT, _ALLOWED.sub(" ", _BANS.sub(" ", rest))
     if _LIST.search(rest) and _OBLIGATIONS.search(rest) and _PERMISSIONS.search(rest):
         return _MUST | _MAY, _OBLIGATIONS.sub(" ", _PERMISSIONS.sub(" ", rest))
     if _REQUIRED.search(rest) or (_LIST.search(rest) and _OBLIGATIONS.search(rest)):

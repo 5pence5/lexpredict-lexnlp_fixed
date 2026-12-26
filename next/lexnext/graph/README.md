@@ -52,6 +52,7 @@ print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what
 You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
+- “What is Orla never permitted to do?” looks for prohibitions. “What is Orla never required to do?” looks for exemptions. “What is Orla required never to do?” asks about prohibitions again.
 - If two parties share a name or a role, use the full name. A question like “What must Halden pay?” with both Halden One and Halden Two sets `Query.ambiguous_party`. Both `ask` and `find` then return a reason to clarify the name.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
 - `within` includes a deadline equal to the limit. Set `strict_within=True` for “under 30 days”. If a month might fit depending on the calendar, the match says so in `notes`. The same field warns when the words and digits of a deadline disagree. The time filter follows the digits.

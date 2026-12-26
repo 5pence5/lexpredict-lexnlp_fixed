@@ -47,8 +47,20 @@ def graph():
         ("What is Orla barred from doing?", {"sell"}),
         ("What is Orla required not to do?", {"sell"}),
         ("What is Orla not permitted to do?", {"sell"}),
+        ("What is Orla never permitted to do?", {"sell"}),
+        ("What must Orla never do?", {"sell"}),
+        ("What is Orla never allowed to do?", {"sell"}),
+        ("What is Orla never entitled to do?", {"sell"}),
+        ("What is Orla required never to do?", {"sell"}),
+        ("What may Orla never do?", {"sell"}),
+        ("Who is never permitted to sell the goods?", {"sell"}),
         ("Can Orla sell the goods?", {"sell"}),
         ("What is Orla not required to do?", {"sign"}),
+        ("What is Orla never required to do?", {"sign"}),
+        ("What is Orla never obligated to do?", {"sign"}),
+        ("What does Orla never have to do?", {"sign"}),
+        ("What does Orla never need to do?", {"sign"}),
+        ("What need Orla never do?", {"sign"}),
         ("What doesn't Orla have to do?", {"sign"}),
         ("What is Orla not obliged to do?", {"sign"}),
         ("What need Orla not do?", {"sign"}),
@@ -65,6 +77,34 @@ def test_ordinary_subjects_survive(graph):
     query = read_question(graph, "What must Orla do to obtain permission?")
     assert query.kinds == {"obligation"}
     assert content("permission") <= query.topic
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "when Pike never pays",
+        "unless Pike is never required to deliver",
+        "when Pike is not allowed to sell",
+        "not later than 1 May",
+        "not more than twice a year",
+        "not only for the goods but also for the services",
+    ],
+)
+def test_a_negative_outside_the_command_does_not_turn_it_into_a_ban(graph, tail):
+    query = read_question(graph, f"What must Orla do {tail}?")
+    assert query.kinds == {"obligation"}
+    assert query.party == "o"
+
+
+def test_the_question_keeps_both_the_ban_and_the_time_limit(graph):
+    query = read_question(graph, "What must Orla never do not later than 30 days?")
+    assert query.kinds == {"prohibition"}
+    assert query.within is not None
+    assert query.within.value == 30
+    assert not query.topic
+    direct = read_question(graph, "What must Orla do not later than 30 days?")
+    assert direct.kinds == {"obligation"}
+    assert direct.within == query.within
 
 
 @pytest.fixture(scope="module")
