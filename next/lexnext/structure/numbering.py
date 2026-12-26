@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise, zip_longest
 from typing import Literal
 
+from .counts import DECIMAL, looks_dated, starts_count
 from .labels import number, readings, repeats_a_word
 from .mentions import NOT_IDS, Mention
 
@@ -60,13 +61,10 @@ _PART = re.compile(
 _NAMED = re.compile(
     r"(?<![\w-])(?:(?P<word>ARTICLE|Article|SECTION|Section|CLAUSE|Clause)[ \t\xa0]+"
     r"|(?P<sign>§)[ \t\xa0]*(?=\d))"
-    r"(?P<id>\d{1,3}(?:\.\d{1,3})*|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)"
+    r"(?P<id>\d{1,4}(?:\.\d{1,4})*|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)"
     r"|(?i:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))"
     r"(?:\.(?=[A-Z][a-z]{2})|[.:]?(?![\w(]))"  # also "Section 4.Transfer"
-)
-_DECIMAL = re.compile(
-    r"(?<![\w.,$£€/:#+-])(?P<id>\d{1,3}(?:\.\d{1,3}){0,5})(?P<dot>\.?)(?P<close>\)?)(?:(?<=[.\d])(?<!(?<!\.)[\s(]\d)(?<!(?<!\.)[\s(]\d\d)(?=[A-Z][A-Za-z]{2})|(?![\w%/,:-]|\.\d))"
 )
 _BRACKET = re.compile(
     r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
@@ -376,12 +374,14 @@ class _Collector:
         named = {m.end for m in self.marks if m.kind in {"article", "decimal"}} | {
             m.end - 1 for m in self.marks
         }
-        for m in _DECIMAL.finditer(text):
+        for m in DECIMAL.finditer(text):
             if self._cited(m.start()) or m.end() in named or m.end("id") in named:
                 continue
             line = _line_start(text, m.start())
             weak = False
             value = number(m["id"]) or (0,)
+            if value[0] >= 1000 and not line:
+                continue
             if len(value) > 1 and m["close"] and not (line and _blank_line(text, m.start())):
                 continue
             if line and len(value) == 2 and _RATIO.match(text, m.end()):
@@ -394,12 +394,9 @@ class _Collector:
                     continue
                 weak = strength == "weak"
             elif len(value) == 1 and not (m["dot"] or m["close"]):
-                if (
-                    not re.match(
-                        r"[ \t\xa0]+(?!ARTICLE|SECTION|EXHIBIT|SCHEDULE|ANNEX)[A-Z\"“(\[]",
-                        text[m.end() : m.end() + 40],
-                    )
-                    or value[0] > 60
+                if not re.match(
+                    r"[ \t\xa0]+(?!ARTICLE|SECTION|EXHIBIT|SCHEDULE|ANNEX)[A-Z\"“(\[]",
+                    text[m.end() : m.end() + 40],
                 ):
                     continue
             elif (
@@ -624,6 +621,14 @@ class _Builder:
             elif mark.kind == "article":
                 self._article(mark)
             elif mark.kind == "decimal":
+                if (
+                    not mark.word
+                    and looks_dated(mark.number)
+                    and not any(
+                        _succeeds(run.number, mark.number) for run in self.stack if run.number
+                    )
+                ):
+                    continue
                 before = self.stack[-1]
                 self._decimal(i, mark)
                 if self.stack[-1] is before:
@@ -733,7 +738,7 @@ class _Builder:
             and not mark.weak
             and runs
             and _is_title_like(self.text, mark.end)
-            and (len(n) > 1 or mark.loud or mark.text.endswith("."))
+            and (len(n) > 1 or mark.loud or mark.text.endswith(".") or mark.word)
         ):
             twin = next((x for x in reversed(runs) if x.number == n), None)
             if twin is not None and mark.start - twin.mark.start < 8000:
@@ -761,8 +766,12 @@ class _Builder:
             not runs
             and article is None
             and mark.line
-            and (mark.word or self._follows(i, (*n[:-1], n[-1] + 1)))
-            and n[0] <= 40
+            and starts_count(
+                n,
+                mark.text,
+                named=bool(mark.word),
+                followed=self._follows(i, (*n[:-1], n[-1] + 1)),
+            )
         ):
             self._push(
                 # Not inside the last lettered item, such as "(2)" in the list of parties.
@@ -810,14 +819,13 @@ class _Builder:
 
     def _titles_a_count(self, i: int, mark: _Mark) -> bool:
         """Whether this is a title such as "2 Security" with 2.1 as the next number."""
-        after = next((m for m in self.marks[i + 1 :] if m.kind == "decimal" and m.line), None)
-        return (
-            mark.line
-            and after is not None
-            and after.number == (*mark.number, 1)
-            and _blank_line(self.text, mark.start)
-            and _is_title_like(self.text, mark.end)
-        )
+        if not mark.line or not _blank_line(self.text, mark.start):
+            return False
+        for k in range(i + 1, len(self.marks)):
+            after = self.marks[k]
+            if after.kind == "decimal" and after.line:
+                return after.number == (*mark.number, 1) and _is_title_like(self.text, mark.end)
+        return False
 
     def _opens_paragraph(self, mark: _Mark) -> bool:
         """Whether a blank line stands before the number and prose, or the title of "5.0", after."""
@@ -887,7 +895,9 @@ class _Builder:
             min(len(old), len(new)),
         )
         if depth == len(old):
-            return len(new) == len(old) + 1 and new[-1] <= 3
+            return len(new) == len(old) + 1 and (
+                new[-1] <= 3 or (mark.line and self._follows(i, (*new[:-1], new[-1] + 1)))
+            )
         jump = new[depth] - old[depth]
         if not 1 <= jump <= 4 or len(new) > depth + 2:
             return False

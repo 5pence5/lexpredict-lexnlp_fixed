@@ -86,7 +86,7 @@ class TermsExtractor:
 
     spec = ExtractorSpec(
         id="terms.contract",
-        version="1.1.0",
+        version="1.2.0",
         kinds=frozenset({CLAUSE, DEFINITION, USE, REFERENCE, FINDING}),
         locales=frozenset({"en"}),
         relations=frozenset({PART_OF, REFERS_TO, POINTS_TO}),

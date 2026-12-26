@@ -1604,13 +1604,29 @@ def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
 
 def _attachments(report: _Report, outline: Outline, references: Sequence[Reference]) -> None:
     missing: dict[str, list[Reference]] = defaultdict(list)
+    self_names: dict[str, set[str]] = defaultdict(set)
     cited: set[str] = set()
     for r in references:
         cited.update(r.targets)
         if r.keyword in ATTACHMENTS and r.scope == "internal" and r.status in {"missing", "listed"}:
             missing[r.label].append(r)
+            if r.this:
+                self_names[r.keyword].add(r.label)
     for label, group in missing.items():
         first = group[0]
+        if (
+            len(group) > 1
+            and self_names[first.keyword] == {label}
+            and all(
+                r.this
+                and r.status == "missing"
+                and outline.container(outline.by_id.get(r.clause or "")) is None
+                for r in group
+            )
+        ):
+            # A stand-alone schedule can repeatedly call itself "this Schedule 5.1"
+            # without printing a title. Leave the targets open, as for a single file.
+            continue
         report.add(
             "missing_attachment",
             "warning",
