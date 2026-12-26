@@ -15,6 +15,7 @@ _HEADINGS = lx.word_set(
     "responsibilities duties requirements obligations restrictions terms conditions rules "
     "provisions arrangements"
 )
+_EMBEDDED = lx.word_set("which who whom if unless whether when where whenever while until")
 
 
 class SubjectReader(TextReader):
@@ -365,6 +366,8 @@ class SubjectReader(TextReader):
                     and self._starts_np(k + 1)
                     and self.people.full_phrase(k + 1, e) == e
                 ):
+                    if toks[k].low == "and" and self._embedded_pair(lo, k):
+                        return None
                     return Subject(k + 1, e, k, True, self._neg(k + 1))
         if prev is None and self._has_finite(start, e):
             for k in range(e - 1, start, -1):
@@ -450,6 +453,25 @@ class SubjectReader(TextReader):
         ):
             return Subject(best, e, best - 1, True, self._neg(best))
         return Subject(start, e, clause, self._is_person(start, e), self._neg(start))
+
+    def _embedded_pair(self, lo: int, join: int) -> bool:
+        """In "if Pike and Orla can agree", Orla has no separate permission."""
+        for cue in range(join - 2, max(lo - 1, join - 14), -1):
+            if self._low(cue) not in _EMBEDDED:
+                continue
+            if self._low(cue) == "which" and self._low(cue - 1) in ("during", "within"):
+                return False  # "five days during which ... may respond"
+            start = cue + 1
+            if (
+                self._low(cue) == "whether"
+                and self._low(start) == "or"
+                and self._low(start + 1) == "not"
+            ):
+                start += 2
+            return start < join and (
+                self.people.full_phrase(start, join) == join or self._name_like(start, join)
+            )
+        return False
 
     def _has_finite(self, a: int, b: int) -> bool:
         return any(
