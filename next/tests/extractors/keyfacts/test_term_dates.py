@@ -24,7 +24,8 @@ def test_notice_keeps_the_excluded_ends_of_a_single_duration_range() -> None:
     times = Times([], [], windows=[window])
     notice = read_notice(text, 0, len(text), times, own=True)
     assert notice
-    assert notice.strict and notice.maximum_strict
+    assert notice.strict
+    assert notice.maximum_strict
     attrs = notice.attributes(DateValue(2028, 12, 31), automatic=True)
     assert attrs["first_day"] == "2028-10-03"
     assert attrs["last_day"] == "2028-11-30"
