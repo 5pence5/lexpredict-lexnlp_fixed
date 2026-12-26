@@ -588,8 +588,7 @@ class _Reader:
             if last and last.per and last.cap is None and amount.kind == "cap" and amount.value:
                 between = self.text[last.end : amount.start]
                 if _THEN_CAP.fullmatch(between):
-                    unit: Any = "currency" if amount.currency else "percent"
-                    out[-1] = replace(last, end=amount.end, cap=amount.value, cap_unit=unit)
+                    out[-1] = _capped(last, amount)
                     continue
             out.append(amount)
         yield from out
@@ -606,10 +605,11 @@ class _Reader:
         name = type(formula).__name__
         branches = getattr(formula, "items", ()) if name in {"Max", "Min"} else ()
         sums = [_read_sum(b) for b in branches]
-        if name == "Min" and len(sums) == 2 and sums[0].per and sums[1].value is not None:
-            unit: Any = "currency" if sums[1].currency else "percent"
-            yield self.amount(item, sums[0], limit, cap=sums[1].value, cap_unit=unit)
-            return
+        if name == "Min" and len(sums) == 2:
+            rate, cap = sums if sums[0].rate else reversed(sums)
+            if rate.rate and not cap.rate and cap.value is not None:
+                yield _capped(self.amount(item, rate, limit), self.amount(item, cap, "cap"))
+                return
         if branches:
             # "The greater of X and Y": each is stated, and each may be what applies.
             figures = [f for f in self.result.within(item.start, item.end) if f.kind in _FIGURES]
@@ -629,7 +629,7 @@ class _Reader:
                 return
         yield self.amount(item, _Sum() if branches else _read_sum(formula), limit)
 
-    def amount(self, item: Found, said: _Sum, limit: AmountKind | None, **cap: Any) -> Amount:
+    def amount(self, item: Found, said: _Sum, limit: AmountKind | None) -> Amount:
         kind: AmountKind = "fixed" if said.currency else "percent"
         if said.value is None:
             kind = "formula"
@@ -645,7 +645,6 @@ class _Reader:
             currency=said.currency,
             per=said.per,
             base=base,
-            **cap,
         )
 
     def bare(self, item: Found) -> Amount | None:
@@ -686,8 +685,21 @@ def _touches(place: Range, others: list[Range]) -> bool:
     return any(s < place[1] and place[0] < e for s, e in others)
 
 
+def _capped(rate: Amount, cap: Amount) -> Amount:
+    return replace(
+        rate,
+        end=max(rate.end, cap.end),
+        cap=cap.value,
+        cap_unit="currency" if cap.currency else "percent",
+        cap_currency=cap.currency,
+        cap_base=cap.base,
+    )
+
+
 def _number(value: Decimal) -> str:
-    return f"{value.normalize():f}"
+    # Decimal.normalize() first rounds to the caller's precision.
+    written = format(value, "f")
+    return written.rstrip("0").rstrip(".") if "." in written else written
 
 
 def _figure(value: object) -> tuple[str | None, str | None]:
@@ -734,12 +746,13 @@ def _read_sum(formula: object) -> _Sum:
     if kind == "Const":
         quantity = getattr(formula, "quantity", None)
         number = getattr(quantity, "value", None)
-        if not isinstance(number, Decimal):
+        if not isinstance(number, Decimal) or not number.is_finite():
             return _Sum()
         currency = getattr(quantity, "currency", None)
         percent = getattr(quantity, "form", "") in {"percent", "bps"}
         if percent:
-            number = number.scaleb(2)
+            sign, digits, exponent = number.as_tuple()
+            number = Decimal((sign, digits, cast("int", exponent) + 2))
         if not percent and not currency:
             return _Sum()
         each = getattr(quantity, "per", None)

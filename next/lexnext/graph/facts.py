@@ -114,6 +114,8 @@ class Amount(Fact):
     base: Range | None = None  # what a percentage is of
     cap: str | None = None  # the most a rate can reach
     cap_unit: Literal["percent", "currency"] | None = None
+    cap_currency: str | None = None  # the cap may name a different currency
+    cap_base: Range | None = None  # what the cap percentage is of
 
 
 _TYPES: dict[str, type[Fact]] = {
@@ -125,7 +127,7 @@ _TYPES: dict[str, type[Fact]] = {
     "deadlines": Deadline,
     "amounts": Amount,
 }
-_RANGE_FIELDS = {"bearer", "action", "trigger", "base"}
+_RANGE_FIELDS = {"bearer", "action", "trigger", "base", "cap_base"}
 _RANGE_LIST_FIELDS = {"mentions", "uses", "counterparties", "conditions", "exceptions", "timing"}
 
 

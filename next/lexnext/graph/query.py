@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
-from decimal import Decimal, InvalidOperation
+from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
 from typing import Final
@@ -1196,24 +1196,58 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str]) -> 
 # -- what a delay comes to -------------------------------------------------------
 
 
+def _same_base(graph: ContractGraph, amount: Node) -> bool:
+    """Check whether a single input can stand for both percentages in the printed formula."""
+    rate, cap = amount.attrs.get("base"), amount.attrs.get("cap_base")
+    if not rate or not cap or rate == cap:
+        return True
+    if not amount.spans:
+        return False
+    text = graph.documents[amount.spans[0].doc]
+
+    def name(place: tuple[int, int]) -> str:
+        return " ".join(text[slice(*place)].casefold().split()).removeprefix("the ")
+
+    return name(rate) == name(cap)
+
+
+def _charge(value: Decimal, periods: int, base: Decimal | None) -> Decimal:
+    """Compute a product with room for every digit regardless of the caller's precision."""
+    count = Decimal(periods)
+    precision = len(value.as_tuple().digits) + len(count.as_tuple().digits)
+    if base is not None:
+        precision += len(base.as_tuple().digits)
+    context = Context(prec=precision, Emax=MAX_EMAX, Emin=MIN_EMIN)
+    context.traps[Inexact] = True
+    total = context.multiply(value, count)
+    return total if base is None else context.multiply(total, base).scaleb(-2, context)
+
+
 def cost_of_delay(
     graph: ContractGraph, amount_id: str, units_late: int, base: Decimal | None = None
 ) -> Decimal | None:
     """Return what an amount comes to after a delay, or ``None`` if the text does not settle it.
 
     ``units_late`` counts the unit the contract uses ("for each day", "per week"). A
-    percentage needs ``base``, the sum it is a percentage of. No rounding, no compounding.
+    percentage needs ``base``, the sum it is a percentage of, in the currency of
+    any monetary rate or cap. Two different currencies or two different named
+    bases require further information. No rounding, no compounding.
     """
-    attrs = graph.node(amount_id).attrs
+    amount = graph.node(amount_id)
+    attrs = amount.attrs
     if units_late < 0:
         raise ValueError("units_late must not be negative")
     try:
         value = Decimal(str(attrs["value"]))
         cap = Decimal(str(attrs["cap"])) if "cap" in attrs else None
-    except (KeyError, InvalidOperation):
+    except (KeyError, DecimalException):
         return None
-    kind, per, money = attrs.get("kind"), attrs.get("per"), "currency" in attrs
-    if not value.is_finite() or not (cap is None or cap.is_finite()):
+    kind, per, money = attrs.get("kind"), attrs.get("per"), attrs.get("currency")
+    if (
+        amount.kind != "amount"
+        or not value.is_finite()
+        or (cap is not None and not cap.is_finite())
+    ):
         return None
     if kind not in {"fixed", "rate", "percent"} or (kind == "rate" and not per):
         return None
@@ -1221,15 +1255,27 @@ def cost_of_delay(
         return None  # a sum in no known currency
     if units_late == 0:
         return Decimal(0)
-    total = value * (units_late if per else 1)
-    if kind == "percent" or not money:
+    percentage = kind == "percent" or not money
+    cap_unit = attrs.get("cap_unit")
+    if cap is not None:
+        if cap_unit not in {"currency", "percent"}:
+            return None
+        if money and (currency := attrs.get("cap_currency")) and currency != money:
+            return None
+        if percentage and cap_unit == "percent" and not _same_base(graph, amount):
+            return None
+    if percentage or (cap is not None and cap_unit == "percent"):
         if base is None:
             return None
-        total = total * base / 100
-    if cap is None:
-        return total
-    if attrs.get("cap_unit") == "currency":
+        base = Decimal(base)
+        if not base.is_finite():
+            return None
+    try:
+        total = _charge(value, units_late if per else 1, base if percentage else None)
+        if cap is None:
+            return total
+        if cap_unit == "percent":
+            cap = _charge(cap, 1, base)
         return min(total, cap)
-    if attrs.get("cap_unit") == "percent" and base is not None:
-        return min(total, cap * base / 100)
-    return None
+    except DecimalException:
+        return None
