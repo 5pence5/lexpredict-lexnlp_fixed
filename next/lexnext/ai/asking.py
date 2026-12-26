@@ -776,8 +776,8 @@ class Asker:
         """Have the answer written again from the chosen sentences alone.
 
         A small model that reads several pages finds the right sentences and then drops a
-        condition or an item of them. It rarely does when it sees nothing else. Returns what
-        rests on the sentences of the first answer, and the rest.
+        condition or an item of them, so here it sees nothing else. Returns what rests on the
+        sentences of the first answer, and the rest.
         """
         before = tuple(found), tuple(more)
         every = (*found, *more)
