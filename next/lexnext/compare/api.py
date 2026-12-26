@@ -30,11 +30,11 @@ from lexnext.compare.rephrase import rephrased
 from lexnext.compare.strikes import strikes
 from lexnext.compare.structure import Unit, roman, split
 from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
-from lexnext.compare.tidy import tidied, version_date
+from lexnext.compare.tidy import item_number, tidied, version_date
 from lexnext.compare.tokens import Token, Tokenizer, term_key
 
 _MAY_BE_FORM = CATCH_ALL | {
-    "clause.unmatched", "duty.sentence", "definition.words", "value.one_sided", "value.number",
+    "clause.unmatched", "duty.sentence", "definition.words",
     "law.place", "condition.words", "party.swapped", "reference.only",
 }  # fmt: skip
 _LABELLED = re.compile(r"[^:\n]{2,40}(?::| [-\u2013\u2014])\s+\S")
@@ -51,7 +51,7 @@ _TIDY = {
     "tidy.version": "Only the date of this version",
     "tidy.number": "Only the number of a clause",
 }
-_NUMBERED = re.compile(r"(?i)\W*(?:(?:article|section|clause)\s+)?\d")
+_NUMBERED = re.compile(r"(?i)\s*(?:(?:article|section|clause)\s+)?\(?\d+(?:\.\d+)*[.)]?\s*")
 _LETTERS = re.compile(r"[\W_]+")
 _FOLLOWS = 8
 _LINE = 100
@@ -692,7 +692,10 @@ class _Comparer:
 
     def _drop_unmoved(self) -> None:
         """Take out words that only seem to have changed clause because a line broke elsewhere."""
-        hunks = [h for group, _, _ in self.differences for h in group]
+        # A sequence of price changes from 20, 30, 40 to 10, 20, 30 can look
+        # like the deletion of 40 and insertion of 10 in one long text.
+        # Keep direct replacements in the clauses that have already matched.
+        hunks = [h for group, _, _ in self.differences for h in group if not _replaced_values(h)]
         hunks += [r.hunk for r in self.residues]
         lost = {t.start for h in hunks for t in h.before}
         gained = {t.start for h in hunks for t in h.after}
@@ -902,9 +905,14 @@ class _Comparer:
                 rule = "reference.same_text"
             if not c.substantive:
                 continue
-            if c.kind == "date" and at_old is not None and at_new is not None:
-                if version_date(self.old_text, at_old) and version_date(self.new_text, at_new):
+            if c.kind == "date" and c.old and c.new:
+                if version_date(self.old_text, c.old) and version_date(self.new_text, c.new):
                     rule = "tidy.version"
+            elif c.kind == "number" and c.rule in {"value.number", "value.one_sided"}:
+                if (not c.old or item_number(self.old_text, c.old)) and (
+                    not c.new or item_number(self.new_text, c.new)
+                ):
+                    rule = "tidy.form"
             elif c.rule in _MAY_BE_FORM:
                 rule = tidied(c.old_text, c.new_text, self.old_text, self.new_text, at_old, at_new)
                 rule = rule or self._only_a_number(c)
@@ -925,7 +933,7 @@ class _Comparer:
         passage = change.old_text or change.new_text
         if (change.old_text and change.new_text) or len(passage) > 40:
             return None
-        if not _NUMBERED.match(passage):
+        if not _NUMBERED.fullmatch(passage):
             return None
         here = self.old_text if change.old else self.new_text
         span = change.old or change.new
@@ -1286,6 +1294,19 @@ class _Comparer:
         if term is None or term.lower() in self.parties or term.lower() == "agreement":
             return None
         return term
+
+
+def _replaced_values(hunk: Hunk) -> bool:
+    """Return whether one set of figures replaced another in place."""
+    a, b = hunk.before, hunk.after
+    return (
+        len(a) == len(b)
+        and any(t.value is not None for t in a)
+        and all(
+            x.key == y.key or (x.value is not None and y.value is not None)
+            for x, y in zip(a, b, strict=True)
+        )
+    )
 
 
 def _whole(unit: Unit, matched: Mapping[int, int]) -> bool:
