@@ -29,6 +29,7 @@ from . import (
     price_tables,
     requirements,
     service_levels,
+    submissions,
 )
 from .any_breach import (
     MAY_BREACH,
@@ -1059,6 +1060,31 @@ class _Builder:
                         duty, remedy, "clause", kind, case.event, 0.85, title, case.grant, where
                     )
 
+    def link_invoice_rejection(self, remedy: _Duty) -> bool:
+        """Keep a refusal tied to the specified sender, invoice form and supporting document."""
+        case = submissions.rejection(self.text, remedy.norm)
+        if not case:
+            return False
+        sender = self.parties.lookup(self.says(case.sender))
+        holder = self.parties.lookup(self.says(case.holder))
+        if not sender or not holder or holder == sender or remedy.who.parties != (holder,):
+            return True
+        for duty in self.able_to_fail(remedy, case.fault, Who((sender,), "named", 0.9)):
+            if duty.who.parties != (sender,) or duty.who.rule != "named":
+                continue
+            if required := case.requires(self.text, duty.norm, holder, self.parties):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "invoice_rejection",
+                    case.fault,
+                    0.9,
+                    case.sender,
+                    *required,
+                )
+        return True
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -1075,7 +1101,7 @@ class _Builder:
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
-            if duty.norm.id in standards or self.excuses(duty):
+            if duty.norm.id in standards or self.excuses(duty) or self.link_invoice_rejection(duty):
                 continue
             if breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
