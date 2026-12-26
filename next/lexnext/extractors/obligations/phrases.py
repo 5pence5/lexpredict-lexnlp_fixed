@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from . import lexicon as lx
+from .times import LENGTHS, NUMBERS, UNITS, recurrence
 from .tokens import Token
 
 WHOLE = frozenset(("without consent", "without approval"))
@@ -37,23 +38,22 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         event | in such case | in such cases | but only to the extent
     """,
     "timing": """
-        within | no later than | not later than | by no later than | on or before | on or
-        prior to | prior to | before | at least | not less than | no less than | after |
+        within | no later than | not later than | by no later than | by not later than |
+        no earlier than | not earlier than | no sooner than | not sooner than |
+        on or before | on or prior to | prior to | before | at least | not less than |
+        no less than | no more than | not more than | no fewer than | not fewer than | after |
         during | until | through | for a period | for the period | for the term | for the
-        duration | for the remainder | throughout | at all times | at any time | at any and
-        all | at any reasonable time | from time to time | at such time | at the time | at
-        the end | at the beginning | promptly | immediately | forthwith | as soon as |
-        without delay | without undue delay | thereafter | annually | monthly | quarterly |
-        weekly | daily | periodically | on a timely basis | at the close | at the times | at
-        reasonable times | at all reasonable times | for the same | each year | each month |
-        each quarter | every | once per | once a | once every | on a monthly basis | on a
-        quarterly basis | on an annual basis | on a weekly basis | on a regular basis | per
-        annum | per year | upon expiration | concurrently with | simultaneously with | in
-        advance | following | from and after | effective | on the date | on the first | on
-        the last | on the effective | as of | in advance of | for each calendar | for each
-        year | for each month | while | for at least | for not less than | for a minimum |
-        beginning on | commencing on | starting on | during normal | in perpetuity | for a
-        term
+        duration | for the remainder | throughout | at all times | at any time | at any one time |
+        at one time | at any and all | at any reasonable time | from time to time |
+        at such time | at the time | at the end | at the beginning | promptly |
+        immediately | forthwith | as soon as |
+        without delay | without undue delay | thereafter | periodically | at once | at the close |
+        at the times | at reasonable times | at all reasonable times | for the same |
+        upon expiration | concurrently with | simultaneously with | in advance |
+        following | from and after | effective | on the date | on the first | on the last |
+        on the effective | as of | in advance of | while | for at least | for not less than |
+        for a minimum | beginning on | commencing on | starting on | during normal |
+        in perpetuity | for a term
     """,
     "override": """
         notwithstanding | for the avoidance of doubt | without limiting | without limitation
@@ -73,13 +73,9 @@ for _v in _TABLE.values():
 
 # These are complete on their own and never take the words after them.
 CLOSED = {
-    "promptly", "immediately", "forthwith", "annually", "monthly", "quarterly", "weekly",
-    "daily", "thereafter",
+    "promptly", "immediately", "forthwith", "recurrence", "periodically", "thereafter",
     "from time to time", "at all times", "at any time", "in advance", "without delay",
-    "without undue delay", "each year", "each month", "each quarter", "per annum", "per year",
-    "in perpetuity",
-    "on a monthly basis", "on a quarterly basis", "on an annual basis", "on a weekly basis",
-    "on a regular basis",
+    "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
 STARTS_TAIL = frozenset(
@@ -88,70 +84,6 @@ STARTS_TAIL = frozenset(
         "so long as", "as long as", "for so long as", "unless and until", "except",
     ]
 )  # fmt: skip
-_NUMBERS = frozenset(
-    [
-        "one",
-        "two",
-        "three",
-        "four",
-        "five",
-        "six",
-        "seven",
-        "eight",
-        "nine",
-        "ten",
-        "twelve",
-        "fifteen",
-        "twenty",
-        "thirty",
-        "sixty",
-        "ninety",
-    ]
-)
-_CONTINUES = frozenset(
-    [
-        "upon",
-        "after",
-        "following",
-        "before",
-        "during",
-        "when",
-        "if",
-        "that",
-        "and",
-        "in",
-        "on",
-        "as",
-        "but",
-        "from",
-        "prior",
-        "of",
-        "thereafter",
-    ]
-)
-_UNITS = frozenset(
-    [
-        "day",
-        "days",
-        "month",
-        "months",
-        "year",
-        "years",
-        "week",
-        "weeks",
-        "hour",
-        "hours",
-        "minutes",
-        "term",
-        "period",
-        "quarter",
-        "quarters",
-        "date",
-        "basis",
-    ]
-)
-
-
 _FINITE = (
     lx.BE_FORMS
     | lx.MODALS
@@ -169,19 +101,63 @@ class Phrase:
     cue: str
 
 
+def _date_at(toks: list[Token], j: int, b: int) -> bool:
+    """Distinguish 'by May 1' and 'by the Closing Date' from 'by the Buyer'."""
+    if j >= b:
+        return False
+    first = toks[j].low
+    if first in lx.MONTHS:
+        return j + 1 < b and toks[j + 1].low.isdigit()
+    if first.isdigit() and j + 1 < b:
+        if toks[j + 1].low in lx.MONTHS:
+            return True
+        return (
+            j + 4 < b
+            and toks[j + 1].low in ("/", "-")
+            and toks[j + 1].low == toks[j + 3].low
+            and toks[j + 2].low.isdigit()
+            and toks[j + 4].low.isdigit()
+            and 4 in (len(first), len(toks[j + 4].low))
+        )
+    j += first == "the"
+    for k in range(j, min(j + 4, b)):
+        if toks[k].low in ("date", "deadline"):
+            return True
+        if not toks[k].cap and toks[k].low not in ("due", "closing", "expiry", "expiration"):
+            return False
+    return False
+
+
+def _time_amount(toks: list[Token], j: int, b: int) -> bool:
+    """Check for a length of time, excluding amounts such as '$500 per month'."""
+    for k in range(j, min(b, j + 9)):
+        w = toks[k].low.rstrip("'\u2019")
+        if w in ("per", "each", "every", "on", "in", "after", "before", "within", "for"):
+            break
+        if w in LENGTHS:
+            return True
+        if w == "second" and k > j and toks[k - 1].low in ("1", "one"):
+            return True
+        if not toks[k].word and w not in ("(", ")", "-"):
+            break
+    return False
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
+    low = toks[i].low
+    if end := recurrence(toks, i, b):
+        return "recurrence", "timing", end
     for ws, kind in _TABLE.get(toks[i].low, ()):
         j = i + len(ws)
         if j <= b and all(toks[i + k].low == ws[k] for k in range(len(ws))):
             cue = " ".join(ws)
             return (cue, kind, j) if _really(toks, i, j, b, cue) else None
-    low = toks[i].low
+    if low == "by" and _date_at(toks, i + 1, b):
+        return "by", "timing", i + 1
     if (
-        low == "for"
-        and i + 1 < b
-        and (toks[i + 1].text[0].isdigit() or toks[i + 1].low in _NUMBERS)
-    ) and any(t.low in _UNITS for t in toks[i + 1 : min(b, i + 7)]):
+        low == "for" and i + 1 < b and (toks[i + 1].text[0].isdigit() or toks[i + 1].low in NUMBERS)
+    ) and _time_amount(toks, i + 1, b):
         return "for a time", "timing", i + 1
     if low == "at" and any(
         t.low in ("request", "discretion")
@@ -211,15 +187,15 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
     nxt = toks[j].low if j < b else ""
     match cue:
         case "throughout":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 4)])
+            return any(t.low in UNITS for t in toks[j : min(b, j + 4)])
         case "in advance":
             return nxt != "of"
         case "within":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 10)])
+            return any(t.low in UNITS for t in toks[j : min(b, j + 10)]) or _time_amount(toks, j, b)
         case "through" | "before" | "following" | "after" | "by":
             if cue == "through":
                 return any(
-                    t.low in _UNITS or (t.text.isdigit() and len(t.text) == 4)
+                    t.low in UNITS or (t.text.isdigit() and len(t.text) == 4)
                     for t in toks[j : min(b, j + 6)]
                 )
             if cue == "following":
@@ -228,18 +204,21 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                     "account",
                     "terms",
                 )
-            return prev not in (
-                "day",
-                "days",
-                "months",
-                "years",
-                "hours",
-                "period",
-                "immediately",
-                "or",
-            )
-        case "at least" | "not less than" | "no less than":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 6)])
+            if prev in LENGTHS:
+                return i >= 2 and toks[i - 2].low in ("each", "every")
+            return prev not in ("period", "immediately", "or")
+        case "at least":
+            # "give at least 30 days' notice" keeps the object of "give".
+            return _time_amount(toks, j, b) and any(t.low in UNITS for t in toks[j : min(b, j + 9)])
+        case (
+            "not less than"
+            | "no less than"
+            | "no more than"
+            | "not more than"
+            | "no fewer than"
+            | "not fewer than"
+        ):
+            return _time_amount(toks, j, b)
         case "if":
             return nxt not in ("any", ",", ")") or (
                 nxt == "any" and j + 1 < b and toks[j + 1].text not in ",.;)"
@@ -264,10 +243,6 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                 "binding", "served", "depending", "dependent", "effect", "relying", "expand",
                 "improve", "infringe", "infringes", "call",
             )  # fmt: skip
-        case "each month" | "each quarter" | "each year" if prev == "of":
-            return False
-        case "every" | "each year":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 4)])
         case "effective":
             return nxt in ("as", "upon", "on")
         case "except":
@@ -281,8 +256,6 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "from time to time" | "at any time":  # "as may be amended from time to time"
             near = {t.low for t in toks[max(0, i - 6) : i]}
             return not (near & lx.MODALS and near & {"as", "which", "that", "other"})
-        case "daily" | "weekly" | "monthly" | "quarterly":
-            return nxt in ("", ",", ".", ";", "and", "for", "in", "on", "to")
     return True
 
 
@@ -315,6 +288,8 @@ def _about_time(toks: list[Token], j: int, b: int) -> bool:
 
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
+        if cue == "recurrence" and j < b and toks[j].low in ("from", "of"):
+            return _end(toks, j + 1, b, "after", "timing", front)
         if (
             j < b
             and toks[j].low in ("upon", "after", "following")
@@ -340,11 +315,13 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
+        if cue == "by" and t.low == "by" and k > j:
+            return k  # "paid by 1 May 2026 by the Buyer"
         if (
             k > j + 1
             and not finite
             and t.low in ("a", "an", "all", "any", "the")
-            and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | _UNITS)
+            and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
         ):
             return k  # "return, upon termination of this Agreement all copies"
         if t.low == "and" and kind == "timing" and k + 1 < b and cue_at(toks, k + 1, b):

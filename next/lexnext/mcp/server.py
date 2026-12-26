@@ -252,6 +252,7 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
 
         Every filter narrows the answer, so start with one or two. "follows" is stated in the
         contract; "may_follow" holds passages to read, which are often not about that duty.
+        For joined promises, read "matched_action" with the full quote and its conditions.
         """
         return tools.find_duties(
             contract,

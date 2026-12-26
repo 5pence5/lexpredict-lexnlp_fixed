@@ -21,7 +21,7 @@ from lexnext.extractors.deadlines.calendars import available_calendars, get_cale
 from lexnext.extractors.deadlines.events import event_type
 from lexnext.extractors.deadlines.timeline import TimelineEntry, timeline_with_unmatched
 from lexnext.extractors.terms import Definition
-from lexnext.graph import Consequence, Match, Query, Quote, find
+from lexnext.graph import Consequence, Match, Query, Quote, Span, find
 from lexnext.graph.timing import read_length
 from lexnext.graph.words import content
 from lexnext.review import Point
@@ -379,11 +379,15 @@ class Toolbox:
         wanted = frozenset(k.strip().lower() for k in kinds)
         if wanted - _DUTIES:
             raise RefusedError(f"kinds can be {', '.join(sorted(_DUTIES))}")
-        length = read_length(within) if within else None
-        if within and length is None:
+        duration = re.sub(r"^(?:within|up to|no more than)\s+", "", one_line(within), flags=re.I)
+        duration = duration.removesuffix(".").strip()
+        length = read_length(duration, at=0) if within else None
+        if within and (length is None or length[1][1] != len(duration)):
             raise RefusedError("within must be a length of time, such as 30 days")
         with self._lock:
             c = self._shelf.get(contract)
+            places = self._places(c, clause) if clause else ()
+            (doc,) = c.graph.documents  # one contract per graph
             answer = find(
                 c.graph,
                 Query(
@@ -391,7 +395,7 @@ class Toolbox:
                     kinds=wanted or _DUTIES,
                     within=length[0] if length else None,
                     topic=frozenset(content(about)),
-                    clause=self._places(c, clause)[0].label if clause else None,
+                    passages=tuple(Span(doc, p.start, p.end) for p in places),
                     caps=only_liability_caps,
                     consequences=if_not_done,
                 ),
@@ -627,6 +631,7 @@ class Toolbox:
             | lean(who=self._called(c, m.who))
             | self._quote(c, m.quote)
             | lean(
+                matched_action=self._quote(c, m.matched_action) if m.matched_action else None,
                 time_limits=words(m.deadlines),
                 amounts=words(m.amounts),
                 conditions=words(m.conditions),

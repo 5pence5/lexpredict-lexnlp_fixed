@@ -264,8 +264,10 @@ def test_what_binds_somebody_else_is_no_answer(question):
     assert "was not found for" in answer.reason or "the sweeper" in answer.reason
 
 
-def test_what_a_party_is_owed_names_who_is_bound():
-    answer = ask(pair(), "Does Pike get a rebate?")
+@pytest.mark.parametrize("tail", ["", " within 30 days"])
+def test_what_a_party_is_owed_names_who_is_bound(tail):
+    answer = ask(pair(), f"Does Pike get a rebate{tail}?")
+    assert answer.query.party == "p"
     assert [m.duty for m in answer.matches] == ["rebate"]
     assert answer.matches[0].notes == ("This binds Orla Ltd, not Pike Ltd.",)
 

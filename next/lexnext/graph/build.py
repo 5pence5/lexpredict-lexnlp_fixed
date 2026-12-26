@@ -17,7 +17,18 @@ from itertools import pairwise
 from typing import Final
 
 from .any_breach import as_data, read_remedies
-from .facts import Amount, Clause, Deadline, Fact, Facts, Norm, Range, Reference, Term
+from .facts import (
+    Amount,
+    Clause,
+    Deadline,
+    Fact,
+    Facts,
+    Norm,
+    Range,
+    Reference,
+    Term,
+    joined_actions,
+)
 from .fit import (
     is_its_sum,
     is_its_time,
@@ -307,15 +318,20 @@ class _Builder:
                 self.children[clause.parent].append(clause.id)
         self.homes = _Smallest([(c.start, c.end, c.id) for c in reversed(facts.clauses)])
         self.parties = Parties(facts)
+        self.joined = joined_actions(facts.norms)
         self.duties = [
             _Duty(n, self.clause_at(n.start, n.end))
-            for n in sorted(facts.norms, key=lambda n: (n.start, n.end))
+            for n in sorted(facts.norms, key=lambda n: (n.start, n.action or n.range, n.end))
         ]
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
             if duty.clause:
                 self.by_clause[duty.clause].append(duty)
-        self.stated = _Smallest([(d.norm.start, d.norm.end, d) for d in self.duties])
+        # Two duties may quote the same sentence. Prefer the local action
+        # for a sum, date or reference, retaining the shared lead as fallback.
+        places = [(*self.joined[d.norm.id], d) for d in self.duties if d.norm.id in self.joined]
+        places.extend((d.norm.start, d.norm.end, d) for d in self.duties)
+        self.stated = _Smallest(places)
         self.triggers = _Within((s, e, d) for d in self.duties for s, e in d.norm.conditions)
         self.order = {duty: i for i, duty in enumerate(self.duties)}
         self.with_word: dict[str, list[_Duty]] = defaultdict(list)
@@ -404,9 +420,9 @@ class _Builder:
 
     def add_nodes(self) -> None:
         f = self.f
-        attrs = {k: v for k, v in (("title", f.title), ("date", f.date)) if v}
+        meta = {k: v for k, v in (("title", f.title), ("date", f.date)) if v}
         self.document = f"doc:{f.doc}"
-        self.g.add_node(Node(self.document, "document", f.title or f.doc, attrs=attrs))
+        self.g.add_node(Node(self.document, "document", f.title or f.doc, attrs=meta))
         for clause in f.clauses:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
         for party in f.parties:
@@ -417,11 +433,17 @@ class _Builder:
             self.node(deadline, "deadline", self.says(deadline.range))
         for amount in f.amounts:
             self.node(amount, "amount", self.says(amount.range))
-        for norm in f.norms:
+        for duty in self.duties:
+            norm = duty.norm
             label = self.says(norm.action or norm.range)
-            attrs = {"kind": norm.kind}
+            attrs: dict[str, object] = {"kind": norm.kind}
             if norm.action:
-                attrs["action"] = list(norm.action)  # type: ignore[assignment]
+                attrs["action"] = norm.action
+            if norm.id in self.joined:
+                attrs["joined"] = True
+                attrs["timing"] = norm.timing
+            if norm.bearer:
+                attrs["bearer"] = norm.bearer
             self.g.add_node(
                 Node(norm.id, "duty", label, (self.span(norm.range),), norm.confidence, attrs)
             )
@@ -483,6 +505,8 @@ class _Builder:
 
     def what_it_asks(self, norm: Norm) -> str:
         """Return the words of a duty without its time limits and conditions."""
+        if norm.id in self.joined and norm.action:
+            return self.says(norm.action)
         said = list(self.says(norm.range))
         for start, end in (*norm.timing, *norm.conditions, *norm.exceptions):
             for i in range(max(start, norm.start), min(end, norm.end)):
@@ -713,7 +737,8 @@ class _Builder:
             norm = duty.norm
             if norm.id in found:
                 continue
-            for start, end, term in self.uses.overlapping(*norm.range):
+            where = self.joined.get(norm.id, norm.range)
+            for start, end, term in self.uses.overlapping(*where):
                 if not isinstance(term, Term) or any(
                     s <= start < e for s, e in (*norm.conditions, *norm.exceptions, *norm.timing)
                 ):
@@ -797,7 +822,9 @@ class _Builder:
                 if home:
                     self.link(home, term.id, "uses", "stated", [(start, end)], term.confidence)
         for duty in self.duties:
-            for start, end, used in self.uses.overlapping(*duty.norm.range):
+            norm = duty.norm
+            where = self.joined.get(norm.id, norm.range)
+            for start, end, used in self.uses.overlapping(*where):
                 if isinstance(used, Term):
                     self.link(duty.norm.id, used.id, "uses", "stated", [(start, end)])
 

@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
-from collections.abc import Iterable, Set
+from collections.abc import Set
 from dataclasses import dataclass, field
 from itertools import pairwise
 from math import log
 from typing import Final
 
+from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
 from .topics import NEAR
@@ -26,13 +27,24 @@ _FEWEST: Final = 5  # words; what is shorter is a heading
 _ENOUGH: Final = 1.5
 _SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
 _NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
-_ENDS: Final = re.compile(r"(?<=[.;])\s+(?=[\"\u201c'(\[]?[A-Z(\[\d])|\s*\n\s*\n\s*")
+# Start a paragraph break once per run of whitespace. A long, padded
+# line in a PDF need not be rescanned at every possible starting space.
+_ENDS: Final = re.compile(
+    r"(?<=[.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|(?<!\s)[^\S\n]*+\n[^\S\n]*+\n\s*+"
+)
 _FAILS: Final = re.compile(
     r"\b(?:fail\w*|breach\w*|default\w*|non-?(?:payment|compliance|performance|delivery)|unpaid"
     r"|overdue|in\s+arrears|past\s+due|late(?:r\s+than)?|delay\w*|refus\w+|neglect\w*|violat\w+"
     r"|contraven\w+|not\s+(?:been\s+|be\s+|so\s+)?(?:perform|pa(?:y|id)|compl|deliver|ma[dk]e|cure|remed"
     r"|observ|receiv|provid|return|sign|obtain|agree)\w*)\b"
-    r"|\b(?:if|where|unless|should)\b[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)|\botherwise\b",
+    r"|\botherwise\b",
+    re.I,
+)
+# If a later "if" is followed by a negative, the first one in the same
+# clause is too. Commit to the first and test its suffix just once.
+_NEGATIVE_CONDITION: Final = re.compile(
+    r"(?:\A|[.;])(?>[^.;]*?(\b(?:if|where|unless|should)\b))"
+    r"[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)",
     re.I,
 )
 _ANY_DUTY: Final = re.compile(  # "if the provisions of this Agreement were not performed"
@@ -52,9 +64,12 @@ _REMEDY: Final = re.compile(
 _PROHIBITS: Final = re.compile(
     r"\b(?:not|no|nor|neither|never|cannot|without|prohibit\w*|forbidden|refrain\w*)\b", re.I
 )
+# As above, a single possible opening per clause suffices in each direction.
 _CAPS: Final = re.compile(
-    r"\b(?:liab(?:le|ility)|damages)\b(?=[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum|more\s+than"
-    r"|aggregate|total)\b)|\b(?:exceed|limit|maximum|aggregate|total)\w*\b(?=[^.;]*\bliabilit(?:y|ies)\b)",
+    r"(?:\A|[.;])(?:"
+    r"(?>[^.;]*?\b(?:liab(?:le|ility)|damages)\b)[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum"
+    r"|more\s+than|aggregate|total)\b"
+    r"|(?>[^.;]*?\b(?:exceed|limit|maximum|aggregate|total)\w*\b)[^.;]*\bliabilit(?:y|ies)\b)",
     re.I,
 )
 
@@ -80,7 +95,11 @@ def glimpse(text: str) -> str:
     if len(text) <= _SHOWN:
         return text
     fails = _FAILS.search(text)
-    start = max(0, fails.start() - _SHOWN // 4) if fails else 0
+    conditional = _NEGATIVE_CONDITION.search(text)
+    first = fails.start() if fails else len(text)
+    if conditional:
+        first = min(first, conditional.start(1))
+    start = max(0, first - _SHOWN // 4) if first < len(text) else 0
     start = min(start, len(text) - _SHOWN)
     start = text.rfind(" ", 0, start) + 1 if start else 0
     cut = text[start : start + _SHOWN]
@@ -110,18 +129,16 @@ class Look:
     def places(self) -> list[_Place]:
         """Every sentence, with its clause and the stems of its words."""
         if self._places is None:
-            self._places = self._read()
-            for place in self._places:
-                for word in place.words:
-                    self._counts[word] = self._counts.get(word, 0) + 1
+            self._places, self._counts = self.graph._cached(Look._read)
         return self._places
 
-    def _read(self) -> list[_Place]:
+    @staticmethod
+    def _read(graph: ContractGraph) -> tuple[list[_Place], dict[str, int]]:
         out: list[_Place] = []
         # An amendment's own text is no longer what is in force, so it is not searched.
-        known = {n.spans[0].doc for n in self.graph.nodes("duty") if n.spans}
-        known |= {n.spans[0].doc for n in self.graph.nodes("clause") if n.spans}
-        for doc, text in self.graph.documents.items():
+        known = {n.spans[0].doc for n in graph.nodes("duty") if n.spans}
+        known |= {n.spans[0].doc for n in graph.nodes("clause") if n.spans}
+        for doc, text in graph.documents.items():
             if known and doc not in known:
                 continue
             cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
@@ -131,28 +148,32 @@ class Look:
                 if len(text[a:b].split()) >= _FEWEST
             ]
             starts = [p.span.start for p in mine]
-            clauses = [n for n in self.graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
+            clauses = [n for n in graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
             clauses.sort(key=lambda n: n.spans[0].start - n.spans[0].end)  # the largest first
             for clause in clauses:
                 where = clause.spans[0]
                 for i in range(bisect_left(starts, where.start), bisect_left(starts, where.end)):
                     mine[i].clause = clause
             out += mine
-        return out
+        counts: dict[str, int] = {}
+        for place in out:
+            for word in place.words:
+                counts[word] = counts.get(word, 0) + 1
+        return out, counts
 
     def _weight(self, word: str) -> float:
         seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})
         return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
 
-    def _share(self, words: Iterable[str], place: _Place) -> float:
+    @staticmethod
+    def _share(weights: dict[str, float], place: _Place) -> float:
         """How much of some words a passage has, by how rare each one is in the contract."""
         got = total = 0.0
-        for word in words:
-            weight = self._weight(word)
+        for word, weight in weights.items():
             total += weight
             if word in place.words:
                 got += weight
-            elif place.words & set(NEAR.get(word, ())):
+            elif not place.words.isdisjoint(NEAR.get(word, ())):
                 got += 0.75 * weight
         return got / total if total else 0.0
 
@@ -163,11 +184,16 @@ class Look:
         prohibits: bool = False,
         caps: bool = False,
         within: Length | None = None,
+        scope: Scope | None = None,
     ) -> list[tuple[Span, str | None]]:
         """Passages that share words with a topic, or that say the kind of thing asked for."""
         scored: list[tuple[float, _Place]] = []
-        for place in self.places:
-            score = self._share(topic, place)
+        places = self.places
+        weights = {w: self._weight(w) for w in topic}
+        for place in places:
+            if scope and not scope.includes(place.span, place.clause):
+                continue
+            score = self._share(weights, place)
             if caps:
                 score = 1.0 if _CAPS.search(place.text) else 0.0
             elif not topic and prohibits:
@@ -186,15 +212,21 @@ class Look:
         Each comes with whether it speaks of both, of any breach, and of late payment.
         """
         if self._remedies is None:
-            self._remedies = []
-            for place in self.places:
-                fails, helps = bool(_FAILS.search(place.text)), bool(_REMEDY.search(place.text))
-                if not fails and not helps:
-                    continue
-                whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
-                unpaid = bool(UNPAID.search(place.text))
-                self._remedies.append((place, fails and helps, whole, unpaid))
+            self._remedies = self.graph._cached(Look._find_remedies)
         return self._remedies
+
+    @staticmethod
+    def _find_remedies(graph: ContractGraph) -> list[tuple[_Place, bool, bool, bool]]:
+        out = []
+        for place in Look(graph).places:
+            fails = bool(_FAILS.search(place.text) or _NEGATIVE_CONDITION.search(place.text))
+            helps = bool(_REMEDY.search(place.text))
+            if not fails and not helps:
+                continue
+            whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
+            unpaid = bool(UNPAID.search(place.text))
+            out.append((place, fails and helps, whole, unpaid))
+        return out
 
     def after_failure(self, duty: Node, most: int = MOST) -> list[tuple[Span, str | None]]:
         """Passages that may say what follows when a duty is not performed.
@@ -212,7 +244,9 @@ class Look:
         words = content(graph.quote(own))
         pays = "pay" in words
         scored: list[tuple[float, _Place]] = []
-        for place, both, whole, unpaid in self.remedies():
+        candidates = self.remedies()
+        weights = {w: self._weight(w) for w in words}
+        for place, both, whole, unpaid in candidates:
             where = place.span
             if where.doc != own.doc or (own.start <= where.start and where.end <= own.end + 1):
                 continue
@@ -225,7 +259,7 @@ class Look:
             elif home and home in homes[:2]:
                 score += 1.5
             if both:
-                score += 1 + 3 * self._share(words, place)
+                score += 1 + 3 * self._share(weights, place)
                 score += 1.5 if whole else 0
                 score += 2 if pays and unpaid else 0
             if score >= _ENOUGH:
@@ -242,9 +276,10 @@ class Look:
         between = self.graph.documents[own.doc][own.end : after.span.start]
         if re.search(r"[.;]\s*\S", between) or len(between) > _SAME_SENTENCE:
             return None
-        return after.span, after.clause.label if after.clause else None
+        return after.span, citation(self.graph, after.clause)
 
-    @staticmethod
-    def _top(scored: list[tuple[float, _Place]], most: int = MOST) -> list[tuple[Span, str | None]]:
+    def _top(
+        self, scored: list[tuple[float, _Place]], most: int = MOST
+    ) -> list[tuple[Span, str | None]]:
         scored.sort(key=lambda s: (-s[0], s[1].span.start))
-        return [(p.span, p.clause.label if p.clause else None) for _, p in scored[:most]]
+        return [(p.span, citation(self.graph, p.clause)) for _, p in scored[:most]]
