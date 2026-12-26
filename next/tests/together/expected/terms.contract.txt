@@ -1,4 +1,4 @@
-version 1.1.0
+version 1.2.0
 ## amendment-one-line
 1:43 term.use 'Amendment' {"normalized": "Amendment", "type": "text"}
 1:65 term.definition 'Amendment' {"normalized": "Amendment", "type": "text"}
