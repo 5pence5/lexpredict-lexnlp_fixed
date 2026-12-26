@@ -32,6 +32,7 @@ from . import (
 )
 from .any_breach import (
     MAY_BREACH,
+    OTHER_PARTY,
     agreement_actor,
     as_data,
     default_only,
@@ -39,8 +40,8 @@ from .any_breach import (
     foreign_terms,
     limited_terms,
     read_remedies,
+    relative_actor,
     sentences,
-    speaker,
 )
 from .facts import (
     Amount,
@@ -1439,7 +1440,7 @@ class _Builder:
         """Respect an explicit actor before inferring a default by the opposite party."""
         if general:
             trigger = place[0] + general.start(), place[0] + general.end()
-            if named := speaker(self.text, trigger, self.parties):
+            if named := relative_actor(self.text, trigger, self.parties, holder=remedy.who):
                 _, at_fault = named
                 if not at_fault.parties:
                     return {}, UNKNOWN
@@ -1587,8 +1588,13 @@ class _Builder:
     ) -> None:
         """Require the named party and keep a local failure narrower than a shared lead."""
         norm = remedy.norm
-        actor = self.parties.lookup(name)
-        if not actor or place not in norm.conditions or self.gives_chance(remedy):
+        if actor := self.parties.lookup(name):
+            who = Who((actor,), "named", 0.9)
+        elif OTHER_PARTY.fullmatch(name):
+            who = self.parties.other_than([remedy.who], singular=not name.lower().endswith("s"))
+        else:
+            return
+        if not who.parties or place not in norm.conditions or self.gives_chance(remedy):
             return
         if norm.exceptions and not omitted.clauses:
             return
@@ -1596,7 +1602,6 @@ class _Builder:
             norm.start <= c[0] and FAILURE.search(self.says(c)) for c in norm.conditions
         ):
             return  # e.g. a right of entry only on a failure to repair
-        who = Who((actor,), "named", 0.9)
         targets = {
             d: None
             for d in self.able_to_fail(remedy, place, who)
