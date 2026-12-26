@@ -53,9 +53,11 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
+- `within` includes a deadline equal to the limit. Set `strict_within=True` for “under 30 days”. If a month might fit depending on the calendar, the match says so in `notes`. The same field warns when the words and digits of a deadline disagree. The time filter follows the digits.
+- `Query(clause="2(a)")` searches that paragraph and its children in the main contract. Use `Query(clause="Schedule 1, 2(a)")` to search inside the schedule. `Query(passages=(Span("terms", 30, 180),))` selects duties stated wholly in that range of document `terms`. When both filters are present, both must match.
 - `answer.unnamed` holds duties that fit but where it is not clear who must act. `answer.reason` says why there is no answer. Show both.
 - **An empty answer never means that the contract is silent.** A clause may have been missed or not linked. `answer.look_at` holds the passages to check, found by searching the text itself. Each match has its own `look_at` when consequences were asked for and none was found for it. Show these too, and do not turn them into "none".
-- `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
+- `cost_of_delay(graph, amount_id, units_late, base)` calculates a delay charge with its cap. Give the base in the currency of any stated monetary rate or cap. The function returns `None` when the text does not settle the amount, including when the currencies differ or the percentages apply to two different named sums. Rebuild older graphs from the contract to include `cap_currency` and `cap_base`.
 - `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
 
 ## Pick the facts for any question
