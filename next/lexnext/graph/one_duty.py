@@ -22,6 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
+from . import breach_refs
 from .any_breach import GIVES_REMEDY, can_fail, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -394,9 +395,18 @@ def read_named(
                     return []
             found = reader.match(one, (start, end))
             if found:
-                taken.append((one.start, one.end))
-                ids = tuple(d.norm.id for d in found[0])
                 place = (start + one.start, start + one.end)
+                omitted = breach_refs.nearby(facts, (start, end), place)
+                if omitted is None:
+                    continue
+                ids = tuple(
+                    d.norm.id
+                    for d in found[0]
+                    if not omitted.excludes(d.norm.action or d.norm.range)
+                )
+                if not ids:
+                    continue
+                taken.append((one.start, one.end))
                 out.append(Named(start, end, place, ids, one.how, found[1]))
     return out
 

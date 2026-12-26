@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
+from . import breach_refs
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -57,7 +58,8 @@ _WHOLE: Final = (
     rf"(?:\s*(?:,|or|and|,\s*or|,\s*and)\s*(?:\w+\s+){{0,2}}?"
     rf"(?:{_PART}|representations?|warrant(?:y|ies)))*)"
     rf"(?:\s+(?:to\s+be\s+performed\s+)?{_OF_IT}"
-    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|\(|[.;]|$))))"
+    r"|(?=\s*(?:,|and|or|which|that|within|for|after|if|required|except|excluding|other\s+than|save"
+    r"|\(|[.;]|$))))"
 )
 _X: Final = re.I | re.X
 _BREACH: Final = re.compile(
@@ -332,12 +334,12 @@ class Remedy:
             return False
         if duty[0] < self.end and self.start < duty[1]:
             return False  # its own words are not what it is a remedy for
+        if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
+            return False
         if self.late:
             if _INTEREST.search(said):
                 return False
             return kind == "obligation" and bool(PAYS.search(act) or _TO_PAY.search(act))
-        if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
-            return False
         bound = set(bearers)
         if bound:
             return bool(bound & set(self.who))
@@ -433,7 +435,12 @@ class _Reader:
                 trigger = (start + match.start(), start + match.end())
                 if _WARRANTY_ONLY.match(self.text, trigger[0], end):
                     continue
-                within = self.part_covered(start, trigger, end)
+                omitted = breach_refs.nearby(self.facts, (start, end), trigger)
+                if omitted is None:
+                    continue
+                within = self.part_covered(start, trigger, end, omitted)
+                if within is not None:
+                    within = omitted.remaining(within, len(self.text))
                 if within is None:
                     continue
                 who = self.breaker((start, end), trigger)
@@ -471,7 +478,20 @@ class _Reader:
                 and not _NO_INTEREST.search(said)
             ):
                 trigger = (start + late.start(), start + late.end())
-                out.append(Remedy(*self.trimmed((start, end), trigger), trigger, (), late=True))
+                omitted = breach_refs.nearby(self.facts, (start, end), trigger)
+                if (
+                    omitted is not None
+                    and (within := omitted.remaining((), len(self.text))) is not None
+                ):
+                    out.append(
+                        Remedy(
+                            *self.trimmed((start, end), trigger),
+                            trigger,
+                            (),
+                            late=True,
+                            within=within,
+                        )
+                    )
         return out
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:
@@ -485,10 +505,19 @@ class _Reader:
         lead = min((s for s in starts if s - place[0] < 80), default=place[0])
         return (lead, place[1])
 
-    def part_covered(self, start: int, trigger: Range, end: int) -> tuple[Range, ...] | None:
+    def part_covered(
+        self, start: int, trigger: Range, end: int, omitted: breach_refs.Exclusions
+    ) -> tuple[Range, ...] | None:
         """Which parts of the contract are meant: none for all of it, ``None`` if not clear."""
         tail = self.text[trigger[0] : min(end, trigger[1] + 60)]
-        named = _NARROW.search(tail)
+        named = next(
+            (
+                m
+                for m in _NARROW.finditer(tail)
+                if not omitted.cites((trigger[0] + m.start(), trigger[0] + m.end()))
+            ),
+            None,
+        )
         if named is None or re.search(r"[;.]\s", tail[: named.start()]):
             around = self.text[max(start, trigger[0] - 250) : min(end, trigger[1] + 150)]
             return self.article(trigger[0]) if _ONE_SUBJECT.search(around) else ()

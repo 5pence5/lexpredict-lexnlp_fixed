@@ -883,7 +883,11 @@ class _Builder:
     def leave_open(self, remedy: _Duty, place: Range, at_fault: Who) -> None:
         """Ask the judge what a failure is a failure of, or mark its remedy as unlinked."""
         known = {e.source for e in self.g.into(remedy.norm.id, "on_breach")}
-        if self.judge is not None:
+        if (
+            self.judge is not None
+            and (omitted := breach_refs.exclusions(self.f, place, *remedy.norm.exceptions))
+            is not None
+        ):
             passage = Passage(
                 remedy.norm.id,
                 self.says(place),
@@ -902,6 +906,7 @@ class _Builder:
                 and d.norm.kind in _BINDING
                 and d.norm.id not in known
                 and self.may_fail(d, at_fault)
+                and not omitted.excludes(d.norm.action or d.norm.range)
             }
             chosen = list(dict.fromkeys(self.judge(passage, tuple(offered.values()))))
             strange = [c for c in chosen if c not in offered]
@@ -1068,7 +1073,7 @@ class _Builder:
             if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
                 or self.event_source(c) or self.listed_events(c))
             and not NOT_AGREED.search(self.says(c))
-            and not NO_DUTY.search(self.says(c))
+            and breach_refs.can_fail(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
         if norm.conditions:
@@ -1140,12 +1145,15 @@ class _Builder:
             place = event.path[0]
         said = self.faults(place)
         cue = FAILURE.search(said)
-        if self.elsewhere(said):
+        omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
+        if omitted is None or self.elsewhere(said):
             return
-        general = bool(GENERAL_BREACH.search(said)) and not (
+        general = bool(
+            GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
+        ) and not (
             breach_refs.EARLIER.search(said) or (SUCH_BREACH.search(said) and len(said) < _SHORT)
         )
-        refs = self.failure_references(remedy, place)
+        refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
         if (
             general or (refs and remedy.norm.kind in {"permission", "right"})
         ) and self.gives_chance(remedy):
@@ -1155,6 +1163,10 @@ class _Builder:
         if general and not refs and not at_fault.parties and len(remedy.who.parties) == 1:
             at_fault = self.parties.other_than([remedy.who])
         targets = self.able_to_fail(remedy, place, at_fault)
+        if omitted.clauses:
+            targets = dict.fromkeys(
+                d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
+            )
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
