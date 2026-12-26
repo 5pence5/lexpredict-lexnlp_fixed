@@ -998,6 +998,11 @@ _OR_GAP: Final = re.compile(
 _CHOICE_LEAD: Final = re.compile(r"\b(?:within|either)\s+$", re.IGNORECASE)
 
 
+def _or_between(text: str, first: Quantity, last: Quantity) -> bool:
+    """Require the disjunction to connect the two amounts in the same clause."""
+    return last.start - first.end <= 120 and bool(_OR_GAP.fullmatch(text, first.end, last.start))
+
+
 def _alternatives(text: str, items: list[PeriodItem]) -> None:
     """Keep the choice in '30 or 60 days' distinct from '30 to 60 days'."""
     for i, item in enumerate(items):
@@ -1020,8 +1025,7 @@ def _alternatives(text: str, items: list[PeriodItem]) -> None:
         elif (
             previous
             and (not previous.link or not previous.link.trigger)
-            and q.start - previous.quantity.end <= 120
-            and _OR_GAP.fullmatch(text, previous.quantity.end, q.start)
+            and _or_between(text, previous.quantity, q)
         ):
             items[i - 1] = replace(previous, link=None)
             q = replace(q, unresolved_from=previous.quantity.limit_start)
@@ -1084,8 +1088,14 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
         link = link_period(text, reach)
         if link and quantity.unresolved_from is not None:
             link = replace(link, limit="range", rule="incompatible-bounds")
-        if link is None and re.fullmatch(
-            r"(?i)a", text[quantity.start : quantity.start + 2].strip()
+        if (
+            link is None
+            and quantity.low is None
+            and re.fullmatch(r"(?i)a", text[quantity.start : quantity.start + 2].strip())
+            and (
+                index + 1 == len(quantities)
+                or not _or_between(text, quantity, quantities[index + 1])
+            )
         ):
             continue  # "a year" with nothing tied to it: "seven days a week", "a calendar year"
         if link is None and quantity.ordinal and _OF_NEXT.match(text, quantity.end):

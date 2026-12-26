@@ -222,6 +222,16 @@ def test_the_duration_lists_both_alternatives_in_source_order() -> None:
     assert duration.text == "sixty or thirty business days"
 
 
+@pytest.mark.parametrize("side", ["before", "after"])
+@pytest.mark.parametrize("first", ["a month", "between a month and two months"])
+def test_an_article_can_start_an_alternative(first: str, side: str) -> None:
+    text = f"The Supplier shall deliver the goods {first}, or 30 days {side} December 31, 2028."
+    (entry,) = timeline(text)
+    assert entry.due is None
+    assert entry.missing_code == "choice"
+    assert "a month" in text[entry.start : entry.end]
+
+
 def test_two_independent_events_keep_their_own_durations() -> None:
     text = "Pay within 30 days after delivery, or 5 days after receipt, whichever is sooner."
     result = extract(text, locale="en", kinds={"deadline"})
