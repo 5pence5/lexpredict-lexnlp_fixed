@@ -62,9 +62,10 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         at the times | at reasonable times | at all reasonable times | for the same |
         upon expiration | concurrently with | simultaneously with | in advance | in arrears |
         following | from and after | effective | on the date | on the first | on the last |
-        on the effective | as of | in advance of | while | for at least | for not less than |
-        for a minimum | beginning on | commencing on | starting on | during normal |
-        in perpetuity | for a term
+        on the effective | as of | in advance of | while | for at least | for at most |
+        for not less than | for no less than | for less than | for more than | for up to |
+        for no more than | for not more than | for a minimum | for a maximum |
+        beginning on | commencing on | starting on | during normal | in perpetuity | for a term
     """,
     "override": """
         notwithstanding | for the avoidance of doubt | without limiting | without limitation
@@ -112,19 +113,36 @@ class Phrase:
     cue: str
 
 
-def _time_amount(toks: list[Token], j: int, b: int) -> bool:
-    """Check for a length of time, excluding amounts such as '$500 per month'."""
+def _time_unit(toks: list[Token], j: int, b: int, *, named: bool = False) -> int | None:
+    """Locate the unit in a duration, excluding amounts such as '$500 per month'."""
     for k in range(j, min(b, j + 9)):
-        w = toks[k].low.rstrip("'\u2019")
-        if w in ("per", "each", "every", "on", "in", "after", "before", "within", "for"):
+        w = toks[k].low.removesuffix("'s").removesuffix("'")
+        if w in ("per", "each", "every", "on", "in", "after", "before", "within", "for", "during"):
             break
-        if w in LENGTHS:
-            return True
+        if w in LENGTHS or (named and w in UNITS):
+            return k
         if w == "second" and k > j and toks[k - 1].low in ("1", "one"):
+            return k
+        # Preserve a redacted number in 'within [***] days' or "upon ___ days' notice".
+        if not toks[k].word and w not in ("(", ")", "-", "*") and not w.startswith("_"):
+            break
+    return None
+
+
+def _notice(toks: list[Token], unit: int, b: int) -> bool:
+    """Recognise 'days prior written notice' with or without the possessive apostrophe."""
+    for k in range(unit + 1, min(b, unit + 5)):
+        if toks[k].low in ("notice", "notification"):
             return True
-        if not toks[k].word and w not in ("(", ")", "-"):
+        if toks[k].low not in ("prior", "written", "advance", "advanced", "formal", "oral"):
             break
     return False
+
+
+def _time_amount(toks: list[Token], j: int, b: int) -> bool:
+    """Keep 'give at least 30 days' notice' or 'pay one month's rent' with the verb."""
+    k = _time_unit(toks, j, b)
+    return k is not None and "'" not in toks[k].low and not _notice(toks, k, b)
 
 
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
@@ -134,6 +152,18 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
         return "recurrence", "timing", end
     if low in ("by", "on", "at", "from", "between") and (end := calendar_end(toks, i + 1, b)):
         return "calendar", "timing", end
+    if (
+        low in ("on", "by")
+        and i + 1 < b
+        and (
+            toks[i + 1].low in NUMBERS
+            or toks[i + 1].low in ("at", "no", "not")
+            or toks[i + 1].low.isdecimal()
+        )
+    ):
+        unit = _time_unit(toks, i + 1, b)
+        if unit is not None and _notice(toks, unit, b):
+            return low, "timing", i + 1
     if i and toks[i - 1].low in ("due", "payable") and (end := calendar_end(toks, i, b)):
         return "calendar", "timing", end
     for ws, kind in _TABLE.get(low, ()):
@@ -185,7 +215,7 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "in arrears":
             return after_frequency(toks, i)
         case "within":
-            return any(t.low in UNITS for t in toks[j : min(b, j + 10)]) or _time_amount(toks, j, b)
+            return _time_unit(toks, j, b, named=True) is not None
         case "through" | "before" | "following" | "after" | "by":
             if cue == "through":
                 return any(
@@ -201,16 +231,25 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
             if prev in LENGTHS:
                 return i >= 2 and toks[i - 2].low in ("each", "every")
             return prev not in ("period", "immediately", "or")
-        case "at least":
-            # "give at least 30 days' notice" keeps the object of "give".
-            return _time_amount(toks, j, b) and any(t.low in UNITS for t in toks[j : min(b, j + 9)])
         case (
-            "not less than"
+            "at least"
+            | "not less than"
             | "no less than"
             | "no more than"
             | "not more than"
             | "no fewer than"
             | "not fewer than"
+            | "for at least"
+            | "for at most"
+            | "for more than"
+            | "for less than"
+            | "for up to"
+            | "for not more than"
+            | "for no more than"
+            | "for not less than"
+            | "for no less than"
+            | "for a minimum"
+            | "for a maximum"
         ):
             return _time_amount(toks, j, b)
         case "if":
@@ -275,7 +314,7 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
 def _about_time(toks: list[Token], j: int, b: int) -> bool:
     """Return whether "upon" is followed by a time, as in "upon 60 days' notice"."""
     near = [t.low for t in toks[j : min(b, j + 7)]]
-    return any(w.rstrip("'") in ("days", "day", "months", "hours") for w in near) or any(
+    return _time_unit(toks, j, b) is not None or any(
         w in ("expiration", "expiry") and "termination" not in near[:5] for w in near[:2]
     )
 
@@ -311,6 +350,13 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
+        if (
+            kind == "timing"
+            and k > j
+            and toks[k - 1].low in LENGTHS
+            and t.low in ("by", "because", "using", "with", "without")
+        ):
+            return k  # "extended for up to three years by written agreement"
         if (
             k > j + 1
             and not finite
