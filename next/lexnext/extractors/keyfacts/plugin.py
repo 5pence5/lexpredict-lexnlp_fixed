@@ -398,6 +398,7 @@ def _term(
             more = read_notice(text, s.start, s.end, times, own=True) is not None
             renewals.append((renews, renews.score + more, index))
     until: DateValue | None = None
+    date_doubt: str | None = None
     best = max(
         ends,
         # "WHEREAS, the term is to expire on 1 May" tells what was agreed before this contract.
@@ -416,8 +417,14 @@ def _term(
         if chosen.value.length and (doubt := times.doubt_at(chosen.part)):
             # Keep the original length for review, but do not count from disputed digits.
             value = replace(chosen.value, outcome="length", date=None)
-            best = replace(chosen, value=value, doubt=doubt, worked_out=False), span
-        until = best[0].value.date
+            best = (
+                replace(chosen, value=value, doubt=doubt, worked_out=False, alternatives=()),
+                span,
+            )
+        elif date_doubt := chosen.date_doubt:
+            best = replace(chosen, doubt=date_doubt), span
+        if not date_doubt:
+            until = best[0].value.date
     if best is not None and END in wanted:
         find, s = best
         rule = "counted" if find.worked_out else find.value.outcome
@@ -426,6 +433,7 @@ def _term(
             start=s.start,
             end=s.end,
             value=find.value,
+            alternatives=find.alternatives,
             rule_id=f"model-{rule}" if pointed else rule,
             raw_score=1 / (1 + exp(-pointed.score)) if pointed else None,
             parts=(Part("time", *find.part),) if find.part else (),
@@ -460,7 +468,10 @@ def _term(
             value=notice.value,
             rule_id="notice",
             parts=(Part("time", notice.start, notice.end),),
-            attributes=notice.attributes(until, automatic=renewal.value.how == "automatic"),
+            attributes={
+                **notice.attributes(until, automatic=renewal.value.how == "automatic"),
+                **({"date_doubt": date_doubt} if date_doubt else {}),
+            },
         )
 
 
@@ -524,13 +535,15 @@ def _times(text: str, context: Context, lengths: list[Lasting], windows: list[La
     made = starts = both = None
     for e in sorted(context.results("date"), key=lambda e: e.start):
         if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
-            dates.append(Dated(at.start, at.end, e.value))
+            others = tuple(v for v in e.alternatives if isinstance(v, DateValue))
+            day = Dated(at.start, at.end, e.value, others)
+            dates.append(day)
             if e.kind == "date.agreement":
-                made = made or e.value
+                made = made or day
                 if e.attribute("effective"):
-                    both = both or e.value
+                    both = both or day
             elif e.kind == "date.effective":
-                starts = starts or e.value
+                starts = starts or day
     if own := own_lengths(text):
         lengths = sorted([*lengths, *own], key=lambda item: item.start)
     return Times(dates, lengths, made, starts or both, is_loan(text), windows)

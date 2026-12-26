@@ -48,7 +48,7 @@ def _dates(text: str, start: int, end: int, times: Times) -> EndFind | None:
         if _NO_END_DATE.search(before):
             continue
         weight = 1 if _TO_DATE.search(before) else 0
-        find = EndFind(EndValue("date", d.value), 0, part=(d.start, d.end))
+        find = EndFind.stated(d, 0)
         if best is None or (weight, d.start) > best[:2]:
             best = (weight, d.start, find)
     return best[2] if best else None
@@ -84,6 +84,12 @@ def read_pointed_end(text: str, start: int, end: int, times: Times) -> EndFind |
                 continue
             origin = times.starts or times.made
             return EndFind(
-                EndValue("length", length=item.value, start=origin), 0, part=(item.start, item.end)
+                EndValue("length", length=item.value, start=origin.value if origin else None),
+                0,
+                part=(item.start, item.end),
+                alternatives=tuple(
+                    EndValue("length", length=item.value, start=other)
+                    for other in (origin.alternatives if origin else ())
+                ),
             )
     return said or EndFind(EndValue("event"), 0)

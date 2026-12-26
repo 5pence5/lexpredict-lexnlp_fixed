@@ -306,6 +306,14 @@ class _Reader:
         value, why = fact.value, []
         if doubt := fact.attribute("doubt"):
             why.append(str(doubt))
+        if fact.alternatives:
+            endings = [
+                show_date(v.date)
+                for v in (value, *fact.alternatives)
+                if isinstance(v, EndValue) and v.date
+            ]
+            shown = " or ".join(endings) if len(endings) > 1 else "Check the date order"
+            return self._cell(shown, [fact], why)
         if value.outcome == "blank":
             return replace(self._cell(_LEFT_BLANK, [fact]), state="blank")
         if value.outcome == "open":
@@ -347,6 +355,8 @@ class _Reader:
         if doubt := fact.attribute("doubt"):
             return self._cell(f"Check the notice period{purpose}", [fact], [str(doubt)])
         shown = f"{notice_text(fact)} before the end{purpose}"
+        if date_doubt := fact.attribute("date_doubt"):
+            return self._cell(shown, [fact], [str(date_doubt)])
         first = fact.attribute("first_day_to_renew" if asked else "first_day")
         last = fact.attribute("last_day_to_renew" if asked else "last_day")
         if isinstance(first, str) and isinstance(last, str):

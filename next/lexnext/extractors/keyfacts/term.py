@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from bisect import bisect_left, bisect_right
+from bisect import bisect_left
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -26,6 +26,7 @@ class Dated:
     start: int
     end: int
     value: DateValue
+    alternatives: tuple[DateValue, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,9 +58,9 @@ class Times:
 
     dates: Sequence[Dated]
     lengths: Sequence[Lasting]
-    made: DateValue | None = None
+    made: Dated | None = None
     """The day the contract is dated."""
-    starts: DateValue | None = None
+    starts: Dated | None = None
     """The day it takes effect."""
     loan: bool = False
     """Whether it is a loan or a note, which ends on the day it falls due."""
@@ -86,6 +87,31 @@ class EndFind:
     worked_out: bool = False
     part: tuple[int, int] | None = None
     """The words for the end or the length."""
+    alternatives: tuple[EndValue, ...] = ()
+
+    @classmethod
+    def stated(cls, day: Dated, score: int, doubt: str | None = None) -> EndFind:
+        """Keep other readings of this particular date, even for a form or extension."""
+        return cls(
+            EndValue("date", day.value),
+            score,
+            doubt,
+            part=(day.start, day.end),
+            alternatives=tuple(EndValue("date", other) for other in day.alternatives),
+        )
+
+    @property
+    def date_doubt(self) -> str | None:
+        """Explain the two readings of a date used directly or as a starting point."""
+        if not self.alternatives:
+            return None
+        which = "start" if self.value.start else "end"
+        readings = [
+            day.isoformat()
+            for value in (self.value, *self.alternatives)
+            if (day := whole(value.start or value.date))
+        ]
+        return f"the {which} date could mean {' or '.join(readings)}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -410,8 +436,8 @@ _IF: Final = re.compile(
 
 
 def _dates_in(times: Times, start: int, end: int) -> Sequence[Dated]:
-    """Return the dates inside a sentence. They are in order, so the rest are not looked at."""
-    low = bisect_right(times.dates, start, key=lambda d: d.start)
+    """Select dates starting in [start, end), preserving ties and source order."""
+    low = bisect_left(times.dates, start, key=lambda d: d.start)
     return times.dates[low : bisect_left(times.dates, end, lo=low, key=lambda d: d.start)]
 
 
@@ -423,7 +449,7 @@ def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
             _FORM_END.search(text, max(start, d.start - 60), d.start)
             and _OTHERS_END.search(text, max(start, d.start - 250), d.start) is None
         ):
-            return EndFind(EndValue("date", d.value), 6, part=(d.start, d.end))
+            return EndFind.stated(d, 6)
     words = _mask(text[start:end])
     found: EndFind | None = None
     for subject in _SUBJECT.finditer(words, 0, 700):
@@ -472,7 +498,7 @@ def _extension(text: str, start: int, end: int, times: Times) -> EndFind | None:
     for d in _dates_in(times, start, end):
         said = _EXTENDED.search(text, max(start, d.start - 320), d.start)
         if said and _MAY.search(text, start, d.start) is None:
-            return EndFind(EndValue("date", d.value), 8, part=(d.start, d.end))
+            return EndFind.stated(d, 8)
     return None
 
 
@@ -590,7 +616,7 @@ def _loosely(text: str, words: str, start: int, times: Times) -> EndFind | None:
                 and _IF.search(words, 0, a) is None
                 and _A_START.match(text, d.end) is None
             ):
-                return EndFind(EndValue("date", d.value), 0, part=(d.start, d.end))
+                return EndFind.stated(d, 0)
     if period := _PERIOD_CALLED.search(text, start, start + len(words)):
         at = period.end() - start
         if (
@@ -629,11 +655,11 @@ def _without_subject(text: str, words: str, start: int, end: int, times: Times) 
             if _TAKEN.search(text, start, first.start) and not _YEARS.search(
                 text, start, first.start
             ):
-                return EndFind(EndValue("date", last.value), 1, part=(last.start, last.end))
+                return EndFind.stated(last, 1)
     if times.loan:
         for d in inside:
             if _FALLS_DUE.search(text, max(start, d.start - 260), d.start):
-                return EndFind(EndValue("date", d.value), 2, part=(d.start, d.end))
+                return EndFind.stated(d, 2)
     if _STAYS_UNLESS.search(text, start, end):
         return EndFind(EndValue("open"), 2)
     if (once := _ONCE.search(text[start:end])) and _MISHAP.search(once[0]) is None:
@@ -693,14 +719,13 @@ def read_after(
     first = _WHICHEVER_FIRST.search(words, begin, stop) is not None
     doubt = "it ends sooner if another event in the sentence comes first" if first else None
     inside = [
-        (d.start - start, d.end - start, d.value)
-        for d in times.dates
-        if begin <= d.start - start < stop and d.end - start <= len(words)
+        d for d in _dates_in(times, start + begin, start + stop) if d.end <= start + len(words)
     ]
     if last:
         return EndFind(EndValue("event"), strength)
-    for a, b, value in inside:
-        if value.year is None or _A_START.match(text, start + b):
+    for day in inside:
+        a = day.start - start
+        if day.value.year is None or _A_START.match(text, day.end):
             continue
         if (to := _BARE_TO.search(words, max(begin, a - 40), a)) and not _SPAN.search(
             words, begin, to.start()
@@ -709,11 +734,9 @@ def read_after(
         if _IF.search(words, begin, a):
             return None  # "shall terminate if the closing has not taken place by 1 May"
         if _UNTIL.search(words, max(begin, a - 90), a):
-            part = (start + a, start + b)
-            return EndFind(EndValue("date", value), strength + 3, doubt, part=part)
+            return EndFind.stated(day, strength + 3, doubt)
         if either and either.end() <= a <= either.end() + 260 and _ONE_OF.search(words, begin, a):
-            part = (start + a, start + b)
-            return EndFind(EndValue("date", value), strength + 1, doubt, part=part)
+            return EndFind.stated(day, strength + 1, doubt)
     for item in lengths_in(times.lengths, start + begin, start + stop):
         a, b = item.start - start, item.end - start
         if b > len(words):
@@ -763,7 +786,7 @@ def _count(
     reach: tuple[int, int, int],
     at: tuple[int, int],
     length: DurationValue,
-    dates: list[tuple[int, int, DateValue]],
+    dates: list[Dated],
     times: Times,
     strength: int,
     doubt: str | None,
@@ -787,9 +810,9 @@ def _count(
                 where = match.end()
                 if _names_a_day(text, offset + where, times):
                     break
-    origin: DateValue | None = None
+    origin: Dated | None = None
     if where is not None:
-        near = next((v for a, _, v in dates if where - 2 <= a <= where + 12), None)
+        near = next((d for d in dates if where - 2 <= d.start - offset <= where + 12), None)
         origin = near or _resolve(text, offset + where, times)
         if origin is None and not _names_a_day(text, offset + where, times):
             return EndFind(EndValue("length", length=length), strength + 2, doubt, part=part)
@@ -798,22 +821,28 @@ def _count(
             doubt
             or "the sentence names no start for the length, so the contract's own date is used"
         )
+    value = _ending(origin.value if origin else None, length, named=named)
+    others = origin.alternatives if origin else ()
+    if value.date and not named:
+        doubt = doubt or "it can also be read as ending one day later, on the anniversary"
+    return EndFind(
+        value,
+        strength + 2,
+        doubt,
+        worked_out=value.date is not None,
+        part=part,
+        alternatives=tuple(_ending(other, length, named=named) for other in others),
+    )
+
+
+def _ending(origin: DateValue | None, length: DurationValue, *, named: bool) -> EndValue:
     day = whole(origin)
     until = add(day, length) if day and length.count > 0 else None
     if until is None:
-        return EndFind(
-            EndValue("length", length=length, start=origin), strength + 2, doubt, part=part
-        )
+        return EndValue("length", length=length, start=origin)
     if not named:
         until -= timedelta(days=1)
-        doubt = doubt or "it can also be read as ending one day later, on the anniversary"
-    return EndFind(
-        EndValue("date", _value(until), length, origin),
-        strength + 2,
-        doubt,
-        worked_out=True,
-        part=part,
-    )
+    return EndValue("date", _value(until), length, origin)
 
 
 def _past_rules(text: str, at: int) -> int:
@@ -827,7 +856,7 @@ def _names_a_day(text: str, at: int, times: Times) -> bool:
     return (
         _THE_START.match(text, at) is not None
         or _THIS_DAY.match(text, at) is not None
-        or any(at - 2 <= d.start <= at + 12 for d in times.dates)
+        or bool(_dates_in(times, at - 2, at + 13))
         or (
             (m := _NAMED_DATE.match(text, at)) is not None
             and _defined(text, m["name"], times) is not None
@@ -835,7 +864,7 @@ def _names_a_day(text: str, at: int, times: Times) -> bool:
     )
 
 
-def _resolve(text: str, at: int, times: Times) -> DateValue | None:
+def _resolve(text: str, at: int, times: Times) -> Dated | None:
     """Return the date that words such as "the Effective Date" stand for."""
     at = _past_rules(text, at)
     if _THIS_DAY.match(text, at):
@@ -853,7 +882,7 @@ def _quoted(name: str) -> re.Pattern[str]:
     return re.compile(rf"[\"“”']?\b{words}[\"“”']", re.IGNORECASE)
 
 
-def _defined(text: str, name: str, times: Times) -> DateValue | None:
+def _defined(text: str, name: str, times: Times) -> Dated | None:
     """Return the date beside a defined term: "May 1, 2020 (the "Launch Date")"."""
     for match in _quoted(name).finditer(text):
         if _HEREOF.search(text, max(0, match.start() - 60), match.start()):
@@ -861,12 +890,12 @@ def _defined(text: str, name: str, times: Times) -> DateValue | None:
         for d in reversed(times.dates):
             if 0 <= match.start() - d.end <= 40:
                 if not re.search(r"[.;]\s", text[d.end : match.start()]):
-                    return d.value
+                    return d
                 break
         for d in times.dates:
             if 0 <= d.start - match.end() <= 70:
                 if _MEANS.match(text, match.end()):
-                    return d.value
+                    return d
                 break
     return None
 

@@ -123,7 +123,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
         notice: DurationValue | None
         if period and isinstance(period.value, DurationValue):
             notice = period.value
-            doubt = period.attribute("doubt") or doubt
+            doubt = period.attribute("doubt") or period.attribute("date_doubt") or doubt
             if following and period.start >= following.start:
                 used = (sentence, following)
         else:
@@ -153,7 +153,9 @@ def renewal(contract: Contract) -> Iterator[Point]:
         if len(used) > 1:
             quotes.append(contract.quote(used[1].start, used[1].end))
         if doubt:
-            title = "Renews by itself. Check the periods before setting a reminder."
+            dates = period and period.attribute("date_doubt") == doubt
+            check = "date order" if dates else "periods"
+            title = f"Renews by itself. Check the {check} before setting a reminder."
             why = f"Check the renewal clause because {doubt}."
             weight = 78
         elif notice is not None:

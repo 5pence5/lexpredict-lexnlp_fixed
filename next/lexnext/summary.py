@@ -418,6 +418,18 @@ def _law(result: ExtractionResult) -> _Written:
 def _end(result: ExtractionResult) -> _Written:
     for e in result.of_kind("contract.end"):
         until, length = getattr(e.value, "date", None), getattr(e.value, "length", None)
+        if e.alternatives:
+            days = [
+                _day(day)
+                for v in (e.value, *e.alternatives)
+                if (day := getattr(v, "date", None)) is not None
+            ]
+            if len(days) > 1:
+                why = e.attribute("doubt") if length else "check the date order"
+                yield e, f"Ends: {' or '.join(days)} ({why})"
+            else:
+                yield e, f"Ends: check the date order ({e.attribute('doubt')})"
+            continue
         match getattr(e.value, "outcome", None):
             case "date" if until is not None:
                 line = _day(until)
@@ -492,6 +504,8 @@ def _notice(result: ExtractionResult) -> _Written:
             yield e, f"{what}: check the period ({doubt})"
             continue
         line = f"{what}: {notice_text(e)} before the end"
+        if e.attribute("date_doubt"):
+            line += " (check the date order first)"
         first = e.attribute("first_day_to_renew" if asked else "first_day")
         last = e.attribute("last_day_to_renew" if asked else "last_day")
         if isinstance(last, str) and not doubted:
