@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from .records import LAYERS, main_span
-from .review import embed, fingerprints
+from .review import embed, fingerprints, validate
 
 TEMPLATE = Path(__file__).with_name("quick.html")
 AROUND = 420  # characters of contract shown on each side
@@ -151,10 +151,12 @@ def choose(
 
     ``first`` names labels, as (contract, label), to use in place of the most doubtful.
     """
+    if doubtful < 0 or at_random < 0:
+        raise ValueError("Question counts cannot be negative.")
     every = [(data, layer, r) for data in files for layer in LAYERS if layer != "clauses" for r in data[layer]]
     every = [item for item in every if not item[2].get("checked")]
     every.sort(key=lambda item: -doubt(item[1], item[2]))
-    if place := {name: n for n, name in enumerate(first)}:
+    if place := {name: n for n, name in enumerate(dict.fromkeys(first))}:
         where = lambda item: place.get((item[0]["id"], item[2]["id"]), len(place))  # noqa: E731
         every.sort(key=where)
         doubtful = sum(where(item) < len(place) for item in every)
@@ -192,18 +194,38 @@ def page(
                 "note": record.get("note"),
             }
         )
+    if not cards:
+        raise ValueError("No unchecked labels selected for a quick check.")
     return embed(TEMPLATE, cards)
 
 
 def split(answers: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Turn the answers from one quick page into one review for each contract."""
+    if not isinstance(answers, Mapping) or not isinstance(answers.get("quick"), list):
+        raise ValueError("a quick review needs a list of answers")
     out: dict[str, dict[str, Any]] = {}
     for answer in answers["quick"]:
+        if not isinstance(answer, dict) or not all(
+            isinstance(answer.get(k), str) and answer[k].strip() for k in ("file", "sha256")
+        ):
+            raise ValueError("each quick answer needs a file id and its text hash")
+        if answer.get("picked") not in ("doubtful", "random"):
+            raise ValueError("a quick answer must be picked as doubtful or random")
         review = out.setdefault(
             answer["file"],
-            {"id": answer["file"], "sha256": answer["sha256"], "by": answers["by"], "on": answers["on"], "answers": []},
+            {
+                "id": answer["file"],
+                "sha256": answer["sha256"],
+                "by": answers.get("by"),
+                "on": answers.get("on"),
+                "answers": [],
+            },
         )
+        if review["sha256"] != answer["sha256"]:
+            raise ValueError(f"quick answers mix different texts of {answer['file']}")
         review["answers"].append({k: v for k, v in answer.items() if k not in {"file", "sha256"}})
+    for review in out.values():
+        validate(review)
     return list(out.values())
 
 

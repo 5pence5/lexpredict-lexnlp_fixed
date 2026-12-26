@@ -918,7 +918,12 @@ _ACTS: Final = (
 )
 _TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
 _RIGHTS: Final = r"(?:rights?|permissions?)"
-_OWN: Final = rf"(?:\w+\s+)?(?:{_TASKS}|{_RIGHTS}|deadlines?)"
+_LIST_NOUN: Final = rf"(?:{_TASKS}|{_RIGHTS}|prohibitions?|exemptions?|deadlines?)"
+_OWN: Final = rf"(?:\w+\s+)?{_LIST_NOUN}"
+_APPLY: Final = r"(?:(?:fall|land)s?\s+(?:on|to)|appl(?:y|ies)\s+to|binds?)"
+_ASSIGNED: Final = re.compile(
+    rf"\b({_LIST_NOUN}|jobs?|tasks?)\s+{_APPLY}\s+(?:the\s+)?(it|me|us)\b", re.I
+)
 # The asker or the party named is on the receiving side.
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
@@ -955,6 +960,17 @@ _OBLIGATIONS: Final = re.compile(
     rf"(?<!import )(?<!export )(?<!customs )(?<!stamp )(?<!excise )\b{_TASKS}\b", re.I
 )
 _PERMISSIONS: Final = re.compile(r"\b(?:rights|permissions)\b", re.I)
+_LISTS: Final = (
+    (_OBLIGATIONS, _MUST),
+    (_PERMISSIONS, _MAY),
+    (re.compile(r"\bprohibitions?\b", re.I), _MUST_NOT),
+    (re.compile(r"\bexemptions?\b", re.I), _NEED_NOT),
+)
+_EXEMPT: Final = re.compile(r"\bexempt(?:ed)?\s+from(?:\s+doing\b)?", re.I)
+_ACTIONS: Final = re.compile(
+    r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
+    re.I,
+)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
@@ -1095,11 +1111,18 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
     question = " ".join(question.split())
+    party, ambiguous, question = _actor(question, names)
+    if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
+        noun = assigned[1]
+        if noun.lower() in {"tasks", "task", "jobs", "job"}:
+            noun = "duties"
+        if assigned[2].lower() in {"us", "me"} and not (party or ambiguous):
+            party = asked_by
+        question = question[: assigned.start()] + noun + question[assigned.end() :]
     asked = _question_part(question)
     ahead, rest = _time_ahead(asked)
     limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
     rest = question.removesuffix(asked) + rest
-    party, ambiguous = _actor(question, names)
     if (
         not party
         and not ambiguous
@@ -1151,20 +1174,27 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     A yes/no question like "Can I sell?" can also be answered by a prohibition.
     "What can I do if ...?" can need the other party's duty as well as my rights.
     """
+    rest = _ACTIONS.sub(r"\1", rest)
     # A negative in a condition belongs to the condition, not the command.
     command = re.split(r"\b(?:if|when|unless|where|because)\b", rest, maxsplit=1, flags=re.I)[0]
     if _NOT_REQUIRED.search(command):
         return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
     if _NOT_DO.search(command):
         return _MUST_NOT, _ALLOWED.sub(" ", _BANS.sub(" ", rest))
-    if _LIST.search(rest) and _OBLIGATIONS.search(rest) and _PERMISSIONS.search(rest):
-        return _MUST | _MAY, _OBLIGATIONS.sub(" ", _PERMISSIONS.sub(" ", rest))
-    if _REQUIRED.search(rest) or (_LIST.search(rest) and _OBLIGATIONS.search(rest)):
+    if _REQUIRED.search(rest):
         return _MUST, _OBLIGATIONS.sub(" ", rest)
-    if not re.search(r"\bif\b", rest, re.I) and (
-        _MAY_DO.search(rest) or (_LIST.search(rest) and _PERMISSIONS.search(rest))
-    ):
+    if not re.search(r"\bif\b", rest, re.I) and _MAY_DO.search(rest):
         return _MAY, _ALLOWED.sub(" ", _PERMISSIONS.sub(" ", rest))
+    if _LIST.search(rest):
+        if _EXEMPT.search(command):
+            return _NEED_NOT, _EXEMPT.sub(" ", rest)
+        kinds = frozenset[str]()
+        for noun, requested in _LISTS:
+            rest, count = noun.subn(" ", rest)
+            if count:
+                kinds |= requested
+        if kinds:
+            return kinds, rest
     return default, rest
 
 
@@ -1194,32 +1224,36 @@ def _names_pattern(names: Mapping[str, str | None]) -> str:
     return rf"(?>{choices})"
 
 
-def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    """Return the party whose duties are asked about or the name to clarify."""
+def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None, str]:
+    """Return the actor or name to clarify, and read its whole name as one word."""
     known = _names_pattern(names)
     if not known:
-        return None, None
+        return None, None, question
     found = [
         match
         for pattern in (
-            rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s)\b",
-            rf"\b({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
-            rf"\b({known})(?:['\u2019]s?)?\s+{_OWN}\b",
-            rf"\b(?:{_OWN}\s+(?:of|for)|required\s+of|"
+            rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s|\w)",
+            rf"(?<!\w)({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
+            rf"(?<!\w)({known})(?:['\u2019]s?)?\s+{_OWN}\b",
+            rf"\b(?:{_OWN}\s+(?:of|for)|(?:{_OWN}|jobs?|tasks?)\s+{_APPLY}|required\s+of|"
             rf"(?:permitted|allowed|prohibited|forbidden)\s+for|"
-            rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})\b",
+            rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})(?!\w)",
         )
         if (match := re.search(pattern, question, re.I))
     ]
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
-        name = min(found, key=lambda m: m.start(1))[1]
+        actor = min(found, key=lambda m: m.start(1))
+        name = actor[1]
         party = names.get(name.lower())
-        return party, name if party is None else None
-    owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})\b", question, re.I)
+        # Neither a long name nor a word such as “Never” in it should decide
+        # whether “What is ... required not to do?” asks for a ban.
+        rest = f"{question[: actor.start(1)]}it{question[actor.end(1) :]}"
+        return party, name if party is None else None, rest
+    owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})(?!\w)", question, re.I)
     if owed and names.get(owed[1].lower()) is None:
-        return None, owed[1]
+        return None, owed[1], question
     others = set(names.values()) - {None, names[owed[1].lower()]} if owed else set()
-    return (others.pop() if len(others) == 1 else None), None
+    return (others.pop() if len(others) == 1 else None), None, question
 
 
 def _question_part(question: str) -> str:
@@ -1269,7 +1303,7 @@ def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | No
     """Find the party named in a question about caps, even without a verb."""
     found = set()
     if names:
-        for mention in re.finditer(rf"\b({_names_pattern(names)})\b", question, re.I):
+        for mention in re.finditer(rf"(?<!\w)({_names_pattern(names)})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
                 return None, mention[1]

@@ -717,10 +717,19 @@ class _Builder:
                         )  # fmt: skip
 
     def link_amounts(self) -> None:
-        homes = {a.id: self.smallest_home(a) for a in self.f.amounts}
         found: set[str] = set()
         for amount in self.f.amounts:
-            home = homes[amount.id]
+            home = self.smallest_home(amount)
+            if home is None and amount.kind == "rate" and amount.cap is not None:
+                # A proviso that limits a rate may itself open another norm.
+                # Keep the rate with the action that states the charge.
+                quoted = self.stated.around(amount.start, amount.start + 1)
+                if (
+                    quoted
+                    and (action := quoted.norm.action)
+                    and action[0] <= amount.start < action[1]
+                ):
+                    home = quoted
             if home is None:
                 continue
             norm = home.norm

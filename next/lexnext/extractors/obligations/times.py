@@ -66,6 +66,18 @@ def _rate(toks: list[Token], i: int) -> bool:
     )
 
 
+def after_frequency(toks: list[Token], i: int) -> bool:
+    """Distinguish 'monthly (in arrears)' from 'pay all sums in arrears'."""
+    k = i - 1 - (i > 0 and toks[i - 1].low == "(")
+    if k < 0:
+        return False
+    if toks[k].low in _FREQUENCIES:
+        return True
+    return toks[k].low in LENGTHS and any(
+        t.low in ("each", "every", "per") for t in toks[max(0, k - 4) : k]
+    )
+
+
 def _interval(toks: list[Token], k: int, b: int, counted: bool) -> int | None:
     """Find 'each year', 'twice a month' or 'once in any period of six months'."""
     prep = toks[k].low in ("in", "for", "during", "within")
@@ -182,12 +194,23 @@ def _clock(toks: list[Token], i: int, b: int) -> int | None:
         return start + 3 if words in (["close", "of", "business"], ["end", "of", "day"]) else None
     if len(first) > 8 or not first[0].isdecimal():
         return None
-    parts = first.split(":")
+    # '11.30 am' is a time, but '11.30' by itself could be a price or a clause.
+    dotted = "." in first
+    parts = first.split("." if dotted else ":")
+    if dotted and (len(parts) != 2 or len(parts[1]) != 2):
+        return None
     if not all(len(p) <= 2 and p.isdecimal() for p in parts):
         return None
     if int(parts[0]) > 23 or any(int(p) > 59 for p in parts[1:]):
         return None
-    if k < b and toks[k].low.rstrip(".") in ("am", "pm", "a.m", "p.m", "noon", "midnight"):
+    marker = toks[k].low.rstrip(".") if k < b else ""
+    if marker in ("am", "pm", "a.m", "p.m"):
+        if not 1 <= int(parts[0]) <= 12:
+            return None
+        k += 1
+    elif dotted:
+        return None
+    elif marker in ("noon", "midnight"):
         k += 1
     elif len(parts) == 1:
         return None

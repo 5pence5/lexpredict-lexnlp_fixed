@@ -12,6 +12,8 @@ from lexnext.extractors.obligations import extract
     [
         "within 60 days",
         "by 1 May 2027",
+        "May 3, 2027",
+        "by Friday, May 7, 2027 at 5:00 pm",
         "such longer period, not to exceed 60 days, so long as repairs continue",
     ],
 )

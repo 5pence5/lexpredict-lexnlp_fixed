@@ -12,16 +12,21 @@ Only this module may write ``checked`` or change ``labelled_by``.
 
 from __future__ import annotations
 
-import hashlib
 import json
-import re
+from collections import defaultdict
+from collections.abc import Mapping
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from .records import LAYERS, digest, main_span
+from .records import LAYERS, digest, links
 
 TEMPLATE = Path(__file__).with_name("review.html")
-OURS = {"found_by", "checked", "disputed", "mentions", "uses"}
+OURS = {"found_by", "checked", "disputed"}
+
+
+def _stamp(value: Any) -> str:
+    return digest(json.dumps(value, sort_keys=True, ensure_ascii=False))[:16]
 
 
 def fingerprint(layer: str, record: dict[str, Any], names: dict[str, str]) -> str:
@@ -31,18 +36,34 @@ def fingerprint(layer: str, record: dict[str, Any], names: dict[str, str]) -> st
         if field in plain:
             value = plain[field]
             plain[field] = sorted(names[v] for v in value) if isinstance(value, list) else names[value]
-    if layer in {"parties", "definitions"}:
-        plain["found"] = [m["start"] for m in record.get("mentions", record.get("uses", []))]
-    return hashlib.sha256(json.dumps(plain, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    return _stamp(plain)
 
 
 def fingerprints(data: dict[str, Any]) -> dict[str, str]:
-    names = {
-        r["id"]: f"{layer}:{main_span(layer, r)['start']}-{main_span(layer, r)['end']}"
-        for layer in LAYERS
-        for r in data[layer]
-    }
-    return {r["id"]: fingerprint(layer, r, names) for layer in LAYERS for r in data[layer]}
+    """Include linked claims even when a correction leaves their offsets unchanged."""
+    names: dict[str, str] = {}
+    # Links lead to earlier layers, except parent clauses and amount caps.
+    # Identify these by their own content first, independent of record order.
+    for layer, spec in LAYERS.items():
+        targets = spec[4]
+        if layer in targets.values():
+            for record in data[layer]:
+                local = {k: v for k, v in record.items() if k not in targets}
+                names[record["id"]] = fingerprint(layer, local, {})
+        names.update({r["id"]: fingerprint(layer, r, names) for r in data[layer]})
+
+    # Quick checks also show which duties a condition, deadline or amount
+    # applies to. Include the displayed duty without following links in circles.
+    users: dict[str, list[str]] = defaultdict(list)
+    for norm in data["norms"]:
+        shown = {k: norm[k] for k in ("type", "action", "bearers") if k in norm}
+        claim = fingerprint("norms", shown, names)
+        for field, target in links("norms", norm):
+            if field in {"conditions", "deadlines", "amounts"}:
+                users[target].append(claim)
+    for target, claims in users.items():
+        names[target] = _stamp([names[target], sorted(claims)])
+    return names
 
 
 def embed(template: Path, content: Any) -> str:
@@ -60,56 +81,101 @@ def embed(template: Path, content: Any) -> str:
 
 
 def page(data: dict[str, Any], text: str) -> str:
+    prints = fingerprints(data)
     content = {
         "labels": data,
         "text": text,
         "layers": {k: sorted(v[4]) for k, v in LAYERS.items()},
-        "prints": fingerprints(data),
+        "prints": prints,
+        "record_set": _stamp(prints),
     }
     return embed(TEMPLATE, content)
 
 
+def validate(review: Mapping[str, Any]) -> None:
+    """Reject malformed submissions before interpreting a verdict or changing a label."""
+    if not isinstance(review, Mapping):
+        raise ValueError("a review must be a JSON object")
+    by, on = review.get("by"), review.get("on")
+    try:
+        valid_date = isinstance(on, str) and date.fromisoformat(on).isoformat() == on
+    except ValueError:
+        valid_date = False
+    if not isinstance(by, str) or not by.strip() or not valid_date:
+        raise ValueError("a review needs the reviewer's name and the date")
+    if not isinstance(review.get("read_through", False), bool):
+        raise ValueError("read_through must be true or false")
+    answers, missed = review.get("answers", []), review.get("missed", [])
+    if not isinstance(answers, list) or not isinstance(missed, list):
+        raise ValueError("answers and missed must be lists")
+    seen = set()
+    for answer in answers:
+        if not isinstance(answer, dict) or not all(
+            isinstance(answer.get(k), str) and answer[k].strip() for k in ("record", "print")
+        ):
+            raise ValueError("each answer needs a record id and its fingerprint")
+        if answer["record"] in seen:
+            raise ValueError(f"duplicate answer for {answer['record']}")
+        seen.add(answer["record"])
+        if "right" not in answer or (answer["right"] is not None and not isinstance(answer["right"], bool)):
+            raise ValueError(f"{answer['record']}: right must be true, false or null")
+    for item in missed:
+        if not isinstance(item, dict) or not isinstance(item.get("quote"), str) or not item["quote"].strip():
+            raise ValueError("each missed item needs a quote")
+        if not isinstance(item.get("fixed", False), bool):
+            raise ValueError("fixed must be true or false")
+
+
 def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
-    """Mark what people have checked. Returns what still stands in the way of a checked file."""
+    """Rebuild checks from the full review history and return outstanding concerns."""
+    if data.get("labelled_by") == "human":
+        raise ValueError("cannot rebuild human labels from reviews of AI labels")
     prints = fingerprints(data)
+    record_set = _stamp(prints)
     known = {r["id"]: r for layer in LAYERS for r in data[layer]}
     left: list[str] = []
-    people: list[str] = []
+    people: set[str] = set()
+    agreed: dict[str, dict[str, str]] = {}
+    disputed: set[str] = set()
     read_through = False
     for review in reviews:
-        by, on = str(review.get("by", "")).strip(), str(review.get("on", ""))
-        if not by or not re.fullmatch(r"\d{4}-\d\d-\d\d", on):
-            raise ValueError("a review needs the reviewer's name and the date")
+        validate(review)
+        by, on = review["by"].strip(), review["on"]
         if review.get("id") != data["id"] or review.get("sha256") != data["sha256"]:
             raise ValueError(f"this review is not for the current text of {data['id']}")
-        people.append(by)
+        current = review.get("record_set", record_set) == record_set
         for answer in review.get("answers", []):
-            record = known.get(answer["record"])
-            if record is None or prints[answer["record"]] != answer["print"]:
+            key = answer["record"]
+            if prints.get(key) != answer["print"]:
+                current = False
                 continue
-            if answer["right"] is None:
-                left.append(f"{answer['record']} not sure: {answer.get('note', '')}".strip())
-            elif answer["right"]:
-                record["checked"] = {"by": by, "on": on}
+            people.add(by)
+            if answer["right"] is True:
+                agreed[key] = {"by": by, "on": on}
             else:
-                record.pop("checked", None)
-                left.append(f"{answer['record']} marked wrong: {answer.get('note', '')}".strip())
+                disputed.add(key)
+                reason = "not sure" if answer["right"] is None else "marked wrong"
+                left.append(f"{key} {reason}: {answer.get('note', '')}".strip())
         missed = review.get("missed", [])
+        if missed or (current and review.get("read_through")):
+            people.add(by)
         left += [
             f"missed: {item['quote'][:80]!r} {item.get('note', '')}".strip() for item in missed if not item.get("fixed")
         ]
-        read_through |= bool(review.get("read_through")) and not missed
-    unchecked = sum(not r.get("checked") for r in known.values())
+        read_through |= current and review.get("read_through", False) and not missed
+
+    # Keep disagreements visible to the next reviewer, regardless of file order.
+    checked = agreed.keys() - disputed
+    unchecked = len(known) - len(checked)
     if unchecked:
         left.append(f"{unchecked} of {len(known)} records not checked yet")
     if reviews and not read_through:
         left.append("nobody has confirmed reading the whole contract with nothing missed")
-    if people:
-        data["review"] = {
-            "by": sorted(set(people)),
-            "checked": len(known) - unchecked,
-            "of": len(known),
-        }
-    if people and not left:
-        data["labelled_by"] = "ai+human"
+    for key, record in known.items():
+        if key in checked:
+            record["checked"] = agreed[key]
+        else:
+            record.pop("checked", None)
+    data["review"] = {"by": sorted(people), "checked": len(checked), "of": len(known)} if people else None
+    data["labelled_by"] = "ai+human" if people and not left else "ai"
     return left
