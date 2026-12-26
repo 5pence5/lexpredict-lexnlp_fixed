@@ -22,6 +22,10 @@ def contract(text: str) -> Contract:
     ("text", "invalid", "valid"),
     [
         ("The adjustment is -$500.", "$500", "-$500"),
+        ("The adjustment is +$500.", "$500", "+$500"),
+        ("The fee is USD 500 and 10% of sales.", "500", "USD 500"),
+        ("The fee is 500 EUR.", "500", "500 EUR"),
+        ("The fee is GBP\u202f2,000.", "2,000", "GBP 2,000"),
         ("The adjustment is \u2212 $500.", "$500", "\u2212 $500"),
         ("Allow 1 000 days.", "1", "1 000"),
         ("Allow 1\u202f000 days.", "000 days", "1 000 days"),

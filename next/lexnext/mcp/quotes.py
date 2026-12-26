@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-import unicodedata
 from array import array
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterator, Sequence
@@ -27,7 +26,6 @@ _LONGEST_PASSAGE: Final = 3_000
 _LONGEST_UNNUMBERED: Final = 500
 _GAP: Final = re.compile(r"\[?(?:\.\.\.|\u2026)\]?")
 _SPACE: Final = re.compile(r"\s+")
-_SIGN: Final = re.compile(r"[-+\u2212][ \t\u00a0\u202f]+$")
 _APART: Final = (
     "These pieces are not one passage. Joined, they may say what the contract does not. "
     "Quote them apart, each with its own clause."
@@ -68,7 +66,6 @@ class QuoteText:
     def occurrences(self, piece: str) -> array[int]:
         """Return the starts of whole matches, including overlapping phrases."""
         found = array("I")
-        figure = piece[0].isdigit() or unicodedata.category(piece[0]) == "Sc"
         start = self.text.find(piece)
         while start >= 0:
             end = start + len(piece)
@@ -77,11 +74,7 @@ class QuoteText:
                 or (end < len(self.text) and piece[-1].isalnum() and self.text[end].isalnum())
             ):
                 left, right = self._original(start), self._original(end - 1) + 1
-                if not (
-                    self.crosses_gap(left, right)
-                    or cuts_a_word(self._source, left, right)
-                    or (figure and _SIGN.search(self._source, max(0, left - 12), left))
-                ):
+                if not self.crosses_gap(left, right) and not cuts_a_word(self._source, left, right):
                     found.append(start)
             start = self.text.find(piece, start + 1)
         return found

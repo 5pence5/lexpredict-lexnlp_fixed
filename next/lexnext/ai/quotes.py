@@ -32,6 +32,8 @@ from typing import Final
 
 from lexnext.core.model import Span
 
+from . import currency
+
 MIN_LETTERS: Final = 2
 """A quote with fewer letters and digits than this proves nothing."""
 
@@ -205,7 +207,6 @@ _NUMBER_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s*\)?[\s-]*$", re.
 _STARTS_WITH_NUMBER_WORD: Final = re.compile(rf"{_NUMBER_WORD}\b", re.IGNORECASE)
 _RANGE_BEFORE: Final = re.compile(rf"(?:\d|\b{_NUMBER_WORD})\s+to\s+$", re.IGNORECASE)
 _RANGE_NEXT: Final = re.compile(rf"\s+to\s+(?:\d|{_NUMBER_WORD}\b)", re.IGNORECASE)
-_CASH_END: Final = re.compile(r"([^\w\s])\s*\d[\d., \u00a0\u202f]*$")
 _ANOTHER_RATE: Final = re.compile(
     r"\s+(?:and|or)\s+\d[\d.,]*\s*(?:[%\u2030]|(?:percent|per\s+cent|basis\s+points?|bps)\b)",
     re.IGNORECASE,
@@ -252,11 +253,11 @@ def _cuts_at_start(text: str, start: int, end: int) -> bool:
     if first.isdigit() and left == "." and (far_left in "(-" or far_left.isspace()):
         return True  # ".5"
     before = _visible(text[max(0, start - _NEARBY) : start])
-    if first.isdigit() and _is_currency(before.rstrip(" \t\u00a0")[-1:]):
+    head = _visible(text[start : min(end, start + _NEARBY)])
+    if currency.cut_before(before, head, number=bool(_ENDS_IN_NUMBER.search(before))):
         return True
     if not (first.isalnum() or first in "%\u2030"):
         return False
-    head = _visible(text[start : min(end, start + _NEARBY)])
     broken = _BROKEN_WORD_BEFORE.search(before)
     if broken and (first.islower() or first.isdigit() or broken.group()[:3].lower() == "non"):
         return True
@@ -292,15 +293,14 @@ def _cuts_at_end(text: str, start: int, end: int) -> bool:
     if broken and _is_word(last) and broken.group(1).islower():
         return True
     tail = _visible(text[max(start, end - _NEARBY) : end])
+    number = bool(_ENDS_IN_NUMBER.search(tail))
+    if currency.cut_after(tail, after, number=number):
+        return True
     if not (last.isalnum() or last == ")"):
         return False
-    if _ENDS_IN_NUMBER.search(tail) and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
+    if number and (_NUMBER_GOES_ON.match(after) or _RANGE_NEXT.match(after)):
         # In "the greater of £250,000 and 150%" the rate cannot scale the cash amount.
-        return not (
-            _ANOTHER_RATE.match(after)
-            and (cash := _CASH_END.search(tail))
-            and _is_currency(cash[1])
-        )
+        return not (_ANOTHER_RATE.match(after) and currency.cash_at_end(tail))
     if _ENDS_IN_NUMBER_WORD.search(tail) and _NUMBER_WORD_NEXT.match(after):
         return True
     if _ENDS_IN_SCALE.search(tail) and _AND_NUMBER_NEXT.match(after):
