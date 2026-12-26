@@ -387,6 +387,19 @@ def test_an_unquoted_mortgage_definition_ends_at_the_next_entry() -> None:
     assert history.on("2025-01-01").consolidated.find(None, "Bankrupt") == (start, end)
 
 
+def test_approval_is_not_implied_by_reaching_the_amendment_date() -> None:
+    change = 'AMENDMENT\n\n1. The definition of "Crate" is hereby deleted upon approval.'
+    history = read_history(CONTRACT, [change], dates={"amendment 1": "2024-01-01"})
+    assert len(history.on("2023-12-31").later) == 1
+    for version in (history.on("2025-02-01"), history.on()):
+        assert version.text == CONTRACT
+        (point,) = version.unclear
+        assert point in version.doubts("1")
+        assert point.at is not None
+        assert version.text[slice(*point.at)] == '"Crate" means a crate of 20 kilograms of flour.'
+        assert "conditional" in point.reason
+
+
 def test_an_id_with_a_suffix_is_still_a_distinct_source() -> None:
     contract = Document(CONTRACT, source_id="changes (2)")
     amendments = [Document(text, source_id="changes") for text in (FIRST, SECOND)]

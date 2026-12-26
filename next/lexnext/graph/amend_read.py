@@ -1196,9 +1196,11 @@ _QUALIFIED = re.compile(
     r"\bexcept\b(?!\s+as\s+(?:\w+\s+){0,2}(?:amended|modified|provided|set|stated|herein|specified)\b)"
     r"|\bother\s+than\b|\bsave\s+(?:for|as|that|in)\b|\bwith\s+the\s+exception\s+of\b|\bexcluding\b"
     r"|\bbut\s+(?:not|only)\b|\bapart\s+from\b|\bunless\b|\bif\b(?!\s+any\b)|\bin\s+the\s+event\b"
-    r"|\bprovided\s*,?\s+(?:that|however)\b|\bsubject\s+to\s+(?:the\s+)?(?:\w+\s+)?"
-    r"(?:receipt|payment|completion|approval|consent|satisfaction|condition)\b"
-    r"|\b(?:up)?on\s+(?:the\s+)?(?:receipt|payment|completion|expiry|occurrence|satisfaction|delivery)\b"
+    r"|\bprovided\s*,?\s+(?:that|however)\b|\b(?:subject\s+to|contingent\s+(?:up)?on)\b"
+    r"|\b(?:when|once|as\s+soon\s+as)\b"
+    r"|\b(?:(?:up)?on|after|following)\s+(?:the\s+)?"
+    r"(?:(?:prior|written|final|regulatory|\w+['’]s)\s+){0,3}"
+    r"(?:receipt|payment|completion|expiry|occurrence|satisfaction|delivery|closing|approval|consent)\b"
     r"|\bonly\s+(?:to|in|for|if|when|where|with)\b|\bsolely\b|\bto\s+the\s+extent\b"
     r"|\bfor\s+(?:the|a)\s+(?:\w+\s+)?period\b|\bfor\s+(?:the\s+)?purposes?\s+of\b(?!\s+(?:this|clarity))"
     r"|\buntil\b|\btemporarily\b|(?:^\W*|\b(?:deleted|replaced|amended|removed|entirety)\s+)"
@@ -2257,7 +2259,7 @@ class _Reader:
             return found
         said = self.said[start:end]
         for i in found:
-            for span in (i.new, i.old):
+            for span in (i.new, i.old, i.anchor):
                 if span and span[0] < end and span[1] > start:  # wording is not about the change
                     a, b = max(0, span[0] - start), min(end, span[1]) - start
                     said = said[:a] + " " * (b - a) + said[b:]

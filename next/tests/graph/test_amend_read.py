@@ -545,6 +545,15 @@ def test_time_grows_with_length_and_not_faster(piece: str) -> None:
         "If the Customer defaults, clause 2.1 is deleted.",
         "Upon receipt of £10,000, clause 2.1 shall be deleted.",
         "Subject to payment of £10,000, clause 2.1 is deleted.",
+        "Clause 2.1 is deleted subject to closing.",
+        "Clause 2.1 is deleted upon approval.",
+        "Clause 2.1 is deleted following written consent.",
+        "Clause 2.1 is deleted upon the Buyer's prior written approval.",
+        "Clause 2.1 is deleted when the Buyer gives notice.",
+        "Clause 2.1 is deleted after the completion of the sale.",
+        "Clause 2.1 is deleted once both parties consent.",
+        "Clause 2.1 is deleted contingent on the sale.",
+        "Clause 2.1 is deleted subject to the terms of clause 4.",
         "Clause 2.2 is deleted for the period from 1 May 2021 to 1 July 2021.",
         "Clause 2.2 is deleted in respect of invoices issued after 1 May 2021.",
         "For the purposes of the Berlin site, clause 2.1 is deleted.",
@@ -647,6 +656,15 @@ def test_a_titled_amendment_can_contain_just_one_change_to_a_definition():
     assert not read_amendment("LEASE\n\n" + line).instructions
     denied = line.replace("hereby", "not hereby")
     assert not read_amendment("AMENDMENT\n\n" + denied).instructions
+
+
+def test_a_condition_on_an_edit_and_one_within_the_new_words_are_different():
+    text = 'AMENDMENT\n\n1. The definition of "Fee" is hereby deleted upon approval.'
+    (pending,) = read_amendment(text).instructions
+    assert pending.op == "other"
+    assert pending.rule == "qualified_change"
+    body = '1. In clause 2.1 the words "on demand" are replaced by "upon approval".'
+    assert read(UK, body) == [("replace_text", "2.1", "on demand", "upon approval")]
 
 
 def test_a_date_in_the_new_wording_is_not_the_day_of_the_change():

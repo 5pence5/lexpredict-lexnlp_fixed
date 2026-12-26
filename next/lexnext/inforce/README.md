@@ -33,6 +33,8 @@ The HTML and Word redlines compare the signed text with the wording on the chose
 - **Do not use the text as final while `unclear` has entries.** Even with none, have a person check it: an instruction can be missed or misread.
 - **Warnings** tell when an amendment seems to be missing from a numbered series, has no date, takes effect on conditions, or names a contract with another date.
 
+For a change to a definition, check the term and the clause together. A party alias in the opening paragraph is not a standalone definition. If the name has already changed, the definition belongs to a different numbered clause, or its extent is unclear, the instruction needs a person. A definition in an unnumbered list can still be found by its name. Check the source wording for incomplete lists and unusual numbering.
+
 ## Changes marked in a copy
 
 Many amendments say "delete the stricken text and add the double-underlined text" and attach the whole contract, marked. From a Word or HTML file those marks are read, and each change is made and traced one by one:
