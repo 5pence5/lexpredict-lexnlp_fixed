@@ -707,10 +707,16 @@ class Reader:
 
     def _scale(self, i: int, with_currency: bool) -> int | None:
         word = self.low(i)
+        if word not in _SCALES and word not in _SHORT_SCALES:
+            return None
+        if i and not self._adjacent(i):
+            gap = self.text[self.tokens[i - 1].end : self.tokens[i].start]
+            if "\t" in gap or self._new_paragraph(i):
+                return None
+            if word in _SHORT_SCALES and ("\n" in gap or "\r" in gap):
+                return None  # the B at the start of the next row is not a billion
         if word in _SCALES:
             return _SCALES[word]
-        if word not in _SHORT_SCALES:
-            return None
         if word == "b" and not self._adjacent(i) and self.low(i + 1) == ")":
             return None  # "a) $5 b) $6"
         after = i + 1 + (self.low(i + 1) == "." and word in {"mio", "mrd", "mld"})
@@ -1384,6 +1390,13 @@ class Reader:
         i = found.last
         if self.low(i) != "(" or i + 1 >= len(self.tokens):
             return found
+        gap = self.text[found.end : self.tokens[i].start]
+        if "\t" in gap or self._new_paragraph(i):
+            return found
+        if ("\n" in gap or "\r" in gap) and any(
+            token.kind == "num" for token in self.tokens[found.first : i]
+        ):
+            return found  # "$500" and "($500)" on consecutive rows are two entries
         j = i + 1
         while found.form == "percent" and self.low(j) in {"+", "/", "-", "±"}:
             j += 1  # "five percent (+/-5%)"
