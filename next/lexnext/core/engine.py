@@ -42,6 +42,7 @@ from lexnext.core.plugins import (
 )
 from lexnext.core.registry import Registry
 from lexnext.core.result import ExtractionResult, RunSettings, canonical_json
+from lexnext.core.sections import Shift, read_sections
 from lexnext.core.values import ValueCodec
 from lexnext.core.views import TextView
 
@@ -211,6 +212,12 @@ class Engine:
             # In a folder of contracts, one in another language must not stop the rest.
             issue = Issue("locale_unsupported", str(error))
             return ExtractionResult(document, (), (), (issue,), locale, self.codec)
+        if any(a.kind == "reading.gap" for a in document.annotations):
+            return read_sections(
+                document,
+                self.codec,
+                lambda section, shift: _Run(self, plan, section, locale, options, shift).result(),
+            )
         result = _Run(self, plan, document, locale, options).result()
         if not document.text.strip():
             return replace(result, issues=(*result.issues, Issue("no_text", _NO_TEXT)))
@@ -278,13 +285,20 @@ class _Run:
     """All state of one call. Nothing here outlives it."""
 
     def __init__(
-        self, engine: Engine, plan: Plan, document: Document, locale: str, options: Options
+        self,
+        engine: Engine,
+        plan: Plan,
+        document: Document,
+        locale: str,
+        options: Options,
+        shift: Shift | None = None,
     ) -> None:
         self.engine = engine
         self.plan = plan
         self.document = document
         self.locale = locale
         self.options = options
+        self.shift = shift
         self.issues = list(plan.issues)
         self.failed: set[str] = set()
         # By kind and extractor, then by id.
@@ -662,17 +676,22 @@ class _Builder:
         attributes = freeze_attributes(c.attributes) if c.attributes else ()
         _check_rule(c.rule_id)
         encode = self.run.engine.codec.encode
+        # Use the final positions for ids, including those of linked results.
+        # Plug-ins keep seeing positions in the section they are reading.
+        shift = self.run.shift
+        offset = shift.by if shift else 0
         identity: dict[str, object] = {
             "kind": c.kind,
-            "start": start,
-            "end": end,
-            "value": encode(c.value),
+            "start": start + offset,
+            "end": end + offset,
+            "value": encode(shift.value(c.value) if shift else c.value),
             "extractor_id": spec.id,
             "extractor_version": spec.version,
             "rule_id": c.rule_id,
         }
         if parts:
-            identity["parts"] = [[p.role, p.start, p.end, encode(p.value)] for p in parts]
+            placed = tuple(shift.part(p) for p in parts) if shift else parts
+            identity["parts"] = [[p.role, p.start, p.end, encode(p.value)] for p in placed]
         extraction_id = _digest(identity)
         if c.key is not None:
             if c.key in self.keys:

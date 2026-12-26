@@ -300,16 +300,31 @@ def walk(expr: Expr) -> Iterator[Expr]:
 
 def swap(expr: Expr, old: Expr, new: Expr) -> Expr:
     """Return the formula with every ``old`` part replaced by ``new``."""
-    if expr == old:
-        return new
+    return _rewrite(expr, lambda part: new if part == old else None)
+
+
+def shifted(expr: Expr, by: int) -> Expr:
+    """Add a source offset to each variable, even where a name occurs twice."""
+
+    def move(part: Expr) -> Expr | None:
+        if isinstance(part, Var) and part.start < part.end:
+            return replace(part, start=part.start + by, end=part.end + by)
+        return None
+
+    return _rewrite(expr, move)
+
+
+def _rewrite(expr: Expr, change: Callable[[Expr], Expr | None]) -> Expr:
+    if (replacement := change(expr)) is not None:
+        return replacement
     match expr:
         case Add(items) | Mul(items) | Max(items) | Min(items) | Avg(items):
-            return type(expr)(tuple(swap(i, old, new) for i in items))
+            return type(expr)(tuple(_rewrite(i, change) for i in items))
         case Sub(left, right) | Div(left, right):
-            return type(expr)(swap(left, old, new), swap(right, old, new))
+            return type(expr)(_rewrite(left, change), _rewrite(right, change))
         case Tiered(base, brackets):
-            rates = tuple(replace(b, rate=swap(b.rate, old, new)) for b in brackets)
-            return replace(expr, base=swap(base, old, new), brackets=rates)
+            rates = tuple(replace(b, rate=_rewrite(b.rate, change)) for b in brackets)
+            return replace(expr, base=_rewrite(base, change), brackets=rates)
         case _:
             return expr
 

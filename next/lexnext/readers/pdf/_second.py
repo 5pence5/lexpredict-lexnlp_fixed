@@ -18,18 +18,24 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from typing import Final
+from unicodedata import category
 
 from ._amounts import mend, mended
 from .ocr import OcrWord, between
 
 _AGREED: Final = 0.999
 _SURE: Final = 0.7
-_KEPT: Final = 0.85
 _LOOKS: Final = str.maketrans("\u2018\u2019\u201c\u201d\u2013\u2014\u2022\u00b7", "''\"\"--..")
 _NEAR: Final = 40
 _LEAST_LIKE_LINE: Final = 0.45
 _LEAST_ALIKE: Final = 0.3
 _LEAST_ALIKE_NUMBERS: Final = 0.65
+_NEGATION: Final = re.compile(
+    r"\b(?:no|not|never|neither|nor|without|unless|except|"
+    r"(?:can|could|may|must|shall|should|would|will|do|does|did)not)\b|n['\u2019]t\b",
+    re.IGNORECASE,
+)
+_CURRENCY_CODE: Final = re.compile(r"(?<![A-Za-z])[A-Z]{3}\s*\d|\d\s*[A-Z]{3}(?![A-Za-z])")
 _ONE_DOUBTS: Final = 0.85
 """The most that a word can be trusted when the second reading does not have it."""
 _MARKUP: Final = re.compile(
@@ -113,19 +119,25 @@ def clashes(words: Sequence[OcrWord], other: Sequence[Said]) -> tuple[set[int], 
                 window = range(start, min(len(other), start + len(line)))
             free = [j for j in window if j not in used]
             pairs = _pairs([words[i].text for i in line], [other[j].text for j in free])
+            placed: list[int] = []
             for ours, theirs in pairs:
                 mine = [line[k] for k in ours]
                 yours = [free[k] for k in theirs]
+                # A replacement covers a slice. It cannot bridge a word with no
+                # matched letters, a word from a different line, or an occupied box.
+                if mine[-1] - mine[0] + 1 != len(mine) or yours[-1] - yours[0] + 1 != len(yours):
+                    continue
                 first = " ".join(words[i].text for i in mine)
                 second = " ".join(other[j].text for j in yours)
+                placed.extend(yours)
                 used.update(yours)
                 if _plain(first) == _plain(second) and len(mine) == len(yours):
                     shared.update(mine)
                 elif _alike(first, second):
                     sure = min(other[j].confidence for j in yours)
                     out.append(Clash(mine[0], mine[-1] + 1, first, second, sure))
-            if pairs:
-                spans[n] = (free[pairs[0][1][0]], free[pairs[-1][1][-1]] + 1)
+            if placed:
+                spans[n] = (placed[0], placed[-1] + 1)
     return shared, sorted(out, key=lambda c: c.start)
 
 
@@ -143,11 +155,32 @@ def _well_grouped(text: str) -> bool:
     return re.fullmatch(r"\W*[$\u00a3\u20ac]\d{1,3}(,\d{3})+(\.\d{2})?\W*", text) is not None
 
 
+def _marks(text: str) -> list[str]:
+    """Keep signs, units and decimal places while allowing grouped thousands."""
+    clean = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", _plain(text))
+    return [re.sub(r"\d", "0", m) for m in re.findall(r"[-+\u2212()/%\u2030]|[.,]\d+", clean)]
+
+
+def _has_currency(text: str) -> bool:
+    return any(category(c) == "Sc" for c in text) or _CURRENCY_CODE.search(text) is not None
+
+
 def _strange(first: str, second: str) -> bool:
-    """Return whether the second text has a number that looks nothing like the first."""
+    """Keep the first reading if the change could reverse a duty or rescale an amount."""
+    if bool(_NEGATION.search(first)) != bool(_NEGATION.search(second)):
+        return True
     a, b = _digits(first), _digits(second)
-    if not a or not b:
-        return bool(b) and len(b) > 2
+    if not a:
+        # A short glyph such as S% may be 5%. A word like USD by itself
+        # gives no evidence for the amount in USD45.
+        return bool(b) and (len(b) > 2 or sum(c.isalpha() for c in first) > 2)
+    if not b or _marks(first) != _marks(second):
+        return True
+    if _has_currency(first) and not _has_currency(second):
+        return True
+    if len(a) != len(b):
+        # A dollar sign on a fax is often read as a leading five.
+        return not (a == "5" + b and "$" in second and "$" not in first)
     return SequenceMatcher(None, a, b, autojunk=False).ratio() < _LEAST_ALIKE_NUMBERS
 
 
@@ -222,7 +255,7 @@ def _pairs(ours: list[str], theirs: list[str]) -> list[tuple[list[int], list[int
             out[-1] = ([*out[-1][0], i], sorted({*out[-1][1], *them}))
         else:
             out.append(([i], sorted(them)))
-    return [(o, list(range(t[0], t[-1] + 1))) for o, t in out]
+    return out
 
 
 def _letters_matched(a: list[str], b: list[str]) -> list[tuple[int, int]]:
@@ -277,8 +310,9 @@ def settle(words: Sequence[OcrWord], other: Sequence[Said]) -> list[OcrWord]:
 def _settled(mine: list[OcrWord], clash: Clash) -> list[OcrWord]:
     ours = min(w.confidence for w in mine)
     same = _plain(clash.first) == _plain(clash.second)
-    if _strange(clash.first, clash.second) or (
-        not same and clash.confidence < _SURE and ours >= _KEPT
+    if not same and (
+        _strange(clash.first, clash.second)
+        or (clash.confidence < _SURE and clash.confidence < ours)
     ):
         return [replace(w, confidence=min(w.confidence, 0.6), other=clash.second) for w in mine]
     if (
@@ -287,12 +321,15 @@ def _settled(mine: list[OcrWord], clash: Clash) -> list[OcrWord]:
         and _digits(clash.first) == _digits(clash.second)
     ):
         # A comma loses its tail on a fax, and a full stop does not grow one.
-        return [replace(w, confidence=max(w.confidence, clash.confidence)) for w in mine]
+        return [
+            replace(w, confidence=min(w.confidence, _ONE_DOUBTS), other=clash.second) for w in mine
+        ]
     texts = clash.second.split()
     sure = clash.confidence
     if same:  # only the spaces differ
         sure = _AGREED
-    elif _digits(clash.first) != _digits(clash.second):
+    elif _digits(clash.first) or _digits(clash.second):
+        # Even with identical digits the two currencies can disagree.
         sure = min(sure, _ONE_DOUBTS)
     if len(texts) == len(mine):
         return [

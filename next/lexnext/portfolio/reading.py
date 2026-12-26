@@ -668,7 +668,14 @@ class _Reader:
 
 _DOUBTED_PARTY: Final = frozenset({"model_only", "model-party"})
 _TEXT_MISSING: Final = frozenset(
-    {"pdf.no_text", "pdf.picture_not_read", "pdf.page_damaged", "pdf.unread_marks", "timeout"}
+    {
+        "pdf.no_text",
+        "pdf.picture_not_read",
+        "pdf.page_damaged",
+        "pdf.page_gap",
+        "pdf.unread_marks",
+        "timeout",
+    }
 )
 # Margin numbers and rows of dashes are no words of the contract.
 _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed"})
