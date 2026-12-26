@@ -54,9 +54,12 @@ const main = { definitions: "term", norms: "action" };
 const byId = {}; const where = {};
 for (const layer in layers) for (const r of labels[layer]) { byId[r.id] = r; where[r.id] = layer; }
 const key = "contract-review:" + labels.id + ":" + labels.sha256;
+const revision = /*REVISION*/null;
 let state = { answers: {}, missed: [], through: false, name: "" };
 try { Object.assign(state, JSON.parse(localStorage.getItem(key)) || {}); } catch { /* storage is off: answers last until the page closes */ }
 for (const id in state.answers) if (!byId[id] || state.answers[id].print !== prints[id]) delete state.answers[id];
+if (state.revision !== revision || state.missed.length) state.through = false;
+state.revision = revision;
 let current = null;
 const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* as above */ } };
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -105,7 +108,9 @@ function answer(id, right) {
   const old = state.answers[id];
   if (old && old.right === right) delete state.answers[id];
   else state.answers[id] = { right, print: prints[id], note: old ? old.note : "" };
-  keep(); draw(); choose(id, false);
+  const changed = current !== id;
+  current = id;
+  keep(); draw(); choose(id, changed);
 }
 
 const doubt = r => (r.disputed ? 2 : 0) + (r.found_by === "ab" ? 0 : 1);  // most doubtful first
@@ -137,6 +142,8 @@ function draw() {
   const all = Object.keys(byId).length, done = Object.keys(state.answers).length;
   $("count").textContent = done + " of " + all + " checked";
   const missed = $("missed"); missed.replaceChildren();
+  $("through").disabled = state.missed.length > 0;
+  $("through").checked = state.through;
   state.missed.forEach((m, i) => {
     const note = make("input", { className: "wrong-note", value: m.note, placeholder: "What is it?" });
     note.setAttribute("aria-label", "What is it?"); note.oninput = () => { m.note = note.value; keep(); };
@@ -157,15 +164,17 @@ function step(by) {
 
 $("title").textContent = labels.title;
 for (const layer in layers) if (labels[layer].length) $("layer").append(make("option", { value: layer, textContent: layer + " (" + labels[layer].length + ")" }));
-$("layer").onchange = $("todo").onchange = () => { draw(); };
+$("layer").onchange = () => { current = null; paint(null); draw(); };
+$("todo").onchange = () => { draw(); };
 $("name").value = state.name; $("name").oninput = () => { state.name = $("name").value; keep(); };
-$("through").checked = state.through; $("through").onchange = () => { state.through = $("through").checked; keep(); };
+$("through").onchange = () => { state.through = $("through").checked; keep(); };
 $("miss").onclick = () => {
   const s = getSelection();
   if (!s.rangeCount || s.isCollapsed || !$("text").contains(s.anchorNode) || !$("text").contains(s.focusNode)) { $("count").textContent = "Select words in the contract first"; return; }
   const range = s.getRangeAt(0), before = document.createRange();
   before.selectNodeContents($("text")); before.setEnd(range.startContainer, range.startOffset);
   const start = Array.from(before.toString()).length, quote = range.toString();
+  state.through = false;
   state.missed.push({ start, end: start + Array.from(quote).length, quote, note: "" }); keep(); draw();
 };
 $("save").onclick = () => {
@@ -176,7 +185,7 @@ $("save").onclick = () => {
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 document.addEventListener("keydown", e => {
-  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === "j") step(1); else if (k === "k") step(-1);
   else if (current && (k === "y" || k === "n")) { const id = current; answer(id, k === "y"); if (k === "y" && state.answers[id]) step(1); }

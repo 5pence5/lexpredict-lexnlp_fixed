@@ -268,8 +268,41 @@ def test_a_file_cannot_claim_a_check_nobody_made(labels: dict) -> None:
 
 
 def test_contract_text_cannot_break_out_of_the_page(labels: dict) -> None:
-    html = review.page(labels, TEXT + "</script><script>alert(1)</script>")
+    html = review.page(labels, TEXT + "</script><script>alert(1)</script>/*REVISION*/null")
     assert "<script>alert" not in html
+    assert "/*REVISION*/null" in html
+
+
+def _revision(html: str) -> str:
+    match = re.search(r'const revision = "([0-9a-f]{64})";', html)
+    assert match
+    return match.group(1)
+
+
+def test_quick_progress_belongs_to_one_complete_set_of_questions(labels: dict) -> None:
+    # The first 13 records are identical, which used to select the same saved answers.
+    files = {str(i): (dict(labels, id=str(i)), TEXT) for i in range(15)}
+    named = {(name, "n1"): "" for name in files}
+
+    def revision() -> str:
+        return _revision(quick.page(files, first=named, at_random=0))
+
+    versions = [revision()]
+    assert revision() == versions[0]
+    named["14", "n1"] = "Who bears the duty?"
+    versions.append(revision())
+    files["14"][0]["sha256"] = records.digest(TEXT + " ")
+    versions.append(revision())
+    files["14"] = (dict(labels, id="14", norms=copy.deepcopy(labels["norms"])), TEXT)
+    files["14"][0]["norms"][0]["bearers"] = ["p2"]
+    versions.append(revision())
+    assert len(set(versions)) == len(versions)
+
+
+def test_a_changed_label_requires_a_fresh_read_through_confirmation(labels: dict) -> None:
+    before = _revision(review.page(labels, TEXT))
+    labels["norms"][0]["bearers"] = ["p2"]
+    assert _revision(review.page(labels, TEXT)) != before
 
 
 def test_every_label_file_is_sound() -> None:
