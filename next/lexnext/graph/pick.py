@@ -32,7 +32,6 @@ from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
 from .query import ALL_KINDS, Query, _names_pattern, _read_question, _time_limit
-from .timing import read_date
 from .topics import NEAR
 from .wants import (
     BARRED,
@@ -445,9 +444,17 @@ class _Question:
         search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
-            if duty.consequences or duty.payee or duty.clause or duty.ahead or read_date(plain):
+            if (
+                duty.consequences
+                or duty.payee
+                or duty.clause
+                or duty.ahead
+                or duty.due_by
+                or duty.calendar_problem
+            ):
                 # Preserve the original search when an answer can span several
                 # clauses or needs links beyond the action in this passage.
+                # Keep incomplete dates too. Otherwise "by 2028" lists every duty.
                 duty = Query(ambiguous_party=duty.ambiguous_party)
             elif duty.party and duty.kinds != ALL_KINDS and not wants:
                 # The actor, kind and deadline are checked on the same action.

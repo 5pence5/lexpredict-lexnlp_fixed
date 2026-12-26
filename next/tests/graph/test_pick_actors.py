@@ -149,3 +149,11 @@ This Agreement is made between Orla Pharma Ltd, a company incorporated in Englan
         p.clause for p in picker.choose("What must Pike Foods plc give to Orla Pharma Ltd?")
     ] == ["1.3"]
     assert picker.choose("What must the Seller store for Pike Foods plc?") == ()
+
+
+def test_a_partial_date_never_turns_into_a_request_for_all_duties() -> None:
+    text = CONTRACT + "\n5. REPORTS\n5.1 The Supplier shall submit the records by 20 June 2028."
+    picker = FactPicker(extract(text, locale="en"))
+    for date in ("2028", "June 2028", "20 June 2028"):
+        found = picker.choose(f"What must the Supplier do by {date}?")
+        assert found[0].clause == "5.1"
