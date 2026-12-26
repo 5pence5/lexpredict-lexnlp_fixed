@@ -6,9 +6,12 @@ from __future__ import annotations
 import copy
 import json
 import re
+import sys
+from pathlib import Path
 
 import pytest
 
+from .. import __main__ as commands
 from .. import compare, export, quick, records, review, spans, store, texts
 
 TEXT = (
@@ -389,6 +392,72 @@ def test_quick_check_can_start_with_named_labels(labels: dict) -> None:
     picked = quick.choose([labels], doubtful=20, at_random=2, first=[("demo", party["id"])])
     assert [(p[2]["id"], p[3]) for p in picked][0] == (party["id"], "doubtful")
     assert [p[3] for p in picked] == ["doubtful", "random", "random"]
+
+
+def test_quick_reads_only_selected_contracts_and_reports_stale_questions(
+    labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(texts, "sources", lambda: {"demo": {"split": "dev"}, "other": {"split": "test"}})
+    # Reading either the text or the labels of the other file would raise KeyError.
+    monkeypatch.setattr(store, "labels", {"demo": labels}.__getitem__)
+    monkeypatch.setattr(store, "text", {"demo": TEXT}.__getitem__)
+    first = tmp_path / "questions.txt"
+    first.write_text("  # Pick two\nother n1 An unrelated question\ndemo old\ndemo p1 Who signs?\ndemo n2\n")
+    out = tmp_path / "quick.html"
+    argv = ["dataset", "quick", str(out), "--split", "dev", "--first", str(first), "--random", "0"]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert commands.main() == 0
+    assert "skipping demo old" in capsys.readouterr().err
+    cards, _ = json.JSONDecoder().raw_decode(out.read_text().split("const cards = ", 1)[1])
+    assert [(c["file"], c["record"], c["ask"]) for c in cards] == [("demo", "p1", "Who signs?"), ("demo", "n2", "")]
+
+
+@pytest.mark.parametrize(
+    ("args", "questions", "problem"),
+    [
+        (["other"], "", "outside the selected set"),
+        (["--doubtful", "-1"], "", "negative"),
+        (["--random", "-1"], "", "negative"),
+        (["--random", "0", "--doubtful", "0"], "", "No unchecked labels"),
+        ([], "demo", "expected a contract and a label"),
+        ([], "missing n1", "unknown contract"),
+        ([], "demo n1\ndemo n1", "duplicate question"),
+        ([], "demo old", "no matching questions"),
+        ([], "other n1", "no matching questions"),
+    ],
+)
+def test_quick_refuses_invalid_selections_before_overwriting_a_page(
+    labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, args: list[str], questions: str, problem: str
+) -> None:
+    monkeypatch.setattr(texts, "sources", lambda: {"demo": {"split": "dev"}, "other": {"split": "test"}})
+    monkeypatch.setattr(store, "labels", {"demo": labels}.__getitem__)
+    monkeypatch.setattr(store, "text", {"demo": TEXT}.__getitem__)
+    out = tmp_path / "quick.html"
+    out.write_text("previous page")
+    argv = ["dataset", "quick", str(out), *args, "--split", "dev"]
+    if questions:
+        first = tmp_path / "questions.txt"
+        first.write_text(questions)
+        argv.extend(["--first", str(first)])
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit, match=problem):
+        commands.main()
+    assert out.read_text() == "previous page"
+
+
+@pytest.mark.parametrize("command", ["quick", "review"])
+def test_review_commands_refuse_labels_for_another_text(
+    labels: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, command: str
+) -> None:
+    monkeypatch.setattr(texts, "sources", lambda: {"demo": {"split": "dev"}})
+    monkeypatch.setattr(store, "labels", {"demo": labels}.__getitem__)
+    monkeypatch.setattr(store, "text", {"demo": TEXT + " changed"}.__getitem__)
+    out = tmp_path / "check.html"
+    args = ["demo", str(out)] if command == "review" else [str(out)]
+    monkeypatch.setattr(sys, "argv", ["dataset", command, *args])
+    with pytest.raises(SystemExit, match="current text of demo"):
+        commands.main()
+    assert not out.exists()
 
 
 def test_quick_answers_mark_only_what_was_confirmed(labels: dict) -> None:

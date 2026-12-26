@@ -151,10 +151,12 @@ def choose(
 
     ``first`` names labels, as (contract, label), to use in place of the most doubtful.
     """
+    if doubtful < 0 or at_random < 0:
+        raise ValueError("Question counts cannot be negative.")
     every = [(data, layer, r) for data in files for layer in LAYERS if layer != "clauses" for r in data[layer]]
     every = [item for item in every if not item[2].get("checked")]
     every.sort(key=lambda item: -doubt(item[1], item[2]))
-    if place := {name: n for n, name in enumerate(first)}:
+    if place := {name: n for n, name in enumerate(dict.fromkeys(first))}:
         where = lambda item: place.get((item[0]["id"], item[2]["id"]), len(place))  # noqa: E731
         every.sort(key=where)
         doubtful = sum(where(item) < len(place) for item in every)
@@ -192,6 +194,8 @@ def page(
                 "note": record.get("note"),
             }
         )
+    if not cards:
+        raise ValueError("No unchecked labels selected for a quick check.")
     return embed(TEMPLATE, cards)
 
 
