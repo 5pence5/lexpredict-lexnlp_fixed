@@ -51,6 +51,12 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 | `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
 | `total_differs` | Instalments do not add up to the stated total |
 
+## Payment schedules
+
+Since version 1.13.0, each payment and the stated total keep the units given in the text. In two monthly instalments of £5 per user per month, each payment has a frequency of `month` and a price of £5 per user per month. `schedule.total()` gives £10 per user. A price per share or per hour also keeps its unit when the payments are added. To find the amount due, you still need the number of shares or hours.
+
+Check `schedule.issues` before using the sum. If currencies or units differ between payments or disagree with the stated total, the reader reports `currencies_differ` or `units_differ` and `total()` returns `None`. It also returns `None` for blanks, formulas and conflicting intervals such as annual instalments priced per month. When amounts in compatible units disagree by more than a cent per payment, `total_differs` flags the discrepancy and `total()` gives the sum of the payments.
+
 ## Caps on liability, and interest set by law
 
 "The Supplier's liability shall not exceed the Fees" is a cap although it prints no figure. The reader starts from "liability" or "liable", finds the words that limit it, and returns what follows: an amount, a formula, a name (`[Fees]`), a blank (`£[figure]`, `[***]`) or "12 months' Fees" (`12 × [monthly Fees]`). Such a term has the purpose `liability` and the bound `at_most`, whatever the word model thinks, and `liable` on the found term gives the words that say whose liability it is, when they are plain. Limits such as "limited to repair or replacement" name no sum and are not reported, and neither are the exceptions to a cap.
