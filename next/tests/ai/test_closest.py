@@ -379,10 +379,32 @@ def test_a_doubtful_addition_is_dropped() -> None:
     assert (answer.status, answer.text) == ("answered", "English law governs it.")
 
 
+@pytest.mark.parametrize("failed", ["judge", "blind"])
+def test_a_single_addition_is_dropped_when_its_check_fails(failed: str) -> None:
+    # The first check succeeds. Both attempts to check the extra sentence time out.
+    timeout = ModelError("timeout", "unavailable")
+    check = in_turn("yes", timeout, timeout)
+    model = Fake(
+        LAW_ONLY,
+        judge=check if failed == "judge" else "yes",
+        blind=check if failed == "blind" else "yes",
+        adds=FEE_ANSWER,
+    )
+    answer = ask(TEXT, BOTH, model=model, hints=None)
+    assert (answer.status, answer.text) == ("answered", "English law governs it.")
+
+
 def test_completing_can_be_turned_off() -> None:
     model = Fake(LAW_ONLY, adds=FEE_ANSWER)
     assert ask(TEXT, BOTH, model=model, complete=False).text == "English law governs it."
     assert model.completed == []
+
+
+def test_an_addition_can_be_unchecked_when_checking_was_turned_off() -> None:
+    model = Fake(LAW_ONLY, adds=FEE_ANSWER)
+    answer = ask(TEXT, BOTH, model=model, hints=None, second_look="never")
+    assert [s.support for s in answer.statements] == ["unchecked", "unchecked"]
+    assert not model.judged
 
 
 def test_the_heading_is_shown_and_its_number_may_be_in_the_answer() -> None:

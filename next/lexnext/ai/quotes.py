@@ -718,6 +718,11 @@ _NUMBER_FIRST: Final = re.compile(
 )
 
 
+def condition_words(text: str) -> set[str]:
+    """Return the words that can reverse or qualify a statement, including short ones."""
+    return {" ".join(m[0].casefold().split()) for m in _CUES.finditer(text)}
+
+
 def omits_a_condition(text: str, quote: Span, sentence: Span) -> bool:
     """Return whether the rest of the sentence could change what the quote says."""
     for cue in _CUES.finditer(text, sentence.start, sentence.end):

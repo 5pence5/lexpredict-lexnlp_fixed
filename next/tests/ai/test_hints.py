@@ -6,11 +6,11 @@ from dataclasses import dataclass, replace
 import pytest
 
 from lexnext import Block, Document, Label, extract
-from lexnext.ai import Asker, Mask, ask, ask_many
+from lexnext.ai import Asker, Mask, Request, ask, ask_many
 from lexnext.ai.hints import described
 from lexnext.ai.results import Unconfirmed
 from lexnext.graph import FactPicker
-from tests.ai.fakes import NOTHING, Fake, filler, points
+from tests.ai.fakes import NOTHING, Fake, Said, filler, points
 from tests.ai.test_closest import FEE, FEE_ANSWER, LAW, TEXT, far_apart
 
 BLANK = "The term is [insert number] years."
@@ -108,6 +108,20 @@ def test_an_answer_that_rests_on_no_fact_counts_for_less() -> None:
         assert bool(answer.text) == (status != "withheld")
         doubted = hints in ((), (law,)) and blind == "yes"
         assert ("no_fact_agrees" in [issue.code for issue in answer.issues]) == doubted
+
+
+def test_a_rejected_statement_cannot_lend_its_hint_to_the_remaining_answer() -> None:
+    def judge(request: Request) -> Said:
+        return {"verdicts": ["yes", "no"] if "Item 2" in request.document else ["no"]}
+
+    read = points(("The fee is $5,000.", FEE), ("It is governed.", LAW))
+    model = Fake(read, judge, blind="yes")
+    hint = fact(TEXT, LAW, "law")
+    answer = ask(TEXT, "What is the fee?", model=model, hints=lambda q: [hint])
+    assert answer.text == "The fee is $5,000."
+    assert [q.text for q in answer.quotes] == [FEE]
+    assert answer.status == "check_the_text"
+    assert "no_fact_agrees" in [issue.code for issue in answer.issues]
 
 
 def test_the_model_is_told_when_nothing_was_found() -> None:

@@ -32,7 +32,7 @@ from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tok
 from lexnext.ai.places import Places
 from lexnext.ai.planted import is_beside, words_for_ai
 from lexnext.ai.prompts import Claim, Item, Pointed
-from lexnext.ai.quotes import heading_before, merge_spans, sentences
+from lexnext.ai.quotes import condition_words, heading_before, merge_spans, sentences
 from lexnext.ai.reading import Mask, PassageIndex, Window, make_windows, split_passages
 from lexnext.ai.results import (
     Answer,
@@ -669,24 +669,14 @@ class Asker:
             found = _said_once(s for o in now if not o.problems for s in o.good)
             if not found:
                 continue
-            pointed_at = found
-            more: tuple[Verified[Statement], ...] = ()
-            if self.complete and not session.guidance.place:
-                unused = now[0].unused if len(now) == 1 else ()
-                further = session.windows[number + 1 : number + 2]
-                found, more = self._completed(session, hidden, found, (window, *further), unused)
-            notes: list[str] = []
-            settled = self._settle_statements(session, hidden, found, notes)
-            if settled:
-                settled = _weighed(session, settled, pointed_at, notes)
-            if settled is None:
-                refused = True
-                notes.append("not_supported")
-            codes += notes
+            unused = now[0].unused if len(now) == 1 else ()
+            settled = self._answer_from(session, hidden, number, found, unused, codes)
             if settled:
                 # Also when it is doubtful. Reading on then seldom finds a better answer.
-                kept = settled + self._sound(session, hidden, more)
+                kept = settled
                 break
+            refused = True
+            codes.append("not_supported")
         read, read_all = _coverage(session, outcomes)
         status = _status(outcomes, bool(kept), refused and not kept, read_all)
         blank = bool(kept) and all(is_empty_field(s.text) for s in kept)
@@ -717,6 +707,32 @@ class Asker:
             prompt_version=prompts.PROMPT_VERSION,
             unconfirmed=() if status in ("answered", "left_blank") else session.hints,
         )
+
+    def _answer_from(
+        self,
+        session: _Session,
+        hidden: str,
+        number: int,
+        original: tuple[Verified[Statement], ...],
+        unused: Sequence[int],
+        codes: list[str],
+    ) -> tuple[Statement, ...] | None:
+        """Complete and check the answer from a round before trying the next one."""
+        found = original
+        more: tuple[Verified[Statement], ...] = ()
+        if self.complete and not session.guidance.place:
+            windows = session.windows[number : number + 2]
+            found, more = self._completed(session, hidden, found, windows, unused)
+        settled = self._settle_statements(session, hidden, found, codes)
+        if settled is None and found != original:
+            # A writer can spoil a sound first answer. Check that answer on its own evidence.
+            first = self._settle_statements(session, hidden, original, codes)
+            if first and all(s.support == "judged" for s in first):
+                settled = first
+                more = ()
+        if settled:
+            settled = _weighed(session, settled, codes)
+        return settled + self._sound(session, hidden, more) if settled else None
 
     def _completed(
         self,
@@ -873,7 +889,7 @@ class Asker:
             return tuple(kept)
         for statement in more:
             settled = self._settle_statements(session, hidden, [statement], [])
-            if settled and settled[0].support in ("judged", "unchecked"):
+            if settled and (self.second_look == "never" or settled[0].support == "judged"):
                 kept += settled
         return tuple(kept)
 
@@ -1391,7 +1407,6 @@ class Asker:
 def _weighed(
     session: _Session,
     settled: tuple[Statement, ...],
-    pointed_at: Sequence[Verified[Statement]],
     notes: list[str],
 ) -> tuple[Statement, ...] | None:
     """Trust an answer less when it rests on no fact that was found for the question.
@@ -1399,7 +1414,7 @@ def _weighed(
     The facts come from a search of the whole document by other means. A firm answer
     becomes doubtful, and a doubtful one is refused.
     """
-    quotes = [q for s in (*settled, *(v.result for v in pointed_at)) for q in s.quotes]
+    quotes = [q for s in settled for q in s.quotes]
     if (
         not session.searched
         or all(is_empty_field(s.text) for s in settled)
@@ -1505,6 +1520,8 @@ def _lost_detail(old: str, now: Sequence[str], names: bool) -> bool:
     """Check each statement on the same evidence, keeping the units of each figure."""
     if old in now:
         return False
+    if condition_words(old) - {w for s in now for w in condition_words(s)}:
+        return True
     if names:
         # A party may come first, or have initials, a digit or a capital inside the name.
         needed = {
@@ -1517,12 +1534,11 @@ def _lost_detail(old: str, now: Sequence[str], names: bool) -> bool:
 
 
 def _says_all(text: str, statement: Verified[Statement]) -> bool:
-    """Return whether nearly all words of the quotes are in the statement."""
-    quoted = {
-        w.lower()
-        for p in statement.proofs
-        for w in _WORD.findall(text[p.shown.start : p.shown.end])
-    }
+    """Require every condition word as well as nearly all longer words of the quotes."""
+    parts = [text[p.shown.start : p.shown.end] for p in statement.proofs]
+    if {w for part in parts for w in condition_words(part)} - condition_words(statement.said):
+        return False
+    quoted = {w.lower() for part in parts for w in _WORD.findall(part)}
     return len(quoted & _words(statement.said)) >= _MOST_WORDS * len(quoted)
 
 

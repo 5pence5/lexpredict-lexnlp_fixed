@@ -5,7 +5,7 @@ import pytest
 from lexnext.ai import ModelError, Request, ask, prompts
 from lexnext.ai.places import Places
 from lexnext.core.model import Span
-from tests.ai.fakes import NOTHING, Fake, Said, Script, filler, points
+from tests.ai.fakes import NOTHING, Fake, Said, Script, filler, in_turn, points
 
 BAN = "The Tenant shall not keep pets, unless the Landlord agrees in writing."
 SIGNS = "The Tenant shall not put up signs."
@@ -54,6 +54,40 @@ def test_nothing_is_written_again_when_nothing_was_dropped() -> None:
     model = Fake(points((BAN, BAN)))
     assert ask(TEXT, QUESTION, model=model).text == BAN
     assert model.written == []
+
+
+def test_a_missing_not_requires_another_look_even_if_every_long_word_is_there() -> None:
+    rule = "The Tenant shall not assign the licence to another company."
+    model = Fake(points((rule.replace("not ", ""), rule)), writes=points((rule, rule)))
+    answer = ask(rule, "Must the Tenant assign the licence?", model=model, hints=None)
+    assert answer.text == rule
+    assert len(model.written) == 1
+
+
+def test_a_rewrite_cannot_erase_a_prohibition() -> None:
+    rule = "The Tenant shall not keep pets."
+    model = Fake(points((rule, BAN)), writes=points((rule.replace("not ", ""), BAN)))
+    answer = ask(TEXT, QUESTION, model=model, hints=None)
+    assert len(model.written) == 1
+    assert answer.text == rule
+
+
+@pytest.mark.parametrize("original", ["yes", "no"])
+def test_if_the_rewrite_is_refused_the_original_has_to_pass_its_own_checks(original: str) -> None:
+    model = Fake(
+        SHORT,
+        judge=in_turn("no", original),
+        blind=in_turn("no", original),
+        writes=points(("The Tenant must keep pets.", BAN)),
+    )
+    answer = ask(TEXT, QUESTION, model=model, hints=None)
+    assert len(model.judged) == len(model.blinded) == 2
+    assert "Pets are banned." in model.judged[1].document
+    assert "must keep pets" not in answer.to_json()
+    if original == "yes":
+        assert (answer.status, answer.text) == ("answered", "Pets are banned.")
+    else:
+        assert (answer.status, answer.text) == ("withheld", None)
 
 
 def test_a_figure_of_the_first_answer_is_never_lost() -> None:
