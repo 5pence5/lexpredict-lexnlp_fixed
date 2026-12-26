@@ -64,16 +64,18 @@ class PassageNetwork:
 
     def passages(self, text: str, names: Collection[str] = NAMES) -> list[Passage]:
         """Return the passages that answer the questions in ``names``, in text order."""
-        places, scores = self._scores(text)
+        columns = [i for i, name in enumerate(self.names) if name in names]
+        if not columns:
+            return []
+        places, scores = self._scores(text, columns)
         found = [
-            Passage(name, places[first][0], places[last][1], peak)
-            for column, name in enumerate(self.names)
-            if name in names
-            for first, last, peak in self._runs(scores[:, column])
+            Passage(self.names[column], places[first][0], places[last][1], peak)
+            for i, column in enumerate(columns)
+            for first, last, peak in self._runs(scores[:, i])
         ]
         return sorted(found, key=lambda p: (p.start, p.end, p.name))
 
-    def _scores(self, text: str) -> tuple[list[tuple[int, int]], Any]:
+    def _scores(self, text: str, columns: list[int]) -> tuple[list[tuple[int, int]], Any]:
         """Return where each token is, and its score for each question.
 
         A window has a start mark and no end mark, as in training.
@@ -94,18 +96,22 @@ class PassageNetwork:
                 raise ModelFileError("marks must give one score per token and question")
             if not (marks.min() >= 0 and marks.max() <= 1):
                 raise ModelFileError("marks must give scores from 0 to 1")
-            return marks
+            # Keep only the requested columns while combining windows over a long document.
+            return marks if len(columns) == len(self.names) else marks[:, columns]
 
-        total = np.zeros((len(ids), len(self.names)))
+        total = np.zeros((len(ids), len(columns)))
         weight = np.zeros((len(ids), 1))
         for (start, end), marks in zip(windows, self._model.map(read, windows), strict=True):
             near = np.arange(1, end - start + 1)
             share = np.minimum(np.minimum(near, near[::-1]), EDGE)[:, None]
             total[start:end] += marks * share
             weight[start:end] += share
+        total /= weight  # Every token belongs to at least one window.
         # White space between paragraphs is a token too, but no passage starts or ends with it.
         words = [i for i, (start, end) in enumerate(places) if start < end]
-        return [places[i] for i in words], (total / np.maximum(weight, 1))[words]
+        if len(words) == len(places):
+            return places, total
+        return [places[i] for i in words], total[words]
 
     def _runs(self, scores: Any) -> Iterator[tuple[int, int, float]]:
         """Yield the first token, the last token and the peak of each passage."""
