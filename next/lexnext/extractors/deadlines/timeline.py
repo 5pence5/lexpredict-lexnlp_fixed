@@ -41,7 +41,7 @@ from .events import event_type, role_of
 from .gaps import shorten
 from .lookup import Definitions, GivenEvents, dates_starting, periods_at
 from .quantities import NTH, Quantity, read_count
-from .scan import CueItem, Link, PeriodItem, TimeScan, scan
+from .scan import CueItem, Link, PeriodItem, TimeScan, alternative_end, scan
 from .term import TermRule, choose_terms, find_terms, term_named
 from .windows import Window, before_period_end, before_roll, event_window, shift_days, whole_months
 
@@ -99,8 +99,10 @@ _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("does not name the event", "event_unnamed"),
     ("window", "window"),
     ("several events", "choice"),
+    ("alternative end", "choice"),
     ("more than once", "conflict"),
     ("more than one end", "conflict"),
+    ("ends before it begins", "conflict"),
     ("is blank", "blank"),
     ("is incomplete", "blank"),
     ("is not known", "event_date"),
@@ -196,6 +198,7 @@ class _Day:
 
 type _Days = tuple[list[_Day], str | None]
 _UNKNOWN: Final = "the date of the event is not known"
+_ALTERNATIVE_END: Final = "the contract gives an alternative end for the period"
 
 
 def _instant(when: date) -> date:
@@ -401,13 +404,21 @@ class _Resolver:
         quote = " ".join(self.text[rule.start : rule.end].split())[:200]
         said = f'the contract sets the term: "{quote}"'
         no_change = "the term was not renewed, extended or ended early"
+        if rule.ends_on and alternative_end(self.text, rule.ends_on):
+            return [], _ALTERNATIVE_END
+        length = duration(rule.period) if rule.period else None
+        if rule.stated and rule.period and length:
+            stated = self._written_bounds(rule.stated, rule.period, length)
+            if isinstance(stated, str):
+                return [], stated
+            doubts = (*stated.doubts, no_change)
+            return [_Day(stated.date, (said, *stated.steps), (), doubts)], None
         if rule.ends_on is not None and rule.ends_on.value is not None:
             fixed = plain_date(rule.ends_on.value)
             if fixed is None:
                 return [], "the date on which the term ends is incomplete"
             doubts = (*_other_reading(rule.ends_on, self.text), no_change)
             return [_Day(fixed, (said, f"the term ends on {fixed.isoformat()}"), (), doubts)], None
-        length = duration(rule.period) if rule.period else None
         if length is None:
             return [], "the length of the term is blank"
         guessed: tuple[str, ...] = ()
@@ -473,6 +484,8 @@ class _Resolver:
             meaning = "earliest"
         end = max(quantity.end, link.trigger[1]) if link.trigger else quantity.end
         blank = TimelineEntry(quantity.start, end, trigger, meaning, None)
+        if link.rule == "alternative-end":
+            return [replace(blank, missing=_ALTERNATIVE_END)]
         if quantity.mixed:
             return [replace(blank, missing="the period adds units that cannot be counted as one")]
         length = duration(quantity)
@@ -480,7 +493,53 @@ class _Resolver:
             return [replace(blank, missing="the length of the period is blank")]
         if link.trigger is None:
             return [replace(blank, missing="the text does not name the event")]
+        if link.bounds:
+            blank = replace(blank, end=link.bounds[1].end)
+            stated = self._written_bounds(link, quantity, length)
+            if isinstance(stated, str):
+                return [replace(blank, missing=stated)]
+            return [replace(blank, due=stated)]
         return self._dated(item, link, length, window, depth, blank)
+
+    def _written_bounds(
+        self, link: Link, quantity: Quantity, length: DurationValue
+    ) -> DueDate | str:
+        """Use the written end of a period and check it against the stated length."""
+        assert link.bounds is not None  # noqa: S101  # both callers checked the dates
+        first, last = link.bounds
+        start = plain_date(first.value) if first.value else None
+        end = plain_date(last.value) if last.value else None
+        if end is None:
+            return "the end date is incomplete"
+        if start and end < start:
+            return "the period ends before it begins"
+        doubts = [
+            *_quantity_notes(quantity),
+            *_other_reading(first, self.text),
+            *_other_reading(last, self.text),
+        ]
+        steps = [f"the stated end of the period is {end.isoformat()}"]
+        if start is None:
+            doubts.append("the start date is incomplete, so the length was not checked")
+        else:
+            steps.insert(0, f"the stated start is {start.isoformat()}")
+            try:
+                counted = count_from(start, length, include_event_day=link.inclusive).date
+            except (ValueError, OverflowError) as error:
+                doubts.append(f"the length could not be checked ({error})")
+            else:
+                if counted != end:
+                    if not link.inclusive and (counted - end).days == 1:
+                        steps.append("the stated end counts the first day of the period")
+                    else:
+                        doubts.append(
+                            f"counting the stated length gives {counted.isoformat()}, "
+                            f"but the written end date {end.isoformat()} was used"
+                        )
+                elif link.inclusive:
+                    steps.append("the event's own day counts as day one")
+        notes = tuple(doubts)
+        return DueDate(end, tuple(steps), notes, notes)
 
     def _dated(
         self,

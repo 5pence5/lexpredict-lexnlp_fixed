@@ -457,6 +457,10 @@ def deadline(
         event = event_type(" ".join(text[slice(*link.trigger)].split()))
         if link.trigger[0] >= start:
             outer = (start, max(end, link.trigger[1]))
+    if link.bounds:
+        last = link.bounds[1]
+        parts.append(Part("end", last.start, last.end))
+        outer = (start, last.end)
     trigger_end = link.trigger[1] if link.trigger else 0
     role = role_of(text, (start, end), trigger_end, link.relation, link.limit)
     return Candidate(
