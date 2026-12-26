@@ -39,7 +39,16 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import FORMS, NEAR, RELATED, SYNONYMS, mentions_act, subject, wording
+from .topics import (
+    FORMS,
+    NEAR,
+    RELATED,
+    SYNONYMS,
+    matching_positions,
+    mentions_act,
+    subject,
+    wording,
+)
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -1242,12 +1251,7 @@ class _Index:
 
     def candidates(self, topic: frozenset[str]) -> Iterable[Node]:
         """Yield duties that can score above zero, in the original order."""
-        found: set[int] = set()
-        for word in topic:
-            found.update(self.by_word.get(word, ()))
-            for near in RELATED.get(word, ()):
-                found.update(self.by_word.get(near, ()))
-        return (self.duties[i] for i in sorted(found))
+        return (self.duties[i] for i in matching_positions(self.by_word, topic))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
@@ -1583,9 +1587,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     cut = _CONDITION.search(question)
     if not cut or _AND_IF_NOT.search(question):
         return question, ""
-    if names and any(
+    if (known := _names_pattern(names, question)) and any(
         name.start() <= cut.start() < name.end() and name[0] != cut[0]
-        for name in re.finditer(rf"(?<!\w){_names_pattern(names)}(?!\w)", question, re.I)
+        for name in re.finditer(rf"(?<!\w){known}(?!\w)", question, re.I)
     ):
         return question, ""
     if question[: cut.start()].strip():
@@ -1614,9 +1618,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
 
 
 def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    if names and (
+    if (known := _names_pattern(names, condition)) and (
         match := re.match(
-            rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({_names_pattern(names)})(?!\w|['\u2019]s)",
+            rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({known})(?!\w|['\u2019]s)",
             condition,
             re.I,
         )
@@ -1817,8 +1821,8 @@ def _read_command(
 def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]:
     # Remove the actual mention before stemming. In "sell to the Seller" the
     # verb and the role have the same stem. Only the role should disappear.
-    if names:
-        rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
+    if known := _names_pattern(names, rest):
+        rest = re.sub(rf"(?<!\w){known}(?!\w)", " ", rest, flags=re.I)
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
@@ -1877,11 +1881,20 @@ def _party_names(graph: ContractGraph) -> dict[str, str | None]:
     return {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
 
 
-def _names_pattern(names: Mapping[str, str | None]) -> str:
+def _names_pattern(names: Mapping[str, str | None], text: str | None = None) -> str:
     """Try a full name before any of its shorter forms."""
     if not names:
         return ""
-    choices = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    # Only literal alternatives can match. Avoid compiling a different set of
+    # long patterns for every contract. Leave Unicode case equivalences to re.I.
+    if text is not None and text.isascii():
+        lower = text.lower()
+        keys = [n for n in names if not n.isascii() or n.lower() in lower]
+        if not keys:
+            return ""
+    else:
+        keys = list(names)
+    choices = "|".join(re.escape(n) for n in sorted(keys, key=len, reverse=True))
     # When the possessive in "are Halden One's duties" rules out a verb pattern,
     # do not retry it against the shorter shared name "Halden".
     return rf"(?>{choices})"
@@ -1891,8 +1904,11 @@ def _question_parties(
     question: str, names: Mapping[str, str | None], asked_by: str | None
 ) -> tuple[str | None, str | None, str | None, str, bool]:
     """Find the payer and recipient before reading the topic and kind of duty."""
-    known = _names_pattern(names)
-    if passive := payment_questions.passive(question, names, known, asked_by):
+    known = _names_pattern(names, question)
+    # A pronoun or a short title such as "the Bank" can still be a payee
+    # even when no literal name occurs in the question.
+    payment_names = known or (r"(?!)" if names else "")
+    if passive := payment_questions.passive(question, names, payment_names, asked_by):
         return *passive, False
     party, ambiguous, question = _actor(question, names, known)
     # "What must it pay X, and what happens if it doesn't?" keeps the
@@ -1911,7 +1927,9 @@ def _question_parties(
         lead = question[: active.start()]
         if _CAN.search(lead) or _NOT_DONE.search(lead) or _BREACH.search(lead):
             active = None
-    payee, unclear, rest = payment_questions.recipient(command, names, known, asked_by, active)
+    payee, unclear, rest = payment_questions.recipient(
+        command, names, payment_names, asked_by, active
+    )
     if unclear:
         return None, None, ambiguous or unclear, question, False
     if (
@@ -1934,7 +1952,7 @@ def _actor(
 ) -> tuple[str | None, str | None, str]:
     """Return the actor or name to clarify, and read its whole name as one word."""
     if known is None:
-        known = _names_pattern(names)
+        known = _names_pattern(names, question)
     if not known:
         return None, None, question
     found = [
@@ -2040,8 +2058,8 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
 def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
     """Find the party named in a question about caps, even without a verb."""
     found = set()
-    if names:
-        for mention in re.finditer(rf"(?<!\w)({_names_pattern(names)})(?!\w)", question, re.I):
+    if known := _names_pattern(names, question):
+        for mention in re.finditer(rf"(?<!\w)({known})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
                 return None, mention[1]

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Set
+from collections.abc import Mapping, Set
 from typing import Final
 
 from .words import content, stem
@@ -191,6 +191,16 @@ def subject(text: str) -> set[str]:
     return content(wording(text))
 
 
+def matching_positions(by_word: Mapping[str, list[int]], topic: Set[str]) -> list[int]:
+    """Which passages or duties mention a topic word or an alternative, in source order."""
+    found: set[int] = set()
+    for word in topic:
+        found.update(by_word.get(word, ()))
+        for near in RELATED.get(word, ()):
+            found.update(by_word.get(near, ()))
+    return sorted(found)
+
+
 def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
     """Require the act and, where given, evidence for what it concerns."""
     action = stem(verb)
@@ -212,6 +222,7 @@ __all__ = [
     "RELATED",
     "SYNONYMS",
     "content",
+    "matching_positions",
     "mentions_act",
     "subject",
     "widen",
