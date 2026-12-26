@@ -37,11 +37,14 @@ def graph():
     [
         ("What must Orla do?", {"pay", "keep"}),
         ("What are the obligations of Orla?", {"pay", "keep"}),
+        ("What is required of Orla?", {"pay", "keep"}),
+        ("What must be done by Orla?", {"pay", "keep"}),
         ("What are Orla's insurance duties?", {"keep"}),
         ("Who must pay the fee?", {"pay"}),
         ("What are my responsibilities?", {"pay", "keep"}),
         ("What are Orla's rights?", {"help", "see"}),
         ("What may Orla do?", {"help", "see"}),
+        ("What is permitted for Orla?", {"help", "see"}),
         ("What is Orla entitled to do?", {"help", "see"}),
         ("What are our rights and obligations?", {"pay", "keep", "help", "see"}),
         ("What is Orla barred from doing?", {"sell"}),
@@ -49,6 +52,8 @@ def graph():
         ("What is Orla not permitted to do?", {"sell"}),
         ("What is Orla never permitted to do?", {"sell"}),
         ("What must Orla never do?", {"sell"}),
+        ("What is prohibited for Orla?", {"sell"}),
+        ("What must never be done by Orla?", {"sell"}),
         ("What is Orla never allowed to do?", {"sell"}),
         ("What is Orla never entitled to do?", {"sell"}),
         ("What is Orla required never to do?", {"sell"}),
@@ -57,6 +62,7 @@ def graph():
         ("Can Orla sell the goods?", {"sell"}),
         ("What is Orla not required to do?", {"sign"}),
         ("What is Orla never required to do?", {"sign"}),
+        ("What is not required of Orla?", {"sign"}),
         ("What is Orla never obligated to do?", {"sign"}),
         ("What does Orla never have to do?", {"sign"}),
         ("What does Orla never need to do?", {"sign"}),
@@ -77,6 +83,44 @@ def test_ordinary_subjects_survive(graph):
     query = read_question(graph, "What must Orla do to obtain permission?")
     assert query.kinds == {"obligation"}
     assert content("permission") <= query.topic
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is Pike never entitled to sell?",
+        "What is Pike entitled to inspect?",
+        "What is Pike not permitted to sell?",
+        "What is Pike never required to sign?",
+    ],
+)
+def test_asking_about_a_specific_party_never_returns_the_others_rights_or_bans(graph, question):
+    answer = ask(graph, question)
+    assert answer.query.party == "p"
+    assert not answer.matches
+
+
+def test_a_named_recipient_rules_out_other_parties():
+    rebate = "Orla shall pay Pike a rebate."
+    text = f"Halden agrees. {rebate}"
+    graph = build_graph(
+        Facts(
+            doc="terms",
+            text=text,
+            parties=(
+                party(text, "o", "Orla"),
+                party(text, "p", "Pike"),
+                party(text, "h", "Halden"),
+            ),
+            norms=(norm(text, "pay", rebate, bearer="Orla", counterparties=("Pike",)),),
+        )
+    )
+    assert not ask(graph, "Does Halden get a rebate?")
+    question = "Does Pike get a rebate?"
+    answer = ask(graph, question)
+    assert answer.query == read_question(graph, question)
+    assert [m.duty for m in answer.matches] == ["pay"]
+    assert answer.matches[0].who == ("Orla",)
 
 
 def test_a_party_name_does_not_remove_actions_or_part_of_a_topic():
@@ -167,6 +211,9 @@ def shared_name():
         ("What must the Company do about the grounds?", "Company"),
         ("What are Halden's duties?", "Halden"),
         ("What are the obligations of the Company?", "Company"),
+        ("What is not required of the Company?", "Company"),
+        ("What is forbidden for Halden?", "Halden"),
+        ("What must be done by Halden?", "Halden"),
         ("What must Halden do within 30 days?", "Halden"),
         ("What is the liability cap for Halden?", "Halden"),
         ("What do we owe the Company?", "Company"),
@@ -191,6 +238,8 @@ def test_a_shared_name_never_becomes_a_search_across_parties(shared_name, questi
         ("What must Halden Two do?", "grounds"),
         ("What must the Tenant do?", "rent"),
         ("What must the Owner do?", "grounds"),
+        ("What is required of the Tenant?", "rent"),
+        ("What are the duties for Halden Two?", "grounds"),
         ("Who must maintain the grounds?", "grounds"),
     ],
 )

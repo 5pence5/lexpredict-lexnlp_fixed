@@ -58,10 +58,14 @@ class Who:
 
 
 UNKNOWN: Final = Who()
+_AMBIGUOUS: Final = Who(rule="ambiguous")
+_ARTICLE: Final = re.compile(r"the(?:\s+|$)", re.I)
 
 
-def _key(name: str) -> str:
-    return " ".join(name.split()).casefold()
+def _bare(name: str) -> str:
+    name = " ".join(name.split())
+    article = _ARTICLE.match(name)
+    return name[article.end() :] if article else name
 
 
 class Parties:
@@ -71,37 +75,41 @@ class Parties:
         self._text = facts.text
         self.ids = tuple(p.id for p in facts.parties)
         names: dict[str, set[str]] = {}
+        as_given: set[str] = set()
         for party in facts.parties:
             for name in (party.name, *party.aliases):
-                if name.strip():
-                    names.setdefault(_key(name), set()).add(party.id)
+                if bare := _bare(name):
+                    as_given.add(bare)
+                    names.setdefault(bare.casefold(), set()).add(party.id)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
-        found: dict[Range, str] = {}
+        found: dict[Range, str | None] = {}
         for party in facts.parties:
             for mention in party.mentions:
                 start, end = mention
                 if self._text[start] == "[" and self._text[end - 1] == "]":
                     start, end = start + 1, end - 1  # a blank in a form: "[Buyer's name] shall"
-                found[start, end] = party.id
-        if self._names:
-            as_given = {
-                re.sub(r"^the\s+(?=\S)", "", " ".join(n.split()), flags=re.I)
-                for p in facts.parties
-                for n in (p.name, *p.aliases)
-            }
-            by_length = sorted((n for n in as_given if n), key=lambda n: (-len(n), n))
+                if article := _ARTICLE.match(self._text, start, end):
+                    start = article.end()
+                if start >= end:
+                    continue
+                # An extractor can link a shared label to more than one party.
+                # Its place in the document cannot tell us which one it means.
+                if found.setdefault((start, end), party.id) != party.id:
+                    found[start, end] = None
+        if names:
+            by_length = sorted(as_given, key=lambda n: (-len(n), n))
             pattern = "|".join(re.escape(n).replace(r"\ ", r"\s+") for n in by_length)
             for match in re.finditer(rf"(?<!\w)(?:{pattern})(?!\w)", self._text, re.I):
                 said = " ".join(match[0].split())
-                party_id = self._names.get(_key(said))
-                if party_id and (said[0].isupper() or said in as_given):
-                    found.setdefault(match.span(), party_id)
+                key = said.casefold()
+                if key in names and (said[0].isupper() or said in as_given):
+                    found.setdefault(match.span(), self._names.get(key))
         self._mentions = sorted((s, e, p) for (s, e), p in found.items())
         self._roles = tuple(
             term.term.lower()
             for term in facts.terms
-            if _key(term.term) not in self._names
+            if _bare(term.term).casefold() not in self._names
             and _ROLE.search(self._text[term.start : term.end])
         )
         self._role = (
@@ -123,7 +131,7 @@ class Parties:
 
     def lookup(self, name: str) -> str | None:
         """Return the party with exactly this name or role name."""
-        return self._names.get(re.sub(r"^the\s+", "", _key(name)))
+        return self._names.get(_bare(name).casefold())
 
     @property
     def names(self) -> dict[str, str]:
@@ -132,7 +140,11 @@ class Parties:
 
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
-        out: list[tuple[int, int, str]] = []
+        return [(s, e, p) for s, e, p in self._inside(start, end) if p is not None]
+
+    def _inside(self, start: int, end: int) -> list[tuple[int, int, str | None]]:
+        """Keep unresolved mentions so the next person named cannot take their place."""
+        out: list[tuple[int, int, str | None]] = []
         for k in range(bisect_left(self._mentions, (start,)), len(self._mentions)):
             s, e, party = self._mentions[k]
             if s >= end:
@@ -169,9 +181,12 @@ class Parties:
             return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
         if _OTHER.search(text):
             return self.other_than(before)
-        named = self.named_in(*where)
+        mentions = self._inside(*where)
+        named = tuple(dict.fromkeys(p for _, _, p in mentions if p is not None))
         if named:
-            return Who(tuple(dict.fromkeys(p for _, _, p in named)), "named", 0.98)
+            return Who(named, "named", 0.98)
+        if mentions:
+            return _AMBIGUOUS
         if self._role and (role := self._role.search(text)):
             return Who(self.ids, "role", 0.8, role[0].lower())
         if _OF_THEM.search(text):
@@ -194,11 +209,18 @@ class Parties:
         """Return the first party named, as in "If the Supplier fails to pay the Client"."""
         text = self._text[where[0] : where[1]]
         hits: list[tuple[int, Who]] = []
-        named = self.named_in(*where)
+        named = self._inside(*where)
         if named:
-            hits.append((named[0][0] - where[0], Who((named[0][2],), "named", 0.9)))
             first = named[0]
-            if len(named) > 1:
+            offset = first[0] - where[0]
+            # An earlier generic subject can still be acting. But a name
+            # like "the Receiving Party" does not mean every party.
+            text = text[:offset]
+            if first[2] is None:
+                hits.append((offset, _AMBIGUOUS))
+            else:
+                hits.append((offset, Who((first[2],), "named", 0.9)))
+            if first[2] is not None and len(named) > 1 and named[1][2] is not None:
                 between = self._text[first[1] : named[1][0]]
                 if re.fullmatch(r"\s*(?:,|and|or|nor|and/or)?\s*(?:the\s+)?", between):
                     hits[-1] = (hits[-1][0], Who((first[2], named[1][2]), "named", 0.9))
@@ -229,6 +251,8 @@ class Parties:
     def _antecedent(self, before: Sequence[Range | Who]) -> Who:
         for place in before:
             who = place if isinstance(place, Who) else self.subject(place)
+            if who is _AMBIGUOUS:
+                return _AMBIGUOUS
             if who.parties:
                 rule = who.rule if who.generic else "pronoun"
                 return Who(who.parties, rule, round(who.confidence * 0.85, 3), who.role)
@@ -238,6 +262,8 @@ class Parties:
         """Who "the other party" is, given places that say who the first one is."""
         for place in before:
             who = place if isinstance(place, Who) else self.subject(place)
+            if who is _AMBIGUOUS:
+                return _AMBIGUOUS
             if who.generic or len(who.parties) > 1:
                 return Who(who.parties, "every_party", 0.7)
             if len(who.parties) == 1:
