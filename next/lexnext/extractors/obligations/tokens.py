@@ -180,6 +180,23 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
     )
 
 
+def ends_citation(toks: list[Token], a: int, b: int) -> bool:
+    """Recognize a final citation such as 'Section 2(a)' or 'paragraph (3) above'."""
+    if b > a and toks[b - 1].low in ("above", "below", "hereof"):
+        b -= 1
+    end = b
+    while (
+        b - a >= 3
+        and toks[b - 1].text == ")"
+        and _SUBLABEL.fullmatch(toks[b - 2].text)
+        and toks[b - 3].text == "("
+    ):
+        b -= 3
+    if b > a and (_SUBLABEL.fullmatch(toks[b - 1].text) or _CLAUSE_NO.fullmatch(toks[b - 1].text)):
+        b -= 1
+    return a < b < end and toks[b - 1].low in _CITES | {"annex", "appendix"}
+
+
 def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
     """Split into sentences. A labelled list stays with the words that introduce it."""
     cuts = [0]
