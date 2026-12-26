@@ -55,6 +55,7 @@ for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
 ```
 
 - It uses the contract's own Business Day definition, its clause for days that are not Business Days, and its defined dates. You can pass a `calendar` or `roll` to replace them.
+- A written date can set a particular day (“delivery is due on 1 June 2028”), a last day (“deliver by 2028-06-01”) or a first allowed day (“shall not deliver before 1 June 2028”). In the last case `meaning` is `earliest`. A positive duty to deliver *before* June 1 sets May 31 as the last day. A choice such as “by June 1 or by June 5” needs review.
 - A deadline can start from another one: "five days after the expiration of 60 days following the Effective Date".
 - Include the deciding words when supplying an event such as "the merger or the sale, whichever occurs first". A date supplied for "whichever is later" cannot start that clock. Different dates supplied for the same event under names like "Closing" and "the Closing" leave a conflict for review.
 - Where a period states both dates, such as "12 months from July 1, 2026 to June 30, 2027", the start is the trigger and the written end is the due date. Check the steps for first-day counting and the doubts for a length that does not agree with those dates.

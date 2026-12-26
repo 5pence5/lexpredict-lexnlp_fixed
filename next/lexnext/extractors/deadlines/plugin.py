@@ -116,7 +116,10 @@ class DeadlineRule:
     relation: Relation
     """``after`` or ``before`` the trigger, ``by`` it, or a period of ``notice``."""
     limit: Limit
-    """``max``: no more than the offset. ``min``: at least it. ``prompt``: no number given."""
+    """For dates, ``max`` sets a last day, ``min`` a first day and ``exact`` the day itself.
+    For lengths, ``max`` means at most the offset and ``min`` at least it.
+    ``prompt`` gives no number.
+    """
     offset: DurationValue | None = None
     """``None`` when the text gives no number, or a blank one."""
     offset_min: DurationValue | None = None
@@ -176,7 +179,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.13.0",
+        version="1.14.0",
         kinds=frozenset(
             {
                 "date",
@@ -455,7 +458,12 @@ def deadline(
     outer = (start, end)
     if link.trigger is not None:
         parts.append(Part("trigger", *link.trigger))
-        event = event_type(" ".join(text[slice(*link.trigger)].split()))
+        if link.rule == "alternative-date":
+            event = "choice"
+        elif link.rule in ("by-date", "on-date", "before-date", "not-before-date"):
+            event = "date"
+        else:
+            event = event_type(" ".join(text[slice(*link.trigger)].split()))
         if link.trigger[0] >= start:
             outer = (start, max(end, link.trigger[1]))
     if link.bounds:

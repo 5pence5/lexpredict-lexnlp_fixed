@@ -118,6 +118,7 @@ _MEANING: Final[dict[tuple[str, str], Meaning]] = {
     ("after", "range"): "latest",
     ("before", "range"): "latest",
     ("by", "max"): "latest",
+    ("by", "min"): "earliest",
 }
 _LEAD: Final = re.compile(
     r"(?:(?:the|such)\s+)?(?:(?:expir(?:ation|y)|end|close|completion|lapse)\s+of\s+)?(?:(?:the|a|such)\s+)?(?:(?:date|day)\s+(?:that|which)\s+is\s+)?(?:period\s+of\s+)?(?:the\s+)?",
@@ -708,7 +709,10 @@ class _Resolver:
         if item.link.limit == "prompt" or item.link.trigger is None:
             return []
         trigger = " ".join(self.text[slice(*item.link.trigger)].split())
-        blank = TimelineEntry(item.start, item.link.trigger[1], trigger, "latest", None)
+        meaning = _MEANING.get((item.link.relation, item.link.limit), "on")
+        blank = TimelineEntry(item.start, item.link.trigger[1], trigger, meaning, None)
+        if item.link.rule == "alternative-date":
+            return [replace(blank, missing="the contract gives an alternative end date")]
         roll, quoted = self._roll_for((item.start, item.end), item.link)
         calendar, notes = self._calendar(None, needed=roll is not None)
         if window:
@@ -743,7 +747,8 @@ class _Resolver:
                     )
                     steps, due = (*steps, step, *quoted), moved
                     unsure = (*unsure, *notes, *unknown_years(used, due))
-            steps = (*steps, f"due by {due.isoformat()}")
+            when = {"latest": "due by", "earliest": "not before", "on": "due on"}[meaning]
+            steps = (*steps, f"{when} {due.isoformat()}")
             entries.append(
                 replace(blank, due=DueDate(due, steps, _unique(*unsure, *extra), _unique(*unsure)))
             )

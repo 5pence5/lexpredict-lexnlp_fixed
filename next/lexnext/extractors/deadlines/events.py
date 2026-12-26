@@ -155,7 +155,7 @@ _STATES: Final = re.compile(r"(?:is|are|was|were|been)\s", re.IGNORECASE)
 _NET: Final = re.compile(r"\bnet\s*$", re.IGNORECASE)
 # "The report is due no later than"
 _PAPERS_DUE: Final = re.compile(
-    r"\b(?:reports?|plans?|statements?|forecasts?|notices?)\s+(?:(?:is|are|will|shall|must)\s*)?$",
+    r"\b(?:reports?|plans?|statements?|forecasts?|notices?|applications?|filings?)\s+(?:(?:is|are|will|shall|must)\s*)?$",
     re.IGNORECASE,
 )
 
@@ -216,6 +216,10 @@ def role_of(text: str, span: tuple[int, int], trigger_end: int, relation: str, l
     ``span`` is the position of the amount or cue.
     """
     start, end = span
+    # A cue can include the act, as in "shall not pay before". Use the same
+    # role for the extracted deadline and the choice of payment roll rule.
+    if relation == "by" and limit in ("exact", "min"):
+        start = end
     before = text[max(0, start - 200) : start]
     after = _NEXT_PART.split(text[end : end + 200])[0]
     near = _LAST_SENTENCE.split(before[-160:])[-1]

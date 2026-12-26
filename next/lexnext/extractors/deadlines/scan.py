@@ -644,6 +644,153 @@ def find_cues(text: str, quantities: list[Quantity]) -> list[CueItem]:
     return found
 
 
+# DateMention is the authority for numeric formats, ordinals and abbreviations.
+# Trying to recognise the date again at "by" can lose "12/31/2028" to a
+# fraction, or stop the event at the full stop in "1 Jan. 2029".
+_AT_DATE: Final = re.compile(
+    r"\b(?P<cue>"
+    r"(?P<minimum>(?:not|no)\s+(?:(?:earlier|sooner)\s+than|before|prior\s+to)|not\s+until|on\s+or\s+after)"
+    r"|(?P<maximum>(?:no|not)\s+(?:be\s+)?later\s+than|on\s+or\s+(?:before|prior\s+to)|by)"
+    r"|(?P<before>before|prior\s+to|until)"
+    r"|(?P<due>due(?:\s+date|\s+and\s+payable)?|payable)(?:\s+(?:on|is))?(?:\s*:)?"
+    r"|on)\s+(?P<the>the\s+)?\Z",
+    re.IGNORECASE,
+)
+_DUE_NOW: Final = re.compile(
+    r"\b(?:is|are|(?:shall|will|must)\s+be|becomes?|falls?)\s*$", re.IGNORECASE
+)
+_DUE_LABEL: Final = re.compile(
+    r"(?:payment|invoice|rent|balance|amount|fee|report|filing|delivery)?\s*", re.IGNORECASE
+)
+# Only attach "on" to an act with a duty. "Pay the invoice received on ..."
+# dates the receipt. "The parties signed on ..." dates a past event.
+_ACT_ON: Final = (
+    r"(?:(?:make\s+(?:the\s+)?payment|pay|repay|remit|deliver|submit|file|provide|"
+    r"give|notify|transfer|return|send|issue|arrive)|"
+    r"be\s+(?:made|paid|repaid|remitted|delivered|submitted|filed|provided|given|"
+    r"transferred|returned|sent|issued))"
+    r"(?:\s+(?!(?:for|in|from|under|which|that|if|by|on|or|and|before|at|than|\w+ed)\b)"
+    r"[\w$£€.,'-]+){0,8}\s*$"
+)
+_DO_ON: Final = re.compile(
+    r"\b(?:shall|must|will|(?:is|are)\s+required\s+to|agrees?\s+to)\s+" + _ACT_ON,
+    re.IGNORECASE,
+)
+_AND_DO: Final = re.compile(r"\s*,?\s+and\s+" + _ACT_ON, re.IGNORECASE)
+_BARRED: Final = re.compile(
+    r"\b(?:(?:shall|may|must|can|do|does|will|is|are)\s+(?:not|never)|cannot|"
+    r"(?:is|are)\s+(?:prohibited|barred)\s+from|no\s+(?:fees?|payments?|rent)\s+(?:is|are)\s+due|"
+    r"in\s+no\s+(?:event|case)|(?:neither|no)\s+party\s+(?:may|shall|will)|"
+    r"(?:must|shall|do|does|ca|wo)n['’]t)\b[^.;]*$",
+    re.IGNORECASE,
+)
+_NO_DUTY: Final = re.compile(
+    r"\b(?:no\s+(?:duty|obligation)|(?:not|never)\s+(?:be\s+)?(?:required|obliged|"
+    r"obligated|bound|have\s+to)|need\s+not|fails?\s+to|failed\s+to|was|were|would|"
+    r"increases?|decreases?)\b[^.;]*$",
+    re.IGNORECASE,
+)
+_NEGATIVE: Final = re.compile(
+    r"\b(?:(?:not|no)(?!\s+(?:less|more|earlier|later|sooner)\s+than)|never|cannot|neither)\b|n['’]t\b",
+    re.IGNORECASE,
+)
+_NEXT_DUTY: Final = re.compile(
+    r"\s*(?:[,;]|\b(?:and|but)\b)\s+(?=(?:[\w'-]+\s+){0,4}?(?:shall|must|will|is|are|agrees?)\b)",
+    re.IGNORECASE,
+)
+_AFTER_DATE: Final = re.compile(r"\s+(?:that|for)\s+", re.IGNORECASE)
+_OR_DATE: Final = re.compile(
+    r"\s*,?\s+or\s+(?:(?:by|on|before|prior\s+to|no\s+later\s+than)\s+)?(?:the\s+)?",
+    re.IGNORECASE,
+)
+
+
+def _dated_limit(
+    text: str, match: re.Match[str], previous: CueItem | None
+) -> tuple[int, int, Limit, str] | None:
+    """Decide whether the words attach a duty or a restriction to this date."""
+    start, end = match.span("cue")
+    floor = max(_sentence_start(text, start), start - 160)
+    before = text[floor:start]
+    if before.count('"') % 2 or before.count("“") > before.count("”"):
+        return None
+    # A restriction in a previous duty need not apply to this one.
+    for boundary in _NEXT_DUTY.finditer(before):
+        floor = start - len(before) + boundary.end()
+    before = text[floor:start]
+    if _NO_DUTY.search(before):
+        return None
+    if match["before"]:
+        if _COUNTED_BACK.search(before):
+            return None
+        if barred := _BARRED.search(before):
+            return floor + barred.start(), end, "min", "not-before-date"
+        if match["before"].lower() == "until" or not _MUST.search(before):
+            return None
+    if _NEGATIVE.search(before) or _BARRED.search(before):
+        return None
+    if match["before"]:
+        return start, end, "max", "before-date"
+    if match["minimum"]:
+        if match["minimum"].lower().startswith("on") and not _MUST.search(before):
+            return None
+        return start, end, "min", "not-before-date"
+    if match["maximum"]:
+        return start, end, "max", "by-date"
+    if match["due"]:
+        label = before.rsplit("\n", 1)[-1].strip()
+        if not (_DUE_NOW.search(before) or _DUE_LABEL.fullmatch(label)):
+            return None
+    elif not _DO_ON.search(before) and not (
+        previous
+        and previous.link.trigger
+        and previous.link.rule in ("by-date", "before-date", "on-date")
+        and _AND_DO.fullmatch(text, previous.link.trigger[1], start)
+    ):
+        return None
+    return start, end, "exact", "on-date"
+
+
+def _dated_cues(text: str, dates: list[DateMention], cues: list[CueItem]) -> list[CueItem]:
+    """Use the scanned dates for direct limits, leaving other events alone."""
+    covered: set[int] = set()
+    found: list[CueItem] = []
+    skip_to = 0
+    for i, mention in enumerate(dates):
+        match = _AT_DATE.search(text, max(0, mention.start - 80), mention.start)
+        if not match:
+            continue
+        at = match.start("the") if match["the"] else mention.start
+        covered.add(at)
+        if mention.start < skip_to or not (
+            limit := _dated_limit(text, match, found[-1] if found else None)
+        ):
+            continue
+        start, end, bound, rule = limit
+        # Include any further qualification, such as a clock time or a choice.
+        # Start on the final digit so punctuation inside the date cannot cut it.
+        stop = mention.end
+        if not (_NEXT_DUTY.match(text, stop) or _AFTER_DATE.match(text, stop)) and (
+            event := event_at(text, stop - 1)
+        ):
+            stop = max(stop, event[1])
+        # "By X or by Y" is a choice, not two independent calendar entries.
+        following = i + 1
+        while following < len(dates) and _OR_DATE.fullmatch(
+            text, dates[following - 1].end, dates[following].start
+        ):
+            skip_to = stop = dates[following].end
+            following += 1
+            rule = "alternative-date"
+        trigger = (at, stop)
+        found.append(CueItem(start, end, Link("by", bound, trigger, rule)))
+    return [
+        cue
+        for cue in cues
+        if cue.link.relation != "by" or not cue.link.trigger or cue.link.trigger[0] not in covered
+    ] + found
+
+
 _TO_AMOUNT: Final = re.compile(
     r"(?:the\s+)?(?:(?:date|day)\s+(?:(?:that|which)\s+)?(?:is\s+|falls\s+)?)?(?:(?:at\s+least|within|a\s+period\s+of|close\s+of\s+business\s+on\s+the|end\s+of\s+the|the)\s+)*$"
     rf"|{_CLOCK}(?:the\s+)?$"
@@ -836,5 +983,6 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
     limits: list[CueItem] = []
     if cues:
         limits = find_cues(text, [q for q in quantities if q.start not in dropped])
+        limits = _dated_cues(text, dates, limits)
         limits = sorted([*limits, *_cues_alone(text)], key=lambda cue: cue.start)
     return TimeScan(tuple(periods), tuple(limits), tuple(dates), tuple(recurring))
