@@ -9,10 +9,12 @@ and a kind that nobody extracted is simply missing from the graph.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from itertools import accumulate, pairwise
 from typing import Any, Final, cast
 
 from lexnext import Extraction, ExtractionResult
@@ -119,10 +121,71 @@ def _confidence(found: Found) -> float:
     return score if score is not None and 0 <= score <= 1 else 0.7
 
 
+class _Ranges:
+    """Look up coverage by any one of a collection of possibly nested ranges."""
+
+    def __init__(self, ranges: Iterable[Range]) -> None:
+        ordered = sorted(ranges)
+        self.starts = [s for s, _ in ordered]
+        self.ends = list(accumulate((e for _, e in ordered), max))
+
+    def covers(self, place: Range) -> bool:
+        """Whether one range holds this entire passage."""
+        i = bisect_right(self.starts, place[0])
+        return i > 0 and self.ends[i - 1] >= place[1]
+
+    def touches(self, place: Range) -> bool:
+        """Whether any range shares a character with the passage."""
+        i = bisect_left(self.starts, place[1])
+        return i > 0 and self.ends[i - 1] > place[0]
+
+    def starts_near(self, end: int) -> bool:
+        """Whether a duty starts just after this position."""
+        i = bisect_left(self.starts, end)
+        return i < len(self.starts) and self.starts[i] - end <= _JUST_BEFORE
+
+
+class _Nearby:
+    """Narrow a search by position without changing which of two facts comes first."""
+
+    def __init__(self, items: list[Found]) -> None:
+        self.items = items
+        self.starts = [f.start for f in items]
+        self.ordered = all(a <= b for a, b in pairwise(self.starts))
+        self.longest = max((f.end - f.start for f in items), default=0)
+
+    def between(self, start: int, end: int) -> list[Found]:
+        """Return candidates starting in the range, or all if supplied out of order."""
+        if not self.ordered:
+            return self.items
+        return self.items[bisect_left(self.starts, start) : bisect_left(self.starts, end)]
+
+    def inside(self, place: Range) -> Iterator[Found]:
+        """Yield the facts wholly inside a passage."""
+        for item in self.between(*place):
+            if place[0] <= item.start and item.end <= place[1]:
+                yield item
+
+
+def _inside(ordered: list[Range], place: Range) -> Iterator[Range]:
+    """Yield the ranges fully inside a passage from a list in reading order."""
+    first = bisect_left(ordered, (place[0], -1))
+    last = bisect_left(ordered, (place[1], -1))
+    return (pair for pair in ordered[first:last] if pair[1] <= place[1])
+
+
 class _Reader:
     def __init__(self, result: ExtractionResult) -> None:
         self.result = result
         self.text = result.document.text
+        self.by_kind: dict[str, list[Found]] = defaultdict(list)
+        for item in result:
+            kind = item.kind
+            while kind:
+                self.by_kind[kind].append(item)
+                kind = kind.rpartition(".")[0]
+        self.dates = _Nearby([f for f in self.of("date") if f.value is not None])
+        self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.targets: dict[tuple[str, str], list[str]] = defaultdict(list)
         for relation in result.relations:
@@ -142,7 +205,8 @@ class _Reader:
         parties = tuple(self.parties())
         parties = (*parties, *self.defined_parties(parties))
         terms = tuple(self.terms(parties))
-        norms = tuple(self.timed(self.cured(tuple(self.norms())), terms))
+        uses = self.timed_uses(terms)
+        norms = tuple(self.timed(self.cured(tuple(self.norms())), uses))
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
         facts = Facts(
             doc=doc,
@@ -153,14 +217,14 @@ class _Reader:
             terms=terms,
             references=tuple(self.references()),
             norms=norms,
-            deadlines=tuple(self.deadlines(norms, terms)),
+            deadlines=tuple(self.deadlines(norms, terms, uses)),
             amounts=tuple(self.amounts()),
         )
         facts.check()
         return facts
 
-    def of(self, kind: str) -> tuple[Found, ...]:
-        return self.result.of_kind(kind)
+    def of(self, kind: str) -> list[Found]:
+        return self.by_kind[kind]
 
     def common(self, found: Found) -> dict[str, Any]:
         return {
@@ -325,13 +389,12 @@ class _Reader:
                     timing=self.parts(item, "timing"),
                 )
 
-    def timed(self, norms: tuple[Norm, ...], terms: tuple[Term, ...]) -> Iterator[Norm]:
+    def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
         """Add "from the Start Date" to a duty's timing, when the term is defined as a time."""
-        uses = self.timed_uses(terms)
         for norm in norms:
             extra = []
-            for use in uses:
-                if not (norm.start < use[0] and use[1] <= norm.end) or _touches(
+            for use in _inside(uses, norm.range):
+                if norm.start == use[0] or _touches(
                     use, [*norm.timing, *norm.conditions, *norm.exceptions]
                 ):
                     continue
@@ -342,18 +405,18 @@ class _Reader:
 
     def timed_uses(self, terms: tuple[Term, ...]) -> list[Range]:
         """Return where the document uses a term whose short definition is a date or a length."""
-        times = [
+        times = sorted(
             (f.start, f.end)
             for kind in ("deadline", "date", "duration")
             for f in self.of(kind)
             if f.value is not None
-        ]
+        )
         out: list[Range] = []
         for term in terms:
             if term.end - term.start >= _SHORT:
                 continue
             said = self.text[term.start : term.end]
-            if any(term.start <= s and e <= term.end for s, e in times) or read_length(said):
+            if any(_inside(times, term.range)) or read_length(said):
                 out += [u for u in term.uses if not _touches(u, [term.range])]
         return sorted(out)
 
@@ -367,22 +430,29 @@ class _Reader:
 
     # -- time ----------------------------------------------------------------
 
-    def deadlines(self, norms: tuple[Norm, ...], terms: tuple[Term, ...]) -> Iterator[Deadline]:
+    def deadlines(
+        self, norms: tuple[Norm, ...], terms: tuple[Term, ...], uses: list[Range]
+    ) -> Iterator[Deadline]:
         """Read time limits, then the dates and lengths in duties that no limit covers."""
-        uses = self.timed_uses(terms)
-        periods = [t.range for t in terms if _PERIOD.search(t.term)]
+        # "Lease" inside "the Lease Commencement Date" does not name a time by itself.
+        named = _Ranges(p for p in uses if not _LONGER_NAME.match(self.text, p[1]))
+        periods = _Ranges(t.range for t in terms if _PERIOD.search(t.term))
         made = []
         for found in self.of("deadline"):
             limit = self.deadline(found)
             if limit is None:
                 continue
-            named = [limit.trigger] if limit.trigger else [limit.range]
-            if limit.value is None and limit.date is None and self.names_time(named[0], uses):
+            if (
+                limit.value is None
+                and limit.date is None
+                and named.touches(limit.trigger or limit.range)
+            ):
                 continue  # "by the Delivery Date": the definition holds the time
-            if limit.relation == "within" and _touches(limit.range, periods):
+            if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             made.append(limit)
-        made += self.event_periods(norms, [d.range for d in made])
+        homes = _Ranges(n.range for n in norms)
+        made += self.event_periods(homes, _Ranges(d.range for d in made))
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -390,60 +460,74 @@ class _Reader:
             for f in self.of("deadline")
             if getattr(f.value, "role", None) in {"lookback", "cure"}
         ]
-        loose = [f for f in (*self.of("date"), *self.of("duration")) if f.value is not None]
         parts = sorted({r for n in norms for r in n.timing})
         short = sorted({t.range for t in terms if t.end - t.start < _SHORT})
         done: set[Range] = set()
+        occupied, defined = _Ranges(taken), _Ranges(uses)
         for part in parts:
-            if _touches(part, taken) or part in done:
+            if occupied.touches(part):
                 continue
             done.add(part)
-            inside = [f for f in loose if part[0] <= f.start and f.end <= part[1]]
+            inside = next(self.dates.inside(part), None) or next(self.durations.inside(part), None)
             if inside:
-                yield self.plain(part, inside[0])
+                yield self.plain(part, inside)
             elif (read := self.from_words(part, part)) is not None:
                 yield read
-            elif not _touches(part, uses) and _SOON.match(self.text, *part):
+            elif not defined.touches(part) and _SOON.match(self.text, *part):
                 yield self.from_words(part, part, always=True)  # type: ignore[misc]
-        homes = [n.range for n in norms]
-        for found in loose:
+        if self.dates.items or self.durations.items:
+            short_terms = _Ranges(short)
+            # Dates have priority over durations even if the duration occurs earlier.
+            for group in (self.dates, self.durations):
+                yield from self.loose(group, done, occupied, short_terms, homes)
+        elif not taken:
+            for place in short:
+                if not _touches(place, done):
+                    read = self.from_words(place, None)
+                    if read is not None and read.range not in done:
+                        done.add(read.range)
+                        yield read
+
+    def loose(
+        self,
+        group: _Nearby,
+        done: set[Range],
+        taken: _Ranges,
+        short: _Ranges,
+        homes: _Ranges,
+    ) -> Iterator[Deadline]:
+        """Read otherwise unexplained dates or lengths, once each."""
+        earlier = _Ranges(done)
+        end = 0
+        for found in group.items:
             spot = (found.start, found.end)
-            if _touches(spot, taken) or _touches(spot, list(done)):
+            # In reading order, each newly accepted span starts after the previous
+            # one. Only its end can bar a later span. Custom results can be unsorted.
+            if taken.touches(spot):
+                continue
+            if group.ordered:
+                if found.start < end or earlier.touches(spot):
+                    continue
+            elif _touches(spot, done):
                 continue
             cue = _DATE_CUE.search(self.text[max(0, found.start - 40) : found.start])
-            if any(s <= spot[0] and spot[1] <= e for s, e in short):
+            if short.covers(spot):
                 yield self.plain(spot, found)
-            elif cue and any(s <= spot[0] and spot[1] <= e for s, e in homes):
-                yield self.plain((found.start - (len(cue[0])), found.end), found)
+            elif cue and homes.covers(spot):
+                yield self.plain((found.start - len(cue[0]), found.end), found)
             else:
                 continue
             done.add(spot)
-        for place in short if not (loose or taken) else ():
-            if not _touches(place, taken) and not _touches(place, list(done)):
-                read = self.from_words(place, None)
-                if read is not None and read.range not in done:
-                    done.add(read.range)
-                    yield read
+            end = found.end
 
-    def names_time(self, place: Range, uses: list[Range]) -> bool:
-        """Whether a defined time stands here, and not as part of a longer name.
-
-        "Lease" in "the Lease Commencement Date" is no use of a term "Lease".
-        """
-        return any(
-            s < place[1] and place[0] < e and not _LONGER_NAME.match(self.text, e) for s, e in uses
-        )
-
-    def event_periods(self, norms: tuple[Norm, ...], taken: list[Range]) -> Iterator[Deadline]:
+    def event_periods(self, homes: _Ranges, taken: _Ranges) -> Iterator[Deadline]:
         """Return times in duties that an event alone sets: "until the Closing"."""
-        homes = [n.range for n in norms]
         for found in self.of("period.event"):
             relation = _EVENT_RELATION.get(str(getattr(found.value, "relation", "")))
-            inside = any(
-                (s <= found.start and found.end <= e) or 0 <= s - found.end <= _JUST_BEFORE
-                for s, e in homes
-            )
-            if relation is None or not inside or _touches((found.start, found.end), taken):
+            place = found.start, found.end
+            if relation is None or taken.touches(place):
+                continue
+            if not homes.covers(place) and not homes.starts_near(found.end):
                 continue
             trigger = self.parts(found, "trigger")
             yield Deadline(
@@ -480,7 +564,7 @@ class _Reader:
         value, unit = _length(offset)
         day = None
         if offset is None:
-            for date in self.of("date"):
+            for date in self.dates.between(found.start - self.dates.longest, found.end + 2):
                 if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
                     day, common["end"] = _iso(date.value), max(found.end, date.end)
                     trigger = ()
@@ -545,16 +629,16 @@ class _Reader:
 
     def cured(self, norms: tuple[Norm, ...]) -> tuple[Norm, ...]:
         """Turn "breach not cured within 30 days" in a right to terminate into its condition."""
-        cures = [f for f in self.of("deadline") if getattr(f.value, "role", None) == "cure"]
-        if not cures:
+        cures = _Nearby(
+            [f for f in self.of("deadline") if getattr(f.value, "role", None) == "cure"]
+        )
+        if not cures.items:
             return norms
         out = []
         for original in norms:
             norm = original
-            for cure in cures:
+            for cure in cures.inside(norm.range):
                 place = (cure.start, cure.end)
-                if not (norm.start <= place[0] and place[1] <= norm.end):
-                    continue
                 if any(s <= place[0] and place[1] <= e for s, e in norm.conditions):
                     continue
                 left = norm.action[0] if norm.action else norm.start
@@ -592,10 +676,10 @@ class _Reader:
                     continue
             out.append(amount)
         yield from out
-        taken = [a.range for a in out]
+        taken = _Ranges(a.range for a in out)
         for name in ("money", "percent"):
             for item in self.of(name):
-                if item.kind == name and not _touches((item.start, item.end), taken):
+                if item.kind == name and not taken.touches((item.start, item.end)):
                     bare = self.bare(item)
                     if bare is not None:
                         yield bare
@@ -681,7 +765,7 @@ class _Sum:
     """Whether it is so much for each of something, also where ``per`` cannot say of what."""
 
 
-def _touches(place: Range, others: list[Range]) -> bool:
+def _touches(place: Range, others: Iterable[Range]) -> bool:
     return any(s < place[1] and place[0] < e for s, e in others)
 
 
