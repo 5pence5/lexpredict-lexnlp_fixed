@@ -89,6 +89,11 @@ def test_clear_days_exclude_both_endpoints() -> None:
     "window",
     [
         "between 30 and 90 days",
+        "between 30 days and 90 days",
+        "between 90 days and 30 days",
+        "between thirty (30) calendar days and ninety (90) calendar days",
+        "from 30 days to 90 days",
+        "30 days through 90 days",
         "not less than thirty (30) days nor more than ninety (90) days",
         "not more than ninety (90) nor less than thirty (30) days",
         "no earlier than 90 days and no later than 30 days",
@@ -126,6 +131,11 @@ def test_both_endpoints_can_be_excluded() -> None:
     "words",
     [
         "at least 90 days but no more than 30 days",
+        "between thirty (90) and sixty (60) days",
+        "between thirty (60) days and ninety days",
+        "between 30 business days and 90 days",
+        "between 30 days and 90 clear days",
+        "between one month and 90 days",
         "no earlier than 30 days and no later than 90 days",
         "at least thirty (60) days and no more than ninety (90) days",
         "at least thirty (30) days and no more than sixty (90) days",
@@ -133,6 +143,8 @@ def test_both_endpoints_can_be_excluded() -> None:
         "more than 30 days but less than 31 days",
         "30 or 60 days",
         "30 days or 60 days",
+        "30 days or alternatively 60 days",
+        "30 days or, for cause, 60 days",
     ],
 )
 def test_do_not_schedule_an_unsettled_window(words: str) -> None:
@@ -146,7 +158,9 @@ def test_do_not_schedule_an_unsettled_window(words: str) -> None:
     assert [d.day for d in row.dates] == ["2028-12-31"]
 
 
-@pytest.mark.parametrize("opening", ["within", "during the last", "at most", "no earlier than"])
+@pytest.mark.parametrize(
+    "opening", ["within", "during the last", "at most", "no earlier than", "not before"]
+)
 def test_a_window_opening_cannot_set_a_cutoff(opening: str) -> None:
     result = extract(f"{END}{AUTO}{opening} 30 days{BEFORE}", locale="en")
     assert not list(result.of_kind("contract.renewal_notice"))
