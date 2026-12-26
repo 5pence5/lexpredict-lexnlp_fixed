@@ -139,7 +139,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         show.end()
         written = _write(found, options.paths, output, today)
         if not options.no_calendar:
-            calendar = output.with_suffix(".ics")
+            calendar = free_name(output.with_suffix(".ics"))
             write_whole(
                 calendar, calendar_file(events(found.rows, today), today, remind=options.remind)
             )

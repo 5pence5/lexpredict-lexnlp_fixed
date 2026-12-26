@@ -331,9 +331,13 @@ def test_the_command_writes_a_workbook_and_a_calendar(
     assert b"DTSTART;VALUE=DATE:20270630" in (tmp_path / "deals.ics").read_bytes()
     assert main(order) == 0
     assert "1 of them in an earlier run" in capsys.readouterr().out
+    calendar = tmp_path / "deals.ics"
+    calendar.write_bytes(b"another calendar")
     (box / "old.doc").write_bytes(b"x")
     assert main(order) == 1
     assert "not read: old.doc" in capsys.readouterr().err
+    assert calendar.read_bytes() == b"another calendar"
+    assert b"DTSTART;VALUE=DATE:20270630" in (tmp_path / "deals (2).ics").read_bytes()
 
 
 def test_the_command_leaves_a_file_of_somebody_else_alone(

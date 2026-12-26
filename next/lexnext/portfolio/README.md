@@ -39,7 +39,7 @@ The column Ends gives the end of the first term. When a contract renews itself, 
 - **Broken files.** A file that is damaged, crashes the reader or takes longer than `--timeout` (900 seconds) gets a row that says so. The others go on.
 - **Speed.** Every processor core is used. `-w 2` uses two.
 - **Copies.** Files with exactly the same content are read once, and their dates and risks are listed once.
-- **Your changes.** A workbook that you saved in Excel is not replaced. The new one is called `contracts (2).xlsx`. CSV files are never replaced.
+- **Your changes.** Reruns refresh unchanged workbooks and calendars. If you edit one, the next report gets a numbered name such as `contracts (2).xlsx` or `contracts (2).ics`. Earlier exports without a check for edits are kept too. CSV files are never replaced.
 
 The workbook and the progress file hold passages of the contracts. Keep them where the contracts may be kept.
 

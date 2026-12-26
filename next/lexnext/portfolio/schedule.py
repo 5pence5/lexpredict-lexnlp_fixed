@@ -11,6 +11,7 @@ import re
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 from typing import Final
 
 from lexnext.extractors.deadlines.compute import add_months
@@ -20,6 +21,7 @@ from .cells import KeyDate, Row, Source
 _LINE_BYTES: Final = 75
 _LONGEST_TITLE: Final = 120
 _LAST_YEAR: Final = 2200
+_HEADER: Final = b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//contract portfolio//EN\r\nX-LEXNEXT:"
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,9 +110,6 @@ def calendar_file(
         raise ValueError("reminders must come before the event")
     stamp = (made or datetime.now(UTC)).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
     lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//contract portfolio//EN",
         "CALSCALE:GREGORIAN",
         "X-WR-CALNAME:Contract dates",
     ]
@@ -118,7 +117,20 @@ def calendar_file(
         if event.day >= today:
             lines += _event(event, stamp, today, remind)
     lines.append("END:VCALENDAR")
-    return "".join(f"{folded}\r\n" for line in lines for folded in _fold(line)).encode()
+    body = "".join(f"{folded}\r\n" for line in lines for folded in _fold(line)).encode()
+    return _HEADER + hashlib.sha256(body).hexdigest().encode() + b"\r\n" + body
+
+
+def untouched_calendar(path: Path) -> bool:
+    """Return whether the header and everything after it are as we wrote them."""
+    try:
+        with path.open("rb") as source:
+            if source.read(len(_HEADER)) != _HEADER:
+                return False
+            mark = source.readline(_LINE_BYTES)
+            return mark == hashlib.file_digest(source, "sha256").hexdigest().encode() + b"\r\n"
+    except OSError:
+        return False
 
 
 def _event(event: Event, stamp: str, today: date, remind: Sequence[int]) -> Iterator[str]:
