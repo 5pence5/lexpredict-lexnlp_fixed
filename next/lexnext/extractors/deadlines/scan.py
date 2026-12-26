@@ -126,6 +126,7 @@ _CUE_MAX: Final = re.compile(rf"\b(?:{_MAX}){_CUE_GAP}", re.IGNORECASE)
 _CUE_MIN: Final = re.compile(rf"\b(?:{_MIN}){_CUE_GAP}", re.IGNORECASE)
 _BOUND: Final = (
     r"(?:at\s+(?:least|most)|(?:a\s+)?(?:minimum|maximum)\s+of|up\s+to|"
+    r"(?:not\s+)?(?:under|in\s+excess\s+of)|"
     r"(?:not?\s+)?(?:more|less|fewer|greater|longer|earlier|later|sooner)\s+than)"
 )
 _TWO_SIDED: Final = re.compile(
@@ -134,7 +135,8 @@ _TWO_SIDED: Final = re.compile(
     re.IGNORECASE,
 )
 _EXCLUSIVE: Final = re.compile(
-    r"(?:more|greater|longer|less|fewer|earlier|later|sooner)\s+than\b", re.IGNORECASE
+    r"(?:(?:more|greater|longer|less|fewer|earlier|later|sooner)\s+than|under|in\s+excess\s+of)\b",
+    re.IGNORECASE,
 )
 _STRICT_LENGTH: Final = re.compile(
     r"\b(?:(?P<lower>(?:more|greater|longer)\s+than|in\s+excess\s+of)|(?:less|fewer)\s+than|under)\s+$",
@@ -866,6 +868,8 @@ def _lower_bound(phrase: str, *, before: bool, nor: bool = False) -> bool:
     """Return whether the phrase sets a minimum length. A later date is a shorter notice."""
     words = phrase.lower().split()
     if words[-1] != "than":
+        if "excess" in words or "under" in words:
+            return ("excess" in words) != (nor or words[0] == "not")
         return "least" in words or "minimum" in words
     qualifier = words[-2]
     if qualifier in ("later", "earlier", "sooner"):
