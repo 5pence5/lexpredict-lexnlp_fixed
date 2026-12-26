@@ -104,6 +104,8 @@ Measured once on 12 US contracts that it was not tuned on (CUAD), with 288 quest
 
 The gain comes from the eight common questions (first pick right for 64 of 92, search 38). For the others the first pick is as often right as with search, 66 of 120. An earlier version did worse than search on those (30 against 50 of 120, on 12 other contracts), and was changed for that reason before this measurement.
 
+For a local check, run `python -m tests.graph.score_picks -v` from `next/`. This uses the invented contracts and duty questions in the graph development split. The picker reads the raw text. A passage counts if it covers at least half of a labelled action, including actions that are specific consequences. The report shows how often the first pick helps, how much the first five cover and how much text they show. This checks retrieval only. The development figures are separate from the CUAD results above.
+
 ## Amendments
 
 ```python
