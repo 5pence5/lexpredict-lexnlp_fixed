@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Final
 
-from .facts import Facts, Party, Range
+from .facts import Facts, Norm, Party, Range
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -33,6 +33,14 @@ _OF_THEM: Final = re.compile(r"\b(?:each|either|neither|both|all|any|none|one)\s
 # "May be terminated by the Buyer": the party that acts comes after the verb.
 _DONE_BY: Final = re.compile(
     r"\bbe\s+(?:\w+\s+){0,3}?\w+(?:ed|en|de|ld|nt|ought|aid)\s+(?:[\w-]+\s+){0,4}?by\s+", re.I
+)
+# The tenant in “the tenant cannot be evicted” is protected by the ban.
+_PROTECTED: Final = re.compile(
+    r"(?:\((?:s|es|ies)\))?\s+(?:(?:must|shall|may|can|will|should)\s+(?:not|never)"
+    r"|cannot|(?:ca|must|sha|wo|should)n['\u2019]t)\s+(?:\w+ly\s+)?be\s+(?:\w+ly\s+)?"
+    r"(?P<act>billed|charged|denied|dismissed|evicted|excluded|expelled|fined|harassed|penali[sz]ed"
+    r"|prevented|refused|removed|sued|threatened)\b",
+    re.I,
 )
 _OWNER: Final = re.compile(r"\b(?:owner|holder|creator)\s+of\s+", re.I)
 _ROLE: Final = re.compile(
@@ -269,6 +277,16 @@ class Parties:
             s, e, party = self._mentions[k]
             if s >= end:
                 break
+            # The bearer can end at “tenant” inside “tenant(s)”. Keep it only
+            # if the shorter spelling independently names the very same party.
+            if (
+                party is not None
+                and e > end
+                and not self._text[end].isalnum()
+                and self._text[end] != "_"
+                and self.lookup(self._text[s:end]) == party
+            ):
+                e = end
             if e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
@@ -372,6 +390,16 @@ class Parties:
         if direct or (who.generic and _ALL.match(self._text, start, where[1])):
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
+
+    def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
+        """Prefer the doer of a forbidden act over the person protected from it."""
+        if norm.kind == "prohibition" and norm.bearer:
+            tail = norm.bearer[1], (norm.action or norm.range)[1]
+            protected = _PROTECTED.match(self._text, *tail)
+            if protected and (not norm.action or norm.action[0] <= protected.start("act")):
+                return self.doer(tail)
+        who = self.resolve(norm.bearer, before)
+        return who if who.parties else self.doer(norm.action or norm.range)
 
     def _antecedent(self, before: Sequence[Range | Who]) -> Who:
         for place in before:
