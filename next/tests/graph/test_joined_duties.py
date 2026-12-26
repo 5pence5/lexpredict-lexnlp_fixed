@@ -175,6 +175,37 @@ def test_same_sentence_can_supply_two_prices_and_two_dates():
     ]
 
 
+def test_a_flattened_list_can_put_an_earlier_action_inside_the_next_subject():
+    from lexnext.graph import Deadline, Length
+
+    pay = "The Buyer will pay USD 30"
+    subject = f"{pay} • The Bank"
+    when = "Within 3 days of payment"
+    opening = f"{subject} will hold the funds • Shipping • {when} the Seller shall"
+    text = f"{opening} ship the goods."
+    # The second quote includes the opening of the third item. Only the
+    # shipping duty uses that deadline, despite their overlapping quotes.
+    norms = (
+        norm(text, "pay", pay, bearer="The Buyer", action="pay USD 30"),
+        norm(text, "hold", opening, bearer=subject, action="hold the funds"),
+        norm(
+            text,
+            "ship",
+            text[text.index("the funds") :],
+            bearer="the Seller",
+            action="ship the goods",
+        ),
+    )
+    start, end = at(text, when)
+    limit = Deadline(id="d", start=start, end=end, relation="within", value=3, unit="day")
+    graph = build_graph(Facts(doc="orders", text=text, norms=norms, deadlines=(limit,)))
+    (hit,) = find(graph, Query(within=Length(3, "day"))).matches
+    assert hit.duty == "ship"
+    assert hit.deadlines[0].text == when
+    assert not graph.out("hold", "due")
+    assert not graph.out("pay", "due")
+
+
 @pytest.mark.parametrize("opening", ["The Buyer agrees to", "The Buyer shall"])
 def test_the_bearer_alone_does_not_answer_an_action_question(opening):
     graph = read(f"{opening} insure the Goods. The Buyer must not sell the Goods.")
