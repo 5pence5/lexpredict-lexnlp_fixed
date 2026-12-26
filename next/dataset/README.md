@@ -88,6 +88,8 @@ Quick checks resume on the same page when browser storage is available. Save you
 
 A contract becomes `ai+human` only when named people have marked every record right and one of them has confirmed reading it all with nothing missed. If a record changes afterwards, it needs checking again. `OPEN_QUESTIONS.md` lists the labels most worth a lawyer's time.
 
+Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks from these files. A wrong or unsure answer leaves the record open even if someone else approved it. A change to a linked claim can reopen related records. After changing the set of labels, ask a reader to confirm again that nothing is missing.
+
 To correct a label, edit `passes/<id>.final.json` and run `finish`.
 
 ## Sources and terms
