@@ -22,25 +22,39 @@ def check_draft(args: argparse.Namespace) -> int:
     for path in args.files:
         name = path.name.split(".")[0]
         try:
-            draft = json.loads(path.read_text())
-        except json.JSONDecodeError as error:
-            print(f"{path.name}: not valid JSON: {error}")
+            draft = store.read_json(path)
+            text = store.text(name)
+        except ValueError as error:
+            print(error)
             failed = 1
             continue
-        out, problems = records.build(draft, store.text(name))
+        except OSError as error:
+            print(f"{path.name}: cannot read the contract text: {error}")
+            failed = 1
+            continue
+        out, problems = records.build(draft, text)
         print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
         print("\n".join(problems) if problems else "No problems.")
         failed |= bool(problems)
     return failed
 
 
-def check(_args: argparse.Namespace) -> int:
+def _selected(sources: dict, args: argparse.Namespace) -> dict:
+    split = getattr(args, "split", None)
+    return {name: entry for name, entry in sources.items() if not split or entry["split"] == split}
+
+
+def check(args: argparse.Namespace) -> int:
     failed = 0
-    for name in store.names():
-        path = store.LABELS / f"{name}.json"
-        if not path.exists():
-            continue
-        for problem in records.check(json.loads(path.read_text()), store.text(name)):
+    for name in _selected(texts.sources(), args):
+        try:
+            data = store.labels(name)
+            problems = records.check(data, store.text(name))
+            if data.get("id") != name:
+                problems.append("the contract id does not match the file name")
+        except (ValueError, OSError) as error:
+            problems = [str(error)]
+        for problem in problems:
             print(f"{name}: {problem}")
             failed = 1
     print("Problems found." if failed else "Every label file is sound.")
@@ -57,23 +71,55 @@ def agree(args: argparse.Namespace) -> int:
     return 0
 
 
-def _built(name: str, side: str) -> dict:
+def _built(name: str, side: str, text: str) -> dict:
     draft = store.draft(name, side)
     if draft is None:
-        raise SystemExit(f"There is no draft {name}.{side}.json")
-    out, problems = records.build(draft, store.text(name))
+        raise ValueError(f"There is no draft {name}.{side}.json")
+    out, problems = records.build(draft, text)
     if problems:
-        raise SystemExit(f"{name}.{side}.json has problems. Run check-draft on it.")
+        raise ValueError("\n".join(f"{name}.{side}.json: {problem}" for problem in problems))
     return out
 
 
 def diff(args: argparse.Namespace) -> int:
-    print(compare.differences(_built(args.id, args.a), _built(args.id, args.b)))
+    text = store.text(args.id)
+    print(compare.differences(_built(args.id, args.a, text), _built(args.id, args.b, text)))
     return 0
 
 
-def finish(_args: argparse.Namespace) -> int:
-    """Turn every settled draft into a label file, noting which pass found each record."""
+def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
+    """Check one contract and its review history in memory."""
+    text = store.text(name)
+    drafts = []
+    errors = []
+    for side in ("final", "a", "b"):
+        try:
+            drafts.append(_built(name, side, text))
+        except ValueError as error:
+            errors.append(str(error))
+    if errors:
+        raise ValueError("\n".join(errors))
+    out, first, second = drafts
+    asked = store.disputes(name)
+    found = [{i for layer in compare.pairs(out, passed).values() for i in layer} for passed in (first, second)]
+    for layer in records.LAYERS:
+        for record in out[layer]:
+            sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
+            record["found_by"] = "".join(sides) or "settling"
+            if question := asked["disputed"].get(record["id"]):
+                record["disputed"] = " Should be: ".join(question.values())
+    data = store.prepare(name, source, out, source_text=text)
+    outstanding = review.apply(data, submissions)
+    if submissions:
+        for problem in outstanding:
+            print(f"{name}: {problem}")
+    if problems := records.check(data, text):
+        raise ValueError("\n".join(problems))
+    return data
+
+
+def finish(args: argparse.Namespace) -> int:
+    """Rebuild every selected contract, checking the entire batch before writing anything."""
     sources = texts.sources()
     try:
         groups, pages = store.submissions()
@@ -81,39 +127,31 @@ def finish(_args: argparse.Namespace) -> int:
         raise SystemExit(str(error)) from error
     if unknown := groups.keys() - sources.keys():
         raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
-    pending = {}
-    for name, source in sources.items():
-        out, first, second = (_built(name, side) for side in ("final", "a", "b"))
-        asked = store.disputes(name)
-        found = [
-            set(ids)
-            for passed in (first, second)
-            for ids in [{i for layer in compare.pairs(out, passed).values() for i in layer}]
-        ]
-        for layer in records.LAYERS:
-            for record in out[layer]:
-                sides = [side for side, ids in zip("ab", found, strict=True) if record["id"] in ids]
-                record["found_by"] = "".join(sides) or "settling"
-                if question := asked["disputed"].get(record["id"]):
-                    record["disputed"] = " Should be: ".join(question.values())
-        data = store.prepare(name, source, out)
+    selected = _selected(sources, args)
+    changes = []
+    current = {}
+    errors = []
+    for name, source in selected.items():
         try:
-            left = review.apply(data, groups.get(name, []))
-        except ValueError as error:
-            raise SystemExit(f"{name}: {error}") from error
-        if name in groups:
-            for problem in left:
-                print(f"{name}: {problem}")
-        if problems := records.check(data, store.text(name)):
-            raise SystemExit(f"{name}: " + "\n".join(problems))
-        pending[name] = data
+            data = _settled(name, source, groups.get(name, []))
+            if pages and name in groups:
+                current[name] = review.fingerprints(data)
+            if change := store.pending(data):
+                changes.append(change)
+        except (ValueError, OSError) as error:
+            errors.append(f"{name}: {error}")
+    if errors:
+        raise SystemExit("\n".join([*errors, "No label files were written."]))
     if pages:
-        current = {name: review.fingerprints(pending[name]) for name in groups}
         print(quick.tally(pages, current=current))
-    # Do not replace any previous label file until all drafts and reviews pass.
-    for data in pending.values():
-        store.save(data)
-    return check(_args)
+    if getattr(args, "dry_run", False):
+        for path, _ in changes:
+            print(f"Would write {path.name}")
+        print(f"Checked {len(selected)} contracts. Files to update: {len(changes)}. No label files were written.")
+        return 0
+    for path, content in changes:
+        store.replace_label(path, content)
+    return check(args)
 
 
 def _contract(name: str) -> tuple[dict, str]:
@@ -236,12 +274,17 @@ def main() -> int:
 
     add("show", show, "print a contract with numbered units").add_argument("id")
     add("check-draft", check_draft, "check drafts and list what to fix").add_argument("files", nargs="+", type=Path)
-    add("check", check, "check every finished label file")
+    command = add("check", check, "check every expected label file")
+    command.add_argument("--split", choices=("dev", "test"), help="only check contracts in this split")
     command = add("diff", diff, "show where two drafts of one contract differ")
     command.add_argument("id")
     command.add_argument("-a", default="a")
     command.add_argument("-b", default="b")
-    add("finish", finish, "turn the settled drafts into label files")
+    command = add("finish", finish, "turn the settled drafts into label files")
+    command.add_argument(
+        "--dry-run", action="store_true", help="list the label files that would change without writing"
+    )
+    command.add_argument("--split", choices=("dev", "test"), help="only rebuild contracts in this split")
     command = add("agree", agree, "measure how far two sets of drafts agree")
     command.add_argument("ids", nargs="*")
     command.add_argument("-a", default="a")
@@ -269,7 +312,10 @@ def main() -> int:
         "--cache", type=Path, default=Path("/tmp/contract-sources")
     )
     args = parser.parse_args()
-    return args.action(args)
+    try:
+        return args.action(args)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error)) from error
 
 
 if __name__ == "__main__":
