@@ -52,6 +52,9 @@ print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what
 You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
+- Topic searches can match inflections such as “copies” for “copy” or “filing” for “file”. These matches help find text. Links from a duty to remedies are decided separately. Check the quoted wording, especially for words with several meanings.
+- “What must the Buyer give back?” looks for returns. “Can the Supplier put the fees up?” looks for increases. The quoted text stays as written. A match may be a prohibition or an exception, so read the whole passage.
+- “Can the Buyer open the warehouse?” looks for an act of opening by that party. A right to enter the warehouse is a different act. For a single direct question, `Query.action_verb` shows the action sought. The check uses words and close synonyms, so it can miss a paraphrase. Compound questions and questions with conditions use the broader topic search.
 - In “agrees not to sell and to insure”, the second match keeps the full quote for context. Its `matched_action` points to “insure”. Read both together. The action alone can omit a negative or condition. Rebuild saved graphs from source to search joined promises separately.
 - “What is Orla never permitted to do?” looks for prohibitions. “What is Orla never required to do?” looks for exemptions. “What is Orla required never to do?” asks about prohibitions again.
 - “Which duties fall on Orla?” asks for Orla's obligations. “Which prohibitions and exemptions apply to Orla?” looks for both kinds. “Which duties fall to us?” uses the party id passed as `asked_by`.
@@ -103,6 +106,8 @@ picker.choose("Who has to pay?", most=3)
 Each pick has the literal words (`text`, `start`, `end`), what was found in them (`says`, such as "duty of The Buyer; time limit: within 30 days of receipt", or "left blank in this contract"), the clause number, the kind and a score.
 
 The clause number identifies the sentence or list item that matched. The quote can also include its heading and surrounding sentences.
+
+For a direct question about a named party's act, the picker can also show a literal match as `kind="passage"` when the reader missed the act or could not resolve the actor. Read the quotation to check who can do what.
 
 - It knows eight things that almost everyone asks: the parties, the date, the law and courts, the length, ending without a reason, when to pay, late payment and the liability cap. For these a passage must show the signs of such an answer, and one that only comes close, such as an insurance minimum for a cap, loses points.
 - For other questions it combines clause search with the subject of the question and usually returns whole paragraphs.

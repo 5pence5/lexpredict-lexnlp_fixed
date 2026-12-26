@@ -79,6 +79,54 @@ def test_a_reference_and_a_time_limit_can_qualify_the_same_payment() -> None:
     assert [t.text for t in duty.timing] == [when]
 
 
+@pytest.mark.parametrize("join", [" ", " and "])
+@pytest.mark.parametrize(
+    ("reference", "limit"),
+    [
+        ("pursuant to Section 3.2", "in a timely manner"),
+        ("pursuant to Section 2(b)", "within 10 days of delivery"),
+        ("in accordance with paragraph (3) above", "no later than 5 days before launch"),
+        ("as set forth in Exhibit B", "by July 1, 2027"),
+        ("pursuant to article IV", "on or before June 30, 2027"),
+        ("in accordance with the Contract", "by the Closing Date"),
+        ("pursuant to this Agreement", "no fewer than 30 days prior to delivery"),
+        ("as set forth in Clause (c)", "as soon as practicable"),
+    ],
+)
+def test_a_citation_ends_before_the_limit(reference: str, join: str, limit: str) -> None:
+    action = f"send written notice {reference}"
+    text = f"The Seller must {action}{join}{limit}."
+    (duty,) = extract(text).norms
+    assert duty.action.text == action
+    (when,) = duty.timing
+    assert when.text == text[when.start : when.end] == limit
+
+
+def test_a_recipient_can_follow_the_citation() -> None:
+    action = "submit evidence in accordance with the foregoing sentence to the Buyer"
+    limit = "no later than ten business days before the Meeting"
+    (duty,) = extract(f"The Seller shall {action} {limit}.").norms
+    assert duty.action.text == action
+    assert [p.text for p in duty.counterparties] == ["the Buyer"]
+    assert [p.text for p in duty.timing] == [limit]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "pursuant to authorization granted by the Board",
+        "in accordance with regulations issued after June 30, 2027",
+        "in accordance with the procedures in effect during the Term",
+        "pursuant to the requirements within Section 22",
+        "pursuant to the agreement promptly signed by the Buyer",
+        "pursuant to Section 2 if requested within 10 days of delivery",
+    ],
+)
+def test_words_describing_the_reference_do_not_time_the_duty(words: str) -> None:
+    (duty,) = extract(f"The Buyer shall provide the records {words}.").norms
+    assert not duty.timing
+
+
 @pytest.mark.parametrize(
     ("when", "action"),
     [

@@ -109,11 +109,21 @@ _RESET: Final = re.compile(
     r"(?:business\s+|calendar\s+)?(?:day|week|month|quarter|year|incident|event|breach)\b",
     re.I,
 )
-_SOON: Final = re.compile(
-    r"\s*(?:immediately|promptly|forthwith|at\s+once|as\s+soon\s+as|without\s+(?:undue\s+)?delay)\b",
+_PROMPT: Final = (
+    r"(?:immediately|promptly|forthwith|at\s+once"
+    r"|without\s+(?:(?:undue|unreasonable|unnecessary)\s+)?delay"
+    r"|as\s+(?:soon|expeditiously|quickly)\s+as\s+(?:reasonably\s+)?(?:possible|practicable|feasible)"
+    r"|(?P<noun>at\s+the\s+(?:first|earliest(?:\s+reasonable)?)\s+opportunity"
+    r"|with\s+(?:all\s+)?reasonable\s+d[ie]spatch)"
+    r"|in\s+a\s+timely\s+(?:manner|fashion)|on\s+a\s+timely\s+basis)"
+)
+_SOON: Final = re.compile(rf"\s*(?:{_PROMPT}|as\s+soon\s+as)\b", re.I)
+"""Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_PROMPT_LEAD: Final = re.compile(rf"\b{_PROMPT}\s+$", re.I)
+_PROMPT_EVENT: Final = re.compile(
+    r"\s+(?:after|following|upon|from|(?P<before>before|prior\s+to))\s+(?=\w)",
     re.I,
 )
-"""Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
 _WITHIN: Final = re.compile(r"within\s+", re.I)
 _PROVIDED_BY: Final = re.compile(r"\s+provided\s+(?:for\s+)?(?:in|by|under)\b", re.I)
 _FIRST_DAY: Final = re.compile(
@@ -128,6 +138,24 @@ _OFFSET: Final = r"\s+(?:after|before|following|from|of|prior\s+to|in\s+advance\
 _OFFSET_FROM: Final = re.compile(_OFFSET + r"(?=\w)", re.I)
 _TO_DAY: Final = re.compile(_OFFSET + r"(?:(?:[\w-]+\s+){0,6}dated\s+)?", re.I)
 _OPERATIVE: Final = re.compile(r"(?:during|throughout|for\s+a\s+period\s+of)\b", re.I)
+_SERVICE_NAME: Final = r"(?:response|resolution|turnaround|repair)\s+time"
+_SERVICE_TIME: Final = re.compile(
+    r"\b(?:(?P<with>with)|maintain|meet|ensure|provide|(?P<promise>guarantee)|(?P<also>and))\s+"
+    rf"(?:(?:an?|the)\s+)?(?P<measure>(?:(?P<firm>maximum|guaranteed|required)\s+)?{_SERVICE_NAME})\s+"
+    r"(?:of|(?P<cap>not\s+(?:exceeding|to\s+exceed)|of\s+no\s+more\s+than))\s+$",
+    re.I,
+)
+_SERVICE_CEILING: Final = re.compile(
+    rf"\b{_SERVICE_NAME}\s+(?:shall|must|will|may)\s+not\s+exceed\s+$", re.I
+)
+_NOT_SERVICE_LIMIT: Final = re.compile(
+    r"\s+(?:or\s+(?:more|longer|greater)|per\s+(?:day|week|month|year))\b", re.I
+)
+_SERVICE_REPORT: Final = re.compile(
+    r"(?:report|describe|record|list|disclose|measure|audit|summari[sz]e"
+    r"|provide\s+(?:an?|the)\s+(?:report|list|breakdown))\b",
+    re.I,
+)
 _HISTORIC: Final = re.compile(
     r"\b(?:incurred|paid|payable|accrued|earned|received|charged|invoiced|reported|"
     r"fees|costs|expenses|revenue|liability|damages)\b",
@@ -623,8 +651,31 @@ class _Reader:
                     timing=self.parts(item, "timing"),
                 )
 
+    def service_times(self) -> Iterator[Range]:
+        """Find guaranteed response intervals, leaving out averages and targets."""
+        previous = None
+        for item in self.durations.items:
+            left = max(0, item.start - 100)
+            lead = _SERVICE_TIME.search(self.text, left, item.start)
+            if lead and (lead["firm"] or lead["cap"] or lead["promise"]):
+                if lead["also"] and (
+                    previous is None
+                    or not left <= previous <= lead.start()
+                    or self.text[previous : lead.start()].strip() not in ("", ",")
+                ):
+                    continue
+                start = lead.start() if lead["with"] else lead.start("measure")
+            elif cap := _SERVICE_CEILING.search(self.text, left, item.start):
+                start = cap.start()
+            else:
+                continue
+            if _NOT_SERVICE_LIMIT.match(self.text, item.end) or _length(item.value)[0] is None:
+                continue
+            yield start, item.end
+            previous = item.end
+
     def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
-        """Keep times supplied by a definition or an explicit payment schedule."""
+        """Keep times supplied by a definition, service guarantee or payment schedule."""
         figures = None
         starts = []
         if ":" in self.text and (len(self.of("money")) >= 2 or len(self.of("percent")) >= 2):
@@ -634,10 +685,12 @@ class _Reader:
                 for item in self.of(kind)
             )
             starts = sorted(n.start for n in norms)
-        joined = joined_actions(norms) if uses or figures else {}
+        services = sorted(set(self.service_times()))
+        joined = joined_actions(norms) if uses or figures or services else {}
         for norm in norms:
             extra = []
-            for use in _inside(uses, joined.get(norm.id, norm.range)):
+            home = joined.get(norm.id, norm.range)
+            for use in _inside(uses, home):
                 if norm.start == use[0] or _touches(
                     use, [*norm.timing, *norm.conditions, *norm.exceptions]
                 ):
@@ -654,8 +707,28 @@ class _Reader:
                     conditions = [c for c in norm.conditions if c != due]
                     if not _touches(due, [*norm.timing, *conditions, *norm.exceptions, *extra]):
                         extra.append(due)
-            timing = tuple(self.day_phrase(*p) for p in (*norm.timing, *extra))
+            parts = (*norm.timing, *extra)
+            if services:
+                for place in _inside(services, home):
+                    parts = self.with_service(norm, parts, place)
+            timing = tuple(self.day_phrase(*p) for p in parts)
             yield replace(norm, timing=timing) if timing != norm.timing else norm
+
+    def with_service(self, norm: Norm, parts: tuple[Range, ...], place: Range) -> tuple[Range, ...]:
+        """Separate 'during the Term' from 'with a maximum response time of four hours'."""
+        if not norm.action or _SERVICE_REPORT.match(self.text, *norm.action):
+            return parts
+        if norm.kind != "obligation" and not (
+            norm.kind == "prohibition" and place[0] < norm.action[0] < place[1]
+        ):
+            return parts  # 'response time shall not exceed', unlike 'shall not guarantee'
+        if _touches(place, [*norm.conditions, *norm.exceptions]):
+            return parts
+        for i, (start, end) in enumerate(parts):
+            if start < place[0] and place[1] <= end and _OPERATIVE.match(self.text, start, end):
+                stop = start + len(self.text[start : place[0]].rstrip().removesuffix(",").rstrip())
+                return (*parts[:i], (start, stop), place, *parts[i + 1 :])
+        return parts if _touches(place, parts) else tuple(sorted((*parts, place)))
 
     def timed_uses(self, terms: tuple[Term, ...], days: dict[str, Deadline]) -> list[Range]:
         """Return where the document uses a term whose short definition is a date or a length."""
@@ -723,7 +796,10 @@ class _Reader:
                     yield self.received(receipt, found.end, found)
                 continue
             if limit.value is None and limit.date is None and limit.caution is None:
-                if named.touches(limit.trigger or limit.range):
+                if (
+                    named.touches(limit.trigger or limit.range)
+                    and getattr(found.value, "limit", None) != "prompt"
+                ):
                     continue  # "by the Delivery Date": the definition holds the time
                 if limit.relation == "by" and _WITHIN.match(found.text):
                     limit = self.stated_window(limit, ends.get(found.start, limit.end))
@@ -1190,7 +1266,17 @@ class _Reader:
                 relation, day, caution = self._date_conditions(
                     (found.start, common["end"]), day, relation
                 )
-            if trigger and not caution and days.touches(trigger):
+            if (
+                trigger
+                and not caution
+                and relation in ("after", "on")
+                and (lead := _PROMPT_LEAD.search(self.text, max(0, found.start - 80), found.start))
+                and ends.get(lead.start(), 0) >= common["end"]
+            ):
+                # 'As soon as feasible after delivery' requires a prompt response.
+                common["start"] = lead.start()
+                relation = "within"
+            elif trigger and not caution and days.touches(trigger):
                 # Prefer the definition of 'Closing Date' to a literal event. A
                 # term merely mentioned in 'termination of this Agreement' does
                 # not set the date of termination.
@@ -1346,15 +1432,22 @@ class _Reader:
         length = read_length(said)
         day, where, caution = (None, length[1], None) if length else _written_day(said)
         trigger = None
+        relation: Relation | None = None
         if where is None:
-            if not events:
-                return None
-            if anchor := event_trigger(said):
+            if whole and (soon := _SOON.match(said)):
+                if link := _PROMPT_EVENT.match(said, soon.end()):
+                    trigger = place[0] + link.end(), place[1]
+                    relation = "before" if link["before"] else "within"
+                elif soon.end() == len(said.rstrip()):
+                    relation = "within"
+                elif soon["noun"]:
+                    return None  # 'with reasonable dispatch fees'
+            elif events and (anchor := event_trigger(said)):
                 trigger = place[0] + anchor[0], place[0] + anchor[1]
-            elif not _SOON.match(said):
+            else:
                 return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
-        relation = read_relation(self.text[spot[0] : spot[1]])
+        relation = relation or read_relation(self.text[spot[0] : spot[1]])
         if day:
             relation, day, caution = self._date_conditions(spot, day, relation)
         return Deadline(

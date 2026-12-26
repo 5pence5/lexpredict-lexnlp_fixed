@@ -17,12 +17,23 @@ from .times import (
     named_date,
     recurrence,
 )
-from .tokens import Token
+from .tokens import Token, ends_citation
 
 WHOLE = frozenset(("without consent", "without approval"))
 """Cues that say enough with nothing after them."""
 
 type PhraseKind = Literal["condition", "exception", "timing", "override"]
+
+PROMPTS = (
+    "promptly", "immediately", "forthwith", "at once", "without delay", "without undue delay",
+    "without unreasonable delay", "without unnecessary delay", "at the earliest opportunity",
+    "at the first opportunity", "at the earliest reasonable opportunity", "in a timely manner",
+    "in a timely fashion", "with reasonable dispatch", "with all reasonable dispatch",
+    "with reasonable despatch", "with all reasonable despatch", "as expeditiously as possible",
+    "as expeditiously as practicable", "as expeditiously as reasonably possible",
+    "as expeditiously as reasonably practicable", "as quickly as possible",
+    "as quickly as practicable", "on a timely basis",
+)  # fmt: skip
 
 _CUES_BY_KIND: dict[PhraseKind, str] = {
     "exception": """
@@ -56,9 +67,8 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         during | until | through | for a period | for the period | for the term | for the
         duration | for the remainder | throughout | at all times | at any time | at any one time |
         at one time | at any and all | at any reasonable time | from time to time |
-        at such time | at the time | at the end | at the beginning | at the outset | promptly |
-        immediately | forthwith | as soon as |
-        without delay | without undue delay | thereafter | periodically | at once | at the close |
+        at such time | at the time | at the end | at the beginning | at the outset |
+        as soon as | thereafter | periodically | at the close |
         at the times | at reasonable times | at all reasonable times | for the same |
         upon expiration | concurrently with | simultaneously with | in advance | in arrears |
         following | from and after | effective | on the date | on the first | on the last |
@@ -66,8 +76,9 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         on the effective | as of | in advance of | while | for at least | for at most |
         for not less than | for no less than | for less than | for more than | for up to |
         for no more than | for not more than | for a minimum | for a maximum |
-        beginning on | commencing on | starting on | during normal | in perpetuity | for a term
-    """,
+        beginning on | commencing on | starting on | during normal | in perpetuity | for a term |
+    """
+    + " | ".join(PROMPTS),
     "override": """
         notwithstanding | for the avoidance of doubt | without limiting | without limitation
         | without prejudice | in accordance with | pursuant to | by way of | for purposes of
@@ -84,11 +95,11 @@ for _c, _k in _CUES:
 for _v in _TABLE.values():
     _v.sort(key=lambda x: -len(x[0]))
 
-# These are complete on their own and never take the words after them.
+# Complete on their own, though some can also introduce an event.
 CLOSED = {
-    "promptly", "immediately", "forthwith", "recurrence", "calendar", "periodically", "thereafter",
-    "from time to time", "at all times", "at any time", "in advance", "in arrears", "without delay",
-    "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
+    *PROMPTS, "recurrence", "calendar", "periodically", "thereafter", "from time to time",
+    "at all times", "at any time", "in advance", "in arrears", "in perpetuity",
+    "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
 STARTS_TAIL = frozenset(
@@ -119,6 +130,12 @@ _AFTER_NOUN = (
 )
 _DAY_NAMES = lx.word_set("payment delivery settlement review valuation renewal")
 _REVIEW_BREAK = lx.PREPOSITIONS | lx.CONJ | lx.MODALS
+_REFERENCE = frozenset(("in accordance with", "pursuant to", "as set forth"))
+_LIMIT = frozenset((
+    *PROMPTS, "within", "as soon as", "no later than", "not later than", "by",
+    "by no later than", "by not later than", "on or before", "at least",
+    "not less than", "no less than", "no fewer than", "not fewer than",
+))  # fmt: skip
 
 
 @dataclass(slots=True)
@@ -349,6 +366,13 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
 def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
     prev = toks[i - 1].low if i else ""
     nxt = toks[j].low if j < b else ""
+    if cue.endswith((" dispatch", " despatch", " opportunity")):
+        # The seller may charge reasonable dispatch fees or incur an opportunity cost.
+        return (
+            _noun_ends(toks, j, b)
+            or nxt in lx.DETERMINERS
+            or (prev in lx.MODALS and j + 1 < b and toks[j + 1].low in lx.DETERMINERS)
+        )
     match cue:
         case "throughout":
             return any(t.low in UNITS for t in toks[j : min(b, j + 4)])
@@ -542,18 +566,99 @@ def _past_limit(toks: list[Token], k: int, b: int, cue: str) -> bool:
     return prev in LENGTHS and word in ("by", "because", "using", "with", "without")
 
 
+def prompt_anchor(toks: list[Token], j: int, b: int, cue: str) -> int | None:
+    """Find the event in 'without delay upon receipt' or 'in a timely manner before payment'."""
+    if j >= b or cue not in PROMPTS:
+        return None
+    if toks[j].low in ("upon", "after", "following"):
+        return j + 1
+    if cue == "on a timely basis" and toks[j].low == "from":
+        return j + 1
+    if cue != "immediately":  # 'the price immediately prior to Closing' can be historical
+        if toks[j].low == "before":
+            return j + 1
+        if toks[j].low == "prior" and j + 1 < b and toks[j + 1].low == "to":
+            return j + 2
+    return None
+
+
+def _after_reference(toks: list[Token], j: int, k: int, b: int, cue: str) -> bool:
+    """Keep 'pursuant to Section 4 by May 1' apart from 'regulations issued after May 1'."""
+    on_or = k + 1 < b and toks[k].low == "on" and toks[k + 1].low == "or"
+    if cue not in _LIMIT and not (
+        cue == "calendar" and (toks[k].low in ("by", "no", "not") or on_or)
+    ):
+        return False
+    if cue in ("immediately", "promptly") and k + 1 < b and toks[k + 1].low.endswith("ed"):
+        return False  # "the agreement promptly signed by the Buyer"
+    if toks[k - 1].low == "only":
+        k -= 1
+    if toks[k - 1].low == "and":
+        k -= 1
+    if not 2 <= k - j <= 14:
+        return False
+    # A recipient can follow the reference, as in "to the Buyer no later than ...".
+    if toks[k - 1].low in lx.PERSON_NOUNS:
+        to = k - 2 - (toks[k - 2].low == "the")
+        if to >= j and toks[to].low == "to":
+            k = to
+    return ends_citation(toks, j, k) or (
+        k - j >= 2
+        and toks[k - 1].low in ("agreement", "contract", "sentence", "paragraph")
+        and toks[k - 2].low in ("the", "this", "such", "foregoing", "preceding")
+    )
+
+
+def _closed_end(toks: list[Token], j: int, b: int, cue: str, front: bool) -> int:
+    """Include an event following an otherwise complete time such as 'promptly'."""
+    if j >= b:
+        return j
+    if cue in ("recurrence", "calendar") and toks[j].low in ("from", "of"):
+        return _end(toks, j + 1, b, "after", "timing", front)
+    if cue == "calendar" and toks[j].low == "on" and named_date(toks, j + 1, b):
+        return _end(toks, j + 1, b, "on", "timing", front)
+    if cue in PROMPTS:
+        if start := _giving_notice(toks, j, b):
+            return _end(toks, start, b, "on", "timing", front)
+        if event := prompt_anchor(toks, j, b, cue):
+            return _end(toks, event, b, "after", "timing", front)
+    return j
+
+
+def _listed_time(toks: list[Token], k: int, b: int) -> bool:
+    """Find the next time in 'either — (a) within ten days or (b) by May 1'."""
+    label = k + 1
+    if label < b and toks[label].text in (":", "—", "\u2013", "-"):
+        label += 1
+    if label + 1 >= b or not toks[label].label:
+        return False
+    hit = cue_at(toks, label + 1, b)
+    if hit and hit[0] == "if":
+        return bool(_alternative_period(toks, hit[2], b))
+    return hit is not None and hit[1] == "timing"
+
+
+def _other_date(toks: list[Token], k: int, b: int) -> int:
+    """Keep both events in 'after filing or, if earlier, the date when acceptance occurs'."""
+    j = k + 1
+    if j < b and toks[j].text == ",":
+        j += 1
+    if (
+        j + 5 < b
+        and toks[j].low == "if"
+        and toks[j + 1].low in ("earlier", "later")
+        and toks[j + 2].text == ","
+        and toks[j + 3].low == "the"
+        and toks[j + 4].low == "date"
+        and toks[j + 5].low in ("when", "of", "on")
+    ):
+        return j + 5
+    return 0
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
-        if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
-            return _end(toks, j + 1, b, "after", "timing", front)
-        if cue == "calendar" and j < b and toks[j].low == "on" and named_date(toks, j + 1, b):
-            return _end(toks, j + 1, b, "on", "timing", front)
-        if j < b and cue in ("promptly", "immediately", "forthwith"):
-            if start := _giving_notice(toks, j, b):
-                return _end(toks, start, b, "on", "timing", front)
-            if toks[j].low in ("upon", "after", "following"):
-                return _end(toks, j + 1, b, "after", "timing", front)
-        return j
+        return _closed_end(toks, j, b, cue, front)
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")
     finite = False
@@ -575,6 +680,14 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
+        if (
+            (t.low == "either" and (cue in _REFERENCE or cue == "when"))
+            or (kind == "timing" and t.low in ("or", "and"))
+        ) and _listed_time(toks, k, b):
+            return k
+        if kind == "timing" and t.low == "or" and (other_date := _other_date(toks, k, b)):
+            alternative = other_date
+            continue
         if kind == "timing" and k > j and _past_limit(toks, k, b, cue):
             return k  # "extended for up to three years by written agreement"
         if (
@@ -586,10 +699,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
         ):
             return k  # "return, upon termination of this Agreement all copies"
         if t.low == "and" and k + 1 < b:
-            follows_ref = (
-                cue in ("in accordance with", "pursuant to", "as set forth")
-                and toks[k + 1].low == "within"
-            )
+            follows_ref = cue in _REFERENCE and toks[k + 1].low == "within"
             if (kind == "timing" or follows_ref) and cue_at(toks, k + 1, b):
                 return k
         if t.text == "," and kind == "override":
@@ -611,7 +721,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             if clause and (through := _extension(toks, k, b, alternative)):
                 alternative = through
                 continue
-            if other and k > j + 1:
+            if other and (k > j + 1 or (cue == "if" and k == j + 1 and other[1] == "timing")):
                 return k
             if (
                 clause
@@ -626,9 +736,10 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
                 return k
             if clause and cue.startswith("without") and n not in ("or", "which"):
                 return k
-        if k > j + 1:
-            other = cue_at(toks, k, b)
-            if other and toks[k - 1].low not in ("or", "and", "than"):
+        if k > j + 1 and (other := cue_at(toks, k, b)):
+            if cue in _REFERENCE and _after_reference(toks, j, k, b, other[0]):
+                return k
+            if toks[k - 1].low not in ("or", "and", "than"):
                 if other[1] in ("condition", "exception") and other[0] not in (
                     "where",
                     "when",

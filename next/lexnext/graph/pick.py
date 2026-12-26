@@ -51,7 +51,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import NEAR
+from .topics import FORMS, RELATED, mentions_act, subject, wording
 from .wants import (
     BARRED,
     BREACH,
@@ -522,11 +522,12 @@ class FactPicker:
         for word, near in ask.words.items():
             weight = self._rarity(word)
             total += weight
-            if word in s.words:
+            forms = FORMS.get(word)
+            if word in s.words or (forms and not forms.isdisjoint(s.words)):
                 got += weight
             elif near & s.words:
                 got += _NEAR_WORD * weight
-            elif word in s.title:
+            elif word in s.title or (forms and not forms.isdisjoint(s.title)):
                 got += _IN_TITLE * weight
             elif near & s.title:
                 got += _NEAR_TITLE * weight
@@ -557,6 +558,15 @@ class FactPicker:
             if fit > 0:
                 return fit + 0.4 * base + (_NAMED_DUTY if kind else 0), want.name
             return 0.0, ""
+        if ask.duty.action_verb:
+            if not mentions_act(s.words, ask.duty.action_verb, ask.duty.topic):
+                return 0.0, ""
+            if kind:
+                base += _NAMED_DUTY
+            else:
+                if not _literal_act(s, ask):
+                    return 0.0, ""
+                kind = "passage"
         if ask.duty.party and ask.duty.kinds != ALL_KINDS:
             if not kind:
                 return 0.0, ""
@@ -698,9 +708,10 @@ class _Question:
         cap_names: dict[str, str | None],
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
+        search = plain if DEFINED.search(plain) else wording(plain)
         words = {
-            stem(w): NEAR.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
-            for w in _words(plain)
+            stem(w): RELATED.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
+            for w in _words(search)
             if stem(w) not in _FILLER and len(w) > 1
         }
         wants = tuple(w for w in WANTS if w.asked.search(plain) and not w.unless.search(plain))
@@ -718,7 +729,6 @@ class _Question:
         breach = bool(BREACH.search(plain))
         duty = Query()
         others = frozenset[str]()
-        search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
             if "cap" in names_asked:
@@ -733,11 +743,11 @@ class _Question:
                 # clauses or needs links beyond the action in this passage.
                 # Keep incomplete dates too. Otherwise "by 2028" lists every duty.
                 duty = Query(ambiguous_party=duty.ambiguous_party)
-            elif duty.party and duty.kinds != ALL_KINDS and not wants:
+            elif duty.party and (duty.kinds != ALL_KINDS or duty.action_verb) and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
-                words = {w: words.get(w, NEAR.get(w, frozenset())) for w in sorted(duty.topic)}
-                search = " ".join(w for w in _words(plain) if stem(w) in words)
+                words = {w: words.get(w, RELATED.get(w, frozenset())) for w in sorted(duty.topic)}
+                search = " ".join(w for w in _words(search) if stem(w) in words)
                 others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".
         return cls(
@@ -797,7 +807,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
     tops = {clause.start for clause in analysis.clauses if clause.parent is None}
     out: list[_Sentence] = []
     for number, piece in enumerate(pieces):
-        title = frozenset((*_stems(piece.path), *terms(piece.path)))
+        title = frozenset((*_stems(wording(piece.path)), *terms(piece.path)))
         item = piece.span == marks.get(piece.span.start)
         for span in (piece.span,) if item else _split(text, piece.span, siblings):
             words = text[span.start : span.end]
@@ -813,7 +823,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
                     path=piece.path,
                     clause=_citation(analysis.clauses, positions, at)
                     or labels.get(piece.clause or ""),
-                    words=frozenset((*_stems(words), *terms(words))),
+                    words=frozenset((*_stems(wording(words)), *terms(words))),
                     title=title,
                     facts=[],
                     first=span.start in opens or span.start in tops,
@@ -1177,6 +1187,51 @@ def _opens_list(fact: Fact, span: Span, ask: _Question) -> bool:
     return ask.words.keys() <= {stem(w) for w in _words(lead)}
 
 
+def _literal_act(sentence: _Sentence, ask: _Question) -> bool:
+    """Offer the original passage when the reader missed the act or its subject."""
+    duty = ask.duty
+    if not duty.action_verb or not duty.party:
+        return False
+    # A role such as Seller cannot stand in for "sell". Require the whole
+    # topic here, without synonyms, or the name alone could decide the result.
+    if not duty.topic <= subject(sentence.text):
+        return False
+    verb = stem(duty.action_verb)
+    if not any(stem(w) == verb for w in _words(wording(sentence.text)) if w not in ask.names):
+        return False
+    named = _named(sentence.text, ask.names)
+    if (
+        named
+        and duty.party not in named
+        and re.search(r"\b(?:shall|must|may|can|will)\b", sentence.plain, re.I)
+    ):
+        return False
+    for fact in sentence.facts:
+        if fact.kind not in ALL_KINDS:
+            continue
+        who = getattr(fact.value, "actor", None)
+        actors = _named(who, ask.names) if isinstance(who, str) else frozenset()
+        if actors and duty.party not in actors and not named:
+            return False
+        for part in fact.parts:
+            if part.role not in {"action", "condition", "exception"} or not (
+                fact.start <= part.start < part.end <= fact.end
+            ):
+                continue
+            body = fact.text[part.start - fact.start : part.end - fact.start]
+            if part.role != "action" and duty.topic <= set(_stems(wording(body))):
+                return False
+            # The party can also be the recipient of the other side's act.
+            if (
+                actors
+                and duty.party not in actors
+                and part.role == "action"
+                and _stems(wording(body))[:1] == [verb]
+            ):
+                return False
+    return True
+
+
 def _acts(
     fact: Fact,
     span: Span,
@@ -1197,6 +1252,12 @@ def _acts(
     action = next((p for p in fact.parts if p.role == "action"), None)
     if action and (action.end <= span.start or span.end <= action.start):
         return _opens_list(fact, span, ask)
+    if action and duty.action_verb and not ask.wants:
+        act = fact.text[action.start - fact.start : action.end - fact.start]
+        if not mentions_act(
+            {stem(w) for w in _words(wording(act)) if w not in names}, duty.action_verb, duty.topic
+        ):
+            return False
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
         # establish that a sale is required. Check the words of this act.
@@ -1208,7 +1269,7 @@ def _acts(
         )
         if ask.others and not ask.others <= _named(f"{who or ''} {body}", names):
             return False
-        words = {stem(w) for w in _words(body) if w not in names}
+        words = {stem(w) for w in _words(wording(body)) if w not in names}
         if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
     if ask.eligible is not None or duty.within is None:

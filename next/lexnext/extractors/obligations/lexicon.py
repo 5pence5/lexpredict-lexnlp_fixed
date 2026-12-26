@@ -200,6 +200,7 @@ SENTENCE_STARTERS = word_set(
 ACTION_VERBS = word_set(
     "alter encumber hypothecate sublet underlet publicise erect pledge "
     "pay deliver provide notify use maintain keep obtain perform comply cooperate return "
+    "dispatch despatch "
     "destroy disclose assign transfer sell purchase buy indemnify defend hold reimburse "
     "furnish submit prepare make take give supply ship terminate promote market develop "
     "design manufacture install repair replace train support assist ensure cause procure "

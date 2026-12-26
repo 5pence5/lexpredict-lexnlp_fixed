@@ -19,8 +19,8 @@ from typing import Final
 from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
-from .topics import NEAR
-from .words import GENERAL_BREACH, UNPAID, content
+from .topics import FORMS, RELATED, subject
+from .words import GENERAL_BREACH, UNPAID
 
 MOST: Final = 5
 _FEWEST: Final = 5  # words; what is shorter is a heading
@@ -143,7 +143,7 @@ class Look:
                 continue
             cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
             mine = [
-                _Place(Span(doc, a, b), text[a:b], words=content(text[a:b]))
+                _Place(Span(doc, a, b), text[a:b], words=subject(text[a:b]))
                 for a, b in pairwise(cuts)
                 if len(text[a:b].split()) >= _FEWEST
             ]
@@ -162,7 +162,7 @@ class Look:
         return out, counts
 
     def _weight(self, word: str) -> float:
-        seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})
+        seen = max(self._counts.get(w, 0) for w in {word, *RELATED.get(word, ())})
         return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
 
     @staticmethod
@@ -171,9 +171,10 @@ class Look:
         got = total = 0.0
         for word, weight in weights.items():
             total += weight
-            if word in place.words:
+            forms = FORMS.get(word)
+            if word in place.words or (forms and not forms.isdisjoint(place.words)):
                 got += weight
-            elif not place.words.isdisjoint(NEAR.get(word, ())):
+            elif not place.words.isdisjoint(RELATED.get(word, ())):
                 got += 0.75 * weight
         return got / total if total else 0.0
 
@@ -241,7 +242,7 @@ class Look:
             homes.append(clause.id)
             clause = graph.clause_of(clause.id)
         naming = {e.source for home in homes for e in graph.into(home, "refers_to")}
-        words = content(graph.quote(own))
+        words = subject(graph.quote(own))
         pays = "pay" in words
         scored: list[tuple[float, _Place]] = []
         candidates = self.remedies()

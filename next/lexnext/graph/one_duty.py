@@ -23,7 +23,7 @@ from math import log
 from typing import Final
 
 from . import breach_refs, breach_topics, duty_terms, requirements
-from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, sentences
+from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
 from .who import UNKNOWN, Parties, Who
@@ -536,7 +536,9 @@ class _Reader:
         near = said[max(0, one.start - 200) : one.end + 260]
         if _DENIES.search(near) or not _GIVES.search(rest) or _MEANS.search(said[: one.start]):
             return True
-        if breach_refs.denies_remedy(near, min(one.start, 200)):
+        if breach_refs.denies_remedy(near, min(one.start, 200)) or foreign_terms(
+            said, (one.start, one.end)
+        ):
             return True
         if one.how == "same":
             return False

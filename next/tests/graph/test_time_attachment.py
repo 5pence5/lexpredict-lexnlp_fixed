@@ -106,3 +106,15 @@ def test_measurement_period_and_submission_deadline_in_the_same_sentence():
 
 def test_an_invoice_is_itself_due_on_the_day_it_must_be_issued():
     assert linked("The invoice shall be issued on July 1, 2027.") == ["on July 1, 2027"]
+
+
+def test_a_warning_after_a_lost_stop_does_not_set_the_reporting_deadline():
+    text = (
+        "The Supplier shall provide the records detailed in Exhibit B "
+        "Failure to provide the records within 10 days will constitute a breach."
+    )
+    facts = facts_from_result(extract(text, locale="en"))
+    report, warning = facts.norms
+    graph = build_graph(facts)
+    assert not list(graph.out(report.id, "due"))
+    assert [graph.node(e.target).label for e in graph.out(warning.id, "due")] == ["10 days"]

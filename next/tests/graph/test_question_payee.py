@@ -372,13 +372,14 @@ def test_when_payment_itself_fails_keep_all_remedies_for_the_original_debt(loans
     assert all(not c.stated for c in debt.consequences)
 
 
-def test_payment_as_a_remedy_still_requires_the_right_recipient(loans):
-    answer = ask(loans, "What does Orla owe Pike if they copy the plans?")
+@pytest.mark.parametrize("what", ["they copy", "it copies", "it copied"])
+def test_payment_as_a_remedy_still_requires_the_right_recipient(loans, what):
+    answer = ask(loans, f"What does Orla owe Pike if {what} the plans?")
     assert not answer.query.payee_on_duty
     (duty,) = answer.matches
     assert duty.duty == "ban"
     assert [c.duty for c in duty.consequences] == ["fine"]
-    assert not ask(loans, "What does Orla owe Halden if they copy the plans?")
+    assert not ask(loans, f"What does Orla owe Halden if {what} the plans?")
 
 
 def test_a_shared_or_different_creditor_cannot_trigger_the_same_remedies(loans):

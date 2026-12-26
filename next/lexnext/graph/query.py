@@ -39,7 +39,7 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import NEAR
+from .topics import FORMS, NEAR, RELATED, SYNONYMS, mentions_act, subject, wording
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -71,6 +71,8 @@ class Query:
     """Also say what applies when each duty is not performed."""
     minimum_topic: float = 0.4
     """How much of the topic a duty must cover."""
+    action_verb: str | None = field(default=None, kw_only=True)
+    """A requested act, as in 'open' in 'Can the Buyer open the warehouse?'."""
     passages: tuple[Span, ...] = ()
     """Only duties stated inside one of these passages. Empty means everywhere."""
     strict_within: bool = False
@@ -243,6 +245,8 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
             continue
+        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+            continue
         score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
             fits.append((score, duty, notes, bool(bound)))
@@ -286,6 +290,33 @@ _PAYMENT: Final = re.compile(
     r"credit(?!\s+(?:report|check|rating|score|card|line|history)\b))\b",
     re.I,
 )
+
+
+def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
+    """Look for the act itself, excluding actors, headings and separate conditions."""
+    quote = duty.spans[0]
+    start, end = duty.attrs.get("action") or (quote.start, quote.end)
+    omit = [
+        (s.start, s.end)
+        for kind in ("if", "unless")
+        for node in graph.targets(duty.id, kind)
+        for s in node.spans
+        if s.doc == quote.doc
+    ]
+    if bearer := duty.attrs.get("bearer"):
+        omit.append(bearer)
+    for edge in graph.out(duty.id, "owed_to"):
+        for s in edge.evidence:
+            if s.doc == quote.doc and stem(verb) in subject(graph.quote(s)):
+                omit.append((s.start, s.end))  # "to the Seller" cannot establish a sale.
+    text = graph.documents[quote.doc]
+    parts = []
+    for a, b in sorted(omit):
+        if a < end and b > start:
+            parts.append(text[start:a])
+            start = max(start, b)
+    parts.append(text[start:end])
+    return mentions_act(subject(" ".join(parts)), verb, topic)
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -451,7 +482,7 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
     if not failed or graph.into(duty.id, "on_breach"):
         return False
-    words = dict.fromkeys(content(" ".join(failed)), 1.0)
+    words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
 
@@ -489,7 +520,7 @@ def _follows(
         at_fault = duty.attrs.get("at_fault")
         if not failed or (query.party and at_fault and query.party not in at_fault):
             continue
-        score = index.cover(dict.fromkeys(content(" ".join(failed)), 1.0), query.topic)
+        score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
             scored.append((score, duty, notes))
     best = max((s for s, _, _ in scored), default=0.0)
@@ -669,19 +700,32 @@ def _length(node: Node) -> Length | None:
     return shorter if ahead else longer
 
 
-def _has_alternative(graph: ContractGraph, duty: Node, edge: Edge) -> bool:
-    """Check the local use, since the choice may be outside the stated limit."""
+_GOAL: Final = (
+    r"\bwith\s+(?:an?|the)\s+(?:non[-\s]?binding\s+)?(?:goal|objective|aim|target)\s+(?:of|to)\s+"
+)
+_GOAL_START: Final = re.compile(_GOAL, re.I)
+_GOAL_BEFORE: Final = re.compile(
+    _GOAL + r"(?:(?!(?:and|or|but|if|unless|shall|must|may|will)\b)[\w'-]+\s+){0,9}$", re.I
+)
+
+
+def _time_context(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
+    """Check the local use, since a choice or a goal may precede a stated limit."""
     node = graph.node(edge.target)
     spans = edge.evidence if edge.rule == "defined_term" else node.spans
-    if not spans or not duty.spans or not duty.spans[0].contains(spans[0]):
-        return competing_time("", node.label, "")
-    place, home = spans[0], duty.spans[0]
-    text = graph.documents[place.doc]
-    return competing_time(
-        text[max(home.start, place.start - 140) : place.start],
-        text[place.start : place.end],
-        text[place.end : min(home.end, place.end + 140)],
-    )
+    before, words, after = "", node.label, ""
+    if spans and duty.spans and duty.spans[0].contains(spans[0]):
+        place, home = spans[0], duty.spans[0]
+        text = graph.documents[place.doc]
+        before = text[max(home.start, place.start - 140) : place.start]
+        words = text[place.start : place.end]
+        after = text[place.end : min(home.end, place.end + 140)]
+    if _GOAL_BEFORE.search(before) or _GOAL_START.match(words):
+        limit = f"“{words}”" if len(words) <= 80 else "this time"
+        return f"The contract describes {limit} as a goal. The time filter leaves it out."
+    if competing_time(before, words, after):
+        return "Check which deadline applies. The time filter leaves out competing limits."
+    return None
 
 
 def _within(
@@ -695,7 +739,7 @@ def _within(
         return None  # "after the Delivery Period" does not set an upper limit
     if node.attrs.get("relation") not in _TIME_LIMITS or (length := _length(node)) is None:
         return None
-    if _has_alternative(graph, duty, edge):
+    if _time_context(graph, duty, edge):
         return None
     fit = length.fits(limit, strict=strict)
     if fit == "yes":
@@ -765,7 +809,7 @@ def _last_day(graph: ContractGraph, duty: Node, link: Edge) -> date | None:
     except ValueError:
         return None
     label = _DATE_CUE.sub("by", node.label)
-    if day.isoformat() != raw or _DATE_OPTION.search(label) or _has_alternative(graph, duty, link):
+    if day.isoformat() != raw or _DATE_OPTION.search(label) or _time_context(graph, duty, link):
         return None
     clock = bool(CLOCK.search(label))
     # 'On the last day of the period beginning May 1' does not fall on May 1.
@@ -821,7 +865,7 @@ def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
         node = graph.node(edge.target)
         if node.attrs.get("relation") != "at_least_before" or not (length := _length(node)):
             continue
-        if _has_alternative(graph, duty, edge):
+        if _time_context(graph, duty, edge):
             continue
         if length == wanted:
             return True
@@ -838,8 +882,8 @@ def _time_caution(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
         return "Check the deadline. The time filter cannot resolve this interval."
     warning = node.attrs.get("caution")
     has_limit = node.attrs.get("value") is not None or node.attrs.get("date") is not None
-    if has_limit and not warning and _has_alternative(graph, duty, edge):
-        return "Check which deadline applies. The time filter leaves out competing limits."
+    if has_limit and not warning:
+        return _time_context(graph, duty, edge)
     return str(warning) if warning else None
 
 
@@ -1151,7 +1195,7 @@ class _Index:
 
     def __init__(self, graph: ContractGraph) -> None:
         # Headings, conditions and the terms used in a list often repeat.
-        stems = lru_cache(maxsize=128)(content)
+        stems = lru_cache(maxsize=128)(subject)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
         before: Node | None = None
@@ -1200,13 +1244,13 @@ class _Index:
         found: set[int] = set()
         for word in topic:
             found.update(self.by_word.get(word, ()))
-            for near in NEAR.get(word, ()):
+            for near in RELATED.get(word, ()):
                 found.update(self.by_word.get(near, ()))
         return (self.duties[i] for i in sorted(found))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
-        forms = {word, *NEAR.get(word, ())}
+        forms = {word, *RELATED.get(word, ())}
         seen = max(len(self.by_word.get(f, ())) for f in forms)
         return log(1 + len(self.duties) / (seen + 0.5))
 
@@ -1232,8 +1276,12 @@ class _Index:
             if word == "pay" and len(topic) > 1:
                 weight /= 2  # what is paid for says more than that something is paid
             total += weight
-            near = max((0.75 * words.get(f, 0.0) for f in NEAR.get(word, ())), default=0.0)
-            got += weight * max(words.get(word, 0.0), near)
+            direct = words.get(word, 0.0)
+            if direct < 1.0 and word in FORMS:
+                for form in FORMS[word]:
+                    direct = max(direct, words.get(form, 0.0))
+            near = max((0.75 * words.get(f, 0.0) for f in SYNONYMS.get(word, ())), default=0.0)
+            got += weight * max(direct, near)
         return got / total if total else 0.0
 
 
@@ -1321,6 +1369,13 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_DIRECT_ACT: Final = re.compile(
+    r"^\s*(?:(?:can|may|could)\s+(?:the\s+)?(?:it|we|I)"
+    r"|(?:is|are|am)\s+(?:the\s+)?(?:it|we|I)\s+(?:allowed|permitted|entitled)\s+to)"
+    r"\s+(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)([^\W\d_]+)\b",
+    re.I,
+)
 _MUST_ASK: Final = re.compile(
     r"\b(?:must|has\s+to|have\s+to|needs?\s+to|required\s+to|obliged|on\s+the\s+hook\s+to|shall|owes?)\b",
     re.I,
@@ -1494,7 +1549,11 @@ def ask(
         owed = []
         for match in wider.matches:
             recipients = {e.target for e in graph.out(match.duty, "owed_to")}
-            if match.who and (query.party in recipients or (not recipients and other)):
+            if (
+                not query.action_verb
+                and match.who
+                and (query.party in recipients or (not recipients and other))
+            ):
                 owed.append(match)
         name = graph.node(query.party).label
         if owed:
@@ -1603,7 +1662,7 @@ def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]
                 ):
                     continue
             actual = _event_words(quote.text, names)
-            if all(w in actual or actual.intersection(NEAR.get(w, ())) for w in words):
+            if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
                 return True
         return False
 
@@ -1728,9 +1787,19 @@ def _read_command(
     topic = _topic(rest, names, breach)
     if condition:
         topic.update(_event_words(condition, names))
+    verb = None
+    if (
+        party
+        and not (payee or breach or condition)
+        and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
+        and (act := _DIRECT_ACT.match(wording(rest)))
+        and stem(act[1]) in topic
+    ):
+        verb = act[1].lower()
     return Query(
         party=party,
         payee=payee,
+        action_verb=verb,
         payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,
@@ -1750,7 +1819,15 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     if names:
         rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
-    return content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    plain = wording(plain)
+    words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if not words and re.search(
+        r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
+    ):
+        # "What must I give?" is about an act. "Give me my duties" is a list,
+        # and "give to the Buyer" can mean anything the Buyer is to receive.
+        words.add("give")
+    return words
 
 
 def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
