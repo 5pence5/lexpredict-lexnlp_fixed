@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import re
 from collections.abc import Iterator
-from decimal import Decimal, InvalidOperation
+from datetime import date
 from typing import Any
 
 from .spans import QuoteError, Quotes
@@ -131,48 +131,70 @@ def digest(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def _text(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _day(value: Any) -> bool:
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
 def _value_problem(layer: str, record: dict[str, Any]) -> str | None:
     value = record.get("value")
     if layer == "times" and value is not None:
         if record.get("kind") == "date":
-            if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", str(value)):
-                return f"date value {value!r} is not YYYY-MM-DD"
-        elif not re.fullmatch(r"\d+(\.\d+)?", str(value)) or not record.get("unit"):
+            if not _day(value):
+                return f"date value {value!r} is not YYYY-MM-DD or is not a calendar date"
+        elif not re.fullmatch(r"[0-9]+(\.[0-9]+)?", str(value)) or not record.get("unit"):
             return "a duration needs a number as value, and a unit"
-    if layer == "amounts" and value is not None:
-        try:
-            Decimal(str(value))
-        except InvalidOperation:
-            return f"amount value {value!r} is not a plain number"
-        if record["kind"] == "fixed" and not record.get("currency"):
-            return "a fixed amount with a value needs a currency"
-        if record.get("currency") and not re.fullmatch("[A-Z]{3}", record["currency"]):
-            return f"currency {record['currency']!r} is not a three-letter code"
+    if layer == "amounts":
+        currency = record.get("currency")
+        if currency is not None and (not isinstance(currency, str) or not re.fullmatch("[A-Z]{3}", currency)):
+            return f"currency {currency!r} is not a three-letter code"
+        if value is not None:
+            # Decimal() alone accepts NaN, infinity, underscores and exponents.
+            if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", str(value)):
+                return f"amount value {value!r} is not a plain number"
+            if record["kind"] == "fixed" and not currency:
+                return "a fixed amount with a value needs a currency"
     return None
 
 
-def _shape(layer: str, record: Any) -> list[str]:
+def _shape(layer: str, record: Any, *, draft: bool = False) -> list[str]:
     """What is wrong with one record's fields, before looking at the text."""
-    if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+    if not isinstance(record, dict) or not _text(record.get("id")):
         return ["needs an id"]
     needed, optional, values, extra, targets = LAYERS[layer]
-    problems = [f"needs {field!r}" for field in sorted((needed | values) - record.keys())]
-    known = (
-        needed
-        | optional
-        | values
-        | extra
-        | targets.keys()
-        | {"id", "note", "found_by", "checked", "disputed", "mentions", "uses"}
-    )
+    problems = [f"needs {field!r}" for field in sorted(needed | values) if field not in record]
+    known = needed | optional | values | extra | targets.keys() | {"id", "note"}
+    if not draft:
+        known |= {"found_by", "checked", "disputed", "mentions", "uses"}
     problems += [f"has an unknown field {field!r}" for field in sorted(record.keys() - known)]
-    for (where, field), allowed in CHOICES.items():
-        if where == layer and record.get(field) is not None and record[field] not in allowed:
-            problems.append(f"{field} is {record[field]!r}, not one of {', '.join(sorted(allowed))}")
-    for field in targets:
-        value = record.get(field)
-        if value is not None and isinstance(value, list) != (field in MANY):
-            problems.append(f"{field} must be {'a list of ids' if field in MANY else 'one id'}")
+    for field, value in record.items():
+        if value is None and field not in needed | values:
+            continue
+        if field in values and not _text(value):
+            problems.append(f"{field} must be nonempty text")
+        elif (allowed := CHOICES.get((layer, field))) and (not isinstance(value, str) or value not in allowed):
+            problems.append(f"{field} is {value!r}, not one of {', '.join(sorted(allowed))}")
+        elif draft and field in needed | optional and not _text(value):
+            problems.append(f"{field} needs a unit|quote reference")
+        elif field in targets:
+            if field in MANY:
+                if not isinstance(value, list) or not all(_text(key) for key in value):
+                    problems.append(f"{field} must be a list of ids")
+            elif not _text(value):
+                problems.append(f"{field} must be one id")
+        elif field in ("aliases", "not_in"):
+            if not isinstance(value, list) or not all(_text(word) for word in value):
+                problems.append(f"{field} must be a list of names")
+        elif field == "external" and not isinstance(value, bool):
+            problems.append("external must be true or false")
+        elif field in ("note", "heading", "role", "per", "found_by", "disputed") and not isinstance(value, str):
+            problems.append(f"{field} must be text")
     if not problems and (problem := _value_problem(layer, record)):
         problems.append(problem)
     return problems
@@ -240,9 +262,13 @@ def _graph(data: dict[str, Any], subtrees: dict[str, tuple[int, int]] | None = N
 
 def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
     """Turn a draft into label layers. Returns the layers and every problem found."""
+    out: dict[str, Any] = {layer: [] for layer in LAYERS}
+    if not isinstance(draft, dict):
+        return out, ["a draft must be a JSON object"]
     quotes = Quotes(text)
     problems = [f"unknown layer {name!r}" for name in sorted(draft.keys() - LAYERS.keys() - {"end", "notes"})]
-    out: dict[str, Any] = {layer: [] for layer in LAYERS}
+    if not draft.keys() & LAYERS.keys():
+        return out, problems or ["a draft needs at least one label layer"]
 
     def span(reference: Any, where: str) -> dict[str, Any] | None:
         try:
@@ -253,9 +279,13 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
         return {"start": start, "end": end, "quote": text[start:end]}
 
     for layer, (needed, optional, *_rest) in LAYERS.items():
-        for raw in draft.get(layer, []):
+        rows = draft.get(layer, [])
+        if not isinstance(rows, list):
+            problems.append(f"{layer} must be a list of records")
+            continue
+        for raw in rows:
             name = raw.get("id") if isinstance(raw, dict) else None
-            if wrong := _shape(layer, raw):
+            if wrong := _shape(layer, raw, draft=True):
                 problems += [f"{layer} {name}: {problem}" for problem in wrong]
                 continue
             record = {key: value for key, value in raw.items() if value not in (None, [], "")}
@@ -267,7 +297,9 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
             if good:
                 out[layer].append(record)
     end = len(text.rstrip())
-    if draft.get("end") and (stop := span(draft["end"], "end")):
+    if draft.get("end") is not None and not _text(draft["end"]):
+        problems.append("end needs a unit|quote reference")
+    elif draft.get("end") and (stop := span(draft["end"], "end")):
         end = stop["start"]
     if problems:
         return out, problems
@@ -354,26 +386,72 @@ def spans_of(record: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]:
                 yield field, item
 
 
+def _matches(item: Any, text: str) -> bool:
+    """Check every part of a span before subscripting the source."""
+    if not isinstance(item, dict):
+        return False
+    start, end = item.get("start"), item.get("end")
+    return (
+        type(start) is int
+        and type(end) is int
+        and 0 <= start < end <= len(text)
+        and text[start:end] == item.get("quote")
+    )
+
+
+def _bad_quotes(layer: str, record: dict[str, Any], text: str) -> Iterator[str]:
+    needed, optional, *_ = LAYERS[layer]
+    for field in sorted(needed | (optional & record.keys())):
+        if not _matches(record.get(field), text):
+            yield field
+    for field in ("mentions", "uses"):
+        places = record.get(field, [])
+        if not isinstance(places, list) or not all(_matches(place, text) for place in places):
+            yield field
+
+
 def check(data: dict[str, Any], text: str) -> list[str]:
     """Everything wrong with a finished label file. An empty list means it can be used."""
+    if not isinstance(data, dict):
+        return ["a label file must be a JSON object"]
     problems = []
+    if not _text(data.get("id")):
+        problems.append("a label file needs a contract id")
+    if data.get("format", FORMAT) != FORMAT:
+        problems.append(f"unknown label format {data['format']!r}")
     if data.get("sha256") != digest(text):
         problems.append("sha256 does not match the text")
-    if data.get("labelled_by") not in {"ai", "ai+human", "human"}:
+    if data.get("labelled_by") not in ("ai", "ai+human", "human"):
         problems.append("labelled_by must be ai, ai+human or human")
+    by_people = data.get("labelled_by") in ("ai+human", "human")
+    good_shape = True
     for layer in LAYERS:
-        for record in data[layer]:
-            problems += [f"{layer} {record.get('id')}: {p}" for p in _shape(layer, record)]
-            for field, item in spans_of(record):
-                if (
-                    not 0 <= item["start"] < item["end"] <= len(text)
-                    or text[item["start"] : item["end"]] != item["quote"]
-                ):
-                    problems.append(f"{layer} {record['id']} {field}: quote is not what the text says there")
-    problems += _graph(data)
-    if data.get("labelled_by") != "ai":
-        for layer in LAYERS:
-            problems += [f"{layer} {r['id']}: no person has checked this" for r in data[layer] if not r.get("checked")]
-        if not (data.get("review") or {}).get("by"):
+        rows = data.get(layer)
+        if not isinstance(rows, list):
+            problems.append(f"{layer} must be a list of records")
+            good_shape = False
+            continue
+        for i, record in enumerate(rows, 1):
+            name = record.get("id") if isinstance(record, dict) else None
+            where = f"{layer} {name or f'#{i}'}"
+            if wrong := _shape(layer, record):
+                problems += [f"{where}: {issue}" for issue in wrong]
+                good_shape = False
+                continue
+            for field in _bad_quotes(layer, record, text):
+                problems.append(f"{where} {field}: quote is not what the text says there")
+            checked = record.get("checked")
+            if by_people and not checked:
+                problems.append(f"{where}: no person has checked this")
+            elif checked is not None and (
+                not isinstance(checked, dict) or not _text(checked.get("by")) or not _day(checked.get("on"))
+            ):
+                problems.append(f"{where}: checked needs a name and date")
+    if good_shape:
+        problems += _graph(data)
+    review = data.get("review")
+    if by_people or review is not None:
+        people = review.get("by") if isinstance(review, dict) else None
+        if not isinstance(people, list) or not people or not all(_text(p) for p in people):
             problems.append("a file checked by a person must say who")
     return problems
