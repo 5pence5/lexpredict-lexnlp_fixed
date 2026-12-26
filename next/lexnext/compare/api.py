@@ -15,6 +15,7 @@ from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
 from lexnext.compare.classify import label_shift as _shift
 from lexnext.compare.describe import shorten, summarize
 from lexnext.compare.effects import Reader, assess
+from lexnext.compare.figures import table_figures
 from lexnext.compare.hunks import Hunk, diff, in_order, overlap
 from lexnext.compare.known import Known, Stretch
 from lexnext.compare.lexicon import NEGATIONS
@@ -223,13 +224,18 @@ class _Comparer:
         self.documents = old, new
         self.old_text, self.new_text = old.text, new.text
         self.old_facts, self.new_facts = old_facts, new_facts
-        old_units, new_units = split(old), split(new)
+        old_cells, new_cells = table_figures(old.text), table_figures(new.text)
+        old_units = split(old, figures=frozenset(c.start for c in old_cells))
+        new_units = split(new, figures=frozenset(c.start for c in new_cells))
         self.old_terms = defined_terms(old.text, old_units)
         self.new_terms = defined_terms(new.text, new_units)
         terms = self.old_terms | self.new_terms
         self.parties = party_terms(old.text, self.old_terms) | party_terms(new.text, self.new_terms)
         self.plain = [f" {_LETTERS.sub(' ', text)} ".lower() for text in (old.text, new.text)]
-        self.read = (Tokenizer(terms, old_facts), Tokenizer(terms, new_facts))
+        self.read = (
+            Tokenizer(terms, old_facts, cells=old_cells),
+            Tokenizer(terms, new_facts, cells=new_cells),
+        )
         self.old = self._side(old.text, old_units, self.read[0])
         self.new = self._side(new.text, new_units, self.read[1])
         blanks = Counter(

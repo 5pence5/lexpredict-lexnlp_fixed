@@ -9,12 +9,15 @@ Two passages that say the same thing in the usual interchangeable ways, such as
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal, localcontext
 from functools import lru_cache
+from operator import attrgetter
 
 from lexnext import DateValue, DurationValue, Extraction, MoneyValue, NumberValue, PercentValue
+from lexnext.compare.figures import DIGITS, GROUPED_PRICE, Figure, digits, signed_start
 from lexnext.compare.layout import page_numbers
 from lexnext.compare.lexicon import BRITISH, FUNCTION_WORDS, OPERATORS, PRONOUNS, SYNONYMS
 
@@ -75,19 +78,8 @@ _WORD_NUMBER = (
     r"|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty"
     r"|ninety|hundred|thousand|million|billion)(?:[\s-]+(?:and\s+)?(?=[a-z])|\b)){1,14}+"
 )
-_DIGITS = (
-    r"(?:\d{1,3}(?:\.\d{3}){2,}(?:,\d+)?|\d{1,3}(?:[ \u00a0]\d{3}){2,}"
-    r"|\d{1,3}(?:,\d{2,3})+(?:\.\d+)?"
-    r"|\d+,\d{1,2}(?![\d,])|\d+(?:\.\d+)?|(?<![\d.])\.\d+)"
-)
-# A currency next to a single group of three makes "1 000" a price. In
-# plain prose those could be separate figures or part of a numbered list.
-_GROUPED_PRICE = (
-    r"\d{1,3}(?:\.\d{3})+,\d{1,2}(?!\d)"
-    r"|\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d++)?(?!\d)"
-)
 _MONTH = r"(?:" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\b\.?"
-_NUMBER = rf"(?:{_WORD_NUMBER}\s*\(\s*(?:{_DIGITS})\s*\)|(?:{_DIGITS})|{_WORD_NUMBER})"
+_NUMBER = rf"(?:{_WORD_NUMBER}[^\S\t]*\(\s*(?:{DIGITS})\s*\)|(?:{DIGITS})|{_WORD_NUMBER})"
 _SCALE = r"(?:\s*(?:million|billion|thousand|bn|mm|[mk])\b)?"
 _SYMBOL = (
     r"(?:\b(?:US|C|A|S|HK|NZ|R)\$|\$|[\u00a3\u20ac\u00a5\u20b9]|\b(?:USD|GBP|EUR|CAD|AUD|CHF)\b)"
@@ -130,8 +122,8 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         re.compile(
             rf"(?:{_WORD_NUMBER}\s*(?:U\.?S\.?\s+)?(?:dollars?|pounds?|euros?)?\s*\(\s*)?"
             rf"(?P<symbol>{_SYMBOL})\s*(?P<minus>[-\u2212])?"
-            rf"(?P<amount>{_GROUPED_PRICE}|{_DIGITS})(?P<scale>{_SCALE})(?:\s*\))?"
-            rf"|(?<!\d)(?P<amount2>{_GROUPED_PRICE}|{_NUMBER})(?P<scale2>{_SCALE})\s*(?:U\.?S\.?\s+)?"
+            rf"(?P<amount>{GROUPED_PRICE}|{DIGITS})(?P<scale>{_SCALE})(?:\s*\))?"
+            rf"|(?<!\d)(?P<amount2>{GROUPED_PRICE}|{_NUMBER})(?P<scale2>{_SCALE})\s*(?:U\.?S\.?\s+)?"
             r"(?P<name>dollars?|pounds?(?:\s+sterling)?|euros?|USD|GBP|EUR)\b",
             re.I,
         ),
@@ -139,10 +131,10 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "percent",
         re.compile(
-            rf"{_WORD_NUMBER}\s*(?:per\s?cent(?:um)?)?\s*\(\s*(?P<p1>{_DIGITS})\s*(?:%|per\s?cent)?\s*\)"
-            rf"\s*(?:%|per\s?cent(?:um)?\b)|{_WORD_NUMBER}\s*per\s?cent(?:um)?\s*\(\s*(?P<p2>{_DIGITS})\s*%?\s*\)"
-            rf"|{_WORD_NUMBER}\s*\(\s*(?P<p5>{_DIGITS})\s*%\s*\)"
-            rf"|(?P<p3>{_DIGITS})\s*(?:%|per\s?cent(?:um)?\b)|(?P<p4>{_WORD_NUMBER})\s*per\s?cent(?:um)?\b",
+            rf"{_WORD_NUMBER}\s*(?:per\s?cent(?:um)?)?\s*\(\s*(?P<p1>{DIGITS})\s*(?:%|per\s?cent)?\s*\)"
+            rf"\s*(?:%|per\s?cent(?:um)?\b)|{_WORD_NUMBER}\s*per\s?cent(?:um)?\s*\(\s*(?P<p2>{DIGITS})\s*%?\s*\)"
+            rf"|{_WORD_NUMBER}\s*\(\s*(?P<p5>{DIGITS})\s*%\s*\)"
+            rf"|(?P<p3>{DIGITS})\s*(?:%|per\s?cent(?:um)?\b)|(?P<p4>{_WORD_NUMBER})\s*per\s?cent(?:um)?\b",
             re.I,
         ),
     ),
@@ -175,7 +167,7 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"(?:[\-/](?:[A-Z]{1,3}\d*|\d+[A-Z]{0,2}))+(?![\w-])"
         ),
     ),
-    ("count", re.compile(rf"(?<!\w){_WORD_NUMBER}\s*\(\s*(?:{_DIGITS})\s*\)", re.I)),
+    ("count", re.compile(rf"(?<!\w){_WORD_NUMBER}[^\S\t]*\(\s*(?:{DIGITS})\s*\)", re.I)),
     # A list number inside a paragraph, such as "(ii)". It orders text and means nothing.
     ("list", re.compile(r"\((?:[a-z]|[ivx]{1,5}|\d{1,2})\)|(?<=\s)[ivx]{1,4}\)")),
     ("number", re.compile(rf"(?<!\w){_NUMBER}(?!\w)", re.I)),
@@ -204,6 +196,8 @@ class Token:
     refs: tuple[str, ...] = ()
     """For a reference, the labels it names."""
     capital: bool = False
+    cell: bool = False
+    """A table price or percentage, whose unit can come from the heading."""
 
     @property
     def light(self) -> bool:
@@ -215,17 +209,8 @@ def _number(text: str) -> Decimal | None:
     inner = re.search(r"\(\s*([\d,.]+)\s*\)", text)
     raw = inner[1] if inner else text.strip()
     if raw[0].isdigit() or raw[0] == ".":
-        return _digits(raw)
+        return digits(raw)
     return _spelled_number(raw)
-
-
-def _digits(raw: str) -> Decimal:
-    raw = re.sub(r"\s", "", raw)
-    if raw.count(".") > 1 or 0 <= raw.find(".") < raw.rfind(","):
-        raw = raw.replace(".", "").replace(",", ".")
-    elif re.fullmatch(r"\d+,\d{1,2}", raw):
-        raw = raw.replace(",", ".")
-    return Decimal(raw.replace(",", ""))
 
 
 def _spelled_number(raw: str) -> Decimal | None:
@@ -244,7 +229,7 @@ def _spelled_number(raw: str) -> Decimal | None:
 
 
 _BOTH = re.compile(
-    rf"(?P<words>{_WORD_NUMBER})[^()\d]{{0,20}}\([^\d)]{{0,6}}(?P<digits>{_DIGITS})", re.I
+    rf"(?P<words>{_WORD_NUMBER})[^()\d]{{0,20}}\([^\d)]{{0,6}}(?P<digits>{DIGITS})", re.I
 )
 
 
@@ -261,7 +246,7 @@ def _contradiction(text: str) -> str:
     both = _BOTH.match(text)
     if both is None:
         return ""
-    words, figures = _spelled_number(both["words"]), _digits(both["digits"])
+    words, figures = _spelled_number(both["words"]), digits(both["digits"])
     if (
         words is None
         or words == figures
@@ -412,18 +397,6 @@ def term_key(term: str) -> str:
     return "term:" + " ".join(stem(w) for w in term.lower().split())
 
 
-def _minus(text: str, start: int, at: int) -> bool:
-    """Recognise an attached minus, leaving the dash in $10-$20 as a separator."""
-    if at <= start or text[at - 1] not in "-\u2212":
-        return False
-    i = at - 2
-    if i >= start and text[i].isalnum():
-        return False
-    while i >= start and text[i] in " \t\u00a0\u202f":
-        i -= 1
-    return i < start or not (text[i].isdigit() or text[i] in "%)]")
-
-
 def _negative(value: MoneyValue | PercentValue) -> MoneyValue | PercentValue:
     if isinstance(value, MoneyValue):
         return replace(value, amount=value.amount.copy_abs().copy_negate())
@@ -433,7 +406,13 @@ def _negative(value: MoneyValue | PercentValue) -> MoneyValue | PercentValue:
 class Tokenizer:
     """Tokenizes one document, given its defined terms and party names."""
 
-    def __init__(self, terms: Iterable[str], facts: Sequence[Extraction[object]] = ()) -> None:
+    def __init__(
+        self,
+        terms: Iterable[str],
+        facts: Sequence[Extraction[object]] = (),
+        *,
+        cells: Sequence[Figure] = (),
+    ) -> None:
         names = sorted({t for t in terms if t.strip()}, key=lambda t: (-len(t), t))
         self._terms: re.Pattern[str] | None = None
         if names:
@@ -447,6 +426,47 @@ class Tokenizer:
         self._facts = sorted(
             (f for f in facts if isinstance(f.value, Value.__value__)), key=lambda f: f.start
         )
+        self._cells = cells
+
+    def _cell(self, start: int, end: int) -> Figure | None:
+        """Return the complete table figure holding these digits, if any."""
+        i = bisect_right(self._cells, start, key=attrgetter("start")) - 1
+        if i < 0 or self._cells[i].end < end:
+            return None
+        return self._cells[i]
+
+    def _given(self, text: str, start: int, end: int) -> Iterable[Token]:
+        """Prefer supplied values and account for a sign just outside a supplied span."""
+        if not self._facts and not self._cells:
+            return
+        key = attrgetter("start")
+        first = bisect_left(self._facts, start, key=key)
+        last = bisect_left(self._facts, end, lo=first, key=key)
+        for fact in self._facts[first:last]:
+            if fact.end > end:
+                continue
+            value, a, b = fact.value, fact.start, fact.end
+            assert isinstance(value, Value.__value__)  # noqa: S101
+            in_table = False
+            if isinstance(value, MoneyValue | PercentValue):
+                cell = self._cell(a, b)
+                if cell and start <= cell.start and cell.end <= end:
+                    # A fact for "$5" cannot stand in for the whole cell "($500)".
+                    rest = text[cell.start : a] + text[b : cell.end]
+                    if any(ch.isdecimal() for ch in rest):
+                        continue
+                    a, b = cell.start, cell.end
+                    in_table = True
+                    if cell.negative:
+                        value = _negative(value)
+                elif (left := signed_start(text, start, a)) < a:
+                    value, a = _negative(value), left
+            yield _valued(a, b, value, cell=in_table)
+        first = bisect_left(self._cells, start, key=key)
+        last = bisect_left(self._cells, end, lo=first, key=key)
+        for cell in self._cells[first:last]:
+            if cell.end <= end:
+                yield _valued(cell.start, cell.end, cell.value, cell=True)
 
     def __call__(self, text: str, start: int, end: int) -> list[Token]:
         """Return the tokens of ``text[start:end]``, with positions in ``text``."""
@@ -454,7 +474,10 @@ class Tokenizer:
         taken = bytearray(end - start)
         for a, b in page_numbers(text):
             if start <= a and b <= end:
-                taken[a - start : b - start] = b"\1" * (b - a)
+                # A column of rising prices can look like the page numbers in a contents list.
+                last = bisect_left(self._cells, b, key=attrgetter("start")) - 1
+                if last < 0 or self._cells[last].end <= a:
+                    taken[a - start : b - start] = b"\1" * (b - a)
 
         def claim(a: int, b: int) -> bool:
             if any(taken[a - start : b - start]):
@@ -462,22 +485,16 @@ class Tokenizer:
             taken[a - start : b - start] = b"\1" * (b - a)
             return True
 
-        for fact in self._facts:
-            if not start <= fact.start < fact.end <= end:
-                continue
-            value, left = fact.value, fact.start
-            assert isinstance(value, Value.__value__)  # noqa: S101
-            if isinstance(value, MoneyValue | PercentValue) and _minus(text, start, left):
-                value, left = _negative(value), left - 1
-            if claim(left, fact.end):
-                found.append(_valued(left, fact.end, value))
+        for given in self._given(text, start, end):
+            if claim(given.start, given.end):
+                found.append(given)
         for kind, pattern in _PATTERNS:
             if kind == "number" and self._terms:
                 self._find_terms(text, start, end, claim, found)
             for m in pattern.finditer(text, start, end):
                 a, b = m.span()
-                if kind in {"money", "percent"} and _minus(text, start, a):
-                    a -= 1
+                if kind in {"money", "percent"}:
+                    a = signed_start(text, start, a)
                 while b > a and text[b - 1].isspace():
                     b -= 1
                 if a == b or not claim(a, b):
@@ -574,15 +591,19 @@ _SAME_LENGTH = {"year": (12, "month"), "quarter": (3, "month"), "week": (7, "day
 
 def _key(value: Decimal) -> str:
     """Drop insignificant zeros without rounding, as Decimal.normalize() can do."""
+    if not value:
+        return "0"  # the sign on an accounting zero does not change its worth
     digits = f"{value:f}"
     return digits.rstrip("0").rstrip(".") if "." in digits else digits
 
 
-def _valued(a: int, b: int, value: Value) -> Token:
+def _valued(a: int, b: int, value: Value, *, cell: bool = False) -> Token:
     if isinstance(value, MoneyValue):
-        return Token(a, b, f"money:{_key(value.amount)}:{value.currency}", "amount", value)
+        return Token(
+            a, b, f"money:{_key(value.amount)}:{value.currency}", "amount", value, cell=cell
+        )
     if isinstance(value, PercentValue):
-        return Token(a, b, f"percent:{_key(value.percent)}", "percent", value)
+        return Token(a, b, f"percent:{_key(value.percent)}", "percent", value, cell=cell)
     if isinstance(value, DurationValue):
         # A year is twelve months and a week seven days. A month is never a number of days.
         factor, unit = _SAME_LENGTH.get(value.unit, (1, value.unit))
