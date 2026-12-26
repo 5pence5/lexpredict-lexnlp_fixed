@@ -7,8 +7,9 @@ from __future__ import annotations
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import CLOSED, cue_at, date_comma
+from .phrases import CLOSED, cue_at
 from .records import Draft
+from .times import date_comma
 from .tokens import Token, tokenize
 
 LIST_OPENERS = lx.word_set("""
@@ -37,7 +38,7 @@ class TextReader:
 
     def __init__(self, text: str) -> None:
         self.text = text
-        self.toks: list[Token] = tokenize(text)
+        self.toks: list[Token] = tokenize(text, rules=True)
         self.people = People(self.toks)
         self._loose = False
         self._ghost: Draft | None = None
@@ -91,9 +92,15 @@ class TextReader:
 
     def _month_of_may(self, i: int) -> bool:
         """Check both orders of a date, including '7 May' without a year."""
-        return self._low(i) == "may" and (
-            self._low(i + 1)[:1].isdigit() or (self.toks[i].cap and self._low(i - 1).isdigit())
-        )
+        if self._low(i) != "may":
+            return False
+        day = i - 1
+        if self._low(day) == "of":
+            if self._low(day - 1) in ("day", "month"):
+                return True
+            day -= 1
+        day -= self._low(day) in ("st", "nd", "rd", "th")
+        return self._low(i + 1)[:1].isdigit() or (self.toks[i].cap and self._low(day).isdigit())
 
     def _phrase_before_verb(self, k: int, b: int) -> int | None:
         """Find the end of "at its own expense" in "shall at its own expense deliver"."""
@@ -175,10 +182,18 @@ class TextReader:
         while k < b:
             t = self.toks[k]
             hit = cue_at(self.toks, k, b)
-            if hit and hit[0] == "recurrence" and self._low(hit[2]) not in ("of", "from", "for"):
+            if (
+                hit
+                and hit[0] in ("recurrence", "calendar")
+                and self._low(hit[2]) not in ("of", "from", "for")
+            ):
                 mid.append((k, hit[2]))
                 k = hit[2] + (hit[2] < b and self._comma(hit[2]))
-            elif hit and hit[1] == "timing" and (t.low in ("no", "not") or hit[0] == "recurrence"):
+            elif (
+                hit
+                and hit[1] == "timing"
+                and (t.low in ("no", "not") or hit[0] in ("recurrence", "calendar"))
+            ):
                 k = self._time_before_action(k, b, mid)
             elif t.label or self._negative_end(k, b):
                 break

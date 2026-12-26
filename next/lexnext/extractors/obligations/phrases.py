@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from . import lexicon as lx
-from .times import LENGTHS, NUMBERS, UNITS, recurrence
+from .times import LENGTHS, NUMBERS, UNITS, calendar_end, date_comma, named_date, recurrence
 from .tokens import Token
 
 WHOLE = frozenset(("without consent", "without approval"))
@@ -40,7 +40,9 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
     "timing": """
         within | no later than | not later than | by no later than | by not later than |
         no earlier than | not earlier than | no sooner than | not sooner than |
-        on or before | on or prior to | prior to | before | at least | not less than |
+        on or before | on or after | on or by | on or prior to | at or before | at or after |
+        prior to | before |
+        at least | not less than |
         no less than | no more than | not more than | no fewer than | not fewer than | after |
         during | until | through | for a period | for the period | for the term | for the
         duration | for the remainder | throughout | at all times | at any time | at any one time |
@@ -73,7 +75,7 @@ for _v in _TABLE.values():
 
 # These are complete on their own and never take the words after them.
 CLOSED = {
-    "promptly", "immediately", "forthwith", "recurrence", "periodically", "thereafter",
+    "promptly", "immediately", "forthwith", "recurrence", "calendar", "periodically", "thereafter",
     "from time to time", "at all times", "at any time", "in advance", "without delay",
     "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
 }  # fmt: skip
@@ -101,33 +103,6 @@ class Phrase:
     cue: str
 
 
-def _date_at(toks: list[Token], j: int, b: int) -> bool:
-    """Distinguish 'by May 1' and 'by the Closing Date' from 'by the Buyer'."""
-    if j >= b:
-        return False
-    first = toks[j].low
-    if first in lx.MONTHS:
-        return j + 1 < b and toks[j + 1].low.isdigit()
-    if first.isdigit() and j + 1 < b:
-        if toks[j + 1].low in lx.MONTHS:
-            return True
-        return (
-            j + 4 < b
-            and toks[j + 1].low in ("/", "-")
-            and toks[j + 1].low == toks[j + 3].low
-            and toks[j + 2].low.isdigit()
-            and toks[j + 4].low.isdigit()
-            and 4 in (len(first), len(toks[j + 4].low))
-        )
-    j += first == "the"
-    for k in range(j, min(j + 4, b)):
-        if toks[k].low in ("date", "deadline"):
-            return True
-        if not toks[k].cap and toks[k].low not in ("due", "closing", "expiry", "expiration"):
-            return False
-    return False
-
-
 def _time_amount(toks: list[Token], j: int, b: int) -> bool:
     """Check for a length of time, excluding amounts such as '$500 per month'."""
     for k in range(j, min(b, j + 9)):
@@ -148,13 +123,21 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
     low = toks[i].low
     if end := recurrence(toks, i, b):
         return "recurrence", "timing", end
-    for ws, kind in _TABLE.get(toks[i].low, ()):
+    if low in ("by", "on", "at", "from", "between") and (end := calendar_end(toks, i + 1, b)):
+        return "calendar", "timing", end
+    if i and toks[i - 1].low in ("due", "payable") and (end := calendar_end(toks, i, b)):
+        return "calendar", "timing", end
+    for ws, kind in _TABLE.get(low, ()):
         j = i + len(ws)
         if j <= b and all(toks[i + k].low == ws[k] for k in range(len(ws))):
             cue = " ".join(ws)
-            return (cue, kind, j) if _really(toks, i, j, b, cue) else None
-    if low == "by" and _date_at(toks, i + 1, b):
-        return "by", "timing", i + 1
+            if not _really(toks, i, j, b, cue):
+                return None
+            if kind == "timing" and cue not in CLOSED and (end := calendar_end(toks, j, b)):
+                return "calendar", "timing", end
+            return cue, kind, j
+    if low in ("by", "on") and named_date(toks, i + 1, b):
+        return low, "timing", i + 1
     if (
         low == "for" and i + 1 < b and (toks[i + 1].text[0].isdigit() or toks[i + 1].low in NUMBERS)
     ) and _time_amount(toks, i + 1, b):
@@ -288,8 +271,10 @@ def _about_time(toks: list[Token], j: int, b: int) -> bool:
 
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
-        if cue == "recurrence" and j < b and toks[j].low in ("from", "of"):
+        if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
             return _end(toks, j + 1, b, "after", "timing", front)
+        if cue == "calendar" and j < b and toks[j].low == "on" and named_date(toks, j + 1, b):
+            return _end(toks, j + 1, b, "on", "timing", front)
         if (
             j < b
             and toks[j].low in ("upon", "after", "following")
@@ -315,8 +300,6 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
-        if cue == "by" and t.low == "by" and k > j:
-            return k  # "paid by 1 May 2026 by the Buyer"
         if (
             k > j + 1
             and not finite
@@ -359,7 +342,8 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
                 if (
                     kind == "timing"
                     and other[1] != "override"
-                    and other[0] not in ("following", "after", "during", "prior to")
+                    and t.low not in ("following", "after", "during", "prior")
+                    and not (t.low == "from" and other[0] == "calendar")
                 ):
                     return k
         if kind == "timing" and t.low in ("to", "and") and k > j + 1:
@@ -383,8 +367,3 @@ def _series(toks: list[Token], k: int, b: int) -> bool:
         if toks[q].low == "or" and q > k + 1:
             return True
     return False
-
-
-def date_comma(toks: list[Token], k: int) -> bool:
-    """Return whether the comma at ``k`` stands before the year of a date."""
-    return k + 1 < len(toks) and toks[k + 1].text.isdigit() and len(toks[k + 1].text) == 4

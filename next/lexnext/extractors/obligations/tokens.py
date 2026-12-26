@@ -19,6 +19,14 @@ _TOKEN = re.compile(
     r"|[^\W\d_]\w*(?:[-&/\u00ad][^\W_]+)*(?:['’][^\W\d_]*|\(e?s\)|\[e?s\])?"  # words, 's, (s)
     r"|\w+|[^\w\s[\]]"  # square brackets only mark a template's choices and blanks
 )
+# A colon in "by 17:30" must not start a list. Leave the model's window boundaries
+# alone: its input was split using the original tokens.
+_RULE_TOKEN = re.compile(
+    r"\d{1,2}:\d{2}(?::\d{2})?(?![\d:])"
+    r"|(?i:utc|gmt|am|pm)(?=-\d)"
+    r"|(?i:jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.(?=\s+\d)"
+    r"|" + _TOKEN.pattern
+)
 # Page furniture left behind by filings: footers and lone page numbers.
 _NOISE = re.compile(
     r"^[ \t]*(?:Source:[^\n]*\d{4}"
@@ -94,21 +102,22 @@ class Token:
         return any(c.isupper() or c == "_" for c in text)
 
 
-def tokenize(text: str) -> list[Token]:
+def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
     bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
     out: list[Token] = []
     last, d = 0, 0
-    found = _TOKEN.finditer(text)
+    pattern = _RULE_TOKEN if rules else _TOKEN
+    found = pattern.finditer(text)
     while m := next(found, None):
         s, e = m.span()
         while d < len(dead) and dead[d][1] <= s:
             d += 1
         if d < len(dead) and dead[d][0] <= s:
             last = dead[d][1]
-            found = _TOKEN.finditer(text, last)
+            found = pattern.finditer(text, last)
             continue
         label = None
         if s in labels and not _is_reference(text, s, out):
@@ -129,7 +138,7 @@ def tokenize(text: str) -> list[Token]:
             out.append(Token(s, e, tok, low, text[last:s], label))
         last = e
         if e != m.end():
-            found = _TOKEN.finditer(text, e)
+            found = pattern.finditer(text, e)
     return out
 
 
@@ -165,7 +174,7 @@ def _is_reference(text: str, s: int, out: list[Token]) -> bool:
     )
 
 
-def blocks(toks: list[Token]) -> list[tuple[int, int]]:
+def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
     """Split into sentences. A labelled list stays with the words that introduce it."""
     cuts = [0]
     open_list = False
@@ -181,7 +190,18 @@ def blocks(toks: list[Token]) -> list[tuple[int, int]]:
                 cuts.append(i)
                 open_list = bool(t.label)
                 continue
-        if ends_sentence(toks, i):
+        if (
+            rules
+            and p.low in ("p.m.", "a.m.")
+            and t.cap
+            and t.gap
+            and (
+                t.low in lx.SENTENCE_STARTERS
+                or (i + 1 < len(toks) and toks[i + 1].low in lx.MODALS)
+            )
+        ):
+            cut = True  # The full stop also belongs to the clock abbreviation.
+        elif ends_sentence(toks, i):
             cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
         elif open_list and p.text != ":" and _outer(toks, cuts[-1], i):
             cut = True

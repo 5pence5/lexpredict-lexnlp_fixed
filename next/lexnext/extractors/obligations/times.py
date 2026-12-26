@@ -26,6 +26,16 @@ _AFTER_EVENT = (
     | lx.MODALS
     | lx.word_set("has have had does do did fails elects passes expires elapses begins ends")
 )
+_MONTHS = lx.MONTHS | {m[:3] for m in lx.MONTHS} | {"sept"}
+_WEEKDAYS = lx.word_set("monday tuesday wednesday thursday friday saturday sunday")
+_ORDINAL = lx.word_set("st nd rd th")
+_DAY = lx.word_set(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
+    "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth "
+    "thirtieth next last following"
+)
+_ZONES = lx.word_set("utc gmt bst pst pdt est edt cst cdt mst mdt cet cest")
+_REGIONS = lx.word_set("pacific eastern central mountain local london")
 
 
 def _count_end(toks: list[Token], i: int, b: int) -> int:
@@ -78,6 +88,10 @@ def _interval(toks: list[Token], k: int, b: int, counted: bool) -> int | None:
         return None
     if article and k + 1 < b and toks[k + 1].low in _AFTER_EVENT:
         return None  # "once a year has passed" is a condition
+    if unit in ("every", "each") and (
+        toks[k].low in _WEEKDAYS or toks[k].low in ("weekday", "weekend")
+    ):
+        return k + 1
     if toks[k].low in LENGTHS or (unit == "per" and toks[k].low == "annum"):
         return k + 1 + (k + 1 < b and toks[k + 1].low == "period")
     if counted and prep and toks[k].low in ("term", "period"):
@@ -152,3 +166,208 @@ def recurrence(toks: list[Token], i: int, b: int) -> int | None:
     if i and k == i and (toks[i - 1].low == "of" or (toks[i].low == "per" and _rate(toks, i))):
         return None
     return _interval(toks, k, b, counted)
+
+
+def _clock(toks: list[Token], i: int, b: int) -> int | None:
+    """Find a literal time or 'close of business', including any local time marker."""
+    if i >= b:
+        return None
+    first = toks[i].low
+    k = i + 1
+    if first in ("noon", "midnight"):
+        return k
+    if first in ("the", "close", "end"):
+        start = i + (first == "the")
+        words = [t.low for t in toks[start : min(b, start + 3)]]
+        return start + 3 if words in (["close", "of", "business"], ["end", "of", "day"]) else None
+    if len(first) > 8 or not first[0].isdecimal():
+        return None
+    parts = first.split(":")
+    if not all(len(p) <= 2 and p.isdecimal() for p in parts):
+        return None
+    if int(parts[0]) > 23 or any(int(p) > 59 for p in parts[1:]):
+        return None
+    if k < b and toks[k].low.rstrip(".") in ("am", "pm", "a.m", "p.m", "noon", "midnight"):
+        k += 1
+    elif len(parts) == 1:
+        return None
+    if k < b and toks[k].low in ("ratio", "scale", "proportion"):
+        return None
+    if k < b and toks[k].low in _ZONES:
+        if (
+            toks[k].low in ("gmt", "utc")
+            and k + 2 < b
+            and toks[k + 1].low in ("+", "-", "\u2212")
+            and len(toks[k + 2].low) <= 5
+            and toks[k + 2].low.replace(":", "").isdecimal()
+        ):
+            return k + 3
+        return k + 1
+    if k < b and toks[k].text == "(":
+        for j in range(k + 1, min(k + 7, b)):
+            if toks[j].text == ")":
+                if toks[j - 1].low == "time" or toks[j - 1].low in _ZONES:
+                    return j + 1
+                break
+    if k + 1 < b and toks[k].low in _REGIONS:
+        end = k + 1 + (toks[k + 1].low in ("standard", "daylight"))
+        if end < b and toks[end].low == "time":
+            return end + 1
+    return k
+
+
+def named_date(toks: list[Token], i: int, b: int) -> int | None:
+    """Distinguish 'by the Closing Date' from 'by the Buyer'."""
+    k = i + (i < b and toks[i].low == "the")
+    if day := _day(toks, k, b):
+        return day
+    for j in range(k, min(k + 4, b)):
+        if toks[j].low in ("date", "deadline"):
+            return j + 1
+        if not toks[j].cap and toks[j].low not in (
+            "due",
+            "closing",
+            "expiry",
+            "expiration",
+            "effective",
+        ):
+            return None
+    return None
+
+
+def _day(toks: list[Token], k: int, b: int) -> int | None:
+    """Read a day such as 'the last business day' or 'the 15th day'."""
+    if k >= b:
+        return None
+    if toks[k].low in _DAY:
+        k += 1
+    elif k + 1 < b and toks[k].low.isdecimal() and toks[k + 1].low in _ORDINAL:
+        k += 2
+    else:
+        return None
+    k += k < b and toks[k].low in ("business", "working", "calendar")
+    return k + 1 if k < b and (toks[k].low == "day" or toks[k].low in _WEEKDAYS) else None
+
+
+def _date(toks: list[Token], i: int, b: int) -> int | None:
+    """Find the end of an explicit date. Date validation belongs to the deadlines reader."""
+    if i >= b:
+        return None
+    first = toks[i].low
+    if (
+        i + 4 < b
+        and first.isdecimal()
+        and toks[i + 1].low in ("/", "-")
+        and toks[i + 1].low == toks[i + 3].low
+        and toks[i + 2].low.isdecimal()
+        and toks[i + 4].low.isdecimal()
+        and len(toks[i + 2].low) <= 2
+        and {len(first), len(toks[i + 4].low)} in ({1, 4}, {2, 4})
+    ):
+        return i + 5
+
+    # A weekday can occur alone or before the date. Do not turn the company
+    # "Friday Holdings" into a deadline.
+    k = i
+    if first in ("next", "this") and i + 1 < b and toks[i + 1].low in _WEEKDAYS:
+        k += 1
+    weekday = None
+    if toks[k].low in _WEEKDAYS:
+        weekday = k + 1
+        if weekday >= b:
+            return weekday
+        k = weekday + (toks[weekday].low == ",")
+        if k == weekday and toks[k].cap and toks[k].low.rstrip(".") not in _MONTHS:
+            return None
+        if k >= b:
+            return weekday
+    k += toks[k].low == "the"
+    if k >= b:
+        return weekday
+    word = toks[k].low
+    if day := _day(toks, k, b):
+        if day < b and toks[day].low in ("after", "before", "following", "prior"):
+            return None
+        if day + 1 >= b or toks[day].low != "of" or toks[day + 1].low.rstrip(".") not in _MONTHS:
+            return day
+        k = day + 2
+    elif word.rstrip(".") in _MONTHS and k + 1 < b and toks[k + 1].low.isdecimal():
+        k += 2
+        k += k < b and toks[k].low in _ORDINAL
+    elif word.isdecimal() and len(word) <= 2:
+        k += 1
+        k += k < b and toks[k].low in _ORDINAL
+        k += k < b and toks[k].low == "day"
+        k += k < b and toks[k].low == "of"
+        if k >= b or toks[k].low.rstrip(".") not in _MONTHS:
+            return weekday
+        k += 1
+    else:
+        if weekday or word in ("date", "deadline"):
+            return weekday
+        # Leave 'by the Closing Date specified in section 3' to the open-ended reader.
+        end = named_date(toks, i, b)
+        if end and end < b and toks[end].low in ("for", "or", "specified", "hereof"):
+            return None
+        return end
+    year = k + (k < b and toks[k].low == ",")
+    if year < b and len(toks[year].low) == 4 and toks[year].low.isdecimal():
+        return year + 1
+    return k
+
+
+def date_comma(toks: list[Token], k: int) -> bool:
+    """Keep both commas inside 'Friday, May 1, 2026'."""
+    if k + 1 >= len(toks):
+        return False
+    if toks[k + 1].text.isdigit() and len(toks[k + 1].text) == 4:
+        return True
+    if k and (toks[k - 1].low in _WEEKDAYS or toks[k - 1].low.isdecimal()):
+        return _date(toks, k + 1, len(toks)) is not None
+    return False
+
+
+def _point(toks: list[Token], i: int, b: int) -> int | None:
+    """Take a date and its clock time together in either order."""
+    if t := _clock(toks, i, b):
+        if t < b and toks[t].low == "on":
+            return _date(toks, t + 1, b) or t
+        return t
+    if d := _date(toks, i, b):
+        if d < b and toks[d].low == "at":
+            return _clock(toks, d + 1, b) or d
+        return d
+    return None
+
+
+def calendar_end(toks: list[Token], i: int, b: int) -> int | None:
+    """Find a date, range or list of instalment dates and any repeated interval."""
+    between = i > 0 and toks[i - 1].low == "between"
+    if between and [t.low for t in toks[i : min(i + 3, b)]] == ["the", "hours", "of"]:
+        i += 3
+    end = _point(toks, i, b)
+    if end is None:
+        return None
+    first = end
+    while end < b:
+        j = end + (toks[end].low == ",")
+        if j < b and toks[j].low in (
+            "to",
+            "through",
+            "until",
+            "or",
+            "and",
+            "-",
+            "\u2013",
+            "\u2014",
+        ):
+            j += 1
+        if j == end or not (nxt := _point(toks, j, b)):
+            break
+        end = nxt
+    if between and end == first:
+        return None
+    j = end + (end < b and toks[end].low in ("of", "for", "in", "on"))
+    if j < b and toks[j].low in ("each", "every"):
+        return _interval(toks, j, b, False) or end
+    return end
