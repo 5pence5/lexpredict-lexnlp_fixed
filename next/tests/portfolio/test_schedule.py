@@ -4,7 +4,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from lexnext.portfolio import KeyDate, Source, calendar_file, events
+from lexnext.portfolio import KeyDate, Source, calendar_file, events, row_from_json, row_to_json
 
 from .samples import row
 
@@ -87,6 +87,47 @@ def test_a_repeat_beyond_the_calendar_is_a_doubt_and_no_crash() -> None:
         assert event.day == date(2024, 2, 29)
         assert not event.certain
         assert "could not be worked out" in event.why[0]
+
+
+def test_two_reminders_with_the_same_first_day_can_have_different_intervals() -> None:
+    days = KeyDate("29 days", "2024-02-29", True, repeats=1, ends="2024-03-29", notice_months=0)
+    month = KeyDate("One month", "2024-02-29", True, repeats=1, ends="2024-03-29", notice_months=1)
+    saved = row(dates=(days, month))
+    reread = row_from_json(row_to_json(saved))
+    assert reread == saved
+    first, second = events([reread], date(2024, 3, 1))
+    assert (first.what, first.day) == (month.what, date(2024, 3, 29))
+    assert (second.what, second.day) == (days.what, date(2024, 3, 31))
+
+
+def test_a_spent_renewal_stays_in_the_workbook_and_out_of_the_calendar() -> None:
+    end = KeyDate("Ends", "2024-01-31", True, repeats=1, max_repeats=2)
+    saved = row_from_json(row_to_json(row(dates=(end,))))
+    for today in (date(2024, 3, 31), date(2024, 4, 1), date.max):
+        (event,) = events([saved], today)
+        assert event.day == date(2024, 3, 31)
+        expected = int(today == event.day)
+        assert calendar_file([event], today, made=MADE).count(b"BEGIN:VEVENT") == expected
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("notice_months", "1"),
+        ("notice_months", -1),
+        ("notice_months", 2),
+        ("notice_months", True),
+        ("max_repeats", 0),
+        ("max_repeats", 1.5),
+        ("max_repeats", False),
+    ],
+)
+def test_bad_notice_periods_and_renewal_limits_do_not_resume(field: str, value: object) -> None:
+    day = KeyDate("Last day", "2024-02-29", False, repeats=1, ends="2024-03-29")
+    saved = row_to_json(row(dates=(day,)))
+    saved["dates"][0][field] = value
+    with pytest.raises((TypeError, ValueError)):
+        row_from_json(saved)
 
 
 def test_the_whole_calendar_range_uses_eight_digit_days() -> None:

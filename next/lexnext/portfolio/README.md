@@ -65,6 +65,12 @@ if __name__ == "__main__":  # the processes need this guard
     Path("contracts.ics").write_bytes(calendar_file(events(found.rows, today), today))
 ```
 
+When supplying `KeyDate` records, set `max_repeats` to the number of times a date
+can move forward. For a notice, supply `ends` and set `notice_months` to the number
+of calendar months to count back from the renewed end. Use zero for a fixed number
+of days or weeks. For example, 29 days and one month before 29 March 2024 both give
+29 February. Before 29 April they give 31 March and 29 March respectively.
+
 ## How good it is
 
 The column "Ending it without a reason" was tested once on 110 CUAD contracts that its rules were not tuned on, against the answers of the people who marked them. It found the right in 36 of the 38 contracts that have one. It also named one in 13 of the 72 where nobody marked any. The other columns come from the extractors, whose guides give their scores.
