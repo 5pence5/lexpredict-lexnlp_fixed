@@ -24,7 +24,7 @@ _LINE = re.compile(
     r"(?m)^[ \t]*(?:[A-Z]{5,}(?:[ ][A-Z]+)?:[ \t]+)?(?:(?:for|FOR|For)\s+)?(?=[A-Z0-9])"
 )
 _TWO = re.compile(
-    r"(?P<first>.{4,60}?,?\s(?:INC\.?|LLC|L\.L\.C\.|LTD\.?|LIMITED|CORP(?:ORATION|\.)?|L\.?P\.?|N\.A\.|S\.?A\.?|Inc\.|LLC|Ltd\.?|Corp\.))\s+(?P<second>(?!OF\b|CO\b|COMPANY)[A-Z][\w&.'’\-]+,?\s.{3,70})$",
+    r"(?P<first>.{4,60}?,?\s(?:INC\.?|LLC|L\.L\.C\.|LTD\.?|LIMITED(?!\s+(?:LIABILITY|PARTNERSHIP)\b)|CORP(?:ORATION|\.)?|L\.?P\.?|N\.A\.|S\.?A\.?|Inc\.|LLC|Ltd\.?|Corp\.))\s+(?P<second>(?!OF\b|CO\b|COMPANY)[A-Z][\w&.'’\-]+,?\s.{3,70})$",
     re.S,
 )
 _REST = re.compile(

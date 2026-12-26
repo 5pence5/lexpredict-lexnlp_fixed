@@ -1,4 +1,4 @@
-version 1.1.2
+version 1.2.0
 ## amendment-one-line
 1:113 mention.party 'Tarn Software Ltd' null
 1:113 party 'Tarn Software Ltd' {"address": null, "aliases": ["Licensor"], "capacity": "licensor", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Tarn Software Ltd", "registration_number": null, "role": "Licensor", "short_names": [], "signatories": [], "type": "party.record"}
@@ -62,7 +62,7 @@ version 1.1.2
 
 ## uk-services
 7:5 mention.party 'HARTWELL ANALYTICS LIMITED' null
-7:5 party 'HARTWELL ANALYTICS LIMITED' {"address": "1 Example Street, Leeds LS1 1AA", "aliases": ["Supplier"], "capacity": "supplier", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "England and Wales", "jurisdiction_code": "GB-EAW", "kind": "company", "name": "HARTWELL ANALYTICS LIMITED", "registration_number": "09999991", "role": "Supplier", "short_names": ["HARTWELL"], "signatories": [], "type": "party.record"}
+7:5 party 'HARTWELL ANALYTICS LIMITED' {"address": "1 Example Street, Leeds LS1 1AA", "aliases": ["Supplier"], "capacity": "supplier", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "England and Wales", "jurisdiction_code": "GB-EAW", "kind": "company", "name": "HARTWELL ANALYTICS LIMITED", "registration_number": "09999991", "role": "Supplier", "short_names": [], "signatories": [], "type": "party.record"}
     name='HARTWELL ANALYTICS LIMITED'
     role='Supplier'
     entity_type='company'
@@ -71,7 +71,7 @@ version 1.1.2
     registration_number='09999991'
 7:173 mention.party 'Supplier' null
 8:5 mention.party 'Northmoor Foods plc' null
-8:5 party 'Northmoor Foods plc' {"address": null, "aliases": ["Customer"], "capacity": "customer", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "Scotland", "jurisdiction_code": "GB-SCT", "kind": "company", "name": "Northmoor Foods plc", "registration_number": "SC999992", "role": "Customer", "short_names": ["Northmoor"], "signatories": [], "type": "party.record"}
+8:5 party 'Northmoor Foods plc' {"address": null, "aliases": ["Customer"], "capacity": "customer", "capacity_source": "role", "entity_type": "company", "former_names": [], "jurisdiction": "Scotland", "jurisdiction_code": "GB-SCT", "kind": "company", "name": "Northmoor Foods plc", "registration_number": "SC999992", "role": "Customer", "short_names": [], "signatories": [], "type": "party.record"}
     name='Northmoor Foods plc'
     role='Customer'
     entity_type='company'
@@ -108,18 +108,18 @@ version 1.1.2
 34:12 mention.party --mention.refers_to--> 8:5 party
 34:47 mention.party --mention.refers_to--> 7:5 party
 42:32 mention.party --mention.refers_to--> 7:5 party
-48:5 mention.reference --mention.refers_to--> 8:5 party
 48:5 mention.reference --mention.refers_to--> 7:5 party
+48:5 mention.reference --mention.refers_to--> 8:5 party
 50:9 mention.party --mention.refers_to--> 8:5 party
 50:51 mention.party --mention.refers_to--> 7:5 party
-54:1 mention.reference --mention.refers_to--> 8:5 party
 54:1 mention.reference --mention.refers_to--> 7:5 party
+54:1 mention.reference --mention.refers_to--> 8:5 party
 70:43 mention.party --mention.refers_to--> 7:5 party
 71:43 mention.party --mention.refers_to--> 8:5 party
 
 ## us-supply
 4:45 mention.party 'Redwood Valley Components, Inc.' null
-4:45 party 'Redwood Valley Components, Inc.' {"address": null, "aliases": ["Seller"], "capacity": "supplier", "capacity_source": "role", "entity_type": "corporation", "former_names": [], "jurisdiction": "Delaware", "jurisdiction_code": "US-DE", "kind": "company", "name": "Redwood Valley Components, Inc.", "registration_number": null, "role": "Seller", "short_names": ["REDWOOD VALLEY", "REDWOOD"], "signatories": [{"name": "C. Example", "title": "President"}], "type": "party.record"}
+4:45 party 'Redwood Valley Components, Inc.' {"address": null, "aliases": ["Seller"], "capacity": "supplier", "capacity_source": "role", "entity_type": "corporation", "former_names": [], "jurisdiction": "Delaware", "jurisdiction_code": "US-DE", "kind": "company", "name": "Redwood Valley Components, Inc.", "registration_number": null, "role": "Seller", "short_names": [], "signatories": [{"name": "C. Example", "title": "President"}], "type": "party.record"}
     name='Redwood Valley Components, Inc.'
     role='Seller'
     entity_type='corporation'
@@ -127,7 +127,7 @@ version 1.1.2
     signatory='C. Example'
 5:26 mention.party 'Seller' null
 5:40 mention.party 'Lakeshore Medical Devices LLC' null
-5:40 party 'Lakeshore Medical Devices LLC' {"address": null, "aliases": ["Buyer"], "capacity": "customer", "capacity_source": "role", "entity_type": "limited liability company", "former_names": [], "jurisdiction": "Minnesota", "jurisdiction_code": "US-MN", "kind": "company", "name": "Lakeshore Medical Devices LLC", "registration_number": null, "role": "Buyer", "short_names": ["LAKESHORE MEDICAL", "LAKESHORE"], "signatories": [{"name": "D. Example", "title": "Chief Executive Officer"}], "type": "party.record"}
+5:40 party 'Lakeshore Medical Devices LLC' {"address": null, "aliases": ["Buyer"], "capacity": "customer", "capacity_source": "role", "entity_type": "limited liability company", "former_names": [], "jurisdiction": "Minnesota", "jurisdiction_code": "US-MN", "kind": "company", "name": "Lakeshore Medical Devices LLC", "registration_number": null, "role": "Buyer", "short_names": [], "signatories": [{"name": "D. Example", "title": "Chief Executive Officer"}], "type": "party.record"}
     name='Lakeshore Medical Devices LLC'
     role='Buyer'
     entity_type='limited liability company'
