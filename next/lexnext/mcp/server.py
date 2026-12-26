@@ -259,8 +259,10 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         Every filter narrows the answer, so start with one or two. "follows" is stated in the
         contract; "may_follow" holds passages to read, which are often not about that duty.
         For joined promises, read "matched_action" with the full quote and its conditions.
-        For a payment schedule, "notes" says which dates meet due_by. Use work_out_deadlines
-        to count days from events.
+        For a payment schedule, "matched_instalments" quotes individual rows that meet due_by
+        or within. Read them with the schedule and notes. Use read_clause with the positions
+        in "shortened_amounts" for long quotations. Use work_out_deadlines to count days
+        from events.
         """
         return tools.find_duties(
             contract,

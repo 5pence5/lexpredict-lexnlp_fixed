@@ -647,17 +647,27 @@ class Toolbox:
         ]
 
     def _duty(self, c: Contract, m: Match) -> Item:
-        def words(quotes: Sequence[Quote]) -> list[str]:
-            return [cut(one_line(q.text), 300)[0] for q in quotes]
+        def words(quotes: Sequence[Quote], shortened: list[list[int]] | None = None) -> list[str]:
+            result = []
+            for quote in quotes:
+                text, clipped = cut(one_line(quote.text), 300)
+                result.append(text)
+                if clipped and shortened is not None:
+                    shortened.append([quote.span.start, quote.span.end])
+            return result
 
+        shortened: list[list[int]] = []
+        amounts = words(m.amounts, shortened)
         return (
             {"kind": m.kind}
             | lean(who=self._called(c, m.who))
             | self._quote(c, m.quote)
             | lean(
                 matched_action=self._quote(c, m.matched_action) if m.matched_action else None,
+                matched_instalments=[self._quote(c, row) for row in m.matched_instalments],
                 time_limits=words(m.deadlines),
-                amounts=words(m.amounts),
+                amounts=amounts,
+                shortened_amounts=shortened,
                 conditions=words(m.conditions),
                 exceptions=words(m.exceptions),
                 gives_way_to=[one_line(q.clause) for q in m.gives_way_to if q.clause],

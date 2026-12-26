@@ -16,6 +16,7 @@ from typing import Final
 
 from .facts import Amount, Norm, Range
 from .intervals import Within
+from .model import ContractGraph, Edge, Span
 
 _PAY: Final = re.compile(r"(?:pay|remit|be\s+paid|charge|be\s+charged)\b", re.I)
 _RATES: Final = re.compile(
@@ -312,3 +313,33 @@ def _instalments(
         note,
         tuple(events),
     )
+
+
+def matching_rows(
+    graph: ContractGraph, prices: Sequence[Edge], times: Sequence[Span]
+) -> list[Span]:
+    """Quote a matched instalment once, from its first figure through its payment event.
+
+    Require the event on the edge. Earlier graphs can carry the schedule but
+    give no safe way to align the lists of deadlines and amounts by position.
+    """
+    rows: dict[Span, Span] = {}
+    for price in prices:
+        if price.rule != "instalments" or not price.evidence:
+            continue
+        figure = graph.node(price.target).spans[0]
+        schedule = price.evidence[-1]
+        event = price.attrs.get("payment_time")
+        if not (
+            isinstance(event, tuple)
+            and len(event) == 2
+            and all(type(x) is int for x in event)
+            and schedule.contains(figure)
+            and figure.end <= event[0] < event[1] <= schedule.end
+        ):
+            continue  # includes a separately printed total
+        when = Span(figure.doc, *event)
+        if any(when.contains(time) for time in times):
+            start = min(figure.start, rows[when].start) if when in rows else figure.start
+            rows[when] = Span(figure.doc, start, when.end)
+    return sorted(rows.values())

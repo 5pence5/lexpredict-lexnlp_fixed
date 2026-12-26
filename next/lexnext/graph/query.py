@@ -21,7 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms
+from . import breach_refs, duty_terms, price_lists
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -162,6 +162,11 @@ class Match:
     """Which action the match concerns when several promises share an opening.
 
     Read it with the whole quote, which may contain a negative or a condition.
+    """
+    matched_instalments: tuple[Quote, ...] = ()
+    """Rows whose own payment times definitely meet the date or length filter.
+
+    Keep the full schedule in amounts, including when no row can be singled out.
     """
 
 
@@ -357,7 +362,15 @@ class _Show:
 
     def match(self, fit: _Fit) -> Match:
         _, duty, notes, _ = fit
-        match = _match(self.graph, duty, self.query.consequences, notes, self.look, self.confirm)
+        match = _match(
+            self.graph,
+            duty,
+            self.query.consequences,
+            notes,
+            self.look,
+            self.confirm,
+            query=self.query,
+        )
         if self.query.payee and match.consequences:
             payments = _paid_on_breach(self.graph, duty, self.query)
             linked = tuple(c for c in match.consequences if c.duty in payments)
@@ -375,7 +388,7 @@ class _Show:
         known = {f[1].id for f in fits} | {c.duty for m in made for c in m.consequences}
         other = _follows(graph, index, query, known, self.scope)
         own, more = (
-            [_match(graph, d, False, (BY_ITS_WORDS, *notes)) for d, notes in duties]
+            [_match(graph, d, False, (BY_ITS_WORDS, *notes), query=query) for d, notes in duties]
             for duties in (said, other)
         )
         return [*own, *made, *more]
@@ -406,7 +419,7 @@ def _closest(
                 continue
             notes = _eligible(graph, duty, query, scope)
             if notes is not None:
-                found.append(_match(graph, duty, False, notes))
+                found.append(_match(graph, duty, False, notes, query=query))
     return tuple(found[:3])
 
 
@@ -777,6 +790,29 @@ def _names(graph: ContractGraph, duty_id: str) -> tuple[str, ...]:
     return tuple(n.label for n in graph.targets(duty_id, "bound"))
 
 
+def _matched_rows(
+    graph: ContractGraph, duty: Node, query: Query, prices: list[Edge], due: list[Edge]
+) -> list[Span]:
+    """Single out a row only if its own deadline definitely meets the requested limit."""
+    if query.ahead or not (query.within or query.due_by):
+        return []
+    times = []
+    for link in due:
+        if query.within and (
+            _within(graph, duty, link, query.within, query.strict_within) != ()
+            or _time_caution(graph.node(link.target))
+        ):
+            continue
+        if query.due_by and not ((day := _last_day(graph, duty, link)) and day <= query.due_by):
+            continue
+        # A defined date can be elsewhere. Look for the use in the row.
+        if link.rule == "defined_term" and link.evidence:
+            times.append(link.evidence[0])
+        else:
+            times.append(graph.node(link.target).spans[0])
+    return price_lists.matching_rows(graph, prices, times) if times else []
+
+
 def describe(
     graph: ContractGraph,
     duty_id: str,
@@ -795,6 +831,8 @@ def _match(
     notes: tuple[str, ...],
     look: Look | None = None,
     confirm: Confirm | None = None,
+    *,
+    query: Query | None = None,
 ) -> Match:
     clause = graph.clause_of(duty.id)
     first = graph.into(clause.id, "overrides") if clause else []
@@ -805,10 +843,18 @@ def _match(
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
     notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
+    rows: list[Span] = []
     if group := [e for e in amounts if e.rule in _PRICE_GROUPS]:
         used.append(min(e.confidence for e in group))
         table = "Read the table headings and rows together to identify the applicable figures."
         notes = (*notes, *dict.fromkeys(str(e.attrs.get("caution", table)) for e in group))
+        if query and any(e.rule == "instalments" for e in group):
+            rows = _matched_rows(graph, duty, query, group, due)
+            if query.within and query.due_by and not rows:
+                notes = (
+                    *notes,
+                    "Different instalments may meet the two time limits. Check each row.",
+                )
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
     if breach:
@@ -834,6 +880,7 @@ def _match(
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, amounts),
+        matched_instalments=tuple(_quote(graph, row, label) for row in rows),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),
         gives_way_to=tuple(
