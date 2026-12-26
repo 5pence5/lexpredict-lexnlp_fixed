@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left, bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 from datetime import date as calendar_date
@@ -40,6 +40,7 @@ from .facts import (
 from .fit import is_time_of_term
 from .timing import CLOCK, event_trigger, frequency_only, read_date, read_length, read_relation
 from .timing import UNITS as _UNITS
+from .who import _full_name, _quoted_alias
 
 type Found = Extraction[object]
 
@@ -154,7 +155,13 @@ _EVENT_LIST: Final = re.compile(  # "each of the following shall constitute an E
 _LABEL: Final = re.compile(r"\s*,?\s*\((?:the\s+|an?\s+)?[\"\u201c'\u2018]", re.I)
 _NAME: Final = re.compile(
     r"[A-Z0-9][\w&.'\u2019-]*(?:,?\s+(?:of|and|the|for|de|&|[A-Z0-9][\w&.'\u2019-]*))*"
-    r"\s+[A-Z][\w.]*",
+    r",?\s+(?:[A-Z][\w.]*|plc)",
+)
+_QUOTED_ROLE: Final = (
+    r"""(?:(?:the|an?)\s+)?(["'\u2018\u201c])([\w-]+(?:\s+[\w-]+){0,6})(["'\u2019\u201d])"""
+)
+_ROLE_LIST: Final = re.compile(
+    rf"\s*,?\s*\(\s*{_QUOTED_ROLE}(?:,?\s+or\s+{_QUOTED_ROLE})?\s*\)[.,;]?", re.I
 )
 _PER: Final = re.compile(
     r"[ \t]+(?:(?:for\s+)?(?:each|every)|per|an?)\s+"
@@ -185,6 +192,45 @@ def _confidence(found: Found) -> float:
         return found.confidence
     score = found.raw_score
     return score if score is not None and 0 <= score <= 1 else 0.7
+
+
+def _role(text: str) -> str:
+    return _ARTICLE.sub("", " ".join(text.split()))
+
+
+def _labelled_party(text: str, where: Range, labels: list[str]) -> Party | None:
+    """Read the complete introduction, not an earlier name in a long recital."""
+    start, end = where
+    if end - start > _SHORT or not (name := _NAME.match(text, start, end)):
+        return None
+    roles = _ROLE_LIST.fullmatch(text, name.end(), end)
+    full = " ".join(name[0].split())
+    if (
+        not roles
+        or len(_role(full).split()) < 2
+        or sum(c.isalpha() for c in full) < 4
+        or re.search(r"^this\b|\b(?:and|or|nor)\b|[.!?]\s", full, re.I)
+    ):
+        return None
+    aliases = []
+    for opening in (1, 4):
+        if not roles[opening]:
+            continue
+        alias = _quoted_alias(roles[opening], _role(roles[opening + 1]), roles[opening + 2])
+        if not alias:
+            return None
+        aliases.append(alias)
+    if sorted(a.casefold() for a in aliases) != sorted(labels):
+        return None
+    return Party(
+        id=f"party-{start}",
+        start=start,
+        end=name.end(),
+        confidence=0.8,
+        rule="graph.label",
+        name=full,
+        aliases=tuple(aliases),
+    )
 
 
 class _Ranges:
@@ -273,8 +319,7 @@ class _Reader:
                 )
 
     def read(self, doc: str, title: str) -> Facts:
-        parties = tuple(self.parties())
-        parties = (*parties, *self.defined_parties(parties))
+        parties = self.defined_parties(tuple(self.parties()))
         terms = tuple(self.terms(parties))
         days = self.named_days(terms)
         uses = self.timed_uses(terms, days)
@@ -359,38 +404,83 @@ class _Reader:
                 mentions=tuple(sorted({*self.ranges(mentions), *pronouns.get(item.id, ())})),
             )
 
-    def defined_parties(self, known: tuple[Party, ...]) -> Iterator[Party]:
-        """Return parties that only a label shows: 'Acme Ltd ("the Supplier") wants to buy'.
-
-        The label must stand for a name, and something must bind it by that label.
-        """
-        names = {n.lower() for p in known for n in (p.name, *p.aliases)}
-        actors = [r for kind in _NORMS for f in self.of(kind) for r in self.parts(f, "actor")]
-        said = {_ARTICLE.sub("", " ".join(self.text[s:e].split())).lower() for s, e in actors}
-        labels: dict[Range, list[Found]] = defaultdict(list)
+    def declarations(self) -> Iterator[tuple[Party, dict[Range, str]]]:
+        """Read the quoted names of a party bound by at least one of those names."""
+        labels: dict[Range, dict[Range, str]] = defaultdict(dict)
+        counts: Counter[str] = Counter()
         for item in self.of("term.definition"):
+            label = _role(str(getattr(item.value, "normalized", None) or item.text)).casefold()
+            counts[label] += 1
             for start, end in self.parts(item, "meaning")[:1]:
-                name = _NAME.match(self.text, start, end)
-                if name and _LABEL.match(self.text, name.end()):
-                    labels[name.span()].append(item)
-        for (start, end), items in sorted(labels.items()):
-            aliases = [  # "the Trust" and "Trust" are one label
-                _ARTICLE.sub("", str(getattr(i.value, "normalized", None) or i.text)) for i in items
-            ]
-            full = " ".join(self.text[start:end].split())
-            if names & {full.lower(), *map(str.lower, aliases)}:
+                if start <= item.start < item.end <= end and _role(item.text).casefold() == label:
+                    labels[start, end][item.start, item.end] = label
+        if not labels:
+            return
+        actors = {
+            _role(self.text[s:e]).casefold()
+            for kind in _NORMS
+            for f in self.of(kind)
+            for s, e in self.parts(f, "actor")
+        }
+        for where, records in labels.items():
+            aliases = list(records.values())
+            if not actors.intersection(aliases) or any(counts[n] != 1 for n in aliases):
                 continue
-            if not said & set(map(str.lower, aliases)):
+            if found := _labelled_party(self.text, where, aliases):
+                yield found, records
+
+    def defined_parties(self, known: tuple[Party, ...]) -> tuple[Party, ...]:
+        """Keep extraction ids and mentions when filling in a name missing from a role."""
+        proposals = list(self.declarations())
+        if not proposals:
+            return known
+        owners: dict[str, set[str]] = defaultdict(set)
+        for party in known:
+            for name in (party.name, *party.aliases):
+                owners[_full_name(name)].add(party.id)
+        repeated = Counter(
+            name
+            for found, records in proposals
+            for name in {_full_name(found.name), *records.values()}
+        )
+        placeholders = {i.id for i in self.of("party") if not getattr(i.value, "name", None)}
+        parties = {p.id: p for p in known}
+        occupied = _Ranges(p.range for p in known)
+        for found, records in proposals:
+            full = _full_name(found.name)
+            names = {full, *records.values()}
+            if any(repeated[n] != 1 for n in names):
                 continue
-            yield Party(
-                id=f"party-{start}",
-                start=start,
-                end=end,
-                confidence=0.8,
-                rule="graph.label",
-                name=full,
-                aliases=tuple(dict.fromkeys(aliases)),
-            )
+            ids = set().union(*(owners[n] for n in names))
+            if not ids:
+                if not occupied.touches(found.range) and not self.result.get(found.id):
+                    parties[found.id] = found
+                continue
+            if len(ids) != 1:
+                continue
+            old = parties[next(iter(ids))]
+            aliases = tuple(dict.fromkeys((*old.aliases, *found.aliases)))
+            if old.range == found.range and _full_name(old.name) == full:
+                parties[old.id] = replace(old, aliases=aliases)
+            # A role-only record must occupy this declaration's own quotes.
+            # A role from another sentence could belong to another company.
+            elif (
+                old.id in placeholders
+                and old.start > found.end
+                and records.get(old.range) == _role(old.name).casefold()
+                and not occupied.touches(found.range)
+            ):
+                parties[old.id] = replace(
+                    found,
+                    id=old.id,
+                    aliases=aliases,
+                    mentions=tuple(sorted({*old.mentions, old.range})),
+                    confidence=min(found.confidence, old.confidence),
+                )
+        if all(parties[p.id] == p for p in known) and len(known) == len(parties):
+            return known
+        # "Either of the first two parties" depends on introduction order.
+        return tuple(sorted(parties.values(), key=lambda p: p.start))
 
     def terms(self, parties: tuple[Party, ...]) -> Iterator[Term]:
         labels = {name for p in parties for name in (p.name, *p.aliases)}
