@@ -157,6 +157,17 @@ _ANOTHER_END: Final = re.compile(r"\s*,?\s*(?:or|whichever)\b", re.I)
 _BEFORE_PERIOD_END: Final = re.compile(rf"\b(?:{TIME_UNIT})s?\s+$", re.I)
 _STRICT_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
 _DAY_MODIFIER: Final = re.compile(r"\b(?:not|(?:on|at)\s+or)\s+$", re.I)
+_RECEIPT: Final = (
+    r"\b(?:(?P<cue>(?:on|at)\s+or\s+(?:before|after|prior\s+to)"
+    r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+(?:before|prior\s+to)"
+    r"|upon|on|after|following|before|prior\s+to|by|from)\s+)?"
+    r"(?P<event>(?:the\s+)?(?:[\w-]+['\u2019]s\s+)?receipt\s+of|receiving"
+    r"|the\s+(?:day|date)\s+(?:on\s+which\s+)?(?:the\s+)?[\w-]+\s+receives)\s+"
+    r"(?:(?:an?|the|such|its)\s+)?"
+)
+_RECEIVED_NOTICE: Final = re.compile(_RECEIPT + "$", re.I)
+_RECEIVED_ITEM: Final = re.compile(_RECEIPT, re.I)
+_DATED_ITEM: Final = re.compile(r"\bdated\s+", re.I)
 _DATE_NOTE: Final = "Check which date applies. The day and month have more than one reading."
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _DAY_NAME: Final = re.compile(
@@ -654,9 +665,27 @@ class _Reader:
         # "Lease" inside "the Lease Commencement Date" does not name a time by itself.
         named = _Ranges(p for p in uses if not _LONGER_NAME.match(self.text, p[1]))
         periods = _Ranges(t.range for t in terms if _PERIOD.search(t.term))
+        triggers = None
         for found in self.of("deadline"):
             limit = self.deadline(found, ends, homes)
             if limit is None:
+                continue
+            left = max(0, found.start - 100)
+            if getattr(found.value, "relation", None) == "notice" and (
+                receipt := _RECEIVED_NOTICE.search(self.text, left, found.start)
+            ):
+                # In '5 days after receipt of a 30-day notice' only the
+                # outer offset counts. A standalone receipt is an event.
+                if not receipt["cue"] or _BEFORE_PERIOD_END.search(
+                    self.text, left, receipt.start()
+                ):
+                    continue
+                if triggers is None:
+                    triggers = _Ranges(
+                        p for item in self.of("deadline") for p in self.parts(item, "trigger")
+                    )
+                if not triggers.covers((found.start, found.start + 1)):
+                    yield self.received(receipt, found.end, found)
                 continue
             if (
                 limit.value is None
@@ -702,18 +731,7 @@ class _Reader:
             if occupied.touches(part):
                 continue
             done.add(part)
-            if frequency_only(self.text[slice(*part)]):
-                continue  # 'twice a year' and '24 hours per day' give no time limit
-            literal = next(self.dates.inside(part), None)
-            if literal and (relative := self.relative_day(literal, part)):
-                yield relative
-                continue
-            inside = literal or next(self.durations.inside(part), None)
-            if inside:
-                yield self.plain(part, inside)
-            elif (
-                read := self.from_words(part, part, events=not defined.touches(part))
-            ) is not None:
+            if read := self.timing_part(part, defined):
                 yield read
         untyped = {d.range: d for d in dates.values() if d.rule == "graph.timing"}
         if untyped:
@@ -734,6 +752,41 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def timing_part(self, part: Range, defined: _Ranges) -> Deadline | None:
+        """Read an otherwise unaccounted timing phrase from a duty."""
+        if frequency_only(self.text[slice(*part)]):
+            return None  # 'twice a year' and '24 hours per day' give no time limit
+        receipt = _RECEIVED_ITEM.match(self.text, *part)
+        if (
+            receipt
+            and receipt["cue"]
+            and (
+                _DATED_ITEM.search(self.text, receipt.end(), part[1])
+                or read_length(self.text[receipt.end() : part[1]], at=0)
+            )
+        ):
+            return self.received(receipt, part[1])
+        literal = next(self.dates.inside(part), None)
+        if literal and (relative := self.relative_day(literal, part)):
+            return relative
+        inside = literal or next(self.durations.inside(part), None)
+        if inside:
+            return self.plain(part, inside)
+        return self.from_words(part, part, events=not defined.touches(part))
+
+    def received(self, receipt: re.Match[str], end: int, item: Found | None = None) -> Deadline:
+        """Keep a document's date or notice length inside the event of receiving it."""
+        start = receipt.start()
+        common: dict[str, Any] = (
+            self.common(item)
+            if item
+            else {"id": f"time-{start}-{end}", "confidence": 0.7, "rule": "graph.timing"}
+        )
+        common.update(start=start, end=end)
+        return Deadline(
+            **common, relation=read_relation(receipt["cue"]), trigger=(receipt.start("event"), end)
+        )
 
     def period_ends(self, made: list[Deadline], homes: _Ranges) -> None:
         """Keep the length of 'by the expiry of the 30-day period' with its deadline."""
