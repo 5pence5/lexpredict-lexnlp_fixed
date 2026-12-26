@@ -24,16 +24,22 @@ PERSONAL = [
 LIST = "if it considers that you have not complied with:\n\nany of the terms and conditions"
 
 
-def claim(event, *, tagged=True, aliases=(), first=False):
+def claim(event, *, tagged=True, aliases=(), first=False, third=True):
     grant = "Orla may recover damages"
+    if first:
+        event = event[0].upper() + event[1:]
     phrase = f"{event}, {grant}" if first else f"{grant} {event}"
-    items = [duty("milk", "Lark must supply milk", "Lark", action="supply milk")]
+    items = []
+    if third:
+        items.append(duty("milk", "Lark must supply milk", "Lark", action="supply milk"))
     if tagged:
         items.append(
             duty(
                 "claim", phrase, "Orla", kind="right", action="recover damages", conditions=[event]
             )
         )
+    if not third:
+        return saved(garden(phrase, *items))
     facts = garden(f"Lark Ltd agrees. Lark must supply milk. {phrase}", *items)
     parties = (*facts.parties, party(facts.text, "l", "Lark Ltd", "Lark"))
     pronoun = "we" if " we " in event or " our " in event else "you"
@@ -67,7 +73,7 @@ def test_the_mapped_party_alone_is_responsible_even_if_another_party_decides(eve
     (edge,) = graph.into("claim", "on_breach")
     assert edge.source == "mow"
     assert edge.attrs == {"scope": "agreement", "certain": True}
-    assert graph.quote(edge.evidence[0]) == event
+    assert graph.quote(edge.evidence[0]) == (event[0].upper() + event[1:] if first else event)
     assert stated(graph) == {"mow"}
 
 
@@ -86,3 +92,49 @@ def test_an_untagged_remedy_quotes_the_responsible_party_together_with_the_trigg
     (answer,) = describe(graph, "milk").consequences
     assert answer.why[0].text == why
     assert answer.why[0].span.start == graph.documents["d"].index(why)
+
+
+@pytest.mark.parametrize("first", [True, False])
+@pytest.mark.parametrize(
+    "event",
+    [
+        "if the other party breaches this Agreement",
+        "if the other materially breaches this Agreement",
+        "if the other party is materially in breach of the terms of this Agreement",
+        "upon any material breach by the other party",
+        "upon any breach of this Agreement by the other party",
+    ],
+)
+def test_the_other_party_means_one_counterparty_and_never_the_holder(event, first):
+    graph = claim(event, first=first, third=False)
+    (edge,) = graph.into("claim", "on_breach")
+    assert edge.source == "mow"
+    assert graph.quote(edge.evidence[0]) == (event[0].upper() + event[1:] if first else event)
+    assert not any(c.stated for c in describe(graph, "pay").consequences)
+    assert any(c.stated for c in describe(graph, "mow").consequences)
+    ambiguous = claim(event, first=first)
+    assert not ambiguous.into("claim", "on_breach")
+    assert not stated(ambiguous)
+
+
+@pytest.mark.parametrize("first", [True, False])
+def test_the_plural_can_identify_both_other_parties(first):
+    graph = claim("if the other parties breach this Agreement", first=first)
+    assert {e.source for e in graph.into("claim", "on_breach")} == {"mow", "milk"}
+    assert stated(graph) == {"mow", "milk"}
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        "if the other party's staff breach this Agreement",
+        "if Pike's agents breach this Agreement",
+        "where its contractor breaches this Agreement",
+        "if a customer commits a material breach of this Agreement",
+        "upon any breach of this Agreement by your subcontractors",
+    ],
+)
+def test_a_partys_staff_are_not_the_party_in_default(event):
+    graph = claim(event, aliases=("p",))
+    assert not graph.into("claim", "on_breach")
+    assert not stated(graph)

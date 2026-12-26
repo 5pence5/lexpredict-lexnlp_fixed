@@ -58,7 +58,8 @@ _TERMS: Final = re.compile(
     rf"{_IF}(?:(?P<actor>{_NAME})\s+(?:(?:has|have)\s+)?"
     r"(?:(?:fail(?:s|ed)?\s+to|(?:does|do)\s+not)\s+"
     r"(?:perform|fulfill?|observe|comply\s+with|carry\s+out)"
-    r"|not\s+(?:performed|fulfilled|complied\s+with|observed)|breach(?:es|ed)?)"
+    r"|not\s+(?:performed|fulfilled|complied\s+with|observed)|breach(?:es|ed)?"
+    r"|(?:is|are)\s+(?:materially\s+)?in\s+(?:material\s+)?breach\s+of)"
     rf"\s+{_ALL_TERMS}"
     rf"|{_ALL_TERMS}\s+(?:is|are)\s+not\s+(?:being\s+)?"
     rf"(?:performed|fulfilled|observed|complied\s+with)\s+by\s+(?P<by>{_NAME})"
@@ -70,17 +71,31 @@ _TERMS: Final = re.compile(
 _RELATIVE_ACTOR: Final = re.compile(
     r"(?:(?:the\s+)?(?:other|either|any|each|a)\s+party|it|we|you|they|he|she|I)", re.I
 )
+OTHER_PARTY: Final = re.compile(r"the\s+other(?:\s+part(?:y|ies))?", re.I)
+_THIRD_PARTY: Final = re.compile(
+    r"(?:[\w-]+['\u2019]s?|its|their|your|our|an?)\s+(?:authori[sz]ed\s+)?"
+    r"(?:employees?|agents?|representatives?|staff|personnel|customers?|affiliates?"
+    r"|(?:sub-?)?contractors?)",
+    re.I,
+)
+_AFTER_DEFAULT: Final = re.compile(
+    rf"(?:\s+of\s+{_THIS})?\s*,\s*(?:then\s+)?(?P<holder>{_NAME})\s+"
+    r"(?:may|shall|will|can|is\s+entitled\s+to)\b",
+    re.I,
+)
 _SPEAKER: Final = re.compile(
-    r"\b(?P<actor>you|we|your|our)\s+"
-    r"(?:(?:have|had|are|were|in|any|material(?:ly)?|serious(?:ly)?|substantial(?:ly)?"
+    rf"\b(?P<actor>you|we|your|our|{OTHER_PARTY.pattern}|{_THIRD_PARTY.pattern})\s+"
+    r"(?:commit(?:s|ted)?\s+(?:(?:a|any)\s+)?)?"
+    r"(?:(?:have|has|had|is|are|was|were|in|any|material(?:ly)?|serious(?:ly)?|substantial(?:ly)?"
     r"|still|also|otherwise)\s+){0,4}"
-    r"(?P<fault>breach(?:ed|ing)?|default(?:ed)?|violat(?:e|ed|ion)|fail(?:ed|ure)?"
-    r"|refus(?:e|ed|al)|(?:have|do|did)\s+not)\b",
+    r"(?P<fault>breach(?:es|ed|ing)?|default(?:s|ed)?|violat(?:es?|ed|ion)|fail(?:s|ed|ure)?"
+    r"|refus(?:es?|ed|al)|(?:has|have|does|do|did)\s+not)\b",
     re.I,
 )
 _BY_SPEAKER: Final = re.compile(
     r"\b(?P<fault>breach(?:ed)?|default|violation)"
-    rf"(?:\s+of\s+(?:this|the)\s+{_CONTRACT})?\s+by\s+(?P<actor>us|you)\b",
+    rf"(?:\s+of\s+(?:this|the)\s+{_CONTRACT})?\s+by\s+"
+    rf"(?P<actor>us|you|{_THIRD_PARTY.pattern}|{OTHER_PARTY.pattern})\b",
     re.I,
 )
 _ELSEWHERE: Final = re.compile(
@@ -444,8 +459,26 @@ def agreement_actor(said: str) -> str | None:
     return match["actor"] or match["by"] or match["debtor"]
 
 
-def speaker(text: str, trigger: Range, parties: Parties) -> tuple[Range, Who] | None:
-    """Keep 'you' or 'we' with the default, even if the other party judges it.
+def _holder(text: str, parties: Parties, sentence: Range, default: Range) -> Who:
+    """Find the holder on either side of a condition about 'the other party'."""
+    if after := _AFTER_DEFAULT.match(text, default[1], sentence[1]):
+        if actor := parties.lookup(after["holder"]):
+            return Who((actor,), "named", 0.9)
+        if _RELATIVE_ACTOR.fullmatch(after["holder"]):
+            return parties.subject(after.span("holder"))
+        return UNKNOWN
+    return parties.subject((sentence[0], min(default[0], sentence[0] + 200)))
+
+
+def relative_actor(
+    text: str,
+    trigger: Range,
+    parties: Parties,
+    *,
+    sentence: Range | None = None,
+    holder: Who = UNKNOWN,
+) -> tuple[Range, Who] | None:
+    """Read 'you', 'we' and 'the other party' together with the default.
 
     An unassigned pronoun is still an explicit subject. It cannot be replaced
     by a nearby name or by every party other than the holder of the right.
@@ -455,10 +488,17 @@ def speaker(text: str, trigger: Range, parties: Parties) -> tuple[Range, Who] | 
         for match in form.finditer(text, max(0, start - 70), end + 60):
             if start < match.end("fault") and match.start("fault") < end:
                 pronoun = match["actor"].lower()
+                span = min(start, match.start()), max(end, match.end())
+                if OTHER_PARTY.fullmatch(pronoun):
+                    if sentence:
+                        holder = _holder(text, parties, sentence, span)
+                    return span, parties.other_than([holder], singular=not pronoun.endswith("s"))
+                if _THIRD_PARTY.fullmatch(pronoun):
+                    return span, UNKNOWN
                 name = "you" if pronoun in {"you", "your"} else "we"
                 actor = parties.lookup(name)
                 who = Who((actor,), "named", 0.9) if actor else UNKNOWN
-                return (min(start, match.start()), max(end, match.end())), who
+                return span, who
     return None
 
 
@@ -597,7 +637,7 @@ class _Reader:
                 # performed by Pike' may be closer to the verb than the defaulter.
                 trigger, who = (
                     self.terms_actor((start, end), trigger)
-                    or speaker(self.text, trigger, self.parties)
+                    or relative_actor(self.text, trigger, self.parties, sentence=(start, end))
                     or (trigger, (report and report.breaker) or self.breaker((start, end), trigger))
                 )
                 spoken = (who, end, within)
