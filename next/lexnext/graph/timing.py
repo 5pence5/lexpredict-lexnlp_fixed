@@ -419,7 +419,7 @@ def read_relation(text: str) -> Relation:
     """How a phrase uses its length or date: "within", "by", "during" and so on."""
     if schedule := _SCHEDULE.match(text):
         return "within" if schedule["minimum"] else "on"
-    if _NOTICE.search(text):
+    if (notice := _NOTICE.search(text)) and not read_length(text[: notice.start()]):
         return "at_least_before"  # 'ten days' notice', unlike 'ten days after notice'
     if _MINIMUM.match(text):
         return "at_least_before" if _BEFORE.search(text) else "after"
