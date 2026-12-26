@@ -68,7 +68,7 @@ def test_years_and_months_compare_exactly():
         ("at least 30 days after notice", "after"),
         ("no later than 1 May 2027", "by"),
         ("by the date stated in the notice", "by"),
-        ("on or after 1 May 2027", "after"),
+        ("on or after 1 May 2027", "not_before"),
         ("after 1 May 2027", "after"),
         ("at 11.30 am on 1 May 2027", "on"),
         ("until the date stated in the notice", "during"),

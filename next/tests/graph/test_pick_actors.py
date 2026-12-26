@@ -157,3 +157,30 @@ def test_a_partial_date_never_turns_into_a_request_for_all_duties() -> None:
     for date in ("2028", "June 2028", "20 June 2028"):
         found = picker.choose(f"What must the Supplier do by {date}?")
         assert found[0].clause == "5.1"
+
+
+def test_quoted_roles_and_the_first_two_parties_follow_the_introductions() -> None:
+    text = """SUPPLY AGREEMENT
+
+Orla Tools Ltd ("Maker" or the "Supplier")
+
+Pike Foods plc (the "Buyer")
+
+Keel Stores Ltd (the "Carrier")
+
+1. DELIVERY
+1.1 Maker shall repair the tools.
+1.2 The Supplier must inspect parts.
+1.3 The Buyer must pay each invoice.
+1.4 The Carrier must unload boxes.
+1.5 The order may not be changed by either of the first two parties without consent.
+1.6 The Carrier may not enter the site at night."""
+    result = extract(text, locale="en")
+    for order in (result.extractions, result.extractions[::-1]):
+        picker = FactPicker(replace(result, extractions=order))
+        for actor in ("Orla Tools Ltd", "Maker", "the Supplier"):
+            assert {p.clause for p in picker.choose(f"What must {actor} do?")} == {"1.1", "1.2"}
+            assert [p.clause for p in picker.choose(f"What must {actor} not do?")] == ["1.5"]
+        assert [p.clause for p in picker.choose("What must Pike Foods plc not do?")] == ["1.5"]
+        assert [p.clause for p in picker.choose("What must the Carrier not do?")] == ["1.6"]
+        assert picker.choose("What must Orla Tools Ltd unload?") == ()

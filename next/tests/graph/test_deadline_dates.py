@@ -73,8 +73,9 @@ def test_the_graph_does_not_choose_between_two_supplied_date_readings(locale):
         ("prior to", "before"),
         ("on or before", "by"),
         ("on or prior to", "by"),
-        ("not before", "after"),
-        ("not prior to", "after"),
+        ("not before", "not_before"),
+        ("not prior to", "not_before"),
+        ("no sooner than", "not_before"),
     ],
 )
 @pytest.mark.parametrize("day", ["July 1, 2027", "1 July 2027", "2027-07-01"])
@@ -142,7 +143,12 @@ def test_only_complete_unambiguous_lists_are_expanded(when):
         if words in when:
             year = next((y for y in (2027, 2028) if f"{words} {y}" in when), None)
             b.add("date", f"{words} {year}" if year else words, DateValue(year, month, day))
-    assert only(b.facts().deadlines).caution is None
+    deadline = only(b.facts().deadlines)
+    if " or " in when:
+        assert deadline.date is None
+        assert "which date" in deadline.caution
+    else:
+        assert deadline.caution is None
 
 
 def test_one_final_year_can_supply_a_leap_day():
@@ -263,11 +269,11 @@ def test_a_date_on_an_invoice_is_not_the_date_of_receipt():
         ("before", "before"),
         ("on or before", "by"),
         ("on or prior to", "by"),
-        ("on or after", "after"),
+        ("on or after", "not_before"),
         ("not later than", "by"),
-        ("no earlier than", "after"),
-        ("not before", "after"),
-        ("not prior to", "after"),
+        ("no earlier than", "not_before"),
+        ("not before", "not_before"),
+        ("not prior to", "not_before"),
         ("after", "after"),
         ("from", "after"),
     ],
@@ -281,6 +287,15 @@ def test_a_defined_date_keeps_both_the_date_and_the_direction(lead, relation):
     assert link.attrs["relation"] == relation
     assert graph.node(link.target).attrs["date"] == "2027-05-01"
     assert [text[p.start : p.end] for p in link.evidence] == ["Closing Date", "1 May 2027"]
+
+
+def test_prohibiting_action_before_a_named_date_does_not_set_an_upper_limit():
+    text = '"Closing Date" means 1 May 2027. The Buyer shall not pay before the Closing Date.'
+    graph = build_graph(facts_from_result(lexnext.extract(text, locale="en")))
+    link = only(graph.edges("due"))
+    assert link.rule == "defined_term"
+    assert link.attrs["relation"] == "not_before"
+    assert graph.node(link.target).attrs["date"] == "2027-05-01"
 
 
 @pytest.mark.parametrize(

@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs
+from . import breach_refs, duty_terms
 from .any_breach import GIVES_REMEDY, can_fail, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -368,6 +368,7 @@ def read_named(
     bound: Mapping[str, Iterable[str]],
     *,
     parts: Sequence[Range] | None = None,
+    terms: duty_terms.Index | None = None,
 ) -> list[Named]:
     """Return the passages that name a failure, with the duties it is a failure of.
 
@@ -396,6 +397,9 @@ def read_named(
             found = reader.match(one, (start, end))
             if found:
                 place = (start + one.start, start + one.end)
+                terms = terms or duty_terms.Index(facts)
+                if terms.due_by(place, end) or terms.invoked(place):
+                    continue  # The definition supplies the clause to check.
                 omitted = breach_refs.nearby(facts, (start, end), place)
                 if omitted is None:
                     continue

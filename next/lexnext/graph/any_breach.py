@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
-from . import breach_refs, late_payments
+from . import breach_refs, duty_terms, late_payments
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -364,10 +364,14 @@ def can_fail(kind: str, said: str, act: str) -> bool:
 
 
 def read_remedies(
-    facts: Facts, parties: Parties | None = None, *, parts: Sequence[Range] | None = None
+    facts: Facts,
+    parties: Parties | None = None,
+    *,
+    parts: Sequence[Range] | None = None,
+    terms: duty_terms.Index | None = None,
 ) -> list[Remedy]:
     """Return the passages of a contract that say what follows from any breach of it."""
-    return _Reader(facts, parties or Parties(facts)).read(parts)
+    return _Reader(facts, parties or Parties(facts), terms or duty_terms.Index(facts)).read(parts)
 
 
 def folded(text: str) -> str:
@@ -423,10 +427,11 @@ def from_data(data: Mapping[str, object]) -> Remedy:
 
 
 class _Reader:
-    def __init__(self, facts: Facts, parties: Parties) -> None:
+    def __init__(self, facts: Facts, parties: Parties, terms: duty_terms.Index) -> None:
         self.facts = facts
         self.text = facts.text
         self.parties = parties
+        self.terms = terms
 
     def read(self, parts: Sequence[Range] | None = None) -> list[Remedy]:
         out: list[Remedy] = []
@@ -441,6 +446,8 @@ class _Reader:
                 if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
                     continue
                 trigger = (start + match.start(), start + match.end())
+                if self.terms.invoked((trigger[0], min(end, trigger[1] + 80))):
+                    continue
                 if _WARRANTY_ONLY.match(self.text, trigger[0], end):
                     continue
                 within = self.coverage((start, end), trigger)
@@ -485,7 +492,7 @@ class _Reader:
             return None
         place = late_payments.trigger(self.text, sentence)
         late = _LATE.search(self.text, *place)
-        if not late or not _ANY_SUM.search(self.text, *place):
+        if not late or not _ANY_SUM.search(self.text, *place) or self.terms.deadlines(place):
             return None
         trigger = late.span()
         within = self.coverage(place, trigger)

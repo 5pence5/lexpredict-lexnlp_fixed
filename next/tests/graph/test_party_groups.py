@@ -75,6 +75,30 @@ def test_a_plural_name_given_to_a_different_party_wins_over_a_possible_group():
     assert [e.target for e in graph.out("ship", "bound")] == ["r"]
 
 
+@pytest.mark.parametrize(
+    "subject",
+    [
+        "Employees of the first two parties",
+        "The first two parties' carriers",
+        "The first two parties and an intermediary",
+        "The first four parties",
+    ],
+)
+def test_an_incomplete_or_indirect_reference_cannot_bind_the_first_parties(subject):
+    assert not build_graph(_facts(subject=subject)).out("ship", "bound")
+
+
+def test_the_order_of_the_introductions_outweighs_the_order_of_the_records():
+    facts = _facts(subject="Both of the first two parties")
+    first, second, third = facts.parties
+    graph = build_graph(replace(facts, parties=(third, second, first)))
+    assert [e.target for e in graph.out("ship", "bound")] == ["o", "p"]
+    # A tie at the cut means there is no unique second party.
+    tied = replace(third, start=second.start)
+    graph = build_graph(replace(facts, parties=(first, second, tied)))
+    assert not graph.out("ship", "bound")
+
+
 def test_a_group_can_be_one_of_the_members_of_a_later_declaration():
     group = 'each of the Vendors and Rowan is called a "Partner" and collectively the "Partners"'
     combined = f"{PAIR}, {group}"

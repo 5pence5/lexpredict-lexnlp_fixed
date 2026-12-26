@@ -100,6 +100,7 @@ _TIME_NAME: Final = re.compile(
 )
 _A_DAY: Final = re.compile(r"\b(?:date|day|time|closing|completion|deadline)\b", re.I)
 _LASTS: Final = re.compile(r"\b(?:for|during|throughout)\b|\bcommencing\b", re.I)
+_TO_OR_BY: Final = r"(?:\s+(?:by|to)(?:\s+(?!(?:and|or|must|shall|will|may)\b)[\w'-]+){1,4})?"
 _PAST: Final = re.compile(
     r"\b(?:who|that|which)\s+(?:is|was|were|has|had|have)\b"
     r"(?:(?!\b(?:shall|will|must|may)\b)[^,;:]){0,80}$"
@@ -108,6 +109,33 @@ _PAST: Final = re.compile(
     r"|\bdated\s+(?:as\s+of\s+)?$|\b(?:made|entered\s+into)\s+as\s+of\s+$",
     re.I,
 )
+_EARLIER_EVENT: Final = re.compile(
+    r"\b(?:which|that)\s+(?:existed|occurred|arose)\s+$"
+    r"|\b(?:as|than)\s+(?:it|they)\s+(?:was|were)\s+$"
+    rf"|\bpreviously\s+(?:sent|issued|submitted|provided){_TO_OR_BY}\s+$",
+    re.I,
+)
+_COMPLETED_ITEM: Final = re.compile(
+    r"\b(?:"
+    r"(?:goods|products?|units?|items?)\s+(?:sold|produced|manufactured)"
+    r"|(?:work|services?)\s+(?:performed|done|rendered)"
+    r"|(?:fees?|expenses?|costs?|charges?|obligations?)\s+(?:incurred|accrued|earned)"
+    r"|(?:claims?|losses)\s+(?:arising|incurred|suffered)"
+    r"|(?:invoices?|notices?|orders?)\s+(?:issued|received|paid|sent)"
+    rf"){_TO_OR_BY}\s+$",
+    re.I,
+)
+_ARRANGE: Final = re.compile(
+    r"\b(?:have|having|get|getting|ensure|require|cause|arrang(?:e|ing)\s+for)\s+"
+    r"(?:(?:all|the|its|our|their|any|of|such)\s+){0,4}$",
+    re.I,
+)
+_ITEM_PERIOD: Final = re.compile(
+    r"(?:during|throughout|after|following|before|prior\s+to|from)\b", re.I
+)
+_ON_DAY: Final = re.compile(r"on\s+(?!or\b)", re.I)
+_AS_OF: Final = re.compile(r"as\s+of\b", re.I)
+_FIGURES: Final = re.compile(r"\b(?:published|figures|statistics|values|data)\s*,?\s*$", re.I)
 _TAKES_EFFECT: Final = re.compile(
     r"\beffective(?:\s+(?:as\s+of|as\s+from|from|on|upon))?\s*$", re.I
 )
@@ -125,7 +153,26 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
     before, after = _around(text, deadline)
     said = text[deadline.start : deadline.end].strip()
     lead = before[-(max(0, deadline.start - duty.start)) :] if deadline.start > duty.start else ""
+    on_day = deadline.date is not None and deadline.relation == "on"
+    if on_day and not _ON_DAY.match(said):
+        # 'goods sold on 1 May and 1 June' qualifies both dates alike.
+        for start, end in duty.timing:
+            if start < deadline.start and deadline.end <= end and _ON_DAY.match(text, start, end):
+                lead = text[max(duty.start, start - _LEAD) : start]
+                break
     if _PAST.search(lead):
+        return False
+    if deadline.relation in ("before", "after", "on", "during") and _EARLIER_EVENT.search(lead):
+        return False
+    if _AS_OF.match(said) and _FIGURES.search(lead):
+        return False
+    # 'Bill for work done during April' describes the work. 'Have the work
+    # done during April' and 'bill for work done by 1 May' can time the duty.
+    if (
+        (on_day or _ITEM_PERIOD.match(said))
+        and (item := _COMPLETED_ITEM.search(lead))
+        and not _ARRANGE.search(lead, 0, item.start())
+    ):
         return False
     if lead.strip() and (_TAKES_EFFECT.search(lead) or _EFFECTIVE_FROM.match(said)):
         return False  # when a change takes effect is not when somebody must act
