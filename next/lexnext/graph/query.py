@@ -13,7 +13,7 @@ the passages to read before relying on that.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
@@ -1864,7 +1864,25 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     return default, rest
 
 
-def _party_names(graph: ContractGraph) -> dict[str, str | None]:
+class _PartyNames(Mapping[str, str | None]):
+    """The same names, spellings and pattern for every question on one graph."""
+
+    def __init__(self, table: dict[str, str | None]) -> None:
+        self._table = table
+        self.plain = frozenset(_plain_marks(key) for key in table)
+        self.matcher = re.compile(_names_pattern(table), re.I)
+
+    def __getitem__(self, key: str) -> str | None:
+        return self._table[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._table)
+
+    def __len__(self) -> int:
+        return len(self._table)
+
+
+def _party_names(graph: ContractGraph) -> _PartyNames:
     """Each way to name a party, with its id or None for a shared name."""
     seen: dict[str, set[str]] = {}
     for party in graph.nodes("party"):
@@ -1877,23 +1895,20 @@ def _party_names(graph: ContractGraph) -> dict[str, str | None]:
         for name in (*starts, *party.attrs.get("aliases", ())):
             key = re.sub(r"^the\s+", "", name.lower().strip(" ,."))
             seen.setdefault(key, set()).add(party.id)
-    return {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
+    return _PartyNames(
+        {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
+    )
 
 
 def _names_pattern(names: Mapping[str, str | None], text: str | None = None) -> str:
     """Try a full name before any of its shorter forms."""
     if not names:
         return ""
-    # Only literal alternatives can match. Avoid compiling a different set of
-    # long patterns for every contract. Leave Unicode case equivalences to re.I.
-    if text is not None and text.isascii():
-        lower = text.lower()
-        keys = [n for n in names if not n.isascii() or n.lower() in lower]
-        if not keys:
-            return ""
-    else:
-        keys = list(names)
-    choices = "|".join(re.escape(n) for n in sorted(keys, key=len, reverse=True))
+    # Skip the larger grammar patterns if no name can match. Keep one set
+    # of alternatives per contract, even when questions mention different parties.
+    if isinstance(names, _PartyNames):
+        return names.matcher.pattern if text is None or names.matcher.search(text) else ""
+    choices = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
     # When the possessive in "are Halden One's duties" rules out a verb pattern,
     # do not retry it against the shorter shared name "Halden".
     return rf"(?>{choices})"
@@ -2086,19 +2101,18 @@ def _contract_words(graph: ContractGraph) -> set[str]:
     return content(graph._cached(_plain_contract))
 
 
-def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | None]) -> str | None:
+def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = graph._cached(_plain_contract)
-    names = {_plain_marks(n): i for n, i in names.items()}
     question = _plain_marks(question)
     for match in _CAPITALS.finditer(question):
         name = match[0].removesuffix("'s").rstrip("'-")
         lower = name.lower()
-        if lower == "i" or lower.startswith("i'") or lower in names or lower in text:
+        if lower == "i" or lower.startswith("i'") or lower in names.plain or lower in text:
             continue
         # "Client Data and Personal Data", "the Buyer's Safety Officer": each part is known.
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
-        if len(parts) > 1 and all(p in names or p in text for p in parts):
+        if len(parts) > 1 and all(p in names.plain or p in text for p in parts):
             continue
         if " " not in name and all(
             may_contain_stem(text, root) and root in graph._cached(_contract_words)
@@ -2111,7 +2125,7 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | Non
         return None
     said = stem(role[1])
     word = role[1].lower()
-    if word in names or said in _QUESTION_WORDS:
+    if word in names.plain or said in _QUESTION_WORDS:
         return None
     if (word in text or not (word.isascii() and text.isascii())) and re.search(
         rf"\b{re.escape(role[1])}s?\b", text, re.I
