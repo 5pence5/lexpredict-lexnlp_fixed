@@ -52,6 +52,7 @@ print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what
 You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
+- Topic searches can match inflections such as “copies” for “copy” or “filing” for “file”. These matches help find text. Links from a duty to remedies are decided separately. Check the quoted wording, especially for words with several meanings.
 - In “agrees not to sell and to insure”, the second match keeps the full quote for context. Its `matched_action` points to “insure”. Read both together. The action alone can omit a negative or condition. Rebuild saved graphs from source to search joined promises separately.
 - “What is Orla never permitted to do?” looks for prohibitions. “What is Orla never required to do?” looks for exemptions. “What is Orla required never to do?” asks about prohibitions again.
 - “Which duties fall on Orla?” asks for Orla's obligations. “Which prohibitions and exemptions apply to Orla?” looks for both kinds. “Which duties fall to us?” uses the party id passed as `asked_by`.
