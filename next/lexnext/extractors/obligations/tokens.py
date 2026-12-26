@@ -73,6 +73,11 @@ _CITES = frozenset(
     ]
 )
 _ROMAN = {"i": 1, "v": 5, "x": 10}
+_CLAUSE_NO = re.compile(r"\d{1,3}(?:\.\d{1,3}){0,3}")
+_CLAUSE_WORDS = frozenset({"section", "article", "clause", "paragraph", "§"})
+_SUBLABEL = re.compile(r"\d{1,2}|[a-zA-Z]|[ivxIVX]{2,6}")
+_CONTINUES = _CITES | lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | {",", ":", ";"}
+_TITLE_LINKS = frozenset({"and", "of", "for", "the", "-", "—", "–"})
 
 
 @dataclass(slots=True)
@@ -184,7 +189,9 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
         p, t = toks[i - 1], toks[i]
         cut = False
         if "\n" in t.gap:
-            title = not listed and _is_title(toks, line, i)
+            title = (not listed and _is_title(toks, line, i)) or (
+                rules and not open_list and _numbered_rule(toks, line, i)
+            )
             line, listed = i, open_list and not title
             if title:
                 cuts.append(i)
@@ -234,6 +241,115 @@ def _outer(toks: list[Token], a: int, i: int) -> bool:
         (first is not None and first.isupper())
         or not any(q.label and q.label.isupper() for q in toks[a:i])
     )
+
+
+def _subclauses(toks: list[Token], start: int, end: int) -> int:
+    """Pass over the bracketed part of a clause number such as "1.2(b)(ii)"."""
+    end = min(end, start + 12)
+    while (
+        start + 2 < end
+        and toks[start].text == "("
+        and _SUBLABEL.fullmatch(toks[start + 1].text)
+        and toks[start + 2].text == ")"
+    ):
+        start += 3
+    return start
+
+
+def after_number(toks: list[Token], lo: int, end: int) -> int:
+    """Find the subject after "Section 1.2(a)" or "1. DELIVERY 1.1"."""
+    if lo >= end:
+        return lo
+    number = lo + (toks[lo].low in _CLAUSE_WORDS)
+    explicit = number > lo
+    k = lo
+    if number < end and toks[number].text[0].isdigit():
+        k = number + 1
+        if k < end and toks[k].text in ".:":
+            k += 1
+        # Some flattened contracts have lost every line break. Require
+        # both a short capitalised heading and its own subclause number.
+        for j in range(k, min(end, k + 11)):
+            token = toks[j]
+            if (
+                j > k
+                and token.text.startswith(toks[number].text + ".")
+                and _CLAUSE_NO.fullmatch(token.text)
+            ):
+                k = j + 1
+                explicit = True
+                break
+            if token.low in lx.MODALS or not (token.text.isupper() or token.low in _TITLE_LINKS):
+                break
+    elif toks[lo].text != "(" or "\n" not in toks[lo].gap:
+        return lo
+    first = _subclauses(toks, k, end)
+    return first if (explicit or first > k) and first < end and toks[first].cap else lo
+
+
+def _with_modal(toks: list[Token], start: int) -> bool:
+    """Check for an explicit subject and modal before a line or punctuation break."""
+    if (
+        start >= len(toks)
+        or not toks[start].cap
+        or "\n" in toks[start].gap
+        or toks[start].low in lx.MONTHS
+    ):
+        return False
+    for j in range(start + 1, min(start + 9, len(toks))):
+        word = toks[j]
+        if "\n" in word.gap or not word.word or word.text[0].isdigit():
+            break
+        if word.low in lx.MODALS or (
+            word.low == "need" and j + 1 < len(toks) and toks[j + 1].low == "not"
+        ):
+            return toks[j - 1].low not in lx.CONJ
+        if word.low in lx.SUBORDINATORS or not (
+            word.cap or word.low in lx.PERSON_NOUNS or word.low in _TITLE_LINKS
+        ):
+            break
+    return False
+
+
+def _numbered_rule(toks: list[Token], a: int, i: int) -> bool:
+    """Keep "DELIVERY" and a previous numbered duty out of "1.2 Orla shall ..."."""
+    if toks[i - 1].low in _CONTINUES:
+        return False
+    if toks[i].text == "(" and toks[a].text[0].isdigit() and i - a <= 18:
+        # "(1)" below a numbered title may have been read as a number in
+        # words, as in "thirty (30) days". Leave the latter together.
+        who = _subclauses(toks, i, len(toks))
+        return who > i and _with_modal(toks, who) and not any(t.low in lx.MODALS for t in toks[a:i])
+    number = i + (toks[i].low in _CLAUSE_WORDS)
+    if number + 1 >= len(toks) or not _CLAUSE_NO.fullmatch(toks[number].text):
+        return False
+    start = number + 1 + (toks[number + 1].text in (".", ")"))
+    start = _subclauses(toks, start, len(toks))
+    if (
+        start >= len(toks)
+        or not toks[start].cap
+        or toks[start].low in lx.MODALS
+        or "\n" in toks[start].gap
+    ):
+        return False
+    if (
+        i - a <= 10
+        and toks[a].cap
+        and toks[a].low not in lx.SUBORDINATORS | lx.PREPOSITIONS
+        and not any(t.low in lx.MODALS for t in toks[a:i])
+    ):
+        return all(t.cap or t.low in _TITLE_LINKS for t in toks[a:i]) or (
+            (toks[i].gap.count("\n") >= 2 or _with_modal(toks, start))
+            and all(t.word for t in toks[a:i])
+        )
+    # Require consecutive numbers and a fresh modal so a wrapped amount
+    # such as "1.2 percent" stays with its price.
+    earlier = a + (toks[a].low in _CLAUSE_WORDS)
+    if earlier >= i or not _CLAUSE_NO.fullmatch(toks[earlier].text):
+        return False
+    left, _, before = toks[earlier].text.rpartition(".")
+    right, _, now = toks[number].text.rpartition(".")
+    return left == right and int(now) == int(before) + 1 and _with_modal(toks, start)
 
 
 def _is_title(toks: list[Token], a: int, i: int) -> bool:
