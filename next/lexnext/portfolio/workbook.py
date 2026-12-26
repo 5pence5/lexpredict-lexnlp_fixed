@@ -336,11 +336,14 @@ def _item(place: str, item: Item) -> str:
     elif isinstance(value, int):
         return f'<c r="{place}" s="{_style(item.look, _Format.COUNT)}">{formula}<v>{value}</v></c>'
     elif isinstance(value, Decimal):
-        # Excel keeps 15 digits. A longer number is written as text rather than changed.
-        if len(value.normalize().as_tuple().digits) <= _DIGITS and abs(value.adjusted()) < 300:
+        if not value.is_finite():
+            raise ValueError("a workbook number must be finite")
+        # normalize() rounds in the active decimal context. Count the original digits.
+        digits = value.as_tuple().digits
+        if not any(digits[_DIGITS:]) and abs(value.adjusted()) < 300:
             style = _style(item.look, _Format.NUMBER)
             return f'<c r="{place}" s="{style}">{formula}<v>{value:f}</v></c>'
-        value = f"{value:,f}"
+        value = str(value) if abs(value.adjusted()) >= _MOST_TEXT else f"{value:,f}"
     form = _Format.TYPED if starts_like_formula(value) else _Format.TEXT
     return (
         f'<c r="{place}" s="{_style(item.look, form)}" t="inlineStr">'
