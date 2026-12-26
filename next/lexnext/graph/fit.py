@@ -154,6 +154,27 @@ _ARRANGE: Final = re.compile(
 _ITEM_PERIOD: Final = re.compile(
     r"(?:during|throughout|after|following|before|prior\s+to|from)\b", re.I
 )
+_SAME_ACT: Final = (
+    r"(?:(?!(?:and|or|but|must|shall|will|during|before|after|within|upon|on|at|until)\b)"
+    r"[\w'-]+\s+)"
+)
+_PURPOSE: Final = re.compile(
+    r"\bso\s+that\s+(?:[\w'-]+\s+){1,6}(?:can|could|may|might)\s+"
+    rf"{_SAME_ACT}{{1,6}}(?:within\s+)?$",
+    re.I,
+)
+_DESCRIBE: Final = re.compile(
+    r"(?:identify|list|specify|describe|report|itemi[sz]e|record)\b", re.I
+)
+_FUTURE_ITEM: Final = re.compile(
+    rf"\b(?:which|that)\s+(?:(?:the\s+)?[\w'-]+(?:\(s\))?\s+)?will\s+{_SAME_ACT}{{1,6}}$",
+    re.I,
+)
+_SUPPLY: Final = re.compile(r"(?:provide|supply|deliver|issue|send|lend|give|lodge)\b", re.I)
+_RETURN: Final = re.compile(
+    rf"\bwhich\s+(?:must|shall|will)\s+be\s+returned\s+{_SAME_ACT}{{0,5}}(?:within\s+)?$",
+    re.I,
+)
 _ON_DAY: Final = re.compile(r"on\s+(?!or\b)", re.I)
 _AS_OF: Final = re.compile(r"as\s+of\b", re.I)
 _FIGURES: Final = re.compile(r"\b(?:published|figures|statistics|values|data)\s*,?\s*$", re.I)
@@ -174,6 +195,20 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
     before, after = _around(text, deadline)
     said = text[deadline.start : deadline.end].strip()
     lead = before[-(max(0, deadline.start - duty.start)) :] if deadline.start > duty.start else ""
+    if duty.action and duty.action[0] < deadline.start:
+        # 'Provide keys which shall be returned on expiry' can yield a separate
+        # return duty. Only the first action starts before the relative clause.
+        action = before[-(deadline.start - duty.action[0]) :]
+        if _PURPOSE.search(action):
+            return False
+        if _RETURN.search(action) and _SUPPLY.match(text, *duty.action):
+            return False
+        if (
+            deadline.relation in ("on", "during", "before", "after")
+            and _FUTURE_ITEM.search(action)
+            and (duty.kind == "exemption" or _DESCRIBE.match(text, *duty.action))
+        ):
+            return False
     on_day = deadline.date is not None and deadline.relation == "on"
     if on_day and not _ON_DAY.match(said):
         # 'goods sold on 1 May and 1 June' qualifies both dates alike.
