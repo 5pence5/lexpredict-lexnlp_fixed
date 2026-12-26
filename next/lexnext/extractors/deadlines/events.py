@@ -17,6 +17,39 @@ _CHOICE: Final = re.compile(
     r"(?:\s+to\s+occur)?\s+(?:of|between)\b",
     re.IGNORECASE,
 )
+_OPTIONS: Final = re.compile(r"\b(?:and|or)\b", re.IGNORECASE)
+_LAST: Final = re.compile(r"(?:the\s+)?last\s+(?:to\s+occur\s+)?(?:of|between)\b", re.IGNORECASE)
+_ORDER: Final = (
+    r"which(?:ever)?\s+(?:is|occurs|comes|happens)\s+(?:the\s+)?"
+    r"(?P<order>later|earlier|first|last|sooner|soonest|latest|earliest)\b"
+)
+_TAIL: Final = re.compile(
+    r"(?:,\s*|\s+)(?:(?P<bracket>\()\s*)?" + _ORDER + r"(?(bracket)\s*\))", re.IGNORECASE
+)
+_FINAL_ORDER: Final = re.compile(r"\b" + _ORDER + r"\)?$", re.IGNORECASE)
+
+
+def choice_end(text: str, start: int, end: int, stop: int) -> int:
+    """Keep the words that decide between two events in the event span."""
+    # "after X or Y, whichever comes first" qualifies the event. In
+    # "5 days after X or 10 days after Y, whichever comes first" it does not.
+    if not _OPTIONS.search(text, start, end):
+        return end
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    tail = _TAIL.match(text, end, stop)
+    return tail.end() if tail else end
+
+
+def choice_name(words: str) -> tuple[str, str]:
+    """Keep the order when comparing two ways to name the same event."""
+    match = _FINAL_ORDER.search(words)
+    if match is None:
+        return words, ""
+    order = "last" if match["order"].lower() in ("last", "later", "latest") else "first"
+    return words[: match.start()].rstrip(" ,("), order
+
+
 _REFERENCE: Final = re.compile(
     r"(?:thereafter|hereafter|afterwards?|thereof|thereto|there\s+after|(?:such|that|said)\s+\w+)$",
     re.IGNORECASE,
@@ -57,7 +90,9 @@ _MONTH_DATE: Final = re.compile(
 
 def event_type(text: str) -> EventType:
     """Return what kind of event the words describe."""
-    if _CHOICE.match(text):
+    if _CHOICE.match(text) or (
+        _OPTIONS.search(text) and (_FINAL_ORDER.search(text) or _LAST.match(text))
+    ):
         return "choice"
     if _MONTH_DATE.match(text):
         return "date"

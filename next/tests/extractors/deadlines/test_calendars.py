@@ -304,6 +304,48 @@ def test_between_is_half_open() -> None:
     assert calendar.business_days_between(friday, monday - timedelta(days=1)) == 0
 
 
+def test_long_counts_with_an_unusual_week_and_holidays() -> None:
+    first, last = date(2019, 4, 20), date(2050, 3, 4)
+    closed = {date(year, 4, 1) for year in range(2019, 2051)}
+    calendar = cal.from_dates("LOCAL", closed, weekend=(1, 4, 5))
+    opened = [d for d in days(first, last) if d.weekday() not in {1, 4, 5} and d not in closed]
+    assert calendar.business_days_between(first, last) == len([d for d in opened if d > first])
+    assert calendar.business_days_between(last, first) == -calendar.business_days_between(
+        first, last
+    )
+    assert calendar.add_business_days(first, 5000) == [d for d in opened if d > first][4999]
+    assert calendar.add_business_days(last, -5000) == [d for d in opened if d < last][-5000]
+
+
+def test_skipping_years_does_not_skip_a_full_year_closure() -> None:
+    shut = cal.from_dates("SHUT", days(date(2023, 8, 1), date(2024, 7, 31)), weekend=())
+    with pytest.raises(ValueError, match="no business day"):
+        shut.add_business_days(date(2023, 7, 15), 60)
+    with pytest.raises(ValueError, match="no business day"):
+        shut.add_business_days(date(2024, 8, 15), -60)
+
+
+def test_external_lookup_reads_each_required_year_once() -> None:
+    seen: set[date] = set()
+
+    class Lookup:
+        def __contains__(self, key: date) -> bool:
+            assert key not in seen
+            seen.add(key)
+            return False
+
+        def get(self, key: date) -> str | None:
+            return None
+
+    calendar = cal.joint(
+        cal.from_holidays_package(Lookup(), "LOCAL"), cal.get_calendar("US-FEDERAL")
+    )
+    assert not calendar.is_business_day(date(2021, 12, 31))  # New Year 2022 observed
+    assert seen == set(days(date(2021, 1, 1), date(2021, 12, 31)))
+    assert calendar.add_business_days(date(2021, 12, 30), 2) == date(2022, 1, 4)
+    assert seen == set(days(date(2021, 1, 1), date(2022, 12, 31)))
+
+
 def test_every_uk_holiday_gets_a_weekday() -> None:
     expected = {"GB-ENG": 8, "GB-SCT": 9, "GB-NIR": 10}
     extra_years = {1999: 1, 2002: 1, 2011: 1, 2012: 1, 2022: 2, 2023: 1}

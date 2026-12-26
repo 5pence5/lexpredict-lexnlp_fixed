@@ -56,10 +56,13 @@ for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
 
 - It uses the contract's own Business Day definition, its clause for days that are not Business Days, and its defined dates. You can pass a `calendar` or `roll` to replace them.
 - A deadline can start from another one: "five days after the expiration of 60 days following the Effective Date".
+- Include the deciding words when supplying an event such as "the merger or the sale, whichever occurs first". A date supplied for "whichever is later" cannot start that clock. Different dates supplied for the same event under names like "Closing" and "the Closing" leave a conflict for review.
+- Where a period states both dates, such as "12 months from July 1, 2026 to June 30, 2027", the start is the trigger and the written end is the due date. Check the steps for first-day counting and the doubts for a length that does not agree with those dates.
+- Give a `datetime` for hours, minutes or seconds. The reader counts “1 hour and 30 minutes” as 90 minutes. A time zone lets the count follow elapsed time across a clock change. For example, 24 hours after 1:30 a.m. on the New York spring change is 2:30 a.m. the next day. Use `fold=1` for the second occurrence of a repeated hour. A local time skipped by a clock change needs correction. Calendar days still count from the local date.
 - It works out the end of the contract's own term ("begin on the Effective Date and continue for three years"), so that "60 days before the expiration of the Initial Term" gets a date. That assumes no renewal and no early end, and says so.
 - Every date comes with its `steps` and `assumptions`. Those that may be wrong for this contract are also in `doubts`: a holiday calendar that is missing, a notice that counts as given later than it was sent, a term that can be read as ending on either of two days. `entry.certain` is true only for a date without doubts.
 - When something is missing, the entry says what in `missing`, with a fixed `missing_code` such as `event_date`, and gives no date.
-- Repeating deadlines need a `window`. It lists those that are **due** in it, also when the event came before it.
+- Repeating deadlines need a `window`. Both dates are inclusive. The report goes back or forward to find the events that can give a due date inside it. For example, a 2026 report on payments due three years after each quarter end uses the four quarter ends of 2023. For a range, `due` is the later date and `window_start` gives the earlier one. Several deadlines can fall on the same day.
 
 Built-in calendars: `US-FEDERAL`, `US-FED`, `US-NYSE`, `US-NY`, `GB-ENG`, `GB-SCT`, `GB-NIR`, `EU-TARGET`, `CA-ON`, `DE` and `WEEKENDS`. `joint` combines them, and `from_dates` or `from_holidays_package` adds others. They are checked for 1995 to 2040, and a date outside those years carries a note.
 

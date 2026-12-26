@@ -11,7 +11,9 @@ sentence: "Upon receipt of notice, the Licensee shall have 10 days to cure".
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from dataclasses import dataclass, replace
+from operator import attrgetter
 from typing import Final, Literal
 
 from lexnext.scanning import Scanner
@@ -37,6 +39,8 @@ class Link:
     rule: str
     inclusive: bool = False
     """Whether the event's own day counts: "from and including", "beginning on"."""
+    bounds: tuple[DateMention, DateMention] | None = None
+    """Both written dates of a period such as "12 weeks from 1 April to 24 June"."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -493,7 +497,8 @@ _MUST: Final = re.compile(
 )
 # "30 days before 1 May" is a counted period, and "the period before 1 May" is no limit.
 _COUNTED_BACK: Final = re.compile(
-    r"\b(?:days?|weeks?|months?|years?|hours?|minutes?|quarters?|period|immediately|ever|arising|incurred)"
+    r"\b(?:days?|weeks?|months?|years?|hours?|minutes?|seconds?|quarters?|period|immediately"
+    r"|ever|arising|incurred)"
     r"\s*$",
     re.IGNORECASE,
 )
@@ -713,6 +718,58 @@ def _two_sided(
 
 
 _OF_NEXT: Final = re.compile(r"\s+of\b")
+_FROM_DATE: Final = re.compile(
+    r"\s+(?:from(?:\s+and\s+including)?|(?:beginning|commencing|starting)\s+on)\s+",
+    re.IGNORECASE,
+)
+_DATE_LABEL: Final = re.compile(
+    r"(?:the\s+)?(?:(?:effective|commencement|start)\s+date\s+(?:on|of|as\s+of)\s+)?",
+    re.IGNORECASE,
+)
+_THROUGH_DATE: Final = re.compile(
+    r"\s*,?\s*(?:and\s+)?(?:to|until|through|(?:ending|expiring|terminating)(?:\s+on)?)"
+    r"(?:\s+and\s+including)?\s+",
+    re.IGNORECASE,
+)
+_ALTERNATIVE: Final = re.compile(r"(?:\s*,\s*|\s+)or\b", re.IGNORECASE)
+
+
+def alternative_end(text: str, last: DateMention) -> bool:
+    """Return whether the contract gives an alternative to this end date."""
+    return _ALTERNATIVE.match(text, last.end) is not None
+
+
+def _with_bounds(text: str, item: PeriodItem, dates: list[DateMention]) -> PeriodItem:
+    """Keep the end of a stated period out of the event that starts it."""
+    link, quantity = item.link, item.quantity
+    if (
+        link is None
+        or link.trigger is None
+        or link.relation != "after"
+        or link.limit != "exact"
+        or quantity.unit not in ("day", "week", "month", "quarter", "year")
+        or quantity.business
+        or quantity.mixed
+        or quantity.low is not None
+    ):
+        return item
+    start = link.trigger[0]
+    if not _FROM_DATE.fullmatch(text, quantity.end, start):
+        return item
+    pos = bisect_left(dates, start, key=attrgetter("start"))
+    if pos + 1 >= len(dates):
+        return item
+    first, last = dates[pos : pos + 2]
+    if (
+        first.start - start > 80
+        or last.start - first.end > 80
+        or not _DATE_LABEL.fullmatch(text, start, first.start)
+        or not _THROUGH_DATE.fullmatch(text, first.end, last.start)
+    ):
+        return item
+    if alternative_end(text, last):
+        return replace(item, link=replace(link, rule="alternative-end"))
+    return replace(item, link=replace(link, trigger=(start, first.end), bounds=(first, last)))
 
 
 def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
@@ -774,6 +831,8 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
         periods.append(PeriodItem(quantity, link))
     periods = [part for item in periods for part in _listed(text, item)]
     periods = sorted([*periods, *_anniversaries(text)], key=lambda p: p.quantity.start)
+    if len(dates) >= 2:
+        periods = [_with_bounds(text, p, dates) for p in periods]
     limits: list[CueItem] = []
     if cues:
         limits = find_cues(text, [q for q in quantities if q.start not in dropped])

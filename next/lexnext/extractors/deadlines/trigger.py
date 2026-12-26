@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
+from .events import choice_end
+
 _AFTER_CHARS: Final = 700
 _BRACKET_CHARS: Final = 200
 _TOKEN: Final = re.compile(
@@ -124,7 +126,7 @@ _PURPOSE: Final = re.compile(
     re.IGNORECASE,
 )
 _JOINED: Final = re.compile(
-    r"(?:and|or)\s+(?:not?\s+(?:less|more|later|earlier|fewer|sooner)\s+than|shall|will|may|must|within|thereafter|upon|by|at\s+(?:least|such|the)|in\s+(?:the|any)\s+"
+    r"(?:and|or)\s+(?:not?\s+(?:less|more|later|earlier|fewer|sooner)\s+than|shall|will|may(?!\s+\d{1,2}(?:st|nd|rd|th)?\b)|must|within|thereafter|upon|by|at\s+(?:least|such|the)|in\s+(?:the|any)\s+"
     r"(?:event|case|event)|if|unless|until|for\s+(?:a|such|so)|to\s+\w+|for|as\s+(?:soon|otherwise)|(?:such|any)\s+(?:other|longer|shorter|later|earlier|lesser|greater|additional|extended)\s+"
     r"(?:time|period|date)|(?:promptly|immediately|no\s+later|not\s+later|after|before|on|during|every|each|be|(?:earlier|sooner)(?!\s+(?:terminat|expir|cancel|completion|of))|such\s+\w+\s+(?:shall|will|must)|"
     r"later|when|conclud\w+|continu\w+|ends?|ending|expires?)|\(?(?:\d+|one|two|three|five|six|ten|fifteen|twenty|thirty|sixty|ninety)\)?\s+(?:\(\d+\)\s+)?(?:\w+\s+)?(?:hour|day|week|month|year)s?\b)"
@@ -170,6 +172,7 @@ _AFTER_HEREOF: Final = frozenset(
     ["and", "or", "by", "in", "under", "from", "to", "until", "through"]
 )
 _BESIDE_MAY: Final = re.compile(r"(?:\d|\d\s?(?:st|nd|rd|th)|\bof)\s+$", re.IGNORECASE)
+_DAY_IN_MAY: Final = re.compile(r"\s+\d{1,2}(?:st|nd|rd|th)?\b", re.IGNORECASE)
 _LETTERED_CLAUSE: Final = re.compile(r"\s[a-z]\.\s+[A-Z][a-z]")  # "the day sent d. Severability"
 # What follows is a new statement and no part of the event: "receipt of a notice and Seller shall
 # reply", "its release and that the contents are true", "such change such Party shall pay".
@@ -406,8 +409,9 @@ class _Reader:
         previous = last.lower()
         if word in _STOPS and not self._harmless(word, previous, after):
             return True
-        if text[position:after] in ("May", "MAY") and _BESIDE_MAY.search(
-            text, max(self.start, position - 8), position
+        if text[position:after] in ("May", "MAY") and (
+            _BESIDE_MAY.search(text, max(self.start, position - 8), position)
+            or (previous in ("or", "and") and _DAY_IN_MAY.match(text, after))
         ):
             return False  # the month: "1 May 2026", "the 1st day of May"
         if word in _MODALS and _PARTY_DOING.match(" ".join(self.words)):
@@ -493,7 +497,8 @@ def event_end(text: str, start: int, *, subject: bool = False) -> int:
     """
     stop = min(len(text), start + _AFTER_CHARS)
     choice = _CHOICE.match(text, start) is not None
-    return _Reader(text, start, stop, subject, choice, start, []).read()
+    end = _Reader(text, start, stop, subject, choice, start, []).read()
+    return choice_end(text, start, end, stop)
 
 
 def trim(text: str, start: int, end: int) -> tuple[int, int] | None:
