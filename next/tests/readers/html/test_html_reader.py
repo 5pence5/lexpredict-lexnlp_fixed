@@ -76,6 +76,62 @@ def test_a_mark_ends_with_its_element() -> None:
     assert marked(d, "emphasis.underline") == ["one", "three", "four"]
 
 
+@pytest.mark.parametrize(
+    ("tag", "style", "expected"),
+    [
+        ("del", "text-decoration: underline", ["underline"]),
+        ("ins", "text-decoration-line: line-through", ["strike"]),
+        ("s", "text-decoration-style: double", ["strike"]),
+        ("u", "text-decoration-style: double", ["double_underline", "underline"]),
+        ("s", "text-decoration: line-through; text-decoration-line: none", []),
+        ("s", "text-decoration-line: underline; text-decoration: none", []),
+        ("span", "text-decoration:line-through !important; text-decoration:none", ["strike"]),
+        ("span", "text-decoration:none! important; text-decoration-line:line-through", []),
+        (
+            "span",
+            "text-decoration:none!important; text-decoration:line-through!important",
+            ["strike"],
+        ),
+        ("span", "text-decoration:line-through/* formerly deleted; still struck */", ["strike"]),
+        ("span", "color:red; content:';text-decoration:line-through;'", []),
+        ("span", "background:url(data:,;text-decoration:line-through;)", []),
+        ("span", "font-weight:bold!important; font-weight:normal", ["bold"]),
+        ("em", "font-style:normal! IMPORTANT; font-style:italic", []),
+    ],
+)
+def test_inline_style_can_replace_the_marks_of_a_tag(
+    tag: str, style: str, expected: list[str]
+) -> None:
+    d = read(f'<p>Pay <{tag} style="{style}">ten</{tag}> dollars.</p>')
+    assert d.text == "Pay ten dollars."
+    assert [a.kind for a in d.annotations] == [f"emphasis.{kind}" for kind in expected]
+    assert all(d.text[a.start : a.end] == "ten" for a in d.annotations)
+    assert ("html.struck_text" in codes(d)) == ("strike" in expected)
+
+
+def test_a_child_does_not_undo_the_line_through_its_parent() -> None:
+    d = read('<del>pay <span style="text-decoration:none">ten</span> dollars</del>')
+    assert marked(d, "emphasis.strike") == ["pay ten dollars"]
+
+
+@pytest.mark.parametrize(
+    ("style", "amount"),
+    [
+        ("display:none ! important", "$100"),
+        ("display:none/**/", "$100"),
+        ("display:none!important; display:inline", "$100"),
+        ("display:none; display:invalid", "$100"),
+        ("visibility:hidden!important; visibility:visible", "$100"),
+        ("display:inline !important; display:none", "$15000"),
+        ("display:none!important; display:inline !important", "$15000"),
+    ],
+)
+def test_hidden_digits_obey_style_priority(style: str, amount: str) -> None:
+    d = read(f'<p>Pay $1<span style="{style}">50</span>00.</p>')
+    assert d.text == f"Pay {amount}."
+    assert ("html.hidden_text" in codes(d)) == (amount == "$100")
+
+
 def test_tables_have_rows_and_cells() -> None:
     d = read(
         "<table><tr><td>Rent</td><td>$</td><td>100</td></tr>"
