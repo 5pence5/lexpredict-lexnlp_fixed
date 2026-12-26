@@ -315,6 +315,16 @@ def test_wrong_arguments_are_refused(tmp_path: Path) -> None:
         read_contracts([tmp_path], workers=0)
     with pytest.raises(ValueError, match="timeout"):
         read_contracts([tmp_path], timeout=float("nan"))
+    with pytest.raises(ValueError, match="timeout"):
+        read_contracts([tmp_path], timeout=float("inf"))
+
+
+def test_a_progress_file_cannot_be_one_of_the_files_being_read(tmp_path: Path) -> None:
+    source = tmp_path / "contract.txt"
+    source.touch()
+    with pytest.raises(ValueError, match="input file"):
+        read_contracts([tmp_path], journal=source, workers=1)
+    assert source.read_bytes() == b""
 
 
 def test_the_command_writes_a_workbook_and_a_calendar(
