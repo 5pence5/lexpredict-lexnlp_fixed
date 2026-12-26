@@ -30,6 +30,13 @@ from .test_read_result import Builder, only
         ("within the period specified by the Buyer", "within", "the period specified by the Buyer"),
         ("within the agreed timetable", "within", "the agreed timetable"),
         ("within a reasonable time", "within", "a reasonable time"),
+        ("within the time prescribed by law", "within", "the time prescribed by law"),
+        ("within the time limits provided by us", "within", "the time limits provided by us"),
+        (
+            "within the time limits provided for in the rules",
+            "within",
+            "the time limits provided for in the rules",
+        ),
     ],
 )
 def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
@@ -43,6 +50,17 @@ def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
     assert text[slice(*deadline.trigger)] == anchor
     link = only(build_graph(facts).edges("due"))
     assert (link.source, link.target) == (duty.id, deadline.id)
+
+
+@pytest.mark.parametrize(
+    "tail", ["provided that the invoice is undisputed", "and at all times exercise due care"]
+)
+def test_the_next_condition_or_timing_phrase_stays_out_of_the_period(tail):
+    text = f"The Seller shall respond within the time limits prescribed by law {tail}."
+    facts = facts_from_result(extract(text, locale="en"))
+    deadline = only(facts.deadlines)
+    assert deadline.relation == "within"
+    assert text[slice(*deadline.trigger)] == "the time limits prescribed by law"
 
 
 @pytest.mark.parametrize(
