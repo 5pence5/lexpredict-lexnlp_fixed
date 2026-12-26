@@ -17,7 +17,7 @@ from .judge import JudgeReader
 from .lists import Action, ListReader, trigger_of
 from .model import Consequence, Norm, NormKind, Result, Span
 from .people import is_adverb
-from .phrases import STARTS_TAIL, Phrase, cue_at, phrases
+from .phrases import STARTS_TAIL, Phrase, cue_at, notice_recipient, phrases
 from .records import Draft, Subject, Trigger
 from .tokens import Item, blocks, ends_sentence, items
 from .triggers import AT_LARGE, FLIP, TriggerReader
@@ -648,6 +648,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if d.counter
             else self._counterparties(verb, max(stop, verb + 1), bearer)
         )
+        if not d.counter:
+            for phrase in found:
+                if place := notice_recipient(toks, phrase):
+                    self._notice_to(place, counter, bearer)
         parts = [
             trigger,
             action,
@@ -706,6 +710,51 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 return self._span(s.a, k)
         return self._span(s.a, s.b)
 
+    def _notice_to(self, place: tuple[int, int], counter: list[Span], bearer: Span | None) -> None:
+        """Keep a named recipient when a notice period is split from the action."""
+        start, end = place
+        if self._low(end - 1) == ",":
+            end -= 1  # "Upon written notice to the Tenant, the Landlord may ..."
+        named = []
+        while start < end and (k := self._counter_end(start, end)):
+            named.append(self._span(start, k))
+            if k == end or self._low(k) in ("(", "of", "in", "under", "at", "for"):
+                break
+            if self._low(k) != "and" or len(named) >= 4:
+                return  # a choice of recipients or an unfinished list
+            start = k + 1 + (self._low(k + 1) == "to")
+        else:
+            return
+        known = {s.text.casefold().removeprefix("the ") for s in [bearer, *counter] if s}
+        for span in named:
+            name = span.text.casefold().removeprefix("the ")
+            if name not in known:
+                counter.append(span)
+                known.add(name)
+
+    def _counter_end(self, k: int, end: int) -> int | None:
+        """Return the end of a possible counterparty starting here."""
+        toks, t = self.toks, self.toks[k]
+        if t.low in {"that", "engineer", "it", "they", "each", "you"} | lx.NEG_DETERMINERS:
+            return None
+        if t.low in lx.MONTHS:
+            return None
+        e = self.people.phrase(k, end)
+        if e is None and self._name_like(k, k + 1) and not (k + 1 < end and toks[k + 1].cap):
+            e = k + 1
+        if (
+            e is None
+            and t.low == "the"
+            and k + 1 < end
+            and toks[k + 1].text.isupper()
+            and self._name_like(k + 1, k + 2)
+            and not (k + 2 < end and toks[k + 2].cap)
+        ):
+            e = k + 2
+        if e is None or toks[e - 1].low.endswith("'s"):
+            return None
+        return self._more_people(e, end) if toks[e - 1].low in lx.PERSON_NOUNS else e
+
     def _counterparties(self, verb: int, end: int, bearer: Span | None) -> list[Span]:
         toks = self.toks
         out: list[Span] = []
@@ -747,35 +796,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 or (toks[k - 1].low == "of" and toks[k - 2].low in ("benefit", "behalf"))
                 or (toks[k - 1].low == "for" and self._for_whom(verb))
             ) and t.word:
-                e = self.people.phrase(k, end)
-                if (
-                    e is None
-                    and self._name_like(k, k + 1)
-                    and not (k + 1 < end and toks[k + 1].cap)
-                ):
-                    e = k + 1
-                if (
-                    e is None
-                    and t.low == "the"
-                    and k + 1 < end
-                    and toks[k + 1].text.isupper()
-                    and self._name_like(k + 1, k + 2)
-                    and not (k + 2 < end and toks[k + 2].cap)
-                ):
-                    e = k + 2
                 if t.low == "each" and self._low(k + 1) == "other":
                     out.append(self._span(k, k + 2))
                     found = k = k + 2
                     continue
-                if (
-                    e
-                    and t.low
-                    not in {"that", "engineer", "it", "they", "each", "you"} | lx.NEG_DETERMINERS
-                    and not toks[e - 1].low.endswith("'s")
-                    and t.low not in lx.MONTHS
-                ):
-                    if toks[e - 1].low in lx.PERSON_NOUNS:
-                        e = self._more_people(e, end)
+                if e := self._counter_end(k, end):
                     s = self._span(k, e)
                     known = [bearer, *out] if bearer else out
                     if all(s.text.lower() != o.text.lower() for o in known):

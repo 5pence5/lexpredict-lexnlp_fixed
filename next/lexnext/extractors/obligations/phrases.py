@@ -159,6 +159,66 @@ def _giving_notice(toks: list[Token], i: int, b: int) -> int | None:
     return j if unit is not None and _notice(toks, unit, b) else None
 
 
+_NOTICE_WORDS = (
+    NUMBERS
+    | LENGTHS
+    | lx.word_set(
+        "at least not no less fewer more than a an prior written advance advanced oral formal "
+        "reasonable clear business working calendar banking ( ) - "
+        "eleven thirteen fourteen sixteen seventeen eighteen nineteen forty fifty seventy eighty "
+        "hundred"
+    )
+)
+
+
+def notice_recipient(toks: list[Token], p: Phrase) -> tuple[int, int] | None:
+    """Where a recipient may stand in an express notice requirement.
+
+    Accept 'on giving Buyer ten days' notice' and 'upon written notice to Buyer'.
+    A recipient in a longer event such as 'upon receipt of notice to Buyer'
+    need not be the person to whom the current actor must give notice.
+    """
+    i, end = p.a, p.b
+    if p.kind not in ("condition", "timing"):
+        return None
+    if toks[i].low in ("immediately", "forthwith", "promptly"):
+        i += 1
+    if i >= end or toks[i].low not in ("on", "upon", "by", "after"):
+        return None
+    i += 1
+    if i < end and toks[i].low == "first":
+        i += 1
+    giving = i < end and toks[i].low == "giving"
+    if giving:
+        i += 1
+    elif i + 3 < end and [t.low for t in toks[i : i + 3]] == ["the", "giving", "of"]:
+        i += 3
+    for notice in range(i, min(end, i + 20)):
+        if toks[notice].low not in ("notice", "notification"):
+            continue
+        # Peel off only the words of the notice requirement before 'notice'.
+        k = notice
+        while k > i:
+            word = toks[k - 1].low.removesuffix("'s").removesuffix("'")
+            if word in ("no", "not") and toks[k].low not in ("less", "more", "fewer"):
+                return None
+            if not (
+                word.isdecimal()
+                or word in _NOTICE_WORDS
+                or ("-" in word and all(w in _NOTICE_WORDS for w in word.split("-")))
+            ):
+                break
+            k -= 1
+        if k == i and notice + 2 < end and toks[notice + 1].low == "to":
+            return notice + 2, end
+        if giving and i < k < notice:
+            i += toks[i].low == "to"
+            if i < k:
+                return i, k
+        break
+    return None
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
