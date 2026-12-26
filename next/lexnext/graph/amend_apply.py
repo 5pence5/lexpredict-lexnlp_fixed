@@ -81,6 +81,7 @@ class Change:
     loose: bool = False  # old wording matched apart from spacing, quote marks or redactions
     notes: tuple[str, ...] = ()
     touched: tuple[str, ...] = ()  # clause ids at the time of the edit, including parents
+    written: tuple[Range, ...] = ()  # surviving runs of this edit, including joining space
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -202,6 +203,7 @@ class _Piece:
     doc: str | None
     source: int
     text: str
+    by: _Done | None = None
 
 
 @dataclass(slots=True)
@@ -316,8 +318,8 @@ class _Work:
             if at < pos + len(p.text):
                 cut = at - pos
                 self.pieces[i : i + 1] = [
-                    _Piece(p.doc, p.source, p.text[:cut]),
-                    _Piece(p.doc, p.source + cut, p.text[cut:]),
+                    _Piece(p.doc, p.source, p.text[:cut], p.by),
+                    _Piece(p.doc, p.source + cut, p.text[cut:], p.by),
                 ]
                 return i + 1
             pos += len(p.text)
@@ -817,6 +819,7 @@ class _Done:
     notes: list[str] = field(default_factory=list)
     instruction: Instruction | None = None  # when one instruction makes several changes
     touched: tuple[str, ...] = ()
+    written: list[Range] = field(default_factory=list)
 
 
 class _Applier:
@@ -887,13 +890,12 @@ class _Applier:
         after: str = "",
     ) -> _Done:
         """Put a range of the amendment in place of a range of the contract."""
-        gone = self.work.removed(start, end)
-        pieces = [_Piece(None, 0, before)]
+        done = _Done(inside, before=self.work.removed(start, end))
+        pieces = [_Piece(None, 0, before, done)]
         if new:
-            pieces.append(_Piece(self.facts.doc, new[0], self.facts.text[slice(*new)]))
-        pieces.append(_Piece(None, 0, after))
-        touched = self.work.edit(start, end, pieces, inside)
-        done = _Done(inside, before=gone, touched=touched)
+            pieces.append(_Piece(self.facts.doc, new[0], self.facts.text[slice(*new)], done))
+        pieces.append(_Piece(None, 0, after, done))
+        done.touched = self.work.edit(start, end, pieces, inside)
         if new:
             begin = start + len(before)
             done.after = ((self.facts.doc, *new),)
@@ -1920,6 +1922,12 @@ def _finish(
     pos = 0
     for p in work.pieces:
         end = pos + len(p.text)
+        if p.by is not None:
+            runs = p.by.written
+            if runs and runs[-1][1] == pos:
+                runs[-1] = (runs[-1][0], end)
+            else:
+                runs.append((pos, end))
         last = segments[-1] if segments else None
         joined = (
             last is not None
@@ -1959,6 +1967,7 @@ def _finish(
             loose=d.loose,
             notes=tuple(d.notes),
             touched=d.touched,
+            written=tuple(d.written),
         )
         for i, doc, d in done
     ]

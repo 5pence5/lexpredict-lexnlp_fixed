@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Literal
 
-from .history import AppliedChange, OpenPoint, Version, spans_by_document, where_removed
+from .history import AppliedChange, OpenPoint, Version
 
 _WORD = re.compile(r"\s+|[$€£]?\d[\d,.]*\d|[$€£]?\d|\w+|[^\w\s]")
 _MOST_WORDS = 3000  # above this a replaced passage is marked as a whole
@@ -44,6 +44,8 @@ def word_changes(before: str, after: str) -> list[tuple[str, int, int]] | None:
 
     ``None`` means that they are too long or too different for that.
     """
+    if before == after:
+        return []
     a, b = _WORD.findall(before), _WORD.findall(after)
     if len(a) > _MOST_WORDS or len(b) > _MOST_WORDS:
         return None
@@ -60,36 +62,73 @@ def word_changes(before: str, after: str) -> list[tuple[str, int, int]] | None:
     ]
 
 
-def mark(version: Version) -> Marked:
-    """Mark what the amendments added and removed."""
-    added: list[_Span] = []
+def _removed(version: Version) -> dict[int, list[tuple[str, AppliedChange]]]:
+    """Place the missing parts of the signed contract in their original order."""
+    parts = []
+    for c, change in zip(version.changes, version.consolidated.changes, strict=True):
+        offset = 0
+        for doc, start, end in change.before:
+            # A later amendment can remove words supplied by an earlier one.
+            # Only the signed words belong in the text when all edits are rejected.
+            if doc == version.contract:
+                parts.append((start, c.before[offset : offset + end - start], c))
+            offset += end - start
+    kept = iter(s for s in version.consolidated.segments if s.doc == version.contract)
+    following = next(kept, None)
     removed: dict[int, list[tuple[str, AppliedChange]]] = {}
+    at = 0
+    for start, text, change_made in sorted(parts, key=lambda p: p[0]):
+        while following and following.source < start:
+            at = following.end
+            following = next(kept, None)
+        removed.setdefault(at, []).append((text, change_made))
+    return removed
 
-    def gone(at: int, text: str, change: AppliedChange) -> None:
-        if text.strip():
-            removed.setdefault(at, []).append((text, change))
 
-    for c in version.changes:
-        if c.at is None:
-            place = where_removed(version, c.number)
-            if place is not None:
-                gone(place, c.before, c)
-            continue
-        start, end = c.at
-        intact = version.text[start:end] == c.after
-        words = word_changes(c.before, c.after) if intact and c.before.strip() else None
-        if words is None:
-            gone(start, c.before, c)
-            added += [
-                _Span(a, b, c)
-                for a, b, doc in spans_by_document(version, start, end)
-                if doc == c.amendment
-            ]
-            continue
-        for text, a, b in words:
-            gone(start + a, text, c)
-            if a < b:
-                added.append(_Span(start + a, start + b, c))
+def _detail(
+    span: _Span,
+    text: str,
+    added: list[_Span],
+    removed: dict[int, list[tuple[str, AppliedChange]]],
+) -> bool:
+    """Mark changed words in one replacement, keeping any adjacent deletions in order."""
+    gone = removed.get(span.start)
+    if not gone:
+        return False
+    index = 0
+    if len(gone) > 1:
+        try:
+            index = gone.index((span.change.before, span.change))
+        except ValueError:
+            return False
+    before, by = gone[index]
+    words = word_changes(before, text[span.start : span.end])
+    if words is None:
+        return False
+    removed[span.start] = gone[:index]
+    for old, a, b in words:
+        if old:
+            removed.setdefault(span.start + a, []).append((old, by))
+        if a < b:
+            added.append(_Span(span.start + a, span.start + b, span.change))
+    if index + 1 < len(gone):
+        removed.setdefault(span.end, []).extend(gone[index + 1 :])
+    return True
+
+
+def mark(version: Version) -> Marked:
+    """Mark the difference between the signed wording and the wording in force."""
+    added: list[_Span] = []
+    removed = _removed(version)
+    boundaries = {s.start for s in version.consolidated.segments if s.doc == version.contract}
+    boundaries.add(len(version.text))
+    for c, change in zip(version.changes, version.consolidated.changes, strict=True):
+        for start, end in change.written:
+            span = _Span(start, end, c)
+            # Keep overlapping edits separate. Only align words when there is
+            # a single run of new text between surviving parts of the contract.
+            if end not in boundaries or not _detail(span, version.text, added, removed):
+                added.append(span)
     points: dict[int, list[OpenPoint]] = {}
     for p in version.unclear:
         if p.at is not None:
@@ -104,10 +143,8 @@ def _runs(
     points: dict[int, list[OpenPoint]],
 ) -> Iterator[tuple[Run, tuple[OpenPoint, ...]]]:
     cuts = sorted({0, len(text), *removed, *points, *(x for s in added for x in (s.start, s.end))})
-    begins: dict[int, list[_Span]] = {}
-    for s in added:
-        begins.setdefault(s.start, []).append(s)
-    open_spans: list[_Span] = []
+    begins = {s.start: s for s in added}
+    active: _Span | None = None
     for n, at in enumerate(cuts):
         notes = tuple(points.get(at, ()))
         for words, change in removed.get(at, ()):
@@ -117,8 +154,7 @@ def _runs(
             if notes:
                 yield Run("same", ""), notes
             break
-        open_spans = [s for s in open_spans if s.end > at] + begins.get(at, [])
-        # A later change inside the words of an earlier one is the shorter span.
-        inner = min(open_spans, key=lambda s: s.end - s.start, default=None)
+        if active is None or active.end <= at:
+            active = begins.get(at)
         piece = text[at : cuts[n + 1]]
-        yield Run("added" if inner else "same", piece, inner.change if inner else None), notes
+        yield Run("added" if active else "same", piece, active.change if active else None), notes

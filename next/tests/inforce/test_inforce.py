@@ -103,6 +103,8 @@ def check(version: Version, texts: dict[str, str]) -> None:
         assert texts[s["document"]][at : at + size] == version.text[s["start"] : s["end"]]
     marked = mark(version)
     assert "".join(r.text for r, _ in marked.runs if r.kind != "removed") == version.text
+    rejected = "".join(r.text for r, _ in marked.runs if r.kind != "added")
+    assert rejected == texts[version.contract]
     shown = [p.number for _, points in marked.runs for p in points]
     assert sorted(shown) == [p.number for p in version.unclear if p.at]
 
@@ -393,7 +395,37 @@ def test_the_page_marks_changes_and_links_them(history: History) -> None:
     assert "1 March 2023" in page
 
 
+def test_the_page_only_links_to_visible_edits() -> None:
+    history = read_history(CONTRACT, [FIRST, SECOND.replace("$57", "$50")])
+    for version in (history.on("2023-01-01"), history.on()):
+        page = to_html(version, history)
+        ids = re.findall(r' id="([^"]+)"', page)
+        assert set(re.findall(r'href="#([^"]+)"', page)) <= set(ids)
+        assert len(ids) == len(set(ids))
+        assert "$54" not in "".join(r.text for r, _ in mark(version).runs)
+
+
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def _wording(body: ElementTree.Element, *, accept: bool) -> str:
+    """Apply Word's insertions or deletions to both text runs and paragraph marks."""
+    skip = "del" if accept else "ins"
+    paragraphs = list(body.iter(f"{W}p"))[3:]  # title, summary, blank line
+    parts = []
+    for number, p in enumerate(paragraphs):
+        for child in p:
+            if child.tag in {f"{W}pPr", f"{W}{skip}"}:
+                continue
+            for node in child.iter():
+                if node.tag in {f"{W}t", f"{W}delText"}:
+                    parts.append(node.text or "")
+                elif node.tag == f"{W}tab":
+                    parts.append("\t")
+        omission = p.find(f"{W}pPr/{W}rPr/{W}{skip}")
+        if number + 1 < len(paragraphs) and omission is None:
+            parts.append("\n")
+    return "".join(parts)
 
 
 def test_word_file_has_tracked_changes_and_comments(history: History) -> None:
@@ -403,16 +435,30 @@ def test_word_file_has_tracked_changes_and_comments(history: History) -> None:
     with zipfile.ZipFile(io.BytesIO(data)) as package:
         body = ElementTree.fromstring(package.read("word/document.xml"))
         comments = ElementTree.fromstring(package.read("word/comments.xml"))
-    accepted = "\n".join("".join(t.text or "" for t in p.iter(f"{W}t")) for p in body.iter(f"{W}p"))
-    for line in version.text.splitlines():
-        assert line in accepted
+    assert _wording(body, accept=True) == version.text
+    assert _wording(body, accept=False) == CONTRACT
     authors = {e.get(f"{W}author") for tag in ("ins", "del") for e in body.iter(f"{W}{tag}")}
     assert authors == {"amendment 1", "amendment 2"}
     removed = "".join(t.text or "" for t in body.iter(f"{W}delText"))
     assert "$50" in removed
+    assert "$54" not in removed
+    assert "Either party may end it" not in removed  # only the notice period changed
     assert "(c) collect empty Crates." in removed
     (comment,) = comments
     assert "seasonal needs" in "".join(comment.itertext())
+
+
+def test_rejecting_an_edit_of_an_edit_restores_the_signed_clause() -> None:
+    more = SECOND.partition("1. Section")[0] + (
+        '1. Section 2.1 of the Agreement is amended by replacing "$54 for each" with "$60 per".'
+    )
+    contract = CONTRACT.replace("2. Price", "2.\tPrice").replace("\n", "\r\n")
+    version = read_history(contract, [FIRST, more]).on()
+    assert "$60 per Crate" in version.text
+    with zipfile.ZipFile(io.BytesIO(to_docx(version))) as package:
+        body = ElementTree.fromstring(package.read("word/document.xml"))
+    assert _wording(body, accept=False) == contract.replace("\r\n", "\n")
+    assert _wording(body, accept=True) == version.text.replace("\r\n", "\n")
 
 
 def test_word_file_with_odd_characters_is_still_xml() -> None:

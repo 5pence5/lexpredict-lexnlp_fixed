@@ -23,6 +23,8 @@ Path("supply.html").write_text(to_html(version, history))
 
 The ending of the file sets the format: `.html`, `.md`, `.json`, `.txt` or `.docx`. The Word file has each amendment as tracked changes under its name, and what is unclear as comments. The exit status is 1 when a person has something to settle.
 
+The HTML and Word redlines compare the signed text with the wording on the chosen day. For example, if a fee went from $50 to $54 and then to $57, the redline replaces $50 with $57. The history keeps both instructions. In the contract body of the Word file, accepting all changes gives the chosen wording and rejecting them gives the starting wording. Word uses paragraphs for line endings and replaces characters that XML cannot store. Original layout is not retained.
+
 ## What to rely on
 
 - **Nothing is guessed.** An instruction that is conditional, vague, or does not fit the contract stays out of the text. It is listed in `unclear`, and the clause it may touch is marked.

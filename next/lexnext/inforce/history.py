@@ -6,7 +6,6 @@ from __future__ import annotations
 import dataclasses
 import datetime
 import re
-from bisect import bisect_right
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
@@ -263,23 +262,6 @@ def _changes(
         ):
             out.append(change)
     return tuple(out)
-
-
-def where_removed(version: Version, number: int) -> int | None:
-    """Find where in the text the words stood that a change took out."""
-    before = version.consolidated.changes[number - 1].before
-    if not before:
-        return None
-    doc, start, _ = before[0]
-    best: tuple[int, int] | None = None
-    for s in version.consolidated.segments:
-        if s.doc == doc and s.source < start:
-            finish = min(start, s.source + s.end - s.start)
-            if best is None or finish > best[0]:
-                best = (finish, s.start + finish - s.source)
-    if best is None and doc != version.contract:
-        return None
-    return best[1] if best else 0
 
 
 _ACTIONS = {
@@ -557,17 +539,3 @@ def _warnings(base: Facts, pairs: Sequence[tuple[Facts, Amendment]], dated: set[
             out.append(f"No instruction to change the contract was found in {name}.")
         seen.add(name)
     return list(dict.fromkeys(out))
-
-
-def spans_by_document(version: Version, start: int, end: int) -> list[tuple[int, int, str | None]]:
-    """Cut a range of the text into runs that come from one document each."""
-    segments = version.consolidated.segments
-    starts = [s.start for s in segments]
-    out: list[tuple[int, int, str | None]] = []
-    for s in segments[max(0, bisect_right(starts, start) - 1) :]:
-        if s.start >= end:
-            break
-        low, high = max(start, s.start), min(end, s.end)
-        if low < high:
-            out.append((low, high, s.doc))
-    return out
