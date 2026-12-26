@@ -111,6 +111,25 @@ def test_a_recipient_can_follow_the_citation() -> None:
     assert [p.text for p in duty.timing] == [limit]
 
 
+def test_an_invoice_can_be_conditional_on_shipment_after_a_reference() -> None:
+    action = "issue invoices to the Buyer pursuant to this Agreement"
+    event = "upon shipment of the Products"
+    (duty,) = extract(f"The Seller shall {action} {event}.").norms
+    assert duty.action.text == action
+    assert [p.text for p in duty.conditions] == [event]
+    assert [p.text for p in duty.counterparties] == ["the Buyer"]
+
+
+@pytest.mark.parametrize(
+    "event",
+    ["upon delivery of the 30-day notice", "upon completion of a ten day inspection"],
+)
+def test_an_interval_inside_the_event_is_not_a_notice_period(event: str) -> None:
+    (duty,) = extract(f"The Buyer must pay {event}.").norms
+    assert not duty.timing
+    assert [p.text for p in duty.conditions] == [event]
+
+
 @pytest.mark.parametrize(
     "words",
     [

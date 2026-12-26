@@ -41,6 +41,7 @@ from .fit import is_time_of_term
 from .intervals import Within
 from .price_lists import payment_times
 from .timing import (
+    BILLING_POINT,
     CHECK_CLOCK,
     CLOCK,
     TIME_UNIT,
@@ -119,6 +120,24 @@ _PROMPT: Final = (
 )
 _SOON: Final = re.compile(rf"\s*(?:{_PROMPT}|as\s+soon\s+as)\b", re.I)
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_BILLING: Final = re.compile(
+    r"(?:pay(?!\s+(?:attention|regard|heed|tribute)\b)|invoice|bill|remit"
+    r"|be\s+(?:paid|payable|invoiced|billed)"
+    r"|(?:submit|issue|send|deliver|provide|make)\s+"
+    r"(?:(?:an?|the|each|its|such|properly|correctly|formatted|detailed|itemi[sz]ed|valid"
+    r"|final|interim|monthly|electronic|written|tax|vat)\s+){0,4}(?:invoices?|payments?)"
+    r"(?=$|\s*[,;:]|\s+(?:for|to|in|on|of|under|with|covering|relating|pursuant)\b))\b",
+    re.I,
+)
+_BILLED_ITEM: Final = re.compile(
+    r"\b(?:invoices?|charges?|costs?|expenses?|fees?|taxes|duties)\s+"
+    r"(?:issued|received|submitted|sent|approved|incurred|charged|imposed|arising)\s+$",
+    re.I,
+)
+_OTHER_BILLING_DETAIL: Final = re.compile(
+    r"\b(?:within|dated|(?:and|or)\s+(?:submit|issue|send|deliver|provide|pay|return|invoice|report))\b",
+    re.I,
+)
 _PROMPT_NOTICE: Final = re.compile(
     r"(?:prompt|immediate|timely)(?=\s+(?:(?:written|oral|formal|verbal)\s+)?(?:notice|notification)\b)",
     re.I,
@@ -678,8 +697,34 @@ class _Reader:
             yield start, item.end
             previous = item.end
 
+    def billing_times(self, norm: Norm) -> Iterator[Range]:
+        """Keep 'upon shipment' as the billing event as well as the condition."""
+        if not norm.conditions or norm.kind != "obligation" or not norm.action:
+            return
+        if not _BILLING.match(self.text, *norm.action):
+            return
+        for place in norm.conditions:
+            if not BILLING_POINT.match(self.text, *place):
+                continue
+            if _touches(place, (*norm.timing, *norm.exceptions)) or _BILLED_ITEM.search(
+                self.text, max(norm.start, place[0] - 60), place[0]
+            ):
+                continue
+            # A date or quantity can describe the item, as in 'upon delivery
+            # of the 30-day notice'. Do not make it a direct deadline.
+            words = self.text[slice(*place)]
+            if (
+                _OTHER_BILLING_DETAIL.search(words)
+                or any(self.dates.inside(place))
+                or any(self.durations.inside(place))
+                or read_date(words)
+                or read_length(words)
+            ):
+                continue
+            yield place
+
     def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
-        """Keep times supplied by a definition, service guarantee or payment schedule."""
+        """Keep times supplied by a definition, service guarantee or billing event."""
         figures = None
         starts = []
         if ":" in self.text and (len(self.of("money")) >= 2 or len(self.of("percent")) >= 2):
@@ -692,7 +737,7 @@ class _Reader:
         services = sorted(set(self.service_times()))
         joined = joined_actions(norms) if uses or figures or services else {}
         for norm in norms:
-            extra = []
+            extra = list(self.billing_times(norm))
             home = joined.get(norm.id, norm.range)
             for use in _inside(uses, home):
                 if norm.start == use[0] or _touches(

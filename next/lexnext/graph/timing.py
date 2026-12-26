@@ -193,9 +193,14 @@ _REFERENCE: Final = re.compile(
     r".{0,60}\b(?:shall|must)\b|\d+:\d+\s+(?:ratio|scale|proportion)\b",
     re.I,
 )
+_BILLING_EVENT: Final = (
+    r"(?:delivery|completion|execution|shipment|signature|signing"
+    r"|(?:achievement\s+of|achieving)\s+(?:[\w-]+\s+){0,4}milestones?)"
+)
+BILLING_POINT: Final = re.compile(rf"upon\s+(?:the\s+)?{_BILLING_EVENT}\b", re.I)
 _ON_EVENT: Final = re.compile(
-    r"(?:the\s+|each\s+)?(?:receipt|delivery|completion|execution|shipment|payment|signature"
-    r"|signing|acceptance|approval|commencement|launch|termination|demand|time\s+(?:of|when))\b",
+    rf"(?:the\s+|each\s+)?(?:{_BILLING_EVENT}|receipt|payment"
+    r"|acceptance|approval|commencement|launch|termination|demand|time\s+(?:of|when))\b",
     re.I,
 )
 _NAMED_PERIOD: Final = re.compile(
