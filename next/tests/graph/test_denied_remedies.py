@@ -42,6 +42,64 @@ def test_a_denied_right_cannot_be_restored_by_a_second_rule(failure, denial):
     assert not any(c.stated for c in describe(graph, "key").consequences)
 
 
+@pytest.mark.parametrize("failure", [MISSING, GENERAL, "Failure to do so"])
+@pytest.mark.parametrize(
+    "denial",
+    [
+        "Orla shall not be liable for incidental damages",
+        "Orla will not be held personally liable for damages",
+        "Orla isn't responsible for consequential damages",
+        "Orla shall have no liability for lost profits",
+        "Orla will never incur any liability for damages",
+        "neither party shall bear any liability for indirect damages",
+        "in no event shall Orla be responsible for damages",
+        "under no circumstances will Orla be liable for damages",
+        "under no circumstances is Orla liable for damages",
+        "no liability shall attach to Orla",
+    ],
+)
+def test_a_liability_exclusion_cannot_support_a_claim_for_damages(failure, denial):
+    graph = garden(failure, denial)
+    assert not graph.out("key", "on_breach")
+    assert not any(c.stated for c in describe(graph, "key").consequences)
+
+
+def test_a_reference_to_breach_of_contract_in_a_list_of_excluded_losses():
+    limit = (
+        "IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR INDIRECT DAMAGES, "
+        "REGARDLESS OF WHETHER LIABILITY IS BASED ON BREACH OF CONTRACT, TORT OR OTHERWISE"
+    )
+    graph = saved(
+        contract(
+            f"{RETURN}. {limit}.",
+            [
+                duty("key", RETURN, "Pike", action="return the key"),
+                duty("limit", limit, "EITHER PARTY", kind="exemption"),
+            ],
+        )
+    )
+    assert graph.node("limit").attrs["kind"] == "exemption"
+    assert not graph.into("limit", "on_breach")
+    assert not any(c.stated for c in describe(graph, "key").consequences)
+
+
+@pytest.mark.parametrize(
+    "result",
+    [
+        "Orla may recover direct damages but shall not be liable for lost profits",
+        "Orla shall not be liable for lost profits but may still recover direct damages",
+        "Orla may terminate without incurring any liability",
+        "Orla shall not be excused from liability for damages",
+        "Orla shall be liable for damages up to a maximum of £25,000",
+    ],
+)
+def test_an_independent_grant_or_qualification_retains_its_breach_link(result):
+    graph = garden(MISSING, result)
+    (edge,) = graph.out("key", "on_breach")
+    assert edge.target == "end"
+    assert graph.quote(edge.evidence[0]) == MISSING
+
+
 @pytest.mark.parametrize(
     "denial",
     [

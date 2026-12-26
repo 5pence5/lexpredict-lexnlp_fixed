@@ -1026,7 +1026,9 @@ class _Builder:
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
-            if duty.norm.id in standards or breach_refs.denies_remedy(self.says(duty.norm.range)):
+            if duty.norm.id in standards or self.excuses(duty):
+                continue
+            if breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
             if self.f.terms:
                 self.link_service_level(duty)
@@ -1038,8 +1040,6 @@ class _Builder:
                 places = shared[1]
             if places:
                 shared = (sentence, places)
-            if self.excuses(duty):
-                continue
             for limb, at_fault, missed in self.failure_parts(duty, places):
                 if claimed.get(duty.norm.id) == limb:
                     continue
