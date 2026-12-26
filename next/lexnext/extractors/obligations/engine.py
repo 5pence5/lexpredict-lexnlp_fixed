@@ -98,7 +98,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 norms.extend(n)
             if (c := self._consequence(a, b, drafts, len(effects))) is not None:
                 effects.append(c)
-        if more := self._far_lists(norms):
+        more, headings = self._far_lists(norms)
+        if more:
+            # Once the items have been read, "must have the following duties"
+            # is their heading. Keep a separate clause if it carries more terms.
+            norms = [
+                n
+                for n in norms
+                if not (
+                    (leaf := headings.get(n.trigger.start)) is not None
+                    and n.kind == "obligation"
+                    and n.label is None
+                    and not n.counterparties
+                    and all(p in leaf.conditions for p in n.conditions)
+                    and all(p in leaf.exceptions for p in n.exceptions)
+                    and all(p in leaf.timing for p in n.timing)
+                )
+            ]
             norms = sorted([*norms, *more], key=lambda n: (n.verb.start, n.span.start))
             norms = [replace(n, id=f"n{k}") for k, n in enumerate(norms, 1)]
         return Result(tuple(norms), tuple(effects))
@@ -118,10 +134,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         end = self._without_tail(phrases(self.toks, v + 1, end), v, a, end)
         return self._span(a, end) if end > last + 1 else action
 
-    def _far_lists(self, known: list[Norm]) -> list[Norm]:
+    def _far_lists(self, known: list[Norm]) -> tuple[list[Norm], dict[int, Norm]]:
         """Build norms from lists that go on over many sentences."""
         seen = {n.verb.start for n in known}
         out: list[Norm] = []
+        headings: dict[int, Norm] = {}
+        openings: dict[int, list[Phrase]] = {}
         for x in self._entries():
             part = x.action
             if self.toks[part.verb].start in seen:
@@ -133,11 +151,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 kind = FLIP[kind]
             s = Subject(*who, who[0], True) if who else None
             t = trigger_of(x, kind)
-            early = [p for start, end in part.mid for p in phrases(self.toks, start, end, True)]
+            head = self.toks[x.lead.trigger[0]].start
+            if x.lead.heading and s and head not in openings and self._low(s.a - 1) == ",":
+                openings[head] = []
+                unit = self._left_edge_at(s.a, 0)
+                if cue_at(self.toks, unit, s.a) and not any(
+                    w.label or w.text == ":" or w.gap.count("\n") >= 2
+                    for w in self.toks[unit + 1 : s.a + 1]
+                ):
+                    openings[head] = self._front(s, t, unit, None)
+            early = list(openings.get(head, ()))
+            early.extend(p for start, end in part.mid for p in phrases(self.toks, start, end, True))
             score = 0.85 if who else 0.6
             d = Draft(t, s, kind, part.start, part.end, early, who, [other] if other else [], score)
             out.append(self._build(d, 0, kind, part.verb, part.start, part.end, None, x.label))
-        return out
+            if x.lead.heading:
+                headings.setdefault(head, out[-1])
+        return out, headings
 
     def _twin(self, d: Draft, b: int) -> Draft | None:
         """Read the second norm in "may, but shall not be obligated to, inspect"."""
