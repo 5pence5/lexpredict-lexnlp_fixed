@@ -42,20 +42,17 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         on or before | on or prior to | prior to | before | at least | not less than |
         no less than | no more than | not more than | no fewer than | not fewer than | after |
         during | until | through | for a period | for the period | for the term | for the
-        duration | for the remainder | throughout | at all times | at any time | at any and
-        all | at any reasonable time | from time to time | at such time | at the time | at
-        the end | at the beginning | promptly | immediately | forthwith | as soon as |
-        without delay | without undue delay | thereafter | annually | monthly | quarterly |
-        weekly | daily | periodically | on a timely basis | at the close | at the times | at
-        reasonable times | at all reasonable times | for the same | each year | each month |
-        each quarter | every | once per | once a | once every | on a monthly basis | on a
-        quarterly basis | on an annual basis | on a weekly basis | on a regular basis | per
-        annum | per year | upon expiration | concurrently with | simultaneously with | in
-        advance | following | from and after | effective | on the date | on the first | on
-        the last | on the effective | as of | in advance of | for each calendar | for each
-        year | for each month | while | for at least | for not less than | for a minimum |
-        beginning on | commencing on | starting on | during normal | in perpetuity | for a
-        term
+        duration | for the remainder | throughout | at all times | at any time | at any one time |
+        at one time | at any and all | at any reasonable time | from time to time |
+        at such time | at the time | at the end | at the beginning | promptly |
+        immediately | forthwith | as soon as |
+        without delay | without undue delay | thereafter | periodically | at once | at the close |
+        at the times | at reasonable times | at all reasonable times | for the same |
+        upon expiration | concurrently with | simultaneously with | in advance |
+        following | from and after | effective | on the date | on the first | on the last |
+        on the effective | as of | in advance of | while | for at least | for not less than |
+        for a minimum | beginning on | commencing on | starting on | during normal |
+        in perpetuity | for a term
     """,
     "override": """
         notwithstanding | for the avoidance of doubt | without limiting | without limitation
@@ -75,13 +72,9 @@ for _v in _TABLE.values():
 
 # These are complete on their own and never take the words after them.
 CLOSED = {
-    "promptly", "immediately", "forthwith", "annually", "monthly", "quarterly", "weekly",
-    "daily", "thereafter",
+    "promptly", "immediately", "forthwith", "recurrence", "periodically", "thereafter",
     "from time to time", "at all times", "at any time", "in advance", "without delay",
-    "without undue delay", "each year", "each month", "each quarter", "per annum", "per year",
-    "in perpetuity",
-    "on a monthly basis", "on a quarterly basis", "on an annual basis", "on a weekly basis",
-    "on a regular basis",
+    "without undue delay", "in perpetuity", "at once", "at any one time", "at one time",
 }  # fmt: skip
 # A clause opened by one of these ends the act, even when more words follow it.
 STARTS_TAIL = frozenset(
@@ -110,26 +103,12 @@ _NUMBERS = frozenset(
         "ninety",
     ]
 )
-_CONTINUES = frozenset(
-    [
-        "upon",
-        "after",
-        "following",
-        "before",
-        "during",
-        "when",
-        "if",
-        "that",
-        "and",
-        "in",
-        "on",
-        "as",
-        "but",
-        "from",
-        "prior",
-        "of",
-        "thereafter",
-    ]
+_FREQUENCIES = lx.word_set("hourly daily weekly monthly quarterly yearly annually semiannually")
+_BASIS = _FREQUENCIES | lx.word_set("annual regular timely ongoing periodic")
+_RECURRENCE_START = (
+    _FREQUENCIES
+    | _NUMBERS
+    | lx.word_set("once twice each every per at no not more less fewer in for on")
 )
 _UNITS = frozenset(
     [
@@ -164,6 +143,7 @@ _FINITE = (
     | lx.MODALS
     | frozenset(["has", "have", "had", "does", "do", "did", "fails", "elects"])
 )
+_AFTER_EVENT = (_FINITE - {"be"}) | lx.word_set("passes expires elapses begins ends")
 
 
 @dataclass(slots=True)
@@ -218,14 +198,140 @@ def _time_amount(toks: list[Token], j: int, b: int) -> bool:
     return False
 
 
+def _count_end(toks: list[Token], i: int, b: int) -> int:
+    """Pass a count written once or twice, as in 'three (3) times'."""
+    if i >= b or not (toks[i].low in _NUMBERS or toks[i].low.isdigit()):
+        return i
+    if (
+        i + 3 < b
+        and toks[i + 1].low == "("
+        and toks[i + 2].low.isdigit()
+        and toks[i + 3].low == ")"
+    ):
+        return i + 4
+    return i + 1
+
+
+def _rate(toks: list[Token], i: int) -> bool:
+    """Distinguish '$500 per month' and '(5%) per annum' from 'reports per month'."""
+    if i and toks[i - 1].low == ")":
+        i -= 1
+    if not i:
+        return False
+    prev = toks[i - 1]
+    return (
+        prev.text[0].isdigit()
+        or prev.low in ("%", "*", "percent", "dollars", "pounds", "euros")
+        or (prev.text.isupper() and len(prev.text) == 3 and i >= 2 and toks[i - 2].low[0].isdigit())
+    )
+
+
+def _interval(toks: list[Token], k: int, b: int, counted: bool) -> int | None:
+    """Find 'each year', 'twice a month' or 'once in any period of six months'."""
+    prep = toks[k].low in ("in", "for", "during", "within")
+    if prep and k + 1 < b and (counted or toks[k + 1].low == "each"):
+        k += 1
+    unit = toks[k].low
+    article = unit in ("a", "an") or (prep and unit in ("the", "any"))
+    if unit not in ("every", "each", "per") and not (counted and article):
+        return None
+    k += 1
+    if counted and k + 1 < b and toks[k].low == "period" and toks[k + 1].low == "of":
+        k += 2
+    end = _count_end(toks, k, b)
+    if end > k:
+        k = end + (end < b and toks[end].low == "-")
+    elif unit == "every" and k < b and toks[k].low == "other":
+        k += 1
+    k += k < b and toks[k].low in ("calendar", "business", "working", "fiscal", "contract")
+    if k >= b:
+        return None
+    if article and k + 1 < b and toks[k + 1].low in _AFTER_EVENT:
+        return None  # "once a year has passed" is a condition
+    if toks[k].low in _LENGTHS or (unit == "per" and toks[k].low == "annum"):
+        return k + 1 + (k + 1 < b and toks[k + 1].low == "period")
+    if counted and prep and toks[k].low in ("term", "period"):
+        return k + 1
+    return None
+
+
+def _recurrence(toks: list[Token], i: int, b: int) -> int | None:
+    """Find the whole frequency limit. 'Not more than once' does not ban the act."""
+    k = i
+    if toks[k].low == "on":
+        k += 1
+        if k + 1 < b and toks[k].low == "at" and toks[k + 1].low in ("least", "most"):
+            k += 2
+        if (
+            k + 2 < b
+            and toks[k].low in ("a", "an")
+            and toks[k + 1].low in _BASIS
+            and toks[k + 2].low == "basis"
+        ):
+            return k + 3
+        return None
+    if toks[k].low == "at" and k + 1 < b and toks[k + 1].low in ("least", "most"):
+        k += 2
+    else:
+        k += toks[k].low in ("no", "not")
+        if k < b and toks[k].low in ("more", "less", "fewer"):
+            k += 1
+            k += k < b and toks[k].low in ("often", "frequently")
+            if k >= b or toks[k].low != "than":
+                return None
+            k += 1
+        elif k > i:
+            return None
+    if k >= b:
+        return None
+
+    limited = k > i
+    counted = toks[k].low in ("once", "twice")
+    if counted:
+        k += 1
+    elif (end := _count_end(toks, k, b)) > k:
+        if end >= b or (toks[end].low not in ("time", "times") and toks[end].low not in _LENGTHS):
+            return None
+        k = end + 1
+        counted = True
+    if (
+        counted
+        and toks[k - 1].low in ("once", "twice", "time", "times")
+        and (
+            k >= b or toks[k].low in (".", ",", ";") or (limited and toks[k].low in lx.ACTION_VERBS)
+        )
+    ):
+        return k
+    if k >= b:
+        return None
+    if toks[k].low in _FREQUENCIES:
+        # "send a monthly statement" describes the object.
+        if (
+            k == i
+            and k + 1 < b
+            and toks[k + 1].word
+            and not toks[k].low.endswith("annually")
+            and toks[k + 1].low not in ("and", "for", "in", "on", "to", "thereafter")
+            and not (i and toks[i - 1].low in lx.MODALS and toks[k + 1].low in lx.ACTION_VERBS)
+        ):
+            return None
+        return k + 1
+
+    if i and k == i and (toks[i - 1].low == "of" or (toks[i].low == "per" and _rate(toks, i))):
+        return None
+    return _interval(toks, k, b, counted)
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
+    low = toks[i].low
+    if (low in _RECURRENCE_START or low.isdigit()) and (end := _recurrence(toks, i, b)):
+        return "recurrence", "timing", end
     for ws, kind in _TABLE.get(toks[i].low, ()):
         j = i + len(ws)
         if j <= b and all(toks[i + k].low == ws[k] for k in range(len(ws))):
             cue = " ".join(ws)
             return (cue, kind, j) if _really(toks, i, j, b, cue) else None
-    low = toks[i].low
     if low == "by" and _date_at(toks, i + 1, b):
         return "by", "timing", i + 1
     if (
@@ -285,7 +391,10 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                 return i >= 2 and toks[i - 2].low in ("each", "every")
             return prev not in ("period", "immediately", "or")
         case "at least":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 6)])
+            # "give at least 30 days' notice" keeps the object of "give".
+            return _time_amount(toks, j, b) and any(
+                t.low in _UNITS for t in toks[j : min(b, j + 9)]
+            )
         case (
             "not less than"
             | "no less than"
@@ -319,10 +428,6 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                 "binding", "served", "depending", "dependent", "effect", "relying", "expand",
                 "improve", "infringe", "infringes", "call",
             )  # fmt: skip
-        case "each month" | "each quarter" | "each year" if prev == "of":
-            return False
-        case "every" | "each year":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 4)])
         case "effective":
             return nxt in ("as", "upon", "on")
         case "except":
@@ -336,8 +441,6 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "from time to time" | "at any time":  # "as may be amended from time to time"
             near = {t.low for t in toks[max(0, i - 6) : i]}
             return not (near & lx.MODALS and near & {"as", "which", "that", "other"})
-        case "daily" | "weekly" | "monthly" | "quarterly":
-            return nxt in ("", ",", ".", ";", "and", "for", "in", "on", "to")
     return True
 
 
@@ -370,6 +473,8 @@ def _about_time(toks: list[Token], j: int, b: int) -> bool:
 
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
+        if cue == "recurrence" and j < b and toks[j].low in ("from", "of"):
+            return _end(toks, j + 1, b, "after", "timing", front)
         if (
             j < b
             and toks[j].low in ("upon", "after", "following")
