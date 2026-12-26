@@ -243,12 +243,21 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         ] = False,
         offset: Offset = 0,
         limit: Annotated[int, Field(ge=1, le=50, description="The most to return.")] = 20,
+        due_by: Annotated[
+            str,
+            Field(
+                max_length=10,
+                description="Only fixed deadlines on or before this calendar day (YYYY-MM-DD).",
+            ),
+        ] = "",
     ) -> Item:
         """Ask who must, may or must not do what, by when, for how much and on what conditions.
 
         Every filter narrows the answer, so start with one or two. "follows" is stated in the
         contract; "may_follow" holds passages to read, which are often not about that duty.
         For joined promises, read "matched_action" with the full quote and its conditions.
+        For a payment schedule, "notes" says which dates meet due_by. Use work_out_deadlines
+        to count days from events.
         """
         return tools.find_duties(
             contract,
@@ -261,6 +270,7 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
             if_not_done,
             offset,
             limit,
+            due_by,
         )
 
     @tool("Review a contract")
