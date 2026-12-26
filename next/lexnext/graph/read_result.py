@@ -36,6 +36,7 @@ from .facts import (
     Unit,
     joined_actions,
 )
+from .fit import is_time_of_term
 from .timing import UNITS as _UNITS
 from .timing import read_date, read_length, read_relation
 
@@ -61,8 +62,10 @@ _NOT_FIXED: Final = re.compile(
     re.I | re.S,
 )
 _DATE_CUE: Final = re.compile(
-    r"\b(?:on\s+or\s+before|on\s+or\s+after|(?:no|not)\s+later\s+than|by|on|until|before|after|from"
-    r"|within|for|during|starting\s+on|(?:at\s+least|not\s+less\s+than))"
+    r"\b(?:(?:on|at)\s+or\s+(?:before|after|prior\s+to|by)"
+    r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|prior\s+to"
+    r"|by|on|until|before|after|from|following|within|for|during|throughout"
+    r"|(?:starting|commencing|beginning)\s+on|(?:at\s+least|not\s+less\s+than))"
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
@@ -87,6 +90,9 @@ _DAY_LEAD: Final = re.compile(
     re.I,
 )
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
+_DAY_NAME: Final = re.compile(
+    r"\b(?:date|deadline|closing|completion|expiry|expiration|maturity)$", re.I
+)
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
 _JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
 _LONGER_NAME: Final = re.compile(r"[ \t]+[A-Z][a-z]+")
@@ -470,7 +476,8 @@ class _Reader:
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             made.append(limit)
-        made += self.event_periods(homes, _Ranges(d.range for d in made), ends)
+        days = _Ranges(self.named_days(terms))
+        made += self.event_periods(homes, _Ranges(d.range for d in made), ends, days)
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -579,8 +586,19 @@ class _Reader:
             return end, None, (a, min(b, end))
         return end, None, None
 
+    def named_days(self, terms: tuple[Term, ...]) -> Iterator[Range]:
+        """Find uses of defined days with a calendar date the graph can link."""
+        for term in terms:
+            if term.end - term.start >= _SHORT or not _DAY_NAME.search(term.term):
+                continue
+            for item in self.dates.inside(term.range):
+                plain = self.plain((item.start, item.end), item)
+                if plain.date and is_time_of_term(self.text, term, plain):
+                    yield from term.uses
+                    break
+
     def event_periods(
-        self, homes: _Ranges, taken: _Ranges, ends: dict[int, int]
+        self, homes: _Ranges, taken: _Ranges, ends: dict[int, int], days: _Ranges
     ) -> Iterator[Deadline]:
         """Return times in duties that an event alone sets: "until the Closing"."""
         for found in self.of("period.event"):
@@ -592,6 +610,14 @@ class _Reader:
                 continue
             common = self.common(found)
             common["end"], day, trigger = self.calendar(found, ends, homes)
+            if trigger and days.touches(trigger):
+                # Prefer the definition of 'Closing Date' to a literal event. A
+                # term merely mentioned in 'termination of this Agreement' does
+                # not set the date of termination.
+                a, b = trigger
+                article = _ARTICLE.match(self.text[a:b])
+                if days.covers((a + (article.end() if article else 0), b)):
+                    continue
             yield Deadline(
                 **common,
                 relation=relation,

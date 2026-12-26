@@ -39,6 +39,7 @@ from .fit import (
 )
 from .model import ContractGraph, Edge, Node, Span
 from .one_duty import read_named
+from .timing import read_relation
 from .who import UNKNOWN, Parties, Who
 from .words import (
     ACTS_ON_BREACH,
@@ -684,20 +685,7 @@ class _Builder:
 
     def relation_at(self, place: Range, use: int) -> str:
         """How "by the Delivery Date" uses a date that is defined somewhere else."""
-        lead = self.text[place[0] : use].lower()
-        for words, relation in (
-            (("not before", "from", "after", "following"), "after"),
-            (("before", "prior"), "before"),
-            (("by", "no later", "not later"), "by"),
-            (("within", "in "), "within"),
-            (("during", "for", "throughout"), "during"),
-            (("on",), "on"),
-        ):
-            if any(re.search(rf"\b{w}", lead) for w in words):
-                if relation == "before" and re.search(r"\bon or before\b", lead):
-                    return "by"
-                return relation
-        return "within"
+        return read_relation(self.text[place[0] : use])
 
     def link_survival(self, homes: Mapping[str, _Duty | None]) -> None:
         for deadline in self.f.deadlines:
