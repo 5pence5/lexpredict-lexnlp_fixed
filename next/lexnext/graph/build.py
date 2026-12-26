@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, late_payments
+from . import breach_refs, duty_terms, late_payments
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -373,11 +373,13 @@ class _Builder:
     def note_remedies(self) -> None:
         """Keep the clauses that say what follows. They are joined to a duty when asked."""
         parts = sentences(self.text)
-        found = [as_data(r) for r in read_remedies(self.f, self.parties, parts=parts)]
+        remedies = read_remedies(self.f, self.parties, parts=parts, terms=self.duty_terms)
+        found = [as_data(r) for r in remedies]
         if found:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
-        named = [n.as_data() for n in read_named(self.f, self.parties, bound, parts=parts)]
+        matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
+        named = [n.as_data() for n in matches]
         if named:
             self.g.mark(self.document, named_remedies=named)
 
@@ -797,6 +799,7 @@ class _Builder:
     # -- what follows from a breach -------------------------------------------
 
     def link_breaches(self) -> None:
+        self.duty_terms = duty_terms.Index(self.f)
         self.events: dict[str, tuple[Range, ...]] = {}
         for term in sorted(self.f.terms, key=lambda t: (t.start, t.end, t.id)):
             source = breach_refs.definition(self.text, term)
@@ -973,7 +976,7 @@ class _Builder:
         A defined event, such as an Event of Default, becomes the failures its
         clause lists.
         """
-        if self.event_source(place):
+        if self.event_source(place) or self.duty_terms.deadlines(place):
             return [place]
         listed = self.listed_events(place)
         if listed:
@@ -1185,25 +1188,7 @@ class _Builder:
             self.fail_by_reference(remedy, place, refs, words, targets, at_fault, via)
             return
         if general:
-            act = self.says(remedy.norm.action or remedy.norm.range)
-            sure = (
-                bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
-                and not SOME_DUTIES.search(said)
-                and bool(ACTS_ON_BREACH.search(act))
-            )
-            for duty in targets:
-                if self.states_fact(duty):
-                    continue
-                if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
-                    self.breach(
-                        duty,
-                        remedy,
-                        "agreement",
-                        "general_breach",
-                        place,
-                        0.8,
-                        certain=sure and bool(duty.who.parties),
-                    )
+            self.fail_agreement(remedy, place, said, targets, at_fault)
             return
         if NO_CONSENT.search(said):
             banned = [
@@ -1218,10 +1203,91 @@ class _Builder:
             if banned:
                 return
         if self.is_unpaid(index, remedy, said, words):
+            if dates := self.duty_terms.deadlines(place):
+                if len(dates) == 1:
+                    self.fail_by_payment_date(remedy, place, dates[0], targets, at_fault)
+                return
             self.fail_by_payment(remedy, place, said, words, targets, at_fault)
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def fail_agreement(
+        self,
+        remedy: _Duty,
+        place: Range,
+        said: str,
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> None:
+        """Link a general breach to duties of the parties at fault."""
+        act = self.says(remedy.norm.action or remedy.norm.range)
+        sure = (
+            bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
+            and not SOME_DUTIES.search(said)
+            and bool(ACTS_ON_BREACH.search(act))
+        )
+        for duty in targets:
+            if self.states_fact(duty):
+                continue
+            if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
+                self.breach(
+                    duty,
+                    remedy,
+                    "agreement",
+                    "general_breach",
+                    place,
+                    0.8,
+                    certain=sure and bool(duty.who.parties),
+                )
+
+    def fail_by_payment_date(
+        self,
+        remedy: _Duty,
+        place: Range,
+        mention: tuple[int, int, Term],
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> None:
+        """Trace a missed defined deadline to a single cited payment."""
+        a, b, date = mention
+        refs = self.refs_in(*date.range)
+        if len(refs) != 1 or len(refs[0].targets) != 1 or self.gives_chance(remedy):
+            return
+        ref = refs[0]
+        payer = self.duty_terms.payer(date, ref.range)
+        if not payer:
+            return
+        who = self.parties.subject(payer)
+        if who.parties and at_fault.parties and not set(who.parties).intersection(at_fault.parties):
+            return
+        goods = {
+            m[1].lower()
+            for where in (date.range, place)
+            for m in PAY_GOODS.finditer(self.text, *where)
+        }
+        candidates = [
+            d
+            for d in self.duties_under(ref.targets)
+            if d in targets
+            and d.norm.kind == "obligation"
+            and self.may_fail(d, who)
+            and self.payment(d).pays
+            and not self.payment(d).after_late
+            and goods <= self.payment(d).goods
+        ]
+        if len(candidates) == 1:
+            self.breach(
+                candidates[0],
+                remedy,
+                "duty",
+                "defined_payment_date",
+                place,
+                0.9,
+                (a, b),
+                date.range,
+                ref.range,
+            )
 
     def fail_by_payment(
         self,
