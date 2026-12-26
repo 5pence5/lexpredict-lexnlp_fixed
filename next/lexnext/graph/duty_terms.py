@@ -8,6 +8,7 @@ from typing import Final
 
 from .facts import Facts, Range, Term
 from .intervals import Within
+from .model import ContractGraph, Edge, Node
 from .words import NO_FAILURE
 
 _CITES: Final = re.compile(
@@ -32,6 +33,7 @@ _LINK: Final = re.compile(
 _BREAK: Final = re.compile(r"[.;,]|\b(?:shall|will|may|must)\b", re.I)
 _NOUN: Final = r"(?:obligations|duties|undertakings|covenants|requirements|restrictions)"
 _GROUP: Final = re.compile(rf"\b{_NOUN}\s*$", re.I)
+_EVENT: Final = re.compile(r"\b(?:failure|default|breach)\b", re.I)
 _FAILURE: Final = re.compile(
     r"\b(?:(?:any|an?|the)\s+)?(?:(?:material|serious)\s+)?"
     r"(?:breach(?:es|ed)?|violat(?:es?|ed|ion)|breaks?"
@@ -58,6 +60,90 @@ _MEMBERS: Final = re.compile(
     rf"|(?P<more>(?:\s*(?:,(?:\s*(?:and|or))?|\band\b|\bor\b)\s*(?:{_SECTION}\s+)?{_ITEM})*))",
     re.I,
 )
+
+# A defined event can also be the subject of a notice, a waiver or a cure
+# procedure. Require the words granting an actual remedy in the quoted duty.
+_GRANT: Final = re.compile(
+    r"\b(?:(?:may|shall|must|will|can)(?:\s+be\s+entitled\s+to)?|is\s+entitled\s+to)\s+"
+    r"(?:\([a-z0-9]+\)\s+)?(?:immediately\s+)?"
+    r"(?:terminate|suspend|rescind|accelerate|cancel|retain|recover|deduct|offset|withhold"
+    r"|(?:charge|claim)\s+(?:interest|damages|costs)|become\s+(?:immediately\s+)?due\s+and\s+payable)\b",
+    re.I,
+)
+_QUALIFIED: Final = re.compile(
+    r"\b(?:except|unless|excluding|subject\s+to|provided\s+that|other\s+than|no\s+party"
+    r"|neither\s+party|in\s+no\s+event|notwithstanding)\b",
+    re.I,
+)
+_BROKEN_ACT: Final = re.compile(
+    r"\bfails? to (?P<act>[^,;]{1,140}?) (?:under|as provided in|pursuant to|in accordance with)"
+    r"(?: (?:the )?(?:payment )?schedule (?:set (?:out|forth)|specified) in)?$",
+    re.I,
+)
+
+
+def names_duty(graph: ContractGraph, edge: Edge, remedy: Node) -> bool:
+    """Require a named actor and an explicit act before stating a defined consequence."""
+    if edge.rule not in {"defined_failure", "defined_duties", "defined_payment_date"}:
+        return False
+    if not edge.attrs.get("certain") or len(edge.evidence) < 3:
+        return False
+    duty = graph.node(edge.source)
+    bound = graph.out(duty.id, "bound")
+    bearer = duty.attrs.get("bearer")
+    if len(bound) != 1 or bound[0].rule != "named" or not bearer:
+        return False
+    if graph.out(duty.id, "unless") or graph.out(remedy.id, "unless"):
+        return False
+    passage = remedy.spans[0]
+    trigger = edge.evidence[-1] if edge.rule == "defined_failure" else edge.evidence[0]
+    if not passage.contains(trigger) or any(
+        not passage.contains(c.spans[0]) for c in graph.targets(remedy.id, "if")
+    ):
+        return False  # A detached list item would omit the condition from the answer.
+    if remedy.attrs["kind"] not in {"right", "permission", "obligation"}:
+        return False
+    if not _GRANT.search(graph.quote(passage)) or any(
+        _QUALIFIED.search(graph.quote(span)) for span in (duty.spans[0], passage, *edge.evidence)
+    ):
+        return False
+    text = graph.documents[duty.spans[0].doc]
+    actor = " ".join(text[slice(*bearer)].lower().split())
+    when = " ".join(graph.quote(trigger).lower().split())
+    if edge.rule == "defined_duties":
+        return f" {actor} breaches " in f" {when} "
+    if edge.rule == "defined_payment_date":
+        payer = _PAYS.search(graph.quote(edge.evidence[2]))
+        return (
+            payer is not None
+            and " ".join(payer["who"].lower().split()) == actor
+            and f" {actor} fails to " in f" {when} "
+        )
+
+    # For a defined default the citation may select several obligations. Require
+    # the act to repeat, or the very sum the party promises to pay to be named.
+    first, ref, *_ = edge.evidence
+    if (
+        first.doc != duty.spans[0].doc
+        or not first.contains(ref)
+        or duty.attrs["kind"] != "obligation"
+    ):
+        return False
+    words = " ".join(text[first.start : ref.start].split())
+    match = _BROKEN_ACT.search(words)
+    if not match or not f" {words[: match.start()].lower()}".endswith(f" {actor} "):
+        return False
+    act = match["act"]
+    source = " ".join(duty.label.lower().split())
+    if edge.attrs["scope"] == "duty":
+        if act.lower() == source:
+            return True
+        if act.lower() in {"make a payment", "make any payment"}:
+            return bool(re.fullmatch(r"make (?:\w+ ){0,3}payments?", source))
+    title = re.fullmatch(r"(?i:pay the) ([A-Z]\w+(?: [A-Z]\w+){1,4})", act)
+    return bool(
+        title and source.startswith("pay ") and f"(the {title[1]})" in graph.quote(duty.spans[0])
+    )
 
 
 def labels(text: str, term: Term, count: int) -> set[str]:
@@ -89,6 +175,9 @@ class Index:
 
     def __init__(self, facts: Facts) -> None:
         self.text = facts.text
+        self.events = Within(
+            (term.start, term.end, term) for term in facts.terms if _EVENT.search(term.term)
+        )
         self.dates = Within(
             (start, end, term)
             for term in facts.terms

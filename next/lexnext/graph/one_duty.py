@@ -400,6 +400,8 @@ def read_named(
                 terms = terms or duty_terms.Index(facts)
                 if terms.due_by(place, end) or terms.invoked(place):
                     continue  # The definition supplies the clause to check.
+                if terms.events.overlapping(*place) and not GIVES_REMEDY.search(said):
+                    continue  # Naming the failure does not itself impose a remedy.
                 omitted = breach_refs.nearby(facts, (start, end), place)
                 if omitted is None:
                     continue
