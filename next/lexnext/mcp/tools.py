@@ -30,6 +30,7 @@ from .contracts import Contract, Place, Shelf
 from .folders import Folders, RefusedError
 from .quotes import check_quotes
 from .show import (
+    LONGEST_QUOTE,
     Item,
     count_unseen,
     cut,
@@ -573,6 +574,11 @@ class Toolbox:
         out = {"kind": e.kind} | c.quote(e.start, e.end)
         if value != out["quote"]:
             out |= lean(value=value)
+        if (rates := e.parts_of("rate")) and isinstance(per := e.attribute("per"), str):
+            out["rate"] = c.quote(rates[0].start, rates[0].end)
+            # Keep the full source positions even for an unreadably long unit.
+            if len(per) <= LONGEST_QUOTE:
+                out["per"] = one_line(per)
         if e.alternatives:
             out["or"] = [plain(c.result.codec.encode(v)) for v in e.alternatives[:3]]
         if e.kind == "term.definition" and (meaning := e.parts_of("meaning")):

@@ -10,6 +10,7 @@ from lexnext import Annotation, Document
 from lexnext.mcp import Folders, RefusedError, Toolbox
 from lexnext.mcp.contracts import Contract
 from lexnext.mcp.quotes import check_quotes
+from lexnext.mcp.show import one_line
 
 from ..readers.word.build import docx, para, run
 
@@ -151,6 +152,55 @@ def test_words_crossed_out_in_an_amount_are_visible_in_facts(tmp_path: Path) -> 
     first, other = Toolbox(Folders([tmp_path])).get_facts(file.name, ["money"])["items"]
     assert first["struck"] == [{"at": [4, 8], "quote": "$500"}]
     assert "struck" not in other
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_the_rate_has_its_own_quote_and_positions(tmp_path: Path, newline: str) -> None:
+    text = (
+        f"Pay £5 per user{newline}per month. Interest is 3% a year. The fee is 75 bps per annum. "
+        "Pay USD [**] per share. The deposit is £500."
+    )
+    file = tmp_path / "fees.txt"
+    file.write_bytes(text.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    page = tools.get_facts(file.name, ["money", "percent"])
+    fee, interest, points, blank, flat = page["items"]
+    assert fee["value"] == {"amount": "5", "currency": "GBP"}
+    assert interest["value"] == "3"
+    assert points["value"] == "0.75"
+    assert "value" not in blank
+    assert flat["quote"] == "£500"
+    assert "per" not in flat
+    assert "rate" not in flat
+    for item, figure, wording, unit in [
+        (fee, "£5", f"£5 per user{newline}per month", "user per month"),
+        (interest, "3%", "3% a year", "year"),
+        (points, "75 bps", "75 bps per annum", "year"),
+        (blank, "USD [**]", "USD [**] per share", "share"),
+    ]:
+        assert item["quote"] == text[slice(*item["at"])] == figure
+        assert item["per"] == unit
+        rate = item["rate"]
+        assert rate["quote"] == one_line(wording)
+        assert text[slice(*rate["at"])] == wording
+        (full,) = tools.check_quotes(file.name, [rate["quote"]])["items"]
+        assert full["found"] is True
+        assert "warning" not in full
+    assert file.read_bytes() == text.encode()
+
+
+@pytest.mark.parametrize("suffix", [".html", ".docx"])
+def test_a_struck_unit_is_visible_in_the_rate(tmp_path: Path, suffix: str) -> None:
+    file = tmp_path / ("fees" + suffix)
+    if suffix == ".html":
+        file.write_bytes(b"<p>Pay $5 per <s>share</s>.</p>")
+    else:
+        file.write_bytes(docx(para(run("Pay $5 per ") + run("share", "<w:strike/>") + run("."))))
+    (item,) = Toolbox(Folders([tmp_path]), locale="en").get_facts(file.name, ["money"])["items"]
+    assert item["quote"] == "$5"
+    assert "struck" not in item
+    assert item["rate"]["quote"] == "$5 per share"
+    assert item["rate"]["struck"] == [{"quote": "share", "at": [11, 16]}]
 
 
 def test_report_when_only_the_first_strikes_are_shown() -> None:

@@ -19,14 +19,22 @@ from calendar import monthrange
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta, timezone
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from functools import partial
 from typing import Final, Literal
 
 from lexnext.core.values import DurationValue
 
 from .calendars import BusinessCalendar, get_calendar
-from .compute import DueDate, add_months, check_roll, count_from, roll_date, unknown_years
+from .compute import (
+    DueDate,
+    add_months,
+    check_roll,
+    count_from,
+    count_limit,
+    roll_date,
+    unknown_years,
+)
 from .contract import (
     ContractTime,
     DefinedDate,
@@ -42,6 +50,7 @@ from .gaps import shorten
 from .lookup import Definitions, GivenEvents, dates_starting, periods_at
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, alternative_end, scan
+from .stated_time import read_clock
 from .term import TermRule, choose_terms, find_terms, term_named
 from .windows import Window, before_period_end, before_roll, event_window, shift_days, whole_months
 
@@ -95,13 +104,16 @@ class TimelineEntry:
 # Matched in order against the text of ``missing``.
 _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("need a datetime", "event_time"),
+    ("time of day", "event_time"),
     ("event time does not exist", "event_time"),
     ("does not name the event", "event_unnamed"),
     ("window", "window"),
     ("several events", "choice"),
     ("alternative end", "choice"),
+    ("alternative lengths", "choice"),
     ("more than once", "conflict"),
     ("more than one end", "conflict"),
+    ("check both limits", "conflict"),
     ("ends before it begins", "conflict"),
     ("is blank", "blank"),
     ("is incomplete", "blank"),
@@ -119,6 +131,7 @@ _MEANING: Final[dict[tuple[str, str], Meaning]] = {
     ("after", "range"): "latest",
     ("before", "range"): "latest",
     ("by", "max"): "latest",
+    ("by", "min"): "earliest",
 }
 _LEAD: Final = re.compile(
     r"(?:(?:the|such)\s+)?(?:(?:expir(?:ation|y)|end|close|completion|lapse)\s+of\s+)?(?:(?:the|a|such)\s+)?(?:(?:date|day)\s+(?:that|which)\s+is\s+)?(?:period\s+of\s+)?(?:the\s+)?",
@@ -491,7 +504,16 @@ class _Resolver:
         if link.relation == "notice":
             meaning = "earliest"
         end = max(quantity.end, link.trigger[1]) if link.trigger else quantity.end
-        blank = TimelineEntry(quantity.start, end, trigger, meaning, None)
+        blank = TimelineEntry(quantity.limit_start, end, trigger, meaning, None)
+        if link.rule == "alternative-periods":
+            return [replace(blank, missing="the text gives alternative lengths for the period")]
+        if quantity.unresolved_from is not None:
+            return [
+                replace(
+                    blank,
+                    missing="check both limits of the period before counting the days",
+                )
+            ]
         if link.rule == "alternative-end":
             return [replace(blank, missing=_ALTERNATIVE_END)]
         if quantity.mixed:
@@ -568,14 +590,13 @@ class _Resolver:
             roll, quoted = "next", (f'the contract asks for the "{" ".join(upward[0].split())}"',)
         calendar, doubts = self._calendar(quantity.term, needed=length.business or roll is not None)
         doubts = (*_quantity_notes(quantity), *doubts)
-        notes: tuple[str, ...] = ()
         if upward and calendar is None:
             doubts = (*doubts, _ONLY_WEEKENDS)
-        if quantity.clear and (link.relation, meaning) in _GAPS and quantity.count is not None:
-            length = replace(length, count=quantity.count + 1)
-            notes = (*notes, "clear days leave out both end days, so one day is added")
+        bounds = _limits(quantity, length, (link.relation, meaning) in _GAPS)
+        if isinstance(bounds, str):
+            return [replace(blank, missing=bounds)]
+        length, low, notes = bounds
         ends = _ENDS_PERIOD.search(head)
-        low = duration(quantity, quantity.low) if quantity.low is not None else None
         if window:
             if ends:
                 window = before_period_end(window, ends["unit"].lower())
@@ -587,6 +608,8 @@ class _Resolver:
                 calendar=calendar,
                 roll=roll,
                 low=low,
+                adjacent=_month_boundary(quantity, low=False),
+                low_adjacent=_month_boundary(quantity, low=True),
             )
         assert link.trigger is not None  # noqa: S101  # checked by period()
         days, reason = self.event_dates(*link.trigger, window, depth)
@@ -609,7 +632,7 @@ class _Resolver:
                 other = None
                 if low:
                     # "60 to 30 days before": the longer period gives the earlier day.
-                    other = self._count(day.date, low, item, calendar, None)
+                    other = self._count(day.date, low, item, calendar, None, low=True)
                     if _instant(other.date) > _instant(due.date):
                         due, other = other, due
             except (ValueError, OverflowError) as error:
@@ -676,15 +699,18 @@ class _Resolver:
         item: PeriodItem,
         calendar: BusinessCalendar | None,
         roll: Roll | None,
+        *,
+        low: bool = False,
     ) -> DueDate:
         assert item.link is not None  # noqa: S101  # callers have checked
-        return count_from(
+        return count_limit(
             day,
             length,
             "before" if item.link.relation == "before" else "after",
             calendar=calendar,
             roll=roll,
             include_event_day=item.link.inclusive,
+            adjacent=_month_boundary(item.quantity, low=low),
         )
 
     def _calendar(
@@ -705,18 +731,47 @@ class _Resolver:
             notes = (*notes, f'"{term} day" is not defined, so "{rule.term}" is used')
         return rule.calendar(), notes
 
+    def _at_time(self, start: int, end: int, clock: tuple[int, int]) -> _Days:
+        """Resolve a fixed date and clock together, never dropping a zone."""
+        stated = [d for d in dates_starting(self.found.dates, start, end) if d.end <= end]
+        if len(stated) != 1:
+            return [], _UNKNOWN
+        mention = stated[0]
+        if max(mention.end, clock[1]) < end:
+            return [], _UNKNOWN
+        day = plain_date(mention.value) if mention.value else None
+        if day is None:
+            return [], "the date is incomplete"
+        when = read_clock(self.text[slice(*clock)])
+        if when is None:
+            return [], "check the time of day and its time zone"
+        doubts = _other_reading(mention, self.text)
+        if when.tzinfo is None:
+            doubts = (*doubts, "the time of day has no time zone")
+        return [_Day(datetime.combine(day, when), doubts=doubts)], None
+
     def cue(self, item: CueItem, window: tuple[date, date] | None) -> list[TimelineEntry]:
         if item.link.limit == "prompt" or item.link.trigger is None:
             return []
         trigger = " ".join(self.text[slice(*item.link.trigger)].split())
-        blank = TimelineEntry(item.start, item.link.trigger[1], trigger, "latest", None)
+        meaning = _MEANING.get((item.link.relation, item.link.limit), "on")
+        blank = TimelineEntry(item.start, item.link.trigger[1], trigger, meaning, None)
+        if item.link.rule == "alternative-date":
+            return [replace(blank, missing="the contract gives an alternative end date")]
         roll, quoted = self._roll_for((item.start, item.end), item.link)
         calendar, notes = self._calendar(None, needed=roll is not None)
         if window:
             window = before_roll(window, roll, calendar)
             if item.link.rule == "before-date":
                 window = shift_days(window, 1)
-        days, reason = self.event_dates(*item.link.trigger, window)
+        if item.link.clock:
+            if item.link.rule == "before-date":
+                return [
+                    replace(blank, missing="the limit is strictly before the stated time of day")
+                ]
+            days, reason = self._at_time(*item.link.trigger, item.link.clock)
+        else:
+            days, reason = self.event_dates(*item.link.trigger, window)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
         used = calendar or get_calendar("WEEKENDS")
@@ -735,6 +790,8 @@ class _Resolver:
                 else:
                     try:
                         moved = roll_date(due, roll, used)
+                        if item.link.clock and isinstance(due, datetime):
+                            moved = datetime.combine(moved, due.timetz())
                     except (ValueError, OverflowError) as error:
                         entries.append(replace(blank, missing=str(error)))
                         continue
@@ -743,7 +800,8 @@ class _Resolver:
                     )
                     steps, due = (*steps, step, *quoted), moved
                     unsure = (*unsure, *notes, *unknown_years(used, due))
-            steps = (*steps, f"due by {due.isoformat()}")
+            when = {"latest": "due by", "earliest": "not before", "on": "due on"}[meaning]
+            steps = (*steps, f"{when} {due.isoformat()}")
             entries.append(
                 replace(blank, due=DueDate(due, steps, _unique(*unsure, *extra), _unique(*unsure)))
             )
@@ -778,6 +836,51 @@ def _is_start(term: str) -> bool:
 
 # Periods that must lie fully between two events, by relation and meaning.
 _GAPS: Final = frozenset([("before", "latest"), ("before", "on"), ("after", "earliest")])
+
+
+def _month_boundary(quantity: Quantity, *, low: bool) -> int:
+    """Move to the adjacent day only after counting a whole number of months."""
+    if quantity.unit not in ("month", "quarter", "year"):
+        return 0
+    if low or (quantity.low is None and quantity.lower_open):
+        return int(quantity.lower_open)
+    return -int(quantity.upper_open)
+
+
+def _limits(
+    quantity: Quantity, length: DurationValue, gap: bool
+) -> tuple[DurationValue, DurationValue | None, tuple[str, ...]] | str:
+    """Move strict limits inward by a day and count both endpoints of a clear-day window."""
+    low = duration(quantity, quantity.low) if quantity.low is not None else None
+    strict = quantity.lower_open or quantity.upper_open
+    clear = quantity.clear and (gap or low is not None or strict)
+    if not clear and not strict:
+        return length, low, ()
+    if length.unit in ("month", "quarter", "year"):
+        if (low and length.count == low.count) or (not length.count and quantity.upper_open):
+            return "check both limits of the period, which leave no whole day"
+        return length, low, ()
+    if length.unit not in ("day", "week"):
+        return "the strict limit cannot be expressed in whole days"
+    notes = []
+    if clear:
+        notes.append("clear days leave out both end days, so one day is added")
+    if strict:
+        notes.append("a strict bound excludes the day at the stated distance")
+    factor = 7 if length.unit == "week" else 1
+    with localcontext() as context:
+        context.prec = max(context.prec, quantity.end - quantity.start + 4)
+        high = length.count * factor + int(clear) - int(quantity.upper_open)
+        if low:
+            low = replace(
+                low, unit="day", count=low.count * factor + int(clear) + int(quantity.lower_open)
+            )
+        elif quantity.lower_open:
+            high += 1
+        if high < 0 or (low and high < low.count):
+            return "check both limits of the period, which leave no whole day"
+        length = replace(length, unit="day", count=high)
+    return length, low, tuple(notes)
 
 
 def _day_before(day: _Day) -> _Day:

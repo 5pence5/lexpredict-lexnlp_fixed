@@ -156,6 +156,28 @@ def count_from(
     Raises:
         ValueError: For part of a day or month, or for hours without a time.
     """
+    return count_limit(
+        event,
+        period,
+        direction,
+        calendar=calendar,
+        roll=roll,
+        include_event_day=include_event_day,
+        adjacent=0,
+    )
+
+
+def count_limit(
+    event: date,
+    period: DurationValue,
+    direction: Direction,
+    *,
+    calendar: BusinessCalendar | None,
+    roll: Roll | None,
+    include_event_day: bool,
+    adjacent: int,
+) -> DueDate:
+    """Count a period and move off an excluded month boundary before rolling."""
     if direction not in ("after", "before"):
         raise ValueError(f"unknown counting direction {direction!r}")
     check_roll(roll)
@@ -187,15 +209,16 @@ def count_from(
             if include_event_day and count:
                 result -= timedelta(days=sign)
         else:
-            days = count * (7 if unit == "week" else 1)
-            if include_event_day and count:
-                days -= 1
+            days = count * (7 if unit == "week" else 1) - int(include_event_day and count > 0)
             result = event + timedelta(days=sign * days)
         steps.append(
             f"{'add' if sign > 0 else 'subtract'} {count} {unit}{'s' if count != 1 else ''}"
         )
         if include_event_day and count:
             steps.append("the event's own day counts as day one")
+        if adjacent:
+            result += timedelta(days=sign * adjacent)
+            steps.append(f"the endpoint is excluded, so use {result.isoformat()}")
     if not include_event_day:
         assumptions.append("the day of the event is not counted")
     if roll is not None and not used.is_business_day(result):

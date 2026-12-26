@@ -142,6 +142,9 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
     ) -> Item:
         """List facts of given kinds, each with its value, exact quote, position and clause.
 
+        For a price or percentage given as a rate, "per" names the unit and "rate" quotes
+        the figure with that unit. Check the rate before treating a price as a total.
+
         finding.drafting lists drafting problems, such as broken cross-references, undefined
         terms and blanks. For duties find_duties says more, for dates work_out_deadlines.
         """
@@ -328,8 +331,9 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         Do this before giving an answer that quotes. When one is not found, "closest" shows the
         nearest passage. "in pieces" means that the words around "..." come from different places:
         do not present them as one sentence. "left_out" previews the words between. If a warning
-        includes context_at, read that range with read_clause before quoting. A quote that is
-        found can still fail to support what you say.
+        includes context_at, read that range with read_clause before quoting. Include the sign
+        and unit of each figure. For a rate, use the full "rate.quote" from get_facts.
+        A quote that is found can still fail to support what you say.
         """
         return tools.check_quotes(contract, quotes)
 
