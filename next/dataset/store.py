@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
-from . import quick, records, texts
+from . import quick, records, review, texts
 
 HERE = Path(__file__).parent
 TEXTS, LABELS, DRAFTS, REVIEWS = (
@@ -61,9 +62,9 @@ KEPT = (
 GUIDE = "1.7"
 
 
-def write(name: str, source: dict[str, Any], layers: dict[str, Any]) -> None:
-    """Write a label file for records that only AI has seen."""
-    data = {
+def prepare(name: str, source: dict[str, Any], layers: dict[str, Any]) -> dict[str, Any]:
+    """Build an unreviewed label file in memory so failed imports cannot erase checks."""
+    return {
         "format": records.FORMAT,
         "id": name,
         "language": "en",
@@ -75,12 +76,23 @@ def write(name: str, source: dict[str, Any], layers: dict[str, Any]) -> None:
         "review": None,
         **layers,
     }
-    save(data)
+
+
+def write(name: str, source: dict[str, Any], layers: dict[str, Any]) -> None:
+    """Write a label file for records that only AI has seen."""
+    save(prepare(name, source, layers))
 
 
 def save(data: dict[str, Any]) -> None:
     LABELS.mkdir(exist_ok=True)
-    (LABELS / f"{data['id']}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    path = LABELS / f"{data['id']}.json"
+    content = (json.dumps(data, ensure_ascii=False, indent=1) + "\n").encode()
+    if path.exists() and path.read_bytes() == content:
+        return
+    with NamedTemporaryFile(dir=LABELS, delete_on_close=False) as draft:
+        draft.write(content)
+        draft.close()
+        Path(draft.name).replace(path)
 
 
 def disputes(name: str) -> dict[str, Any]:
@@ -89,12 +101,34 @@ def disputes(name: str) -> dict[str, Any]:
     return json.loads(path.read_text()) if path.exists() else {"not_shown": [], "disputed": {}}
 
 
+def submissions() -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+    """Read each submission once and identify a bad file before any labels are saved."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    pages = []
+    for path in sorted(REVIEWS.glob("*.json")):
+        try:
+            given = json.loads(path.read_text())
+            if path.name.startswith("quick."):
+                pages.append(given)
+                parts = quick.split(given)
+            else:
+                review.validate(given)
+                if given.get("id") != path.name.split(".")[0]:
+                    raise ValueError("the contract id does not match the file name")
+                parts = [given]
+            for part in parts:
+                groups.setdefault(part["id"], []).append(part)
+        except ValueError as error:
+            raise ValueError(f"{path.name}: {error}") from error
+    for group in groups.values():
+        group.sort(key=lambda submission: submission["on"])
+    return groups, pages
+
+
 def quick_reviews() -> list[dict[str, Any]]:
-    return [json.loads(path.read_text()) for path in sorted(REVIEWS.glob("quick.*.json"))]
+    return submissions()[1]
 
 
 def reviews(name: str) -> list[dict[str, Any]]:
     """People's answers for one contract, oldest first."""
-    found = [json.loads(path.read_text()) for path in sorted(REVIEWS.glob(f"{name}.*.json"))]
-    found += [one for given in quick_reviews() for one in quick.split(given) if one["id"] == name]
-    return sorted(found, key=lambda r: r.get("on", ""))
+    return submissions()[0].get(name, [])
