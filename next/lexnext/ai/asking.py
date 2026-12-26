@@ -614,6 +614,9 @@ class Asker:
         good, problems, notes = [], [], []
         by_name = session.guidance.place
         for item in prompts.read_pointed(text):
+            if by_name and any(n < 1 or n > len(pieces) for n in item.pieces):
+                problems.append(Problem("no_such_piece"))
+                continue
             if says_absent(item.said) and not any(
                 says_absent(session.checker.view.text[pieces[n - 1].start : pieces[n - 1].end])
                 for n in item.pieces
@@ -1511,16 +1514,20 @@ def _says_all(text: str, statement: Verified[Statement]) -> bool:
 def _placed(session: _Session, item: Pointed, pieces: Sequence[Span]) -> tuple[Pointed, str]:
     """Let the outline name the clauses that the model pointed at, if they have numbers."""
     text = session.checker.view.text
-    numbers = [n for n in item.pieces if 1 <= n <= len(pieces)]
-    name = session.places.name([pieces[n - 1] for n in numbers])
+    numbers = set(item.pieces)
+    name = session.places.name([pieces[n - 1] for n in item.pieces])
     if name is None:
         return item, ""
-    for number in tuple(numbers):
+    for number in item.pieces:
         # A number that stands on a line of its own is no quote without what follows it.
-        words = text[pieces[number - 1].start : pieces[number - 1].end]
-        if len(words.split()) < _FEWEST_WORDS and number < len(pieces):
-            numbers.append(number + 1)
-    return replace(item, pieces=tuple(sorted(set(numbers))), said=f"{name}."), name
+        piece = pieces[number - 1]
+        if (
+            number < len(pieces)
+            and len(text[piece.start : piece.end].split()) < _FEWEST_WORDS
+            and session.places.continues(piece, pieces[number])
+        ):
+            numbers.add(number + 1)
+    return replace(item, pieces=tuple(sorted(numbers)), said=f"{name}."), name
 
 
 def _with_heading(text: str, span: Span) -> str:

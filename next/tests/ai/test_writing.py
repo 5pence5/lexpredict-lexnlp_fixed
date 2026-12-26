@@ -110,6 +110,41 @@ def test_the_number_of_a_piece_never_passes_for_a_clause() -> None:
     assert (answer.status, answer.text) == ("answered", "Clause 3 (Insurance).")
 
 
+def test_a_clause_name_does_not_excuse_an_invalid_citation() -> None:
+    def mixed(request: Request) -> Said:
+        reply = points(("Clause 3", "3. Insurance"))(request)
+        assert isinstance(reply, dict)
+        reply["statements"][0]["pieces"].append(98765)
+        return reply
+
+    answer = ask(LEASE, "Which clause covers insurance?", model=Fake(mixed), correct=0, hints=None)
+    assert answer.status == "withheld"
+    assert "no_such_piece" in [issue.code for issue in answer.issues]
+
+
+def test_a_short_clause_does_not_take_the_quote_of_the_next_clause() -> None:
+    text = "1. Rent\n\n2. Insurance\n\n3. Costs\nThe Tenant pays the fees in full."
+    model = Fake(points(("Clause 2", "2. Insurance")))
+    answer = ask(text, "Which clause covers insurance?", model=model, hints=None)
+    assert answer.text == "Clause 2."
+    assert [q.text for q in answer.quotes] == ["2. Insurance"]
+
+
+def test_a_number_on_its_own_keeps_the_following_sentence_of_its_clause() -> None:
+    model = Fake(points(("Clause 1", "1.")))
+    answer = ask(LEASE, "Which clause covers rent?", model=model, hints=None)
+    assert answer.text == "Clause 1 (Rent)."
+    assert [q.text for q in answer.quotes] == ["1.", "Rent\nThe Tenant pays the rent each month."]
+
+
+def test_a_number_on_its_own_does_not_pull_in_a_distant_sentence() -> None:
+    text = "1. Rent\nThe Tenant pays rent. It is due monthly."
+    places = Places(text)
+    number = Span(0, 2)
+    assert places.continues(number, Span(3, text.index(" It")))
+    assert not places.continues(number, Span(text.index("It"), len(text)))
+
+
 def test_a_sentence_the_writer_did_not_use_needs_its_own_check() -> None:
     first = points(("Pets are banned.", BAN), ("Signs are banned.", SIGNS))
     model = Fake(first, writes=points((BAN, BAN)))
