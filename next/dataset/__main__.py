@@ -74,7 +74,15 @@ def diff(args: argparse.Namespace) -> int:
 
 def finish(_args: argparse.Namespace) -> int:
     """Turn every settled draft into a label file, noting which pass found each record."""
-    for name, source in texts.sources().items():
+    sources = texts.sources()
+    try:
+        groups, pages = store.submissions()
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    if unknown := groups.keys() - sources.keys():
+        raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
+    pending = {}
+    for name, source in sources.items():
         out, first, second = (_built(name, side) for side in ("final", "a", "b"))
         asked = store.disputes(name)
         found = [
@@ -88,13 +96,23 @@ def finish(_args: argparse.Namespace) -> int:
                 record["found_by"] = "".join(sides) or "settling"
                 if question := asked["disputed"].get(record["id"]):
                     record["disputed"] = " Should be: ".join(question.values())
-        store.write(name, source, out)
-        for left in review.apply(data := store.labels(name), store.reviews(name)):
-            if data["review"]:
-                print(f"{name}: {left}")
+        data = store.prepare(name, source, out)
+        try:
+            left = review.apply(data, groups.get(name, []))
+        except ValueError as error:
+            raise SystemExit(f"{name}: {error}") from error
+        if name in groups:
+            for problem in left:
+                print(f"{name}: {problem}")
+        if problems := records.check(data, store.text(name)):
+            raise SystemExit(f"{name}: " + "\n".join(problems))
+        pending[name] = data
+    if pages:
+        current = {name: review.fingerprints(pending[name]) for name in groups}
+        print(quick.tally(pages, current=current))
+    # Do not replace any previous label file until all drafts and reviews pass.
+    for data in pending.values():
         store.save(data)
-    if given := store.quick_reviews():
-        print(quick.tally(given))
     return check(_args)
 
 

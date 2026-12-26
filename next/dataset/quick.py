@@ -229,9 +229,17 @@ def split(answers: Mapping[str, Any]) -> list[dict[str, Any]]:
     return list(out.values())
 
 
-def tally(answers: Iterable[Mapping[str, Any]]) -> str:
-    """How the labels did. Only the random ones speak for the whole set."""
-    count = Counter((a["picked"], a["right"]) for given in answers for a in given["quick"])
+def tally(answers: Iterable[Mapping[str, Any]], *, current: Mapping[str, Mapping[str, str]] | None = None) -> str:
+    """Count each person's verdict once, excluding superseded labels when rebuilding."""
+    seen = set()
+    for given in answers:
+        for submission in split(given):
+            name = submission["id"]
+            for a in submission["answers"]:
+                if current is not None and current.get(name, {}).get(a["record"]) != a["print"]:
+                    continue
+                seen.add((submission["by"].strip(), name, a["record"], a["print"], a["picked"], a["right"]))
+    count = Counter((picked, verdict) for *_, picked, verdict in seen)
     lines = []
     for picked, name in (("random", "Picked at random"), ("doubtful", "Most doubtful")):
         right, wrong, unsure = (count[picked, verdict] for verdict in (True, False, None))
