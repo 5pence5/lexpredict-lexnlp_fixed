@@ -72,18 +72,29 @@ _SMALLEST: Final = 4
 _PAPER: Final = frozenset({"", "auto", "ffffff"})
 
 
-def _has_unseen_text(body: ET.Element) -> bool:
+def _has_unseen_text(body: ET.Element, revisions: Revisions) -> bool:
     """Return whether a run is white on white paper, or tiny. Such text may be there for programs.
 
     Only what a run itself says is looked at. White text in a table, or under a shade or
     highlight, is usually a heading on a dark ground, so it is left alone.
     """
+    gone = {
+        "original": {"w_ins", "w_moveTo"},
+        "final": {"w_del", "w_moveFrom"},
+        "all": set(),
+    }[revisions]
     todo = [(body, False)]
     while todo:
         parent, dark = todo.pop()
         for element in parent:
+            if element.tag in gone:
+                continue
             if element.tag != "w_r":
                 looks = element.find("w_pPr") if element.tag == "w_p" else None
+                if looks is not None and revisions == "original":
+                    old = looks.find("w_pPrChange/w_pPr")
+                    if old is not None:
+                        looks = old
                 shaded = element.tag in {"w_tbl", "w_txbxContent"} or _is_shaded(looks)
                 todo.append((element, dark or shaded))
                 continue
@@ -91,12 +102,20 @@ def _has_unseen_text(body: ET.Element) -> bool:
             if look is None:
                 todo.append((element, dark))
                 continue
+            if revisions == "original":
+                old = look.find("w_rPrChange/w_rPr")
+                if old is not None:
+                    look = old
+            if is_on(look.find("w_vanish")):
+                continue
             size = int_child(look, "w_sz")
             color = look.find("w_color")
             white = color is not None and color.get("w_val", "").lower() == "ffffff"
             pale = white and not dark and not _is_shaded(look)
             tiny = size is not None and 0 < size <= _SMALLEST
-            if (pale or tiny) and any((t.text or "").strip() for t in element.iter("w_t")):
+            if (pale or tiny) and any(
+                (t.text or "").strip() for t in element if t.tag in {"w_t", "w_delText"}
+            ):
                 return True
     return False
 
@@ -205,6 +224,11 @@ class _Reader:
             self._report("word.missing_part")
             return None
 
+    def _stories(self, name: str, root: ET.Element) -> StoryReader:
+        return StoryReader(
+            name, root, self._styles, self._report, original=self._revisions == "original"
+        )
+
     def read(self) -> Document:
         """Read every story in turn."""
         main = self._package.main
@@ -212,9 +236,9 @@ class _Reader:
         body = root.find("w_body")
         if body is None:
             raise WordReadError("word.no_document", "the file holds no Word document")
-        if _has_unseen_text(body):
+        if _has_unseen_text(body, self._revisions):
             self._report("word.unseen_text")
-        stories = StoryReader(main, root, self._styles, self._report)
+        stories = self._stories(main, root)
         items = stories.blocks(body)
         out = self._out
         if self._revisions != "original":
@@ -262,7 +286,7 @@ class _Reader:
         part = self._xml(name)
         if part is None:
             return
-        stories = StoryReader(name, part, self._styles, self._report)
+        stories = self._stories(name, part)
         notes = {note.get("w_id", ""): note for note in part.findall("w_" + kind)}
         rules = [NoteRules.read(kind, section, settings) for section in (*sections, None)]
         if any(rule.restart == "eachPage" for rule in rules):
@@ -332,7 +356,7 @@ class _Reader:
                 part = self._xml(link.target)
                 if part is None:
                     continue
-                stories = StoryReader(link.target, part, self._styles, self._report)
+                stories = self._stories(link.target, part)
                 shown = self._view.lay_out(stories.blocks(part), counters)
                 if key not in printed:
                     text = printed_text(shown).strip()
@@ -349,7 +373,7 @@ class _Reader:
         part = self._xml(name) if name is not None else None
         if name is None or part is None:
             return
-        stories = StoryReader(name, part, self._styles, self._report)
+        stories = self._stories(name, part)
         by_paragraph: dict[str, str] = {}
         for comment in part.findall("w_comment"):
             for paragraph in comment.iter("w_p"):

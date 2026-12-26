@@ -965,6 +965,7 @@ class Assembler:
                 self._change(change, self.position, self.position, "\n", part="paragraph")
         elif kind == "hidden" and isinstance(value, str):
             self.annotations.append(Annotation("hidden", self.position, self.position, value))
+            self._removed(value, mark.changes)
         elif kind == "note" and isinstance(value, tuple):
             self.calls.append(
                 NoteCall(
@@ -1076,7 +1077,8 @@ def _visible(line: Line) -> list[Text | Mark]:
     out: list[Text | Mark] = []
     for (kind, _), group in groupby(line.items, _unseen):
         if kind == "hidden":
-            out.append(Mark("hidden", "".join(i.text for i in group if isinstance(i, Text))))
+            hidden = [i for i in group if isinstance(i, Text)]
+            out.append(Mark("hidden", "".join(i.text for i in hidden), hidden[0].changes))
             continue
         if kind == "removed":
             texts = [i.value for i in group if isinstance(i, Mark) and isinstance(i.value, Text)]
@@ -1098,7 +1100,7 @@ def _visible(line: Line) -> list[Text | Mark]:
 def _unseen(item: Text | Mark) -> tuple[str, object]:
     """Group neighbours that become one annotation."""
     if isinstance(item, Text):
-        return ("hidden" if item.look.hidden else "", None)
+        return ("hidden", item.changes) if item.look.hidden else ("", None)
     if item.kind == "removed" and isinstance(item.value, Text):
         return ("removed", item.value.changes)
     return ("", None)
