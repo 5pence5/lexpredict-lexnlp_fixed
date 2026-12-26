@@ -21,7 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms, payment_questions, price_lists
+from . import breach_refs, duty_terms, indemnities, payment_questions, price_lists
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -1162,6 +1162,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     remedy = graph.node(edge.target)
     clause = _clause_label(graph, remedy.id)
     caps = graph.into(remedy.id, "limits")
+    indemnity = indemnities.evidence(graph, edge, remedy)
     return Consequence(
         duty=remedy.id,
         scope=str(edge.attrs["scope"]),
@@ -1174,9 +1175,9 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         quote=_quote(graph, remedy.spans[0], clause),
         why=tuple(
             _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
-            for s in edge.evidence
+            for s in indemnity or edge.evidence
         ),
-        rule=NAMES_DUTY if duty_terms.names_duty(graph, edge, remedy) else edge.rule,
+        rule=NAMES_DUTY if indemnity or duty_terms.names_duty(graph, edge, remedy) else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
     )

@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any, Final
 
-from . import breach_refs, breach_reports, duty_terms, late_payments
+from . import breach_refs, breach_reports, duty_terms, indemnities, late_payments
 from .facts import Facts, Range
 from .who import UNKNOWN, Parties, Who
 from .words import PAYS
@@ -620,7 +620,9 @@ class _Reader:
             for match in _BREACH.finditer(said) if MAY_BREACH.search(lower) else ():
                 if "default" in match[0].lower() and _CRITERIA.match(said, match.end()):
                     continue  # "is in default if" introduces the actual failure.
-                if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]):
+                if _NOT_ONE.search(said[max(0, match.start() - 70) : match.start()]) or (
+                    "indemnif" in lower and indemnities.local(match)
+                ):
                     continue
                 report = breach_reports.read(match, self.parties)
                 if report and not report.breaker:
