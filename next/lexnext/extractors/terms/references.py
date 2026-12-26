@@ -214,7 +214,8 @@ class Resolver:
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
         self.amends = _amends(outline.text)
-        # What a number means to one clause does not change from line to line.
+        # Share untitled lookups in one clause. A title can distinguish two clauses
+        # with the same number, even in consecutive citations in the same sentence.
         self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
@@ -338,6 +339,8 @@ class Resolver:
             if found:
                 if len(found) > 1:
                     found = self._titled(found, title) or self._full(found)
+                if len(found) > 1 and marks:
+                    found = self._with_item(found, marks, title) or found
                 pick, sure = self._choose(found, keyword, at)
                 result = self._descend(pick, marks)
                 if result.status == "resolved" and result.clauses[0].id in self.hollow:
@@ -382,15 +385,34 @@ class Resolver:
         return None
 
     def _titled(self, found: list[Clause], title: str) -> list[Clause]:
+        if not title:
+            return []
+        # "Delivery Terms" and "Payment Terms" both share a word with the citation.
+        # Prefer the words printed in full, before trying a shortened title.
+        key = _key(title)
+        words = {c.id: self.outline.text[slice(*c.heading)] for c in found if c.heading}
+        exact = [c for c in found if c.id in words and _key(words[c.id]) == key]
+        if exact:
+            return exact
         want = _words(title)
-        text = self.outline.text
-        return [c for c in found if want and c.heading and want & _words(text[slice(*c.heading)])]
+        return [c for c in found if want and c.id in words and want & _words(words[c.id])]
+
+    def _with_item(self, found: list[Clause], marks: Sequence[str], title: str) -> list[Clause]:
+        """Prefer a clause that contains the cited item, including its own title."""
+        choices = [
+            (base, result.clauses[0])
+            for base in found
+            if (result := self._descend([base], marks)).status == "resolved"
+        ]
+        named = {c.id for c in self._titled([item for _, item in choices], title)}
+        return [base for base, item in choices if not named or item.id in named]
 
     def _full(self, found: list[Clause]) -> list[Clause]:
         """Leave out the lines of a list of titles when a clause with that number has a text."""
         kids = self.outline.children
         full = [c for c in found if kids.get(c.id) or c.end - c.start > 200]
-        rest = [c for c in found if c not in full]
+        ids = {c.id for c in full}
+        rest = [c for c in found if c.id not in ids]
         alike = {c.kind for c in full} == {c.kind for c in rest} and all(c.heading for c in rest)
         return full if alike else found
 
@@ -575,6 +597,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
     outline = resolver.outline
     here = outline.at(at)
     box = outline.container(here)
+    title = outline.text[slice(*item.title)] if item.title else ""
     if mention.keyword in ATTACHMENTS:
         if mention.container is not None and mention.container.keyword in ATTACHMENTS:
             outer = _outer(resolver, mention.container, at)
@@ -592,7 +615,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         outer = _outer(resolver, mention.container, at)
         if not outer.clauses and mention.container.this and box is None:
             # The document is itself "this Schedule", and has no title that says so.
-            return resolver.numbered(mention.keyword, item.label, at, None)
+            return resolver.numbered(mention.keyword, item.label, at, None, title=title)
         if not outer.clauses:
             return Resolution(
                 outer.status if outer.status in {"listed", "missing"} else "missing",
@@ -615,7 +638,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
                     c for c in resolver._below(base) if num and c.number == num and not c.marks
                 ]
                 return resolver._descend(inside[:1], marks) if inside else Resolution("missing", [])
-            return resolver.numbered(mention.keyword, item.label, at, owner, only=True)
+            return resolver.numbered(mention.keyword, item.label, at, owner, only=True, title=title)
         num = number(head)
         inside = [
             c
@@ -626,7 +649,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
             return resolver._descend(inside[:1], marks)
         if head.isdigit() and (own := resolver.bracket_in(base, head)):
             return resolver._descend([own], marks)  # "Article 9, paragraph 5", printed "(5)"
-        return resolver.numbered(mention.keyword, item.label, at, box)
+        return resolver.numbered(mention.keyword, item.label, at, box, title=title)
     if mention.keyword == "part":
         return resolver.part(item.label, box)
     if mention.keyword == "paragraph" and item.label.isdigit() and not mention.main:
@@ -634,7 +657,6 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         if article and (own := resolver.bracket_in(article, item.label)):
             return Resolution("resolved", [own], 0.9)  # treaties: "paragraphs 1 and 2"
     main = mention.main and box is not None and not _is_form(outline, box)
-    title = outline.text[slice(*item.title)] if item.title else ""
     return resolver.numbered(mention.keyword, item.label, at, box, main=main, title=title)
 
 
@@ -899,7 +921,7 @@ def _fill(
     if scope == "external":
         result = Resolution("external", [])
     else:
-        plain = mention.container is None and item.label[:1] != "("
+        plain = mention.container is None and item.title is None and item.label[:1] != "("
         at = (mention.keyword, item.label, blank.clause, mention.main)
         found = resolver.known.get(at) if plain else None
         result = found or _resolve(resolver, mention, item, mention.start)

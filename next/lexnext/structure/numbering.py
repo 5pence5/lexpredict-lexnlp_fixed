@@ -733,7 +733,7 @@ class _Builder:
             and not mark.weak
             and runs
             and _is_title_like(self.text, mark.end)
-            and (len(n) > 1 or mark.loud or mark.text.endswith("."))
+            and (len(n) > 1 or mark.loud or mark.text.endswith(".") or mark.word)
         ):
             twin = next((x for x in reversed(runs) if x.number == n), None)
             if twin is not None and mark.start - twin.mark.start < 8000:
