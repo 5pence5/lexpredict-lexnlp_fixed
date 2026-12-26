@@ -76,6 +76,14 @@ The one outside check is CUAD, whose labels were made by people under lawyers' s
 
 **In a few minutes:** `python -m next.dataset quick page.html` makes a page for a phone. It shows 20 of the most doubtful labels, then 20 picked at random, each in plain words beside the contract's text. Only the random ones say how good the rest of the set is, and 20 gives a rough idea at best. Add `--first next/dataset/quick.txt` to start with labels whose answer settles many others like them. Save the answers as `reviews/quick.<name>.json` and run `finish`.
 
+To keep the test contracts out of a review, use `--split dev`. The following command shows only the named development questions. Leave out `--random 0` to include a random sample from the same split.
+
+```bash
+python -m next.dataset quick page.html --split dev --first next/dataset/quick.txt --random 0
+```
+
+Quick checks resume on the same page when browser storage is available. Save your answers before replacing the page. A changed question or label starts a fresh check.
+
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
 A contract becomes `ai+human` only when named people have marked every record right and one of them has confirmed reading it all with nothing missed. If a record changes afterwards, it needs checking again. `OPEN_QUESTIONS.md` lists the labels most worth a lawyer's time.

@@ -98,18 +98,57 @@ def finish(_args: argparse.Namespace) -> int:
     return check(_args)
 
 
+def _contract(name: str) -> tuple[dict, str]:
+    data, text = store.labels(name), store.text(name)
+    if data.get("id") != name or data.get("sha256") != records.digest(text):
+        raise SystemExit(f"The labels do not match the current text of {name}.")
+    return data, text
+
+
 def review_page(args: argparse.Namespace) -> int:
-    args.out.write_text(review.page(store.labels(args.id), store.text(args.id)))
+    args.out.write_text(review.page(*_contract(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
     return 0
 
 
+def _questions(path: Path, files: dict[str, tuple[dict, str]], known: set[str]) -> dict[tuple[str, str], str]:
+    """Keep named questions for the selected contracts. Report stale labels."""
+    first = {}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        words = line.split(maxsplit=2)
+        if len(words) < 2:
+            raise SystemExit(f"{path}:{number}: expected a contract and a label")
+        name, label, *question = words
+        if name not in known:
+            raise SystemExit(f"{path}:{number}: unknown contract {name}")
+        if name not in files:
+            continue
+        if (name, label) in first:
+            raise SystemExit(f"{path}:{number}: duplicate question for {name} {label}")
+        data, _ = files[name]
+        if not any(r["id"] == label for layer in records.LAYERS if layer != "clauses" for r in data[layer]):
+            print(f"{path}:{number}: skipping {name} {label}, no such quick label", file=sys.stderr)
+            continue
+        first[name, label] = " ".join(question)
+    if not first:
+        raise SystemExit(f"{path}: no matching questions for the selected contracts")
+    return first
+
+
 def quick_page(args: argparse.Namespace) -> int:
-    files = {name: (store.labels(name), store.text(name)) for name in args.ids or store.names()}
-    lines = args.first.read_text().splitlines() if args.first else []
-    named = [line.split(maxsplit=2) for line in lines if line.strip() and not line.startswith("#")]
-    first = {(name, label): " ".join(question) for name, label, *question in named}
-    args.out.write_text(quick.page(files, args.doubtful, args.random, first))
+    sources = texts.sources()
+    names = [name for name, source in sources.items() if not args.split or source["split"] == args.split]
+    if outside := set(args.ids) - set(names):
+        raise SystemExit(f"Contracts outside the selected set: {', '.join(sorted(outside))}")
+    files = {name: _contract(name) for name in args.ids or names}
+    first = _questions(args.first, files, set(sources)) if args.first else {}
+    try:
+        html = quick.page(files, args.doubtful, args.random, first)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    args.out.write_text(html)
     print(f"Open {args.out}. Save the answers it gives as {store.REVIEWS}/quick.<name>.json, then run finish.")
     return 0
 
@@ -177,6 +216,7 @@ def main() -> int:
     command = add("quick", quick_page, "make a phone page for checking the most doubtful labels")
     command.add_argument("out", type=Path)
     command.add_argument("ids", nargs="*")
+    command.add_argument("--split", choices=("dev", "test"), help="only read contracts from this split")
     command.add_argument(
         "--first", type=Path, help="a file naming labels to ask about first: contract, label, question"
     )
