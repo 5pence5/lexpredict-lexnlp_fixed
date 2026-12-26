@@ -149,6 +149,48 @@ def test_a_party_of_the_first_answer_is_not_lost() -> None:
     assert "Brightwater" in str(ask(text, "Who are the parties?", model=model).text)
 
 
+@pytest.mark.parametrize("name", ["Acme Ltd", "ABC", "ABC LLC", "Élan", "3M", "eBay"])
+def test_a_party_named_first_or_by_initials_is_kept(name: str) -> None:
+    text = f"The contracting companies are {name} and Brightwater Bank of England."
+    first = points((f"{name} and Brightwater Bank are the parties.", text))
+    model = Fake(first, writes=points(("Brightwater Bank is one party.", text)))
+    answer = ask(text, "Who are the parties?", model=model, hints=None)
+    assert len(model.written) == 1
+    assert name in str(answer.text)
+    assert "Brightwater Bank" in str(answer.text)
+    assert len(answer.statements) == 1
+
+
+@pytest.mark.parametrize(
+    ("terms", "short"),
+    [
+        ("Pay $5 within 5 days.", "Pay $5."),
+        ("There is a 5% surcharge and a $5 fee.", "There is a 5% surcharge."),
+        ("Delivery is due within ten working days.", "Delivery is due."),
+        ("Rent is due on 5 March and 5 June.", "Rent is due on 5 June."),
+        ("Pay the fee within one business day.", "Pay the fee."),
+    ],
+)
+def test_rewriting_cannot_drop_a_unit_when_the_number_is_still_there(
+    terms: str, short: str
+) -> None:
+    text = "The following terms apply to all orders placed in writing: " + terms
+    model = Fake(points((terms, text)), writes=points((short, text)))
+    answer = ask(text, "What terms apply?", model=model, hints=None)
+    assert len(model.written) == 1
+    assert answer.text == terms
+
+
+def test_an_amount_in_another_sentence_does_not_make_up_for_a_dropped_amount() -> None:
+    fee = "The Tenant who rents this property pays a fee of $5 for each set of keys."
+    rent = "The Tenant also pays a rent of $5."
+    first = points(("The fee is $5.", fee), ("Rent is $5.", rent))
+    model = Fake(first, writes=points(("The Tenant pays a fee.", fee), ("Rent is $5.", rent)))
+    answer = ask(f"{fee} {rent}", "What must be paid?", model=model, hints=None)
+    assert len(model.written) == 1
+    assert [s.text for s in answer.statements] == ["The fee is $5.", "Rent is $5."]
+
+
 def test_a_title_above_a_number_belongs_to_the_clause_below() -> None:
     text = "1. Rent is due monthly.\n\nNOTICES\n\n2. Notices must be in writing.\n"
     start = text.index("NOTICES")

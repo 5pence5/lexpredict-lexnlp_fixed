@@ -47,6 +47,7 @@ from lexnext.ai.results import (
     Unconfirmed,
 )
 from lexnext.ai.searching import ClauseSearch, WordSearch, in_rounds
+from lexnext.ai.stated import readings_date, readings_duration, readings_money, readings_percent
 from lexnext.core.document import Document
 from lexnext.core.model import Issue, Span
 
@@ -823,15 +824,19 @@ class Asker:
         # A figure or an empty space of the first answer must not be lost, and no name where
         # names are the answer. What rests on sentences that were not used now has to pass a
         # check of its own.
-        now = " ".join(s.said for s in written)
-        told = _figures(now)
-        used = [p.shown for s in written for p in s.proofs]
         for old, group in ((found, main), (more, rest)):
             for s in old:
-                lost = session.guidance.names and _names(s.said) - _words(now)
-                if lost or not _figures(s.said) <= told:
+                # The same number in an unrelated sentence cannot replace a missing amount.
+                same = [
+                    w.said
+                    for w in written
+                    if any(p.shown.overlaps(q.shown) for p in s.proofs for q in w.proofs)
+                ]
+                if _lost_detail(s.said, same, session.guidance.names):
+                    if same:
+                        return before  # do not return a partial rewrite alongside the original
                     group.append(s)
-                elif not any(p.shown.overlaps(u) for p in s.proofs for u in used):
+                elif not same:
                     rest.append(s)
         return _said_once(main), _said_once(rest)
 
@@ -1454,24 +1459,43 @@ def _with_numbers(question: str, kept: tuple[Statement, ...]) -> tuple[Statement
 
 _WORD: Final = re.compile(r"[^\W\d_]{4,}")
 _FIGURE: Final = re.compile(r"\d+(?:[.,]\d+)*")
-_NAME: Final = re.compile(r"(?<![.:;!?] )(?<!^)\b[A-Z][^\W\d_]{3,}")
+_NAME_WORD: Final = re.compile(r"[^\W_]+")
 _SPACE_LEFT: Final = re.compile(
     r"_{3,}|\.{5,}|\u2026{2,}|\[[^\]\w]*\]|\[(?:insert|name|date)\b", re.I
 )
 
 
-def _figures(text: str) -> set[str]:
-    """Return the figures in a text, and one sign for all empty spaces in it."""
-    return set(_FIGURE.findall(text)) | ({"_"} if _SPACE_LEFT.search(text) else set())
+def _figures(text: str) -> set[object]:
+    """Keep plain figures and blank fields as well as amounts with their units."""
+    figures: set[object] = {
+        *_FIGURE.findall(text),
+        *readings_money(text),
+        *readings_percent(text),
+        *readings_duration(text),
+        *readings_date(text),
+    }
+    if _SPACE_LEFT.search(text):
+        figures.add("_")
+    return figures
 
 
 def _words(text: str) -> set[str]:
     return {w.lower() for w in _WORD.findall(text)}
 
 
-def _names(text: str) -> set[str]:
-    """Return the words with a capital letter that do not begin a sentence, in small letters."""
-    return {w.lower() for w in _NAME.findall(text)}
+def _lost_detail(old: str, now: Sequence[str], names: bool) -> bool:
+    """Check each statement on the same evidence, keeping the units of each figure."""
+    if old in now:
+        return False
+    if names:
+        # A party may come first, or have initials, a digit or a capital inside the name.
+        needed = {
+            w.casefold() for w in _NAME_WORD.findall(old) if any(c.isupper() for c in w)
+        } - _FILLER
+        if needed - {w.casefold() for s in now for w in _NAME_WORD.findall(s)}:
+            return True
+    figures = _figures(old)
+    return bool(figures and figures - {f for s in now for f in _figures(s)})
 
 
 def _says_all(text: str, statement: Verified[Statement]) -> bool:
