@@ -29,6 +29,7 @@ from .currencies import (
     symbols_index,
 )
 from .expr import Quantity
+from .phrases import BACK_STOPS, NAME_ENDS
 from .tables import Cell, table_cells
 from .words import word_set
 
@@ -848,15 +849,71 @@ class Reader:
 
     def quantity_at(self, i: int, *, nested: bool = False) -> Mention | None:
         """Return the quantity starting exactly at token ``i``."""
+        first = i
+        if self._negative_at(i):
+            i += 1
         token = self.tokens[i]
         if token.low == "[" and not nested:
-            return self._bracketed_percent(i)
-        if token.kind == "punct" or (token.kind == "sym" and token.low in {"%", "¢", "‰"}):
+            found = self._bracketed_percent(i)
+        elif token.kind == "punct" or (token.kind == "sym" and token.low in {"%", "¢", "‰"}):
             return None
-        found = self._money_from_sign(i) or self._from_number(i, nested=nested)
+        else:
+            found = self._money_from_sign(i) or self._from_number(i, nested=nested)
+        if found and first != i and "minus_sign_before" not in found.issues:
+            found = self._negative(found, first)
         if found is None or nested:
             return found
         return self._join_bracketed(found)
+
+    def _negative_at(self, i: int) -> bool:
+        """Tell an attached sign in "-$5" from a list marker, range or subtraction."""
+        sign = self.tokens[i]
+        if sign.low == "negative":
+            return (
+                self._same_sentence(i, i + 1)
+                and "\n" not in self.text[sign.end : self.tokens[i + 1].start]
+            )
+        if sign.low not in {"-", "−"} or not self._adjacent(i + 1):
+            return False
+        if not i:
+            return True
+        before = self.tokens[i - 1]
+        if self._adjacent(i):
+            if before.low in _HYPHENS and i > 1:
+                return self.tokens[i - 2].kind == "num" or self.low(i - 2) == "%"
+            return before.low in {"(", "[", ":", ",", "=", "<", ">", "≤", "≥", "+", "×", "|"}
+        if "\n" in self.text[before.end : sign.start]:
+            return True
+        if before.kind == "word":
+            # Leave subtraction from a named input such as EBITDA or SOFR to the formula grammar.
+            if sign.low == "−":
+                return before.low in BACK_STOPS or before.low in NAME_ENDS
+            if before.low in _SCALES or before.low in _SHORT_SCALES:
+                return False
+        return before.kind not in {"num", "frac"} and before.low not in {
+            "%",
+            ")",
+            "]",
+            "bp",
+            "bps",
+            "percent",
+            "cent",
+        }
+
+    def _negative(self, found: Mention, first: int) -> Mention:
+        """Apply a sign to every reading, including alternative currencies."""
+
+        def negative(q: Quantity) -> Quantity:
+            return replace(q, value=q.value.copy_abs().copy_negate())
+
+        return replace(
+            found,
+            start=self.tokens[first].start,
+            first=first,
+            quantity=negative(found.quantity) if found.quantity else None,
+            alternatives=tuple(negative(q) for q in found.alternatives),
+            issues=(*found.issues, "minus_sign_before"),
+        )
 
     def _bracketed_percent(self, i: int) -> Mention | None:
         """Read "[0.50]%" and "[four] per cent", figures that are still to be agreed."""
@@ -957,6 +1014,15 @@ class Reader:
         if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and not self._new_paragraph(j):
             closing = self._placeholder_end(i - 1)  # "[£insert figure]"
             return self._make(i, closing - 1, "money", None, currency) if closing else None
+        signed = (
+            self.low(j) in {"-", "−"}
+            and self._adjacent(j + 1)
+            and self.tokens[j + 1].kind == "num"
+            and "\n" not in self.text[self.tokens[j - 1].end : self.tokens[j].start]
+        )
+        if signed and self._adjacent(j) and self.tokens[j - 1].kind == "word":
+            return None  # an identifier like "RM-83A", as distinct from "USD -83"
+        j += signed
         blank = self.tokens[j].kind == "blank"
         number = None if blank else self.number_at(j, with_currency=True)
         if number is not None and number.words:
@@ -986,7 +1052,8 @@ class Reader:
         elif self.tokens[i].low == "$" and self._country_after(end):
             currency = _Currency(DOLLAR_PREFIXES[self.tokens[end].text], end + 1, "stated")
             end += 1
-        return self._make(i, end, "money", number, currency)
+        found = self._make(i, end, "money", number, currency)
+        return self._negative(found, i) if signed else found
 
     def _new_paragraph(self, i: int) -> bool:
         """Tell whether a blank line stands before token ``i``."""
@@ -1448,20 +1515,19 @@ class Reader:
             if self._plain_word(i):
                 i += 1
                 continue
-            pair = self._range_at(i)
+            found = self.quantity_at(i)
+            number = None if found else self.number_at(i + self._negative_at(i))
+            pair = self._range_at(i, found, number)
             if pair:
                 yield from pair
                 i = pair[1].last
                 continue
-            found = self._twice_at(i) or self.quantity_at(i)
+            found = found or self._twice_at(i)
             if found:
-                if self._minus_before(i):
-                    found = replace(found, issues=(*found.issues, "minus_sign_before"))
                 yield found
                 i = found.last
                 continue
             # Step over a plain number whole, so its tail is not read again as something else.
-            number = self.number_at(i) if self.tokens[i].kind != "punct" else None
             i = number.end if number else i + 1
 
     def _plain_word(self, i: int) -> bool:
@@ -1469,19 +1535,12 @@ class Reader:
         token = self.tokens[i]
         return (
             token.kind == "word"
+            and token.low != "negative"
             and token.low not in _WORD_OPENERS
             and token.text not in CURRENCIES
             and token.text not in _SYMBOLS
             and self.low(i + 1) not in {"$", "＄"}
         )
-
-    def _minus_before(self, i: int) -> bool:
-        """Tell whether a minus sign is written straight before token ``i``: "-$500"."""
-        if self.low(i - 1) == "negative":
-            return True
-        if self.low(i - 1) not in {"-", "−"} or not self._adjacent(i):
-            return False
-        return i == 1 or not self._adjacent(i - 1)
 
     def _changes_before(self, i: int) -> bool:
         """Tell "increased from $5 to $6", an old and a new amount, from a range."""
@@ -1497,12 +1556,10 @@ class Reader:
             return self._make(i, i + 1, "multiple", _Number(Decimal(factor), i + 1))
         return None
 
-    def _range_at(self, i: int) -> tuple[Mention, Mention] | None:
+    def _range_at(
+        self, i: int, low: Mention | None, number: _Number | None
+    ) -> tuple[Mention, Mention] | None:
         """Read "$5-10 million", "between 5 and 10 percent", "$1,000 to $2,000"."""
-        if self.tokens[i].kind == "punct":
-            return None
-        low = self.quantity_at(i)
-        number = None if low else self.number_at(i)
         end = low.last if low else number.end if number else i
         joiner = self.low(end)
         if end == i or not (
@@ -1548,8 +1605,8 @@ class Reader:
         if number and high and high.quantity and high.form in {"percent", "bps", "money"}:
             return self._lend_unit(i, number, high)
         if low and low.quantity and low.form == "money" and low.currency:
-            top = self.number_at(j, with_currency=True)
-            if top and (top.scaled or joiner in _HYPHENS) and not top.words:
+            top = self.number_at(j + self._negative_at(j), with_currency=True)
+            if top and (top.scaled or joiner in _HYPHENS or self._negative_at(j)) and not top.words:
                 return self._lend_scale(low, j, top)
         return None
 
@@ -1559,27 +1616,25 @@ class Reader:
     def _lend_unit(self, i: int, number: _Number, high: Mention) -> tuple[Mention, Mention] | None:
         if high.quantity is None:
             return None
-        factor = {"percent": Decimal("0.01"), "bps": Decimal("0.0001")}.get(high.form, Decimal(1))
-        value = number.value * factor
-        if value > high.quantity.value or number.fraction:
-            return None
-        if self.tokens[high.first].kind == "sym":
+        if number.fraction or self.tokens[high.first + self._negative_at(high.first)].kind == "sym":
             return None  # "10 to $20": the first number is something else
-        low = Mention(
-            self.tokens[i].start,
-            self.tokens[number.end - 1].end,
-            high.form,
-            replace(high.quantity, value=value),
-            high.currency,
-            high.currency_basis,
-            first=i,
-            last=number.end,
+        currency = (
+            _Currency(high.currency, number.end, high.currency_basis)
+            if high.currency_basis
+            else None
         )
+        low = self._make(i, number.end, high.form, number, currency)
+        if self._negative_at(i):
+            low = self._negative(low, i)
+        if high.form == "money":
+            low = self._borrow_scale(low, high)
+        if low.quantity is None or low.quantity.value > high.quantity.value:
+            return None
         return replace(low, range_end="low"), replace(high, range_end="high")
 
     def _borrow_scale(self, low: Mention, high: Mention) -> Mention:
         """Read "$1.5 to $2 million" as 1.5 million, and keep the literal reading too."""
-        if low.quantity is None or low.quantity.value >= 1000:
+        if low.quantity is None or abs(low.quantity.value) >= 1000:
             return low
         if any(self._scale(k, True) for k in range(low.first, low.last)):
             return low
@@ -1596,26 +1651,13 @@ class Reader:
     def _lend_scale(self, low: Mention, j: int, top: _Number) -> tuple[Mention, Mention] | None:
         if low.quantity is None:
             return None
-        value, before = low.quantity.value, low.alternatives
-        if top.scaled and value < 1000:
-            written = read_digits(self.tokens[j].text, self.comma_decimal)
-            scale = top.value / written[0] if written and written[0] else Decimal(1)
-            before = (low.quantity, *before)
-            value *= scale if scale >= 1000 else 1
-        if value > top.value:
+        currency = _Currency(low.currency, top.end, low.currency_basis or "assumed")
+        high = self._make(j, top.end, "money", top, currency)
+        if self._negative_at(j):
+            high = self._negative(high, j)
+        low = self._borrow_scale(low, high)
+        if not low.quantity or not high.quantity or low.quantity.value > high.quantity.value:
             return None
-        shown = replace(low.quantity, value=value)
-        high = Mention(
-            self.tokens[j].start,
-            self.tokens[top.end - 1].end,
-            "money",
-            replace(low.quantity, value=top.value),
-            low.currency,
-            low.currency_basis,
-            first=j,
-            last=top.end,
-        )
-        low = replace(low, quantity=shown, alternatives=before)
         return replace(low, range_end="low"), replace(high, range_end="high")
 
 
@@ -1626,7 +1668,7 @@ def _ratio(text: str) -> Decimal:
 
 def _in_full(printed: Decimal, scale: int) -> bool:
     """Tell that a figure is printed in full although its table says "$ million"."""
-    return scale >= 6 and printed >= 1_000_000
+    return scale >= 6 and abs(printed) >= 1_000_000
 
 
 def _rescaled(mention: Mention, scale: int) -> Mention:
