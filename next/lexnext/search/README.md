@@ -12,6 +12,8 @@ for hit in search.search(text, "Can we get out of this early?"):
 
 It takes text, or a `Document` from the Word or PDF reader. It keeps its work on the last four contracts, so the next question is quick. Nothing is sent anywhere.
 
+If pages are missing, pass the `Document` to `search` or `scores`. A `reading.gap` annotation separates the passages on either side. Headings, definitions, clause links and nearby scores stay on their own side. The limit and character budget still apply to the whole document. Passing only the text loses these boundaries.
+
 - `limit=` is the most clauses, `characters=` the most text in all of them.
 - `reason` is why a clause is there: `words`, `model`, `definition`, `reference` or `nearby`. `detail` names the defined term or clause number that brought it.
 - **An empty list never means that the contract is silent.** A blank question or a budget too small for any hit also gives an empty list.

@@ -225,6 +225,61 @@ def test_same_text_with_a_reader_document():
     assert ClauseSearch().search(Document(CONTRACT), question)[0].span == plain[0].span
 
 
+def interrupted(left, right, separator="\n\n[…]\n\n"):
+    gap = Annotation("reading.gap", len(left), len(left) + len(separator))
+    return Document(left + separator + right, annotations=(gap,))
+
+
+@pytest.mark.parametrize("separator", ["\n\n[…]\n\n", " ", ""])
+def test_short_fragments_never_join_across_an_annotated_gap(separator):
+    left = "Pay within"
+    right = "ninety days of warranty."
+    doc = interrupted(left, right, separator)
+    search = ClauseSearch()
+    literal = search.search(doc.text, "warranty")
+    assert literal[0].span == Span(0, len(doc.text))
+    assert [h.span for h in search.search(doc, "warranty")] == [
+        Span(len(left) + len(separator), len(doc.text))
+    ]
+    scores = search.scores(
+        doc, [Span(0, len(left)), Span(len(left) + len(separator), len(doc.text))], "warranty"
+    )
+    assert scores[0] == 0
+    assert scores[1] > 0
+    assert search.search(doc.text, "warranty") == literal
+
+
+def test_a_gap_also_breaks_links_paths_and_neighbour_scores():
+    left = '1. Definitions\n"Price" means a sum to be paid in advance.'
+    right = "1. Services\nThe Tenant shall pay the Price every month."
+    doc = interrupted(left, right)
+    hits = ClauseSearch().search(doc, "tenant")
+    assert hits
+    assert all(h.span.start >= doc.text.index("1. Services") for h in hits)
+    assert all("Definitions" not in h.path for h in hits)
+
+
+def test_an_annotated_gap_and_its_marker_are_never_given_to_a_ranker():
+    class Record:
+        def scores(self, question, passages):
+            assert list(passages) == ["First", "Second"]
+            return [1.0, 1.0]
+
+    doc = interrupted("First", "Second", " UNKNOWN ")
+    hits = ClauseSearch(Record()).search(doc, "what?")
+    assert {doc.text[h.span.start : h.span.end] for h in hits} == {"First", "Second"}
+
+
+def test_links_within_the_second_section_keep_their_whole_document_offsets():
+    left = "1. Setup\nThere are no charges for installation."
+    doc = interrupted(left, CONTRACT)
+    hits = ClauseSearch().search(doc, "supplier", limit=None)
+    ref = [h for h in hits if h.reason == "definition" and h.detail == "Cause"]
+    assert ref
+    assert all("Cause" in doc.text[h.span.start : h.span.end] for h in ref)
+    assert all(h.span.start >= doc.text.index("SERVICES AGREEMENT") for h in hits)
+
+
 def test_cached_definitions_change_when_the_reader_marks_a_term_in_bold():
     text = (
         "1. Rent. The Tenant pays the Rental Sum for occupation.\n\n"
