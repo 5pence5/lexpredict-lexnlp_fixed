@@ -275,15 +275,12 @@ def test_valid_escapes_and_numbers_still_round_trip(contracts: dict[str, dict]) 
 @pytest.mark.parametrize(
     ("check", "message"),
     [
-        ({"disputed": {"p88": {"why": "Wrong."}}}, "missing from the final draft: p88"),
         ({"disputed": {"n1": {"why": "  "}}}, "explanation"),
         ({"disputed": {}, "not_shown": "n1"}, "list of record ids"),
         ({"disputed": {}, "guide": []}, "guide version"),
     ],
 )
-def test_a_stale_or_damaged_check_stops_the_entire_rebuild(
-    contracts: dict[str, dict], check: dict, message: str
-) -> None:
+def test_a_damaged_check_stops_the_entire_rebuild(contracts: dict[str, dict], check: dict, message: str) -> None:
     (store.DRAFTS / "second.check.json").write_text(json.dumps(check))
     old = {p: p.read_bytes() for p in store.LABELS.iterdir()}
     with pytest.raises(SystemExit, match=r"second\.check\.json.*" + message):
@@ -305,7 +302,7 @@ def test_an_interrupted_third_check_cannot_silently_remove_existing_disputes(
     assert store.labels("first") == saved
     path.write_text('{"disputed": {}}')
     assert commands.finish(argparse.Namespace(dry_run=True)) == 0
-    assert "first.json: removing 1 disputes: p1" in capsys.readouterr().out
+    assert "first.json: removing disputes for p1" in capsys.readouterr().out
     assert store.labels("first") == saved
 
 
@@ -330,3 +327,80 @@ def test_rebuilding_ai_drafts_does_not_replace_human_only_labels(contracts: dict
     with pytest.raises(SystemExit, match="cannot replace human labels"):
         commands.finish(argparse.Namespace())
     assert store.labels("first") == data
+
+
+def test_impact_includes_changes_through_links_but_never_writes(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    capsys.readouterr()
+    old = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    candidate = store.LABELS.parent / "first.candidate.json"
+    draft = store.draft("first", "final")
+    assert draft
+    draft["parties"][0]["kind"] = "person"
+    candidate.write_text(json.dumps(draft))
+    body = candidate.read_bytes()
+    assert commands.check_draft(argparse.Namespace(files=[candidate], impact=True)) == 0
+    report = capsys.readouterr().out
+    assert "p1 would change: kind" in report
+    assert "Changed through linked claims: n1" in report
+    assert "Approvals that would no longer match: n1, p1" in report
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == old
+    assert candidate.read_bytes() == body
+
+
+def test_impact_uses_the_same_content_fingerprints_as_review_imports(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    current = store.labels("first")
+    path = store.DRAFTS / "first.final.json"
+    draft = store.read_json(path)
+    assert commands.check_draft(argparse.Namespace(files=[path], impact=True)) == 0
+    assert "No changes to current records" in capsys.readouterr().out
+    draft["parties"][0]["note"] = "Keep the printed name."
+    proposed, errors = records.build(draft, TEXT)
+    assert not errors
+    report = review.impact(current, proposed)
+    assert report["edits"] == {"p1": ["note"]}
+    assert not report["linked"]
+    assert not report["lost_checks"]
+
+
+def test_removed_disputes_are_visible_without_transferring_an_earlier_judgement(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    check = store.DRAFTS / "second.check.json"
+    check.write_text(json.dumps({"disputed": {"n1": {"why": "Which buyer?"}}}))
+    history = check.read_bytes()
+    assert commands.finish(argparse.Namespace()) == 0
+    path = store.DRAFTS / "second.final.json"
+    draft = store.read_json(path)
+    draft["norms"][0]["id"] = "new"
+    path.write_text(json.dumps(draft))
+    assert commands.check_draft(argparse.Namespace(files=[path], impact=True)) == 0
+    report = capsys.readouterr().out
+    assert "New records: new" in report
+    assert "Removed records: n1" in report
+    assert "Disputes that would lose their record: n1" in report
+    for preview in (True, False, False):
+        assert commands.finish(argparse.Namespace(dry_run=preview)) == 0
+        assert "second.check.json: disputes without a current record: n1" in capsys.readouterr().out
+    assert check.read_bytes() == history
+    assert "disputed" not in store.labels("second")["norms"][0]
+
+
+def test_impact_needs_a_valid_baseline_and_continues_the_batch(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    store.save(dict(store.labels("first"), sha256="out of date"))
+    files = [store.DRAFTS / f"{name}.final.json" for name in ("first", "second")]
+    assert commands.check_draft(argparse.Namespace(files=files, impact=True)) == 1
+    report = capsys.readouterr().out
+    assert "first.final.json: cannot compare against invalid current labels" in report
+    assert "sha256 does not match" in report
+    assert report.rstrip().endswith("No changes to current records.")
