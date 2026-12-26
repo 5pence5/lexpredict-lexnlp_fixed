@@ -255,7 +255,48 @@ def test_an_answer_lapses_when_its_record_changes(labels: dict) -> None:
     given = _review(labels)
     next(n for n in labels["norms"] if n["id"] == "n1")["bearers"] = ["p2"]
     left = review.apply(labels, [given])
-    assert left == [f"1 of {len(given['answers'])} records not checked yet"]
+    # The deadline and consequence also show this duty and who bears it.
+    unchecked = {r["id"] for layer in records.LAYERS for r in labels[layer] if not r.get("checked")}
+    assert unchecked == {"n1", "l1", "q1"}
+    assert left == [f"3 of {len(given['answers'])} records not checked yet"]
+
+
+@pytest.mark.parametrize(
+    ("layer", "change", "changed"),
+    [
+        ("times", {"value": "31"}, {"t1", "l1", "n1", "q1"}),
+        ("parties", {"role": "Seller"}, {"p1", "l1", "n1", "n2", "q1"}),
+        ("norms", {"deadlines": []}, {"n1", "l1", "q1"}),
+        ("clauses", {"heading": "Other"}, {"c1", "c1.1", "c1.2"}),
+    ],
+)
+def test_a_correction_changes_linked_claims_even_at_the_same_offsets(
+    labels: dict, layer: str, change: dict, changed: set[str]
+) -> None:
+    before = review.fingerprints(labels)
+    labels[layer][0].update(change)
+    after = review.fingerprints(labels)
+    assert {key for key in before if before[key] != after[key]} == changed
+
+
+def test_review_fingerprints_ignore_id_changes_record_order_and_labeller_metadata(labels: dict) -> None:
+    before = review.fingerprints(labels)
+    labels["parties"][0].update(id="supplier", checked={"by": "A Person"}, disputed="A question", note="A note")
+    for norm in labels["norms"]:
+        for key in ("bearers", "counterparties"):
+            norm[key] = ["supplier" if party == "p1" else party for party in norm[key]]
+    labels["norms"].reverse()
+    labels["clauses"].reverse()
+    before["supplier"] = before.pop("p1")
+    assert review.fingerprints(labels) == before
+
+
+def test_review_fingerprints_cover_both_ends_of_each_mention(labels: dict) -> None:
+    before = review.fingerprints(labels)
+    mention = labels["parties"][0]["mentions"][0]
+    mention["end"] -= 1
+    mention["quote"] = mention["quote"][:-1]
+    assert before["p1"] != review.fingerprints(labels)["p1"]
 
 
 def test_a_review_needs_a_name_and_the_right_text(labels: dict) -> None:

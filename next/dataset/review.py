@@ -12,16 +12,20 @@ Only this module may write ``checked`` or change ``labelled_by``.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from .records import LAYERS, digest, main_span
+from .records import LAYERS, digest, links
 
 TEMPLATE = Path(__file__).with_name("review.html")
-OURS = {"found_by", "checked", "disputed", "mentions", "uses"}
+OURS = {"found_by", "checked", "disputed"}
+
+
+def _stamp(value: Any) -> str:
+    return digest(json.dumps(value, sort_keys=True, ensure_ascii=False))[:16]
 
 
 def fingerprint(layer: str, record: dict[str, Any], names: dict[str, str]) -> str:
@@ -31,18 +35,34 @@ def fingerprint(layer: str, record: dict[str, Any], names: dict[str, str]) -> st
         if field in plain:
             value = plain[field]
             plain[field] = sorted(names[v] for v in value) if isinstance(value, list) else names[value]
-    if layer in {"parties", "definitions"}:
-        plain["found"] = [m["start"] for m in record.get("mentions", record.get("uses", []))]
-    return hashlib.sha256(json.dumps(plain, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    return _stamp(plain)
 
 
 def fingerprints(data: dict[str, Any]) -> dict[str, str]:
-    names = {
-        r["id"]: f"{layer}:{main_span(layer, r)['start']}-{main_span(layer, r)['end']}"
-        for layer in LAYERS
-        for r in data[layer]
-    }
-    return {r["id"]: fingerprint(layer, r, names) for layer in LAYERS for r in data[layer]}
+    """Include linked claims even when a correction leaves their offsets unchanged."""
+    names: dict[str, str] = {}
+    # Links lead to earlier layers, except parent clauses and amount caps.
+    # Identify these by their own content first, independent of record order.
+    for layer, spec in LAYERS.items():
+        targets = spec[4]
+        if layer in targets.values():
+            for record in data[layer]:
+                local = {k: v for k, v in record.items() if k not in targets}
+                names[record["id"]] = fingerprint(layer, local, {})
+        names.update({r["id"]: fingerprint(layer, r, names) for r in data[layer]})
+
+    # Quick checks also show which duties a condition, deadline or amount
+    # applies to. Include the displayed duty without following links in circles.
+    users: dict[str, list[str]] = defaultdict(list)
+    for norm in data["norms"]:
+        shown = {k: norm[k] for k in ("type", "action", "bearers") if k in norm}
+        claim = fingerprint("norms", shown, names)
+        for field, target in links("norms", norm):
+            if field in {"conditions", "deadlines", "amounts"}:
+                users[target].append(claim)
+    for target, claims in users.items():
+        names[target] = _stamp([names[target], sorted(claims)])
+    return names
 
 
 def embed(template: Path, content: Any) -> str:
