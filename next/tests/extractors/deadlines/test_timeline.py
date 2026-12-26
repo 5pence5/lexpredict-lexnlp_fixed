@@ -210,12 +210,16 @@ def test_repeating_deadlines_can_reach_the_last_calendar_day() -> None:
     (entry,) = timeline("The Buyer shall pay by the last day of each month.", window=window)
     assert entry.due is not None
     assert entry.due.date == date.max
-    # The December payment cannot be counted. No earlier one falls inside this window.
-    (later,) = timeline(
-        "The Buyer shall pay within 3 days after the end of each month.", window=window
-    )
-    assert later.due is None
-    assert later.missing_code == "uncountable"
+    # The December payment overflows. It must not displace the November
+    # payment due on December 3 or give a spurious error in another window.
+    text = "The Buyer shall pay within 3 days after the end of each month."
+    for start, end in (window, (date(9999, 11, 21), date(9999, 11, 23))):
+        (later,) = timeline(text, window=(start, end))
+        assert later.due is None
+        assert later.missing_code == "window"
+    (last,) = timeline(text, window=(date(9999, 12, 3), date.max))
+    assert last.due is not None
+    assert last.due.date == date(9999, 12, 3)
 
 
 @pytest.mark.parametrize(
