@@ -366,17 +366,17 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         return found
 
     def _clause_back(self, c: int, lo: int) -> int:
-        """Move a clause start back over "and if no notice is given," before it."""
+        """Keep "and if no notice is given," or "as follows: By May 1, 2028," with its clause."""
         for _ in range(3):
-            if c - 1 <= lo or self.toks[c - 1].text != ",":
+            if c - 1 <= lo or not self._comma(c - 1):
                 return c
             for p in range(c - 2, lo, -1):
                 conj = self._low(p) in ("and", "or", "but")
-                if self.toks[p].text == "," or conj:
+                if self._comma(p) or self.toks[p].text == ":" or conj:
                     if cue_at(self.toks, p + 1, c):
                         c = p
                         break
-                    if self.toks[p].text == "," and not conj:
+                    if self.toks[p].text == ",":
                         return c
             else:
                 return c

@@ -100,3 +100,49 @@ def test_serial_limits_inside_an_inserted_condition() -> None:
     assert duty.action.text == action
     assert [p.text for p in duty.conditions] == [condition]
     assert [p.text for p in duty.timing] == ["until Closing"]
+
+
+@pytest.mark.parametrize(
+    "when",
+    [
+        "At the close of each calendar quarter",
+        "Within thirty days of receipt",
+        "After March 31, 2027",
+        "On Monday at 5:00 p.m.",
+    ],
+)
+def test_the_deadline_after_a_colon_goes_with_the_second_action(when: str) -> None:
+    text = (
+        "If requested, Orla shall pay a fee computed as follows:\n\n"
+        f"{when}, the Seller will calculate the balance."
+    )
+    payment, calculation = extract(text).norms
+    assert [p.text for p in payment.conditions] == ["If requested"]
+    assert not payment.timing
+    assert payment.action.text == "pay a fee computed as follows"
+    assert not calculation.conditions
+    (deadline,) = calculation.timing
+    assert deadline.text == text[deadline.start : deadline.end] == when
+    assert calculation.span.start == deadline.start
+    assert calculation.action.text == "calculate the balance"
+
+
+def test_a_colon_can_introduce_an_exception_to_a_separate_ban() -> None:
+    text = (
+        "The Seller shall protect the data as follows: Except as required by law, "
+        "the Buyer shall not copy the records."
+    )
+    duty, ban = extract(text).norms
+    assert not duty.exceptions
+    assert ban.kind == "prohibition"
+    assert [p.text for p in ban.exceptions] == ["Except as required by law"]
+
+
+def test_a_date_before_a_join_stays_with_the_first_clause() -> None:
+    text = (
+        "Orla shall pay the fee by March 1, 2027, "
+        "and the Buyer shall ship parcels on March 3, 2027."
+    )
+    payment, shipment = extract(text).norms
+    assert [p.text for p in payment.timing] == ["by March 1, 2027"]
+    assert [p.text for p in shipment.timing] == ["on March 3, 2027"]
