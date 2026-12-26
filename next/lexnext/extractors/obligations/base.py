@@ -293,21 +293,6 @@ class TextReader:
             return k, bool(before or after)
         return k, bool(before)
 
-    def _another_action(self, join: int, b: int, banned: bool) -> tuple[int, bool] | None:
-        """Read the second infinitive after 'and', 'or', or a list separator."""
-        k = join + 1
-        before = self._low(k) in ("not", "never")
-        to = k + before
-        if self._low(to) != "to":
-            return None
-        after = self._low(to + 1) in ("not", "never")
-        if banned and self._low(join) == "or" and not (before or after):
-            return None  # "not to sell or to lease" shares the ban
-        verb = to + 1 + after
-        if verb < b and self.toks[verb].word:
-            return verb, before or after
-        return None
-
     def _others_too(self, k: int, b: int) -> int | None:
         """Find the end of "and shall procure that its agents shall not" after "shall not"."""
         if self._low(k - 1) != "not":

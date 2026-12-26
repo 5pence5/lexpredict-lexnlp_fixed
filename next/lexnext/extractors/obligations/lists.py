@@ -41,6 +41,7 @@ CONTROL_VERBS = lx.word_set("""
     ask request encourage appoint order
 """)
 """In "allow the Buyer to inspect and to copy", the Buyer does both."""
+JOINS = ("and", "or", "but")
 REACH = 400
 """How many words after its last item a list may still go on."""
 MISFITS = 2
@@ -187,7 +188,7 @@ class ListReader(SubjectReader):
         self, verb: int, end: int, negative: bool, *, listed: bool
     ) -> Iterator[tuple[int, int, bool]]:
         """Yield each verb, its right edge and whether its infinitive carries a negative."""
-        joins = ("and", "or", "but", ",", ";") if listed else ("and", "or", "but", ",")
+        joins = (*JOINS, ",", ";")
         for j in range(verb + 1, end - 2):
             if j <= verb:
                 continue
@@ -201,16 +202,58 @@ class ListReader(SubjectReader):
                 break
             if word not in joins:
                 continue
-            another = self._another_action(j, end, negative)
+            another = self._another_action(j, end)
             if another is None:
                 continue
-            if not listed and word == "," and not another[1]:
-                continue  # A comma and "to" alone can introduce the purpose of an action.
+            if word == "or" and not another[1]:
+                continue  # "pay or to give security" does not require both.
+            if word in (",", ";") and not another[1]:
+                closing = self._series_end(j, end)
+                if not listed and not closing:
+                    continue  # A comma and "to" alone can introduce the purpose of an action.
+                if closing == "or":
+                    continue  # "not to sell, to lease, or to assign"
             if self._low(another[0]) not in lx.ACTION_VERBS and not (listed and another[1]):
                 continue
             yield verb, j, negative
             verb, negative = another
         yield verb, end, negative
+
+    def _another_action(self, join: int, b: int) -> tuple[int, bool] | None:
+        """Read the second infinitive after 'and', 'or', or a list separator."""
+        k = join + 1
+        before = self._low(k) in ("not", "never")
+        to = k + before
+        if self._low(to) != "to":
+            return None
+        after = self._low(to + 1) in ("not", "never")
+        verb = to + 1 + after
+        if verb < b and self.toks[verb].word:
+            return verb, before or after
+        return None
+
+    def _series_end(self, separator: int, end: int) -> str | None:
+        """Find the final conjunction in "to pay, to insure, and to notify"."""
+        mark = self._low(separator)
+        for j in range(separator + 1, min(end, separator + 60)):
+            tok = self.toks[j]
+            if tok.label or tok.text in ".:" or (tok.text == ";" and mark != ";"):
+                break
+            if tok.low in JOINS and (mark == "," or self._low(j - 1) == mark):
+                final = self._another_action(j, end)
+                if final and self._low(final[0]) in lx.ACTION_VERBS:
+                    return tok.low
+        return None
+
+    def _promise_goes_on(self, separator: int, end: int) -> bool:
+        """Continue past a semicolon only for a series of joined infinitives."""
+        joined = self._low(separator + 1) in JOINS
+        next_act = self._another_action(separator + joined, end)
+        return bool(
+            next_act
+            and self._low(next_act[0]) in lx.ACTION_VERBS
+            and (joined or self._series_end(separator, end))
+        )
 
     def _opens(self, k: int, lead: Lead) -> bool:
         """Return whether another list opens on this line."""
