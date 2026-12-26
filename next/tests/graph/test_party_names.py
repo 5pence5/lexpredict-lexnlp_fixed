@@ -144,6 +144,82 @@ def test_a_declaration_cannot_take_a_role_already_given_to_another_party():
     assert ask(graph, "What must the Operator do?").query.ambiguous_party == "Operator"
 
 
+@pytest.mark.parametrize(
+    ("subject", "bearer"),
+    [("Tenant(s)", "Tenant"), ("Pike, Inc.", "Pike"), ("Pike Works Ltd", "Pike Works")],
+)
+def test_a_bearer_can_end_at_a_shorter_unambiguous_name(subject, bearer):
+    duty = f"The {subject} must maintain the premises."
+    text = f"{subject} and Orla agree. {duty}"
+    facts = Facts(
+        doc="lease",
+        text=text,
+        parties=(party(text, "p", subject, bearer), party(text, "o", "Orla")),
+        norms=(norm(text, "maintain", duty, bearer=f"The {bearer}"),),
+    )
+    assert [e.target for e in build_graph(facts).out("maintain", "bound")] == ["p"]
+
+
+@pytest.mark.parametrize("alias", [(), ("Tenant",)])
+def test_a_bearer_cut_between_two_different_names_is_left_unassigned(alias):
+    duty = "The Tenant(s) must sign."
+    text = f"Orla and Pike agree. {duty}"
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(
+                party(text, "p", "Pike", "Tenant(s)", *alias),
+                party(text, "o", "Orla", "Tenant"),
+            ),
+            norms=(norm(text, "sign", duty, bearer="The Tenant"),),
+        )
+    )
+    assert not graph.out("sign", "bound")
+
+
+@pytest.mark.parametrize(
+    ("predicate", "expected"),
+    [
+        ("cannot be evicted", []),
+        ("must not be charged a fee by Pike", ["p"]),
+        ("may not be unfairly dismissed by Pike", ["p"]),
+        ("shall not be entitled to a rebate", ["o"]),
+        ("may not be permitted to sublet", ["o"]),
+        ("must not charge a fee", ["o"]),
+    ],
+)
+def test_the_person_protected_by_a_ban_is_not_the_one_who_must_observe_it(predicate, expected):
+    duty = f"The Tenant(s) {predicate}."
+    text = f"Orla and Pike agree. {duty}"
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(party(text, "o", "Orla", "Tenant", "Tenant(s)"), party(text, "p", "Pike")),
+            norms=(norm(text, "n", duty, bearer="The Tenant", kind="prohibition"),),
+        )
+    )
+    assert [e.target for e in graph.out("n", "bound")] == expected
+
+
+def test_one_passive_ban_cannot_change_the_actor_of_a_second_action():
+    text = "Orla cannot be evicted by Pike and must not sublet the premises."
+    graph = build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(party(text, "o", "Orla"), party(text, "p", "Pike")),
+            norms=tuple(
+                norm(text, key, text, bearer="Orla", action=action, kind="prohibition")
+                for key, action in (("ban", "be evicted by Pike"), ("let", "sublet the premises"))
+            ),
+        )
+    )
+    assert [e.target for e in graph.out("ban", "bound")] == ["p"]
+    assert [e.target for e in graph.out("let", "bound")] == ["o"]
+
+
 @pytest.mark.parametrize("other", ["Supplier", "The Supplier"])
 def test_two_parties_claiming_the_same_mention_cannot_be_settled_by_order(other):
     text = "Orla and Pike agree. The Supplier must sign."

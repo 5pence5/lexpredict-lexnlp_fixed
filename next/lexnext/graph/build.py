@@ -465,9 +465,7 @@ class _Builder:
                     before.append((sentence[0], norm.bearer[0]))
             if previous and previous.clause == duty.clause:
                 before.append(previous.who)
-            who = self.parties.resolve(norm.bearer, before)
-            if not who.parties:
-                who = self.parties.doer(norm.action or norm.range)
+            who = self.parties.bearer(norm, before)
             duty.who = who
             for party in who.parties:
                 self.bound(duty, party, who)
