@@ -15,7 +15,7 @@ from collections.abc import Collection
 from pathlib import Path
 from typing import IO, Any, Final, Self, final
 
-from lexnext._output import write_whole
+from lexnext._output import replacing, write_whole
 
 from .cells import Row, row_from_json, row_to_json
 
@@ -56,19 +56,23 @@ class Journal:
     def _read(self, path: Path) -> bool | None:
         """Load the rows. Return ``None`` when the file has to be started afresh."""
         try:
-            with path.open(encoding="utf-8", errors="replace") as lines:
+            with path.open("rb") as lines:
                 first = lines.readline()
                 if not first:
                     return None
                 head = _load(first)
-                if head is None or head.get("format") != _MARK:
+                if (
+                    head is None
+                    or head.get("format") != _MARK
+                    or not isinstance(head.get("settings"), str)
+                ):
                     raise NotAJournalError(f"{path} is not a progress file; it was left alone")
                 if head.get("settings") != self._settings:
                     return None
                 for line in lines:
                     data = _load(line)
-                    with contextlib.suppress(ValueError, KeyError, TypeError, AttributeError):
-                        if data:
+                    if data and isinstance(data.get("content"), str):
+                        with contextlib.suppress(ValueError, KeyError, TypeError):
                             self._rows[data["content"]] = row_from_json(data["row"])
         except FileNotFoundError:
             return None
@@ -87,13 +91,17 @@ class Journal:
 
     def close(self, keep: Collection[str] | None = None) -> None:
         """Stop writing. With ``keep``, forget every other content, also on disk."""
-        if self._out is None or self.path is None:
-            return
-        self._out.close()
-        self._out = None
+        if self._out is not None:
+            self._out.close()
+            self._out = None
+            if keep is not None and self.path is not None:
+                with replacing(self.path) as out:
+                    out.write(self._header().encode())
+                    for content in keep:
+                        out.write(_line(content, self._rows[content]).encode())
         if keep is not None:
-            lines = [_line(content, self._rows[content]) for content in keep]
-            write_whole(self.path, (self._header() + "".join(lines)).encode())
+            for content in self._rows.keys() - keep:
+                del self._rows[content]
 
     def __enter__(self) -> Self:
         """Return the journal itself."""
@@ -108,9 +116,9 @@ def _line(content: str, row: Row) -> str:
     return json.dumps({"content": content, "row": row_to_json(row)}) + "\n"
 
 
-def _load(line: str) -> dict[str, Any] | None:
+def _load(line: bytes) -> dict[str, Any] | None:
     try:
-        data = json.loads(line)
+        data = json.loads(line.decode("utf-8"))
     except (ValueError, RecursionError):
         return None
     return data if isinstance(data, dict) else None
