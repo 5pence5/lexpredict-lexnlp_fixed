@@ -198,3 +198,107 @@ def test_lists_survive_the_whole_reader_and_keep_the_literal_quote(contract):
     (quote,) = describe(g, n.id).amounts
     assert quote.text == contract[slice(quote.span.start, quote.span.end)]
     assert all(quote.span.start <= a.start < a.end <= quote.span.end for a in f.amounts)
+
+
+@pytest.mark.parametrize(
+    ("rows", "events"),
+    [
+        ("$120 on signing. $350 upon delivery.", ["on signing", "upon delivery"]),
+        ("10% within 1 day; and 90% within 7 days.", ["within 1 day", "within 7 days"]),
+        (
+            "(a) 40% ($400) due on Jan. 10, 2030; and (b) 60% ($600) by inspection.",
+            ["on Jan. 10, 2030", "on Jan. 10, 2030", "by inspection", "by inspection"],
+        ),
+        (
+            "(i) $70 due at 3:30 p.m. on 7 June 2030; (ii) $25 on or after approval.",
+            ["at 3:30 p.m. on 7 June 2030", "on or after approval"],
+        ),
+    ],
+)
+@pytest.mark.parametrize("long", [False, True])
+def test_each_instalment_identifies_its_own_payment_event(rows, events, long):
+    facts = _facts(rows, long=long)
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    edges = graph.out("n", "amount")
+    assert [edge.target for edge in edges] == [a.id for a in facts.amounts]
+    assert [facts.text[slice(*edge.attrs["payment_time"])] for edge in edges] == events
+    assert all(edge.rule == "instalments" for edge in edges)
+    assert all(cost_of_delay(graph, edge.target, 3) is None for edge in edges)
+    (quote,) = describe(graph, "n").amounts
+    assert quote.text == facts.text
+
+
+@pytest.mark.parametrize("last", ["$980.99", "$981.00"])
+def test_a_schedule_of_whole_prices_can_be_checked_against_the_printed_total(last):
+    with localcontext() as ctx:
+        ctx.prec = 3
+        ctx.traps[Inexact] = ctx.traps[Rounded] = True
+        facts = _facts(f"$19.01 due on signing. {last} due on delivery.", before=_TOTAL)
+        graph = build_graph(facts)
+        before, first, second = graph.out("n", "amount")
+        assert "payment_time" not in before.attrs
+        assert facts.text[slice(*first.attrs["payment_time"])] == "on signing"
+        assert facts.text[slice(*second.attrs["payment_time"])] == "on delivery"
+        notes = " ".join(describe(graph, "n").notes)
+        assert ("do not add up" if last == "$981.00" else "Count each payment once") in notes
+
+
+def test_blank_rates_are_still_matched_with_their_own_events_and_never_totalled():
+    contract = (
+        "The Buyer shall pay the Seller as follows: "
+        "(i) $[***] payable on the Effective Date; "
+        "(ii) $[***] payable within 15 days of acceptance; "
+        "and (iii) $[***] payable within 60 days of delivery."
+    )
+    facts = Facts.from_json(facts_from_result(extract(contract, locale="en")).to_json())
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    (n,) = facts.norms
+    prices = graph.out(n.id, "amount")
+    assert [e.attrs["payment_time"] for e in prices] == list(n.timing)
+    assert len(prices) == 3
+    assert all(graph.node(e.target).attrs.get("value") is None for e in prices)
+    match = describe(graph, n.id)
+    assert any("blank" in note for note in match.notes)
+    assert all("add up" not in note for note in match.notes)
+    assert [q.text for q in match.amounts] == [contract]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "$100 on signing; $100 on delivery; or $50 on return.",
+        "$100 on signing; $200 on delivery; instead pay in kind.",
+        "$100 on signing; $100 on delivery if accepted.",
+        "$100 on signing; $100 on delivery, subject to inspection.",
+        "$100 on signing; $100 on delivery; unless agreed otherwise.",
+        "$100 on signing; $100 on delivery; but only when title passes.",
+        "$100 on signing; $100 on delivery; provided that the goods pass inspection.",
+        "$100 on signing; 20% on delivery.",
+        "$100 on signing; £200 on delivery.",
+        "$100 on signing; $200 on delivery; $100 per day of delay.",
+        "$100 on signing; $200 on delivery; $300.",
+        "$100 on signing; $200 on delivery; USD 100 on return.",
+        "$100 on signing; $200 on delivery; 50% of the balance on acceptance.",
+    ],
+)
+def test_other_charges_and_partial_schedules_cannot_create_an_implied_total(rows):
+    assert not _answer(_facts(rows, before=_TOTAL)).amounts
+
+
+def test_an_amount_in_an_exception_cannot_turn_into_an_instalment():
+    f = _facts("$100 on signing; $200 on delivery.")
+    first = f.amounts[0]
+    n = replace(f.norms[0], exceptions=(first.range,))
+    assert not _answer(replace(f, norms=(n,))).amounts
+
+
+def test_a_qualifier_after_the_last_row_prevents_assuming_an_unconditional_schedule():
+    contract = (
+        _TOTAL + _LEAD + " as follows: $300 by 12 May 2027; and $700 by 19 May 2027; "
+        "provided that the goods pass inspection."
+    )
+    facts = facts_from_result(extract(contract, locale="en"))
+    graph = build_graph(facts)
+    (duty,) = facts.norms
+    assert not graph.out(duty.id, "amount")
+    assert not graph.out(duty.id, "due")

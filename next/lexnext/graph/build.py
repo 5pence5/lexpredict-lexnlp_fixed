@@ -753,11 +753,14 @@ class _Builder:
         prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
         if not prices:
             return False
-        for entry in prices.entries:
+        for i, entry in enumerate(prices.entries):
+            attrs: dict[str, object] = {"caution": prices.note}
+            if prices.events and (event := prices.events[i]):
+                attrs["payment_time"] = event
             self.link(
                 duty.norm.id, entry.id, "amount", prices.rule,
                 [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
-                {"caution": prices.note},
+                attrs,
             )  # fmt: skip
         return True
 
