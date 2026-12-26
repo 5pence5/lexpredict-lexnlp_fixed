@@ -47,7 +47,7 @@ class FieldExtractor:
         self._asker: Final = Asker(model, **options)
         self.spec: Final = ExtractorSpec(
             id=extractor_id,
-            version=f"1.0.0+prompt.{PROMPT_VERSION}",
+            version=f"1.1.0+prompt.{PROMPT_VERSION}",
             kinds=frozenset(field.result_kind for field in self._fields),
             locales=frozenset(locales),
             nested=True,

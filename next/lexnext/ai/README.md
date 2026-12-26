@@ -44,7 +44,7 @@ Use `ask_many` for several questions about one document.
 3. **Complete.** The model is asked once more what the answer left out, such as a second party or an exception, and is told which of the listed sentences it did not use. Each addition is checked by itself and dropped if it fails. `complete=False` turns this off.
    For bans and consequences of a breach, the next best passages are read too, because these are often spread over several clauses.
 4. **Write.** The model gets only the chosen sentences, and writes the answer from them. This is meant for conditions and list items that a small model drops after reading several pages, but answers were not shown to be more complete with it. A question takes about a quarter longer. For consequences of a breach it sees the rest of the same clause too. Figures and empty spaces of the first answer are kept, and names when the question is who the parties are. When nothing was dropped, this step is left out. `complete=False` turns this and step 3 off.
-5. **Check.** The answer is checked against its sentences, see below.
+5. **Check.** The answer is checked against its sentences. If a rewrite is refused, the first answer can still be returned after a separate check confirms it. Only the quotes of statements that pass count towards agreement with a hint.
 6. **Read on.** Without an answer, or when it was refused, the next best passages are read, about three pages. `rounds=2` is the default. `rounds=None` goes on to the end of the contract, and only then can you get `not_found`.
 
 For "which clause deals with this", the model only points. The program reads the number and the title from the outline of the contract, such as "Clause 14 (Insurance)".
@@ -113,11 +113,13 @@ An answer that quotes none of these facts counts for less. A firm one becomes `c
 
 ## What is checked
 
-1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies it, so that the value stands in few words, and the copy is checked: every word, in order, with the same case and punctuation. Only spacing and the shape of quotation marks and dashes may differ, and a page number, running header or ruled line in the middle of a sentence may be left out (`over_page_break`). The text you get is cut from the document, never taken from the model.
+If the reader marks missing pages, pass the whole `Document` to keep the breaks. Each claim or field needs evidence from one uninterrupted run of pages. This also applies when the model points to numbered sentences or a name is masked. Separate claims can cite different runs. A plain string lacks these annotations. A literal `[…]` in the contract does not mark a missing page.
+
+1. **The quote is in the document.** For questions the program cuts it from there. For fields the model copies a short passage. The program checks every word in order, with the same case and punctuation. Spacing and the shape of quotation marks and dashes may differ. A quote may pass over a page number, running header or ruled line in the middle of a sentence (`over_page_break`). A repeated line needs a header label or title to qualify. The returned passage always includes the intervening text. Check it when the page layout is ambiguous.
 2. **The quote does not cut a word or figure.** "$5" is not a quote from "$5 million", and "exclusive" is not a quote from "non-exclusive".
 3. **The quote does not hide a condition.** If the rest of the sentence has a "not", "except", "unless" or similar, you get the whole sentence, marked `widened`.
 4. **The value is in the quote.** Money, dates, percentages, durations and numbers are read from the quote by code and compared. A calculated date is refused. `text` values are copied from the document.
-5. **The figures in an answer are in its quotes.** Where the words of a statement clearly come from another sentence than the one the model named, the program quotes that one instead.
+5. **The figures in an answer are in its quotes.** The check compares signs and common rate units for each amount. For example, “$500 per share” cannot support “$500 per hour” or a total of $500. A percentage stated per annum can still be given as the percentage alone. In a tab- or pipe-separated table, a cell such as `($500)` counts as negative for this check. Parentheses in prose can simply repeat a figure. Check unfamiliar units and the column headings against the source. Where the words of a statement clearly come from another sentence than the one the model named, the program quotes that one instead.
 6. **The quote supports the answer.** Code cannot check this, so a model looks twice. Once it compares the answer with the quotes. Once it answers the question from the clause around them, without seeing the answer. If both agree, the answer stands. If one does, you get `check_the_text`. If neither does, the answer is withheld. `support` tells you which check was made: `stated` by code, `judged` or `doubtful` by a model, or `unchecked`.
 
 `check=` takes another way to decide this, such as a small model made for it: any object with `check(claims)` that returns a `Verdict` for each. It must run on this machine.
@@ -134,7 +136,7 @@ A model that fails gets one more try.
 - A model on another machine is refused until you pass `allow_send_to` with its exact host name. Another computer in your office counts as another machine.
 - Ollama also offers cloud models at the same local address. They are recognised and refused in the same way.
 - Redirects are never followed. A proxy is never used for this machine.
-- `Asker(model).preview(text, questions)` returns what would be sent, without sending it.
+- `Asker(model).preview(text, questions)` shows the planned first requests without sending them. Later requests can include other passages, headings and nearby clauses. The same masking and host checks apply to every request.
 - `answer.calls` records each request: which model, which host, how much text, and a hash of it.
 - Errors and request records hold no document text. Answers do, so treat them as confidential as the document.
 
@@ -168,7 +170,9 @@ From the command line:
 
 A question about 200 pages takes as long as one about 20, because only the closest passages are read. Fields are read from the whole document, in several requests if needed.
 
-`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` reads only one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+`read="all"` reads the whole document for questions too. The model then copies its quotes, and answers from different parts are put side by side and asked about again. `read="relevant"` starts with one window, for questions and fields. `max_requests` refuses a document that would take more first requests than you want.
+
+`answer.read` gives the ranges in the original document read for that question, including successful follow-up readings. Each field has its own record. A second reading for a date does not count towards a fee. Check `read_all` before drawing conclusions from a missing answer.
 
 ## How well it works
 

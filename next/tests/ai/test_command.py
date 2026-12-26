@@ -56,9 +56,10 @@ def test_dry_run_sends_nothing_and_hides_names(
     use(monkeypatch, model)
     arguments = [contract, "What does Acme get?", "--ollama", "m", "--hide", "Acme", "--dry-run"]
     assert command.main(arguments) == 0
-    out = capsys.readouterr().out
+    out, err = capsys.readouterr()
     assert "a fee of $5,000" in out
-    assert "Acme" not in out
+    assert "first requests only" in err
+    assert "Acme" not in out + err
     assert model.requests == []
 
 

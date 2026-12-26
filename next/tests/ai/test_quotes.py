@@ -110,8 +110,39 @@ def test_a_cut_word_is_refused(document: str, quote: str) -> None:
         ("a fee of $ 5,000", "5,000"),
         ("a fee of C$5,000", "$5,000"),
         ("a fee of 5,000\u20ac", "a fee of 5,000"),
+        ("a fee of USD 5,000", "5,000"),
+        ("a fee of USD 5,000", "a fee of USD"),
+        ("a fee of 5,000 CAD", "5,000"),
+        ("a fee of 5,000 CAD", "CAD"),
+        ("a fee of 5,000 TRY", "5,000"),
+        ("a fee of USD\u00a0-500", "-500"),
+        ("a fee of -USD 500", "USD 500"),
+        ("a fee of +1,200 EUR", "1,200 EUR"),
+        ("a fee of 500 US dollars", "500"),
+        ("a fee of six dollars", "six"),
+        ("a fee of US $200", "$200"),
+        ("a fee of $5 M", "a fee of $5"),
+        ("a fee of - 500", "500"),
+        ("a fee of + $500", "$500"),
+        ("a return of negative 5 percent", "5 percent"),
+        ("a fee of minus $500", "$500"),
+        ("a fee of USD - 500", "500"),
+        ("a fee of $ - 500", "500"),
         ("a loss of -$5,000", "$5,000"),
         ("a loss of -5,000", "5,000"),
+        ("a loss of − $500", "$500"),
+        ("a loss of minus USD 500", "USD 500"),
+        ("an adjustment of negative $500", "$500"),
+        ("Fee\t($500)\nTax\t$12", "$500"),
+        ("Fee | (USD 500) | Tax", "USD 500"),
+        ("an amount of USD 500", "500"),
+        ("an amount of 500 EUR", "500"),
+        ("a holding of $500 per share", "$500"),
+        ("a charge of $500/month", "a charge of $500"),
+        ("a charge of $500 per user per month", "$500 per user"),
+        ("a rate of 3.25% per annum", "3.25%"),
+        ("a rate of five per cent per day", "five per cent"),
+        ("a fee of $500 per\u200b calendar month", "$500"),
         ("a fee of $5 million", "a fee of $5"),
         ("a fee of $5\u00a0\nMillion", "a fee of $5"),
         ("a fee of $5\u200b million", "a fee of $5"),
@@ -150,6 +181,25 @@ def test_a_cut_figure_is_refused(document: str, quote: str) -> None:
     ("document", "quote"),
     [
         ("the Buyer's duty", "the Buyer"),
+        ("the greater of £250,000 and 150% of fees", "£250,000"),
+        ("the lesser of $10 or 2 percent of fees", "$10"),
+        ("the greater of USD 500 and 10%", "USD 500"),
+        ("the terms apply to ALL 500 parcels", "500 parcels"),
+        ("a fee of USD\u00a0-500", "USD\u00a0-500"),
+        ("a fee of -USD 500", "-USD 500"),
+        ("a fee of +1,200 EUR", "+1,200 EUR"),
+        ("a fee of US $200", "US $200"),
+        ("a fee of $5 M", "$5 M"),
+        ("$300    $400", "$300"),
+        ("USD 300    USD 400", "USD 400"),
+        ("USD 300    USD 400", "USD 300"),
+        ("Delivery fee - $500", "$500"),
+        ("Allocation - - - 42 per cent", "42 per cent"),
+        ("Fees and allowances:\n    -    20% of salary", "20% of salary"),
+        ("Liability = $5,250 \u2212 $1,500", "$1,500"),
+        ("Liability = $5,250 minus $1,500", "$1,500"),
+        ("$10 selling price minus $4.25 in costs", "$4.25"),
+        ("Sales $ - 0 % of revenue", "0 % of revenue"),
         ("Services\u2014The Seller shall", "The Seller shall"),
         ("Fees- The Buyer shall pay", "The Buyer shall pay"),
         ("within thirty (30) days", "thirty (30) days"),
@@ -158,6 +208,13 @@ def test_a_cut_figure_is_refused(document: str, quote: str) -> None:
         ("due in 2023 2022", "due in 2023"),
         ("between one and five days", "five days"),
         ("Section 5 Percentage Rent", "Section 5"),
+        ("The price ($500) is fixed.", "$500"),
+        ("Pay $500 per Section 5.", "$500"),
+        ("Pay $500 per user per month.", "$500 per user per month"),
+        ("Pay USD 500 per share.", "USD 500 per share"),
+        ("A change of minus USD 500.", "minus USD 500"),
+        ("A change of − $500.", "− $500"),
+        ("Fee\t($500)\nTax\t$12", "($500)"),
     ],
 )
 def test_a_whole_word_or_figure_is_accepted(document: str, quote: str) -> None:
@@ -423,6 +480,56 @@ def test_a_quote_may_pass_over_a_page_number() -> None:
 def test_what_is_not_page_furniture_may_not_be_left_out(text: str) -> None:
     found = QuoteFinder(text).find("The Buyer shall pay the sum of thousand dollars.")
     assert found == Failure("not_in_text")
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "an additional $500",
+        "EUR 5,000 per share",
+        "while awaiting approval",
+        "the Buyer shall pay",
+        "Within Thirty Days",
+        "CONFIDENTIAL ONLY",
+        "Draft shall n\u200bot apply",
+        "Draft — ＄５００",
+        "Source: 20% interest",
+        "Confidential if requested",
+    ],
+)
+def test_repetition_does_not_make_terms_into_headers(line: str) -> None:
+    text = f"A.\n\n{line}\n\nB.\n\n{line}\n\nThe Buyer shall pay\n\n{line}\n\non delivery."
+    assert QuoteFinder(text).find("The Buyer shall pay on delivery.") == Failure("not_in_text")
+
+
+@pytest.mark.parametrize("unit", ["thousand dollars", "percent", "EUR", "business days"])
+def test_a_price_or_duration_between_page_numbers_must_stay_in_the_quote(unit: str) -> None:
+    text = f"A.\n\n5\n\nThe total is\n\n6\n\n{unit}.\n\n7\n\nB."
+    assert QuoteFinder(text).find(f"The total is {unit}.") == Failure("not_in_text")
+    assert found(text, f"The total is 6 {unit}.") == [f"The total is\n\n6\n\n{unit}."]
+
+
+def test_each_place_over_a_header_must_be_inside_a_single_reading() -> None:
+    copies = [f"Deliver\n\nCONFIDENTIAL COPY {n}\n\non time." for n in range(1, 6)]
+    text = "\n\n".join(copies)
+    finder = QuoteFinder(text)
+    lo, hi = text.index(copies[1]), text.index(copies[4])
+    matches = finder.find("Deliver on time.", within=[Span(lo, hi)])
+    assert not isinstance(matches, Failure)
+    assert all(m.over_page_break for m in matches)
+    assert [text[m.span.start : m.span.end] for m in matches] == copies[1:4]
+    gap = text.index("COPY 3")
+    assert finder.find("Deliver on time.", within=[Span(lo, gap), Span(gap + 1, hi)]) == (
+        matches[0],
+        matches[2],
+    )
+
+
+def test_repeated_exact_quotes_still_check_each_distinct_boundary() -> None:
+    text = ("Pay $50 million. " * 30 + "Pay $50 now. " * 30) * 2
+    assert found(text, "$50") == ["$50"] * 60
+    hidden = "\u200b" * 100
+    assert found(f"a{hidden}buyer {hidden}buyer.", "buyer") == ["buyer"]
 
 
 @pytest.mark.parametrize(

@@ -89,6 +89,7 @@ def check_sound(answer: Answer, text: str) -> None:
         assert statement.quotes
         for quote in statement.quotes:
             assert text[quote.start : quote.end] == quote.text != ""
+            assert any(span.contains(quote.span) for span in answer.read)
     if answer.status == "not_found":
         assert answer.read_all
     if answer.status == "not_found_in_part_read":
@@ -881,13 +882,13 @@ def test_a_short_document_is_not_read_twice() -> None:
     assert purposes(ask(TEXT, "Which fee is due?", model=model)) == ["read"]
 
 
-def test_facts_show_where_to_look_again() -> None:
-    engine_facts = [
+def _end_date(text: str) -> list[Extraction[object]]:
+    return [
         Extraction(
             id="1",
             kind="date",
-            start=LONG.index("1 March 2027"),
-            end=LONG.index("1 March 2027") + len("1 March 2027"),
+            start=text.index("1 March 2027"),
+            end=text.index("1 March 2027") + len("1 March 2027"),
             text="1 March 2027",
             value=DateValue(2027, 3, 1),
             alternatives=(),
@@ -900,6 +901,32 @@ def test_facts_show_where_to_look_again() -> None:
             provenance=Provenance("test", "1", None, "en", "source"),
         )
     ]
+
+
+def test_a_second_reading_counts_only_for_the_question_or_field_that_needed_it() -> None:
+    term = "The term ends on 1 March 2027."
+    text = "\n\n".join(
+        [filler("gardens", 1100), filler("meadows", 1100), f"{term} {filler('time', 900)}"]
+    )
+    facts = _end_date(text)
+    found = says(("It expires on 1 March 2027.", term))
+    model = Fake(lambda r: found if term in r.document else NOTHING)
+    answer = ask(text, "When does it expire?", model=model, facts=facts, read="relevant", **SMALL)
+    assert [term in r.document for r in model.reads] == [False, True]
+    assert answer.status == "answered"
+    check_sound(answer, text)
+
+    end = Field("end", "the last day", "date")
+    empty = Fake(lambda r: gives(end=[], fee=[]) if "fee" in r.task else gives(end=[]))
+    values = fill(text, [end, FEE_FIELD], model=empty, facts=facts, read="relevant", **SMALL)
+    assert [term in r.document for r in empty.reads] == [False, True]
+    for result in values.results:
+        read_term = any(s.start <= text.index(term) < s.end for s in result.read)
+        assert read_term == (result is values["end"])
+
+
+def test_facts_show_where_to_look_again() -> None:
+    engine_facts = _end_date(LONG)
 
     def read(request: Request) -> Said:
         if "date: 1 March 2027" in request.task:
@@ -1105,6 +1132,40 @@ def _timeless(answers: tuple[Answer, ...]) -> list[dict]:
         for call in answer["calls"]:
             del call["seconds"]
     return data
+
+
+@pytest.mark.parametrize("read", ["closest", "relevant", "all"])
+def test_a_batch_prepares_the_document_once_but_keeps_separate_request_records(
+    read: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from lexnext.ai import asking
+    from lexnext.ai.reading import Passage, split_passages
+
+    seen = []
+
+    def split(text: str) -> tuple[Passage, ...]:
+        seen.append(text)
+        return split_passages(text)
+
+    monkeypatch.setattr(asking, "split_passages", split)
+    model = Fake(NOTHING)
+    asker = Asker(model, read=read, workers=2, mask=["Acme"], fields_at_once=1)
+    text = long_document(FEE, LAW, "The Seller is Acme.")
+    questions = ["What is the fee?", "Which law applies?"]
+    fields = [LAW_FIELD, FEE_FIELD]
+    preview = asker.preview(text, questions, fields, hints=None)
+    assert len(seen) == 1
+    assert "Acme" not in seen[0]
+    assert not model.requests
+
+    answers = asker.ask_many(text, questions, hints=None)
+    assert len(seen) == 2
+    assert [a.question for a in answers] == questions
+    logged = [c.request_sha256 for a in answers for c in a.calls]
+    assert Counter(logged) == Counter(r.fingerprint for r in model.requests)
+    assert {a.calls[0].request_sha256 for a in answers} <= {r.fingerprint for r in preview}
+    asker.fill(text, fields)
+    assert len(seen) == 3
 
 
 def test_several_workers_give_the_same_results_as_one() -> None:
