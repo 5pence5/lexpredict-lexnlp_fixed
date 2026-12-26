@@ -26,6 +26,7 @@ from . import (
     price_lists,
     price_tables,
     requirements,
+    service_levels,
 )
 from .any_breach import MAY_BREACH, as_data, default_only, folded, read_remedies, sentences
 from .facts import (
@@ -976,6 +977,39 @@ class _Builder:
                     )
         return {d.norm.id for d, _ in claims}
 
+    def link_service_level(self, remedy: _Duty) -> None:
+        """Require one performance promise by the actor who failed to meet that very measure."""
+        missed = service_levels.missed(self.text, remedy.norm)
+        if not missed or not (actor := self.parties.lookup(missed.actor)):
+            return
+        terms = [
+            term
+            for a, b, term in self.uses.overlapping(*missed.measure)
+            if isinstance(term, Term) and (a, b) == missed.measure
+        ]
+        if len(terms) != 1:
+            return
+        matches = [
+            (d, use)
+            for use in terms[0].uses
+            if (d := self.stated.around(*use))
+            and d.who.parties == (actor,)
+            and service_levels.promised(self.text, d.norm, use)
+        ]
+        if len(matches) == 1:
+            source, measure = matches[0]
+            self.breach(
+                source,
+                remedy,
+                "duty",
+                "service_level",
+                missed.trigger,
+                0.88,
+                measure,
+                terms[0].range,
+                *missed.conditions,
+            )
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -993,6 +1027,8 @@ class _Builder:
         for index, duty in enumerate(self.duties):
             if duty.norm.id in standards or breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
+            if self.f.terms:
+                self.link_service_level(duty)
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":
