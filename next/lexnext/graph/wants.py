@@ -165,8 +165,9 @@ WANTS: Final = (
     Want(
         "cap",
         _pattern(
-            r"""\b(?:cap|limit|ceiling|maximum|upper|most|max|worst-case)\w*\b.{0,90}\b(?:liab\w+|damages|owe|pay\s*(?:ing\s*)?out|have\s+to\s+pay|claim|compensation|on\s+the\s+hook|lose|exposure|responsib\w+|sued|get\s+back)\b
-            |\b(?:liab\w+|damages|exposure|compensation)\b.{0,40}\b(?:cap(?:ped)?|limit\w*|ceiling|maximum)\b"""
+            r"""\b(?:cap|limit|ceiling|maximum|upper|most|max|worst-case)\w*\b.{0,90}\b(?:liab\w+|damages|owe|pay(?:s|ing)?\s*out
+            |(?:have|made|forced|required|ordered)\s+to\s+pay|claim|compensation|on\s+the\s+hook|lose|exposure|responsib\w+|sued|get\s+back)\b
+            |\b(?:liab\w+|damages|exposure|compensation)\b.{0,40}\b(?:cap(?:ped)?|limit\w*|ceiling|maximum|at\s+most)\b"""
         ),
         _pattern(
             r"""\b(?:liab\w+|damages|claims?|losses|indemni\w+)\b.{0,200}?\b(?:exceed|(?<!not\s)(?<!without\s)limited\s+to|capped|maximum|in\s+excess\s+of)\b
@@ -178,6 +179,9 @@ WANTS: Final = (
         ),
         kinds=("payment.cap", "clause.limitation_of_liability"),
         titles=_pattern(r"\b(?:liabilit\w+|limitation)\b"),
+        unless=_pattern(
+            r"\b(?:insurance|coverage|premium|interest\s+rate|price\s+increase|late\s+(?:payment|invoice|fee))\b"
+        ),
         wrong=_pattern(
             r"\b(?:insurance|insured|insure|policy|coverage|limited\s+liability|unlimited|assets|(?:not|without)\s+limit\w+\s+to)\b"
         ),
