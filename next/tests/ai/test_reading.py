@@ -15,6 +15,7 @@ from lexnext import Document
 from lexnext.ai import Mask, prompts
 from lexnext.ai.reading import (
     Passage,
+    PassageIndex,
     Window,
     cost,
     make_windows,
@@ -112,6 +113,40 @@ def test_the_best_passage_is_read_even_when_it_is_over_the_budget() -> None:
     text = "責任" * 700
     passages = split_passages(text)
     assert most_relevant(text, passages, "責任", 400) == passages[:1]
+
+
+def test_a_second_question_reuses_the_words_and_sentences_but_has_its_own_scores(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from lexnext.ai import reading
+    from lexnext.ai.quotes import sentences
+    from lexnext.core.model import Span
+
+    text = "\n\n".join([filler("gardens"), filler("rivers"), filler("liability")])
+    passages = split_passages(text)
+    original = reading._terms
+    words = []
+    divided = []
+
+    def count(part: str) -> list[str]:
+        words.append(part)
+        return original(part)
+
+    def split(text: str, span: Span) -> tuple[Span, ...]:
+        divided.append(span)
+        return sentences(text, span)
+
+    monkeypatch.setattr(reading, "_terms", count)
+    monkeypatch.setattr(reading, "sentences", split)
+    index = PassageIndex(text, passages)
+    assert index.most_relevant("garden", 10) == passages[:1]
+    assert index.most_relevant("river", 10) == passages[1:2]
+    assert len(words) == len(passages) + 2
+    assert not divided
+    both = index.pieces(Window(passages[:2]))
+    second = index.pieces(Window(passages[1:2]))
+    assert both[-len(second) :] == second
+    assert divided == [p.span for p in passages[:2]]
 
 
 def test_relevance_does_not_depend_on_the_order_of_a_set() -> None:

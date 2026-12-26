@@ -12,7 +12,7 @@ import re
 from collections.abc import Sequence
 from typing import Final, Protocol
 
-from lexnext.ai.reading import Passage, Window, cost, relevance
+from lexnext.ai.reading import Passage, PassageIndex, Window
 from lexnext.core.model import Span
 
 
@@ -101,11 +101,17 @@ class WordSearch:
     def scores(self, text: str, spans: Sequence[Span], query: str) -> tuple[float, ...]:
         """Score each span. See :class:`ClauseSearch`."""
         passages = [Passage(number, span) for number, span in enumerate(spans, 1)]
-        found = relevance(text, passages, contract_words(query))
+        return self.rank(PassageIndex(text, passages), query)
+
+    def rank(self, index: PassageIndex, query: str) -> tuple[float, ...]:
+        """Score passages already prepared for a batch of questions."""
+        found = index.relevance(contract_words(query))
         if not _AT_THE_START.search(query):
             return found
         bonus = _START_WEIGHT * (max(found, default=0.0) or 1.0)
-        return tuple(s + bonus * (p.start < _START) for s, p in zip(found, spans, strict=True))
+        return tuple(
+            s + bonus * (p.span.start < _START) for s, p in zip(found, index.passages, strict=True)
+        )
 
 
 def contract_words(question: str) -> str:
@@ -183,13 +189,21 @@ def in_rounds(
     ``sizes`` are the token budgets of the windows. Inside each one the passages
     keep the order of the document.
     """
+    return plan_rounds(PassageIndex(text, passages), scores, sizes)
+
+
+def plan_rounds(
+    prepared: PassageIndex, scores: Sequence[float], sizes: Sequence[int]
+) -> tuple[Window, ...]:
+    """Plan one question using the passage costs shared by the batch."""
+    text, passages = prepared.text, prepared.passages
     if len(scores) != len(passages):
         raise ValueError("the search must return one score for each span")
     if not all(math.isfinite(score) for score in scores):
         raise ValueError("the search must return finite scores")
     if not passages or not sizes:
         return ()
-    costs = [cost(text, p) for p in passages]
+    costs = prepared.costs
     waiting = _Waiting(scores, costs)
     largest = max(costs)
     windows = []

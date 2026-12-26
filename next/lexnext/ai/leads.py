@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from lexnext.ai.fields import FieldType
-from lexnext.ai.reading import Passage, cost, relevance
+from lexnext.ai.reading import Passage, PassageIndex
 from lexnext.core.model import Extraction, Span, kind_matches
 from lexnext.core.views import TextView
 
@@ -84,16 +84,11 @@ def leads(view: TextView, facts: Iterable[Fact]) -> tuple[Lead, ...]:
     return tuple(placed)
 
 
-def focus(
-    text: str,
-    passages: Sequence[Passage],
-    query: str,
-    useful: Sequence[Lead],
-) -> tuple[Passage, ...]:
+def focus(prepared: PassageIndex, query: str, useful: Sequence[Lead]) -> tuple[Passage, ...]:
     """Choose the passages to look at again, in the order of the document."""
-    sizes = [cost(text, passage) for passage in passages]
+    passages, sizes = prepared.passages, prepared.costs
     budget = min(FOCUS_TOKENS, sum(sizes) // _FOCUS_SHARE)
-    scores = relevance(text, passages, query)
+    scores = prepared.relevance(query)
     best = max(scores, default=0.0) or 1.0
     ranked = []
     for index, (passage, score) in enumerate(zip(passages, scores, strict=True)):

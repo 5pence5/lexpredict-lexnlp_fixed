@@ -33,7 +33,7 @@ from lexnext.ai.places import Places
 from lexnext.ai.planted import is_beside, words_for_ai
 from lexnext.ai.prompts import Claim, Item, Pointed
 from lexnext.ai.quotes import heading_before, merge_spans, sentences
-from lexnext.ai.reading import Mask, Passage, Window, make_windows, most_relevant, split_passages
+from lexnext.ai.reading import Mask, PassageIndex, Window, make_windows, split_passages
 from lexnext.ai.results import (
     Answer,
     Call,
@@ -46,7 +46,7 @@ from lexnext.ai.results import (
     Support,
     Unconfirmed,
 )
-from lexnext.ai.searching import ClauseSearch, WordSearch, in_rounds
+from lexnext.ai.searching import ClauseSearch, WordSearch, plan_rounds
 from lexnext.ai.stated import readings_date, readings_duration, readings_money, readings_percent
 from lexnext.core.document import Document
 from lexnext.core.model import Issue, Span
@@ -54,6 +54,7 @@ from lexnext.core.model import Issue, Span
 type SecondLook = Literal["auto", "always", "never"]
 type HowMuch = Literal["closest", "all", "relevant"]
 
+_DEFAULT_SEARCH: Final = WordSearch()
 _ANSWER_TOKENS: Final = 1500
 _VERDICT_TOKENS: Final = 500
 _TASK_RESERVE: Final = 1200
@@ -129,7 +130,7 @@ class _Session:
 
     document: Document
     checker: Checker
-    passages: tuple[Passage, ...]
+    index: PassageIndex
     places: Places
     windows: tuple[Window, ...]
     budget: int
@@ -217,7 +218,7 @@ class Asker:
         self.mask: Final = mask if isinstance(mask, Mask) else Mask(mask)
         self.read: Final = read
         self.rounds: Final = rounds
-        self.search: Final[ClauseSearch] = WordSearch() if search is None else search
+        self.search: Final[ClauseSearch] = _DEFAULT_SEARCH if search is None else search
         self.second_look: Final = second_look
         self.look_again: Final = look_again
         self.complete: Final = complete
@@ -426,7 +427,7 @@ class Asker:
         return _Session(
             document=document,
             checker=Checker(view, self.mask),
-            passages=passages,
+            index=PassageIndex(text, passages),
             places=Places(text),
             windows=() if self.read == "relevant" else make_windows(text, passages, self._budget),
             budget=self._budget,
@@ -440,7 +441,7 @@ class Asker:
         windows = base.windows
         if self.read == "relevant":
             text = base.checker.view.text
-            shown = most_relevant(text, base.passages, self.mask.hide(query), self._budget)
+            shown = base.index.most_relevant(self.mask.hide(query), self._budget)
             windows = make_windows(text, shown, self._budget)
         return replace(base, windows=windows, calls=[], extra=[])
 
@@ -448,9 +449,12 @@ class Asker:
         """Open a document with its passages in the order in which they are to be read."""
         session = self._open(base, question)
         text = session.checker.view.text
-        passages = session.passages
+        passages = session.index.passages
         query = self.mask.hide(question)
-        scores = list(self.search.scores(text, [p.span for p in passages], query))
+        if self.search is _DEFAULT_SEARCH:
+            scores = list(_DEFAULT_SEARCH.rank(session.index, query))
+        else:
+            scores = list(self.search.scores(text, [p.span for p in passages], query))
         useful = useful_leads(session.leads, kinds_for(question))
         if useful and len(scores) == len(passages):
             best = max(scores, default=0.0) or 1.0
@@ -464,7 +468,7 @@ class Asker:
         note = prompts.hint_note(described(given, self.mask)) if hints else ""
         most = len(passages) if self.rounds is None else min(len(passages), self.rounds)
         first, later = min(_FIRST_ROUND, self._budget), min(_LATER_ROUND, self._budget)
-        windows = in_rounds(text, passages, scores, [first] + [later] * (most - 1))
+        windows = plan_rounds(session.index, scores, [first] + [later] * (most - 1))
         return replace(
             session,
             windows=windows,
@@ -608,13 +612,13 @@ class Asker:
 
     def _pointing_request(self, session: _Session, window: Window, task: str) -> Request:
         text = session.checker.view.text
-        shown = prompts.show_pieces(text, _pieces(text, window), session.seal)
+        shown = prompts.show_pieces(text, session.index.pieces(window), session.seal)
         return Request(prompts.POINTING, shown, task, prompts.POINTING_SCHEMA, _ANSWER_TOKENS)
 
     def _examine_pointed(
         self, session: _Session, hidden: str, text: str, window: Window
     ) -> _Outcome[Statement]:
-        pieces = _pieces(session.checker.view.text, window)
+        pieces = session.index.pieces(window)
         good, problems, notes = self._examine_pieces(session, hidden, text, pieces)
         unused = tuple(n for n in prompts.read_unused(text) if 1 <= n <= len(pieces))
         return _Outcome(window, good, problems, notes, unused=unused)
@@ -727,7 +731,7 @@ class Asker:
         ``windows`` are the one that was read and the one that would be next.
         """
         # Asked before anything else, while the server still has the passages in mind.
-        pieces = _pieces(session.checker.view.text, windows[0])
+        pieces = session.index.pieces(windows[0])
         marked = [pieces[n - 1] for n in unused]
         more = self._left_out(session, hidden, windows[0], found, unused, marked)
         if session.guidance.spread:
@@ -764,7 +768,7 @@ class Asker:
         except ValueError:
             return ()
         session.extra.extend(window.spans)
-        pieces = _pieces(session.checker.view.text, window)
+        pieces = session.index.pieces(window)
         marked += [pieces[n - 1] for n in outcome.unused]
         more: list[Verified[Statement]] = []
         for statement in outcome.good:
@@ -1026,7 +1030,7 @@ class Asker:
             return None
         text = session.checker.view.text
         useful = useful_leads(session.leads, kinds)
-        shown = focus(text, session.passages, query, useful)
+        shown = focus(session.index, query, useful)
         if not shown:
             return None
         note = prompts.lead_note(listed(text, shown, useful))
@@ -1069,7 +1073,7 @@ class Asker:
         text = session.checker.view.text
         # The judge sees whole sentences, so that nothing left out can hide from it.
         spans = merge_spans(proof.sentence for proof in proofs)
-        clauses = clauses_around(text, session.passages, spans)
+        clauses = clauses_around(text, session.index.passages, spans)
         # The model may have written a name that was hidden from it, so hide it again.
         return Claim(
             session.guidance.asks or asked,
@@ -1545,11 +1549,6 @@ def _with_heading(text: str, span: Span) -> str:
     heading = heading_before(text, span.start)
     words = text[span.start : span.end]
     return f"(in: {heading})\n{words}" if heading else words
-
-
-def _pieces(text: str, window: Window) -> tuple[Span, ...]:
-    """Return the numbered sentences of a window."""
-    return tuple(s for p in window.passages for s in sentences(text, p.span))
 
 
 def _document(document: str | Document) -> Document:
