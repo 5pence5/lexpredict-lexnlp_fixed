@@ -134,6 +134,108 @@ def test_unknown_payer_does_not_establish_a_named_partys_late_payment():
     assert not any(c.stated for c in describe(graph, "fee").consequences)
 
 
+def service_payments(condition, *, heading="Payments", local=True):
+    rent = "Pike must pay the rent" if local else "Pike must itemise the rent"
+    license_fee = "Pike must pay the licence fee" if local else "Pike must record the licence fee"
+    penalty = f"{condition}, interest shall accrue"
+    event = "Pike shall pay the event fee"
+    first = f"1 {heading}. {rent}. {license_fee}. {penalty}."
+    other = f"2 Sponsorship. {event}."
+    facts = contract(
+        f"{first} {other}",
+        [
+            duty("rent", rent, "Pike", action=rent.split("must ")[1]),
+            duty("fee", license_fee, "Pike", action=license_fee.split("must ")[1]),
+            duty("interest", penalty, None, action="accrue", conditions=[condition]),
+            duty("event", event, "Pike", action="pay the event fee"),
+        ],
+        clauses=[("1", first), ("2", other)],
+    )
+    return replace(facts, clauses=(replace(facts.clauses[0], heading=heading), facts.clauses[1]))
+
+
+def test_in_the_event_of_is_not_an_unpaid_event_fee():
+    condition = "In the event that any payment due hereunder is not made when due"
+    facts = service_payments(condition, heading="Terms")
+    links, stated = consequences(facts)
+    assert links == dict.fromkeys(("rent", "fee", "event"), (condition,))
+    assert stated == set(links)
+
+
+def test_a_fee_actually_named_for_an_event_remains_specific():
+    condition = "In the event that Pike fails to pay the event fee"
+    graph = build_graph(service_payments(condition, heading="Terms"))
+    assert [e.source for e in graph.into("interest", "on_breach")] == ["event"]
+
+
+def test_a_payment_section_can_leave_debts_from_other_sections_for_review():
+    condition = "In the event that any payment due hereunder is not made when due"
+    facts = service_payments(condition)
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    direct = {e.source: e.attrs["certain"] for e in graph.into("interest", "on_breach")}
+    assert direct == {"rent": True, "fee": True, "event": False}
+    assert consequences(facts)[1] == {"rent", "fee"}
+    assert describe(graph, "event").consequences
+
+
+def test_a_payment_section_does_not_cut_off_expressly_agreement_wide_interest():
+    condition = "If any sum due under this Agreement is not paid when due"
+    facts = service_payments(condition)
+    links, stated = consequences(facts)
+    assert set(links) == stated == {"rent", "fee", "event"}
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If any payment under this Agreement has not been paid",
+        "If any sum due under the settlement is not paid",
+        "If any payment under this Agreement is not made when due",
+    ],
+)
+def test_an_unpaid_sum_under_an_agreement_is_distinct_from_failed_negotiation(condition):
+    links, _ = consequences(service_payments(condition))
+    assert set(links) == {"rent", "fee", "event"}
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If agreement is not reached on payment terms",
+        "If a settlement is not made",
+        "If the parties fail to agree on an amount",
+    ],
+)
+def test_failed_negotiations_do_not_imply_nonpayment(condition):
+    assert consequences(service_payments(condition)) == ({}, set())
+
+
+def test_a_late_payment_caption_does_not_create_a_second_answer():
+    condition = "If any payment is not made when due"
+    remedy = f"{condition}, interest shall accrue"
+    full = f"4.1 Late Payments: {remedy}."
+    facts = contract(
+        f"{RENT}. {full}",
+        [
+            duty("rent", RENT, "Pike", action="make the monthly payments"),
+            duty("interest", remedy, None, action="accrue", conditions=[condition]),
+        ],
+        clauses=[("4.1", full)],
+    )
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    (answer,) = describe(graph, "rent").consequences
+    assert answer.stated
+    assert answer.duty == "interest"
+    assert answer.why[0].text == condition
+    assert answer.why[0].span.start == facts.text.index(condition)
+
+
+def test_a_heading_without_any_local_payment_cannot_isolate_the_interest_rule():
+    condition = "If any payment due hereunder is not made when due"
+    links, stated = consequences(service_payments(condition, local=False))
+    assert set(links) == stated == {"event"}
+
+
 def test_an_overdue_report_is_still_a_possible_breach_of_a_reporting_clause():
     condition = "If the report required by clause 1 is overdue"
     report = "Pike must file the report"

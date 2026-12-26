@@ -215,9 +215,6 @@ _INTEREST: Final = re.compile(
 _NO_INTEREST: Final = re.compile(
     r"\bnot\s+(?:be\s+)?(?:bear|accrue|payable)|\bapplied\s+(?:first\s+)?to|\bprincipal\b", re.I
 )
-_INTEREST_DUE: Final = re.compile(
-    r"\b(?:interest|(?:late|finance)\s+(?:payment\s+)?(?:charge|fee)s?|surcharge)\b", re.I
-)
 _TO_PAY: Final = re.compile(
     r"\b(?:shall|must|will|agrees?\s+to|to)\s+(?:\w+\s+){0,2}?(?:pay|be\s+paid|reimburse|refund)\b",
     re.I,
@@ -340,7 +337,7 @@ class Remedy:
         if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
             return False
         if self.late:
-            if _INTEREST_DUE.search(said) or late_payments.other_act(act):
+            if late_payments.INTEREST_DUE.search(said) or late_payments.other_act(act):
                 return False
             if kind != "obligation" or not (
                 PAYS.search(act) or _TO_PAY.search(act) or breach_refs.makes_payment(act)
@@ -494,6 +491,8 @@ class _Reader:
         within = self.coverage(place, trigger)
         if within is None:
             return None
+        if not within and (group := late_payments.local_group(self.facts, place)):
+            within = (group,)
         payer = late_payments.payer(self.text, sentence, trigger, self.parties)
         return Remedy(*self.trimmed(sentence, trigger), trigger, payer, late=True, within=within)
 
