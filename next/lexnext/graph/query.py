@@ -39,7 +39,7 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import NEAR
+from .topics import FORMS, NEAR, RELATED
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -1200,13 +1200,13 @@ class _Index:
         found: set[int] = set()
         for word in topic:
             found.update(self.by_word.get(word, ()))
-            for near in NEAR.get(word, ()):
+            for near in RELATED.get(word, ()):
                 found.update(self.by_word.get(near, ()))
         return (self.duties[i] for i in sorted(found))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
-        forms = {word, *NEAR.get(word, ())}
+        forms = {word, *RELATED.get(word, ())}
         seen = max(len(self.by_word.get(f, ())) for f in forms)
         return log(1 + len(self.duties) / (seen + 0.5))
 
@@ -1232,8 +1232,12 @@ class _Index:
             if word == "pay" and len(topic) > 1:
                 weight /= 2  # what is paid for says more than that something is paid
             total += weight
+            direct = words.get(word, 0.0)
+            if direct < 1.0 and word in FORMS:
+                for form in FORMS[word]:
+                    direct = max(direct, words.get(form, 0.0))
             near = max((0.75 * words.get(f, 0.0) for f in NEAR.get(word, ())), default=0.0)
-            got += weight * max(words.get(word, 0.0), near)
+            got += weight * max(direct, near)
         return got / total if total else 0.0
 
 
@@ -1603,7 +1607,7 @@ def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]
                 ):
                     continue
             actual = _event_words(quote.text, names)
-            if all(w in actual or actual.intersection(NEAR.get(w, ())) for w in words):
+            if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
                 return True
         return False
 

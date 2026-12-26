@@ -75,16 +75,67 @@ dispute challenge disagree contest question wrong
 """
 
 
-def _build() -> dict[str, frozenset[str]]:
+# These forms fall through the short-stem rule (e.g. "filed" would leave
+# only "fil") or lose different endings. Use them to look for passages only.
+# Linking a duty to a remedy needs stronger evidence. "Fixed" may describe
+# a price, "rating" a score, and "using" often just introduces the means.
+_INFLECTIONS: Final = """
+apply applying
+body bodies
+box boxes
+buy buying
+carry carrying
+cite cited citing
+comply complying
+copy copies
+cure cured curing
+deliver delivered
+deny denies
+duty duties
+exceed exceeded
+file filed filing
+fix fixes fixing
+hire hired hiring
+identify identifying
+indemnify indemnifying
+justify justifying
+levy levies
+lose losing
+make making
+modify modifying
+move moved moving
+name named naming
+notify notifying
+qualify qualifying
+rely relies
+reply replying
+satisfy satisfying
+save saved saving
+specify specifying
+supply supplying
+take taking
+tax taxes taxed taxing
+transfer transferred
+use used
+vary varies
+verify verifying
+vote voted voting
+wire wired wiring
+"""
+
+
+def _build(lines: str) -> dict[str, frozenset[str]]:
     groups: dict[str, set[str]] = defaultdict(set)
-    for line in _GROUPS.strip().splitlines():
+    for line in lines.strip().splitlines():
         ideas = {stem(word) for word in line.split()}
         for idea in ideas:
             groups[idea] |= ideas - {idea}
     return {k: frozenset(v) for k, v in groups.items()}
 
 
-NEAR: Final = _build()
+NEAR: Final = _build(_GROUPS)
+FORMS: Final = _build(_INFLECTIONS)
+RELATED: Final = NEAR | {word: forms | NEAR.get(word, frozenset()) for word, forms in FORMS.items()}
 
 
 def widen(words: set[str]) -> dict[str, frozenset[str]]:
@@ -92,4 +143,4 @@ def widen(words: set[str]) -> dict[str, frozenset[str]]:
     return {w: NEAR.get(w, frozenset()) for w in words}
 
 
-__all__ = ["NEAR", "content", "widen"]
+__all__ = ["FORMS", "NEAR", "RELATED", "content", "widen"]

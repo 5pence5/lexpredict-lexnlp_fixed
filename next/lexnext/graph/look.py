@@ -19,7 +19,7 @@ from typing import Final
 from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
-from .topics import NEAR
+from .topics import FORMS, RELATED
 from .words import GENERAL_BREACH, UNPAID, content
 
 MOST: Final = 5
@@ -162,7 +162,7 @@ class Look:
         return out, counts
 
     def _weight(self, word: str) -> float:
-        seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})
+        seen = max(self._counts.get(w, 0) for w in {word, *RELATED.get(word, ())})
         return log(1 + len(self.places) / (seen + 0.5)) if seen else 0.0
 
     @staticmethod
@@ -171,9 +171,10 @@ class Look:
         got = total = 0.0
         for word, weight in weights.items():
             total += weight
-            if word in place.words:
+            forms = FORMS.get(word)
+            if word in place.words or (forms and not forms.isdisjoint(place.words)):
                 got += weight
-            elif not place.words.isdisjoint(NEAR.get(word, ())):
+            elif not place.words.isdisjoint(RELATED.get(word, ())):
                 got += 0.75 * weight
         return got / total if total else 0.0
 

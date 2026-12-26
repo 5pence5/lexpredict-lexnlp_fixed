@@ -51,7 +51,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import NEAR
+from .topics import FORMS, RELATED
 from .wants import (
     BARRED,
     BREACH,
@@ -505,11 +505,12 @@ class FactPicker:
         for word, near in ask.words.items():
             weight = self._rarity(word)
             total += weight
-            if word in s.words:
+            forms = FORMS.get(word)
+            if word in s.words or (forms and not forms.isdisjoint(s.words)):
                 got += weight
             elif near & s.words:
                 got += _NEAR_WORD * weight
-            elif word in s.title:
+            elif word in s.title or (forms and not forms.isdisjoint(s.title)):
                 got += _IN_TITLE * weight
             elif near & s.title:
                 got += _NEAR_TITLE * weight
@@ -682,7 +683,7 @@ class _Question:
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
         words = {
-            stem(w): NEAR.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
+            stem(w): RELATED.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
             for w in _words(plain)
             if stem(w) not in _FILLER and len(w) > 1
         }
@@ -719,7 +720,7 @@ class _Question:
             elif duty.party and duty.kinds != ALL_KINDS and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
-                words = {w: words.get(w, NEAR.get(w, frozenset())) for w in sorted(duty.topic)}
+                words = {w: words.get(w, RELATED.get(w, frozenset())) for w in sorted(duty.topic)}
                 search = " ".join(w for w in _words(plain) if stem(w) in words)
                 others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".
