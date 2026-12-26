@@ -98,6 +98,17 @@ _SOON: Final = re.compile(
     re.I,
 )
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_CLOCK: Final = re.compile(
+    r"\b(?:\d{1,2}:\d{2}|\d{1,2}(?:\.\d{2})?\s*[ap]\.?m\b|noon\b|midnight\b"
+    r"|(?:close\s+of\s+business|end\s+of\s+day)\b)",
+    re.I,
+)
+_CLOCK_STOP: Final = re.compile(r"[ap]\.m\.$", re.I)
+_CLOCK_CONTINUES: Final = re.compile(r"\s+(?:on|at)\s+|,\s+", re.I)
+_DAY_LEAD: Final = re.compile(
+    r"(?:the\s+)?(?:date\s+of\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?",
+    re.I,
+)
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
 _JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
@@ -470,9 +481,12 @@ class _Reader:
         # "Lease" inside "the Lease Commencement Date" does not name a time by itself.
         named = _Ranges(p for p in uses if not _LONGER_NAME.match(self.text, p[1]))
         periods = _Ranges(t.range for t in terms if _PERIOD.search(t.term))
+        parts = sorted({r for n in norms for r in n.timing})
+        ends = dict(parts)  # longest timing phrase at each start
+        homes = _Ranges(n.range for n in norms)
         made = []
         for found in self.of("deadline"):
-            limit = self.deadline(found)
+            limit = self.deadline(found, ends, homes)
             if limit is None:
                 continue
             if (
@@ -484,8 +498,7 @@ class _Reader:
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             made.append(limit)
-        homes = _Ranges(n.range for n in norms)
-        made += self.event_periods(homes, _Ranges(d.range for d in made))
+        made += self.event_periods(homes, _Ranges(d.range for d in made), ends)
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -493,7 +506,6 @@ class _Reader:
             for f in self.of("deadline")
             if getattr(f.value, "role", None) in {"lookback", "cure"}
         ]
-        parts = sorted({r for n in norms for r in n.timing})
         short = sorted({t.range for t in terms if t.end - t.start < _SHORT})
         done: set[Range] = set()
         occupied, defined = _Ranges(taken), _Ranges(uses)
@@ -553,7 +565,51 @@ class _Reader:
             done.add(spot)
             end = found.end
 
-    def event_periods(self, homes: _Ranges, taken: _Ranges) -> Iterator[Deadline]:
+    def calendar(
+        self, found: Found, ends: dict[int, int], homes: _Ranges
+    ) -> tuple[int, str | None, Range | None]:
+        """Read an absolute deadline or event, taking the clock and date together."""
+        start, end = found.start, found.end
+        stop = ends.get(start, end)
+        # The date reader can stop at 'by 5:00 p.m.' or mistake that full stop for
+        # an abbreviation alone. Use the duty's timing span to resolve the boundary.
+        if (
+            stop > end
+            and _CLOCK_CONTINUES.match(self.text, end, stop)
+            and _CLOCK.search(self.text, start, stop)
+        ) or (
+            stop < end and _CLOCK_STOP.search(self.text, start, stop) and homes.starts_near(stop)
+        ):
+            end = stop
+        trigger = next(iter(self.parts(found, "trigger")), None)
+
+        def names_day(at: int) -> bool:
+            # 'upon receipt of the invoice dated 1 May' runs from receipt.
+            return (
+                trigger is None
+                or at <= trigger[0]
+                or bool(_DAY_LEAD.fullmatch(self.text, trigger[0], at))
+                or bool(_CLOCK.search(self.text, trigger[0], at))
+            )
+
+        for item in self.dates.between(start - self.dates.longest, end + 2):
+            if (
+                item.start < end + 2
+                and start < item.end
+                and (day := _iso(item.value))
+                and names_day(item.start)
+            ):
+                return max(end, item.end), day, None
+        if (read := read_date(self.text[start:end])) and names_day(start + read[1][0]):
+            return end, read[0].isoformat(), None
+        if trigger and trigger[0] < end:
+            a, b = trigger
+            return end, None, (a, min(b, end))
+        return end, None, None
+
+    def event_periods(
+        self, homes: _Ranges, taken: _Ranges, ends: dict[int, int]
+    ) -> Iterator[Deadline]:
         """Return times in duties that an event alone sets: "until the Closing"."""
         for found in self.of("period.event"):
             relation = _EVENT_RELATION.get(str(getattr(found.value, "relation", "")))
@@ -562,14 +618,16 @@ class _Reader:
                 continue
             if not homes.covers(place) and not homes.starts_near(found.end):
                 continue
-            trigger = self.parts(found, "trigger")
+            common = self.common(found)
+            common["end"], day, trigger = self.calendar(found, ends, homes)
             yield Deadline(
-                **self.common(found),
+                **common,
                 relation=relation,
-                trigger=trigger[0] if trigger else None,
+                trigger=trigger,
+                date=day,
             )
 
-    def deadline(self, found: Found) -> Deadline | None:
+    def deadline(self, found: Found, ends: dict[int, int], homes: _Ranges) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""
         rule = found.value
         role = getattr(rule, "role", "performance")
@@ -578,10 +636,10 @@ class _Reader:
         way, limit = getattr(rule, "relation", None), getattr(rule, "limit", "max")
         offset = getattr(rule, "offset", None)
         common = self.common(found)
-        trigger = self.parts(found, "trigger")
+        trigger = next(iter(self.parts(found, "trigger")), None)
         relation: Relation
         if way == "notice":
-            relation, trigger = "at_least_before", ()
+            relation, trigger = "at_least_before", None
         elif way == "before":
             relation = "at_least_before" if limit == "min" else "before"
         elif way == "by":
@@ -596,19 +654,14 @@ class _Reader:
             relation = "within"
         value, unit = _length(offset)
         day = None
-        if offset is None:
-            for date in self.dates.between(found.start - self.dates.longest, found.end + 2):
-                if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
-                    day, common["end"] = _iso(date.value), max(found.end, date.end)
-                    trigger = ()
-            if day is None and (read := read_date(found.text)):
-                day = read[0].isoformat()  # no date extractor is installed
+        if offset is None and way != "notice":
+            common["end"], day, trigger = self.calendar(found, ends, homes)
         return Deadline(
             **common,
             relation=relation,
             value=value,
             unit=unit,
-            trigger=trigger[0] if trigger else None,
+            trigger=trigger,
             date=day,
             caution=next(
                 (self.cautions[p] for p in self.parts(found, "offset") if p in self.cautions),
