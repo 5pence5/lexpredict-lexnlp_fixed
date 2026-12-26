@@ -24,6 +24,8 @@ It reads Word, PDF and text files.
 
 Every change has positions in both texts, in code points. `old` or `new` is `None` when that side has nothing.
 
+Use `old_facts` and `new_facts` to supply results from `extract()`. The comparator checks the text of each result against its version. With individual facts it can only check that each quotation still matches at the given positions. A mismatch raises `ValueError`, since a price from the wrong version could hide a change.
+
 ## What matters most, and to whom
 
 ```python
@@ -41,6 +43,8 @@ A redline already says which words nobody touched. Pass them as `same`, and they
 versions = read_versions("redline.docx")
 result = compare(versions.old, versions.new, same=versions.same)
 ```
+
+The stretches in `same` may come in any order. Overlaps must point to the same characters in both texts. Conflicting locations, different wording and positions outside the text raise `ValueError`.
 
 ## Three groups, so that nothing is hidden
 

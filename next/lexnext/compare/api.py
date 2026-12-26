@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from lexnext import Document, Extraction, Span
+from lexnext import Document, Extraction, ExtractionResult, Span
 from lexnext.compare.align import Side, align
 from lexnext.compare.boundaries import unmoved, without
 from lexnext.compare.classify import CATCH_ALL, Finding, Setting, classify
@@ -98,13 +98,36 @@ def compare(
             ``False`` that it does not, and ``None`` leaves it unexplained.
         second_look: Usually a :class:`~lexnext.compare.SecondLook`, which has
             a language model read each change of substance again.
+
+    Raises:
+        ValueError: Facts do not quote their version, or the unchanged passages
+            do not fit both texts or give conflicting locations.
     """
     first = old if isinstance(old, Document) else Document(old)
     second = new if isinstance(new, Document) else Document(new)
-    result = _Comparer(first, second, template, list(old_facts), list(new_facts), same).run()
+    before = _facts(first.text, old_facts, "old_facts")
+    after = _facts(second.text, new_facts, "new_facts")
+    result = _Comparer(first, second, template, before, after, same).run()
     if judge:
         result = _judged(result, judge)
     return second_look(result) if second_look else result
+
+
+def _facts(text: str, facts: Iterable[Extraction[object]], name: str) -> list[Extraction[object]]:
+    """Check the source before a stale value can hide a change to a price."""
+    if isinstance(facts, ExtractionResult) and facts.document.text != text:
+        raise ValueError(f"{name} was extracted from a different text")
+    checked = list(facts)
+    for fact in checked:
+        start, end = fact.start, fact.end
+        if (
+            type(start) is not int
+            or type(end) is not int
+            or not 0 <= start < end <= len(text)
+            or text[start:end] != fact.text
+        ):
+            raise ValueError(f"{name} contains a fact that does not match this version")
+    return checked
 
 
 def _letters(text: str) -> str:
