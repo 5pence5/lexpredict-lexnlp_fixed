@@ -224,7 +224,7 @@ class Asker:
         self.fields_at_once: Final = fields_at_once
         self.max_requests: Final = max_requests
         self.workers: Final = workers
-        self._facts: tuple[str, ChooseHints | None] | None = None
+        self._facts: tuple[Document, ChooseHints | None] | None = None
         room = (
             model.context_tokens - estimate_tokens(prompts.SYSTEM) - _TASK_RESERVE - _ANSWER_TOKENS
         )
@@ -357,9 +357,13 @@ class Asker:
             return None
         if hints != "facts":
             return hints
-        if self._facts is None or self._facts[0] != document.sha256:
-            self._facts = (document.sha256, facts_as_hints(document))
-        return self._facts[1]
+        # The same words may have different labels or table cells in another file.
+        # Keep the pair we checked even if another caller replaces it in the meantime.
+        cached = self._facts
+        if cached is None or cached[0] != document:
+            cached = (document, facts_as_hints(document))
+            self._facts = cached
+        return cached[1]
 
     def _groups(self, fields: tuple[Field, ...]) -> list[tuple[Field, ...]]:
         size = self.fields_at_once

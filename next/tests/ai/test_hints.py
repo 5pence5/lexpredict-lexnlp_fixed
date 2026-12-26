@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 
 import pytest
 
-from lexnext import extract
+from lexnext import Block, Document, Label, extract
 from lexnext.ai import Asker, Mask, ask, ask_many
 from lexnext.ai.hints import described
 from lexnext.ai.results import Unconfirmed
@@ -70,6 +70,17 @@ def test_the_facts_are_found_when_none_are_given() -> None:
     assert (request,) == asker.preview(TEXT, [question], hints=chosen)
     (other,) = asker.preview("Nothing is said here.", [question])
     assert "(it found nothing)" in other.task
+
+
+def test_two_documents_with_the_same_words_can_number_their_clauses_differently() -> None:
+    asker = Asker(Fake(NOTHING))
+    text = f"{FEE}\n\n{LAW}"
+    for number in (23, 54, 54, 23):
+        label = Label(str(number), str(number), (number,))
+        section = Block("s", "clause", 0, len(text), label=label)
+        doc = Document(text, blocks=(section,))
+        answer = asker.ask(doc, "When is the fee paid?")
+        assert [h.clause for h in answer.unconfirmed] == [str(number)]
 
 
 def test_whole_documents_are_read_without_facts() -> None:
