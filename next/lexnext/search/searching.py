@@ -45,7 +45,7 @@ class Ranker(Protocol):
     """A model that reads a question with a passage. It must run on this machine."""
 
     def scores(self, question: str, passages: Sequence[str]) -> Sequence[float]:
-        """Return one number for each passage, higher when it is needed for the answer."""
+        """Return one finite number for each passage, higher when it helps answer the question."""
         ...
 
 
@@ -120,8 +120,14 @@ class ClauseSearch:
 
         ``limit`` is the most hits, ``characters`` the most text in all of them. A
         clause that does not fit is passed over, and shorter ones may follow it.
-        An empty list means that no word was shared, not that the contract is silent.
+        An empty list says nothing about whether the contract is silent.
         """
+        if (
+            not question.strip()
+            or (limit is not None and limit <= 0)
+            or (characters is not None and characters <= 0)
+        ):
+            return []
         known = self._index(source)
         scores, reasons = self._score(known, question)
         hits: list[Hit] = []
@@ -142,6 +148,8 @@ class ClauseSearch:
         A span gets the score of the best clause that it holds or is part of. A
         clause only partly inside counts for the part that is.
         """
+        if not query.strip() or not any(spans):
+            return [0.0] * len(spans)
         known = self._index(text)
         scores, _ = self._score(known, query)
         first = 0
@@ -193,16 +201,24 @@ class ClauseSearch:
         read = self._ranker.scores(question, [known.passages[i] for i in chosen])
         if len(read) != len(chosen):
             raise ValueError("the ranker must return one score for each passage")
+        if not all(math.isfinite(value) for value in read):
+            raise ValueError("the ranker must return finite scores")
         best = max(read)
         steps = [-_FAR] * len(base)
+        good = [0.0] * len(base)
         for index, value in zip(chosen, read, strict=True):
             steps[index] = max(-_FAR, (float(value) - float(best)) / _SPREAD)
-        good = [_squash(step + 2) for step in steps]
+            good[index] = _squash(steps[index] + 2)
         lifted, reasons = _spread(known, good, _BY_MODEL, "model")
-        final = [
-            _squash(step + _WORDS_BESIDE_MODEL * word + total - own)
-            for step, word, total, own in zip(steps, base, lifted, good, strict=True)
-        ]
+        final = [0.0] * len(base)
+        for i, step in enumerate(steps):
+            # A score floor is no evidence. Unread pieces need a word match or
+            # a link from a passage the model did read.
+            if good[i] == 0 and reasons[i][0] == "model":
+                if base[i] == 0:
+                    continue
+                reasons[i] = ("words", "")
+            final[i] = _squash(step + _WORDS_BESIDE_MODEL * base[i] + lifted[i] - good[i])
         return final, reasons
 
 

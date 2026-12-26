@@ -130,6 +130,48 @@ def test_a_ranker_reads_no_more_than_allowed():
     assert ranker.read == 3
 
 
+def test_an_unread_passage_needs_evidence_and_cannot_be_a_model_hit():
+    ranker = Last()
+    search = ClauseSearch(ranker, most=1)
+    text = (
+        "1. Secrecy. The Supplier must keep this design secret.\n\n"
+        "2. Pets. The Tenant may bring a dog to work.\n\n"
+        "3. Rent. The Tenant pays ten pounds each week.\n\n"
+        "4. Plans. The plans and drawings of the house are secret."
+    )
+    hits = search.search(text, "secret", limit=None)
+    assert ranker.read == 1
+    assert {text[h.span.start]: h.reason for h in hits} == {
+        "4": "model",
+        "3": "nearby",
+        "1": "words",
+    }
+    unrelated = text.index("2.")
+    assert search.scores(text, [Span(unrelated, unrelated + 2)], "secret") == [0]
+
+
+def test_an_empty_request_does_not_run_the_model():
+    ranker = Last()
+    search = ClauseSearch(ranker)
+    assert search.search(CONTRACT, " \t\n") == []
+    assert search.search(CONTRACT, "rent", limit=0) == []
+    assert search.search(CONTRACT, "rent", characters=0) == []
+    assert search.scores(CONTRACT, [], "rent") == []
+    assert search.scores(CONTRACT, [Span(4, 4)], "rent") == [0]
+    assert search.scores(CONTRACT, [Span(1, 12)], "") == [0]
+    assert ranker.read == 0
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf")])
+def test_one_nonfinite_score_cannot_change_the_order_of_every_hit(bad):
+    class Broken:
+        def scores(self, question, passages):
+            return [bad, *([0.0] * (len(passages) - 1))]
+
+    with pytest.raises(ValueError, match="finite"):
+        ClauseSearch(Broken()).search(CONTRACT, "Who pays?")
+
+
 def test_a_ranker_with_the_wrong_count_is_refused():
     class Broken:
         def scores(self, question, passages):
