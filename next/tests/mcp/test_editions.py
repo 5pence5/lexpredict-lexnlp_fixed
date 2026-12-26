@@ -95,6 +95,49 @@ def test_tracked_after_view_matches_the_open_file_version(tmp_path: Path) -> Non
     assert comparison["old_version"] != comparison["new_version"]
 
 
+def test_reuse_only_the_same_ordered_editions(tmp_path: Path) -> None:
+    old = tmp_path / "old.txt"
+    new = tmp_path / "new.txt"
+    old.write_bytes(b"Buyer shall pay $500.")
+    new.write_bytes(b"Buyer shall pay $600.")
+    shelf = Shelf(Folders([tmp_path]))
+    before = shelf.compare(old.name, new.name)
+    assert shelf.compare(old.name, new.name) is before
+    same_timestamp(new, b"Buyer shall pay $900.")
+    after = shelf.compare(old.name, new.name)
+    assert after is not before
+    assert "$900" in after[1].text
+    reversed_pair = shelf.compare(new.name, old.name)
+    assert reversed_pair[:2] == after[1::-1]
+    # Only the most recent comparison is kept, even if the files are still open.
+    assert shelf.compare(old.name, new.name) is not after
+    same_timestamp(old, b"Buyer shall pay $300.")
+    assert "$300" in shelf.compare(old.name, new.name)[0].text
+    new.unlink()
+    with pytest.raises(RefusedError):
+        shelf.compare(old.name, new.name)
+
+
+def test_recheck_the_file_before_reusing_a_word_comparison(tmp_path: Path) -> None:
+    file = tmp_path / "terms.docx"
+    shelf = Shelf(Folders([tmp_path]))
+
+    def edition(amount):
+        return docx(para(run("Pay ") + deleted("$50") + inserted(run(amount)) + run(".")))
+
+    file.write_bytes(edition("$60"))
+    before = shelf.redline(file.name)
+    assert shelf.redline(file.name) is before
+    file.write_bytes(edition("$90"))
+    after = shelf.redline(file.name)
+    assert after[0].text == before[0].text
+    assert "$90" in after[1].text
+    assert after[1].version != before[1].version
+    file.write_bytes(docx(para(run("Pay $90."))))
+    with pytest.raises(RefusedError, match="no tracked changes"):
+        shelf.redline(file.name)
+
+
 def test_size_limit_precedes_reading(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     file = tmp_path / "large.txt"
     file.write_bytes(b"A" * 21)

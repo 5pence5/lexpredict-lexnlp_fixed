@@ -226,6 +226,9 @@ def _open(path: Path, data: bytes) -> Document:
         raise PdfRefusedError(str(error)) from None
 
 
+type _Compared = tuple[Contract, Contract, Comparison]
+
+
 @final
 class Shelf:
     """Opens contracts from the allowed folders, and keeps the last few in memory.
@@ -239,9 +242,14 @@ class Shelf:
         self.locale: Final = locale
         self._kept: Final[OrderedDict[_Edition, Contract]] = OrderedDict()
         self._failed: Final[OrderedDict[_Edition, str]] = OrderedDict()
+        # One ordered pair of editions, or one Word file with tracked changes.
+        self._last: tuple[tuple[_Edition, ...], _Compared] | None = None
 
     def get(self, name: str) -> Contract:
         """Return a contract, read again when the file has changed."""
+        return self._load(name)[1]
+
+    def _load(self, name: str) -> tuple[_Edition, Contract]:
         path, data = self.folders.read(name)
         digest = hashlib.sha256(data).hexdigest()
         key = (path, digest)
@@ -259,14 +267,18 @@ class Shelf:
             contract = Contract(self.folders.name(path), document, self.locale, version=digest[:8])
             self._keep(key, contract)
         self._kept.move_to_end(key)
-        return self._kept[key]
+        return key, self._kept[key]
 
-    def compare(self, old: str, new: str) -> tuple[Contract, Contract, Comparison]:
+    def compare(self, old: str, new: str) -> _Compared:
         """Compare two files."""
-        first, second = self.get(old), self.get(new)
-        return first, second, compare(first.document, second.document)
+        before, first = self._load(old)
+        after, second = self._load(new)
+        key = (before, after)
+        if self._last is None or self._last[0] != key:
+            self._last = key, (first, second, compare(first.document, second.document))
+        return self._last[1]
 
-    def redline(self, name: str) -> tuple[Contract, Contract, Comparison]:
+    def redline(self, name: str) -> _Compared:
         """Compare a Word file before its tracked changes with the same file after them."""
         from lexnext.readers.word import read_versions  # noqa: PLC0415 - only for this
 
@@ -275,9 +287,13 @@ class Shelf:
             raise RefusedError(
                 "only a Word file can hold tracked changes; name the older version in old"
             )
+        digest = hashlib.sha256(data).hexdigest()
+        key = ((path, digest),)
+        if self._last is not None and self._last[0] == key:
+            return self._last[1]
         versions = read_versions(data)
         shown = self.folders.name(path)
-        version = hashlib.sha256(data).hexdigest()[:8]
+        version = digest[:8]
         first = Contract(shown, self._fit(versions.old), self.locale, version=f"{version}-before")
         second = Contract(shown, self._fit(versions.new), self.locale, version=version)
         formatted = any(a.kind == "revision.format" for a in versions.new.annotations)
@@ -290,7 +306,8 @@ class Shelf:
             raise RefusedError(
                 "this file has tracked formatting changes only; check those changes in Word"
             )
-        return first, second, changes
+        self._last = key, (first, second, changes)
+        return self._last[1]
 
     def _keep(self, key: _Edition, contract: Contract) -> None:
         for known in [k for k in self._kept if k[0] == key[0]]:
