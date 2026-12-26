@@ -283,6 +283,51 @@ def test_answer_without_probabilities_is_an_error(server: str) -> None:
         LocalModel("file:///etc/passwd")
 
 
+def test_invalid_token_scores_and_partial_readings_are_rejected(server: str) -> None:
+    np = pytest.importorskip("numpy")
+    from lexnext.readers.pdf import LocalModel, SecondReaderError
+
+    picture = np.zeros((4, 4, 3), np.uint8)
+    model = LocalModel(server)
+    for score in [0.01, 1200, float("nan"), -float("inf"), True, "0"]:
+        tokens = [{"token": "private", "logprob": score}]
+        _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+        with pytest.raises(SecondReaderError) as error:
+            model.transcribe(picture)
+        assert "private" not in str(error.value)
+    for tokens in [
+        [],
+        [{"token": 100, "logprob": -0.1}],
+        [{"token": "€", "logprob": -1, "bytes": [226]}],
+    ]:
+        _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+        with pytest.raises(SecondReaderError):
+            model.transcribe(picture)
+    _Server.answer = {
+        "choices": [
+            {"finish_reason": "length", "logprobs": {"content": [{"token": "1", "logprob": 0}]}}
+        ]
+    }
+    with pytest.raises(SecondReaderError):
+        model.transcribe(picture)
+
+
+def test_currency_split_across_utf8_tokens_keeps_the_lowest_confidence(server: str) -> None:
+    np = pytest.importorskip("numpy")
+    from lexnext.readers.pdf import LocalModel
+
+    tokens = [
+        {"token": "Pay �", "bytes": [80, 97, 121, 32, 226], "logprob": -0.7},
+        {"token": "�", "bytes": [130], "logprob": -1.6},
+        {"token": "�45", "bytes": [172, 52, 53], "logprob": -0.01},
+        {"token": " today.", "logprob": 0.0},
+    ]
+    _Server.answer = {"choices": [{"logprobs": {"content": tokens}}]}
+    words = said_words(LocalModel(server).transcribe(np.zeros((4, 4, 3), np.uint8)))
+    assert [w.text for w in words] == ["Pay", "€45", "today."]
+    assert [w.confidence for w in words] == pytest.approx([0.496585, 0.201897, 1.0], abs=1e-6)
+
+
 def test_other_reading_reaches_the_document() -> None:
     pytest.importorskip("pypdfium2")
     pytest.importorskip("cv2")

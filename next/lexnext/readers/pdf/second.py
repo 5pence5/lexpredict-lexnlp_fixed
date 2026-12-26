@@ -8,6 +8,7 @@ graphics card, but it takes about a minute a page without one.
 from __future__ import annotations
 
 import base64
+import codecs
 import json
 import math
 import struct
@@ -104,12 +105,60 @@ class LocalModel:
             if len(raw) > _LARGEST_REPLY:
                 raise ValueError("the reply is far too large")
             answer: Any = json.loads(raw)
-            tokens = answer["choices"][0]["logprobs"]["content"]
-            return [(t["token"], math.exp(t["logprob"])) for t in tokens]
-        except (OSError, ValueError, LookupError, TypeError, RecursionError) as error:
+            choice = answer["choices"][0]
+            if not isinstance(choice, dict) or choice.get("finish_reason") in {
+                "length",
+                "content_filter",
+            }:
+                raise ValueError("the transcription was cut short")
+            return _tokens(choice["logprobs"]["content"])
+        except (
+            OSError,
+            ValueError,
+            LookupError,
+            TypeError,
+            OverflowError,
+            RecursionError,
+        ) as error:
             if isinstance(error, urllib.error.HTTPError):
                 error.close()  # it holds the connection open
             raise SecondReaderError(f"no usable answer from the {self.name}: {error}") from error
+
+
+def _tokens(tokens: Any) -> list[tuple[str, float]]:
+    """Decode characters split across tokens with the least confidence of their bytes."""
+    if not isinstance(tokens, list) or not tokens:
+        raise ValueError("the model returned no tokens")
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    out: list[tuple[str, float]] = []
+    pending = 1.0
+    for piece in tokens:
+        token, score = piece["token"], piece["logprob"]
+        if (
+            not isinstance(token, str)
+            or type(score) not in (int, float)
+            or not -math.inf < score <= 0
+        ):
+            raise ValueError("expected a token with a finite, nonpositive log probability")
+        probability = math.exp(score)
+        data = piece.get("bytes")
+        if data is None:
+            data = token.encode()
+        elif not isinstance(data, list) or any(type(n) is not int for n in data):
+            raise ValueError("invalid token bytes")
+        text = decoder.decode(bytes(data))
+        if text and pending < 1:
+            out.append((text[0], min(pending, probability)))
+            pending = 1.0
+            text = text[1:]
+        if text:
+            out.append((text, probability))
+        if decoder.getstate()[0]:
+            pending = min(pending, probability)
+    decoder.decode(b"", final=True)
+    if not out:
+        raise ValueError("the model returned no text")
+    return out
 
 
 class SecondOpinion:
