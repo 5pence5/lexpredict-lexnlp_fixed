@@ -430,7 +430,12 @@ def _end(result: ExtractionResult) -> _Written:
             case "open":
                 line = "runs until somebody ends it"
             case "length" if length is not None:
-                line = f"after {_long(length)}, but the day it starts was not found"
+                if doubt := e.attribute("doubt"):
+                    line = f"check the term length ({doubt})"
+                elif getattr(e.value, "start", None):
+                    line = f"check the end date after {_long(length)}"
+                else:
+                    line = f"after {_long(length)}, but the day it starts was not found"
             case "blank":
                 line = "left blank"
             case _:
@@ -470,6 +475,8 @@ def _renewal(result: ExtractionResult) -> _Written:
         if length is not None:
             how += f", for {_long(length)}"
             how += " each time" if getattr(e.value, "repeats", False) else ""
+        if doubt := e.attribute("doubt"):
+            how += f", check the renewal period ({doubt})"
         yield e, f"Renews: {how}"
 
 
@@ -480,7 +487,10 @@ def _notice(result: ExtractionResult) -> _Written:
     doubted = any(isinstance(day, DateValue) and _made_later(result, day) for day in ends)
     for e in result.of_kind("contract.renewal_notice"):
         what = "Notice to renew" if asked else "Notice against renewal"
-        line = f"{what}: {_long(e.value)} before the end"
+        if doubt := e.attribute("doubt"):
+            yield e, f"{what}: check the period ({doubt})"
+            continue
+        line = f"{what}: {_long(e.value, clear=bool(e.attribute('clear_days')))} before the end"
         last = e.attribute("last_day_to_renew" if asked else "last_day")
         if isinstance(last, str) and not doubted:
             day = date.fromisoformat(last)
@@ -725,11 +735,15 @@ _RULES: Final[tuple[_Ruled, ...]] = (
 )
 
 
-def _long(value: object) -> str:
+def _long(value: object, *, clear: bool = False) -> str:
     if not isinstance(value, DurationValue):
         return str(value)
-    count = f"{value.count.normalize():f}"
+    count = f"{value.count:f}"
+    if "." in count:
+        count = count.rstrip("0").rstrip(".")
     unit = f"business {value.unit}" if value.business else value.unit
+    if clear:
+        unit = f"clear {unit}"
     return f"{count} {unit}{'' if value.count == 1 else 's'}"
 
 

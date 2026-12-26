@@ -36,6 +36,10 @@ class Lasting:
     end: int
     value: DurationValue | None
     """``None`` when the number is blank."""
+    doubt: str | None = None
+    """A reason this quantity cannot safely set a date."""
+    clear: bool = False
+    """Both end days must be left out of the interval."""
 
 
 def lengths_in(lengths: Sequence[Lasting], start: int, end: int) -> Sequence[Lasting]:
@@ -60,6 +64,15 @@ class Times:
     windows: Sequence[Lasting] = ()
     """The shorter length of each range: 30 days of "not less than 30 nor more than 90 days"."""
 
+    def doubt_at(self, part: tuple[int, int] | None) -> str | None:
+        """Return the warning for the chosen length, never one for a nearby duration."""
+        if part is not None:
+            a, b = part
+            for item in lengths_in(self.lengths, a, a + 1):
+                if item.end == b and item.doubt:
+                    return item.doubt
+        return None
+
 
 @dataclass(frozen=True, slots=True)
 class EndFind:
@@ -80,6 +93,17 @@ class RenewalFind:
     value: RenewalValue
     score: int
     part: tuple[int, int] | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class NoticeFind:
+    """The lead time for a notice and any reason to withhold a calculated deadline."""
+
+    value: DurationValue
+    start: int
+    end: int
+    doubt: str | None = None
+    clear: bool = False
 
 
 _PAPER: Final = (
@@ -323,7 +347,7 @@ def _value(day: date) -> DateValue:
     return DateValue(day.year, day.month, day.day)
 
 
-def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
+def last_day(end: DateValue | None, notice: DurationValue, *, clear: bool = False) -> date | None:
     """Return the last day to give notice, so that the notice is at least as long as asked."""
     day = whole(end)
     count = notice.count
@@ -332,7 +356,9 @@ def last_day(end: DateValue | None, notice: DurationValue) -> date | None:
         return None
     if count != count.to_integral_value():
         return None
-    return _move(day, notice.unit, -int(count))
+    if clear and notice.unit != "day":
+        return None
+    return _move(day, notice.unit, -int(count) - int(clear))
 
 
 # "ten (10) Contract Years", which are not calendar years but last as long
@@ -1031,9 +1057,7 @@ def _elsewhere(words: str, acts: re.Match[str]) -> bool:
     )
 
 
-def read_notice(
-    text: str, start: int, end: int, times: Times, *, own: bool
-) -> tuple[DurationValue, int, int] | None:
+def read_notice(text: str, start: int, end: int, times: Times, *, own: bool) -> NoticeFind | None:
     """Return how long before a renewal notice must be given, with its position.
 
     ``own`` says that the sentence is the one about renewal. Elsewhere the notice must
@@ -1054,7 +1078,7 @@ def read_notice(
         back = _COUNTED_BACK.search(words, a, b + 160)
         free = _ANY_TIME.search(words, max(0, a - 160), b + 80)
         if (back and not (free and _LEAVES.search(words, 0, a))) or (own and not free):
-            return item.value, item.start, item.end
+            return NoticeFind(item.value, item.start, item.end, item.doubt, item.clear)
     return None
 
 

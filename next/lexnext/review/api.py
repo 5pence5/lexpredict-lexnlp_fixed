@@ -52,6 +52,8 @@ NEEDS: Final = (
     "date",
     "duration",
     "deadline",
+    "contract.renewal",
+    "contract.renewal_notice",
     "contract.exclusivity",
     "contract.non_compete",
     "contract.audit",

@@ -315,7 +315,12 @@ class _Reader:
                 why.append("the date is incomplete")
             return self._cell(show_date(value.date), [fact], why, day=day)
         if value.length is not None:
-            why.append("the day from which the term is counted was not found")
+            if why:
+                return self._cell("Check the term length", [fact], why)
+            if value.start is not None:
+                why.append("the end date could not be calculated")
+            else:
+                why.append("the day from which the term is counted was not found")
             return self._cell(f"After {show_length(value.length)}", [fact], why)
         return self._cell("On an event, see quote", [fact], why)
 
@@ -324,6 +329,8 @@ class _Reader:
         if fact is None or not isinstance(fact.value, RenewalValue):
             return Cell()
         shown = _RENEWS[fact.value.how]
+        if doubt := fact.attribute("doubt"):
+            return self._cell(f"{shown}, check the length", [fact], [str(doubt)])
         if fact.value.length is not None:
             each = " each time" if fact.value.repeats else ""
             shown = f"{shown}, {show_length(fact.value.length)}{each}"
@@ -336,7 +343,10 @@ class _Reader:
         renewal = self._renewal.value if self._renewal else None
         asked = isinstance(renewal, RenewalValue) and renewal.how in _ASKED
         purpose = ", to ask for a renewal" if asked else ""
-        return self._cell(f"{show_length(fact.value)} before the end{purpose}", [fact])
+        if doubt := fact.attribute("doubt"):
+            return self._cell(f"Check the notice period{purpose}", [fact], [str(doubt)])
+        shown = show_length(fact.value, clear=bool(fact.attribute("clear_days")))
+        return self._cell(f"{shown} before the end{purpose}", [fact])
 
     @property
     def _end(self) -> Fact | None:
@@ -606,13 +616,18 @@ class _Reader:
         found: dict[tuple[str, str], KeyDate] = {}
         measured = [Span(f.start, f.end) for f in self._of("period.lookback", "period.event")]
         term = self._term_dates()
-        if term:
-            measured += [
-                Span(part.start, part.end)
-                for fact in (self._end, self._notice_to_stop)
-                if fact and any(item.source == self._sentence(fact) for item in term)
-                for part in fact.parts
-            ]
+        end = self._end
+        unsettled = end and end.attribute("doubt") and not self.end().day
+        for fact in (end, self._notice_to_stop):
+            if fact is None:
+                continue
+            # A generic timeline must not reintroduce a date withheld by the term reader.
+            if (
+                unsettled
+                or fact.attribute("doubt")
+                or any(item.source == self._sentence(fact) for item in term)
+            ):
+                measured.extend(Span(part.start, part.end) for part in fact.parts)
         for item in term:
             found.setdefault((item.what, item.day), item)
         for entry in timeline(self.text, day_first=self.day_first):
@@ -693,10 +708,13 @@ def show_date(value: DateValue) -> str:
     return " ".join(str(part) for part in (value.day, month, value.year) if part)
 
 
-def show_length(value: DurationValue) -> str:
+def show_length(value: DurationValue, *, clear: bool = False) -> str:
     """Write a length of time as "30 business days"."""
     unit = value.unit if value.count == 1 else f"{value.unit}s"
-    return f"{value.count.normalize():f} {'business ' if value.business else ''}{unit}"
+    count = f"{value.count:f}"
+    if "." in count:
+        count = count.rstrip("0").rstrip(".")
+    return f"{count} {'clear ' if clear else ''}{'business ' if value.business else ''}{unit}"
 
 
 # The people who marked the test contracts saw no such rule in many of these places.

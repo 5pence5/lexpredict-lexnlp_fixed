@@ -43,6 +43,7 @@ from .term import (
     Dated,
     EndFind,
     Lasting,
+    NoticeFind,
     RenewalFind,
     Times,
     ends_a_term,
@@ -343,10 +344,19 @@ def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
     for d in sorted(context.results("duration"), key=lambda e: e.start):
         if not (at := context.to_view(d.span)):
             continue
+        doubt = None
+        if (words := d.attribute("words_say")) is not None:
+            if isinstance(d.value, DurationValue):
+                doubt = f"the words say {words} and the figures say {d.value.count}"
+            else:
+                doubt = "the words and figures disagree about the length of time"
+        elif d.attribute("choices"):
+            doubt = "the text gives alternative lengths of time"
+        clear = bool(d.attribute("clear_days"))
         if d.value is None or isinstance(d.value, DurationValue):
-            lengths.append(Lasting(at.start, at.end, d.value))
+            lengths.append(Lasting(at.start, at.end, d.value, doubt, clear))
         elif isinstance(d.value, RangeValue) and isinstance(d.value.low, DurationValue):
-            windows.append(Lasting(at.start, at.end, d.value.low))
+            windows.append(Lasting(at.start, at.end, d.value.low, doubt, clear))
     return lengths, windows
 
 
@@ -399,6 +409,13 @@ def _term(
     pointed: Pointed | None = None
     if pointer is not None and not wanted.isdisjoint((END, NOTICE)):
         best, pointed = _join(text, sentences, times, best, pointer)
+    if best is not None:
+        chosen, span = best
+        if chosen.value.length and (doubt := times.doubt_at(chosen.part)):
+            # Keep the original length for review, but do not count from disputed digits.
+            value = replace(chosen.value, outcome="length", date=None)
+            best = replace(chosen, value=value, doubt=doubt, worked_out=False), span
+        until = best[0].value.date
     if best is not None and END in wanted:
         find, s = best
         rule = "counted" if find.worked_out else find.value.outcome
@@ -415,35 +432,39 @@ def _term(
                 **({"doubt": find.doubt} if find.doubt else {}),
             },
         )
-    if best is not None:
-        until = best[0].value.date
     if not renewals:
         return
     renewal, _, index = max(renewals, key=lambda item: (item[1], -item[2]))
     s = sentences[index]
     if RENEWAL in wanted:
+        doubt = times.doubt_at(renewal.part)
         yield Candidate(
             kind=RENEWAL,
             start=s.start,
             end=s.end,
-            value=renewal.value,
+            value=replace(renewal.value, length=None) if doubt else renewal.value,
             rule_id=renewal.value.how,
             parts=(Part("time", *renewal.part),) if renewal.part else (),
+            attributes={"doubt": doubt} if doubt else {},
         )
     if NOTICE not in wanted or renewal.value.how == "none":
         return
-    if notice := _notice(text, sentences, index, times):
-        value, span, part = notice
-        day = last_day(until, value)
+    if found_notice := _notice(text, sentences, index, times):
+        notice, span = found_notice
+        day = None if notice.doubt else last_day(until, notice.value, clear=notice.clear)
         by = "last_day" if renewal.value.how == "automatic" else "last_day_to_renew"
         yield Candidate(
             kind=NOTICE,
             start=span.start,
             end=span.end,
-            value=value,
+            value=notice.value,
             rule_id="notice",
-            parts=(part,),
-            attributes={by: day.isoformat()} if day else {},
+            parts=(Part("time", notice.start, notice.end),),
+            attributes={
+                **({by: day.isoformat()} if day else {}),
+                **({"doubt": notice.doubt} if notice.doubt else {}),
+                **({"clear_days": True} if notice.clear else {}),
+            },
         )
 
 
@@ -488,7 +509,7 @@ def _join(
 
 def _notice(
     text: str, sentences: tuple[Span, ...], index: int, times: Times
-) -> tuple[DurationValue, Span, Part] | None:
+) -> tuple[NoticeFind, Span] | None:
     """Look in the sentence of the renewal, then around it, then in the whole contract."""
     near = range(max(0, index - 2), min(len(sentences), index + 4))
     order = [index, *(i for i in near if i != index)]
@@ -498,8 +519,7 @@ def _notice(
         if i != index and not ends_a_term(text[span.start : span.end]):
             continue
         if notice := read_notice(text, span.start, span.end, times, own=i == index):
-            value, start, end = notice
-            return value, span, Part("time", start, end)
+            return notice, span
     return None
 
 

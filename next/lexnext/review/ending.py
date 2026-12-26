@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from decimal import Decimal
 from typing import Final
 
+from lexnext.core.model import Extraction
 from lexnext.core.values import DurationValue
 
 from .contract import EVERYONE, Contract, Sentence, rx
@@ -31,13 +32,15 @@ def days(value: DurationValue) -> float:
     return float(value.count) * size * (1.4 if value.business else 1)
 
 
-def said(value: DurationValue) -> str:
+def said(value: DurationValue, *, clear: bool = False) -> str:
     """Return a length of time in plain words."""
-    count = value.count.normalize()
-    if count == Decimal("0.5"):
+    count = value.count
+    if count == Decimal("0.5") and not clear and not value.business:
         return f"half a {value.unit}"
-    number = f"{int(count)}" if count == int(count) else f"{count:f}"
-    kind = "business " if value.business else ""
+    number = f"{count:f}"
+    if "." in number:
+        number = number.rstrip("0").rstrip(".")
+    kind = ("clear " if clear else "") + ("business " if value.business else "")
     return f"{number} {kind}{value.unit}{'' if count == Decimal(1) else 's'}"
 
 
@@ -91,11 +94,25 @@ _AGAIN: Final = rx(
 _ONCE: Final = rx(r"\ban?\s+(?:(?:single|one-time)\s+)?(?:additional|further)\s+(?:term|period)\b")
 
 
+def _renewal_fact(
+    contract: Contract, kind: str, sentence: Sentence, following: Sentence | None = None
+) -> Extraction[object] | None:
+    """Use a key fact only for the sentence under review or the next notice clause."""
+    end = following.end if following else sentence.end
+    return next(
+        (e for e in contract.result.of_kind(kind) if e.start < end and e.end > sentence.start),
+        None,
+    )
+
+
 def renewal(contract: Contract) -> Iterator[Point]:
     """Find a contract that renews by itself, and how early someone must say no."""
     for sentence, match in contract.having(_RENEWS):
         text = sentence.text
-        if _NOT_THE_TERM.search(match[0]) or _BY_CHOICE.search(text):
+        rule = _renewal_fact(contract, "contract.renewal", sentence)
+        if rule and getattr(rule.value, "how", None) != "automatic":
+            continue
+        if _NOT_THE_TERM.search(match[0]) or (not rule and _BY_CHOICE.search(text)):
             continue
         lead = text[max(0, match.start() - 80) : match.start()]
         if _NOT_THE_TERM.search(lead) or not _ITSELF.search(
@@ -103,8 +120,19 @@ def renewal(contract: Contract) -> Iterator[Point]:
         ):
             continue
         following = contract.sentence_after(sentence)
-        notice = _notice(contract, sentence)
+        period = _renewal_fact(contract, "contract.renewal_notice", sentence, following)
+        doubt = rule.attribute("doubt") if rule else None
+        clear = False
         used: tuple[Sentence, ...] = (sentence,)
+        notice: DurationValue | None
+        if period and isinstance(period.value, DurationValue):
+            notice = period.value
+            clear = bool(period.attribute("clear_days"))
+            doubt = period.attribute("doubt") or doubt
+            if following and period.start >= following.start:
+                used = (sentence, following)
+        else:
+            notice = _notice(contract, sentence)
         if (
             notice is None
             and following is not None
@@ -129,11 +157,14 @@ def renewal(contract: Contract) -> Iterator[Point]:
         quotes = [contract.quote_around(sentence, *match.span())]
         if len(used) > 1:
             quotes.append(contract.quote(used[1].start, used[1].end))
-        if notice is not None:
+        if doubt:
+            title = "Renews by itself. Check the periods before setting a reminder."
+            why = f"Check the renewal clause because {doubt}."
+            weight = 78
+        elif notice is not None:
             early = days(notice)
-            title = (
-                f"Renews by itself{each} unless someone gives notice {said(notice)} before the end."
-            )
+            when = said(notice, clear=clear)
+            title = f"Renews by itself{each} unless someone gives notice {when} before the end."
             why = "Put the last day for notice in a calendar. After it, the contract runs on."
             weight = 78 if early >= 60 or (size and days(size) > 370) else 68
         else:
@@ -146,7 +177,7 @@ def renewal(contract: Contract) -> Iterator[Point]:
             title=title,
             why=why,
             quotes=tuple(quotes),
-            sure=not conditional and not contract.attachment_at(sentence.start),
+            sure=not doubt and not conditional and not contract.attachment_at(sentence.start),
             weight=weight,
         )
         return
