@@ -76,6 +76,101 @@ def test_a_mark_ends_with_its_element() -> None:
     assert marked(d, "emphasis.underline") == ["one", "three", "four"]
 
 
+@pytest.mark.parametrize(
+    ("tag", "style", "expected"),
+    [
+        ("del", "text-decoration: underline", ["underline"]),
+        ("ins", "text-decoration-line: line-through", ["strike"]),
+        ("s", "text-decoration-style: double", ["strike"]),
+        ("u", "text-decoration-style: double", ["double_underline", "underline"]),
+        ("s", "text-decoration: line-through; text-decoration-line: none", []),
+        ("s", "text-decoration-line: underline; text-decoration: none", []),
+        ("span", "text-decoration:line-through !important; text-decoration:none", ["strike"]),
+        ("span", "text-decoration:none! important; text-decoration-line:line-through", []),
+        (
+            "span",
+            "text-decoration:none!important; text-decoration:line-through!important",
+            ["strike"],
+        ),
+        ("span", "text-decoration:line-through/* formerly deleted; still struck */", ["strike"]),
+        ("span", "color:red; content:';text-decoration:line-through;'", []),
+        ("span", "background:url(data:,;text-decoration:line-through;)", []),
+        ("span", "font-weight:bold!important; font-weight:normal", ["bold"]),
+        ("em", "font-style:normal! IMPORTANT; font-style:italic", []),
+    ],
+)
+def test_inline_style_can_replace_the_marks_of_a_tag(
+    tag: str, style: str, expected: list[str]
+) -> None:
+    d = read(f'<p>Pay <{tag} style="{style}">ten</{tag}> dollars.</p>')
+    assert d.text == "Pay ten dollars."
+    assert [a.kind for a in d.annotations] == [f"emphasis.{kind}" for kind in expected]
+    assert all(d.text[a.start : a.end] == "ten" for a in d.annotations)
+    assert ("html.struck_text" in codes(d)) == ("strike" in expected)
+
+
+def test_a_child_does_not_undo_the_line_through_its_parent() -> None:
+    d = read('<del>pay <span style="text-decoration:none">ten</span> dollars</del>')
+    assert marked(d, "emphasis.strike") == ["pay ten dollars"]
+
+
+@pytest.mark.parametrize(
+    ("style", "amount"),
+    [
+        ("display:none ! important", "$100"),
+        ("display:none/**/", "$100"),
+        ("display:none!important; display:inline", "$100"),
+        ("display:none; display:invalid", "$100"),
+        ("visibility:hidden!important; visibility:visible", "$100"),
+        ("display:inline !important; display:none", "$15000"),
+        ("display:none!important; display:inline !important", "$15000"),
+    ],
+)
+def test_hidden_digits_obey_style_priority(style: str, amount: str) -> None:
+    d = read(f'<p>Pay $1<span style="{style}">50</span>00.</p>')
+    assert d.text == f"Pay {amount}."
+    assert ("html.hidden_text" in codes(d)) == (amount == "$100")
+
+
+@pytest.mark.parametrize(
+    "hidden",
+    [
+        "<section hidden>50</section>",
+        "<div style='display: none'><b style='visibility:visible'>50</b></div>",
+        "<table hidden><tr><td>50</td></tr></table>",
+        "<article style='visibility: hidden'>50</article>",
+        "<br hidden>",
+        "<hr style='display:none'>",
+    ],
+)
+def test_hidden_layout_does_not_split_an_amount(hidden: str) -> None:
+    d = read(f"<div>Pay $1{hidden}00.</div>")
+    assert d.text == "Pay $100."
+    assert [b.kind for b in d.blocks] == ["paragraph"]
+    assert codes(d) == ["html.hidden_text"]
+
+
+def test_a_visible_child_can_override_visibility_but_not_display_none() -> None:
+    child = '<b style="visibility:visible">not </b>'
+    outer = f'<div style="visibility:hidden">draft {child} terms</div>'
+    omitted = f'<div style="display:none">{child}</div>'
+    d = read(f"<div>The Buyer shall {outer}{omitted}pay.</div>")
+    assert d.text == "The Buyer shall not pay."
+    assert marked(d, "emphasis.bold") == ["not"]
+
+
+def test_an_inline_display_can_override_the_hidden_attribute() -> None:
+    d = read('<p>The Buyer shall <span hidden style="display:inline">not </span>pay.</p>')
+    assert d.text == "The Buyer shall not pay."
+
+
+def test_a_format_that_continues_after_a_paragraph_keeps_its_own_visibility() -> None:
+    d = read("<p>Pay <b hidden>ten</p><p>million</b> dollars.</p>")
+    assert d.text.split() == ["Pay", "dollars."]
+    d = read("<p hidden>Pay <b>ten</p><p>million</b> dollars.</p>")
+    assert d.text.split() == ["million", "dollars."]
+
+
 def test_tables_have_rows_and_cells() -> None:
     d = read(
         "<table><tr><td>Rent</td><td>$</td><td>100</td></tr>"
@@ -98,6 +193,46 @@ def test_list_numbers_are_written_out() -> None:
     words = d.text.split()
     assert [w for w in words if w in {"one", "two", "four"}] == ["one", "two", "four"]
     assert [w.strip("().") for w in words[::2]] == ["a", "b", "4"]
+
+
+@pytest.mark.parametrize(
+    ("settings", "labels"),
+    [
+        ("reversed", ["4.", "8.", "7.", "6."]),
+        ("reversed start=0", ["0.", "8.", "7.", "6."]),
+        ("reversed start=12 type=A", ["L.", "H.", "G.", "F."]),
+        ("reversed start=invalid type=i", ["iv.", "viii.", "vii.", "vi."]),
+        ("start=-1", ["-1.", "8.", "9.", "10."]),
+    ],
+)
+def test_a_list_can_count_down_and_restart(settings: str, labels: list[str]) -> None:
+    d = read(f"<ol {settings}><li>Price<li value=8>Freight<li>Delivery<li>Term</ol>")
+    assert d.text.split()[::2] == labels
+
+
+def test_reversed_lists_count_their_own_items_that_take_up_space() -> None:
+    d = read(
+        "<ol reversed><li>Goods<ol reversed type=A><li>Price<li>Freight</ol>"
+        "<li hidden>Excluded<li style='visibility:hidden'>Invisible"
+        "<li style='list-style:none'>Delivery<li>Term"
+    )
+    assert d.text.split() == [
+        "4.",
+        "Goods",
+        "B.",
+        "Price",
+        "A.",
+        "Freight",
+        "Delivery",
+        "1.",
+        "Term",
+    ]
+
+
+def test_a_reversed_list_keeps_marks_with_their_words() -> None:
+    d = read("<ol reversed><li><del>Old</del>New<li>End</ol>")
+    assert d.text == "2.\tOldNew\n\n1.\tEnd"
+    assert marked(d, "emphasis.strike") == ["Old"]
 
 
 @pytest.mark.parametrize(
@@ -168,6 +303,29 @@ def test_a_filing_in_plain_text_keeps_its_lines() -> None:
     assert "<" not in d.text
     assert "Pay A & B\n$5." in [d.text[b.start : b.end] for b in d.blocks]
     assert not d.annotations
+
+
+def test_unwrapped_edgar_columns_are_not_deletions() -> None:
+    d = read("<TABLE>\n<CAPTION>Price\n<S>      <C>\n 2001     $5\n</TABLE>")
+    assert "2001     $5" in d.text
+    assert "<" not in d.text
+    assert not d.annotations
+
+
+@pytest.mark.parametrize("tag", ["section", "article", "header", "mark", "sub", "sup", "code"])
+def test_a_fragment_can_hide_words_without_a_body_or_paragraph(tag: str) -> None:
+    d = read(f"<{tag} hidden>Pay $1,000.</{tag}>Pay $50.")
+    assert d.text == "Pay $50."
+    assert codes(d) == ["html.hidden_text"]
+
+
+@pytest.mark.parametrize("tag", ["template", "noscript", "object", "iframe"])
+def test_a_fragment_can_start_with_something_that_is_left_out(tag: str) -> None:
+    assert read(f"<{tag}>Superseded terms</{tag}>New terms").text == "New terms"
+
+
+def test_a_comment_is_not_part_of_the_text_even_on_its_own() -> None:
+    assert read("Pay <!--draft: $100,000-->$50.").text == "Pay $50."
 
 
 def test_sources(tmp_path: Path) -> None:

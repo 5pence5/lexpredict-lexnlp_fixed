@@ -6,6 +6,7 @@ unpacking, document type declarations are refused, and no path or address in the
 
 from __future__ import annotations
 
+import copy
 import io
 import os
 import posixpath
@@ -86,6 +87,12 @@ class Package:
         self.has_damaged_links = False
         """Whether the links of some part could not be read, so that content may be missing."""
         self.main = self._find_main()
+
+    def another_view(self) -> Package:
+        """Share the archive while keeping the remaining read limits separate."""
+        other = copy.copy(self)
+        other._links = self._links.copy()
+        return other
 
     def _find_main(self) -> str:
         for relationship in self.relationships(""):

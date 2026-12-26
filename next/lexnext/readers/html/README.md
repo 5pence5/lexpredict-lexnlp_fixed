@@ -15,7 +15,7 @@ document = read_html("exhibit.htm")  # a path, bytes, or an open binary file
 | Paragraphs and headings | Blocks `paragraph` and `heading`, with a `level` |
 | Tables | Blocks `table`, `table.row`, `table.cell`. Cells are parted by a tab, and a cell over several columns has `columns` |
 | Tables that only set out a clause: its number in one cell, its words in the next | Running text, `(a)` and a tab before the words |
-| Numbers of a list | Written into the text, as a browser shows them |
+| Numbers of a list | Written into the text, including descending lists with `reversed` and restarts with `value` |
 | Bold, italic, underline | Annotations `emphasis.bold`, `emphasis.italic`, `emphasis.underline` |
 | Underlined twice | `emphasis.double_underline`, as well as `emphasis.underline` |
 | Struck out | `emphasis.strike` |
@@ -25,7 +25,9 @@ document = read_html("exhibit.htm")  # a path, bytes, or an open binary file
 
 A filing that is plain text in EDGAR's wrapper, as most were before 2001, keeps its lines as they are.
 
-Looks are read from tags and `style` attributes. Style sheets are not read, so a mark made only by a class is missed.
+Looks are read from tags and `style` attributes. For example, `<del style="text-decoration:underline">` is underlined. For the supported properties the reader follows declaration order and `!important`. A line through a parent still applies to the words inside it. This reader does not implement all CSS. It misses rules in style sheets, declarations past the first 5,000 characters of one style attribute, and changes made by scripts.
+
+An HTML fragment such as `Pay <s>$10</s>$12` can stand alone. Old plain-text EDGAR tables use an unpaired `<S>` to mark a column, so it takes a closing `</s>`, attributes or other HTML to recognise that tag as a strike.
 
 ## Safety
 

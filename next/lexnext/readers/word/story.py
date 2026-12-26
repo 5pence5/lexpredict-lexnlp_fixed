@@ -27,7 +27,7 @@ from lexnext.readers.word.properties import (
     to_int,
 )
 
-type ChangeKind = Literal["insert", "delete", "move_from", "move_to"]
+type ChangeKind = Literal["insert", "delete", "move_from", "move_to", "format"]
 type Item = Text | Mark
 type BlockItem = Paragraph | Table
 
@@ -275,9 +275,9 @@ def _pick(element: ET.Element) -> ET.Element | None:
     return fallback if fallback is not None or not filled else filled[0]
 
 
-def _change(element: ET.Element) -> Change:
+def _change(element: ET.Element, kind: ChangeKind | None = None) -> Change:
     return Change(
-        _CHANGES[element.tag], element.get("w_id", ""), element.get("w_author"),
+        kind or _CHANGES[element.tag], element.get("w_id", ""), element.get("w_author"),
         element.get("w_date"),
     )  # fmt: skip
 
@@ -288,15 +288,26 @@ def _property_changes(properties: ET.Element | None) -> tuple[Change, ...]:
     return tuple(_change(child) for child in properties if child.tag in _CHANGES)
 
 
+def _marks(look: Look) -> tuple[bool, ...]:
+    return bool(look.hidden), bool(look.strike), bool(look.underline), bool(look.double_underline)
+
+
 class StoryReader:
     """Reads the stories of one part."""
 
     def __init__(
-        self, part: str, root: ET.Element, styles: Styles, report: Callable[[str], None]
+        self,
+        part: str,
+        root: ET.Element,
+        styles: Styles,
+        report: Callable[[str], None],
+        *,
+        original: bool = False,
     ) -> None:
         self._part = part
         self._root = root  # Keeps the elements alive, so that their ids stay unique.
         self._styles = styles
+        self._original = original
         self._report = report
         self._paragraphs = {id(p): i for i, p in enumerate(root.iter("w_p"))}
         self._runs = {id(r): i for i, r in enumerate(root.iter("w_r"))}
@@ -414,19 +425,20 @@ class StoryReader:
         self._listed = False
         properties = element.find("w_pPr")
         read = read_paragraph_properties(properties)
-        self._style = read.style if self._styles.get(read.style) else self._styles.default_style
+        old = None if properties is None else properties.find("w_pPrChange")
+        previous = None if old is None else read_paragraph_properties(old.find("w_pPr"))
+        style = previous.style if self._original and previous is not None else read.style
+        self._style = style if self._styles.get(style) else self._styles.default_style
         self._paragraph = self._paragraphs[id(element)]
         in_contents = self._in_contents()
         held, self._held = self._held, []
-        paragraph = Paragraph(self._part, self._paragraph, [*held], read)
+        paragraph = Paragraph(self._part, self._paragraph, [*held], read, previous)
         if properties is not None:
             mark = properties.find("w_rPr")
-            paragraph.mark_look = self._look(mark)
+            before = mark.find("w_rPrChange/w_rPr") if self._original and mark is not None else None
+            paragraph.mark_look = self._look(before if before is not None else mark)
             paragraph.mark_changes = (*changes, *_property_changes(mark))
             paragraph.section_end = properties.find("w_sectPr") is not None
-            old = properties.find("w_pPrChange/w_pPr")
-            if properties.find("w_pPrChange") is not None:
-                paragraph.old_properties = read_paragraph_properties(old)
         else:
             paragraph.mark_look = self._look(None)
             paragraph.mark_changes = changes
@@ -597,7 +609,17 @@ class StoryReader:
         return found
 
     def _run(self, element: ET.Element, out: list[Item], changes: tuple[Change, ...]) -> None:
-        look = self._look(element.find("w_rPr"))
+        properties = element.find("w_rPr")
+        look = self._look(properties)
+        edit = None if properties is None else properties.find("w_rPrChange")
+        if edit is not None and (before := edit.find("w_rPr")) is not None:
+            old = self._look(before)
+            # A change to the printing alone can remove a word from the text
+            # or turn it into a deletion or addition in a marked amendment.
+            if _marks(old) != _marks(look):
+                changes = (*changes, _change(edit, "format"))
+            if self._original:
+                look = old
         run = self._runs[id(element)]
         self._run_content(element, out, changes, look, run, 0)
 
