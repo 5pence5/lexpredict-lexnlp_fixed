@@ -871,7 +871,12 @@ _ACTS: Final = (
 )
 _TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
 _RIGHTS: Final = r"(?:rights?|permissions?)"
-_OWN: Final = rf"(?:\w+\s+)?(?:{_TASKS}|{_RIGHTS}|deadlines?)"
+_LIST_NOUN: Final = rf"(?:{_TASKS}|{_RIGHTS}|prohibitions?|exemptions?|deadlines?)"
+_OWN: Final = rf"(?:\w+\s+)?{_LIST_NOUN}"
+_APPLY: Final = r"(?:(?:fall|land)s?\s+(?:on|to)|appl(?:y|ies)\s+to|binds?)"
+_ASSIGNED: Final = re.compile(
+    rf"\b({_LIST_NOUN}|jobs?|tasks?)\s+{_APPLY}\s+(?:the\s+)?(it|me|us)\b", re.I
+)
 # The asker or the party named is on the receiving side.
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
@@ -908,6 +913,17 @@ _OBLIGATIONS: Final = re.compile(
     rf"(?<!import )(?<!export )(?<!customs )(?<!stamp )(?<!excise )\b{_TASKS}\b", re.I
 )
 _PERMISSIONS: Final = re.compile(r"\b(?:rights|permissions)\b", re.I)
+_LISTS: Final = (
+    (_OBLIGATIONS, _MUST),
+    (_PERMISSIONS, _MAY),
+    (re.compile(r"\bprohibitions?\b", re.I), _MUST_NOT),
+    (re.compile(r"\bexemptions?\b", re.I), _NEED_NOT),
+)
+_EXEMPT: Final = re.compile(r"\bexempt(?:ed)?\s+from(?:\s+doing\b)?", re.I)
+_ACTIONS: Final = re.compile(
+    r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
+    re.I,
+)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
@@ -1049,6 +1065,13 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
     question = " ".join(question.split())
     party, ambiguous, question = _actor(question, names)
+    if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
+        noun = assigned[1]
+        if noun.lower() in {"tasks", "task", "jobs", "job"}:
+            noun = "duties"
+        if assigned[2].lower() in {"us", "me"} and not (party or ambiguous):
+            party = asked_by
+        question = question[: assigned.start()] + noun + question[assigned.end() :]
     asked = _question_part(question)
     ahead, rest = _time_ahead(asked)
     limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
@@ -1104,20 +1127,27 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     A yes/no question like "Can I sell?" can also be answered by a prohibition.
     "What can I do if ...?" can need the other party's duty as well as my rights.
     """
+    rest = _ACTIONS.sub(r"\1", rest)
     # A negative in a condition belongs to the condition, not the command.
     command = re.split(r"\b(?:if|when|unless|where|because)\b", rest, maxsplit=1, flags=re.I)[0]
     if _NOT_REQUIRED.search(command):
         return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
     if _NOT_DO.search(command):
         return _MUST_NOT, _ALLOWED.sub(" ", _BANS.sub(" ", rest))
-    if _LIST.search(rest) and _OBLIGATIONS.search(rest) and _PERMISSIONS.search(rest):
-        return _MUST | _MAY, _OBLIGATIONS.sub(" ", _PERMISSIONS.sub(" ", rest))
-    if _REQUIRED.search(rest) or (_LIST.search(rest) and _OBLIGATIONS.search(rest)):
+    if _REQUIRED.search(rest):
         return _MUST, _OBLIGATIONS.sub(" ", rest)
-    if not re.search(r"\bif\b", rest, re.I) and (
-        _MAY_DO.search(rest) or (_LIST.search(rest) and _PERMISSIONS.search(rest))
-    ):
+    if not re.search(r"\bif\b", rest, re.I) and _MAY_DO.search(rest):
         return _MAY, _ALLOWED.sub(" ", _PERMISSIONS.sub(" ", rest))
+    if _LIST.search(rest):
+        if _EXEMPT.search(command):
+            return _NEED_NOT, _EXEMPT.sub(" ", rest)
+        kinds = frozenset[str]()
+        for noun, requested in _LISTS:
+            rest, count = noun.subn(" ", rest)
+            if count:
+                kinds |= requested
+        if kinds:
+            return kinds, rest
     return default, rest
 
 
@@ -1158,7 +1188,7 @@ def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, 
             rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s|\w)",
             rf"(?<!\w)({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
             rf"(?<!\w)({known})(?:['\u2019]s?)?\s+{_OWN}\b",
-            rf"\b(?:{_OWN}\s+(?:of|for)|required\s+of|"
+            rf"\b(?:{_OWN}\s+(?:of|for)|(?:{_OWN}|jobs?|tasks?)\s+{_APPLY}|required\s+of|"
             rf"(?:permitted|allowed|prohibited|forbidden)\s+for|"
             rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})(?!\w)",
         )
