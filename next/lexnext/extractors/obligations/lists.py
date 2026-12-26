@@ -187,7 +187,7 @@ class ListReader(SubjectReader):
         self, verb: int, end: int, negative: bool, *, listed: bool
     ) -> Iterator[tuple[int, int, bool]]:
         """Yield each verb, its right edge and whether its infinitive carries a negative."""
-        joins = ("and", "or", ";", ",") if listed else ("and", "or")
+        joins = ("and", "or", "but", ",", ";") if listed else ("and", "or", "but", ",")
         for j in range(verb + 1, end - 2):
             if j <= verb:
                 continue
@@ -204,6 +204,8 @@ class ListReader(SubjectReader):
             another = self._another_action(j, end, negative)
             if another is None:
                 continue
+            if not listed and word == "," and not another[1]:
+                continue  # A comma and "to" alone can introduce the purpose of an action.
             if self._low(another[0]) not in lx.ACTION_VERBS and not (listed and another[1]):
                 continue
             yield verb, j, negative

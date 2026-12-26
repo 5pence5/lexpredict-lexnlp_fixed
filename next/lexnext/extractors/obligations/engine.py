@@ -174,14 +174,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             prev = self._ghost
         near = bisect_left(its, t.a, key=lambda x: x.start)
         item = next((its[n] for n in range(near - 1, -1, -1) if t.a < its[n].end), None)
-        if (
-            t.rule == "promise-not"
-            and item
-            and prev
-            and prev.spread
-            and item.group == prev.spread[0].group
-        ):
-            return None  # The list reader splits "and not to" inside the item.
+        if t.rule == "promise-not" and prev:
+            if item and prev.spread and item.group == prev.spread[0].group:
+                return None  # The list reader splits "and not to" inside the item.
+            if (
+                t.a < prev.end
+                and self._joins_infinitives(prev)
+                and t.verb == t.a + 2
+                and self._low(t.verb) in lx.ACTION_VERBS | {"exceed"}
+            ):
+                # Keep the whole series together until _actions has seen every
+                # infinitive. Otherwise "and not to ..." swallows the next duty.
+                return None
         lo = self._left_edge(t, a, prev)
         unit = lo
         if item and lo <= item.start:
@@ -512,7 +516,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             for kind, verb, act, end in self._joined(d):
                 n = count + len(out)
                 item = d
-                if d.kind == "prohibition" and kind == "obligation":
+                if kind == "prohibition" and verb != d.trig.verb:
+                    # Keep the local "not to" or "to never", not an earlier "agrees to".
+                    item = replace(d, trig=replace(d.trig, a=verb - 2, b=verb, rule="promise-not"))
+                elif d.kind == "prohibition" and kind == "obligation":
                     # Only "agrees" is shared in "agrees not to sell and to insure".
                     item = replace(d, trig=replace(d.trig, b=d.trig.a + 1))
                 out.append(self._build(item, n, kind, verb, act, end, resolved, d.label))
@@ -532,13 +539,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 span = Span(norm.span.start, hi, self.text[norm.span.start : hi])
                 out[n] = replace(norm, span=span, exceptions=norm.exceptions + shared)
 
+    def _joins_infinitives(self, d: Draft) -> bool:
+        """Return whether another infinitive can share this opening."""
+        return not d.spread and (
+            (d.kind == "obligation" and self._low(d.trig.b - 1) == "to")
+            or (d.kind == "prohibition" and d.trig.rule == "promise")
+        )
+
     def _joined(self, d: Draft) -> list[tuple[NormKind, int, int, int]]:
         """Split "agrees to provide a contact and to update it" into its two duties."""
         verb = d.trig.verb
         ban = d.kind == "prohibition"
-        if (d.kind == "obligation" and self._low(d.trig.b - 1) == "to") or (
-            ban and d.trig.rule == "promise"
-        ):
+        if self._joins_infinitives(d):
             return [
                 ("prohibition" if neg else "obligation", v, d.act if v == verb else v, end)
                 for v, end, neg in self._actions(verb, d.end, ban, listed=False)
