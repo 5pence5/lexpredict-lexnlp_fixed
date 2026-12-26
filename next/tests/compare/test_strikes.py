@@ -142,6 +142,31 @@ def test_a_plain_text_model_cannot_dismiss_a_strike() -> None:
     assert seen == [(1, 1)]
 
 
+@pytest.mark.parametrize("restored", [True, False])
+def test_an_overlapping_synonym_does_not_cover_a_strike(restored: bool) -> None:
+    plain = "The Buyer shall not sell goods."
+    marked = struck("The Buyer must not sell goods.", "not")
+    old, new = (marked, plain) if restored else (plain, marked)
+    result = compare(old, new)
+    assert [c.rule for c in result.neutral] == ["words.synonym"]
+    page = to_html(result)
+    assert page.count("<s>not</s>") == 1
+    assert "struck out." in page.split("<s>not</s>")[0].rsplit("<mark", 1)[1]
+    assert page.count("sell goods.") == 2
+
+
+def test_html_links_keep_the_places_of_repeated_and_moved_passages() -> None:
+    old = f"{TEXT}\n\n2. Delivery. The Buyer shall collect the goods."
+    new = "7. Delivery. The Buyer shall collect the goods.\n\n" + TEXT.replace("1.", "8.")
+    result = compare(old, struck(new, "not", "collect"))
+    report = to_html(result)
+    rows = report.split('<div class="row" id="c')
+    for word in ("not", "collect"):
+        [number] = [row.split('"', 1)[0] for row in rows[1:] if f"<s>{word}</s>" in row]
+        entry = rows[0].split(f"“{word}” is now struck out.", 1)[1].split("</li>", 1)[0]
+        assert f'href="#c{number}"' in entry
+
+
 def test_word_files_change_the_exit_code_and_show_the_exact_strike(tmp_path: Path) -> None:
     old = tmp_path / "before.docx"
     new = tmp_path / "after.docx"
