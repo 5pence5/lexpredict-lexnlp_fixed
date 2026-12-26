@@ -241,3 +241,92 @@ def test_non_json_numbers_cannot_enter_a_batch(contracts: dict[str, dict], value
     raw.write_text('{"notes": ' + value + ', "norms": []}')
     with pytest.raises(ValueError, match="not a JSON number"):
         store.read_json(raw)
+
+
+@pytest.mark.parametrize("value", ["1e999", "-1e999", "0.01E-999", "-82e-999"])
+def test_an_unrepresentable_number_cannot_become_zero_or_infinity(contracts: dict[str, dict], value: str) -> None:
+    path = store.DRAFTS / "first.b.json"
+    path.write_text('{"amounts": [{"id": "a1", "value": ' + value + "}]}")
+    with pytest.raises(ValueError, match=r"first\.b\.json.*outside the range"):
+        store.read_json(path)
+
+
+@pytest.mark.parametrize("bad", [r"\ud8ff", r"\udc01", r"\ud800a\udf00"])
+def test_a_broken_escape_does_not_hide_the_next_draft(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture, bad: str
+) -> None:
+    path = store.DRAFTS / "first.a.json"
+    path.write_text('{"norms": [{"id": "' + bad + '"}]}')
+    assert commands.check_draft(argparse.Namespace(files=[path, store.DRAFTS / "second.final.json"])) == 1
+    report = capsys.readouterr().out
+    assert "first.a.json: $['norms'][0]['id']: unpaired Unicode surrogate" in report
+    assert report.rstrip().endswith("No problems.")
+
+
+def test_valid_escapes_and_numbers_still_round_trip(contracts: dict[str, dict]) -> None:
+    path = store.DRAFTS / "first.b.json"
+    path.write_text(r'{"note":"\ud83d\udcb3", "literal":"\\udfff", "values":[0e-999, -0.5, 1.25e1]}')
+    assert store.read_json(path) == {"note": "\U0001f4b3", "literal": r"\udfff", "values": [0, -0.5, 12.5]}
+    path.write_text(r'{"\udffa": true}')
+    with pytest.raises(ValueError, match=r"key .*unpaired Unicode surrogate"):
+        store.read_json(path)
+
+
+@pytest.mark.parametrize(
+    ("check", "message"),
+    [
+        ({"disputed": {"p88": {"why": "Wrong."}}}, "missing from the final draft: p88"),
+        ({"disputed": {"n1": {"why": "  "}}}, "explanation"),
+        ({"disputed": {}, "not_shown": "n1"}, "list of record ids"),
+        ({"disputed": {}, "guide": []}, "guide version"),
+    ],
+)
+def test_a_stale_or_damaged_check_stops_the_entire_rebuild(
+    contracts: dict[str, dict], check: dict, message: str
+) -> None:
+    (store.DRAFTS / "second.check.json").write_text(json.dumps(check))
+    old = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    with pytest.raises(SystemExit, match=r"second\.check\.json.*" + message):
+        commands.finish(argparse.Namespace())
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == old
+
+
+def test_an_interrupted_third_check_cannot_silently_remove_existing_disputes(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    path = store.DRAFTS / "first.check.json"
+    path.write_text(json.dumps({"guide": "1.4", "disputed": {"p1": {"why": "Is this the buyer?"}}}))
+    assert commands.finish(argparse.Namespace()) == 0
+    saved = store.labels("first")
+    assert saved["guide"] == "1.4"
+    path.unlink()
+    with pytest.raises(SystemExit, match=r"missing first\.check\.json"):
+        commands.finish(argparse.Namespace())
+    assert store.labels("first") == saved
+    path.write_text('{"disputed": {}}')
+    assert commands.finish(argparse.Namespace(dry_run=True)) == 0
+    assert "first.json: removing 1 disputes: p1" in capsys.readouterr().out
+    assert store.labels("first") == saved
+
+
+def test_preview_identifies_lost_review_downloads_and_checks(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    review_file = store.REVIEWS / "first.person.json"
+    review_file.write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    review_file.unlink()
+    assert commands.finish(argparse.Namespace(dry_run=True)) == 0
+    report = capsys.readouterr().out
+    assert "no review downloads" in report
+    assert "removing checks from 2 records: n1, p1" in report
+    assert store.labels("first")["labelled_by"] == "ai+human"
+
+
+def test_rebuilding_ai_drafts_does_not_replace_human_only_labels(contracts: dict[str, dict]) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    data = dict(store.labels("first"), labelled_by="human")
+    store.save(data)
+    with pytest.raises(SystemExit, match="cannot replace human labels"):
+        commands.finish(argparse.Namespace())
+    assert store.labels("first") == data

@@ -37,7 +37,11 @@ Run these from the repository root with Python 3.12 or later. Nothing needs inst
 
 Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to check a batch of drafts. The checker uses the contract id before the first dot in each filename. It continues after a missing or malformed file, so one run can identify problems in several contracts. Correct invalid quotes against the numbered text, keep one copy of each JSON key and leave a blank amount's value out. Use `0` only for a printed zero.
 
+If a quote starts in a different unit, the checker lists up to four exact starts to inspect, looking at the neighbouring units first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
+
 Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
+
+The preview lists checks that would be lost and warns when a previously reviewed contract has no submissions. Recover missing downloads before rebuilding. A dispute must point to a record in the final draft and include its reason in `why`. Restore a lost `passes/<id>.check.json` before removing existing disputes. To record that all disputes have been resolved, retain the check file and set its `disputed` field to `{}`. The AI rebuild cannot replace entirely human labels.
 
 The rebuild checks the entire selected batch before the first write. Each file is replaced individually. If a write is interrupted, run the preview again to see which files remain, then rerun the rebuild. `check` reports a missing finished file even when the rest of the selection is complete.
 
