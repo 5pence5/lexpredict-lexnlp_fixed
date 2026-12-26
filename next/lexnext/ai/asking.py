@@ -33,7 +33,7 @@ from lexnext.ai.places import Places
 from lexnext.ai.planted import is_beside, words_for_ai
 from lexnext.ai.prompts import Claim, Item, Pointed
 from lexnext.ai.quotes import heading_before, merge_spans, sentences
-from lexnext.ai.reading import Mask, Window, make_windows, most_relevant, split_passages
+from lexnext.ai.reading import Mask, Passage, Window, make_windows, most_relevant, split_passages
 from lexnext.ai.results import (
     Answer,
     Call,
@@ -125,10 +125,12 @@ type _Read = Callable[[str], Any]
 
 @dataclass(slots=True)
 class _Session:
-    """Everything about one document while it is being asked about."""
+    """One question or group of fields. Only the document work is shared across a batch."""
 
     document: Document
     checker: Checker
+    passages: tuple[Passage, ...]
+    places: Places
     windows: tuple[Window, ...]
     budget: int
     seal: str
@@ -140,7 +142,6 @@ class _Session:
     """Whether another program looked for facts for the question."""
     guidance: Guidance = field(default_factory=Guidance)
     """What is known about questions of this sort."""
-    places: Places = field(default_factory=lambda: Places(""))
     extra: list[Span] = field(default_factory=list)
     """Passages or sentences read in successful follow-up requests."""
     task: str = ""
@@ -272,13 +273,15 @@ class Asker:
         """
         asked = _questions(questions)
         document = _document(document)
-        found = tuple(facts)
+        if not asked:
+            return ()
         choose = self._hints(document, hints)
+        base = self._prepare(document, tuple(facts))
         if self.read == "closest":
-            sessions = [self._open_closest(document, question, found, choose) for question in asked]
+            sessions = [self._open_closest(base, question, choose) for question in asked]
             self._check_plan(sessions, [session.task for session in sessions])
             return self._each(self._step_through, list(zip(sessions, asked, strict=True)))
-        sessions = [self._open(document, question, found) for question in asked]
+        sessions = [self._open(base, question) for question in asked]
         self._check_plan(sessions, [prompts.answer_task(self.mask.hide(q)) for q in asked])
         outcomes = self._read_all(sessions, asked, self._read_question)
         return self._each(self._conclude, list(zip(sessions, asked, outcomes, strict=True)))
@@ -290,8 +293,8 @@ class Asker:
         wanted = check_fields(tuple(fields))
         document = _document(document)
         groups = self._groups(wanted)
-        found = tuple(facts)
-        sessions = [self._open(document, _query(group), found) for group in groups]
+        base = self._prepare(document, tuple(facts))
+        sessions = [self._open(base, _query(group)) for group in groups]
         self._check_plan(
             sessions,
             [prompts.fields_task(group, self.mask.hide) for group in groups],
@@ -322,23 +325,26 @@ class Asker:
         """
         document = _document(document)
         questions = _questions(questions)
+        wanted = tuple(fields)
+        if not questions and not wanted:
+            return ()
+        base = self._prepare(document)
         choose = self._hints(document, hints) if questions else None
         requests = []
         for question in questions:
             if self.read == "closest":
-                session = self._open_closest(document, question, hints=choose)
+                session = self._open_closest(base, question, choose)
                 requests += [
                     self._pointing_request(session, w, session.task) for w in session.windows
                 ]
                 continue
-            session = self._open(document, question)
+            session = self._open(base, question)
             task = prompts.answer_task(self.mask.hide(question))
             requests += [
                 self._request(session, w, task, prompts.ANSWER_SCHEMA) for w in session.windows
             ]
-        wanted = tuple(fields)
         for group in self._groups(check_fields(wanted)) if wanted else ():
-            session = self._open(document, _query(group))
+            session = self._open(base, _query(group))
             task = prompts.fields_task(group, self.mask.hide)
             schema = prompts.fields_schema(group)
             requests += [self._request(session, w, task, schema) for w in session.windows]
@@ -407,14 +413,11 @@ class Asker:
                     sessions[index].calls.extend(calls)
         return results
 
-    def _open(self, document: Document, query: str, facts: tuple[Fact, ...] = ()) -> _Session:
+    def _prepare(self, document: Document, facts: tuple[Fact, ...] = ()) -> _Session:
+        """Mask, divide and check the document once for a whole batch."""
         view = self.mask.view(document)
         text = view.text
         passages = split_passages(text)
-        shown = passages
-        if self.read == "relevant":
-            shown = most_relevant(text, passages, self.mask.hide(query), self._budget)
-        windows = make_windows(text, shown, self._budget)
         # Taken from the text with names hidden. A hash of the original would let the
         # other side test guesses of the names.
         seal = hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:12]
@@ -423,24 +426,29 @@ class Asker:
         return _Session(
             document=document,
             checker=Checker(view, self.mask),
-            windows=windows,
+            passages=passages,
+            places=Places(text),
+            windows=() if self.read == "relevant" else make_windows(text, passages, self._budget),
             budget=self._budget,
             seal=seal,
             leads=leads(view, facts),
             planted=words_for_ai(document.text),
         )
 
-    def _open_closest(
-        self,
-        document: Document,
-        question: str,
-        facts: tuple[Fact, ...] = (),
-        hints: ChooseHints | None = None,
-    ) -> _Session:
+    def _open(self, base: _Session, query: str) -> _Session:
+        """Give each question its own call history and record of additional readings."""
+        windows = base.windows
+        if self.read == "relevant":
+            text = base.checker.view.text
+            shown = most_relevant(text, base.passages, self.mask.hide(query), self._budget)
+            windows = make_windows(text, shown, self._budget)
+        return replace(base, windows=windows, calls=[], extra=[])
+
+    def _open_closest(self, base: _Session, question: str, hints: ChooseHints | None) -> _Session:
         """Open a document with its passages in the order in which they are to be read."""
-        session = self._open(document, question, facts)
+        session = self._open(base, question)
         text = session.checker.view.text
-        passages = split_passages(text)
+        passages = session.passages
         query = self.mask.hide(question)
         scores = list(self.search.scores(text, [p.span for p in passages], query))
         useful = useful_leads(session.leads, kinds_for(question))
@@ -448,7 +456,7 @@ class Asker:
             best = max(scores, default=0.0) or 1.0
             for index, passage in enumerate(passages):
                 scores[index] += best * _LEAD_WEIGHT * _kinds_in(passage.span, useful)
-        given = chosen(document, hints(question)) if hints else ()
+        given = chosen(session.document, hints(question)) if hints else ()
         if given and len(scores) == len(passages):
             places = [p.span for p in passages]
             scores = brought_forward(scores, places, session.checker.view, given)
@@ -463,7 +471,6 @@ class Asker:
             hints=given,
             searched=hints is not None,
             guidance=guidance,
-            places=Places(text),
             task=prompts.pointing_task(query, note, guidance.counts, guidance.place),
         )
 
@@ -1019,7 +1026,7 @@ class Asker:
             return None
         text = session.checker.view.text
         useful = useful_leads(session.leads, kinds)
-        shown = focus(text, split_passages(text), query, useful)
+        shown = focus(text, session.passages, query, useful)
         if not shown:
             return None
         note = prompts.lead_note(listed(text, shown, useful))
@@ -1062,7 +1069,7 @@ class Asker:
         text = session.checker.view.text
         # The judge sees whole sentences, so that nothing left out can hide from it.
         spans = merge_spans(proof.sentence for proof in proofs)
-        clauses = clauses_around(text, split_passages(text), spans)
+        clauses = clauses_around(text, session.passages, spans)
         # The model may have written a name that was hidden from it, so hide it again.
         return Claim(
             session.guidance.asks or asked,

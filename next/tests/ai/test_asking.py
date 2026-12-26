@@ -1134,6 +1134,40 @@ def _timeless(answers: tuple[Answer, ...]) -> list[dict]:
     return data
 
 
+@pytest.mark.parametrize("read", ["closest", "relevant", "all"])
+def test_a_batch_prepares_the_document_once_but_keeps_separate_request_records(
+    read: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from lexnext.ai import asking
+    from lexnext.ai.reading import Passage, split_passages
+
+    seen = []
+
+    def split(text: str) -> tuple[Passage, ...]:
+        seen.append(text)
+        return split_passages(text)
+
+    monkeypatch.setattr(asking, "split_passages", split)
+    model = Fake(NOTHING)
+    asker = Asker(model, read=read, workers=2, mask=["Acme"], fields_at_once=1)
+    text = long_document(FEE, LAW, "The Seller is Acme.")
+    questions = ["What is the fee?", "Which law applies?"]
+    fields = [LAW_FIELD, FEE_FIELD]
+    preview = asker.preview(text, questions, fields, hints=None)
+    assert len(seen) == 1
+    assert "Acme" not in seen[0]
+    assert not model.requests
+
+    answers = asker.ask_many(text, questions, hints=None)
+    assert len(seen) == 2
+    assert [a.question for a in answers] == questions
+    logged = [c.request_sha256 for a in answers for c in a.calls]
+    assert Counter(logged) == Counter(r.fingerprint for r in model.requests)
+    assert {a.calls[0].request_sha256 for a in answers} <= {r.fingerprint for r in preview}
+    asker.fill(text, fields)
+    assert len(seen) == 3
+
+
 def test_several_workers_give_the_same_results_as_one() -> None:
     text = long_document(FEE, LAW, "The end.")
     questions = [f"{i} {word}?" for i in range(6) for word in ("fee", "law", "bad fee")]
