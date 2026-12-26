@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import time
 
-from lexnext import Document
+from lexnext import Annotation, Document, Origin
 from lexnext.graph.marked import Marks, find_edits, without_struck
 from lexnext.readers.html import read_html
+from lexnext.readers.word import read_docx
+from tests.readers.word.build import deleted, docx, inserted, para, run
 
 BASE = """1. Price
 
@@ -60,6 +62,72 @@ def test_a_document_without_marks_stays_the_same() -> None:
     document = page("Pay fifty dollars")
     assert without_struck(document) == (document, Marks())
     assert not Marks()
+
+
+def test_struck_negation_in_an_html_fragment() -> None:
+    for tag in ("s", "S", "del", "strike"):
+        data = f"The Buyer shall <{tag}>not</{tag}> pay $50.".encode()
+        source = read_html(data)
+        assert source.text == "The Buyer shall not pay $50."
+        current, marks = without_struck(source)
+        assert " ".join(current.text.split()) == "The Buyer shall pay $50."
+        assert marks.struck == ((source.text.index("not"), "not"),)
+
+
+def test_removing_a_manual_strike_keeps_the_other_tracked_changes() -> None:
+    data = docx(
+        para(
+            run("The Buyer ")
+            + deleted("may")
+            + inserted(run("shall"))
+            + run(" not", "<w:strike/>")
+            + run(" pay ")
+            + deleted("$50")
+            + inserted(run("$40."))
+        )
+    )
+    d = read_docx(data, limits=None)
+    current, marks = without_struck(d)
+    assert current.text == "The Buyer shall pay $40.\n"
+    assert marks.struck == ((15, " not"),)
+    deleted_words = [a for a in current.annotations if a.kind == "revision.delete"]
+    assert [(a.start, a.end, a.text) for a in deleted_words] == [(10, 10, "may"), (20, 20, "$50")]
+    assert all(dict(a.attributes)["author"] == "Ann" for a in deleted_words)
+
+
+def test_a_comment_and_a_tracked_insertion_keep_their_place_under_a_strike() -> None:
+    source = Document(
+        "Pay $500.",
+        annotations=(
+            Annotation("emphasis.strike", 5, 7),
+            Annotation("comment", 5, 7, "Please check"),
+            Annotation("revision.insert", 5, 7, attributes=(("author", "Lee"),)),
+            Annotation("hidden", 9, 9, "Draft"),
+            Annotation("emphasis.bold", 5, 7),
+        ),
+    )
+    current, _ = without_struck(source)
+    assert current.text == "Pay $0."
+    assert current.annotations == (
+        Annotation("comment", 5, 5, "Please check"),
+        Annotation("revision.insert", 5, 5, "50", (("author", "Lee"),)),
+        Annotation("hidden", 7, 7, "Draft"),
+    )
+
+
+def test_an_origin_with_a_run_offset_stays_accurate_across_strikes() -> None:
+    where = "docx:word/document.xml#p=1;r=5"
+    source = Document(
+        "pay $150,000 now",
+        annotations=(Annotation("emphasis.strike", 0, 4), Annotation("emphasis.strike", 6, 7)),
+        origins=(Origin(0, 16, where, (("offset", 7),)),),
+    )
+    current, _ = without_struck(source)
+    assert current.text == "$10,000 now"
+    assert current.origins == (
+        Origin(0, 2, where, (("offset", 11),)),
+        Origin(2, 11, where, (("offset", 14),)),
+    )
 
 
 def test_marks_within_a_part() -> None:
