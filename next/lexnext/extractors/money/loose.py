@@ -24,6 +24,7 @@ from .layout import (
     UNIT,
     Cell,
     Figure,
+    figure_pattern,
     heading_unit,
     scale_of,
 )
@@ -311,34 +312,58 @@ def _slashed(text: str) -> Iterator[Cell]:
                 yield from _plain_cell(start, found[0], code)
 
 
-_MARK = rf"\((?P<unit>{UNIT})\)"
-_FOOTNOTE = r"(?:\[\d\]|\d|\*)?"
-_HEADINGS = re.compile(
-    rf"^[^\n\d]{{0,120}}\((?:{UNIT})\){_FOOTNOTE}(?:[ \t][^\n\d]{{0,60}}\((?:{UNIT})\){_FOOTNOTE})*"
-    r"[ \t]*$",
-    re.IGNORECASE | re.MULTILINE,
-)
-_ROW_END = re.compile(rf"(?:(?<=\s)(?:{_BIG})[ \t]+)*(?<=\s)(?:{_BIG})[ \t]*$")
+_MARK = re.compile(rf"\((?P<unit>{UNIT})\)(?:\[\d\]|\d|\*)?", re.IGNORECASE)
+_COLUMN_FIGURE = re.compile(figure_pattern(rf"(?P<number>{_BIG})"), re.IGNORECASE)
+
+
+def _heading_codes(line: str) -> list[str | None]:
+    """Read each marked column once, allowing a footnote after its unit."""
+    codes: list[str | None] = []
+    end = 0
+    for match in _MARK.finditer(line):
+        label = line[end : match.start()]
+        if codes and (not label.startswith((" ", "\t")) or len(label) > 61):
+            return []
+        if len(label) > 120 or any(c.isdecimal() for c in label):
+            return []
+        codes.append(CODES.get(match["unit"].lower()))
+        end = match.end()
+    return [] if line[end:].strip() else codes
 
 
 def _two_currencies(text: str) -> Iterator[Cell]:
     """Read rows that end in figures, under a line such as "Date Amount (USD)1 Amount (GBP)2"."""
-    for headings in _HEADINGS.finditer(text):
-        units = [CODES.get(m["unit"].lower()) for m in re.finditer(_MARK, headings[0], re.I)]
-        at = headings.end()
-        while at < len(text):
-            line_end = text.find("\n", at + 1)
-            line_end = len(text) if line_end < 0 else line_end
-            line = text[at:line_end]
-            if line.strip():
-                ending = _ROW_END.search(line[-200:])
-                numbers = list(_NUMBER.finditer(ending[0])) if ending else []
-                if not ending or len(numbers) != len(units):
-                    break
-                base = at + max(0, len(line) - 200) + ending.start()
-                for number, code in zip(numbers, units, strict=True):
-                    yield from _plain_cell(base + number.start(), number[0], code)
-            at = line_end
+    if "(" not in text:
+        return
+    units: list[str | None] = []
+    at = 0
+    for line in text.splitlines(keepends=True):
+        base, at = at, at + len(line)
+        if "(" in line and (new := _heading_codes(line)):
+            units = new
+            continue
+        if not units or not line.strip():
+            continue
+        # Walk back over complete fields. A date or a row label is not a price.
+        figures: list[Figure] = []
+        end = len(line.rstrip())
+        while end and len(figures) <= len(units):
+            start = end
+            while start and not line[start - 1].isspace():
+                start -= 1
+            found = _COLUMN_FIGURE.fullmatch(line, start, end)
+            if not found:
+                break
+            figures.append(Figure.read(base, found))
+            end = start
+            while end and line[end - 1].isspace():
+                end -= 1
+        if len(figures) != len(units):
+            units = []
+            continue
+        for figure, code in zip(reversed(figures), units, strict=True):
+            if cell := figure.cell(code, 0):
+                yield cell
 
 
 def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
