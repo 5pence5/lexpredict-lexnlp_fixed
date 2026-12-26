@@ -38,6 +38,11 @@ _JOINT: Final = re.compile(
     re.I,
 )
 _ALTERNATIVES: Final = re.compile(r"\b(?:either|neither)\b[^.;]{1,180}\b(?:or|nor)\b", re.I)
+_SUBSET: Final = re.compile(
+    r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+|some|several"
+    r"|majority|minority|more|fewer|subset)\s+of\s+(?:the\s+)?$",
+    re.I,
+)
 _PRONOUN: Final = re.compile(r"\b(?:it|they|he|she|the\s+same|such\s+part(?:y|ies))\b", re.I)
 _IMPERSONAL: Final = re.compile(
     r"it\s+(?:(?:will|would|may|might|shall|could|can)\s+depend|depends)\s+"
@@ -344,15 +349,20 @@ class Parties:
                     owner = self._names.get(key)
                     found.setdefault(match.span(), [owner] if owner else [])
         groups = _joint_labels(facts)
+        shared_names = {key for key, ids in names.items() if len(ids) > 1}
         self._mentions: list[tuple[int, int, tuple[str, ...]]] = []
         for (start, end), parties in sorted(found.items()):
             owners = tuple(dict.fromkeys(parties))
+            # Keep unresolved mentions so a later object cannot become
+            # the apparent subject of the same condition.
             if len(owners) > 1:
                 label = _bare(self._text[start:end]).casefold()
-                if groups.get(label) != set(owners):
-                    # Keep the ambiguity here so a later object cannot become
-                    # the apparent subject of the same condition.
+                if not groups.get(label) == set(owners) == names.get(label):
                     owners = ()
+            elif (
+                owners and shared_names and _bare(self._text[start:end]).casefold() in shared_names
+            ):
+                owners = ()
             self._mentions.append((start, end, owners))
         self._roles = tuple(
             term.term.lower()
@@ -415,6 +425,8 @@ class Parties:
             ):
                 e = end
             if e <= end and not self._possessive(e, end) and not self._part(e, end):
+                if len(owners) > 1 and _SUBSET.search(self._text, max(start, s - 80), s):
+                    owners = ()  # "one of the Vendors" does not identify a member
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
                         out[-1] = (s, e, owners)

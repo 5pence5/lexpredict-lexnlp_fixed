@@ -129,7 +129,7 @@ _LEADS: Final[tuple[tuple[str, Relation], ...]] = (
     (r"for|during|throughout|through|until|while|between", "during"),
     (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to)",
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to|until)",
         "not_before",
     ),
     (r"after|from|following|starting|commencing|beginning|more\s+than", "after"),
@@ -192,12 +192,37 @@ _REFERENCE: Final = re.compile(
 )
 _ON_EVENT: Final = re.compile(
     r"(?:the\s+|each\s+)?(?:receipt|delivery|completion|execution|shipment|payment|signature"
-    r"|demand|time\s+(?:of|when))\b",
+    r"|signing|acceptance|approval|commencement|launch|termination|demand|time\s+(?:of|when))\b",
     re.I,
 )
 _NAMED_PERIOD: Final = re.compile(
     r"(?:[\w-]+\s+){0,4}(?:time|timeline|timeframe|term|period|deadline|date)\b", re.I
 )
+_CHOICE: Final = r"\b(?:(?:earlier|later|sooner)\s+of|first\s+to\s+occur\s+of)\s+"
+_EITHER: Final = re.compile(_CHOICE + r"(?:(?!\b(?:shall|must|will)\b)[^.;]){0,100}$", re.I)
+_CHOICE_TRIGGER: Final = re.compile(
+    r"\b(?:after|following|before|prior\s+to|of|from)\s+(?:the\s+)?" + _CHOICE, re.I
+)
+_BRANCH: Final = (
+    r"(?:(?:(?:upon|by|on)\s+)?(?:at\s+(?:least|most)|not?\s+(?:later|earlier|more|less)\s+than)"
+    r"|within|in|by|upon|on|at|before|after|prior\s+to)\s+"
+)
+_OR: Final = re.compile(r"\bor(?:,?\s+\(?(?:if|where)\b[^,.;)]{1,64}[,)])?\s+", re.I)
+_PREVIOUS: Final = re.compile(rf"{_OR.pattern}(?:{_BRANCH})?(?:the\s+)?$", re.I)
+_EARLIER_TIME: Final = re.compile(
+    r"\b(?:date|deadline|closing|expiry|immediately|promptly)\b|\b(?:up)?on\s+" + _ON_EVENT.pattern,
+    re.I,
+)
+_NEXT: Final = re.compile(r"\s*+,?\s*+\(?\s*+" + _OR.pattern, re.I)
+_NEXT_CUE: Final = re.compile(_BRANCH, re.I)
+_OTHER_PERIOD: Final = re.compile(
+    r"(?:(?:such|a|the)\s+)?(?:other|longer|shorter|later|earlier|extended|further)"
+    r"\s+(?:period|time|date)\b|(?:later|earlier)\s+(?:as|if)\b"
+    r"|(?:immediately|promptly|forthwith|as\s+soon\s+as)\b",
+    re.I,
+)
+_COMMA: Final = re.compile(r"\s*,\s*")
+_BY: Final = re.compile(r"\b(?:on|at)\s+or\s+(?:before|prior\s+to|by)\b", re.I)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
     "hour": (1 / 24, 1 / 24),
@@ -336,6 +361,53 @@ def last_day(day: date, *, before: bool) -> date | None:
     return date.fromordinal(day.toordinal() - 1) if day > date.min else None
 
 
+def _another_limit(text: str) -> bool:
+    """Distinguish 'or by Friday' from 'or by bank transfer'."""
+    text = _BY.sub("by", text)
+    cue = _NEXT_CUE.match(text)
+    body = text[cue.end() :] if cue else text
+    return bool(
+        read_length(body, at=0)
+        or _DATE.match(body)
+        or _OTHER_PERIOD.match(body)
+        or (cue and (_CALENDAR_POINT.match(body) or CLOCK.match(body)))
+        or (cue and cue[0].strip().lower() in ("on", "upon") and _ON_EVENT.match(body))
+    )
+
+
+def competing_time(before: str, words: str, after: str) -> bool:
+    """Check for competing limits, keeping one limit on alternative events."""
+    before = _BY.sub("by", before)
+    if _EITHER.search(before):
+        return True
+    if previous := _PREVIOUS.search(before):
+        earlier = before[: previous.start()]
+        if read_date(earlier) or read_length(earlier) or _EARLIER_TIME.search(earlier):
+            return True
+    # A reader can stop at the first date in 'by A, B or C'.
+    pos = 0
+    while (comma := _COMMA.match(after, pos)) and (item := _DATE.match(after, comma.end())):
+        pos = item.end()
+    if (following := _NEXT.match(after, pos)) and _another_limit(after[following.end() :]):
+        return True
+    # '30 days after the earlier of A or B' gives the same offset for both.
+    if choice := _CHOICE_TRIGGER.search(words):
+        words = words[: choice.start()]
+    words = _BY.sub("by", words)
+    if not _OR.search(words):
+        return False
+    first = _DATE.search(words)
+    anchor = first.end() if first and _LENGTH.search(words, 0, first.start()) else None
+    for link in _OR.finditer(words):
+        other = words[link.end() : link.end() + 120]
+        # '30 days after A or B' can name two dates as the same trigger.
+        if anchor is not None and anchor < link.start() and _DATE.match(other):
+            continue
+        if _another_limit(other):
+            return True
+    return False
+
+
 def read_cutoff(text: str) -> tuple[date | None, str, str | None]:
     """Read one explicit upper date limit and return the remaining words or a problem."""
     cue = _CUTOFF.search(text)
@@ -419,7 +491,7 @@ def read_relation(text: str) -> Relation:
     """How a phrase uses its length or date: "within", "by", "during" and so on."""
     if schedule := _SCHEDULE.match(text):
         return "within" if schedule["minimum"] else "on"
-    if _NOTICE.search(text):
+    if (notice := _NOTICE.search(text)) and not read_length(text[: notice.start()]):
         return "at_least_before"  # 'ten days' notice', unlike 'ten days after notice'
     if _MINIMUM.match(text):
         return "at_least_before" if _BEFORE.search(text) else "after"

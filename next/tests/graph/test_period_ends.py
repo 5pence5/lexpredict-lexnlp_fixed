@@ -105,3 +105,95 @@ def test_the_duration_of_a_mentioned_item_is_not_a_limit(event):
     deadline = only(b.facts().deadlines)
     assert (deadline.value, deadline.unit) == (None, None)
     assert b.text[slice(*deadline.trigger)] == event
+
+
+@pytest.mark.parametrize(
+    ("lead", "relation"),
+    [
+        ("after the expiry of", "after"),
+        ("after expiration of the period of", "after"),
+        ("until the end of", "during"),
+        ("upon the expiration of", "on"),
+        ("by the end of", "by"),
+    ],
+)
+def test_a_bare_count_can_run_from_an_event_to_the_end_of_a_period(lead, relation):
+    when = f"{lead} thirty (30) days after delivery"
+    text = f"The Seller shall pay {when}."
+    facts = facts_from_result(extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert text[slice(*limit.range)] == when
+    assert text[slice(*limit.trigger)] == "delivery"
+    assert (limit.relation, limit.value, limit.unit) == (relation, 30, "day")
+    assert bool(find(build_graph(facts), Query(within=Length(30, "day"))).matches) == (
+        relation == "by"
+    )
+
+
+@pytest.mark.parametrize(
+    ("lead", "relation"),
+    [("by the start", "by"), ("on the first day", "on"), ("from the beginning", "after")],
+)
+@pytest.mark.parametrize(
+    "period",
+    ["30-day review period", "30-day notice period", "30-day period beginning June 1, 2027"],
+)
+def test_the_start_of_a_period_is_one_event_without_a_countdown(lead, relation, period):
+    when = f"{lead} of the {period}"
+    text = f"The Seller shall pay {when}."
+    facts = facts_from_result(extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert (limit.value, limit.unit, limit.date, limit.relation) == (None, None, None, relation)
+    assert text[slice(*limit.range)] == when
+    assert text[slice(*limit.trigger)] == when.split(" ", 1)[1]
+    graph = build_graph(facts)
+    assert only(graph.edges("due")).target == limit.id
+    assert not find(graph, Query(within=Length(90, "day"))).matches
+    assert not find(graph, Query(ahead=Length(30, "day"))).matches
+    assert not find(graph, Query(due_by=date.max)).matches
+
+
+@pytest.mark.parametrize("boundary", ["start", "end"])
+@pytest.mark.parametrize("period", ["notice period", "period beginning June 1, 2027"])
+def test_a_relative_deadline_owns_the_period_inside_its_trigger(boundary, period):
+    event = f"the {boundary} of the 30-day {period}"
+    text = f"The Seller shall pay within 5 days after {event}."
+    facts = facts_from_result(extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert (limit.relation, limit.value) == ("within", 5)
+    assert text[slice(*limit.trigger)] == event
+    graph = build_graph(facts)
+    assert find(graph, Query(within=Length(5, "day"))).matches
+    assert not find(graph, Query(ahead=Length(30, "day"))).matches
+
+
+@pytest.mark.parametrize(
+    ("when", "relation"),
+    [
+        ("not before 30 days after delivery", "not_before"),
+        ("on or after the 30th day following delivery", "not_before"),
+        ("no sooner than the 30th day following delivery", "not_before"),
+        ("after the 30th day following delivery", "after"),
+        ("beginning on the 30th day following delivery", "after"),
+        ("starting 30 days after delivery", "after"),
+        ("until 30 days after delivery", "during"),
+        ("not until 30 days after delivery", "not_before"),
+    ],
+)
+def test_a_count_can_set_a_start_or_duration_instead_of_an_allowance(when, relation):
+    text = f"The Seller shall pay {when}."
+    facts = facts_from_result(extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert (limit.relation, limit.value) == (relation, 30)
+    assert text[slice(*limit.range)] == when
+    assert text[slice(*limit.trigger)] == "delivery"
+    assert not find(build_graph(facts), Query(within=Length(60, "day"))).matches
+
+
+@pytest.mark.parametrize("cue", ["before", "prior to", "until"])
+def test_a_ban_on_early_payment_cannot_become_a_short_deadline(cue):
+    text = f"The Seller shall not pay {cue} the 30th day following delivery."
+    facts = facts_from_result(extract(text, locale="en"))
+    limit = only(facts.deadlines)
+    assert limit.relation == "not_before"
+    assert not find(build_graph(facts), Query(within=Length(30, "day"))).matches

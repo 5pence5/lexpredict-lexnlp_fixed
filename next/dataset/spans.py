@@ -82,7 +82,12 @@ class Quotes:
         match = _REFERENCE.fullmatch(reference.strip())
         if not match:
             raise QuoteError(f"{reference!r}: write it as unit|quote, such as 12|within 30 days")
-        number, nth, quote = int(match[1]), match[2], match[3]
+        try:
+            number = int(match[1])
+            nth = int(match[2]) if match[2] is not None else None
+        except ValueError as error:
+            raise QuoteError("the unit or occurrence number is too long") from error
+        quote = match[3]
         if not 1 <= number <= len(self.units):
             raise QuoteError(f"{reference!r}: there is no unit {number}, the last is {len(self.units)}")
         head, _, tail = quote.partition(" >> ")
@@ -102,9 +107,9 @@ class Quotes:
             raise QuoteError(
                 f"{reference!r}: found {len(starts)} times in unit {number}, write {number}#1| to {number}#{len(starts)}|"
             )
-        if nth is not None and not 1 <= int(nth) <= len(starts):
+        if nth is not None and not 1 <= nth <= len(starts):
             raise QuoteError(f"{reference!r}: found only {len(starts)} times in unit {number}")
-        start = starts[int(nth or 1) - 1]
+        start = starts[(nth or 1) - 1]
         stop = start + len(head)
         if tail:
             stop = self._folded.find(tail, stop)

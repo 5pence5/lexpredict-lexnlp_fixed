@@ -18,6 +18,8 @@
 
 ```bash
 python -m next.dataset check                      # every quote and link is sound
+python -m next.dataset check --split dev          # only the development contracts
+python -m next.dataset finish --split dev --dry-run  # preview the rebuild without writing
 python -m next.dataset review uk-c2c-extension-notice page.html   # check labels by hand
 python -m next.dataset scoreboard set.jsonl       # flat spans, in the scoreboard's format
 ```
@@ -30,6 +32,14 @@ Run these from the repository root with Python 3.12 or later. Nothing needs inst
 - `disputed` gives the reason when the third check or the audit questioned a record.
 - `mentions` and `uses` are found by matching words, not by reading.
 - `compare.py` scores a program's output against these files, links included.
+
+### Recover an interrupted batch
+
+Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to check a batch of drafts. The checker uses the contract id before the first dot in each filename. It continues after a missing or malformed file, so one run can identify problems in several contracts. Correct invalid quotes against the numbered text, keep one copy of each JSON key and leave a blank amount's value out. Use `0` only for a printed zero.
+
+Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
+
+The rebuild checks the entire selected batch before the first write. Each file is replaced individually. If a write is interrupted, run the preview again to see which files remain, then rerun the rebuild. `check` reports a missing finished file even when the rest of the selection is complete.
 
 ## How the labels were made
 
@@ -102,7 +112,7 @@ Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks
 
 For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
 
-To correct a label, edit `passes/<id>.final.json` and run `finish`.
+To correct a label, edit `passes/<id>.final.json`, preview the changes with `finish --dry-run` and run `finish`.
 
 ## Sources and terms
 

@@ -21,7 +21,8 @@ import re
 from bisect import bisect_right
 from collections import Counter
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import cached_property
 from typing import Final, final
 
 from lexnext import ExtractionResult
@@ -31,9 +32,21 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
+from .build import _timed_duties
 from .facts import Party
-from .query import ALL_KINDS, Query, _names_pattern, _read_question, _time_limit
-from .read_result import _stated_parties
+from .locations import Scope
+from .model import ContractGraph
+from .query import (
+    ALL_KINDS,
+    Query,
+    _actor,
+    _eligible,
+    _mentioned,
+    _names_pattern,
+    _read_question,
+    _time_limit,
+)
+from .read_result import _stated_parties, facts_from_result
 from .topics import NEAR
 from .wants import (
     BARRED,
@@ -137,11 +150,39 @@ _FILLER: Final = frozenset(
 _EACH: Final = re.compile(
     r"(?:(?:a|any|each|every|either|neither|no) party|(?:(?:both|all) )?parties)", re.I
 )
+_EXCERPT_CUE: Final = re.compile(
+    r"\b(?:must|shall|may|can|could|should|cannot|require\w*|allow\w*|permit\w*|need\w*|"
+    r"\w+n['\u2019]t|have\s+to|has\s+to|dut(?:y|ies)|oblig\w*|responsibilit\w*|rights?|"
+    r"prohibit\w*|exempt\w*|forbidden|barred|entitled|jobs?|tasks?)\b",
+    re.I,
+)
+_LITERAL_NAME: Final = re.compile(r"[A-Z][\w-]+(?:,? (?:[A-Z][\w-]+|plc)){0,4}")
+_PAIR_START: Final = re.compile(r"(neither|either|both|each of) ", re.I)
 _LONG_NAME: Final = re.compile(
-    r"\b(?i:must|shall|does|may|can)\s+(?:(?i:the)\s+)?"
+    r"\b(?i:must|shall|does|may|can|most)\s+(?:(?i:the)\s+)?"
     r"([A-Z][\w&.'\u2019-]*(?:,?\s+[A-Z][\w&.'\u2019-]*){0,6},?\s+"
     r"(?i:plc|ltd|llp|llc|inc|corp|limited|incorporated|corporation|group|holdings|foundation))"
     r"\.?\s+(?=[a-z])"
+)
+_CAP_TITLE: Final = r"([\w&.'-]+(?:,? [\w&.'-]+){0,6}?)"
+_CAP_QUALIFIERS: Final = r"(?:(?:total|aggregate|cumulative|overall|maximum|entire)\s+){0,3}"
+_CAP_AFTER: Final = r"(?=$|[?!,.]| (?:to|for|in|under|if|on|when|from|against|arising)\b)"
+_CAP_OWNER: Final = re.compile(
+    rf"\b(?:most|maximum)(?: amount)?(?: that)? (?:the )?{_CAP_TITLE}"
+    r" (?:can|could|will|would|may|might|must|shall|has)\b"
+    rf"|\b(?:liability of|exposure of|owed by|paid by) (?:the )?{_CAP_TITLE}{_CAP_AFTER}"
+    rf"|^(?:the )?{_CAP_TITLE}'s? {_CAP_QUALIFIERS}(?:liability|exposure)\b"
+    rf"|^(?:the )?{_CAP_TITLE} (?:be )?liable\b",
+    re.I,
+)
+_CAP_AMOUNT: Final = re.compile(
+    r"[£€$]\s*[\d\[]|\d\s*%|\b(?:fees?|charges?|price|amounts?\s+(?:paid|payable))\b", re.I
+)
+_NEW_CLAUSE: Final = re.compile(r"\n[ \t]*(?:(?:section\s+)?\d+(?:\.\d+)*[.)]?|\([a-z]\))\s+", re.I)
+_NO_CEILING: Final = re.compile(
+    r"\b(?:not\s+(?:be\s+)?(?:limited|capped)|no\s+(?:limit|cap|liability\s+(?:is|shall|will))"
+    r"|uncapped|unlimited)\b",
+    re.I,
 )
 
 
@@ -195,6 +236,7 @@ class FactPicker:
         self._count: Final = count
         self._parties: Final = _stated_parties(result)
         self._names: Final = _names(self._parties)
+        self._cap_names: Final = _cap_names(self._parties, result, self._names)
         self._terms: Final = _defined(result)
 
     def choose(self, question: str, *, most: int = 5) -> tuple[PickedFact, ...]:
@@ -204,11 +246,19 @@ class FactPicker:
         """
         if most < 1:
             raise ValueError("most must be at least 1")
-        ask = _Question.read(question, self._names, self._terms)
+        ask = _Question.read(question, self._names, self._terms, self._cap_names)
         if not self._sentences or ask.duty.ambiguous_party:
             return ()
         if not ask.terms and self._missing_name(question):
             return ()
+        if not ask.duty.party and not ask.terms and not ask.wants and _EXCERPT_CUE.search(question):
+            ask = self._in_excerpt(question, ask)
+            if ask.eligible is not None and not ask.eligible:
+                return ()
+        if _timed_request(ask.duty, ask.wants):
+            if not (timed := self._in_time(ask.duty, ask.eligible)):
+                return ()
+            ask = replace(ask, eligible=timed)
         ranked = self._rank(ask)
         out: list[PickedFact] = []
         best = ranked[0][0] if ranked else 0.0
@@ -235,6 +285,99 @@ class FactPicker:
                 )
             )
         return tuple(out)
+
+    @cached_property
+    def _labels(self) -> dict[str, frozenset[str]] | None:
+        """Index the actions that name each actor in an excerpt without a preamble."""
+        found: dict[str, set[str]] = {}
+        known = {*self._names, *(p.id for p in self._parties)}
+        legal = sorted(_label(p.name) for p in self._parties)
+        has_duties = False
+        for fact in self._result:
+            if fact.kind not in ALL_KINDS:
+                continue
+            has_duties = True
+            for part in fact.parts:
+                if part.role not in {"actor", "counterparty"}:
+                    continue
+                surface = " ".join(self._text[part.start : part.end].split())
+                if (full := _label(surface)) in known:
+                    continue
+                who = getattr(fact.value, "actor", None)
+                acts = part.role == "actor" and isinstance(who, str) and _label(who) == full
+                for label in _literal_names(surface, fact):
+                    if label in known:
+                        continue
+                    actions = found.setdefault(label, set())
+                    if acts and not _shared_start(label, legal):
+                        actions.add(fact.id)
+        if not has_duties:
+            return None
+        return {label: frozenset(ids) for label, ids in found.items()}
+
+    def _in_excerpt(self, question: str, original: _Question) -> _Question:
+        """Do not invent parties or extend a duty to everyone named in an excerpt."""
+        index = self._labels
+        if index is None:
+            return original
+        phrase = " ".join(question.split())
+        plain = _label(phrase)
+        labels = {k: k for k in index if k in plain}
+        # A name in a condition or in "Pike's employees" may have no part
+        # of its own. Only use such a name in the actor position. A subject
+        # like "the Software" in the rest of a question must stay a topic.
+        guesses = {
+            name: name
+            for match in _LITERAL_NAME.finditer(phrase)
+            if len(name := _label(match[0])) >= 3
+            and name not in self._names
+            and name not in labels
+            and name not in STOP
+            and stem(name) not in _FILLER
+            and not _EACH.fullmatch(name)
+        }
+        if guesses:
+            owner, _, _ = _actor(phrase, self._names | labels | guesses)
+            if owner and owner in guesses:
+                labels[owner] = owner
+        if not labels:
+            return original
+        ask = _Question.read(question, self._names | labels, self._terms, self._cap_names)
+        actor = ask.duty.party
+        if actor in labels and ask.duty.kinds != ALL_KINDS:
+            if actor in guesses and ask.words and self._subject_only(actor):
+                return original
+            return replace(ask, eligible=index.get(actor, frozenset()))
+        return original
+
+    def _subject_only(self, name: str) -> bool:
+        """Keep "What must the Notice include?" as a question about a subject."""
+        return any(
+            _label(self._text[part.start : part.end]) == name
+            for fact in self._result
+            if fact.kind in ALL_KINDS and not getattr(fact.value, "actor", None)
+            for part in fact.parts
+            if part.role == "subject"
+        )
+
+    @cached_property
+    def _timeline(self) -> ContractGraph:
+        """Read links once, only for a direct question with a time constraint."""
+        return _timed_duties(facts_from_result(self._result))
+
+    def _in_time(self, query: Query, local: frozenset[str] | None) -> frozenset[str]:
+        graph = self._timeline
+        scope = Scope(graph, query.clause, query.passages)
+        return frozenset(
+            duty.id
+            for duty in graph.nodes("duty")
+            if (
+                duty.id in local
+                if local is not None
+                else any(e.target == query.party for e in graph.out(duty.id, "bound"))
+            )
+            and _eligible(graph, duty, query, scope) is not None
+        )
 
     def _missing_name(self, question: str) -> bool:
         """Avoid answering for Pike when asked about an unmentioned Pike Holdings Ltd."""
@@ -345,13 +488,12 @@ class FactPicker:
                 (
                     f.kind
                     for f in s.facts
-                    if f.kind in ask.duty.kinds
-                    and _acts(f, s.span, ask, self._names, self._parties)
+                    if f.kind in ask.duty.kinds and _acts(f, s.span, ask, self._parties)
                 ),
                 "",
             )
         if ask.wants:
-            fits = [(self._fit(want, s), want) for want in ask.wants]
+            fits = [(self._fit(want, s, ask.duty.party), want) for want in ask.wants]
             fit, want = max(fits, key=lambda x: x[0])
             if fit > 0:
                 return fit + 0.4 * base + (_NAMED_DUTY if kind else 0), want.name
@@ -389,8 +531,12 @@ class FactPicker:
         titled = bool(subject.signs.search(s.path))
         return _SIGN * sign + _TYPED * typed + _TITLED * titled
 
-    def _fit(self, want: Want, s: _Sentence) -> float:
+    def _fit(self, want: Want, s: _Sentence, party: str | None) -> float:
         """How well a sentence shows that it holds what is wanted. 0 when it does not."""
+        if want.name == "cap":
+            score = self._cap(s, party, want)
+            if score is not None:
+                return score
         sure = bool(want.sure.search(s.plain))
         if not sure and not want.signs.search(s.plain):
             return 0.0
@@ -407,6 +553,67 @@ class FactPicker:
             score += 0.3 * max(0.0, 1 - s.span.start / max(6000, 0.2 * len(self._text)))
         return score if score >= _FITS else 0.0
 
+    def _cap(self, s: _Sentence, party: str | None, want: Want) -> float | None:
+        """Prefer a typed liability limit for the party whose exposure was asked about."""
+        body = _NEW_CLAUSE.split(s.text)[-1]
+        start = s.span.end - len(body)
+        if _NO_CEILING.search(body):
+            return 0.0
+        score = 0.0
+        for fact in s.facts:
+            if (
+                fact.kind != "payment.cap"
+                or getattr(fact.value, "bound", None) != "at_most"
+                or not start <= fact.start < fact.end <= s.span.end
+            ):
+                continue
+            # A model can give a price increase the purpose "liability" from
+            # a nearby heading. Require local evidence of whose limit or what kind.
+            parts = fact.parts_of("liable") or tuple(
+                p
+                for p in fact.parts_of("purpose")
+                if self._text[p.start : p.end].lower() in {"liable", "liability", "liabilities"}
+            )
+            for part in parts:
+                if not start <= part.start < part.end <= fact.start:
+                    continue
+                if not party:
+                    return 0.9
+                if part.role == "liable":
+                    who = re.sub(r"'s?$", "", _label(self._text[part.start : part.end]))
+                else:
+                    # "Supplier's liability to Buyer" can name two parties.
+                    # A possessive or "liability of" identifies the owner.
+                    before = _label(self._text[start : part.start]) + " "
+                    names = rf"({_names_pattern(self._cap_names)}|{_EACH.pattern})"
+                    owner = re.search(rf"(?<!\w){names}'s? {_CAP_QUALIFIERS}$", before) or re.match(
+                        rf"of (?:the )?{names}(?!\w)", _label(self._text[part.end : fact.start])
+                    )
+                    if not owner:
+                        continue
+                    who = owner[1]
+                if _EACH.fullmatch(who):
+                    score = 0.7
+                elif _actor_matches(who, party, self._cap_names, self._parties):
+                    return 1.2
+        if party:
+            return score
+        # With no typed limit, require a local amount and words that limit liability.
+        plain = " ".join(body.split())
+        if want.signs.search(plain) and _CAP_AMOUNT.search(plain) and not want.wrong.search(plain):
+            return None
+        return 0.0
+
+
+def _timed_request(query: Query, wants: tuple[Want, ...]) -> bool:
+    """Only filter direct lists of one actor's duties by their linked time limits."""
+    return bool(
+        query.party
+        and query.kinds != ALL_KINDS
+        and not wants
+        and (query.within or query.ahead or query.due_by)
+    )
+
 
 @dataclass(frozen=True, slots=True)
 class _Question:
@@ -420,10 +627,16 @@ class _Question:
     breach: bool
     barred: bool
     where: bool
+    names: dict[str, str | None]
+    eligible: frozenset[str] | None = None
 
     @classmethod
     def read(
-        cls, text: str, names: dict[str, str | None], defined: dict[str, frozenset[str]]
+        cls,
+        text: str,
+        names: dict[str, str | None],
+        defined: dict[str, frozenset[str]],
+        cap_names: dict[str, str | None],
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
         words = {
@@ -449,12 +662,12 @@ class _Question:
         search = plain
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
+            if "cap" in names_asked:
+                duty = _cap_query(plain, duty, cap_names)
             if (
                 duty.consequences
                 or duty.payee
-                or duty.clause
-                or duty.ahead
-                or duty.due_by
+                or ((duty.clause or duty.ahead or duty.due_by) and not _timed_request(duty, wants))
                 or duty.calendar_problem
             ):
                 # Preserve the original search when an answer can span several
@@ -479,6 +692,7 @@ class _Question:
             breach=breach,
             barred=bool(BARRED.search(plain)),
             where=bool(WHERE.search(plain)),
+            names=names,
         )
 
 
@@ -593,6 +807,79 @@ def _names(parties: tuple[Party, ...]) -> dict[str, str | None]:
     return names
 
 
+def _cap_names(
+    parties: tuple[Party, ...], result: ExtractionResult, names: dict[str, str | None]
+) -> dict[str, str | None]:
+    """Only trust an observed short form that starts a unique legal name."""
+    out = names.copy()
+    legal = sorted(_label(p.name) for p in parties)
+    for party in parties:
+        source = result.get(party.id)
+        if not source:
+            continue
+        for short in getattr(source.value, "short_names", ()):
+            key = _label(short)
+            if len(key) < 4 or key in STOP or not _label(party.name).startswith(f"{key} "):
+                continue
+            shared = _shared_start(key, legal)
+            out[key] = None if shared or out.get(key, party.id) != party.id else party.id
+    return out
+
+
+def _shared_start(key: str, legal: Sequence[str]) -> bool:
+    """Check for two registered names beginning with the same words."""
+    second = bisect_right(legal, f"{key} ") + 1
+    return second < len(legal) and legal[second].startswith(f"{key} ")
+
+
+def _literal_names(surface: str, fact: Fact) -> tuple[str, ...]:
+    """Read an exact title, splitting a pair only with explicit distribution."""
+    names = [surface]
+    if start := _PAIR_START.match(surface):
+        join = {"neither": "nor", "either": "or"}.get(start[1].lower(), "and")
+        names = re.split(rf" {join} ", surface[start.end() :], flags=re.I)
+        if len(names) != 2:
+            return ()
+    elif " and " in surface.lower():
+        trigger = next((p for p in fact.parts if p.role == "trigger"), None)
+        if not trigger or not re.match(r"\s+each\b", fact.text[trigger.end - fact.start :], re.I):
+            return ()
+        names = re.split(" and ", surface, flags=re.I)
+        if len(names) != 2:
+            return ()
+    for name in names:
+        label = _label(name)
+        if (
+            label in STOP
+            or len(label) < 3
+            or _EACH.fullmatch(label)
+            or not _LITERAL_NAME.fullmatch(re.sub(r"^the ", "", name, flags=re.I))
+        ):
+            return ()
+    return tuple(map(_label, names))
+
+
+def _cap_query(text: str, duty: Query, names: dict[str, str | None]) -> Query:
+    """Distinguish an explicit owner from the recipient of a potential payment."""
+    plain = re.sub(r"^(?:what(?:'s| is)|how much is) (?:the )?", "", _label(text))
+    plain = re.sub(r"^(?:cap|limit|ceiling) on (?:the )?", "", plain)
+    match = _CAP_OWNER.search(plain)
+    if match and match.lastindex:
+        key = _label(match[match.lastindex])
+        # "For" and commas can be part of a longer registered company name.
+        start = match.start(match.lastindex)
+        known = re.match(rf"{_names_pattern(names)}(?!\w)", plain[start:])
+        if known and len(known[0]) > len(key):
+            key = known[0]
+        if key not in STOP and stem(key) not in _FILLER and not _EACH.fullmatch(key):
+            party = names.get(key)
+            return Query(caps=True, party=party, ambiguous_party=None if party else key)
+    if duty.party or duty.ambiguous_party:
+        return duty
+    party, unclear = _mentioned(text, names)
+    return Query(caps=True, party=party, ambiguous_party=unclear)
+
+
 def _named(text: str, names: dict[str, str | None]) -> frozenset[str]:
     """Recognise whole names, including when an alias occurs inside a longer name."""
     pattern = rf"(?<!\w){_names_pattern(names)}(?!\w)"
@@ -636,23 +923,41 @@ def _actor_matches(
     return len(pair) == 2 and None not in ids and actor in ids
 
 
+def _opens_list(fact: Fact, span: Span, ask: _Question) -> bool:
+    """Check whether the question concerns the opening words of a numbered list."""
+    if ask.wants or ask.duty.kinds == ALL_KINDS:
+        return False
+    if not getattr(fact.value, "label", None) or ask.others or _timed_request(ask.duty, ask.wants):
+        return False
+    trigger = next((p for p in fact.parts if p.role == "trigger"), None)
+    if not trigger or not span.start <= trigger.start < trigger.end <= span.end:
+        return False
+    lead = fact.text[trigger.end - fact.start : span.end - fact.start].rstrip()
+    if not lead.endswith(":"):
+        return False
+    return ask.words.keys() <= {stem(w) for w in _words(lead)}
+
+
 def _acts(
     fact: Fact,
     span: Span,
     ask: _Question,
-    names: dict[str, str | None],
     parties: tuple[Party, ...],
 ) -> bool:
     """Require the actor of this action, not a recipient or a neighbouring list item."""
+    names = ask.names
     who = getattr(fact.value, "actor", None)
     duty = ask.duty
-    if not isinstance(who, str) or not duty.party:
+    if not duty.party:
+        return False
+    if ask.eligible is not None:
+        if fact.id not in ask.eligible:
+            return False
+    elif not isinstance(who, str) or not _actor_matches(who, duty.party, names, parties):
         return False
     action = next((p for p in fact.parts if p.role == "action"), None)
     if action and (action.end <= span.start or span.end <= action.start):
-        return False
-    if not _actor_matches(who, duty.party, names, parties):
-        return False
+        return _opens_list(fact, span, ask)
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):
         # "Seller" and "sell" have the same stem. A party's title cannot
         # establish that a sale is required. Check the words of this act.
@@ -662,12 +967,12 @@ def _acts(
             if p.role in {"action", "condition", "exception", "timing", "counterparty"}
             and fact.start <= p.start < p.end <= fact.end
         )
-        if ask.others and not ask.others <= _named(f"{who} {body}", names):
+        if ask.others and not ask.others <= _named(f"{who or ''} {body}", names):
             return False
         words = {stem(w) for w in _words(body) if w not in names}
         if ask.words and not any(w in words or near & words for w, near in ask.words.items()):
             return False
-    if duty.within is None:
+    if ask.eligible is not None or duty.within is None:
         return True
     # A list can carry several separate time limits, all in the same sentence.
     # Check this duty's timing, never a duration in an adjacent item or condition.

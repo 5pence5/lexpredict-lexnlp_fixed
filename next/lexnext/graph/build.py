@@ -16,7 +16,15 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, duty_terms, late_payments, price_lists, price_tables
+from . import (
+    breach_refs,
+    duty_terms,
+    late_payments,
+    payment_defaults,
+    previous,
+    price_lists,
+    price_tables,
+)
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -230,6 +238,14 @@ def build_graph(
     return _Builder(facts, options or BuildOptions(), judge).run()
 
 
+def _timed_duties(facts: Facts) -> ContractGraph:
+    """Link actors and deadlines for passage searches without computing remedies."""
+    facts.check()
+    builder = _Builder(facts, BuildOptions())
+    builder.link_duties()
+    return builder.g
+
+
 def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
     left_out = {"id", "start", "end", "confidence", "rule", *skip}
     return {
@@ -357,11 +373,14 @@ class _Builder:
 
     # -- the build -----------------------------------------------------------
 
-    def run(self) -> ContractGraph:
+    def link_duties(self) -> None:
         self.add_nodes()
         self.contain()
         self.bind()
         self.link_times()
+
+    def run(self) -> ContractGraph:
+        self.link_duties()
         self.link_amounts()
         self.link_references()
         self.link_terms()
@@ -742,11 +761,14 @@ class _Builder:
         prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
         if not prices:
             return False
-        for entry in prices.entries:
+        for i, entry in enumerate(prices.entries):
+            attrs: dict[str, object] = {"caution": prices.note}
+            if prices.events and (event := prices.events[i]):
+                attrs["payment_time"] = event
             self.link(
                 duty.norm.id, entry.id, "amount", prices.rule,
                 [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
-                {"caution": prices.note},
+                attrs,
             )  # fmt: skip
         return True
 
@@ -848,8 +870,8 @@ class _Builder:
 
     # -- what follows from a breach -------------------------------------------
 
-    def link_breaches(self) -> None:
-        self.duty_terms = duty_terms.Index(self.f)
+    def read_failure_terms(self) -> None:
+        """Index defaults in order so a later event can refer to an earlier one."""
         self.events: dict[str, tuple[Range, ...]] = {}
         for term in sorted(self.f.terms, key=lambda t: (t.start, t.end, t.id)):
             source = breach_refs.definition(self.text, term)
@@ -861,6 +883,44 @@ class _Builder:
                     self.events[term.id] = (*prior.path, source)
             elif any(ref.targets for ref in self.refs_in(*source)):
                 self.events[term.id] = (source,)
+
+    def link_payment_default(self) -> dict[str, Range]:
+        """Connect a defined default to the underlying debt before guessing by topic."""
+        event = payment_defaults.read(self.f, self.parties)
+        if not event:
+            return {}
+        debts = [
+            d
+            for d in self.duties
+            if d.who.parties == (event.debtor,) and event.promised(self.text, d.norm, self.parties)
+        ]
+        if len(debts) != 1:
+            return {}
+        linked = {}
+        for remedy in self.duties:
+            if (
+                remedy.who.parties == (event.creditor,)
+                and event.allows(self.text, remedy.norm)
+                and not self.gives_chance(remedy)
+                and not breach_refs.denies_remedy(self.says(remedy.norm.range))
+            ):
+                self.breach(
+                    debts[0],
+                    remedy,
+                    "duty",
+                    "payment_default",
+                    event.definition,
+                    0.88,
+                    event.event,
+                    event.grant,
+                )
+                linked[remedy.norm.id] = event.event
+        return linked
+
+    def link_breaches(self) -> None:
+        self.duty_terms = duty_terms.Index(self.f)
+        self.read_failure_terms()
+        claimed = self.link_payment_default()
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
@@ -871,6 +931,8 @@ class _Builder:
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
+            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+                continue
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":
@@ -890,6 +952,8 @@ class _Builder:
                     (w for limb in limbs if (w := self.blame(duty, limb)).parties), None
                 )
             for limb in limbs:
+                if claimed.get(duty.norm.id) == limb:
+                    continue
                 at_fault = self.blame(duty, limb)
                 if not at_fault.parties and shared_blame:
                     at_fault = shared_blame
@@ -1184,6 +1248,23 @@ class _Builder:
             return [(norm.start - len(lead.lstrip()), norm.start)]
         return []
 
+    def failure_source(
+        self, remedy: _Duty, place: Range, at_fault: Who
+    ) -> tuple[Range, tuple[Range, ...], Who] | None:
+        """Resolve a named event only if the definition and its use blame the same party."""
+        via: tuple[Range, ...] = ()
+        if event := self.event_source(place):
+            for step in reversed(event.path):
+                source = self.blame(remedy, step)
+                if not source.parties:
+                    continue
+                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
+                    return None
+                at_fault = source
+            via = (*event.path[1:], place)
+            place = event.path[0]
+        return place, via, at_fault
+
     def link_failure(
         self,
         index: int,
@@ -1192,17 +1273,10 @@ class _Builder:
         at_fault: Who,
         weights: Mapping[str, int],
     ) -> None:
-        via: tuple[Range, ...] = ()
-        if event := self.event_source(place):
-            for step in reversed(event.path):
-                source = self.blame(remedy, step)
-                if not source.parties:
-                    continue
-                if at_fault.parties and not set(source.parties) & set(at_fault.parties):
-                    return
-                at_fault = source
-            via = (*event.path[1:], place)
-            place = event.path[0]
+        source = self.failure_source(remedy, place, at_fault)
+        if source is None:
+            return
+        place, via, at_fault = source
         said = self.faults(place)
         cue = FAILURE.search(said)
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
@@ -1231,6 +1305,14 @@ class _Builder:
             targets = dict.fromkeys(
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
+        if (
+            not refs
+            and not via
+            and breach_refs.EARLIER.search(said)
+            and (prior := previous.promises(self.text, remedy.norm, place))
+        ):
+            self.fail_previous_list(remedy, prior, targets, at_fault)
+            return
         if cue is None:
             targets = self.repeated(index, remedy, said, targets)
         limit = LIMIT_START.search(said, cue.end() if cue else 0)
@@ -1269,6 +1351,43 @@ class _Builder:
             if self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def fail_previous_list(
+        self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
+    ) -> None:
+        """Link the acts in an immediately preceding list introduced as warranties or covenants."""
+        if self.f.clauses and self.clause_at(prior.lead[0], prior.trigger[1]) is None:
+            return
+        if (
+            remedy.norm.kind not in {"obligation", "permission", "right"}
+            or not remedy.who.parties
+            or self.gives_chance(remedy)
+            or not ACTS_ON_BREACH.search(self.says(remedy.norm.action or remedy.norm.range))
+        ):
+            return
+        speaker = self.parties.subject(prior.speaker)
+        if not speaker.parties or speaker.alternatives:
+            return
+        if prior.actor:
+            at_fault = self.parties.subject(prior.actor)
+        elif not at_fault.parties:
+            at_fault = (
+                remedy.who
+                if remedy.norm.kind == "obligation"
+                else self.parties.other_than([remedy.who])
+            )
+        if set(at_fault.parties).isdisjoint(speaker.parties):
+            return
+        for duty in targets:
+            if (
+                duty.norm.kind == prior.kind
+                and (duty.norm.action or duty.norm.range)[0] in prior.starts
+                and self.may_fail(duty, speaker)
+                and not self.states_fact(duty)
+            ):
+                self.breach(
+                    duty, remedy, "clause", "previous_list", prior.trigger, 0.87, prior.lead
+                )
 
     def fail_agreement(
         self,

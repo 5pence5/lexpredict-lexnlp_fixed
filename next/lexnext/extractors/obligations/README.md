@@ -23,6 +23,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 - An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
+- In “may withdraw by giving the Tenant thirty days' notice”, `counterparties` includes “the Tenant” and `timing` keeps the full notice requirement. A phrase like “upon receipt of notice to the Tenant” does not identify the sender of that notice.
 - In “the fee shall be paid by the Buyer by 7 May”, the bearer is “the Buyer” and the timing is “by 7 May”. “Shall not later than 7 May pay” imposes a duty. “Shall not pay until 7 May” is a ban.
 - A `Consequence` is what follows from a failure when nobody is told to act: "Overdue sums bear interest at 5%."
 - Definitions, facts, predictions and "shall be deemed" clauses are left out on purpose.

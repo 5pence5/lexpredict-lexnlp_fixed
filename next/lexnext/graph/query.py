@@ -21,6 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
+from . import breach_refs, duty_terms, price_lists
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -32,6 +33,7 @@ from .timing import (
     TIME_UNIT,
     UNITS,
     Length,
+    competing_time,
     last_day,
     read_cutoff,
     read_date,
@@ -161,6 +163,11 @@ class Match:
     """Which action the match concerns when several promises share an opening.
 
     Read it with the whole quote, which may contain a negative or a condition.
+    """
+    matched_instalments: tuple[Quote, ...] = ()
+    """Rows whose own payment times definitely meet the date or length filter.
+
+    Keep the full schedule in amounts, including when no row can be singled out.
     """
 
 
@@ -356,7 +363,15 @@ class _Show:
 
     def match(self, fit: _Fit) -> Match:
         _, duty, notes, _ = fit
-        match = _match(self.graph, duty, self.query.consequences, notes, self.look, self.confirm)
+        match = _match(
+            self.graph,
+            duty,
+            self.query.consequences,
+            notes,
+            self.look,
+            self.confirm,
+            query=self.query,
+        )
         if self.query.payee and match.consequences:
             payments = _paid_on_breach(self.graph, duty, self.query)
             linked = tuple(c for c in match.consequences if c.duty in payments)
@@ -374,7 +389,7 @@ class _Show:
         known = {f[1].id for f in fits} | {c.duty for m in made for c in m.consequences}
         other = _follows(graph, index, query, known, self.scope)
         own, more = (
-            [_match(graph, d, False, (BY_ITS_WORDS, *notes)) for d, notes in duties]
+            [_match(graph, d, False, (BY_ITS_WORDS, *notes), query=query) for d, notes in duties]
             for duties in (said, other)
         )
         return [*own, *made, *more]
@@ -405,7 +420,7 @@ def _closest(
                 continue
             notes = _eligible(graph, duty, query, scope)
             if notes is not None:
-                found.append(_match(graph, duty, False, notes))
+                found.append(_match(graph, duty, False, notes, query=query))
     return tuple(found[:3])
 
 
@@ -594,26 +609,52 @@ def _length(node: Node) -> Length | None:
     return shorter if ahead else longer
 
 
+def _has_alternative(graph: ContractGraph, duty: Node, edge: Edge) -> bool:
+    """Check the local use, since the choice may be outside the stated limit."""
+    node = graph.node(edge.target)
+    spans = edge.evidence if edge.rule == "defined_term" else node.spans
+    if not spans or not duty.spans or not duty.spans[0].contains(spans[0]):
+        return competing_time("", node.label, "")
+    place, home = spans[0], duty.spans[0]
+    text = graph.documents[place.doc]
+    return competing_time(
+        text[max(home.start, place.start - 140) : place.start],
+        text[place.start : place.end],
+        text[place.end : min(home.end, place.end + 140)],
+    )
+
+
+def _within(
+    graph: ContractGraph, duty: Node, edge: Edge, limit: Length, strict: bool
+) -> tuple[str, ...] | None:
+    """Return () for a definite fit, notes for a possible fit and None otherwise."""
+    if edge.kind != "due" or edge.source != duty.id:
+        return None
+    node = graph.node(edge.target)
+    if edge.attrs.get("relation") in ("after", "not_before"):
+        return None  # "after the Delivery Period" does not set an upper limit
+    if node.attrs.get("relation") not in _TIME_LIMITS or (length := _length(node)) is None:
+        return None
+    if _has_alternative(graph, duty, edge):
+        return None
+    fit = length.fits(limit, strict=strict)
+    if fit == "yes":
+        return ()
+    if fit == "depends":
+        wording = "under" if strict else "within"
+        return (f"Whether {length} is {wording} {limit} depends on the calendar.",)
+    return None
+
+
 def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
-    """Return notes about a fit, or ``None`` when no time limit of the duty is short enough."""
+    """Prefer any definite match to the first match that depends on the calendar."""
     possible = None
     for edge in graph.out(duty.id, "due"):
-        node = graph.node(edge.target)
-        relation = node.attrs.get("relation")
-        length = _length(node)
-        if edge.attrs.get("relation") in (
-            "after",
-            "not_before",
-        ):  # "after the Delivery Period" is no limit
-            continue
-        if relation not in _TIME_LIMITS or length is None:
-            continue
-        fit = length.fits(limit, strict=strict)
-        if fit == "yes":
+        fit = _within(graph, duty, edge, limit, strict)
+        if fit == ():
             return ()
-        if fit == "depends" and possible is None:
-            wording = "under" if strict else "within"
-            possible = (f"Whether {length} is {wording} {limit} depends on the calendar.",)
+        if possible is None:
+            possible = fit
     return possible
 
 
@@ -664,7 +705,7 @@ def _last_day(graph: ContractGraph, duty: Node, link: Edge) -> date | None:
     except ValueError:
         return None
     label = _DATE_CUE.sub("by", node.label)
-    if day.isoformat() != raw or _DATE_OPTION.search(label):
+    if day.isoformat() != raw or _DATE_OPTION.search(label) or _has_alternative(graph, duty, link):
         return None
     clock = bool(CLOCK.search(label))
     # 'On the last day of the period beginning May 1' does not fall on May 1.
@@ -716,8 +757,11 @@ def _needs_leave(graph: ContractGraph, duty: Node) -> bool:
 
 def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
     """Match the required minimum notice, including equivalent units."""
-    for node in graph.targets(duty.id, "due"):
+    for edge in graph.out(duty.id, "due"):
+        node = graph.node(edge.target)
         if node.attrs.get("relation") != "at_least_before" or not (length := _length(node)):
+            continue
+        if _has_alternative(graph, duty, edge):
             continue
         if length == wanted:
             return True
@@ -728,10 +772,14 @@ def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
     return False
 
 
-def _time_caution(node: Node) -> str | None:
+def _time_caution(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
+    node = graph.node(edge.target)
     if node.attrs.get("value") is not None and _length(node) is None:
         return "Check the deadline. The time filter cannot resolve this interval."
     warning = node.attrs.get("caution")
+    has_limit = node.attrs.get("value") is not None or node.attrs.get("date") is not None
+    if has_limit and not warning and _has_alternative(graph, duty, edge):
+        return "Check which deadline applies. The time filter leaves out competing limits."
     return str(warning) if warning else None
 
 
@@ -767,6 +815,29 @@ def _names(graph: ContractGraph, duty_id: str) -> tuple[str, ...]:
     return tuple(n.label for n in graph.targets(duty_id, "bound"))
 
 
+def _matched_rows(
+    graph: ContractGraph, duty: Node, query: Query, prices: list[Edge], due: list[Edge]
+) -> list[Span]:
+    """Single out a row only if its own deadline definitely meets the requested limit."""
+    if query.ahead or not (query.within or query.due_by):
+        return []
+    times = []
+    for link in due:
+        if query.within and (
+            _within(graph, duty, link, query.within, query.strict_within) != ()
+            or _time_caution(graph, duty, link)
+        ):
+            continue
+        if query.due_by and not ((day := _last_day(graph, duty, link)) and day <= query.due_by):
+            continue
+        # A defined date can be elsewhere. Look for the use in the row.
+        if link.rule == "defined_term" and link.evidence:
+            times.append(link.evidence[0])
+        else:
+            times.append(graph.node(link.target).spans[0])
+    return price_lists.matching_rows(graph, prices, times) if times else []
+
+
 def describe(
     graph: ContractGraph,
     duty_id: str,
@@ -785,20 +856,30 @@ def _match(
     notes: tuple[str, ...],
     look: Look | None = None,
     confirm: Confirm | None = None,
+    *,
+    query: Query | None = None,
 ) -> Match:
     clause = graph.clause_of(duty.id)
     first = graph.into(clause.id, "overrides") if clause else []
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
-    cautions = [_time_caution(graph.node(edge.target)) for edge in due]
+    cautions = [_time_caution(graph, duty, edge) for edge in due]
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
     notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
+    rows: list[Span] = []
     if group := [e for e in amounts if e.rule in _PRICE_GROUPS]:
         used.append(min(e.confidence for e in group))
         table = "Read the table headings and rows together to identify the applicable figures."
         notes = (*notes, *dict.fromkeys(str(e.attrs.get("caution", table)) for e in group))
+        if query and any(e.rule == "instalments" for e in group):
+            rows = _matched_rows(graph, duty, query, group, due)
+            if query.within and query.due_by and not rows:
+                notes = (
+                    *notes,
+                    "Different instalments may meet the two time limits. Check each row.",
+                )
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
     if breach:
@@ -824,6 +905,7 @@ def _match(
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, amounts),
+        matched_instalments=tuple(_quote(graph, row, label) for row in rows),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),
         gives_way_to=tuple(
@@ -842,7 +924,7 @@ def _with_next_sentence(
 ) -> list[Consequence]:
     """Add what the next sentence says of a failure: "Failure to do so will ..."."""
     found = look.next_says(duty)
-    if found is None:
+    if found is None or breach_refs.denies_remedy(graph.quote(found[0])):
         return remedies
     span, label = found
     same = [c for c in remedies if c.quote.span.overlaps(span)]
@@ -893,8 +975,8 @@ def _with_any_breach(
 ) -> list[Consequence]:
     """Add the clauses that cover any breach by the party who owes this duty.
 
-    A model is not asked about these: it reads one pair of passages at a time, and turns
-    most of them down because the remedy does not name the duty.
+    These do not need a second reading. If a model already rejected this very link,
+    keep that answer even when the same words also match a general rule.
     """
     own = duty.spans[0]
     place = duty.attrs.get("action")
@@ -911,13 +993,19 @@ def _with_any_breach(
         span = Span(own.doc, remedy.start, remedy.end)
         trigger = Span(own.doc, *remedy.trigger)
         rule = LATE_PAYMENT if remedy.late else ANY_BREACH if covers else MAYBE_ANY_BREACH
+        scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
         same = _same_remedy(out, span, trigger)
         for i in same:
-            if covers and not out[i].stated:
-                out[i] = replace(out[i], rule=rule, certain=True, confirmed=None)
+            item = out[i]
+            if covers and not item.stated and item.confirmed is not False:
+                # A shared word might have suggested a single duty. It is the
+                # wider trigger that now supports the answer and sets its scope.
+                why = item.why
+                if not any(q.span.contains(trigger) for q in why):
+                    why = (*why, _quote(graph, trigger, _innermost(graph, trigger)))
+                out[i] = replace(item, rule=rule, scope=scope, certain=True, why=why)
         if not same:
             label = _innermost(graph, trigger)
-            scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
             out.append(
                 Consequence(
                     "", scope, (), (), (),
@@ -980,8 +1068,11 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             for e in caps
         ),
         quote=_quote(graph, remedy.spans[0], clause),
-        why=tuple(_quote(graph, s, clause) for s in edge.evidence),
-        rule=edge.rule,
+        why=tuple(
+            _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
+            for s in edge.evidence
+        ),
+        rule=NAMES_DUTY if duty_terms.names_duty(graph, edge, remedy) else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
     )

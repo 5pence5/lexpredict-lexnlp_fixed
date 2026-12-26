@@ -4,6 +4,9 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
+
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
@@ -24,6 +27,10 @@ PLAIN_VERBS = lx.word_set("""
 
 FORCES = lx.MODALS | lx.PROMISE_VERBS
 """Words that can bind someone."""
+
+_CLOSE_FIELD = re.compile(r"[ \t]*\]")
+_EMPTY_FIELD = re.compile(r"[ \t]*\[[ \t]*\]")
+_OPEN_FIELD = re.compile(r"\[[ \t]*\Z")
 
 NEGATIVES = (
     ("in", "no", "event"), ("under", "no", "circumstances"), ("at", "no", "time"),
@@ -427,4 +434,28 @@ class TextReader:
         if opened > 0 and b < len(toks) and toks[b].text == ")":
             b += 1
         s, e = toks[a].start, toks[b - 1].end
-        return Span(s, e, self.text[s:e])
+        # Brackets sit in the gaps between tokens. Include a closing mark
+        # only for a field opened here, never a bracket around the sentence.
+        if (close := _CLOSE_FIELD.match(self.text, e)) and self.text.rfind(
+            "[", s, e
+        ) > self.text.rfind("]", s, e):
+            e = close.end()
+        elif empty := _EMPTY_FIELD.match(self.text, e):
+            # An unfilled price like "US$[ ]" ends at the currency token.
+            last = toks[b - 1].text
+            if unicodedata.category(last[-1]) == "Sc" or re.fullmatch("[A-Z]{3}", last):
+                e = empty.end()
+        return self._quote(s, e)
+
+    def _quote(self, start: int, end: int) -> Span:
+        """Keep the opening bracket of a field that ends inside this quotation."""
+        # The actor in "[Tenant] must pay" stays "Tenant", while the full
+        # quotation starts at the bracket. A choice around the whole duty
+        # has no closing bracket inside the quotation.
+        if (
+            (opening := _OPEN_FIELD.search(self.text, max(0, start - 32), start))
+            and (close := self.text.find("]", start, end)) >= 0
+            and self.text.find("[", start, close) < 0
+        ):
+            start = opening.start()
+        return Span(start, end, self.text[start:end])

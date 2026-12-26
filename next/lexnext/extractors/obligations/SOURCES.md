@@ -4,5 +4,7 @@
 - **Labelled passages** used for tuning and measuring are test data and are not part of the package. See `tests/extractors/obligations/data/SOURCES.md`.
 - **Negation and timing** phrases added on 2026-12-26 were written for this project, using the same MIT licence. They include variants of the negative openings already in `triggers.py`.
 - **Joined promises and recurrence** patterns added on 2026-12-26 were written for this project under the MIT licence. Development examples guided the review.
+- **Template field** checks in `base.py` were written here on 2026-12-26 under the MIT licence. They use bracket positions and Unicode currency symbols from Python's standard library.
+- **Entitlement and notice recipients** in `triggers.py`, `engine.py` and `phrases.py` were written here on 2026-12-26 under the MIT licence. The checks use original examples and the development passages.
 
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.
