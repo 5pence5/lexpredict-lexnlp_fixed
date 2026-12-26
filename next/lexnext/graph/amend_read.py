@@ -4321,6 +4321,11 @@ _MEANS_TO_AMEND = re.compile(
     r"|\bfollowing\s+(?:amendments?|changes?|modifications?|variations?)\s+(?:to|of|in|apply|are|is|shall)\b",
     re.IGNORECASE,
 )
+_CHANGES_DEFINITION = re.compile(
+    r"(?im)^[^\S\n]*(?:[(\w]{1,4}[.)][ \t]+)?(?:the[ \t]+)?definition[ \t]+of[ \t]+"
+    r"[\"“][^\"”\n]{1,100}[\"”][ \t]+(?:is|shall[ \t]+be)[ \t]+(?:hereby[ \t]+)?"
+    r"(?:deleted|replaced|amended|restated)\b"
+)
 _PERFORMS = re.compile(
     rf"\b(?:{_NUMBERED}|{_NAMED})\s+(?:{_NUM_LABEL})[^.;:\n]{{0,120}}?\b(?:(?:is|are|shall\s+be|be)\s+"
     r"(?:(?:hereby|further|also)\s+)*(?:amended|modified|deleted|replaced|added|restated|varied|revised)"
@@ -4362,6 +4367,8 @@ def _weight(text: str, start: int, end: int) -> tuple[int, bool]:
         weight += 2
     if _MEANS_TO_AMEND.search(head):
         weight += 1
+    if title is not None and _CHANGES_DEFINITION.search(text, start, end):
+        return weight, True
     for m in _PERFORMS.finditer(text, start, end):
         lead = text[max(start, m.start() - 60) : m.start()]
         if not _MAY_HAPPEN.search(lead.rpartition(".")[2] + m[0]):

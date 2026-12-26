@@ -640,6 +640,15 @@ def test_an_instruction_can_have_its_own_date():
         assert (found.op, found.effective) == ("delete_clause", "2030-01-01")
 
 
+def test_a_titled_amendment_can_contain_just_one_change_to_a_definition():
+    line = '1. The definition of "Bankrupt" is hereby deleted.'
+    (found,) = read_amendment("AMENDMENT\n\n" + line).instructions
+    assert (found.op, found.term) == ("delete_text", "Bankrupt")
+    assert not read_amendment("LEASE\n\n" + line).instructions
+    denied = line.replace("hereby", "not hereby")
+    assert not read_amendment("AMENDMENT\n\n" + denied).instructions
+
+
 def test_a_date_in_the_new_wording_is_not_the_day_of_the_change():
     body = '1. Clause 2.2 is replaced by "2.2 This Agreement is effective 1 January 2030."'
     (found,) = read_amendment(UK.format(body)).instructions

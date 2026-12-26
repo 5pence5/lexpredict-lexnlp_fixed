@@ -347,6 +347,44 @@ def test_a_change_to_another_document_is_kept_apart() -> None:
     assert all("Security" not in p.instruction.text for p in version.unclear)
 
 
+@pytest.mark.parametrize("alias", ["Buyer", "Supplier", "Agreement"])
+def test_a_party_or_title_alias_is_not_a_definition_to_remove(alias: str) -> None:
+    change = FIRST.partition("1. Section")[0] + f'1. The definition of "{alias}" is deleted.'
+    version = read_history(CONTRACT, [change]).on()
+    assert version.text == CONTRACT
+    (point,) = version.unclear
+    assert point.term == alias
+    assert point.at is None
+
+
+def test_a_replaced_name_is_no_longer_an_editable_definition() -> None:
+    rename = FIRST.partition("1. Section")[0] + (
+        '1. Section 1 is amended by replacing the word "Crate" with "Bag".'
+    )
+    remove = SECOND.partition("1. Section")[0] + '1. The definition of "Crate" is deleted.'
+    version = read_history(CONTRACT, [rename, remove]).on()
+    assert '"Bag" means a crate of 20 kilograms of flour.' in version.text
+    (point,) = version.unclear
+    assert point.term == "Crate"
+
+
+def test_an_unquoted_mortgage_definition_ends_at_the_next_entry() -> None:
+    mortgage = Path(__file__).parents[2] / "dataset" / "texts" / "uk-equity-loan-mortgage.txt"
+    change = (
+        "AMENDMENT\n\nThis amendment is made on 20 June 2026.\n\n"
+        '1. The definition of "Bankrupt" is hereby deleted.\n'
+    )
+    history = read_history(mortgage, [change])
+    before = history.base.text
+    start = before.index("Bankrupt means")
+    end = before.index(";\n\nDefault Interest Rate means", start) + 1
+    version = history.on()
+    (deleted,) = version.changes
+    assert deleted.before == before[start:end]
+    assert version.text == before[:start] + before[end:]
+    assert len(version.consolidated.clauses) == len(history.base.clauses)
+
+
 def test_an_id_with_a_suffix_is_still_a_distinct_source() -> None:
     contract = Document(CONTRACT, source_id="changes (2)")
     amendments = [Document(text, source_id="changes") for text in (FIRST, SECOND)]

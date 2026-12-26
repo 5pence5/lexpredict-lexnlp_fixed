@@ -286,6 +286,54 @@ def test_definitions_go_in_alphabetical_order_when_the_list_is_in_order() -> Non
     assert result.text.index('"Fee"') < result.text.index('"Group"') < result.text.index('"Term"')
 
 
+@pytest.mark.parametrize("label", ["Annual Fee", "Fee Schedule", "Coffee", "Notice"])
+def test_a_replacement_must_define_the_named_term(label: str) -> None:
+    result = run(
+        '1. The definition of "Fee" in clause 1 is replaced with the following: '
+        f'"{label}" means the Fee payable in June.'
+    )
+    assert only(result).code == "place_unclear"
+
+
+@pytest.mark.parametrize("target", ["2", "99"])
+@pytest.mark.parametrize(
+    "edit",
+    ["deleted", 'replaced with the following: "Fee" means £210.'],
+)
+def test_a_named_definition_in_another_clause_is_left_alone(target: str, edit: str) -> None:
+    result = run(f'1. The definition of "Fee" in clause {target} is {edit}.')
+    assert only(result).code in {"term_not_found", "clause_not_found"}
+
+
+def test_a_single_quoted_definition_stops_at_an_unquoted_entry() -> None:
+    base = BASE.replace('\n\n"Term" means', "\nTerm means")
+    result = run('1. The definition of "Fee" is deleted.', base=base)
+    assert not result.problems
+    assert result.text == base.replace('"Fee" means £100 per month.', "")
+
+
+def test_a_definition_in_parts_keeps_its_list() -> None:
+    entry = (
+        '"Fee" means\n\n(a) in relation to France has the meaning given in clause 7, and'
+        "\n\n(b) in relation to Spain has the meaning given in clause 8."
+    )
+    text = BASE.replace('"Fee" means £100 per month.', entry)
+    start = text.index(entry)
+    for extent in (len('"Fee" means'), len(entry)):
+        term = Term(id="1", term="Fee", start=start, end=start + extent)
+        base = dataclasses.replace(facts("base", text), terms=(term,))
+        result = consolidate(base, [amendment('1. The definition of "Fee" is deleted.')])
+        assert result.text == text.replace(entry, "")
+
+
+def test_an_overlong_record_cannot_remove_the_next_clause() -> None:
+    start = BASE.index('"Term" means')
+    term = Term(id="1", term="Term", start=start, end=len(BASE))
+    base = dataclasses.replace(facts("base", BASE), terms=(term,))
+    result = consolidate(base, [amendment('1. The definition of "Term" is deleted.')])
+    assert result.text == BASE.replace('"Term" means three years.', "")
+
+
 # -------------------------------------------------------- what is not applied
 
 

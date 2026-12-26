@@ -735,9 +735,6 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
     except _NotApplied as missing:
         if missing.code != "term_not_found":
             raise
-        if within is not None and not _in_attachment(within):
-            with contextlib.suppress(_NotApplied):  # a contract defines a term once
-                return _definition_as_spelt(work, term, None)
         other = term[:-1] if term.endswith("s") else f"{term}s"
         if len(term) >= _LEAST_TERM:
             with contextlib.suppress(_NotApplied):
@@ -745,28 +742,50 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
         raise
 
 
+_TERM_PREFIX = r"(?:(?:\(\w{1,5}\)|\d{1,4}(?:\.\d+)*[.)]?|[a-z][.)])[ \t]+)?"
+_TERM_VERB = (
+    r"(?:\s*(?:,\s*)?(?:in\s+(?:relation\s+to|respect\s+of)\s+[^.;:\n]{1,100}?,?\s+)?"
+    r"(?:(?:shall|will)\s+)?(?:means?|(?:has|have)\s+(?:the\s+)?meaning|"
+    r"(?:is|be)\s+defined|refers?\s+to|denotes?)\b|[ \t]*[:=])"
+)
+
+
+def _defines(text: str, start: int, end: int, term: str) -> bool:
+    """Check the current wording. A recorded term can be an alias or have been renamed."""
+    name = _loose_pattern(term.strip()).pattern
+    opening = re.compile(
+        rf"[ \t]*{_TERM_PREFIX}(?:(?:the\s+)?(?:term|expression|word)\s+)?"
+        rf"(?P<quote>{_QUOTES})?(?:the\s+)?{name}(?(quote){_QUOTES}){_TERM_VERB}",
+        re.IGNORECASE,
+    )
+    return opening.match(text, start, end) is not None
+
+
 def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
     text = work.text
     low, high = (within.start, within.end) if within else (0, len(text))
-    wanted = " ".join(term.split()).casefold()
+    wanted = _name(term)
     known = {
         (m.start, m.end)
         for m in work.terms
-        if m.term
-        and " ".join(m.term.split()).casefold() == wanted
-        and low <= m.start
-        and m.end <= high
+        if m.term and _name(m.term) == wanted and low <= m.start and m.end <= high
     }
     if len(known) == 1:
-        return _whole_definition(work, *known.pop(), high)
+        start, end = known.pop()
+        if not _defines(text, start, end, term):
+            raise _NotApplied(
+                "term_ambiguous", f'The recorded words do not start a definition of "{term}"'
+            )
+        return _whole_definition(work, start, end, high)
     if not known:
         opening = re.compile(
-            rf"(?m)^[^\S\n]*(?:\(?\w{{1,6}}(?:\.\d+)*[.)]?\s+)?{_QUOTES}{_loose_pattern(term).pattern}"
-            rf"{_QUOTES}\s*,?\s*(?:shall\s+|will\s+)?(?:means?|has|have|is|be|refers?)\b"
+            rf"(?m)^[^\S\n]*{_TERM_PREFIX}{_QUOTES}{_loose_pattern(term).pattern}"
+            rf"{_QUOTES}{_TERM_VERB}"
         )
         for m in opening.finditer(text, low, high):
-            stop = re.search(r"\n\s*\n|\n(?=[^\S\n]*[\"“])", text[m.end() : high])
-            finish = m.end() + stop.start() if stop else high
+            stop = _PARAGRAPH.search(text, m.end(), high)
+            finish = stop.start() if stop else high
+            finish = _before_next(text, m.end(), finish)
             follows = text[finish : finish + 40].lstrip()
             if follows[:1].islower() or re.match(r"\([a-z0-9]{1,4}\)", follows):
                 raise _NotApplied(
@@ -781,12 +800,25 @@ def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
 
 
 _LEAST_TERM = 4
+_PARAGRAPH = re.compile(r"\n\s*\n|\n(?=[^\S\n]*[\"“])")
 _NEXT_DEFINED = re.compile(
-    r"\n\s*(?:\(\w{1,4}\)\s*)?[\"“][^\"”\n]{2,90}[\"”]\s*,?\s*(?:shall\s+|will\s+)?"
-    r"(?:means?|has|have|is|refers?)\b"
+    r"(?im)^[^\S\n]*(?:"
+    rf"{_TERM_PREFIX}[\"“'‘][^\"”\n]{{1,100}}[\"”'’]{_TERM_VERB}"
+    r"|[a-z][\w'’& /-]{0,100}[ \t]+(?:(?:shall|will)[ \t]+)?"
+    r"(?:means?|has the meaning|refers to|denotes?)\b)"
 )
-_LISTED = re.compile(r"(?m)^[^\S\n]*[\"“][A-Z0-9]")
 _GOES_ON = re.compile(r"\s*(?:\(\w{1,5}\)|[a-z]|\d{1,3}(?:\.\d+)?\s?%|[,;:])")
+_SECTION_LINE = re.compile(
+    r"(?im)^[^\S\n]*(?:(?:section|clause|article)[ \t]+)?\d+(?:\.\d+)*[.)]?[ \t]+\S"
+)
+
+
+def _before_next(text: str, start: int, end: int) -> int:
+    """Stop before a following definition or numbered section, including on the next line."""
+    if entry := _NEXT_DEFINED.search(text, start, end):
+        end = entry.start()
+    section = _SECTION_LINE.search(text, start, end)
+    return section.start() if section else end
 
 
 def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
@@ -795,15 +827,22 @@ def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
     A recorded range that runs on into the next definitions ends where they start.
     """
     text = work.text
-    if next_one := _NEXT_DEFINED.search(text, start + 1, end):
-        return _tight(text, start, next_one.start())
+    boundary = _before_next(text, start + 1, end)
+    if boundary < end:
+        return _tight(text, start, boundary)
     line = text[text.rfind("\n", 0, start) + 1 : start]
     if line.strip(" \t\"“'‘"):
         return start, end  # in the middle of a sentence
-    if not _GOES_ON.match(text, end, stop) and text[:end].rstrip()[-1:] not in {",", ":", ";"}:
+    # A semicolon frequently ends an entry. It is not by itself a reason to
+    # include everything up to the next quoted name, which can be pages away.
+    if not _GOES_ON.match(text, end, stop) and text[start:end].rstrip()[-1:] not in {",", ":"}:
         return start, end
-    following = _LISTED.search(text, end, stop)
-    if following is None:
+    following = _NEXT_DEFINED.search(text, end, stop)
+    if (
+        following is None
+        or _SECTION_LINE.search(text, end, following.start())
+        or re.match(r"\s*(?:means?|refers? to|has the meaning)\b", text[end : end + 100])
+    ):
         raise _NotApplied("term_ambiguous", "It is unclear where the definition ends")
     return _tight(text, start, following.start())
 
@@ -1193,8 +1232,10 @@ class _Applier:
             return _clause(self.work, i.target)
         except _NotApplied as missing:
             if i.term and missing.code == "clause_not_found" and not _ATTACHMENT.match(i.target):
-                _definition(self.work, i.term, None)
-                return None  # the term is defined once, so the number is not needed
+                start, _ = _definition(self.work, i.term, None)
+                if self._around(start):
+                    raise
+                return None  # a unique definition in an unnumbered list
             holder = re.sub(r"\([^()]*\)$", "", i.target)
             words = self.facts.text[slice(*quoted)].strip() if quoted else ""
             if (
@@ -1378,8 +1419,7 @@ class _Applier:
         item = re.match(r"\s*\((\w{1,5})\)\s", new)
         if item and (i.target or "").endswith(f"({item[1]})"):
             return self._item_of_definition(i, item[1])
-        opening = _plain_words(new[: len(i.term) * 2 + 80])
-        if _plain_words(i.term).removesuffix("s") not in opening:
+        if not _defines(new, 0, len(new), i.term):
             raise _NotApplied(
                 "place_unclear", f'The new wording does not start with the term "{i.term}"'
             )
@@ -1395,6 +1435,8 @@ class _Applier:
             done = self._add_definition(i)
             done.notes.append("The contract had no such definition, so it was added")
             return done
+        if i.target and m is None and self._around(start):
+            raise _NotApplied("clause_not_found", f"The contract has no clause {i.target}")
         text = self.work.text
         own = re.match(r"\(?[\w.]{1,8}[.)]?\s+(?=[\"“'‘])", self._new(i))
         if own and text[:start].rstrip().endswith(own[0].strip()):
@@ -1429,6 +1471,8 @@ class _Applier:
         above = (i.target or "").removesuffix(f"({value})")
         m, elsewhere = self._holder(dataclasses.replace(i, target=above or None))
         low, high = _definition(self.work, i.term, m)
+        if above and m is None and self._around(low):
+            raise _NotApplied("clause_not_found", f"The contract has no clause {above}")
         at = part(self.work.text, low, high, value)
         if at is None:
             raise _NotApplied(
@@ -1472,7 +1516,7 @@ class _Applier:
             if m is None:
                 m = self._home_of_definitions(numbered=not elsewhere)
             try:
-                _definition(work, i.term, m)
+                _definition(work, i.term, m if _in_attachment(m) else None)
             except _NotApplied as missing:
                 if missing.code != "term_not_found":
                     raise
@@ -1773,10 +1817,6 @@ _SHRINKS = 8  # a clause that is replaced seldom loses this much of its length
 _LONG = 3000
 _QUOTED = 60
 _A_LIST = 5
-
-
-def _plain_words(value: str) -> str:
-    return " ".join(re.findall(r"\w+", value.casefold()))
 
 
 def _letters(term: str) -> str:
