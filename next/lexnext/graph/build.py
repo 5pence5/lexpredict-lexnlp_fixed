@@ -16,6 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
+from . import breach_refs
 from .any_breach import as_data, read_remedies
 from .facts import (
     Amount,
@@ -1081,7 +1082,7 @@ class _Builder:
             out = [c for c in norm.conditions if EACH_TIME.search(self.says(c))]
         if out or norm.conditions:
             return out
-        said = self.faults(norm.range)
+        said = NO_FAILURE.sub(lambda m: " " * len(m[0]), self.faults(norm.range))
         if UNPAID.search(said) and INTEREST.search(said):
             return [norm.range]
         cue = FAILURE.search(said)
@@ -1090,7 +1091,13 @@ class _Builder:
             and MONEY_BACK.search(said)
             and (BARE_BREACH.search(cue[0]) or UNPAID.search(said) or CAUSED_BY.search(said))
         ):
-            return [(norm.start + cue.start(), norm.end)]
+            broad = GENERAL_BREACH.search(said)
+            start = (
+                broad.start()
+                if broad and broad.start() <= cue.start() < broad.end()
+                else cue.start()
+            )
+            return [(norm.start + start, norm.end)]
         said = self.says(norm.range)
         broken = GENERAL_BREACH.search(NO_FAILURE.sub(lambda m: " " * len(m[0]), said))
         tells = re.search(r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", said, re.I)
@@ -1127,11 +1134,14 @@ class _Builder:
         general = bool(GENERAL_BREACH.search(said)) and not (
             SUCH_BREACH.search(said) and len(said) < _SHORT
         )
-        if general and self.gives_chance(remedy):
+        refs = self.failure_references(remedy, place)
+        if (
+            general or (refs and remedy.norm.kind in {"permission", "right"})
+        ) and self.gives_chance(remedy):
             return
         if not at_fault.parties and UNPAID.search(said):
             at_fault = self.late_payer(remedy)
-        if general and not at_fault.parties and len(remedy.who.parties) == 1:
+        if general and not refs and not at_fault.parties and len(remedy.who.parties) == 1:
             at_fault = self.parties.other_than([remedy.who])
         targets = self.able_to_fail(remedy, place, at_fault)
         if cue is None:
@@ -1140,7 +1150,6 @@ class _Builder:
         topic = said[: limit.start()] if limit else said
         words = content(topic, self.party_words) or content(said, self.party_words)
         words -= content(" ".join(m[0] for m in FAILURE.finditer(said)))
-        refs = [r for r in self.refs_in(*place) if r.targets] or self.this_article(remedy, place)
         standards = [] if refs or general else self.standards(remedy, place, targets)
         if standards:
             for duty in standards:
@@ -1236,6 +1245,34 @@ class _Builder:
             return owed
         shared = [len(apart & d.words) for d in owed]
         return [d for d, n in zip(owed, shared, strict=True) if n == max(shared)]
+
+    def failure_references(self, remedy: _Duty, place: Range) -> list[Reference]:
+        """Read "this clause" locally, including when the reference points at a parent.
+
+        A clause that only gives a remedy for the surrounding covenants can
+        itself be the final subclause in that group.
+        """
+        refs = [r for r in self.refs_in(*place) if r.targets]
+        match = breach_refs.LOCAL.search(self.text, *place)
+        if match:
+            before, after = self.text[place[0] : match.start()], self.text[match.end() : place[1]]
+            home = self.clause_at(*match.span())
+            if home and breach_refs.whole(before, after):
+                has_duty = any(
+                    d.norm.kind in _BINDING
+                    and (d.norm.action or d.norm.range)[1] <= match.start()
+                    and d is not remedy
+                    for d in self.by_clause.get(home, ())
+                )
+                target = home if has_duty else self.clauses[home].parent
+                if target and (has_duty or breach_refs.COLLECTIVE.search(before)):
+                    refs = [r for r in refs if r.end <= match.start() or r.start >= match.end()]
+                    refs.append(
+                        Reference(
+                            id="this", start=match.start(), end=match.end(), targets=(target,)
+                        )
+                    )
+        return refs or self.this_article(remedy, place)
 
     def this_article(self, remedy: _Duty, place: Range) -> list[Reference]:
         """Read "the insurance required by this Article" as a reference to the whole of it."""
@@ -1422,15 +1459,16 @@ class _Builder:
     ) -> None:
         said = self.says(place)
         for ref in refs:
+            before = self.text[place[0] : ref.start]
+            all_duties = breach_refs.whole(before, self.text[ref.end : place[1]])
             for clause_id in ref.targets:
                 here = [d for d in self.duties_under([clause_id]) if d in targets]
                 if not here:
                     continue
                 chosen = here
-                if len(here) > 1:
+                if len(here) > 1 and not all_duties:
                     share = {id(d): len(words & d.words) for d in here}
                     top = max(share.values())
-                    whole = BARE_BREACH.search(said) and top < 2
                     money = [
                         d for d in here
                         if self.is_payment(d, set(), at_fault)
@@ -1438,13 +1476,14 @@ class _Builder:
                     ]  # fmt: skip
                     if UNPAID.search(said) and money:
                         chosen = money
-                    elif top and not whole:
+                    elif top:
                         chosen = [d for d in here if share[id(d)] == top]
                     elif LATENESS.search(said) and any(d.timed for d in here):
                         chosen = [d for d in here if d.timed]
                 scope = "clause" if len(chosen) > 1 else "duty"
-                before = self.text[place[0] : ref.start]
-                sure = bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
+                sure = all_duties or (
+                    bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
+                )
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
                 for duty in chosen:
                     fact = self.states_fact(duty)
