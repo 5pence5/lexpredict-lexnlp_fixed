@@ -9,6 +9,7 @@ from itertools import pairwise
 
 from lexnext.scanning import Scanner, has_words
 
+from .identity import CompanyNames
 from .introduction import Draft
 from .legal_forms import FORM_RE, ORG_WORDS, strip_form
 from .names import BLANK_RE, has_form
@@ -94,7 +95,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
         # "Wire" is the trade of the Wire Makers Union, and not a name for it.
         least = 1 if words[-1:] and words[-1].lower() in {"union", "federation"} else 0
         for size in range(len(words) - 1, least, -1):
-            options.append(" ".join(words[:size]).rstrip(",&"))
+            options.append(" ".join(words[:size]).rstrip(" ,&"))
         initials = "".join(
             w[0]
             for w in re.findall(r"[A-Za-z][\w.]*", draft.name)
@@ -209,11 +210,12 @@ _OFFICE = re.compile(
 _OF_ANOTHER = re.compile(r"\s+(?:of|for)\s+(?:the\s+)?[A-Z]\w*")
 
 
-def find_mentions(
-    text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
-) -> list[Mention]:
-    """Find every use of a party's name or labels, leaving out other defined terms."""
+def _surfaces(
+    drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
+) -> dict[str, tuple[set[str], MentionKind, bool]]:
+    """Collect spellings to look for and which parties use them."""
     surfaces: dict[str, tuple[set[str], MentionKind, bool]] = {}
+    with_ending: set[str] = set()
 
     def add(form: str, party: str, kind: MentionKind, role: bool) -> None:
         key = re.sub(r"\s+", " ", form).strip()
@@ -240,6 +242,9 @@ def find_mentions(
             ):
                 for form in {core, core.upper(), core.title() if core.isupper() else core}:
                     add(form, party, "short_name", False)
+            elif core != draft.name and len(core) >= 2 and " " not in core:
+                # "North" alone is too common. "North, Incorporated" is a full name.
+                with_ending.update((core, core.upper()))
         for alias in draft.aliases:
             for form in {
                 alias.text,
@@ -253,21 +258,42 @@ def find_mentions(
             add(alias.text, party, "short_name", False)
             if len(alias.text) > 4:
                 add(alias.text.upper(), party, "short_name", False)
-    if not surfaces:
-        return []
+    for form in sorted(with_ending):
+        surfaces.setdefault(form, (set(), "short_name", False))
+    return surfaces
+
+
+def find_mentions(
+    text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
+) -> list[Mention]:
+    """Find every use of a party's name or labels, leaving out other defined terms."""
+    surfaces = _surfaces(drafts, ids, extra)
     order = [s for s in sorted(surfaces, key=len, reverse=True) if has_words(text, s.split())]
     if not order:
         return []
     pattern = re.compile(
         rf"(?<![\w@/])(?<!\w[.\-])(?:{'|'.join(_flex(s) for s in order)})(?!\w)(?!\.(?:com|net|org)\b)(?![\-@]\w)"
     )
-    lookup = {re.sub(r"\s+", " ", s): v for s, v in surfaces.items()}
+    companies = CompanyNames(drafts)
     own_names = " | ".join((d.name or "").lower() for d in drafts)
-    blocked = _blocked_terms(text, lookup)
+    blocked = _blocked_terms(text, surfaces)
     out = []
+    consumed = 0
     for match in pattern.finditer(text):
+        if match.start() < consumed:
+            continue
         surface = re.sub(r"\s+", " ", match[0])
-        parties, kind, role = lookup[surface]
+        parties, kind, role = surfaces[surface]
+        end = match.end()
+        if resolved := companies.resolve(text, match.start(), end):
+            consumed = resolved.end
+            if not resolved.parties:
+                continue
+            parties = {ids[i] for i in resolved.parties}
+            kind = "name" if resolved.is_name else "alias"
+            end = resolved.end
+        if not parties:
+            continue
         if blocked and any(
             b.match(text, max(0, match.start() - back)) and match.start() - back >= 0
             for b, back in blocked.get(surface, ())
@@ -275,20 +301,20 @@ def find_mentions(
             continue
         if (
             _OFFICE.fullmatch(surface)
-            and (other := _OF_ANOTHER.match(text, match.end()))
+            and (other := _OF_ANOTHER.match(text, end))
             and re.sub(r"\s+", " ", surface + other[0]).lower() not in own_names
         ):
             continue  # "the Department of Energy" is not "the Department"
-        if role and not _is_reference(text, match.start(), match.end()):
+        if role and not _is_reference(text, match.start(), end):
             continue
-        if not role and _longer_name(text, match.end(), surface):
+        if not role and end == match.end() and _longer_name(text, end, surface):
             continue
         if len(parties) > 1 and re.search(
             r"(?i)\b(?:each|such|any|either|another|no|every|that|one)\s+(?:other\s+)?$",
             text[max(0, match.start() - 16) : match.start()],
         ):
             continue
-        out.append(Mention(match.start(), match.end(), tuple(sorted(parties, key=ids.index)), kind))
+        out.append(Mention(match.start(), end, tuple(sorted(parties, key=ids.index)), kind))
     return out
 
 

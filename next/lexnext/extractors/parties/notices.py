@@ -8,6 +8,7 @@ import re
 
 from lexnext.scanning import may_have_words
 
+from .identity import CompanyNames
 from .introduction import Draft, clean
 from .legal_forms import strip_form
 from .places import PLACE
@@ -27,6 +28,7 @@ def notice_addresses(text: str, drafts: list[Draft], shorts: list[list[Alias]]) 
     """Return notice addresses, by position in ``drafts``."""
     out: dict[int, Value] = {}
     cues = [m.start() for m in _NOTICE.finditer(text)]
+    companies = CompanyNames(drafts)
     for at in reversed(cues):
         region_end = min(len(text), at + 2600)
         for i, draft in enumerate(drafts):
@@ -40,12 +42,18 @@ def notice_addresses(text: str, drafts: list[Draft], shorts: list[list[Alias]]) 
                     continue
                 pattern = re.compile(
                     r"(?i)(?:(?:if\s+)?(?:to|for)\s+(?:the\s+)?|\n\s*(?:the\s+)?|:\s*(?:the\s+)?|\)\s*)"
+                    + "("
                     + r"[\s,]+".join(map(re.escape, words))
-                    + r"(?!\w)"
+                    + r")(?!\w)"
                 )
                 value = None
                 for match in pattern.finditer(text, at, region_end):
-                    value = _read(text, match.end(), min(region_end, match.end() + 420))
+                    end = match.end()
+                    if resolved := companies.resolve(text, match.start(1), end):
+                        if i not in resolved.parties:
+                            continue
+                        end = resolved.end
+                    value = _read(text, end, min(region_end, end + 420))
                     if value:
                         break
                 if value:
