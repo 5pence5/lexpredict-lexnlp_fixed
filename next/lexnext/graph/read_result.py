@@ -38,7 +38,7 @@ from .facts import (
 )
 from .fit import is_time_of_term
 from .timing import UNITS as _UNITS
-from .timing import read_date, read_length, read_relation
+from .timing import frequency_only, read_date, read_length, read_relation
 
 type Found = Extraction[object]
 
@@ -84,6 +84,15 @@ _CLOCK: Final = re.compile(
     re.I,
 )
 _CLOCK_STOP: Final = re.compile(r"[ap]\.m\.$", re.I)
+_OFFSET_FROM: Final = re.compile(
+    r"\s+(?:after|before|following|from|of|prior\s+to|in\s+advance\s+of)\s+(?=\w)", re.I
+)
+_OPERATIVE: Final = re.compile(r"(?:during|throughout|for\s+a\s+period\s+of)\b", re.I)
+_HISTORIC: Final = re.compile(
+    r"\b(?:incurred|paid|payable|accrued|earned|received|charged|invoiced|reported|"
+    r"fees|costs|expenses|revenue|liability|damages)\b",
+    re.I,
+)
 _CLOCK_CONTINUES: Final = re.compile(r"\s+(?:on|at)\s+|,\s+", re.I)
 _DAY_LEAD: Final = re.compile(
     r"(?:the\s+)?(?:date\s+of\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?",
@@ -477,14 +486,17 @@ class _Reader:
                 limit = replace(limit, relation="during")
             made.append(limit)
         days = _Ranges(self.named_days(terms))
-        made += self.event_periods(homes, _Ranges(d.range for d in made), ends, days)
-        yield from made
         taken = [d.range for d in made]
+        taken.extend(self.lookbacks(norms))
         taken += [
             (f.start, f.end)
             for f in self.of("deadline")
             if getattr(f.value, "role", None) in {"lookback", "cure"}
         ]
+        events = list(self.event_periods(homes, _Ranges(taken), ends, days))
+        yield from made
+        yield from events
+        taken += [d.range for d in events]
         short = sorted({t.range for t in terms if t.end - t.start < _SHORT})
         done: set[Range] = set()
         occupied, defined = _Ranges(taken), _Ranges(uses)
@@ -492,6 +504,8 @@ class _Reader:
             if occupied.touches(part):
                 continue
             done.add(part)
+            if frequency_only(self.text[slice(*part)]):
+                continue  # 'twice a year' and '24 hours per day' give no time limit
             inside = next(self.dates.inside(part), None) or next(self.durations.inside(part), None)
             if inside:
                 yield self.plain(part, inside)
@@ -511,6 +525,29 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def lookbacks(self, norms: tuple[Norm, ...]) -> Iterator[Range]:
+        """Exclude measurement windows even when they contain a separate duration."""
+        windows = self.of("period.lookback")
+        if not windows:
+            return
+        # 'Inspect during the 30 days before Closing' sets a time to act.
+        # 'Reimburse costs incurred during the 30 days before Closing' does not.
+        active = _Ranges(
+            part
+            for n in norms
+            for part in n.timing
+            if n.action
+            and _OPERATIVE.match(self.text, *part)
+            and (
+                part[1] <= n.action[0]
+                or not _HISTORIC.search(self.text, max(n.action[0], part[0] - 100), part[0])
+            )
+        )
+        for item in windows:
+            place = item.start, item.end
+            if not active.covers(place):
+                yield place
 
     def loose(
         self,
@@ -685,8 +722,14 @@ class _Reader:
             value=value,
             unit=unit,
             date=date,
+            trigger=self.after_offset(found.end, place[1]) if value is not None else None,
             caution=self.cautions.get((found.start, found.end)),
         )
+
+    def after_offset(self, start: int, end: int) -> Range | None:
+        """Keep the event in 'within 30 days of delivery' if only the duration was read."""
+        link = _OFFSET_FROM.match(self.text, start, end)
+        return (link.end(), end) if link else None
 
     def from_words(
         self, place: Range, whole: Range | None, *, always: bool = False
@@ -709,6 +752,7 @@ class _Reader:
             value=length[0].value if length else None,
             unit=length[0].unit if length else None,
             date=day[0].isoformat() if day else None,
+            trigger=self.after_offset(place[0] + length[1][1], spot[1]) if length else None,
         )
 
     def cured(self, norms: tuple[Norm, ...]) -> tuple[Norm, ...]:

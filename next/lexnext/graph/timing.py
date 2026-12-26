@@ -128,6 +128,17 @@ _NOTICE: Final = re.compile(
 _BEFORE: Final = re.compile(r"\b(?:before|prior\s+to|in\s+advance\s+of)\b", re.I)
 _MINIMUM: Final = re.compile(r"\s*(?:at\s+least|not?\s+(?:less|fewer)\s+than)\b", re.I)
 _LATEST: Final = re.compile(r"\s*(?:by\s+)?not?\s+later\s+than\b", re.I)
+_SCHEDULE: Final = re.compile(
+    r"\s*(?:(?P<minimum>at\s+least|not?\s+less\s+than)\s+)?(?:once\s+)?(?:each|every)\s+", re.I
+)
+_OCCURRENCES: Final = re.compile(
+    r"\s*(?:(?:at\s+(?:least|most)|(?:not?\s+)?(?:more|fewer|less)"
+    r"(?:\s+(?:often|frequently))?\s+than)\s+)?"
+    r"(?:once|twice|(?:[\w-]+\s+|\(\d+\)\s+){1,4}times?)\s+"
+    r"(?:(?:in|for|within|during)\s+)?(?:an?|per|each|every|any|the)\b",
+    re.I,
+)
+_PER_PERIOD: Final = re.compile(r"\s+(?:per|each|every)\s+", re.I)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
     "hour": (1 / 24, 1 / 24),
@@ -259,8 +270,18 @@ def read_date(text: str) -> tuple[date, Range] | None:
     return None
 
 
+def frequency_only(text: str) -> bool:
+    """Return whether a count is only a frequency or a service rate."""
+    if _SCHEDULE.match(text):
+        return False  # 'every six months' sets an interval
+    length = _LENGTH.match(text)
+    return bool(_OCCURRENCES.match(text) or (length and _PER_PERIOD.match(text, length.end())))
+
+
 def read_relation(text: str) -> Relation:
     """How a phrase uses its length or date: "within", "by", "during" and so on."""
+    if schedule := _SCHEDULE.match(text):
+        return "within" if schedule["minimum"] else "on"
     if _NOTICE.search(text):
         return "at_least_before"  # 'ten days' notice', unlike 'ten days after notice'
     if _MINIMUM.match(text):
