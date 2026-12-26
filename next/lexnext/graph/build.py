@@ -35,6 +35,8 @@ from .any_breach import (
     as_data,
     default_only,
     folded,
+    foreign_terms,
+    limited_terms,
     read_remedies,
     sentences,
 )
@@ -1300,7 +1302,9 @@ class _Builder:
     def elsewhere(self, said: str) -> bool:
         """Whether it speaks of a default under another contract than this one."""
         found = ELSEWHERE.search(said)
-        return found is not None and " ".join(found[1].split()).lower() not in self.f.title.lower()
+        if found:
+            return " ".join(found[1].split()).lower() not in self.f.title.lower()
+        return foreign_terms(said, (0, len(said)))
 
     def failures(self, duty: _Duty) -> list[Range]:
         """Return the passages of a duty that describe somebody's failure."""
@@ -1409,9 +1413,11 @@ class _Builder:
             if len(groups) == 1 and not via:
                 self.fail_defined_duties(remedy, place, groups[0], omitted)
             return
+        broad = GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
         general = (
             not missed_report
-            and bool(GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said))
+            and broad is not None
+            and not limited_terms(said, broad.span())
             and not (
                 breach_refs.EARLIER.search(said)
                 or (SUCH_BREACH.search(said) and len(said) < _SHORT)

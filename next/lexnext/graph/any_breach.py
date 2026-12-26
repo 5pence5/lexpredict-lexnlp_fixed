@@ -70,6 +70,31 @@ _TERMS: Final = re.compile(
 _RELATIVE_ACTOR: Final = re.compile(
     r"(?:(?:the\s+)?(?:other|either|any|each|a)\s+party|it|we|you|they|he|she|I)", re.I
 )
+_ELSEWHERE: Final = re.compile(
+    rf"\b(?:{_PART}|breach(?:es)?|default)\s+(?:of|under|in|contained\s+in)\s+"
+    rf"(?:(?:an?|another|(?:the|any)\s+(?:other|previous|prior|separate))"
+    rf"\s+(?:(?!(?:this|of|under|and|or)\b)[\w-]+\s+){{0,3}}?{_CONTRACT}"
+    rf"|the\s+{_CONTRACT}\s+(?:dated|between|with)"
+    r"|the\s+(?:subcontract|sublease))\b",
+    re.I,
+)
+_LOCAL_CONTRACT: Final = re.compile(rf"\bthis\s+{_CONTRACT}\b", re.I)
+_ADJECTIVE: Final = (
+    rf"(?!(?:{_PART}|the|an?|any|every|some|other|all|each|of|to|under|and|or|its|their|our|your"
+    r"|his|her|that|such|this|own|material|substantial|serious|fundamental|contractual|remaining"
+    r"|respective|applicable)\b)"
+    r"[\w-]+"
+)
+_QUALIFIED: Final = re.compile(
+    r"\b(?:an?|the|any|each|all|every|its|their|our|your|his|her|other|material)\s+"
+    rf"(?:{_ADJECTIVE}\s+){{1,3}}{_PART}\b"
+    rf"|\b{_PART}(?:{_OF_THIS})?\s+"
+    r"(?:relat(?:ed|ing)\s+to|(?:in|with)\s+respect\s+(?:of|to)|regarding|concerning|governing)\b"
+    rf"|\b(?:{_PART}|breach(?:es)?|default)\s+(?:of|under|in)\s+"
+    r"(?:(?!(?:this|of|under|and|or)\b)\w+\s+){0,5}?"
+    r"(?:act|statute|law|legislation|regulation)s?\b",
+    re.I,
+)
 _OF_IT: Final = (
     r"(?:(?:in|of|under|with|to|by|contained\s+in|set\s+(?:forth|out)\s+in|imposed\s+by"
     rf"|pursuant\s+to)\s+)?{_THIS}"
@@ -406,6 +431,22 @@ def agreement_actor(said: str) -> str | None:
     return match["actor"] or match["by"] or match["debtor"]
 
 
+def foreign_terms(text: str, trigger: Range) -> bool:
+    """Leave the duties of another agreement to that agreement."""
+    start, end = trigger
+    other = _ELSEWHERE.search(text, start, end + 120)
+    return bool(
+        other and other.start() < end and not _LOCAL_CONTRACT.search(text, start, other.start())
+    )
+
+
+def limited_terms(text: str, trigger: Range) -> bool:
+    """Keep a subject like 'the payment terms' out of blanket coverage."""
+    start, end = trigger
+    found = _QUALIFIED.search(text, start, end + 120)
+    return bool(found and found.start() < end)
+
+
 def default_only(said: str) -> bool:
     """Identify a default without an independent remedy, even inside a list."""
     lower = said.lower()
@@ -601,6 +642,8 @@ class _Reader:
 
     def coverage(self, place: Range, trigger: Range) -> tuple[Range, ...] | None:
         """Keep the included clauses after any stated exclusions."""
+        if foreign_terms(self.text, trigger):
+            return None
         omitted = breach_refs.nearby(self.facts, place, trigger)
         if omitted is None:
             return None
@@ -621,6 +664,8 @@ class _Reader:
             None,
         )
         if named is None or re.search(r"[;.]\s", tail[: named.start()]):
+            if limited_terms(self.text, trigger):
+                return None
             around = self.text[max(start, trigger[0] - 250) : min(end, trigger[1] + 150)]
             return self.article(trigger[0]) if _ONE_SUBJECT.search(around) else ()
         if re.search(_THIS + r"(?!\s+agreement)", tail[: named.start()], re.I):
