@@ -44,6 +44,7 @@ from .timing import (
     CHECK_CLOCK,
     CLOCK,
     TIME_UNIT,
+    date_choices,
     event_trigger,
     frequency_only,
     read_date,
@@ -117,9 +118,6 @@ _FIRST_DAY: Final = re.compile(
     r"(?:(?:on|at)\s+or\s+after|not\s+(?:before|prior\s+to)|not?\s+(?:earlier|sooner)\s+than)\b",
     re.I,
 )
-_OR_DAY: Final = re.compile(
-    r"(?:\s*+,)?\s++or\s+(?:(?:by|on|before|prior\s+to|no\s+later\s+than)\s+)?", re.I
-)
 _OTHER_DAY: Final = "Check which date applies. The contract gives more than one possibility."
 _EVENT_CHOICE: Final = re.compile(r"\b(?:earlier|later)\s+of\b", re.I)
 _AT_CLOCK: Final = re.compile(rf"(?:\s*+,)?\s++at\s+{CLOCK.pattern}", re.I)
@@ -142,6 +140,11 @@ _INSTALMENTS: Final = re.compile(
     r"(?:on(?:\s+or\s+(?:before|prior\s+to))?|by|not?\s+later\s+than)\s+", re.I
 )
 _LAST_DATE: Final = re.compile(r"(?:\s*,\s*|\s+)and\s+", re.I)
+_NEXT_DATE: Final = re.compile(
+    r"\s*+,?\s*+and\s+(?:(?:again|also|then|subsequently|finally)\s+)?"
+    r"(?=(?:by|on|at|before|prior\s+to|not?\s+later\s+than)\b)",
+    re.I,
+)
 _PERIOD_END: Final = re.compile(
     r"\b(?:(?:on|at)\s+or\s+(?:before|prior\s+to|by|after)"
     r"|not?\s+(?:later|earlier|sooner)\s+than|not\s+before|(?:not\s+)?prior\s+to"
@@ -365,11 +368,9 @@ class _Reader:
         self.unclear_days = {
             (f.start, f.end): _DATE_NOTE for f in self.dates.items if f.alternatives
         }
-        # Older extractors can give separate deadlines for "by May 3 or by May 6".
-        for a, b in pairwise(self.dates.items):
-            if a.kind == b.kind == "date" and _OR_DAY.fullmatch(self.text, a.end, b.start):
-                self.unclear_days[a.start, a.end] = _OTHER_DAY
-                self.unclear_days[b.start, b.end] = _OTHER_DAY
+        spots = ((f.start, f.end) for f in self.dates.items if f.kind == "date")
+        for spot in date_choices(self.text, spots):
+            self.unclear_days[spot] = _OTHER_DAY
         self.barred = {p.start for f in self.of("prohibition") for p in f.parts_of("timing")}
         self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -920,6 +921,13 @@ class _Reader:
         if remove:
             made[:] = [d for i, d in enumerate(made) if i not in remove]
 
+    def next_date(self, end: int, ends: dict[int, int]) -> bool:
+        """Whether 'and again by ...' starts another dated timing phrase."""
+        join = _NEXT_DATE.match(self.text, end)
+        if not join or not (stop := ends.get(join.end())):
+            return False
+        return any(self.dates.inside((join.end(), stop)))
+
     def instalments(self, ends: dict[int, int], made: list[Deadline]) -> None:
         """Keep each date in 'by 1 May, 1 June and 1 July 2027' under the same cue."""
         if len(self.dates.items) < 2 or not self.dates.ordered:
@@ -938,10 +946,12 @@ class _Reader:
                 continue
             if any((item.start, item.end) in self.unclear_days for item in items):
                 continue
-            if not _LAST_DATE.fullmatch(self.text, items[-2].end, items[-1].start) or any(
-                self.text[left.end : right.start].strip() != ","
-                for left, right in pairwise(items[:-1])
-            ):
+            comma_list = items
+            if _LAST_DATE.fullmatch(self.text, items[-2].end, items[-1].start):
+                comma_list = items[:-1]
+            elif not self.next_date(end, ends):
+                continue
+            if any(self.text[a.end : b.start].strip() != "," for a, b in pairwise(comma_list)):
                 continue  # alternatives, date ranges or other words between the dates
             dates = _listed_dates(items)
             if not dates:
@@ -1084,19 +1094,27 @@ class _Reader:
         """Read an absolute deadline or event, taking the clock and date together."""
         start, end = found.start, found.end
         stop = ends.get(start, end)
-        # The date reader can stop at 'by 5:00 p.m.' or mistake that full stop for
-        # an abbreviation alone. Use the duty's timing span to resolve the boundary.
+        # The date reader can stop at 'by 5:00 p.m.' or run into the next
+        # obligation or instalment. Use the timing span to resolve the boundary.
         if (
             stop > end
             and _CLOCK_CONTINUES.match(self.text, end, stop)
             and CLOCK.search(self.text, start, stop)
         ) or (
-            stop < end and _CLOCK_STOP.search(self.text, start, stop) and homes.starts_near(stop)
+            stop < end
+            and (
+                (_CLOCK_STOP.search(self.text, start, stop) and homes.starts_near(stop))
+                or self.next_date(stop, ends)
+            )
         ):
             end = stop
         trigger = next(iter(self.parts(found, "trigger")), None)
+        if trigger and trigger[1] > end:
+            trigger = (trigger[0], end) if trigger[0] < end else None
 
-        if getattr(found.value, "event", None) == "choice" or _EVENT_CHOICE.search(found.text):
+        if getattr(found.value, "event", None) == "choice" or _EVENT_CHOICE.search(
+            self.text, start, end
+        ):
             return end, None, trigger, _OTHER_DAY
 
         def names_day(at: int) -> bool:
@@ -1130,10 +1148,7 @@ class _Reader:
             return end, None, trigger, warning
         if day and place and names_day(start + place[0]):
             return end, day, None, None
-        if trigger and trigger[0] < end:
-            a, b = trigger
-            return end, None, (a, min(b, end)), None
-        return end, None, None, None
+        return end, None, trigger, None
 
     def named_days(self, terms: tuple[Term, ...]) -> dict[str, Deadline]:
         """Match a day to its name, excluding dates in events or alternative dates."""
