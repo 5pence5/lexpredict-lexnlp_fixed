@@ -25,9 +25,10 @@ def test_render_only_as_far_as_the_budget(source):
     assert [item["number"] for item in rest["items"]] == [11]
 
 
-def test_display_only_the_requested_facts(tmp_path, monkeypatch):
-    words = "\n".join(f"{i}. Pay £{i + 100} in full." for i in range(20))
-    (tmp_path / "fees.txt").write_text(words, encoding="utf-8")
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_display_only_the_requested_facts(tmp_path, monkeypatch, newline):
+    words = newline.join(f"{i}. Pay £{i + 100} in full." for i in range(20))
+    (tmp_path / "fees.txt").write_bytes(words.encode("utf-8"))
     tools = Toolbox(Folders([tmp_path]), locale="en")
     calls = []
     original = Toolbox._fact
