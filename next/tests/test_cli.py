@@ -143,6 +143,7 @@ def test_a_document_cannot_steer_the_terminal(cli, tmp_path):
 
 def test_wrong_arguments(cli, tmp_path):
     (tmp_path / "a.txt").write_text(ENGLISH)
+    assert cli("a.txt", "--workers", "0")[0] == 2
     assert cli("a.txt", "-k", "rfe")[0] == 2
     assert "did you mean ref" in cli("a.txt", "-k", "rfe")[2]
     assert cli("a.txt", "-l", "not a locale")[0] == 2

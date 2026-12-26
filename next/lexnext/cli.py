@@ -319,6 +319,8 @@ def _run(args: argparse.Namespace, out: TextIO) -> int:
     writer = _Writer(args.format, out, several=several)
     output = Path(args.output) if args.output else None
     documents = _documents(args.paths, args.encoding, reporter, output)
+    if args.workers is not None and args.workers < 1:
+        raise ValueError("workers must be at least 1")
     workers = args.workers if several else 1
     if args.models is not None:
         from lexnext.with_models import engine_with_models, models_in  # noqa: PLC0415
