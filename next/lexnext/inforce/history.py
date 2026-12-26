@@ -195,23 +195,22 @@ class History:
 
     def on(self, date: datetime.date | str | None = None) -> Version:
         """Return the wording in force on ``date``, or with every amendment for ``None``."""
-        if isinstance(date, str):
-            date = datetime.date.fromisoformat(date)
+        if date is not None:
+            date = _day(date)
         result = consolidate(self.base, self.pairs, date)
         texts = {f.doc: f.text for f, _ in self.pairs} | {self.base.doc: self.base.text}
         return _Views(self, texts, result).version(date)
 
     def clause(self, label: str) -> tuple[ClauseVersion, ...]:
         """Return the wording of one clause over time, one entry for each change."""
-        first = self.dates[0] - datetime.timedelta(days=1) if self.dates else None
         out: list[ClauseVersion] = []
-        for date in (first, *self.dates):
+        for date in (None, *self.dates):
             version = self.on(date) if date else _original(self)
             text = version.clause(label)
             doubts = version.doubts(label)
             if out and out[-1].text == text and len(out[-1].doubts) == len(doubts):
                 continue
-            since = date.isoformat() if date and date != first else None
+            since = date.isoformat() if date else None
             place = version._exact(label)
             made = tuple(
                 c
@@ -395,13 +394,16 @@ def read_history(
     base = reader(opened, name)
     taken = {base.doc}
     pairs: list[tuple[Facts, Amendment]] = []
-    given = {k: _day(v) for k, v in (dates or {}).items()}
+    given = {k: _day(v).isoformat() for k, v in (dates or {}).items()}
     names: list[str] = []
     for n, source in enumerate(amendments, 1):
         opened, name, marks = _open(source, f"amendment {n}")
         facts = reader(opened, name)
         if facts.doc in taken:
-            facts = dataclasses.replace(facts, doc=f"{facts.doc} ({n})")
+            suffix = n
+            while f"{facts.doc} ({suffix})" in taken:
+                suffix += 1
+            facts = dataclasses.replace(facts, doc=f"{facts.doc} ({suffix})")
         taken.add(facts.doc)
         names.append(facts.doc)
         parts = read_amendments(facts.text, marks)
@@ -420,10 +422,10 @@ def read_history(
     return History(base, tuple(pairs), tuple(warnings))
 
 
-def _day(value: datetime.date | str) -> str:
-    return (
-        value if isinstance(value, datetime.date) else datetime.date.fromisoformat(value)
-    ).isoformat()
+def _day(value: datetime.date | str) -> datetime.date:
+    if isinstance(value, datetime.datetime):
+        return value.date()
+    return value if isinstance(value, datetime.date) else datetime.date.fromisoformat(value)
 
 
 _NUMBERS = {

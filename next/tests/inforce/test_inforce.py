@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 import pytest
 
+from lexnext.core.document import Document
 from lexnext.inforce import (
     History,
     Version,
@@ -212,6 +213,23 @@ def test_a_missing_amendment_is_noticed() -> None:
     assert not read_history(CONTRACT, [FIRST, SECOND]).warnings
 
 
+def test_an_amendment_can_start_on_the_first_representable_day() -> None:
+    dates = {"amendment 1": datetime.date.min, "amendment 2": datetime.date.max}
+    history = read_history(CONTRACT, [FIRST, SECOND], dates=dates)
+    assert [v.since for v in history.clause("2.1")] == [None, "0001-01-01", "9999-12-31"]
+
+
+def test_a_datetime_gives_its_calendar_day() -> None:
+    zone = datetime.timezone(datetime.timedelta(hours=5))
+    when = datetime.datetime(2025, 1, 2, 0, 15, tzinfo=zone)
+    history = read_history(CONTRACT, [FIRST], dates={"amendment 1": when})
+    assert history.dates == (datetime.date(2025, 1, 2),)
+    assert not history.on("2025-01-01").changes
+    version = history.on(when)
+    assert version.to_dict()["date"] == "2025-01-02"
+    assert version.changes[0].effective == "2025-01-02"
+
+
 def test_a_change_waits_for_both_its_own_day_and_the_amendment() -> None:
     delayed = FIRST.replace("in its place.", "in its place effective 1 January 2025.")
     history = read_history(CONTRACT, [delayed])
@@ -278,6 +296,16 @@ def test_a_change_to_another_document_is_kept_apart() -> None:
     version = read_history(CONTRACT, [text]).on()
     assert [p.clause for p in version.other_documents] == ["2"]
     assert all("Security" not in p.instruction.text for p in version.unclear)
+
+
+def test_an_id_with_a_suffix_is_still_a_distinct_source() -> None:
+    contract = Document(CONTRACT, source_id="changes (2)")
+    amendments = [Document(text, source_id="changes") for text in (FIRST, SECOND)]
+    history = read_history(contract, amendments, dates={"changes (3)": "2025-01-01"})
+    assert "$54" in history.on("2024-12-31").text
+    version = history.on("2025-01-01")
+    assert "$57" in version.text
+    check(version, {"changes (2)": CONTRACT, "changes": FIRST, "changes (3)": SECOND})
 
 
 # ------------------------------------------------------------------------- output
