@@ -88,7 +88,7 @@
  },
  "uk-special-adviser-contract": {
   "clauses.linear": "35 61d0c388c7d3",
-  "deadlines.time": "83 2b3397da45a7",
+  "deadlines.time": "83 53f137d38cfc",
   "keyfacts.rules": "3 4a1c9d23f804",
   "obligations.rules": "64 40fac86719ef",
   "parties.contract": "91 2ce5dfad31bc",
@@ -98,7 +98,7 @@
  },
  "uk-training-course-terms": {
   "clauses.linear": "56 541d090b5610",
-  "deadlines.time": "16 0062096606db",
+  "deadlines.time": "16 2d940ad6e9eb",
   "keyfacts.rules": "4 217399a411cf",
   "money.en": "4 492356cf2dd5",
   "obligations.rules": "55 35fb2af4c632",
