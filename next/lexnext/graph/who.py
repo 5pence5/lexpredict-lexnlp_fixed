@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final
 
-from .facts import Facts, Range
+from .facts import Facts, Party, Range
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -60,12 +60,52 @@ class Who:
 UNKNOWN: Final = Who()
 _AMBIGUOUS: Final = Who(rule="ambiguous")
 _ARTICLE: Final = re.compile(r"the(?:\s+|$)", re.I)
+_ALTERNATIVE: Final = re.compile(r"[,/&]|\b(?:and|or)\b", re.I)
+_OPEN: Final = re.compile(
+    r"""(?:(?P<speaker>\b(?:you|us|we))\s+)?\(\s*["'\u201c\u2018]?(?:the\s+)?$""", re.I
+)
+_PRONOUN_TAIL: Final = re.compile(
+    r"""["'\u201d\u2019]?\s*(?:[,/]|\bor\b)\s*([^()\n]{1,50})\)""", re.I
+)
+_END_OF_INTRO: Final = re.compile(r"[.;!?]\s|\n\s*\n|\b(?:agrees?|shall|must|will|may)\b", re.I)
 
 
 def _bare(name: str) -> str:
     name = " ".join(name.split())
     article = _ARTICLE.match(name)
     return name[article.end() :] if article else name
+
+
+def _pronouns(party: Party, text: str) -> list[str]:
+    """Read “we/us/our” or “(Provider, us or we)” only where the party is introduced."""
+    groups = [a for a in party.aliases if _ALTERNATIVE.search(a)]
+    labels = {_bare(n).casefold() for n in (party.name, *party.aliases)}
+    for start, end in (party.range, *party.mentions):
+        if not party.start <= start <= party.end + 500:
+            continue
+        opening = _OPEN.search(text, max(0, start - 20), start)
+        if not opening:
+            continue
+        # A parenthetical choice of two people, "(Pike or you)", does not
+        # give Pike a second name. "you (Customer or you)" does.
+        label = _bare(text[start:end]).casefold()
+        if label == _bare(party.name).casefold() and not opening["speaker"]:
+            continue
+        tail = _PRONOUN_TAIL.match(text, end)
+        if tail and label in labels and not _END_OF_INTRO.search(text, party.end, start):
+            groups.append(f"{opening['speaker'] or ''}/{tail[1]}")
+    out: set[str] = set()
+    for group in groups:
+        words = {
+            w.strip(" \"'\u2018\u2019\u201c\u201d").casefold() for w in _ALTERNATIVE.split(group)
+        }
+        words.discard("")
+        # Mixed groups like “you or us” are alternatives, not names of one person.
+        if words <= {"we", "us", "our", "ours"}:
+            out.update(words & {"we", "us"})
+        elif words <= {"you", "your", "yours"} and "you" in words:
+            out.add("you")
+    return sorted(out)
 
 
 class Parties:
@@ -77,7 +117,7 @@ class Parties:
         names: dict[str, set[str]] = {}
         as_given: set[str] = set()
         for party in facts.parties:
-            for name in (party.name, *party.aliases):
+            for name in (party.name, *party.aliases, *_pronouns(party, facts.text)):
                 if bare := _bare(name):
                     as_given.add(bare)
                     names.setdefault(bare.casefold(), set()).add(party.id)
@@ -103,6 +143,8 @@ class Parties:
             for match in re.finditer(rf"(?<!\w)(?:{pattern})(?!\w)", self._text, re.I):
                 said = " ".join(match[0].split())
                 key = said.casefold()
+                if said == "US" and said not in as_given:
+                    continue  # "US law" is about a country.
                 if key in names and (said[0].isupper() or said in as_given):
                     found.setdefault(match.span(), self._names.get(key))
         self._mentions = sorted((s, e, p) for (s, e), p in found.items())
@@ -181,6 +223,11 @@ class Parties:
             return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
         if _OTHER.search(text):
             return self.other_than(before)
+        if re.fullmatch(r"\s*(?:we\s+both|both\s+of\s+us)\s*", text, re.I):
+            speaker, reader = self.lookup("we"), self.lookup("you")
+            if speaker and reader and speaker != reader:
+                return Who((speaker, reader), "both", 0.85)
+            return UNKNOWN
         mentions = self._inside(*where)
         named = tuple(dict.fromkeys(p for _, _, p in mentions if p is not None))
         if named:

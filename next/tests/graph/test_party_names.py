@@ -123,3 +123,97 @@ def test_an_article_does_not_turn_a_partys_property_or_staff_into_the_party(acto
         norms=(norm(text, "stay", f"{actor} must stay here", bearer=actor),),
     )
     assert not build_graph(facts).out("stay", "bound")
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("we/us/our", "you/your"),
+        ("We / Us / Our", "You / Your"),
+        ("we, us and our", "you or your"),
+    ],
+)
+def test_pronouns_listed_together_as_a_party_alias(first, second):
+    text = (
+        f"Between Pike ({first}) and Orla ({second}). "
+        "We shall inspect the work. Then you shall pay us. Your team shall assist."
+    )
+    facts = Facts(
+        doc="deal",
+        text=text,
+        parties=(party(text, "p", "Pike", first), party(text, "o", "Orla", second)),
+        norms=(
+            norm(text, "see", "We shall inspect the work", bearer="We"),
+            norm(text, "pay", "you shall pay us", bearer="you", counterparties=("us",)),
+            norm(text, "help", "Your team shall assist", bearer="Your team"),
+        ),
+    )
+    graph = build_graph(facts)
+    assert {(e.source, e.target) for e in graph.edges("bound")} == {("see", "p"), ("pay", "o")}
+    assert [e.target for e in graph.out("pay", "owed_to")] == ["p"]
+    assert [m.duty for m in ask(graph, "What must Orla do?").matches] == ["pay"]
+
+
+def test_a_role_and_its_pronouns_in_the_same_introduction():
+    text = (
+        "This agreement is between you (Customer or you) and Pike Limited of Bristol "
+        "(Provider, us or we). You shall pay us. We must provide support."
+    )
+    facts = Facts(
+        doc="deal",
+        text=text,
+        parties=(
+            party(text, "c", "Customer"),
+            replace(party(text, "p", "Pike Limited", "Provider"), mentions=(at(text, "Provider"),)),
+        ),
+        norms=(
+            norm(text, "pay", "You shall pay us", bearer="You", counterparties=("us",)),
+            norm(text, "help", "We must provide support", bearer="We"),
+        ),
+    )
+    graph = build_graph(facts)
+    assert {(e.source, e.target) for e in graph.edges("bound")} == {("pay", "c"), ("help", "p")}
+    assert [e.target for e in graph.out("pay", "owed_to")] == ["p"]
+
+
+@pytest.mark.parametrize("alias", ["We/you", "us/Acme", "Provider/Supplier", "you and us"])
+def test_mixed_names_are_not_pronoun_declarations(alias):
+    text = f"Pike ({alias}). We must agree. You must agree. The Supplier must agree."
+    facts = Facts(doc="deal", text=text, parties=(party(text, "p", "Pike", alias),))
+    for phrase in ("We must", "You must", "The Supplier"):
+        assert not Parties(facts).resolve(at(text, phrase)).parties
+
+
+@pytest.mark.parametrize("lead", ["Pike supplies a dinner. ", ""])
+def test_a_choice_is_not_a_party_declaration(lead):
+    text = f"{lead}Either recipient (Pike or you) may attend. You must pay."
+    again = text.index("Pike or")
+    pike = replace(party(text, "p", "Pike"), mentions=((again, again + 4),))
+    facts = Facts(doc="deal", text=text, parties=(pike,))
+    assert not Parties(facts).resolve(at(text, "You must")).parties
+
+
+def test_disputed_pronouns_stay_unknown():
+    text = "Pike (we/us) and Orla (we, us and our) agree. We must pay."
+    facts = Facts(
+        doc="deal",
+        text=text,
+        parties=(party(text, "p", "Pike", "we/us"), party(text, "o", "Orla", "we, us and our")),
+    )
+    assert not Parties(facts).resolve(at(text, "We must")).parties
+
+
+def test_we_both_names_the_two_sides_and_ignores_other_people():
+    text = "Pike (we/us) and Orla (you/your) engage Halden. We both agree to apply US law."
+    facts = Facts(
+        doc="deal",
+        text=text,
+        parties=(
+            party(text, "p", "Pike", "we/us"),
+            party(text, "o", "Orla", "you/your"),
+            party(text, "h", "Halden"),
+        ),
+    )
+    people = Parties(facts)
+    assert people.resolve(at(text, "We both")).parties == ("p", "o")
+    assert not people.resolve(at(text, "US law")).parties
