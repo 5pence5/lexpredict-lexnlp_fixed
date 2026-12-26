@@ -31,6 +31,7 @@ from .expr import (
     normal_name,
     quantity_from_dict,
     quantity_to_dict,
+    shifted,
     to_dict,
 )
 from .read import Mention
@@ -235,6 +236,23 @@ def _schedule_from_json(data: dict[str, Any]) -> PaymentSchedule:
     return PaymentSchedule(payments, total, tuple(data["issues"]))
 
 
+def _shift_term(term: MoneyTerm, by: int) -> MoneyTerm:
+    return replace(term, formula=shifted(term.formula, by))
+
+
+def _shift_schedule(schedule: PaymentSchedule, by: int) -> PaymentSchedule:
+    payments = tuple(
+        replace(
+            p,
+            start=p.start + by,
+            end=p.end + by,
+            amount=shifted(p.amount, by) if p.amount is not None else None,
+        )
+        for p in schedule.payments
+    )
+    return replace(schedule, payments=payments)
+
+
 def register(registry: Registry) -> None:
     """Add the extractor and its value types."""
     _register(registry, MoneyExtractor())
@@ -252,8 +270,16 @@ def register_with_model(registry: Registry, folder: str | Path | None = None) ->
 def _register(registry: Registry, extractor: Extractor) -> None:
     registry.add(extractor)
     registry.add_value_type(
-        ValueType("payment.term_value", MoneyTerm, _term_to_json, _term_from_json)
+        ValueType(
+            "payment.term_value", MoneyTerm, _term_to_json, _term_from_json, shift=_shift_term
+        )
     )
     registry.add_value_type(
-        ValueType("payment.schedule_value", PaymentSchedule, _schedule_to_json, _schedule_from_json)
+        ValueType(
+            "payment.schedule_value",
+            PaymentSchedule,
+            _schedule_to_json,
+            _schedule_from_json,
+            shift=_shift_schedule,
+        )
     )
