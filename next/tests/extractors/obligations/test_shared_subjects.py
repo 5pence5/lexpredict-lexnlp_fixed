@@ -66,6 +66,60 @@ def test_a_payee_or_a_person_in_a_condition_is_not_a_joint_actor(later: str) -> 
     assert last.action.text == "sign"
 
 
+@pytest.mark.parametrize("actors", ["Pike and Orla", "the Seller and the Buyer"])
+@pytest.mark.parametrize(
+    "words",
+    [
+        "inspect goods which {} may supply",
+        "return goods for which {} must sign",
+        "decide whether {} must pay",
+        "verify whether or not {} may inspect",
+    ],
+)
+def test_an_embedded_subject_does_not_grant_the_last_member_a_right(
+    words: str, actors: str
+) -> None:
+    action = words.format(actors)
+    (main,) = extract(f"The Agent must {action}.").norms
+    assert main.action.text == action
+    assert not main.counterparties
+    inspect, _ = extract(f"The Agent must:\n(a) {action}; and\n(b) report defects.").norms
+    assert inspect.action.text == action
+    assert not inspect.counterparties
+
+
+def test_a_notice_recipient_can_precede_an_embedded_pair() -> None:
+    action = "notify the Seller whether Pike and Orla may inspect"
+    (main,) = extract(f"The Agent must {action}.").norms
+    assert main.action.text == action
+    assert [p.text for p in main.counterparties] == ["the Seller"]
+
+
+@pytest.mark.parametrize("cue", ["if", "unless", "only when", "until"])
+def test_both_people_are_part_of_a_condition(cue: str) -> None:
+    qualifier = f"{cue} Pike and Orla can agree"
+    (main,) = extract(f"The Buyer shall pay {qualifier}.").norms
+    assert main.action.text == "pay"
+    assert [p.text for p in main.conditions + main.exceptions + main.timing] == [qualifier]
+
+
+@pytest.mark.parametrize(
+    "first",
+    [
+        "pay the Agent",
+        "serve as the Agent",
+        "inspect goods if the Agent pays",
+        "inspect goods which the Agent supplied",
+        "collect parcels where the Agent works",
+    ],
+)
+def test_a_complete_clause_before_the_join_preserves_the_second_duty(first: str) -> None:
+    _, sign = extract(f"The Buyer shall {first} and the Seller must sign.").norms
+    assert sign.bearer
+    assert sign.bearer.text == "the Seller"
+    assert sign.action.text == "sign"
+
+
 @pytest.mark.parametrize("selection", ["election", "appointment"])
 def test_the_office_sought_is_distinct_from_a_notice_recipient(selection: str) -> None:
     text = (
