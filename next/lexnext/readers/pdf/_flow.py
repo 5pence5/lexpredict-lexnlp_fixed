@@ -92,15 +92,38 @@ class Note:
 
 @dataclass(slots=True, eq=False)
 class Flow:
-    """The content of a document in reading order."""
+    """The content of consecutive pages in reading order."""
 
+    first_page: int
+    last_page: int
     items: list[Paragraph | Table]
     notes: list[Note]
     found: list[Found]
 
 
-def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
+def read_flows(regions: Sequence[Sequence[Line | Table]]) -> list[Flow]:
+    """Never infer a sentence, table or clause across missing or reordered pages."""
+    flows: list[Flow] = []
+    run: list[Sequence[Line | Table]] = []
+    last = 0
+    for region in regions:
+        if not region:
+            continue
+        page = region[0].page
+        if run and page != last and page != last + 1:
+            flows.append(_read_flow(run))
+            run = []
+        run.append(region)
+        last = page
+    if run:
+        flows.append(_read_flow(run))
+    return flows
+
+
+def _read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
     """Work out paragraphs, headings, clause numbers and footnotes."""
+    # Joining two tables changes the page number of the first.
+    first, last = regions[0][0].page, regions[-1][0].page
     lines_of_all = [i for region in regions for i in region if isinstance(i, Line)]
     body_size = _body_size(lines_of_all)
     marks = {w.text.strip("()[]") for line in lines_of_all for w in line.words[1:] if w.raised} | {
@@ -148,7 +171,7 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
     found = decode(hints)
     items = _paragraphs(stream, before, hints, found, contents)
     _find_titles(items, body_size)
-    return Flow(items, notes, found)
+    return Flow(first, last, items, notes, found)
 
 
 _COUNTED: Final = re.compile(r"\(?(\d{1,3})[.)]\s")

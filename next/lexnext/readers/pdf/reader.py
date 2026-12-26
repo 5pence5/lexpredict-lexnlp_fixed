@@ -20,7 +20,7 @@ from ._apart import Limits, read_pdf_apart
 from ._build import build
 from ._columns import read_regions
 from ._digital import PageFacts, read_digital
-from ._flow import read_flow
+from ._flow import read_flows
 from ._furniture import take_furniture
 from ._page import Line, Page, Table
 from ._tables import open_tables, ruled_tables, words_in_tables
@@ -84,7 +84,8 @@ def read_pdf(
             can be trusted. ``never`` uses only the text in the file. ``always``
             reads every page from its picture.
         engine: What reads pictures. The default is RapidOCR, if it is installed.
-        pages: Page numbers to read, from 1, each once. The default is all of them.
+        pages: Page numbers to read in the given order, from 1, each once. The
+            default is all of them. A gap in the body is marked with […].
         limits: A file can be made to freeze or crash what reads it. So each file is
             read in a process of its own, which is stopped when it uses too much
             time or memory. With an ``engine`` of your own, the file is first tried
@@ -318,7 +319,7 @@ def assemble(
         Issue("pdf.mixed_lines", f"page {n} may have the words of different lines mixed together")
         for n in _mixed_pages(pages, regions)
     ]
-    flow = read_flow(regions)
+    flows = read_flows(regions)
     left_out = {
         k: sorted({f.page for f in furniture if f.kind == k})
         for k in ("stamp", "line_number", "typed_rule")
@@ -332,4 +333,4 @@ def assemble(
     metadata: dict[str, DocScalar] = {"format": "pdf", "pages": page_count or len(pages)}
     for page in pages:
         metadata[f"page.{page.number}.source"] = page.source
-    return build(pages, flow, furniture, notes, source_id=source_id, metadata=metadata)
+    return build(pages, flows, furniture, notes, source_id=source_id, metadata=metadata)

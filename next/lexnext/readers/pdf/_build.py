@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from itertools import zip_longest
+from itertools import chain, zip_longest
 from typing import Final
 
 from lexnext.core.document import Annotation, Block, DocScalar, Document, Label, Origin
@@ -223,7 +223,7 @@ def _wraps(word: Word, after: Word) -> bool:
 
 def build(
     pages: Sequence[Page],
-    flow: Flow,
+    flows: Sequence[Flow],
     furniture: Sequence[Furniture],
     issues: Sequence[Issue],
     *,
@@ -231,37 +231,64 @@ def build(
     metadata: dict[str, DocScalar],
 ) -> Document:
     """Return the finished document."""
-    vocabulary, hyphenates = _vocabulary(flow)
+    vocabulary, hyphenates = _vocabulary(flows)
     out = _Writer({p.number: p for p in pages}, vocabulary, hyphenates)
-    _write_body(out, flow)
-    while out.stack:
-        out.close()
-    notes: dict[tuple[int, str], str] = {}
-    for note in flow.notes:
-        block = out.open("footnote", Label(note.mark, note.mark), page=note.page)
-        notes.setdefault((note.page, note.mark), block.id)
-        out.add(note.mark + "\t")
-        out.words([w for line in note.lines for w in line.words])
-        out.close()
-        out.add("\n")
-    marks = [_marked(out, flow, notes)]
+    problems = list(issues)
+    margins: dict[int, list[Furniture]] = {}
     for piece in furniture:
         if piece.kind in {"header", "footer", "stamp"}:
-            out.open(piece.kind, page=piece.page)
-            out.words(piece.words)
+            margins.setdefault(piece.page, []).append(piece)
+    marks = []
+    last = None
+    for flow in flows:
+        if not flow.items and not flow.notes:
+            continue
+        if last is not None:
+            problems.append(_gap(out, last, flow.first_page))
+        first = len(out.origins)
+        _write_body(out, flow)
+        while out.stack:
             out.close()
-            out.add("\n")
+        marks.extend(_write_notes(out, flow, first))
+        for page in range(flow.first_page, flow.last_page + 1):
+            _write_margins(out, margins.pop(page, ()))
+        last = flow.last_page
+    # A page with no body can still have a stamp or a header.
+    for remaining in margins.values():
+        _write_margins(out, remaining)
     text = "".join(out.parts).rstrip("\n") + ("\n" if out.parts else "")
     out.blocks.sort(key=lambda b: out.order[b.id])
     return Document(
         text,
         source_id,
         blocks=tuple(out.blocks),
-        annotations=(*out.annotations, *marks[0], *_doubts(out.origins)),
+        annotations=(*out.annotations, *marks, *_doubts(out.origins)),
         origins=tuple(out.origins),
-        issues=tuple(issues),
+        issues=tuple(problems),
         metadata=tuple(metadata.items()),
     )
+
+
+def _write_margins(out: _Writer, pieces: Sequence[Furniture]) -> None:
+    for piece in pieces:
+        out.open(piece.kind, page=piece.page)
+        out.words(piece.words)
+        out.close()
+        out.add("\n")
+
+
+def _gap(out: _Writer, before: int, after: int) -> Issue:
+    """Show the break without assigning invented words or coordinates to a page."""
+    out.add("\n")
+    start = out.size
+    out.add("[…]")
+    out.annotations.append(
+        Annotation(
+            "reading.gap", start, out.size, attributes=(("before", before), ("after", after))
+        )
+    )
+    out.add("\n\n")
+    return Issue("pdf.page_gap", f"the text jumps from page {before} to page {after}")
 
 
 def _doubts(origins: Sequence[Origin]) -> list[Annotation]:
@@ -278,11 +305,11 @@ def _doubts(origins: Sequence[Origin]) -> list[Annotation]:
     return found
 
 
-def _vocabulary(flow: Flow) -> tuple[Counter[str], bool]:
+def _vocabulary(flows: Sequence[Flow]) -> tuple[Counter[str], bool]:
     """Collect the words of a document, and find out if it splits words at line ends."""
     words: Counter[str] = Counter()
     ends: list[tuple[str, str]] = []
-    for item in flow.items:
+    for item in chain.from_iterable(flow.items for flow in flows):
         paragraphs: Iterable[list[Line]]
         if isinstance(item, Table):
             paragraphs = [cell for row in item.rows for cell in row]
@@ -494,10 +521,18 @@ def _cell_paragraphs(lines: Sequence[Line]) -> list[list[Line]]:
     return out
 
 
-def _marked(out: _Writer, flow: Flow, notes: dict[tuple[int, str], str]) -> list[Annotation]:
-    """Point from the marks in the text to the footnotes."""
-    if not notes:
+def _write_notes(out: _Writer, flow: Flow, first: int) -> list[Annotation]:
+    """Append this run's footnotes and point to them from their marks."""
+    if not flow.notes:
         return []
+    notes: dict[tuple[int, str], str] = {}
+    for note in flow.notes:
+        block = out.open("footnote", Label(note.mark, note.mark), page=note.page)
+        notes.setdefault((note.page, note.mark), block.id)
+        out.add(note.mark + "\t")
+        out.words([w for line in note.lines for w in line.words])
+        out.close()
+        out.add("\n")
     raised = {
         (w.page, round(box.x0, 2), round(box.y0, 2)): w.text.strip("()[]")
         for item in flow.items
@@ -507,7 +542,8 @@ def _marked(out: _Writer, flow: Flow, notes: dict[tuple[int, str], str]) -> list
         for box in [out.pages[w.page].shown.box(w.x0, w.y0, w.x1, w.y1)]
     }
     found: list[Annotation] = []
-    for origin in out.origins:
+    for i in range(first, len(out.origins)):
+        origin = out.origins[i]
         where = dict(origin.attributes)
         page = where["page"]
         mark = raised.get((page, where["x0"], where["y0"]))  # type: ignore[arg-type]

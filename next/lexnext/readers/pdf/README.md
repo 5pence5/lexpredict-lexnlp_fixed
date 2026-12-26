@@ -19,7 +19,9 @@ for e in result:
 ```
 
 - **Forms.** Filled form fields and typed notes are part of the text.
-- **Running text.** Words come in reading order, also from two columns. A sentence that runs over a page break stays one sentence. Headers, footers, page numbers, line numbers and filing stamps are taken out of it.
+- **Running text.** Words come in reading order, also from two columns. A sentence that runs over consecutive pages stays one sentence. Headers, footers, page numbers, line numbers and filing stamps are taken out of it.
+- **Selected pages.** `read_pdf(file, pages=[1, 2, 5])` reads those pages in that order. Between pages 2 and 5 the reader puts `[…]` on a line of its own, outside all blocks. Its `reading.gap` annotation records the page numbers as `before` and `after`. The same break appears where a page has no readable body or pages are read in reverse order. A break has no word coordinates.
+- **Extraction across gaps.** Pass the whole `Document` to `extract` so each run of consecutive pages is read separately. For example, a deadline on page 5 cannot finish an obligation on page 2. References and definitions across the gap may go unresolved. Passing `doc.text` alone loses this boundary. A literal `[…]` in a contract has no special meaning.
 - **Structure.** Headings, clauses and sub-clauses with their full number (`4.2(b)(ii)`), schedules, contents lists, footnotes and tables.
 - **Positions.** Every word knows its page and its box, in points from the top left of the page as it is shown.
 - **Scans.** Pages without text that can be trusted are read from their picture. Slanted and sideways pages are put straight first. Each word then also has a confidence.
@@ -143,6 +145,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 | `pdf.page_flattened` | The paper was bent, and the lines were made straight before reading |
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
+| `pdf.page_gap` | Two runs of body text came from pages that do not follow one another. Check the pages on either side before relying on the text |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
 | `pdf.mixed_lines` | Many words of a page stand higher or lower than the next word of their line, so the lines may be mixed together. Compare that page with the PDF before you use it |
 | `pdf.unseen_text` | A page has text that a person cannot see, such as white letters on white paper. It is in the result all the same, so look at it before you trust what was found on that page: it may be there to mislead a program. Text behind a picture or a box is not noticed |
