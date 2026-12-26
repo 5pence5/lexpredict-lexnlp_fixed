@@ -894,6 +894,7 @@ _NOT_REQUIRED: Final = re.compile(
 )
 _MAY_DO: Final = re.compile(
     r"^\W*(?:what|which)\s+(?:\w+\s+){0,2}?(?:(?:may|can|could)\b"
+    r"|(?:is|are)\s+(?:permitted|allowed)\s+for\b"
     r"|(?:is|are)\s+(?:\S+\s+){1,6}?(?:allowed|permitted|entitled|free)\b)",
     re.I,
 )
@@ -908,7 +909,7 @@ _OBLIGATIONS: Final = re.compile(
 )
 _PERMISSIONS: Final = re.compile(r"\b(?:rights|permissions)\b", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
-_ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+to\b)", re.I)
+_ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -993,19 +994,22 @@ def ask(
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
         answer = replace(answer, matches=dated or answer.matches)
     direct = [m for m in answer.matches if BY_ITS_WORDS not in m.notes]
-    if not direct and query.party and query.topic and not _MUST_DO.search(question):
-        # The party may be the other side of the duty: "What do we owe the Supplier?"
+    if not direct and query.party and query.topic and _could_receive(query, asked):
+        # The party may be on the other side of the duty: "Does Pike get a rebate?"
         wider = find(graph, replace(query, party=None), confirm=confirm)
-        owed = tuple(
-            m
-            for m in wider.matches
-            if _IS_OWED.search(question)
-            or any(e.target == query.party for e in graph.out(m.duty, "owed_to"))
-        )
+        other = bool(_IS_OWED.search(asked)) and sum(1 for _ in graph.nodes("party")) == 2
+        owed = []
+        for match in wider.matches:
+            recipients = {e.target for e in graph.out(match.duty, "owed_to")}
+            if match.who and (query.party in recipients or (not recipients and other)):
+                owed.append(match)
         name = graph.node(query.party).label
         if owed:
             return replace(
-                wider,
+                answer,
+                reason="",
+                closest=(),
+                look_at=(),
                 matches=tuple(
                     replace(m, notes=(*m.notes, f"This binds {_and(m.who)}, not {name}."))
                     for m in owed
@@ -1015,6 +1019,22 @@ def ask(
             others = _and(sorted({w for m in wider.matches for w in m.who}))
             return replace(answer, reason=f"This was not found for {name}, only for {others}.")
     return answer
+
+
+def _could_receive(query: Query, question: str) -> bool:
+    """Keep the search on Pike when asked for Pike's own duties or rights.
+
+    A time limit alone also selects obligations. The asker can still be on
+    the receiving end in "Does Pike get a rebate within 30 days?".
+    """
+    if query.kinds == ALL_KINDS:
+        return not _MUST_DO.search(question)
+    return (
+        query.within is not None
+        and query.kinds == _MUST
+        and not _MUST_ASK.search(question)
+        and not _OBLIGATIONS.search(question)
+    )
 
 
 def _and(names: Iterable[str]) -> str:
@@ -1138,7 +1158,9 @@ def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, 
             rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s)\b",
             rf"\b({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
             rf"\b({known})(?:['\u2019]s?)?\s+{_OWN}\b",
-            rf"\b{_OWN}\s+of\s+(?:the\s+)?({known})\b",
+            rf"\b(?:{_OWN}\s+(?:of|for)|required\s+of|"
+            rf"(?:permitted|allowed|prohibited|forbidden)\s+for|"
+            rf"be\s+(?:done|kept|bought|\w+(?:ed|en|de|ld|nt|aid))\s+by)\s+(?:the\s+)?({known})\b",
         )
         if (match := re.search(pattern, question, re.I))
     ]
