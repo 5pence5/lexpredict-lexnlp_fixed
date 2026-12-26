@@ -25,6 +25,7 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    requirements,
 )
 from .any_breach import MAY_BREACH, as_data, default_only, folded, read_remedies, sentences
 from .facts import (
@@ -918,6 +919,63 @@ class _Builder:
                 linked[remedy.norm.id] = event.event
         return linked
 
+    def link_required_standards(self) -> set[str]:
+        """Bind 'these requirements' locally before a general topic match takes over."""
+        claims = [
+            (d, cue)
+            for d in self.duties
+            if (cue := requirements.CAUSE.match(self.text, *d.norm.range))
+        ]
+        if not claims:
+            return set()
+        sources = {d.norm.id: d for d in self.duties}
+        index = requirements.Index(self.f, {key: d.who.parties for key, d in sources.items()})
+        for remedy, cue in claims:
+            claim = index.read(cue, remedy.norm.end)
+            if not claim:
+                continue
+            children = sorted(
+                (self.clauses[k] for k in self.children.get(remedy.clause, ()))
+                if remedy.clause
+                else (),
+                key=lambda c: c.start,
+            )
+            lead = claim.timetable(self.text, remedy.norm.end, children)
+            direct = [sources[key] for key in claim.duties]
+            listed = (
+                [
+                    duty
+                    for clause in children
+                    for duty in self.by_clause.get(clause.id, ())
+                    if duty.norm.kind == "obligation"
+                    and duty.timed
+                    and not duty.denied
+                    and requirements.in_item(self.text, clause, duty.norm.action or duty.norm.range)
+                ]
+                if lead
+                else []
+            )
+            if len({p for d in direct + listed for p in d.who.parties}) > 1:
+                lead = None
+            scope = "clause" if lead else "duty"
+            for duty in direct:
+                self.breach(
+                    duty, remedy, scope, "these_requirements", claim.trigger, 0.88, claim.before
+                )
+            if lead:
+                for duty in listed:
+                    self.breach(
+                        duty,
+                        remedy,
+                        scope,
+                        "these_requirements",
+                        claim.trigger,
+                        0.82,
+                        claim.before,
+                        lead,
+                    )
+        return {d.norm.id for d, _ in claims}
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -929,10 +987,11 @@ class _Builder:
                 self.with_word[word].append(duty)
             duty.timed = duty.timed or bool(duty.norm.timing)
             duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
+        standards = self.link_required_standards()
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
-            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+            if duty.norm.id in standards or breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)

@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, breach_topics, duty_terms
+from . import breach_refs, breach_topics, duty_terms, requirements
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -379,12 +379,19 @@ def read_named(
     # The duty indexes can be expensive for long contracts. Only build them
     # once a sentence offers a remedy for a particular failure.
     reader = None
+    standards = requirements.Index(facts, bound)
     out: list[Named] = []
     for start, end in sentences(facts.text) if parts is None else parts:
         if end - start > _TOO_LONG:
             continue
         said = facts.text[start:end]
         taken: list[Range] = []
+        if cue := requirements.CAUSE.match(facts.text, start, end):
+            stop = facts.text.find(";", cue.end(), end)
+            stop = stop if stop >= 0 else end
+            if claim := standards.read(cue, stop):
+                out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
+            taken.append((0, cue.end() - start))
         failures = _Reader.failures(said)
         if failures and default_only(said):
             continue
