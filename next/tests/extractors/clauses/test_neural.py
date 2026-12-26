@@ -158,10 +158,26 @@ def test_a_model_of_another_kind(folder: Path):
         ClauseNetwork(folder)
 
 
-def test_a_type_that_is_missing_from_the_model(folder: Path):
-    describe(folder, KINDS[1:])
+@pytest.mark.parametrize("kinds", [KINDS[1:], [KINDS[0], *KINDS]])
+def test_clause_types_must_occur_exactly_once(folder: Path, kinds: list[str]):
+    describe(folder, kinds)
     with pytest.raises(ModelFileError, match="types"):
         ClauseNetwork(folder)
+
+
+@pytest.mark.parametrize("columns", [1, len(KINDS) + 1])
+def test_the_number_of_scores_must_match_the_clause_types(folder: Path, columns: int):
+    kind = onnx.TensorProto
+    network(
+        folder / "types.onnx",
+        [onnx.helper.make_node("MatMul", ["means", "weight"], ["types"])],
+        ("means", kind.FLOAT, ["texts", len(VOCABULARY)]),
+        ("types", kind.FLOAT, ["texts", columns]),
+        weight=np.ones((len(VOCABULARY), columns), dtype="float32"),
+    )
+    describe(folder, KINDS)
+    with pytest.raises(ModelFileError, match="types"):
+        ClauseNetwork(folder).read([_Text("tenant", ())])
 
 
 def test_confidence_belongs_to_one_model(folder: Path, monkeypatch: pytest.MonkeyPatch):

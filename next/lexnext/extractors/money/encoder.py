@@ -7,7 +7,7 @@ It reads the words around each amount and replaces the opinion of the linear mod
 from __future__ import annotations
 
 from collections.abc import Sequence
-from math import exp
+from math import exp, isfinite
 from pathlib import Path
 from typing import Final, Protocol, final
 
@@ -55,6 +55,8 @@ class PurposeEncoder:
         self.labels: Final = tuple(manifest.labels.get("purpose", ()))
         if manifest.id != MODEL_NAME or not self.labels or _NETWORK not in manifest.files:
             raise ModelFileError(f"{self.model.folder} is not a {MODEL_NAME} model")
+        if len(set(self.labels)) != len(self.labels):
+            raise ModelFileError("The model lists the same purpose twice")
 
     @property
     def version(self) -> str:
@@ -110,9 +112,15 @@ class PurposeEncoder:
 
     def _decide(self, passage: tuple[tuple[int, ...], int, int]) -> tuple[float, ...]:
         ids, begin, end = passage
-        start, amount, everything = self.model.run(_NETWORK, ids=[ids])[-len(_HEADS) :]
+        outputs = self.model.run(_NETWORK, ids=[ids])[-len(_HEADS) :]
+        if len(outputs) != len(_HEADS):
+            raise ModelFileError("The purpose model must score all three views")
+        start, amount, everything = outputs
         views = (start[0][:1], amount[0][begin:end], everything[0])
-        scores = [sum(parts) for parts in zip(*map(_mean, views), strict=True)]
+        means = [_mean(view) for view in views]
+        if any(len(row) != len(self.labels) or not all(map(isfinite, row)) for row in means):
+            raise ModelFileError("Each view must give one finite score per purpose")
+        scores = [sum(parts) for parts in zip(*means, strict=True)]
         top = max(scores)
         powers = [exp(score - top) for score in scores]
         total = sum(powers)
