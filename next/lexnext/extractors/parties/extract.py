@@ -22,7 +22,7 @@ from .introduction import (
     unnamed_label,
 )
 from .legal_forms import name_key, same_name, strip_form
-from .mentions import find_mentions, find_references, short_names
+from .mentions import find_mentions, find_references, short_names, used_short_names
 from .names import has_form
 from .notices import notice_addresses
 from .openings import first_company, read_openings
@@ -264,6 +264,7 @@ def complete(text: str, drafts: list[Draft], *, title: str | None = None) -> Par
             counts[alias.text.lower()] = counts.get(alias.text.lower(), 0) + 1
     shorts = [[a for a in group if counts[a.text.lower()] == 1] for group in shorts]
     mentions = find_mentions(text, drafts, ids, shorts)
+    shorts = used_short_names(text, ids, shorts, mentions)
     defined = {a.text for d in drafts for a in d.aliases}
     references = find_references(text, mentions, ids, defined)
     signatories = read_signatures(text, drafts)

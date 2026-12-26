@@ -112,8 +112,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
                 options.append(core_initials.upper())
     known = {a.text.lower() for a in draft.aliases}
     out: list[Alias] = []
-    for form in dict.fromkeys(options):
-        option = form
+    for option in dict.fromkeys(options):
         low = option.lower()
         if (
             len(option) < 3
@@ -126,34 +125,39 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
             continue
-        hits = []
-        if has_words(text, option.split()):
-            pattern = re.compile(rf"(?<![\w.@/]){_flex(option)}(?![\w@]|\.\w)")
-            hits = [
-                m
-                for m in pattern.finditer(text, draft.end)
-                if not text[max(0, m.start() - 80) : m.start()].rstrip().endswith("http://")
-            ]
-        if not hits:
-            alternatives = [option.title(), option.upper()]
-            for other in alternatives:
-                if not has_words(text, other.split()):
+        for spelling in dict.fromkeys((option, option.title(), option.upper())):
+            if not has_words(text, spelling.split()):
+                continue
+            pattern = re.compile(rf"(?<![\w.@/]){_flex(spelling)}(?![\w@]|\.\w)")
+            for hit in pattern.finditer(text, draft.end):
+                if text[max(0, hit.start() - 80) : hit.start()].rstrip().endswith("http://"):
                     continue
-                hits = list(
-                    re.finditer(rf"(?<![\w.@/]){_flex(other)}(?![\w@]|\.\w)", text[draft.end :])
-                )
-                if hits:
-                    option = other
-                    first = hits[0]
-                    out.append(
-                        Alias(
-                            option, draft.end + first.start(), draft.end + first.end(), False, False
-                        )
-                    )
-                    break
-            continue
-        out.append(Alias(option, hits[0].start(), hits[0].end(), False, False))
+                out.append(Alias(spelling, *hit.span(), is_role=False, stated=False))
+                break
+            else:
+                continue
+            break
     return out
+
+
+def used_short_names(
+    text: str, ids: list[str], candidates: list[list[Alias]], mentions: list[Mention]
+) -> list[list[Alias]]:
+    """Keep the first independent use of each inferred name, outside longer party names."""
+    if not any(candidates):
+        return candidates
+    seen: dict[tuple[str, str], Alias] = {}
+    for mention in mentions:
+        if mention.kind != "short_name" or len(mention.party_ids) != 1:
+            continue
+        name = " ".join(text[mention.start : mention.end].split())
+        key = mention.party_ids[0], name.casefold()
+        if key not in seen:
+            seen[key] = Alias(name, mention.start, mention.end, is_role=False, stated=False)
+    return [
+        [used for alias in group if (used := seen.get((party, alias.text.casefold())))]
+        for party, group in zip(ids, candidates, strict=True)
+    ]
 
 
 _COMMON = frozenset(
@@ -210,8 +214,18 @@ _OFFICE = re.compile(
 _OF_ANOTHER = re.compile(r"\s+(?:of|for)\s+(?:the\s+)?[A-Z]\w*")
 
 
+def _names_a_subject(text: str, title: str) -> bool:
+    """'ALDER TOOLS' may use 'Alder shall' later. 'Alder County' alone is no evidence."""
+    if not has_words(text, title.split()):
+        return False
+    return any(
+        _SUBJECT_VERB.match(text, m.end()) or text[m.end() : m.end() + 2] in {"'s", "’s"}
+        for m in re.finditer(rf"(?<![\w.@/]){_flex(title)}(?![\w@]|\.\w)", text)
+    )
+
+
 def _surfaces(
-    drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
+    text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
 ) -> dict[str, tuple[set[str], MentionKind, bool]]:
     """Collect spellings to look for and which parties use them."""
     surfaces: dict[str, tuple[set[str], MentionKind, bool]] = {}
@@ -258,6 +272,8 @@ def _surfaces(
             add(alias.text, party, "short_name", False)
             if len(alias.text) > 4:
                 add(alias.text.upper(), party, "short_name", False)
+                if alias.text.isupper() and _names_a_subject(text, alias.text.title()):
+                    add(alias.text.title(), party, "short_name", False)
     for form in sorted(with_ending):
         surfaces.setdefault(form, (set(), "short_name", False))
     return surfaces
@@ -267,7 +283,7 @@ def find_mentions(
     text: str, drafts: list[Draft], ids: list[str], extra: list[list[Alias]]
 ) -> list[Mention]:
     """Find every use of a party's name or labels, leaving out other defined terms."""
-    surfaces = _surfaces(drafts, ids, extra)
+    surfaces = _surfaces(text, drafts, ids, extra)
     order = [s for s in sorted(surfaces, key=len, reverse=True) if has_words(text, s.split())]
     if not order:
         return []

@@ -137,3 +137,34 @@ def test_express_nickname_with_a_different_legal_ending() -> None:
         text.index('"Alder"') + 1,
         text.rindex("Alder"),
     ]
+
+
+def test_part_of_another_partys_name_is_not_an_inferred_short_name() -> None:
+    result = extract_parties(SISTERS + "Buyer shall pay Seller.")
+    assert not [a for p in result.parties for a in p.aliases if not a.stated]
+
+
+def test_use_the_first_independent_occurrence_as_evidence() -> None:
+    text = (
+        'This Agreement is between ALDER TOOLS, INC. ("ALDER TOOLS") and Birch LLC ("Buyer"). '
+        "Alder shall issue the invoice. Alder shall also deliver the goods."
+    )
+    result = extract_parties(text)
+    first = result.parties[0]
+    (short,) = [a for a in first.aliases if not a.stated]
+    assert short.text == text[short.start : short.end] == "Alder"
+    assert short.start == text.index("Alder shall")
+    assert [m.start for m in result.mentions_of(first.id) if text[m.start : m.end] == "Alder"] == [
+        short.start,
+        text.rindex("Alder"),
+    ]
+
+
+def test_no_alias_is_inferred_from_the_addressee_of_a_notice() -> None:
+    text = (
+        'This Agreement is between Alder Labs Inc. ("Buyer") and Birch Ltd. ("Seller"). '
+        "Notices must be sent to Alder Labs LLC: 12 Main Street, Omaha, NE 68102"
+    )
+    buyer, _ = extract_parties(text).parties
+    assert buyer.address is None
+    assert [a.text for a in buyer.aliases] == ["Buyer"]
