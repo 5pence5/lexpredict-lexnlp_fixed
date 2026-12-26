@@ -198,8 +198,8 @@ class TriggerReader(TextReader):
         return t
 
     def _modal(self, i: int, b: int) -> Trigger | None:
-        toks, low = self.toks, self._low(i)
-        if low == "may" and toks[i].cap and self._low(i + 1)[:1].isdigit():
+        low = self._low(i)
+        if low == "may" and self.toks[i].cap and self._month_of_may(i):
             return None
         if low in ("will", "can", "must") and self._low(i - 1) in (
             "at",

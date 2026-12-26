@@ -22,6 +22,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
+- In “the fee shall be paid by the Buyer by 7 May”, the bearer is “the Buyer” and the timing is “by 7 May”. “Shall not later than 7 May pay” imposes a duty. “Shall not pay until 7 May” is a ban.
 - A `Consequence` is what follows from a failure when nobody is told to act: "Overdue sums bear interest at 5%."
 - Definitions, facts, predictions and "shall be deemed" clauses are left out on purpose.
 

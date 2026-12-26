@@ -394,9 +394,13 @@ class JudgeReader(TextReader):
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
         for j in range(k + 1, min(b, k + 40)):
             t = self.toks[j]
+            if t.low == "may" and self._month_of_may(j):
+                continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS | lx.RELATIVES | lx.SUBORDINATORS:
                 return None
             if t.low == "by":
+                if (cue := cue_at(self.toks, j, b)) and cue[1] == "timing":
+                    continue
                 e = self.people.full_phrase(j + 1, b)
                 if (
                     e is None

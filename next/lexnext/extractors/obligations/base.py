@@ -89,13 +89,21 @@ class TextReader:
                     return j
         return None
 
+    def _month_of_may(self, i: int) -> bool:
+        """Check both orders of a date, including '7 May' without a year."""
+        return self._low(i) == "may" and (
+            self._low(i + 1)[:1].isdigit() or (self.toks[i].cap and self._low(i - 1).isdigit())
+        )
+
     def _phrase_before_verb(self, k: int, b: int) -> int | None:
         """Find the end of "at its own expense" in "shall at its own expense deliver"."""
         for j in range(k + 2, min(b, k + 16)):
             t = self.toks[j]
+            if t.low == "may" and self._month_of_may(j):
+                continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS:
                 return None
-            if t.text == "," or t.low == "nor":
+            if self._comma(j) or t.low == "nor":
                 return None
             if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
                 return j
@@ -140,28 +148,39 @@ class TextReader:
             return k + 3
         return None
 
+    def _time_before_action(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Pass 'not later than ...' without making the action a prohibition."""
+        end = self._phrase_before_verb(k, b)
+        if end is None:
+            end = next((j for j in range(k + 3, min(b, k + 30)) if self._comma(j)), b)
+        mid.append((k, end))
+        return end + (end < b and self._comma(end))
+
+    def _timed_adverb(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Keep a following event together with 'immediately' or 'promptly'."""
+        end = k + 1
+        if self._low(end) in ("after", "upon", "following") and self._low(k) in (
+            "promptly",
+            "immediately",
+            "forthwith",
+        ):
+            end = self._phrase_before_verb(end, b) or next(
+                (j for j in range(end, min(b, end + 40)) if self._comma(j)), end
+            )
+        mid.append((k, end))
+        return end + (end > k + 1 and end < b and self._comma(end))
+
     def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
         """Pass over adverbs and inserted phrases between a modal and its verb."""
         while k < b:
             t = self.toks[k]
-            if t.label or self._negative_end(k, b):
-                break
             hit = cue_at(self.toks, k, b)
-            if hit and hit[2] == k + 1 and is_adverb(t):
-                mid.append((k, k + 1))
-                k += 1
-                if self._low(k) in ("after", "upon", "following") and hit[0] in (
-                    "promptly",
-                    "immediately",
-                    "forthwith",
-                ):
-                    e = self._phrase_before_verb(k, b) or next(
-                        (j for j in range(k, min(b, k + 40)) if self.toks[j].text == ","), None
-                    )
-                    if e is None:
-                        break
-                    mid[-1] = (k - 1, e)
-                    k = e + (self.toks[e].text == ",")
+            if t.low in ("no", "not") and hit and hit[1] == "timing":
+                k = self._time_before_action(k, b, mid)
+            elif t.label or self._negative_end(k, b):
+                break
+            elif hit and hit[2] == k + 1 and is_adverb(t):
+                k = self._timed_adverb(k, b, mid)
             elif (
                 is_adverb(t)
                 or t.low == "and/or"
@@ -224,6 +243,7 @@ class TextReader:
                     "for",
                     "on",
                     "after",
+                    "before",
                     "prior",
                     "until",
                     "as",
