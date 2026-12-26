@@ -135,6 +135,7 @@ _AFTER_NOUN = (
 _DAY_NAMES = lx.word_set("payment delivery settlement review valuation renewal")
 _REVIEW_BREAK = lx.PREPOSITIONS | lx.CONJ | lx.MODALS
 _REFERENCE = frozenset(("in accordance with", "pursuant to", "as set forth"))
+_AFTER_REFERENCE = lx.word_set("shipment delivery completion signing execution achievement")
 _LIMIT = frozenset((
     *PROMPTS, "within", "as soon as", "no later than", "not later than", "by",
     "by no later than", "by not later than", "on or before", "at least",
@@ -511,7 +512,20 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
 def _about_time(toks: list[Token], j: int, b: int) -> bool:
     """Return whether "upon" is followed by a time, as in "upon 60 days' notice"."""
     near = [t.low for t in toks[j : min(b, j + 7)]]
-    return _time_unit(toks, j, b) is not None or any(
+    unit = _time_unit(toks, j, b)
+    event = j + (j < b and toks[j].low == "the")
+    if (
+        unit is not None
+        and event + 1 < unit
+        and toks[event].low in _AFTER_REFERENCE
+        and toks[event + 1].low == "of"
+        and unit + 1 < b
+        and toks[unit + 1].word
+        and toks[unit + 1].low
+        not in lx.PREPOSITIONS | lx.MODALS | lx.DETERMINERS | {"period", "term"}
+    ):
+        return False  # "upon delivery of the 30-day notice" describes the item
+    return unit is not None or any(
         w in ("expiration", "expiry") and "termination" not in near[:5] for w in near[:2]
     )
 
@@ -609,9 +623,10 @@ def prompt_anchor(toks: list[Token], j: int, b: int, cue: str) -> int | None:
 def _after_reference(toks: list[Token], j: int, k: int, b: int, cue: str) -> bool:
     """Keep 'pursuant to Section 4 by May 1' apart from 'regulations issued after May 1'."""
     on_or = k + 1 < b and toks[k].low == "on" and toks[k + 1].low == "or"
-    if cue not in _LIMIT and not (
-        cue == "calendar" and (toks[k].low in ("by", "no", "not") or on_or)
-    ):
+    dated = cue == "calendar" and (toks[k].low in ("by", "no", "not") or on_or)
+    event = k + 1 + (k + 1 < b and toks[k + 1].low == "the")
+    upon = cue == "upon" and event < b and toks[event].low in _AFTER_REFERENCE
+    if cue not in _LIMIT and not dated and not upon:
         return False
     if cue in ("immediately", "promptly") and k + 1 < b and toks[k + 1].low.endswith("ed"):
         return False  # "the agreement promptly signed by the Buyer"
