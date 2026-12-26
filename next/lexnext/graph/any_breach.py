@@ -70,6 +70,19 @@ _TERMS: Final = re.compile(
 _RELATIVE_ACTOR: Final = re.compile(
     r"(?:(?:the\s+)?(?:other|either|any|each|a)\s+party|it|we|you|they|he|she|I)", re.I
 )
+_SPEAKER: Final = re.compile(
+    r"\b(?P<actor>you|we|your|our)\s+"
+    r"(?:(?:have|had|are|were|in|any|material(?:ly)?|serious(?:ly)?|substantial(?:ly)?"
+    r"|still|also|otherwise)\s+){0,4}"
+    r"(?P<fault>breach(?:ed|ing)?|default(?:ed)?|violat(?:e|ed|ion)|fail(?:ed|ure)?"
+    r"|refus(?:e|ed|al)|(?:have|do|did)\s+not)\b",
+    re.I,
+)
+_BY_SPEAKER: Final = re.compile(
+    r"\b(?P<fault>breach(?:ed)?|default|violation)"
+    rf"(?:\s+of\s+(?:this|the)\s+{_CONTRACT})?\s+by\s+(?P<actor>us|you)\b",
+    re.I,
+)
 _ELSEWHERE: Final = re.compile(
     rf"\b(?:{_PART}|breach(?:es)?|default)\s+(?:of|under|in|contained\s+in)\s+"
     rf"(?:(?:an?|another|(?:the|any)\s+(?:other|previous|prior|separate))"
@@ -431,6 +444,24 @@ def agreement_actor(said: str) -> str | None:
     return match["actor"] or match["by"] or match["debtor"]
 
 
+def speaker(text: str, trigger: Range, parties: Parties) -> tuple[Range, Who] | None:
+    """Keep 'you' or 'we' with the default, even if the other party judges it.
+
+    An unassigned pronoun is still an explicit subject. It cannot be replaced
+    by a nearby name or by every party other than the holder of the right.
+    """
+    start, end = trigger
+    for form in (_SPEAKER, _BY_SPEAKER):
+        for match in form.finditer(text, max(0, start - 70), end + 60):
+            if start < match.end("fault") and match.start("fault") < end:
+                pronoun = match["actor"].lower()
+                name = "you" if pronoun in {"you", "your"} else "we"
+                actor = parties.lookup(name)
+                who = Who((actor,), "named", 0.9) if actor else UNKNOWN
+                return (min(start, match.start()), max(end, match.end())), who
+    return None
+
+
 def foreign_terms(text: str, trigger: Range) -> bool:
     """Leave the duties of another agreement to that agreement."""
     start, end = trigger
@@ -564,9 +595,10 @@ class _Reader:
                     continue
                 # The decision maker in 'if Orla determines that ... was not
                 # performed by Pike' may be closer to the verb than the defaulter.
-                trigger, who = self.terms_actor((start, end), trigger) or (
-                    trigger,
-                    (report and report.breaker) or self.breaker((start, end), trigger),
+                trigger, who = (
+                    self.terms_actor((start, end), trigger)
+                    or speaker(self.text, trigger, self.parties)
+                    or (trigger, (report and report.breaker) or self.breaker((start, end), trigger))
                 )
                 spoken = (who, end, within)
                 near = said[max(0, match.start() - _NEAR) : match.end() + _NEAR]

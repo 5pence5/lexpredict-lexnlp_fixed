@@ -40,6 +40,7 @@ from .any_breach import (
     limited_terms,
     read_remedies,
     sentences,
+    speaker,
 )
 from .facts import (
     Amount,
@@ -1427,6 +1428,30 @@ class _Builder:
             place = event.path[0]
         return place, via, at_fault
 
+    def failure_targets(
+        self,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        omitted: breach_refs.Exclusions,
+        general: re.Match[str] | None,
+    ) -> tuple[dict[_Duty, None], Who]:
+        """Respect an explicit actor before inferring a default by the opposite party."""
+        if general:
+            trigger = place[0] + general.start(), place[0] + general.end()
+            if named := speaker(self.text, trigger, self.parties):
+                _, at_fault = named
+                if not at_fault.parties:
+                    return {}, UNKNOWN
+            if not at_fault.parties and len(remedy.who.parties) == 1:
+                at_fault = self.parties.other_than([remedy.who])
+        targets = self.able_to_fail(remedy, place, at_fault)
+        if omitted.clauses:
+            targets = dict.fromkeys(
+                d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
+            )
+        return targets, at_fault
+
     def link_failure(
         self,
         index: int,
@@ -1470,13 +1495,9 @@ class _Builder:
             return
         if not at_fault.parties and late_payments.unpaid(said):
             at_fault = self.late_payer(remedy)
-        if general and not refs and not at_fault.parties and len(remedy.who.parties) == 1:
-            at_fault = self.parties.other_than([remedy.who])
-        targets = self.able_to_fail(remedy, place, at_fault)
-        if omitted.clauses:
-            targets = dict.fromkeys(
-                d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
-            )
+        targets, at_fault = self.failure_targets(
+            remedy, place, at_fault, omitted, broad if general and not refs else None
+        )
         if (
             not refs
             and not via
