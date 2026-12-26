@@ -7,7 +7,20 @@ from decimal import Decimal, Inexact, Rounded, localcontext
 import pytest
 
 from lexnext import DateValue, DurationValue
-from lexnext.extractors.keyfacts.term import add, last_day
+from lexnext.extractors.keyfacts.term import Lasting, add, last_day, lengths_in
+
+
+def test_local_lengths_include_ties_at_the_start_and_stop_before_the_next_sentence() -> None:
+    lengths = [
+        Lasting(0, 5, None),
+        Lasting(6, 8, DurationValue(Decimal(1), "year")),
+        Lasting(6, 9, DurationValue(Decimal(12), "month")),
+        Lasting(10, 18, None),
+        Lasting(25, 30, None),
+    ]
+    for start in range(31):
+        for end in range(start, 32):
+            assert lengths_in(lengths, start, end) == [x for x in lengths if start <= x.start < end]
 
 
 @pytest.mark.parametrize("unit", ["day", "week", "month", "quarter", "year"])

@@ -11,7 +11,7 @@ from typing import Final, Literal
 
 from lexnext import DurationValue
 
-from .term import Lasting
+from .term import Lasting, lengths_in
 from .values import AssignmentValue, TerminationValue
 
 
@@ -222,7 +222,7 @@ EITHER: Final = re.compile(
 
 def notice_near(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
     """Return the length of notice that stands between two places in the text."""
-    for item in lengths:
+    for item in lengths_in(lengths, low, high):
         if low <= item.start and item.end <= high and isinstance(item.value, DurationValue):
             if item.value.unit in _SHORT:
                 continue

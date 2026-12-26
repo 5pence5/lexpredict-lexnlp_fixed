@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from .term import EndFind, Lasting, Times, read_after, read_end
+from .term import EndFind, Lasting, Times, lengths_in, read_after, read_end
 from .values import EndValue
 
 _NO_END_DATE: Final = re.compile(
@@ -78,8 +78,8 @@ def read_pointed_end(text: str, start: int, end: int, times: Times) -> EndFind |
         return found
     if _OPEN.search(words):
         return EndFind(EndValue("open"), 0)
-    for item in times.lengths:
-        if start <= item.start and item.end <= end and _long(item) and item.value is not None:
+    for item in lengths_in(times.lengths, start, end):
+        if item.end <= end and _long(item) and item.value is not None:
             if re.search(r"\bnotice\b", text[max(start, item.start - 60) : item.end + 60]):
                 continue
             origin = times.starts or times.made

@@ -113,6 +113,9 @@ from .warranty import find_warranty
     "contract.no_challenge",
 )
 _PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
+_TIMED = frozenset(
+    {END, RENEWAL, NOTICE, TERMINATION, NON_COMPETE, AUDIT, REFUSAL, NON_SOLICIT, WARRANTY}
+)
 _OWNERS = frozenset({CONTROL, NO_CHALLENGE})
 _RECITAL = re.compile(r"\s*(?:\(?[A-Z0-9]{1,2}[.)]\s*)?WHEREAS\b", re.IGNORECASE)
 _GOES_ON = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
@@ -169,15 +172,16 @@ class KeyFactsExtractor:
         sentences = context.layer("sentences")
         if LAW in wanted:
             yield from _laws(view.text, sentences)
-        yield from _rules(view.text, sentences, context, wanted)
+        lengths, windows = _lengths(context) if not wanted.isdisjoint(_TIMED) else ([], [])
+        yield from _rules(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint((EXCLUSIVITY, NON_COMPETE, AUDIT)):
-            yield from _dealings(view.text, sentences, context, wanted)
+            yield from _dealings(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_PROMISES):
-            yield from _promises(view.text, sentences, context, wanted)
+            yield from _promises(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_OWNERS):
             yield from _owners(view.text, sentences, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
-            times = _times(view.text, context)
+            times = _times(view.text, context, lengths, windows)
             yield from _term(view.text, sentences, times, wanted, self._pointer())
 
     def _pointer(self) -> Pointer | None:
@@ -214,10 +218,9 @@ class PointedKeyFactsExtractor(KeyFactsExtractor):
 
 
 def _rules(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on transfer, on ending without a reason, and on types of loss."""
-    lengths = _lengths(context) if TERMINATION in wanted else []
     for s in sentences:
         if ASSIGNMENT in wanted and (moved := find_assignment(text, s.start, s.end)):
             yield Candidate(
@@ -249,10 +252,9 @@ def _rules(
 
 
 def _dealings(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on exclusivity, on competing, and on audits."""
-    lengths = [] if wanted.isdisjoint((NON_COMPETE, AUDIT)) else _lengths(context)
     for s in sentences:
         if EXCLUSIVITY in wanted and (only := find_exclusivity(text, s.start, s.end)):
             yield Candidate(
@@ -290,11 +292,9 @@ def _dealings(
 
 
 def _promises(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on insurance, new rights, first refusal, soliciting and warranties."""
-    timed = not wanted.isdisjoint((REFUSAL, NON_SOLICIT, WARRANTY))
-    lengths = _lengths(context) if timed else []
     for s in sentences:
         if INSURANCE in wanted and (cover := find_insurance(text, s.start, s.end)):
             action = Part("action", cover.start, cover.end)
@@ -336,13 +336,18 @@ def _whole(
     return Candidate(kind=kind, start=s.start, end=s.end, value=value, rule_id=rule, parts=parts)
 
 
-def _lengths(context: Context) -> list[Lasting]:
-    return [
-        Lasting(at.start, at.end, d.value)
-        for d in sorted(context.results("duration"), key=lambda e: e.start)
-        if (at := context.to_view(d.span))
-        and (d.value is None or isinstance(d.value, DurationValue))
-    ]
+def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
+    """Translate each duration once, in source order, for all the sentence readers."""
+    lengths: list[Lasting] = []
+    windows: list[Lasting] = []
+    for d in sorted(context.results("duration"), key=lambda e: e.start):
+        if not (at := context.to_view(d.span)):
+            continue
+        if d.value is None or isinstance(d.value, DurationValue):
+            lengths.append(Lasting(at.start, at.end, d.value))
+        elif isinstance(d.value, RangeValue) and isinstance(d.value.low, DurationValue):
+            windows.append(Lasting(at.start, at.end, d.value.low))
+    return lengths, windows
 
 
 def _laws(text: str, sentences: tuple[Span, ...]) -> Iterator[Candidate]:
@@ -498,7 +503,7 @@ def _notice(
     return None
 
 
-def _times(text: str, context: Context) -> Times:
+def _times(text: str, context: Context, lengths: list[Lasting], windows: list[Lasting]) -> Times:
     dates: list[Dated] = []
     made = starts = both = None
     for e in sorted(context.results("date"), key=lambda e: e.start):
@@ -510,16 +515,8 @@ def _times(text: str, context: Context) -> Times:
                     both = both or e.value
             elif e.kind == "date.effective":
                 starts = starts or e.value
-    lengths = _lengths(context)
-    lengths.extend(own_lengths(text))
-    lengths.sort(key=lambda item: item.start)
-    windows = [
-        Lasting(at.start, at.end, e.value.low)
-        for e in context.results("duration")
-        if isinstance(e.value, RangeValue)
-        and isinstance(e.value.low, DurationValue)
-        and (at := context.to_view(e.span))
-    ]
+    if own := own_lengths(text):
+        lengths = sorted([*lengths, *own], key=lambda item: item.start)
     return Times(dates, lengths, made, starts or both, is_loan(text), windows)
 
 

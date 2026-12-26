@@ -38,6 +38,13 @@ class Lasting:
     """``None`` when the number is blank."""
 
 
+def lengths_in(lengths: Sequence[Lasting], start: int, end: int) -> Sequence[Lasting]:
+    """Select lengths starting in [start, end), preserving ties and source order."""
+    low = bisect_left(lengths, start, key=lambda item: item.start)
+    high = bisect_left(lengths, end, lo=low, key=lambda item: item.start)
+    return lengths[low:high]
+
+
 @dataclass(frozen=True, slots=True)
 class Times:
     """All that other extractors know about time in a contract."""
@@ -582,12 +589,8 @@ def _loosely(text: str, words: str, start: int, times: Times) -> EndFind | None:
             said := read_after(text, words, start, (at, at), 0, times)
         ) and said.value.outcome != "event":
             return said
-    for item in times.lengths:
-        if (
-            start <= item.start < start + len(words)
-            and item.value
-            and _ITS_TERM.match(text, item.end)
-        ):
+    for item in lengths_in(times.lengths, start, start + len(words)):
+        if item.value and _ITS_TERM.match(text, item.end):
             return EndFind(EndValue("length", length=item.value), 0, part=(item.start, item.end))
     ends = _AUTOMATIC_END.search(words)
     if ends and _WHEN.search(words) and _MISHAP.search(words) is None:
@@ -703,9 +706,9 @@ def read_after(
         if either and either.end() <= a <= either.end() + 260 and _ONE_OF.search(words, begin, a):
             part = (start + a, start + b)
             return EndFind(EndValue("date", value), strength + 1, doubt, part=part)
-    for item in times.lengths:
+    for item in lengths_in(times.lengths, start + begin, start + stop):
         a, b = item.start - start, item.end - start
-        if not (begin <= a < stop and b <= len(words)):
+        if b > len(words):
             continue
         if _AFTER_NOTICE.match(words, b):
             continue
@@ -964,9 +967,9 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
         words = words[: stop.start()]  # "unless each party ..." says nothing about repetition
     part: tuple[int, int] | None = None
     length: DurationValue | None = None
-    for item in times.lengths:
+    for item in lengths_in(times.lengths, start, start + len(words)):
         a, b = item.start - start, item.end - start
-        if a < 0 or b > len(words) or item.value is None or item.value.unit in _SHORT:
+        if b > len(words) or item.value is None or item.value.unit in _SHORT:
             continue
         before = a < acts.start()
         if before and not re.match(
@@ -1039,13 +1042,14 @@ def read_notice(
     words = text[start:end]
     if _NOTICE.search(words) is None:
         return None
-    for item in (*times.windows, *times.lengths):
-        if item.start < start or item.end > end or item.value is None or item.value.unit in _SHORT:
+    windows = lengths_in(times.windows, start, end)
+    for item in (*windows, *lengths_in(times.lengths, start, end)):
+        if item.end > end or item.value is None or item.value.unit in _SHORT:
             continue
         a, b = item.start - start, item.end - start
         if not _NOTICE_LENGTH.match(words, b):
             continue
-        if item not in times.windows and _OPENS.search(words, max(0, a - 60), a):
+        if item not in windows and _OPENS.search(words, max(0, a - 60), a):
             continue
         back = _COUNTED_BACK.search(words, a, b + 160)
         free = _ANY_TIME.search(words, max(0, a - 160), b + 80)
