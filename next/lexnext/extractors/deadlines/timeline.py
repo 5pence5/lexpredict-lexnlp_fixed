@@ -29,8 +29,9 @@ from .calendars import BusinessCalendar, get_calendar
 from .compute import DueDate, add_months, check_roll, count_from, roll_date, unknown_years
 from .contract import (
     ContractTime,
+    DefinedDate,
+    DefinedPeriod,
     Roll,
-    names_term,
     names_this_date,
     plain_date,
     read_contract_time,
@@ -38,6 +39,7 @@ from .contract import (
 from .dates import DateMention
 from .events import event_type, role_of
 from .gaps import shorten
+from .lookup import Definitions, dates_starting, periods_at
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, scan
 from .term import TermRule, choose_terms, find_terms, term_named
@@ -215,6 +217,8 @@ class _Resolver:
     text: str
     found: TimeScan
     contract: ContractTime
+    named_dates: Definitions[DefinedDate]
+    named_periods: Definitions[DefinedPeriod]
     events: tuple[tuple[str, date], ...]
     calendar: BusinessCalendar | None
     roll: Roll | None
@@ -282,8 +286,8 @@ class _Resolver:
         """Read "the expiration of 60 days following receipt"."""
         lead = _LEAD.match(self.text, start)
         inner_start = lead.end() if lead else start
-        for item in self.found.periods:
-            if inner_start == item.quantity.start and item.quantity.end <= end and item.link:
+        for item in periods_at(self.found.periods, inner_start):
+            if item.quantity.end <= end and item.link:
                 return self._from_period(item, window, depth)
         return None
 
@@ -337,11 +341,10 @@ class _Resolver:
         self, start: int, end: int, _window: tuple[date, date] | None, _depth: int
     ) -> _Days | None:
         """Read a calendar date that is the whole event."""
-        for mention in self.found.dates:
+        for mention in dates_starting(self.found.dates, start, start + 4):
             before, after = self.text[start : mention.start], self.text[mention.end : end]
             if (
-                start <= mention.start <= start + 4
-                and mention.end <= end
+                mention.end <= end
                 and before.strip().lower() in ("", "the")
                 and re.fullmatch(r"\W*", after)
             ):
@@ -356,8 +359,8 @@ class _Resolver:
     ) -> _Days | None:
         """Look up a term that the contract sets to a date."""
         words = " ".join(self.text[start:end].split())
-        dates = [d for d in self.contract.defined_dates if names_term(d.term, words)]
-        periods = [p for p in self.contract.defined_periods if names_term(p.term, words)]
+        dates = self.named_dates.matching(words)
+        periods = self.named_periods.matching(words)
         values = {plain_date(d.date) for d in dates}
         if len(values) + len(periods) > 1:
             return [], "the contract defines the term more than once"
@@ -368,8 +371,9 @@ class _Resolver:
         if (day := plain_date(dates[0].date)) is None:
             return None
         step = f'the contract sets "{dates[0].term}" as {day.isoformat()}'
-        mention = next((m for m in self.found.dates if m.start == dates[0].date_start), None)
-        doubts = _other_reading(mention, self.text) if mention else ()
+        position = dates[0].date_start
+        mentions = dates_starting(self.found.dates, position, position)
+        doubts = _other_reading(mentions[0], self.text) if mentions else ()
         return [_Day(day, (step,), (), doubts)], None
 
     def _this_date(self, words: str) -> _Days | None:
@@ -833,6 +837,8 @@ def timeline(
         text,
         found,
         contract,
+        Definitions(contract.defined_dates),
+        Definitions(contract.defined_periods),
         tuple(given),
         calendar,
         roll,

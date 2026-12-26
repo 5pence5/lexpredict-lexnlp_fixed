@@ -21,9 +21,10 @@ from lexnext import (
 )
 from lexnext import Link as ResultLink
 
-from .contract import ContractTime, names_term, names_this_date, read_contract_time
+from .contract import ContractTime, DefinedDate, names_this_date, read_contract_time
 from .events import EventType, Role, event_type, is_payment_time, role_of
 from .gaps import ShortText, shorten
+from .lookup import Definitions, dates_starting
 from .scan import Limit, Link, Relation, TimeScan, scan
 from .spans import SpanRelation, find_spans
 from .timeline import duration
@@ -206,6 +207,7 @@ class TimeExtractor:
         found = scan(text, day_first=_day_first(context.locale), cues=limits)
         contract = read_contract_time(text, found.dates, found.periods)
         yield from self._facts(text, contract, found)
+        defined = Definitions(contract.defined_dates)
         for item in found.periods:
             if contract.in_roll(item.quantity.start):
                 continue  # "it is due on the first Business Day before that day"
@@ -241,12 +243,12 @@ class TimeExtractor:
                     (quantity.start, quantity.end),
                     item.link,
                     (duration(quantity), low),
-                    _anchors(text, item.link, contract, found),
+                    _anchors(text, item.link, contract, found, defined),
                 )
         if not limits:
             return
         for cue in found.cues:
-            anchors = _anchors(text, cue.link, contract, found)
+            anchors = _anchors(text, cue.link, contract, found, defined)
             yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
         for span in find_spans(text, _reaches(found)):
             yield Candidate(
@@ -397,7 +399,11 @@ def _date_key(start: int) -> str:
 
 
 def _anchors(
-    text: str, link: Link, contract: ContractTime, found: TimeScan
+    text: str,
+    link: Link,
+    contract: ContractTime,
+    found: TimeScan,
+    defined: Definitions[DefinedDate],
 ) -> tuple[ResultLink, ...]:
     """Link a deadline to the calendar date in the contract that it is counted from.
 
@@ -408,9 +414,11 @@ def _anchors(
         return ()
     start, end = link.trigger
     words = " ".join(text[start:end].split())
-    written = [d.start for d in found.dates if start <= d.start and d.end <= end]
-    named = [d.date_start for d in contract.defined_dates if names_term(d.term, words)]
-    rule, starts = ("written-date", written) if written else ("defined-date", named)
+    starts = [d.start for d in dates_starting(found.dates, start, end) if d.end <= end]
+    rule = "written-date"
+    if not starts:
+        starts = [d.date_start for d in defined.matching(words)]
+        rule = "defined-date"
     if not starts and contract.agreement_date and names_this_date(words):
         rule, starts = "agreement-date", [contract.agreement_date.mention.start]
     if len(starts) != 1:
