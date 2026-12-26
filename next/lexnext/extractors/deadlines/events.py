@@ -17,6 +17,39 @@ _CHOICE: Final = re.compile(
     r"(?:\s+to\s+occur)?\s+(?:of|between)\b",
     re.IGNORECASE,
 )
+_OPTIONS: Final = re.compile(r"\b(?:and|or)\b", re.IGNORECASE)
+_LAST: Final = re.compile(r"(?:the\s+)?last\s+(?:to\s+occur\s+)?(?:of|between)\b", re.IGNORECASE)
+_ORDER: Final = (
+    r"which(?:ever)?\s+(?:is|occurs|comes|happens)\s+(?:the\s+)?"
+    r"(?P<order>later|earlier|first|last|sooner|soonest|latest|earliest)\b"
+)
+_TAIL: Final = re.compile(
+    r"(?:,\s*|\s+)(?:(?P<bracket>\()\s*)?" + _ORDER + r"(?(bracket)\s*\))", re.IGNORECASE
+)
+_FINAL_ORDER: Final = re.compile(r"\b" + _ORDER + r"\)?$", re.IGNORECASE)
+
+
+def choice_end(text: str, start: int, end: int, stop: int) -> int:
+    """Keep the words that decide between two events in the event span."""
+    # "after X or Y, whichever comes first" qualifies the event. In
+    # "5 days after X or 10 days after Y, whichever comes first" it does not.
+    if not _OPTIONS.search(text, start, end):
+        return end
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    tail = _TAIL.match(text, end, stop)
+    return tail.end() if tail else end
+
+
+def choice_name(words: str) -> tuple[str, str]:
+    """Keep the order when comparing two ways to name the same event."""
+    match = _FINAL_ORDER.search(words)
+    if match is None:
+        return words, ""
+    order = "last" if match["order"].lower() in ("last", "later", "latest") else "first"
+    return words[: match.start()].rstrip(" ,("), order
+
+
 _REFERENCE: Final = re.compile(
     r"(?:thereafter|hereafter|afterwards?|thereof|thereto|there\s+after|(?:such|that|said)\s+\w+)$",
     re.IGNORECASE,
@@ -57,7 +90,9 @@ _MONTH_DATE: Final = re.compile(
 
 def event_type(text: str) -> EventType:
     """Return what kind of event the words describe."""
-    if _CHOICE.match(text):
+    if _CHOICE.match(text) or (
+        _OPTIONS.search(text) and (_FINAL_ORDER.search(text) or _LAST.match(text))
+    ):
         return "choice"
     if _MONTH_DATE.match(text):
         return "date"
@@ -102,8 +137,13 @@ _ACT: Final = re.compile(
 )
 # "Payment terms: 30 days", "net 30 days"
 _PAYMENT_TERMS: Final = re.compile(r"\b(?:pay(?:ment|ments|able)?|net|invoices?)\b", re.IGNORECASE)
+# "in the previous 30 days" measures a past period. In "deliver the goods
+# 30 days before closing" the article belongs to the thing being delivered.
 _LOOKS_BACK: Final = re.compile(
-    r"(?:\b(?:the|any|each|such|last|previous)\s+(?:\w+\s+){0,2}|\b(?:period|term)\s+of\s+)[\[(]?\s*$",
+    r"(?:\b(?:the|any|each|such|last|previous)\s+"
+    r"(?:(?:immediately|preceding|previous|prior|last|past|most|recent|full|whole|complete|"
+    r"consecutive|trailing|rolling|relevant|applicable|initial|first|final)\s+){0,2}"
+    r"|\b(?:period|term)\s+of\s+)[\[(]?\s*$",
     re.IGNORECASE,
 )
 _PRECEDING: Final = re.compile(
@@ -120,7 +160,7 @@ _STATES: Final = re.compile(r"(?:is|are|was|were|been)\s", re.IGNORECASE)
 _NET: Final = re.compile(r"\bnet\s*$", re.IGNORECASE)
 # "The report is due no later than"
 _PAPERS_DUE: Final = re.compile(
-    r"\b(?:reports?|plans?|statements?|forecasts?|notices?)\s+(?:(?:is|are|will|shall|must)\s*)?$",
+    r"\b(?:reports?|plans?|statements?|forecasts?|notices?|applications?|filings?)\s+(?:(?:is|are|will|shall|must)\s*)?$",
     re.IGNORECASE,
 )
 
@@ -181,6 +221,10 @@ def role_of(text: str, span: tuple[int, int], trigger_end: int, relation: str, l
     ``span`` is the position of the amount or cue.
     """
     start, end = span
+    # A cue can include the act, as in "shall not pay before". Use the same
+    # role for the extracted deadline and the choice of payment roll rule.
+    if relation == "by" and limit in ("exact", "min"):
+        start = end
     before = text[max(0, start - 200) : start]
     after = _NEXT_PART.split(text[end : end + 200])[0]
     near = _LAST_SENTENCE.split(before[-160:])[-1]

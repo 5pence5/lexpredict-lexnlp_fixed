@@ -15,7 +15,7 @@ from typing import Final
 
 from .dates import DateMention
 from .quantities import Quantity
-from .scan import PeriodItem
+from .scan import Link, PeriodItem
 from .trigger import event_at
 
 _CONTRACT: Final = r"(?:agreement|contract|licen[cs]e|lease)"
@@ -37,6 +37,8 @@ class TermRule:
     """Whether the text names the anniversary itself: "until the third anniversary"."""
     day_before: bool = False
     """Whether it ends the day before that: "the day prior to the third anniversary"."""
+    stated: Link | None = None
+    """The words joining a period to both written dates, including any counting rule."""
 
 
 _SUBJECT: Final = re.compile(
@@ -84,7 +86,7 @@ _LASTS: Final = re.compile(
     re.IGNORECASE,
 )
 _UNTIL: Final = re.compile(
-    r"\b(?:until|through|ends?\s+(?:on)?|ending\s+(?:on)?|expir\w+\s+(?:on)?|terminat\w+\s+(?:on)?|conclud\w+\s+(?:on)?|to|till)\s+"
+    r"\b(?:until|through|(?:ends?|ending|expir\w+|terminat\w+|conclud\w+)(?:\s+on)?|to|till)\s+"
     r"(?:and\s+including\s+)?(?:(?:midnight|[\d:]+\s*[ap]\.?m\.?,?)\s+)?(?:on\s+)?(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -185,7 +187,11 @@ def _read(
     quantity = item.quantity if item else None
     if _WHICH_FIRST.search(text, begin, last):
         return None  # "until the earlier of the fifth anniversary and ..."
-    return TermRule(subject.start(), last, name, begins, quantity, ends_on, anniversary, day_before)
+    link = item.link if item else None
+    stated = link if link and link.bounds and link.bounds[1] == ends_on else None
+    return TermRule(
+        subject.start(), last, name, begins, quantity, ends_on, anniversary, day_before, stated
+    )
 
 
 _END_OF: Final = re.compile(

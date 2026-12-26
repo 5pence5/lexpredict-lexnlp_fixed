@@ -21,9 +21,11 @@ from lexnext import (
 )
 from lexnext import Link as ResultLink
 
-from .contract import ContractTime, names_term, names_this_date, read_contract_time
+from .contract import ContractTime, DefinedDate, names_this_date, read_contract_time
 from .events import EventType, Role, event_type, is_payment_time, role_of
 from .gaps import ShortText, shorten
+from .lookup import Definitions, dates_starting
+from .quantities import Quantity
 from .scan import Limit, Link, Relation, TimeScan, scan
 from .spans import SpanRelation, find_spans
 from .timeline import duration
@@ -31,6 +33,7 @@ from .timeline import duration
 # Every result contains one of these.
 _TRIGGERS = frozenset(
     [
+        "second",
         "minute",
         "hour",
         "day",
@@ -114,7 +117,10 @@ class DeadlineRule:
     relation: Relation
     """``after`` or ``before`` the trigger, ``by`` it, or a period of ``notice``."""
     limit: Limit
-    """``max``: no more than the offset. ``min``: at least it. ``prompt``: no number given."""
+    """For dates, ``max`` sets a last day, ``min`` a first day and ``exact`` the day itself.
+    For lengths, ``max`` means at most the offset and ``min`` at least it.
+    ``prompt`` gives no number.
+    """
     offset: DurationValue | None = None
     """``None`` when the text gives no number, or a blank one."""
     offset_min: DurationValue | None = None
@@ -174,7 +180,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.11.0",
+        version="1.14.0",
         kinds=frozenset(
             {
                 "date",
@@ -206,6 +212,7 @@ class TimeExtractor:
         found = scan(text, day_first=_day_first(context.locale), cues=limits)
         contract = read_contract_time(text, found.dates, found.periods)
         yield from self._facts(text, contract, found)
+        defined = Definitions(contract.defined_dates)
         for item in found.periods:
             if contract.in_roll(item.quantity.start):
                 continue  # "it is due on the first Business Day before that day"
@@ -213,7 +220,12 @@ class TimeExtractor:
             value: DurationValue | RangeValue | None = duration(quantity)
             low = duration(quantity, quantity.low) if quantity.low is not None else None
             if low is not None and isinstance(value, DurationValue):
-                value = RangeValue(low, value)
+                value = RangeValue(
+                    low,
+                    value,
+                    low_inclusive=not quantity.lower_open,
+                    high_inclusive=not quantity.upper_open,
+                )
             attributes: dict[str, str | int | bool | None] = {}
             if value is None:
                 attributes["unit"] = quantity.unit  # "[***] days": the number is blank
@@ -227,6 +239,8 @@ class TimeExtractor:
                 attributes["clear_days"] = True
             if quantity.mixed:
                 attributes["mixed_units"] = True  # "1 month and 10 days" has no single count
+            if quantity.unresolved_from is not None:
+                attributes["check_limits"] = True
             yield Candidate(
                 kind="duration",
                 start=quantity.start,
@@ -236,17 +250,19 @@ class TimeExtractor:
                 attributes=attributes,
             )
             if limits and item.link is not None:
+                complete = quantity.unresolved_from is None
                 yield deadline(
                     text,
-                    (quantity.start, quantity.end),
+                    (quantity.limit_start, quantity.end),
                     item.link,
-                    (duration(quantity), low),
-                    _anchors(text, item.link, contract, found),
+                    (duration(quantity), low) if complete else (None, None),
+                    _anchors(text, item.link, contract, found, defined),
+                    quantity=quantity if complete else None,
                 )
         if not limits:
             return
         for cue in found.cues:
-            anchors = _anchors(text, cue.link, contract, found)
+            anchors = _anchors(text, cue.link, contract, found, defined)
             yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
         for span in find_spans(text, _reaches(found)):
             yield Candidate(
@@ -397,7 +413,11 @@ def _date_key(start: int) -> str:
 
 
 def _anchors(
-    text: str, link: Link, contract: ContractTime, found: TimeScan
+    text: str,
+    link: Link,
+    contract: ContractTime,
+    found: TimeScan,
+    defined: Definitions[DefinedDate],
 ) -> tuple[ResultLink, ...]:
     """Link a deadline to the calendar date in the contract that it is counted from.
 
@@ -408,9 +428,13 @@ def _anchors(
         return ()
     start, end = link.trigger
     words = " ".join(text[start:end].split())
-    written = [d.start for d in found.dates if start <= d.start and d.end <= end]
-    named = [d.date_start for d in contract.defined_dates if names_term(d.term, words)]
-    rule, starts = ("written-date", written) if written else ("defined-date", named)
+    if event_type(words) == "choice":
+        return ()  # the one date in "the earlier of Closing and June 30" need not win
+    starts = [d.start for d in dates_starting(found.dates, start, end) if d.end <= end]
+    rule = "written-date"
+    if not starts:
+        starts = [d.date_start for d in defined.matching(words)]
+        rule = "defined-date"
     if not starts and contract.agreement_date and names_this_date(words):
         rule, starts = "agreement-date", [contract.agreement_date.mention.start]
     if len(starts) != 1:
@@ -435,6 +459,8 @@ def deadline(
     link: Link,
     lengths: tuple[DurationValue | None, DurationValue | None],
     anchors: tuple[ResultLink, ...],
+    *,
+    quantity: Quantity | None = None,
 ) -> Candidate:
     """Return a deadline. ``span`` is its amount or cue, ``lengths`` its offset and shorter end."""
     start, end = span
@@ -444,11 +470,27 @@ def deadline(
     outer = (start, end)
     if link.trigger is not None:
         parts.append(Part("trigger", *link.trigger))
-        event = event_type(" ".join(text[slice(*link.trigger)].split()))
+        if link.rule == "alternative-date":
+            event = "choice"
+        elif link.rule in ("by-date", "on-date", "before-date", "not-before-date"):
+            event = "date"
+        else:
+            event = event_type(" ".join(text[slice(*link.trigger)].split()))
         if link.trigger[0] >= start:
             outer = (start, max(end, link.trigger[1]))
+    if link.bounds:
+        last = link.bounds[1]
+        parts.append(Part("end", last.start, last.end))
+        outer = (start, last.end)
     trigger_end = link.trigger[1] if link.trigger else 0
     role = role_of(text, (start, end), trigger_end, link.relation, link.limit)
+    attributes: dict[str, str | int | bool | None] = {}
+    if quantity and quantity.lower_open:
+        attributes["lower_open"] = True
+    if quantity and quantity.upper_open:
+        attributes["upper_open"] = True
+    if quantity and quantity.clear:
+        attributes["clear_days"] = True
     return Candidate(
         kind="period.lookback" if role == "lookback" else "deadline",
         start=outer[0],
@@ -463,6 +505,7 @@ def deadline(
             inclusive=link.inclusive,
         ),
         rule_id=link.rule,
+        attributes=attributes,
         parts=tuple(parts),
         links=anchors,
     )
