@@ -210,13 +210,19 @@ _BRANCH: Final = (
     r"(?:(?:(?:upon|by|on)\s+)?(?:at\s+(?:least|most)|not?\s+(?:later|earlier|more|less)\s+than)"
     r"|within|in|by|upon|on|at|before|after|prior\s+to)\s+"
 )
-_OR: Final = re.compile(r"\bor(?:,?\s+\(?(?:if|where)\b[^,.;)]{1,64}[,)])?\s+", re.I)
-_PREVIOUS: Final = re.compile(rf"{_OR.pattern}(?:{_BRANCH})?(?:the\s+)?$", re.I)
-_EARLIER_TIME: Final = re.compile(
-    r"\b(?:date|deadline|closing|expiry|immediately|promptly)\b|\b(?:up)?on\s+" + _ON_EVENT.pattern,
+_OR: Final = re.compile(
+    r"\bor(?:\s+\((?:[a-z]|[ivx]{2,6}|\d{1,2})\))?"
+    r"(?:,?\s+\(?(?:if|where)\b[^,.;)]{1,64}[,)])?\s+",
     re.I,
 )
-_NEXT: Final = re.compile(r"\s*+,?\s*+\(?\s*+" + _OR.pattern, re.I)
+_OTHER_DATE: Final = re.compile(r"\bif\s+(?:earlier|later)\b", re.I)
+_PREVIOUS: Final = re.compile(rf"{_OR.pattern}(?:{_BRANCH})?(?:the\s+)?$", re.I)
+_EARLIER_TIME: Final = re.compile(
+    r"\b(?:date|deadline|closing|expiry|immediately|promptly)\b"
+    rf"|\b(?:up)?on\s+{_ON_EVENT.pattern}|\bwithin\s+{_NAMED_PERIOD.pattern}",
+    re.I,
+)
+_NEXT: Final = re.compile(r"\s*+[,;]?\s*+\(?\s*+" + _OR.pattern, re.I)
 _NEXT_CUE: Final = re.compile(_BRANCH, re.I)
 _OTHER_PERIOD: Final = re.compile(
     r"(?:(?:such|a|the)\s+)?(?:other|longer|shorter|later|earlier|extended|further)"
@@ -231,7 +237,7 @@ _DAY_LEAD: Final = (
 )
 _DAY_CLOCK: Final = rf"(?:\s+at\s+{CLOCK.pattern}\.?)?"
 _DATE_COMMA: Final = re.compile(rf"{_DAY_CLOCK}\s*,\s*{_DAY_LEAD}", re.I)
-_OR_DAY: Final = re.compile(rf"{_DAY_CLOCK}\s*+,?\s*+{_OR.pattern}{_DAY_LEAD}", re.I)
+_OR_DAY: Final = re.compile(rf"{_DAY_CLOCK}\s*+[,;]?\s*+{_OR.pattern}{_DAY_LEAD}", re.I)
 _BY: Final = re.compile(r"\b(?:on|at)\s+or\s+(?:before|prior\s+to|by)\b", re.I)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
@@ -386,7 +392,7 @@ def date_choices(text: str, dates: Iterable[Range]) -> set[Range]:
     return choices
 
 
-def _another_limit(text: str) -> bool:
+def _another_limit(text: str, join: str) -> bool:
     """Distinguish 'or by Friday' from 'or by bank transfer'."""
     text = _BY.sub("by", text)
     cue = _NEXT_CUE.match(text)
@@ -395,7 +401,9 @@ def _another_limit(text: str) -> bool:
         read_length(body, at=0)
         or _DATE.match(body)
         or _OTHER_PERIOD.match(body)
+        or (_OTHER_DATE.search(join) and _CALENDAR_POINT.match(body))
         or (cue and (_CALENDAR_POINT.match(body) or CLOCK.match(body)))
+        or (cue and cue[0].strip().lower() == "within" and _NAMED_PERIOD.match(body))
         or (cue and cue[0].strip().lower() in ("on", "upon") and _ON_EVENT.match(body))
     )
 
@@ -413,7 +421,9 @@ def competing_time(before: str, words: str, after: str) -> bool:
     pos = 0
     while (comma := _DATE_COMMA.match(after, pos)) and (item := _DATE.match(after, comma.end())):
         pos = item.end()
-    if (following := _NEXT.match(after, pos)) and _another_limit(after[following.end() :]):
+    if (following := _NEXT.match(after, pos)) and _another_limit(
+        after[following.end() :], following[0]
+    ):
         return True
     # '30 days after the earlier of A or B' gives the same offset for both.
     if choice := _CHOICE_TRIGGER.search(words):
@@ -428,7 +438,7 @@ def competing_time(before: str, words: str, after: str) -> bool:
         # '30 days after A or B' can name two dates as the same trigger.
         if anchor is not None and anchor < link.start() and _DATE.match(other):
             continue
-        if _another_limit(other):
+        if _another_limit(other, link[0]):
             return True
     return False
 

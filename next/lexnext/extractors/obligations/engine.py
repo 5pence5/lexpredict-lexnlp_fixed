@@ -742,6 +742,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
     def _without_tail(self, inside: list[Phrase], verb: int, act: int, end: int) -> int:
         """Return where the action stops once conditions and timing after it are cut off."""
         toks, stop = self.toks, end
+        several_times = sum(p.kind == "timing" for p in inside) >= 2
         for p in reversed([p for p in inside if p.kind != "override"]):
             if p.kind == "timing" and p.a > verb and toks[p.a - 1].low == "only":
                 continue  # 'enter only on the day of inspection' needs the restriction
@@ -754,6 +755,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 tail += 1
             if p.a > verb and (tail >= stop or (p.cue in STARTS_TAIL and p.a > act + 1)):
                 stop = p.a
+                if several_times and stop > verb + 1 and toks[stop - 1].label:
+                    stop -= 1  # 'or (b) if no time is specified, within four weeks'
+                    either = stop - 1 - (toks[stop - 1].text in (":", "—", "\u2013", "-"))
+                    if either > verb and toks[either].low == "either":
+                        stop = either
         return stop
 
     def _about(self, s: Subject) -> Span:

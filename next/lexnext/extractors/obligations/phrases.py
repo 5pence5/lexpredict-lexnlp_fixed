@@ -609,18 +609,56 @@ def _after_reference(toks: list[Token], j: int, k: int, b: int, cue: str) -> boo
     )
 
 
+def _closed_end(toks: list[Token], j: int, b: int, cue: str, front: bool) -> int:
+    """Include an event following an otherwise complete time such as 'promptly'."""
+    if j >= b:
+        return j
+    if cue in ("recurrence", "calendar") and toks[j].low in ("from", "of"):
+        return _end(toks, j + 1, b, "after", "timing", front)
+    if cue == "calendar" and toks[j].low == "on" and named_date(toks, j + 1, b):
+        return _end(toks, j + 1, b, "on", "timing", front)
+    if cue in PROMPTS:
+        if start := _giving_notice(toks, j, b):
+            return _end(toks, start, b, "on", "timing", front)
+        if event := prompt_anchor(toks, j, b, cue):
+            return _end(toks, event, b, "after", "timing", front)
+    return j
+
+
+def _listed_time(toks: list[Token], k: int, b: int) -> bool:
+    """Find the next time in 'either — (a) within ten days or (b) by May 1'."""
+    label = k + 1
+    if label < b and toks[label].text in (":", "—", "\u2013", "-"):
+        label += 1
+    if label + 1 >= b or not toks[label].label:
+        return False
+    hit = cue_at(toks, label + 1, b)
+    if hit and hit[0] == "if":
+        return bool(_alternative_period(toks, hit[2], b))
+    return hit is not None and hit[1] == "timing"
+
+
+def _other_date(toks: list[Token], k: int, b: int) -> int:
+    """Keep both events in 'after filing or, if earlier, the date when acceptance occurs'."""
+    j = k + 1
+    if j < b and toks[j].text == ",":
+        j += 1
+    if (
+        j + 5 < b
+        and toks[j].low == "if"
+        and toks[j + 1].low in ("earlier", "later")
+        and toks[j + 2].text == ","
+        and toks[j + 3].low == "the"
+        and toks[j + 4].low == "date"
+        and toks[j + 5].low in ("when", "of", "on")
+    ):
+        return j + 5
+    return 0
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
-        if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
-            return _end(toks, j + 1, b, "after", "timing", front)
-        if cue == "calendar" and j < b and toks[j].low == "on" and named_date(toks, j + 1, b):
-            return _end(toks, j + 1, b, "on", "timing", front)
-        if j < b and cue in PROMPTS:
-            if start := _giving_notice(toks, j, b):
-                return _end(toks, start, b, "on", "timing", front)
-            if event := prompt_anchor(toks, j, b, cue):
-                return _end(toks, event, b, "after", "timing", front)
-        return j
+        return _closed_end(toks, j, b, cue, front)
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")
     finite = False
@@ -642,6 +680,14 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
+        if (
+            (t.low == "either" and (cue in _REFERENCE or cue == "when"))
+            or (kind == "timing" and t.low in ("or", "and"))
+        ) and _listed_time(toks, k, b):
+            return k
+        if kind == "timing" and t.low == "or" and (other_date := _other_date(toks, k, b)):
+            alternative = other_date
+            continue
         if kind == "timing" and k > j and _past_limit(toks, k, b, cue):
             return k  # "extended for up to three years by written agreement"
         if (
@@ -675,7 +721,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             if clause and (through := _extension(toks, k, b, alternative)):
                 alternative = through
                 continue
-            if other and k > j + 1:
+            if other and (k > j + 1 or (cue == "if" and k == j + 1 and other[1] == "timing")):
                 return k
             if (
                 clause

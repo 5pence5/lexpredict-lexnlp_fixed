@@ -27,6 +27,11 @@ def _payment(when):
         "within 10 days after delivery or 30 days after approval",
         "within 10 days after delivery or within 30 days after approval",
         "within 10 days after delivery or, if delayed, within 30 days after delivery",
+        "either (a) within 10 days of delivery or (b) within 30 days of approval",
+        "either (i) within 10 days of delivery; or (ii) if delayed, by June 15, 2027",
+        "either (a) by June 1, 2027; or (b) within 30 days of approval",
+        "either (a) within 10 days of receipt or (b) within the period set by the Buyer",
+        "within 10 days of receipt or, if earlier, the date when the goods arrive",
         "within 30 days (or 60 days if extended) of delivery",
         "within 10 days or such longer period as the Seller may direct",
         "within 10 days after delivery or before the Closing Date",
@@ -57,6 +62,7 @@ def test_a_question_cannot_choose_between_competing_limits(when):
         "the earlier of delivery or cancellation",
         "the later of June 1, 2027 or July 1, 2027",
         "receipt of an invoice dated June 1, 2027 or July 1, 2027",
+        "either (a) delivery or (b) acceptance",
         "payment in cash or by bank transfer",
         "delivery or receipt of an invoice, whichever occurs first",
     ],
@@ -72,6 +78,27 @@ def test_one_offset_can_apply_to_either_trigger(event):
 def test_the_notice_length_applies_to_both_events():
     graph = _payment("at least 30 days before delivery or cancellation")
     assert find(graph, Query(ahead=Length(30, "day"))).matches
+
+
+def test_a_fallback_duration_is_not_an_unconditional_time_limit():
+    graph = _payment(
+        "when requested either (a) within any time limit specified in the request; "
+        "or (b) if no time is specified, within four weeks of the request"
+    )
+    match = only(find(graph, Query()).matches)
+    assert [quote.text for quote in match.deadlines] == [
+        "within any time limit specified in the request",
+        "four weeks of the request",
+    ]
+    assert "competing limits" in only(match.notes)
+    assert not find(graph, Query(within=Length(30, "day"))).matches
+
+
+def test_numbered_instalments_can_both_be_due():
+    graph = _payment("(a) $10 within 10 days; and (b) $12 within 15 days")
+    match = only(find(graph, Query(within=Length(10, "day"))).matches)
+    assert [q.text for q in match.deadlines] == ["10 days", "15 days"]
+    assert not any("competing limits" in note for note in match.notes)
 
 
 @pytest.mark.parametrize(
@@ -95,6 +122,7 @@ def test_a_separate_limit_still_matches_beside_an_unresolved_choice(first, query
         "by 1 June 2027, by 1 July 2027, or by 1 August 2027",
         "on June 1, 2027, July 1, 2027, August 1, 2027 or September 1, 2027",
         "by 1 June 2027 or, if delayed, by 1 July 2027",
+        "either (i) by 1 June 2027; or (ii) if delayed, by 1 July 2027",
         "by 1 June 2027 or on or before 1 July 2027",
         "by 1 June 2027 or by noon on 1 July 2027",
         "by 1 June 2027 or such later date as 1 July 2027",
