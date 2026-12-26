@@ -349,14 +349,54 @@ _BELONGS: Final = re.compile(
 """Lines that may return often and still say something, such as a heading."""
 _REPEATS: Final = 3
 """How often a line must return, apart from its figures, to count as a running header."""
+_HEADER_LABEL: Final = re.compile(
+    r"^(?:source\s*:|draft\b|confidential\b|page\s+\d+\b)|"
+    r"\b(?:agreement|contract|header|footer|confidential|execution copy)(?:\s+\d+)?$",
+    re.IGNORECASE,
+)
+_SUBSTANCE: Final = re.compile(
+    r"[%\u2030]|\b(?:shall|must|will|may|pay|paid|due|within|before|after|per|percent|"
+    r"basis\s+points?|bps|days?|weeks?|months?|years?|dollars?|euros?|pounds?|"
+    r"USD|GBP|EUR|CAD|AUD|JPY|CHF)\b",
+    re.IGNORECASE,
+)
+_UNIT_AFTER: Final = re.compile(
+    r"\s*(?:business\s+|calendar\s+)?(?:days?|weeks?|months?|years?|hours?|"
+    r"dollars?|euros?|pounds?|shares?|USD|GBP|EUR|CAD|AUD|JPY|CHF)\b",
+    re.IGNORECASE,
+)
+
+
+def _running_header(line: str) -> bool:
+    """Require a header label. The same price or instruction can recur on many pages."""
+    visible = unicodedata.normalize("NFKC", _visible(line))
+    return bool(
+        _HEADER_LABEL.search(visible)
+        and not _CUES.search(visible)
+        and not _BELONGS.search(visible)
+        and not _SUBSTANCE.search(visible)
+        and not any(_is_currency(char) for char in visible)
+    )
+
+
+def _part_of_figure(text: str, span: Span) -> bool:
+    before = _visible(text[max(0, span.start - _NEARBY) : span.start]).rstrip()
+    after = _visible(text[span.end : span.end + _NEARBY])
+    # A page number may fall between “thirty” and “days”. Keep the number in
+    # “within 6 days” or “6 thousand dollars”, even beside numbered pages.
+    return bool(
+        _is_currency(before[-1:])
+        or _NUMBER_GOES_ON.match(after)
+        or (_UNIT_AFTER.match(after) and not _ENDS_IN_NUMBER.search(before))
+    )
 
 
 def page_furniture(text: str) -> tuple[Span, ...]:
     """Return what belongs to the page and not to the text: numbers, headers, ruled lines.
 
     A bare number counts only when the page before or after it is numbered too,
-    so that a figure in a table is not taken for one. A line with a word such as
-    "not" or "except" never counts.
+    and when it does not complete a figure. Repetition alone cannot make a line
+    a header. A line with a word such as "not" or "except" never counts.
     """
     found = [Span(*match.span()) for match in _RULE.finditer(text)]
     lines = []
@@ -370,6 +410,7 @@ def page_furniture(text: str) -> tuple[Span, ...]:
         (span, int(page.group(1)))
         for span, line in lines
         if (page := _NUMBERED_PAGE.fullmatch(line)) is not None
+        and not (line.isdecimal() and _part_of_figure(text, span))
     ]
     for index, (span, number) in enumerate(numbers):
         others = {n for _, n in numbers[max(0, index - 2) : index]}
@@ -381,9 +422,7 @@ def page_furniture(text: str) -> tuple[Span, ...]:
         look = _without_figures(line)
         letters = sum(char.isalpha() for char in look)
         repeated = letters >= MIN_HEADER_LETTERS and looks[look] >= _REPEATS
-        if (
-            repeated and not _CUES.search(line) and not _BELONGS.search(line)
-        ) or _PAGE_MARK.fullmatch(line):
+        if (repeated and _running_header(line)) or _PAGE_MARK.fullmatch(line):
             found.append(span)
     return merge_spans(found)
 
@@ -421,11 +460,27 @@ class QuoteFinder:
         cut = False
         found: dict[Span, bool] = {}
         for candidate in _spellings(quote):
+            # On repetitive forms the very same words often have the very same
+            # neighbours. Reuse only the last decision, for this exact spelling.
+            # On Unicode input a run of invisible characters can reach farther
+            # than the ordinary lookaround, so always check those places anew.
+            previous: tuple[str, str] | None = None
+            cuts = False
             for start in _occurrences(candidate, self.text):
                 span = Span(start, start + len(candidate))
                 if not _inside(span, allowed):
                     continue
-                if cuts_a_word(self.text, span.start, span.end):
+                if self.text.isascii():
+                    neighbours = (
+                        self.text[max(0, start - _NEARBY) : start],
+                        self.text[span.end : span.end + _NEARBY],
+                    )
+                    if neighbours != previous:
+                        cuts = cuts_a_word(self.text, start, span.end)
+                        previous = neighbours
+                else:
+                    cuts = cuts_a_word(self.text, start, span.end)
+                if cuts:
                     cut = True
                 else:
                     found.setdefault(span, True)
@@ -457,8 +512,15 @@ class QuoteFinder:
             return
         if self._bare is None:
             self._bare = Comparable(self.text, self._furniture)
+        # Both sequences are ordered. An earlier break can never belong to
+        # a later match, even if the matches overlap.
+        index = 0
         for span in self._look(quote, self._bare):
-            if any(span.contains(part) for part in self._furniture):
+            while index < len(self._furniture) and self._furniture[index].start < span.start:
+                index += 1
+            if index == len(self._furniture):
+                break
+            if self._furniture[index].end <= span.end:
                 yield span
 
     def _look(self, quote: str, source: Comparable) -> Iterable[Span]:
@@ -500,6 +562,8 @@ def merge_spans(spans: Iterable[Span]) -> tuple[Span, ...]:
 
 
 def _inside(span: Span, allowed: tuple[Span, ...]) -> bool:
+    if len(allowed) == 1:
+        return allowed[0].contains(span)
     index = bisect_left(allowed, Span(span.start + 1, span.start + 1)) - 1
     return index >= 0 and allowed[index].contains(span)
 

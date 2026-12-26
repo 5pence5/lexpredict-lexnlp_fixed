@@ -426,6 +426,56 @@ def test_what_is_not_page_furniture_may_not_be_left_out(text: str) -> None:
 
 
 @pytest.mark.parametrize(
+    "line",
+    [
+        "an additional $500",
+        "EUR 5,000 per share",
+        "while awaiting approval",
+        "the Buyer shall pay",
+        "Within Thirty Days",
+        "CONFIDENTIAL ONLY",
+        "Draft shall n\u200bot apply",
+        "Draft — ＄５００",
+        "Source: 20% interest",
+        "Confidential if requested",
+    ],
+)
+def test_repetition_does_not_make_terms_into_headers(line: str) -> None:
+    text = f"A.\n\n{line}\n\nB.\n\n{line}\n\nThe Buyer shall pay\n\n{line}\n\non delivery."
+    assert QuoteFinder(text).find("The Buyer shall pay on delivery.") == Failure("not_in_text")
+
+
+@pytest.mark.parametrize("unit", ["thousand dollars", "percent", "EUR", "business days"])
+def test_a_price_or_duration_between_page_numbers_must_stay_in_the_quote(unit: str) -> None:
+    text = f"A.\n\n5\n\nThe total is\n\n6\n\n{unit}.\n\n7\n\nB."
+    assert QuoteFinder(text).find(f"The total is {unit}.") == Failure("not_in_text")
+    assert found(text, f"The total is 6 {unit}.") == [f"The total is\n\n6\n\n{unit}."]
+
+
+def test_each_place_over_a_header_must_be_inside_a_single_reading() -> None:
+    copies = [f"Deliver\n\nCONFIDENTIAL COPY {n}\n\non time." for n in range(1, 6)]
+    text = "\n\n".join(copies)
+    finder = QuoteFinder(text)
+    lo, hi = text.index(copies[1]), text.index(copies[4])
+    matches = finder.find("Deliver on time.", within=[Span(lo, hi)])
+    assert not isinstance(matches, Failure)
+    assert all(m.over_page_break for m in matches)
+    assert [text[m.span.start : m.span.end] for m in matches] == copies[1:4]
+    gap = text.index("COPY 3")
+    assert finder.find("Deliver on time.", within=[Span(lo, gap), Span(gap + 1, hi)]) == (
+        matches[0],
+        matches[2],
+    )
+
+
+def test_repeated_exact_quotes_still_check_each_distinct_boundary() -> None:
+    text = ("Pay $50 million. " * 30 + "Pay $50 now. " * 30) * 2
+    assert found(text, "$50") == ["$50"] * 60
+    hidden = "\u200b" * 100
+    assert found(f"a{hidden}buyer {hidden}buyer.", "buyer") == ["buyer"]
+
+
+@pytest.mark.parametrize(
     "between",
     ["\n\nSource: ACME, 10-K, 3/3/2006\n\n", "\n\n<PAGE>\n\n", "        ------------- "],
 )
