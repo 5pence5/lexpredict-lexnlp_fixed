@@ -56,6 +56,74 @@ def test_a_typed_date_keeps_its_known_order():
 
 
 @pytest.mark.parametrize(
+    ("lead", "relation", "dates"),
+    [
+        ("on", "on", ["March 1, 2027", "June 1, 2027", "October 1, 2027"]),
+        ("by", "by", ["1 March 2027", "1 June 2027", "1 October 2027"]),
+        ("on or before", "by", ["March 1", "June 1", "October 1, 2027"]),
+        ("no later than", "by", ["1 March", "1 June", "1 October 2027"]),
+        ("on", "on", ["2027-03-01", "2027-06-01", "2027-10-01"]),
+    ],
+)
+@pytest.mark.parametrize("comma", ["", ","])
+def test_a_calendar_schedule_keeps_one_due_edge_per_instalment(lead, relation, dates, comma):
+    when = f"{lead} {dates[0]}, {dates[1]}{comma} and {dates[2]}"
+    text = f"The Buyer shall make payments {when}."
+    facts = facts_from_result(lexnext.extract(text, locale="en"))
+    graph = build_graph(facts)
+    duty = only(facts.norms)
+    assert text[slice(*only(duty.timing))] == when
+    assert [d.date for d in facts.deadlines] == ["2027-03-01", "2027-06-01", "2027-10-01"]
+    assert {d.relation for d in facts.deadlines} == {relation}
+    assert {link.target for link in graph.out(duty.id, "due")} == {d.id for d in facts.deadlines}
+    labels = [text[slice(*d.range)] for d in facts.deadlines]
+    assert labels == [f"{lead} {dates[0]}", *dates[1:]]
+    for item, words in zip(facts.deadlines, dates, strict=True):
+        if "2027" in words:
+            assert item.caution is None
+        else:
+            assert "2027" in item.caution
+
+
+@pytest.mark.parametrize(
+    "when",
+    [
+        "on 1 March 2027 or 1 June 2027",
+        "from 1 March 2027 to 1 June 2027",
+        "on 31 December and 1 January 2027",
+        "on 29 February and 1 March 2027",
+        "on 1 March and 1 June of each year",
+        "on 1 March 2027, 1 June and 1 October 2028",
+        "on 1 March 2027 and again if requested on 1 June 2027",
+    ],
+)
+def test_only_complete_unambiguous_lists_are_expanded(when):
+    b = Builder(f"The Buyer shall pay {when}.")
+    b.add("obligation", b.text, action="pay", timing=when)
+    for words, month, day in [
+        ("1 March", 3, 1),
+        ("1 June", 6, 1),
+        ("1 October", 10, 1),
+        ("31 December", 12, 31),
+        ("1 January", 1, 1),
+        ("29 February", 2, 29),
+    ]:
+        if words in when:
+            year = next((y for y in (2027, 2028) if f"{words} {y}" in when), None)
+            b.add("date", f"{words} {year}" if year else words, DateValue(year, month, day))
+    assert only(b.facts().deadlines).caution is None
+
+
+def test_one_final_year_can_supply_a_leap_day():
+    when = "on 29 February and 1 March 2028"
+    b = Builder(f"The Buyer shall pay {when}.")
+    b.add("obligation", b.text, action="pay", timing=when)
+    b.add("date", "29 February", DateValue(None, 2, 29))
+    b.add("date", "1 March 2028", DateValue(2028, 3, 1))
+    assert [d.date for d in b.facts().deadlines] == ["2028-02-29", "2028-03-01"]
+
+
+@pytest.mark.parametrize(
     "when",
     [
         "by 5:00 p.m. Eastern Time on May 1, 2026",

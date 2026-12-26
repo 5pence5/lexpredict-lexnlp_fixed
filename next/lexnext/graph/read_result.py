@@ -13,6 +13,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
+from datetime import date as calendar_date
 from decimal import Decimal
 from itertools import accumulate, pairwise
 from typing import Any, Final, cast
@@ -92,6 +93,10 @@ _DAY_LEAD: Final = re.compile(
     r"(?:the\s+)?(?:date\s+of\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?",
     re.I,
 )
+_INSTALMENTS: Final = re.compile(
+    r"(?:on(?:\s+or\s+(?:before|prior\s+to))?|by|not?\s+later\s+than)\s+", re.I
+)
+_LAST_DATE: Final = re.compile(r"(?:\s*,\s*|\s+)and\s+", re.I)
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _DAY_NAME: Final = re.compile(
     r"\b(?:date|deadline|closing|completion|expiry|expiration|maturity)$", re.I
@@ -479,6 +484,7 @@ class _Reader:
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             made.append(limit)
+        self.instalments(ends, made)
         days = _Ranges(self.named_days(terms))
         taken = [d.range for d in made]
         taken.extend(self.lookbacks(norms))
@@ -519,6 +525,61 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def instalments(self, ends: dict[int, int], made: list[Deadline]) -> None:
+        """Keep each date in 'by 1 May, 1 June and 1 July 2027' under the same cue."""
+        if len(self.dates.items) < 2 or not self.dates.ordered:
+            return
+        # A typed deadline can span the first date or the entire list. Keep
+        # its identity and do not compete with any other overlapping limit.
+        at = {d.start: i for i, d in enumerate(made)}
+        starts = sorted(d.start for d in made)
+        stops = sorted(d.end for d in made)
+        for start, end in ends.items():
+            lead = _INSTALMENTS.match(self.text, start, end)
+            if not lead:
+                continue
+            items = list(self.dates.inside((start, end)))
+            if len(items) < 2 or items[0].start != lead.end() or items[-1].end != end:
+                continue
+            if not _LAST_DATE.fullmatch(self.text, items[-2].end, items[-1].start) or any(
+                self.text[left.end : right.start].strip() != ","
+                for left, right in pairwise(items[:-1])
+            ):
+                continue  # alternatives, date ranges or other words between the dates
+            dates = _listed_dates(items)
+            if not dates:
+                continue
+            relation = read_relation(lead[0])
+            overlaps = bisect_left(starts, end) - bisect_right(stops, start)
+            index = at.get(start)
+            if overlaps:
+                if overlaps != 1 or index is None:
+                    continue
+                old = made[index]
+                if (
+                    old.end not in {items[0].end, end}
+                    or old.value is not None
+                    or old.relation != relation
+                ):
+                    continue
+            for i, (item, day) in enumerate(zip(items, dates, strict=True)):
+                first = index if i == 0 else None
+                base = (
+                    made[first]
+                    if first is not None
+                    else self.plain((item.start if i else start, item.end), item)
+                )
+                caution = base.caution
+                if getattr(item.value, "year", None) is None:
+                    caution = f"The year {day[:4]} is shared with the last date in this list."
+                limit = replace(
+                    base, end=item.end, trigger=None, relation=relation, date=day, caution=caution
+                )
+                if first is not None:
+                    made[first] = limit
+                else:
+                    made.append(limit)
 
     def lookbacks(self, norms: tuple[Norm, ...]) -> Iterator[Range]:
         """Exclude measurement windows even when they contain a separate duration."""
@@ -959,12 +1020,27 @@ def _length(value: object) -> tuple[float | None, Unit | None]:
     return float(count) * times, name
 
 
-def _iso(value: object) -> str | None:
-    """Return a full date as ISO 8601. A date without its year or day is not one."""
+def _listed_dates(items: list[Found]) -> list[str]:
+    """Share a final year only within one increasing list, never over a year boundary."""
+    years = [getattr(item.value, "year", None) for item in items]
+    shared = years[-1] if all(y is None for y in years[:-1]) else None
+    dates = [day for item in items if (day := _iso(item.value, shared))]
+    if len(set(dates)) != len(items) or (shared and dates != sorted(dates)):
+        return []
+    return dates
+
+
+def _iso(value: object, shared_year: int | None = None) -> str | None:
+    """Return a full date as ISO 8601 only when all three parts are supplied."""
     year, month, day = (getattr(value, name, None) for name in ("year", "month", "day"))
+    if year is None:
+        year = shared_year
     if not (isinstance(year, int) and isinstance(month, int) and isinstance(day, int)):
         return None
-    return f"{year:04d}-{month:02d}-{day:02d}"
+    try:
+        return calendar_date(year, month, day).isoformat()
+    except (OverflowError, ValueError):
+        return None  # e.g. 29 February sharing a non-leap year
 
 
 def _per(name: object) -> Unit | None:
