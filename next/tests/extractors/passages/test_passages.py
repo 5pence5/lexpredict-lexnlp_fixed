@@ -69,16 +69,21 @@ def folder(tmp_path: Path) -> Path:
     weight = np.zeros((len(VOCABULARY), len(NAMES)), dtype="float32")
     for word, (name, score) in SAYS.items():
         weight[VOCABULARY.index(word), NAMES.index(name)] = score
-    save(
-        tmp_path / "marks.onnx",
-        [node("MatMul", ["hidden", "weight"], ["marks"])],
-        ("hidden", kind.FLOAT, ["tokens", len(VOCABULARY)]),
-        ("marks", kind.FLOAT, ["tokens", len(NAMES)]),
-        weight=weight,
-    )
+    write_marks(tmp_path, weight)
     (tmp_path / "tokenizer.json").write_text(tokenizer(), encoding="utf-8")
     describe(tmp_path, NAMES)
     return tmp_path
+
+
+def write_marks(folder: Path, weight: np.ndarray) -> None:
+    kind, node = onnx.TensorProto, onnx.helper.make_node
+    save(
+        folder / "marks.onnx",
+        [node("MatMul", ["hidden", "weight"], ["marks"])],
+        ("hidden", kind.FLOAT, ["tokens", len(VOCABULARY)]),
+        ("marks", kind.FLOAT, ["tokens", weight.shape[1]]),
+        weight=weight,
+    )
 
 
 def found(folder: Path, text: str, **options) -> list[tuple[str, str]]:
@@ -115,6 +120,17 @@ def test_only_the_wanted_questions(folder: Path):
     assert found(folder, SAMPLES[0], kinds=["passage.parties"]) == [("passage.parties", "tenant")]
 
 
+def test_selecting_columns_keeps_the_scores_with_their_questions(folder: Path):
+    describe(folder, tuple(reversed(NAMES)))
+    network = PassageNetwork(folder)
+    text = "the tenant shall pay " * 11
+    all_found = network.passages(text)
+    assert len({p.name for p in all_found}) == 2
+    for page in all_found[:2]:
+        assert network.passages(text, [page.name]) == [p for p in all_found if p.name == page.name]
+    assert network.passages(text, []) == []
+
+
 @pytest.mark.parametrize("before", range(40))
 def test_an_answer_at_the_edge_of_a_window(folder: Path, before: int):
     text = "the " * before + "shall pay" + " the" * 30
@@ -145,6 +161,18 @@ def test_no_text(folder: Path):
     assert found(folder, " \n\n ") == []
 
 
+def test_limits_either_side_of_one_score_have_different_versions(folder: Path):
+    # The model returns 0.8 in single precision, just above 0.8 in double precision.
+    versions = set()
+    for least, expected in [(0.80000001, ["pay"]), (0.80000002, [])]:
+        registry = Registry()
+        extractor = PassageExtractor(folder, least=least)
+        versions.add(extractor.spec.version)
+        registry.add(extractor)
+        assert [e.text for e in Engine(registry).extract("pay", locale="en")] == expected
+    assert len(versions) == 2
+
+
 def test_what_every_extractor_must_do(folder: Path):
     extractor = PassageExtractor(folder)
     extractor.load()
@@ -168,7 +196,23 @@ def test_a_folder_without_a_model(tmp_path: Path):
         PassageExtractor(tmp_path)
 
 
-def test_a_model_for_other_questions(folder: Path):
-    describe(folder, NAMES[1:])
+@pytest.mark.parametrize("names", [NAMES[1:], (*NAMES, NAMES[0])])
+def test_a_model_with_missing_or_duplicate_questions(folder: Path, names: tuple[str, ...]):
+    describe(folder, names)
     with pytest.raises(ModelFileError, match="passage model"):
         PassageNetwork(folder)
+
+
+def test_one_column_cannot_answer_all_questions(folder: Path):
+    write_marks(folder, np.ones((len(VOCABULARY), 1), dtype="float32"))
+    describe(folder, NAMES)
+    with pytest.raises(ModelFileError, match="marks"):
+        PassageNetwork(folder).passages("tenant", ["Parties"])
+
+
+@pytest.mark.parametrize("score", [1.5, -0.1, np.nan, np.inf])
+def test_marks_must_be_scores_from_zero_to_one(folder: Path, score: float):
+    write_marks(folder, np.full((len(VOCABULARY), len(NAMES)), score, dtype="float32"))
+    describe(folder, NAMES)
+    with pytest.raises(ModelFileError, match="marks"):
+        PassageNetwork(folder).passages("tenant")

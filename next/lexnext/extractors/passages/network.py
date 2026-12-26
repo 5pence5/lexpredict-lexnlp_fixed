@@ -56,7 +56,8 @@ class PassageNetwork:
         )
         manifest = self._model.manifest
         self.names: Final = tuple(manifest.labels.get("marks", ()))
-        if not {"encoder", "marks", "tokenizer"} <= {*manifest.files} or {*self.names} != {*NAMES}:
+        required = {"encoder", "marks", "tokenizer"}
+        if not required.issubset(manifest.files) or sorted(self.names) != sorted(NAMES):
             raise ModelFileError(f"{Path(folder)} does not hold a passage model for this version")
         self._size: Final = manifest.max_tokens - 2
         self._numpy: Final[Any] = import_module("numpy")  # open_model has checked that it is there
@@ -87,7 +88,13 @@ class PassageNetwork:
         def read(window: tuple[int, int]) -> Any:
             start, end = window
             hidden = self._model.run("encoder", ids=[[mark, *ids[start:end]]])[0]
-            return self._model.run("marks", hidden=hidden[0, 1:])[0]
+            marks = self._model.run("marks", hidden=hidden[0, 1:])[0]
+            # Otherwise NumPy can spread one score over every token or every question.
+            if marks.shape != (end - start, len(self.names)):
+                raise ModelFileError("marks must give one score per token and question")
+            if not (marks.min() >= 0 and marks.max() <= 1):
+                raise ModelFileError("marks must give scores from 0 to 1")
+            return marks
 
         total = np.zeros((len(ids), len(self.names)))
         weight = np.zeros((len(ids), 1))
