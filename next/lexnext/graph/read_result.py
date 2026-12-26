@@ -114,6 +114,8 @@ _SOON: Final = re.compile(
     re.I,
 )
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_WITHIN: Final = re.compile(r"within\s+", re.I)
+_PROVIDED_BY: Final = re.compile(r"\s+provided\s+(?:for\s+)?(?:in|by|under)\b", re.I)
 _FIRST_DAY: Final = re.compile(
     r"(?:(?:on|at)\s+or\s+after|not\s+(?:before|prior\s+to)|not?\s+(?:earlier|sooner)\s+than)\b",
     re.I,
@@ -720,13 +722,11 @@ class _Reader:
                 if not triggers.covers((found.start, found.start + 1)):
                     yield self.received(receipt, found.end, found)
                 continue
-            if (
-                limit.value is None
-                and limit.date is None
-                and limit.caution is None
-                and named.touches(limit.trigger or limit.range)
-            ):
-                continue  # "by the Delivery Date": the definition holds the time
+            if limit.value is None and limit.date is None and limit.caution is None:
+                if named.touches(limit.trigger or limit.range):
+                    continue  # "by the Delivery Date": the definition holds the time
+                if limit.relation == "by" and _WITHIN.match(found.text):
+                    limit = self.stated_window(limit, ends.get(found.start, limit.end))
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             yield self.relative_use(limit)
@@ -1214,6 +1214,17 @@ class _Reader:
                     if warning := self.cautions.get((item.start, item.end)):
                         return warning
         return None
+
+    def stated_window(self, limit: Deadline, stop: int) -> Deadline:
+        """Read 'within the time provided in the rules' like any other stated period."""
+        trigger, end = limit.trigger, limit.end
+        if (
+            trigger
+            and trigger[1] == end
+            and (trigger[0] < stop < end or _PROVIDED_BY.match(self.text, end, stop))
+        ):
+            trigger, end = (trigger[0], stop), stop
+        return replace(limit, relation="within", trigger=trigger, end=end)
 
     def _date_conditions(
         self, place: Range, day: str, relation: Relation
