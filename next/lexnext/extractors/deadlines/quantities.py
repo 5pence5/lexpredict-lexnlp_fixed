@@ -96,6 +96,7 @@ _ORDINAL: Final = (
 _DIGITS: Final = r"\d{1,3}(?:,\d{3})+(?!\d)|\d{1,5}(?:\.\d{1,2})?"
 # "[insert number] years" and "[XX days, agreed with the authority]" are blanks in a template.
 _BLANK: Final = (
+    r"\[\s*(?:tb[acd]|to\s+be\s+(?:agreed|confirmed|determined))\s*\]|(?-i:\bTB[ACD]\b)|"
     r"\[\s*(?:insert|enter|fill|specify|state|number|no\.|xx+)[^\[\]\n]{0,40}\]|(?-i:(?<!\w)X{2,3})(?!\w)|"
     r"\[[\s*_●•·.X-]{0,12}\]|\*{2,6}|_{2,40}|●|[….]{4,60}|…{1,60}"
 )
@@ -127,7 +128,8 @@ _QUALIFIER: Final = (
 )
 # "a second notice" and "a second Business Day" use an ordinal, not a clock.
 _SECOND: Final = (
-    r"second(?=s\b|\s*+(?:$|[.,:;!?)\]]|(?:of|after|before|from|following|prior|per)\b))"
+    r"second(?=s\b|\s*+(?:$|[.,:;!?)\]]|(?:of|after|before|from|following|prior|per)\b|"
+    r"(?:and|to|through|[-\u2013])\s+(?:[\w.()-]+\s+){1,5}(?:second|minute|hour)s?\b))"
 )
 _UNIT: Final = rf"(?P<unit>{_SECOND}|minute|hour|day|week|fortnight|month|quarter|year)s?\b"
 
@@ -140,7 +142,7 @@ _NEXT: Final = (
 QUANTITY: Final = re.compile(
     r"(?=[\dtsfenohax(*.\[_●…½])"  # the first characters possible, which is quick to check
     rf"(?:(?<![\w$£€.,/%-])|(?<=\b[Ww]ithin))(?:"
-    rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?:to|or|-|\u2013|and|through)\s{{0,3}})?"
+    rf"(?:(?P<low>{COUNT}{RESTATED})\s{{0,3}}(?P<join>to|or|-|\u2013|and|through)\s{{0,3}})?"
     rf"(?P<count>{COUNT}{RESTATED}|\(\s*\d{{1,3}}\s*\)|half\s+an?|an?)"
     rf"|(?P<nth>{NTH}|{_NEXT}))"
     rf"(?:\s+or\s+(?P<open>more|longer|less|fewer))?(?:[\s-]{{0,4}}|\s{{5,30}}){_QUALIFIER}{_UNIT}",
@@ -183,6 +185,20 @@ class Quantity:
     """Whether months and days are added together, which one count cannot say."""
     choices: tuple[Decimal, ...] = ()
     """The numbers to choose from in a template: "[30] [60] OR [90] days"."""
+    unresolved_from: int | None = None
+    """Start of a pair whose two bounds cannot safely be put on the same scale."""
+    lower_open: bool = False
+    upper_open: bool = False
+    """Whether the lower or upper bound excludes the stated length."""
+    qualifier: int | None = None
+    """Where the words introducing a pair of bounds or excluding an endpoint begin."""
+
+    @property
+    def limit_start(self) -> int:
+        """Include the limiting words in the deadline, leaving the duration unchanged."""
+        if self.unresolved_from is not None:
+            return self.unresolved_from
+        return self.qualifier if self.qualifier is not None else self.start
 
 
 def _digits(text: str) -> Decimal | None:
@@ -259,19 +275,27 @@ def find_quantities(text: str) -> list[Quantity]:
         written = match["count"] or match["nth"]
         bare = written.lower() in ("a", "an")
         start = match.start()
+        disputed = None
         if match["low"] and _COMPOUND.match(text, start):
             # "twenty-four" is one number, not a range from twenty to four.
             written = text[start : match.end("count")]
             low = None
         else:
-            low = read_count(match["low"])[0] if match["low"] else None
+            low, disputed = read_count(match["low"]) if match["low"] else (None, None)
         count, conflict = read_count(written)
+        between = _BETWEEN.search(text, max(0, start - 30), start) if low is not None else None
+        if between and low is not None and count is not None and low > count:
+            low, count = count, low
         if _ONE_DIGIT.fullmatch(written) and not _LIMITS.search(text, max(0, start - 12), start):
             continue  # "(1) days on which": the number of an item in a list
         if (
             match["low"]
             and written == match["count"]
-            and (low is None or count is None or low >= count)
+            and (
+                low is None
+                or count is None
+                or (low >= count and not between and match["join"].lower() != "or")
+            )
         ):
             # "10 and 5 days" is not a range: keep the amount next to the unit.
             start, low = match.start("count"), None
@@ -319,6 +343,11 @@ def find_quantities(text: str) -> list[Quantity]:
                 calendar=match["calendar"] is not None and unit == "day",
                 ordinal=match["nth"] is not None and not first,
                 conflict=conflict,
+                unresolved_from=(
+                    start
+                    if low is not None and (disputed is not None or conflict is not None)
+                    else None
+                ),
                 term=match["word"].lower() if match["word"] else None,
                 clear=match["clear"] is not None,
                 choices=choices,
@@ -343,6 +372,54 @@ _IN_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
 _IN_DAYS: Final = {"week": 7, "day": 1}
 _IN_SECONDS: Final = {"hour": 3600, "minute": 60, "second": 1}
 _SIZE: Final = ["second", "minute", "hour", "day", "week", "month", "quarter", "year"]
+_BETWEEN: Final = re.compile(r"\bbetween\s+$", re.IGNORECASE)
+_AND: Final = re.compile(r"(?:\s*,)?\s+and\s+", re.IGNORECASE)
+_TO: Final = re.compile(r"\s+(?:to|through)\s+|\s*[-\u2013]\s*", re.IGNORECASE)
+_RELATIVE: Final = re.compile(
+    r"\s+(?:before|prior\s+to|after|following|from|in\s+advance\s+of)\b", re.IGNORECASE
+)
+
+
+def bounded(first: Quantity, last: Quantity, *, low_first: bool | None = None) -> Quantity | None:
+    """Read two stated units on one scale. A month cannot be turned into days."""
+    if (
+        first.count is None
+        or last.count is None
+        or first.low is not None
+        or last.low is not None
+        or first.unresolved_from is not None
+        or first.term != last.term
+        or first.business != last.business
+        or first.clear != last.clear
+        or first.conflict is not None
+        or last.conflict is not None
+        or first.open
+        or last.open
+    ):
+        return None
+    a, b = first.count, last.count
+    unit = first.unit
+    if first.unit != last.unit:
+        for scale in (_IN_MONTHS, _IN_DAYS, _IN_SECONDS):
+            if first.unit in scale and last.unit in scale:
+                unit = min((first.unit, last.unit), key=scale.__getitem__)
+                with localcontext() as context:
+                    context.prec = max(context.prec, last.end - first.start + 12)
+                    a *= scale[first.unit] // scale[unit]
+                    b *= scale[last.unit] // scale[unit]
+                break
+        else:
+            return None
+    if low_first is not None and (a > b if low_first else a < b):
+        return None
+    return replace(
+        last,
+        start=first.start,
+        unit=unit,
+        low=min(a, b),
+        count=max(a, b),
+        calendar=first.calendar or last.calendar,
+    )
 
 
 def _joined(text: str, found: list[Quantity]) -> list[Quantity]:
@@ -351,9 +428,27 @@ def _joined(text: str, found: list[Quantity]) -> list[Quantity]:
     for item in found:
         last = result[-1] if result else None
         if (
+            last is not None
+            and not (last.ordinal or item.ordinal)
+            and (
+                (
+                    _AND.fullmatch(text, last.end, item.start)
+                    and _BETWEEN.search(text, max(0, last.start - 30), last.start)
+                )
+                or (_TO.fullmatch(text, last.end, item.start) and _RELATIVE.match(text, item.end))
+            )
+        ):
+            if pair := bounded(last, item):
+                result[-1] = pair
+            else:
+                # Keep both source durations. The second alone is not a deadline.
+                result.append(replace(item, unresolved_from=last.start))
+            continue
+        if (
             last is None
             or last.ordinal
             or item.ordinal
+            or last.unresolved_from is not None
             or last.business
             or item.business
             or last.low is not None

@@ -78,13 +78,19 @@ def event_window(
     calendar: BusinessCalendar | None = None,
     roll: Roll | None = None,
     low: DurationValue | None = None,
+    adjacent: int = 0,
+    low_adjacent: int = 0,
 ) -> Window:
     """Return a range containing all event days that can give a due date in ``window``."""
     dates = before_roll(window, roll, calendar)
+    if adjacent:
+        dates = shift_days(dates, adjacent if before else -adjacent)
     first, last = _events(dates, length, before, inclusive, calendar)
     if low:
         # A range is due at the later endpoint. Either count can enter the
         # window first, but neither can pass its end.
+        if low_adjacent:
+            window = shift_days(window, low_adjacent if before else -low_adjacent)
         a, b = _events(window, low, before, inclusive, calendar)
         return min(first, a), min(last, b)
     return first, last
