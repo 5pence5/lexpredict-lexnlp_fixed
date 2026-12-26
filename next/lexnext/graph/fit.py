@@ -112,16 +112,37 @@ _PAST: Final = re.compile(
 _EARLIER_EVENT: Final = re.compile(
     r"\b(?:which|that)\s+(?:existed|occurred|arose)\s+$"
     r"|\b(?:as|than)\s+(?:it|they)\s+(?:was|were)\s+$"
+    r"|\b(?:was|were)\s+[\w-]+ed(?:\s+as(?:\s+[\w-]+){1,4})?\s+as\s+$"
+    r"|\barising\s+(?:before|prior\s+to|after|following)\s+(?:and|or)\s+$"
     rf"|\bpreviously\s+(?:sent|issued|submitted|provided){_TO_OR_BY}\s+$",
     re.I,
+)
+_PAST_ACT: Final = re.compile(
+    r"\b(?:has|had|it|(?:we|they|you)(?:\s+have)?)\s+"
+    r"(?:made|sold|paid|received|issued|sent|filed|reported)\s+$",
+    re.I,
+)
+_PRIOR_PERIOD: Final = re.compile(
+    r"(?:during|throughout|in)\s+(?:the\s+)?(?:immediately\s+)?(?:prior|previous|preceding|past)\b",
+    re.I,
+)
+_COUNT_OF: Final = re.compile(
+    r"\b(?:number|count|volume|quantity)\s+of\s+(?:[\w-]+\s+){1,5}$", re.I
+)
+_CUMULATIVE: Final = re.compile(
+    r"\b(?:and|or)\s+(?:cumulative(?:ly)?|year[-\s]+to[-\s]+date)\b", re.I
 )
 _COMPLETED_ITEM: Final = re.compile(
     r"\b(?:"
     r"(?:goods|products?|units?|items?)\s+(?:sold|produced|manufactured)"
     r"|(?:work|services?)\s+(?:performed|done|rendered)"
     r"|(?:fees?|expenses?|costs?|charges?|obligations?)\s+(?:incurred|accrued|earned)"
-    r"|(?:claims?|losses)\s+(?:arising|incurred|suffered)"
-    r"|(?:invoices?|notices?|orders?)\s+(?:issued|received|paid|sent)"
+    r"|(?:claims?|losses|liabilit(?:y|ies))\s+(?:arising|incurred|suffered)"
+    r"|(?:invoices?|claims?|notices?|orders?|applications?|endorsements?)"
+    r"\s+(?:issued|received|paid|sent|accepted|filed|submitted)"
+    r"|(?:service\s+levels?|KPIs?|performance\s+indicators?|targets?|milestones?|metrics?)"
+    r"\s+(?:achieved|attained|met|recorded|measured)"
+    r"|interest,?\s+(?:compounded|accrued|calculated)(?:\s+(?:daily|monthly|quarterly|annually))?,?"
     rf"){_TO_OR_BY}\s+$",
     re.I,
 )
@@ -163,6 +184,15 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
     if _PAST.search(lead):
         return False
     if deadline.relation in ("before", "after", "on", "during") and _EARLIER_EVENT.search(lead):
+        return False
+    if _PRIOR_PERIOD.match(said) and _PAST_ACT.search(lead):
+        return False
+    # A count for both the period and the year measures what goes in a report.
+    if (
+        deadline.relation == "during"
+        and _COUNT_OF.search(lead)
+        and _CUMULATIVE.search(said, 0, _LEAD)
+    ):
         return False
     if _AS_OF.match(said) and _FIGURES.search(lead):
         return False

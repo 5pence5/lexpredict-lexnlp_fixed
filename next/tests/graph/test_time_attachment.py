@@ -32,6 +32,21 @@ def linked(text):
         "return the unit in no worse condition than it was at the commencement of the Lease",
         "withdraw the request previously submitted to the Buyer on May 2, 2027",
         "issue the report with figures as of December 31, 2026",
+        "report on service levels achieved during the Invoice Period",
+        "supply a breakdown of KPIs measured during the review period",
+        "list the milestones achieved on June 1, 2026",
+        "report all targets met by the Supplier during the previous year",
+        "include the number of orders during the quarter and cumulative for the year",
+        "describe the quantity of notices during each period and year to date",
+        "list all applications accepted by the Buyer during the Term",
+        "provide details of all claims filed during the Term",
+        "assume liabilities arising before and after the date of transfer",
+        "pay the fee for each unit it sold during the preceding calendar month",
+        "report all shipments the carrier has made during the previous year",
+        "report all fees they have paid during the preceding term",
+        "list agents who, under the rules, were licensed as advisers as at 1 January",
+        "pay interest compounded monthly from May 1, 2027 through the Effective Date",
+        "pay interest accrued after the Effective Date",
     ],
 )
 def test_a_date_can_describe_the_goods_or_the_work(order):
@@ -55,6 +70,12 @@ def test_all_dates_of_prior_sales_stay_off_the_reporting_duty():
         ("ensure the goods are sold", "before June 1, 2027"),
         ("pay the costs incurred", "within 10 days of the invoice"),
         ("send a copy of the notice previously issued", "by June 1, 2027"),
+        ("deliver the agreed number of books", "during the Term"),
+        ("have all the targets met", "during the Term"),
+        ("provide a report before and", "after the date of transfer"),
+        ("have paid", "during the previous year"),
+        ("pay interest monthly", "after the Effective Date"),
+        ("ensure the interest is compounded monthly", "after the Effective Date"),
     ],
 )
 @pytest.mark.parametrize("marked", [True, False])
@@ -73,6 +94,14 @@ def test_limit_after_a_historical_qualifier_is_still_the_actions_deadline():
         "within 15 days of written request."
     )
     assert linked(text) == ["15 days of written request"]
+
+
+def test_measurement_period_and_submission_deadline_in_the_same_sentence():
+    text = (
+        "The Seller shall report on service levels achieved during the Invoice Period "
+        "by June 30, 2027."
+    )
+    assert linked(text) == ["by June 30, 2027"]
 
 
 def test_an_invoice_is_itself_due_on_the_day_it_must_be_issued():
