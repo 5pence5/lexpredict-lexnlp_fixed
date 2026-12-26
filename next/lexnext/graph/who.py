@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
+from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Final
 
 from .facts import Facts, Party, Range
@@ -68,12 +69,88 @@ _PRONOUN_TAIL: Final = re.compile(
     r"""["'\u201d\u2019]?\s*(?:[,/]|\bor\b)\s*([^()\n]{1,50})\)""", re.I
 )
 _END_OF_INTRO: Final = re.compile(r"[.;!?]\s|\n\s*\n|\b(?:agrees?|shall|must|will|may)\b", re.I)
+_INTRODUCES: Final = re.compile(
+    r"(?P<full>[^;]{3,200}?)(?:,\s*|\s*(?P<open>\()\s*)"
+    r"(?:hereinafter|hereafter)\s+(?:(?:called|known as|referred to as)\s+)?(?:the\s+)?"
+    r"""(?P<quote>["'\u2018\u201c])(?P<label>[\w -]{3,80})(?P<end>["'\u2019\u201d])"""
+    r"(?(open)\s*\))[,.;]?",
+    re.I,
+)
+_CLOSE: Final = {'"': '"', "'": "'", "\u2018": "\u2019", "\u201c": "\u201d"}
+_GENERIC: Final = frozenset(
+    {
+        "party",
+        "parties",
+        "agreement",
+        "contract",
+        "either",
+        "both",
+        "all",
+        "you",
+        "our",
+        "ltd",
+        "limited",
+        "inc",
+        "llc",
+        "plc",
+        "corp",
+    }
+)
 
 
 def _bare(name: str) -> str:
     name = " ".join(name.split())
     article = _ARTICLE.match(name)
     return name[article.end() :] if article else name
+
+
+def _full_name(name: str) -> str:
+    """Ignore a comma or full stop at a word end, retaining company suffixes."""
+    return re.sub(r"(?<=\w)[,.](?=\s|$)", "", _bare(name).casefold())
+
+
+def _introduced(facts: Facts) -> tuple[Party, ...]:
+    """Read an explicit quoted name for a party from a complete term declaration."""
+    if not facts.terms or not facts.parties:
+        return facts.parties
+    owners: dict[str, set[str]] = {}
+    for party in facts.parties:
+        name = _full_name(party.name)
+        if len(name.split()) >= 2 and sum(c.isalpha() for c in name) >= 4:
+            owners.setdefault(name, set()).add(party.id)
+    if not owners:
+        return facts.parties
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    declared: dict[str, list[tuple[str, str]]] = {}
+    for term in facts.terms:
+        said = " ".join(facts.text[term.start : term.end].split())
+        intro = _INTRODUCES.fullmatch(said)
+        if not intro or intro["end"] != _CLOSE[intro["quote"]]:
+            continue
+        alias = _bare(intro["label"])
+        key = alias.casefold()
+        if (
+            key != _bare(term.term).casefold()
+            or key in _GENERIC
+            or sum(c.isalpha() for c in alias) < 3
+            or not alias[0].isupper()
+            or _ALTERNATIVE.search(alias)
+        ):
+            continue
+        # Both the complete name and the term must be in this declaration.
+        # A prefix, a group of parties or two indistinguishable names is unsafe.
+        candidates = owners.get(_full_name(intro["full"]))
+        if candidates and len(candidates) == 1:
+            declared.setdefault(key, []).append((next(iter(candidates)), alias))
+    extra: dict[str, list[str]] = {}
+    for key, links in declared.items():
+        if len(links) == counts[key]:  # no other definition of this term
+            for owner, alias in links:
+                extra.setdefault(owner, []).append(alias)
+    return tuple(
+        replace(p, aliases=tuple(dict.fromkeys((*p.aliases, *extra[p.id])))) if p.id in extra else p
+        for p in facts.parties
+    )
 
 
 def _pronouns(party: Party, text: str) -> list[str]:
@@ -113,10 +190,11 @@ class Parties:
 
     def __init__(self, facts: Facts) -> None:
         self._text = facts.text
-        self.ids = tuple(p.id for p in facts.parties)
+        self.entries = _introduced(facts)
+        self.ids = tuple(p.id for p in self.entries)
         names: dict[str, set[str]] = {}
         as_given: set[str] = set()
-        for party in facts.parties:
+        for party in self.entries:
             for name in (party.name, *party.aliases, *_pronouns(party, facts.text)):
                 if bare := _bare(name):
                     as_given.add(bare)

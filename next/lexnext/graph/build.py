@@ -427,7 +427,7 @@ class _Builder:
         self.g.add_node(Node(self.document, "document", f.title or f.doc, attrs=meta))
         for clause in f.clauses:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
-        for party in f.parties:
+        for party in self.parties.entries:
             self.node(party, "party", party.name, skip=("mentions", "name"))
         for term in f.terms:
             self.node(term, "term", term.term, skip=("uses", "term"))
