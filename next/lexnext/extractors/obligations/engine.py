@@ -216,7 +216,17 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 continue
             twin = self._twin(d, b)
             if out and not out[-1].spread and out[-1].end > d.clause:
-                out[-1].end = max(d.clause, out[-1].trig.verb + 1)
+                # A list of objects such as "supply: (a) boxes; (b) labels."
+                # must not include the next label or its opening condition.
+                first = min((p.a for p in d.fronted), default=d.clause)
+                cut = d.clause
+                if (
+                    out[-1].trig.verb + 1 < first <= cut
+                    and self.toks[first - 1].label
+                    and ends_sentence(self.toks, first - 1)
+                ):
+                    cut = first - 1
+                out[-1].end = max(cut, out[-1].trig.verb + 1)
             out.append(d)
             if twin:
                 out.append(twin)
