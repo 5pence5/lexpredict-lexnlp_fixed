@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import io
+import zipfile
 
 import pytest
 
 from lexnext import Span
 from lexnext.graph.marked import without_struck
-from lexnext.readers.word import Same, read_docx, read_versions
+from lexnext.readers.word import Same, WordReadError, package, read_docx, read_versions
 from tests.readers.word.build import LEGAL, SPACES, docx, para, run
 
 ANN = 'w:id="1" w:author="Ann" w:date="2026-01-02T03:04:05Z"'
@@ -154,3 +155,32 @@ def test_a_deleted_white_word_only_affects_the_version_where_it_appears() -> Non
     versions = read_versions(docx(para(run("The Buyer shall ") + old + run(" pay."))), limits=None)
     assert any(i.code == "word.unseen_text" for i in versions.old.issues)
     assert not any(i.code == "word.unseen_text" for i in versions.new.issues)
+
+
+def test_both_views_have_the_same_numbers_and_warnings_as_separate_reads() -> None:
+    data = docx(
+        para(new("Added"), num=1, level=0, mark=f"<w:ins {ANN}/>"),
+        para(run("Old") + gone(" payment") + new(" fee"), num=1, level=0),
+        '<w:altChunk r:id="r1"/>',
+        numbering=LEGAL,
+    )
+    versions = read_versions(data, limits=None)
+    for d, view in ((versions.old, "original"), (versions.new, "final")):
+        assert d == read_docx(data, revisions=view, limits=None)
+        assert any(i.code == "word.embedded_document" for i in d.issues)
+    assert versions.old.text.startswith("1.\tOld payment")
+    assert versions.new.text.startswith("1.\tAdded\n2.\tOld fee")
+
+
+def test_a_shared_body_counts_once_against_each_views_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    data = docx(para(new("Added") + gone("Old"), num=1, level=0), numbering=LEGAL)
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        size = sum(info.file_size for info in archive.infolist())
+    monkeypatch.setattr(package, "MAX_TOTAL_BYTES", size)
+    assert read_versions(data, limits=None).new.text == "1.\tAdded\n"
+    monkeypatch.setattr(package, "MAX_TOTAL_BYTES", size - 1)
+    with pytest.raises(WordReadError) as err:
+        read_versions(data, limits=None)
+    assert err.value.code == "word.too_large"
