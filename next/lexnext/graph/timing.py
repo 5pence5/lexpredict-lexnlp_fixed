@@ -139,6 +139,46 @@ _OCCURRENCES: Final = re.compile(
     re.I,
 )
 _PER_PERIOD: Final = re.compile(r"\s+(?:per|each|every)\s+", re.I)
+CLOCK: Final = re.compile(
+    r"\b(?:\d{1,2}:\d{2}(?::\d{2})?(?![\d:])|\d{1,2}(?:\.\d{2})?\s*[ap]\.?m\b|noon\b|midnight\b"
+    r"|(?:close\s+of\s+business|end\s+of\s+day)\b)",
+    re.I,
+)
+_CALENDAR_POINT: Final = re.compile(
+    r"(?:(?:the|this|next)\s+)?(?:"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?=$|,|\s+at\b)"
+    r"|(?:[\w-]+\s+){0,4}(?:date|deadline|anniversary|day)"
+    r"|closing|completion|expiry|expiration|termination"
+    r"|(?:start|end|beginning|close)\s+of)"
+    r"\b",
+    re.I,
+)
+_EVENT_WORD: Final = re.compile(
+    r"\b(?:acceptance|approval|award|cancellation|closing|closeout|commencement|completion"
+    r"|confirmation|consultation|consideration|default|delivery|demand|disclosure|event"
+    r"|execution|expiry|expiration|filing|notice|payment|receipt|registration|release|renewal"
+    r"|request|review|sale|settlement|shipment|signature|signing|submission|termination"
+    r"|transfer|is|has|are|have|was|were)\b",
+    re.I,
+)
+_DOCUMENT_PART: Final = re.compile(
+    r"(?:(?:the\s+)?(?:end|start|beginning)\s+of\s+)?(?:(?:the|this)\s+)?"
+    r"(?:sections?|sub-?sections?|sub-?paragraphs?|paragraphs?|clauses?|articles?|pages?|lines?)\b",
+    re.I,
+)
+_REFERENCE: Final = re.compile(
+    r"(?:which\b|the\s+date\s+covered\b|the\s+time\s+whether\b)|"
+    r".{0,60}\b(?:shall|must)\b|\d+:\d+\s+(?:ratio|scale|proportion)\b",
+    re.I,
+)
+_ON_EVENT: Final = re.compile(
+    r"(?:the\s+|each\s+)?(?:receipt|delivery|completion|execution|shipment|payment|signature"
+    r"|demand|time\s+(?:of|when))\b",
+    re.I,
+)
+_NAMED_PERIOD: Final = re.compile(
+    r"(?:[\w-]+\s+){0,4}(?:time|timeline|timeframe|term|period|deadline|date)\b", re.I
+)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
     "hour": (1 / 24, 1 / 24),
@@ -276,6 +316,46 @@ def frequency_only(text: str) -> bool:
         return False  # 'every six months' sets an interval
     length = _LENGTH.match(text)
     return bool(_OCCURRENCES.match(text) or (length and _PER_PERIOD.match(text, length.end())))
+
+
+def _clock(text: str) -> bool:
+    """Check time-of-day bounds even for digits outside the ASCII range."""
+    match = CLOCK.match(text)
+    if not match:
+        return False
+    values = [int(n) for n in re.findall(r"\d+", match[0])]
+    if not values:
+        return True
+    if any(n >= 60 for n in values[1:]):
+        return False
+    return values[0] < 24 if ":" in match[0] else 1 <= values[0] <= 12
+
+
+def _names_event(cue: str, relation: Relation, body: str) -> bool:
+    """Do not turn 'by the Buyer', 'on the first floor' or a cross-reference into a time."""
+    if cue == "as of" or _DOCUMENT_PART.match(body) or _REFERENCE.match(body):
+        return False
+    return bool(
+        relation == "before"
+        or _CALENDAR_POINT.match(body)
+        or _clock(body)
+        or (relation in ("within", "during") and _NAMED_PERIOD.match(body))
+        or (relation in ("after", "during") and _EVENT_WORD.search(body, 0, 100))
+        or (relation == "on" and _ON_EVENT.match(body))
+        or cue in ("simultaneously with", "concurrently with")
+    )
+
+
+def event_trigger(text: str) -> Range | None:
+    """Read the anchor in a duty's timing phrase if no date or length was found."""
+    for pattern, relation in _RELATIONS:
+        if lead := pattern.match(text):
+            body = text[lead.end() :].lstrip()
+            cue = " ".join(lead[0].lower().split())
+            if body and _names_event(cue, relation, body):
+                return len(text) - len(body), len(text)
+            break
+    return None
 
 
 def read_relation(text: str) -> Relation:

@@ -37,8 +37,8 @@ from .facts import (
     joined_actions,
 )
 from .fit import is_time_of_term
+from .timing import CLOCK, event_trigger, frequency_only, read_date, read_length, read_relation
 from .timing import UNITS as _UNITS
-from .timing import frequency_only, read_date, read_length, read_relation
 
 type Found = Extraction[object]
 
@@ -96,16 +96,10 @@ _RESET: Final = re.compile(
     re.I,
 )
 _SOON: Final = re.compile(
-    r"\s*(?:before|prior\s+to|by|immediately|promptly|forthwith|at\s+once|as\s+soon\s+as"
-    r"|(?:no|not)\s+later\s+than|without\s+(?:undue\s+)?delay)\b",
+    r"\s*(?:immediately|promptly|forthwith|at\s+once|as\s+soon\s+as|without\s+(?:undue\s+)?delay)\b",
     re.I,
 )
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
-_CLOCK: Final = re.compile(
-    r"\b(?:\d{1,2}:\d{2}|\d{1,2}(?:\.\d{2})?\s*[ap]\.?m\b|noon\b|midnight\b"
-    r"|(?:close\s+of\s+business|end\s+of\s+day)\b)",
-    re.I,
-)
 _CLOCK_STOP: Final = re.compile(r"[ap]\.m\.$", re.I)
 _OFFSET_FROM: Final = re.compile(
     r"\s+(?:after|before|following|from|of|prior\s+to|in\s+advance\s+of)\s+(?=\w)", re.I
@@ -537,10 +531,10 @@ class _Reader:
             inside = next(self.dates.inside(part), None) or next(self.durations.inside(part), None)
             if inside:
                 yield self.plain(part, inside)
-            elif (read := self.from_words(part, part)) is not None:
+            elif (
+                read := self.from_words(part, part, events=not defined.touches(part))
+            ) is not None:
                 yield read
-            elif not defined.touches(part) and _SOON.match(self.text, *part):
-                yield self.from_words(part, part, always=True)  # type: ignore[misc]
         if self.dates.items or self.durations.items:
             short_terms = _Ranges(short)
             # Dates have priority over durations even if the duration occurs earlier.
@@ -620,7 +614,7 @@ class _Reader:
         if (
             stop > end
             and _CLOCK_CONTINUES.match(self.text, end, stop)
-            and _CLOCK.search(self.text, start, stop)
+            and CLOCK.search(self.text, start, stop)
         ) or (
             stop < end and _CLOCK_STOP.search(self.text, start, stop) and homes.starts_near(stop)
         ):
@@ -633,7 +627,7 @@ class _Reader:
                 trigger is None
                 or at <= trigger[0]
                 or bool(_DAY_LEAD.fullmatch(self.text, trigger[0], at))
-                or bool(_CLOCK.search(self.text, trigger[0], at))
+                or bool(CLOCK.search(self.text, trigger[0], at))
             )
 
         for item in self.dates.between(start - self.dates.longest, end + 2):
@@ -760,15 +754,21 @@ class _Reader:
         return (link.end(), end) if link else None
 
     def from_words(
-        self, place: Range, whole: Range | None, *, always: bool = False
+        self, place: Range, whole: Range | None, *, events: bool = False
     ) -> Deadline | None:
         """Read a limit from the text itself, for when no extractor read it."""
         said = self.text[place[0] : place[1]]
         length = read_length(said)
         day = None if length else read_date(said)
         where = length[1] if length else day[1] if day else None
-        if where is None and not always:
-            return None
+        trigger = None
+        if where is None:
+            if not events:
+                return None
+            if anchor := event_trigger(said):
+                trigger = place[0] + anchor[0], place[0] + anchor[1]
+            elif not _SOON.match(said):
+                return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
         return Deadline(
             id=f"time-{spot[0]}-{spot[1]}",  # a list and its first item start together
@@ -780,7 +780,7 @@ class _Reader:
             value=length[0].value if length else None,
             unit=length[0].unit if length else None,
             date=day[0].isoformat() if day else None,
-            trigger=self.after_offset(place[0] + length[1][1], spot[1]) if length else None,
+            trigger=self.after_offset(place[0] + length[1][1], spot[1]) if length else trigger,
         )
 
     def cured(self, norms: tuple[Norm, ...]) -> tuple[Norm, ...]:
