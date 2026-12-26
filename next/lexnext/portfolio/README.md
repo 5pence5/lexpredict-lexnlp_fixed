@@ -31,13 +31,17 @@ The review of risks and gaps misses a lot. **A contract with no points there is 
 
 ### Renewals
 
-The column Ends gives the end of the first term. When a contract renews itself, the page Dates and the calendar count on to the next end that is still to come, and to the last day to stop the renewal. These days are always marked to be checked: the program cannot know whether somebody has ended the contract since, and clauses differ on when a notice counts as given. Where a term can be read to end on either of two days, the earlier one is used.
+The column Ends gives the end of the first term. When a contract renews itself, the Dates sheet and the calendar show the next end still to come and the last day to stop the renewal. The first end may be certain. Check projected renewals and notice dates against the contract and any notices already sent. The program cannot tell whether the parties have ended the contract or when a notice counts as given.
+
+If counting the first day would move the end by one day, the earlier estimate is used and flagged for review. When the order of a numeric date such as `03/04/2028` is unresolved, the report shows the possible readings. The calendar omits the unsettled end and reminders that depend on it.
 
 Notice is counted back from the end of each renewed term in the units the contract uses. For example, one month and 30 days before 30 March 2027 both give 28 February. Before 30 April, they give 30 March and 31 March respectively. A calendar generated on the last day to give notice includes that day.
 
 If a contract allows two automatic one-year renewals, the last notice is due before the second renewal starts. The final renewed term has an end date and no further notice. Options and renewals by mutual agreement require a decision before a later term can be assumed.
 
 ## Long runs
+
+Changes to the reader or its settings can cause a fresh reading of all the contracts. Before upgrading, save a copy of the progress file alongside the old report if you need to keep a record of that reading.
 
 - **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
 - **Broken files.** A file that is damaged, crashes the reader or takes longer than `--timeout` (900 seconds) gets a row that says so. The others go on.
