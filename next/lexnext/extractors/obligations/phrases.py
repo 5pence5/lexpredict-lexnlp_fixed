@@ -145,6 +145,20 @@ def _time_amount(toks: list[Token], j: int, b: int) -> bool:
     return k is not None and "'" not in toks[k].low and not _notice(toks, k, b)
 
 
+def _giving_notice(toks: list[Token], i: int, b: int) -> int | None:
+    """Find the start of a notice period in 'on the giving of 30 days' notice'."""
+    if i + 1 >= b or toks[i].low not in ("on", "by", "upon"):
+        return None
+    if toks[i + 1].low == "giving":
+        j = i + 2
+    elif [t.low for t in toks[i + 1 : min(b, i + 4)]] == ["the", "giving", "of"]:
+        j = i + 4
+    else:
+        return None
+    unit = _time_unit(toks, j, b)
+    return j if unit is not None and _notice(toks, unit, b) else None
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
@@ -152,6 +166,8 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
         return "recurrence", "timing", end
     if low in ("by", "on", "at", "from", "between") and (end := calendar_end(toks, i + 1, b)):
         return "calendar", "timing", end
+    if low in ("on", "by", "upon") and (j := _giving_notice(toks, i, b)):
+        return low, "timing", j
     if (
         low in ("on", "by")
         and i + 1 < b
@@ -383,12 +399,11 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             return _end(toks, j + 1, b, "after", "timing", front)
         if cue == "calendar" and j < b and toks[j].low == "on" and named_date(toks, j + 1, b):
             return _end(toks, j + 1, b, "on", "timing", front)
-        if (
-            j < b
-            and toks[j].low in ("upon", "after", "following")
-            and cue in ("promptly", "immediately", "forthwith")
-        ):
-            return _end(toks, j + 1, b, "after", "timing", front)
+        if j < b and cue in ("promptly", "immediately", "forthwith"):
+            if start := _giving_notice(toks, j, b):
+                return _end(toks, start, b, "on", "timing", front)
+            if toks[j].low in ("upon", "after", "following"):
+                return _end(toks, j + 1, b, "after", "timing", front)
         return j
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")

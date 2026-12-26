@@ -59,6 +59,11 @@ def test_the_amount_of_notice_can_have_a_separate_deadline() -> None:
         "on not less than one month's written notice",
         "upon at least thirty (30) calendar days\u2019 prior written notice",
         "by no less than 30 days' written notice to Buyer",
+        "on giving 14 days\u2019 notice",
+        "by giving the Buyer 14 days written notice",
+        "by giving at least three business days' prior written notice to the Lender",
+        "immediately upon giving 30 days' written notice",
+        "immediately on the giving of not less than 14 days written notice",
     ],
 )
 def test_notice_can_be_the_time_limit_for_exercising_a_right(when: str) -> None:
@@ -67,6 +72,32 @@ def test_notice_can_be_the_time_limit_for_exercising_a_right(when: str) -> None:
     assert right.action.text == "terminate the Lease"
     assert [t.text for t in right.timing] == [when]
     assert not right.conditions
+
+
+def test_a_fronted_notice_period_keeps_its_exact_words():
+    when = "On giving thirty days' notice"
+    text = f"{when}, the Supplier may withdraw."
+    (right,) = extract(text).norms
+    assert right.action.text == "withdraw"
+    (notice,) = right.timing
+    assert (notice.start, notice.end, notice.text) == (0, len(when), when)
+
+
+def test_a_notice_period_ends_before_an_exception():
+    when = "immediately on giving 14 days' written notice"
+    text = f"The Buyer may terminate {when} unless the Tenant pays."
+    (right,) = extract(text).norms
+    assert right.action.text == "terminate"
+    assert [p.text for p in right.timing] == [when]
+    assert [p.text for p in right.exceptions] == ["unless the Tenant pays"]
+
+
+@pytest.mark.parametrize("tail", ["on giving the order", "on the giving of a certificate"])
+def test_an_ordinary_object_of_giving_is_not_a_notice_period(tail):
+    action = f"confirm the transaction {tail}"
+    (duty,) = extract(f"The Seller must {action}.").norms
+    assert duty.action.text == action
+    assert not duty.timing
 
 
 def test_a_duration_does_not_turn_a_place_into_a_deadline() -> None:
