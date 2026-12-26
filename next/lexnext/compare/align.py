@@ -58,7 +58,8 @@ class Alignment:
 
 def _features(tokens: Sequence[Token]) -> Counter[str]:
     found: Counter[str] = Counter()
-    keys = [t.key for t in tokens if not t.light]
+    # A changed heading can turn a percentage into a price in precisely the same cell.
+    keys = ["cell:" if t.cell else t.key for t in tokens if not t.light]
     # Values and labels are what negotiators change, so they count by type only.
     keys = [k.split(":")[0] + ":" if k.startswith(_TYPED) else k for k in keys]
     found.update(keys)

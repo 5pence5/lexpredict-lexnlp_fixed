@@ -24,6 +24,16 @@ It reads Word, PDF and text files.
 
 Every change has positions in both texts, in code points. `old` or `new` is `None` when that side has nothing.
 
+Use `old_facts` and `new_facts` to supply results from `extract()`. The comparator checks the text of each result against its version. With individual facts it can only check that each quotation still matches at the given positions. A mismatch raises `ValueError`, since a price from the wrong version could hide a change.
+
+### Amounts, units and dates
+
+The comparator keeps the digits of a price even if the caller has lowered Python's decimal precision. It recognises signed amounts and percentages, including `-$100`, `$-100` and `negative 5%`. An adjacent currency helps it read groups such as `€1.234,56` and `1 000 USD`.
+
+In tables with tabs or vertical bars between cells, a heading can supply the unit and scale. Under `Amount (CAD)`, a change from `500` to `($600)` is a decrease from CAD 500 to CAD −600. Parentheses enclosing a complete price or percentage in a table indicate a negative value. In a sentence, parentheses around a price leave its sign alone. Check the table legend when parentheses have a different meaning, and check figures in tables that lost their columns during reading.
+
+A change from 5% to $5 is a `unit` change with direction `changed`. Neither value is treated as larger. A date labelled “Effective Date” counts as a contract date. A separate “Last updated” line is a revision stamp.
+
 ## What matters most, and to whom
 
 ```python
@@ -35,12 +45,20 @@ for change in result.ranked("Supplier"):  # what makes the Supplier worse off co
 
 ## Redlined Word files
 
-A redline already says which words nobody touched. Pass them as `same`, and they are never taken for a change, except where a reference now leads to another clause. Each stretch needs `old`, `new` and `length`, as the Word reader gives them:
+A redline already identifies the words that survived an edit. Pass them as `same` to tell the comparator which occurrence of a repeated phrase to follow. References can still lead to a different clause and a strike can change while the letters stay the same. Use the Word reader's `old`, `new` and `length` for each stretch.
 
 ```python
 versions = read_versions("redline.docx")
 result = compare(versions.old, versions.new, same=versions.same)
 ```
+
+The stretches in `same` may come in any order. Overlaps must point to the same characters in both texts. Conflicting locations, different wording and positions outside the text raise `ValueError`.
+
+### Words struck out or restored
+
+Pass both `Document` objects to preserve formatting. For matching words in paired clauses, `compare` checks `emphasis.strike` down to individual characters. Striking out “not” in “shall not pay” produces a substantive `strike` change even though both texts still contain “not”. Its direction says whether the **strike** was added or removed. The values are `plain` and `struck`. The HTML report crosses out the affected text on the appropriate side.
+
+A strike calls for review. Its legal effect depends on the document. `SecondLook` leaves it unrated because the plain text sent to the model cannot show the mark. Words added or removed altogether go through the usual wording comparison. Other emphasis such as bold and underline does not by itself count as a deletion.
 
 ## Three groups, so that nothing is hidden
 
@@ -69,7 +87,8 @@ On the command line: `--second-look your-model`. Any model of `lexnext.ai` works
 
 - Changes rated 2 or lower are **set aside**, not removed. They stay in `substantive`, come last in `ranked()`, are listed by `result.set_aside`, and have their own part in the reports. Set the limit with `SecondLook(model, aside=...)`.
 - What the rules call `neutral` is not looked at again.
-- When a model gives no usable answer, the change stays as the rules reported it. A sentence with a figure that neither text holds is dropped.
+- A change longer than the 900 characters shown to the model stays unrated. A reply outside the requested format leaves the change as the rules reported it.
+- The comparator checks numbers, amounts, percentages, durations and dates against the two passages separately. It drops a sentence with an unsupported figure and never lets that reply put a change aside. This can reject a valid paraphrase. It cannot verify what the model says about the legal effect.
 - The sentence is the model's reading. Check it against the words, which are always shown with it.
 
 ## Plugging in
