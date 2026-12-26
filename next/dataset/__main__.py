@@ -17,6 +17,30 @@ def show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _impact(name: str, text: str, proposed: dict) -> None:
+    """Report the impact of a candidate without copying it into the live passes."""
+    current = store.labels(name)
+    if current.get("id") != name:
+        raise ValueError("the current label file has the wrong contract id")
+    if errors := records.check(current, text):
+        raise ValueError("cannot compare against invalid current labels\n" + "\n".join(errors))
+    report = review.impact(current, proposed)
+    if not any(report.values()):
+        print("No changes to current records.")
+        return
+    for key, fields in report["edits"].items():
+        print(f"  {key} would change: {', '.join(fields)}")
+    for field, action in (
+        ("added", "New records"),
+        ("removed", "Removed records"),
+        ("linked", "Changed through linked claims"),
+        ("lost_checks", "Approvals that would no longer match"),
+        ("lost_disputes", "Disputes that would lose their record"),
+    ):
+        if ids := report[field]:
+            print(f"  {action}: {', '.join(ids)}")
+
+
 def check_draft(args: argparse.Namespace) -> int:
     failed = 0
     for path in args.files:
@@ -36,6 +60,12 @@ def check_draft(args: argparse.Namespace) -> int:
         print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
         print("\n".join(problems) if problems else "No problems.")
         failed |= bool(problems)
+        if getattr(args, "impact", False) and not problems:
+            try:
+                _impact(name, text, out)
+            except ValueError as error:
+                print(f"{path.name}: {error}")
+                failed = 1
     return failed
 
 
@@ -103,9 +133,9 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
     asked = store.disputes(name)
     current = {item["id"] for layer in records.LAYERS for item in out[layer]}
     if missing := asked["disputed"].keys() - current:
-        raise ValueError(
-            f"{name}.check.json: disputed records missing from the final draft: {', '.join(sorted(missing))}"
-        )
+        # A correction can remove the disputed record. Preserve its history
+        # without transferring the earlier judgement to another label.
+        print(f"{name}.check.json: disputes without a current record: {', '.join(sorted(missing))}")
     found = [{i for layer in compare.pairs(out, passed).values() for i in layer} for passed in (first, second)]
     for layer in records.LAYERS:
         for record in out[layer]:
@@ -152,8 +182,8 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
     if removed := ids(old, "disputed") - ids(data, "disputed"):
         check = f"{data['id']}.check.json"
         if not (store.DRAFTS / check).exists():
-            raise ValueError(f"missing {check} would drop {len(removed)} disputes. Restore the third check first.")
-        print(f"{path.name}: removing {len(removed)} disputes: {', '.join(sorted(removed))}")
+            raise ValueError(f"missing {check} would drop existing disputes. Restore the third check first.")
+        print(f"{path.name}: removing disputes for {', '.join(sorted(removed))}")
 
 
 def finish(args: argparse.Namespace) -> int:
@@ -312,7 +342,11 @@ def main() -> int:
         return command
 
     add("show", show, "print a contract with numbered units").add_argument("id")
-    add("check-draft", check_draft, "check drafts and list what to fix").add_argument("files", nargs="+", type=Path)
+    command = add("check-draft", check_draft, "check drafts and list what to fix")
+    command.add_argument("files", nargs="+", type=Path)
+    command.add_argument(
+        "--impact", action="store_true", help="compare valid drafts to current labels and flag affected checks"
+    )
     command = add("check", check, "check every expected label file")
     command.add_argument("--split", choices=("dev", "test"), help="only check contracts in this split")
     command = add("diff", diff, "show where two drafts of one contract differ")

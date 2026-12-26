@@ -66,6 +66,35 @@ def fingerprints(data: dict[str, Any]) -> dict[str, str]:
     return names
 
 
+def impact(current: dict[str, Any], proposed: dict[str, Any]) -> dict[str, Any]:
+    """Compare two validated record sets by id using the same checks as review imports."""
+
+    def rows(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        return {r["id"]: {"layer": layer, **r} for layer in LAYERS for r in data[layer]}
+
+    old, new = rows(current), rows(proposed)
+    before, after = fingerprints(current), fingerprints(proposed)
+    missing = object()
+    edits = {}
+    linked = []
+    for key in sorted(old.keys() & new.keys()):
+        fields = (old[key].keys() | new[key].keys()) - OURS
+        changes = sorted(f for f in fields if old[key].get(f, missing) != new[key].get(f, missing))
+        if changes:
+            edits[key] = changes
+        if before[key] != after[key] and not set(changes) - {"note"}:
+            linked.append(key)
+    removed = old.keys() - new.keys()
+    return {
+        "added": sorted(new.keys() - old.keys()),
+        "removed": sorted(removed),
+        "edits": edits,
+        "linked": linked,
+        "lost_checks": sorted(k for k in old if old[k].get("checked") and before[k] != after.get(k)),
+        "lost_disputes": sorted(k for k in removed if "disputed" in old[k]),
+    }
+
+
 def embed(template: Path, content: Any) -> str:
     """Put data in a page. "<" is escaped so contract text can never close the script element."""
     safe = (
