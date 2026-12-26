@@ -68,7 +68,7 @@ TIME_UNITS = {
     "yr": "year",
 }
 PERIODS = frozenset(TIME_UNITS.values())
-ADVERBS = word_set("annually monthly quarterly weekly daily yearly pcm p.a.")
+ADVERBS = word_set("annually monthly quarterly weekly daily hourly yearly pcm p.a.")
 PERIOD_ADJECTIVES = word_set("annual yearly monthly quarterly weekly daily")
 PERIOD_FILLERS = word_set(
     "calendar contract fiscal financial lease full each business working complete whole additional"
