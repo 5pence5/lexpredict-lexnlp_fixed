@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, fields
 from itertools import pairwise
 from typing import Final
 
-from . import breach_refs, duty_terms, late_payments, price_tables
+from . import breach_refs, duty_terms, late_payments, price_lists, price_tables
 from .any_breach import MAY_BREACH, as_data, folded, read_remedies, sentences
 from .facts import (
     Amount,
@@ -677,6 +677,10 @@ class _Builder:
     def link_amounts(self) -> None:
         found: set[str] = set()
         tables: dict[str, price_tables.PriceTable | None] = {}
+        if len(self.f.amounts) > 1:
+            for duty in self.duties:
+                if duty.norm.id not in self.joined and self.link_price_list(duty):
+                    found.add(duty.norm.id)
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -727,6 +731,21 @@ class _Builder:
                         norm.id, stated.id, "amount", "defined_term",
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
+
+    def link_price_list(self, duty: _Duty) -> bool:
+        """Check an explicit list before treating its first figure as a standalone price."""
+        n = self.order[duty] + 1
+        stop = self.duty_starts[n] if n < len(self.duties) else len(self.text)
+        prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
+        if not prices:
+            return False
+        for entry in prices.entries:
+            self.link(
+                duty.norm.id, entry.id, "amount", prices.rule,
+                [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
+                {"caution": prices.note},
+            )  # fmt: skip
+        return True
 
     def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
         """Keep an explicit price schedule with its action, reading each table at most once."""
