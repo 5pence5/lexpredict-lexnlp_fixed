@@ -231,7 +231,59 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if twin:
                 out.append(twin)
             i = max(t.b, t.verb if not t.list_next else t.b)
+        if its and len(out) > 1:
+            self._end_list_items(its, out)
         return out
+
+    def _end_list_items(self, labels: list[Item], drafts: list[Draft]) -> None:
+        """End '(b) inspect goods' before 'and the Seller shall pay' in that item."""
+        # The drafts share these labels. Adjust their ends only once every
+        # trigger has been read, so the next one still sees its enclosing item.
+        listed = {x.start for d in drafts for x in d.spread}
+        if not listed:
+            return
+        dependent = lx.SUBORDINATORS | lx.RELATIVES | lx.MODALS
+        for d in drafts:
+            s = d.subj
+            if not s or not d.bearer or s.relative or s.inherited:
+                continue
+            cut = d.clause
+            if s.a == cut and self._low(cut - 1) == ";":
+                cut -= 1
+            elif s.a != cut + 1 or self._low(cut) not in ("and", "but"):
+                # "...; upon receipt, Pike shall" / "... and, if late, Pike shall"
+                opening = next((p.a for p in d.fronted if p.b >= s.a - 1), None)
+                if opening is None or self._low(s.a - 1) != ",":
+                    continue
+                cut = opening - 1
+                if self._low(cut) == "," and self._low(cut - 1) in ("and", "but"):
+                    cut -= 1
+                elif self._low(cut) != ";":
+                    continue
+            i = bisect_left(labels, d.trig.a, key=lambda x: x.start)
+            if not i:
+                continue
+            item = labels[i - 1]
+            if (
+                item.start not in listed
+                or not item.start + 1 < cut < d.trig.a < item.end
+                or cut - item.start > LEFT
+            ):
+                continue
+            if any(t.low in dependent for t in self.toks[item.start + 1 : cut]):
+                continue  # "inspect the goods which the Seller and the Agent may supply"
+            item.end = cut
+            if any(item.start < p.a < cut for p in d.fronted):
+                # An opening "upon receipt," may qualify both actions. A
+                # deadline after "inspect" only qualifies the first one.
+                mid: list[tuple[int, int]] = []
+                self._list_action(item.start + 1, cut, mid)
+                shared = {p.a: p for a, b in mid for p in phrases(self.toks, a, b, True)}
+                d.fronted = [
+                    shared.get(p.a, p)
+                    for p in d.fronted
+                    if not item.start < p.a < cut or p.a in shared
+                ]
 
     def _draft(self, t: Trigger, a: int, b: int, its: list[Item], out: list[Draft]) -> Draft | None:  # noqa: PLR0915
         toks = self.toks

@@ -71,6 +71,23 @@ def test_an_item_can_belong_to_someone_else() -> None:
     assert picker.choose("What must the Seller pay?")[0].clause == "1.1(b)"
 
 
+def test_two_duties_in_one_item_keep_their_own_actor_and_deadline() -> None:
+    text = (
+        f"{HEADER}\n(a) sign forms;\n"
+        "(b) inspect goods within two days and the Seller shall pay fees within ten days; and\n"
+        "(c) report any loss."
+    )
+    picker = FactPicker(extract(text, locale="en", kinds=KINDS | {"deadline", "duration"}))
+    (inspect,) = picker.choose("What must the Buyer do within two days?")
+    (pay,) = picker.choose("What must the Seller pay within ten days?")
+    assert inspect.clause == pay.clause == "1.1(b)"
+    assert inspect.text == "(b) inspect goods within two days"
+    assert "the Seller shall pay fees within ten days" in pay.text
+    assert "inspect" not in pay.text
+    assert not picker.choose("What must the Buyer pay?")
+    assert not picker.choose("What must the Seller do within two days?")
+
+
 def test_each_item_keeps_its_own_payee_amount_and_deadline() -> None:
     text = (
         PARTIES
