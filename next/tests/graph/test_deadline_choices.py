@@ -156,9 +156,17 @@ def test_a_date_needing_review_never_quotes_the_next_instalment_as_its_trigger()
 def test_the_choice_belongs_to_the_second_instalment():
     graph = _payment("by 1 June 2027 and again by 1 July 2027 or by 1 August 2027")
     match = only(find(graph, Query(due_by=date.max)).matches)
-    assert [n.attrs.get("date") for n in graph.targets(match.duty, "due")] == [
-        "2027-06-01",
-        None,
-        None,
-    ]
+    # A deadline reader can quote the alternatives together or one at a time.
+    # Both dates must be visible for review and neither may meet the cutoff.
+    first, *alternatives = graph.targets(match.duty, "due")
+    assert first.attrs["date"] == "2027-06-01"
+    assert len(alternatives) == len(match.deadlines) - 1
+    assert all(n.attrs.get("date") is None and n.attrs.get("caution") for n in alternatives)
+    assert [q.text for q in match.deadlines] in (
+        ["by 1 June 2027", "by 1 July 2027", "by 1 August 2027"],
+        ["by 1 June 2027", "by 1 July 2027 or by 1 August 2027"],
+    )
+    assert "2027-06-01" in match.notes[0]
+    assert "2027-07-01" not in match.notes[0]
+    assert "2027-08-01" not in match.notes[0]
     assert any("which date" in note for note in match.notes)
