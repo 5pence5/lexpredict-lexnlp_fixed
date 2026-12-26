@@ -33,6 +33,7 @@ from .timing import (
     TIME_UNIT,
     UNITS,
     Length,
+    competing_time,
     last_day,
     read_cutoff,
     read_date,
@@ -595,6 +596,21 @@ def _length(node: Node) -> Length | None:
     return shorter if ahead else longer
 
 
+def _has_alternative(graph: ContractGraph, duty: Node, edge: Edge) -> bool:
+    """Check the local use, since the choice may be outside the stated limit."""
+    node = graph.node(edge.target)
+    spans = edge.evidence if edge.rule == "defined_term" else node.spans
+    if not spans or not duty.spans or not duty.spans[0].contains(spans[0]):
+        return competing_time("", node.label, "")
+    place, home = spans[0], duty.spans[0]
+    text = graph.documents[place.doc]
+    return competing_time(
+        text[max(home.start, place.start - 140) : place.start],
+        text[place.start : place.end],
+        text[place.end : min(home.end, place.end + 140)],
+    )
+
+
 def _within(
     graph: ContractGraph, duty: Node, edge: Edge, limit: Length, strict: bool
 ) -> tuple[str, ...] | None:
@@ -605,6 +621,8 @@ def _within(
     if edge.attrs.get("relation") in ("after", "not_before"):
         return None  # "after the Delivery Period" does not set an upper limit
     if node.attrs.get("relation") not in _TIME_LIMITS or (length := _length(node)) is None:
+        return None
+    if _has_alternative(graph, duty, edge):
         return None
     fit = length.fits(limit, strict=strict)
     if fit == "yes":
@@ -674,7 +692,7 @@ def _last_day(graph: ContractGraph, duty: Node, link: Edge) -> date | None:
     except ValueError:
         return None
     label = _DATE_CUE.sub("by", node.label)
-    if day.isoformat() != raw or _DATE_OPTION.search(label):
+    if day.isoformat() != raw or _DATE_OPTION.search(label) or _has_alternative(graph, duty, link):
         return None
     clock = bool(CLOCK.search(label))
     # 'On the last day of the period beginning May 1' does not fall on May 1.
@@ -726,8 +744,11 @@ def _needs_leave(graph: ContractGraph, duty: Node) -> bool:
 
 def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
     """Match the required minimum notice, including equivalent units."""
-    for node in graph.targets(duty.id, "due"):
+    for edge in graph.out(duty.id, "due"):
+        node = graph.node(edge.target)
         if node.attrs.get("relation") != "at_least_before" or not (length := _length(node)):
+            continue
+        if _has_alternative(graph, duty, edge):
             continue
         if length == wanted:
             return True
@@ -738,10 +759,14 @@ def _is_ahead(graph: ContractGraph, duty: Node, wanted: Length) -> bool:
     return False
 
 
-def _time_caution(node: Node) -> str | None:
+def _time_caution(graph: ContractGraph, duty: Node, edge: Edge) -> str | None:
+    node = graph.node(edge.target)
     if node.attrs.get("value") is not None and _length(node) is None:
         return "Check the deadline. The time filter cannot resolve this interval."
     warning = node.attrs.get("caution")
+    has_limit = node.attrs.get("value") is not None or node.attrs.get("date") is not None
+    if has_limit and not warning and _has_alternative(graph, duty, edge):
+        return "Check which deadline applies. The time filter leaves out competing limits."
     return str(warning) if warning else None
 
 
@@ -801,7 +826,7 @@ def _match(
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
-    cautions = [_time_caution(graph.node(edge.target)) for edge in due]
+    cautions = [_time_caution(graph, duty, edge) for edge in due]
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
     notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
