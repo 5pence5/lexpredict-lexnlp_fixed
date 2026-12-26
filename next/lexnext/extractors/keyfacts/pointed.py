@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from .term import EndFind, Lasting, Times, read_after, read_end
+from .term import EndFind, Lasting, Times, lengths_in, read_after, read_end
 from .values import EndValue
 
 _NO_END_DATE: Final = re.compile(
@@ -48,7 +48,7 @@ def _dates(text: str, start: int, end: int, times: Times) -> EndFind | None:
         if _NO_END_DATE.search(before):
             continue
         weight = 1 if _TO_DATE.search(before) else 0
-        find = EndFind(EndValue("date", d.value), 0, part=(d.start, d.end))
+        find = EndFind.stated(d, 0)
         if best is None or (weight, d.start) > best[:2]:
             best = (weight, d.start, find)
     return best[2] if best else None
@@ -78,12 +78,18 @@ def read_pointed_end(text: str, start: int, end: int, times: Times) -> EndFind |
         return found
     if _OPEN.search(words):
         return EndFind(EndValue("open"), 0)
-    for item in times.lengths:
-        if start <= item.start and item.end <= end and _long(item) and item.value is not None:
+    for item in lengths_in(times.lengths, start, end):
+        if item.end <= end and _long(item) and item.value is not None:
             if re.search(r"\bnotice\b", text[max(start, item.start - 60) : item.end + 60]):
                 continue
             origin = times.starts or times.made
             return EndFind(
-                EndValue("length", length=item.value, start=origin), 0, part=(item.start, item.end)
+                EndValue("length", length=item.value, start=origin.value if origin else None),
+                0,
+                part=(item.start, item.end),
+                alternatives=tuple(
+                    EndValue("length", length=item.value, start=other)
+                    for other in (origin.alternatives if origin else ())
+                ),
             )
     return said or EndFind(EndValue("event"), 0)

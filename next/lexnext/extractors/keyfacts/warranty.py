@@ -9,7 +9,7 @@ from typing import Final
 
 from lexnext import DurationValue
 
-from .term import Lasting
+from .term import Lasting, lengths_in
 
 _LONGEST: Final = 2500
 _MENTION: Final = re.compile(r"\bwarrant|\bguarant", re.IGNORECASE)
@@ -45,7 +45,7 @@ def find_warranty(text: str, start: int, end: int, lengths: Sequence[Lasting]) -
         return None
     if _NOT_THIS.search(text, start, end) or _ABOUT.search(text, start, end) is None:
         return None
-    for item in lengths:
+    for item in lengths_in(lengths, start, end):
         if item.start < start or item.end > end or not isinstance(item.value, DurationValue):
             continue
         if item.value.unit in _SHORT or not _LASTS.search(

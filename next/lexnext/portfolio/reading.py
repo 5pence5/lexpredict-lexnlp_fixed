@@ -16,6 +16,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Final, final
 
+from lexnext._durations import duration_text, notice_text, renewal_limit_text
 from lexnext.core.model import Extraction, Span
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue, MoneyValue, TextValue
@@ -78,7 +79,7 @@ KINDS: Final = (
 )
 """What the columns need. Asking for no more keeps a long run short."""
 
-READING_VERSION: Final = 7
+READING_VERSION: Final = 9
 """Raise it whenever a row can come out differently, so that saved rows are not reused."""
 
 _LONGEST_QUOTE: Final = 700
@@ -305,6 +306,14 @@ class _Reader:
         value, why = fact.value, []
         if doubt := fact.attribute("doubt"):
             why.append(str(doubt))
+        if fact.alternatives:
+            endings = [
+                show_date(v.date)
+                for v in (value, *fact.alternatives)
+                if isinstance(v, EndValue) and v.date
+            ]
+            shown = " or ".join(endings) if len(endings) > 1 else "Check the date order"
+            return self._cell(shown, [fact], why)
         if value.outcome == "blank":
             return replace(self._cell(_LEFT_BLANK, [fact]), state="blank")
         if value.outcome == "open":
@@ -315,7 +324,12 @@ class _Reader:
                 why.append("the date is incomplete")
             return self._cell(show_date(value.date), [fact], why, day=day)
         if value.length is not None:
-            why.append("the day from which the term is counted was not found")
+            if why:
+                return self._cell("Check the term length", [fact], why)
+            if value.start is not None:
+                why.append("the end date could not be calculated")
+            else:
+                why.append("the day from which the term is counted was not found")
             return self._cell(f"After {show_length(value.length)}", [fact], why)
         return self._cell("On an event, see quote", [fact], why)
 
@@ -324,6 +338,10 @@ class _Reader:
         if fact is None or not isinstance(fact.value, RenewalValue):
             return Cell()
         shown = _RENEWS[fact.value.how]
+        if doubt := fact.attribute("doubt"):
+            return self._cell(f"{shown}, check the length", [fact], [str(doubt)])
+        if limit := renewal_limit_text(fact):
+            shown += f", {limit}"
         if fact.value.length is not None:
             each = " each time" if fact.value.repeats else ""
             shown = f"{shown}, {show_length(fact.value.length)}{each}"
@@ -331,12 +349,23 @@ class _Reader:
 
     def notice(self) -> Cell:
         fact = self._notice_to_stop
-        if fact is None or not isinstance(fact.value, DurationValue):
+        if fact is None:
             return Cell()
         renewal = self._renewal.value if self._renewal else None
         asked = isinstance(renewal, RenewalValue) and renewal.how in _ASKED
         purpose = ", to ask for a renewal" if asked else ""
-        return self._cell(f"{show_length(fact.value)} before the end{purpose}", [fact])
+        if doubt := fact.attribute("doubt"):
+            return self._cell(f"Check the notice period{purpose}", [fact], [str(doubt)])
+        if not isinstance(fact.value, DurationValue):
+            return Cell()
+        shown = f"{notice_text(fact)} before the end{purpose}"
+        if date_doubt := fact.attribute("date_doubt"):
+            return self._cell(shown, [fact], [str(date_doubt)])
+        first = fact.attribute("first_day_to_renew" if asked else "first_day")
+        last = fact.attribute("last_day_to_renew" if asked else "last_day")
+        if isinstance(first, str) and isinstance(last, str):
+            shown += f" ({first} through {last})"
+        return self._cell(shown, [fact])
 
     @property
     def _end(self) -> Fact | None:
@@ -606,13 +635,18 @@ class _Reader:
         found: dict[tuple[str, str], KeyDate] = {}
         measured = [Span(f.start, f.end) for f in self._of("period.lookback", "period.event")]
         term = self._term_dates()
-        if term:
-            measured += [
-                Span(part.start, part.end)
-                for fact in (self._end, self._notice_to_stop)
-                if fact and any(item.source == self._sentence(fact) for item in term)
-                for part in fact.parts
-            ]
+        end = self._end
+        unsettled = end and end.attribute("doubt") and not self.end().day
+        for fact in (end, self._notice_to_stop):
+            if fact is None:
+                continue
+            # A generic timeline must not reintroduce a date withheld by the term reader.
+            if (
+                unsettled
+                or fact.attribute("doubt")
+                or any(item.source == self._sentence(fact) for item in term)
+            ):
+                measured.extend(Span(part.start, part.end) for part in fact.parts)
         for item in term:
             found.setdefault((item.what, item.day), item)
         for entry in timeline(self.text, day_first=self.day_first):
@@ -642,10 +676,14 @@ class _Reader:
         if isinstance(renewal, RenewalValue) and automatic and renewal.length is not None:
             months = _months(renewal.length)
         repeats = months if isinstance(renewal, RenewalValue) and renewal.repeats else None
+        allowed = self._renewal.attribute("max_renewals") if self._renewal else None
+        limit = allowed if repeats and isinstance(allowed, int) else None
         why = cell.why if months or not automatic else (*cell.why, _NEXT_UNKNOWN)
         source = self._sentence(fact)
-        what = "The term ends, and renews itself unless stopped" if automatic else "The term ends"
-        found = [KeyDate(what, cell.day, not why, why, source, repeats)]
+        what = "The term ends"
+        if automatic and limit is None:
+            what += ", and renews itself unless stopped"
+        found = [KeyDate(what, cell.day, not why, why, source, repeats, max_repeats=limit)]
         if months and not repeats:
             why = (*cell.why, "only if the contract was renewed")
             with contextlib.suppress(ValueError):  # after the last year that a date can have
@@ -657,7 +695,15 @@ class _Reader:
             why = (*cell.why, _WHEN_GIVEN)
             source = self._sentence(notice)
             stop = "Last day to stop the renewal"
-            found.append(KeyDate(stop, last, False, why, source, repeats, cell.day))
+            notice_months = None
+            if repeats and isinstance(notice.value, DurationValue):
+                # A calculated last day always uses a whole number of these units.
+                notice_months = int(notice.value.count) * _UNIT_MONTHS.get(notice.value.unit, 0)
+            # The last allowed term ends without another chance to opt out.
+            stops = limit - 1 if limit is not None else None
+            found.append(
+                KeyDate(stop, last, False, why, source, repeats, cell.day, notice_months, stops)
+            )
         ask = notice.attribute("last_day_to_renew") if notice else None
         if notice and isinstance(ask, str):
             why = (*cell.why, _WHEN_GIVEN)
@@ -680,6 +726,7 @@ _TEXT_MISSING: Final = frozenset(
 # Margin numbers and rows of dashes are no words of the contract.
 _HARMLESS: Final = frozenset({"pdf.line_number_removed", "pdf.typed_rule_removed"})
 _MOST_MONTHS: Final = 12 * 100
+_UNIT_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
 _NEXT_UNKNOWN: Final = "it may have been renewed; for how long was not understood"
 _WHEN_GIVEN: Final = "see how and when a notice counts as given"
 _ASKED: Final = frozenset({"optional", "agreed"})
@@ -702,8 +749,7 @@ def show_date(value: DateValue) -> str:
 
 def show_length(value: DurationValue) -> str:
     """Write a length of time as "30 business days"."""
-    unit = value.unit if value.count == 1 else f"{value.unit}s"
-    return f"{value.count.normalize():f} {'business ' if value.business else ''}{unit}"
+    return duration_text(value)
 
 
 # The people who marked the test contracts saw no such rule in many of these places.
@@ -843,8 +889,13 @@ def _exclusion(value: object) -> str | None:
 
 def _months(value: DurationValue) -> int | None:
     """Return a length in months, when it is a whole number of them and a believable one."""
-    count = value.count * {"year": 12, "quarter": 3, "month": 1}.get(value.unit, 0)
-    return int(count) if 0 < count <= _MOST_MONTHS and count == int(count) else None
+    scale = _UNIT_MONTHS.get(value.unit)
+    if not scale or not Decimal("0.25") <= value.count <= _MOST_MONTHS:
+        return None
+    # A quarter-year is the smallest finite decimal fraction giving whole months.
+    top, bottom = value.count.as_integer_ratio()
+    months, rest = divmod(top * scale, bottom)
+    return months if not rest and months <= _MOST_MONTHS else None
 
 
 _MONTHS: Final = [
