@@ -542,11 +542,14 @@ class _Builder:
                     for found in nearest_time(self.text, term, times):
                         if found.relation == "during" and not self.lasts(place, start):
                             continue
+                        relation = self.relation_at(place, start)
+                        if found.date and relation == "before" and norm.kind == "prohibition":
+                            relation = "not_before"
                         duty.timed = True
                         self.link(
                             norm.id, found.id, "due", "defined_term",
                             [(start, end), found.range], 0.92 * found.confidence,
-                            {"via": term.id, "relation": self.relation_at(place, start)},
+                            {"via": term.id, "relation": relation},
                         )  # fmt: skip
             if not duty.timed:
                 for deadline in by_duty.get(duty, ()):

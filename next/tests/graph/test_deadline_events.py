@@ -12,8 +12,8 @@ from .test_read_result import Builder, only
 @pytest.mark.parametrize(
     ("when", "relation", "anchor"),
     [
-        ("on or after the Effective Date", "after", "the Effective Date"),
-        ("no earlier than Closing", "after", "Closing"),
+        ("on or after the Effective Date", "not_before", "the Effective Date"),
+        ("no earlier than Closing", "not_before", "Closing"),
         ("after a contract has been awarded", "after", "a contract has been awarded"),
         ("following consultation with the Buyer", "after", "consultation with the Buyer"),
         ("prior to renewal", "before", "renewal"),

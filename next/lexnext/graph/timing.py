@@ -129,10 +129,10 @@ _LEADS: Final[tuple[tuple[str, Relation], ...]] = (
     (r"for|during|throughout|through|until|while|between", "during"),
     (r"(?:on|at)\s+or\s+(?:before|by|prior\s+to)|by|not?\s+later\s+than", "by"),
     (
-        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to)"
-        r"|after|from|following|starting|commencing|beginning|more\s+than",
-        "after",
+        r"(?:on|at)\s+or\s+after|not?\s+(?:earlier|sooner)\s+than|not\s+(?:before|prior\s+to)",
+        "not_before",
     ),
+    (r"after|from|following|starting|commencing|beginning|more\s+than", "after"),
     (r"before|prior\s+to|in\s+advance\s+of", "before"),
     (r"on|at(?!\s+(?:least|most)\b)|upon|as\s+of|(?:concurrently|simultaneously)\s+with", "on"),
     (r"within|inside|in|not?\s+more\s+than", "within"),
@@ -162,6 +162,7 @@ CLOCK: Final = re.compile(
     r"|(?:close\s+of\s+business|end\s+of\s+day)\b)",
     re.I,
 )
+CHECK_CLOCK: Final = "Check the time and time zone. A date alone cannot describe this cutoff."
 _CALENDAR_POINT: Final = re.compile(
     r"(?:(?:the|this|next)\s+)?(?:"
     r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?=$|,|\s+at\b)"
@@ -396,7 +397,7 @@ def _names_event(cue: str, relation: Relation, body: str) -> bool:
         or _CALENDAR_POINT.match(body)
         or _clock(body)
         or (relation in ("within", "during") and _NAMED_PERIOD.match(body))
-        or (relation in ("after", "during") and _EVENT_WORD.search(body, 0, 100))
+        or (relation in ("after", "not_before", "during") and _EVENT_WORD.search(body, 0, 100))
         or (relation == "on" and _ON_EVENT.match(body))
         or cue in ("simultaneously with", "concurrently with")
     )
