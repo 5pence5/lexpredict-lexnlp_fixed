@@ -168,3 +168,28 @@ def test_no_alias_is_inferred_from_the_addressee_of_a_notice() -> None:
     buyer, _ = extract_parties(text).parties
     assert buyer.address is None
     assert [a.text for a in buyer.aliases] == ["Buyer"]
+
+
+@pytest.mark.parametrize(
+    ("term", "use"),
+    [
+        ("Buyer Records", "BUYER RECORDS"),
+        ("Records of Buyer", "Records of    Buyer"),
+        ("Records of\nBuyer", "RECORDS OF BUYER"),
+        ("Records of Buyer", "RECORDS OF\n   BUYER"),
+        ("Former Buyer Record", "FORMER BUYER RECORDS"),
+    ],
+)
+def test_a_longer_defined_term_keeps_its_extent(term: str, use: str) -> None:
+    text = SISTERS + f'"{term}" means the listed files. {use} shall be stored. Buyer shall file.'
+    result = extract_parties(text)
+    assert [m.start for m in result.mentions if text[m.start : m.end].lower() == "buyer"] == [
+        text.index("Buyer"),
+        text.rindex("Buyer"),
+    ]
+
+
+def test_quoted_name_with_an_extra_parenthesis_remains_a_name() -> None:
+    text = 'This Agreement is between ALDER TOOLS ("Alder Tools)" and Birch LLC ("Seller").'
+    result = extract_parties(text)
+    assert text.index("Alder Tools") in [m.start for m in result.mentions_of(result.parties[0].id)]

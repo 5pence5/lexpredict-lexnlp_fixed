@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left, bisect_right
+from collections.abc import Iterator
 from itertools import pairwise
 from operator import attrgetter, itemgetter
 
@@ -19,7 +20,7 @@ from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
 from .roles import is_role
 
-_DEFINED = Scanner(r"[\"“]\s*(?:the\s+)?([A-Z][^\"”“\n]{2,70}?)\s*,?\s*[\"”]")
+_DEFINED = Scanner(r"[\"“]\s*(?:(?i:the)\s+)?([A-Z][^\"”“]{2,70}?)\s*,?\s*[\"”]")
 _AFTER_OK = frozenset(
     [
         "shall",
@@ -295,6 +296,8 @@ def find_mentions(
     companies = CompanyNames(drafts)
     own_names = " | ".join((d.name or "").lower() for d in drafts)
     blocked = _blocked_terms(text, surfaces)
+    term = next(blocked, None)
+    order_of = {party: i for i, party in enumerate(ids)}
     out = []
     consumed = 0
     for match in pattern.finditer(text):
@@ -312,10 +315,9 @@ def find_mentions(
             end = resolved.end
         if not parties:
             continue
-        if blocked and any(
-            b.match(text, max(0, match.start() - back)) and match.start() - back >= 0
-            for b, back in blocked.get(surface, ())
-        ):
+        while term and term.end() <= match.start():
+            term = next(blocked, None)
+        if term and term.start() <= match.start() and end <= term.end():
             continue
         if (
             _OFFICE.fullmatch(surface)
@@ -332,26 +334,41 @@ def find_mentions(
             text[max(0, match.start() - 16) : match.start()],
         ):
             continue
-        out.append(Mention(match.start(), end, tuple(sorted(parties, key=ids.index)), kind))
+        out.append(
+            Mention(match.start(), end, tuple(sorted(parties, key=order_of.__getitem__)), kind)
+        )
     return out
 
 
 def _blocked_terms(
     text: str, surfaces: dict[str, tuple[set[str], MentionKind, bool]]
-) -> dict[str, list[tuple[re.Pattern[str], int]]]:
-    """Collect defined terms that contain a party label ("Supplier Indemnitees")."""
-    out: dict[str, list[tuple[re.Pattern[str], int]]] = {}
-    terms = {re.sub(r"\s+", " ", m[1]).strip(" .,") for m in _DEFINED.finditer(text)}
-    for term in terms:
-        if term in surfaces:
+) -> Iterator[re.Match[str]]:
+    """Find uses of longer defined terms that contain a party label.
+
+    Use the actual extent of each occurrence. "Records of Supplier" may have
+    extra spaces before "Supplier" or be printed in capitals where it is used.
+    """
+    known = {name.casefold() for name, (parties, _, _) in surfaces.items() if parties}
+    lengths = sorted({len(name.split()) for name in known})
+    terms = set()
+    for match in _DEFINED.finditer(text):
+        if re.search(r"\n\s*\n", match[1]):
             continue
-        for surface in surfaces:
-            at = f" {term} ".find(f" {surface} ")
-            if at >= 0 and term != surface:
-                out.setdefault(surface, []).append(
-                    (re.compile(rf"{_flex(term)}(?:s|es)?(?!\w)"), at)
-                )
-    return out
+        term = " ".join(match[1].split()).strip(" .,")
+        if term.endswith(")") and "(" not in term:
+            term = term[:-1].rstrip()  # a closing quote printed just outside the parentheses
+        if term.casefold() in known:
+            continue
+        words = term.casefold().split()
+        if any(
+            " ".join(words[i : i + size]) in known
+            for size in lengths
+            for i in range(len(words) - size + 1)
+        ):
+            terms.add(term)
+    if terms:
+        choices = "|".join(_flex(term) for term in sorted(terms, key=lambda s: (-len(s), s)))
+        yield from re.finditer(rf"(?<!\w)(?:{choices})(?:s|es)?(?!\w)", text, re.I)
 
 
 def _longer_name(text: str, end: int, surface: str) -> bool:
