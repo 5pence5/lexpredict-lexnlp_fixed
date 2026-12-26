@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Iterable, Sequence, Set
 from dataclasses import dataclass, replace
 from decimal import Decimal
@@ -21,9 +22,12 @@ from lexnext.ai.quotes import (
     omits_a_condition,
     sentence_around,
 )
-from lexnext.ai.reading import Mask, Passage
+from lexnext.ai.reading import Mask, Passage, readable_runs
 from lexnext.ai.results import Found, Quote, Statement
 from lexnext.ai.stated import (
+    _UNITS,
+    _money_unit,
+    _Text,
     readings_date,
     readings_duration,
     readings_money,
@@ -39,6 +43,25 @@ _MOST_PLACES: Final = 100
 """How many places of one quote are tried when a value is checked."""
 _AROUND: Final = (8, 20, 60)
 """How much of the text around a quote is read with it, in turn."""
+_PRICE_CELL: Final = re.compile(
+    r"(^|[\t|])([ ]*)\(([ ]*(?:[$£€¥]|USD|GBP|EUR|AUD|CAD|JPY)[ ]*\d[\d.,]*[ ]*)\)"
+    r"(?=[ ]*(?:[\t|]|\r?$))",
+    re.MULTILINE,
+)
+
+
+def _signed_cells(text: str) -> str:
+    """Keep a currency cell's accounting sign when comparing figures, at the same offsets."""
+    if "(" not in text or ("\t" not in text and "|" not in text):
+        return text
+
+    def sign(match: re.Match[str]) -> str:
+        # Parentheses around a price in prose can simply introduce a restatement.
+        if not match[1] and text[match.end() : match.end() + 64].lstrip(" ")[:1] not in {"|", "\t"}:
+            return match[0]
+        return f"{match[1]}{match[2]}\u2212{match[3]} "
+
+    return _PRICE_CELL.sub(sign, text)
 
 
 _FEWEST_WORDS: Final = 4
@@ -96,12 +119,42 @@ class Checker:
         self.view: Final = view
         self.finder: Final = QuoteFinder(view.text)
         self.mask: Final = mask
+        self.runs: Final = readable_runs(view)
+        self._starts: Final = tuple(s.start for s in self.runs or ())
+        self._parts: Final = tuple(
+            (s, QuoteFinder(view.text[s.start : s.end])) for s in self.runs or ()
+        )
+        # Compare the sign even when the quote omits the surrounding columns.
+        # Use the unmodified text for all quotes, positions and model requests.
+        self._figures: Final = _signed_cells(view.text)
 
     # Quotes
 
+    def _run(self, span: Span) -> Span | None:
+        """Return the uninterrupted run of pages holding a quote, if any."""
+        if self.runs is None:
+            return Span(0, len(self.view.text))
+        index = bisect_right(self._starts, span.start) - 1
+        if index >= 0 and self.runs[index].contains(span):
+            return self.runs[index]
+        return None
+
+    def heading(self, span: Span) -> str | None:
+        """Return a heading only from the same run of pages as the quote."""
+        run = self._run(span)
+        return heading_before(self.view.text, span.start, since=run.start) if run else None
+
+    def _context(self, span: Span, around: Span) -> Span:
+        if self.runs is None:
+            return around
+        run = self._run(span)
+        if run is None:
+            return span
+        return Span(max(run.start, around.start), min(run.end, around.end))
+
     def _prove(self, match: Match, places: int) -> Proof:
         text = self.view.text
-        sentence = sentence_around(text, match.span)
+        sentence = self._context(match.span, sentence_around(text, match.span))
         widened = omits_a_condition(text, match.span, sentence)
         shown = sentence if widened else match.span
         source = self.view.to_source(shown.start, shown.end)
@@ -111,6 +164,9 @@ class Checker:
             start += 1
         while original[end - 1].isspace():
             end -= 1
+        since = 0
+        if self.runs is not None and (run := self._run(match.span)):
+            since = self.view.to_source(run.start, run.end).start
         quote = Quote(
             start,
             end,
@@ -119,9 +175,33 @@ class Checker:
             widened,
             places,
             match.over_page_break,
-            clause_number(original, Span(start, end)),
+            clause_number(original, Span(start, end), since=since),
         )
         return Proof(quote, shown, sentence)
+
+    def _matches(self, quote: str, within: Sequence[Span]) -> tuple[Match, ...] | Failure:
+        """Check word and figure boundaries only against the pages that are present."""
+        if self.runs is None:
+            return self.finder.find(quote, within=within)
+        matches = []
+        for run, finder in self._parts:
+            local = [
+                Span(max(s.start, run.start) - run.start, min(s.end, run.end) - run.start)
+                for s in within
+                if run.overlaps(s)
+            ]
+            if not local:
+                continue
+            result = finder.find(quote, within=local)
+            if not isinstance(result, Failure):
+                for match in result:
+                    span = Span(run.start + match.span.start, run.start + match.span.end)
+                    matches.append(replace(match, span=span))
+        if matches:
+            return tuple(matches)
+        # The flattened text can explain a failed match, never substantiate one.
+        whole = self.finder.find(quote, within=within)
+        return whole if isinstance(whole, Failure) else Failure("reading_gap")
 
     def _look_up(
         self, item: Item, within: Sequence[Span]
@@ -131,11 +211,21 @@ class Checker:
         if not item.quotes:
             problems.append(Problem("no_quote"))
         for quote in dict.fromkeys(item.quotes):
-            found = self.finder.find(quote, within=within)
+            found = self._matches(quote, within)
             if isinstance(found, Failure):
                 problems.append(Problem(found.code, quote))
             else:
                 places.append(found)
+        if self.runs is not None and len(places) > 1 and not problems:
+            # The same words can occur in several runs. Pick one that holds all
+            # the quotes for this claim, rather than joining unrelated fragments.
+            common = {self._run(m.span) for m in places[0]}
+            for matches in places[1:]:
+                common.intersection_update(self._run(m.span) for m in matches)
+            if not common:
+                return [], [Problem("reading_gap")]
+            chosen = min(run for run in common if run is not None)
+            places = [tuple(m for m in group if chosen.contains(m.span)) for group in places]
         return places, problems
 
     # Statements
@@ -149,7 +239,7 @@ class Checker:
             return problems
         proofs = tuple(self._prove(matches[0], len(matches)) for matches in places)
         said = " ".join(str(item.content).split())
-        evidence = "\n\n".join(self.view.text[p.shown.start : p.shown.end] for p in proofs)
+        evidence = "\n\n".join(self._figures[p.shown.start : p.shown.end] for p in proofs)
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
         statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
@@ -199,12 +289,15 @@ class Checker:
         self, item: Pointed, numbers: Sequence[int], pieces: Sequence[Span], question: str
     ) -> Verified[Statement] | list[Problem]:
         spans = sorted({pieces[number - 1] for number in numbers}, key=lambda s: s.start)
+        if self.runs is not None:
+            whole = Span(spans[0].start, max(s.end for s in spans))
+            if self._run(whole) is None:
+                return [Problem("reading_gap")]
         proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
         said = " ".join(item.said.split())
-        text = self.view.text
         # The number of the clause may be in the answer, and stands above the quote.
-        headings = {heading_before(text, p.shown.start) or "" for p in proofs}
-        parts = [text[p.sentence.start : p.sentence.end] for p in proofs]
+        headings = {self.heading(p.shown) or "" for p in proofs}
+        parts = [self._figures[p.sentence.start : p.sentence.end] for p in proofs]
         evidence = "\n\n".join((*sorted(headings), *parts))
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
@@ -238,7 +331,7 @@ class Checker:
         code = "value_not_in_quote"
         for spelling in dict.fromkeys((value, value.rstrip(".,;:"))):
             for number, matches in enumerate(places):
-                inside = self.finder.find(spelling, within=[matches[0].span])
+                inside = self._matches(spelling, [matches[0].span])
                 if isinstance(inside, Failure):
                     continue
                 whole = [m.span for m in inside if not cuts_a_name(self.view.text, m.span)]
@@ -255,7 +348,7 @@ class Checker:
     def _exact_value(
         self, field: Field, value: FieldValue, places: list[tuple[Match, ...]]
     ) -> Verified[Found] | list[Problem]:
-        text = self.view.text
+        text = self._figures
         for number, matches in enumerate(places):
             for match in matches[:_MOST_PLACES]:
                 span = match.span
@@ -263,7 +356,7 @@ class Checker:
                 # The value must also hold with more of the text around it. Short stretches
                 # are there because a long one may state the value a second time.
                 for distance in _AROUND:
-                    around = near(text, span, distance)
+                    around = self._context(span, near(text, span, distance))
                     checked = check_stated(
                         value, text[span.start : span.end], text[around.start : around.end]
                     )
@@ -401,6 +494,11 @@ def figures_agree(statement: str, evidence: str, question: str) -> bool:
     March". A sum, a difference or a converted unit does not agree. Nor does the
     same figure with another meaning: "$5" and "5 years", "$5" and "\u20ac5".
     """
+    # At the start of a value "minus $5" has one sign. In "$10 minus $5"
+    # the general number reader rightly allows it to be a subtraction.
+    statement = _UNARY_MINUS.sub(r"\1 negative ", statement)
+    evidence = _UNARY_MINUS.sub(r"\1 negative ", _signed_cells(evidence))
+    question = _UNARY_MINUS.sub(r"\1 negative ", question)
     known = _figures(evidence) | _figures(question)
     if any(m.group(1) not in known for m in _CLAUSE_NUMBER.finditer(statement)):
         return False
@@ -415,6 +513,7 @@ def figures_agree(statement: str, evidence: str, question: str) -> bool:
                 return False
     return (
         _amounts_agree(statement, evidence, question)
+        and _terms_agree(statement, evidence, question)
         and _dates_agree(statement, evidence, question)
         and _number_words_agree(statement, evidence, question)
     )
@@ -472,6 +571,142 @@ def _amounts_agree(statement: str, evidence: str, question: str) -> bool:
         # "18 full months", or a table with the unit in its heading.
         loose = duration.count in bare and duration.unit in evidence.casefold()
         if not loose or duration.business or _OTHER_DAYS.search(evidence):
+            return False
+    return True
+
+
+_UNARY_MINUS: Final = re.compile(
+    r"(^|[:=]|\b(?:is|was|at|of|equals)\b)[^\S\n]*(?:minus|[-\u2212])[^\S\n]+(?=\S)",
+    re.IGNORECASE | re.MULTILINE,
+)
+type _Rate = tuple[str, ...]
+_BARE: Final = ""  # no unit on the figure, e.g. a table entry
+_ANY_UNIT: Final = "*"  # a claim that gives just the number
+_PERIODS: Final = {
+    "hourly": "hour",
+    "daily": "day",
+    "weekly": "week",
+    "monthly": "month",
+    "quarterly": "quarter",
+    "annual": "year",
+    "annually": "year",
+    "yearly": "year",
+    "annum": "year",
+}
+_MODIFIERS: Final = frozenset(
+    {
+        "business",
+        "calendar",
+        "working",
+        "square",
+        "ordinary",
+        "preferred",
+        "common",
+        "registered",
+        "active",
+        "licensed",
+        "named",
+        "contract",
+        "fiscal",
+    }
+)
+
+
+def _rate(doc: _Text, start: int, end: int) -> _Rate:
+    """Keep every denominator together, as in "$5 per user per month"."""
+    low = doc.low
+    parts: list[str] = []
+    # Bound lookahead even for repeated "per 10 users per 10 users ...".
+    while len(parts) < 8:
+        if low[end] == "for" and low[end + 1] in {"each", "every"}:
+            end += 1
+        if low[end] not in {"per", "/", "a", "an", "each", "every"}:
+            break
+        word = low[end + 1]
+        if (
+            low[end] in {"a", "an", "each", "every"}
+            and word not in _UNITS
+            and word not in _MODIFIERS
+            and word not in {"user", "unit", "share", "device", "seat"}
+        ):
+            break
+        while len(parts) < 8 and (word.isdecimal() or word in _MODIFIERS):
+            parts.append(word)
+            end += 1
+            word = low[end + 1]
+        if not word.isalpha() or word in {"section", "clause", "article", "the", "this"}:
+            break
+        parts.append(_UNITS.get(word, _PERIODS.get(word, word)))
+        end += 2
+    if low[end] in _PERIODS:
+        parts.append(_PERIODS[low[end]])
+    # "monthly rent of $500", "an annual fee of $500".
+    if start >= 3 and low[start - 1] in {"of", "is", "was"} and low[start - 3] in _PERIODS:
+        parts.append(_PERIODS[low[start - 3]])
+    return tuple(parts)
+
+
+def _terms(text: str) -> Iterable[tuple[set[Decimal], tuple[str | None, ...], _Rate]]:
+    """Keep the number reader's alternative amounts and currencies for each mention."""
+    doc = _Text(text)
+    taken: set[int] = set()
+    for index, group in enumerate(doc.groups):
+        values = {value for item in group.items for value in item.signed()}
+        if not values:
+            continue
+        unit = _money_unit(doc, index, taken)
+        codes, end = unit or ((_BARE,), group.end)
+        if doc.low[end] in {"%", "percent", "pct"}:
+            codes, end = ("%",), end + 1
+        elif doc.low[end : end + 2] == ["per", "cent"]:
+            codes, end = ("%",), end + 2
+        elif doc.low[end] in {"bp", "bps"}:
+            codes, end = ("bp",), end + 1
+        elif doc.low[end] == "basis" and doc.low[end + 1] in {"point", "points"}:
+            codes, end = ("bp",), end + 2
+        elif doc.low[end] in _UNITS:
+            codes, end = (_UNITS[doc.low[end]],), end + 1
+        yield values, codes, _rate(doc, group.start, end)
+
+
+def _terms_agree(statement: str, evidence: str, question: str) -> bool:
+    """Do not borrow another amount's denominator or lose the sign of a bare number."""
+    said = list(_terms(statement))
+    if not said:
+        return True
+    known: dict[Decimal, dict[str | None, set[_Rate]]] = {}
+    rated = set()
+    for text in (evidence, question):
+        if not text:
+            continue
+        # The question supplies only figures absent from the quotes.
+        quoted = set(known)
+        for values, codes, rate in _terms(text):
+            for value in values:
+                if value in quoted or value.copy_negate() in quoted:
+                    continue
+                options = known.setdefault(value, {})
+                for code in (*codes, _ANY_UNIT):
+                    options.setdefault(code, set()).add(rate)
+                if rate:
+                    rated.add(value)
+                if "%" in codes and rate == ("year",):
+                    options["%"].add(())  # "5%" for "5% per annum"
+    for values, codes, rate in said:
+        if values.isdisjoint(known):
+            if any(value.copy_negate() in known for value in values) or rate:
+                return False
+            continue
+        if not rate and values.isdisjoint(rated):
+            continue
+        for value in values:
+            options = known.get(value, {})
+            units = (_ANY_UNIT,) if codes == (_BARE,) else codes
+            if not any(unit in options for unit in units):
+                units = (_BARE,)
+            if any(rate in options.get(unit, ()) for unit in units):
+                break
+        else:
             return False
     return True
 

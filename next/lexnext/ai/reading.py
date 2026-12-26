@@ -234,6 +234,32 @@ def _pieces(text: str, span: Span, dividers: tuple[re.Pattern[str], ...]) -> Ite
         yield from _pieces(text, Span(group_start, span.end), dividers[1:])
 
 
+def readable_runs(view: TextView) -> tuple[Span, ...] | None:
+    """Map runs of consecutive pages to the masked text, or None for an unbroken text."""
+    gaps = []
+    size = len(view.document.text)
+    for mark in view.document.annotations:
+        if mark.kind != "reading.gap":
+            continue
+        left = view.to_view(Span(0, mark.start))
+        right = view.to_view(Span(mark.end, size))
+        low = left.end if left else 0
+        high = right.start if right else len(view.text)
+        # A stand-in that spans the gap belongs to neither side.
+        gaps.append(Span(min(low, high), max(low, high)))
+    if not gaps:
+        return None
+    runs = []
+    start = 0
+    for gap in merge_spans(gaps):
+        if start < gap.start:
+            runs.append(Span(start, gap.start))
+        start = gap.end
+    if start < len(view.text):
+        runs.append(Span(start, len(view.text)))
+    return tuple(runs)
+
+
 def split_passages(text: str) -> tuple[Passage, ...]:
     """Cut a text into numbered passages. Together they cover all of it."""
     if not text:
@@ -252,6 +278,16 @@ def split_passages(text: str) -> tuple[Passage, ...]:
         Passage(number, span)
         for number, span in enumerate((s for s in spans if text[s.start : s.end].strip()), 1)
     )
+
+
+def passages_in(text: str, runs: Sequence[Span]) -> tuple[Passage, ...]:
+    """Give passages consecutive numbers across the breaks in a document."""
+    passages: list[Passage] = []
+    for run in runs:
+        for part in split_passages(text[run.start : run.end]):
+            span = Span(run.start + part.span.start, run.start + part.span.end)
+            passages.append(Passage(len(passages) + 1, span))
+    return tuple(passages)
 
 
 def cost(text: str, passage: Passage) -> int:

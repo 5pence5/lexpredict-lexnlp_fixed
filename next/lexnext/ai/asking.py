@@ -32,8 +32,8 @@ from lexnext.ai.models import Model, Reply, Request, check_allowed, estimate_tok
 from lexnext.ai.places import Places
 from lexnext.ai.planted import is_beside, words_for_ai
 from lexnext.ai.prompts import Claim, Item, Pointed
-from lexnext.ai.quotes import condition_words, heading_before, merge_spans, sentences
-from lexnext.ai.reading import Mask, PassageIndex, Window, make_windows, split_passages
+from lexnext.ai.quotes import condition_words, merge_spans, sentences
+from lexnext.ai.reading import Mask, PassageIndex, Window, make_windows, passages_in, split_passages
 from lexnext.ai.results import (
     Answer,
     Call,
@@ -72,6 +72,7 @@ _MOST_BESIDE: Final = 4000
 
 _MESSAGES: Final[Mapping[str, str]] = {
     "not_in_text": "a quote was not in the document word for word",
+    "reading_gap": "a quote spanned a missing part of the document",
     "cuts_a_word": "a quote began or ended inside a word or figure",
     "too_short": "a quote was too short to prove anything",
     "no_quote": "something was said without a quote",
@@ -418,7 +419,8 @@ class Asker:
         """Mask, divide and check the document once for a whole batch."""
         view = self.mask.view(document)
         text = view.text
-        passages = split_passages(text)
+        checker = Checker(view, self.mask)
+        passages = split_passages(text) if checker.runs is None else passages_in(text, checker.runs)
         # Taken from the text with names hidden. A hash of the original would let the
         # other side test guesses of the names.
         seal = hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:12]
@@ -426,7 +428,7 @@ class Asker:
             seal += "x"
         return _Session(
             document=document,
-            checker=Checker(view, self.mask),
+            checker=checker,
             index=PassageIndex(text, passages),
             places=Places(text),
             windows=() if self.read == "relevant" else make_windows(text, passages, self._budget),
@@ -1073,7 +1075,7 @@ class Asker:
         text = session.checker.view.text
         spans = merge_spans(proof.sentence for item in found for proof in item.proofs)
         passages = tuple(
-            p for p in split_passages(text) if any(p.span.overlaps(span) for span in spans)
+            p for p in session.index.passages if any(p.span.overlaps(span) for span in spans)
         )
         windows = make_windows(text, passages, session.budget)
         if len(windows) != 1:
@@ -1094,8 +1096,8 @@ class Asker:
         return Claim(
             session.guidance.asks or asked,
             self.mask.hide(said),
-            tuple(_with_heading(text, s) for s in spans),
-            tuple(_with_heading(text, s) for s in clauses),
+            tuple(_with_heading(session.checker, s) for s in spans),
+            tuple(_with_heading(session.checker, s) for s in clauses),
             session.guidance.enough,
         )
 
@@ -1561,9 +1563,9 @@ def _placed(session: _Session, item: Pointed, pieces: Sequence[Span]) -> tuple[P
     return replace(item, pieces=tuple(sorted(numbers)), said=f"{name}."), name
 
 
-def _with_heading(text: str, span: Span) -> str:
-    heading = heading_before(text, span.start)
-    words = text[span.start : span.end]
+def _with_heading(checker: Checker, span: Span) -> str:
+    heading = checker.heading(span)
+    words = checker.view.text[span.start : span.end]
     return f"(in: {heading})\n{words}" if heading else words
 
 
