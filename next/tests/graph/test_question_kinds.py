@@ -37,17 +37,28 @@ def graph():
     [
         ("What must Orla do?", {"pay", "keep"}),
         ("What are the obligations of Orla?", {"pay", "keep"}),
+        ("Which duties fall on Orla?", {"pay", "keep"}),
+        ("Which responsibilities apply to me?", {"pay", "keep"}),
+        ("Which tasks fall to us?", {"pay", "keep"}),
+        ("Which obligations bind Pike?", {"pack"}),
+        ("Which jobs land on Pike?", {"pack"}),
+        ("What insurance duties apply to Orla?", {"keep"}),
         ("What is required of Orla?", {"pay", "keep"}),
         ("What must be done by Orla?", {"pay", "keep"}),
         ("What are Orla's insurance duties?", {"keep"}),
         ("Who must pay the fee?", {"pay"}),
         ("What are my responsibilities?", {"pay", "keep"}),
         ("What are Orla's rights?", {"help", "see"}),
+        ("What permissions apply to Orla?", {"help", "see"}),
+        ("Which actions are permitted for Orla?", {"help", "see"}),
         ("What may Orla do?", {"help", "see"}),
         ("What is permitted for Orla?", {"help", "see"}),
         ("What is Orla entitled to do?", {"help", "see"}),
         ("What are our rights and obligations?", {"pay", "keep", "help", "see"}),
         ("What is Orla barred from doing?", {"sell"}),
+        ("What are Orla's prohibitions?", {"sell"}),
+        ("Which prohibitions apply to Orla?", {"sell"}),
+        ("Which actions are forbidden for Orla?", {"sell"}),
         ("What is Orla required not to do?", {"sell"}),
         ("What is Orla not permitted to do?", {"sell"}),
         ("What is Orla never permitted to do?", {"sell"}),
@@ -61,6 +72,10 @@ def graph():
         ("Who is never permitted to sell the goods?", {"sell"}),
         ("Can Orla sell the goods?", {"sell"}),
         ("What is Orla not required to do?", {"sign"}),
+        ("What is Orla exempt from doing?", {"sign"}),
+        ("What is Orla exempt from signing?", {"sign"}),
+        ("What are Orla's exemptions?", {"sign"}),
+        ("List Orla's prohibitions and exemptions.", {"sell", "sign"}),
         ("What is Orla never required to do?", {"sign"}),
         ("What is not required of Orla?", {"sign"}),
         ("What is Orla never obligated to do?", {"sign"}),
@@ -83,6 +98,13 @@ def test_ordinary_subjects_survive(graph):
     query = read_question(graph, "What must Orla do to obtain permission?")
     assert query.kinds == {"obligation"}
     assert content("permission") <= query.topic
+    query = read_question(graph, "What must Orla report to obtain an exemption?")
+    assert query.kinds == {"obligation"}
+    assert query.topic == content("report obtain exemption")
+    assert read_question(graph, "Which tasks must Orla report?").topic == content("tasks report")
+    assert read_question(graph, "Which legal actions are forbidden for Orla?").topic == content(
+        "legal actions"
+    )
 
 
 @pytest.mark.parametrize(
@@ -249,6 +271,8 @@ def shared_name():
         ("What are the obligations of the Company?", "Company"),
         ("What is not required of the Company?", "Company"),
         ("What is forbidden for Halden?", "Halden"),
+        ("What duties fall to the Company?", "Company"),
+        ("Which exemptions apply to Halden?", "Halden"),
         ("What must be done by Halden?", "Halden"),
         ("What must Halden do within 30 days?", "Halden"),
         ("What is the liability cap for Halden?", "Halden"),
