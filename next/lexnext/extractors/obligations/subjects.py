@@ -111,11 +111,15 @@ class SubjectReader(TextReader):
                 depth += (toks[j].text == ")") - (toks[j].text == "(")
                 j -= 1
             head = self._low(j + 1)
-            if j > lo and head not in ("and", "or", "but"):
+            # A name like "Alder Labs, L.L.C., shall ..." spans the first comma.
+            # Ask the noun reader before setting the words between commas aside.
+            if (
+                j > lo
+                and head not in ("and", "or", "but")
+                and self.people.phrase(j - 1, e - 1) != e - 1
+            ):
                 inner = (j + 1, e - 1)
                 e = j
-            elif (j <= lo and not self._starts_np(j)) or j <= lo:
-                e -= 1
             else:
                 e -= 1
         if e > lo and toks[e - 1].text == ")":
