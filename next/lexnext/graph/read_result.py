@@ -102,9 +102,9 @@ _SOON: Final = re.compile(
 )
 """Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
 _CLOCK_STOP: Final = re.compile(r"[ap]\.m\.$", re.I)
-_OFFSET_FROM: Final = re.compile(
-    r"\s+(?:after|before|following|from|of|prior\s+to|in\s+advance\s+of)\s+(?=\w)", re.I
-)
+_OFFSET: Final = r"\s+(?:after|before|following|from|of|prior\s+to|in\s+advance\s+of)\s+"
+_OFFSET_FROM: Final = re.compile(_OFFSET + r"(?=\w)", re.I)
+_TO_DAY: Final = re.compile(_OFFSET + r"(?:(?:[\w-]+\s+){0,6}dated\s+)?", re.I)
 _OPERATIVE: Final = re.compile(r"(?:during|throughout|for\s+a\s+period\s+of)\b", re.I)
 _HISTORIC: Final = re.compile(
     r"\b(?:incurred|paid|payable|accrued|earned|received|charged|invoiced|reported|"
@@ -559,7 +559,11 @@ class _Reader:
             done.add(part)
             if frequency_only(self.text[slice(*part)]):
                 continue  # 'twice a year' and '24 hours per day' give no time limit
-            inside = next(self.dates.inside(part), None) or next(self.durations.inside(part), None)
+            literal = next(self.dates.inside(part), None)
+            if literal and (relative := self.relative_day(literal, part)):
+                yield relative
+                continue
+            inside = literal or next(self.durations.inside(part), None)
             if inside:
                 yield self.plain(part, inside)
             elif (
@@ -664,6 +668,31 @@ class _Reader:
             if not active.covers(place):
                 yield place
 
+    def relative_day(self, day: Found, part: Range | None = None) -> Deadline | None:
+        """Keep a calendar anchor inside its relative deadline."""
+        left = part[0] if part else max(0, day.start - 120)
+        before = self.text[left : day.start]
+        # Prefer the duration extractor, which knows about special units and
+        # mismatched counts. Without it, read the length from the same words.
+        length = next(
+            (
+                f
+                for f in self.durations.inside((left, day.start))
+                if _TO_DAY.fullmatch(self.text, f.end, day.start)
+            ),
+            None,
+        )
+        if length:
+            start = length.start
+        elif (read := read_length(before)) and _TO_DAY.fullmatch(before, read[1][1]):
+            start = left + read[1][0]
+        else:
+            return None
+        if not part:
+            cue = _DATE_CUE.search(self.text, max(left, start - 40), start)
+            part = (cue.start() if cue else start, day.end)
+        return self.plain(part, length) if length else self.from_words(part, part)
+
     def loose(
         self,
         group: _Nearby,
@@ -685,6 +714,18 @@ class _Reader:
                 if found.start < end or earlier.touches(spot):
                     continue
             elif _touches(spot, done):
+                continue
+            if (
+                group is self.dates
+                and not short.covers(spot)
+                and (relative := self.relative_day(found))
+                and homes.covers(relative.range)
+                and not taken.touches(relative.range)
+                and not earlier.touches(relative.range)
+            ):
+                done.add(relative.range)
+                yield relative
+                end = found.end
                 continue
             cue = _DATE_CUE.search(self.text[max(0, found.start - 40) : found.start])
             if short.covers(spot):
