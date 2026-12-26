@@ -86,3 +86,79 @@ def test_a_separate_limit_still_matches_beside_an_unresolved_choice(first, query
     match = only(find(graph, query).matches)
     assert any("competing limits" in note for note in match.notes)
     assert not find(graph, Query(within=Length(5, "day"))).matches
+
+
+@pytest.mark.parametrize(
+    "when",
+    [
+        "by 1 June 2027, 1 July 2027 or 1 August 2027",
+        "by 1 June 2027, by 1 July 2027, or by 1 August 2027",
+        "on June 1, 2027, July 1, 2027, August 1, 2027 or September 1, 2027",
+        "by 1 June 2027 or, if delayed, by 1 July 2027",
+        "by 1 June 2027 or on or before 1 July 2027",
+        "by 1 June 2027 or by noon on 1 July 2027",
+        "by 1 June 2027 or such later date as 1 July 2027",
+    ],
+)
+def test_every_date_in_a_choice_needs_review_including_the_first(when):
+    graph = _payment(when)
+    match = only(find(graph, Query()).matches)
+    assert match.deadlines
+    assert all(n.attrs.get("date") is None for n in graph.targets(match.duty, "due"))
+    assert "which date" in only(match.notes)
+    assert not find(graph, Query(due_by=date.max)).matches
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "relation"),
+    [
+        ("by June 1, 2027", "by July 1, 2027", "by"),
+        ("on or before June 1, 2027", "on July 1, 2027", "on"),
+        ("no later than June 1, 2027", "before July 1, 2027", "before"),
+        ("by June 1, 2027", "at noon on July 1, 2027", "on"),
+        ("by 15:00 on June 1, 2027", "by 15:00 on July 1, 2027", "by"),
+    ],
+)
+def test_separate_instalments_keep_their_own_date_and_direction(first, second, relation):
+    graph = _payment(f"{first} and again {second}")
+    assert not find(graph, Query(due_by=date(2027, 5, 31))).matches
+    match = only(find(graph, Query(due_by=date(2027, 6, 1))).matches)
+    assert [q.text for q in match.deadlines] == [first, second]
+    a, b = graph.targets(match.duty, "due")
+    assert (a.attrs["date"], a.attrs["relation"]) == ("2027-06-01", "by")
+    assert (b.attrs["date"], b.attrs["relation"]) == ("2027-07-01", relation)
+    assert "2027-06-01" in match.notes[0]
+    assert "2027-07-01" not in match.notes[0]
+    assert not any("which date" in note for note in match.notes)
+
+
+def test_a_repeated_cue_can_end_a_comma_list_of_instalments():
+    graph = _payment("by 1 June 2027, 1 July 2027 and again by 1 August 2027")
+    match = only(find(graph, Query(due_by=date(2027, 7, 1))).matches)
+    assert [q.text for q in match.deadlines] == [
+        "by 1 June 2027",
+        "1 July 2027",
+        "by 1 August 2027",
+    ]
+    assert "2027-06-01 and 2027-07-01" in only(match.notes)
+
+
+def test_a_date_needing_review_never_quotes_the_next_instalment_as_its_trigger():
+    text = "The Buyer shall pay by 01/06/2027 and again by 15/07/2027."
+    limits = facts_from_result(extract(text, locale="en")).deadlines
+    first, second = sorted(limits, key=lambda d: d.start)
+    assert text[slice(*first.trigger)] == "01/06/2027"
+    assert first.date is None
+    assert first.end <= second.start
+    assert second.date == "2027-07-15"
+
+
+def test_the_choice_belongs_to_the_second_instalment():
+    graph = _payment("by 1 June 2027 and again by 1 July 2027 or by 1 August 2027")
+    match = only(find(graph, Query(due_by=date.max)).matches)
+    assert [n.attrs.get("date") for n in graph.targets(match.duty, "due")] == [
+        "2027-06-01",
+        None,
+        None,
+    ]
+    assert any("which date" in note for note in match.notes)

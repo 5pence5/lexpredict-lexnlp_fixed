@@ -8,9 +8,11 @@ contracts when no deadline extractor is installed.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 from fractions import Fraction
+from itertools import pairwise
 from math import isfinite
 from operator import le, lt
 from typing import Final
@@ -221,7 +223,14 @@ _OTHER_PERIOD: Final = re.compile(
     r"|(?:immediately|promptly|forthwith|as\s+soon\s+as)\b",
     re.I,
 )
-_COMMA: Final = re.compile(r"\s*,\s*")
+_DAY_LEAD: Final = (
+    r"(?:(?:on\s+or\s+(?:before|prior\s+to|by)|by|on|at|before|prior\s+to|not?\s+later\s+than"
+    r"|such\s+(?:later|earlier)\s+date\s+as)\s+)?"
+    rf"(?:{CLOCK.pattern}\.?\s+on\s+)?"
+)
+_DAY_CLOCK: Final = rf"(?:\s+at\s+{CLOCK.pattern}\.?)?"
+_DATE_COMMA: Final = re.compile(rf"{_DAY_CLOCK}\s*,\s*{_DAY_LEAD}", re.I)
+_OR_DAY: Final = re.compile(rf"{_DAY_CLOCK}\s*+,?\s*+{_OR.pattern}{_DAY_LEAD}", re.I)
 _BY: Final = re.compile(r"\b(?:on|at)\s+or\s+(?:before|prior\s+to|by)\b", re.I)
 
 _DAYS: Final[dict[str, tuple[float, float]]] = {
@@ -361,6 +370,21 @@ def last_day(day: date, *, before: bool) -> date | None:
     return date.fromordinal(day.toordinal() - 1) if day > date.min else None
 
 
+def date_choices(text: str, dates: Iterable[Range]) -> set[Range]:
+    """Find all dates in 'by A, B or C', even if read as separate deadlines."""
+    choices: set[Range] = set()
+    pending: list[Range] = []
+    for a, b in pairwise(sorted(dates)):
+        if _DATE_COMMA.fullmatch(text, a[1], b[0]):
+            pending.append(a)
+            continue
+        if _OR_DAY.fullmatch(text, a[1], b[0]):
+            choices.update(pending)
+            choices.update((a, b))
+        pending.clear()
+    return choices
+
+
 def _another_limit(text: str) -> bool:
     """Distinguish 'or by Friday' from 'or by bank transfer'."""
     text = _BY.sub("by", text)
@@ -386,7 +410,7 @@ def competing_time(before: str, words: str, after: str) -> bool:
             return True
     # A reader can stop at the first date in 'by A, B or C'.
     pos = 0
-    while (comma := _COMMA.match(after, pos)) and (item := _DATE.match(after, comma.end())):
+    while (comma := _DATE_COMMA.match(after, pos)) and (item := _DATE.match(after, comma.end())):
         pos = item.end()
     if (following := _NEXT.match(after, pos)) and _another_limit(after[following.end() :]):
         return True
