@@ -448,7 +448,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 and not (listing and self.toks[k + 1].label)
             ):
                 return k
-            if tok.text == ";" and depth == 0 and not (listing and self._list_goes_on(k, end)):
+            if (
+                tok.text == ";"
+                and depth == 0
+                and not (listing and self._list_goes_on(k, end))
+                and not (t.rule == "promise" and self._promise_goes_on(k, end))
+            ):
                 return k
             k += 1
         return end
