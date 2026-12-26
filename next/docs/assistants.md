@@ -77,6 +77,8 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 | `get_facts` | Every amount, date, legal reference, drafting problem and so on |
 | `check_quotes` | Whether quotes stand in the contract word for word, and whether pieces joined by "..." come from one place |
 
+To find duties with a fixed deadline on or before 30 June 2027, give `find_duties` the argument `due_by="2027-06-30"`. For a payment schedule, check `notes` for the dates that qualified and `time_limits` for the whole schedule. Use `within="30 days"` to filter by length. For a deadline that runs from an event, give `work_out_deadlines` the event and its date.
+
 ## How it is kept safe
 
 - **Only your folders.** It opens Word, PDF, HTML and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.

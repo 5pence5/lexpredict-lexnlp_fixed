@@ -75,6 +75,19 @@ def _day(words: str, what: str) -> date:
         raise RefusedError(f"{what} must be a date such as 2026-05-31") from None
 
 
+def _cutoff(words: str) -> date | None:
+    if words == "":
+        return None
+    try:
+        day = date.fromisoformat(words)
+    except (TypeError, ValueError):
+        day = None
+    # fromisoformat also accepts compact dates and ISO week numbers.
+    if day is None or day.isoformat() != words:
+        raise RefusedError("due_by must be a calendar date in YYYY-MM-DD form")
+    return day
+
+
 @final
 class Toolbox:
     """The tools of the server, for the contracts in some folders.
@@ -371,8 +384,12 @@ class Toolbox:
         if_not_done: bool = False,
         offset: int = 0,
         limit: int = 20,
+        due_by: str = "",
     ) -> Item:
-        """Return who must, may or must not do what."""
+        """Return who must, may or must not do what.
+
+        Give due_by as YYYY-MM-DD to include only fixed deadlines on or before that day.
+        """
         wanted = frozenset(k.strip().lower() for k in kinds)
         if wanted - _DUTIES:
             raise RefusedError(f"kinds can be {', '.join(sorted(_DUTIES))}")
@@ -381,6 +398,7 @@ class Toolbox:
         length = read_length(duration, at=0) if within else None
         if within and (length is None or length[1][1] != len(duration)):
             raise RefusedError("within must be a length of time, such as 30 days")
+        cutoff = _cutoff(due_by)
         with self._lock:
             c = self._shelf.get(contract)
             places = self._places(c, clause) if clause else ()
@@ -395,6 +413,7 @@ class Toolbox:
                     passages=tuple(Span(doc, p.start, p.end) for p in places),
                     caps=only_liability_caps,
                     consequences=if_not_done,
+                    due_by=cutoff,
                 ),
             )
             items = [self._duty(c, m) for m in answer.matches]

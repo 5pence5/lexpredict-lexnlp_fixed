@@ -98,6 +98,20 @@ def test_what_an_assistant_is_told_fits():
     assert "untrusted" in INSTRUCTIONS
 
 
+def test_find_duties_accepts_a_calendar_day_for_the_cutoff(tmp_path):
+    text = "The Buyer shall pay by February 29, 2028. The Buyer shall report by March 1, 2028."
+    (tmp_path / "duties.txt").write_text(text, encoding="utf-8")
+    args = {"contract": "duties.txt", "due_by": "2028-02-29"}
+    answer = call(tmp_path, "find_duties", args)
+    assert not answer.is_error
+    (row,) = json.loads(answer.content[0].text)["items"]
+    assert row["time_limits"] == ["by February 29, 2028"]
+    for invalid in ["2027-02-29", "2028-02-29T10:00", 20280229]:
+        refused = call(tmp_path, "find_duties", args | {"due_by": invalid})
+        assert refused.is_error
+        assert "due_by" in refused.content[0].text
+
+
 def test_words_of_a_contract_stay_in_its_fields(folder):
     """A trap in a contract comes back only as quoted data, never as words of the server."""
     kinds = ["obligation", "clause", "finding"]
