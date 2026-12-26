@@ -64,6 +64,33 @@ def test_a_payment_window_does_not_belong_to_the_invoice_duty():
 
 
 @pytest.mark.parametrize(
+    ("payment", "expected"),
+    [
+        ("pay within 30 days of receipt", "30 days of receipt"),
+        ("pay by 31 December 2027", "by 31 December 2027"),
+        ("pay the deposit", "Upon shipment"),
+    ],
+)
+def test_an_inherited_condition_does_not_add_a_second_payment_time(payment, expected):
+    text = f"Upon shipment, the Seller shall issue an invoice and the Buyer shall {payment}."
+    facts = facts_from_result(extract(text, locale="en"))
+    invoice, pay = sorted(facts.norms, key=lambda n: n.action)
+    graph = build_graph(facts)
+    assert only(graph.targets(invoice.id, "due")).label == "Upon shipment"
+    assert only(graph.targets(pay.id, "due")).label == expected
+    assert only(invoice.conditions) == only(pay.conditions) == (0, len("Upon shipment"))
+
+
+def test_the_first_billing_action_keeps_its_own_event_and_promptness():
+    text = "Upon shipment, the Seller shall issue an invoice immediately."
+    graph = build_graph(facts_from_result(extract(text, locale="en")))
+    assert {q.text for q in only(find(graph, Query()).matches).deadlines} == {
+        "Upon shipment",
+        "immediately",
+    }
+
+
+@pytest.mark.parametrize(
     "order",
     [
         "inspect the goods upon delivery",

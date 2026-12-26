@@ -697,7 +697,7 @@ class _Reader:
             yield start, item.end
             previous = item.end
 
-    def billing_times(self, norm: Norm) -> Iterator[Range]:
+    def billing_times(self, norm: Norm, first: dict[Range, int]) -> Iterator[Range]:
         """Keep 'upon shipment' as the billing event as well as the condition."""
         if not norm.conditions or norm.kind != "obligation" or not norm.action:
             return
@@ -705,6 +705,10 @@ class _Reader:
             return
         for place in norm.conditions:
             if not BILLING_POINT.match(self.text, *place):
+                continue
+            # "Upon shipment, issue an invoice and pay within 30 days of receipt."
+            # The later action inherits the condition but has its own deadline.
+            if norm.timing and first.get(place, norm.action[0]) < norm.action[0]:
                 continue
             if _touches(place, (*norm.timing, *norm.exceptions)) or _BILLED_ITEM.search(
                 self.text, max(norm.start, place[0] - 60), place[0]
@@ -736,8 +740,14 @@ class _Reader:
             starts = sorted(n.start for n in norms)
         services = sorted(set(self.service_times()))
         joined = joined_actions(norms) if uses or figures or services else {}
+        first: dict[Range, int] = {}
         for norm in norms:
-            extra = list(self.billing_times(norm))
+            if norm.action:
+                for place in norm.conditions:
+                    if place[1] <= norm.action[0]:
+                        first[place] = min(first.get(place, norm.action[0]), norm.action[0])
+        for norm in norms:
+            extra = list(self.billing_times(norm, first))
             home = joined.get(norm.id, norm.range)
             for use in _inside(uses, home):
                 if norm.start == use[0] or _touches(
