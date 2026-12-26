@@ -39,7 +39,7 @@ from .timing import (
     read_date,
     read_length,
 )
-from .topics import NEAR
+from .topics import FORMS, NEAR, RELATED
 from .words import FAILURE, STOP, content, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
@@ -79,10 +79,17 @@ class Query:
     """A name used for two parties. Do not search all parties in its place."""
     payee: str | None = None
     """Recipient id for a payment, including one linked to a breach if asking for consequences."""
+    payee_on_duty: bool = field(default=False, kw_only=True)
+    """Apply the payee filter to the original debt only and keep all its remedies."""
     calendar_problem: str | None = field(default=None, kw_only=True)
     """Why a stated date cannot be used. Preserve the rest of the question for review."""
     due_by: date | None = None
     """Only duties with a calendar deadline falling on or before this day."""
+
+    @property
+    def _original_debt(self) -> bool:
+        """Return whether nonpayment is the failure being asked about."""
+        return bool(self.payee and self.payee_on_duty and self.consequences)
 
 
 @dataclass(frozen=True, slots=True)
@@ -245,15 +252,15 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         fits = [f for f in fits if f[0] >= near * best]
         if query.kinds == _MUST_NOT:
             fits = _bans_beside(graph, fits, query, scope)
-        if query.consequences:
-            fits = _causes(graph, fits, query, scope)
+    if fits and query.consequences and (query.topic or query._original_debt):
+        fits = _causes(graph, fits, query, scope)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
     show = _Show(graph, query, Look(graph), confirm, scope)
     made, loose = show.matches(index, named), [show.match(f) for f in unnamed]
     check = _unlinked(graph, [*made, *loose]) if query.consequences else ()
-    if query.payee:
+    if query.payee and not query._original_debt:
         check = tuple(m for m in check if _pays(graph, graph.node(m.duty), query.payee))
     apart = [m.quote.span for m in check]  # these are shown by themselves
     made, loose = ([_without(m, apart) for m in ms] for ms in (made, loose))
@@ -323,6 +330,41 @@ def _paid_on_breach(graph: ContractGraph, duty: Node, query: Query) -> set[str]:
     }
 
 
+_BARE_INVOICE: Final = re.compile(
+    r"\bpay\s+(?:(?:an?|the|each|all|any|valid|undisputed)\s+){0,3}invoices?\b"
+    r"(?=\s*(?:[.,;!?]|$|(?:within|by|on|no\s+later\s+than)\b))"
+    r"(?![^.;!?]*\b(?:to|for|through|from|in\s+favou?r\s+of)\b)",
+    re.I,
+)
+_CHECK_PAYEE: Final = (
+    "The invoice clause does not name the payee. The other party has a remedy for "
+    "nonpayment. Check who receives the money."
+)
+
+
+def _invoice_remedy(graph: ContractGraph, duty: Node, query: Query) -> bool:
+    """Find a right triggered by an unpaid invoice without assigning a recipient to it."""
+    if (
+        not query._original_debt
+        or not query.party
+        or query.party == query.payee
+        or duty.attrs["kind"] != "obligation"
+        or graph.out(duty.id, "owed_to")
+        or not _BARE_INVOICE.search(duty.label)
+        or {e.target for e in graph.out(duty.id, "bound")} != {query.party}
+        or sum(1 for _ in graph.nodes("party")) != 2
+    ):
+        return False
+    return any(
+        link.rule == "unpaid"
+        and link.attrs.get("scope") == "duty"
+        and link.attrs.get("certain") is True
+        and graph.node(link.target).attrs["kind"] in _MAY
+        and {e.target for e in graph.out(link.target, "bound")} == {query.payee}
+        for link in graph.out(duty.id, "on_breach")
+    )
+
+
 def _eligible(
     graph: ContractGraph, duty: Node, query: Query, scope: Scope
 ) -> tuple[str, ...] | None:
@@ -336,16 +378,23 @@ def _eligible(
         return None
     if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
         return None
-    if (
-        query.payee
-        and not _pays(graph, duty, query.payee)
-        and not (query.consequences and _paid_on_breach(graph, duty, query))
-    ):
-        return None
+    review: tuple[str, ...] = ()
+    if query.payee and not _pays(graph, duty, query.payee):
+        if _invoice_remedy(graph, duty, query):
+            review = (_CHECK_PAYEE,)
+        elif (
+            query._original_debt
+            or not query.consequences
+            or not _paid_on_breach(graph, duty, query)
+        ):
+            return None
     if query.ahead and not _is_ahead(graph, duty, query.ahead):
         return None
     notes = _fits(graph, duty, query.within, query.strict_within) if query.within else ()
-    if notes is None or query.due_by is None:
+    if notes is None:
+        return None
+    notes = (*notes, *review)
+    if query.due_by is None:
         return notes
     dates = _due_by(graph, duty, query.due_by)
     return None if dates is None else (*notes, *dates)
@@ -372,7 +421,7 @@ class _Show:
             self.confirm,
             query=self.query,
         )
-        if self.query.payee and match.consequences:
+        if self.query.payee and not self.query._original_debt and match.consequences:
             payments = _paid_on_breach(self.graph, duty, self.query)
             linked = tuple(c for c in match.consequences if c.duty in payments)
             return replace(match, consequences=linked)
@@ -381,7 +430,7 @@ class _Show:
     def matches(self, index: _Index | None, fits: list[_Fit]) -> list[Match]:
         """Return the matches. An event described in the words of the question goes first."""
         graph, query = self.graph, self.query
-        if not query.consequences or index is None:
+        if not query.consequences or index is None or query._original_debt:
             return [self.match(f) for f in fits]
         said = [(f[1], f[2]) for f in fits if _by_its_words(graph, index, f[1], query)]
         ids = {d.id for d, _ in said}
@@ -530,6 +579,17 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
     """
     out: dict[str, _Fit] = {}
     best = max(f[0] for f in fits)
+    if query._original_debt:
+        # A default charge may itself be payable to the same lender. When
+        # the underlying debt fits as well, show the charge as a consequence.
+        debts = [
+            f
+            for f in fits
+            if not any(
+                edge.attrs.get("scope") == "duty" for edge in graph.into(f[1].id, "on_breach")
+            )
+        ]
+        return debts if any(f[0] == best for f in debts) else fits
     ids = {f[1].id for f in fits}
     # A plain duty that fits best is what is asked about, so no remedy stands in for it.
     plain = any(f[0] == best and not graph.into(f[1].id, "on_breach") for f in fits)
@@ -1140,13 +1200,13 @@ class _Index:
         found: set[int] = set()
         for word in topic:
             found.update(self.by_word.get(word, ()))
-            for near in NEAR.get(word, ()):
+            for near in RELATED.get(word, ()):
                 found.update(self.by_word.get(near, ()))
         return (self.duties[i] for i in sorted(found))
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
-        forms = {word, *NEAR.get(word, ())}
+        forms = {word, *RELATED.get(word, ())}
         seen = max(len(self.by_word.get(f, ())) for f in forms)
         return log(1 + len(self.duties) / (seen + 0.5))
 
@@ -1172,8 +1232,12 @@ class _Index:
             if word == "pay" and len(topic) > 1:
                 weight /= 2  # what is paid for says more than that something is paid
             total += weight
+            direct = words.get(word, 0.0)
+            if direct < 1.0 and word in FORMS:
+                for form in FORMS[word]:
+                    direct = max(direct, words.get(form, 0.0))
             near = max((0.75 * words.get(f, 0.0) for f in NEAR.get(word, ())), default=0.0)
-            got += weight * max(words.get(word, 0.0), near)
+            got += weight * max(direct, near)
         return got / total if total else 0.0
 
 
@@ -1543,7 +1607,7 @@ def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]
                 ):
                     continue
             actual = _event_words(quote.text, names)
-            if all(w in actual or actual.intersection(NEAR.get(w, ())) for w in words):
+            if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
                 return True
         return False
 
@@ -1619,7 +1683,7 @@ def _read_command(
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    party, payee, ambiguous, question = _question_parties(question, names, asked_by)
+    party, payee, ambiguous, question, missed = _question_parties(question, names, asked_by)
     if condition and (unclear_event := _event_actor(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
     if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
@@ -1671,6 +1735,7 @@ def _read_command(
     return Query(
         party=party,
         payee=payee,
+        payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,
         within=limit,
@@ -1750,21 +1815,44 @@ def _names_pattern(names: Mapping[str, str | None]) -> str:
 
 def _question_parties(
     question: str, names: Mapping[str, str | None], asked_by: str | None
-) -> tuple[str | None, str | None, str | None, str]:
+) -> tuple[str | None, str | None, str | None, str, bool]:
     """Find the payer and recipient before reading the topic and kind of duty."""
     known = _names_pattern(names)
     if passive := payment_questions.passive(question, names, known, asked_by):
-        return passive
+        return *passive, False
     party, ambiguous, question = _actor(question, names, known)
-    active = payment_questions.DIRECT.search(question)
-    if active:
+    # "What must it pay X, and what happens if it doesn't?" keeps the
+    # follow-up for the consequence reader, outside the recipient's name.
+    second = _AND_IF_NOT.search(question)
+    command = question[: second.start()] if second else question
+    active = payment_questions.DIRECT.search(command)
+    missed = (
+        _BREACH.search(command)
+        and not payment_questions.DEBT.search(command)
+        and payment_questions.MISSED.search(command)
+    )
+    if missed:
+        active = missed
+    elif active:
         lead = question[: active.start()]
         if _CAN.search(lead) or _NOT_DONE.search(lead) or _BREACH.search(lead):
             active = None
-    payee, unclear, question = payment_questions.recipient(question, names, known, asked_by, active)
+    payee, unclear, rest = payment_questions.recipient(command, names, known, asked_by, active)
     if unclear:
-        return None, None, ambiguous or unclear, question
-    return party, payee, ambiguous, question
+        return None, None, ambiguous or unclear, question, False
+    if (
+        missed
+        and party
+        and party == payee
+        and re.match(r"^\s*what\s+(?:can|may|could)\s+(?:the\s+)?it\s+do\s+if\b", command, re.I)
+    ):
+        # “What can the Seller do if the Buyer does not pay the Seller?”
+        # The first party receives the money. The party in the event owes it.
+        event = re.split(r"\bif\b", command, maxsplit=1, flags=re.I)[1]
+        party, ambiguous = _event_actor(event, names)
+        if not party and not ambiguous and re.match(r"\s*(?:I|we)\b", event, re.I):
+            party = asked_by
+    return party, payee, ambiguous, rest + (second[0] if second else ""), bool(missed)
 
 
 def _actor(

@@ -14,10 +14,20 @@ DIRECT: Final = re.compile(
     r"\b(?P<act>pays?|repays?|refunds?|reimburses?|compensates?)(?:\s+to)?\s+(?P<article>the\s+)?",
     re.I,
 )
+MISSED: Final = re.compile(
+    r"\b(?P<act>pay(?:s|ing)?|miss(?:es|ed)?\s+(?:(?:a|the)\s+)?payment)"
+    r"(?:\s+to)?\s+(?P<article>the\s+)?",
+    re.I,
+)
 _PASSIVE_PAY: Final = re.compile(r"\b(?:paid|owed|payable)\b", re.I)
 _AFTER_NAME: Final = re.compile(
-    r"\s*(?:$|[?;,.!]|(?:if|for|by|when|within|under|on|upon|in|after|before)\b)", re.I
+    r"\s*(?:$|[?;,.!]|(?:if|for|by|when|within|under|on|upon|in|after|before|late)\b)", re.I
 )
+
+
+def could_name_recipient(question: str) -> bool:
+    """Skip building links for passage searches without a payment and a recipient."""
+    return bool(DIRECT.search(question) or DEBT.search(question) or _PASSIVE_PAY.search(question))
 
 
 def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> str | None:
@@ -107,6 +117,6 @@ def recipient(
         return None, None, question
     # Keep narrower verbs like "refund" in the topic. "Pay" asks for any payment.
     start = debt.start()
-    if debt is active and active["act"].lower() not in ("pay", "pays"):
+    if debt is active and active.re is DIRECT and active["act"].lower() not in ("pay", "pays"):
         start = active.end("act")
     return party, name if party is None else None, question[:start] + tail

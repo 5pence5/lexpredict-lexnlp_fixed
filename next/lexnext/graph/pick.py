@@ -37,6 +37,7 @@ from .build import _timed_duties
 from .facts import Party
 from .locations import Scope
 from .model import ContractGraph
+from .payment_questions import could_name_recipient
 from .query import (
     ALL_KINDS,
     Query,
@@ -46,9 +47,11 @@ from .query import (
     _names_pattern,
     _read_question,
     _time_limit,
+    read_question,
 )
+from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import NEAR
+from .topics import FORMS, RELATED
 from .wants import (
     BARRED,
     BREACH,
@@ -252,15 +255,24 @@ class FactPicker:
             return ()
         if not ask.terms and self._missing_name(question):
             return ()
-        if not ask.duty.party and not ask.terms and not ask.wants and _EXCERPT_CUE.search(question):
-            ask = self._in_excerpt(question, ask)
-            if ask.eligible is not None and not ask.eligible:
-                return ()
-        if _timed_request(ask.duty, ask.wants):
-            if not (timed := self._in_time(ask.duty, ask.eligible)):
-                return ()
-            ask = replace(ask, eligible=timed)
-        ranked = self._rank(ask)
+        payments = self._payments(question) if self._names and not ask.terms else None
+        if payments is not None:
+            ranked = payments
+        else:
+            if (
+                not ask.duty.party
+                and not ask.terms
+                and not ask.wants
+                and _EXCERPT_CUE.search(question)
+            ):
+                ask = self._in_excerpt(question, ask)
+                if ask.eligible is not None and not ask.eligible:
+                    return ()
+            if _timed_request(ask.duty, ask.wants):
+                if not (timed := self._in_time(ask.duty, ask.eligible)):
+                    return ()
+                ask = replace(ask, eligible=timed)
+            ranked = self._rank(ask)
         out: list[PickedFact] = []
         best = ranked[0][0] if ranked else 0.0
         if best < _LEAST:
@@ -270,7 +282,7 @@ class FactPicker:
                 break
             s = self._sentences[index]
             span = self._whole(index, any_line=kind == "parties")
-            if not ask.wants and not ask.terms:
+            if payments is None and not ask.wants and not ask.terms:
                 span = self._around(index, span)
             if any(p.start < span.end and span.start < p.end for p in out):
                 continue
@@ -363,8 +375,37 @@ class FactPicker:
 
     @cached_property
     def _timeline(self) -> ContractGraph:
-        """Read links once, only for a direct question with a time constraint."""
+        """Read links once, only for questions about specific deadlines or payments."""
         return _timed_duties(facts_from_result(self._result))
+
+    def _payments(self, question: str) -> list[tuple[float, int, str]] | None:
+        """Locate the actual payment actions when a question specifies a recipient.
+
+        An empty list means no payment met the conditions. None leaves the
+        question to ordinary passage ranking, including searches for remedies.
+        """
+        if not could_name_recipient(question):
+            return None
+        graph = self._timeline
+        query = read_question(graph, question)
+        if query.ambiguous_party:
+            return []
+        if not query.payee or query.consequences:
+            return None
+        wanted = {m.duty for m in ask_graph(graph, question).matches}
+        found = []
+        for i, sentence in enumerate(self._sentences):
+            if not wanted:
+                break
+            for fact in sentence.facts:
+                if fact.id not in wanted:
+                    continue
+                action = next((p for p in fact.parts if p.role == "action"), None)
+                if action and not sentence.span.start <= action.start < sentence.span.end:
+                    continue
+                wanted.remove(fact.id)
+                found.append((1.0, i, fact.kind))
+        return found
 
     def _in_time(self, query: Query, local: frozenset[str] | None) -> frozenset[str]:
         graph = self._timeline
@@ -464,11 +505,12 @@ class FactPicker:
         for word, near in ask.words.items():
             weight = self._rarity(word)
             total += weight
-            if word in s.words:
+            forms = FORMS.get(word)
+            if word in s.words or (forms and not forms.isdisjoint(s.words)):
                 got += weight
             elif near & s.words:
                 got += _NEAR_WORD * weight
-            elif word in s.title:
+            elif word in s.title or (forms and not forms.isdisjoint(s.title)):
                 got += _IN_TITLE * weight
             elif near & s.title:
                 got += _NEAR_TITLE * weight
@@ -641,7 +683,7 @@ class _Question:
     ) -> _Question:
         plain = text.replace("’", "'").replace("‘", "'")  # noqa: RUF001
         words = {
-            stem(w): NEAR.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
+            stem(w): RELATED.get(stem(w), frozenset()) | frozenset(legal_words(w)) - _WEAK
             for w in _words(plain)
             if stem(w) not in _FILLER and len(w) > 1
         }
@@ -678,7 +720,7 @@ class _Question:
             elif duty.party and duty.kinds != ALL_KINDS and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
-                words = {w: words.get(w, NEAR.get(w, frozenset())) for w in sorted(duty.topic)}
+                words = {w: words.get(w, RELATED.get(w, frozenset())) for w in sorted(duty.topic)}
                 search = " ".join(w for w in _words(plain) if stem(w) in words)
                 others = _named(plain, names) - {duty.party}
                 breach = False  # "What can the Buyer do?" also starts "What can".

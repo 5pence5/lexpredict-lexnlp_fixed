@@ -46,6 +46,12 @@ _INDIRECT = lx.word_set(
 _CLAIMS = lx.word_set(
     "claim claims loss losses demand demands action actions liability liabilities"
 )
+_QUESTIONS = lx.word_set(
+    "advise ask assess ascertain check clarify confirm consider decide determine disclose "
+    "establish evaluate explain identify indicate inform notify record report say specify "
+    "state tell verify"
+)
+_QUESTIONS |= frozenset(v.removesuffix("e") + "ing" for v in _QUESTIONS)
 
 DANGLING = (
     lx.DETERMINERS | lx.PREPOSITIONS | lx.CONJ | {"no", "its", "§", "§§", "("}
@@ -260,6 +266,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         else:
             if s is None:
                 return None
+            opening = None
+            if item and item.start <= s.clause <= item.start + 1:
+                opening = self._firsts[item.group].start
+                if self._dependent_item(opening, s):
+                    return None
             if (
                 not any(self._low(q) in ("which", "that", "who") for q in range(s.a + 1, s.b))
                 or s.person
@@ -277,11 +288,19 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if s.clause > lo and not s.inherited and not s.relative:
                 s.clause = self._clause_back(s.clause, lo)
             if judged is None:
+                # A description like "(b) what equipment is to be supplied" still
+                # belongs to the list. Cutting at its subject leaves just "(b)".
                 if (
                     out
                     and not s.relative
                     and out[-1].trig.verb < s.clause < out[-1].end
                     and not out[-1].spread
+                    and not (
+                        opening is not None
+                        and t.passive
+                        and out[-1].trig.verb < opening
+                        and self._low(opening - 1) in (":", "—")
+                    )
                 ):
                     out[-1].end = s.clause
                 if self._ghost and self._ghost.trig is t:
@@ -350,6 +369,21 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             d.fronted = [p for p in ahead if p.kind == "condition"]
         return d
 
+    def _dependent_item(self, opening: int, s: Subject) -> bool:
+        """Recognise alternatives in a question and descriptions of a thing in a list."""
+        head = opening - 1
+        if self._low(head) in (":", "—", "\u2013", "-"):
+            head -= 1
+        # "Decide whether (a) A must pay or (b) B must ship" imposes neither outcome.
+        if self._low(head) == "whether":
+            return True
+        # In "records that: (a) are ... (b) must ...", the records are the subject.
+        return (
+            s.inherited
+            and self._low(head) in ("that", "which")
+            and self._low(head - 1) in lx.THING_NOUNS
+        )
+
     def _listed_conditions(self, its: list[Item], a: int) -> set[int]:
         """Return the tokens that state a condition in a list like "If (A) ..., or (B) ...,"."""
         found: set[int] = set()
@@ -366,17 +400,17 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         return found
 
     def _clause_back(self, c: int, lo: int) -> int:
-        """Move a clause start back over "and if no notice is given," before it."""
+        """Keep "and if no notice is given," or "as follows: By May 1, 2028," with its clause."""
         for _ in range(3):
-            if c - 1 <= lo or self.toks[c - 1].text != ",":
+            if c - 1 <= lo or not self._comma(c - 1):
                 return c
             for p in range(c - 2, lo, -1):
                 conj = self._low(p) in ("and", "or", "but")
-                if self.toks[p].text == "," or conj:
+                if self._comma(p) or self.toks[p].text == ":" or conj:
                     if cue_at(self.toks, p + 1, c):
                         c = p
                         break
-                    if self.toks[p].text == "," and not conj:
+                    if self.toks[p].text == ",":
                         return c
             else:
                 return c
@@ -784,6 +818,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         word = self._low(k - 2)
         if word in _INDIRECT:
             return False
+        if word in ("election", "appointment") and self._low(k - 3) == "for":
+            return False  # "nominate a candidate for election to the Board"
         if word in ("due", "owed"):
             # "Pay the sums due to X", unlike "report the sums due to X"
             # or "pay Y an amount due to X".
@@ -805,6 +841,39 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             )
         return True
 
+    def _question_end(self, k: int, end: int) -> int:
+        """Pass over the question in "notify A whether to pay B", keeping a later act."""
+        start = k + 1
+        if self._low(start) == "or" and self._low(start + 1) == "not":
+            start += 2
+        if start >= end or self._low(k - 1) == "(":
+            return k + 1
+        # "Report losses, whether to A or to B" still names A and B.
+        if self._low(start) == "to":
+            if start + 1 < end and self._starts_np(start + 1) and not self._base_verb(start + 1):
+                return k + 1
+        elif self._low(start) not in (":", "—") and not self.toks[start].label:
+            for j in range(start, min(end, start + 12)):
+                if (
+                    self._low(j) in lx.MODALS
+                    or self._participle(j)
+                    or self._low(j) in ("is", "are", "was", "were", "has", "have", "had")
+                ):
+                    break
+                if self._comma(j):
+                    return k + 1
+            else:
+                return k + 1
+        for j in range(start + 1, end - 1):
+            if self._comma(j) and self._comma(k - 1):
+                return j + 1  # "disclose records, whether or not X is true, to A"
+            if self._low(j) in ("and", "but"):
+                if self._low(j + 1) == "then":
+                    return j + 2
+                if self._comma(j - 1) and self._base_verb(j + 1):
+                    return j + 1
+        return end
+
     def _counterparties(self, verb: int, end: int, bearer: Span | None) -> list[Span]:
         toks = self.toks
         out: list[Span] = []
@@ -812,6 +881,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         k = verb + 1
         while k < min(end, verb + 60):
             t = toks[k]
+            if t.low == "whether" and toks[verb].low in _QUESTIONS:
+                k = self._question_end(k, min(end, verb + 60))
+                continue
             before, prior = toks[k - 1].low, self._low(k - 2)
             direct = (
                 (k == verb + 1 and toks[verb].low not in lx.NOT_DIRECT)

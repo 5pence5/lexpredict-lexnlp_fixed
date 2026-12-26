@@ -47,6 +47,16 @@ class Promises:
     kind: str
 
 
+def sentence(text: str, before: int) -> Range:
+    """Find the preceding sentence without its full stop or surrounding spaces."""
+    start = max(0, before - _LIMIT)
+    end = start + len(text[start:before].rstrip().removesuffix(".").rstrip())
+    # Stay in the last sentence. An older list may belong to another party.
+    start = max(start, text.rfind(".", start, end) + 1)
+    start += len(text[start:end]) - len(text[start:end].lstrip())
+    return start, end
+
+
 def promises(text: str, remedy: Norm, trigger: Range) -> Promises | None:
     """Accept a matching, uninterrupted list in the sentence before the remedy."""
     mention = _PREVIOUS.match(text, *trigger)
@@ -57,12 +67,7 @@ def promises(text: str, remedy: Norm, trigger: Range) -> Promises | None:
         or (mention["actor"] and _UNCERTAIN.search(text, *mention.span("actor")))
     ):
         return None
-    before = remedy.start
-    start = max(0, before - _LIMIT)
-    end = start + len(text[start:before].rstrip().removesuffix("."))
-    # Stay in the last sentence. An older list may belong to another party.
-    start = max(start, text.rfind(".", start, end) + 1)
-    start += len(text[start:end]) - len(text[start:end].lstrip())
+    start, end = sentence(text, remedy.start)
     lead = _LEAD.search(text, start, end)
     if (
         not lead

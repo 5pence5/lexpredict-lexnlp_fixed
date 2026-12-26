@@ -109,11 +109,23 @@ _RESET: Final = re.compile(
     r"(?:business\s+|calendar\s+)?(?:day|week|month|quarter|year|incident|event|breach)\b",
     re.I,
 )
-_SOON: Final = re.compile(
-    r"\s*(?:immediately|promptly|forthwith|at\s+once|as\s+soon\s+as|without\s+(?:undue\s+)?delay)\b",
+_PROMPT: Final = (
+    r"(?:immediately|promptly|forthwith|at\s+once"
+    r"|without\s+(?:(?:undue|unreasonable|unnecessary)\s+)?delay"
+    r"|as\s+(?:soon|expeditiously|quickly)\s+as\s+(?:reasonably\s+)?(?:possible|practicable|feasible)"
+    r"|(?P<noun>at\s+the\s+(?:first|earliest(?:\s+reasonable)?)\s+opportunity"
+    r"|with\s+(?:all\s+)?reasonable\s+d[ie]spatch)"
+    r"|in\s+a\s+timely\s+(?:manner|fashion)|on\s+a\s+timely\s+basis)"
+)
+_SOON: Final = re.compile(rf"\s*(?:{_PROMPT}|as\s+soon\s+as)\b", re.I)
+"""Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_PROMPT_LEAD: Final = re.compile(rf"\b{_PROMPT}\s+$", re.I)
+_PROMPT_EVENT: Final = re.compile(
+    r"\s+(?:after|following|upon|from|(?P<before>before|prior\s+to))\s+(?=\w)",
     re.I,
 )
-"""Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+_WITHIN: Final = re.compile(r"within\s+", re.I)
+_PROVIDED_BY: Final = re.compile(r"\s+provided\s+(?:for\s+)?(?:in|by|under)\b", re.I)
 _FIRST_DAY: Final = re.compile(
     r"(?:(?:on|at)\s+or\s+after|not\s+(?:before|prior\s+to)|not?\s+(?:earlier|sooner)\s+than)\b",
     re.I,
@@ -720,13 +732,14 @@ class _Reader:
                 if not triggers.covers((found.start, found.start + 1)):
                     yield self.received(receipt, found.end, found)
                 continue
-            if (
-                limit.value is None
-                and limit.date is None
-                and limit.caution is None
-                and named.touches(limit.trigger or limit.range)
-            ):
-                continue  # "by the Delivery Date": the definition holds the time
+            if limit.value is None and limit.date is None and limit.caution is None:
+                if (
+                    named.touches(limit.trigger or limit.range)
+                    and getattr(found.value, "limit", None) != "prompt"
+                ):
+                    continue  # "by the Delivery Date": the definition holds the time
+                if limit.relation == "by" and _WITHIN.match(found.text):
+                    limit = self.stated_window(limit, ends.get(found.start, limit.end))
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             yield self.relative_use(limit)
@@ -1190,7 +1203,17 @@ class _Reader:
                 relation, day, caution = self._date_conditions(
                     (found.start, common["end"]), day, relation
                 )
-            if trigger and not caution and days.touches(trigger):
+            if (
+                trigger
+                and not caution
+                and relation in ("after", "on")
+                and (lead := _PROMPT_LEAD.search(self.text, max(0, found.start - 80), found.start))
+                and ends.get(lead.start(), 0) >= common["end"]
+            ):
+                # 'As soon as feasible after delivery' requires a prompt response.
+                common["start"] = lead.start()
+                relation = "within"
+            elif trigger and not caution and days.touches(trigger):
                 # Prefer the definition of 'Closing Date' to a literal event. A
                 # term merely mentioned in 'termination of this Agreement' does
                 # not set the date of termination.
@@ -1214,6 +1237,17 @@ class _Reader:
                     if warning := self.cautions.get((item.start, item.end)):
                         return warning
         return None
+
+    def stated_window(self, limit: Deadline, stop: int) -> Deadline:
+        """Read 'within the time provided in the rules' like any other stated period."""
+        trigger, end = limit.trigger, limit.end
+        if (
+            trigger
+            and trigger[1] == end
+            and (trigger[0] < stop < end or _PROVIDED_BY.match(self.text, end, stop))
+        ):
+            trigger, end = (trigger[0], stop), stop
+        return replace(limit, relation="within", trigger=trigger, end=end)
 
     def _date_conditions(
         self, place: Range, day: str, relation: Relation
@@ -1335,15 +1369,22 @@ class _Reader:
         length = read_length(said)
         day, where, caution = (None, length[1], None) if length else _written_day(said)
         trigger = None
+        relation: Relation | None = None
         if where is None:
-            if not events:
-                return None
-            if anchor := event_trigger(said):
+            if whole and (soon := _SOON.match(said)):
+                if link := _PROMPT_EVENT.match(said, soon.end()):
+                    trigger = place[0] + link.end(), place[1]
+                    relation = "before" if link["before"] else "within"
+                elif soon.end() == len(said.rstrip()):
+                    relation = "within"
+                elif soon["noun"]:
+                    return None  # 'with reasonable dispatch fees'
+            elif events and (anchor := event_trigger(said)):
                 trigger = place[0] + anchor[0], place[0] + anchor[1]
-            elif not _SOON.match(said):
+            else:
                 return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
-        relation = read_relation(self.text[spot[0] : spot[1]])
+        relation = relation or read_relation(self.text[spot[0] : spot[1]])
         if day:
             relation, day, caution = self._date_conditions(spot, day, relation)
         return Deadline(

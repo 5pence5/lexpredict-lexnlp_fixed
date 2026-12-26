@@ -18,6 +18,8 @@ _STATUS: Final = re.compile(
 )
 _REPORT: Final = re.compile(
     r"\b(?:notif(?:y|ies|ied)|inform(?:s|ed)?|confirm(?:s|ed)?"
+    r"|report(?:s|ed|ing)?(?=\s+(?:an?|any|the|all|such)\s+"
+    r"(?:[\w-]+\s+){0,2}?(?:breach(?:es)?|defaults?|violations?)\b)"
     r"|(?:giv(?:es?|en)|gave|provid(?:es?|ed)|issu(?:es?|ed)|serv(?:es?|ed)|sent|sends?)\b"
     r"[^.;]{0,90}?\b(?:notices?|notifications?))\b",
     re.I,
@@ -43,6 +45,13 @@ _DECLINED: Final = re.compile(r"\bnot\s+(?:been\s+)?(?:approved|accepted|authori
 _REVISION: Final = re.compile(r"\b(?:amended|revised|resubmitted|replacement)\b", re.I)
 
 
+def missed_report(text: str, start: int, end: int) -> bool:
+    """Keep a missing, late or defective notice as a possible failure in its own right."""
+    return bool(
+        _NEGATIVE.search(text, max(0, start - 160), start) or _BAD_NOTICE.search(text, start, end)
+    )
+
+
 def consistent(failure: str, act: str, kind: str) -> bool:
     """Reject a different decision or a report that the party already made."""
     if _STATUS.search(failure):
@@ -62,7 +71,6 @@ def consistent(failure: str, act: str, kind: str) -> bool:
     report = _REPORT.search(failure)
     return not (
         report
-        and not _NEGATIVE.search(failure, 0, report.start())
-        and not _BAD_NOTICE.search(failure)
+        and not missed_report(failure, report.start(), len(failure))
         and (declined or _REPORT.search(act))
     )

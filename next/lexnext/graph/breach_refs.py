@@ -38,6 +38,25 @@ _DENIED_REMEDY: Final = re.compile(
     r"|damages|compensation|interest|indemnify|indemnification|seek\s+(?:an?\s+)?injunction)\b",
     re.I,
 )
+_NO_LIABILITY: Final = re.compile(
+    r"\b(?:(?:(?:(?:shall|will|may|can|must|is|are)\s+(?:not|never)|cannot"
+    r"|(?:wo|ca|sha|is|are)n['\u2019]t)"
+    r"|(?:under\s+no\s+circumstances|in\s+no\s+event)\s+(?:shall|will|can|may|is|are)"
+    r"\s+(?:[\w-]+\s+){0,5}[\w-]+"
+    r"|(?:no|neither)\s+party\s+(?:shall|will|may|can|is))\s+"
+    r"(?:(?:be\s+)?(?:held\s+)?(?:personally\s+)?(?:liable|responsible)"
+    r"|(?:incur|accept|have|bear)\s+(?:any\s+)?liability)"
+    r"|(?:has|have|incurs?|bears?|accepts?|under)\s+no\s+liability"
+    r"|no\s+liability\s+(?:shall|will|may|can)\s+(?:arise|attach|accrue|be\s+incurred))\b",
+    re.I,
+)
+_SEPARATE_GRANT: Final = re.compile(
+    r"\b(?:shall|must|will|may|can|(?:is|are)\s+entitled\s+to)\s+"
+    r"(?:(?:still|also|nevertheless|immediately|promptly|then)\s+){0,2}"
+    r"(?:pay|repay|refund|reimburse|indemnify|claim|recover|charge|sue|terminate|cancel|suspend"
+    r"|deduct|seek|withhold|be\s+liable|be\s+entitled\s+to)\b",
+    re.I,
+)
 
 
 def denies_remedy(said: str, at: int | None = None) -> bool:
@@ -45,7 +64,16 @@ def denies_remedy(said: str, at: int | None = None) -> bool:
     if at is not None and ";" in said:
         end = said.find(";", at)
         said = said[said.rfind(";", 0, at) + 1 : end if end >= 0 else None]
-    return bool(_MAY_DENY.search(said) and _DENIED_REMEDY.search(said))
+    if not _MAY_DENY.search(said):
+        return False
+    if _DENIED_REMEDY.search(said):
+        return True
+    denial = _NO_LIABILITY.search(said)
+    return bool(
+        denial
+        and not _SEPARATE_GRANT.search(said, 0, denial.start())
+        and not _SEPARATE_GRANT.search(said, denial.end())
+    )
 
 
 # All the words between the failure and the reference must be generic.

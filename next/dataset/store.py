@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any, Never
@@ -42,13 +44,36 @@ def _invalid_number(value: str) -> Never:
     raise ValueError(f"{value} is not a JSON number")
 
 
+def _number(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number) or (not number and re.search("[1-9]", value.lower().split("e")[0])):
+        raise ValueError(f"{value!r} falls outside the range of JSON numbers this reader can store")
+    return number
+
+
+def _unicode(value: Any, where: str = "$") -> None:
+    """Report broken escape pairs before printing a verdict or fingerprinting a record."""
+    if isinstance(value, str):
+        if re.search(r"[\ud800-\udfff]", value):
+            raise ValueError(f"{where}: unpaired Unicode surrogate in JSON")
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            _unicode(item, f"{where}[{i}]")
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            _unicode(key, f"{where} key {key!r}")
+            _unicode(item, f"{where}[{key!r}]")
+
+
 def read_json(path: Path) -> dict[str, Any]:
     """Identify an incomplete or ambiguous import before a second key silently replaces the first."""
     try:
         raw = path.read_text(encoding="utf-8-sig")
-        data = json.loads(raw, object_pairs_hook=_object, parse_constant=_invalid_number)
+        data = json.loads(raw, object_pairs_hook=_object, parse_constant=_invalid_number, parse_float=_number)
         if not isinstance(data, dict):
             raise ValueError("expected a JSON object")
+        if re.search(r"\\u[dD][89a-fA-F]", raw):
+            _unicode(data)
         return data
     except json.JSONDecodeError as error:
         raise ValueError(f"{path.name}: not valid JSON: {error}") from error
@@ -92,7 +117,12 @@ GUIDE = "1.7"
 
 
 def prepare(
-    name: str, source: dict[str, Any], layers: dict[str, Any], *, source_text: str | None = None
+    name: str,
+    source: dict[str, Any],
+    layers: dict[str, Any],
+    *,
+    source_text: str | None = None,
+    guide: str | None = None,
 ) -> dict[str, Any]:
     """Build an unreviewed label file in memory so failed imports cannot erase checks."""
     return {
@@ -101,7 +131,7 @@ def prepare(
         "language": "en",
         **{field: source[field] for field in KEPT if field in source},
         "sha256": records.digest(source_text if source_text is not None else text(name)),
-        "guide": disputes(name).get("guide", GUIDE),
+        "guide": guide if guide is not None else disputes(name).get("guide", GUIDE),
         "labelled_by": "ai",
         "labellers": LABELLERS,
         "review": None,
@@ -145,11 +175,21 @@ def disputes(name: str) -> dict[str, Any]:
     if not path.exists():
         return {"not_shown": [], "disputed": {}}
     data = read_json(path)
+    guide = data.get("guide", GUIDE)
+    if not isinstance(guide, str) or not guide.strip():
+        raise ValueError(f"{path.name}: guide must name a guide version")
+    skipped = data.get("not_shown", [])
+    if not isinstance(skipped, list) or not all(isinstance(key, str) and key.strip() for key in skipped):
+        raise ValueError(f"{path.name}: not_shown must be a list of record ids")
     questions = data.get("disputed")
     if not isinstance(questions, dict):
         raise ValueError(f"{path.name}: disputed must be an object keyed by record id")
     for key, question in questions.items():
-        if not isinstance(question, dict) or not question or not all(isinstance(v, str) for v in question.values()):
+        if (
+            not isinstance(question, dict)
+            or not all(isinstance(v, str) for v in question.values())
+            or not question.get("why", "").strip()
+        ):
             raise ValueError(f"{path.name}: disputed {key} needs the reviewer's explanation")
     return data
 

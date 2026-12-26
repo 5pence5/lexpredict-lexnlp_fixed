@@ -18,6 +18,7 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_reports,
     breach_topics,
     duty_terms,
     late_payments,
@@ -25,8 +26,20 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    requirements,
+    service_levels,
 )
-from .any_breach import MAY_BREACH, as_data, default_only, folded, read_remedies, sentences
+from .any_breach import (
+    MAY_BREACH,
+    agreement_actor,
+    as_data,
+    default_only,
+    folded,
+    foreign_terms,
+    limited_terms,
+    read_remedies,
+    sentences,
+)
 from .facts import (
     Amount,
     Clause,
@@ -918,6 +931,96 @@ class _Builder:
                 linked[remedy.norm.id] = event.event
         return linked
 
+    def link_required_standards(self) -> set[str]:
+        """Bind 'these requirements' locally before a general topic match takes over."""
+        claims = [
+            (d, cue)
+            for d in self.duties
+            if (cue := requirements.CAUSE.match(self.text, *d.norm.range))
+        ]
+        if not claims:
+            return set()
+        sources = {d.norm.id: d for d in self.duties}
+        index = requirements.Index(self.f, {key: d.who.parties for key, d in sources.items()})
+        for remedy, cue in claims:
+            claim = index.read(cue, remedy.norm.end)
+            if not claim:
+                continue
+            children = sorted(
+                (self.clauses[k] for k in self.children.get(remedy.clause, ()))
+                if remedy.clause
+                else (),
+                key=lambda c: c.start,
+            )
+            lead = claim.timetable(self.text, remedy.norm.end, children)
+            direct = [sources[key] for key in claim.duties]
+            listed = (
+                [
+                    duty
+                    for clause in children
+                    for duty in self.by_clause.get(clause.id, ())
+                    if duty.norm.kind == "obligation"
+                    and duty.timed
+                    and not duty.denied
+                    and requirements.in_item(self.text, clause, duty.norm.action or duty.norm.range)
+                ]
+                if lead
+                else []
+            )
+            if len({p for d in direct + listed for p in d.who.parties}) > 1:
+                lead = None
+            scope = "clause" if lead else "duty"
+            for duty in direct:
+                self.breach(
+                    duty, remedy, scope, "these_requirements", claim.trigger, 0.88, claim.before
+                )
+            if lead:
+                for duty in listed:
+                    self.breach(
+                        duty,
+                        remedy,
+                        scope,
+                        "these_requirements",
+                        claim.trigger,
+                        0.82,
+                        claim.before,
+                        lead,
+                    )
+        return {d.norm.id for d, _ in claims}
+
+    def link_service_level(self, remedy: _Duty) -> None:
+        """Require one performance promise by the actor who failed to meet that very measure."""
+        missed = service_levels.missed(self.text, remedy.norm)
+        if not missed or not (actor := self.parties.lookup(missed.actor)):
+            return
+        terms = [
+            term
+            for a, b, term in self.uses.overlapping(*missed.measure)
+            if isinstance(term, Term) and (a, b) == missed.measure
+        ]
+        if len(terms) != 1:
+            return
+        matches = [
+            (d, use)
+            for use in terms[0].uses
+            if (d := self.stated.around(*use))
+            and d.who.parties == (actor,)
+            and service_levels.promised(self.text, d.norm, use)
+        ]
+        if len(matches) == 1:
+            source, measure = matches[0]
+            self.breach(
+                source,
+                remedy,
+                "duty",
+                "service_level",
+                missed.trigger,
+                0.88,
+                measure,
+                terms[0].range,
+                *missed.conditions,
+            )
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -929,11 +1032,16 @@ class _Builder:
                 self.with_word[word].append(duty)
             duty.timed = duty.timed or bool(duty.norm.timing)
             duty.denied = bool(DENIAL.search(self.says(duty.norm.range)))
+        standards = self.link_required_standards()
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
+            if duty.norm.id in standards or self.excuses(duty):
+                continue
             if breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
+            if self.f.terms:
+                self.link_service_level(duty)
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":
@@ -942,24 +1050,11 @@ class _Builder:
                 places = shared[1]
             if places:
                 shared = (sentence, places)
-            limbs = [limb for place in places for limb in self.limbs(place)]
-            # Named failures go first, so that a catch-all does not take their links.
-            limbs.sort(key=lambda limb: bool(GENERAL_BREACH.search(self.says(limb))))
-            if self.excuses(duty):
-                continue
-            shared_blame = None
-            if len(limbs) > 1:
-                shared_blame = next(
-                    (w for limb in limbs if (w := self.blame(duty, limb)).parties), None
-                )
-            for limb in limbs:
+            for limb, at_fault, missed in self.failure_parts(duty, places):
                 if claimed.get(duty.norm.id) == limb:
                     continue
-                at_fault = self.blame(duty, limb)
-                if not at_fault.parties and shared_blame:
-                    at_fault = shared_blame
                 before = len(self.g.into(duty.norm.id, "on_breach"))
-                self.link_failure(index, duty, limb, at_fault, weights)
+                self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)
                 if len(self.g.into(duty.norm.id, "on_breach")) == before:
                     loose.append((duty, limb, at_fault))
             said = self.says(duty.norm.range)
@@ -973,6 +1068,31 @@ class _Builder:
                 loose += [(duty, c, UNKNOWN) for c in wrong]
         for remedy, place, at_fault in loose:
             self.leave_open(remedy, place, at_fault)
+
+    def failure_parts(
+        self, duty: _Duty, places: Sequence[Range]
+    ) -> Iterable[tuple[Range, Who, bool]]:
+        """Read each failure with its actor, keeping reports separate from other defaults."""
+        if not places:
+            return
+        named: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        general: list[tuple[Range, Who, breach_reports.Report | None]] = []
+        for place in places:
+            for limb in self.limbs(place):
+                cue = GENERAL_BREACH.search(self.says(limb))
+                report = breach_reports.read(cue, self.parties) if cue else None
+                if report and not report.missed:
+                    if report.breaker:
+                        general.append((limb, report.breaker, report))
+                    continue
+                group = general if cue and not report else named
+                group.append((limb, self.blame(duty, limb), report))
+        # Named failures go first, so that a catch-all does not take their links.
+        parts = named + general
+        shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
+        for limb, actor, report in parts:
+            who = shared if shared and not report and not actor.parties else actor
+            yield limb, who, bool(report and report.missed)
 
     def make_good(self, remedy: _Duty) -> None:
         """Link "any defects must be replaced" to the warranty beside it."""
@@ -1182,7 +1302,9 @@ class _Builder:
     def elsewhere(self, said: str) -> bool:
         """Whether it speaks of a default under another contract than this one."""
         found = ELSEWHERE.search(said)
-        return found is not None and " ".join(found[1].split()).lower() not in self.f.title.lower()
+        if found:
+            return " ".join(found[1].split()).lower() not in self.f.title.lower()
+        return foreign_terms(said, (0, len(said)))
 
     def failures(self, duty: _Duty) -> list[Range]:
         """Return the passages of a duty that describe somebody's failure."""
@@ -1199,7 +1321,7 @@ class _Builder:
             c for c in norm.conditions
             if (FAILURE.search(NO_FAILURE.sub(" ", self.faults(c)))
                 or self.event_source(c) or self.listed_events(c))
-            and not NOT_AGREED.search(self.says(c))
+            and (not NOT_AGREED.search(self.says(c)) or agreement_actor(self.says(c)))
             and breach_refs.can_fail(self.says(c))
             and not (PROVISO.search(self.says(c)) and not UNPAID.search(self.says(c)))
         ]  # fmt: skip
@@ -1230,6 +1352,7 @@ class _Builder:
                 said = NO_FAILURE.sub(lambda m: " " * len(m[0]), original)
             if (
                 (broken := GENERAL_BREACH.search(said))
+                and not breach_reports.read(broken, self.parties)
                 and not re.search(
                     r"\bnotif(?:y|ies)\b|\bgive\w*\s+(?:\w+\s+)?notice\b", original, re.I
                 )
@@ -1274,6 +1397,8 @@ class _Builder:
         place: Range,
         at_fault: Who,
         weights: Mapping[str, int],
+        *,
+        missed_report: bool,
     ) -> None:
         source = self.failure_source(remedy, place, at_fault)
         if source is None:
@@ -1288,12 +1413,20 @@ class _Builder:
             if len(groups) == 1 and not via:
                 self.fail_defined_duties(remedy, place, groups[0], omitted)
             return
-        general = bool(
-            GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
-        ) and not (
-            breach_refs.EARLIER.search(said) or (SUCH_BREACH.search(said) and len(said) < _SHORT)
+        broad = GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
+        general = (
+            not missed_report
+            and broad is not None
+            and not limited_terms(said, broad.span())
+            and not (
+                breach_refs.EARLIER.search(said)
+                or (SUCH_BREACH.search(said) and len(said) < _SHORT)
+            )
         )
         refs = [r for r in self.failure_references(remedy, place) if not omitted.cites(r.range)]
+        if not (general or refs or via) and (actor := agreement_actor(said)):
+            self.fail_terms(remedy, place, actor, omitted)
+            return
         if (
             general or (refs and remedy.norm.kind in {"permission", "right"})
         ) and self.gives_chance(remedy):
@@ -1391,6 +1524,28 @@ class _Builder:
                     duty, remedy, "clause", "previous_list", prior.trigger, 0.87, prior.lead
                 )
 
+    def fail_terms(
+        self, remedy: _Duty, place: Range, name: str, omitted: breach_refs.Exclusions
+    ) -> None:
+        """Require the named party and keep a local failure narrower than a shared lead."""
+        norm = remedy.norm
+        actor = self.parties.lookup(name)
+        if not actor or place not in norm.conditions or self.gives_chance(remedy):
+            return
+        if norm.exceptions and not omitted.clauses:
+            return
+        if place[1] <= norm.start and any(
+            norm.start <= c[0] and FAILURE.search(self.says(c)) for c in norm.conditions
+        ):
+            return  # e.g. a right of entry only on a failure to repair
+        who = Who((actor,), "named", 0.9)
+        targets = {
+            d: None
+            for d in self.able_to_fail(remedy, place, who)
+            if not omitted.excludes(d.norm.action or d.norm.range)
+        }
+        self.fail_agreement(remedy, place, self.says(place), targets, who, express=True)
+
     def fail_agreement(
         self,
         remedy: _Duty,
@@ -1398,14 +1553,17 @@ class _Builder:
         said: str,
         targets: dict[_Duty, None],
         at_fault: Who,
+        *,
+        express: bool = False,
     ) -> None:
         """Link a general breach to duties of the parties at fault."""
         act = self.says(remedy.norm.action or remedy.norm.range)
         sure = (
-            bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said)))
+            (express or bool(GENERAL_BREACH.search(_EVENT_OF_DEFAULT.sub(" ", said))))
             and not SOME_DUTIES.search(said)
             and bool(ACTS_ON_BREACH.search(act))
         )
+        extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
         for duty in targets:
             if self.states_fact(duty):
                 continue
@@ -1417,6 +1575,7 @@ class _Builder:
                     "general_breach",
                     place,
                     0.8,
+                    *extra,
                     certain=sure and bool(duty.who.parties),
                 )
 

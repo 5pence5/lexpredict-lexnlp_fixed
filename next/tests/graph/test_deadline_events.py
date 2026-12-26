@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Link an explicitly stated time even without a calendar date or a count of days."""
 
+from datetime import date
+
 import pytest
 
 from lexnext import extract
-from lexnext.graph import build_graph, facts_from_result
+from lexnext.graph import Length, Query, build_graph, facts_from_result, find
 
 from .test_read_result import Builder, only
 
@@ -30,6 +32,17 @@ from .test_read_result import Builder, only
         ("within the period specified by the Buyer", "within", "the period specified by the Buyer"),
         ("within the agreed timetable", "within", "the agreed timetable"),
         ("within a reasonable time", "within", "a reasonable time"),
+        ("on a timely basis after receipt", "within", "receipt"),
+        ("as soon as feasible after delivery", "within", "delivery"),
+        ("in a timely manner prior to the meeting", "before", "the meeting"),
+        ("without undue delay following inspection", "within", "inspection"),
+        ("within the time prescribed by law", "within", "the time prescribed by law"),
+        ("within the time limits provided by us", "within", "the time limits provided by us"),
+        (
+            "within the time limits provided for in the rules",
+            "within",
+            "the time limits provided for in the rules",
+        ),
     ],
 )
 def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
@@ -43,6 +56,56 @@ def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
     assert text[slice(*deadline.trigger)] == anchor
     link = only(build_graph(facts).edges("due"))
     assert (link.source, link.target) == (duty.id, deadline.id)
+
+
+@pytest.mark.parametrize(
+    "tail", ["provided that the invoice is undisputed", "and at all times exercise due care"]
+)
+def test_the_next_condition_or_timing_phrase_stays_out_of_the_period(tail):
+    text = f"The Seller shall respond within the time limits prescribed by law {tail}."
+    facts = facts_from_result(extract(text, locale="en"))
+    deadline = only(facts.deadlines)
+    assert deadline.relation == "within"
+    assert text[slice(*deadline.trigger)] == "the time limits prescribed by law"
+
+
+@pytest.mark.parametrize(
+    "when",
+    [
+        "at once",
+        "at the earliest opportunity",
+        "on a timely basis",
+        "in a timely fashion",
+        "with reasonable dispatch",
+        "with all reasonable despatch",
+        "as expeditiously as practicable",
+        "without unreasonable delay",
+    ],
+)
+def test_promptness_does_not_imply_a_particular_number_of_days(when):
+    text = f"The Seller shall dispatch the goods {when}."
+    facts = facts_from_result(extract(text, locale="en"))
+    due = only(facts.deadlines)
+    assert text[slice(*due.range)] == when
+    assert (due.relation, due.value, due.trigger, due.date) == ("within", None, None, None)
+    graph = build_graph(facts)
+    assert only(graph.edges("due")).target == due.id
+    assert not find(graph, Query(within=Length(30, "day"))).matches
+
+
+def test_a_date_that_starts_the_need_for_a_prompt_response_is_not_its_cutoff():
+    text = (
+        'The "Effective Date" means July 1, 2027. '
+        "The Seller shall send the report promptly following the Effective Date."
+    )
+    facts = facts_from_result(extract(text, locale="en"))
+    graph = build_graph(facts)
+    due = only(graph.edges("due"))
+    limit = next(d for d in facts.deadlines if d.id == due.target)
+    assert text[slice(*limit.range)] == "promptly following the Effective Date"
+    assert text[slice(*limit.trigger)] == "the Effective Date"
+    assert limit.date is None
+    assert not find(graph, Query(due_by=date.max)).matches
 
 
 @pytest.mark.parametrize(
@@ -64,6 +127,8 @@ def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
         "during which the fee is charged",
         "from time to time",
         "on a quarterly basis",
+        "with reasonable dispatch fees",
+        "at the earliest opportunity cost",
         "in advance",
     ],
 )

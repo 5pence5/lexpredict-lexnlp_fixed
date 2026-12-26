@@ -10,7 +10,7 @@ NUMBERS = lx.word_set(
     "one two three four five six seven eight nine ten twelve fifteen twenty thirty sixty ninety"
 )
 _FREQUENCIES = lx.word_set("hourly daily weekly monthly quarterly yearly annually semiannually")
-_BASIS = _FREQUENCIES | lx.word_set("annual regular timely ongoing periodic")
+_BASIS = _FREQUENCIES | lx.word_set("annual regular ongoing periodic")
 _RECURRENCE_START = (
     _FREQUENCIES
     | NUMBERS

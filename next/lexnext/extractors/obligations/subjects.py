@@ -265,6 +265,14 @@ class SubjectReader(TextReader):
                 start = best
             return Subject(start, e, clause, person, self._neg(start), promisor=promisor)
         first = toks[start].low
+        if (
+            best == start
+            and (prev is None or cs > lo or (lo and (toks[lo - 1].label or before == ";")))
+            and any(self._low(j) in ("and", "or") for j in range(start + 1, e - 1))
+        ):
+            # A complete group at the start of a fresh clause acts together.
+            # In "pay A and B shall sign" the same words start with a payee.
+            return Subject(start, e, clause, True, self._neg(start))
         if prev is not None and cs == lo:
             for k in range(e - 1, lo, -1):
                 if (
@@ -301,6 +309,8 @@ class SubjectReader(TextReader):
         if first in lx.SUBORDINATORS or self._subordinate_opening(start, e):
             if best is None or best <= start + self._opening_len(start, e):
                 return None
+            if first == "whether" and self._low(best - 1) in ("or", "whether"):
+                return None  # "whether A must pay or B must deliver"
             if self._finite_between(start, best):
                 return Subject(best, e, best, True, self._neg(best))
             return None
