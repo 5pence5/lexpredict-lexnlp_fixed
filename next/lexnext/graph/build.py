@@ -848,8 +848,8 @@ class _Builder:
 
     # -- what follows from a breach -------------------------------------------
 
-    def link_breaches(self) -> None:
-        self.duty_terms = duty_terms.Index(self.f)
+    def read_failure_terms(self) -> None:
+        """Index defaults in order so a later event can refer to an earlier one."""
         self.events: dict[str, tuple[Range, ...]] = {}
         for term in sorted(self.f.terms, key=lambda t: (t.start, t.end, t.id)):
             source = breach_refs.definition(self.text, term)
@@ -861,6 +861,10 @@ class _Builder:
                     self.events[term.id] = (*prior.path, source)
             elif any(ref.targets for ref in self.refs_in(*source)):
                 self.events[term.id] = (source,)
+
+    def link_breaches(self) -> None:
+        self.duty_terms = duty_terms.Index(self.f)
+        self.read_failure_terms()
         weights: Counter[str] = Counter()
         for duty in self.duties:
             weights.update(duty.words)
@@ -871,6 +875,8 @@ class _Builder:
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
+            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+                continue
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":

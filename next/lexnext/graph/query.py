@@ -21,7 +21,7 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import duty_terms
+from . import breach_refs, duty_terms
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -843,7 +843,7 @@ def _with_next_sentence(
 ) -> list[Consequence]:
     """Add what the next sentence says of a failure: "Failure to do so will ..."."""
     found = look.next_says(duty)
-    if found is None:
+    if found is None or breach_refs.denies_remedy(graph.quote(found[0])):
         return remedies
     span, label = found
     same = [c for c in remedies if c.quote.span.overlaps(span)]

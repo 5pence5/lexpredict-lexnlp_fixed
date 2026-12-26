@@ -459,6 +459,8 @@ class _Reader:
                 listed = opened is not None and start < opened[1] + _LIST
                 if not (listed or GIVES_REMEDY.search(near) or GIVES_REMEDY.search(said[:260])):
                     continue
+                if breach_refs.denies_remedy(near, min(match.start(), _NEAR)):
+                    continue
                 if _LIMITS.search(said[: match.start()]) or _DENIES.search(
                     said[max(0, match.start() - 160) : match.end() + _AFTER]
                 ):
@@ -468,7 +470,12 @@ class _Reader:
             if not found and before and start - before[1] < _FOLLOWS:
                 # "If it is not cured in that time, ..." is about the breach just spoken of.
                 same = _SAME_GOES.search(said) or _THEN.search(said)
-                if same and GIVES_REMEDY.search(said) and not _DENIES.search(said):
+                if (
+                    same
+                    and GIVES_REMEDY.search(said)
+                    and not _DENIES.search(said)
+                    and not breach_refs.denies_remedy(said)
+                ):
                     trigger = (start + same.start(), start + same.end())
                     who = before[0]
                     out.append(self.remedy((start, end), trigger, who, before[2]))
@@ -488,7 +495,12 @@ class _Reader:
 
     def interest(self, sentence: Range, said: str) -> Remedy | None:
         """Read the unpaid sum and any restriction on its payer or its source."""
-        if not _INTEREST.search(said) or _NO_INTEREST.search(said) or late_payments.denied(said):
+        if (
+            not _INTEREST.search(said)
+            or _NO_INTEREST.search(said)
+            or late_payments.denied(said)
+            or breach_refs.denies_remedy(said)
+        ):
             return None
         place = late_payments.trigger(self.text, sentence)
         late = _LATE.search(self.text, *place)
