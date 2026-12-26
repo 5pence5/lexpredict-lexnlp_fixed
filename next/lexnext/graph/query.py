@@ -901,9 +901,9 @@ _SEVERAL_LIMITS: Final = re.compile(
 _BREACH: Final = re.compile(
     r"""\b(?:what\s+(?:happens|if|does\s+it\s+cost|can\s+\w+\s+do\s+if|is\s+the\s+penalty)
       | if\s+(?:\w+\s+){0,6}?(?:not|\w+n['\u2019]t|fails?|late
-            |misse?s?|slips?|breach\w*|lapses?|leaks?)
+            |miss(?:es)?|slips?|breach\w*|lapses?|leaks?)\b
       | (?:what|anything)\s+follows | penalt\w+ | consequences?
-      | (?:is|are|we['\u2019]?re|be)\s+late
+      | (?:is|are|we['\u2019]?re|be)\s+late\b
       | cost\s+(?:us|them|it|\w+)\b
       | late\b | on\s+time | on\s+the\s+hook\s+if | could\s+we\s+lose | money\s+back )""",
     re.I | re.X,
@@ -1003,9 +1003,12 @@ _ACTIONS: Final = re.compile(
     r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
     re.I,
 )
+_CONDITION: Final = re.compile(r"\b(?:if|when|unless)\b", re.I)
+_NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
+_FAIL: Final = frozenset(content("fail fails failed"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
     r"(?!be\b|have\b|been\b|of\b)[a-z]",
@@ -1058,7 +1061,8 @@ def ask(
         )
     if query.ambiguous_party:
         return find(graph, query)
-    asked = _question_part(question)
+    command, condition = _command_and_condition(" ".join(question.split()), names)
+    asked = _question_part(command)
     told = query.within or query.ahead or _FAILS_IN.search(asked)
     odd = _SEVERAL_LIMITS.search(asked) if told else _ODD_LIMIT.search(asked)
     if odd:
@@ -1087,6 +1091,8 @@ def ask(
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
     answer = find(graph, query, confirm=confirm)
+    if condition:
+        return _conditioned(answer, condition, names)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
         answer = replace(answer, matches=dated or answer.matches)
@@ -1118,6 +1124,109 @@ def ask(
     return answer
 
 
+def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tuple[str, str]:
+    """Keep a condition separate from an explicit request for duties.
+
+    “What must we do if Pike fails?” asks about us. “What happens if Pike
+    fails?” asks about Pike. A second question about remedies stays intact.
+    """
+    cut = _CONDITION.search(question)
+    if not cut or _AND_IF_NOT.search(question):
+        return question, ""
+    if names and any(
+        name.start() <= cut.start() < name.end() and name[0] != cut[0]
+        for name in re.finditer(rf"(?<!\w){_names_pattern(names)}(?!\w)", question, re.I)
+    ):
+        return question, ""
+    if question[: cut.start()].strip():
+        command = question[: cut.start()]
+        condition = question[cut.start() :]
+    elif main := re.search(r",\s*(?=(?:what|which|who|list|show)\b)", question, re.I):
+        command = question[main.end() :]
+        condition = question[: main.start()]
+    else:
+        return question, ""
+    if _DEBT.search(command) or re.search(r"\band\s+(?:what|who|which|how)\b", command, re.I):
+        return question, ""
+    if (
+        _REQUIRED.search(command)
+        or _NOT_REQUIRED.search(command)
+        or _NOT_DO.search(command)
+        or (
+            _LIST.match(command)
+            and re.search(rf"\b(?:{_LIST_NOUN}|allowed|permitted|entitled|exempt)\b", command, re.I)
+        )
+    ):
+        return command, condition
+    return question, ""
+
+
+def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    if names and (
+        match := re.match(
+            rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({_names_pattern(names)})(?!\w|['\u2019]s)",
+            condition,
+            re.I,
+        )
+    ):
+        actor = names.get(match[1].lower())
+        return actor, match[1] if actor is None else None
+    return None, None
+
+
+def _event_words(condition: str, names: Mapping[str, str | None]) -> set[str]:
+    words = _topic(_CONDITION.sub(" ", condition, count=1), names, False) - _FAIL
+    if re.search(r"\blate\b", condition, re.I):
+        words.add(stem("late"))
+    return words
+
+
+def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]) -> Answer:
+    """Require evidence for the event, including its actor and polarity."""
+    actor, _ = _event_actor(condition, names)
+    negative = bool(_NOT_DONE.search(condition))
+    words = _event_words(condition, names)
+    limit, strict, _ = _time_limit(condition)
+    odd = _SEVERAL_LIMITS.search(condition) if limit else _ODD_LIMIT.search(condition)
+    if odd:
+        return Answer(
+            answer.query, reason=f'The time limit "{odd[0]}" in the condition was unclear.'
+        )
+
+    def applies(match: Match) -> bool:
+        phrases = match.exceptions if condition.lower().startswith("unless") else match.conditions
+        if condition.lower().startswith("when"):
+            phrases = (*phrases, *match.deadlines)
+        for quote in phrases:
+            if actor and _event_actor(quote.text, names)[0] != actor:
+                continue
+            if bool(_NOT_DONE.search(quote.text)) != negative:
+                continue
+            if limit:
+                stated, exclusive, _ = _time_limit(quote.text)
+                if (
+                    not stated
+                    or strict != exclusive
+                    or not (limit.fits(stated) == stated.fits(limit) == "yes")
+                ):
+                    continue
+            actual = _event_words(quote.text, names)
+            if all(w in actual or actual.intersection(NEAR.get(w, ())) for w in words):
+                return True
+        return False
+
+    matches = tuple(m for m in answer.matches if applies(m))
+    unnamed = tuple(m for m in answer.unnamed if applies(m))
+    if not matches and not unnamed:
+        return Answer(
+            answer.query,
+            reason="No matching duty with that condition was found.",
+            look_at=answer.look_at,
+        )
+    reason = "" if matches else "It was not found who this applies to."
+    return replace(answer, matches=matches, unnamed=unnamed, reason=reason)
+
+
 def _could_receive(query: Query, question: str) -> bool:
     """Keep the search on Pike when asked for Pike's own duties or rights.
 
@@ -1146,8 +1255,10 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
 
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
-    question = " ".join(question.split())
+    question, condition = _command_and_condition(" ".join(question.split()), names)
     party, ambiguous, question = _actor(question, names)
+    if condition and (unclear_event := _event_actor(condition, names)[1]):
+        party, ambiguous = None, ambiguous or unclear_event
     payee, unclear, question = _payee(question, names)
     if unclear:
         party, ambiguous = None, ambiguous or unclear
@@ -1188,12 +1299,9 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    # Remove the actual mention before stemming. In "sell to the Seller" the
-    # verb and the role have the same stem. Only the role should disappear.
-    if names:
-        rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
-    plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
-    topic = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    topic = _topic(rest, names, breach)
+    if condition:
+        topic.update(_event_words(condition, names))
     return Query(
         party=party,
         payee=payee,
@@ -1206,6 +1314,15 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
         clause=clause,
         consequences=breach,
     )
+
+
+def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]:
+    # Remove the actual mention before stemming. In "sell to the Seller" the
+    # verb and the role have the same stem. Only the role should disappear.
+    if names:
+        rest = re.sub(rf"(?<!\w){_names_pattern(names)}(?!\w)", " ", rest, flags=re.I)
+    plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
+    return content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
 
 
 def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
@@ -1273,7 +1390,7 @@ def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, 
         match
         for pattern in (
             rf"\b{_HELPS}\s+(?:the\s+)?({known})(?!['\u2019]s|\w)",
-            rf"(?<!\w)({known})\s+(?:ever\s+|also\s+)?{_ACTS}\b",
+            rf"(?<!\w)({known})\s+(?:(?:ever|never|also)\s+)?{_ACTS}\b",
             rf"(?<!\w)({known})(?:['\u2019]s?)?\s+{_OWN}\b",
             rf"\b(?:{_OWN}\s+(?:of|for)|(?:{_OWN}|jobs?|tasks?)\s+{_APPLY}|required\s+of|"
             rf"(?:permitted|allowed|prohibited|forbidden)\s+for|"
