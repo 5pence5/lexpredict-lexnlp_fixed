@@ -9,7 +9,7 @@ them as probabilities.
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, fields
@@ -38,6 +38,8 @@ from .fit import (
     is_used_against,
     nearest_time,
 )
+from .intervals import Smallest as _Smallest
+from .intervals import Within as _Within
 from .model import ContractGraph, Edge, Node, Span
 from .one_duty import read_named
 from .timing import read_relation
@@ -237,50 +239,6 @@ def _values(fact: Fact, skip: Iterable[str]) -> dict[str, object]:
     }
 
 
-class _Within[T]:
-    """Finds the facts that overlap a range, without scanning them all."""
-
-    def __init__(self, items: Iterable[tuple[int, int, T]]) -> None:
-        self._items = sorted(items, key=lambda i: (i[0], i[1]))
-        self._starts = [i[0] for i in self._items]
-        self._longest = max((e - s for s, e, _ in self._items), default=0)
-
-    def overlapping(self, start: int, end: int) -> list[tuple[int, int, T]]:
-        first = bisect_right(self._starts, start - self._longest - 1)
-        last = bisect_right(self._starts, end - 1)
-        return [i for i in self._items[first:last] if i[1] > start]
-
-
-class _Smallest[T]:
-    """Finds the smallest of many ranges around a place, without scanning them all."""
-
-    def __init__(self, items: Sequence[tuple[int, int, T]]) -> None:
-        """Take ranges, the preferred one of two equally long ones first."""
-        self._by_size = sorted(items, key=lambda i: i[1] - i[0])
-        opens: dict[int, list[int]] = defaultdict(list)
-        closes: dict[int, list[int]] = defaultdict(list)
-        for i, (start, end, _) in enumerate(self._by_size):
-            if start < end:
-                opens[start].append(i)
-                closes[end].append(i)
-        self._cuts = sorted(opens.keys() | closes.keys())
-        self._around: list[tuple[int, ...]] = []
-        now: set[int] = set()
-        for cut in self._cuts:
-            now.difference_update(closes.get(cut, ()))
-            now.update(opens.get(cut, ()))
-            self._around.append(tuple(sorted(now)))
-
-    def around(self, start: int, end: int) -> T | None:
-        """Return the smallest range that holds this one, which must not be empty."""
-        place = bisect_right(self._cuts, start) - 1
-        if place >= 0:
-            for i in self._around[place]:
-                if end <= self._by_size[i][1]:
-                    return self._by_size[i][2]
-        return None
-
-
 @dataclass(slots=True, eq=False)
 class _Duty:
     norm: Norm
@@ -325,6 +283,8 @@ class _Builder:
             _Duty(n, self.clause_at(n.start, n.end))
             for n in sorted(facts.norms, key=lambda n: (n.start, n.action or n.range, n.end))
         ]
+        self.duty_starts = [d.norm.start for d in self.duties]
+        self.dated = {d.id for d in facts.deadlines if d.value is not None or d.date is not None}
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
             if duty.clause:
@@ -547,8 +507,12 @@ class _Builder:
 
     def link_times(self) -> None:
         homes: dict[str, _Duty | None] = {}
+        by_duty: dict[_Duty, list[Deadline]] = defaultdict(list)
         for deadline in self.f.deadlines:
-            homes[deadline.id] = self.smallest_home(deadline)
+            home = self.smallest_home(deadline)
+            homes[deadline.id] = home
+            if home is not None:
+                by_duty[home].append(deadline)
         for duty in self.duties:
             norm = duty.norm
             for place in norm.timing:
@@ -582,12 +546,10 @@ class _Builder:
                             {"via": term.id, "relation": self.relation_at(place, start)},
                         )  # fmt: skip
             if not duty.timed:
-                for deadline in self.f.deadlines:
-                    if (
-                        homes[deadline.id] is duty
-                        and not self.inside_any(deadline, (*norm.conditions, *norm.exceptions))
-                        and is_its_time(self.text, norm, deadline)
-                    ):
+                for deadline in by_duty.get(duty, ()):
+                    if not self.inside_any(
+                        deadline, (*norm.conditions, *norm.exceptions)
+                    ) and is_its_time(self.text, norm, deadline):
                         duty.timed = True
                         self.link(
                             norm.id, deadline.id, "due", "same_words", [deadline.range],
@@ -604,10 +566,12 @@ class _Builder:
             if homes[deadline.id] or self.g.into(deadline.id, "due"):
                 continue
             end = self.sentence(deadline.start)[1]
-            after = [d for d in self.duties if deadline.end <= d.norm.start < end]
-            if not after:
+            i = bisect_left(self.duty_starts, deadline.end)
+            if i == len(self.duties) or self.duty_starts[i] >= end:
                 continue
-            duty = min(after, key=lambda d: (d.norm.start, d.norm.end))
+            # Joined duties can share a start but end in a different order.
+            stop = bisect_right(self.duty_starts, self.duty_starts[i], i + 1)
+            duty = min(self.duties[i:stop], key=lambda d: d.norm.end)
             between = self.text[deadline.end : duty.norm.start]
             if self.has_own_time(duty) or not _OPENS.fullmatch(between):
                 continue
@@ -624,10 +588,9 @@ class _Builder:
             if lead is None:
                 continue
             style, last = None, 0
-            for duty in self.duties:
+            for i in range(bisect_left(self.duty_starts, lead.end()), len(self.duties)):
+                duty = self.duties[i]
                 start = duty.norm.start
-                if start < lead.end():
-                    continue
                 label = _ITEM.search(self.text, max(lead.end(), start - 8), start)
                 if label is None:
                     if style is None:
@@ -653,21 +616,24 @@ class _Builder:
 
     def has_own_time(self, duty: _Duty) -> bool:
         """Whether a duty has a length of time or a date, not only "promptly"."""
-        ids = {e.target for e in self.g.out(duty.norm.id, "due")}
-        return any(
-            d.id in ids and (d.value is not None or d.date is not None) for d in self.f.deadlines
-        )
+        return any(e.target in self.dated for e in self.g.out(duty.norm.id, "due"))
 
     def link_same_act(self, homes: Mapping[str, _Duty | None]) -> None:
         """Give "The works will be completed by 1 May" to the duty just before it too."""
+        by_end: list[_Duty] | None = None
         for deadline in self.f.deadlines:
             start = self.sentence(deadline.start)[0]
             if not _SAME_ACT.search(self.text, start, deadline.start):
                 continue
-            before = [d for d in self.duties if d.norm.end <= start]
-            if not before:
+            if by_end is None:
+                # Pick the first of equal ranges, just as for an opening time.
+                by_end = sorted(
+                    self.duties, key=lambda d: (d.norm.end, d.norm.start, -self.order[d])
+                )
+            i = bisect_right(by_end, start, key=lambda d: d.norm.end)
+            if not i:
                 continue
-            duty = max(before, key=lambda d: (d.norm.end, d.norm.start))
+            duty = by_end[i - 1]
             home = homes[deadline.id]
             if duty.timed or self.text[duty.norm.end : start].strip(" \n.;,)]"):
                 continue
@@ -744,7 +710,8 @@ class _Builder:
                 if norm.kind == "exemption" or not self.is_priced(duty):
                     continue
                 if re.search(
-                    r"\b(?:part|portion|share)\s+of\s+(?:the\s+)?$", self.text[:start][-24:]
+                    r"\b(?:part|portion|share)\s+of\s+(?:the\s+)?$",
+                    self.text[max(0, start - 24) : start],
                 ):
                     continue
                 for stated in self.defined_in(term, Amount):
