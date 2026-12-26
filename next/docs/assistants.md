@@ -79,6 +79,8 @@ Name as many folders as you like. `--locale en-GB` settles that 3/4/2026 is in A
 
 To find duties with a fixed deadline on or before 30 June 2027, give `find_duties` the argument `due_by="2027-06-30"`. For a payment schedule, check `notes` for the dates that qualified and `time_limits` for the whole schedule. Use `within="30 days"` to filter by length. For a deadline that runs from an event, give `work_out_deadlines` the event and its date.
 
+If a limit runs for hours, include the event time, for example `events={"receipt of the invoice": "2027-06-30T23:15+01:00"}`. The result keeps that offset. With no offset, the result also has none. A limit in whole days uses the event's calendar date. To list repeating deadlines, supply `window_start` and `window_end` as dates in YYYY-MM-DD form without times. Both days count.
+
 ## How it is kept safe
 
 - **Only your folders.** It opens Word, PDF, HTML and text files in the folders you name and nothing else. Links that lead out of them and hidden files are refused, and so is a whole disk or home folder.

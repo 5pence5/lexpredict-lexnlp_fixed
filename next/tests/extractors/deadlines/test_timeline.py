@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
@@ -87,6 +87,46 @@ def test_hours() -> None:
         count_from(noon, length("1.5", "month"))
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The Seller shall report within 5 days of delivery.",
+        "The Seller shall report within 5 days after the end of each month.",
+    ],
+)
+@pytest.mark.parametrize(
+    "bounds",
+    [
+        (date(2027, 6, 1), datetime(2027, 6, 30)),
+        (datetime(2027, 6, 1, tzinfo=UTC), date(2027, 6, 30)),
+        (datetime(2027, 6, 1), datetime(2027, 6, 30, tzinfo=UTC)),
+        (datetime(2027, 6, 1), datetime(2027, 6, 30)),
+        (datetime(2027, 6, 1, tzinfo=UTC), datetime(2027, 6, 30, tzinfo=UTC)),
+    ],
+)
+def test_only_calendar_days_bound_a_window(text: str, bounds: tuple[date, date]) -> None:
+    with pytest.raises(TypeError, match="window endpoints"):
+        timeline(text, window=bounds)
+
+
+def test_timed_events_still_work_with_a_window_of_calendar_days() -> None:
+    text = (
+        "The Seller shall report within 5 hours after delivery. "
+        "The Buyer shall pay within 3 hours of approval. "
+        "The Buyer shall collect the goods within 2 days of delivery."
+    )
+    given = {
+        "delivery": datetime(2027, 6, 30, 23, 15, tzinfo=UTC),
+        "approval": datetime(2027, 6, 30, 22, 30),
+    }
+    entries = timeline(text, given, window=(date(2027, 6, 1), date(2027, 6, 30)))
+    assert [e.due.date for e in entries if e.due] == [
+        datetime(2027, 7, 1, 4, 15, tzinfo=UTC),
+        datetime(2027, 7, 1, 1, 30),
+        date(2027, 7, 2),
+    ]
+
+
 CONTRACT = (
     'This Agreement is dated as of March 2, 2020 (the "Effective Date"). "Business Day" means a '
     "day other than a Saturday, Sunday or a day on which banks in New York are closed. If a "
@@ -156,6 +196,35 @@ def test_far_dates_do_not_crash() -> None:
     (entry,) = timeline("within 99999 months after June 1, 2026.")
     assert entry.due is None
     assert entry.missing
+
+
+def test_repeating_deadlines_can_reach_the_last_calendar_day() -> None:
+    window = (date.max, date.max)
+    (entry,) = timeline("The Buyer shall pay by the last day of each month.", window=window)
+    assert entry.due is not None
+    assert entry.due.date == date.max
+    # The December payment cannot be counted. No earlier one falls inside this window.
+    (later,) = timeline(
+        "The Buyer shall pay within 3 days after the end of each month.", window=window
+    )
+    assert later.due is None
+    assert later.missing_code == "uncountable"
+
+
+@pytest.mark.parametrize(
+    ("when", "name", "day"),
+    [
+        ("by the first day of the month after delivery", "delivery", date.max),
+        ("within 3 days after the day before delivery", "delivery", date.min),
+        ("before June 1, 2026", "June 1, 2026", date.min),
+    ],
+)
+def test_unrepresentable_dates_leave_a_reason(when: str, name: str, day: date) -> None:
+    (entry,) = timeline(f"The Seller shall pay {when}.", {name: day})
+    assert entry.due is None
+    assert entry.missing_code == "uncountable"
+    assert entry.missing
+    assert "calendar range" in entry.missing
 
 
 def _values(registry: Registry) -> None:

@@ -192,16 +192,19 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         events: Annotated[
             dict[str, str] | None,
             Field(
-                description="Days on which events happened, by the contract's own words, as in "
-                'dates_needed: {"receipt of the invoice": "2026-05-01"}. Ask the person for them.',
+                description="Dates by event name from dates_needed, such as "
+                '{"receipt of the invoice": "2026-05-01"}. For hours include a time, such as '
+                "2026-05-01T14:30 or 2026-05-01T14:30+01:00. Ask the person for them.",
                 max_length=50,
             ),
         ] = None,
         clause: Clause = "",
         window_start: Annotated[
-            str, Field(description="First day, for time limits that repeat, such as 2026-01-01.")
+            str, Field(description="First day for repeating limits (YYYY-MM-DD, no time).")
         ] = "",
-        window_end: Annotated[str, Field(description="Last day of that window.")] = "",
+        window_end: Annotated[
+            str, Field(description="Last day of that window, inclusive (YYYY-MM-DD, no time).")
+        ] = "",
         calendar: Annotated[
             str,
             Field(
