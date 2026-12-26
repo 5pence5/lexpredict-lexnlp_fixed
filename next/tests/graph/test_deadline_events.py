@@ -18,12 +18,18 @@ from .test_read_result import Builder, only
         ("following consultation with the Buyer", "after", "consultation with the Buyer"),
         ("prior to renewal", "before", "renewal"),
         ("on the first day of each month", "on", "the first day of each month"),
+        ("on the day of payment", "on", "the day of payment"),
+        ("on the same day", "on", "the same day"),
+        ("at the outset of the project", "on", "the outset of the project"),
+        ("at each annual review point", "on", "each annual review point"),
         ("at the end of each quarter", "on", "the end of each quarter"),
         ("concurrently with delivery of the Goods", "on", "delivery of the Goods"),
         ("simultaneously with receipt of payment", "on", "receipt of payment"),
         ("at 17:00 UTC", "on", "17:00 UTC"),
         ("on Friday", "on", "Friday"),
         ("within the period specified by the Buyer", "within", "the period specified by the Buyer"),
+        ("within the agreed timetable", "within", "the agreed timetable"),
+        ("within a reasonable time", "within", "a reasonable time"),
     ],
 )
 def test_an_explicit_event_keeps_its_own_source_words(when, relation, anchor):
