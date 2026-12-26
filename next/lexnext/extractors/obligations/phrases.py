@@ -17,7 +17,7 @@ from .times import (
     named_date,
     recurrence,
 )
-from .tokens import Token
+from .tokens import Token, ends_citation
 
 WHOLE = frozenset(("without consent", "without approval"))
 """Cues that say enough with nothing after them."""
@@ -130,6 +130,12 @@ _AFTER_NOUN = (
 )
 _DAY_NAMES = lx.word_set("payment delivery settlement review valuation renewal")
 _REVIEW_BREAK = lx.PREPOSITIONS | lx.CONJ | lx.MODALS
+_REFERENCE = frozenset(("in accordance with", "pursuant to", "as set forth"))
+_LIMIT = frozenset((
+    *PROMPTS, "within", "as soon as", "no later than", "not later than", "by",
+    "by no later than", "by not later than", "on or before", "at least",
+    "not less than", "no less than", "no fewer than", "not fewer than",
+))  # fmt: skip
 
 
 @dataclass(slots=True)
@@ -576,6 +582,33 @@ def prompt_anchor(toks: list[Token], j: int, b: int, cue: str) -> int | None:
     return None
 
 
+def _after_reference(toks: list[Token], j: int, k: int, b: int, cue: str) -> bool:
+    """Keep 'pursuant to Section 4 by May 1' apart from 'regulations issued after May 1'."""
+    on_or = k + 1 < b and toks[k].low == "on" and toks[k + 1].low == "or"
+    if cue not in _LIMIT and not (
+        cue == "calendar" and (toks[k].low in ("by", "no", "not") or on_or)
+    ):
+        return False
+    if cue in ("immediately", "promptly") and k + 1 < b and toks[k + 1].low.endswith("ed"):
+        return False  # "the agreement promptly signed by the Buyer"
+    if toks[k - 1].low == "only":
+        k -= 1
+    if toks[k - 1].low == "and":
+        k -= 1
+    if not 2 <= k - j <= 14:
+        return False
+    # A recipient can follow the reference, as in "to the Buyer no later than ...".
+    if toks[k - 1].low in lx.PERSON_NOUNS:
+        to = k - 2 - (toks[k - 2].low == "the")
+        if to >= j and toks[to].low == "to":
+            k = to
+    return ends_citation(toks, j, k) or (
+        k - j >= 2
+        and toks[k - 1].low in ("agreement", "contract", "sentence", "paragraph")
+        and toks[k - 2].low in ("the", "this", "such", "foregoing", "preceding")
+    )
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         if cue in ("recurrence", "calendar") and j < b and toks[j].low in ("from", "of"):
@@ -620,10 +653,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
         ):
             return k  # "return, upon termination of this Agreement all copies"
         if t.low == "and" and k + 1 < b:
-            follows_ref = (
-                cue in ("in accordance with", "pursuant to", "as set forth")
-                and toks[k + 1].low == "within"
-            )
+            follows_ref = cue in _REFERENCE and toks[k + 1].low == "within"
             if (kind == "timing" or follows_ref) and cue_at(toks, k + 1, b):
                 return k
         if t.text == "," and kind == "override":
@@ -660,9 +690,10 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
                 return k
             if clause and cue.startswith("without") and n not in ("or", "which"):
                 return k
-        if k > j + 1:
-            other = cue_at(toks, k, b)
-            if other and toks[k - 1].low not in ("or", "and", "than"):
+        if k > j + 1 and (other := cue_at(toks, k, b)):
+            if cue in _REFERENCE and _after_reference(toks, j, k, b, other[0]):
+                return k
+            if toks[k - 1].low not in ("or", "and", "than"):
                 if other[1] in ("condition", "exception") and other[0] not in (
                     "where",
                     "when",
