@@ -723,6 +723,8 @@ class Reader:
                 if last == "" and start == i:
                     break
                 current, last = (current or Decimal(1)) * 100, "scale"
+                if current > _LARGEST:
+                    return None
             elif word in _SCALES:
                 if last == "" and start == i:
                     break

@@ -12,8 +12,8 @@ import re
 from bisect import bisect_right
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
-from decimal import Decimal
 
+from .digits import LONGEST_NUMBER, read_digits
 from .layout import (
     CODES,
     FIGURE,
@@ -285,14 +285,16 @@ def line_runs(text: str, only: Currency | None) -> Iterator[Cell]:
             if not head:
                 continue
             start = head.start()
-            line = text[text.rfind("\n", 0, start) + 1 : start]
-            if _MEASURE.match(text, found.end()) or _OTHER.search(line[-200:]):
+            window = max(0, start - 200)
+            line = text[max(window, text.rfind("\n", window, start) + 1) : start]
+            if _MEASURE.match(text, found.end()) or _OTHER.search(line):
                 continue
             if not _WORD_AFTER.match(text, found.end()):
-                yield _plain_cell(start, text[start : found.end()], only.code)
+                yield from _plain_cell(start, text[start : found.end()], only.code)
 
 
-_SLASHES = re.compile(r"^.*(?://[^/\n]*){12,}$", re.MULTILINE)
+# Match the last twelve fields. The prefix already accepts any earlier fields.
+_SLASHES = re.compile(r"^.*(?://[^/\n]*){12}$", re.MULTILINE)
 _SLASHED = re.compile(r"(?<=// )\d{1,3}(?: \d{3})+(?= //|$)")
 _SLASHED_UNIT = re.compile(rf"\((?P<unit>ECU|{UNIT})\)")
 
@@ -306,8 +308,7 @@ def _slashed(text: str) -> Iterator[Cell]:
             code = "XEU" if unit == "ecu" else CODES.get(unit)
             for found in _SLASHED.finditer(line[0]):
                 start = line.start() + found.start()
-                value = Decimal(found[0].replace(" ", ""))
-                yield Cell(start, start + len(found[0]), value, code)
+                yield from _plain_cell(start, found[0], code)
 
 
 _MARK = rf"\((?P<unit>{UNIT})\)"
@@ -336,7 +337,7 @@ def _two_currencies(text: str) -> Iterator[Cell]:
                     break
                 base = at + max(0, len(line) - 200) + ending.start()
                 for number, code in zip(numbers, units, strict=True):
-                    yield _plain_cell(base + number.start(), number[0], code)
+                    yield from _plain_cell(base + number.start(), number[0], code)
             at = line_end
 
 
@@ -349,7 +350,7 @@ def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
     last = _LAST_LISTED.match(text, end)
     if last:  # "$5,000, 6,000 and 7,500"
         for found in (*listed, last):
-            yield _plain_cell(found.start("number"), found["number"], code)
+            yield from _plain_cell(found.start("number"), found["number"], code)
         return
     row = []
     end = at
@@ -360,7 +361,7 @@ def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
         end = found.end()
     if len(row) >= 2 and not _MEASURE.match(text, end):  # "Year 1 $10,000 Year 2 11,000 …"
         for found in row:
-            yield _plain_cell(found.start("number"), found["number"], code)
+            yield from _plain_cell(found.start("number"), found["number"], code)
 
 
 def _flattened(text: str) -> Iterator[Cell]:
@@ -396,11 +397,14 @@ def _flattened(text: str) -> Iterator[Cell]:
             continue
         read = end
         scale = scale_of(mark[0])
+        (code,) = codes
         for numbers in groups:
             for start, number in numbers[size - columns :]:
-                yield _plain_cell(start, number, codes.copy().pop(), scale)
+                yield from _plain_cell(start, number, code, scale)
 
 
-def _plain_cell(start: int, number: str, code: str | None, scale: int = 0) -> Cell:
-    value = Decimal(number.replace(",", "")).scaleb(scale)
-    return Cell(start, start + len(number), value, code, scale)
+def _plain_cell(start: int, number: str, code: str | None, scale: int = 0) -> Iterator[Cell]:
+    if len(number) <= LONGEST_NUMBER:
+        read = read_digits(number.replace(" ", ""), comma_decimal=False)
+        if read:
+            yield Cell(start, start + len(number), read[0].scaleb(scale), code, scale)

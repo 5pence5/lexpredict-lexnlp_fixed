@@ -32,6 +32,12 @@ def test_damaged_number_does_not_hide_nearby_amounts(sample: str, kept: list[str
     assert [text[m.start : m.end] for m in analyse(text).mentions] == ["$20", *kept, "€8"]
 
 
+def test_repeated_scanned_scales_do_not_hide_later_amounts() -> None:
+    text = "one " + "hundred " * 300 + "dollars. A later charge is £20."
+    found = only(text)
+    assert text[found.start : found.end] == "£20"
+
+
 @pytest.mark.parametrize("gap", ["\n", "\n\n", "\t", "   "])
 def test_scanned_thousands_do_not_join_the_next_cell_or_line(gap: str) -> None:
     text = f"Pay $30,{gap}000"
