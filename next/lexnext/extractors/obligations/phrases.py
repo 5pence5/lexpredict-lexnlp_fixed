@@ -277,12 +277,13 @@ def _alternative_period(toks: list[Token], start: int, b: int) -> int:
         if toks[k].text != "," or date_comma(toks, k):
             continue
         j = k + 1
+        if calendar_end(toks, j, b):
+            return k  # "May 1" is a date, even though "may" also opens a right.
         if toks[j].low in lx.MODALS or toks[j].low in lx.ACTION_VERBS:
             break  # "or, if requested, give 30 days' notice" introduces another act.
         hit = cue_at(toks, j, b)
         if (
             (hit and hit[1] == "timing")
-            or _date_at(toks, j, b)
             or _time_amount(toks, j, b)
             or any(t.low == "period" for t in toks[j : min(b, j + 4)])
         ):
@@ -375,7 +376,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
         if t.text == "," and k + 1 < b:
             n = toks[k + 1].low
             other = cue_at(toks, k + 1, b)
-            if clause and date_comma(toks, k) and k >= 2 and _date_at(toks, k - 2, k):
+            if clause and date_comma(toks, k) and k >= 2 and calendar_end(toks, k - 2, k):
                 continue
             if (
                 cue == "subject to"
