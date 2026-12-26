@@ -9,11 +9,12 @@ from the contract's own words. Nothing here needs a model to be installed.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from typing import Final, Literal
 
 from lexnext import Candidate, DurationValue, Part
+from lexnext.core.document import Intervals
 
 from .events import event_type
 from .plugin import EventPeriod, deadline
@@ -87,7 +88,7 @@ def read_finds(text: str, finds: Iterable[TimeFind]) -> list[Candidate]:
     from here carry no ``anchored_to`` link. A find that is only an opening
     word ("after") is completed with the event that follows it.
     """
-    amounts = find_quantities(text)
+    amounts = Intervals(find_quantities(text))
     return [
         found for find in finds if (found := _read(text, _whole(text, find), amounts)) is not None
     ]
@@ -105,11 +106,11 @@ def _whole(text: str, find: TimeFind) -> TimeFind:
     return replace(find, end=event[1], event=event)
 
 
-def _read(text: str, find: TimeFind, amounts: Sequence[Quantity]) -> Candidate | None:
+def _read(text: str, find: TimeFind, amounts: Intervals[Quantity]) -> Candidate | None:
     event = trim(text, *find.event) if find.event else None
     inside = [
         q
-        for q in amounts
+        for q in amounts.overlapping(find.start, find.end)
         if find.start <= q.start
         and q.end <= find.end
         and not (event and event[0] < q.end and q.start < event[1])

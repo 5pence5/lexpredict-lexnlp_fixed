@@ -18,6 +18,17 @@ US = get_calendar("US-FEDERAL")
 EFFECTIVE = 'This Agreement is made as of January 9, 2020 (the "Effective Date"). '
 
 
+def test_a_named_period_does_not_hide_a_later_named_date() -> None:
+    text = (
+        'Closing is 90 days after March 2, 2026 (the "Outside Date"). '
+        'Funding begins on May 5, 2026 (the "Funding Date").'
+    )
+    found = scan(text, day_first=False, cues=True)
+    contract = read_contract_time(text, found.dates, found.periods)
+    assert [d.term for d in contract.defined_periods] == ["Outside Date"]
+    assert [d.term for d in contract.defined_dates] == ["Funding Date"]
+
+
 def due(entry: TimelineEntry) -> str | None:
     return entry.due.date.isoformat() if entry.due else None
 

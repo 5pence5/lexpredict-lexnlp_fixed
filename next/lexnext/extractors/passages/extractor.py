@@ -35,9 +35,12 @@ class PassageExtractor:
             lambda: PassageNetwork(folder, expected_fingerprint=fingerprint)
         )
         version = f"{VERSION}+{fingerprint[:8]}"
+        if least != SURE:
+            # Rounding to six significant figures can put different decisions under one version.
+            version += ".least-" + str(least).removesuffix(".0")
         self.spec: ExtractorSpec = ExtractorSpec(
             id="passages.model",
-            version=version if least == SURE else f"{version}.least-{least:g}",
+            version=version,
             kinds=frozenset(KINDS.values()),
             locales=frozenset({"en"}),
         )
