@@ -206,14 +206,18 @@ class Facts:
             ):
                 raise ValueError(f"{where}: parent {fact.parent!r} does not exist")
         parents = {c.id: c.parent for c in self.clauses}
+        checked: set[str] = set()
         for clause_id, parent in parents.items():
+            if clause_id in checked:
+                continue
             path = {clause_id}
             step = parent
-            while step is not None:
+            while step is not None and step not in checked:
                 if step in path:
                     raise ValueError(f"Clause {clause_id!r}: is its own ancestor")
                 path.add(step)
                 step = parents[step]
+            checked.update(path)
 
     def to_dict(self) -> dict[str, Any]:
         """Return plain data that JSON can hold."""
