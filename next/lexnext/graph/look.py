@@ -111,18 +111,16 @@ class Look:
     def places(self) -> list[_Place]:
         """Every sentence, with its clause and the stems of its words."""
         if self._places is None:
-            self._places = self._read()
-            for place in self._places:
-                for word in place.words:
-                    self._counts[word] = self._counts.get(word, 0) + 1
+            self._places, self._counts = self.graph._cached(Look._read)
         return self._places
 
-    def _read(self) -> list[_Place]:
+    @staticmethod
+    def _read(graph: ContractGraph) -> tuple[list[_Place], dict[str, int]]:
         out: list[_Place] = []
         # An amendment's own text is no longer what is in force, so it is not searched.
-        known = {n.spans[0].doc for n in self.graph.nodes("duty") if n.spans}
-        known |= {n.spans[0].doc for n in self.graph.nodes("clause") if n.spans}
-        for doc, text in self.graph.documents.items():
+        known = {n.spans[0].doc for n in graph.nodes("duty") if n.spans}
+        known |= {n.spans[0].doc for n in graph.nodes("clause") if n.spans}
+        for doc, text in graph.documents.items():
             if known and doc not in known:
                 continue
             cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
@@ -132,14 +130,18 @@ class Look:
                 if len(text[a:b].split()) >= _FEWEST
             ]
             starts = [p.span.start for p in mine]
-            clauses = [n for n in self.graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
+            clauses = [n for n in graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
             clauses.sort(key=lambda n: n.spans[0].start - n.spans[0].end)  # the largest first
             for clause in clauses:
                 where = clause.spans[0]
                 for i in range(bisect_left(starts, where.start), bisect_left(starts, where.end)):
                     mine[i].clause = clause
             out += mine
-        return out
+        counts: dict[str, int] = {}
+        for place in out:
+            for word in place.words:
+                counts[word] = counts.get(word, 0) + 1
+        return out, counts
 
     def _weight(self, word: str) -> float:
         seen = max(self._counts.get(w, 0) for w in {word, *NEAR.get(word, ())})

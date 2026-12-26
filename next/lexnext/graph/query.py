@@ -192,7 +192,7 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     scope = Scope(graph, query.clause, query.passages)
     if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
-    index = _Index(graph) if query.topic else None
+    index = graph._cached(_Index) if query.topic else None
     fits: list[_Fit] = []
     for duty in graph.nodes("duty"):
         notes = _eligible(graph, duty, query, scope)
@@ -357,9 +357,10 @@ def _places(
 
 
 def _check_party(graph: ContractGraph, party: str | None) -> None:
+    if party is None or (party in graph and graph.node(party).kind == "party"):
+        return
     known = [n.id for n in graph.nodes("party")]
-    if party is not None and party not in known:
-        raise ValueError(f"no party has the id {party!r}; the ids are {known}")
+    raise ValueError(f"no party has the id {party!r}; the ids are {known}")
 
 
 def _unlinked(graph: ContractGraph, matches: list[Match]) -> tuple[Match, ...]:
@@ -752,8 +753,7 @@ class _Index:
     """How well each duty's words cover a topic."""
 
     def __init__(self, graph: ContractGraph) -> None:
-        # Headings, conditions and the terms used in a list often repeat. Keep
-        # the stems only for this search. ContractGraph can change between calls.
+        # Headings, conditions and the terms used in a list often repeat.
         stems = lru_cache(maxsize=128)(content)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
@@ -763,7 +763,8 @@ class _Index:
             # promises. Search this action, not every earlier one it quotes.
             span = duty.spans[0]
             joined = duty.attrs.get("joined")
-            text = duty.label if joined else graph.quote(span)
+            action = duty.attrs.get("action") if joined else None
+            text = graph.quote(Span(span.doc, *action) if action else span)
             words = dict.fromkeys(stems(text), 1.0)
             if bearer := duty.attrs.get("bearer"):
                 actor = stems(graph.quote(Span(span.doc, *bearer)))
@@ -978,7 +979,7 @@ def ask(
     ``confirm`` reads each remedy that may follow from a breach. See ``by_asking``.
     """
     _check_party(graph, asked_by)
-    names = _party_names(graph)
+    names = graph._cached(_party_names)
     query = _read_question(question, names, asked_by)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
@@ -1056,7 +1057,7 @@ def _and(names: Iterable[str]) -> str:
 
 def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
     """How ``ask`` understands a question."""
-    return _read_question(question, _party_names(graph), asked_by)
+    return _read_question(question, graph._cached(_party_names), asked_by)
 
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
@@ -1245,9 +1246,17 @@ def _plain_marks(text: str) -> str:
     return text.translate({0x2019: "'", 0x2018: "'", 0x2010: "-", 0x2011: "-", 0x2013: "-"})
 
 
+def _plain_contract(graph: ContractGraph) -> str:
+    return _plain_marks(" ".join(" ".join(graph.documents.values()).split()).lower())
+
+
+def _contract_words(graph: ContractGraph) -> set[str]:
+    return content(graph._cached(_plain_contract))
+
+
 def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | None]) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
-    text = _plain_marks(" ".join(" ".join(graph.documents.values()).split()).lower())
+    text = graph._cached(_plain_contract)
     names = {_plain_marks(n): i for n, i in names.items()}
     question = _plain_marks(question)
     for match in _CAPITALS.finditer(question):
@@ -1259,19 +1268,22 @@ def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | Non
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
         if len(parts) > 1 and all(p in names or p in text for p in parts):
             continue
-        if all(stem(w.lower()) in content(text) for w in name.split()) and " " not in name:
+        if (
+            all(stem(w.lower()) in graph._cached(_contract_words) for w in name.split())
+            and " " not in name
+        ):
             continue
         return name
     role = _ROLE_ASKED.search(question)
     if role:
-        said, known = stem(role[1]), content(text)
+        said = stem(role[1])
         near = set(NEAR.get(said, ())) - {said}
         named = re.search(rf"\b{re.escape(role[1])}s?\b", text, re.I)
         if (
             role[1].lower() not in names
             and said not in _QUESTION_WORDS
             and not named
-            and not near & known
+            and not near.intersection(graph._cached(_contract_words))
         ):
             return f"the {role[1]}"
     return None
