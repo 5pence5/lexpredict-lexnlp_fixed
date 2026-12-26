@@ -42,7 +42,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("contract", type=Path, help="the contract as signed")
     parser.add_argument("amendments", type=Path, nargs="+", help="its amendments, oldest first")
-    parser.add_argument("--on", type=_date, metavar="DATE", help="such as 2026-01-31")
+    parser.add_argument(
+        "--on", type=_date, metavar="DATE", help="as of this day, including for a clause history"
+    )
     parser.add_argument("--clause", metavar="NUMBER", help="only this clause, over time")
     parser.add_argument(
         "--date",
@@ -80,6 +82,8 @@ def main(arguments: list[str] | None = None) -> int:
     """Run the command and return its exit status."""
     parser = _parser()
     options = parser.parse_args(arguments)
+    if len(dict(options.date)) != len(set(options.date)):
+        parser.error("two different --date values for the same amendment")
     how = _format(options)
     if how == "docx" and options.output is None:
         parser.error("a Word file needs -o FILE")
@@ -88,7 +92,8 @@ def main(arguments: list[str] | None = None) -> int:
     try:
         history = read_history(options.contract, options.amendments, dates=dict(options.date))
         if options.clause:
-            versions = history.clause(options.clause)
+            versions = history.clause(options.clause, through=options.on)
+            sys.stderr.writelines(f"{w}\n" for w in history.warnings)
             shown: str | bytes = (
                 json.dumps([dataclasses.asdict(v) for v in versions], ensure_ascii=False, indent=2)
                 if how == "json"

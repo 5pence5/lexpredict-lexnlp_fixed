@@ -80,6 +80,7 @@ class Change:
     at: Range | None = None  # the new words in the consolidated text, if they are still there
     loose: bool = False  # old wording matched apart from spacing, quote marks or redactions
     notes: tuple[str, ...] = ()
+    touched: tuple[str, ...] = ()  # clause ids at the time of the edit, including parents
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -138,11 +139,13 @@ class Consolidated:
         sources = self._sources.get(doc)
         return sources.find(start, end) if sources and start < end else []
 
-    def find(self, label: str | None, term: str | None = None) -> Range | None:
+    def find(
+        self, label: str | None, term: str | None = None, *, exact: bool = False
+    ) -> Range | None:
         """Where a clause, or the definition of a term in it, stands now.
 
-        For "9.2(c)" with no such paragraph this gives clause 9.2. ``None`` means that
-        nothing fits, or that several places fit equally well.
+        For "9.2(c)" with no such paragraph this gives clause 9.2, unless ``exact``
+        is set. ``None`` means that nothing fits, or that several places fit equally well.
         """
         work = _Work(Facts(doc=self.doc, text=self.text, clauses=self.clauses))
         found: _Mark | None = None
@@ -154,6 +157,8 @@ class Consolidated:
             if marks:
                 found = marks[0]
                 break
+            if exact:
+                return None
             shorter = re.sub(r"\s*\([^()]*\)$", "", wanted)
             wanted = shorter if shorter != wanted else ""
         if term:
@@ -318,8 +323,10 @@ class _Work:
             pos += len(p.text)
         return len(self.pieces)
 
-    def edit(self, start: int, end: int, new: Sequence[_Piece], inside: _Mark | None) -> None:
-        """Replace a range. New text at the end of ``inside`` belongs to it and its parents."""
+    def edit(
+        self, start: int, end: int, new: Sequence[_Piece], inside: _Mark | None
+    ) -> tuple[str, ...]:
+        """Replace a range and return the ids of clauses whose wording it touches."""
         low = self._split(start)
         high = self._split(end)
         self.pieces[low:high] = [p for p in new if p.text]
@@ -336,9 +343,13 @@ class _Work:
                 if m.start < start < m.end and id(m) not in owners:
                     rest = _tight(old, start, m.end)
                     m.end = start if rest[0] == rest[1] else m.end
+        touched = []
         for group in (self.clauses, self.terms):
             for m in group:
-                _move(m, start, end, len(added), owns=id(m) in owners)
+                owns = id(m) in owners
+                if m.clause and (owns or (m.start < end and start < m.end)):
+                    touched.append(m.clause.id)
+                _move(m, start, end, len(added), owns=owns)
             group[:] = [m for m in group if not m.gone]
         shift = len(added) - (end - start)
         spots: list[_Mark] = []
@@ -354,6 +365,7 @@ class _Work:
                     continue
             spots.append(m)
         self.spots = spots
+        return tuple(touched)
 
     def removed(self, start: int, end: int) -> tuple[Origin, ...]:
         """Where the text in a range came from."""
@@ -804,6 +816,7 @@ class _Done:
     loose: bool = False
     notes: list[str] = field(default_factory=list)
     instruction: Instruction | None = None  # when one instruction makes several changes
+    touched: tuple[str, ...] = ()
 
 
 class _Applier:
@@ -879,8 +892,8 @@ class _Applier:
         if new:
             pieces.append(_Piece(self.facts.doc, new[0], self.facts.text[slice(*new)]))
         pieces.append(_Piece(None, 0, after))
-        self.work.edit(start, end, pieces, inside)
-        done = _Done(inside, before=gone)
+        touched = self.work.edit(start, end, pieces, inside)
+        done = _Done(inside, before=gone, touched=touched)
         if new:
             begin = start + len(before)
             done.after = ((self.facts.doc, *new),)
@@ -948,8 +961,8 @@ class _Applier:
         start, end = m.start, signing.start() if signing else m.end
         while end < len(text) and text[end].isspace():
             end += 1
-        self.work.drop_below(m)
         done = self._put(start, end, None, None)
+        self.work.drop_below(m)
         done.clause = m
         return [done]
 
@@ -1012,9 +1025,9 @@ class _Applier:
                 "place_unclear",
                 f"The new wording is much shorter than clause {i.target}, so it may be only a part",
             )
+        done = self._put(kept, end, i.new, m)
         if whole:
             self.work.drop_below(m)
-        done = self._put(kept, end, i.new, m)
         done.loose, done.notes = loose, notes
         if whole and m.clause is not None:
             if kept < body:
@@ -1540,11 +1553,13 @@ class _Applier:
                 "wording_elsewhere",
                 "What should take the place of the whole contract is far shorter than it",
             )
+        replaced = tuple(m.clause.id for m in work.clauses if m.clause and m.start < end)
         work.clauses = [m for m in work.clauses if m.start >= end]
         for m in work.clauses:
             m.parent = m.parent if m.parent in work.clauses else None
         work.terms = [m for m in work.terms if m.start >= end]
         done = self._put(0, end, (low, high), None, after="\n\n" if end < whole else "")
+        done.touched = replaced
         self._bring_clauses((low, high), 0, None, None)
         work.terms.extend(
             _Mark(t.start - low, t.end - low, term=t.term)
@@ -1943,6 +1958,7 @@ def _finish(
             at=(d.spot.start, d.spot.end) if d.spot and id(d.spot) in here else None,
             loose=d.loose,
             notes=tuple(d.notes),
+            touched=d.touched,
         )
         for i, doc, d in done
     ]

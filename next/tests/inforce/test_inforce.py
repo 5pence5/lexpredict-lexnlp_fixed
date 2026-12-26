@@ -183,6 +183,53 @@ def test_one_clause_over_time(history: History) -> None:
     assert "There is no such clause." in clause_to_markdown("3.2(c)", gone)
 
 
+def test_a_deletion_belongs_to_the_old_clause_and_its_parents(history: History) -> None:
+    for label in ("3", "3.2", "3.2(c)"):
+        (removed,) = history.clause(label)[-1].changes
+        assert (removed.clause, removed.action) == ("3.2(c)", "Clause deleted")
+    assert "Clause deleted" in clause_to_markdown("3.2(c)", history.clause("3.2(c)"))
+    assert len(history.clause("3.2(b)")) == 1
+    (following,) = history.clause("4")[-1].changes
+    assert (following.clause, following.action) == ("4", "Clause replaced")
+    assert "Clause deleted" not in clause_to_markdown("4", history.clause("4"))
+    assert history.clause("3.2(c)(ii)")[0].text is None
+
+
+def test_deleting_a_parent_records_the_change_for_its_children() -> None:
+    drop = SECOND.replace("Section 3.2(c)", "Section 3.2")
+    history = read_history(CONTRACT, [FIRST, drop])
+    for label in ("3.2(a)", "3.2(b)", "3.2(c)"):
+        before, after = history.clause(label)
+        assert before.text
+        assert after.text is None
+        (deleted,) = after.changes
+        assert deleted.clause == "3.2"
+
+
+def test_two_copies_of_one_source_range_have_independent_histories() -> None:
+    first = FIRST.partition("1. Section")[0] + (
+        '1. All references to "Buyer" in the Agreement are replaced with "Customer".'
+    )
+    second = SECOND.partition("1. Section")[0] + "1. Section 2.1 is hereby deleted."
+    history = read_history(CONTRACT, [first, second])
+    assert len(history.clause("2.1")) == 3
+    signed, renamed = history.clause("2.2")
+    assert "Buyer" in (signed.text or "")
+    assert "Customer" in (renamed.text or "")
+    assert [c.clause for c in renamed.changes] == ["2.2"]
+
+
+@pytest.mark.parametrize("final", ["$57", "$50"])
+def test_same_day_edits_include_superseded_instructions_even_on_reversal(final: str) -> None:
+    amend = SECOND.replace("$57", final)
+    history = read_history(CONTRACT, [FIRST, amend], dates={"amendment 2": "2023-03-01"})
+    signed, after = history.clause("2.1")
+    assert [(c.before, c.after) for c in after.changes] == [("$50", "$54"), ("$54", final)]
+    assert (signed.text == after.text) == (final == "$50")
+    assert history.clause("2.1", through="2023-02-28") == (signed,)
+    assert history.clause("2.1", through="2023-03-01") == (signed, after)
+
+
 # ------------------------------------------------------------- dates and warnings
 
 
@@ -406,6 +453,38 @@ def test_line_endings_of_the_contract_are_kept(files: list[str], tmp_path: Path)
     target = tmp_path / "now.txt"
     assert main([*files, "--on", "2023-02-01", "-o", str(target)]) == 0
     assert target.read_bytes().decode() == contract
+
+
+def test_clause_history_respects_the_cutoff_and_reports_deletions(
+    files: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    args = [*files, "--clause", "3.2(c)", "--format", "json"]
+    assert main([*args, "--on", "2024-11-14"]) == 0
+    (signed,) = json.loads(capsys.readouterr().out)
+    assert signed["text"] == "(c) collect empty Crates."
+    assert main([*args, "--on", "2024-11-15"]) == 0
+    signed, gone = json.loads(capsys.readouterr().out)
+    assert gone["text"] is None
+    (deleted,) = gone["changes"]
+    assert deleted["action"] == "Clause deleted"
+    assert deleted["instruction"]["document"] == "a2.txt"
+
+
+def test_an_undated_amendment_is_explained_for_a_single_clause(
+    files: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    Path(files[1]).write_text(undated(FIRST), encoding="utf-8")
+    assert main([*files[:2], "--clause", "2.1"]) == 0
+    shown = capsys.readouterr()
+    assert "No date was found" in shown.err
+    assert "$54" not in shown.out
+
+
+def test_two_different_dates_for_one_amendment_are_an_error(files: list[str]) -> None:
+    args = [*files, "--date", "a1.txt=2025-01-01", "--date", "a1.txt=2026-01-01"]
+    with pytest.raises(SystemExit) as error:
+        main(args)
+    assert error.value.code == 2
 
 
 @pytest.mark.parametrize("name", ["x.html", "x.json", "x.docx", "x.md", "x.txt"])

@@ -125,15 +125,13 @@ class Version:
         return self.text[slice(*place)].strip() if place else None
 
     def _exact(self, label: str) -> Range | None:
-        shorter = re.sub(r"\s*\([^()]*\)$", "", label)
-        place = self.consolidated.find(label)
-        if place and shorter != label and place == self.consolidated.find(shorter):
-            return None
-        return place
+        return self.consolidated.find(label, exact=True)
 
     def doubts(self, label: str) -> tuple[OpenPoint, ...]:
         """Return the unclear instructions that may touch a clause or a part of it."""
-        place = self._exact(label)
+        return self._doubts(self._exact(label))
+
+    def _doubts(self, place: Range | None) -> tuple[OpenPoint, ...]:
         if place is None:
             return ()
         return tuple(p for p in self.unclear if p.at and p.at[0] < place[1] and place[0] < p.at[1])
@@ -201,23 +199,31 @@ class History:
         texts = {f.doc: f.text for f, _ in self.pairs} | {self.base.doc: self.base.text}
         return _Views(self, texts, result).version(date)
 
-    def clause(self, label: str) -> tuple[ClauseVersion, ...]:
-        """Return the wording of one clause over time, one entry for each change."""
+    def clause(
+        self, label: str, *, through: datetime.date | str | None = None
+    ) -> tuple[ClauseVersion, ...]:
+        """Return the clause as signed and its changes through the given day, inclusive."""
+        limit = _day(through) if through is not None else None
         out: list[ClauseVersion] = []
+        previous: Version | None = None
+        earlier: Range | None = None
         for date in (None, *self.dates):
+            if limit and date and date > limit:
+                break
             version = self.on(date) if date else _original(self)
-            text = version.clause(label)
-            doubts = version.doubts(label)
-            if out and out[-1].text == text and len(out[-1].doubts) == len(doubts):
-                continue
-            since = date.isoformat() if date else None
             place = version._exact(label)
-            made = tuple(
-                c
-                for c in version.changes
-                if since and c.effective == since and _touches(version, c, place)
-            )
-            out.append(ClauseVersion(since, text, made, doubts))
+            text = version.text[slice(*place)].strip() if place else None
+            doubts = version._doubts(place)
+            since = date.isoformat() if date else None
+            made = _changes(previous, earlier, version, place, since) if previous and since else ()
+            if (
+                made
+                or not out
+                or text != out[-1].text
+                or _issues(doubts) != _issues(out[-1].doubts)
+            ):
+                out.append(ClauseVersion(since, text, made, doubts))
+            previous, earlier = version, place
         return tuple(out)
 
 
@@ -225,13 +231,38 @@ def _original(history: History) -> Version:
     return History(history.base, ()).on()
 
 
-def _touches(version: Version, change: AppliedChange, place: Range | None) -> bool:
-    if place is None:
-        return False
-    if change.at is not None:
-        return change.at[0] < place[1] and place[0] < change.at[1]
-    spot = where_removed(version, change.number)
-    return spot is not None and place[0] <= spot <= place[1]
+def _issues(points: tuple[OpenPoint, ...]) -> list[OpenPoint]:
+    """Compare outstanding instructions independently of their position in a version."""
+    return [dataclasses.replace(p, number=0, at=None) for p in points]
+
+
+def _changes(
+    previous: Version, earlier: Range | None, version: Version, place: Range | None, since: str
+) -> tuple[AppliedChange, ...]:
+    """Use the previous wording for deletions, never the clause beside the resulting gap."""
+    if not earlier and not place:
+        return ()
+    # Two replacements can copy the same words from the same amendment. Use
+    # the clauses at the time of the edit to tell the occurrences apart.
+    inside = {
+        c.id
+        for v, bounds in ((previous, earlier), (version, place))
+        if bounds
+        for c in v.consolidated.clauses
+        if (c.start, c.end) == bounds
+    }
+    out = []
+    for change in version.changes:
+        if change.effective != since:
+            continue
+        raw = version.consolidated.changes[change.number - 1]
+        if (
+            (change.at and place and change.at[0] < place[1] and place[0] < change.at[1])
+            or not inside.isdisjoint(raw.touched)
+            or (not raw.before and raw.clause in inside)
+        ):
+            out.append(change)
+    return tuple(out)
 
 
 def where_removed(version: Version, number: int) -> int | None:

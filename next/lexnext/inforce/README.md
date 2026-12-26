@@ -14,7 +14,8 @@ version.changes  # each change, with the amendment and the words that made it
 version.unclear  # instructions that were NOT carried out, and why
 version.clause("5.1")  # one clause
 version.doubts("5.1")  # unclear instructions that may touch it
-history.clause("5.1")  # that clause from signing until today
+history.clause("5.1")  # that clause from signing through all dated changes
+history.clause("5.1", through="2024-06-30")  # stop at the end of that day
 Path("supply.html").write_text(to_html(version, history))
 ```
 
@@ -44,6 +45,8 @@ Many amendments say "delete the stricken text and add the double-underlined text
 An amendment whose date cannot be read is left out on any date, and a warning says so. Give the date with `dates={"amendment-1.docx": "2024-03-01"}`, or `--date amendment-1.docx=2024-03-01`.
 
 An instruction that names a later day waits until that day. It acts on the wording then in force, including changes made by intervening amendments. Instructions due on the same day follow the order of the files and then the order in each file. A change cannot take effect before its amendment here. Check any intended retroactive effect separately.
+
+Use `--clause '5.1' --on 2024-06-30` for the history of that clause through 30 June. The history includes the instruction that deleted a clause and lists same-day changes together, even if one replaced the words of another. Undated amendments are left out of a clause history. Check `history.warnings` or the warnings on standard error.
 
 ## How well it works
 
