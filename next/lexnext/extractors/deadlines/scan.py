@@ -497,7 +497,8 @@ _MUST: Final = re.compile(
 )
 # "30 days before 1 May" is a counted period, and "the period before 1 May" is no limit.
 _COUNTED_BACK: Final = re.compile(
-    r"\b(?:days?|weeks?|months?|years?|hours?|minutes?|quarters?|period|immediately|ever|arising|incurred)"
+    r"\b(?:days?|weeks?|months?|years?|hours?|minutes?|seconds?|quarters?|period|immediately"
+    r"|ever|arising|incurred)"
     r"\s*$",
     re.IGNORECASE,
 )

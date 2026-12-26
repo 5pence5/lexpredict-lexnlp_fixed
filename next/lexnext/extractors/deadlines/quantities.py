@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from typing import Final, Literal
 
 _ONES: Final = [
@@ -125,7 +125,11 @@ _QUALIFIER: Final = (
     r"(?P<business>(?:[A-Z][\w.]{1,15}\s+)?(?P<word>business|working|banking|trading)))"
     r"[\s-]{1,3}){1,3})?"
 )
-_UNIT: Final = r"(?P<unit>minute|hour|day|week|fortnight|month|quarter|year)s?\b"
+# "a second notice" and "a second Business Day" use an ordinal, not a clock.
+_SECOND: Final = (
+    r"second(?=s\b|\s*+(?:$|[.,:;!?)\]]|(?:of|after|before|from|following|prior|per)\b))"
+)
+_UNIT: Final = rf"(?P<unit>{_SECOND}|minute|hour|day|week|fortnight|month|quarter|year)s?\b"
 
 # "on the next business day": the first one after. "The next 5 days" is no position.
 _NEXT: Final = (
@@ -183,7 +187,7 @@ class Quantity:
 
 def _digits(text: str) -> Decimal | None:
     if half := _HALF_DIGITS.search(text):
-        return Decimal(half[1] or 0) + Decimal("0.5")
+        return Decimal(f"{half[1] or 0}.5")
     match = _NUMBER.search(text)
     return Decimal(match[0].replace(",", "")) if match else None
 
@@ -204,7 +208,9 @@ def _in_words(text: str) -> Decimal | None:
         elif (value := _WORDS.get(word, _ORDINALS.get(word))) is not None:
             total += value
             found = True
-    return Decimal(total) + (Decimal("0.5") if half else 0) if found else None
+    if not found:
+        return None
+    return Decimal(f"{total}.5") if half else Decimal(total)
 
 
 YEAR_WORDS: Final = (
@@ -335,7 +341,8 @@ _YEAR_BEFORE: Final = re.compile(r"(?:19|20)\d\d")
 _PLUS: Final = re.compile(r"\s*,?\s*(?:and|plus)\s+|\s*,\s*", re.IGNORECASE)
 _IN_MONTHS: Final = {"year": 12, "quarter": 3, "month": 1}
 _IN_DAYS: Final = {"week": 7, "day": 1}
-_SIZE: Final = ["minute", "hour", "day", "week", "month", "quarter", "year"]
+_IN_SECONDS: Final = {"hour": 3600, "minute": 60, "second": 1}
+_SIZE: Final = ["second", "minute", "hour", "day", "week", "month", "quarter", "year"]
 
 
 def _joined(text: str, found: list[Quantity]) -> list[Quantity]:
@@ -357,11 +364,22 @@ def _joined(text: str, found: list[Quantity]) -> list[Quantity]:
             result.append(item)
             continue
         whole = replace(item, start=last.start, count=None, mixed=True)
-        for sizes in (_IN_MONTHS, _IN_DAYS):
-            if last.unit in sizes and item.unit in sizes and not last.mixed:
-                small = sizes[item.unit]
-                if last.count is not None and item.count is not None:
-                    count = last.count * (sizes[last.unit] // small) + item.count
-                    whole = replace(item, start=last.start, count=count)
+        scales = (_IN_MONTHS, _IN_DAYS, _IN_SECONDS)
+        units = next((scale for scale in scales if last.unit in scale and item.unit in scale), None)
+        if units and not last.mixed and last.count is not None and item.count is not None:
+            factor = units[last.unit] // units[item.unit]
+            # Keep exact counts even when the caller has set a short decimal precision.
+            with localcontext() as context:
+                context.prec = max(context.prec, item.end - last.start + 12)
+                count = last.count * factor + item.count
+                words = last.conflict if last.conflict is not None else last.count
+                more = item.conflict if item.conflict is not None else item.count
+                written = words * factor + more
+            whole = replace(
+                item,
+                start=last.start,
+                count=count,
+                conflict=written if written != count else None,
+            )
         result[-1] = whole
     return result

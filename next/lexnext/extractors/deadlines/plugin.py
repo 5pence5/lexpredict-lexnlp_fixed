@@ -32,6 +32,7 @@ from .timeline import duration
 # Every result contains one of these.
 _TRIGGERS = frozenset(
     [
+        "second",
         "minute",
         "hour",
         "day",
@@ -175,7 +176,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.12.0",
+        version="1.13.0",
         kinds=frozenset(
             {
                 "date",
