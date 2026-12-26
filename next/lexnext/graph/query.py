@@ -62,6 +62,8 @@ class Query:
     """Only duties stated inside one of these passages. Empty means everywhere."""
     strict_within: bool = False
     """Exclude a time limit equal to ``within``, for "under" or "less than"."""
+    ambiguous_party: str | None = None
+    """A name used for two parties. Do not search all parties in its place."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -174,6 +176,14 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     Raises ``ValueError`` if ``query.party`` is not the id of a party in the graph.
     """
     _check_party(graph, query.party)
+    if query.ambiguous_party and query.party is None:
+        return Answer(
+            query,
+            reason=(
+                f'"{query.ambiguous_party}" could refer to more than one party. '
+                "Use a full name or a role that identifies one party."
+            ),
+        )
     scope = Scope(graph, query.clause, query.passages)
     if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
@@ -934,17 +944,22 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = _party_names(graph)
+    query = _read_question(question, names, asked_by)
     stranger = _stranger(graph, read_clause(question)[1], names)
-    query = read_question(graph, question, asked_by=asked_by)
     if stranger:
+        reason = f'"{stranger}" was not found in this contract. It may use another name.'
+        if query.ambiguous_party:
+            return Answer(query, reason=reason)
         scope = Scope(graph, query.clause, query.passages)
         return Answer(
             query,
             (),
-            reason=f'"{stranger}" was not found in this contract. It may use another name.',
+            reason=reason,
             look_at=(places := _places(graph, query, scope)),
             closest=_closest(graph, query, places, scope),
         )
+    if query.ambiguous_party:
+        return find(graph, query)
     asked = _question_part(question)
     told = query.within or query.ahead or _FAILS_IN.search(asked)
     odd = _SEVERAL_LIMITS.search(asked) if told else _ODD_LIMIT.search(asked)
@@ -1006,17 +1021,22 @@ def _and(names: Iterable[str]) -> str:
 
 def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
     """How ``ask`` understands a question."""
+    return _read_question(question, _party_names(graph), asked_by)
+
+
+def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:
     question = " ".join(question.split())
-    names = _party_names(graph)
     asked = _question_part(question)
     ahead, rest = _time_ahead(asked)
     limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
     rest = question.removesuffix(asked) + rest
-    party = _actor(question, names) or (
-        asked_by
-        if asked_by and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
-        else None
-    )
+    party, ambiguous = _actor(question, names)
+    if (
+        not party
+        and not ambiguous
+        and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
+    ):
+        party = asked_by
     clause, rest = read_clause(rest)
     if clause:
         rest = re.sub(r"^\s*(?:under|in|from|per)\s*,?\s*(?=what|which|who)", "", rest, flags=re.I)
@@ -1029,7 +1049,9 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
         rest = rest[: second.start()]
     caps = bool(_CAP_ASK.search(question))
     if caps:
-        return Query(party=party or _mentioned(question, names), clause=clause, caps=True)
+        if not party and not ambiguous:
+            party, ambiguous = _mentioned(question, names)
+        return Query(party=party, ambiguous_party=ambiguous, clause=clause, caps=True)
     kinds = _MUST if limit and not _CAN.search(question) else ALL_KINDS
     if not breach or second:
         kinds, rest = _requested(rest, kinds)
@@ -1040,6 +1062,7 @@ def read_question(graph: ContractGraph, question: str, *, asked_by: str | None =
     topic = content(plain, party_words | _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
     return Query(
         party=party,
+        ambiguous_party=ambiguous,
         kinds=kinds,
         within=limit,
         strict_within=bool(limit and strict),
@@ -1071,8 +1094,8 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     return default, rest
 
 
-def _party_names(graph: ContractGraph) -> dict[str, str]:
-    """Each way to name a party, with its id. Drops names that fit two parties."""
+def _party_names(graph: ContractGraph) -> dict[str, str | None]:
+    """Each way to name a party, with its id or None for a shared name."""
     seen: dict[str, set[str]] = {}
     for party in graph.nodes("party"):
         words = re.sub(r"^the\s+", "", party.label, flags=re.I).split()
@@ -1084,14 +1107,24 @@ def _party_names(graph: ContractGraph) -> dict[str, str]:
         for name in (*starts, *party.attrs.get("aliases", ())):
             key = re.sub(r"^the\s+", "", name.lower().strip(" ,."))
             seen.setdefault(key, set()).add(party.id)
-    return {n: next(iter(ids)) for n, ids in seen.items() if len(ids) == 1 and len(n) > 1}
+    return {n: next(iter(ids)) if len(ids) == 1 else None for n, ids in seen.items() if len(n) > 1}
 
 
-def _actor(question: str, names: Mapping[str, str]) -> str | None:
-    """Return the party whose duties are asked about, not one that is only mentioned."""
-    known = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+def _names_pattern(names: Mapping[str, str | None]) -> str:
+    """Try a full name before any of its shorter forms."""
+    if not names:
+        return ""
+    choices = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    # When the possessive in "are Halden One's duties" rules out a verb pattern,
+    # do not retry it against the shorter shared name "Halden".
+    return rf"(?>{choices})"
+
+
+def _actor(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Return the party whose duties are asked about or the name to clarify."""
+    known = _names_pattern(names)
     if not known:
-        return None
+        return None, None
     found = [
         match
         for pattern in (
@@ -1103,10 +1136,14 @@ def _actor(question: str, names: Mapping[str, str]) -> str | None:
         if (match := re.search(pattern, question, re.I))
     ]
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
-        return names[min(found, key=lambda m: m.start(1))[1].lower()]
+        name = min(found, key=lambda m: m.start(1))[1]
+        party = names.get(name.lower())
+        return party, name if party is None else None
     owed = re.search(rf"\bowed?\s+(?:to\s+)?(?:the\s+)?({known})\b", question, re.I)
-    others = set(names.values()) - {names[owed[1].lower()]} if owed else set()
-    return others.pop() if len(others) == 1 else None
+    if owed and names.get(owed[1].lower()) is None:
+        return None, owed[1]
+    others = set(names.values()) - {None, names[owed[1].lower()]} if owed else set()
+    return (others.pop() if len(others) == 1 else None), None
 
 
 def _question_part(question: str) -> str:
@@ -1152,16 +1189,23 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
     return None, False, question
 
 
-def _mentioned(question: str, names: Mapping[str, str]) -> str | None:
-    found = {i for n, i in names.items() if re.search(rf"\b{re.escape(n)}\b", question, re.I)}
-    return found.pop() if len(found) == 1 else None
+def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Find the party named in a question about caps, even without a verb."""
+    found = set()
+    if names:
+        for mention in re.finditer(rf"\b({_names_pattern(names)})\b", question, re.I):
+            party = names.get(mention[1].lower())
+            if party is None:
+                return None, mention[1]
+            found.add(party)
+    return (found.pop() if len(found) == 1 else None), None
 
 
 def _plain_marks(text: str) -> str:
     return text.translate({0x2019: "'", 0x2018: "'", 0x2010: "-", 0x2011: "-", 0x2013: "-"})
 
 
-def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str]) -> str | None:
+def _stranger(graph: ContractGraph, question: str, names: Mapping[str, str | None]) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = _plain_marks(" ".join(" ".join(graph.documents.values()).split()).lower())
     names = {_plain_marks(n): i for n, i in names.items()}
