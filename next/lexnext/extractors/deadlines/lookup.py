@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
-from collections.abc import Sequence
+from collections.abc import Iterator, Mapping, Sequence
+from datetime import date
 from operator import attrgetter
 
 from .contract import DefinedDate, DefinedPeriod, names_term
 from .dates import DateMention
+from .events import choice_name
 from .scan import PeriodItem
 
 
@@ -57,3 +59,70 @@ class Definitions[T: (DefinedDate, DefinedPeriod)]:
         }
         candidates = [pair for name in names for pair in self._by_name.get(name, ())]
         return [entry for _, entry in sorted(candidates) if names_term(entry.term, words)]
+
+
+type Given = tuple[str, date | None]  # None when two names for one event give different dates
+
+
+class GivenEvents:
+    """The dates supplied by the caller, longest name first when several suit."""
+
+    def __init__(self, events: Mapping[str, date]) -> None:
+        given = sorted(
+            ((" ".join(name.lower().split()), day) for name, day in events.items()),
+            key=lambda pair: -len(pair[0]),
+        )
+        self._exact: dict[tuple[str, str], Given] = {}
+        self._plain: list[Given] = []
+        lengths = set()
+        for name, day in given:
+            if not name:
+                raise ValueError("an event needs a name")
+            if not isinstance(day, date):
+                raise TypeError("an event needs a date or datetime")
+            key = choice_name(name.removeprefix("the "))
+            if key in self._exact:
+                old_name, old_day = self._exact[key]
+                # Local times with different offsets can compare equal in a repeated hour.
+                if old_day is not None and old_day.isoformat() != day.isoformat():
+                    self._exact[key] = old_name, None
+            else:
+                self._exact[key] = name, day
+            if not key[1]:
+                lengths.add(len(key[0]))
+        self._lengths = sorted(lengths, reverse=True)
+        for name, _ in given:
+            key = choice_name(name.removeprefix("the "))
+            if not key[1]:
+                self._plain.append((name, self._exact[key][1]))
+
+    def match(self, words: str, text: str, start: int, end: int) -> Given | None:
+        """Find this event, including any continuation in the contract."""
+        if not self._exact:
+            return None
+        key = choice_name(words.lower().removeprefix("the "))
+        match = self._exact.get(key)
+        if key[1] or not self._lengths or self._lengths[0] <= end - start:
+            return match
+        # The reader can stop before the end of a longer name supplied by the caller.
+        ahead = " ".join(text[start : end + 2 * self._lengths[0]].lower().split())
+        ahead = ahead.removeprefix("the ")
+        for size in self._lengths:
+            if size <= end - start:
+                break
+            if size > len(ahead):
+                continue
+            tail = ahead[size : size + 1]
+            if tail.isalnum() or tail == "_":
+                continue
+            longer = self._exact.get((ahead[:size], ""))
+            if longer and (match is None or len(longer[0]) > len(match[0])):
+                match = longer
+        return match
+
+    def parts(self, words: str) -> Iterator[Given]:
+        """Try partial names only when they carry no first or last condition."""
+        lowered = words.lower()
+        for name, day in self._plain:
+            if name in lowered or not (name.isascii() and words.isascii()):
+                yield name, day

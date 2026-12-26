@@ -175,7 +175,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.11.0",
+        version="1.12.0",
         kinds=frozenset(
             {
                 "date",
@@ -414,6 +414,8 @@ def _anchors(
         return ()
     start, end = link.trigger
     words = " ".join(text[start:end].split())
+    if event_type(words) == "choice":
+        return ()  # the one date in "the earlier of Closing and June 30" need not win
     starts = [d.start for d in dates_starting(found.dates, start, end) if d.end <= end]
     rule = "written-date"
     if not starts:

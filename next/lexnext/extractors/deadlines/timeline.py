@@ -39,7 +39,7 @@ from .contract import (
 from .dates import DateMention
 from .events import event_type, role_of
 from .gaps import shorten
-from .lookup import Definitions, dates_starting, periods_at
+from .lookup import Definitions, GivenEvents, dates_starting, periods_at
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, scan
 from .term import TermRule, choose_terms, find_terms, term_named
@@ -159,9 +159,6 @@ _DETAIL: Final = re.compile(
     r"properly|addressed|specified|described|set|given|made|referred|shall|will|(?!during\b)[a-z]{3,}ing)\b"
     r"(?!\s+(?:to\s+)?(?:occur|happen))",
 )
-_WHICHEVER: Final = re.compile(
-    r"\s*,?\s*which(?:ever)?\s+(?:is|occurs|comes|happens)\s+(?:the\s+)?(?:later|earlier|first|last|sooner|latest|earliest)$"
-)
 # "the last day of the month in which the fifth anniversary of X falls"
 _ENDS_PERIOD: Final = re.compile(
     r"\b(?:end|close|last\s+day)\s+of\s+the\s+(?:calendar\s+)?(?P<unit>month|quarter|year)\s+"
@@ -219,7 +216,7 @@ class _Resolver:
     contract: ContractTime
     named_dates: Definitions[DefinedDate]
     named_periods: Definitions[DefinedPeriod]
-    events: tuple[tuple[str, date], ...]
+    events: GivenEvents
     calendar: BusinessCalendar | None
     roll: Roll | None
     terms: tuple[TermRule, ...] = ()
@@ -231,28 +228,26 @@ class _Resolver:
         if depth > _MAX_DEPTH:
             return [], _UNKNOWN
         words = " ".join(self.text[start:end].split())
-        for name, day in self.events:
-            bare = _WHICHEVER.sub("", name).removeprefix("the ")
-            if words.lower().removeprefix("the ") == bare or self._written_out(start, end, bare):
-                return [_given(name, day)], None
+        if given := self.events.match(words, self.text, start, end):
+            return _given(*given)
         if event_type(words) == "choice":
             return [], "depends on which of several events comes first or last"
         for attempt in (self._counted, self._beside):
             if (days := attempt(start, end, window, depth)) is not None:
                 return days
         partly = None
-        for name, day in self.events:
+        for name, day in self.events.parts(words):
             for match in re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", words, re.IGNORECASE):
                 if _BEFORE_NAME.fullmatch(words[: match.start()]) and _AFTER_NAME.match(
                     words[match.end() :]
                 ):
-                    return [_given(name, day)], None
+                    return _given(name, day)
                 partly = partly or name
         for look_up in (self._written, self._defined, self._term):
             if (days := look_up(start, end, window, depth)) is not None:
                 return days
         if (more := self._goes_on(words)) is not None:
-            return [more], None
+            return more
         cycle = _CYCLE.fullmatch(words)
         if cycle and not _NOT_CALENDAR.search(words):
             if window is None:
@@ -263,21 +258,14 @@ class _Resolver:
             return [], f'the event is more than "{partly}"; give a day for the full words'
         return [], _UNKNOWN
 
-    def _written_out(self, start: int, end: int, name: str) -> bool:
-        """Return whether the contract goes on, after the event, with the rest of a longer name."""
-        if len(name) <= end - start:
-            return False
-        ahead = " ".join(self.text[start : end + 2 * len(name)].split()).lower()
-        return re.match(re.escape(name) + r"(?!\w)", ahead.removeprefix("the ")) is not None
-
-    def _goes_on(self, words: str) -> _Day | None:
+    def _goes_on(self, words: str) -> _Days | None:
         """Accept a given event when the contract only adds detail: "... for any reason"."""
-        for name, day in self.events:
+        for name, day in self.events.parts(words):
             at = words.lower().find(name)
             tail = words[at + len(name) :]
             if at >= 0 and _BEFORE_NAME.fullmatch(words[:at]) and _DETAIL.match(tail):
                 doubt = f'the contract adds "{tail.strip()[:120]}" to the event that was given'
-                return replace(_given(name, day), doubts=(doubt,))
+                return _given(name, day, doubt)
         return None
 
     def _counted(
@@ -726,8 +714,11 @@ def _is_start(term: str) -> bool:
 _GAPS: Final = frozenset([("before", "latest"), ("before", "on"), ("after", "earliest")])
 
 
-def _given(name: str, day: date) -> _Day:
-    return _Day(day, (f'"{name}" was given as {day.isoformat()}',), told=True)
+def _given(name: str, day: date | None, doubt: str | None = None) -> _Days:
+    if day is None:
+        return [], f'the event "{name}" was given more than once with different dates'
+    step = f'"{name}" was given as {day.isoformat()}'
+    return [_Day(day, (step,), doubts=(doubt,) if doubt else (), told=True)], None
 
 
 def _day_before(day: _Day) -> _Day:
@@ -826,12 +817,6 @@ def timeline(
     short = shorten(text)
     text = short.text
     found = scan(text, day_first=day_first)
-    given = sorted(
-        ((" ".join(name.lower().split()), day) for name, day in (events or {}).items()),
-        key=lambda pair: -len(pair[0]),
-    )
-    if any(not name for name, _ in given):
-        raise ValueError("an event needs a name")
     contract = read_contract_time(text, found.dates, found.periods)
     resolver = _Resolver(
         text,
@@ -839,7 +824,7 @@ def timeline(
         contract,
         Definitions(contract.defined_dates),
         Definitions(contract.defined_periods),
-        tuple(given),
+        GivenEvents(events or {}),
         calendar,
         roll,
         find_terms(text, found.periods, found.dates),
