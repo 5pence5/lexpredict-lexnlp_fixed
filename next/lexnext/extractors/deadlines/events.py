@@ -137,8 +137,13 @@ _ACT: Final = re.compile(
 )
 # "Payment terms: 30 days", "net 30 days"
 _PAYMENT_TERMS: Final = re.compile(r"\b(?:pay(?:ment|ments|able)?|net|invoices?)\b", re.IGNORECASE)
+# "in the previous 30 days" measures a past period. In "deliver the goods
+# 30 days before closing" the article belongs to the thing being delivered.
 _LOOKS_BACK: Final = re.compile(
-    r"(?:\b(?:the|any|each|such|last|previous)\s+(?:\w+\s+){0,2}|\b(?:period|term)\s+of\s+)[\[(]?\s*$",
+    r"(?:\b(?:the|any|each|such|last|previous)\s+"
+    r"(?:(?:immediately|preceding|previous|prior|last|past|most|recent|full|whole|complete|"
+    r"consecutive|trailing|rolling|relevant|applicable|initial|first|final)\s+){0,2}"
+    r"|\b(?:period|term)\s+of\s+)[\[(]?\s*$",
     re.IGNORECASE,
 )
 _PRECEDING: Final = re.compile(

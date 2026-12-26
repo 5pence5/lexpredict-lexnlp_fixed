@@ -19,14 +19,22 @@ from calendar import monthrange
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta, timezone
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from functools import partial
 from typing import Final, Literal
 
 from lexnext.core.values import DurationValue
 
 from .calendars import BusinessCalendar, get_calendar
-from .compute import DueDate, add_months, check_roll, count_from, roll_date, unknown_years
+from .compute import (
+    DueDate,
+    add_months,
+    check_roll,
+    count_from,
+    count_limit,
+    roll_date,
+    unknown_years,
+)
 from .contract import (
     ContractTime,
     DefinedDate,
@@ -104,6 +112,7 @@ _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("alternative end", "choice"),
     ("more than once", "conflict"),
     ("more than one end", "conflict"),
+    ("check both limits", "conflict"),
     ("ends before it begins", "conflict"),
     ("is blank", "blank"),
     ("is incomplete", "blank"),
@@ -493,7 +502,14 @@ class _Resolver:
         if link.relation == "notice":
             meaning = "earliest"
         end = max(quantity.end, link.trigger[1]) if link.trigger else quantity.end
-        blank = TimelineEntry(quantity.start, end, trigger, meaning, None)
+        blank = TimelineEntry(quantity.limit_start, end, trigger, meaning, None)
+        if quantity.unresolved_from is not None:
+            return [
+                replace(
+                    blank,
+                    missing="check both limits of the period before counting the days",
+                )
+            ]
         if link.rule == "alternative-end":
             return [replace(blank, missing=_ALTERNATIVE_END)]
         if quantity.mixed:
@@ -570,14 +586,13 @@ class _Resolver:
             roll, quoted = "next", (f'the contract asks for the "{" ".join(upward[0].split())}"',)
         calendar, doubts = self._calendar(quantity.term, needed=length.business or roll is not None)
         doubts = (*_quantity_notes(quantity), *doubts)
-        notes: tuple[str, ...] = ()
         if upward and calendar is None:
             doubts = (*doubts, _ONLY_WEEKENDS)
-        if quantity.clear and (link.relation, meaning) in _GAPS and quantity.count is not None:
-            length = replace(length, count=quantity.count + 1)
-            notes = (*notes, "clear days leave out both end days, so one day is added")
+        bounds = _limits(quantity, length, (link.relation, meaning) in _GAPS)
+        if isinstance(bounds, str):
+            return [replace(blank, missing=bounds)]
+        length, low, notes = bounds
         ends = _ENDS_PERIOD.search(head)
-        low = duration(quantity, quantity.low) if quantity.low is not None else None
         if window:
             if ends:
                 window = before_period_end(window, ends["unit"].lower())
@@ -589,6 +604,8 @@ class _Resolver:
                 calendar=calendar,
                 roll=roll,
                 low=low,
+                adjacent=_month_boundary(quantity, low=False),
+                low_adjacent=_month_boundary(quantity, low=True),
             )
         assert link.trigger is not None  # noqa: S101  # checked by period()
         days, reason = self.event_dates(*link.trigger, window, depth)
@@ -611,7 +628,7 @@ class _Resolver:
                 other = None
                 if low:
                     # "60 to 30 days before": the longer period gives the earlier day.
-                    other = self._count(day.date, low, item, calendar, None)
+                    other = self._count(day.date, low, item, calendar, None, low=True)
                     if _instant(other.date) > _instant(due.date):
                         due, other = other, due
             except (ValueError, OverflowError) as error:
@@ -678,15 +695,18 @@ class _Resolver:
         item: PeriodItem,
         calendar: BusinessCalendar | None,
         roll: Roll | None,
+        *,
+        low: bool = False,
     ) -> DueDate:
         assert item.link is not None  # noqa: S101  # callers have checked
-        return count_from(
+        return count_limit(
             day,
             length,
             "before" if item.link.relation == "before" else "after",
             calendar=calendar,
             roll=roll,
             include_event_day=item.link.inclusive,
+            adjacent=_month_boundary(item.quantity, low=low),
         )
 
     def _calendar(
@@ -813,6 +833,51 @@ def _is_start(term: str) -> bool:
 
 # Periods that must lie fully between two events, by relation and meaning.
 _GAPS: Final = frozenset([("before", "latest"), ("before", "on"), ("after", "earliest")])
+
+
+def _month_boundary(quantity: Quantity, *, low: bool) -> int:
+    """Move to the adjacent day only after counting a whole number of months."""
+    if quantity.unit not in ("month", "quarter", "year"):
+        return 0
+    if low or (quantity.low is None and quantity.lower_open):
+        return int(quantity.lower_open)
+    return -int(quantity.upper_open)
+
+
+def _limits(
+    quantity: Quantity, length: DurationValue, gap: bool
+) -> tuple[DurationValue, DurationValue | None, tuple[str, ...]] | str:
+    """Move strict limits inward by a day and count both endpoints of a clear-day window."""
+    low = duration(quantity, quantity.low) if quantity.low is not None else None
+    strict = quantity.lower_open or quantity.upper_open
+    clear = quantity.clear and (gap or low is not None or strict)
+    if not clear and not strict:
+        return length, low, ()
+    if length.unit in ("month", "quarter", "year"):
+        if (low and length.count == low.count) or (not length.count and quantity.upper_open):
+            return "check both limits of the period, which leave no whole day"
+        return length, low, ()
+    if length.unit not in ("day", "week"):
+        return "the strict limit cannot be expressed in whole days"
+    notes = []
+    if clear:
+        notes.append("clear days leave out both end days, so one day is added")
+    if strict:
+        notes.append("a strict bound excludes the day at the stated distance")
+    factor = 7 if length.unit == "week" else 1
+    with localcontext() as context:
+        context.prec = max(context.prec, quantity.end - quantity.start + 4)
+        high = length.count * factor + int(clear) - int(quantity.upper_open)
+        if low:
+            low = replace(
+                low, unit="day", count=low.count * factor + int(clear) + int(quantity.lower_open)
+            )
+        elif quantity.lower_open:
+            high += 1
+        if high < 0 or (low and high < low.count):
+            return "check both limits of the period, which leave no whole day"
+        length = replace(length, unit="day", count=high)
+    return length, low, tuple(notes)
 
 
 def _day_before(day: _Day) -> _Day:

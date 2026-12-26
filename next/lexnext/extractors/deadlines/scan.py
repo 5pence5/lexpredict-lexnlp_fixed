@@ -19,7 +19,7 @@ from typing import Final, Literal
 from lexnext.scanning import Scanner
 
 from .dates import DateMention, RecurringMention, find_dates, find_recurring
-from .quantities import COUNT, NTH, RESTATED, Quantity, find_quantities, read_count
+from .quantities import COUNT, NTH, RESTATED, Quantity, bounded, find_quantities, read_count
 from .stated_time import CLOCK_AFTER, CLOCK_ON, clock_end
 from .trigger import ABBREVIATIONS, ACTIONS, event_at, event_end, trim
 
@@ -124,13 +124,19 @@ _CUE_GAP: Final = (
 _CUE_MAX: Final = re.compile(rf"\b(?:{_MAX}){_CUE_GAP}", re.IGNORECASE)
 _CUE_MIN: Final = re.compile(rf"\b(?:{_MIN}){_CUE_GAP}", re.IGNORECASE)
 _BOUND: Final = (
-    r"(?:at\s+least|(?:a\s+)?(?:minimum|maximum)\s+of|up\s+to|"
+    r"(?:at\s+(?:least|most)|(?:a\s+)?(?:minimum|maximum)\s+of|up\s+to|"
     r"(?:not?\s+)?(?:more|less|fewer|greater|longer|earlier|later|sooner)\s+than)"
 )
 _TWO_SIDED: Final = re.compile(
-    rf"\b(?:between\s+)?{_BOUND}\s+(?P<first>{COUNT}{RESTATED})(?:[\s-]{{1,3}}(?P<same>(?:\w+\s+){{0,2}}(?:hour|day|week|month|year)s?))?"
-    rf"['’]?\s*[,(]?\s*(?:and|nor|or|but)\s+(?:in\s+no\s+event\s+|in\s+any\s+event\s+)?{_BOUND}\s+$",
+    rf"\b(?:between\s+)?(?P<left>{_BOUND})\s+(?P<first>{COUNT}{RESTATED}|an?)(?:[\s-]{{1,3}}(?P<same>(?:\w+\s+){{0,2}}(?:second|minute|hour|day|week|month|quarter|year)s?))?"
+    rf"['’]?\s*[,(]?\s*(?P<join>and|nor|or|but)\s+(?:in\s+no\s+event\s+|in\s+any\s+event\s+)?(?P<right>{_BOUND})\s+$",
     re.IGNORECASE,
+)
+_EXCLUSIVE: Final = re.compile(
+    r"(?:more|greater|longer|less|fewer|earlier|later|sooner)\s+than\b", re.IGNORECASE
+)
+_STRICT_LENGTH: Final = re.compile(
+    r"\b(?:(?P<lower>more|greater|longer)|less|fewer)\s+than\s+$", re.IGNORECASE
 )
 _NEGATED: Final = re.compile(
     r"\b(?:in\s+no\s+(?:event|case)|not|never|cannot|no\s+\w+)\b(?!.*\b(?:if|unless|where|when|until|provided)\b)[^.;]*$",
@@ -849,6 +855,19 @@ def _anniversaries(text: str) -> list[PeriodItem]:
 # ---------------------------------------------------------------- the whole text
 
 
+def _lower_bound(phrase: str, *, before: bool, nor: bool = False) -> bool:
+    """Return whether the phrase sets a minimum length. A later date is a shorter notice."""
+    words = phrase.lower().split()
+    if words[-1] != "than":
+        return "least" in words or "minimum" in words
+    qualifier = words[-2]
+    if qualifier in ("later", "earlier", "sooner"):
+        more = (qualifier == "later") != before
+    else:
+        more = qualifier in ("more", "greater", "longer")
+    return more != (nor or words[0] in ("no", "not"))
+
+
 def _two_sided(
     text: str, quantity: Quantity, previous: Quantity | None
 ) -> tuple[Quantity, bool] | None:
@@ -861,20 +880,29 @@ def _two_sided(
     match = _TWO_SIDED.search(text, max(0, quantity.start - 120), quantity.start)
     if match is None:
         return None
+    unresolved = replace(quantity, unresolved_from=match.start()), False
+    join = match["join"].lower()
+    if join == "or":
+        return unresolved
     if match["same"]:
-        if (
-            previous is None
-            or previous.start != match.start("first")
-            or (previous.unit, previous.business) != (quantity.unit, quantity.business)
-        ):
-            return None
-        first = previous.count
+        if previous is None or previous.start != match.start("first"):
+            return unresolved
+        first = previous
     else:
-        first = read_count(match["first"])[0]
-    if first is None:
-        return None
-    low, high = sorted([first, quantity.count])
-    return replace(quantity, count=high, low=low), match["same"] is not None
+        count, conflict = read_count(match["first"])
+        first = replace(quantity, start=match.start("first"), count=count, conflict=conflict)
+    connect = _CONNECT.match(text, quantity.end)
+    before = bool(connect and (connect["before"] or connect["advance"]))
+    left = _lower_bound(match["left"], before=before)
+    right = _lower_bound(match["right"], before=before, nor=join == "nor")
+    if left == right or not (pair := bounded(first, quantity, low_first=left)):
+        return unresolved
+    # "Not more than 60 nor less than 30" shares its first negative.
+    a = _EXCLUSIVE.match(match["left"]) is not None
+    b = join != "nor" and _EXCLUSIVE.match(match["right"]) is not None
+    low, high = (a, b) if left else (b, a)
+    pair = replace(pair, lower_open=low, upper_open=high, qualifier=match.start())
+    return pair, match["same"] is not None
 
 
 _OF_NEXT: Final = re.compile(r"\s+of\b")
@@ -932,6 +960,21 @@ def _with_bounds(text: str, item: PeriodItem, dates: list[DateMention]) -> Perio
     return replace(item, link=replace(link, trigger=(start, first.end), bounds=(first, last)))
 
 
+def _strict_length(text: str, quantity: Quantity, link: Link | None) -> Quantity:
+    """Exclude the limit for “more than”, unless negated as in “not more than”."""
+    if not link or quantity.low is not None or link.limit not in ("min", "max"):
+        return quantity
+    strict = _STRICT_LENGTH.search(text, max(0, quantity.start - 36), quantity.start)
+    if strict and bool(strict["lower"]) == (link.limit == "min"):
+        return replace(
+            quantity,
+            lower_open=link.limit == "min",
+            upper_open=link.limit == "max",
+            qualifier=strict.start(),
+        )
+    return quantity
+
+
 def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
     """Find all periods, deadlines, dates and recurring times.
 
@@ -967,7 +1010,7 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
     dropped: set[int] = set()
     for index, quantity in enumerate(quantities):
         if both := _two_sided(text, quantity, quantities[index - 1] if index else None):
-            if both[1]:
+            if both[1] and periods and periods[-1].quantity.start == quantities[index - 1].start:
                 periods.pop()  # the first amount has its own unit and was added on its own
             joined = both[0]
             # "(but not more than 60 days) before X": step over the bracket
@@ -981,6 +1024,8 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
         ):
             reach = replace(quantity, end=noted.end())
         link = link_period(text, reach)
+        if link and quantity.unresolved_from is not None:
+            link = replace(link, limit="range", rule="incompatible-bounds")
         if link is None and re.fullmatch(
             r"(?i)a", text[quantity.start : quantity.start + 2].strip()
         ):
@@ -988,7 +1033,7 @@ def scan(text: str, *, day_first: bool = False, cues: bool = True) -> TimeScan:
         if link is None and quantity.ordinal and _OF_NEXT.match(text, quantity.end):
             dropped.add(quantity.start)
             continue  # "the first day of the month in which"
-        periods.append(PeriodItem(quantity, link))
+        periods.append(PeriodItem(_strict_length(text, quantity, link), link))
     periods = [part for item in periods for part in _listed(text, item)]
     periods = sorted([*periods, *_anniversaries(text)], key=lambda p: p.quantity.start)
     if len(dates) >= 2:
