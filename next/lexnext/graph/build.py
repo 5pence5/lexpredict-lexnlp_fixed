@@ -18,6 +18,7 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_topics,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -1986,13 +1987,20 @@ class _Builder:
         two stand together. On real contracts, shared words alone were mostly chance.
         """
         said = self.says(place)
-        if breach_refs.unmet_goal(self.says(duty.norm.action or duty.norm.range), said):
-            return False
         if SUCH_BREACH.search(said):
             index = self.order[remedy]
-            return index > 0 and self.duties[index - 1] is duty
-        near = duty.clause == remedy.clause or self.siblings(duty, remedy)
-        return near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
+            plain = index > 0 and self.duties[index - 1] is duty
+        else:
+            near = duty.clause == remedy.clause or self.siblings(duty, remedy)
+            plain = (
+                near and bool(at_fault.parties) and set(duty.who.parties) == set(at_fault.parties)
+            )
+        if not plain:
+            return False
+        act = self.says(duty.norm.action or duty.norm.range)
+        return not breach_refs.unmet_goal(act, said) and breach_topics.consistent(
+            said, act, duty.norm.kind
+        )
 
     def pays_for_breach(self, duty: _Duty) -> bool:
         """Whether a duty is the price of a breach. "Still not open" is not about the price."""
