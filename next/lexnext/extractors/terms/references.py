@@ -339,10 +339,12 @@ class Resolver:
                 found = [c for c in found if box in self.outline.chain(c)]
             if found:
                 if len(found) > 1:
-                    found = self._titled(found, title) or self._full(found)
+                    found = self._full(self._titled(found, title) or found)
                 if len(found) > 1 and marks:
                     found = self._with_item(found, marks, title) or found
                 pick, sure = self._choose(found, keyword, at)
+                if not pick:
+                    return Resolution("ambiguous", [], 0.5)
                 result = self._descend(pick, marks)
                 if result.status == "resolved" and result.clauses[0].id in self.hollow:
                     result.status = "partial"
@@ -396,7 +398,12 @@ class Resolver:
         if exact:
             return exact
         want = _words(title)
-        return [c for c in found if want and c.id in words and want & _words(words[c.id])]
+        shorter = []
+        for clause in found:
+            printed = _words(words.get(clause.id, ""))
+            if want and printed and (want <= printed or printed <= want):
+                shorter.append(clause)
+        return shorter
 
     def _with_item(self, found: list[Clause], marks: Sequence[str], title: str) -> list[Clause]:
         """Prefer a clause that contains the cited item, including its own title."""
@@ -414,7 +421,13 @@ class Resolver:
         full = [c for c in found if kids.get(c.id) or c.end - c.start > 200]
         ids = {c.id for c in full}
         rest = [c for c in found if c.id not in ids]
-        alike = {c.kind for c in full} == {c.kind for c in rest} and all(c.heading for c in rest)
+        # A short clause may still have operative words below its heading.
+        alike = {c.kind for c in full} == {c.kind for c in rest} and all(
+            c.heading
+            and self.outline.text
+            and not re.search(r"[^\W\d_]", self.outline.text[c.heading[1] : c.end])
+            for c in rest
+        )
         return full if alike else found
 
     def _choose(self, found: list[Clause], keyword: str, at: int) -> tuple[list[Clause], bool]:
@@ -451,6 +464,10 @@ class Resolver:
             sure = best > next_ or len(self.outline.chain(scored[0])) < len(
                 self.outline.chain(scored[1])
             )
+            if not sure and scored[0].parent == scored[1].parent:
+                # Length alone cannot identify which of two same-numbered siblings
+                # the drafter meant. Avoid linking duties to an arbitrary clause.
+                return [], False
             return [scored[0]], sure
         return found, True
 
@@ -859,12 +876,17 @@ def resolve_mentions(
                 out.append(found)
         else:
             scope, instrument = scopes[id(mention)]
+            previous: tuple[str, ...] = ()
             for item in mention.items:
                 filled = _fill(resolver, mention, item, blank, scope, highest)
                 if scope == "unknown" and instrument:  # "Section 3 of the Lender"
                     filled.confidence = round(filled.confidence * 0.7, 3)
-                if item.until and out and out[-1].mention == blank.mention:
-                    filled.targets = _between(outline, out[-1].targets, filled.targets)
+                # A partial match for 5(a) only points at its parent. Using 5 as
+                # an endpoint would invent links and put the fault on another clause.
+                endpoint = filled.targets if filled.status == "resolved" else ()
+                if item.until and previous and endpoint:
+                    filled.targets = _between(outline, previous, endpoint)
+                previous = endpoint
                 if filled.scope == "external":
                     filled.instrument = instrument
                 out.append(filled)
@@ -938,7 +960,7 @@ def _fill(
         status, targets = "partial", ()
     elif scope == "unknown":
         scope = "internal"
-        known = status in {"resolved", "partial", "listed"}
+        known = status in {"resolved", "partial", "listed", "ambiguous"}
         if not (known or mention.keyword in ATTACHMENTS or mention.outer):
             head = split_label(item.label)[0]
             value = number(re.sub(r"[A-Z]$", "", head)) if head else None
