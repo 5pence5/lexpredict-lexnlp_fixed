@@ -29,6 +29,7 @@ SUBSTANTIVE_KINDS = frozenset(
         "duration",
         "date",
         "modality",
+        "strike",
         "party",
         "scope",
         "condition",

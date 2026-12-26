@@ -37,7 +37,7 @@ for change in result.ranked("Supplier"):  # what makes the Supplier worse off co
 
 ## Redlined Word files
 
-A redline already says which words nobody touched. Pass them as `same`, and they are never taken for a change, except where a reference now leads to another clause. Each stretch needs `old`, `new` and `length`, as the Word reader gives them:
+A redline already identifies the words that survived an edit. Pass them as `same` to tell the comparator which occurrence of a repeated phrase to follow. References can still lead to a different clause and a strike can change while the letters stay the same. Use the Word reader's `old`, `new` and `length` for each stretch.
 
 ```python
 versions = read_versions("redline.docx")
@@ -45,6 +45,12 @@ result = compare(versions.old, versions.new, same=versions.same)
 ```
 
 The stretches in `same` may come in any order. Overlaps must point to the same characters in both texts. Conflicting locations, different wording and positions outside the text raise `ValueError`.
+
+### Words struck out or restored
+
+Pass both `Document` objects to preserve formatting. For matching words in paired clauses, `compare` checks `emphasis.strike` down to individual characters. Striking out “not” in “shall not pay” produces a substantive `strike` change even though both texts still contain “not”. Its direction says whether the **strike** was added or removed. The values are `plain` and `struck`. The HTML report crosses out the affected text on the appropriate side.
+
+A strike calls for review. Its legal effect depends on the document. `SecondLook` leaves it unrated because the plain text sent to the model cannot show the mark. Words added or removed altogether go through the usual wording comparison. Other emphasis such as bold and underline does not by itself count as a deletion.
 
 ## Three groups, so that nothing is hidden
 

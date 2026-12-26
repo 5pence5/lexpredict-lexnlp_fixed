@@ -16,6 +16,7 @@ _TITLES = {
     "duration": "Time period",
     "date": "Date",
     "modality": "Duty or right",
+    "strike": "Strikethrough",
     "party": "Who",
     "identifier": "Address, position or reference number",
     "scope": "Scope",
@@ -156,18 +157,19 @@ summary{cursor:pointer}
 """
 
 
-def _marked(text: str, ref: ClauseRef, marks: Iterable[tuple[Span, str, str]]) -> str:
+def _marked(text: str, ref: ClauseRef, marks: Iterable[tuple[Span, str, str, bool]]) -> str:
     """Return the clause's text with its changes marked. Overlapping marks keep the first."""
     parts: list[str] = []
     position = ref.start
-    for span, style, tip in sorted(marks, key=lambda m: (m[0].start, -m[0].end)):
+    for span, style, tip, struck in sorted(marks, key=lambda m: (m[0].start, -m[0].end)):
         start, end = max(span.start, position), min(span.end, ref.end)
         if start >= end:
             continue
         parts.append(escape(text[position:start]))
-        parts.append(
-            f'<mark class="{style}" title="{escape(tip)}">{escape(text[start:end])}</mark>'
-        )
+        words = escape(text[start:end])
+        if struck:
+            words = f"<s>{words}</s>"
+        parts.append(f'<mark class="{style}" title="{escape(tip)}">{words}</mark>')
         position = end
     parts.append(escape(text[position : ref.end]))
     return "".join(parts)
@@ -188,7 +190,9 @@ def _row(comparison: Comparison, match: ClauseMatch, number: int) -> str:
                 if change.kind in {"moved", "renamed"} and not change.substantive:
                     continue
                 style = ("gone" if old else "came") if change.substantive else "calm"
-                marks.append((span, style, change.summary))
+                value = change.old_value if old else change.new_value
+                struck = change.kind == "strike" and value == "struck"
+                marks.append((span, style, change.summary, struck))
             blocks.append(_marked(text, ref, marks))
         return f'<div class="cell">{"<br><br>".join(blocks)}</div>'
 

@@ -27,6 +27,7 @@ from lexnext.compare.model import (
     Direction,
 )
 from lexnext.compare.rephrase import rephrased
+from lexnext.compare.strikes import strikes
 from lexnext.compare.structure import Unit, roman, split
 from lexnext.compare.terms import apply_phrases, defined_terms, party_terms, phrase_renames, renames
 from lexnext.compare.tidy import tidied, version_date
@@ -92,7 +93,8 @@ def compare(
         new_facts: The same for the new text.
         same: Words known to be unchanged, each with ``old``, ``new`` and
             ``length``. A redlined Word file has them. They are then never
-            taken for a change, except where a reference now leads elsewhere.
+            taken for a wording change. A reference can still lead elsewhere
+            and the words may have been struck out or restored.
         judge: Asked about each difference that no rule could explain, for
             example by a language model. ``True`` means it alters meaning,
             ``False`` that it does not, and ``None`` leaves it unexplained.
@@ -218,6 +220,7 @@ class _Comparer:
         same: Iterable[Stretch] = (),
     ) -> None:
         self.known = Known(same, old.text, new.text)
+        self.documents = old, new
         self.old_text, self.new_text = old.text, new.text
         self.old_facts, self.new_facts = old_facts, new_facts
         old_units, new_units = split(old), split(new)
@@ -281,12 +284,14 @@ class _Comparer:
         self._join_neighbours()
         self._join_replaced()
         self.changes = [c for c in self.changes if c.substantive or not self._says_nothing(c)]
+        matches = self._matches()
+        self.changes.extend(strikes(*self.documents, matches, self.known))
         self.changes.sort(key=self._order)
         self._assess()
         return Comparison(
             self.old_text,
             self.new_text,
-            self._matches(),
+            matches,
             tuple(self.changes),
             tuple(self.renamed),
             self._impacts(),

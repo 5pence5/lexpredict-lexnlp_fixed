@@ -61,7 +61,10 @@ _STOP = re.compile(r"\.\s+(?=[A-Z(])|\n\s*\n")
 
 @dataclass(frozen=True, slots=True)
 class SecondLook:
-    """Reads every change of substance again with a model.
+    """Reads each substantive wording change again with a model.
+
+    A strike on otherwise identical words stays unrated because the passages
+    available to the model contain only plain text.
 
     Args:
         model: Any model of :mod:`lexnext.ai`. Text leaves this machine only if
@@ -82,7 +85,7 @@ class SecondLook:
             raise ValueError(msg)
 
     def __call__(self, comparison: Comparison) -> Comparison:
-        """Return the comparison with a sentence and a rating on each change."""
+        """Return the comparison with a sentence and rating for each usable answer."""
         waiting = len(comparison.substantive)
         looked: dict[int, Change] = {}
         for done, change in enumerate(comparison.substantive, 1):
@@ -99,6 +102,9 @@ class SecondLook:
         )
 
     def _look(self, comparison: Comparison, change: Change) -> Change:
+        if change.kind == "strike":
+            # The plain-text passages show identical words on both sides of a strike.
+            return change
         before, after = passages(comparison, change)
         request = Request(
             system=SYSTEM,
