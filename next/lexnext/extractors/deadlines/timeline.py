@@ -15,6 +15,7 @@ latest 2020-05-31
 from __future__ import annotations
 
 import re
+from calendar import monthrange
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
@@ -40,6 +41,7 @@ from .gaps import shorten
 from .quantities import NTH, Quantity, read_count
 from .scan import CueItem, Link, PeriodItem, TimeScan, scan
 from .term import TermRule, choose_terms, find_terms, term_named
+from .windows import Window, before_period_end, before_roll, event_window, shift_days, whole_months
 
 type MissingCode = Literal[
     "event_date",  # give the day of ``trigger`` in ``events``
@@ -289,25 +291,35 @@ class _Resolver:
         if match := _PERIOD_OF.match(text, start, end):
             unit = match["unit"].lower()
             place, change = f"the end of that {unit}", partial(_period_end, unit)
+            if window:
+                window = before_period_end(window, unit)
         elif match := _DAY_OF_NEXT.match(text, start, end):
             nth = 31 if match["nth"].lower() == "last" else int(read_count(match["nth"])[0] or 0)
             if not 1 <= nth <= 31:
                 return None
             place = f"day {nth} of the next month" if nth < 31 else "the end of the next month"
             change = partial(_day_of_next_month, nth)
+            if window:
+                window = whole_months(window, -1)
         elif match := _DAY_BESIDE.match(text, start, end):
             sign = 1 if match["side"].lower() in ("after", "following") else -1
             place = "the day after" if sign > 0 else "the day before"
             change = partial(_move, sign)
+            if window:
+                window = shift_days(window, -sign)
         else:
             return None
         days, reason = self.event_dates(match.end(), end, window, depth + 1)
         moved = []
         for day in days:
-            result = change(day.date)
+            try:
+                result = change(day.date)
+            except (ValueError, OverflowError) as error:
+                reason = str(error)
+                continue
             step = f"{place} is {result.isoformat()}"
             moved.append(replace(day, date=result, steps=(*day.steps, step)))
-        return moved, reason
+        return moved, None if moved else reason
 
     def _written(
         self, start: int, end: int, _window: tuple[date, date] | None, _depth: int
@@ -404,21 +416,29 @@ class _Resolver:
             days, reason = [_Day(first)], None
             guessed = (f"the term is taken to begin on the effective date, {first.isoformat()}",)
         else:
+            if window:
+                if rule.day_before or not rule.to_anniversary:
+                    window = shift_days(window, 1)
+                window = event_window(window, length)
             days, reason = self.event_dates(*rule.begins, window, depth + 1)
-            if not days:
+            if not days and (not reason or "window" not in reason):
                 words = " ".join(self.text[slice(*rule.begins)].split())[:120]
                 reason = f'the term begins on "{words}", and that date is not known'
         found = []
         for day in days:
             try:
                 last = count_from(day.date, length).date
+                if rule.day_before or not rule.to_anniversary:
+                    last -= timedelta(days=1)
             except (ValueError, OverflowError) as error:
                 return [], str(error)
             doubts = (*day.doubts, *_quantity_notes(rule.period), *guessed, no_change)
             if not rule.to_anniversary:
-                doubts = (*doubts, f"the term could also be read as ending on {last.isoformat()}")
-            if rule.day_before or not rule.to_anniversary:
-                last -= timedelta(days=1)
+                anniversary = last + timedelta(days=1)
+                doubts = (
+                    *doubts,
+                    f"the term could also be read as ending on {anniversary.isoformat()}",
+                )
             step = f"the term begins on {day.date.isoformat()} and ends on {last.isoformat()}"
             found.append(_Day(last, (*day.steps, said, step), day.notes, _unique(*doubts)))
         return found, reason
@@ -456,17 +476,15 @@ class _Resolver:
             return [replace(blank, missing="the length of the period is blank")]
         if link.trigger is None:
             return [replace(blank, missing="the text does not name the event")]
-        days, reason = self.event_dates(*link.trigger, window, depth)
-        if not days:
-            return [replace(blank, missing=reason or _UNKNOWN)]
-        return self._dated(item, link, length, days, blank)
+        return self._dated(item, link, length, window, depth, blank)
 
     def _dated(
         self,
         item: PeriodItem,
         link: Link,
         length: DurationValue,
-        days: list[_Day],
+        window: Window | None,
+        depth: int,
         blank: TimelineEntry,
     ) -> list[TimelineEntry]:
         """Count the period from each day of its event."""
@@ -486,13 +504,30 @@ class _Resolver:
             length = replace(length, count=quantity.count + 1)
             notes = (*notes, "clear days leave out both end days, so one day is added")
         ends = _ENDS_PERIOD.search(head)
+        low = duration(quantity, quantity.low) if quantity.low is not None else None
+        if window:
+            if ends:
+                window = before_period_end(window, ends["unit"].lower())
+            window = event_window(
+                window,
+                length,
+                before=link.relation == "before",
+                inclusive=link.inclusive,
+                calendar=calendar,
+                roll=roll,
+                low=low,
+            )
+        assert link.trigger is not None  # noqa: S101  # checked by period()
+        days, reason = self.event_dates(*link.trigger, window, depth)
+        if not days:
+            return [replace(blank, missing=reason or _UNKNOWN)]
         entries = []
         for given in days:
-            day = self._deemed(given, link)
             try:
+                day = self._deemed(given, link)
                 due = self._count(day.date, length, item, calendar, roll)
                 other = None
-                if quantity.low is not None and (low := duration(quantity, quantity.low)):
+                if low:
                     # "60 to 30 days before": the longer period gives the earlier day.
                     other = self._count(day.date, low, item, calendar, None)
                     if other.date > due.date:
@@ -502,7 +537,7 @@ class _Resolver:
                 continue
             moved = quoted if any("so move to" in step for step in due.steps) else ()
             unsure = [*day.doubts, *doubts, *due.doubts]
-            if _ends_early(self.text, link, length) and other is None:
+            if _ends_early(self.text, link, length) and other is None and due.date.toordinal() > 1:
                 sooner = (due.date - timedelta(days=1)).isoformat()
                 unsure.append(f"if the first day counts, the period ends on {sooner}")
             due = replace(
@@ -595,23 +630,35 @@ class _Resolver:
             return []
         trigger = " ".join(self.text[slice(*item.link.trigger)].split())
         blank = TimelineEntry(item.start, item.link.trigger[1], trigger, "latest", None)
+        roll, quoted = self._roll_for((item.start, item.end), item.link)
+        calendar, notes = self._calendar(None, needed=roll is not None)
+        if window:
+            window = before_roll(window, roll, calendar)
+            if item.link.rule == "before-date":
+                window = shift_days(window, 1)
         days, reason = self.event_dates(*item.link.trigger, window)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
-        if item.link.rule == "before-date":
-            days = [_day_before(day) for day in days]
-        roll, quoted = self._roll_for((item.start, item.end), item.link)
-        calendar, notes = self._calendar(None, needed=roll is not None)
         used = calendar or get_calendar("WEEKENDS")
         entries = []
-        for day in days:
+        for event in days:
+            day = event
+            if item.link.rule == "before-date":
+                if event.date.toordinal() == 1:
+                    entries.append(replace(blank, missing="the day before is out of range"))
+                    continue
+                day = _day_before(event)
             due, steps, extra, unsure = day.date, day.steps, day.notes, day.doubts
             if not used.is_business_day(due):
                 if roll is None:
                     note = f"{due.isoformat()} is not a business day, and no rule moves it"
                     extra = (*extra, note)
                 else:
-                    moved = roll_date(due, roll, used)
+                    try:
+                        moved = roll_date(due, roll, used)
+                    except (ValueError, OverflowError) as error:
+                        entries.append(replace(blank, missing=str(error)))
+                        continue
                     step = (
                         f"{due.isoformat()} is not a business day, so move to {moved.isoformat()}"
                     )
@@ -711,8 +758,7 @@ def _period_ends(unit: str, first: date, last: date) -> list[date]:
 
 
 def _last_day(year: int, month: int) -> int:
-    following = date(year + month // 12, month % 12 + 1, 1)
-    return date.fromordinal(following.toordinal() - 1).day
+    return monthrange(year, month)[1]
 
 
 def timeline(
@@ -781,10 +827,6 @@ def timeline(
     return tuple(sorted(entries, key=lambda e: (e.start, _day(e))))
 
 
-_MARGIN: Final = timedelta(days=800)
-"""How far an event may lie from the due date that follows from it."""
-
-
 def _in_window(
     window: tuple[date, date] | None,
     resolve: Callable[[tuple[date, date] | None], list[TimelineEntry]],
@@ -793,12 +835,15 @@ def _in_window(
     entries = resolve(None)
     if window is None or not any(entry.missing_code == "window" for entry in entries):
         return entries
-    first = window[0] - min(_MARGIN, window[0] - date.min)
-    last = window[1] + min(_MARGIN, date.max - window[1])
-    found = resolve((first, last))
+    try:
+        found = resolve(window)
+    except (OverflowError, ValueError) as error:
+        return [replace(entries[0], missing=str(error))]
     due = [e for e in found if e.due and window[0].isoformat() <= _day(e) <= window[1].isoformat()]
-    if due or any(entry.due is None for entry in found):
-        return due or found
+    if due:
+        return due
+    if found and all(entry.due is None for entry in found):
+        return found[:1]
     return [replace(entries[0], missing=_NOT_IN_WINDOW)]
 
 
