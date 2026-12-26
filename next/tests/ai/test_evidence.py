@@ -111,6 +111,16 @@ def test_independent_quotes_use_the_run_that_contains_them_both() -> None:
     assert all(p.quote.start > len(left) for p in result.proofs)
 
 
+def test_a_unit_on_an_unrelated_page_cannot_modify_a_price() -> None:
+    doc = Document("Pay $500\n\nper share.", annotations=(Annotation("reading.gap", 8, 10),))
+    mask = Mask(())
+    check = Checker(mask.view(doc), mask)
+    item = Item(("$500",), "The fee is $500.")
+    result = check.statement(item, [Span(0, len(doc.text))], "What is owed?")
+    assert isinstance(result, Verified)
+    assert result.proofs[0].quote.text == "$500"
+
+
 # Figures in a statement
 
 

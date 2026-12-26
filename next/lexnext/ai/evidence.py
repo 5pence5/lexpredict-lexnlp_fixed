@@ -43,6 +43,25 @@ _MOST_PLACES: Final = 100
 """How many places of one quote are tried when a value is checked."""
 _AROUND: Final = (8, 20, 60)
 """How much of the text around a quote is read with it, in turn."""
+_PRICE_CELL: Final = re.compile(
+    r"(^|[\t|])([ ]*)\(([ ]*(?:[$£€¥]|USD|GBP|EUR|AUD|CAD|JPY)[ ]*\d[\d.,]*[ ]*)\)"
+    r"(?=[ ]*(?:[\t|]|\r?$))",
+    re.MULTILINE,
+)
+
+
+def _signed_cells(text: str) -> str:
+    """Keep a currency cell's accounting sign when comparing figures, at the same offsets."""
+    if "(" not in text or ("\t" not in text and "|" not in text):
+        return text
+
+    def sign(match: re.Match[str]) -> str:
+        # Parentheses around a price in prose can simply introduce a restatement.
+        if not match[1] and text[match.end() : match.end() + 64].lstrip(" ")[:1] not in {"|", "\t"}:
+            return match[0]
+        return f"{match[1]}{match[2]}\u2212{match[3]} "
+
+    return _PRICE_CELL.sub(sign, text)
 
 
 _FEWEST_WORDS: Final = 4
@@ -102,6 +121,12 @@ class Checker:
         self.mask: Final = mask
         self.runs: Final = readable_runs(view)
         self._starts: Final = tuple(s.start for s in self.runs or ())
+        self._parts: Final = tuple(
+            (s, QuoteFinder(view.text[s.start : s.end])) for s in self.runs or ()
+        )
+        # Compare the sign even when the quote omits the surrounding columns.
+        # Use the unmodified text for all quotes, positions and model requests.
+        self._figures: Final = _signed_cells(view.text)
 
     # Quotes
 
@@ -154,6 +179,30 @@ class Checker:
         )
         return Proof(quote, shown, sentence)
 
+    def _matches(self, quote: str, within: Sequence[Span]) -> tuple[Match, ...] | Failure:
+        """Check word and figure boundaries only against the pages that are present."""
+        if self.runs is None:
+            return self.finder.find(quote, within=within)
+        matches = []
+        for run, finder in self._parts:
+            local = [
+                Span(max(s.start, run.start) - run.start, min(s.end, run.end) - run.start)
+                for s in within
+                if run.overlaps(s)
+            ]
+            if not local:
+                continue
+            result = finder.find(quote, within=local)
+            if not isinstance(result, Failure):
+                for match in result:
+                    span = Span(run.start + match.span.start, run.start + match.span.end)
+                    matches.append(replace(match, span=span))
+        if matches:
+            return tuple(matches)
+        # The flattened text can explain a failed match, never substantiate one.
+        whole = self.finder.find(quote, within=within)
+        return whole if isinstance(whole, Failure) else Failure("reading_gap")
+
     def _look_up(
         self, item: Item, within: Sequence[Span]
     ) -> tuple[list[tuple[Match, ...]], list[Problem]]:
@@ -162,15 +211,9 @@ class Checker:
         if not item.quotes:
             problems.append(Problem("no_quote"))
         for quote in dict.fromkeys(item.quotes):
-            found = self.finder.find(quote, within=within)
+            found = self._matches(quote, within)
             if isinstance(found, Failure):
                 problems.append(Problem(found.code, quote))
-            elif self.runs is not None:
-                whole = tuple(m for m in found if self._run(m.span) is not None)
-                if whole:
-                    places.append(whole)
-                else:
-                    problems.append(Problem("reading_gap", quote))
             else:
                 places.append(found)
         if self.runs is not None and len(places) > 1 and not problems:
@@ -196,7 +239,7 @@ class Checker:
             return problems
         proofs = tuple(self._prove(matches[0], len(matches)) for matches in places)
         said = " ".join(str(item.content).split())
-        evidence = "\n\n".join(self.view.text[p.shown.start : p.shown.end] for p in proofs)
+        evidence = "\n\n".join(self._figures[p.shown.start : p.shown.end] for p in proofs)
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
         statement = Statement(self.mask.reveal(said), tuple(p.quote for p in proofs), "unchecked")
@@ -252,10 +295,9 @@ class Checker:
                 return [Problem("reading_gap")]
         proofs = tuple(_kept_short(self._prove(Match(span, exact=True), 1)) for span in spans)
         said = " ".join(item.said.split())
-        text = self.view.text
         # The number of the clause may be in the answer, and stands above the quote.
         headings = {self.heading(p.shown) or "" for p in proofs}
-        parts = [text[p.sentence.start : p.sentence.end] for p in proofs]
+        parts = [self._figures[p.sentence.start : p.sentence.end] for p in proofs]
         evidence = "\n\n".join((*sorted(headings), *parts))
         if not figures_agree(said, evidence, question):
             return [Problem("figure_not_in_quote")]
@@ -289,7 +331,7 @@ class Checker:
         code = "value_not_in_quote"
         for spelling in dict.fromkeys((value, value.rstrip(".,;:"))):
             for number, matches in enumerate(places):
-                inside = self.finder.find(spelling, within=[matches[0].span])
+                inside = self._matches(spelling, [matches[0].span])
                 if isinstance(inside, Failure):
                     continue
                 whole = [m.span for m in inside if not cuts_a_name(self.view.text, m.span)]
@@ -306,7 +348,7 @@ class Checker:
     def _exact_value(
         self, field: Field, value: FieldValue, places: list[tuple[Match, ...]]
     ) -> Verified[Found] | list[Problem]:
-        text = self.view.text
+        text = self._figures
         for number, matches in enumerate(places):
             for match in matches[:_MOST_PLACES]:
                 span = match.span
@@ -455,7 +497,7 @@ def figures_agree(statement: str, evidence: str, question: str) -> bool:
     # At the start of a value "minus $5" has one sign. In "$10 minus $5"
     # the general number reader rightly allows it to be a subtraction.
     statement = _UNARY_MINUS.sub(r"\1 negative ", statement)
-    evidence = _UNARY_MINUS.sub(r"\1 negative ", evidence)
+    evidence = _UNARY_MINUS.sub(r"\1 negative ", _signed_cells(evidence))
     question = _UNARY_MINUS.sub(r"\1 negative ", question)
     known = _figures(evidence) | _figures(question)
     if any(m.group(1) not in known for m in _CLAUSE_NUMBER.finditer(statement)):
@@ -551,6 +593,23 @@ _PERIODS: Final = {
     "yearly": "year",
     "annum": "year",
 }
+_MODIFIERS: Final = frozenset(
+    {
+        "business",
+        "calendar",
+        "working",
+        "square",
+        "ordinary",
+        "preferred",
+        "common",
+        "registered",
+        "active",
+        "licensed",
+        "named",
+        "contract",
+        "fiscal",
+    }
+)
 
 
 def _rate(doc: _Text, start: int, end: int) -> _Rate:
@@ -558,22 +617,20 @@ def _rate(doc: _Text, start: int, end: int) -> _Rate:
     low = doc.low
     parts: list[str] = []
     # Bound lookahead even for repeated "per 10 users per 10 users ...".
-    while len(parts) < 8 and low[end] in {"per", "/", "a", "an", "each"}:
+    while len(parts) < 8:
+        if low[end] == "for" and low[end + 1] in {"each", "every"}:
+            end += 1
+        if low[end] not in {"per", "/", "a", "an", "each", "every"}:
+            break
         word = low[end + 1]
         if (
-            low[end] in {"a", "an", "each"}
+            low[end] in {"a", "an", "each", "every"}
             and word not in _UNITS
-            and word not in {"user", "unit", "share", "business", "calendar"}
+            and word not in _MODIFIERS
+            and word not in {"user", "unit", "share", "device", "seat"}
         ):
             break
-        if word.isdecimal() or word in {
-            "business",
-            "calendar",
-            "working",
-            "square",
-            "preferred",
-            "common",
-        }:
+        while len(parts) < 8 and (word.isdecimal() or word in _MODIFIERS):
             parts.append(word)
             end += 1
             word = low[end + 1]
@@ -584,7 +641,7 @@ def _rate(doc: _Text, start: int, end: int) -> _Rate:
     if low[end] in _PERIODS:
         parts.append(_PERIODS[low[end]])
     # "monthly rent of $500", "an annual fee of $500".
-    if start >= 3 and low[start - 1] == "of" and low[start - 3] in _PERIODS:
+    if start >= 3 and low[start - 1] in {"of", "is", "was"} and low[start - 3] in _PERIODS:
         parts.append(_PERIODS[low[start - 3]])
     return tuple(parts)
 
@@ -614,6 +671,9 @@ def _terms(text: str) -> Iterable[tuple[set[Decimal], tuple[str | None, ...], _R
 
 def _terms_agree(statement: str, evidence: str, question: str) -> bool:
     """Do not borrow another amount's denominator or lose the sign of a bare number."""
+    said = list(_terms(statement))
+    if not said:
+        return True
     known: dict[Decimal, dict[str | None, set[_Rate]]] = {}
     rated = set()
     for text in (evidence, question):
@@ -632,7 +692,7 @@ def _terms_agree(statement: str, evidence: str, question: str) -> bool:
                     rated.add(value)
                 if "%" in codes and rate == ("year",):
                     options["%"].add(())  # "5%" for "5% per annum"
-    for values, codes, rate in _terms(statement):
+    for values, codes, rate in said:
         if values.isdisjoint(known):
             if any(value.copy_negate() in known for value in values) or rate:
                 return False
