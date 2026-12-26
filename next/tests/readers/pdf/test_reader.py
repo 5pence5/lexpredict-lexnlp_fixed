@@ -219,6 +219,15 @@ def test_chosen_pages() -> None:
         read_pdf(pdf(SIMPLE), pages=[2])
 
 
+@pytest.mark.parametrize("number", [True, 1.0, 1.5, None, "1"])
+@pytest.mark.parametrize("limits", [None, Limits()])
+def test_bad_page_numbers_are_not_reported_as_damaged_pdfs(
+    number: Any, limits: Limits | None
+) -> None:
+    with pytest.raises(ValueError, match="page numbers"):
+        read_pdf(pdf(SIMPLE, SIMPLE), pages=[number], limits=limits)
+
+
 def test_contents_page_without_numbers() -> None:
     titles = ["Definitions", "Term", "Rent", "Repairs", "Notices", "Governing law"]
     first = text(280, 80, "CONTENTS", font="F2")

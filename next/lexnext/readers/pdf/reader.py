@@ -99,16 +99,20 @@ def read_pdf(
     except ImportError as error:
         raise PdfMissingError(_INSTALL) from error
 
-    data = source if isinstance(source, bytes) else Path(source).read_bytes()
-    name = None if isinstance(source, bytes) else Path(source).name
     if ocr not in {"auto", "never", "always"}:
         raise ValueError("ocr must be 'auto', 'never' or 'always'")
-    if pages is not None and len(set(pages)) < len(pages):
-        raise ValueError("a page number is given twice")
+    selected = None if pages is None else list(pages)
+    if selected is not None:
+        if any(not isinstance(n, int) or isinstance(n, bool) or n < 1 for n in selected):
+            raise ValueError("page numbers must be positive integers")
+        if len(set(selected)) < len(selected):
+            raise ValueError("a page number is given twice")
+    data = source if isinstance(source, bytes) else Path(source).read_bytes()
+    name = None if isinstance(source, bytes) else Path(source).name
     options: dict[str, Any] = {
         "password": password,
         "ocr": ocr,
-        "pages": None if pages is None else [*pages],
+        "pages": selected,
     }
     if limits is not None:
         answer = read_pdf_apart(data, {**options, "only_try": engine is not None}, limits)
