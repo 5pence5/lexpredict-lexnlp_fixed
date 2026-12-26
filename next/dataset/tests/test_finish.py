@@ -120,3 +120,124 @@ def test_an_interrupted_save_leaves_the_original_file(
     with pytest.raises(OSError, match="interrupted"):
         store.save(contracts["first"])
     assert {path: path.read_bytes() for path in store.LABELS.iterdir()} == old
+
+
+def test_preview_checks_all_inputs_and_only_lists_files_with_different_bytes(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    before = {file: file.read_bytes() for file in store.LABELS.iterdir()}
+    preview = argparse.Namespace(dry_run=True)
+    assert commands.finish(preview) == 0
+    report = capsys.readouterr().out
+    assert "Would write first.json" in report and "Would write second.json" in report
+    assert "Files to update: 2" in report
+    assert {file: file.read_bytes() for file in store.LABELS.iterdir()} == before
+    assert commands.finish(argparse.Namespace()) == 0
+    capsys.readouterr()
+    assert commands.finish(preview) == 0
+    assert "Files to update: 0" in capsys.readouterr().out
+    written = {file: file.read_bytes() for file in store.LABELS.iterdir()}
+    (store.REVIEWS / "second.person.json").write_text(json.dumps(contracts["second"]))
+    assert commands.finish(preview) == 0
+    report = capsys.readouterr().out
+    assert "Would write second.json" in report
+    assert "Would write first.json" not in report
+    assert {file: file.read_bytes() for file in store.LABELS.iterdir()} == written
+
+
+def test_preview_does_not_create_the_labels_directory(contracts: dict[str, dict]) -> None:
+    for path in store.LABELS.iterdir():
+        path.unlink()
+    store.LABELS.rmdir()
+    assert commands.finish(argparse.Namespace(dry_run=True)) == 0
+    assert not store.LABELS.exists()
+
+
+def test_finish_and_check_can_stay_in_one_split(contracts: dict[str, dict], capsys: pytest.CaptureFixture) -> None:
+    texts.sources()["second"]["split"] = "test"
+    (store.DRAFTS / "second.a.json").unlink()
+    (store.TEXTS / "second.txt").unlink()
+    held = (store.LABELS / "second.json").read_bytes()
+    quick = _quick_for(contracts["first"])
+    quick["quick"] += _quick_for(contracts["second"])["quick"]
+    (store.REVIEWS / "quick.all.json").write_text(json.dumps(quick))
+    assert commands.finish(argparse.Namespace(split="dev", dry_run=False)) == 0
+    report = capsys.readouterr().out
+    assert "Picked at random: 2 right" in report
+    assert "Every label file is sound" in report
+    assert (store.LABELS / "second.json").read_bytes() == held
+    assert store.labels("first")["review"]["checked"] == 2
+    assert commands.check(argparse.Namespace(split="test")) == 1
+
+
+@pytest.mark.parametrize("preview", [False, True])
+def test_find_multiple_broken_drafts_in_one_pass_before_saving_any_label(
+    contracts: dict[str, dict], preview: bool
+) -> None:
+    before = {path: path.read_bytes() for path in store.LABELS.iterdir()}
+    (store.DRAFTS / "first.a.json").write_text('{"parties": {}, "parties": []}')
+    (store.DRAFTS / "first.b.json").write_text("[]")
+    (store.DRAFTS / "second.final.json").write_text('{"norms": [')
+    with pytest.raises(SystemExit) as caught:
+        commands.finish(argparse.Namespace(dry_run=preview))
+    message = str(caught.value)
+    assert "first.a.json" in message and "duplicate JSON key 'parties'" in message
+    assert "first.b.json" in message and "expected a JSON object" in message
+    assert "second.final.json" in message and "not valid JSON" in message
+    assert "No label files were written" in message
+    assert {path: path.read_bytes() for path in store.LABELS.iterdir()} == before
+
+
+@pytest.mark.parametrize("given", [{"disputed": []}, {"disputed": {"p1": True}}, {"disputed": {"n1": {"why": 0}}}])
+def test_a_malformed_third_check_does_not_hide_a_dispute(contracts: dict[str, dict], given: dict) -> None:
+    (store.DRAFTS / "second.check.json").write_text(json.dumps(given))
+    with pytest.raises(SystemExit, match=r"second\.check\.json"):
+        commands.finish(argparse.Namespace())
+    assert (store.LABELS / "first.json").read_text() == "previous file for first"
+
+
+def test_missing_or_corrupt_labels_are_reported_in_one_run(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    (store.LABELS / "first.json").unlink()
+    assert commands.check(argparse.Namespace()) == 1
+    report = capsys.readouterr().out
+    assert "first.json" in report and "second.json" in report
+    assert "Every label file is sound" not in report
+
+
+def test_misfiled_labels_are_reported_even_if_the_text_is_the_same(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    (store.LABELS / "first.json").write_bytes((store.LABELS / "second.json").read_bytes())
+    assert commands.check(argparse.Namespace()) == 1
+    assert "id does not match" in capsys.readouterr().out
+
+
+def test_draft_batch_reaches_the_good_file_after_bad_json_unknown_text_and_missing_paths(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    wrong = store.DRAFTS / "second.b.json"
+    wrong.write_text('{"conditions": [{"id": "p1", "id":"p2"}]}')
+    bad = store.DRAFTS / "second.a.json"
+    bad.write_bytes(b"\xffBAD")
+    absent = store.DRAFTS / "second.lost.json"
+    unknown = store.DRAFTS / "elsewhere.a.json"
+    unknown.write_text(json.dumps(DRAFT))
+    good = store.DRAFTS / "first.final.json"
+    good.write_text(json.dumps(DRAFT), encoding="utf-8-sig")
+    assert commands.check_draft(argparse.Namespace(files=[wrong, bad, absent, unknown, good])) == 1
+    report = capsys.readouterr().out
+    for path in [wrong, bad, absent, unknown, good]:
+        assert path.name in report
+    assert "duplicate JSON key 'id'" in report
+    assert report.rstrip().endswith("No problems.")
+
+
+@pytest.mark.parametrize("value", ["Infinity", "-Infinity", "NaN"])
+def test_non_json_numbers_cannot_enter_a_batch(contracts: dict[str, dict], value: str) -> None:
+    raw = store.DRAFTS / "first.b.json"
+    raw.write_text('{"notes": ' + value + ', "norms": []}')
+    with pytest.raises(ValueError, match="not a JSON number"):
+        store.read_json(raw)
