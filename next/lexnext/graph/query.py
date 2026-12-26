@@ -672,13 +672,16 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
     return citation(graph, graph.clause_of(node_id))
 
 
+_PRICE_GROUPS: Final = frozenset({"price_table", "rate_list", "instalments"})
+
+
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
     # A condition has no clause of its own: it sits in its duty's clause.
     out = []
     tables: set[Span] = set()
     for edge in edges:
         span = graph.node(edge.target).spans[0]
-        if edge.rule == "price_table" and edge.evidence and edge.evidence[-1].contains(span):
+        if edge.rule in _PRICE_GROUPS and edge.evidence and edge.evidence[-1].contains(span):
             # One quotation keeps the headings and row names with their values.
             span = edge.evidence[-1]
             if span in tables:
@@ -720,12 +723,10 @@ def _match(
     cautions = (graph.node(edge.target).attrs.get("caution") for edge in (*due, *amounts))
     notes = (*notes, *dict.fromkeys(str(note) for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
-    if table := [e.confidence for e in amounts if e.rule == "price_table"]:
-        used.append(min(table))
-        notes = (
-            *notes,
-            "Read the table headings and rows together to identify the applicable figures.",
-        )
+    if group := [e for e in amounts if e.rule in _PRICE_GROUPS]:
+        used.append(min(e.confidence for e in group))
+        table = "Read the table headings and rows together to identify the applicable figures."
+        notes = (*notes, *dict.fromkeys(str(e.attrs.get("caution", table)) for e in group))
     remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
     if breach:
@@ -1777,7 +1778,7 @@ def cost_of_delay(
         raise ValueError("units_late must not be negative")
     if amount.kind != "amount" or attrs.get("caution"):
         return None
-    if any(edge.rule == "price_table" for edge in graph.into(amount_id, "amount")):
+    if any(edge.rule in _PRICE_GROUPS for edge in graph.into(amount_id, "amount")):
         return None  # a threshold, share or total alone cannot fix the delay charge
     context = Context()  # Parsing a malformed saved value must not set the caller's flags.
     try:
