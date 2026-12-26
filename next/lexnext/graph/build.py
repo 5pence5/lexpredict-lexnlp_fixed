@@ -1085,6 +1085,21 @@ class _Builder:
                 )
         return True
 
+    def link_late_filing(self, remedy: _Duty) -> bool:
+        """Keep an unnamed filer unresolved if more than one deadline fits."""
+        late = submissions.late_filing(self.text, remedy.norm)
+        if not late:
+            return False
+        matches = []
+        for duty in self.able_to_fail(remedy, late.fault, UNKNOWN):
+            source = late.submission(self.text, duty.norm, local=duty.clause == remedy.clause)
+            if source:
+                matches.append((duty, source))
+        if len(matches) == 1:
+            duty, source = matches[0]
+            self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
+        return True
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -1101,7 +1116,12 @@ class _Builder:
         shared: tuple[Range, list[Range]] | None = None
         loose: list[tuple[_Duty, Range, Who]] = []
         for index, duty in enumerate(self.duties):
-            if duty.norm.id in standards or self.excuses(duty) or self.link_invoice_rejection(duty):
+            if (
+                duty.norm.id in standards
+                or self.excuses(duty)
+                or self.link_invoice_rejection(duty)
+                or self.link_late_filing(duty)
+            ):
                 continue
             if breach_refs.denies_remedy(self.says(duty.norm.range)):
                 continue
