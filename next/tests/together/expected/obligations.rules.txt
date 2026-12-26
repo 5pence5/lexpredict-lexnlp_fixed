@@ -16,8 +16,9 @@ version 1.11.0
     actor='Licensor'
     subject='Licensor'
     trigger='shall be entitled to'
-    action="inspect Licensee's records twice a year on ten days' notice"
+    action="inspect Licensee's records"
     timing='twice a year'
+    timing="on ten days' notice"
 1:814 prohibition 'Licensee shall not charge for an audit' {"actor": "Licensee", "label": null, "parties": [], "parties_named": null, "trigger": "shall not", "type": "obligation.norm", "verb": "charge"}
     actor='Licensee'
     subject='Licensee'
