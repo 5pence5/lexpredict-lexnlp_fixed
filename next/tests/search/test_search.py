@@ -4,7 +4,9 @@ import random
 import pytest
 
 from lexnext import Annotation, Document, Span
+from lexnext.extractors.terms import Analysis, analyze
 from lexnext.search import ClauseSearch
+from lexnext.search.pieces import cut, place
 from lexnext.search.words import WordIndex, legal_words, terms
 from tests.clock import least_seconds
 
@@ -89,6 +91,25 @@ def test_character_budget():
     hits = ClauseSearch().search(CONTRACT, "pay fees notice", limit=None, characters=200)
     assert hits
     assert sum(len(h.span) for h in hits) <= 200
+
+
+def test_single_letter_lines_go_with_the_first_five_words():
+    first = "A\n\nB\n\n" * 60 + "Fees due by this date"
+    text = first + "\n\nOne two three four five.\n\nTail."
+    pieces = cut(text, Analysis(text=text))
+    assert [text[p.start : p.end] for p in pieces] == [first, "One two three four five.", "Tail."]
+
+
+def test_a_list_introduction_is_shared_by_its_children_only():
+    text = (
+        "1. Duties\nThe Purchaser shall do the following:\n"
+        "(a) Keep the property in good repair; and\n"
+        "(b) Pay the rent each month."
+    )
+    analysis = analyze(text)
+    parent, first, second = place(text, analysis, cut(text, analysis))
+    assert parent.path == ""
+    assert first.path == second.path == "Duties > The Purchaser shall do the following"
 
 
 def test_nothing_shared_gives_nothing():

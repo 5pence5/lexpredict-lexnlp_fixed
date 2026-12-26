@@ -41,20 +41,26 @@ def cut(text: str, analysis: Analysis) -> list[Span]:
     cuts |= {match.end() for match in _PARAGRAPH.finditer(text)}
     cuts |= {d.body[0] for d in analysis.definitions if d.kind in _FULL_DEFINITIONS}
     out: list[Span] = []
-    places = sorted(cuts)
-    waiting: int | None = None
-    for start, end in itertools.pairwise(places):
-        first = start if waiting is None else waiting
-        # A number or a title on its own goes with what follows it.
-        if len(_WORD.findall(text, first, end)) < 5 and end < len(text):
-            waiting = first
+    start = 0
+    ready = _enough_words(text, start)
+    for end in sorted(cuts):
+        # A number or a title on its own goes with what follows it. Do not
+        # count those same words again at each break in a string of short lines.
+        if end < ready:
             continue
-        waiting = None
-        for a, b in _sentences(text, first, end):
+        for a, b in _sentences(text, start, end):
             piece = _trim(text, a, b)
             if piece is not None:
                 out.append(piece)
+        start = end
+        ready = _enough_words(text, start)
     return out
+
+
+def _enough_words(text: str, start: int) -> int:
+    """Find the first possible cut. Two letters of the fifth word are enough."""
+    fifth = next(itertools.islice(_WORD.finditer(text, start), 4, None), None)
+    return fifth.start() + 2 if fifth else len(text)
 
 
 def _sentences(text: str, start: int, end: int) -> Iterator[tuple[int, int]]:
@@ -90,6 +96,12 @@ def place(text: str, analysis: Analysis, spans: Sequence[Span]) -> list[Piece]:
         if clause.parent:
             known = first_child.get(clause.parent, clause.start)
             first_child[clause.parent] = min(known, clause.start)
+    introductions = {}
+    for clause in clauses:
+        if (child := first_child.get(clause.id)) is not None:
+            start = clause.heading[1] if clause.heading else clause.label_end
+            if words := " ".join(text[start:child].split()).strip(" .:-"):
+                introductions[clause.id] = (child, words[-220:])
     out = []
     for span in spans:
         index = bisect_right(starts, span.start + 3) - 1
@@ -100,7 +112,7 @@ def place(text: str, analysis: Analysis, spans: Sequence[Span]) -> list[Piece]:
         while here is not None:
             chain.append(here)
             here = by_id.get(here.parent or "")
-        path = [part for clause in chain for part in _named(text, clause, span, first_child)]
+        path = [part for clause in chain for part in _named(text, clause, span, introductions)]
         out.append(
             Piece(
                 span,
@@ -112,14 +124,14 @@ def place(text: str, analysis: Analysis, spans: Sequence[Span]) -> list[Piece]:
     return out
 
 
-def _named(text: str, clause: Clause, span: Span, first_child: dict[str, int]) -> Iterator[str]:
+def _named(
+    text: str, clause: Clause, span: Span, introductions: dict[str, tuple[int, str]]
+) -> Iterator[str]:
     """Yield the words that introduce a list, then the title. The caller turns them round."""
-    child = first_child.get(clause.id)
+    intro = introductions.get(clause.id)
+    if intro and span.start >= intro[0]:
+        yield intro[1]
     title = clause.heading
-    if child is not None and span.start >= child:
-        start = title[1] if title else clause.label_end
-        if words := " ".join(text[start:child].split()).strip(" .:-"):
-            yield words[-220:]
     if title and not span.start <= title[0] < span.end:
         yield " ".join(text[title[0] : title[1]].split())[:220]
 
