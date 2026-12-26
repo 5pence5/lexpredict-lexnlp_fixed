@@ -123,3 +123,53 @@ def test_a_group_can_be_one_of_the_members_of_a_later_declaration():
     )
     assert Parties(facts).subject(at(text, condition)).parties == ("o", "p", "r")
     assert [e.target for e in build_graph(facts).out("fee", "bound")] == ["o", "p", "r"]
+
+
+def _vendor_notice(subject, *, owners=("o", "p", "d")):
+    condition = f"If {subject} fail to notify Rowan"
+    text = f"Orla, Pike, Dale and Rowan agree. {condition}, they must pay."
+    label = at(text, "the Vendors")
+    members = tuple(
+        replace(
+            party(text, key, name, "The Vendors" if key == "o" else "Vendors"),
+            mentions=(label if key == "o" else (label[0] + 4, label[1]),) if key in owners else (),
+        )
+        for key, name in (("o", "Orla"), ("p", "Pike"), ("d", "Dale"))
+    )
+    reader = Parties(Facts(doc="sale", text=text, parties=(*members, party(text, "r", "Rowan"))))
+    return reader, at(text, subject), at(text, "they"), at(text, condition)
+
+
+@pytest.mark.parametrize("subject", ["the Vendors", "each of the Vendors", "all of the Vendors"])
+def test_a_joint_mention_may_include_the_article_on_some_references(subject):
+    reader, bearer, pronoun, condition = _vendor_notice(subject)
+    assert reader.resolve(bearer).parties == ("o", "p", "d")
+    assert reader.resolve(pronoun, [condition]).parties == ("o", "p", "d")
+    assert reader.other_than([condition], singular=True).parties == ("r",)
+
+
+@pytest.mark.parametrize("owners", [(), ("o",), ("o", "p")])
+def test_part_of_a_shared_mention_does_not_identify_the_group_or_one_member(owners):
+    reader, bearer, pronoun, condition = _vendor_notice("the Vendors", owners=owners)
+    assert not reader.resolve(bearer).parties
+    assert not reader.resolve(pronoun, [condition]).parties
+    assert not reader.other_than([condition]).parties
+
+
+@pytest.mark.parametrize(
+    "subject",
+    [
+        "one of the Vendors",
+        "any one of the Vendors",
+        "two of the Vendors",
+        "at least 2 of the Vendors",
+        "a majority of the Vendors",
+        "some of the Vendors",
+        "one or more of the Vendors",
+    ],
+)
+def test_an_unspecified_subset_cannot_bind_every_member_or_the_recipient(subject):
+    reader, bearer, pronoun, condition = _vendor_notice(subject)
+    assert not reader.resolve(bearer).parties
+    assert not reader.resolve(pronoun, [condition]).parties
+    assert not reader.other_than([condition]).parties
