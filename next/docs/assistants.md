@@ -59,7 +59,7 @@ For Claude Desktop, edit the config as [above](#claude-desktop-by-hand) with tha
 
 ## Options
 
-Name as many folders as you like. For short English price lists, pass `--locale en` so repeated phrases like “per share” do not lead to a wrong language guess. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
+Name as many folders as you like. The language guess recognises short English prices such as “Pay $5 per share”. For long English price lists or wording shared with other languages, such as “€5 per week”, pass `--locale en`. `--locale en-GB` settles that 3/4/2026 is in April, and `--locale en-US` that it is in March. Scanned PDFs also need `--extra ocr`. A PDF that takes longer than five minutes to read is given up.
 
 ## What Claude can do with it
 
