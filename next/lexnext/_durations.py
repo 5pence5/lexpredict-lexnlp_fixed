@@ -21,6 +21,14 @@ def duration_text(value: DurationValue, *, clear: bool = False) -> str:
     return f"{count} {'clear ' if clear else ''}{'business ' if value.business else ''}{unit}"
 
 
+def renewal_limit_text(fact: Extraction[object]) -> str:
+    """Say how often the agreement can renew when it gives a limit."""
+    limit = fact.attribute("max_renewals")
+    if not isinstance(limit, int):
+        return ""
+    return "once" if limit == 1 else f"up to {limit} times"
+
+
 def notice_text(fact: Extraction[object]) -> str:
     """Describe the bounds as lead times, so a longer period means earlier notice."""
     value = fact.value

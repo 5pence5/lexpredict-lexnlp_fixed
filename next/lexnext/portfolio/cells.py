@@ -128,15 +128,24 @@ class KeyDate:
     For months, only "more than" adds an extra day. Older rows did not distinguish
     a calendar month from 28 to 31 days.
     """
+    max_repeats: int | None = None
+    """How many times this date can move on. A final term has no new notice to give."""
 
     def __post_init__(self) -> None:
         months = self.notice_months
+        limit = self.max_repeats
+        if months is None and limit is None:
+            return
+        if not isinstance(self.repeats, int) or isinstance(self.repeats, bool) or self.repeats <= 0:
+            raise ValueError("a repeating date needs a positive renewal interval")
+        if limit is not None and (
+            not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0
+        ):
+            raise ValueError("a renewal limit must be a positive whole number")
         if months is None:
             return
         if not isinstance(months, int) or isinstance(months, bool):
             raise TypeError("expected a whole number of months")
-        if not isinstance(self.repeats, int) or isinstance(self.repeats, bool) or self.repeats <= 0:
-            raise ValueError("a repeating notice needs a positive renewal interval")
         if self.ends is None:
             raise ValueError("a repeating notice needs a term end")
         end = date.fromisoformat(self.ends)
@@ -267,6 +276,7 @@ def _key_date(data: Mapping[str, Any]) -> KeyDate:
     date.fromisoformat(data["day"])
     return KeyDate(
         notice_months=data.get("notice_months"),
+        max_repeats=data.get("max_repeats"),
         what=_text(data["what"]),
         day=data["day"],
         certain=bool(data.get("certain", False)),

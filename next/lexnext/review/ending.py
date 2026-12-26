@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from decimal import Decimal
 from typing import Final
 
-from lexnext._durations import duration_text, notice_text
+from lexnext._durations import duration_text, notice_text, renewal_limit_text
 from lexnext.core.model import Extraction
 from lexnext.core.values import DurationValue
 from lexnext.extractors.keyfacts.notice import opens_window
@@ -102,6 +102,28 @@ def _renewal_fact(
     )
 
 
+def _renewal_length(
+    contract: Contract,
+    sentence: Sentence,
+    begin: int,
+    notice: DurationValue | None,
+    rule: Extraction[object] | None,
+) -> tuple[DurationValue | None, str]:
+    """Describe the length of each renewal separately from their maximum number."""
+    if rule and (limit := renewal_limit_text(rule)):
+        size = getattr(rule.value, "length", None)
+        if size is None:
+            return None, f" {limit}"
+        unit = " each" if getattr(rule.value, "repeats", False) else ""
+        return size, f" {limit}, for {said(size)}{unit},"
+    size = _again(contract, sentence, begin, notice)
+    if size is None:
+        return None, ""
+    if _ONCE.search(sentence.text):
+        return size, f" once, for {said(size)},"
+    return size, f" for {said(size)} at a time"
+
+
 def renewal(contract: Contract) -> Iterator[Point]:
     """Find a contract that renews by itself, and how early someone must say no."""
     for sentence, match in contract.having(_RENEWS):
@@ -136,12 +158,8 @@ def renewal(contract: Contract) -> Iterator[Point]:
         ):
             notice = _notice(contract, following)
             used = (sentence, following) if notice else used
-        size = _again(contract, sentence, sentence.start + match.start(), notice)
-        once = _ONCE.search(text) is not None
-        each = (
-            (f" once, for {said(size)}," if once else f" for {said(size)} at a time")
-            if size
-            else ""
+        size, each = _renewal_length(
+            contract, sentence, sentence.start + match.start(), notice, rule
         )
         conditional = re.search(
             r"\b(?:provided|if|in\s+the\s+event)\b[^.;]{0,60}\b(?:achiev\w+|receiv\w+"

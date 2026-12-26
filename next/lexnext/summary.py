@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Final
 
-from lexnext._durations import duration_text, notice_text
+from lexnext._durations import duration_text, notice_text, renewal_limit_text
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue
@@ -485,6 +485,8 @@ def _renewal(result: ExtractionResult) -> _Written:
             "agreed": "only if both sides agree",
             "none": "no",
         }.get(getattr(e.value, "how", ""), e.text)
+        if limit := renewal_limit_text(e):
+            how += f", {limit}"
         if length is not None:
             how += f", for {_long(length)}"
             how += " each time" if getattr(e.value, "repeats", False) else ""

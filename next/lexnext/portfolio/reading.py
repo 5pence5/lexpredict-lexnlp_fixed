@@ -16,7 +16,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Final, final
 
-from lexnext._durations import duration_text, notice_text
+from lexnext._durations import duration_text, notice_text, renewal_limit_text
 from lexnext.core.model import Extraction, Span
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue, MoneyValue, TextValue
@@ -340,6 +340,8 @@ class _Reader:
         shown = _RENEWS[fact.value.how]
         if doubt := fact.attribute("doubt"):
             return self._cell(f"{shown}, check the length", [fact], [str(doubt)])
+        if limit := renewal_limit_text(fact):
+            shown += f", {limit}"
         if fact.value.length is not None:
             each = " each time" if fact.value.repeats else ""
             shown = f"{shown}, {show_length(fact.value.length)}{each}"
@@ -672,10 +674,14 @@ class _Reader:
         if isinstance(renewal, RenewalValue) and automatic and renewal.length is not None:
             months = _months(renewal.length)
         repeats = months if isinstance(renewal, RenewalValue) and renewal.repeats else None
+        allowed = self._renewal.attribute("max_renewals") if self._renewal else None
+        limit = allowed if repeats and isinstance(allowed, int) else None
         why = cell.why if months or not automatic else (*cell.why, _NEXT_UNKNOWN)
         source = self._sentence(fact)
-        what = "The term ends, and renews itself unless stopped" if automatic else "The term ends"
-        found = [KeyDate(what, cell.day, not why, why, source, repeats)]
+        what = "The term ends"
+        if automatic and limit is None:
+            what += ", and renews itself unless stopped"
+        found = [KeyDate(what, cell.day, not why, why, source, repeats, max_repeats=limit)]
         if months and not repeats:
             why = (*cell.why, "only if the contract was renewed")
             with contextlib.suppress(ValueError):  # after the last year that a date can have
@@ -691,7 +697,11 @@ class _Reader:
             if repeats and isinstance(notice.value, DurationValue):
                 # A calculated last day always uses a whole number of these units.
                 notice_months = int(notice.value.count) * _UNIT_MONTHS.get(notice.value.unit, 0)
-            found.append(KeyDate(stop, last, False, why, source, repeats, cell.day, notice_months))
+            # The last allowed term ends without another chance to opt out.
+            stops = limit - 1 if limit is not None else None
+            found.append(
+                KeyDate(stop, last, False, why, source, repeats, cell.day, notice_months, stops)
+            )
         ask = notice.attribute("last_day_to_renew") if notice else None
         if notice and isinstance(ask, str):
             why = (*cell.why, _WHEN_GIVEN)

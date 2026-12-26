@@ -458,7 +458,7 @@ def _term(
     renewal, _, index = max(renewals, key=lambda item: (item[1], -item[2]))
     s = sentences[index]
     if RENEWAL in wanted:
-        doubt = times.doubt_at(renewal.part)
+        doubt = renewal.doubt or times.doubt_at(renewal.part)
         yield Candidate(
             kind=RENEWAL,
             start=s.start,
@@ -466,7 +466,10 @@ def _term(
             value=replace(renewal.value, length=None) if doubt else renewal.value,
             rule_id=renewal.value.how,
             parts=(Part("time", *renewal.part),) if renewal.part else (),
-            attributes={"doubt": doubt} if doubt else {},
+            attributes={
+                **({"doubt": doubt} if doubt else {}),
+                **({"max_renewals": renewal.max_renewals} if renewal.max_renewals else {}),
+            },
         )
     if NOTICE not in wanted or renewal.value.how == "none":
         return

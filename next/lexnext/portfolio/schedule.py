@@ -79,9 +79,12 @@ def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
         # before March 1 and April 1 can fall on January 31 and March 3.
         anchor = first if notice is None else add_months(end, -notice)
         days = anchor - first
-        target = today + days
+        # Clamp the estimate so even a review in year 9999 can find a past cap.
+        target = min(today, date.max - days) + days
         elapsed = (target.year - anchor.year) * 12 + target.month - anchor.month
         times = max(0, (elapsed - 1) // item.repeats)
+        if item.max_repeats is not None:
+            times = min(times, item.max_repeats - 1)
         while day < today:
             times += 1
             months = times * item.repeats
@@ -91,6 +94,8 @@ def _moved_on(item: KeyDate, today: date) -> tuple[date, tuple[str, ...]]:
                 day = min(add_months(first, months), renewed - (end - first))
             else:
                 day = add_months(renewed, -notice) - days
+            if times == item.max_repeats:
+                break  # keep the last past event for the workbook
     except (ValueError, OverflowError):  # after the last year that a date can have
         return first, ("it repeats, but the next day could not be worked out",)
     counted = "once" if times == 1 else f"{times} times"

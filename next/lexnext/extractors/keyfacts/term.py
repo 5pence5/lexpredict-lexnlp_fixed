@@ -15,6 +15,7 @@ from itertools import pairwise
 from typing import Final, Literal
 
 from lexnext import DateValue, DurationValue
+from lexnext.extractors.deadlines.quantities import COUNT, RESTATED, read_count
 
 from .values import EndValue, RenewalValue
 
@@ -123,6 +124,8 @@ class RenewalFind:
     value: RenewalValue
     score: int
     part: tuple[int, int] | None = None
+    max_renewals: int | None = None
+    doubt: str | None = None
 
 
 _PAPER: Final = (
@@ -996,20 +999,102 @@ def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind |
     return None
 
 
+# A count of terms is distinct from the length of each one. In "two
+# successive one-year terms", "two" limits renewals and "one" measures time.
+_TERM_COUNT: Final = re.compile(
+    rf"\b(?P<count>{COUNT}{RESTATED}|single)\s+"
+    r"(?:(?:successive|consecutive|additional|further|renewal|extension|optional|possible)\s+){0,3}"
+    rf"(?:(?:{COUNT}{RESTATED}[\s-]{{1,3}}(?:month|quarter|week|year)s?|annual|yearly|monthly)\s+)?"
+    r"(?:(?:renewal|extension)\s+)?(?:terms?|periods?|renewals?|extensions?)\b",
+    re.I,
+)
+_COUNT_BOUND: Final = re.compile(
+    r"\b(?:(?P<upper>not?\s+more\s+than)|at\s+least|minimum\s+of|not?\s+(?:less|fewer)\s+than"
+    r"|more\s+than)\s+$",
+    re.I,
+)
+_EXPLICIT_CAP: Final = re.compile(
+    r"\b(?:up\s+to|not?\s+more\s+than|at\s+most|maximum\s+of|not\s+to\s+exceed"
+    r"|in\s+no\s+(?:event|case)\s+more\s+than)\s+"
+    rf"(?P<count>once\b|twice\b|{COUNT}{RESTATED}(?=\s+(?:times|renewals?|extensions?)\b))"
+    r"(?!(?:\s+times)?\s+(?:per|each|every|an?)\b)",
+    re.I,
+)
+_AFTER_TERM: Final = re.compile(
+    r"\b(?:terms?|periods?|years?|months?|annually|monthly)\s*,?\s*"
+    r"(?:but|for|subject\s+to\s+a)?\s*$",
+    re.I,
+)
+_ONCE_TWICE: Final = re.compile(r"\s+(?P<count>once|twice)\s+(?:for|only|in\s+total)\b", re.I)
+_OTHER_CHOICE: Final = re.compile(
+    r"\b(?:optional|options?\s+(?:to|for)|may\s+(?:also\s+|further\s+)?(?:renew|extend))\b",
+    re.I,
+)
+_TOTAL_LIMIT: Final = re.compile(
+    r"\b(?:maximum\s+of|(?:not|in\s+no\s+event)\s+to\s+exceed|up\s+to|no\s+more\s+than)\s+"
+    rf"(?:a\s+total\s+of\s+)?{COUNT}{RESTATED}\s+(?:years?|months?|quarters?)\b",
+    re.I,
+)
+_END_LIMIT: Final = re.compile(r"\b(?:until|through|beyond|ending\s+on)\s+$", re.I)
+
+
+def _ceiling(words: str, begin: int, stop: int) -> re.Match[str] | None:
+    """Read a count beside the renewal, separating later notice requirements."""
+    if terms := _TERM_COUNT.search(words, begin, stop) or _ONCE_TWICE.match(words, begin, stop):
+        return terms
+    if limit := _EXPLICIT_CAP.search(words, begin):
+        # A proviso after "unless" must explicitly count renewals. Elsewhere,
+        # "up to two times" must describe the term, not billing or another act.
+        if re.match(r"\s+(?:renewals?|extensions?)\b", words[limit.end() :], re.I):
+            return limit
+        lead = words[begin : limit.start()]
+        if limit.start() < stop and (not lead.strip() or _AFTER_TERM.search(lead)):
+            return limit
+    return None
+
+
+def _term_count(match: re.Match[str] | None) -> tuple[int | None, str | None]:
+    """Return an explicit limit, declining counts that need a human reading."""
+    if match is None:
+        return None, None
+    before = match.string[max(0, match.start() - 40) : match.start()]
+    if (bound := _COUNT_BOUND.search(before)) and not bound["upper"]:
+        return None, None
+    if re.search(r"\bor\s+$", before, re.I):
+        return None, "the text gives alternative renewal counts"
+    if match["count"].lower() in ("single", "once"):
+        return 1, None
+    if match["count"].lower() == "twice":
+        return 2, None
+    count, conflict = read_count(match["count"])
+    if conflict is not None:
+        return None, f"the renewal count is {conflict} in words and {count} in figures"
+    if count is None or count <= 0 or count != count.to_integral_value():
+        return None, "the renewal count is missing or is not a positive whole number"
+    return int(count), None
+
+
 def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> RenewalFind | None:
     how = _how(words, acts)
     if how is None:
         return None
     if how == "none":
         return RenewalFind(RenewalValue("none"), 1)
-    if how == "automatic" and (stop := _OPT_OUT.search(words, acts.end())):
+    stop = _OPT_OUT.search(words, acts.end()) if how == "automatic" else None
+    limit = _ceiling(words, acts.end(), stop.start() if stop else len(words))
+    if stop:
         words = words[: stop.start()]  # "unless each party ..." says nothing about repetition
+    maximum, doubt = _term_count(limit)
+    if limit and how == "automatic" and _OTHER_CHOICE.search(words, acts.end()):
+        maximum, doubt = None, "the clause also gives a separate choice to renew"
     part: tuple[int, int] | None = None
     length: DurationValue | None = None
     for item in lengths_in(times.lengths, start, start + len(words)):
         a, b = item.start - start, item.end - start
         if b > len(words) or item.value is None or item.value.unit in _SHORT:
             continue
+        if limit and a == limit.start("count"):
+            continue  # own_lengths also supplies the total of all successive periods
         before = a < acts.start()
         if before and not re.match(
             r"\W{0,3}(?:renewal|extension|successive|additional)", words[b:]
@@ -1023,8 +1108,14 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
         length = DurationValue(Decimal(1), "year" if repeat["year"] else "month")
         part = (start + repeat.start(), start + repeat.end())
     score = 4 * (how == "automatic") + 2 * (length is not None) + (how == "optional")
-    repeats = _AGAIN.search(words, acts.start()) is not None
-    return RenewalFind(RenewalValue(how, length, repeats), score, part)
+    repeats = maximum > 1 if maximum is not None else _AGAIN.search(words, acts.start()) is not None
+    if repeats and part:
+        if _TOTAL_LIMIT.search(words, part[1] - start):
+            doubt = doubt or "the contract limits the total time for renewals"
+        for d in _dates_in(times, part[1], start + len(words)):
+            if _END_LIMIT.search(words, max(0, d.start - start - 40), d.start - start):
+                doubt = doubt or "the contract sets a separate end date for renewals"
+    return RenewalFind(RenewalValue(how, length, repeats), score, part, maximum, doubt)
 
 
 def _how(

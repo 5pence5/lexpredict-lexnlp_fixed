@@ -35,6 +35,8 @@ The column Ends gives the end of the first term. When a contract renews itself, 
 
 Notice is counted back from the end of each renewed term in the units the contract uses. For example, one month and 30 days before 30 March 2027 both give 28 February. Before 30 April, they give 30 March and 31 March respectively. A calendar generated on the last day to give notice includes that day.
 
+If a contract allows two automatic one-year renewals, the last notice is due before the second renewal starts. The final renewed term has an end date and no further notice. Options and renewals by mutual agreement require a decision before a later term can be assumed.
+
 ## Long runs
 
 - **Stopping.** Press Ctrl-C, or lose power, and run the same command again. Finished contracts are not read twice. The same goes for contracts added later.
