@@ -80,6 +80,8 @@ class Change:
     at: Range | None = None  # the new words in the consolidated text, if they are still there
     loose: bool = False  # old wording matched apart from spacing, quote marks or redactions
     notes: tuple[str, ...] = ()
+    touched: tuple[str, ...] = ()  # clause ids at the time of the edit, including parents
+    written: tuple[Range, ...] = ()  # surviving runs of this edit, including joining space
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -102,8 +104,10 @@ class Consolidated:
     changes: tuple[Change, ...] = ()
     problems: tuple[Problem, ...] = ()
     clauses: tuple[Clause, ...] = ()  # with ranges in ``text``
+    term_ranges: tuple[tuple[str, Range], ...] = ()  # candidates checked against the new wording
     _starts: tuple[int, ...] = field(init=False, repr=False, compare=False)
     _sources: dict[str, _Sources] = field(init=False, repr=False, compare=False)
+    _outline: _Outline | None = field(default=None, init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         by_doc: dict[str, list[Segment]] = {}
@@ -117,8 +121,12 @@ class Consolidated:
         """Where a range of the consolidated text was copied from. Added white space is left out."""
         if not 0 <= start <= end <= len(self.text):
             raise ValueError(f"range {start}:{end} is not inside the text")
+        if start == end:
+            return []
         out: list[Origin] = []
-        for s in self.segments[max(0, bisect_right(self._starts, start) - 1) :]:
+        first = max(0, bisect_right(self._starts, start) - 1)
+        for index in range(first, len(self.segments)):
+            s = self.segments[index]
             if s.start >= end:
                 break
             low, high = max(start, s.start), min(end, s.end)
@@ -138,13 +146,18 @@ class Consolidated:
         sources = self._sources.get(doc)
         return sources.find(start, end) if sources and start < end else []
 
-    def find(self, label: str | None, term: str | None = None) -> Range | None:
+    def find(
+        self, label: str | None, term: str | None = None, *, exact: bool = False
+    ) -> Range | None:
         """Where a clause, or the definition of a term in it, stands now.
 
-        For "9.2(c)" with no such paragraph this gives clause 9.2. ``None`` means that
-        nothing fits, or that several places fit equally well.
+        For "9.2(c)" with no such paragraph this gives clause 9.2, unless ``exact``
+        is set. ``None`` means that nothing fits, or that several places fit equally well.
         """
-        work = _Work(Facts(doc=self.doc, text=self.text, clauses=self.clauses))
+        work = self._outline
+        if work is None:
+            work = _Outline(self)
+            object.__setattr__(self, "_outline", work)
         found: _Mark | None = None
         wanted = label or ""
         while wanted:
@@ -154,6 +167,8 @@ class Consolidated:
             if marks:
                 found = marks[0]
                 break
+            if exact:
+                return None
             shorter = re.sub(r"\s*\([^()]*\)$", "", wanted)
             wanted = shorter if shorter != wanted else ""
         if term:
@@ -197,6 +212,7 @@ class _Piece:
     doc: str | None
     source: int
     text: str
+    by: _Done | None = None
 
 
 @dataclass(slots=True)
@@ -280,7 +296,8 @@ class _Work:
                 count += 1
                 name = f"{prefix}{c.id}~{count}"
             taken.add(name)
-            made[c.id] = _Mark(*at, clause=dataclasses.replace(c, id=name), parent=parent)
+            record = c if name == c.id else dataclasses.replace(c, id=name)
+            made[c.id] = _Mark(*at, clause=record, parent=parent)
         for c in records:
             if c.id in made and c.parent in made:
                 made[c.id].parent = made[c.parent]
@@ -311,15 +328,17 @@ class _Work:
             if at < pos + len(p.text):
                 cut = at - pos
                 self.pieces[i : i + 1] = [
-                    _Piece(p.doc, p.source, p.text[:cut]),
-                    _Piece(p.doc, p.source + cut, p.text[cut:]),
+                    _Piece(p.doc, p.source, p.text[:cut], p.by),
+                    _Piece(p.doc, p.source + cut, p.text[cut:], p.by),
                 ]
                 return i + 1
             pos += len(p.text)
         return len(self.pieces)
 
-    def edit(self, start: int, end: int, new: Sequence[_Piece], inside: _Mark | None) -> None:
-        """Replace a range. New text at the end of ``inside`` belongs to it and its parents."""
+    def edit(
+        self, start: int, end: int, new: Sequence[_Piece], inside: _Mark | None
+    ) -> tuple[str, ...]:
+        """Replace a range and return the ids of clauses whose wording it touches."""
         low = self._split(start)
         high = self._split(end)
         self.pieces[low:high] = [p for p in new if p.text]
@@ -336,9 +355,13 @@ class _Work:
                 if m.start < start < m.end and id(m) not in owners:
                     rest = _tight(old, start, m.end)
                     m.end = start if rest[0] == rest[1] else m.end
+        touched = []
         for group in (self.clauses, self.terms):
             for m in group:
-                _move(m, start, end, len(added), owns=id(m) in owners)
+                owns = id(m) in owners
+                if m.clause and (owns or (m.start < end and start < m.end)):
+                    touched.append(m.clause.id)
+                _move(m, start, end, len(added), owns=owns)
             group[:] = [m for m in group if not m.gone]
         shift = len(added) - (end - start)
         spots: list[_Mark] = []
@@ -354,6 +377,7 @@ class _Work:
                     continue
             spots.append(m)
         self.spots = spots
+        return tuple(touched)
 
     def removed(self, start: int, end: int) -> tuple[Origin, ...]:
         """Where the text in a range came from."""
@@ -368,6 +392,10 @@ class _Work:
             pos += len(p.text)
         return tuple(out)
 
+    def labelled(self, label: str) -> list[_Mark]:
+        key = _key(label)
+        return [m for m in self.clauses if _key(m.label) == key]
+
     def children(self, parent: _Mark | None) -> list[_Mark]:
         found = [m for m in self.clauses if m.parent is parent]
         return sorted(found, key=lambda m: (m.start, m.end))
@@ -380,6 +408,20 @@ class _Work:
                 step = step.parent
             m.gone = step is top
         self.clauses = [m for m in self.clauses if not m.gone]
+
+
+class _Outline(_Work):
+    """Look up labels repeatedly once the wording no longer moves."""
+
+    def __init__(self, result: Consolidated) -> None:
+        super().__init__(Facts(doc=result.doc, text=result.text, clauses=result.clauses))
+        self.terms = [_Mark(*at, term=term) for term, at in result.term_ranges]
+        self._labels: dict[str, list[_Mark]] = {}
+        for m in self.clauses:
+            self._labels.setdefault(_key(m.label), []).append(m)
+
+    def labelled(self, label: str) -> list[_Mark]:
+        return self._labels.get(_key(label), [])
 
 
 def _move(m: _Mark, start: int, end: int, size: int, *, owns: bool) -> None:
@@ -441,8 +483,7 @@ def _below(m: _Mark, top: _Mark) -> bool:
 
 def _look_up(work: _Work, label: str) -> list[_Mark]:
     """Clauses that a cited label could mean."""
-    whole = _key(label.replace(" > ", ""))
-    direct = [m for m in work.clauses if _key(m.label) == _key(label)]
+    direct = work.labelled(label)
     if " > " not in label:
         # Clause 4 of a schedule is not what "clause 4" of the agreement means.
         main = [m for m in direct if _ATTACHMENT.match(label) or not _in_attachment(m)]
@@ -451,10 +492,8 @@ def _look_up(work: _Work, label: str) -> list[_Mark]:
         return direct
     head, _, tail = label.rpartition(" > ")
     tops = _look_up(work, head)
-    found = [
-        m for m in work.clauses if any(_below(m, t) for t in tops) and _key(m.label) == _key(tail)
-    ]
-    return found or [m for m in work.clauses if _key(m.label) == whole]
+    found = [m for m in work.labelled(tail) if any(_below(m, t) for t in tops)]
+    return found or work.labelled(label.replace(" > ", ""))
 
 
 def _clause(work: _Work, label: str) -> _Mark:
@@ -698,9 +737,6 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
     except _NotApplied as missing:
         if missing.code != "term_not_found":
             raise
-        if within is not None and not _in_attachment(within):
-            with contextlib.suppress(_NotApplied):  # a contract defines a term once
-                return _definition_as_spelt(work, term, None)
         other = term[:-1] if term.endswith("s") else f"{term}s"
         if len(term) >= _LEAST_TERM:
             with contextlib.suppress(_NotApplied):
@@ -708,28 +744,58 @@ def _definition(work: _Work, term: str, within: _Mark | None) -> Range:
         raise
 
 
+_TERM_PREFIX = r"(?:(?:\(\w{1,5}\)|\d{1,4}(?:\.\d+)*[.)]?|[a-z][.)])[ \t]+)?"
+_TERM_VERB = (
+    r"(?:\s*(?:,\s*)?(?:in\s+(?:relation\s+to|respect\s+of)\s+[^.;:\n]{1,100}?,?\s+)?"
+    r"(?:(?:shall|will)\s+)?(?:only\s+)?(?:means?|includes?|(?:has|have)\s+"
+    r"(?:the\s+)?(?:same\s+)?(?:meaning|definition)|(?:is|be)\s+(?:defined|the|as\s+set\s+out)"
+    r"|refers?\s+to|denotes?)\b|[ \t]*[:=])"
+)
+_TERM_HEAD = re.compile(
+    rf"[ \t]*{_TERM_PREFIX}(?:(?:the\s+)?(?:term|expression|word)\s+)?"
+    rf"(?:{_QUOTES}(?P<quoted>[^\"“”\n]{{1,150}}?){_QUOTES}"
+    r"(?:\s+(?:of|as used|when used)\s+[^.;:\n]{1,80}?)?"
+    r"|(?P<plain>[\w'’&./() -]{1,150}?))"
+    rf"{_TERM_VERB}",
+    re.IGNORECASE,
+)
+
+
+def _defines(text: str, start: int, end: int, term: str) -> bool:
+    """Check the current wording. A recorded term can be an alias or have been renamed."""
+    opening = _TERM_HEAD.match(text, start, end)
+    if opening is None:
+        return False
+    name = _name(opening["quoted"] or opening["plain"]).rstrip(",").replace("’", "'")
+    wanted = _name(term).replace("’", "'")
+    return name in {wanted, f"the {wanted}"}
+
+
 def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
     text = work.text
     low, high = (within.start, within.end) if within else (0, len(text))
-    wanted = " ".join(term.split()).casefold()
-    known = {
+    wanted = _name(term)
+    candidates = {
         (m.start, m.end)
         for m in work.terms
-        if m.term
-        and " ".join(m.term.split()).casefold() == wanted
-        and low <= m.start
-        and m.end <= high
+        if m.term and _name(m.term) == wanted and low <= m.start and m.end <= high
     }
+    known = {(a, b) for a, b in candidates if _defines(text, a, b, term)}
+    if candidates and not known:
+        raise _NotApplied(
+            "term_ambiguous", f'The recorded words do not start a definition of "{term}"'
+        )
     if len(known) == 1:
         return _whole_definition(work, *known.pop(), high)
     if not known:
         opening = re.compile(
-            rf"(?m)^[^\S\n]*(?:\(?\w{{1,6}}(?:\.\d+)*[.)]?\s+)?{_QUOTES}{_loose_pattern(term).pattern}"
-            rf"{_QUOTES}\s*,?\s*(?:shall\s+|will\s+)?(?:means?|has|have|is|be|refers?)\b"
+            rf"(?m)^[^\S\n]*{_TERM_PREFIX}{_QUOTES}{_loose_pattern(term).pattern}"
+            rf"{_QUOTES}{_TERM_VERB}"
         )
         for m in opening.finditer(text, low, high):
-            stop = re.search(r"\n\s*\n|\n(?=[^\S\n]*[\"“])", text[m.end() : high])
-            finish = m.end() + stop.start() if stop else high
+            stop = _PARAGRAPH.search(text, m.end(), high)
+            finish = stop.start() if stop else high
+            finish = _before_next(text, m.end(), finish)
             follows = text[finish : finish + 40].lstrip()
             if follows[:1].islower() or re.match(r"\([a-z0-9]{1,4}\)", follows):
                 raise _NotApplied(
@@ -744,12 +810,25 @@ def _definition_as_spelt(work: _Work, term: str, within: _Mark | None) -> Range:
 
 
 _LEAST_TERM = 4
+_PARAGRAPH = re.compile(r"\n\s*\n|\n(?=[^\S\n]*[\"“])")
 _NEXT_DEFINED = re.compile(
-    r"\n\s*(?:\(\w{1,4}\)\s*)?[\"“][^\"”\n]{2,90}[\"”]\s*,?\s*(?:shall\s+|will\s+)?"
-    r"(?:means?|has|have|is|refers?)\b"
+    r"(?im)^[^\S\n]*(?:"
+    rf"{_TERM_PREFIX}[\"“'‘][^\"”\n]{{1,100}}[\"”'’]{_TERM_VERB}"
+    r"|[a-z][\w'’& /-]{0,100}[ \t]+(?:(?:shall|will)[ \t]+)?"
+    r"(?:means?|has the meaning|refers to|denotes?)\b)"
 )
-_LISTED = re.compile(r"(?m)^[^\S\n]*[\"“][A-Z0-9]")
 _GOES_ON = re.compile(r"\s*(?:\(\w{1,5}\)|[a-z]|\d{1,3}(?:\.\d+)?\s?%|[,;:])")
+_SECTION_LINE = re.compile(
+    r"(?im)^[^\S\n]*(?:(?:section|clause|article)[ \t]+)?\d+(?:\.\d+)*[.)]?[ \t]+\S"
+)
+
+
+def _before_next(text: str, start: int, end: int) -> int:
+    """Stop before a following definition or numbered section, including on the next line."""
+    if entry := _NEXT_DEFINED.search(text, start, end):
+        end = entry.start()
+    section = _SECTION_LINE.search(text, start, end)
+    return section.start() if section else end
 
 
 def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
@@ -758,15 +837,22 @@ def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
     A recorded range that runs on into the next definitions ends where they start.
     """
     text = work.text
-    if next_one := _NEXT_DEFINED.search(text, start + 1, end):
-        return _tight(text, start, next_one.start())
+    boundary = _before_next(text, start + 1, end)
+    if boundary < end:
+        return _tight(text, start, boundary)
     line = text[text.rfind("\n", 0, start) + 1 : start]
     if line.strip(" \t\"“'‘"):
         return start, end  # in the middle of a sentence
-    if not _GOES_ON.match(text, end, stop) and text[:end].rstrip()[-1:] not in {",", ":", ";"}:
+    # A semicolon frequently ends an entry. It is not by itself a reason to
+    # include everything up to the next quoted name, which can be pages away.
+    if not _GOES_ON.match(text, end, stop) and text[start:end].rstrip()[-1:] not in {",", ":"}:
         return start, end
-    following = _LISTED.search(text, end, stop)
-    if following is None:
+    following = _NEXT_DEFINED.search(text, end, stop)
+    if (
+        following is None
+        or _SECTION_LINE.search(text, end, following.start())
+        or re.match(r"\s*(?:means?|refers? to|has the meaning)\b", text[end : end + 100])
+    ):
         raise _NotApplied("term_ambiguous", "It is unclear where the definition ends")
     return _tight(text, start, following.start())
 
@@ -777,6 +863,7 @@ def _whole_definition(work: _Work, start: int, end: int, stop: int) -> Range:
 _WHY_NOT = {
     "qualified_change": "The change is limited, conditional or has an exception",
     "conditional_change": "The change only happens on a condition",
+    "invalid_date": "The stated effective date of the change is not a calendar date",
     "unclear_change": "It is unclear which words or which clause the change means",
     "other_document": "It changes another document and not this contract",
     "marked_copy": "The changes are only marked in a copy, as underlined and struck-out words, and "
@@ -803,6 +890,8 @@ class _Done:
     loose: bool = False
     notes: list[str] = field(default_factory=list)
     instruction: Instruction | None = None  # when one instruction makes several changes
+    touched: tuple[str, ...] = ()
+    written: list[Range] = field(default_factory=list)
 
 
 class _Applier:
@@ -873,13 +962,12 @@ class _Applier:
         after: str = "",
     ) -> _Done:
         """Put a range of the amendment in place of a range of the contract."""
-        gone = self.work.removed(start, end)
-        pieces = [_Piece(None, 0, before)]
+        done = _Done(inside, before=self.work.removed(start, end))
+        pieces = [_Piece(None, 0, before, done)]
         if new:
-            pieces.append(_Piece(self.facts.doc, new[0], self.facts.text[slice(*new)]))
-        pieces.append(_Piece(None, 0, after))
-        self.work.edit(start, end, pieces, inside)
-        done = _Done(inside, before=gone)
+            pieces.append(_Piece(self.facts.doc, new[0], self.facts.text[slice(*new)], done))
+        pieces.append(_Piece(None, 0, after, done))
+        done.touched = self.work.edit(start, end, pieces, inside)
         if new:
             begin = start + len(before)
             done.after = ((self.facts.doc, *new),)
@@ -947,8 +1035,8 @@ class _Applier:
         start, end = m.start, signing.start() if signing else m.end
         while end < len(text) and text[end].isspace():
             end += 1
-        self.work.drop_below(m)
         done = self._put(start, end, None, None)
+        self.work.drop_below(m)
         done.clause = m
         return [done]
 
@@ -1011,9 +1099,9 @@ class _Applier:
                 "place_unclear",
                 f"The new wording is much shorter than clause {i.target}, so it may be only a part",
             )
+        done = self._put(kept, end, i.new, m)
         if whole:
             self.work.drop_below(m)
-        done = self._put(kept, end, i.new, m)
         done.loose, done.notes = loose, notes
         if whole and m.clause is not None:
             if kept < body:
@@ -1154,8 +1242,10 @@ class _Applier:
             return _clause(self.work, i.target)
         except _NotApplied as missing:
             if i.term and missing.code == "clause_not_found" and not _ATTACHMENT.match(i.target):
-                _definition(self.work, i.term, None)
-                return None  # the term is defined once, so the number is not needed
+                start, _ = _definition(self.work, i.term, None)
+                if self._around(start):
+                    raise
+                return None  # a unique definition in an unnumbered list
             holder = re.sub(r"\([^()]*\)$", "", i.target)
             words = self.facts.text[slice(*quoted)].strip() if quoted else ""
             if (
@@ -1339,8 +1429,7 @@ class _Applier:
         item = re.match(r"\s*\((\w{1,5})\)\s", new)
         if item and (i.target or "").endswith(f"({item[1]})"):
             return self._item_of_definition(i, item[1])
-        opening = _plain_words(new[: len(i.term) * 2 + 80])
-        if _plain_words(i.term).removesuffix("s") not in opening:
+        if not _defines(new, 0, len(new), i.term):
             raise _NotApplied(
                 "place_unclear", f'The new wording does not start with the term "{i.term}"'
             )
@@ -1356,6 +1445,8 @@ class _Applier:
             done = self._add_definition(i)
             done.notes.append("The contract had no such definition, so it was added")
             return done
+        if i.target and m is None and self._around(start):
+            raise _NotApplied("clause_not_found", f"The contract has no clause {i.target}")
         text = self.work.text
         own = re.match(r"\(?[\w.]{1,8}[.)]?\s+(?=[\"“'‘])", self._new(i))
         if own and text[:start].rstrip().endswith(own[0].strip()):
@@ -1390,6 +1481,8 @@ class _Applier:
         above = (i.target or "").removesuffix(f"({value})")
         m, elsewhere = self._holder(dataclasses.replace(i, target=above or None))
         low, high = _definition(self.work, i.term, m)
+        if above and m is None and self._around(low):
+            raise _NotApplied("clause_not_found", f"The contract has no clause {above}")
         at = part(self.work.text, low, high, value)
         if at is None:
             raise _NotApplied(
@@ -1433,7 +1526,7 @@ class _Applier:
             if m is None:
                 m = self._home_of_definitions(numbered=not elsewhere)
             try:
-                _definition(work, i.term, m)
+                _definition(work, i.term, m if _in_attachment(m) else None)
             except _NotApplied as missing:
                 if missing.code != "term_not_found":
                     raise
@@ -1469,10 +1562,13 @@ class _Applier:
         ordered = sum(a <= b for a, b in pairwise(names))
         if len(names) > 1 and ordered >= _MOSTLY * (len(names) - 1):
             own = _letters(term)
-            later = [name > own for name in names]
-            # as few terms as possible on the wrong side of the new one
-            wrong = [sum(later[:n]) + later[n:].count(False) for n in range(len(names) + 1)]
-            best = wrong.index(min(wrong))
+            # Moving past one term puts it on either the right or the wrong
+            # side. Keep the first position with the fewest mistakes.
+            best = cost = lowest = 0
+            for n, name in enumerate(names, 1):
+                cost += 1 if name > own else -1
+                if cost < lowest:
+                    best, lowest = n, cost
             if best < len(names):
                 return listed[best][0], "Placed in alphabetical order"
             last = self._definition_end(listed[-1][0], m.end)
@@ -1494,7 +1590,9 @@ class _Applier:
         found = {
             t.start: t.term
             for t in self.work.terms
-            if t.term and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+            if t.term
+            and not text[text.rfind("\n", 0, t.start) + 1 : t.start].strip(" \t\"“'‘")
+            and _defines(text, t.start, t.end, t.term)
         }
         return sorted(found.items())
 
@@ -1539,11 +1637,13 @@ class _Applier:
                 "wording_elsewhere",
                 "What should take the place of the whole contract is far shorter than it",
             )
+        replaced = tuple(m.clause.id for m in work.clauses if m.clause and m.start < end)
         work.clauses = [m for m in work.clauses if m.start >= end]
         for m in work.clauses:
             m.parent = m.parent if m.parent in work.clauses else None
         work.terms = [m for m in work.terms if m.start >= end]
         done = self._put(0, end, (low, high), None, after="\n\n" if end < whole else "")
+        done.touched = replaced
         self._bring_clauses((low, high), 0, None, None)
         work.terms.extend(
             _Mark(t.start - low, t.end - low, term=t.term)
@@ -1734,10 +1834,6 @@ _QUOTED = 60
 _A_LIST = 5
 
 
-def _plain_words(value: str) -> str:
-    return " ".join(re.findall(r"\w+", value.casefold()))
-
-
 def _letters(term: str) -> str:
     """Return a term as it is sorted in a list of definitions."""
     return re.sub(r"[^\w ]", "", " ".join(term.split())).casefold()
@@ -1823,7 +1919,8 @@ def consolidate(
     An amendment without a known date keeps its place after the one before it.
     With ``as_of``, amendments that take effect later, or whose date is not
     known, are not applied, and each of their instructions is reported. So is a
-    single instruction with a later date of its own.
+    single instruction with a later date of its own. That instruction acts
+    on the wording in force on its own date, including intervening amendments.
     """
     texts = {base.doc: base.text}
     for facts, _ in amendments:
@@ -1834,20 +1931,20 @@ def consolidate(
     problems: list[Problem] = []
     renumbered = False
     for facts, amendment, date in _in_order(amendments):
-        applier = _Applier(work, facts, amendment)
         blocked: tuple[Code, str] | None = None
         if as_of is not None and date is None:
             blocked = "no_effective_date", "The date this amendment takes effect is not known"
         elif as_of is not None and date is not None and date > as_of.isoformat():
             blocked = "not_in_effect", f"It takes effect on {date}"
+        if blocked:
+            problems.extend(
+                Problem(instruction=i, doc=facts.doc, code=blocked[0], reason=blocked[1])
+                for i in amendment.instructions
+            )
+            continue
+        applier = _Applier(work, facts, amendment)
         uncertain = renumbered
         for i in amendment.instructions:
-            stop = blocked
-            if not stop and as_of is not None and (i.effective or "") > as_of.isoformat():
-                stop = "not_in_effect", f"It takes effect on {i.effective}"
-            if stop:
-                problems.append(Problem(instruction=i, doc=facts.doc, code=stop[0], reason=stop[1]))
-                continue
             renumbered = renumbered or i.rule == "renumbered_rest"
             try:
                 for d in applier.apply(i):
@@ -1866,6 +1963,13 @@ def consolidate(
     return _finish(base, work, done, problems)
 
 
+def instruction_date(date: str | None, instruction: Instruction) -> str | None:
+    """Return the first day both the amendment and its instruction apply."""
+    if date and instruction.effective:
+        return max(date, instruction.effective)
+    return date
+
+
 def _in_order(
     amendments: Sequence[tuple[Facts, Amendment]],
 ) -> list[tuple[Facts, Amendment, str | None]]:
@@ -1874,7 +1978,14 @@ def _in_order(
     for n, (facts, amendment) in enumerate(amendments):
         date = amendment.effective_date or facts.date
         previous = date or previous
-        keyed.append((previous, n, (facts, amendment, date)))
+        groups: dict[str | None, list[Instruction]] = {}
+        for i in amendment.instructions:
+            groups.setdefault(instruction_date(date, i), []).append(i)
+        for day, items in groups.items():
+            part = amendment
+            if len(groups) > 1:
+                part = dataclasses.replace(amendment, instructions=tuple(items))
+            keyed.append((day or previous, n, (facts, part, day)))
     keyed.sort(key=lambda k: k[:2])
     return [k[2] for k in keyed]
 
@@ -1889,6 +2000,12 @@ def _finish(
     pos = 0
     for p in work.pieces:
         end = pos + len(p.text)
+        if p.by is not None:
+            runs = p.by.written
+            if runs and runs[-1][1] == pos:
+                runs[-1] = (runs[-1][0], end)
+            else:
+                runs.append((pos, end))
         last = segments[-1] if segments else None
         joined = (
             last is not None
@@ -1927,6 +2044,8 @@ def _finish(
             at=(d.spot.start, d.spot.end) if d.spot and id(d.spot) in here else None,
             loose=d.loose,
             notes=tuple(d.notes),
+            touched=d.touched,
+            written=tuple(d.written),
         )
         for i, doc, d in done
     ]
@@ -1937,6 +2056,7 @@ def _finish(
         changes=tuple(changes),
         problems=tuple(problems),
         clauses=tuple(clauses),
+        term_ranges=tuple((t.term, (t.start, t.end)) for t in work.terms if t.term),
     )
 
 
