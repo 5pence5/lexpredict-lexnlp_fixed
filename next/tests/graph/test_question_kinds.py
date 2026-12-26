@@ -79,6 +79,38 @@ def test_ordinary_subjects_survive(graph):
     assert content("permission") <= query.topic
 
 
+def test_a_party_name_does_not_remove_actions_or_part_of_a_topic():
+    sale = "The Buyer shall sell the goods."
+    pack = "The Buyer shall pack the tools."
+    see = "The Seller shall inspect the goods."
+    text = f"Pike Tools Ltd is the Buyer. {sale} {pack} {see}"
+    graph = build_graph(
+        Facts(
+            doc="terms",
+            text=text,
+            parties=(party(text, "b", "Pike Tools Ltd", "Buyer"), party(text, "s", "Seller")),
+            norms=(
+                norm(text, "sale", sale, bearer="The Buyer"),
+                norm(text, "pack", pack, bearer="The Buyer"),
+                norm(text, "see", see, bearer="The Seller"),
+            ),
+        )
+    )
+    for question in (
+        "What must the Buyer sell?",
+        "What must Pike Tools Ltd sell to the Seller?",
+        "What must the buyer sell to the seller?",
+    ):
+        answer = ask(graph, question)
+        assert answer.query.party == "b"
+        assert answer.query.topic == {"sell"}
+        assert [m.duty for m in answer.matches] == ["sale"]
+    answer = ask(graph, "What must Pike do with the tools?")
+    assert answer.query.topic == content("tools")
+    assert [m.duty for m in answer.matches] == ["pack"]
+    assert not read_question(graph, "What must the Seller do?").topic
+
+
 @pytest.mark.parametrize(
     "tail",
     [
