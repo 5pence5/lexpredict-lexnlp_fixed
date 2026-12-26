@@ -729,7 +729,8 @@ def timeline(
     Args:
         text: The contract.
         events: Days on which events happened, by the words the contract uses,
-            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. A day
+            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. For
+            hourly limits supply a ``datetime`` with or without a UTC offset. A day
             also applies with the usual words around it ("the date of the
             Buyer's receipt of the invoice"), but not to another event that
             mentions it ("the month in which the invoice is received").
@@ -737,7 +738,8 @@ def timeline(
             is used when this is left out, and weekends only when it has none.
         roll: What happens to due dates that are not business days. The
             contract's own clause is used when this is left out.
-        window: First and last due date to list for deadlines that repeat. The
+        window: First and last due date to list for deadlines that repeat.
+            Both endpoints must be dates without times. The
             event may lie outside: "10 days after the end of each month" is due
             on 10 February in a window that starts on 1 February.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date
@@ -747,8 +749,13 @@ def timeline(
         One entry per deadline, or one per occurrence when it repeats. An entry
         without a date says what is missing.
     """
-    if window is not None and window[0] > window[1]:
-        raise ValueError("the window ends before it begins")
+    if window is not None:
+        if len(window) != 2:
+            raise ValueError("a window needs a first day and a last day")
+        if any(not isinstance(day, date) or isinstance(day, datetime) for day in window):
+            raise TypeError("window endpoints must be calendar dates without times")
+        if window[0] > window[1]:
+            raise ValueError("the window ends before it begins")
     short = shorten(text)
     text = short.text
     found = scan(text, day_first=day_first)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
@@ -85,6 +85,46 @@ def test_hours() -> None:
         count_from(date(2026, 3, 2), length(36, "hour"))
     with pytest.raises(ValueError, match="part of a month"):
         count_from(noon, length("1.5", "month"))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The Seller shall report within 5 days of delivery.",
+        "The Seller shall report within 5 days after the end of each month.",
+    ],
+)
+@pytest.mark.parametrize(
+    "bounds",
+    [
+        (date(2027, 6, 1), datetime(2027, 6, 30)),
+        (datetime(2027, 6, 1, tzinfo=UTC), date(2027, 6, 30)),
+        (datetime(2027, 6, 1), datetime(2027, 6, 30, tzinfo=UTC)),
+        (datetime(2027, 6, 1), datetime(2027, 6, 30)),
+        (datetime(2027, 6, 1, tzinfo=UTC), datetime(2027, 6, 30, tzinfo=UTC)),
+    ],
+)
+def test_only_calendar_days_bound_a_window(text: str, bounds: tuple[date, date]) -> None:
+    with pytest.raises(TypeError, match="window endpoints"):
+        timeline(text, window=bounds)
+
+
+def test_timed_events_still_work_with_a_window_of_calendar_days() -> None:
+    text = (
+        "The Seller shall report within 5 hours after delivery. "
+        "The Buyer shall pay within 3 hours of approval. "
+        "The Buyer shall collect the goods within 2 days of delivery."
+    )
+    given = {
+        "delivery": datetime(2027, 6, 30, 23, 15, tzinfo=UTC),
+        "approval": datetime(2027, 6, 30, 22, 30),
+    }
+    entries = timeline(text, given, window=(date(2027, 6, 1), date(2027, 6, 30)))
+    assert [e.due.date for e in entries if e.due] == [
+        datetime(2027, 7, 1, 4, 15, tzinfo=UTC),
+        datetime(2027, 7, 1, 1, 30),
+        date(2027, 7, 2),
+    ]
 
 
 CONTRACT = (

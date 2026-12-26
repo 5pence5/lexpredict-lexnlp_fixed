@@ -59,7 +59,8 @@ for entry in timeline(contract, {"receipt of the invoice": date(2026, 5, 1)}):
 - It works out the end of the contract's own term ("begin on the Effective Date and continue for three years"), so that "60 days before the expiration of the Initial Term" gets a date. That assumes no renewal and no early end, and says so.
 - Every date comes with its `steps` and `assumptions`. Those that may be wrong for this contract are also in `doubts`: a holiday calendar that is missing, a notice that counts as given later than it was sent, a term that can be read as ending on either of two days. `entry.certain` is true only for a date without doubts.
 - When something is missing, the entry says what in `missing`, with a fixed `missing_code` such as `event_date`, and gives no date.
-- Repeating deadlines need a `window`. It lists those that are **due** in it, also when the event came before it.
+- A limit counted in hours needs an event `datetime`. The result keeps the time zone if you give one. For whole days, the count uses the event's own calendar date.
+- Repeating deadlines need a `window`. Give two `date` values without times. It lists the deadlines **due** from the first day through the last, even if the event came before the window.
 
 Built-in calendars: `US-FEDERAL`, `US-FED`, `US-NYSE`, `US-NY`, `GB-ENG`, `GB-SCT`, `GB-NIR`, `EU-TARGET`, `CA-ON`, `DE` and `WEEKENDS`. `joint` combines them, and `from_dates` or `from_holidays_package` adds others. They are checked for 1995 to 2040, and a date outside those years carries a note.
 
