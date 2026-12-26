@@ -97,6 +97,21 @@ def test_the_actor_helps_rank_passages_even_when_both_parties_are_named(
     assert picker.choose(question, most=1)[0].clause == clause
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What must Orla Tools Holdings Ltd do?",
+        "What must the Supplier Group deliver?",
+        "When must Pike Foods Ltd pay invoices?",
+        "What may Pike Foods Group do?",
+    ],
+)
+def test_a_nearby_name_cannot_answer_for_an_unmentioned_company(
+    picker: FactPicker, question: str
+) -> None:
+    assert picker.choose(question) == ()
+
+
 def test_two_parties_who_share_a_role_are_not_resolved_by_declaration_order(
     result: ExtractionResult,
 ) -> None:
@@ -128,3 +143,9 @@ This Agreement is made between Orla Pharma Ltd, a company incorporated in Englan
     assert [p.clause for p in picker.choose("What must the Buyer provide?")] == ["1.3"]
     assert picker.choose("What must the Seller provide?") == ()
     assert picker.choose("What must the Buyer sell?") == ()
+    # The Buyer acts in the other half of 1.3. The Seller owes it no storage there.
+    assert [p.clause for p in picker.choose("What must the Seller give to the Buyer?")] == ["1.2"]
+    assert [
+        p.clause for p in picker.choose("What must Pike Foods plc give to Orla Pharma Ltd?")
+    ] == ["1.3"]
+    assert picker.choose("What must the Seller store for Pike Foods plc?") == ()
