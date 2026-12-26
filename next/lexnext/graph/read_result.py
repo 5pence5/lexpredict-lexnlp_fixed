@@ -13,6 +13,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
+from datetime import date as calendar_date
 from decimal import Decimal
 from itertools import accumulate, pairwise
 from typing import Any, Final, cast
@@ -115,10 +116,20 @@ _DAY_LEAD: Final = re.compile(
     r"(?:the\s+)?(?:date\s+of\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?",
     re.I,
 )
+_INSTALMENTS: Final = re.compile(
+    r"(?:on(?:\s+or\s+(?:before|prior\s+to))?|by|not?\s+later\s+than)\s+", re.I
+)
+_LAST_DATE: Final = re.compile(r"(?:\s*,\s*|\s+)and\s+", re.I)
 _PERIOD: Final = re.compile(r"\b(?:period|term|duration|life)\b", re.I)
 _DAY_NAME: Final = re.compile(
     r"\b(?:date|deadline|closing|completion|expiry|expiration|maturity)$", re.I
 )
+_DAY_IS: Final = re.compile(
+    r"""["'\u2019\u201d]?\s*(?:[:=]|\b(?:means|is(?:\s+defined\s+as)?|shall\s+(?:mean|be))\b)"""
+    r"\s*(?:the\s+date\s+of\s+)?",
+    re.I,
+)
+_DAY_FINISH: Final = re.compile(r"[\s.;,)]*")
 _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
 _JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
 _LONGER_NAME: Final = re.compile(r"[ \t]+[A-Z][a-z]+")
@@ -257,7 +268,8 @@ class _Reader:
         parties = tuple(self.parties())
         parties = (*parties, *self.defined_parties(parties))
         terms = tuple(self.terms(parties))
-        uses = self.timed_uses(terms)
+        days = self.named_days(terms)
+        uses = self.timed_uses(terms, days)
         norms = tuple(self.timed(self.cured(tuple(self.norms())), uses))
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
         facts = Facts(
@@ -269,7 +281,7 @@ class _Reader:
             terms=terms,
             references=tuple(self.references()),
             norms=norms,
-            deadlines=tuple(self.deadlines(norms, terms, uses)),
+            deadlines=tuple(self.deadlines(norms, terms, uses, days)),
             amounts=tuple(self.amounts()),
         )
         facts.check()
@@ -456,11 +468,11 @@ class _Reader:
                     extra.append((cue.start(), use[1]))
             yield replace(norm, timing=(*norm.timing, *extra)) if extra else norm
 
-    def timed_uses(self, terms: tuple[Term, ...]) -> list[Range]:
+    def timed_uses(self, terms: tuple[Term, ...], days: dict[str, Deadline]) -> list[Range]:
         """Return where the document uses a term whose short definition is a date or a length."""
         times = sorted(
             (f.start, f.end)
-            for kind in ("deadline", "date", "duration")
+            for kind in ("deadline", "duration")
             for f in self.of(kind)
             if f.value is not None
         )
@@ -469,7 +481,12 @@ class _Reader:
             if term.end - term.start >= _SHORT:
                 continue
             said = self.text[term.start : term.end]
-            if any(_inside(times, term.range)) or read_length(said):
+            if (
+                term.id in days
+                or any(_inside(times, term.range))
+                or read_length(said)
+                or (not _DAY_NAME.search(term.term) and any(self.dates.inside(term.range)))
+            ):
                 out += [u for u in term.uses if not _touches(u, [term.range])]
         return sorted(out)
 
@@ -483,17 +500,17 @@ class _Reader:
 
     # -- time ----------------------------------------------------------------
 
-    def deadlines(
-        self, norms: tuple[Norm, ...], terms: tuple[Term, ...], uses: list[Range]
+    def typed_limits(
+        self,
+        terms: tuple[Term, ...],
+        uses: list[Range],
+        ends: dict[int, int],
+        homes: _Ranges,
     ) -> Iterator[Deadline]:
-        """Read time limits, then the dates and lengths in duties that no limit covers."""
+        """Read typed limits unless the time comes from a definition."""
         # "Lease" inside "the Lease Commencement Date" does not name a time by itself.
         named = _Ranges(p for p in uses if not _LONGER_NAME.match(self.text, p[1]))
         periods = _Ranges(t.range for t in terms if _PERIOD.search(t.term))
-        parts = sorted({r for n in norms for r in n.timing})
-        ends = dict(parts)  # longest timing phrase at each start
-        homes = _Ranges(n.range for n in norms)
-        made = []
         for found in self.of("deadline"):
             limit = self.deadline(found, ends, homes)
             if limit is None:
@@ -506,8 +523,22 @@ class _Reader:
                 continue  # "by the Delivery Date": the definition holds the time
             if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
-            made.append(limit)
-        days = _Ranges(self.named_days(terms))
+            yield limit
+
+    def deadlines(
+        self,
+        norms: tuple[Norm, ...],
+        terms: tuple[Term, ...],
+        uses: list[Range],
+        dates: dict[str, Deadline],
+    ) -> Iterator[Deadline]:
+        """Read time limits, then the dates and lengths in duties that no limit covers."""
+        parts = sorted({r for n in norms for r in n.timing})
+        ends = dict(parts)  # longest timing phrase at each start
+        homes = _Ranges(n.range for n in norms)
+        made = list(self.typed_limits(terms, uses, ends, homes))
+        self.instalments(ends, made)
+        days = _Ranges(u for term in terms if term.id in dates for u in term.uses)
         taken = [d.range for d in made]
         taken.extend(self.lookbacks(norms))
         taken += [
@@ -535,6 +566,13 @@ class _Reader:
                 read := self.from_words(part, part, events=not defined.touches(part))
             ) is not None:
                 yield read
+        untyped = {d.range: d for d in dates.values() if d.rule == "graph.timing"}
+        if untyped:
+            used = _Ranges(done)
+            for spot, day in untyped.items():
+                if not occupied.touches(spot) and not used.touches(spot):
+                    done.add(spot)
+                    yield day
         if self.dates.items or self.durations.items:
             short_terms = _Ranges(short)
             # Dates have priority over durations even if the duration occurs earlier.
@@ -547,6 +585,61 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def instalments(self, ends: dict[int, int], made: list[Deadline]) -> None:
+        """Keep each date in 'by 1 May, 1 June and 1 July 2027' under the same cue."""
+        if len(self.dates.items) < 2 or not self.dates.ordered:
+            return
+        # A typed deadline can span the first date or the entire list. Keep
+        # its identity and do not compete with any other overlapping limit.
+        at = {d.start: i for i, d in enumerate(made)}
+        starts = sorted(d.start for d in made)
+        stops = sorted(d.end for d in made)
+        for start, end in ends.items():
+            lead = _INSTALMENTS.match(self.text, start, end)
+            if not lead:
+                continue
+            items = list(self.dates.inside((start, end)))
+            if len(items) < 2 or items[0].start != lead.end() or items[-1].end != end:
+                continue
+            if not _LAST_DATE.fullmatch(self.text, items[-2].end, items[-1].start) or any(
+                self.text[left.end : right.start].strip() != ","
+                for left, right in pairwise(items[:-1])
+            ):
+                continue  # alternatives, date ranges or other words between the dates
+            dates = _listed_dates(items)
+            if not dates:
+                continue
+            relation = read_relation(lead[0])
+            overlaps = bisect_left(starts, end) - bisect_right(stops, start)
+            index = at.get(start)
+            if overlaps:
+                if overlaps != 1 or index is None:
+                    continue
+                old = made[index]
+                if (
+                    old.end not in {items[0].end, end}
+                    or old.value is not None
+                    or old.relation != relation
+                ):
+                    continue
+            for i, (item, day) in enumerate(zip(items, dates, strict=True)):
+                first = index if i == 0 else None
+                base = (
+                    made[first]
+                    if first is not None
+                    else self.plain((item.start if i else start, item.end), item)
+                )
+                caution = base.caution
+                if getattr(item.value, "year", None) is None:
+                    caution = f"The year {day[:4]} is shared with the last date in this list."
+                limit = replace(
+                    base, end=item.end, trigger=None, relation=relation, date=day, caution=caution
+                )
+                if first is not None:
+                    made[first] = limit
+                else:
+                    made.append(limit)
 
     def lookbacks(self, norms: tuple[Norm, ...]) -> Iterator[Range]:
         """Exclude measurement windows even when they contain a separate duration."""
@@ -645,16 +738,28 @@ class _Reader:
             return end, None, (a, min(b, end))
         return end, None, None
 
-    def named_days(self, terms: tuple[Term, ...]) -> Iterator[Range]:
-        """Find uses of defined days with a calendar date the graph can link."""
+    def named_days(self, terms: tuple[Term, ...]) -> dict[str, Deadline]:
+        """Match a day to its name, excluding dates in events or alternative dates."""
+        days = {}
         for term in terms:
             if term.end - term.start >= _SHORT or not _DAY_NAME.search(term.term):
                 continue
-            for item in self.dates.inside(term.range):
-                plain = self.plain((item.start, item.end), item)
-                if plain.date and is_time_of_term(self.text, term, plain):
-                    yield from term.uses
+            name = self.result.get(term.id)
+            if name is None:
+                continue
+            candidates = [self.plain((f.start, f.end), f) for f in self.dates.inside(term.range)]
+            if not candidates and (raw := self.from_words(term.range, None)) and raw.date:
+                candidates.append(replace(raw, relation="on"))
+            for day in candidates:
+                if not day.date or not is_time_of_term(self.text, term, day):
+                    continue
+                if _LABEL.fullmatch(self.text, day.end, name.start) or (
+                    _DAY_IS.fullmatch(self.text, name.end, day.start)
+                    and _DAY_FINISH.fullmatch(self.text, day.end, term.end)
+                ):
+                    days[term.id] = day
                     break
+        return days
 
     def event_periods(
         self, homes: _Ranges, taken: _Ranges, ends: dict[int, int], days: _Ranges
@@ -1032,12 +1137,27 @@ def _length(value: object) -> tuple[float | None, Unit | None]:
     return float(count) * times, name
 
 
-def _iso(value: object) -> str | None:
-    """Return a full date as ISO 8601. A date without its year or day is not one."""
+def _listed_dates(items: list[Found]) -> list[str]:
+    """Share a final year only within one increasing list, never over a year boundary."""
+    years = [getattr(item.value, "year", None) for item in items]
+    shared = years[-1] if all(y is None for y in years[:-1]) else None
+    dates = [day for item in items if (day := _iso(item.value, shared))]
+    if len(set(dates)) != len(items) or (shared and dates != sorted(dates)):
+        return []
+    return dates
+
+
+def _iso(value: object, shared_year: int | None = None) -> str | None:
+    """Return a full date as ISO 8601 only when all three parts are supplied."""
     year, month, day = (getattr(value, name, None) for name in ("year", "month", "day"))
+    if year is None:
+        year = shared_year
     if not (isinstance(year, int) and isinstance(month, int) and isinstance(day, int)):
         return None
-    return f"{year:04d}-{month:02d}-{day:02d}"
+    try:
+        return calendar_date(year, month, day).isoformat()
+    except (OverflowError, ValueError):
+        return None  # e.g. 29 February sharing a non-leap year
 
 
 def _per(name: object) -> Unit | None:
