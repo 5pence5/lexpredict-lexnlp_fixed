@@ -23,12 +23,16 @@ from math import isfinite, log
 from typing import Any, Final, Literal
 
 from . import (
+    access_questions,
     breach_refs,
+    cap_questions,
+    disclosure_questions,
     duty_terms,
     failure_questions,
     indemnities,
     inspection_questions,
     late_payments,
+    marking_questions,
     payment_questions,
     price_lists,
     receipt_questions,
@@ -104,7 +108,7 @@ class Query:
     ambiguous_party: str | None = None
     """A name used for two parties. Do not search all parties in its place."""
     payee: str | None = None
-    """Recipient id for a payment, including one linked to a breach if asking for consequences."""
+    """Recipient id for a payment or, with caps=True, the party to whom liability is limited."""
     payee_on_duty: bool = field(default=False, kw_only=True)
     """Apply the payee filter to the original debt only and keep all its remedies."""
     calendar_problem: str | None = field(default=None, kw_only=True)
@@ -452,6 +456,26 @@ def _search(
     )
 
 
+type _FailedAction = (
+    inspection_questions.Request
+    | shipment_questions.Request
+    | marking_questions.Request
+    | access_questions.Request
+)
+
+
+def _failed_action(query: Query) -> _FailedAction | None:
+    """Restrict a clear failure to the exact act and object in the question."""
+    if not (query.consequences and query.failed_verb) or query.action_verb or query.payee:
+        return None
+    return (
+        inspection_questions.requested(query.failed_verb, query.topic)
+        or shipment_questions.requested(query.failed_verb, query.topic)
+        or marking_questions.requested(query.failed_verb, query.topic)
+        or access_questions.requested(query.failed_verb, query.topic, query.kinds == _MUST_NOT)
+    )
+
+
 def _select(
     graph: ContractGraph,
     query: Query,
@@ -460,17 +484,16 @@ def _select(
     applies: Callable[[Node], bool] | None,
 ) -> list[_Fit]:
     """Rank only the duties that meet the explicit constraints."""
+    if not applies and query.action_verb and query.action_verb in disclosure_questions.ACTIONS:
+        return _disclosure_fits(graph, query, scope, query.action_verb)
     fits: list[_Fit] = []
-    duties = (
-        index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
-    )
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
-    failure = query.consequences and not (act or applies or query.payee)
-    inspection = failure and inspection_questions.requested(query.failed_verb, query.topic)
-    shipment = shipment_questions.requested(query.failed_verb, query.topic) if failure else None
+    failure = None if act or applies else _failed_action(query)
+    terms = failure.terms if isinstance(failure, access_questions.Request) else query.topic
+    duties = index.candidates(terms) if index and query.minimum_topic > 0 else graph.nodes("duty")
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -487,13 +510,8 @@ def _select(
         ):
             continue
         other_failure = query.consequences and _other_failure(duty, query)
-        if inspection or shipment:
-            action = _action_text(graph, duty, query.topic)
-            score, caution = (
-                shipment.fit(graph, duty, action)
-                if shipment
-                else inspection_questions.fit(graph, duty, action, query.topic)
-            )
+        if failure:
+            score, caution = failure.fit(graph, duty, _action_text(graph, duty, query.topic))
             if not score:
                 continue
             notes = (*notes, *caution)
@@ -528,18 +546,35 @@ def _select(
                 continue
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
-        fits = _near_best(graph, query, index, fits, shipment)
-        if query.kinds == _MUST_NOT and not (applies or item or direct_pay):
+        fits = _near_best(graph, query, index, fits, failure)
+        if query.kinds == _MUST_NOT and not (applies or item or direct_pay or failure):
             fits = _bans_beside(graph, fits, query, scope)
-    # A commanded inspection or enclosure can itself follow an earlier default.
-    # The question asks about missing that act, not the act that triggered it.
+    # An explicitly requested command can itself follow an earlier default.
+    # A question about missing that command should keep it as the answer.
+    # A deadline for paying damages is distinct from the time to perform
+    # the obligation whose breach triggered the payment.
+    payment_time = money and query.prefer_dated and not query.payee
     if (
         fits
         and query.consequences
-        and not (inspection or shipment)
+        and not (failure or payment_time)
         and (query.topic or query._original_debt)
     ):
         fits = _causes(graph, fits, query, scope)
+    return fits
+
+
+def _disclosure_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) -> list[_Fit]:
+    """Filter each related duty even when a different clause establishes its relevance."""
+    fits: list[_Fit] = []
+    for key, caution in disclosure_questions.rules(graph, verb, query.topic).items():
+        duty = graph.node(key)
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        bound = {e.target for e in graph.out(key, "bound")}
+        if query.party and bound and query.party not in bound:
+            continue
+        fits.append((1.0, duty, (*notes, *caution), bool(bound)))
     return fits
 
 
@@ -548,11 +583,11 @@ def _near_best(
     query: Query,
     index: _Index | None,
     fits: list[_Fit],
-    shipment: shipment_questions.Request | None,
+    failure: _FailedAction | None,
 ) -> list[_Fit]:
     """Keep the closest matches, preferring explicit descriptions of the failure."""
-    if shipment and shipment.packing and shipment.document:
-        keep = shipment.related(
+    if isinstance(failure, shipment_questions.Request) and failure.packing and failure.document:
+        keep = failure.related(
             graph, [(d, _action_text(graph, d, query.topic)) for _, d, _, _ in fits]
         )
         fits = [f for f in fits if f[1].id in keep]
@@ -904,7 +939,14 @@ def _eligible(
     if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
         return None
     review: tuple[str, ...] = ()
-    if query.payee and not query._direct_payment and not _pays(graph, duty, query.payee):
+    if query.caps and query.payee:
+        if query.payee == query.party:
+            return None
+        cap = _cap_recipient(graph, duty, query.payee)
+        if cap is None:
+            return None
+        review = cap
+    elif query.payee and not query._direct_payment and not _pays(graph, duty, query.payee):
         if _invoice_remedy(graph, duty, query):
             review = (_CHECK_PAYEE,)
         elif (
@@ -1030,10 +1072,8 @@ def _failure_score(
     graph: ContractGraph, index: _Index, duty: Node, query: Query, failed: Sequence[str]
 ) -> float:
     """Check a trigger's own act and object before falling back on shared words."""
-    if inspection_questions.requested(query.failed_verb, query.topic):
-        return float(inspection_questions.states(graph, duty, failed, query.topic))
-    if shipment := shipment_questions.requested(query.failed_verb, query.topic):
-        return float(shipment.stated(failed))
+    if failure := _failed_action(query):
+        return float(failure.stated(graph, duty, failed))
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic)
 
@@ -1157,6 +1197,42 @@ def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Sc
     return fits
 
 
+_COMMAND_HEAD: Final = re.compile(
+    r"^\W*(?:(?:shall|must|will|also|promptly|immediately|again)\s+"
+    r"|(?:is|are)\s+(?:required|obliged)\s+to\s+){0,3}([^\W\d_]+)\b",
+    re.I,
+)
+
+
+def _commands_failed_act(graph: ContractGraph, duty: Node, query: Query) -> bool:
+    """Require the named act and its object in the command itself."""
+    verb = query.failed_verb
+    if (
+        not verb
+        or len(query.topic) < 2
+        or stem(verb) not in query.topic
+        or duty.attrs["kind"] != "obligation"
+    ):
+        return False
+    action = _action_text(graph, duty, query.topic)
+    if not (head := _COMMAND_HEAD.match(wording(action, duty=True))):
+        return False
+    return stem(head[1]) == stem(verb) and query.topic <= subject(action)
+
+
+def _later_command(graph: ContractGraph, cause: Node, result: Node, query: Query) -> bool:
+    """Keep the later obligation when the question asks about its own failure."""
+    if not _commands_failed_act(graph, result, query):
+        return False
+    if query.party and not any(edge.target == query.party for edge in graph.out(cause.id, "bound")):
+        return True
+    # Both the command and the trigger can describe the same task.
+    # A duty to try again still follows failure of that earlier task.
+    return not _commands_failed_act(graph, cause, query) and not any(
+        query.topic <= subject(trigger.label) for trigger in graph.targets(result.id, "if")
+    )
+
+
 def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Swap a remedy for the duty whose breach triggers it.
 
@@ -1180,11 +1256,22 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
     # A plain duty that fits best is what is asked about, so no remedy stands in for it.
     plain = any(f[0] == best and not graph.into(f[1].id, "on_breach") for f in fits)
     for score, duty, notes, named in fits:
+        # In “If A misses delivery, B must return the deposit”, failure to
+        # return the deposit is a breach of B's own obligation. Keep that act
+        # and discard any partial hit on the duty that triggered it.
+        if query.failed_verb and any(
+            edge.attrs.get("scope") == "duty"
+            and _later_command(graph, duty, graph.node(edge.target), query)
+            for edge in graph.out(duty.id, "on_breach")
+        ):
+            continue
         causes = [
             graph.node(e.source)
             for e in graph.into(duty.id, "on_breach")
             if e.attrs.get("scope") == "duty"
         ]
+        if query.failed_verb:
+            causes = [c for c in causes if not _later_command(graph, c, duty, query)]
         if causes and plain and score < best:
             continue
         known = [c for c in causes if c.id in ids]
@@ -1204,6 +1291,28 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
         if not causes or (relevant and not replaced):
             out[duty.id] = (score, duty, notes, named)
     return list(out.values())
+
+
+def _cap_recipient(graph: ContractGraph, duty: Node, payee: str) -> tuple[str, ...] | None:
+    """Use a payment link or a recipient stated in the same liability clause."""
+    if {edge.target for edge in graph.out(duty.id, "bound")} == {payee}:
+        return None
+    links = graph.out(duty.id, "owed_to")
+    if links and not any(edge.target == payee for edge in links):
+        return None
+    span = duty.spans[0]
+    body = graph.documents[span.doc][span.start : span.end]
+    names = graph._cached(_party_names)
+    target, unclear = cap_questions.recipient(
+        body, names, _names_pattern(names, body), statement=True
+    )
+    if unclear or (target and target != payee):
+        return None
+    if target or links:
+        return ()
+    if cap_questions.GENERAL.search(body):
+        return ("This shared limit does not name a recipient. Check whether it applies.",)
+    return None
 
 
 def _is_cap(graph: ContractGraph, duty: Node) -> bool:
@@ -1451,7 +1560,7 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
 
 
 _PRICE_GROUPS: Final = frozenset(
-    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits"}
+    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits", "single_price"}
 )
 
 
@@ -2204,7 +2313,8 @@ _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)"
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default cannot"))
 _FAIL: Final = frozenset(content("fail fails failed"))
 _ROLE_ASKED: Final = re.compile(
-    rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
+    rf"\b{_HELPS}\s+(?:the|an?)\s+(?!upper\s+limits?\b)"
+    r"((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
     r"(?!be\b|have\b|been\b|of\b)[a-z]",
     re.I,
 )
@@ -2282,7 +2392,10 @@ def _check_question(
             reason = "The question could not be matched to anything specific."
             return replace(query, refusal=_Refusal(reason)), "", ""
     if not (query.receipt or query.condition):
-        if _WHEN.search(question) and _MUST_ASK.search(question) and graph._cached(_has_deadlines):
+        if _WHEN.match(question) and (
+            payment_questions.seeks_payment(query.topic)
+            or (_MUST_ASK.search(question) and graph._cached(_has_deadlines))
+        ):
             query = replace(query, prefer_dated=True)
         if query.party and query.topic and _could_receive(query, asked):
             query = replace(
@@ -2638,6 +2751,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if (
         query.payee
         or query.remedy_for
+        or query.action_verb in disclosure_questions.ACTIONS
         or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
         or query._direct_payment
@@ -2705,6 +2819,13 @@ def _interpret(
         event_problem = failure_questions.problem(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
+    event_problem = event_problem or marking_questions.problem(plain)
+    if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
+        return _scenario(access, names, asked_by), plain
+    if not (cutoff or problem or event_problem) and (
+        disclosure := disclosure_questions.event(plain)
+    ):
+        return _scenario(disclosure, names, asked_by), plain
     if not (condition or cutoff or problem or event_problem) and (
         cut := failure_questions.CUE.search(command)
     ):
@@ -2747,20 +2868,52 @@ def _interpret(
     return query, question
 
 
+def _scenario(
+    event: access_questions.Event | disclosure_questions.Event,
+    names: Mapping[str, str | None],
+    asked_by: str | None,
+) -> Query:
+    """Keep the person in the event separate from the questioner's perspective."""
+    if isinstance(event, disclosure_questions.Event) and event.problem:
+        return Query(event_problem=event.problem)
+    actor = event.actor.lower().removeprefix("the ")
+    if actor in {"i", "we", "me", "us"}:
+        party = asked_by
+    elif actor in names:
+        party = names[actor]
+    else:
+        return Query(event_problem="Specify which party is involved in the event.")
+    ambiguous = event.actor if actor in names and party is None else None
+    if isinstance(event, disclosure_questions.Event):
+        return Query(
+            party=party, ambiguous_party=ambiguous, action_verb=event.verb, topic=event.topic
+        )
+    return Query(
+        party=party,
+        ambiguous_party=ambiguous,
+        kinds=ALL_KINDS if event.missed else _MUST_NOT,
+        consequences=True,
+        failed_verb=event.verb,
+        topic=event.topic,
+    )
+
+
 def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
-    if asked := inspection_questions.rephrase(text, names):
-        return asked, "inspect"
-    return shipment_questions.rephrase(text, names)
+    return (
+        inspection_questions.rephrase(text, names)
+        or shipment_questions.rephrase(text, names)
+        or marking_questions.rephrase(text, names)
+    )
 
 
 def _read_command(
-    question: str,
+    original: str,
     condition: str,
     names: Mapping[str, str | None],
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    roles = _question_parties(question, names, asked_by)
+    roles = _question_parties(original, names, asked_by)
     if roles.problem:
         return Query(refusal=_Refusal(roles.problem))
     party, payee, ambiguous, question = roles.party, roles.payee, roles.ambiguous, roles.rest
@@ -2781,16 +2934,15 @@ def _read_command(
     )
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
-    second = _AND_IF_NOT.search(rest)
-    if second and _MUST_ASK.search(rest[: second.start()]):
+    second, split = _follow_up(rest, original, names)
+    if second and split:
         breach = True
         rest = rest[: second.start()]
-    if _CAP_ASK.search(question):
-        if not party and not ambiguous:
-            party, ambiguous = _mentioned(question, names)
-        return Query(
-            party=party, ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff
-        )
+    if _CAP_ASK.search(question) or (payee and _CAP_ASK.search(original)):
+        if ambiguous:
+            return Query(ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff)
+        cap = _read_cap(original, names, party, asked_by)
+        return replace(cap, clause=clause, due_by=cutoff)
     kinds = (
         _MUST
         if (payee and not breach) or ((limit or cutoff) and not _CAN.search(question))
@@ -2850,6 +3002,39 @@ def _read_command(
     )
 
 
+def _read_cap(
+    question: str, names: Mapping[str, str | None], actor: str | None, asked_by: str | None
+) -> Query:
+    """Read the owner's limit separately from a named recipient of damages."""
+    clause, command = _clause_command(question)
+    # A party mentioned only in a condition need not own or receive the limit.
+    command = re.split(r"\b(?:if|unless|when)\b", command, maxsplit=1, flags=re.I)[0] or command
+    known = _names_pattern(names, command)
+    owner = cap_questions.owner(command, known)
+    payee, unclear = cap_questions.recipient(command, names, known, asked_by=asked_by)
+    if unclear:
+        return Query(caps=True, refusal=_Refusal("Identify a single recipient of the payment."))
+    ambiguous = None
+    if owner and cap_questions.SHARED.fullmatch(owner):
+        party = None
+    elif owner:
+        party = asked_by if owner in cap_questions.SPEAKER else names.get(owner)
+        ambiguous = None if party else owner
+    elif actor and actor != payee:
+        party = actor
+    elif payee:
+        mentioned, ambiguous = _party_mentions(command, names)
+        mentioned.discard(payee)
+        if len(mentioned) > 1:
+            return Query(caps=True, refusal=_Refusal("Identify whose liability is limited."))
+        party = next(iter(mentioned), None)
+    else:
+        party, ambiguous = _mentioned(command, names)
+    if party and party == payee:
+        return Query(caps=True, refusal=_Refusal("Identify two different parties to the payment."))
+    return Query(caps=True, party=party, payee=payee, ambiguous_party=ambiguous, clause=clause)
+
+
 def _asks_directly(rest: str) -> bool:
     """Check one action, allowing a payment or receipt to name both parties."""
     if not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I):
@@ -2860,6 +3045,23 @@ def _asks_directly(rest: str) -> bool:
         return True
     direct = _DIRECT_ACT.match(rest)
     return bool(direct and direct["verb"].lower() == "pay")
+
+
+def _follow_up(
+    rest: str, original: str, names: Mapping[str, str | None]
+) -> tuple[re.Match[str] | None, bool]:
+    """Identify a follow-up and decide whether to base the search on the first request."""
+    # Before parties are masked, “if the Agent is late” still names a
+    # distinct event. Only fold a reference to the payment itself.
+    if (
+        _WHEN.match(rest)
+        and (delay := payment_questions.LATE_FOLLOW_UP.search(rest))
+        and payment_questions.LATE_FOLLOW_UP.search(original)
+        and payment_questions.seeks_payment(_topic(rest[: delay.start()], names, False))
+    ):
+        return delay, True
+    second = _AND_IF_NOT.search(rest)
+    return second, bool(second and _MUST_ASK.search(rest[: second.start()]))
 
 
 def _open_payment(rest: str) -> str | None:
@@ -2916,18 +3118,33 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
-    if (
-        stem("settle") in words
-        and words & payment_questions.BILLS
-        and (words - {stem("settle")} <= payment_questions.BILLS)
+    if words & payment_questions.BILLS and words - payment_questions.BILLS in (
+        {stem("settle")},
+        {stem("payable")},
     ):
         # The object can precede the verb in “Which bills must we settle?”
-        words.remove(stem("settle"))
+        # “When is the bill payable?” asks about the same act.
+        words.intersection_update(payment_questions.BILLS)
         words.add("pay")
     if ends_contract(plain):
         words.add("contract")
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
+    # In “fails to pay the penalty”, the penalty is the object of the
+    # payment. In “what penalty applies if it fails to pay?”, it is a remedy.
+    if (
+        breach
+        and (
+            payment := re.search(
+                r"\bpay\s+(?:(?:an?|the|its|our|their|any|all|late|payment)\s+){0,3}"
+                r"(penalt(?:y|ies)|costs?)\b",
+                plain,
+                re.I,
+            )
+        )
+        and failure_questions.missed_act(plain) == "pay"
+    ):
+        words.add(stem(payment[1]))
     if not words and re.search(
         r"(?:^|\s)(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):

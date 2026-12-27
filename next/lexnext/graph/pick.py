@@ -33,10 +33,10 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import failure_questions, receipt_questions
+from . import cap_questions, failure_questions, receipt_questions
 from .build import _timed_duties
 from .facts import Party
-from .locations import Scope
+from .locations import Scope, citation
 from .model import ContractGraph
 from .payment_questions import could_name_recipient, seeks_payment
 from .query import (
@@ -49,9 +49,9 @@ from .query import (
     _clause_command,
     _command_and_condition,
     _eligible,
-    _mentioned,
     _names_pattern,
     _party_names,
+    _read_cap,
     _read_question,
     _time_limit,
     read_question,
@@ -176,17 +176,6 @@ _LONG_NAME: Final = re.compile(
     r"(?i:plc|ltd|llp|llc|inc|corp|limited|incorporated|corporation|group|holdings|foundation))"
     r"\.?\s+(?=[a-z])"
 )
-_CAP_TITLE: Final = r"([\w&.'-]+(?:,? [\w&.'-]+){0,6}?)"
-_CAP_QUALIFIERS: Final = r"(?:(?:total|aggregate|cumulative|overall|maximum|entire)\s+){0,3}"
-_CAP_AFTER: Final = r"(?=$|[?!,.]| (?:to|for|in|under|if|on|when|from|against|arising)\b)"
-_CAP_OWNER: Final = re.compile(
-    rf"\b(?:most|maximum)(?: amount)?(?: that)? (?:the )?{_CAP_TITLE}"
-    r" (?:can|could|will|would|may|might|must|shall|has)\b"
-    rf"|\b(?:liability of|exposure of|owed by|paid by) (?:the )?{_CAP_TITLE}{_CAP_AFTER}"
-    rf"|^(?:the )?{_CAP_TITLE}'s? {_CAP_QUALIFIERS}(?:liability|exposure)\b"
-    rf"|^(?:the )?{_CAP_TITLE} (?:be )?liable\b",
-    re.I,
-)
 _CAP_AMOUNT: Final = re.compile(
     r"[£€$]\s*[\d\[]|\d\s*%|\b(?:fees?|charges?|price|amounts?\s+(?:paid|payable))\b", re.I
 )
@@ -268,7 +257,7 @@ class FactPicker:
         ):
             return ()
         ask = _Question.read(question, self._names, self._terms, self._cap_names)
-        if not self._sentences or ask.duty.ambiguous_party:
+        if not self._sentences or ask.duty.ambiguous_party or (ask.duty.caps and ask.duty.refusal):
             return ()
         category = _category_request(question)
         if not category and not ask.terms and self._missing_name(question):
@@ -426,8 +415,10 @@ class FactPicker:
             return None
         graph = self._timeline
         query = read_question(graph, question)
-        if query.ambiguous_party or (query.refusal and not query.caps):
+        if query.ambiguous_party or query.refusal:
             return []
+        if query.caps:
+            return None  # The timeline omits cap amounts. Check each passage instead.
         if (
             not (
                 conditional
@@ -552,7 +543,14 @@ class FactPicker:
         for value, s in zip(shared, self._sentences, strict=True):
             beside[s.piece] = max(beside.get(s.piece, 0.0), value)
         out: list[tuple[float, int, str]] = []
+        allowed = None
+        if ask.duty.caps and ask.duty.clause:
+            graph = self._timeline
+            scope = Scope(graph, ask.duty.clause, ())
+            allowed = {citation(graph, graph.node(key)) for key in scope.clauses or ()}
         for index, s in enumerate(self._sentences):
+            if allowed is not None and s.clause not in allowed:
+                continue
             searched = near[index] / top
             score, kind = self._score(
                 ask, s, (1 - _BESIDE) * shared[index] + _BESIDE * beside[s.piece], searched
@@ -655,7 +653,7 @@ class FactPicker:
         """How well a sentence shows that it holds what is wanted. 0 when it does not."""
         party = duty.party
         if want.name == "cap":
-            score = self._cap(s, party, want)
+            score = self._cap(s, duty, want)
             if score is not None:
                 return score
         sure = bool(want.sure.search(s.plain))
@@ -687,10 +685,23 @@ class FactPicker:
             score += 0.3 * max(0.0, 1 - s.span.start / max(6000, 0.2 * len(self._text)))
         return score if score >= _FITS else 0.0
 
-    def _cap(self, s: _Sentence, party: str | None, want: Want) -> float | None:
+    @cached_property
+    def _cap_pattern(self) -> str:
+        return _names_pattern(self._cap_names)
+
+    def _cap(self, s: _Sentence, duty: Query, want: Want) -> float | None:
         """Prefer a typed liability limit for the party whose exposure was asked about."""
+        party = duty.party
         body = _NEW_CLAUSE.split(s.text)[-1]
         start = s.span.end - len(body)
+        if duty.payee:
+            recipient, unclear = cap_questions.recipient(
+                body, self._cap_names, self._cap_pattern, statement=True
+            )
+            if unclear or (recipient and recipient != duty.payee):
+                return 0.0
+            if not recipient and not cap_questions.GENERAL.search(body):
+                return 0.0
         if _NO_CEILING.search(body):
             return 0.0
         score = 0.0
@@ -719,8 +730,10 @@ class FactPicker:
                     # "Supplier's liability to Buyer" can name two parties.
                     # A possessive or "liability of" identifies the owner.
                     before = _label(self._text[start : part.start]) + " "
-                    names = rf"({_names_pattern(self._cap_names)}|{_EACH.pattern})"
-                    owner = re.search(rf"(?<!\w){names}'s? {_CAP_QUALIFIERS}$", before) or re.match(
+                    names = rf"({self._cap_pattern}|{_EACH.pattern})"
+                    owner = re.search(
+                        rf"(?<!\w){names}'s? {cap_questions.QUALIFIERS}$", before
+                    ) or re.match(
                         rf"of (?:the )?{names}(?!\w)", _label(self._text[part.end : fact.start])
                     )
                     if not owner:
@@ -805,8 +818,8 @@ class _Question:
                 # A notice period for ending the contract cannot answer it.
                 wants = ()
             if "cap" in names_asked:
-                duty = _cap_query(plain, duty, cap_names)
-            if (
+                duty = _read_cap(plain, cap_names, duty.party, None)
+            if not duty.caps and (
                 duty.consequences
                 or duty.payee
                 or ((duty.clause or duty.ahead or duty.due_by) and not _timed_request(duty, wants))
@@ -1182,27 +1195,6 @@ def _literal_names(surface: str, fact: Fact) -> tuple[str, ...]:
         ):
             return ()
     return tuple(map(_label, names))
-
-
-def _cap_query(text: str, duty: Query, names: dict[str, str | None]) -> Query:
-    """Distinguish an explicit owner from the recipient of a potential payment."""
-    plain = re.sub(r"^(?:what(?:'s| is)|how much is) (?:the )?", "", _label(text))
-    plain = re.sub(r"^(?:cap|limit|ceiling) on (?:the )?", "", plain)
-    match = _CAP_OWNER.search(plain)
-    if match and match.lastindex:
-        key = _label(match[match.lastindex])
-        # "For" and commas can be part of a longer registered company name.
-        start = match.start(match.lastindex)
-        known = re.match(rf"{_names_pattern(names)}(?!\w)", plain[start:])
-        if known and len(known[0]) > len(key):
-            key = known[0]
-        if key not in STOP and stem(key) not in _FILLER and not _EACH.fullmatch(key):
-            party = names.get(key)
-            return Query(caps=True, party=party, ambiguous_party=None if party else key)
-    if duty.party or duty.ambiguous_party:
-        return duty
-    party, unclear = _mentioned(text, names)
-    return Query(caps=True, party=party, ambiguous_party=unclear)
 
 
 def _named(text: str, names: dict[str, str | None]) -> frozenset[str]:

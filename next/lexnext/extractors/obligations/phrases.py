@@ -20,7 +20,8 @@ from .times import (
 from .tokens import Token, ends_citation
 
 EVENTS = frozenset(("in such event", "in this event", "in such case", "in such cases"))
-WHOLE = frozenset(("without consent", "without approval")) | EVENTS
+REQUESTS = frozenset(("on demand", "on request"))
+WHOLE = frozenset(("without consent", "without approval")) | EVENTS | REQUESTS
 """Cues that say enough with nothing after them."""
 
 type PhraseKind = Literal["condition", "exception", "timing", "override"]
@@ -51,7 +52,7 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         provided , however | provided however | provided | providing that | subject to | to
         the extent | insofar as | conditioned upon | conditional upon | contingent upon | on
         condition that | on the condition that | only if | only when | only with | only upon
-        | only after | only to the extent | upon | on request | in the case of | at the
+        | only after | only to the extent | upon | in the case of | at the
         request | at the reasonable request | following any | in the absence of | assuming |
         should | once | in any legal action | in any action | on the ending | on expiration
         | on expiry | on termination | on the termination | with the prior written | with
@@ -322,6 +323,19 @@ def _repeated_event(toks: list[Token], j: int, b: int) -> int | None:
     return None
 
 
+def request_end(toks: list[Token], i: int, b: int) -> int | None:
+    """Read “on written demand by the Agent” but not “On Demand Services”."""
+    if i + 1 >= b or toks[i].low not in ("on", "upon"):
+        return None
+    k = i + 1 + (toks[i + 1].low == "the")
+    k += k < b and toks[k].low in ("written", "first", "reasonable")
+    if k < b and toks[k].low in ("request", "demand"):
+        j = k + 1
+        if j == b or not toks[j].word or toks[j].low in ("by", "from", "of", "either"):
+            return j
+    return None
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
@@ -335,6 +349,8 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
         return "calendar", "timing", end
     if low in ("on", "by", "upon") and (j := _giving_notice(toks, i, b)):
         return low, "timing", j
+    if low == "on" and (j := request_end(toks, i, b)):
+        return f"on {toks[j - 1].low}", "condition", j
     if (
         low in ("on", "by")
         and i + 1 < b
@@ -758,9 +774,17 @@ def _other_date(toks: list[Token], k: int, b: int) -> int:
     return 0
 
 
+def _after_request(toks: list[Token], k: int, b: int) -> bool:
+    """End “on demand by Orla” before a comma, a new condition or a deadline."""
+    hit = cue_at(toks, k, b)
+    return toks[k].text == "," or bool(hit and hit[1] in ("condition", "timing"))
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         return _closed_end(toks, j, b, cue, front)
+    if cue in REQUESTS and (j == b or toks[j].low not in ("by", "from", "of")):
+        return j
     depth = 0
     clause = kind in ("condition", "exception") and cue not in ("upon", "subject to")
     finite = False
@@ -780,7 +804,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             depth -= 1
         if depth:
             continue
-        if t.text in ".;":
+        if t.text in ".;" or (cue in REQUESTS and _after_request(toks, k, b)):
             return k
         if (
             (t.low == "either" and (cue in _REFERENCE or cue == "when"))

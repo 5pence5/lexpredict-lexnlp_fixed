@@ -10,7 +10,7 @@ import unicodedata
 from . import lexicon as lx
 from .model import Span
 from .people import People, is_adverb
-from .phrases import CLOSED, PROMPTS, TIME_NOUNS, cue_at, prompt_anchor
+from .phrases import CLOSED, PROMPTS, TIME_NOUNS, cue_at, prompt_anchor, request_end
 from .records import Draft
 from .times import date_comma
 from .tokens import Token, tokenize
@@ -119,6 +119,8 @@ class TextReader:
                 return None
             if self._comma(j) or t.low == "nor":
                 return None
+            if t.low in ("request", "demand") and request_end(self.toks, k, j + 1) == j + 1:
+                continue  # “on reasonable request” modifies the following verb.
             if t.low == "to" and self._low(j + 1) in lx.ACTION_VERBS:
                 return j
             if t.low == "set" and self._low(k) == "within" and self._low(j - 1) in TIME_NOUNS:
@@ -188,6 +190,15 @@ class TextReader:
         mid.append((k, end))
         return end + (end > k + 1 and end < b and self._comma(end))
 
+    def _between_adverbs(self, k: int, b: int) -> bool:
+        """Read the conjunction in “duly and punctually” or “directly or indirectly”."""
+        return (
+            0 < k < b - 1
+            and self._low(k) in ("and", "or")
+            and is_adverb(self.toks[k - 1])
+            and is_adverb(self.toks[k + 1])
+        )
+
     def _skip(self, k: int, b: int, mid: list[tuple[int, int]], plain: bool = False) -> int:
         """Pass over adverbs and inserted phrases between a modal and its verb."""
         while k < b:
@@ -213,8 +224,15 @@ class TextReader:
             elif (
                 is_adverb(t)
                 or t.low == "and/or"
+                or self._between_adverbs(k, b)
+                or (
+                    t.text == ","
+                    and self._between_adverbs(k - 2, b)
+                    and self._low(k + 1) in lx.ACTION_VERBS | LIST_OPENERS
+                )
                 or (
                     t.low in ("and", "or")
+                    and k > 0
                     and is_adverb(self.toks[k - 1])
                     and self._low(k + 1) in ("without", "at", "in")
                 )

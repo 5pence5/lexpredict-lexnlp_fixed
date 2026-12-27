@@ -6,7 +6,7 @@ from __future__ import annotations
 from . import lexicon as lx
 from .base import TextReader
 from .model import NormKind
-from .phrases import cue_at
+from .phrases import cue_at, request_end
 from .records import Subject, Trigger
 from .tokens import Token
 
@@ -423,8 +423,20 @@ class JudgeReader(TextReader):
         return False
 
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
+        recipient_end = 0
         for j in range(k + 1, min(b, k + 40)):
+            if j < recipient_end:
+                continue
             t = self.toks[j]
+            if (
+                t.low == "to"
+                and (end := self.people.company_end(j + 1, b))
+                and end < b
+                and self.toks[end].low == "by"
+            ):
+                # “to Reed & May Inc. by …” contains no modal or sentence break.
+                recipient_end = end
+                continue
             if t.low == "may" and self._month_of_may(j):
                 continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS | lx.RELATIVES | lx.SUBORDINATORS:
@@ -432,6 +444,10 @@ class JudgeReader(TextReader):
             if t.low == "by":
                 if (cue := cue_at(self.toks, j, b)) and cue[1] == "timing":
                     continue
+                if self._low(j - 1) in ("request", "demand") and any(
+                    request_end(self.toks, q, j) == j for q in range(max(k + 1, j - 4), j - 1)
+                ):
+                    continue  # “on demand by Pike” identifies the requester.
                 e = self.people.full_phrase(j + 1, b)
                 if (
                     e is None
@@ -450,6 +466,7 @@ class JudgeReader(TextReader):
                 p = self._low(j - 1)
                 if e is None or (
                     self._participle(j - 1)
+                    and j != recipient_end  # “Limited” ends the name here.
                     and j - 1 != k
                     and self._low(j - 2) not in ("and", "or", ",", "otherwise")
                 ):

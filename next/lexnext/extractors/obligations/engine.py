@@ -15,7 +15,7 @@ from dataclasses import replace
 from . import activities
 from . import lexicon as lx
 from .judge import JudgeReader
-from .lists import Action, ListReader, trigger_of
+from .lists import Action, Entry, ListReader, trigger_of
 from .model import Consequence, Norm, NormKind, Result, Span
 from .people import is_adverb
 from .phrases import STARTS_TAIL, Phrase, cue_at, notice_recipient, phrases
@@ -138,6 +138,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
     def _far_lists(self, known: list[Norm]) -> tuple[list[Norm], dict[int, Norm]]:
         """Build norms from lists that go on over many sentences."""
         seen = {n.verb.start for n in known}
+        modals: dict[int, list[int]] = {}
+        for i, n in enumerate(known):
+            if (
+                n.bearer
+                and not n.label
+                and n.rule == "modal"
+                and n.kind in ("obligation", "prohibition")
+                and n.trigger.text.lower().removesuffix(" not") in ("shall", "will", "must")
+            ):
+                modals.setdefault(n.trigger.start, []).append(i)
         out: list[Norm] = []
         headings: dict[int, Norm] = {}
         openings: dict[int, list[Phrase]] = {}
@@ -146,6 +156,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if self.toks[part.verb].start in seen:
                 continue
             seen.add(self.toks[part.verb].start)
+            end = self._resume_promise(x, known, modals)
             who, other = x.lead.actor, x.lead.other
             kind = x.lead.kind
             if part.negative and kind in ("obligation", "right"):
@@ -164,11 +175,60 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             early = list(openings.get(head, ()))
             early.extend(p for start, end in part.mid for p in phrases(self.toks, start, end, True))
             score = 0.85 if who else 0.6
-            d = Draft(t, s, kind, part.start, part.end, early, who, [other] if other else [], score)
-            out.append(self._build(d, 0, kind, part.verb, part.start, part.end, None, x.label))
+            d = Draft(t, s, kind, part.start, end, early, who, [other] if other else [], score)
+            out.append(self._build(d, 0, kind, part.verb, part.start, end, None, x.label))
             if x.lead.heading:
                 headings.setdefault(head, out[-1])
         return out, headings
+
+    def _resume_promise(self, x: Entry, known: list[Norm], modals: dict[int, list[int]]) -> int:
+        """Return to the promisor in “To repair (allowing entry by Orla) and will pay”."""
+        part, who = x.action, x.lead.actor
+        end = part.end
+        if not (
+            modals
+            and x.label
+            and x.lead.promise
+            and who
+            and not part.negative
+            and self._low(part.start - 1) == "to"
+        ):
+            return end
+        inside: set[int] = set()
+        depth = 0
+        for k in range(part.start, part.end):
+            tok = self.toks[k]
+            depth += (tok.text == "(") - (tok.text == ")")
+            if depth < 0:
+                break
+            if depth:
+                inside.add(tok.start)
+                continue
+            if not inside or self._low(k - 1) != "and":
+                continue
+            for i in modals.get(tok.start, ()):
+                n = known[i]
+                # Override only an impossible subject that starts inside a
+                # parenthesis already closed before the new modal. An actor
+                # supplied outside the parentheses keeps its own duty.
+                if not n.bearer:
+                    continue
+                actor = self._span(*who)
+                if n.bearer != actor and n.bearer.start not in inside:
+                    continue
+                known[i] = replace(
+                    n,
+                    span=self._quote(min(actor.start, n.span.start), n.span.end),
+                    subject=actor,
+                    bearer=actor,
+                    bearer_resolved=None,
+                    conditions=tuple(p for p in n.conditions if p.start not in inside),
+                    exceptions=tuple(p for p in n.exceptions if p.start not in inside),
+                    timing=tuple(p for p in n.timing if p.start not in inside),
+                    label=x.label,
+                )
+                end = min(end, k - 1)
+        return end
 
     def _twin(self, d: Draft, b: int) -> Draft | None:
         """Read the second norm in "may, but shall not be obligated to, inspect"."""
@@ -1080,6 +1140,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 tail += 1
             if p.a > verb and (tail >= stop or (p.cue in STARTS_TAIL and p.a > act + 1)):
                 stop = p.a
+                if stop > verb + 1 and toks[stop - 1].text == "(" and self._low(p.b) == ")":
+                    stop -= 1  # Remove the opener with “(except ...)”.
                 if several_times and stop > verb + 1 and toks[stop - 1].label:
                     stop -= 1  # 'or (b) if no time is specified, within four weeks'
                     either = stop - 1 - (toks[stop - 1].text in (":", "—", "\u2013", "-"))
@@ -1127,7 +1189,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         if t.low == "each" and (k + 1 >= end or self._low(k + 1) not in lx.PERSON_NOUNS):
             return None
         if t.low in lx.MONTHS:
-            return None
+            return self.people.company_end(k, end)  # “to June & Coates Ltd”, never “to June”
         e = self.people.phrase(k, end)
         if e is None and self._name_like(k, k + 1) and not (k + 1 < end and toks[k + 1].cap):
             e = k + 1

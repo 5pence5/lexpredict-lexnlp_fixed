@@ -1,5 +1,9 @@
 # Sources
 
+The checks on requests, demands and names of on-demand services in `condition_times.py` and `fit.py` were written for this project on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
+
+The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
+
 The time phrases, failure verbs and checks on list boundaries in `condition_times.py` were written here on 2026-12-27 under the MIT licence. We checked them with original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the contract licences and the CC BY 4.0 labels.
 
 The ASCII word boundaries and payment checks in `words.py`, `payment_questions.py` and `look.py` were derived from the existing MIT rules here on 2026-12-27. Examples are original.
@@ -11,6 +15,12 @@ The missed inspection phrases and checks on the item being inspected were writte
 The expressions for omitted shipping documents, packing failures and matching shipment exemptions were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
 The wording for breaches by a party in a defined role or by its representative was written for this project on 2026-12-27 under the MIT licence. We checked it on invented role-switching agreements and the development splits of the linked contracts and graph questions.
+
+The phrases for questions about orders to disclose protected information, associated notices and assistance were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
+
+The phrases for missing labels and the distinction between a marking and the item that carries it were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
+
+The phrases for sharing credentials, granting access and identifying authorised users in `access_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
 
 The rules and word lists here were written for this project, without opening the source of LexNLP. They use no outside word list, model or table.
 
@@ -43,6 +53,12 @@ The expressions for passive agents in relative clauses and other modifiers in `w
 The checks for a shared actor in consecutively numbered instructions in `who.py` and `build.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
+
+The wording for liability caps in `cap_questions.py`, `query.py`, `pick.py` and `wants.py` was written here on 2026-12-27 under the MIT licence. The examples use invented agreements with different limits for each party.
+
+The expressions in `query.py` for commands triggered by an earlier breach and for failing to pay a penalty or costs were written here on 2026-12-27 under the MIT licence. We checked them with invented chains of duties and remedies.
+
+The expressions for payable invoices and follow-up questions about late payment in `payment_questions.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented payment schedules and the development split of the linked contracts.
 
 Used to develop and measure them, and not shipped in the package:
 

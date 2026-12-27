@@ -51,6 +51,19 @@ _MONEY: Final = frozenset(content("pay payment"))
 BILLS: Final = frozenset(content("invoice bill"))
 _PAYMENT_TOPIC: Final = _MONEY | BILLS
 
+# A second question about lateness can follow “When is payment due?”.
+# Keep the event narrow so “if delivery is late” stays a separate subject.
+LATE_FOLLOW_UP: Final = re.compile(
+    r"(?<!\s)(?:\s*+,)?\s++and\s+"
+    r"(?:what\s+(?:happens?|follows|(?:rate\s+of\s+)?interest(?:\s+(?:runs|applies|accrues|is\s+(?:charged|due|payable)))?)"
+    r"|how\s+much\s+(?:do|will)\s+(?:I|we|they)\s+(?:owe|pay)"
+    r"|(?:is|are)\s+there\s+(?:(?:an?|any)\s+)?(?:interest|penalt(?:y|ies)|late\s+(?:fees?|charges?)))"
+    r"\s+if\s+(?:(?:(?:the|our|a)\s+)?(?:it|they|payments?)\s+slips?"
+    r"|(?:(?:the|our|a)\s+)?(?:I|we|it|they|payments?)(?:\s+(?:is|are|am)|['\u2019](?:m|re|s))\s+(?:late|overdue)"
+    r"|(?:I|we|they)\s+miss\s+(?:it|the\s+(?:deadline|payment)))\s*\??\s*$",
+    re.I,
+)
+
 
 def seeks_payment(topic: Set[str]) -> bool:
     """Require evidence of a payment for a request about paying or settling a bill."""
