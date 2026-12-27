@@ -7,6 +7,7 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Final, NamedTuple
 
+from .failure_questions import omission
 from .locations import citation
 from .model import ContractGraph, Node
 from .topics import subject
@@ -118,9 +119,6 @@ def rephrase(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | No
             return None
     else:
         return None
-    name = actor.lower().removeprefix("the ")
-    if name not in names and name not in {"we", "i", "they", "it", "someone", "you"}:
-        return None
     shipment = bool(_SHIPMENT.search(first))
     # "Include the report" could be about an application, a tax return, etc.
     if (
@@ -135,9 +133,7 @@ def rephrase(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | No
     actions = [f"{pack} the goods"] if packing else []
     if item:
         actions.append(f"enclose the {_name(item)}" + (" with the shipment" if shipment else ""))
-    verb = pack if packing else "enclose"
-    fail = "fail" if name in {"we", "i", "they", "you"} else "fails"
-    return f"What happens if {actor} {fail} to {' and '.join(actions)}?", verb
+    return omission(actor, " and ".join(actions), names)
 
 
 def _name(item: str) -> str:
@@ -205,7 +201,7 @@ class Request(NamedTuple):
                 return 1.0, ()
         return 0.0, ()
 
-    def stated(self, triggers: Iterable[str]) -> bool:
+    def stated(self, _graph: ContractGraph, _duty: Node, triggers: Iterable[str]) -> bool:
         """Do not borrow the item from a remedy or a different condition."""
         if not self.document:
             return any(
