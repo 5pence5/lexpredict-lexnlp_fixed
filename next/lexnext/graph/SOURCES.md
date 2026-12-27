@@ -12,7 +12,7 @@ The expressions for one-line instalment schedules, remittances and settling invo
 
 The expressions in `who.py` for joint declarations, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 
-The expressions in `agencies.py` for public bodies, representation and government office names were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
+The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
 
 Used to develop and measure them, and not shipped in the package:
 

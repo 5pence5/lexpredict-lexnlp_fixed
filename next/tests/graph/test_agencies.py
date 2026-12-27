@@ -197,3 +197,110 @@ def test_the_office_cannot_join_an_identification_of_the_speakers():
         norms=(norm(text, "inspect", "We must inspect the harbour.", bearer="We"),),
     )
     assert not build_graph(facts).out("inspect", "bound")
+
+
+OFFICE = "the Harbour Records Office (acting on behalf of the Island Ministry)"
+REGULATOR = "Boats are regulated by Waycheck. Waycheck\u2019s regulatory powers include inspection."
+
+
+def _programme(
+    intro,
+    actor,
+    *,
+    state="Island Ministry for Trade",
+    public=Government,
+    second="obligation",
+    again=False,
+):
+    b = Builder(
+        f"Agreement between {state} and Blue Ferry. {intro} "
+        f"{actor} must check forms. {actor} must inspect boats. "
+        "Both parties must provide reports. The other Party must respond."
+    )
+    b.add("party", state, public(state))
+    b.add("party", "Blue Ferry", Record("Blue Ferry"))
+    b.add("obligation", f"{actor} must check forms", actor=actor, action="check forms")
+    if again:
+        b.add("obligation", f"{actor} must check forms", actor=actor.removeprefix("The "))
+    if second:
+        b.add(second, f"{actor} must inspect boats", actor=actor, action="inspect boats")
+    b.add("obligation", "Both parties must provide reports", actor="Both parties")
+    return b
+
+
+@pytest.mark.parametrize(
+    ("intro", "actor"),
+    [
+        (OFFICE, "The Harbour Records Office"),
+        (REGULATOR, "Waycheck"),
+        (
+            "The area is regulated by North Coast Authority; "
+            "North Coast Authority's regulatory duties will continue.",
+            "The North Coast Authority",
+        ),
+    ],
+)
+def test_an_independently_identified_body_holds_its_own_duties(intro, actor):
+    b = _programme(intro, actor)
+    facts = b.facts()
+    principal, operator, agency = facts.parties
+    name = actor.removeprefix("The ")
+    assert (agency.name, agency.range) == (name, b.at(name))
+    assert agency.mentions == tuple(n.bearer for n in facts.norms[:2])
+    reader = Parties(Facts.from_json(facts.to_json()))
+    assert reader.lookup(name) == agency.id
+    assert reader.ids == (principal.id, operator.id)
+    assert not reader.resolve(b.at("The other Party"), [agency.range]).parties
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    assert graph.node(agency.id).attrs["contracting"] is False
+    assert [m.duty for m in ask(graph, f"What must {actor} do?").matches] == [
+        n.id for n in facts.norms[:2]
+    ]
+    assert [e.target for e in graph.out(facts.norms[2].id, "bound")] == list(reader.ids)
+
+
+@pytest.mark.parametrize(
+    ("intro", "actor"),
+    [
+        ("Reports are kept by the Harbour Records Office.", "The Harbour Records Office"),
+        (OFFICE.replace("acting on behalf of", "separate from"), "The Harbour Records Office"),
+        (OFFICE.replace("Island Ministry", "City Council"), "The Harbour Records Office"),
+        (OFFICE.replace("Office", "Team"), "The Harbour Records Team"),
+        (REGULATOR.replace("Waycheck\u2019s", "Pike\u2019s"), "Waycheck"),
+        (REGULATOR.replace("regulated", "operated"), "Waycheck"),
+        (REGULATOR.replace("regulatory", "inspection"), "Waycheck"),
+        (REGULATOR + " " + REGULATOR, "Waycheck"),
+        (REGULATOR, "Waycheck Officers"),
+    ],
+)
+def test_repetition_alone_cannot_establish_a_named_agency(intro, actor):
+    assert len(_programme(intro, actor).facts().parties) == 2
+
+
+@pytest.mark.parametrize("office", [True, False])
+@pytest.mark.parametrize("issue", ["company", "alias", "definition", "single", "repeat", "may"])
+def test_the_body_must_be_distinct_and_named_as_actor_in_two_duties(office, issue):
+    intro, actor = (OFFICE, "The Harbour Records Office") if office else (REGULATOR, "Waycheck")
+    b = _programme(
+        intro,
+        actor,
+        public=Record if issue == "company" else Government,
+        second={"single": None, "repeat": None, "may": "permission"}.get(issue, "obligation"),
+        again=issue == "repeat",
+    )
+    name = actor.removeprefix("The ")
+    if issue == "definition":
+        b.add("term.definition", name, Named(name))
+    if issue == "alias":
+        b.found[1] = replace(b.found[1], value=Record("Blue Ferry", (name,)))
+    assert len(b.facts().parties) == 2
+
+
+def test_a_short_principal_name_must_refer_to_one_government():
+    b = _programme(
+        OFFICE,
+        "The Harbour Records Office",
+        state="Island Ministry for Trade and Island Ministry for Navigation",
+    )
+    b.add("party", "Island Ministry for Navigation", Government("Island Ministry for Navigation"))
+    assert all(p.rule != "graph.agency" for p in b.facts().parties)
