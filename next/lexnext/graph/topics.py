@@ -81,6 +81,7 @@ dispute challenge disagree contest question wrong
 # Linking a duty to a remedy needs stronger evidence. "Fixed" may describe
 # a price, "rating" a score, and "using" often just introduces the means.
 _INFLECTIONS: Final = """
+annual annually yearly
 apply applying
 body bodies
 box boxes
@@ -93,6 +94,7 @@ cure cured curing
 deliver delivered
 deny denies
 duty duties
+early earlier earliest
 exceed exceeded
 file filed filing
 fix fixes fixing
@@ -123,6 +125,7 @@ vary varies
 verify verifying
 vote voted voting
 wire wired wiring
+withdraw withdrew withdrawn
 """
 
 
@@ -170,10 +173,70 @@ _FIXED: Final = re.compile(
     r"\bfixed\b(?=\s*(?:$|[?.!,;]|(?:by|within|before|after|in|on|under|and|or)\b))", re.I
 )
 
+# Match attendance at an event, not turning up the volume or a value
+# showing up in a report. Use the same expression when indexing a duty.
+_ATTEND: Final = re.compile(
+    r"\b(?:turn(?:s|ed|ing)?|show(?:s|ed|n|ing)?)\s+up\s+(?:for|at|to)\s+"
+    r"(?=(?:(?:an?|the|any|our|their|its|all|each|every|this|that|next|first|"
+    r"annual|monthly|weekly|scheduled|emergency)\s+){0,3}"
+    r"(?:meetings?|hearings?|appointments?|interviews?|inspections?|sessions?|"
+    r"call[- ]?outs?|emergenc(?:y|ies)(?=\s*(?:$|[.,?;!]|(?:in|at|by|within|and|if|on)\b)))\b)",
+    re.I,
+)
+_FREQUENCY: Final = re.compile(
+    r"\b(?:each|every|once\s+(?:a|per))\s+(?:calendar\s+)?(day|week|month|quarter|year)\b(?!-)",
+    re.I,
+)
+_HOW_OFTEN: Final = {
+    "day": "daily",
+    "week": "weekly",
+    "month": "monthly",
+    "quarter": "quarterly",
+    "year": "annual",
+}
+# Ask about maintaining insurance. A certificate may literally have to be carried.
+_INSURANCE: Final = re.compile(
+    r"\bcarr(?:y|ies|ied|ying)\s+(?=(?:(?:public|general|product|professional|adequate|"
+    r"commercial|liability|indemnity|health|accident|property|motor)\s+){0,4}"
+    r"(?:insurance(?:\s+cover(?:age)?)?|liability\s+cover(?:age)?)\b\s*"
+    r"(?:$|[.,?;!]|(?:and|or|with|of|for|at|in|until|throughout|during|against|worth)\b))",
+    re.I,
+)
+_COVER: Final = re.compile(
+    r"\b((?:what|which|how\s+much)\s+)(?:insurance|cover(?:age)?)\s+"
+    r"((?:do|does|must|shall|should|is|are)\s+(?:(?!and\b|or\b)\w+\s+){0,7})carry\b"
+    r"(?=\s*(?:$|[.,?;!]|(?:and|or|for|if|under)\b))",
+    re.I,
+)
+_WITHDRAW: Final = re.compile(
+    r"\b(?:gets?|got|getting)\s+out\s+of\s+"
+    r"(?=(?:(?:the|a|an|this|that|these|those|our|my|its)\s+)?"
+    r"(?:(talks|negotiations|discussions)|agreement|deal|contract|lease)\b)",
+    re.I,
+)
+
+_BENEFIT: Final = re.compile(r"\b(?:what|which|how\s+much)\s+(?:\w+\s+){0,6}$", re.I)
+
+
+def _leaving(match: re.Match[str]) -> str:
+    # “What do we get out of the deal?” asks about benefits.
+    if _BENEFIT.search(match.string, max(0, match.start() - 120), match.start()):
+        return match[0]
+    return "withdraw from " if match[1] else "terminate "
+
 
 def wording(text: str) -> str:
     """Read everyday expressions in a working copy, keeping the original quotes intact."""
     lower = text.lower()
+    if "up" in lower:
+        text = _ATTEND.sub("attend ", text)
+    if "each" in lower or "every" in lower or "once" in lower:
+        text = _FREQUENCY.sub(lambda m: _HOW_OFTEN[m[1].lower()], text)
+    if "carr" in lower and ("insurance" in lower or "cover" in lower):
+        text = _INSURANCE.sub("maintain ", text)
+        text = _COVER.sub(r"\1insurance \2maintain", text)
+    if "out" in lower and ("get" in lower or "got" in lower):
+        text = _WITHDRAW.sub(_leaving, text)
     if "back" in lower:
         text = _BACK.sub(r"return\1", text)
     if "up" in lower or "down" in lower:
@@ -186,9 +249,32 @@ def wording(text: str) -> str:
     return text
 
 
+# “Contract” and “agreement” are usually filler. After an act of
+# cancellation they distinguish ending the deal from cancelling an order.
+_ENDS_CONTRACT: Final = re.compile(
+    r"\b(?:terminat(?:e[ds]?|ing|ion\s+of)|end(?:s|ed|ing)?|cancel(?:s|l?ed|l?ing|lation\s+of)?)"
+    r"\s+(?:(?:the|this|that|an?|its|our|their|any)\s+)?(?:contract|agreement|deal)\b"
+    r"(?=\s*(?:$|[.,;!?]|(?:at|on|by|for|from|in|as|before|after|when|unless|if|"
+    r"and|or|early|earlier|without|with|upon|immediately|following|once|whenever|"
+    r"must|shall|will|may|is|can)\b))"
+    r"|\b(?:contract|agreement|deal)\s+(?:(?:can|may|must|shall|will|could|is|be|been|"
+    r"being|also|only|not|immediately|automatically)\s+){0,4}(?:terminated|ended|cancell?ed)\b",
+    re.I,
+)
+
+
+def ends_contract(text: str) -> bool:
+    """Look for termination with the contract itself as its object."""
+    return bool(_ENDS_CONTRACT.search(text))
+
+
 def subject(text: str) -> set[str]:
     """Words to index for a question, independent of the graph builder's word list."""
-    return content(wording(text))
+    plain = wording(text)
+    words = content(plain)
+    if ends_contract(plain):
+        words.add("contract")
+    return words
 
 
 def matching_positions(by_word: Mapping[str, list[int]], topic: Set[str]) -> list[int]:
@@ -201,6 +287,12 @@ def matching_positions(by_word: Mapping[str, list[int]], topic: Set[str]) -> lis
     return sorted(found)
 
 
+_END_ACTIONS: Final = frozenset(content("end terminate cancel"))
+_EXIT_TERMS: Final = frozenset(
+    content("early earlier notice warning fault cause reason convenience discretion immediately")
+)
+
+
 def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
     """Require the act and, where given, evidence for what it concerns."""
     action = stem(verb)
@@ -208,6 +300,11 @@ def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
         return False
     # “Store the records” and “store the tools” are distinct permissions.
     other = topic - {action}
+    if action in _END_ACTIONS:
+        if "contract" in topic and "contract" not in words:
+            return False
+        # Notice alone cannot answer “Can Pike cancel an order without notice?”
+        other = other - _EXIT_TERMS or other
     return not other or any(w in words or not words.isdisjoint(RELATED.get(w, ())) for w in other)
 
 
@@ -222,6 +319,7 @@ __all__ = [
     "RELATED",
     "SYNONYMS",
     "content",
+    "ends_contract",
     "matching_positions",
     "mentions_act",
     "subject",

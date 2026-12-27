@@ -52,7 +52,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import FORMS, RELATED, mentions_act, subject, wording
+from .topics import FORMS, RELATED, ends_contract, mentions_act, subject, wording
 from .wants import (
     BARRED,
     BREACH,
@@ -559,7 +559,7 @@ class FactPicker:
                 "",
             )
         if ask.wants:
-            fits = [(self._fit(want, s, ask.duty.party), want) for want in ask.wants]
+            fits = [(self._fit(want, s, ask.duty), want) for want in ask.wants]
             fit, want = max(fits, key=lambda x: x[0])
             if fit > 0:
                 return fit + 0.4 * base + (_NAMED_DUTY if kind else 0), want.name
@@ -606,8 +606,9 @@ class FactPicker:
         titled = bool(subject.signs.search(s.path))
         return _SIGN * sign + _TYPED * typed + _TITLED * titled
 
-    def _fit(self, want: Want, s: _Sentence, party: str | None) -> float:
+    def _fit(self, want: Want, s: _Sentence, duty: Query) -> float:
         """How well a sentence shows that it holds what is wanted. 0 when it does not."""
+        party = duty.party
         if want.name == "cap":
             score = self._cap(s, party, want)
             if score is not None:
@@ -615,6 +616,19 @@ class FactPicker:
         sure = bool(want.sure.search(s.plain))
         if not sure and not want.signs.search(s.plain):
             return 0.0
+        if want.name == "notice" and "contract" in duty.topic and not ends_contract(s.plain):
+            return 0.0
+        if want.name == "notice" and party:
+            owners = [
+                actor
+                for fact in s.facts
+                if fact.kind in ALL_KINDS
+                and isinstance(actor := getattr(fact.value, "actor", None), str)
+            ]
+            if any(_named(actor, self._names) for actor in owners) and not any(
+                _actor_matches(actor, party, self._names, self._parties) for actor in owners
+            ):
+                return 0.0
         kinds = {f.kind for f in s.facts} | s.types
         support = sum(k in kinds for k in want.kinds)
         score = 0.35 + 0.3 * sure + 0.1 * min(3, support)
@@ -737,6 +751,10 @@ class _Question:
         others = frozenset[str]()
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
+            if duty.action_verb and names_asked == {"notice"}:
+                # “Can the Buyer cancel orders?” asks about the act itself.
+                # A notice period for ending the contract cannot answer it.
+                wants = ()
             if "cap" in names_asked:
                 duty = _cap_query(plain, duty, cap_names)
             if (
@@ -784,7 +802,10 @@ def choose_facts(
 
 def _words(text: str) -> list[str]:
     plain = (w.strip("'").lower().removesuffix("'s") for w in _WORD.findall(text))
-    return [w for w in plain if w not in STOP]
+    words = [w for w in plain if w not in STOP]
+    if ends_contract(text):
+        words.append("contract")
+    return words
 
 
 def _stems(text: str) -> list[str]:
