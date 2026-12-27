@@ -234,3 +234,50 @@ def test_other_meanings_of_get_keep_their_own_actions(rule, question):
     assert answer.query.action_verb != "get"
     assert answer.matches
     assert picker.choose(question)
+
+
+@pytest.mark.parametrize(
+    ("document", "requested", "other"),
+    [
+        ("proof of the rebate", "proof of the rebate", "the rebate"),
+        ("a statement of the rebate", "the statement", "a rebate"),
+        ("a summary of the report", "the summary", "the report"),
+        ("a certificate of insurance", "the certificate of insurance", "insurance"),
+        ("a list of rebates", "the list", "a rebate"),
+        ("a list of rebates", "the list of rebates", "the rebates"),
+        ("a notice of the rebate", "notice of the rebate", "a rebate"),
+        ("an acknowledgment of receipt of the report", "an acknowledgment", "a report"),
+    ],
+)
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "Orla must send Pike {}.",
+        "Pike is entitled to receive {} from Orla.",
+    ],
+)
+def test_receiving_a_document_does_not_establish_receipt_of_its_subject(
+    document, requested, other, rule
+):
+    intro = _TEXT.partition("1. BENEFITS")[0]
+    graph, picker, _ = terms_for(intro + rule.format(document))
+    for question, expected in (
+        (f"Does Pike get {requested} from Orla?", True),
+        (f"Does Pike receive {other} from Orla?", False),
+    ):
+        answer = ask(graph, question)
+        assert bool(answer.matches) is expected
+        assert answer == find(graph, answer.query)
+        assert bool(picker.choose(question)) is expected
+
+
+def test_check_the_document_in_a_second_transfer_too():
+    intro = _TEXT.partition("1. BENEFITS")[0]
+    graph, picker, _ = terms_for(
+        intro + "Orla must pay Tor a bonus and give Pike a statement of the rebate."
+    )
+    assert ask(graph, "Does Pike receive the statement from Orla?")
+    assert ask(graph, "Does Tor get a bonus from Orla?")
+    question = "Does Pike get a rebate from Orla?"
+    assert not ask(graph, question)
+    assert not picker.choose(question)

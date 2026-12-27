@@ -110,12 +110,24 @@ def stated_sender(text: str, names: Mapping[str, str | None], known: str) -> str
     return None
 
 
+# A copy of a report supplies the report. A summary of the report
+# or proof of a payment supplies a different item.
+_DESCRIPTION: Final = re.compile(
+    r"\b(proof|evidence|certificates?|statements?|summar(?:y|ies)|records?|lists?|"
+    r"schedules?|confirmations?|reports?|acknowledg(?:e)?ments?|notices?|receipts?)\s+of\b",
+    re.I,
+)
+
+
 def _describes(text: str, wanted: frozenset[str]) -> bool:
     # “A rebate request” and “an invoice for a rebate” do not give a rebate.
     obj = _END.split(text, 1)[0].strip()
     head = re.split(r"\s+of\s+", obj, maxsplit=1, flags=re.I)[0]
-    if head != obj and wanted <= subject(head):
-        obj = head
+    if head != obj:
+        if wanted <= subject(head):
+            obj = head
+        elif any(stem(ref[1]) not in wanted for ref in _DESCRIPTION.finditer(obj)):
+            return False
     if not wanted <= subject(obj):
         return False
     last = re.search(r"\b([^\W\d_]+)\W*$", obj)

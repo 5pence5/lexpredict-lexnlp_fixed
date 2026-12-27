@@ -2527,6 +2527,12 @@ def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | Non
     if verb == "pay":
         rest = re.sub(r"\bdirectly\s+to\b", "to", rest, flags=re.I)
     topic = _topic(rest, names, False)
+    if verb in {"get", "receive"} and re.search(
+        r"\b(?:an?|the|our|its)\s+(?:\w+\s+){0,3}lists?\b",
+        re.split(r"\bfrom\b", rest, maxsplit=1, flags=re.I)[0],
+        re.I,
+    ):
+        topic.add("list")  # “get the list” asks for a document.
     if verb == "get" and topic and receipt_questions.GET_ITEM.match(rest):
         topic.add(verb)  # “get” is a stop word in other questions.
     return verb, topic
