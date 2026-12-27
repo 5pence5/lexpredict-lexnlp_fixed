@@ -1179,6 +1179,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         "service_credit",
         "unremitted",
         "maintained_standard",
+        "defined_work",
     } and edge.attrs.get("certain")
     restraint = (
         edge.rule == "restrained_party"

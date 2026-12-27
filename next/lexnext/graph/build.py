@@ -23,6 +23,7 @@ from . import (
     breach_topics,
     confidentiality,
     defects,
+    defined_work,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -310,6 +311,7 @@ class _Builder:
         self.judge = judge
         self.o = options
         self.text = facts.text
+        self.work_triggers: list[Range] = []
         self.g = ContractGraph({facts.doc: facts.text})
         self.clauses: dict[str, Clause] = {c.id: c for c in facts.clauses}
         self.children: dict[str, list[str]] = defaultdict(list)
@@ -425,6 +427,14 @@ class _Builder:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
         matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
+        if self.work_triggers:
+            # A nearby report *about* a defined service is not the work
+            # itself. Do not let the word matcher retry a resolved object.
+            matches = [
+                m
+                for m in matches
+                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.work_triggers)
+            ]
         named = [n.as_data() for n in matches]
         if named:
             self.g.mark(self.document, named_remedies=named)
@@ -1001,6 +1011,71 @@ class _Builder:
                     )
         return {d.norm.id for d, _ in claims}
 
+    def link_defined_work(self, remedy: _Duty) -> bool:
+        """Follow the defined object of a failure to provide work back to the promise."""
+        case = defined_work.shortfall(self.text, remedy.norm)
+        if not case:
+            return False
+        uses = []
+        sources = []
+        for a, b, term in self.uses.overlapping(case.after, case.trigger[1]):
+            if (
+                not isinstance(term, Term)
+                or term.end > case.trigger[0]
+                or term.term.lower() in {"agreement", "contract"}
+            ):
+                continue
+            uses.append((a, b))
+            source = self.stated.around(term.end - 1, term.end)
+            if source and defined_work.declared(self.text, source.norm, term):
+                sources.append((source, (a, b)))
+        if not sources:
+            return False
+        self.work_triggers.append(case.trigger)
+        actor = self.parties.lookup(case.actor)
+        if (
+            not actor
+            or remedy.who.parties != (actor,)
+            or remedy.who.rule != "named"
+            or not case.refund(self.text, remedy.norm)
+            or breach_refs.denies_remedy(self.says(remedy.norm.range))
+            or self.elsewhere(self.says(case.trigger))
+            or self.excuses(remedy)
+        ):
+            return True
+        if not case.names(self.text, sorted(uses)):
+            # A report on the work may carry its own refund. Require the
+            # actual promise to repeat the entire act in that case.
+            wording = case.wording(self.text)
+            match = self.reviewed_duty(
+                remedy,
+                case.trigger,
+                Who((actor,), "named", 0.9),
+                lambda act: " ".join(act.lower().split()).rstrip(",.;") == wording,
+            )
+            if match:
+                self.breach(
+                    match, remedy, "duty", "defined_work", case.trigger, 0.9, match.norm.range
+                )
+            return True
+        for duty, use in sources:
+            if (
+                duty.who.parties == (actor,)
+                and duty.who.rule == "named"
+                and case.promised(self.text, duty.norm)
+            ):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "defined_work",
+                    case.trigger,
+                    0.9,
+                    use,
+                    duty.norm.range,
+                )
+        return True
+
     def link_service_level(self, remedy: _Duty) -> None:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
@@ -1229,6 +1304,7 @@ class _Builder:
         for index, duty in enumerate(self.duties):
             if (
                 duty.norm.id in standards
+                or (self.f.terms and self.link_defined_work(duty))
                 or self.excuses(duty)
                 or self.link_invoice_rejection(duty)
                 or self.link_late_filing(duty)
