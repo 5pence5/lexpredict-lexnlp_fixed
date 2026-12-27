@@ -761,6 +761,7 @@ class _Reader:
             if signing.combined:
                 return None
         missed = breach_topics.missed_act(failure)
+        operation = breach_topics.invoice_operation(failure)
         recipient = self.recipients.missed(failure, missed)
         # A generic retry can describe the same payment. In "if Ash
         # does not pay Elm", its normalized wording loses the negation.
@@ -783,6 +784,8 @@ class _Reader:
             if failure and breach_refs.unmet_goal(d.act, failure):
                 return False
             if signing and not signing.matches(self.text, d.norm, d.who):
+                return False
+            if operation and not breach_topics.compatible_invoice(operation, d.act, d.norm.kind):
                 return False
             if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
                 return False
