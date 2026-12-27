@@ -19,7 +19,7 @@ from .model import Consequence, Norm, NormKind, Result, Span
 from .people import is_adverb
 from .phrases import STARTS_TAIL, Phrase, cue_at, notice_recipient, phrases
 from .records import Draft, Subject, Trigger
-from .tokens import Item, blocks, ends_sentence, items
+from .tokens import Item, blocks, ends_sentence, items, role_marker
 from .triggers import AT_LARGE, FLIP, TriggerReader
 
 SAYING = lx.word_set("""
@@ -319,6 +319,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             s = Subject(s.a, s.b, item.start, s.person, s.negative, True, s.promisor)
         else:
             s = self._subject(t, lo, prev if prev and prev.trig.a >= unit - 400 else None)
+        if s and prev and self._shared_object(prev, s):
+            # A reported question ("tell them who will sign") or a capacity
+            # ("an officer who can drive") does not assign a new duty.
+            if self._low(prev.trig.verb) in _QUESTIONS or t.modal == "can":
+                return None
+            # The person or thing before "who" or "which" is both the
+            # object of the first duty and the subject of the next one.
+            s.b -= 1
+            s.clause = s.b
+            s.relative = True
         if t.rule in AT_LARGE:
             s = None
         elif s is None and not t.grantee:
@@ -386,6 +396,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     out
                     and not s.relative
                     and out[-1].trig.verb < s.clause < out[-1].end
+                    and not self._object_description(out[-1], s.clause, t.a)
                     and not out[-1].spread
                     and not (
                         opening is not None
@@ -399,6 +410,14 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     self._ghost.fronted = self._front(s, t, unit, prev)
                 return None
             kind, bearer, score = judged
+            if (
+                bearer
+                and bearer[0] + 2 < bearer[1]
+                and role_marker(toks, bearer[0])
+                and self.people.full_phrase(bearer[0] + 1, bearer[1]) == bearer[1]
+            ):
+                # The original quote, including the marker, stays intact.
+                bearer = (bearer[0] + 1, bearer[1])
             d = Draft(
                 t,
                 s,
@@ -460,6 +479,34 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ahead = phrases(toks, self._left_edge(t, a, prev), t.a, True)
             d.fronted = [p for p in ahead if p.kind == "condition"]
         return d
+
+    def _shared_object(self, prev: Draft, s: Subject) -> bool:
+        """Keep the officer in 'appoint an officer who shall deliver the report'."""
+        return (
+            s.a == prev.trig.verb + 1
+            and s.b > s.a + 1
+            and s.b <= prev.end
+            and self._low(s.b - 1) in ("who", "which", "that")
+            and (s.person or s.relative)
+            and not s.inherited
+            and not prev.spread
+            and self._low(s.b - 2) not in (",", "and", "or", "but")
+        )
+
+    def _object_description(self, prev: Draft, start: int, end: int) -> bool:
+        """Keep 'supply the information as the Buyer may require' in the first duty."""
+        if (
+            start != prev.trig.verb + 1
+            or prev.trig.passive
+            or self._low(start) not in lx.DETERMINERS
+        ):
+            return False
+        for k in range(start, end):
+            if self._low(k) in ("as", "that", "which", "who", "whose", "whom"):
+                return True
+            if self._low(k) in lx.MODALS or self.toks[k].text in (";", ":", "§"):
+                return False
+        return False
 
     def _dependent_item(self, opening: int, s: Subject) -> bool:
         """Recognise alternatives in a question and descriptions of a thing in a list."""

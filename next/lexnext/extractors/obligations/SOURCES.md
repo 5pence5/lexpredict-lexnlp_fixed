@@ -15,4 +15,6 @@
 
 - **Consecutive list items** in `tokens.py`, `lexicon.py`, `base.py` and `engine.py` use original label patterns, action words and local qualifier checks written here on 2026-12-27 under the MIT licence. Examples were invented for this project and checked alongside the development split of the linked contracts.
 
+- **Objects and secondary duties** in `engine.py`, `subjects.py`, `tokens.py` and `lexicon.py` use original checks and English role names written here on 2026-12-27 under the MIT licence. Tests use invented examples and the development split of the linked dataset. The symbol category comes from the Python standard library.
+
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.
