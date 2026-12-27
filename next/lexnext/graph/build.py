@@ -507,8 +507,9 @@ class _Builder:
                     self.link(fact.id, member, "names", "collective", [fact.range])
 
     def local_actors(self) -> dict[str, Who]:
-        """Read subjects identified within one clause or a complete list of its children."""
+        """Resolve specific bearers without creating document-wide aliases."""
         actors = self.parties.named_voice(self.f)
+        actors.update(self.parties.counted_subjects(self.f))
         for parent, children in self.children.items():
             if len(children) < 2 or any(self.children.get(key) for key in children):
                 continue
