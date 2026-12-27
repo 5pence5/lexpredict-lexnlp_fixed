@@ -33,6 +33,7 @@ from . import (
     price_tables,
     remittances,
     requirements,
+    restoration,
     service_levels,
     submissions,
     unmet,
@@ -1334,6 +1335,41 @@ class _Builder:
         self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
         return True
 
+    def link_restoration(self, remedy: _Duty) -> bool:
+        """Match a repair to the harm avoided or reconnection to a local disconnection."""
+        if remedy.who.rule != "named" or len(remedy.who.parties) != 1:
+            return False
+        owner = remedy.who.parties[0]
+        case = restoration.read(self.text, remedy.norm, owner, self.parties)
+        if not case:
+            return False
+        matches = []
+        for duty in self.able_to_fail(remedy, case.trigger, remedy.who):
+            if duty.who.parties != (owner,) or duty.who.rule != "named":
+                continue
+            end, start = duty.norm.end, remedy.norm.start
+            adjacent = (
+                duty.clause == remedy.clause
+                and end <= start <= end + 15
+                and not self.text[end:start].strip(" \t\r\n.")
+            )
+            if case.follows(self.text, duty.norm, local=adjacent):
+                matches.append(duty)
+        if len(matches) == 1:
+            duty = matches[0]
+            rule = "caused_damage" if case.item else "reconnection"
+            self.breach(
+                duty,
+                remedy,
+                "duty",
+                rule,
+                case.trigger,
+                0.88,
+                duty.norm.range,
+                certain=case.certain(self.text, duty.norm),
+            )
+        return True
+
     def link_filing_decision(self, remedy: _Duty) -> Range | None:
         """Check the sender, recipient and named filing before linking a refusal."""
         actors = remedy.who.parties
@@ -1445,6 +1481,7 @@ class _Builder:
             if (
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
+                or self.link_restoration(duty)
                 or self.link_service_charge(duty)
             ):
                 continue
