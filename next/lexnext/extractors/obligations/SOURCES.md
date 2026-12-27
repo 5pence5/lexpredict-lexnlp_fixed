@@ -30,4 +30,6 @@
 
 - **Objects and secondary duties** in `engine.py`, `subjects.py`, `tokens.py` and `lexicon.py` use original checks and English role names written here on 2026-12-27 under the MIT licence. Tests use invented examples and the development split of the linked dataset. The symbol category comes from the Python standard library.
 
+- **Lettered references** in `phrases.py` use the existing citation reader and original English expressions written here on 2026-12-27 under the MIT licence. We checked them on invented conditions, exceptions and deadlines.
+
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.
