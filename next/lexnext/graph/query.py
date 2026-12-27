@@ -48,7 +48,7 @@ from . import (
 )
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
-from .locations import Scope, citation, read_clause
+from .locations import Scope, citation, condition_reference, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
 from .query_state import _Condition, _Receipt, _Refusal, checked_fields, plain_fields, unique_keys
@@ -2724,6 +2724,9 @@ def _conditioned(
     asked_by: str | None,
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
+    reference = condition_reference(condition)
+    if reference is None:
+        return Answer(query, reason="Ask about one clause reference in the condition at a time.")
     actor, others = _event_parties(condition, names, asked_by)
     recipient, unclear = _event_payee(condition, names, asked_by)
     if unclear:
@@ -2752,6 +2755,8 @@ def _conditioned(
         phrases = (part for kind in kinds for part in graph.targets(duty.id, kind))
         for part in phrases:
             text = graph.quote(part.spans[0])
+            if reference and condition_reference(text) != reference:
+                continue
             if actor and _event_actor(text, names)[0] != actor:
                 continue
             if recipient and _event_payee(text, names)[0] != recipient:

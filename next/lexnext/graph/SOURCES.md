@@ -86,6 +86,8 @@ The expressions distinguishing a direct payment from a report, a promise or a la
 
 The questions about a substitute payer and expressions for an outstanding debt in `payment_guarantees.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented financial arrangements and the development split of the linked contracts.
 
+The expressions for single and competing clause references in conditions in `locations.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with multiple debts and reporting obligations.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
