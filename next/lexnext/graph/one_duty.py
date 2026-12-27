@@ -56,6 +56,8 @@ _MONEY: Final = (
     r"(?:payments?|amounts?|sums?|invoices?|balances?|fees?|charges?|royalt(?:y|ies)"
     r"|instal?lments?|rents?|mon(?:ies|ey|eys)|dues|premiums?|price|deposits?)"
 )
+# These also cover "delay in making ..." and "no consideration is received".
+_PAYMENT: Final = re.compile(rf"pay|paid|remit|making|consideration|{_MONEY}")
 # Not paid, or paid late. What is not paid may stand on either side.
 _UNPAID: Final = re.compile(
     rf"""\b(?:
@@ -387,6 +389,51 @@ def _untagged_event(
     return Named(start, end, trigger, (source.id,), "event", 0.8) if source else None
 
 
+def _special_cases(said: str, lower: str) -> Iterator[Range]:
+    """Set aside the phrases handled by a more specific failure rule."""
+    if "violating" in lower or "breaching" in lower:
+        yield from (m.span() for m in breach_refs.RESTRAINT.finditer(said))
+    if "late" in lower or "overdue" in lower:
+        yield from (m.span() for m in late_payments.SERVICE_CHARGE.finditer(said))
+    if "remitted" in lower:
+        yield from (m.span() for m in remittances.UNREMITTED.finditer(said))
+    if "satisfied" in lower or "maintained" in lower:
+        yield from breach_reviews.statements(said)
+
+
+def _event(said: str, lower: str) -> unmet.Event | service_levels.Credit | None:
+    """Try the detailed rules only when the sentence can contain the relevant event."""
+    if "credit" in lower and (credit := service_levels.credit(said)):
+        return credit
+    # A missing notice, an uncured defect or a lapse of cover.
+    if (
+        "noti" in lower
+        or "defect" in lower
+        or "fault" in lower
+        or "deficien" in lower
+        or "lapse" in lower
+    ) and (failure := unmet.read(said)):
+        return failure
+    if "pay" in lower or "damages" in lower:
+        return unmet.charge(said)
+    return None
+
+
+def _uncovered(said: str, lower: str, taken: list[Range]) -> Iterator[_Failure]:
+    """Skip overlaps, including any passage taken while handling an earlier match."""
+    failures = _Reader.failures(said, lower)
+    if not failures or default_only(said):
+        return
+    # A restraint names the person bound by "this covenant". Guessing
+    # the previous duty would lose that constraint and the clause boundary.
+    taken.extend(_special_cases(said, lower))
+    for one in failures:
+        if not any(a < one.end and one.start < b for a, b in taken) and not _Reader.turned_down(
+            one, said
+        ):
+            yield one
+
+
 def read_named(
     facts: Facts,
     parties: Parties,
@@ -411,34 +458,21 @@ def read_named(
         if end - start > _TOO_LONG:
             continue
         said = facts.text[start:end]
-        # A restraint names the person bound by "this covenant". Guessing
-        # the previous duty would lose that constraint and the clause boundary.
-        taken = [
-            *(m.span() for m in breach_refs.RESTRAINT.finditer(said)),
-            *(m.span() for m in late_payments.SERVICE_CHARGE.finditer(said)),
-            *(m.span() for m in remittances.UNREMITTED.finditer(said)),
-            *breach_reviews.statements(said),
-        ]
+        lower = folded(said)
+        taken: list[Range] = []
         if cue := requirements.CAUSE.match(facts.text, start, end):
             stop = facts.text.find(";", cue.end(), end)
             stop = stop if stop >= 0 else end
             if claim := standards.read(cue, stop):
                 out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
             taken.append((0, cue.end() - start))
-        if event := service_levels.credit(said) or unmet.read(said) or unmet.charge(said):
+        if event := _event(said, lower):
             # Even where receipt is missing, sending the notice might have
             # discharged the duty. Do not retry this as an admitted failure.
             taken.append(event.trigger)
             if named := _untagged_event(facts, parties, (start, end), event):
                 out.append(named)
-        failures = _Reader.failures(said)
-        if failures and default_only(said):
-            continue
-        for one in failures:
-            if any(a < one.end and one.start < b for a, b in taken) or _Reader.turned_down(
-                one, said
-            ):
-                continue
+        for one in _uncovered(said, lower, taken):
             if reader is None:
                 reader = _Reader(facts, parties, bound, roles)
                 if not reader.duties:
@@ -625,9 +659,10 @@ class _Reader:
         return not GIVES_REMEDY.search(rest) and not (_ANY.search(lead) and _ENDS_UP.search(rest))
 
     @classmethod
-    def failures(cls, said: str) -> list[_Failure]:
+    def failures(cls, said: str, lower: str | None = None) -> list[_Failure]:
         """Return each failure that a sentence speaks of."""
-        lower = folded(said)
+        if lower is None:
+            lower = folded(said)
         missed = _MISSED.search(lower)
         same = missed or _MAY_REPEAT.search(lower)
         out = [
@@ -636,11 +671,16 @@ class _Reader:
             if not _NOT_FINITE.search(said, 0, m.start())
         ]
         negative = missed or _NO.search(lower)
-        unpaid = negative or _MAY_OWE.search(lower)
+        unpaid = (negative or _MAY_OWE.search(lower)) and _PAYMENT.search(lower)
         place = (0, len(said))
-        if unpaid and late_payments.INTEREST_DUE.search(said):
+        if (
+            unpaid
+            and ("interest" in lower or "penalt" in lower or "charge" in lower or "fee" in lower)
+            and late_payments.INTEREST_DUE.search(said)
+        ):
             place = late_payments.trigger(said, place)
-        for m in _UNPAID.finditer(late_payments.without_fee_label(said), *place) if unpaid else ():
+        words = late_payments.without_fee_label(said) if unpaid and "late" in lower else said
+        for m in _UNPAID.finditer(words, *place) if unpaid else ():
             sum_ = m[0]
             if _SUM_FOLLOWS.search(sum_):  # "fails to pay" is followed by what
                 sum_ += cls.cut(said[m.end() : min(place[1], m.end() + 60)])

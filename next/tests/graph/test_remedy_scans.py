@@ -3,8 +3,16 @@
 
 import pytest
 
-from lexnext.graph.any_breach import read_remedies, sentences
-from lexnext.graph.one_duty import _Reader, read_named
+from lexnext.graph import (
+    breach_refs,
+    breach_reviews,
+    late_payments,
+    remittances,
+    service_levels,
+    unmet,
+)
+from lexnext.graph.any_breach import folded, read_remedies, sentences
+from lexnext.graph.one_duty import _event, _Reader, _special_cases, read_named
 from lexnext.graph.who import Parties
 
 from .test_graph_links import contract, duty
@@ -22,6 +30,11 @@ from .test_one_duty import garden
         ("The rent is in arrears", "unpaid"),
         ("A late monthly fee", "unpaid"),
         ("Pike underpaid", "unpaid"),
+        ("Pike fails to rem\u0130t the rent", "unpaid"),
+        ("Delay in ma\u212aing deposits", "unpaid"),
+        ("No consideration has been received", "unpaid"),
+        ("Past-due instalments", "unpaid"),
+        ("Late dues of €75 shall bear interest", "unpaid"),
         ("If Pike omits to supply records", "not_done"),
         ("If supply falls below fifty cartons", "not_done"),
         ("If no\u00a0report is filed", "not_done"),
@@ -89,3 +102,63 @@ def test_the_sentence_opening_a_list_may_have_no_breach_word(lead):
     (found,) = read_remedies(facts)
     assert found.who == ("p",)
     assert facts.text[slice(*found.trigger)] == "breaches this Agreement"
+
+
+@pytest.mark.parametrize(
+    "said",
+    [
+        "If no written not\u0131ce of damage is received, Orla may reject the claim.",
+        "If faults remain uncured, Orla may suspend service.",
+        "If the deficiency remains uncorrected, Orla may withhold payment.",
+        "If the insurance lap\u017fes, Orla may cancel this policy.",
+        "If monthly uptime falls below 99.9%, Orla may deduct a service credit of 5% of the fee.",
+        "If shipment of goods is late, Pike must pay $15.",
+        "For each day of delay in delivering the parts, Pike shall pay $30.",
+        "In the event of late shipment of parts, Orla may recover liquidated damages.",
+    ],
+)
+def test_adverse_events_keep_their_triggers(said):
+    direct = service_levels.credit(said) or unmet.read(said) or unmet.charge(said)
+    assert direct is not None
+    assert _event(said, folded(said)) == direct
+
+
+@pytest.mark.parametrize(
+    "said",
+    [
+        "Restrain Pike from v\u0131olating this restriction",
+        "Late amounts are assessed a processing fee",
+        "Those sums have not been rem\u0130tted",
+        "Orla is not satisfied that Pike has supplied the birds",
+        "If Orla finds that Pike's network is not maintained at the agreed standard of safety",
+    ],
+)
+def test_special_rules_reserve_the_same_text_for_review(said):
+    reserved = [
+        *(m.span() for m in breach_refs.RESTRAINT.finditer(said)),
+        *(m.span() for m in late_payments.SERVICE_CHARGE.finditer(said)),
+        *(m.span() for m in remittances.UNREMITTED.finditer(said)),
+        *breach_reviews.statements(said),
+    ]
+    assert reserved
+    assert list(_special_cases(said, folded(said))) == reserved
+
+
+@pytest.mark.parametrize(
+    "said",
+    [
+        "No party may suspend payments",
+        "Orla shall never be liable",
+        "Orla has no liab\u0130lity",
+        "In no event is Orla re\u017fponsible",
+        "It shall not pay liquidated damages",
+        "Neither party shall bear any liability",
+        "It isn\u2019t responsible for those claims",
+        "Pike cannot\u00a0terminate the lease",
+    ],
+)
+def test_explicit_denials_apply_only_within_the_limb(said):
+    other = "Orla may seek damages"
+    joined = f"{said}; {other}"
+    assert breach_refs.denies_remedy(joined, 0)
+    assert not breach_refs.denies_remedy(joined, joined.index(other))
