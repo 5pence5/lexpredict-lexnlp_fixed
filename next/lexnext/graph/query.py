@@ -120,6 +120,8 @@ class Query:
     """Why a description of failure cannot be interpreted safely."""
     condition: _Condition | None = field(default=None, kw_only=True, repr=False)
     """Conditional question and caller context from read_question, for replay with find."""
+    failed_verb: str | None = field(default=None, kw_only=True, repr=False)
+    """Verb in an explicit failure, used to separate the breach from its remedy."""
 
     def __setstate__(self, state: list[object]) -> None:
         """Use defaults for trailing fields missing in older frozen dataclass pickles."""
@@ -361,6 +363,8 @@ def _select(
         else:
             score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
+            if query.failed_verb and index and _mixed_failure(graph, index, duty, query):
+                continue
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
         best = max(f[0] for f in fits)
@@ -731,6 +735,41 @@ def _states_failure(text: str) -> bool:
     return bool(FAILURE.search(plain))
 
 
+def _mixed_failure(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
+    """Avoid making an act from the verb in a remedy and the object in its trigger."""
+    if not query.consequences or not index.failures:
+        return False
+    act = query.failed_verb
+    if not act or len(query.topic) < 2 or (verb := stem(act)) not in query.topic:
+        return False
+
+    asked = frozenset({verb})
+    other = query.topic - asked
+
+    def split(key: str) -> bool:
+        if not (failed := index.failures.get(key)) or verb not in index.words[key]:
+            return False
+        # “If Pike fails to copy the records, Orla may retain the deposit”
+        # does not say Pike was meant to retain the records.
+        triggers = subject(" ".join(failed))
+        if mentions_act(triggers, act, asked) or not any(
+            w in triggers or not triggers.isdisjoint(RELATED.get(w, ())) for w in other
+        ):
+            return False
+        remedy = _action_words(graph, graph.node(key), asked)
+        return verb in remedy and not mentions_act(remedy, act, query.topic)
+
+    # A partial match to “copy the records” would bring back the same
+    # unrelated remedy even after discarding the direct hit to its text.
+    return split(duty.id) or (
+        any(
+            edge.attrs.get("scope") == "duty" and split(edge.target)
+            for edge in graph.out(duty.id, "on_breach")
+        )
+        and not _has_action(graph, duty, act, asked)
+    )
+
+
 def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
     failed = index.failures.get(duty.id)
     if not failed or graph.into(duty.id, "on_breach"):
@@ -774,7 +813,11 @@ def _follows(
         if query.party and at_fault and query.party not in at_fault:
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
-        if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
+        if score < _SAME_FAILURE:
+            continue
+        if query.failed_verb and _mixed_failure(graph, index, duty, query):
+            continue
+        if (notes := _eligible(graph, duty, query, scope)) is not None:
             scored.append((score, duty, notes))
     best = max((s for s, _, _ in scored), default=0.0)
     return [(d, notes) for s, d, notes in scored if s >= 0.8 * best]
@@ -1743,7 +1786,7 @@ _CONDITION: Final = re.compile(
 _NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
-_ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
+_ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default cannot"))
 _FAIL: Final = frozenset(content("fail fails failed"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -2183,12 +2226,21 @@ def _read_command(
         rest = act.string[act.start("act") :]
         verb = act["verb"].lower()
     topic = _topic(rest, names, breach)
+    if (
+        breach
+        and not (payee or second or ambiguous)
+        and len(topic) > 1
+        and not payment_questions.seeks_payment(topic)
+        and not asks_for_reply(topic)
+    ):
+        verb = failure_questions.missed_act(wording(rest))
     if verb and stem(verb) not in topic:
         verb = None
     return Query(
         party=party,
         payee=payee,
-        action_verb=verb,
+        action_verb=None if breach else verb,
+        failed_verb=verb if breach else None,
         payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,

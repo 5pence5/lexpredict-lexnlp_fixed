@@ -17,6 +17,12 @@ _THEN: Final = re.compile(
 # A named party in these questions asks what follows. Only the party in the
 # event can owe the original duty. Keep requests for specific acts intact.
 _PARTY: Final = r"(?:(?:the\s+)?it|we|you|I|they|us|me|them)"
+_MISSED_ACT: Final = re.compile(
+    rf"^what\s+happens\s+if\s+(?:{_PARTY}|someone|somebody)\s+"
+    r"(?:fail(?:s|ed)?\s+to|never|can(?:['\u2019]t|\s*not)|"
+    r"(?:do|does|did)(?:n['\u2019]t|\s+not))\s+([^\W\d_]+)\b",
+    re.I,
+)
 _CAN_DO: Final = rf"what\s+(?:can|could|may|should)\s+{_PARTY}\s+do"
 _REQUEST: Final = re.compile(
     rf"""(?:
@@ -91,6 +97,14 @@ def paid_charge(event: str) -> bool:
     """Check a positive condition, including one read from a previously saved graph."""
     fee = LATE_CHARGE.search(event)
     return bool(fee and _FEE_PAYMENT.search(event, 0, fee.start()) and not _failed(event))
+
+
+def missed_act(text: str) -> str | None:
+    """Read one explicit failed act after the question and actor are normalized."""
+    match = _MISSED_ACT.match(text)
+    if not match or re.search(r"\b(?:and|or|but|if|when|unless)\b", text[match.end() :], re.I):
+        return None
+    return match[1].lower()
 
 
 def condition_words(text: str) -> str:
