@@ -33,7 +33,7 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import cap_questions, failure_questions, receipt_questions
+from . import billing_questions, cap_questions, failure_questions, receipt_questions
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope, citation
@@ -410,6 +410,7 @@ class FactPicker:
             not conditional
             and not receipt_questions.CUE.search(command)
             and (ask.wants or not seeks_payment(ask.duty.topic))
+            and not billing_questions.disputes_bill(ask.duty.topic, ask.duty.action_verb)
             and not could_name_recipient(command)
         ):
             return None
@@ -425,6 +426,7 @@ class FactPicker:
                 or query.payee
                 or query.action_verb == "pay"
                 or seeks_payment(query.topic)
+                or billing_questions.disputes_bill(query.topic, query.action_verb)
                 or query.receipt
             )
             or query.consequences
