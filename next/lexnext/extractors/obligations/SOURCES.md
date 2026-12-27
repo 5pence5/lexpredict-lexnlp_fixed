@@ -1,5 +1,6 @@
 # Sources
 
+- The wording for interrupted descriptions of failure in `phrases.py` was written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 - The activity names and phrases for permission, prohibition and incurring costs in `activities.py` and `triggers.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented sentences and the development split of the linked contracts.
 - **Word lists** in `lexicon.py` and the cue phrases in `phrases.py` and `triggers.py`: written for this project by Claude, 2026-12-23, and extended by reading the `dev` half of the labelled passages below. Not copied from any list or library. MIT, like the code.
 - **Labelled passages** used for tuning and measuring are test data and are not part of the package. See `tests/extractors/obligations/data/SOURCES.md`.
