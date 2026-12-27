@@ -12,6 +12,8 @@ The expressions for one-line instalment schedules, remittances and settling invo
 
 The wording for yes/no questions about obligations and rights in `query.py` and for uncured defects in `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
 
+The expressions in `who.py` for joint declarations, legal forms and the separators between party names were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
