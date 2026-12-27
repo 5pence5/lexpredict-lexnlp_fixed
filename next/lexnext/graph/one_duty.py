@@ -24,6 +24,7 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_reports,
     breach_reviews,
     breach_topics,
     duty_terms,
@@ -739,6 +740,10 @@ class _Reader:
     def match(self, one: _Failure, sentence: Range, owner: Who | None = None) -> _Found | None:
         """Find the duties a failure is a failure of, or nothing when none fits well."""
         a, b = sentence[0] + one.start, sentence[0] + one.end
+        if one.how in {"not_done", "unpaid"} and breach_reports.reported_invoice(
+            self.text, sentence, (a, b)
+        ):
+            return None
         who = owner or self.failing(sentence, a, b)
         blamed = set(who.parties) if not who.generic else set()
         # In "Pike shall pay Orla a penalty", the nearest party is

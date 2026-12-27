@@ -75,3 +75,20 @@ def test_the_payment_obligation_still_carries_its_own_remedy():
     graph = invoice("fails to pay Orla the invoice", "approve the invoice")
     (edge,) = graph.into("stop", "on_breach")
     assert edge.source == "pay"
+
+
+@pytest.mark.parametrize("tagged", [False, True])
+@pytest.mark.parametrize(
+    "report",
+    [
+        "reports that Orla has failed to approve the invoice",
+        "claims that Orla failed to pay the invoice",
+        "states that Orla has not approved the invoice",
+        "alleges that Orla did not pay the invoice",
+    ],
+)
+def test_a_report_is_the_trigger_even_if_both_parties_handle_the_invoice(report, tagged):
+    graph = invoice(report, "approve the invoice", tagged=tagged)
+    assert not list(graph.edges("on_breach"))
+    for name in ("pay", "act", "other"):
+        assert not describe(graph, name).consequences

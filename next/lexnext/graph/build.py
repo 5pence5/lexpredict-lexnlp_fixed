@@ -1877,6 +1877,8 @@ class _Builder:
                     continue
                 group = general if cue and not report else named
                 failure = FAILURE.search(self.text, *limb)
+                if failure and breach_reports.reported_invoice(self.text, limb, failure.span()):
+                    continue
                 if failure and (owner := self.parties.failure_owner(limb, at=failure.start())):
                     span, actor = owner
                     if actor.parties:
