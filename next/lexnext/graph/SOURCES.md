@@ -16,6 +16,8 @@ The wording for breaches by a party in a defined role or by its representative w
 
 The phrases for missing labels and the distinction between a marking and the item that carries it were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
+The phrases for sharing credentials, granting access and identifying authorised users in `access_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
+
 The rules and word lists here were written for this project, without opening the source of LexNLP. They use no outside word list, model or table.
 
 The phrases for pricing schedules, payment failures, payer and recipient questions, breach exceptions, actor questions and calendar limits were written here on 2026-12-26 under the MIT licence. The inflections and everyday expressions for topic searches have the same origin. The checks used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and the CC BY 4.0 labels.
