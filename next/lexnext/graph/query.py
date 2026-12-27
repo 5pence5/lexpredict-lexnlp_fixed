@@ -2183,7 +2183,8 @@ def _check_question(
 ) -> tuple[Query, str, str]:
     """Keep refusals that would otherwise look like a valid, often unlimited search."""
     if (
-        query.calendar_problem
+        query.refusal
+        or query.calendar_problem
         or query.event_problem
         or (not query.topic and not query.party and _category_request(question) == query)
         or (not query.condition and query.receipt and (query.receipt.problem or not query.party))
@@ -2263,8 +2264,8 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     if (
         cut
         and cut[0].lower() == "when"
-        and _WHEN.match(question)
         and re.match(rf"\s+(?:{_YES_NO}|will)\b", question[cut.end() :], re.I)
+        and _WHEN.match(_clause_command(question)[1])
     ):
         # “When must Orla pay if Pike accepts?” asks when, then names a condition.
         cut = _CONDITION.search(question, cut.end())
@@ -2294,6 +2295,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     # A request for a specific right is about the named holder, even
     # when a different party's failure would trigger that right.
     masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
+    masked = _clause_command(masked)[1]
     # Keep an unfamiliar subject attached to the command too. Otherwise
     # a replay could attribute its requested act to the party in the event.
     start = re.match(rf"^\s*{_YES_NO}\s+(?:the\s+)?", masked, re.I)
@@ -2304,6 +2306,12 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         or _DIRECT_ACT.match(masked)
         or receipt_questions.ASKS.match(masked)
         or _open_payment(masked)
+        or (
+            _WHEN.match(masked)
+            and re.search(
+                rf"\b(?:am|is|are|must|shall)\s+{_ACTOR}\s+(?:be\s+)?(?:owed|paid)\b", masked, re.I
+            )
+        )
         or (start and (_CAPITALS.match(masked, start.end()) or _ROLE_ASKED.match(masked)))
         or failure_questions.asks_permission(masked, condition)
         or (
@@ -2682,7 +2690,10 @@ def _read_command(
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    party, payee, ambiguous, question, missed = _question_parties(question, names, asked_by)
+    roles = _question_parties(question, names, asked_by)
+    if roles.problem:
+        return Query(refusal=_Refusal(roles.problem))
+    party, payee, ambiguous, question = roles.party, roles.payee, roles.ambiguous, roles.rest
     if condition and (unclear_event := _party_mentions(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
     if not asked_by and (personal := _MY_APPROVAL.match(condition)):
@@ -2719,14 +2730,16 @@ def _read_command(
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    payment = _open_payment(rest) if not (payee or breach) else None
+    payment = rest if roles.paid_item else None
+    if not (payment or payee or breach):
+        payment = _open_payment(rest)
     if (party or condition) and not (payee or breach or payment) and _asks_directly(rest):
         verb, topic = _direct_topic(rest, names)
     elif payment:
         verb, topic = "pay", _topic(payment, names, False)
     else:
         verb, topic = None, _topic(rest, names, breach)
-    if verb == "pay":
+    if verb == "pay" and not payee:
         payee, unclear = payment_questions.named_payee(
             payment or rest, names, _names_pattern(names, rest), asked_by
         )
@@ -2754,7 +2767,7 @@ def _read_command(
         payee=payee,
         action_verb=None if breach else verb,
         failed_verb=verb if breach else None,
-        payee_on_duty=bool(payee and breach and (missed or second)),
+        payee_on_duty=bool(payee and breach and (roles.missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,
         within=limit,
@@ -2936,14 +2949,14 @@ def _names_pattern(names: Mapping[str, str | None], text: str | None = None) -> 
 
 def _question_parties(
     question: str, names: Mapping[str, str | None], asked_by: str | None
-) -> tuple[str | None, str | None, str | None, str, bool]:
+) -> payment_questions.Roles:
     """Find the payer and recipient before reading the topic and kind of duty."""
     known = _names_pattern(names, question)
     # A pronoun or a short title such as "the Bank" can still be a payee
     # even when no literal name occurs in the question.
     payment_names = known or (r"(?!)" if names else "")
     if passive := payment_questions.passive(question, names, payment_names, asked_by):
-        return *passive, False
+        return passive
     party, ambiguous, question = _actor(question, names, known)
     # "What must it pay X, and what happens if it doesn't?" keeps the
     # follow-up for the consequence reader, outside the recipient's name.
@@ -2965,7 +2978,7 @@ def _question_parties(
         command, names, payment_names, asked_by, active
     )
     if unclear:
-        return None, None, ambiguous or unclear, question, False
+        return payment_questions.Roles(None, None, ambiguous or unclear, question)
     if (
         missed
         and party
@@ -2987,7 +3000,9 @@ def _question_parties(
         rest = rest[: assigned.start()] + noun + rest[assigned.end() :]
     if not party and not ambiguous and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", rest):
         party = asked_by
-    return party, payee, ambiguous, rest + (second[0] if second else ""), bool(missed)
+    return payment_questions.Roles(
+        party, payee, ambiguous, rest + (second[0] if second else ""), missed=bool(missed)
+    )
 
 
 def _actor(
