@@ -14,7 +14,7 @@ from typing import Final
 
 from .facts import Facts, Norm, Range
 from .who import Parties
-from .words import content
+from .words import content, stem
 
 _IF: Final = r"\b(?:if|when|where)\s+"
 _WHICH: Final = r"(?:(?:an?|the|any|all|each)\s+)?"
@@ -55,6 +55,41 @@ _UNCURED: Final = re.compile(
 )
 _POLICY: Final = _WHICH + r"(?P<item>(?:[\w-]+\s+){0,3}?(?:insurance|coverage|insurance\s+cover))"
 _LAPSE: Final = re.compile(rf"{_IF}{_POLICY}\s+(?:lapses?|has\s+lapsed){_END}", re.I)
+_PAY: Final = re.compile(r"\b(?:shall|must|will|is\s+required\s+to)\s+pay\b", re.I)
+_DAMAGES: Final = re.compile(r"\b(?:liquidated|delay|agreed)\s+damages\b", re.I)
+_DUE: Final = re.compile(
+    r"\bdamages(?:\s+of\s+[^;:]{1,36}?)?\s+(?:shall|must|will)\s+be\s+payable\s+to\s+"
+    r"(?P<to>[\w-]+(?:\s+[\w-]+){0,3}?)(?=\s+for\b|\s*[,.;]|\s*$)",
+    re.I,
+)
+_RATE: Final = (
+    r"\bfor\s+(?:each|every)\s+(?:(?:calendar|working|business)\s+)?"
+    r"(?:day|hour|week|month)\s+"
+)
+_STOP: Final = r"(?=\s*[,.;:]|\s*$)"
+_LATE: Final = (
+    re.compile(
+        rf"{_RATE}of\s+delay\s+in\s+"
+        r"(?P<verb>delivering|shipping|returning|supplying|submitting|installing|completing"
+        rf"|(?:delivery|shipment)(?=\s+of\b))\s+(?:of\s+)?{_ITEM}{_STOP}",
+        re.I,
+    ),
+    re.compile(
+        rf"(?:{_IF}|{_RATE}(?:that\s+)?)(?:the\s+)?(?P<verb>delivery|shipment)\s+of\s+{_ITEM}"
+        rf"\s+is\s+(?:late|overdue|delayed){_STOP}",
+        re.I,
+    ),
+    re.compile(
+        rf"{_IF}{_ITEM}\s+(?:is|are|has\s+been|have\s+been)\s+"
+        rf"(?P<not>not\s+)?(?P<verb>delivered|shipped|returned|submitted|installed)\s+"
+        rf"(?(not)(?:on\s+time|by\s+(?:the\s+)?(?:deadline|due\s+date))|late){_STOP}",
+        re.I,
+    ),
+    re.compile(
+        rf"\bin\s+the\s+event\s+of\s+late\s+(?P<verb>delivery|shipment)\s+of\s+{_ITEM}{_STOP}",
+        re.I,
+    ),
+)
 _FOREIGN: Final = re.compile(
     r"\b(?:unless|except|neither|without|never|even\s+if|or|and|under|pursuant|despite|"
     r"provided\s+that|notwithstanding|subject\s+to|its|their)\b|n['\u2019]t\b",
@@ -71,6 +106,7 @@ _MODAL: Final = re.compile(r"\b(?:shall|must|will|undertakes?\s+to|agrees?\s+to)
 _BOUND: Final = (
     r"(?=\s+(?:to|within|by|after|before|in|on|at|throughout|for|during|promptly)\b|\s*[,.;:]|\s*$)"
 )
+_PERFORM: Final = re.compile(rf"(?P<act>[a-z]+)\s+{_ITEM}{_BOUND}", re.I)
 _RECIPIENT: Final = r"(?P<who>[\w-]+(?:\s+[\w-]+){0,3}?)"
 _SEND: Final = re.compile(
     rf"(?:notify|inform)\s+{_RECIPIENT}\s+(?:in\s+writing\s+)?"
@@ -95,10 +131,25 @@ class Event:
     rule: str
     trigger: Range
     item: frozenset[str]
-    written: bool
+    written: bool = False
+    verb: str = ""
+    recipient: str = ""
+
+    def actor(self, text: str, place: Range, parties: Parties) -> str | None:
+        """Find the subject of a grant or payment outside the condition."""
+        if self.recipient:
+            return parties.lookup(self.recipient)
+        modal = _PAY if self.rule == "delay_charge" else _REMEDY
+        if not (grant := modal.search(text, *place)):
+            return None
+        start = place[0]
+        if start + self.trigger[1] <= grant.start():
+            start += self.trigger[1]
+        holders = {p for _, _, p in parties.named_in(start, grant.start())}
+        return holders.pop() if len(holders) == 1 else None
 
     def source(self, facts: Facts, before: int, parties: Parties, holder: str) -> Norm | None:
-        """Return the only matching duty if it binds someone other than the right holder."""
+        """Match a single promise owed by the payer of a fee or the other party to a right."""
         duties = [
             n
             for n in facts.norms
@@ -108,6 +159,8 @@ class Event:
             return None
         duty = duties[0]
         who = parties.subject(duty.bearer).parties if duty.bearer else ()
+        if self.rule == "delay_charge":
+            return duty if who == (holder,) else None
         return duty if len(who) == 1 and holder not in who else None
 
     def matches(self, text: str, norm: Norm, parties: Parties, holder: str) -> bool:
@@ -120,7 +173,11 @@ class Event:
         act = text[slice(*norm.action)] if norm.action else said
         modal = _MODAL.search(act)
         start = modal.end() if modal else 0
-        if self.rule == "missing_notice":
+        if self.verb:
+            match = _PERFORM.match(act, start)
+            if not match or stem(match["act"]) != self.verb:
+                return False
+        elif self.rule == "missing_notice":
             if self.written and not _WRITTEN.search(said):
                 return False
             match = _SEND.match(act, start) or _ISSUE.match(act, start)
@@ -135,6 +192,33 @@ class Event:
         else:
             match = _KEEP.match(act, start)
         return bool(match and self.item == content(match["item"]))
+
+
+def charge(said: str) -> Event | None:
+    """Read the act and object in a charge for delay, leaving ordinary daily rates alone."""
+    if not (_PAY.search(said) or _DAMAGES.search(said)) or _FOREIGN.search(said):
+        return None
+    for pattern in _LATE:
+        delay = pattern.search(said)
+        if not delay or not (what := content(delay["item"])):
+            continue
+        rest = said[: delay.start()] + " " + said[delay.end() :]
+        if _NEGATED.search(rest):
+            return None
+        # Strip the gerund first so "delivering" has the same root as
+        # "deliver" and "delivery". A named payer owes the earlier duty.
+        verb = stem(delay["verb"].lower().removesuffix("ing").removesuffix("ed"))
+        recipient = ""
+        if _PAY.search(rest):
+            rule = "delay_charge"
+        elif _DAMAGES.search(rest) and (owed := _DUE.search(rest)):
+            rule, recipient = "delay_award", owed["to"]
+        elif _DAMAGES.search(rest) and _REMEDY.search(rest):
+            rule = "delay_award"
+        else:
+            return None
+        return Event(rule, delay.span(), frozenset(what), verb=verb, recipient=recipient)
+    return None
 
 
 def nonreceipt(said: str) -> bool:
