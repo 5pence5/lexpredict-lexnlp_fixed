@@ -4,13 +4,13 @@
 
 from __future__ import annotations
 
-from . import custody, quality
+from . import custody, quality, referrals
 from . import lexicon as lx
 from .base import TextReader
 from .people import _COMPANY, is_adverb
 from .phrases import EVENTS, cue_at, phrases, time_reference
 from .records import Draft, Subject, Trigger
-from .tokens import after_number, after_reference
+from .tokens import after_number, after_opening, after_reference
 
 _HEADINGS = lx.word_set(
     "responsibilities duties requirements obligations restrictions terms conditions rules "
@@ -23,6 +23,7 @@ _QUALIFIERS = lx.word_set("the prior written express specific signed advance")
 _STATE = lx.word_set("late overdue due complete correct valid final outstanding unpaid")
 _OPENING = lx.word_set("""
     subject unless provided in after before on at by from until following prior as no not if when
+    depending
 """)
 
 
@@ -131,6 +132,14 @@ class SubjectReader(TextReader):
         if t.rule == "defect-warranty" and (end := self._warrantor_end(lo, t.a)):
             return Subject(lo, end, lo, True)
         if (
+            t.passive
+            and t.modal in ("shall", "must", "will", "may")
+            and self._low(t.verb) == "referred"
+            and (issue := referrals.issue(self.toks, lo, t.a))
+        ):
+            t.rule = "modal-referral"
+            return issue
+        if (
             not t.inverted
             and t.a - lo > 2
             and self._low(lo) in _OPENING
@@ -207,6 +216,11 @@ class SubjectReader(TextReader):
 
     def _qualified_actor(self, start: int, end: int) -> int | None:
         """Split an unpunctuated qualifier only if a complete party follows it."""
+        actor = after_opening(self.toks, start, end)
+        if actor > start:
+            if self.people.full_phrase(actor, end) == end or self._named_actor(actor, end):
+                return actor
+            return None
         hit = cue_at(self.toks, start, end)
         if not hit:
             return None

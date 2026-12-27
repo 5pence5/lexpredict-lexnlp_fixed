@@ -22,6 +22,8 @@
 - **Coordinated actions** in `lists.py` and `engine.py` use original MIT-licensed rules written here on 2026-12-27. The decision to split actions uses their objects, local modifiers and shared trigger. The checks use invented clauses and only the development split of linked contracts.
 - **List choices and shared opening conditions** in `tokens.py`, `lists.py`, `subjects.py`, `phrases.py` and `engine.py` are original MIT-licensed work dated 2026-12-27. The patterns for middle dots, action lists, conditions and net payments use invented examples and the development split of linked contracts.
 - **Custody and record deletion** in `custody.py`, `judge.py`, `subjects.py` and `phrases.py` use original rules written on 2026-12-27 under the MIT licence. They were checked against invented controls and the development split of the linked contracts.
+- **Dispute referrals** in `referrals.py`, `subjects.py` and `judge.py` use original rules written here on 2026-12-27 under the MIT licence. They were checked with invented clauses and the development split of the linked contracts.
+- **Numbered duties and opening criteria** in `tokens.py`, `subjects.py` and `phrases.py` use original rules written here on 2026-12-27 under the MIT licence. Their checks use invented clauses and the development split of the linked contracts.
 - **Work standards and dotted references** in `judge.py` and `tokens.py` use original English wording and structural checks written here on 2026-12-27 under the MIT licence. Examples were invented for this project and checked against development contracts.
 - **Company names with ampersands** in `people.py`, `triggers.py`, `judge.py` and `engine.py` use original rules written here on 2026-12-27 under the MIT licence. The legal endings also appear in this project's [company forms](../parties/legal_forms.py). Checks use invented names, addresses and trading styles, and the development split of the linked contracts.
 - **Opening qualifiers** in `subjects.py`, `engine.py` and `tokens.py` use original English phrases and structural checks written here on 2026-12-27. The examples cover clause numbers, consent, short provisos and exceptions, with and without punctuation. We used invented examples and the development split of the linked contracts. MIT, like the code.
@@ -29,5 +31,7 @@
 - **Consecutive list items** in `tokens.py`, `lexicon.py`, `base.py` and `engine.py` use original label patterns, action words and local qualifier checks written here on 2026-12-27 under the MIT licence. Examples were invented for this project and checked alongside the development split of the linked contracts.
 
 - **Objects and secondary duties** in `engine.py`, `subjects.py`, `tokens.py` and `lexicon.py` use original checks and English role names written here on 2026-12-27 under the MIT licence. Tests use invented examples and the development split of the linked dataset. The symbol category comes from the Python standard library.
+
+- **Lettered references** in `phrases.py` use the existing citation reader and original English expressions written here on 2026-12-27 under the MIT licence. We checked them on invented conditions, exceptions and deadlines.
 
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.

@@ -8,6 +8,16 @@ from typing import Final
 
 from .words import content, stem
 
+# “Finds a broken lock” describes an object. Preserve “has broken
+# clause 4”, a broken promise and any independent failure in the sentence.
+_DESCRIBES: Final = re.compile(
+    r"(\b(?:a|the|any|each|such|these|those|finds?|discovers?|observes?)\s+)broken"
+    r"(?=\s+[a-z])(?!(?:\s+[\w-]+){0,2}\s+(?:contracts?|agreements?|covenants?|terms?|"
+    r"promises?|undertakings?|clauses?|articles?|sections?|paragraphs?|provisions?|conditions?|"
+    r"requirements?|duties|duty|obligations?|rules?|laws?|warrant(?:y|ies))\b)",
+    re.I,
+)
+
 # "The damage is not due to the equipment" rules out a cause. "The
 # overpayment is due to a default" leaves the breached duty unnamed.
 _STATUS: Final = re.compile(
@@ -59,6 +69,11 @@ _ACTS: Final = re.compile(rf"\s*(?:(?:also|first|{_ADVERB})\s+){{0,3}}([a-z]+)\b
 _BAN: Final = re.compile(
     r"(?:^\s*|\b(?:must|shall|may|will|can)\s+)(?:not|never)\s+|\bcannot\s+", re.I
 )
+
+
+def without_description(said: str) -> str:
+    """Mask an attributive 'broken' without changing positions in the text."""
+    return _DESCRIBES.sub(r"\1      ", said)
 
 
 def missed_act(failure: str) -> str:

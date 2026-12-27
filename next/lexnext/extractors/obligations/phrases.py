@@ -560,7 +560,10 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
     out: list[Phrase] = []
     i = a
     while i < b:
-        hit = cue_at(toks, i, b)
+        if front and i + 2 < b and toks[i].low == "depending" and toks[i + 1].low == "on":
+            hit: tuple[str, PhraseKind, int] | None = "depending on", "condition", i + 2
+        else:
+            hit = cue_at(toks, i, b)
         if hit is None:
             i += 1
             continue
@@ -830,6 +833,24 @@ def _date_event(toks: list[Token], k: int, b: int) -> bool:
     return False
 
 
+def _lettered_reference(toks: list[Token], k: int, b: int) -> bool:
+    """Keep the label in “sign Annex A” apart from an article in “a revised invoice”."""
+    if toks[k].text != "A":
+        return False
+    if (
+        k + 1 < b
+        and toks[k + 1].word
+        and toks[k + 1].low not in lx.PREPOSITIONS | lx.CONJ | _FINITE
+    ):
+        return False
+    return ends_citation(toks, k - 1, k + 1) or toks[k - 1].low in {
+        "addendum",
+        "amendment",
+        "attachment",
+        "part",
+    }
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         return _closed_end(toks, j, b, cue, front)
@@ -872,6 +893,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             and t.low in ("a", "an", "all", "any", "the")
             and not toks[k - 1].label
             and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
+            and not _lettered_reference(toks, k, b)
             and not (kind == "timing" and _date_event(toks, k, b))
         ):
             return k  # "return, upon termination of this Agreement all copies"

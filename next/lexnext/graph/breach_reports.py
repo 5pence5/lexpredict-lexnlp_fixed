@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from typing import Final
 
 from .breach_topics import missed_report
+from .facts import Norm
 from .who import Parties, Who
+from .words import content
 
 _NAME: Final = r"[\w-]+(?:\s+[\w-]+){0,4}?"
 _NOTICE: Final = (
@@ -46,6 +48,93 @@ _PASSIVE: Final = re.compile(
     re.I,
 )
 _UNPROVEN: Final = re.compile(r"\b(?:possible|alleged|suspected|potential)\b", re.I)
+_OMITTED: Final = re.compile(
+    rf"(?:if|when)\s+(?P<actor>{_NAME})\s+"
+    r"(?:proceeds?|continues?|performs?|undertakes?|starts?|begins?|carr(?:y|ies)\s+out)\b"
+    r"(?P<event>[^.;:]{0,200}?)\s+without\s+(?:first\s+)?(?:giving|sending|providing)\s+"
+    rf"(?:such|that)\s+(?P<written>written\s+)?notice\s+to\s+(?:the\s+)?(?P<to>{_NAME})",
+    re.I,
+)
+_COST: Final = re.compile(
+    r"(?:pay|bear|be\s+liable\s+for)\s+(?:(?:any|all|the)\s+)?"
+    r"(?:resulting\s+(?:costs?|losses|damages)|(?:costs?|losses|damages)\s+"
+    r"(?:arising\s+therefrom|incurred\s+as\s+a\s+result))\.?",
+    re.I,
+)
+_ADVISE: Final = re.compile(
+    r"(?:notify|(?:give|send|provide)\s+(?P<written>written\s+)?notice\s+to)"
+    rf"\s+(?:the\s+)?(?P<to>{_NAME})(?P<writing>\s+in\s+writing)?",
+    re.I,
+)
+_GAP: Final = re.compile(r"(?:,?\s+and\s+[^.;:]{1,180})?\.\s*", re.I)
+_COMMAND: Final = re.compile(r"\s+(?:shall|must|will)\s+(?:(?:promptly|immediately)\s+)?", re.I)
+_LIMIT: Final = re.compile(
+    r"\b(?:unless|except|subject\s+to|provided\s+that|not|never|without|waiv\w*|"
+    r"if|when|notif\w*|notice\w*)\b|\n\s*\n",
+    re.I,
+)
+
+
+def omitted(text: str, norm: Norm, parties: Parties, actor: str) -> re.Match[str] | None:
+    """Read costs expressly triggered by proceeding without giving such notice."""
+    if (
+        norm.kind != "obligation"
+        or not norm.action
+        or not _COST.fullmatch(text, *norm.action)
+        or not norm.bearer
+        or not _COMMAND.fullmatch(text, norm.bearer[1], norm.action[0])
+        or norm.exceptions
+        or len(norm.conditions) != 1
+        or not (event := _OMITTED.fullmatch(text, *norm.conditions[0]))
+        or parties.lookup(event["actor"]) != actor
+        or _LIMIT.search(event["event"])
+        or parties.named_in(*event.span("event"))
+    ):
+        return None
+    recipient = event["to"]
+    # A notice can go to an outside professional. Keep an exact repeated
+    # title local to these two sentences, without inventing a contract party.
+    addressee = parties.lookup(recipient)
+    if not addressee and (
+        not all(word[0].isupper() for word in recipient.split())
+        or any(
+            recipient.casefold() == name.casefold()
+            for party in parties.entries
+            for name in (party.name, *party.aliases)
+        )
+    ):
+        return None  # Unknown description or a name shared by several parties.
+    if addressee == actor or recipient.lower() in {"it", "them", "us", "you"}:
+        return None
+    return event
+
+
+def required_notice(text: str, norm: Norm, omitted: re.Match[str]) -> bool:
+    """Require one adjacent notice to the very same recipient."""
+    if (
+        norm.kind != "obligation"
+        or not norm.action
+        or not norm.bearer
+        or not _COMMAND.fullmatch(text, norm.bearer[1], norm.action[0])
+        or norm.exceptions
+        or len(norm.conditions) > 1
+        or not 0 < omitted.start() - norm.action[1] <= 200
+        or not (notice := _ADVISE.fullmatch(text, *norm.action))
+        or notice["to"].casefold() != omitted["to"].casefold()
+        or (omitted["written"] and not (notice["written"] or notice["writing"]))
+    ):
+        return False
+    gap = text[norm.action[1] : omitted.start()]
+    if not _GAP.fullmatch(gap) or _LIMIT.search(gap):
+        return False
+    condition = text[slice(*norm.conditions[0])] if norm.conditions else ""
+    event = omitted["event"]
+    if condition and len(content(condition) & content(event)) < 2:
+        return False
+    # Allow a repeated list within the same condition. A fresh alternative
+    # could put the omission under a different trigger.
+    choices = re.search(r"\b(?:and|or)\b", event, re.I)
+    return not choices or event[choices.start() :].rstrip(" ,").casefold() in condition.casefold()
 
 
 @dataclass(frozen=True, slots=True)
