@@ -157,6 +157,6 @@ def test_giving_notice_of_a_defect_is_distinct_from_curing_it():
     )
     (link,) = graph.into("end", "on_breach")
     assert link.source == "repair"
-    assert [graph.quote(s) for s in link.evidence] == [event]
+    assert [graph.quote(s) for s in link.evidence] == [event, repair]
     assert not link.attrs["certain"]
     assert not describe(graph, "notify").consequences
