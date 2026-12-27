@@ -285,6 +285,10 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
         if cut:
             cuts.append(i)
             open_list = False
+            if rules and i == line and not t.label:
+                # A heading on a new line can follow the final list item.
+                # Its words, such as "before opening", cannot time the next duty.
+                listed = False
     cuts.append(len(toks))
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
 
@@ -339,6 +343,26 @@ def _subclauses(toks: list[Token], start: int, end: int) -> int:
     return start
 
 
+def after_reference(toks: list[Token], lo: int, end: int) -> int:
+    """Find the end of a named cross-reference such as 'clauses 4.2(b) and 5'."""
+    if lo >= end or (toks[lo].low not in _CITES and toks[lo].text != "§"):
+        return lo
+    number = lo + 1
+    if number < end and toks[number].text == "§" and toks[lo].text == "§":
+        number += 1
+    while number < end:
+        if _CLAUSE_NO.fullmatch(toks[number].text):
+            finish = _subclauses(toks, number + 1, end)
+        elif (finish := _subclauses(toks, number, end)) == number:
+            return lo
+        if finish >= end or toks[finish].low not in ("and", "or"):
+            return finish
+        number = finish + 1
+        if number < end and toks[number].low in _CITES:
+            number += 1
+    return lo
+
+
 def after_number(toks: list[Token], lo: int, end: int) -> int:
     """Find the subject after "Section 1.2(a)" or "1. DELIVERY 1.1"."""
     if lo >= end:
@@ -348,6 +372,8 @@ def after_number(toks: list[Token], lo: int, end: int) -> int:
     k = lo
     if number < end and toks[number].text[0].isdigit():
         k = number + 1
+        if "." in toks[number].text and _CLAUSE_NO.fullmatch(toks[number].text):
+            explicit = True
         if k < end and toks[k].text in ".:":
             k += 1
         # Some flattened contracts have lost every line break. Require
