@@ -11,5 +11,6 @@
 - **Shared modals** in `lists.py` use original English word lists written for this project on 2026-12-27 under the MIT licence. The checks use invented contracts and the development split of the [linked contracts](../../../dataset/README.md).
 - **Qualifiers before lists** in `triggers.py` use original rules written here on 2026-12-27 under the MIT licence. We checked the rules against invented examples and development contracts. They reuse the reader's existing list markers and verb vocabulary.
 - **Company abbreviations** in `people.py` reuse the existing list in that file. The checks for lower-case suffixes, conjunctions and trading names were written here on 2026-12-27 under the MIT licence and tested on invented names.
+- **Opening qualifiers** in `subjects.py`, `engine.py` and `tokens.py` use original English phrases and structural checks written here on 2026-12-27. The examples cover clause numbers, consent, short provisos and exceptions, with and without punctuation. We used invented examples and the development split of the linked contracts. MIT, like the code.
 
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.

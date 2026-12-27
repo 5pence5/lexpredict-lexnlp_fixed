@@ -531,6 +531,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                         p.b - p.a < 7
                         and p.cue.startswith(("except", "provided"))
                         and "that" in (self._low(p.a + 1), self._low(p.b - 1))
+                        and not (p.cue == "provided that" and self._has_finite(p.a + 2, p.b))
                     )
                 ]
         return out

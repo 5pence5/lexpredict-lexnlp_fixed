@@ -9,13 +9,17 @@ from .base import TextReader
 from .people import _COMPANY, is_adverb
 from .phrases import cue_at
 from .records import Draft, Subject, Trigger
-from .tokens import after_number
+from .tokens import after_number, after_reference
 
 _HEADINGS = lx.word_set(
     "responsibilities duties requirements obligations restrictions terms conditions rules "
     "provisions arrangements"
 )
 _EMBEDDED = lx.word_set("which who whom if unless whether when where whenever while until")
+_AGREED = lx.word_set("agreed provided stated directed specified authorised authorized permitted")
+_CONSENT = lx.word_set("consent permission approval authorisation authorization")
+_QUALIFIERS = lx.word_set("the prior written express specific signed advance")
+_STATE = lx.word_set("late overdue due complete correct valid final outstanding unpaid")
 
 
 class SubjectReader(TextReader):
@@ -106,6 +110,13 @@ class SubjectReader(TextReader):
         first = after_number(self.toks, lo, t.a)
         if first > lo and self.toks[first].low not in _COMPANY:
             lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
+        if (
+            not t.inverted
+            and t.a - lo > 3
+            and self._low(lo) in ("subject", "unless", "provided", "in")
+            and (actor := self._qualified_actor(lo, t.a)) is not None
+        ):
+            return Subject(actor, t.a, lo, True, self._neg(actor))
         s = self._subject_of(t, lo, prev)
         joined = s and not s.person and not t.inverted and self._low(s.b - 2) in ("and", "but")
         if s and joined and self._low(s.b - 1) in lx.PRONOUNS:  # "... has read this and it shall"
@@ -119,6 +130,53 @@ class SubjectReader(TextReader):
         if s is None and not t.inverted and t.a > lo:
             s = self._after_opening(t, lo)
         return s
+
+    def _qualified_actor(self, start: int, end: int) -> int | None:
+        """Split an unpunctuated qualifier only if a complete party follows it."""
+        hit = cue_at(self.toks, start, end)
+        if not hit:
+            return None
+        cue, _, k = hit
+        if cue == "subject to":
+            actor = after_reference(self.toks, k, end)
+            if actor == k:
+                while k < end and self._low(k) in _QUALIFIERS:
+                    k += 1
+                if self._low(k) not in _CONSENT:
+                    return None
+                actor = k + 1
+        elif cue == "unless" and self._low(k) == "otherwise" and self._low(k + 1) in _AGREED:
+            actor = k + 2
+        elif cue == "provided that" or (cue == "in the event" and self._low(k) == "that"):
+            return self._after_predicate(k + (cue == "in the event"), end)
+        else:
+            return None
+        if actor < end and (
+            self.people.full_phrase(actor, end) == end or self._named_actor(actor, end)
+        ):
+            return actor
+        return None
+
+    def _after_predicate(self, start: int, end: int) -> int | None:
+        """Find the new actor in 'provided that payment is received the Seller shall'."""
+        for k in range(start, min(end - 1, start + 22)):
+            w = self._low(k)
+            if w in lx.MODALS | lx.RELATIVES or self.toks[k].text in ",;:":
+                break
+            if k < start + 2:
+                continue
+            if w in _STATE or self._participle(k):
+                if self._low(k - 1) not in lx.BE_FORMS:
+                    continue
+            elif not (
+                w in lx.ACTION_VERBS
+                and self._low(k - 1) == "to"
+                and self._low(k - 2) in ("fail", "fails", "failed")
+            ):
+                continue
+            if self.people.full_phrase(k + 1, end) == end or self._named_actor(k + 1, end):
+                return k + 1
+        return None
 
     def _sharing(self, end: int, lo: int) -> Subject | None:
         """Read "Defendant waives and shall not plead": two verbs with one subject."""
