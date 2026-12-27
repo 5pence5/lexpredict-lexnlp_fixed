@@ -29,6 +29,9 @@ _FIRST_FEW: Final = re.compile(
     re.I,
 )
 _COUNT: Final = {"two": 2, "three": 3, "four": 4}
+_BODY_NAME: Final = re.compile(
+    r"(?P<title>[\w'\u2019 -]{0,80}?\b(?P<body>[a-z]{3,30}))\s+(?:of|for|in)\s+\S", re.I
+)
 _SPEAKERS: Final = re.compile(
     r"^[ \t]*(?:(?:although|though)\s+)?we\s+"
     r"(?:are\s+(?:made\s+up\s+of|composed\s+of|a\s+group\s+of)|consist\s+of)\s+"
@@ -414,6 +417,30 @@ def _list_members(
     return () if text[pos:end].strip() else ids
 
 
+def _repeated_opening(facts: Facts, parties: list[Party]) -> tuple[Range, Range] | None:
+    """Check that the entire opening list is repeated before 'agree as follows'."""
+    text = facts.text
+    a, b = parties[0].start, parties[-1].end
+    if not _INTRODUCTION.search(text, max(0, a - 120), a) or not 0 < b - a < 1000:
+        return None
+    names = {_bare(p.name).casefold(): {p.id} for p in parties}
+    if text[b : b + 1] != "." or _list_members(facts, a, b, names) != tuple(p.id for p in parties):
+        return None
+    labels = re.escape(" ".join(text[a:b].split())).replace(r"\ ", r"\s+")
+    repeat = re.compile(
+        r"^[ \t]*(?:now,?\s+therefore,?\s+)?(?:the\s+)?"
+        rf"(?P<list>{labels})\s+(?:do\s+)?(?:hereby\s+)?agree\s+as\s+follows\b",
+        re.I | re.M,
+    ).search(text, b, b + 5000)
+    return ((a, b), repeat.span("list")) if repeat else None
+
+
+def _first_attachment(facts: Facts) -> int:
+    return min(
+        (c.start for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)), default=len(facts.text)
+    )
+
+
 def _attachment_limits(facts: Facts) -> dict[int, int]:
     """Stop at a new attachment even if a parent clause includes it."""
     attachments = [(c.start, c.end) for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)]
@@ -609,7 +636,7 @@ def _addressee(
         _bare(t.term).casefold() in pronouns for t in facts.terms
     ):
         return None
-    end = min((c.start for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)), default=len(text))
+    end = _first_attachment(facts)
     mentions: dict[int, list[tuple[int, Party]]] = {}
     for party in facts.parties:
         for a, b in party.mentions:
@@ -1284,6 +1311,51 @@ class Parties:
         if key in _GENERIC or not (party := self._names.get(key)):
             return None
         return party if [ids for _, _, ids in self._inside(*where)] == [(party,)] else None
+
+    def counted_subjects(self, facts: Facts) -> dict[str, Who]:
+        """Resolve 'the two Councils' when both lists name the same two Councils."""
+        parties = sorted(self._contracting, key=lambda p: p.start)
+        if len(parties) < 2 or not (first := _BODY_NAME.match(_bare(parties[0].name).casefold())):
+            return {}
+        members: list[Party] = []
+        for party in parties:
+            name = _BODY_NAME.match(_bare(party.name).casefold())
+            if not name or name["body"] != first["body"]:
+                continue
+            if name["title"] != first["title"] or self.lookup(party.name) != party.id:
+                return {}
+            members.append(party)
+        count = next((word for word, size in _COUNT.items() if size == len(members)), None)
+        if not count or members != parties[: len(members)]:
+            return {}
+        if any(p.id not in self._signers.members for p in members):
+            return {}
+        body = first["body"]
+        plural = body[:-1] + "ies" if re.search(r"[^aeiou]y$", body) else body + "s"
+        label = f"{count} {plural}"
+        if any(_bare(t.term).casefold() in (label, plural) for t in facts.terms):
+            return {}
+        declarations = _repeated_opening(facts, members)
+        if not declarations:
+            return {}
+        end = _first_attachment(facts)
+        references = {f"the {label}", f"each of the {label}", f"and each of the {label}"}
+        out: dict[str, Who] = {}
+        for norm in facts.norms:
+            if not norm.bearer or not declarations[1][1] <= norm.bearer[0] < norm.bearer[1] <= end:
+                continue
+            a, b = norm.bearer
+            words = " ".join(facts.text[a:b].split()).casefold()
+            if (
+                words in references
+                and _direct_statement(facts.text, a)
+                and not _SUBSET.search(facts.text, max(0, a - 48), a)
+                and facts.text[b : b + 1] not in ("'", "\u2019")
+                and not _COMPOUND.match(facts.text, b)
+            ):
+                evidence = (norm.bearer, *declarations)
+                out[norm.id] = Who(tuple(p.id for p in members), "counted", 0.85, evidence=evidence)
+        return out
 
     def named_voice(self, facts: Facts) -> dict[str, Who]:
         """Limit 'we (the Full Name) will' to direct instructions in the same clause."""
