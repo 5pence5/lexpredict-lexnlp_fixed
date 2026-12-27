@@ -356,6 +356,58 @@ _EXIT_TERMS: Final = frozenset(
 )
 
 
+# Returning a deposit can mean a refund. Require a shared object before
+# using verbs with similar meanings in that context.
+_COMMANDS: Final = (
+    (content("return refund reimburse"), content("deposit money funds fee payment balance")),
+    (content("file submit"), content("report statement")),
+    (content("submit send deliver provide furnish"), content("report statement")),
+    (content("send give issue deliver provide serve"), content("notice")),
+    (content("keep maintain carry"), content("insurance coverage")),
+)
+
+
+# A postmodifier describes the object. “Motors supplied by Pike” are
+# motors, whereas “motor specifications supplied by Pike” are specifications.
+_OBJECT_END: Final = (
+    r"(?:after|before|by|within|from|for|upon|of|to|about|in|at|under|on|with|against|"
+    r"if|unless|when|following|as|without|which|that|where)"
+)
+_MODIFIER: Final = (
+    rf"(?:{_OBJECT_END}|every|each|alone|immediately|promptly|daily|weekly|monthly|"
+    rf"quarterly|annually|yearly|no\s+(?:later|more|less|earlier)|"
+    rf"(?:[a-z]{{4,}}ed|used|held|kept|made|named)\s+{_OBJECT_END}|costing\s+(?:more|less))"
+)
+_ACTIVE_ITEM: Final = re.compile(
+    r"^\W*(?:(?:shall|must|will|also|first|then|again|fully|[a-z]{5,}ly|"
+    r"as\s+soon\s+as\s+(?:possible|practicable)|on\s+(?:request|demand))\s+){0,3}"
+    r"(?P<verb>[^\W\d_]+)\s+(?:(?:an?\s+)?cop(?:y|ies)\s+of\s+)?"
+    rf"(?:(?!{_OBJECT_END}\b|and\b|or\b)[\w-]+\s+){{0,6}}?"
+    rf"(?P<item>[\w-]+)(?=\s*(?:$|[.,;?!])|\s+{_MODIFIER}\b)",
+    re.I,
+)
+
+
+def matches_command(text: str, verb: str, item: frozenset[str]) -> bool:
+    """Check an explicit act and single object, keeping their positions distinct.
+
+    In “archive the report file”, neither filing nor sending a report is
+    required. A duty to inspect an invoice for motors concerns the invoice.
+    """
+    head = _ACTIVE_ITEM.match(wording(text, duty=True))
+    if not head or head["verb"].lower() == "be" or "contract" in item:
+        return mentions_act(subject(text), verb, item)
+    requested, stated = stem(verb), stem(head["verb"])
+    noun = content(head["item"])
+    return (
+        (requested == stated or stated in RELATED.get(requested, ()))
+        and any(w in noun or not noun.isdisjoint(RELATED.get(w, ())) for w in item)
+    ) or any(
+        requested in verbs and stated in verbs and bool(noun & item & objects)
+        for verbs, objects in _COMMANDS
+    )
+
+
 def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
     """Require the act and, where given, evidence for what it concerns."""
     action = stem(verb)

@@ -80,6 +80,7 @@ from .topics import (
     SYNONYMS,
     asks_for_reply,
     ends_contract,
+    matches_command,
     matching_positions,
     mentions_act,
     subject,
@@ -2397,6 +2398,10 @@ _DIRECT_ACT: Final = re.compile(
     rf"{_ACT_PHRASE}",
     re.I,
 )
+_OPEN_REQUIREMENT: Final = re.compile(
+    rf"^\s*(?:who\s+(?:must|shall)|what\s+(?:must|shall)\s+{_ACTOR}){_ACT_PHRASE}",
+    re.I,
+)
 _OPEN_PERMISSION: Final = re.compile(
     rf"^\s*(?:who\s+(?:can|may|could)|what\s+(?:can|may|could)\s+"
     rf"(?P<holder>{_ACTOR}|you|they)){_ACT_PHRASE}",
@@ -2838,6 +2843,55 @@ def _event_parties(
     return actor, others
 
 
+def _mandatory_action(
+    query: Query,
+    asked: str,
+    names: _PartyNames,
+    condition: str,
+    actor: str | None,
+    words: set[str],
+) -> tuple[Query, str | None]:
+    """Recover a specific mandatory act even in a previously saved condition."""
+    if query.action_verb or query.payee or query.receipt or not query.topic or query.kinds != _MUST:
+        return query, None
+    command = _clause_command(asked)[1]
+    if not _REQUIRED.search(command) or not _asks_directly(command):
+        return query, None
+    command = _command_time(command)[3]
+    if re.fullmatch(r"\s*who\s+(?:must|shall)\s+act[ ,;?.]*", command, re.I):
+        # Dropping “act” leaves only the condition. “If needed” cannot
+        # justify listing every positive condition in the agreement.
+        if not words or (
+            not actor and re.match(r"(?:if|when|unless)\s+(?:we|I|you|they|it)\b", condition, re.I)
+        ):
+            issue = _Refusal("Specify the event and who is involved in it.")
+            return replace(query, refusal=issue), None
+        return replace(query, topic=query.topic - {"act"}), None
+    if not (act := _OPEN_REQUIREMENT.match(wording(_actor(command, names)[2]))):
+        return query, None
+    verb = act["verb"].lower()
+    # Keep the existing transfer rules, including remittance and invoice settlement.
+    if verb in {"pay", "remit", "get", "receive"} or stem(verb) not in query.topic:
+        return query, None
+    item = query.topic - {stem(verb)}
+    if len(item) == 1 and re.fullmatch(
+        r"\s+(?:(?:the|an?|each|any|all|its)\s+)?[\w-]+[ ,;?.]*",
+        act.string[act.end() :],
+        re.I,
+    ):
+        # Match the verb in the action itself and rank by the object alone.
+        # Otherwise a rare verb can outweigh a completely different object.
+        return replace(query, topic=item), verb
+    return replace(query, action_verb=verb), None
+
+
+def _event_kinds(condition: str) -> tuple[str, ...]:
+    """Choose which links can establish this trigger or exception."""
+    if condition.lower().startswith(("unless", "without")):
+        return ("unless",)
+    return ("if", "due") if condition.lower().startswith("when") else ("if",)
+
+
 def _conditioned(
     graph: ContractGraph,
     query: Query,
@@ -2870,10 +2924,8 @@ def _conditioned(
     if odd:
         return Answer(query, reason=f'The time limit "{odd[0]}" in the condition was unclear.')
 
-    exception = condition.lower().startswith(("unless", "without"))
-    kinds: tuple[str, ...] = ("unless",) if exception else ("if",)
-    if condition.lower().startswith("when"):
-        kinds = ("if", "due")
+    kinds = _event_kinds(condition)
+    query, required = _mandatory_action(query, asked, names, condition, actor, words)
 
     def applies(duty: Node) -> bool:
         phrases = (part for kind in kinds for part in graph.targets(duty.id, kind))
@@ -2918,7 +2970,9 @@ def _conditioned(
                 continue
             actual = _event_words(text, names)
             if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
-                return True
+                return not required or matches_command(
+                    _action_text(graph, duty, query.topic), required, query.topic
+                )
         return False
 
     if isinstance(query.receipt, _Receipt) or (
