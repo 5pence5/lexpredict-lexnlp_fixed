@@ -159,6 +159,17 @@ _SAME_ACT: Final = (
     r"(?:(?!(?:and|or|but|must|shall|will|during|before|after|within|upon|on|at|until)\b)"
     r"[\w'-]+\s+)"
 )
+_NAMED_PERIOD: Final = re.compile(
+    r"for\s+the\s+period\s+(?:from|between|starting|beginning|commencing|ending)\b", re.I
+)
+_PAYMENT: Final = re.compile(r"(?:pay|remit|reimburse|be\s+(?:paid|reimbursed))\b", re.I)
+_COVER_COSTS: Final = re.compile(rf"\b(?:to\s+cover|covering)\s+{_SAME_ACT}{{1,8}}$", re.I)
+_RECURRING: Final = re.compile(
+    r"\b(?:(?:(?:bi|semi)[- ]?)?(?:daily|weekly|monthly|quarterly|annual(?:ly)?|yearly)"
+    r"|(?:each|every|per|a)\s+(?:\w+\s+){0,2}(?:days?|weeks?|months?|quarters?|years?)"
+    r"|instal{1,2}ments?|recurring)\b",
+    re.I,
+)
 _PURPOSE: Final = re.compile(
     r"\bso\s+that\s+(?:[\w'-]+\s+){1,6}(?:can|could|may|might)\s+"
     rf"{_SAME_ACT}{{1,6}}(?:within\s+)?$",
@@ -208,6 +219,17 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
         action = before[-(deadline.start - duty.action[0]) :]
         if _PURPOSE.search(action):
             return False
+        # A payment can cover services or refund fees paid for a named
+        # period. Keep the period when it can bound recurring payments.
+        if deadline.relation == "during" and _NAMED_PERIOD.match(said):
+            if _PAST_ACT.search(action):
+                return False
+            if (
+                _PAYMENT.match(text, *duty.action)
+                and _COVER_COSTS.search(action)
+                and not _RECURRING.search(text, duty.action[0], deadline.start)
+            ):
+                return False
         if _RETURN.search(action) and _SUPPLY.match(text, *duty.action):
             return False
         if (

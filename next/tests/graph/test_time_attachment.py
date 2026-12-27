@@ -132,6 +132,61 @@ def test_a_purpose_clause_does_not_change_the_interval_for_sending_records():
     assert linked(text) == ["5 days"]
 
 
+_PERIOD = "for the period from 1 January 2027 to 30 June 2027"
+
+
+@pytest.mark.parametrize(
+    "payment",
+    [
+        "pay Pike £300 to cover maintenance",
+        "pay £100, covering repair costs",
+        "reimburse Pike £100 to cover rent",
+        "receive a refund of fees they have paid",
+    ],
+)
+def test_a_payment_can_cover_a_period_without_being_due_during_it(payment):
+    assert not linked(f"The Buyer shall {payment} {_PERIOD}.")
+
+
+@pytest.mark.parametrize("marked", [True, False])
+def test_a_supplied_period_is_still_evidence_of_coverage(marked):
+    action = "pay £300 to cover servicing"
+    text = f"The Buyer must {action} {_PERIOD}."
+    duty = norm(text, "n", text, action=action, timing=[_PERIOD] if marked else [])
+    start, end = at(text, _PERIOD)
+    period = Deadline(id="period", start=start, end=end, relation="during")
+    graph = build_graph(Facts(doc="x", text=text, norms=(duty,), deadlines=(period,)))
+    assert graph.node("period").label == _PERIOD
+    assert not list(graph.edges("due"))
+
+
+@pytest.mark.parametrize(
+    ("words", "when"),
+    [
+        ("within 10 days to cover rent " + _PERIOD, "10 days"),
+        ("to cover rent " + _PERIOD + " by 15 October 2026", "by 15 October 2026"),
+        ("to cover rent by 30 June 2027", "by 30 June 2027"),
+    ],
+)
+def test_the_actual_payment_deadline_survives(words, when):
+    assert linked(f"The Buyer shall pay £700 {words}.") == [when]
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        "pay £700",
+        "pay £700 quarterly to cover rent",
+        "pay £700 every two months to cover rent",
+        "pay £700 per calendar month to cover rent",
+        "pay £700 in instalments to cover rent",
+        "maintain insurance to cover repairs",
+    ],
+)
+def test_a_period_can_limit_a_series_or_a_continuing_duty(action):
+    assert _PERIOD in linked(f"The Buyer shall {action} {_PERIOD}.")
+
+
 @pytest.mark.parametrize("mark", [True, False])
 def test_the_return_deadline_belongs_only_to_the_return_duty(mark):
     limit = "upon the expiration of this Agreement"
