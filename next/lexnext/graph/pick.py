@@ -426,7 +426,7 @@ class FactPicker:
             return None
         graph = self._timeline
         query = read_question(graph, question)
-        if query.ambiguous_party:
+        if query.ambiguous_party or (query.refusal and not query.caps):
             return []
         if (
             not (

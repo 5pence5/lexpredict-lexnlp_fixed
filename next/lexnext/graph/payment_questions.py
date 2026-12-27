@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping, Set
-from typing import Final
+from typing import Final, NamedTuple
 
+from .timing import read_length
 from .words import PAYMENT_MADE, content, fold_literals
 
 # In “settle an invoice dispute” the object is the dispute.
@@ -111,10 +112,12 @@ def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> 
 
 # A party before an unmarked noun may be a modifier (“pay Pike invoices”).
 # Some objects, e.g. “pay Pike rent”, ordinarily take no article.
+_ARTICLE: Final = r"(?:an?|the|its|my|our|their|each|any|all|some)"
+_BARE_ITEM: Final = (
+    r"(?:rent|damages|interest|compensation|royalties|fees?|rebates?|bonuses|commissions?)"
+)
 _PAYEE_OBJECT: Final = re.compile(
-    r"\s*(?:$|[?.!$£€]|(?:an?|the|its|my|our|their|each|any|all|some|as\s+(?:an?|the)|"
-    r"rent|damages|interest|compensation|royalties|fees?|rebates?|bonuses|commissions?)\b)",
-    re.I,
+    rf"\s*(?:$|[?.!$£€]|(?:{_ARTICLE}|as\s+(?:an?|the)|{_BARE_ITEM})\b)", re.I
 )
 
 
@@ -151,39 +154,104 @@ def _joint(tail: str, known: str) -> str | None:
     return None
 
 
+class Roles(NamedTuple):
+    """Parties parsed before reading the command, including unresolved payment roles."""
+
+    party: str | None
+    payee: str | None
+    ambiguous: str | None
+    rest: str
+    missed: bool = False
+    paid_item: bool = False
+    problem: str | None = None
+
+
+# In “paid a rebate by Orla”, keep the item separate from the sender.
+# A following limit or condition still belongs to the question.
+_PAID_ITEM: Final = (
+    rf"(?P<item>{_ARTICLE}"
+    r"(?:\s+(?!(?:by|from|to|within|in|on|under|before|after|unless|when|if|and|or)\b)[\w-]+){1,6}"
+    rf"|{_BARE_ITEM})\b"
+)
+OTHER_ACT: Final = re.compile(
+    r"\b(?:for|after|before|upon|on|if|unless|about|against|from|by|regarding)\b"
+    r"|\b(?:approved|billed|calculated|signed|requested|issued|performed|supplied|"
+    r"certified|prepared|completed|determined|provided|earned|charged|ordered)\s*$",
+    re.I,
+)
+
+
+def _timed_payer(tail: str, payer: str) -> tuple[str, str, str] | None:
+    """Keep the sender even when a limit intervenes in “within ten days by Pike”."""
+    lead = re.match(r"\s+(?:within|in|under)\s+", tail, re.I)
+    if not lead or not (found := read_length(tail, at=lead.end())):
+        return None
+    _, (_, end) = found
+    if by := re.match(rf"\s+{payer}", tail[end:], re.I):
+        return by["payer"], tail[:end], by.string[by.end() :]
+    return None
+
+
 def passive(
     question: str, names: Mapping[str, str | None], known: str, asked_by: str | None
-) -> tuple[str | None, str | None, str | None, str] | None:
+) -> Roles | None:
     """Read a named payee before 'owed' or a 'by ... to ...' pair in either order."""
     if not known or not _PASSIVE_PAY.search(question):
         return None
-    payer = rf"by\s+(?:the\s+)?(?P<payer>{known}|us|me)(?!\w)"
+    payer = rf"by\s+(?:the\s+)?(?P<payer>{known}|us|me)(?!\w|['\u2019]s)"
     payee = rf"(?:the\s+)?(?P<payee>{known}|us|me)(?!\w)"
     subject = rf"(?:the\s+)?(?P<payee>{known}|we|I)(?!\w)"
+    joint = rf"(?P<joint>\s+(?:and|or|&)\s+(?:the\s+)?(?:{known}|we|I)(?!\w))?"
     for form in (
         rf"\b(?:owed|paid|payable)\s+{payer}\s+to\s+{payee}",
         rf"\b(?:owed|paid|payable)\s+to\s+{payee}\s+{payer}",
-        rf"\b(?:am|is|are|must|shall)\s+{subject}\s+(?:be\s+)?(?:owed|paid)\b(?:\s+{payer})?",
+        rf"\b(?:am|is|are|must|shall)\s+{subject}{joint}\s+(?P<negative>(?:not|never)\s+)?"
+        rf"(?:be\s+)?(?:owed|paid)\b(?:\s+{_PAID_ITEM})?(?:\s+{payer})?",
+        rf"\bwho\s+(?:is|must be|shall be)\s+(?:owed|paid)\s+{_PAID_ITEM}\s+{payer}",
     ):
         match = re.search(form, question, re.I)
         if not match:
             continue
         tail = question[match.end() :]
-        payer_name, payee_name = match["payer"], match["payee"]
+        parts = match.groupdict()
+        payer_name, payee_name, item = match["payer"], parts.get("payee"), parts.get("item")
+        if other := parts.get("joint"):
+            return Roles(None, None, match["payee"] + other, question)
+        if parts.get("negative"):
+            return Roles(
+                None,
+                None,
+                None,
+                question,
+                problem="Ask who must pay, or ask separately about a prohibition or nonpayment.",
+            )
+        limit = ""
+        if item and not payer_name and (timed := _timed_payer(tail, payer)):
+            payer_name, limit, tail = timed
         if other := _joint(tail, known):
-            return None, None, match[match.lastgroup or "payee"] + other, question
-        if not _AFTER_NAME.match(tail):
-            continue
-        if not payer_name and re.match(r"\s+by\b", tail, re.I):
-            # Do not drop a payer we could not read.
+            return Roles(None, None, (payer_name or payee_name or "") + other, question)
+        unclear = not _AFTER_NAME.match(tail) or re.match(r"\s+by\b", tail, re.I)
+        if ("item" in parts and unclear) or (
+            item and (re.search(r"\bby\b", tail, re.I) or (payer_name and OTHER_ACT.search(item)))
+        ):
+            # “A rebate approved by Orla” does not name the payer.
+            return Roles(
+                None,
+                None,
+                None,
+                question,
+                problem="Specify one payment and name its payer directly after the item.",
+            )
+        if unclear:
             continue
         actor = _party(payer_name, names, asked_by) if payer_name else None
-        recipient = _party(payee_name, names, asked_by)
+        recipient = _party(payee_name, names, asked_by) if payee_name else None
         ambiguous = (
             payer_name if payer_name and not actor else payee_name if not recipient else None
         )
-        rest = f"{question[: match.start()]} {tail}"
-        return (None if ambiguous else actor), recipient, ambiguous, rest
+        act = f"pay {item}" if item else ""
+        rest = f"{question[: match.start()]} {act}{limit} {tail}"
+        return Roles(None if ambiguous else actor, recipient, ambiguous, rest, paid_item=bool(item))
     return None
 
 
