@@ -46,6 +46,22 @@ function browserReview(key) {
   return { saved, keep };
 }
 
+// An embedded page may allow neither downloads nor programmatic clipboard writes.
+async function copyAnswers(filename) {
+  const out = $("out"), text = out.value;
+  if (self === top) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (out.value === text) $("told").textContent = "Answers copied. Save as " + filename;
+      return;
+    } catch { /* Keep the original JSON available for manual copying. */ }
+  }
+  if (out.value !== text) return;
+  out.focus();
+  out.select();
+  $("told").textContent = "Choose Copy, then save the selected text as " + filename;
+}
+
 // Embedded in both review pages. Only restore a complete, matching download
 // into a blank review. Leave the live answers untouched if any entry fails.
 function validAnswer(answer, allowUnsure) {
@@ -70,7 +86,7 @@ function offerResume(blank, read, restore) {
       saved = read(doc);
       if (!saved) throw Error();
     } catch {
-      error.textContent = blank() ? "Open an answers file downloaded from this edition of the page. No answers were changed." :
+      error.textContent = blank() ? "Open an answers file saved from this edition of the page. No answers were changed." :
         "This review already has answers. Open the file in a blank review.";
       error.hidden = false;
       return;

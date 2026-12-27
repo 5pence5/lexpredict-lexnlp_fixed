@@ -108,7 +108,9 @@ Add `--context` to include **Read full contract** on each card. It opens the ent
 
 Use UTF-8 for the question list and a separate HTML file for each batch. Both commands write UTF-8 even on machines with another default encoding. They replace the previous page only after the new one is complete. Keep a copy of the original page if anyone has started answering it.
 
-Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
+Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after exporting any work you want to keep. If the browser blocks storage, export before closing the page.
+
+Open the page on its own to download your answers. If it is embedded in another site, use **Copy answers** or **Copy my answers**. If automatic copying is blocked, copy the selected text yourself. Save it as plain UTF-8 text with the displayed JSON filename. Keep it on your device to resume later or put it in `reviews/` for `finish`.
 
 Use one tab for each review. If another tab has changed the saved answers, the next save in this tab stops with a warning. Export both copies before closing either tab. Keep the copies separate until the reviewer has resolved any differences.
 
