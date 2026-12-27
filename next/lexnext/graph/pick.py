@@ -39,6 +39,7 @@ from . import (
     failure_questions,
     payment_guarantees,
     receipt_questions,
+    signature_questions,
     transfer_events,
     warranty_questions,
 )
@@ -434,11 +435,13 @@ class FactPicker:
             conditional = bool(_command_and_condition(question, names)[1])
         command = _clause_command(question)[1]
         addressed = transfer_events.addressed(command)
+        signing = signature_questions.mentions(command)
         if (
             not conditional
             and not ask.duty.receipt
             and not ask.duty.refusal
             and not addressed
+            and not signing
             and not receipt_questions.CUE.search(command)
             and (ask.wants or not seeks_payment(ask.duty.topic))
             and not billing_questions.disputes_bill(ask.duty.topic, ask.duty.action_verb)
@@ -451,7 +454,11 @@ class FactPicker:
             return []
         if query.caps:
             return None  # The timeline omits cap amounts. Check each passage instead.
-        if query._recipient and query.consequences:
+        signing = signing and bool(
+            signature_questions.action(query.topic)
+            or (not query.consequences and query.action_verb in {"sign", "execute"})
+        )
+        if (query._recipient or signing) and query.consequences:
             answer = ask_graph(self._with_remedies, question)
             duties = {m.duty for m in answer.matches}
             duties.update(c.duty for m in answer.matches for c in m.consequences if c.duty)
@@ -460,6 +467,7 @@ class FactPicker:
             not (
                 conditional
                 or (addressed and query.action_verb)
+                or signing
                 or query.payee
                 or query.action_verb == "pay"
                 or seeks_payment(query.topic)

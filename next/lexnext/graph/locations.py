@@ -6,6 +6,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
+from . import signature_events
 from .model import ContractGraph, Node, Span
 
 _ATTACHMENT: Final = r"\b(?:schedule|exhibit|annex|appendix|attachment|addendum)\s+"
@@ -38,9 +39,22 @@ def _label(match: re.Match[str]) -> str:
     return ", ".join(parts)
 
 
+def _reference(text: str, start: int = 0) -> re.Match[str] | None:
+    """Keep a signed attachment separate from the location of the duty."""
+    for match in _CLAUSE.finditer(text, start):
+        if (
+            match["box"]
+            and not match["inner"]
+            and signature_events.signed_attachment(text, match.start())
+        ):
+            continue
+        return match
+    return None
+
+
 def read_clause(question: str) -> tuple[str | None, str]:
     """Return a clause label and the question with the reference removed."""
-    match = _CLAUSE.search(question)
+    match = _reference(question)
     if not match:
         return None, question
     return _label(match), f"{question[: match.start()]} {question[match.end() :]}"
@@ -54,10 +68,10 @@ def condition_reference(text: str) -> str | None:
     """
     if _PLURAL.search(text):
         return None
-    match = _CLAUSE.search(text)
+    match = _reference(text)
     if not match:
         return ""
-    if _RANGE.match(text, match.end()) or _CLAUSE.search(text, match.end()):
+    if _RANGE.match(text, match.end()) or _reference(text, match.end()):
         return None
     return _key(_label(match))
 
