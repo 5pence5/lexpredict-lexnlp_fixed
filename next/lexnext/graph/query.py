@@ -1175,7 +1175,11 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     clause = _clause_label(graph, remedy.id)
     caps = graph.into(remedy.id, "limits")
     indemnity = indemnities.evidence(graph, edge, remedy)
-    explicit = edge.rule in {"service_credit", "unremitted"} and edge.attrs.get("certain")
+    explicit = edge.rule in {
+        "service_credit",
+        "unremitted",
+        "maintained_standard",
+    } and edge.attrs.get("certain")
     restraint = (
         edge.rule == "restrained_party"
         and edge.attrs.get("certain")

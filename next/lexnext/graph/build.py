@@ -1723,6 +1723,10 @@ class _Builder:
             if not via and index and not omitted.clauses:
                 self.link_remittance(self.duties[index - 1], remedy, place)
             return True
+        if standard := breach_reviews.STANDARD.search(self.text, *place):
+            if not via and not omitted.clauses and standard.span() == place:
+                self.link_standard_review(remedy, place, standard)
+            return True
         if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
             if (
                 not via
@@ -1847,21 +1851,24 @@ class _Builder:
         ):
             self.breach(duty, remedy, "duty", "unremitted", place, 0.9, duty.norm.range)
 
-    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
-        """Identify the promise being assessed, without asserting an actual failure."""
-        if len(at_fault.parties) != 1 or remedy.norm.kind not in {
-            "right",
-            "permission",
-            "obligation",
-        }:
-            return
-        body = start, place[1]
-        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
-        if not case:
-            return
+    def reviewed_duty(
+        self,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        accepts: Callable[[str], bool],
+        ref: Reference | None = None,
+    ) -> _Duty | None:
+        """Identify a single express promise of the party under review."""
+        if (
+            len(at_fault.parties) != 1
+            or remedy.norm.kind not in {"right", "permission", "obligation"}
+            or remedy.norm.exceptions
+        ):
+            return None
         targets = self.able_to_fail(remedy, place, at_fault)
-        if case.ref:
-            targets = {d: None for d in self.duties_under(case.ref.targets) if d in targets}
+        if ref:
+            targets = {d: None for d in self.duties_under(ref.targets) if d in targets}
         matches = [
             d
             for d in targets
@@ -1871,15 +1878,46 @@ class _Builder:
             and d.who.rule == "named"
             and not d.norm.conditions
             and not d.norm.exceptions
-            and case.matches(self.says(d.norm.action or d.norm.range))
+            and accepts(self.says(d.norm.action or d.norm.range))
         ]
-        if len(matches) == 1:
-            duty = matches[0]
+        return matches[0] if len(matches) == 1 else None
+
+    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
+        """Identify the promise being assessed, without asserting an actual failure."""
+        body = start, place[1]
+        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
+        if case and (duty := self.reviewed_duty(remedy, place, at_fault, case.matches, case.ref)):
             cited = (case.ref.range,) if case.ref else ()
             self.breach(
                 duty, remedy, "duty", "performance_review", place, 0.88,
                 *cited, duty.norm.action or duty.norm.range, certain=bool(case.ref),
             )  # fmt: skip
+
+    def link_standard_review(self, remedy: _Duty, place: Range, case: re.Match[str]) -> None:
+        """Require the reviewer to act on a finding about the other party's own product."""
+        reviewer = self.parties.lookup(case["reviewer"])
+        owner = self.parties.lookup(case["owner"])
+        norm = remedy.norm
+        if (
+            not reviewer
+            or not owner
+            or owner == reviewer
+            or remedy.who.parties != (reviewer,)
+            or remedy.who.rule != "named"
+            or norm.conditions != (place,)
+            or not norm.action
+            or not (norm.start <= place[0] and place[1] <= norm.action[0])
+            or breach_reviews.TENTATIVE.search(self.text, place[1], norm.end)
+        ):
+            return
+        duty = self.reviewed_duty(
+            remedy,
+            place,
+            Who((owner,), "named", 0.9),
+            lambda act: breach_reviews.maintains(case, act),
+        )
+        if duty and not breach_reviews.TENTATIVE.search(self.text, *duty.norm.range):
+            self.breach(duty, remedy, "duty", "maintained_standard", place, 0.9, duty.norm.range)
 
     def fail_previous_list(
         self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who

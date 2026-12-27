@@ -182,3 +182,100 @@ def test_a_failure_to_refer_is_still_a_failure_of_the_procedure(subject):
     (edge,) = graph.into("stop", "on_breach")
     assert edge.source == "refer"
     assert edge.attrs["certain"]
+
+
+MAINTAIN = "maintain the safety of its water pumps at the agreed level of safety"
+
+
+def evaluated(
+    *,
+    party="Pike",
+    item="water pumps",
+    standard="agreed level of safety",
+    reviewer="Orla",
+    action=MAINTAIN,
+    claimant="Orla",
+    duplicate=False,
+    grant="may",
+):
+    duty_text = f"Pike must {action}"
+    report = "Pike shall report on the safety of its water pumps each month"
+    condition = (
+        f"If {reviewer} determines that {party}'s {item} are no longer maintained at the {standard}"
+    )
+    decision_text = f"{condition}, {claimant} {grant} suspend production"
+    norms = [
+        duty("keep", duty_text, "Pike", action=action),
+        duty("report", report, "Pike", action="report on the safety of its water pumps each month"),
+        duty(
+            "suspend",
+            decision_text,
+            claimant,
+            kind="permission",
+            action="suspend production",
+            conditions=[condition],
+        ),
+    ]
+    text = f"{duty_text}. {report}. "
+    if duplicate:
+        again = f"Pike shall {action} in its other facility"
+        text += f"{again}. "
+        norms.append(duty("duplicate", again, "Pike", action=action))
+    return saved(contract(f"{text}{decision_text}.", norms))
+
+
+@pytest.mark.parametrize(
+    "standard", ["agreed level of safety", "agreed safety standard", "agreed standard of safety"]
+)
+def test_the_owner_of_the_pumps_must_have_promised_to_maintain_that_standard(standard):
+    graph = evaluated(standard=standard)
+    (edge,) = graph.into("suspend", "on_breach")
+    assert edge.source == "keep"
+    assert edge.attrs["certain"]
+    (answer,) = describe(graph, "keep").consequences
+    assert answer.stated
+    assert answer.why[0].text.startswith("If Orla determines that Pike's water pumps")
+    assert answer.why[1].text == f"Pike must {MAINTAIN}"
+
+
+def test_comparable_to_current_quality_names_a_baseline():
+    graph = evaluated(
+        standard="current quality level",
+        action=(
+            "maintain the quality of its water pumps at a level comparable to the current quality"
+        ),
+    )
+    (edge,) = graph.into("suspend", "on_breach")
+    assert edge.source == "keep"
+    assert edge.attrs["certain"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"item": "water pipes"},
+        {"item": "pumps"},
+        {"party": "Orla"},
+        {"party": "a third party"},
+        {"reviewer": "the inspector"},
+        {"claimant": "Pike"},
+        {"standard": "current level of safety"},
+        {"standard": "agreed level of performance"},
+        {"action": "use reasonable efforts to " + MAINTAIN},
+        {"action": "maintain the safety of its water pumps below the agreed level of safety"},
+        {
+            "action": (
+                "maintain the safety of its water pumps at the initial level "
+                "instead of the agreed level of safety"
+            )
+        },
+        {"action": "maintain the safety of Orla's water pumps at the agreed level of safety"},
+        {"grant": "may not"},
+        {"duplicate": True},
+    ],
+)
+def test_the_reviewer_product_owner_and_standard_must_be_unambiguous(changes):
+    graph = evaluated(**changes)
+    assert not graph.into("suspend", "on_breach")
+    for item in ("keep", "report"):
+        assert not any(c.stated for c in describe(graph, item).consequences)
