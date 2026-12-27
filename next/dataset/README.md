@@ -21,10 +21,12 @@ python -m next.dataset check                      # every quote and link is soun
 python -m next.dataset check --split dev          # only the development contracts
 python -m next.dataset finish --split dev --dry-run  # preview the rebuild without writing
 python -m next.dataset review uk-c2c-extension-notice page.html   # check labels by hand
-python -m next.dataset scoreboard set.jsonl       # flat spans, in the scoreboard's format
+python -m next.dataset scoreboard dev.jsonl --split dev  # flat spans for development
 ```
 
 Run these from the repository root with Python 3.12 or later. Nothing needs installing.
+
+Omit `--split` from `scoreboard` to export both splits. It checks each selected label file against its text and writes one UTF-8 JSON object per line. If a check or a write fails, the previous export stays in place. Write amounts as plain numbers. Use a quoted decimal string to preserve all digits of a precise amount.
 
 - `texts/<id>.txt` is the contract. `labels/<id>.json` is its labels. `GUIDE.md` defines every field.
 - Positions count Unicode code points from 0, end excluded. Every span carries its exact words.
@@ -39,7 +41,7 @@ Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to che
 
 Use `python -m next.dataset check-draft --impact /path/to/<id>.candidate.json` to compare a proposed draft with the current labels without copying anything into `passes/`. It lists changed fields by record id, new or removed records and changes to linked claims. It also flags approvals that would no longer match and disputes that would lose their record. Keep ids stable for a meaningful comparison. The command never writes files, applies a correction or counts as a review.
 
-If a quote starts in a different unit, the checker lists up to four exact starts to inspect, looking at the neighbouring units first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
+If a quote starts in a different unit, the checker lists up to four exact starts to inspect, nearest to the given unit first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
 
 Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
 
@@ -108,7 +110,9 @@ Add `--context` to include **Read full contract** on each card. It opens the ent
 
 Use UTF-8 for the question list and a separate HTML file for each batch. Both commands write UTF-8 even on machines with another default encoding. They replace the previous page only after the new one is complete. Keep a copy of the original page if anyone has started answering it.
 
-Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
+Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after exporting any work you want to keep. If the browser blocks storage, export before closing the page.
+
+Open the page on its own to download your answers. If it is embedded in another site, use **Copy answers** or **Copy my answers**. If automatic copying is blocked, copy the selected text yourself. Save it as plain UTF-8 text with the displayed JSON filename. Keep it on your device to resume later or put it in `reviews/` for `finish`.
 
 Use one tab for each review. If another tab has changed the saved answers, the next save in this tab stops with a warning. Export both copies before closing either tab. Keep the copies separate until the reviewer has resolved any differences.
 

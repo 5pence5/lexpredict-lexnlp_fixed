@@ -310,3 +310,65 @@ def test_a_party_name_cannot_turn_a_real_failure_into_a_double_negative(exchange
     answer = ask(graph, "What can Pike do if Never Late Ltd fails to deliver the records?")
     assert not answer.query.event_problem
     assert [m.duty for m in answer.matches] == ["mine"]
+
+
+def _unlinked_condition(condition):
+    text = f"{condition}, Pike may suspend access."
+    graph = build_graph(
+        Facts(
+            doc="condition",
+            text=text,
+            parties=(party(text, "o", "Orla"), party(text, "p", "Pike")),
+            norms=(
+                norm(
+                    text,
+                    "right",
+                    text,
+                    kind="permission",
+                    bearer="Pike",
+                    conditions=(condition,),
+                ),
+            ),
+        )
+    )
+    assert not graph.into("right", "on_breach")
+    return ContractGraph.from_json(graph.to_json())
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If Orla pays the late fee",
+        "If Orla pays a late payment charge",
+        "If Orla pays all late-payment fees",
+        "If Orla pays the outstanding balance",
+    ],
+)
+def test_a_fee_or_balance_in_a_positive_condition_does_not_state_a_failure(condition):
+    graph = _unlinked_condition(condition)
+    for question in (
+        "What can Pike do if Orla fails to pay?",
+        "What happens if Orla does not pay?",
+        "What happens if we fail to pay?",
+    ):
+        answer = ask(graph, question)
+        assert not answer.matches
+        assert not answer.unnamed
+        assert not find(graph, answer.query).matches
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "If Orla fails to pay the late fee",
+        "If Orla does not pay the late payment charge",
+        "If Orla pays the late fee after the due date",
+        "If Orla fails to pay the outstanding balance",
+    ],
+)
+def test_a_separate_failure_in_the_same_condition_can_still_supply_a_remedy(condition):
+    graph = _unlinked_condition(condition)
+    answer = ask(graph, "What can Pike do if Orla fails to pay?")
+    (right,) = answer.matches
+    assert right.duty == "right"
+    assert right.notes[0].startswith("Its own words describe the failure.")

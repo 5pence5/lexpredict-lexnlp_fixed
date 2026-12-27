@@ -21,6 +21,7 @@ from . import (
     breach_reports,
     breach_topics,
     confidentiality,
+    defects,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -296,6 +297,8 @@ class _Payment:
     owing: bool
     goods: frozenset[str]
     """What it pays for, such as "rent"."""
+    debts: frozenset[str]
+    """Specific debts paid by the action, excluding incidental mentions."""
 
 
 class _Builder:
@@ -1150,6 +1153,8 @@ class _Builder:
             if (TAKE_FROM.search(said) or second) and not places:
                 self.follow_remedy(index, duty, second=bool(second))
             if not places and DEFECTS.search(said) and not WARRANTY.search(said):
+                if self.defect_claim(duty):
+                    continue
                 self.make_good(duty)
             if not places and PUTS_RIGHT.search(said):
                 wrong = [c for c in duty.norm.conditions if GONE_WRONG.search(self.says(c))]
@@ -1174,7 +1179,13 @@ class _Builder:
                         general.append((limb, report.breaker, report))
                     continue
                 group = general if cue and not report else named
-                group.append((limb, self.blame(duty, limb), report))
+                failure = FAILURE.search(self.text, *limb)
+                if failure and (owner := self.parties.failure_owner(limb, at=failure.start())):
+                    span, actor = owner
+                    if actor.parties:
+                        group.append((span, actor, report))
+                else:
+                    group.append((limb, self.blame(duty, limb), report))
         # Named failures go first, so that a catch-all does not take their links.
         parts = named + general
         shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
@@ -1182,15 +1193,64 @@ class _Builder:
             who = shared if shared and not report and not actor.parties else actor
             yield limb, who, bool(report and report.missed)
 
+    def defect_claim(self, remedy: _Duty) -> bool:
+        """Offer a warranty for review when its maker indemnifies for that defect."""
+        norm = remedy.norm
+        if (
+            norm.kind != "obligation"
+            or norm.exceptions
+            or len(norm.conditions) > 1
+            or len(remedy.who.parties) != 1
+            or remedy.who.rule != "named"
+        ):
+            return False
+        claim = defects.claim(self.says(norm.range))
+        if claim is None:
+            return False
+        item, (a, b) = claim
+        trigger = norm.start + a, norm.start + b
+        if norm.conditions:
+            start, end = norm.conditions[0]
+            if not (start <= trigger[0] and trigger[1] <= end):
+                return False
+            trigger = start, end
+        warranties = [
+            d
+            for d in self.duties
+            if d.norm.end <= norm.start
+            and d.norm.kind == "obligation"
+            and not (d.norm.conditions or d.norm.exceptions)
+            and d.who.rule == "named"
+            and d.who.parties == remedy.who.parties
+            and defects.warranted(self.says(d.norm.range)) == item
+        ]
+        if len(warranties) != 1:
+            return False
+        # A warranty period and an injury requirement can differ. Neither
+        # the warranty nor the existence of a defect establishes liability.
+        duty = warranties[0]
+        self.breach(
+            duty, remedy, "duty", "defect_claim", trigger, 0.8, duty.norm.range, certain=False
+        )
+        return True
+
     def make_good(self, remedy: _Duty) -> None:
         """Link "any defects must be replaced" to the warranty beside it."""
         said = self.says(remedy.norm.range)
         if remedy.norm.kind != "obligation" or not _MADE_GOOD.search(said):
             return
-        for duty in self.duties:
-            near = duty.clause == remedy.clause or self.siblings(duty, remedy)
-            if near and duty is not remedy and WARRANTY.search(self.says(duty.norm.range)):
-                self.breach(duty, remedy, "duty", "warranty", remedy.norm.range, 0.8)
+        warranties = [
+            duty
+            for duty in self.duties
+            if duty is not remedy
+            and duty.norm.kind == "obligation"
+            and self.may_fail(duty, remedy.who)
+            and (duty.clause == remedy.clause or self.siblings(duty, remedy))
+            and WARRANTY.search(self.says(duty.norm.range))
+            and defects.compatible(self.says(duty.norm.range), said)
+        ]
+        if len(warranties) == 1:
+            self.breach(warranties[0], remedy, "duty", "warranty", remedy.norm.range, 0.8)
 
     def excuses(self, duty: _Duty) -> bool:
         """Link "not liable for a failure beyond its control" to all it excuses."""
@@ -1377,8 +1437,9 @@ class _Builder:
         return event
 
     def faults(self, place: Range) -> str:
-        """Return the words of a passage, with sums that are only owed blanked out."""
-        return ONLY_OWED.sub(lambda m: " " * len(m[0]), self.says(place))
+        """Blank out words of fees and sums owed that do not imply a failure."""
+        said = late_payments.without_fee_label(self.says(place))
+        return ONLY_OWED.sub(lambda m: " " * len(m[0]), said)
 
     def is_remedy(self, duty: _Duty) -> bool:
         """Whether a norm can be what follows from a breach at all."""
@@ -1403,7 +1464,8 @@ class _Builder:
             return []  # "liability for any breach shall not exceed £5" limits what others give
         original = self.says(norm.range)
         lower = folded(original)
-        if "interest" in lower and late_payments.denied(original):
+        charge = late_payments.INTEREST_DUE.search(original)
+        if charge and late_payments.denied(original):
             return []
         out = [
             c for c in norm.conditions
@@ -1421,8 +1483,11 @@ class _Builder:
             return [event.trigger]
         faults = self.faults(norm.range)
         said = NO_FAILURE.sub(lambda m: " " * len(m[0]), faults)
-        if INTEREST.search(said) and UNPAID.search(said):
-            return [late_payments.trigger(self.text, norm.range)]
+        if (
+            INTEREST.search(said) or (charge and late_payments.charged(original))
+        ) and UNPAID.search(said):
+            trigger = late_payments.trigger(self.text, norm.range)
+            return [trigger] if late_payments.unpaid(self.faults(trigger)) else []
         if (
             MONEY_BACK.search(said)
             and (cue := FAILURE.search(said))
@@ -1590,8 +1655,9 @@ class _Builder:
                 if len(dates) == 1:
                     self.fail_by_payment_date(remedy, place, dates[0], targets, at_fault)
                 return
-            self.fail_by_payment(remedy, place, said, words, targets, at_fault)
-            if self.g.into(remedy.norm.id, "on_breach"):
+            debts = late_payments.debts(said)
+            self.fail_by_payment(remedy, place, said, words, targets, at_fault, debts)
+            if debts or self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
 
@@ -1805,6 +1871,7 @@ class _Builder:
         words: set[str],
         targets: dict[_Duty, None],
         at_fault: Who,
+        debts: set[str],
     ) -> None:
         goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
         if ANY_MONEY.search(said):
@@ -1812,17 +1879,32 @@ class _Builder:
         # Interest that is itself unpaid counts, but interest does not run on interest.
         every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
         owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        if debts:
+            owed = [d for d in owed if self.payment(d).debts & debts]
         words = late_payments.sum_words(said, words)
         apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
         any_sum = bool(ANY_SUM.search(said))
         asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-        late = asked or bool(WHEN_LATE.search(said))
+        charge = len(debts) == 1 and bool(
+            late_payments.INTEREST_DUE.search(self.says(remedy.norm.range))
+        )
+        late = asked or bool(WHEN_LATE.search(said)) or bool(charge and FAILURE.search(said))
         group = late_payments.local_group(self.f, place)
-        for duty in self.which_sum(owed, goods, words):
+        owed = self.which_sum(owed, goods, words)
+        if len(debts) == 1 and at_fault.parties:
+            # Prefer an obligation of the payer to a passive restatement
+            # of the same sum, such as where it is to be remitted.
+            owed = [d for d in owed if d.who.parties] or owed
+        for duty in owed:
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
             local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
-            plain = owes and (named or any_sum) and late and local
+            plain = (
+                owes
+                and (named or any_sum or (charge and bool(duty.who.parties)))
+                and late
+                and local
+            )
             self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
@@ -1905,7 +1987,8 @@ class _Builder:
         norm = remedy.norm
         if norm.kind in {"permission", "right"} and len(remedy.who.parties) == 1:
             return self.parties.other_than([remedy.who])
-        if INTEREST.search(self.says(norm.action or norm.range)):
+        act = self.says(norm.action or norm.range)
+        if INTEREST.search(act) or late_payments.INTEREST_DUE.search(act):
             return remedy.who  # whoever pays the interest is the one who paid late
         return UNKNOWN
 
@@ -2061,6 +2144,7 @@ class _Builder:
                 back=bool(re.search(r"\b(?:refund|reimburse)", action, re.I)),
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
+                debts=frozenset(late_payments.debts(said, action=action)),
             )
         return known
 
@@ -2117,6 +2201,8 @@ class _Builder:
                     goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
                     if goods and any(self.payment(d).goods for d in chosen):
                         chosen = [d for d in chosen if self.payment(d).goods & goods]
+                    if debts := late_payments.debts(said):
+                        chosen = [d for d in chosen if self.payment(d).debts & debts]
                 elif len(here) > 1 and not all_duties:
                     share = {id(d): len(words & d.words) for d in here}
                     top = max(share.values())

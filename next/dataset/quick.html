@@ -30,7 +30,7 @@ footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px sol
 #no { border-color: var(--bad); color: var(--bad); } #yes { border-color: var(--good); color: var(--good); }
 #no[aria-pressed=true] { background: var(--bad); color: var(--on); } #yes[aria-pressed=true] { background: var(--good); color: var(--on); } #unsure[aria-pressed=true] { background: var(--soft); color: var(--on); }
 #back, #load { border: 0; background: none; color: inherit; padding: 0; min-height: 36px; text-decoration: underline; } #back:disabled { visibility: hidden; }
-#resume, #warning, #title { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
+#resume, #warning, #title, #told { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
 #warning, #load-error { color: var(--bad); }
 #reset, #expand { font-size: inherit; padding: 2px 8px; margin: 4px 0; min-height: 36px; }
 #source-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--soft); }
@@ -146,12 +146,14 @@ function answer(right) {
   if (right) go(1); else { draw(); $("note").focus({ preventScroll: true }); $("fix").scrollIntoView({ block: "center" }); }
 }
 function finish() {
+  $("told").textContent = "";
   const got = Object.values(state.answers), n = v => got.filter(a => a.right === v).length;
-  $("sum").textContent = n(true) + " right, " + n(false) + " wrong, " + n(null) + " not sure. Use Back to keep checking. Copy or download your answers to share them.";
+  const share = self === top ? "Copy or download" : "Copy";
+  $("sum").textContent = n(true) + " right, " + n(false) + " wrong, " + n(null) + " not sure. Use Back to keep checking. " + share + " your answers to share them.";
   const now = new Date(), two = x => String(x).padStart(2, "0");
   $("out").value = JSON.stringify({ revision, by: state.name.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()),
     quick: cards.filter(c => state.answers[idOf(c)]).map(c => ({ file: c.file, sha256: c.sha256, record: c.record, print: c.print, picked: c.picked, ...state.answers[idOf(c)] })) });
-  $("save").hidden = self !== top;                    // a page shown inside another site can't download
+  $("save").hidden = self !== top;
 }
 const named = () => { if (state.name.trim()) return true; $("told").textContent = "Add your name first."; $("name").focus(); return false; };
 
@@ -164,14 +166,11 @@ $("reset").onclick = () => {
   state = empty(); $("name").value = ""; $("resume").hidden = $("load-error").hidden = true;
   $("out").value = ""; $("told").textContent = ""; keep(); draw(); scrollTo(0, 0);
 };
-$("copy").onclick = async () => {
-  if (!named()) return;
-  try { await navigator.clipboard.writeText($("out").value); $("told").textContent = "Copied. Paste it into the chat."; }
-  catch { $("out").select(); $("told").textContent = "Copying is blocked here. The text below is selected, so copy it from there."; }
-};
+const downloadName = () => "quick." + state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + "." + revision.slice(0, 10) + ".json";
+$("copy").onclick = () => { if (named()) copyAnswers(downloadName()); };
 $("save").onclick = () => {
   if (!named()) return;
-  const link = Object.assign(el("a", ""), { href: URL.createObjectURL(new Blob([$("out").value], { type: "application/json" })), download: "quick." + state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + "." + revision.slice(0, 10) + ".json" });
+  const link = Object.assign(el("a", ""), { href: URL.createObjectURL(new Blob([$("out").value], { type: "application/json" })), download: downloadName() });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 addEventListener("keydown", e => {

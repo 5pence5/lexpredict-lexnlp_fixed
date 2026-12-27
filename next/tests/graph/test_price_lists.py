@@ -302,3 +302,82 @@ def test_a_qualifier_after_the_last_row_prevents_assuming_an_unconditional_sched
     (duty,) = facts.norms
     assert not graph.out(duty.id, "amount")
     assert not graph.out(duty.id, "due")
+
+
+@pytest.mark.parametrize("separator", [" and ", ", ", ", and ", ", and (b) ", "; and ", ". "])
+@pytest.mark.parametrize("long", [False, True])
+def test_separate_amounts_even_when_the_rows_share_a_sentence(separator, long):
+    amounts = "$100 on signing" + separator + "$400 on delivery."
+    f = _facts(amounts, verb="pay Orla $500 in two instalments", long=long)
+    graph = ContractGraph.from_json(build_graph(f).to_json())
+    edges = graph.out("n", "amount")
+    assert [e.target for e in edges] == [a.id for a in f.amounts]
+    assert all(e.rule == "instalments" for e in edges)
+    total, first, second = edges
+    assert "payment_time" not in total.attrs
+    assert f.text[slice(*first.attrs["payment_time"])] == "on signing"
+    assert f.text[slice(*second.attrs["payment_time"])] == "on delivery"
+    match = describe(graph, "n")
+    assert [q.text for q in match.amounts] == [f.text]
+    assert any("add up to the stated total" in note for note in match.notes)
+
+
+@pytest.mark.parametrize(
+    ("opening", "rows", "note"),
+    [
+        ("pay Orla $500 as follows", "$100 by June 3, 2030 and $375 on delivery.", "do not add up"),
+        ("pay $500, payable as follows", "$100 at closing, $400 on delivery.", "Count each"),
+        ("pay $500 in 2 installments", "(i) $100 on receipt, and (ii) $400 by June.", "Count each"),
+        (
+            "pay $500 as follows",
+            "25% ($125) on signing and 75% ($300) on delivery.",
+            "do not reconcile",
+        ),
+        ("pay $500 as follows", "20% upon signature and 80% at closing.", "Check the base"),
+    ],
+)
+def test_an_inline_total_is_not_a_third_instalment(opening, rows, note):
+    f = _facts(rows, verb=opening)
+    match = _answer(f)
+    assert [q.text for q in match.amounts] == [f.text]
+    assert any(note in n for n in match.notes)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "$100 on signing or $400 on delivery.",
+        "$100 on signing and $400 on delivery or $10 on request.",
+        "$100 on signing, alternatively $400 on delivery.",
+        "$100 on signing and $400 on delivery if accepted.",
+        "$100 on signing and $400 on delivery, or as otherwise agreed.",
+        "$100 on signing and $400 on delivery, and $500.",
+        "$100 on signing and $400 on delivery, $50 per day.",
+        "$100 on signing, $400 on delivery and £10 on acceptance.",
+        "$100 on signing and $400 on delivery of $700 in equipment.",
+        "$100 on signing and $400 on delivery, subject to approval.",
+    ],
+)
+def test_a_comma_or_and_cannot_hide_a_qualifier_or_another_amount(rows):
+    assert not _answer(_facts(rows, verb="pay Orla as follows")).amounts
+
+
+@pytest.mark.parametrize(
+    "verb",
+    [
+        "pay Orla $500 in three instalments",
+        "pay $500 in 4 installments",
+        "pay €500 in two instalments",
+    ],
+)
+def test_a_different_currency_or_missing_instalment_cannot_validate_the_total(verb):
+    f = _facts("$100 on signing and $400 on delivery.", verb=verb)
+    graph = build_graph(f)
+    assert not any(e.rule == "instalments" for e in graph.out("n", "amount"))
+
+
+def test_a_figure_qualifying_the_payer_is_not_a_total():
+    f = _facts(
+        "$100 on signing and $400 on delivery.", verb="pay Orla for orders above $450 as follows"
+    )
+    assert not any("add up" in note for note in _answer(f).notes)

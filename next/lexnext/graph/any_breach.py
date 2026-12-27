@@ -84,7 +84,7 @@ _AFTER_DEFAULT: Final = re.compile(
     re.I,
 )
 _SPEAKER: Final = re.compile(
-    rf"\b(?P<actor>you|we|your|our|{OTHER_PARTY.pattern}|{_THIRD_PARTY.pattern})\s+"
+    rf"\b(?P<actor>you|we|your|our|{OTHER_PARTY.pattern}|{_THIRD_PARTY.pattern})(?:['\u2019]s?)?\s+"
     r"(?:commit(?:s|ted)?\s+(?:(?:a|any)\s+)?)?"
     r"(?:(?:have|has|had|is|are|was|were|in|any|material(?:ly)?|serious(?:ly)?|substantial(?:ly)?"
     r"|still|also|otherwise)\s+){0,4}"
@@ -479,7 +479,7 @@ def relative_actor(
     sentence: Range | None = None,
     holder: Who = UNKNOWN,
 ) -> tuple[Range, Who] | None:
-    """Read 'you', 'we' and 'the other party' together with the default.
+    """Read a pronoun or a possessive together with the default.
 
     An unassigned pronoun is still an explicit subject. It cannot be replaced
     by a nearby name or by every party other than the holder of the right.
@@ -500,7 +500,7 @@ def relative_actor(
                 actor = parties.lookup(name)
                 who = Who((actor,), "named", 0.9) if actor else UNKNOWN
                 return span, who
-    return None
+    return parties.failure_owner(trigger)
 
 
 def foreign_terms(text: str, trigger: Range) -> bool:
@@ -692,16 +692,27 @@ class _Reader:
         ):
             return None
         place = late_payments.trigger(self.text, sentence)
-        late = _LATE.search(self.text, *place)
-        if not late or not _ANY_SUM.search(self.text, *place) or self.terms.deadlines(place):
+        payment = late_payments.without_fee_label(self.text[slice(*place)])
+        late = _LATE.search(payment)
+        if not late or not _ANY_SUM.search(payment) or self.terms.deadlines(place):
             return None
-        trigger = late.span()
+        # A particular debt such as rent belongs to the named-duty readers.
+        # "Any late rent payment" cannot apply to every sum in the contract.
+        if late_payments.debts(payment) or late_payments.LATE_ITEM.search(late[0]):
+            return None
+        trigger = place[0] + late.start(), place[0] + late.end()
         within = self.coverage(place, trigger)
         if within is None:
             return None
         if not within and (group := late_payments.local_group(self.facts, place)):
             within = (group,)
-        payer = late_payments.payer(self.text, sentence, trigger, self.parties)
+        if owner := self.parties.failure_owner(trigger):
+            trigger, who = owner
+            payer = who.parties
+            if not payer:
+                return None
+        else:
+            payer = late_payments.payer(self.text, sentence, trigger, self.parties)
         return Remedy(*self.trimmed(sentence, trigger), trigger, payer, late=True, within=within)
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:

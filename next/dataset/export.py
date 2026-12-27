@@ -6,6 +6,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from .records import PLAIN_AMOUNT
+
 TYPES = ["date", "duration", "money", "percent", "party", "definition"]
 
 
@@ -133,7 +135,11 @@ def _money(amount: dict[str, Any]) -> str | None:
 def _plain(value: str | int | float) -> str:
     """Remove trailing fractional zeros without rounding to the active decimal context."""
     # Decimal(float) would also expose the binary approximation of a JSON number.
-    digits = format(Decimal(str(value)), "f")
+    raw = str(value)
+    # Guard direct calls to flat() too. Fixed-point output expands an exponent in full.
+    if not PLAIN_AMOUNT.fullmatch(raw):
+        raise ValueError(f"amount value {value!r} is not a plain number")
+    digits = format(Decimal(raw), "f")
     return digits.rstrip("0").rstrip(".") if "." in digits else digits
 
 

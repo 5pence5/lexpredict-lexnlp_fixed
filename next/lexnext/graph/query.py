@@ -26,6 +26,7 @@ from . import (
     duty_terms,
     failure_questions,
     indemnities,
+    late_payments,
     payment_questions,
     price_lists,
 )
@@ -51,12 +52,14 @@ from .topics import (
     NEAR,
     RELATED,
     SYNONYMS,
+    asks_for_reply,
+    ends_contract,
     matching_positions,
     mentions_act,
     subject,
     wording,
 )
-from .words import FAILURE, STOP, content, may_contain_stem, stem
+from .words import FAILURE, ONLY_OWED, STOP, content, may_contain_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -314,6 +317,7 @@ def _select(
     duties = (
         index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
     )
+    act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -323,10 +327,11 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+        if act and not _has_action(graph, duty, act, query.topic):
             continue
-        if applies and index:
-            # The event has its own test. Only the commanded action can answer
+        if index and (applies or (query.consequences and duty.id in index.payment_conditions)):
+            # A payment in a positive condition cannot establish another
+            # duty to pay. Likewise, only the commanded action can answer
             # "What must Orla sign if Pike fails to sign the lease?"
             words = _action_words(graph, duty, query.topic)
             score = index.cover(dict.fromkeys(words, 1.0), query.topic)
@@ -338,6 +343,12 @@ def _select(
         best = max(f[0] for f in fits)
         near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
         fits = [f for f in fits if f[0] >= near * best]
+        if index and query.consequences and len(query.topic) > 1 and len(fits) > 1:
+            # Two duties can share a heading and a defined term without
+            # describing the same failure. Prefer an explicit description.
+            direct = [f for f in fits if index.mentions(f[1].id, query.topic)]
+            if any(f[0] == best for f in direct):
+                fits = direct
         if query.kinds == _MUST_NOT and not applies:
             fits = _bans_beside(graph, fits, query, scope)
     if fits and query.consequences and (query.topic or query._original_debt):
@@ -346,11 +357,60 @@ def _select(
 
 
 _PAID_TO: Final = re.compile(
-    r"\b(?:pay|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|credit(?:ed)?)\s+"
+    r"\b(?:pay|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|"
+    r"credit(?:ed)?|(?P<remit>remit))\s+"
     r"(?:(?:(?!(?:and|or|if|when|but|to|then|shall|must)\b)"
     r"(?:[\w-]+|[$£€]?\d[\d.,]*%?)\s+){0,7}to\s+)?(?:the\s+)?$",
     re.I,
 )
+_REMIT: Final = re.compile(r"\bremit\s+", re.I)
+_RECIPIENT: Final = re.compile(r"(?:to\s+)?(?:the\s+)?", re.I)
+_FUNDS: Final = re.compile(
+    r"\s*(?:(?:a|an|the|all|any|such|remaining|outstanding|net|gross|unpaid|accrued|"
+    r"monthly|annual|licen[cs]e|service|purchase)\s+){0,4}"
+    r"(?:fees?|payments?|funds?|balance|proceeds|price|charges?|rent|sums?|amounts?|"
+    r"commissions?|royalt(?:y|ies)|premiums?|money|deposits?|tax(?:es)?|dues)\b"
+    r"(?!\s+(?:returns?|instructions?|receipts?|notices?|schedules?|lists?|tables?|"
+    r"statements?|invoices?|reports?|certificates?|forms?|records?|information)\b)",
+    re.I,
+)
+
+
+def _remits(graph: ContractGraph, duty: Node) -> bool:
+    """Distinguish remitting funds from remitting a dispute or a document."""
+    span = duty.spans[0]
+    start, end = duty.attrs.get("action") or (span.start, span.end)
+    text = graph.documents[span.doc]
+    verb = _REMIT.search(text, start, end)
+    if not verb or any(
+        part.spans[0].doc == span.doc and part.spans[0].start <= verb.start() < part.spans[0].end
+        for role in ("if", "unless")
+        for part in graph.targets(duty.id, role)
+    ):
+        return False
+    positions = [verb.end()]
+    for edge in graph.out(duty.id, "owed_to"):
+        for name in edge.evidence:
+            if (
+                name.doc == span.doc
+                and verb.end() <= name.start < name.end <= end
+                and _RECIPIENT.fullmatch(text, verb.end(), name.start)
+            ):
+                positions.append(name.end)
+    for pos in positions:
+        if _FUNDS.match(text, pos, end):
+            return True
+        for amount in graph.targets(duty.id, "amount"):
+            quote = amount.spans[0]
+            if (
+                quote.doc == span.doc
+                and pos <= quote.start < quote.end <= end
+                and not text[pos : quote.start].strip()
+            ):
+                return True
+    return False
+
+
 _GIVE: Final = re.compile(r"\b(?:give|grant|issue|provide)\s+(?:the\s+)?$", re.I)
 _PAYMENT: Final = re.compile(
     r"\s+(?:with\s+)?(?:an?\s+|the\s+)?(?:payment|refund|rebate|compensation|"
@@ -387,7 +447,10 @@ def _action_words(graph: ContractGraph, duty: Node, requested: frozenset[str]) -
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    return subject(" ".join(parts))
+    words = subject(" ".join(parts))
+    if "remit" in words and _remits(graph, duty):
+        words.add("pay")
+    return words
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -405,9 +468,10 @@ def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
             if not span.contains(name):
                 continue
             lead = text[max(span.start, name.start - 120) : name.start]
-            if not _PAID_TO.search(lead) and not (
-                _GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end)
-            ):
+            paid = _PAID_TO.search(lead)
+            if paid and paid["remit"] and not _remits(graph, duty):
+                continue
+            if not paid and not (_GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end)):
                 continue
             if not any(
                 part.spans[0].contains(name)
@@ -616,8 +680,14 @@ class _Show:
 BY_ITS_WORDS: Final = "Its own words describe the failure. The duty behind it was not found."
 
 
+def _states_failure(text: str) -> bool:
+    """Apply the graph builder's exclusions to unlinked conditions too."""
+    plain = ONLY_OWED.sub(" ", late_payments.without_fee_label(text))
+    return bool(FAILURE.search(plain))
+
+
 def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
-    failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
+    failed = index.failures.get(duty.id)
     if not failed or graph.into(duty.id, "on_breach"):
         return False
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
@@ -651,12 +721,12 @@ def _follows(
     about the Provider, although the right is the Council's.
     """
     scored = []
-    for duty in graph.nodes("duty"):
-        if duty.id in known or graph.into(duty.id, "on_breach"):
+    for key, failed in index.failures.items():
+        if key in known or graph.into(key, "on_breach"):
             continue
-        failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
+        duty = graph.node(key)
         at_fault = duty.attrs.get("at_fault")
-        if not failed or (query.party and at_fault and query.party not in at_fault):
+        if query.party and at_fault and query.party not in at_fault:
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
@@ -1337,6 +1407,8 @@ class _Index:
         stems = lru_cache(maxsize=128)(subject)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
+        self.failures: dict[str, list[str]] = {}
+        self.payment_conditions: set[str] = set()
         before: Node | None = None
         for duty in graph.nodes("duty"):
             # A quote can start at a shared actor and run across other
@@ -1346,6 +1418,8 @@ class _Index:
             action = duty.attrs.get("action") if joined else None
             text = graph.quote(Span(span.doc, *action) if action else span)
             words = dict.fromkeys(stems(text), 1.0)
+            if "remit" in words and _remits(graph, duty):
+                words["pay"] = 1.0
             if bearer := duty.attrs.get("bearer"):
                 actor = stems(graph.quote(Span(span.doc, *bearer)))
                 self.actors[duty.id] = actor
@@ -1357,6 +1431,11 @@ class _Index:
                     words.update(dict.fromkeys(stems(part.label), 1.0))
             for part in graph.targets(duty.id, "if"):  # it may stand above a list of duties
                 words |= dict.fromkeys(stems(part.label), 1.0)
+                if FAILURE.search(part.label):
+                    if _states_failure(part.label):
+                        self.failures.setdefault(duty.id, []).append(part.label)
+                    else:
+                        self.payment_conditions.add(duty.id)
             if before is not None and not joined and _POINTS_AT_IT.search(text):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
@@ -1381,6 +1460,16 @@ class _Index:
     def candidates(self, topic: frozenset[str]) -> Iterable[Node]:
         """Yield duties that can score above zero, in the original order."""
         return (self.duties[i] for i in matching_positions(self.by_word, topic))
+
+    def mentions(self, key: str, topic: frozenset[str]) -> bool:
+        """Check for words in the duty beyond the party and surrounding context."""
+        words = self.words[key]
+        actor = self.actors.get(key, set())
+        return any(
+            words.get(term) == 1.0 and term not in actor
+            for word in topic
+            for term in (word, *RELATED.get(word, ()))
+        )
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
@@ -1522,7 +1611,7 @@ _HELPS: Final = (
 )
 _ACTS: Final = (
     rf"(?:{_HELPS}|needs?|fails?|owes?|gets?|goes|ships?|pays?|delivers?|misses|breach(?:es|ed)"
-    r"|defaults?)"
+    r"|defaults?|answers?|responds?|repl(?:y|ies)|(?:gives?|sends?|provides?)\s+a\s+response)"
 )
 _TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
 _RIGHTS: Final = r"(?:rights?|permissions?)"
@@ -1819,7 +1908,7 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee or query.remedy_for:
+    if query.payee or query.remedy_for or asks_for_reply(query.topic):
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
@@ -1982,6 +2071,8 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if ends_contract(plain):
+        words.add("contract")
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
     if not words and re.search(

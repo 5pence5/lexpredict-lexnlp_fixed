@@ -433,3 +433,64 @@ def test_a_remedy_can_identify_an_unpaid_invoice_but_cannot_establish_the_payee(
         assert [c.duty for c in payment.consequences] == ["stop"]
     assert not ask(graph, "What does Pike owe Orla?")
     assert not graph.out("invoice", "owed_to")
+
+
+def _remittance(action):
+    text = (
+        'This Agreement is between Orla Limited (the "Buyer") and Pike Limited (the "Seller").\n\n'
+        f"The Buyer shall remit {action}."
+    )
+    return ContractGraph.from_json(
+        build_graph(facts_from_result(extract(text, locale="en"))).to_json()
+    )
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        "the Seller $70",
+        "$70 to the Seller",
+        "to the Seller the balance",
+        "all proceeds to the Seller",
+        "the licence fee to the Seller",
+        "the Seller £220 within 10 days",
+    ],
+)
+def test_only_the_party_receiving_the_remittance_can_be_the_payee(action):
+    graph = _remittance(action)
+    for question in (
+        "Which payments are due?",
+        "What must the Buyer pay?",
+        "How much must the Buyer pay the Seller?",
+    ):
+        (match,) = ask(graph, question).matches
+        assert match.who == ("Orla Limited",)
+        assert match.quote.text == f"The Buyer shall remit {action}"
+    assert not ask(graph, "How much must the Seller pay the Buyer?").matches
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        "the dispute to arbitration",
+        "notices to the Seller",
+        "a report on sales over $70 to the Seller",
+        "the fee schedule to the Seller",
+        "tax returns to the Seller",
+    ],
+)
+def test_the_recipient_of_a_document_or_a_dispute_is_not_owed_money(action):
+    graph = _remittance(action)
+    assert not ask(graph, "How much must the Buyer pay the Seller?").matches
+    assert not ask(graph, "What must the Buyer pay?").matches
+    assert ask(graph, "What must the Buyer remit?").matches
+
+
+def test_remitted_instalments_are_searchable_as_payments():
+    text = (
+        "The Buyer shall remit $500 in 2 installments: $100 within 7 days and $400 within 30 days."
+    )
+    graph = build_graph(facts_from_result(extract(text, locale="en")))
+    (match,) = ask(graph, "Which payments are due within 7 days?").matches
+    assert [q.text for q in match.matched_instalments] == ["$100 within 7 days"]
+    assert [q.text for q in match.amounts] == [text]
