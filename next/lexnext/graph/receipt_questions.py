@@ -30,8 +30,26 @@ _MODAL: Final = (
     r"^\W*(?:(?:shall|must|will|may|can|should|not|never|also|each)\s+|"
     r"(?:is|are)\s+(?:entitled|permitted|required|allowed|obliged)\s+to\s+){0,4}"
 )
+_PAST: Final = {
+    "paid": "pay",
+    "sent": "send",
+    "given": "give",
+    "issued": "issue",
+    "granted": "grant",
+    "provided": "provide",
+}
+_TRANSFERRED: Final = "|".join(_PAST)
+TRANSFER_BY: Final = re.compile(
+    rf"\bbe\s+(?:{_TRANSFERRED})\b(?P<object>[^;!?]{{0,160}})(?P<by>\bby\s+(?:the\s+)?)$", re.I
+)
+_OTHER_ACT: Final = re.compile(
+    r"\b(?:for|after|before|upon|on|if|unless|about|against|from|by|regarding)\b"
+    r"|\b(?:approved|billed|calculated|signed|requested|issued|performed|supplied|"
+    r"certified|prepared|completed|determined|provided|earned|charged|ordered)\s*$",
+    re.I,
+)
 _RECEIVE: Final = re.compile(
-    _MODAL + r"(?:get|receive|(?P<passive>be\s+(?:sent|given|paid|issued|granted|provided)))\s+",
+    _MODAL + rf"(?:get|receive|(?P<passive>be\s+(?:{_TRANSFERRED})))\s+",
     re.I,
 )
 _NOUN: Final = re.compile(
@@ -39,13 +57,14 @@ _NOUN: Final = re.compile(
 )
 _SEND: Final = re.compile(
     r"^\W*(?:(?:shall|must|will|also|each)\s+|(?:is|are)\s+required\s+to\s+){0,3}"
-    r"(?:pay|give|send|deliver|grant|transfer|supply|return|submit|refund|reimburse|"
+    rf"(?:{payment_questions.TRANSFER}(?:\s+of)?|"
+    r"pay|give|send|deliver|grant|transfer|supply|return|submit|refund|reimburse|"
     r"provide|issue|remit|release|furnish|convey|post|mail|assign|ship|award|credit)\s+",
     re.I,
 )
 _END: Final = re.compile(
-    r"[.,;:]|\b(?:issued|submitted|sent|received|approved)(?=\s+by\b)"
-    r"|\b(?:within|before|after|by|under|when|if|unless|for|about|concerning|"
+    r"(?<!\d)[.,]|[.,](?!\d)|[;:]|\b(?:issued|submitted|sent|received|approved)(?=\s+by\b)"
+    r"|\b(?:within|before|after|by|under|when|if|unless|for|at|about|concerning|"
     r"regarding|against|from|on|upon|subject\s+to|in\s+respect\s+of|worth|equal\s+to|and|or|but)\b",
     re.I,
 )
@@ -79,7 +98,13 @@ def stated_sender(text: str, names: Mapping[str, str | None], known: str) -> str
     receive = _RECEIVE.match(text)
     part = _END.search(text, receive.end() if receive else 0)
     if part and (
-        part[0].lower() == "from" or (receive and receive["passive"] and part[0].lower() == "by")
+        part[0].lower() == "from"
+        or (
+            receive
+            and receive["passive"]
+            and part[0].lower() == "by"
+            and not _OTHER_ACT.search(text, receive.end(), part.start())
+        )
     ):
         return sender(text[part.end() :].lstrip(), names, known)
     return None
@@ -97,9 +122,11 @@ def _describes(text: str, wanted: frozenset[str]) -> bool:
     return bool(last and stem(last[1]) in wanted)
 
 
-def holder(text: str, kind: str, wanted: frozenset[str]) -> bool:
+def holder(text: str, kind: str, wanted: frozenset[str], *, passive_recipient: bool) -> bool:
     """Require receipt in the action itself and keep a right to charge separate."""
     start = _RECEIVE.match(text)
+    if start and start["passive"] and not passive_recipient:
+        return False
     if not start and kind in {"right", "permission"}:
         start = _NOUN.match(text)
         # An extracted entitlement can consist of a bare noun such as
@@ -116,20 +143,26 @@ _PAY: Final = re.compile(
     re.I,
 )
 _PAY_TERMS: Final = re.compile(
-    r"\s+(?:directly|in\s+(?:full|(?:\d+\s+)?instal{1,2}ments?))\s*(?=to\b|$)", re.I
+    r"\s+(?:directly|in\s+(?:full|(?:(?:\d+|one|two|three|four|equal)\s+)?instal{1,2}ments?))"
+    r"\s*(?=to\b|$)",
+    re.I,
 )
 _PASSIVE: Final = re.compile(
-    r"^\W*(?P<subject>[\w'\u2019 -]+?)\s+(?:must|shall|may|will)\s+(?:not\s+)?be\s+paid\b",
+    r"^\W*(?P<subject>[\w'\u2019&.,$£€\s-]{1,120}?)\s+(?:must|shall|may|will)\s+"
+    rf"(?:not\s+)?be\s+(?P<verb>{_TRANSFERRED})\b",
     re.I,
 )
 
 
-def active_payment(text: str) -> str:
-    """Restore the payment subject when the named payer follows 'by'."""
-    if passive := _PASSIVE.match(text):
-        tail = re.sub(r"\bby\s*(?=$|[.,;]|to\b)", " ", text[passive.end() :], flags=re.I)
-        return f"pay {passive['subject']} {tail.strip()}"
-    return text
+def active_transfer(text: str, before_by: str) -> str:
+    """Put the passive subject back into an action with a named sender."""
+    if _OTHER_ACT.search(before_by):
+        return ""  # “a rebate for services by Pike” need not be paid by Pike.
+    passive = _PASSIVE.match(text)
+    if not passive or re.search(r"\b(?:shall|must|may|will|if|unless)\b", passive["subject"], re.I):
+        return ""
+    verb = _PAST[passive["verb"].lower()]
+    return f"{verb} {passive['subject']} {text[passive.end() :].strip()}"
 
 
 def payment(
@@ -168,7 +201,27 @@ def sends(
     """Check 'pay Pike a rebate' and 'pay a rebate to Pike' in the same action."""
     if not known or not (start := _SEND.match(text)):
         return False
-    return _transfer(text[start.end() :], recipient, wanted, names, known)
+    rest = _PAY_TERMS.sub(" ", text[start.end() :])
+    if _transfer(rest, recipient, wanted, names, known):
+        return True
+    # A second verb can share the sender, as in “pay Pike a fee
+    # and give Tor a rebate”.
+    for part in re.split(r"\s+and\s+", rest, maxsplit=3, flags=re.I)[1:]:
+        if (next_act := _SEND.match(part)) and _transfer(
+            part[next_act.end() :], recipient, wanted, names, known
+        ):
+            return True
+    return False
+
+
+# Do not split “Pike Services a fee” after Pike. Prepositions and
+# conjunctions may already belong to the object, e.g. “notice of the claim”.
+_LONGER_NAME: Final = re.compile(
+    r"^\s+(?:(?!(?:with|an?|the|its|their|each|all|any|of|and|or|for|to|from|by|in|at|on)\b)"
+    r"[\w&.'\u2019-]+\s+){1,4}(?:(?:an?|the|its|their|each|all|any)\b|[$£€])"
+    r"|^\s+(?-i:[A-Z][\w.&-]*\s+)(?:rent|damages|interest|compensation|fees?|rebates?)\b",
+    re.I,
+)
 
 
 def _transfer(
@@ -194,10 +247,12 @@ def _transfer(
             ):
                 continue
             tail = rest[match.end() :].lstrip()
-            if tail and not _END.match(tail):
+            if tail and not (_END.match(tail) or re.match(r"(?:only|each|every|in)\b", tail, re.I)):
                 continue
         else:
             obj = rest[match.end() :]
+            if not _NOUN.match(obj) and _LONGER_NAME.match(obj):
+                continue
         if not wanted or _describes(obj, wanted):
             return True
     return False

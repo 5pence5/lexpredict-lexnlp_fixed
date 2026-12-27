@@ -506,13 +506,20 @@ def _action_text(
     requested: frozenset[str],
     *,
     payment: bool = False,
-    include_subject: bool = False,
 ) -> str:
     """Read one action without its actor, triggers or exceptions."""
     quote = duty.spans[0]
     start, end = duty.attrs.get("action") or (quote.start, quote.end)
     text = graph.documents[quote.doc]
-    if include_subject:
+    # The bearer of “Pike shall be paid a rebate by Orla” is Orla.
+    # Keep Pike and the item in view for searches from either side.
+    bearer = duty.attrs.get("bearer")
+    agent = (
+        receipt_questions.TRANSFER_BY.search(text, start, bearer[0])
+        if not payment and bearer and start < bearer[0] < end
+        else None
+    )
+    if agent:
         start = quote.start
     if payment and quote.start < start:
         # "Invoices shall be paid" can have just "paid" as its action.
@@ -527,8 +534,8 @@ def _action_text(
         for s in node.spans
         if s.doc == quote.doc
     ]
-    if bearer := duty.attrs.get("bearer"):
-        omit.append(bearer)
+    if bearer:
+        omit.append((agent.start("by"), bearer[1]) if agent else bearer)
     for edge in graph.out(duty.id, "owed_to"):
         for s in edge.evidence:
             if s.doc == quote.doc and (
@@ -541,7 +548,8 @@ def _action_text(
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    return " ".join(parts)
+    body = " ".join(parts)
+    return receipt_questions.active_transfer(body, agent["object"]) if agent else body
 
 
 def _action_words(
@@ -575,19 +583,15 @@ def _transfer_matches(
         ):
             return False
         body = _action_text(graph, duty, receipt)
-        return receipt_questions.holder(body, str(duty.attrs["kind"]), receipt)
+        # A party inferred from “by Pike” or named only in a deadline
+        # is not the subject of “shall be paid”.
+        bearer, action = duty.attrs.get("bearer"), duty.attrs.get("action")
+        named = bool(bearer and (not action or bearer[0] < action[1]))
+        return receipt_questions.holder(
+            body, str(duty.attrs["kind"]), receipt, passive_recipient=not bound or named
+        )
 
     body = _action_text(graph, duty, frozenset())
-    if re.search(r"\bpaid\b", body, re.I):
-        # “Orla shall be paid a rebate” identifies the recipient. Only
-        # “by Pike” can identify a payer here. Include the passive subject.
-        bearer = duty.attrs.get("bearer")
-        quote = duty.spans[0]
-        if bearer and re.search(
-            r"\bby\s+(?:the\s+)?$", graph.documents[quote.doc][quote.start : bearer[0]], re.I
-        ):
-            body = _action_text(graph, duty, frozenset(), include_subject=True)
-            body = receipt_questions.active_payment(body)
     if not (payment_questions.pays(body) or _remits(graph, duty)):
         return False
     names = graph._cached(_party_names)
@@ -2283,10 +2287,21 @@ def _sends_to(
     """Require an obligation to transfer this item to this recipient."""
     senders = {e.target for e in graph.out(duty.id, "bound")}
     recipients = {e.target for e in graph.out(duty.id, "owed_to")}
-    if not senders or party in senders or (recipients and party not in recipients):
+    if not senders or party in senders:
         return False
     body = _action_text(graph, duty, frozenset())
-    return receipt_questions.sends(body, party, item, names, _names_pattern(names, body))
+    known = _names_pattern(names, body)
+    if not receipt_questions.sends(body, party, item, names, known):
+        return False
+    # “Pay Orla a fee and Pike a rebate” can have a link only for
+    # Orla. Each linked party must still be named in the action.
+    return (
+        not recipients
+        or party in recipients
+        or all(
+            receipt_questions.sends(body, other, frozenset(), names, known) for other in recipients
+        )
+    )
 
 
 def _could_receive(query: Query, question: str) -> bool:
