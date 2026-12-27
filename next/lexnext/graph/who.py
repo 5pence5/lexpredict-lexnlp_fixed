@@ -188,6 +188,12 @@ _LEGAL_FORM: Final = re.compile(
     r",\s+an?\s+(?:[A-Z][a-z]+\s+){0,3}"
     r"(?:corporation|limited partnership|limited liability company|private limited company)"
 )
+_ATTACHMENT: Final = re.compile(r"(?:exhibit|schedule|appendix|annex)\s+[\w.-]+", re.I)
+_ATTACHED_ROLE: Final = re.compile(
+    r"(?:\s+with\s+(?:its|a)\s+principal\s+place\s+of\s+business\s+at\s+"
+    r"[\w\s,.#*\[\]\-]{1,160})?\s*\(\s*(?:the\s+)?"
+    r"""(["'\u2018\u201c])([\w -]{3,60})(["'\u2019\u201d])\s*\)"""
+)
 
 _GENERIC: Final = frozenset(
     {
@@ -287,12 +293,12 @@ def _introduced(facts: Facts) -> tuple[Party, ...]:
     )
 
 
-def _list_members(
+def _full_mentions(
     facts: Facts, start: int, end: int, names: dict[str, set[str]]
-) -> tuple[str, ...]:
+) -> list[tuple[int, int, str]]:
     """Read complete party names at tagged locations, including repeated introductions."""
     text = facts.text
-    people = sorted(
+    return sorted(
         {
             (a, b, p.id)
             for p in facts.parties
@@ -301,6 +307,13 @@ def _list_members(
             if start <= a < b <= end and _full_name(text[a:b]) == _full_name(p.name)
         }
     )
+
+
+def _list_members(
+    facts: Facts, start: int, end: int, names: dict[str, set[str]]
+) -> tuple[str, ...]:
+    text = facts.text
+    people = _full_mentions(facts, start, end, names)
     ids = tuple(owner for _, _, owner in people)
     if len(ids) < 2 or len(set(ids)) != len(ids):
         return ()
@@ -319,6 +332,81 @@ def _list_members(
         company = _LEGAL_FORM.match(text, b, end)
         pos = company.end() if company else b
     return () if text[pos:end].strip() else ids
+
+
+def _attachment_limits(facts: Facts) -> dict[int, int]:
+    """Stop at a new attachment even if a parent clause includes it."""
+    attachments = [(c.start, c.end) for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)]
+    scopes: dict[int, int] = {}
+    following = len(facts.text)
+    for start, end in sorted(attachments, reverse=True):
+        if start == following:
+            scopes.pop(start, None)  # disagreeing boundaries
+        else:
+            scopes[start] = min(end, following)
+        following = start
+    return scopes
+
+
+def _attached_names(
+    facts: Facts, names: dict[str, set[str]]
+) -> tuple[dict[str, str], dict[Range, list[str]]]:
+    """Bind only tagged uses of two roles introduced in an attached agreement."""
+    text = facts.text
+    owners: dict[str, str] = {}
+    uses: dict[Range, list[str]] = {}
+    if not facts.terms or len(facts.parties) < 2 or not (scopes := _attachment_limits(facts)):
+        return owners, uses
+    starts: dict[int, list[Term]] = {}
+    for term in facts.terms:
+        if (
+            term.uses
+            and term.start in scopes
+            and term.end <= min(scopes[term.start], term.start + 1200)
+        ):
+            starts.setdefault(term.start, []).append(term)
+    if not starts:
+        return owners, uses
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    for start, terms in starts.items():
+        end = max(t.end for t in terms)
+        people = _full_mentions(facts, start, end, names)
+        if (
+            len(people) != 2
+            or people[0][2] == people[1][2]
+            or any(len(_full_name(text[a:b]).split()) < 2 for a, b, _ in people)
+        ):
+            continue
+        before = text[start : people[0][0]]
+        if not re.search(r"\bagreement\b", before, re.I) or not re.search(
+            r"\bbetween\s+(?:the\s+)?$", before, re.I
+        ):
+            continue
+        pair: list[tuple[Term, str]] = []
+        for _, b, party in people:
+            company = _LEGAL_FORM.match(text, b, end)
+            pos = company.end() if company else b
+            for term in terms:
+                label = _bare(term.term)
+                if label.casefold() in names or counts[label.casefold()] != 1:
+                    continue
+                role = _ATTACHED_ROLE.fullmatch(text, pos, term.end)
+                if role and _quoted_alias(role[1], role[2], role[3]) == label:
+                    pair.append((term, party))
+        if len(pair) != 2 or pair[0][1] == pair[1][1]:
+            continue
+        first, last = pair[0][0], pair[1][0]
+        if not re.fullmatch(r",?\s+and\s+(?:the\s+)?", text[first.end : people[1][0]], re.I):
+            continue
+        if not re.match(r"\s*(?:[.;(]|$)", text[last.end : scopes[start]]):
+            continue
+        for term, party in pair:
+            owners[term.id] = party
+            for a, b in term.uses:
+                if last.end <= a < b <= scopes[start] and _bare(text[a:b]) == _bare(term.term):
+                    article = _ARTICLE.match(text, a, b)
+                    uses.setdefault((article.end() if article else a, b), []).append(party)
+    return owners, uses
 
 
 @dataclass(frozen=True, slots=True)
@@ -699,7 +787,7 @@ class Parties:
             if labels
             else None
         )
-        found: dict[Range, list[str]] = {}
+        self._local_names, found = _attached_names(contract, names)
         for party in facts.parties:
             for mention in party.mentions:
                 start, end = mention
@@ -763,6 +851,10 @@ class Parties:
     def lookup(self, name: str) -> str | None:
         """Return the party with exactly this name or role name."""
         return self._names.get(_bare(name).casefold())
+
+    def definition(self, term: Term) -> str | None:
+        """Look up a term at its definition, including a role local to an exhibit."""
+        return self._local_names.get(term.id) or self.lookup(term.term)
 
     def collective(self, name: str) -> Who:
         """Return the members of an expressly named group, if there is one."""

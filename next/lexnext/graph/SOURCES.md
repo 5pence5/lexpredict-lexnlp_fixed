@@ -12,7 +12,7 @@ The expressions for one-line instalment schedules, remittances and settling invo
 
 The wording for yes/no questions about obligations, rights, required approvals and receipt in `query.py` and for uncured defects and explicit failures to act in `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
 
-The expressions in `who.py` for joint declarations, paired role definitions, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
+The expressions in `who.py` for joint declarations, paired role definitions, roles in attached agreements, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 
 The patterns for labelled fees, defined percentages and limits in `price_lists.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented examples and the development split of the linked contract dataset.
 
