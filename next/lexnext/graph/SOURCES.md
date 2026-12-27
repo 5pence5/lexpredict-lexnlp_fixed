@@ -1,5 +1,7 @@
 # Sources
 
+The tests for fee headings, dates and prices incorporated by reference in `price_tables.py` were written here on 2026-12-27 under the MIT licence. We used invented schedules and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
+
 The product names, defect descriptions and checks for repair terms and indemnities in `warranty_questions.py` were written for this project on 2026-12-27 under the MIT licence. We used original agreements and the development split of the graph questions.
 
 The checks for unnamed parties and roles that pass between the parties in `read_result.py` and `who.py` were written here on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
@@ -21,6 +23,14 @@ The preliminary checks on adverse events, payments and denials in `one_duty.py` 
 The expressions for comparing an omitted act with a prohibited act in `breach_topics.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The checks for permission lists, notices and local conditions in `service_levels.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented service schedules and the development split of the linked contracts.
+
+The expressions for accelerated balances in cited payment schedules in `late_payments.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
+The distinction between damaged items and broken obligations in `breach_topics.py` was written here on 2026-12-27 under the MIT licence. The tests use invented agreements.
+
+The expressions for proceeding without a required notice and bearing the resulting costs in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
+The expressions for repayment of named loans and releases of guarantees in `late_payments.py` were written here on 2026-12-27 under the MIT licence. We checked them on original examples and the development split of the linked contracts.
 
 The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
@@ -101,6 +111,8 @@ The expressions for single and competing clause references in conditions in `loc
 The expressions for the holder and scope of a specific conditional permission in `query.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with overlapping permissions, obligations and prohibitions.
 
 The expressions for mandatory conditional actions and alternatives that depend on the object in `query.py` and `topics.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented maintenance, insurance and reporting agreements.
+
+The expressions for signing and executing a contract in `signature_events.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements involving amendments, reporting duties and multiple signers.
 
 Used to develop and measure them, and not shipped in the package:
 
