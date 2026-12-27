@@ -34,6 +34,7 @@ from . import (
     inspection_questions,
     late_payments,
     marking_questions,
+    payment_events,
     payment_questions,
     price_lists,
     receipt_questions,
@@ -2352,11 +2353,11 @@ _MY_APPROVAL: Final = re.compile(r"without\s+(my|our)\b", re.I)
 _CONDITION: Final = re.compile(
     rf"\b(?:if|when|unless|without(?=\s+(?:[\w.'\u2019&-]+\s+){{0,8}}{_APPROVAL}\b))\b", re.I
 )
-_NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
+_NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fail(?:s|ed)?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default cannot"))
-_FAIL: Final = frozenset(content("fail fails failed"))
+_FAIL: Final = frozenset(content("fail fails failed cannot"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+(?!upper\s+limits?\b)"
     r"((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -2521,6 +2522,10 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     # A request for a specific right is about the named holder, even
     # when a different party's failure would trigger that right.
     masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
+    if failure_questions.asks_about_payment(masked, condition):
+        # “What follows?” requests the effect of a positive payment.
+        # The word “follows” need not appear in the contract itself.
+        return "What happens", condition
     masked = _clause_command(masked)[1]
     # Keep an unfamiliar subject attached to the command too. Otherwise
     # a replay could attribute its requested act to the party in the event.
@@ -2577,6 +2582,17 @@ def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str |
     return None, None
 
 
+def _event_payee(
+    condition: str, names: Mapping[str, str | None], asked_by: str | None = None
+) -> tuple[str | None, str | None]:
+    """Identify who must receive the payment in a condition, separate from the command."""
+    if not (target := payment_events.recipient(condition, _names_pattern(names, condition))):
+        return None, None
+    word = target["name"]
+    party = asked_by if word.lower() in {"us", "me"} else names.get(word.lower())
+    return party, word if party is None else None
+
+
 def _event_words(condition: str, names: Mapping[str, str | None]) -> set[str]:
     words = _topic(_CONDITION.sub(" ", condition, count=1), names, False) - _FAIL
     if re.search(r"\blate\b", condition, re.I):
@@ -2595,6 +2611,9 @@ def _conditioned(
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
     actor, _ = _event_actor(condition, names)
+    recipient, unclear = _event_payee(condition, names, asked_by)
+    if unclear:
+        return Answer(query, reason=f'Identify the recipient meant by "{unclear}".')
     others, _ = _party_mentions(condition, names)
     if actor:
         others.discard(actor)
@@ -2604,6 +2623,8 @@ def _conditioned(
         actor = asked_by
     condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
+    payment = failure_questions.ordinary_payment(condition)
+    direct = payment_events.direct(condition, _names_pattern(names, condition))
     words = _event_words(condition, names)
     limit, strict, _ = _time_limit(condition)
     odd = _SEVERAL_LIMITS.search(condition) if limit else _ODD_LIMIT.search(condition)
@@ -2621,6 +2642,8 @@ def _conditioned(
             text = graph.quote(part.spans[0])
             if actor and _event_actor(text, names)[0] != actor:
                 continue
+            if recipient and _event_payee(text, names)[0] != recipient:
+                continue
             # The named payee or approver must appear in this event,
             # even if the same act is allowed on some other condition.
             if others and not others <= _party_mentions(text, names)[0]:
@@ -2629,6 +2652,10 @@ def _conditioned(
                 continue
             text = failure_questions.condition_words(text)
             if bool(_NOT_DONE.search(text)) != negative:
+                continue
+            if payment and not failure_questions.ordinary_payment(text):
+                continue
+            if direct and not payment_events.direct(text, _names_pattern(names, text)):
                 continue
             if limit:
                 stated, exclusive, _ = _time_limit(text)
@@ -2963,7 +2990,10 @@ def _read_command(
     if roles.problem:
         return Query(refusal=_Refusal(roles.problem))
     party, payee, ambiguous, question = roles.party, roles.payee, roles.ambiguous, roles.rest
-    if condition and (unclear_event := _party_mentions(condition, names)[1]):
+    if condition and (
+        unclear_event := _party_mentions(condition, names)[1]
+        or _event_payee(condition, names, asked_by)[1]
+    ):
         party, ambiguous = None, ambiguous or unclear_event
     if not asked_by and (personal := _MY_APPROVAL.match(condition)):
         party, ambiguous = None, ambiguous or personal[1]
