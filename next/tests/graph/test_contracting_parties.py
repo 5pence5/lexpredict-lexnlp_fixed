@@ -202,3 +202,86 @@ def test_a_reference_to_a_third_party_after_the_bearer_keeps_the_subject():
     text = f"{facts.text} {phrase}, insurance applies."
     reader = Parties(replace(facts, text=text))
     assert reader.subject(at(text, phrase)).parties == ("a", "h")
+
+
+def _opposite_side(first, *, observer=False, second="the other Party", together=False):
+    vendors = 'Moss and Willow (together, the "Vendors")'
+    if together:
+        pair = 'the Buyer and the Vendors are collectively referred to as the "Parties"'
+    else:
+        pair = 'each of the Buyer and the Vendors, a "Party" and collectively the "Parties"'
+    duty = f"If {first} defaults, {second} may cancel."
+    text = f"Cove is the Buyer. {vendors} ({pair}). Aspen audits the sale. {duty}"
+    parties = (
+        party(text, "c", "Cove", "Buyer"),
+        party(text, "m", "Moss"),
+        party(text, "w", "Willow"),
+    )
+    if observer:
+        parties += (party(text, "a", "Aspen"),)
+    v1, v2 = at(text, vendors)
+    p1, p2 = at(text, pair)
+    return Facts(
+        doc="sale",
+        text=text,
+        parties=parties,
+        terms=(
+            Term(id="vendors", term="Vendors", start=v1, end=v2),
+            Term(id="parties", term="Parties", start=p1, end=p2),
+        ),
+        norms=(
+            norm(
+                text,
+                "cancel",
+                duty,
+                kind="permission",
+                bearer=second,
+                conditions=(f"If {first} defaults",),
+            ),
+        ),
+    )
+
+
+@pytest.mark.parametrize("observer", [True, False])
+@pytest.mark.parametrize(
+    ("actor", "other"),
+    [
+        ("the Buyer", ["m", "w"]),
+        ("Cove", ["m", "w"]),
+        ("the Vendors", ["c"]),
+        ("Moss and Willow", ["c"]),
+        ("Moss", []),
+        ("Aspen", []),
+    ],
+)
+def test_a_complete_declared_side_identifies_the_other_side(actor, other, observer):
+    facts = _opposite_side(actor, observer=observer)
+    assert [e.target for e in build_graph(facts).out("cancel", "bound")] == other
+
+
+def test_one_vendor_cannot_establish_which_other_parties_are_meant():
+    facts = _opposite_side("Moss", second="the other Parties")
+    assert not build_graph(facts).out("cancel", "bound")
+
+
+def test_a_generic_plural_declaration_does_not_prove_the_vendors_are_one_side():
+    facts = _opposite_side("the Buyer", together=True)
+    assert not build_graph(facts).out("cancel", "bound")
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "an adviser for the Buyer",
+        "the Buyer and its advisers",
+        "Cove or an agent",
+        "the Vendors and an agent",
+        "Moss or Willow",
+        "either Moss or Willow",
+        "the Buyer acting for Aspen",
+        "the Buyer as trustee",
+    ],
+)
+def test_mentions_in_a_mixed_or_indirect_actor_do_not_establish_the_other_side(description):
+    facts = _opposite_side(description, observer=True)
+    assert not build_graph(facts).out("cancel", "bound")
