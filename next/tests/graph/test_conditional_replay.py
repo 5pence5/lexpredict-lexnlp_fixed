@@ -197,3 +197,14 @@ def test_replay_rejects_a_missing_speaker_and_a_malformed_condition(terms):
         find(terms, query)
     with pytest.raises(TypeError, match="condition"):
         find(terms, Query("p", condition=""))
+
+
+def test_showing_remedies_preserves_the_trigger_and_caller_across_replay(terms):
+    question = "Must Pike sign the release if we fail to sign the lease within 7 days?"
+    answer = ask(terms, question, asked_by="t", show_remedies=True)
+    assert [m.duty for m in answer.matches] == ["other"]
+    assert answer.query.condition
+    assert answer.query.show_remedies
+    query = read_question(terms, question, asked_by="t", show_remedies=True)
+    assert answer.query == query
+    assert find(terms, Query(**asdict(query))) == answer

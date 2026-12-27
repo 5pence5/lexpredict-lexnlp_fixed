@@ -86,3 +86,75 @@ def test_the_model_keeps_its_existing_windows() -> None:
     tokens = tokenize(text)
     assert blocks(tokens) == [(0, len(tokens))]
     assert len(blocks(tokens, rules=True)) == 2
+
+
+@pytest.mark.parametrize("failed", ["fails", "has failed", "refuses", "has neglected"])
+@pytest.mark.parametrize(
+    "pause",
+    [
+        "within 10 days,",
+        "within the period specified by the Seller,",
+        "within the period specified by the Seller",
+        "within 10 days",
+        "by May 1, 2027,",
+        "after written notice,",
+        "despite repeated requests,",
+    ],
+)
+def test_the_inserted_limit_is_part_of_the_failure(failed: str, pause: str) -> None:
+    condition = f"if the Buyer {failed}, {pause} to provide the records"
+    text = f"The Seller may recover the grant within 15 days {condition}."
+    (right,) = extract(text).norms
+    assert right.span.text == text[:-1]
+    assert [p.text for p in right.conditions] == [condition]
+    assert [p.text for p in right.timing] == ["within 15 days"]
+    for p in (*right.conditions, *right.timing, right.action, right.span):
+        assert p.text == text[p.start : p.end]
+
+
+def test_a_cure_period_and_a_separate_termination_limit() -> None:
+    failure = "If the Buyer fails, within 10 days, to supply the invoice"
+    (right,) = extract(f"{failure}, the Seller may terminate within 90 days.").norms
+    assert [p.text for p in right.conditions] == [failure]
+    assert [p.text for p in right.timing] == ["within 90 days"]
+    assert right.action.text == "terminate"
+
+
+def test_a_repayment_exception_keeps_its_negative_and_its_own_time() -> None:
+    exception = "unless the Buyer has not failed, within a week, to make payment"
+    (right,) = extract(f"The grant may be recovered {exception}.").norms
+    assert [p.text for p in right.exceptions] == [exception]
+    assert not right.timing
+
+
+def test_an_inserted_period_does_not_extend_into_a_new_actor() -> None:
+    cause = "if the Seller has failed, within 12 days, to comply"
+    first, second = extract(f"The Buyer must act {cause} and the Agent must issue a notice.").norms
+    assert [p.text for p in first.conditions] == [cause]
+    assert second.action.text == "issue a notice"
+    assert not first.timing
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "If the Buyer fails, within 30 days the Seller must pay the Bank.",
+        "If the Buyer fails, within 30 days, the Seller must pay the Bank.",
+        "If the Buyer fails, the Seller must pay the Bank within 30 days.",
+    ],
+)
+def test_an_independent_time_stays_with_the_action(clause: str) -> None:
+    (duty,) = extract(clause).norms
+    assert [p.text for p in duty.conditions] == ["If the Buyer fails"]
+    assert [p.text for p in duty.timing] == ["within 30 days"]
+
+
+def test_a_flattened_list_does_not_promote_an_applicants_deadline() -> None:
+    text = (
+        "The grant may be recovered on demand, where: access has been denied "
+        "the Customer has failed, within the period specified by the Seller "
+        "to supply information requested by the Seller the application has been withdrawn."
+    )
+    (right,) = extract(text).norms
+    assert "to supply information requested by the Seller" in right.span.text
+    assert all("the period" not in p.text for p in right.timing)

@@ -46,9 +46,12 @@ The Buyer owes $500 within 14 days. The Seller owes a $25 refund within 7 days. 
     python -m lexnext.graph contract.docx -q "What must the Seller deliver?" -q "When must the Buyer pay?"
     python -m lexnext.graph contract.docx --parties
     python -m lexnext.graph contract.docx --as-party PARTY_ID -q "What must we pay?"
+    python -m lexnext.graph contract.docx --show-remedies -q "What must the Seller deliver?"
     python -m lexnext.graph contract.docx --json < questions.txt > answers.jsonl
 
 Replace `PARTY_ID` with an ID from `--parties` for the same text. You can also run `python -m lexnext.graph contract.docx` and type a question per line. A blank line ends an interactive session. With redirected input, empty lines are skipped. The contract is read once per session.
+
+`--show-remedies` looks for the consequences of breaching each obligation or prohibition in the answer. It keeps the same matches and works with `--json`. Ask about a specific failure directly to search by that failure.
 
 **Check every answer against the contract.** A missing answer can mean the reader missed a duty. A match may omit a condition, and a suggested remedy may concern another duty. [How the reader works](../lexnext/graph/README.md).
 

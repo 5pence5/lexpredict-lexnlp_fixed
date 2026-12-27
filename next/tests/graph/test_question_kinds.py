@@ -312,3 +312,55 @@ def test_a_longer_name_takes_precedence_for_caps_too(shared_name):
     assert query.party == "a"
     assert query.caps
     assert query.ambiguous_party is None
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("What is prohibited?", {"sell"}),
+        ("What does the agreement prohibit?", {"sell"}),
+        ("What actions are forbidden?", {"sell"}),
+        ("Which activities are not allowed?", {"sell"}),
+        ("What practices are banned?", {"sell"}),
+        ("What must never be done?", {"sell"}),
+        ("LIST ALL THE BANS!", {"sell"}),
+        ("What is permitted under this contract?", {"see", "help"}),
+        ("Under this agreement, what is allowed?", {"see", "help"}),
+        ("What does this contract permit?", {"see", "help"}),
+        ("What rights apply?", {"see", "help"}),
+        ("What obligations are there?", {"pay", "keep", "pack"}),
+        ("List all the duties.", {"pay", "keep", "pack"}),
+        ("What are the exemptions?", {"sign"}),
+        ("Show me all the prohibitions and exemptions.", {"sell", "sign"}),
+        ("List the rights, prohibitions, and exemptions.", {"help", "see", "sell", "sign"}),
+    ],
+)
+def test_explicit_lists_work_across_the_contract(graph, question, wanted):
+    answer = ask(graph, question)
+    assert {m.duty for m in answer.matches} == wanted
+    assert not answer.query.topic
+    assert find(graph, read_question(graph, question)) == answer
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is not prohibited?",
+        "What must I do?",
+        "What are our rights?",
+        "Show me everything.",
+        "What can we do?",
+        "What is required?",
+        "Who is there?",
+        "What is prohibited under clause 98?",
+    ],
+)
+def test_unresolved_or_empty_requests_do_not_expand_to_all_parties(graph, question):
+    assert not ask(graph, question)
+
+
+def test_a_specific_caller_or_subject_still_limits_a_list(graph):
+    mine = ask(graph, "What are our obligations?", asked_by="p")
+    assert [m.duty for m in mine.matches] == ["pack"]
+    quote = ask(graph, "Which obligations require insurance?")
+    assert [m.duty for m in quote.matches] == ["keep"]

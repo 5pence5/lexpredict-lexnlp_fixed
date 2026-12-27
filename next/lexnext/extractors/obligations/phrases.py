@@ -502,6 +502,18 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
         cue, kind, j = hit
         if cue == "upon" and _about_time(toks, j, b):
             kind = "timing"
+        if (
+            kind == "timing"
+            and i >= a + 2
+            and toks[i - 1].text == ","
+            and toks[i - 2].low in _FAILS_TO
+            and (resume := _resume_failure(toks, i - 1, b))
+        ):
+            # A flattened list of grounds may have lost the boundary that
+            # introduces this condition. Its period still qualifies a failure,
+            # not the remedy at the start of the list.
+            i = resume + 1
+            continue
         end = _end(toks, j, b, cue, kind, front)
         if cue in CLOSED | WHOLE or any(t.low not in ("that", ",") for t in toks[j:end]):
             out.append(Phrase(kind, i, end, cue))
@@ -576,9 +588,49 @@ def _resumes_action(toks: list[Token], k: int, b: int) -> bool:
     return True
 
 
+_FAILS_TO = lx.word_set(
+    "fail fails failed failing failure refuse refuses refused refusal neglect neglects neglected"
+)
+_INSERTION = lx.word_set("within after before by despite following upon without notwithstanding")
+
+
+def _resume_failure(toks: list[Token], k: int, b: int) -> int:
+    """Keep 'fails, within ten days, to pay' in one condition.
+
+    The inserted deadline qualifies what was missed. It is not the time for
+    exercising the remedy. Require a resumed infinitive with either a closing
+    comma or a stated interval in an interrupted 'within' phrase.
+    """
+    start = k + 1
+    start += toks[start].low == "even"
+    if start >= b or toks[start].low not in _INSERTION:
+        return 0
+    interval = False
+    for q in range(start + 1, min(start + 36, b - 1)):
+        tok = toks[q]
+        if tok.text in ".;:()" or tok.label or (tok.low in lx.MODALS and tok.text != "May"):
+            return 0
+        if tok.low in UNITS or tok.low in TIME_NOUNS:
+            interval = True
+        if (
+            interval
+            and toks[start].low == "within"
+            and tok.low == "to"
+            and toks[q + 1].low in lx.ACTION_VERBS
+        ):
+            return q
+        if tok.text == "," and not date_comma(toks, q):
+            if q + 2 < b and toks[q + 1].low == "to" and toks[q + 2].low in lx.ACTION_VERBS:
+                return q + 1
+            return 0
+    return 0
+
+
 def _extension(toks: list[Token], k: int, b: int, alternative: int) -> int:
-    """Keep an alternative deadline, its cap and its proviso in the same condition."""
+    """Keep a failure or an alternative deadline within its own condition."""
     n = toks[k + 1].low
+    if toks[k - 1].low in _FAILS_TO:
+        return _resume_failure(toks, k, b)
     if toks[k - 1].low == "or" and n == "if":
         return _alternative_period(toks, k + 2, b)
     if alternative and k + 3 < b:

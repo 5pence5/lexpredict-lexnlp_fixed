@@ -17,6 +17,7 @@ from itertools import pairwise
 from typing import Final
 
 from . import (
+    audit_charges,
     breach_refs,
     breach_reports,
     breach_reviews,
@@ -30,8 +31,10 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    recoveries,
     remittances,
     requirements,
+    restoration,
     service_levels,
     submissions,
     unmet,
@@ -316,7 +319,7 @@ class _Builder:
         self.judge = judge
         self.o = options
         self.text = facts.text
-        self.work_triggers: list[Range] = []
+        self.specific_triggers: list[Range] = []
         self.g = ContractGraph({facts.doc: facts.text})
         self.clauses: dict[str, Clause] = {c.id: c for c in facts.clauses}
         self.children: dict[str, list[str]] = defaultdict(list)
@@ -432,13 +435,13 @@ class _Builder:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
         matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
-        if self.work_triggers:
-            # A nearby report *about* a defined service is not the work
-            # itself. Do not let the word matcher retry a resolved object.
+        if self.specific_triggers:
+            # A nearby report about a service or fee can share all its
+            # words. Do not let the word matcher retry a resolved object.
             matches = [
                 m
                 for m in matches
-                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.work_triggers)
+                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.specific_triggers)
             ]
         named = [n.as_data() for n in matches]
         if named:
@@ -1060,6 +1063,78 @@ class _Builder:
                     )
         return {d.norm.id for d, _ in claims}
 
+    def link_audit(self, remedy: _Duty) -> bool:
+        """Apply a finding of underpayment only to the named debtor and audited fee."""
+        norm = remedy.norm
+        if len(norm.conditions) != 1:
+            return False
+        place = norm.conditions[0]
+        finding = audit_charges.FINDING.match(self.text, *place)
+        if not finding:
+            return False
+        self.specific_triggers.append(place)
+        payer = self.parties.lookup(finding["payer"])
+        if (
+            not payer
+            or remedy.who.parties != (payer,)
+            or remedy.who.rule != "named"
+            or not norm.action
+            or not audit_charges.follows(self.text, norm, finding)
+            or breach_refs.denies_remedy(self.says(norm.range))
+            or self.elsewhere(self.says(place))
+        ):
+            return True
+        payments = [
+            d
+            for d in self.duties
+            if d.norm.action
+            and d.who.rule == "named"
+            and d.who.parties == (payer,)
+            and late_payments.regular_payment(self.text, d.norm, self.parties) == payer
+        ]
+        debt = finding["debt"]
+        matches = [
+            d for d in payments if audit_charges.same_sum(self.text, d.norm, self.parties, debt)
+        ]
+        if len(matches) == 1:
+            source = matches[0]
+            if audit_charges.adjustment(self.text, norm, source.norm, self.parties):
+                self.breach(
+                    source, remedy, "duty", "audit_adjustment", place, 0.88, source.norm.range
+                )
+        elif not matches and len(payments) == 1 and debt.lower() == "fees":
+            self.review_revenue_share(payments[0], remedy, finding)
+        return True
+
+    def review_revenue_share(self, source: _Duty, remedy: _Duty, finding: re.Match[str]) -> None:
+        """Require a correction to the same payee before suggesting a share could be a fee."""
+        place = remedy.norm.conditions[0]
+        for _, _, other in self.triggers.overlapping(*place):
+            payment = other.norm
+            if (
+                payment.conditions == (place,)
+                and payment.action
+                and other.who.rule == "named"
+                and other.who.parties == remedy.who.parties
+                and audit_charges.follows(self.text, payment, finding)
+                and not breach_refs.denies_remedy(self.says(payment.range))
+                and audit_charges.same_recipient(
+                    self.text, source.norm, remedy.norm, payment, self.parties
+                )
+            ):
+                self.breach(
+                    source,
+                    remedy,
+                    "duty",
+                    "audit_adjustment",
+                    place,
+                    0.78,
+                    source.norm.range,
+                    payment.action,
+                    certain=False,
+                )
+                break
+
     def link_defined_work(self, remedy: _Duty) -> bool:
         """Follow the defined object of a failure to provide work back to the promise."""
         case = defined_work.shortfall(self.text, remedy.norm)
@@ -1080,7 +1155,7 @@ class _Builder:
                 sources.append((source, (a, b)))
         if not sources:
             return False
-        self.work_triggers.append(case.trigger)
+        self.specific_triggers.append(case.trigger)
         actor = self.parties.lookup(case.actor)
         if (
             not actor
@@ -1279,6 +1354,149 @@ class _Builder:
         self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
         return True
 
+    def link_decisions(self, remedy: _Duty) -> list[Range]:
+        """Keep each reason for refusing or recovering funds with the relevant duty."""
+        if filing := self.link_filing_decision(remedy):
+            return [filing]
+        cases = recoveries.read(
+            self.text, remedy.norm, self.parties, self.sentence(remedy.norm.start)[1]
+        )
+        for case in cases:
+            self.specific_triggers.append(case.trigger)
+            if isinstance(case, recoveries.Access):
+                if case.place:
+                    self.link_denied_access(remedy, case)
+                continue
+            if not case.owner:
+                continue
+            actor = Who((case.owner,), "named", 0.9)
+            matches = []
+            for duty in self.able_to_fail(remedy, case.trigger, actor):
+                if duty.who.parties != actor.parties or duty.who.rule not in {"named", "addressed"}:
+                    continue
+                match = case.requires(self.text, duty.norm, self.parties)
+                if match is not None:
+                    matches.append((duty, match))
+            if len(matches) == 1:
+                duty, certain = matches[0]
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.88,
+                    duty.norm.range,
+                    certain=certain,
+                )
+        return [case.trigger for case in cases]
+
+    def link_denied_access(self, remedy: _Duty, case: recoveries.Access) -> None:
+        """Keep inspection by unspecified authorised staff for review."""
+        eligible = [
+            d
+            for d in self.duties
+            if d.norm.kind == "obligation"
+            and not d.norm.exceptions
+            and d.who.rule in {"named", "addressed"}
+            and len(d.who.parties) == 1
+            and d.who.parties[0] != case.recipient
+        ]
+        if not case.delegated:
+            entries = [d for d in eligible if case.requires(self.text, d.norm, self.parties)]
+            if len(entries) == 1:
+                self.breach(
+                    entries[0],
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.88,
+                    entries[0].norm.range,
+                    certain=case.clear,
+                )
+            return
+        pairs = [
+            (visit, books)
+            for visit, books in pairwise(eligible)
+            if visit.clause == books.clause
+            and visit.who.parties == books.who.parties
+            and case.pair(self.text, visit.norm, books.norm, self.parties)
+        ]
+        if len(pairs) == 1:
+            visit, books = pairs[0]
+            for duty in (visit, books):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.78,
+                    visit.norm.range,
+                    books.norm.range,
+                    certain=False,
+                )
+
+    def link_restoration(self, remedy: _Duty) -> bool:
+        """Match a repair to the harm avoided or reconnection to a local disconnection."""
+        if remedy.who.rule != "named" or len(remedy.who.parties) != 1:
+            return False
+        owner = remedy.who.parties[0]
+        case = restoration.read(self.text, remedy.norm, owner, self.parties)
+        if not case:
+            return False
+        matches = []
+        for duty in self.able_to_fail(remedy, case.trigger, remedy.who):
+            if duty.who.parties != (owner,) or duty.who.rule != "named":
+                continue
+            end, start = duty.norm.end, remedy.norm.start
+            adjacent = (
+                duty.clause == remedy.clause
+                and end <= start <= end + 15
+                and not self.text[end:start].strip(" \t\r\n.")
+            )
+            if case.follows(self.text, duty.norm, local=adjacent):
+                matches.append(duty)
+        if len(matches) == 1:
+            duty = matches[0]
+            rule = "caused_damage" if case.item else "reconnection"
+            self.breach(
+                duty,
+                remedy,
+                "duty",
+                rule,
+                case.trigger,
+                0.88,
+                duty.norm.range,
+                certain=case.certain(self.text, duty.norm),
+            )
+        return True
+
+    def link_filing_decision(self, remedy: _Duty) -> Range | None:
+        """Check the sender, recipient and named filing before linking a refusal."""
+        actors = remedy.who.parties
+        holder = actors[0] if len(actors) == 1 and remedy.who.rule == "named" else ""
+        case = submissions.decision(self.text, remedy.norm, holder, self.parties)
+        if not case:
+            return None
+        self.specific_triggers.append(case.fault)
+        if case.sender:
+            sender = Who((case.sender,), "named", 0.9)
+            matches = [
+                d
+                for d in self.able_to_fail(remedy, case.fault, sender)
+                if d.who.parties == sender.parties
+                and d.who.rule == "named"
+                and case.requires(self.text, d.norm, holder, self.parties)
+            ]
+            if len(matches) == 1:
+                duty = matches[0]
+                self.breach(
+                    duty, remedy, "duty", "filing_refusal", case.fault, 0.9, duty.norm.range
+                )
+        return case.fault
+
     def link_invoice_rejection(self, remedy: _Duty) -> bool:
         """Keep a refusal tied to the specified sender, invoice form and supporting document."""
         case = submissions.rejection(self.text, remedy.norm)
@@ -1353,15 +1571,27 @@ class _Builder:
         for index, duty in enumerate(self.duties):
             if (
                 duty.norm.id in standards
+                or self.link_audit(duty)
                 or (self.f.terms and self.link_defined_work(duty))
                 or self.excuses(duty)
                 or self.link_invoice_rejection(duty)
                 or self.link_late_filing(duty)
             ):
                 continue
+            resolved = self.link_decisions(duty)
+            if (
+                resolved
+                and len(duty.norm.conditions) == 1
+                and any(
+                    a < duty.norm.conditions[0][1] and duty.norm.conditions[0][0] < b
+                    for a, b in resolved
+                )
+            ):
+                continue
             if (
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
+                or self.link_restoration(duty)
                 or self.link_service_charge(duty)
             ):
                 continue
@@ -1378,7 +1608,9 @@ class _Builder:
             if places:
                 shared = (sentence, places)
             for limb, at_fault, missed in self.failure_parts(duty, places):
-                if claimed.get(duty.norm.id) == limb:
+                if claimed.get(duty.norm.id) == limb or any(
+                    a < limb[1] and limb[0] < b for a, b in resolved
+                ):
                     continue
                 before = len(self.g.into(duty.norm.id, "on_breach"))
                 self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)
