@@ -121,6 +121,7 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
         ("Only if", match.conditions),
         ("Unless", match.exceptions),
         ("Gives way to", match.gives_way_to),
+        ("Related wording", match.related),
     ):
         for quote in quotes:
             yield f"  - {title}: {_cite(quote)}"

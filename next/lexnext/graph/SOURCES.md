@@ -1,5 +1,7 @@
 # Sources
 
+The expressions for adjacent confirmation duties and the checks on shared quotations in `related.py` were written for this project on 2026-12-27 under the MIT licence. The tests use original examples and the development split of the graph questions.
+
 The service names, wording for included and chargeable items, and customer checks in `service_terms.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
 
 The references to restrictions, exceptions and dated price changes in `restrictions.py` were written for this project on 2026-12-27 under the MIT licence. The checks use original examples and the development split of the graph questions.

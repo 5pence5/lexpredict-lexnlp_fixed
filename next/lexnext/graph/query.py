@@ -38,6 +38,7 @@ from . import (
     payment_questions,
     price_lists,
     receipt_questions,
+    related,
     restrictions,
     service_terms,
     shipment_questions,
@@ -271,6 +272,8 @@ class Match:
     """A fee list that needs reading as a whole before assigning any amount."""
     condition_times: tuple[ConditionTime, ...] = field(default=(), kw_only=True)
     """Times in conditions and exceptions. Only deadlines limit the requested act."""
+    related: tuple[Quote, ...] = field(default=(), kw_only=True)
+    """Separate provisions for context. These are not additional matches or time limits."""
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
@@ -1041,7 +1044,15 @@ class _Show:
         if self.query.payee and not self.query._original_debt and match.consequences:
             payments = _paid_on_breach(self.graph, duty, self.query)
             linked = tuple(c for c in match.consequences if c.duty in payments)
-            return replace(match, consequences=linked)
+            match = replace(match, consequences=linked)
+        if (
+            (self.query.within or self.query.due_by)
+            and match.deadlines
+            and not self.query.consequences
+            and (extra := related.confirmation(self.graph, duty, self.scope, self.query.party))
+        ):
+            quote = _quote(self.graph, extra.passage, _clause_label(self.graph, extra.duty))
+            match = replace(match, related=(quote,), notes=(*match.notes, extra.note))
         return match
 
     def matches(self, index: _Index | None, fits: list[_Fit]) -> list[Match]:
