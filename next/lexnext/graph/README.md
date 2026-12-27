@@ -10,6 +10,8 @@ It is plain rules and needs only the standard library. A language model is optio
 
 ## Ask a question
 
+“Which activities are prohibited?” and “List the rights and obligations” ask for all extracted rules of those kinds. Add “under clause 2” to restrict the answer to that clause. If the text names no actor, a general ban such as “Parking is prohibited” will still appear. An empty result cannot establish that the activity is permitted. For “What must I do?” supply the caller's party ID in `asked_by`.
+
 ```python
 from lexnext.graph import Amount, Facts, Deadline, Norm, Party, ask, build_graph, to_markdown
 
