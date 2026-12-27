@@ -12,7 +12,10 @@ from .words import stem
 
 _RESPOND: Final = "respond to an order to disclose"
 _SHARE: Final = "share information with someone else"
-ACTIONS: Final = frozenset({_RESPOND, _SHARE})
+_KEEP: Final = "keep a legal copy"
+_RETURN: Final = "return a legal copy"
+_DESTROY: Final = "destroy a legal copy"
+ACTIONS: Final = frozenset({_RESPOND, _SHARE, _KEEP, _RETURN, _DESTROY})
 _AUTHORITY: Final = r"(?:court|judge|regulator)"
 _ORDER: Final = r"(?:order|compel|require)"
 _DISCLOSE: Final = r"(?:disclose|release|produce|turn\s+over|hand\s+over)"
@@ -62,6 +65,8 @@ class Event(NamedTuple):
 
 def event(question: str) -> Event | None:
     """Keep a direct request for one duty separate from 'what do we do now?'."""
+    if _COPY.search(question) and (copy := _archive(question.rstrip(" ?.!"))):
+        return copy
     if _AUDIENCE.search(question) and (sharing := _sharing(question.rstrip(" ?.!"))):
         return sharing
     if not _CUE.search(question):
@@ -128,6 +133,44 @@ def _sharing(text: str) -> Event | None:
         return None
     topic = frozenset(subject(f"share {act['item']}")) | {_recipient(act["person"])}
     return Event(actor, _SHARE, topic)
+
+
+_COPY: Final = re.compile(r"\bcopy\b", re.I)
+_LEGAL: Final = rf"(?:{_LAWYER}|legal\s+(?:department|team|files?|archives?|office))"
+_HOLDER: Final = rf"(?:(?:our|my|its|the)\s+)?{_LEGAL}"
+_ONE: Final = r"(?:(?:one|a\s+single|an?|the|our|its|my)\s+)?"
+_TYPE: Final = r"(?:(?:file|legal|archive|archival|record)\s+){0,2}copy"
+_HELD: Final = re.compile(
+    rf"(?:{_ONE}{_TYPE}(?:\s+of\s+(?:the\s+)?(?:confidential|protected)\s+information)?"
+    rf"\s+(?:in|with|for|held\s+by|kept\s+by)\s+{_HOLDER}"
+    rf"|{_HOLDER}['\u2019]s?\s+{_TYPE}|{_ONE}legal\s+{_TYPE})",
+    re.I,
+)
+_CUSTODIAN: Final = re.compile(rf"(?:our|my)\s+{_LEGAL}", re.I)
+_FILE: Final = re.compile(
+    rf"{_ONE}{_TYPE}(?:\s+(?:on\s+file|of\s+(?:the\s+)?(?:files|documents|records)))?", re.I
+)
+_COPY_ASK: Final = re.compile(
+    rf"(?:can|may|could|must|do|does)\s+{_ACTOR}\s+(?:(?:have|need)\s+to\s+)?"
+    r"(?P<act>keep|retain|destroy|delete|return)\s+(?P<item>.+?)(?:\s+(?:too|as\s+well))?",
+    re.I,
+)
+_FOLLOW_UP: Final = re.compile(r"what\s+about\s+(.+)\?\s+(.+)\s+it", re.I)
+
+
+def _archive(text: str) -> Event | None:
+    """Read an explicit request about a copy held for the party's legal files."""
+    if second := _FOLLOW_UP.fullmatch(text):
+        text = f"{second[2]} {second[1]}"
+    if not (asked := _COPY_ASK.fullmatch(text)):
+        return None
+    actor, act, item = asked["actor"], asked["act"].lower(), asked["item"]
+    if _CUSTODIAN.fullmatch(actor) and _FILE.fullmatch(item):
+        actor = "we"
+    elif not _HELD.fullmatch(item):
+        return None
+    verb = _KEEP if act in {"keep", "retain"} else _RETURN if act == "return" else _DESTROY
+    return Event(actor, verb, frozenset(subject(f"{act} legal copy")))
 
 
 _MANDATE: Final = re.compile(
@@ -316,6 +359,59 @@ def _representatives(graph: ContractGraph, recipient: str, topic: frozenset[str]
     return rules
 
 
+_COPY_RULE: Final = re.compile(
+    rf"^\s*(keep|retain|preserve|destroy|return|delete)\s+(?:only\s+)?{_HELD.pattern}"
+    r"(?=\s*(?:[,;.]|$)|\s+(?:for|until|while|as|if|provided|within|by|on)\b)",
+    re.I,
+)
+_DISPOSE: Final = re.compile(
+    r"^\s*(?P<acts>(?:destroy|delete|return)(?:\s+or\s+(?:destroy|delete|return))?)"
+    r"\s+(?:(?:all|any|the)\s+)?(?:copies\s+of\s+)?(?:confidential|protected)\s+"
+    r"(?:information|documents|files|material|records|data)"
+    r"(?=\s*(?:[,;.]|$)|\s+(?:of|to|from|by|under|on|within|upon|after|if)\b)",
+    re.I,
+)
+_CHECK_COPY: Final = "Check who may keep this copy, where it may be kept and for how long."
+
+
+def _relevant(verb: str, acts: list[str]) -> bool:
+    if verb == _RETURN:
+        return "return" in acts
+    if verb == _DESTROY:
+        return "destroy" in acts or "delete" in acts
+    return True
+
+
+def _copies(graph: ContractGraph, verb: str) -> Rules:
+    """Pair retention with the exact disposal clause the contract says it overrides."""
+    results: Rules = {}
+    for copy in graph.nodes("duty"):
+        if not (hit := _COPY_RULE.match(_action(graph, copy))):
+            continue
+        act = hit[1].lower()
+        if act in {"destroy", "return", "delete"}:
+            if _relevant(verb, [act]):
+                results[copy.id] = (_CHECK_COPY,)
+            continue
+        results[copy.id] = (_CHECK_COPY,)
+        if copy.attrs["kind"] not in {"permission", "right", "obligation"}:
+            continue
+        if not (source := graph.clause_of(copy.id)):
+            continue
+        for clause in graph.targets(source.id, "overrides"):
+            for duty in graph.targets(clause.id, "contains"):
+                if (
+                    duty.kind != "duty"
+                    or duty.attrs["kind"] != "obligation"
+                    or not _same_party(graph, copy, duty)
+                    or not (command := _DISPOSE.match(_action(graph, duty)))
+                ):
+                    continue
+                if _relevant(verb, command["acts"].lower().split()):
+                    results[duty.id] = (_CHECK_COPY,)
+    return results
+
+
 def rules(graph: ContractGraph, verb: str, topic: frozenset[str]) -> Rules:
     """Find support for the specific event before applying ordinary query limits."""
     authorities = topic & {"court", "regulator"}
@@ -324,4 +420,6 @@ def rules(graph: ContractGraph, verb: str, topic: frozenset[str]) -> Rules:
     recipients = topic & _RECIPIENTS
     if verb == _SHARE and len(recipients) == 1:
         return _representatives(graph, next(iter(recipients)), topic)
+    if verb in {_KEEP, _RETURN, _DESTROY}:
+        return _copies(graph, verb)
     return {}
