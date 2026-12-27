@@ -19,7 +19,7 @@ from lexnext.graph import (
     read_question,
 )
 
-from .helpers import at, clause, norm, party
+from .helpers import at, clause, norm, party, query_before
 
 _WEEK = "If Orla fails to sign the lease within 7 days"
 
@@ -185,7 +185,7 @@ def test_an_older_saved_query_has_no_condition():
     del old["condition"]
     assert Query(**old) == current
     restored = Query.__new__(Query)
-    restored.__setstate__(current.__getstate__()[:-1])
+    restored.__setstate__(query_before(current, "condition"))
     assert restored == current
     assert restored.condition is None
     assert "condition=" not in repr(restored)
