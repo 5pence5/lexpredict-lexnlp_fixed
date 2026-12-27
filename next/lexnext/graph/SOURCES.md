@@ -36,6 +36,10 @@ The expressions for repayment of named loans and releases of guarantees in `late
 
 The expressions for missed signatures, local names, clipped document labels and literal acts of execution in `signature_failures.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
+The words for invoice handling and distinguishing payment from other steps in `breach_topics.py` were written for this project on 2026-12-27 under the MIT licence. We tested them with invented agreements and the development split of the linked contracts.
+
+The checks on reports of missed invoice actions in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. They use invented agreements and the development split of the linked contracts.
+
 The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.

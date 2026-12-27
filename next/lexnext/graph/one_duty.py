@@ -24,6 +24,7 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_reports,
     breach_reviews,
     breach_topics,
     duty_terms,
@@ -739,6 +740,10 @@ class _Reader:
     def match(self, one: _Failure, sentence: Range, owner: Who | None = None) -> _Found | None:
         """Find the duties a failure is a failure of, or nothing when none fits well."""
         a, b = sentence[0] + one.start, sentence[0] + one.end
+        if one.how in {"not_done", "unpaid"} and breach_reports.reported_invoice(
+            self.text, sentence, (a, b)
+        ):
+            return None
         who = owner or self.failing(sentence, a, b)
         blamed = set(who.parties) if not who.generic else set()
         # In "Pike shall pay Orla a penalty", the nearest party is
@@ -761,6 +766,7 @@ class _Reader:
             if signing.combined:
                 return None
         missed = breach_topics.missed_act(failure)
+        operation = breach_topics.invoice_operation(failure)
         recipient = self.recipients.missed(failure, missed)
         # A generic retry can describe the same payment. In "if Ash
         # does not pay Elm", its normalized wording loses the negation.
@@ -783,6 +789,8 @@ class _Reader:
             if failure and breach_refs.unmet_goal(d.act, failure):
                 return False
             if signing and not signing.matches(self.text, d.norm, d.who):
+                return False
+            if operation and not breach_topics.compatible_invoice(operation, d.act, d.norm.kind):
                 return False
             if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
                 return False

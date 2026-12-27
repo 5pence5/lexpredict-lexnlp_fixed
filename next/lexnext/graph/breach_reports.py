@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from .breach_topics import missed_report
-from .facts import Norm
+from .facts import Norm, Range
 from .who import Parties, Who
 from .words import content
 
@@ -48,6 +48,16 @@ _PASSIVE: Final = re.compile(
     re.I,
 )
 _UNPROVEN: Final = re.compile(r"\b(?:possible|alleged|suspected|potential)\b", re.I)
+_REPORTS_INVOICE: Final = re.compile(
+    rf"\b(?:reports?|states?|claims?|alleges?|confirms?|(?:informs?|notif(?:y|ies))\s+{_NAME})"
+    rf"\s+that\s+{_NAME}\s+"
+    r"(?P<miss>(?:(?:has|have|had)\s+)?fail(?:s|ed)?\s+to"
+    r"|(?:does|do|did|has|have|had)\s+not)\s+"
+    r"(?:(?:promptly|timely|fully)\s+)?(?:pay|paid|approve[ds]?|issu(?:e[ds]?|ing)|"
+    r"send|sent|submit(?:ted)?|review(?:ed)?|check(?:ed)?|dispute[ds]?)\b"
+    r"(?=[^.;:,]{0,90}\binvoices?\b)",
+    re.I,
+)
 _OMITTED: Final = re.compile(
     rf"(?:if|when)\s+(?P<actor>{_NAME})\s+"
     r"(?:proceeds?|continues?|performs?|undertakes?|starts?|begins?|carr(?:y|ies)\s+out)\b"
@@ -73,6 +83,14 @@ _LIMIT: Final = re.compile(
     r"if|when|notif\w*|notice\w*)\b|\n\s*\n",
     re.I,
 )
+
+
+def reported_invoice(text: str, passage: Range, failure: Range) -> bool:
+    """Separate a report about an alleged default from a failure to report."""
+    for report in _REPORTS_INVOICE.finditer(text, *passage):
+        if report.start("miss") < failure[1] and failure[0] < report.end("miss"):
+            return not missed_report(text, report.start(), report.end())
+    return False
 
 
 def omitted(text: str, norm: Norm, parties: Parties, actor: str) -> re.Match[str] | None:

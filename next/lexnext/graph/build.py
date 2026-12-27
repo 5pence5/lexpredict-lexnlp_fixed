@@ -1877,6 +1877,8 @@ class _Builder:
                     continue
                 group = general if cue and not report else named
                 failure = FAILURE.search(self.text, *limb)
+                if failure and breach_reports.reported_invoice(self.text, limb, failure.span()):
+                    continue
                 if failure and (owner := self.parties.failure_owner(limb, at=failure.start())):
                     span, actor = owner
                     if actor.parties:
@@ -2296,6 +2298,7 @@ class _Builder:
             )
         if not general and (verb := breach_topics.missed_act(self.says(place))):
             recipient = self.recipients.missed(self.says(place), verb)
+            operation = breach_topics.invoice_operation(self.says(place))
             targets = dict.fromkeys(
                 d
                 for d in targets
@@ -2304,6 +2307,12 @@ class _Builder:
                     or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
                 )
                 and (not recipient or self.recipients.command(d.norm) in {None, recipient})
+                and (
+                    not operation
+                    or breach_topics.compatible_invoice(
+                        operation, self.says(d.norm.action or d.norm.range), d.norm.kind
+                    )
+                )
             )
         if not general and (
             creditor := late_payments.creditor(self.says(place), self.parties, failed=True)
