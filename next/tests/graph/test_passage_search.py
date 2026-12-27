@@ -126,3 +126,49 @@ def test_a_long_unfinished_passage_is_scanned_in_linear_time(piece):
         return least_seconds(run)
 
     assert time_for(2400) < 9 * time_for(600)
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "IF THE BUYER DOESN'T PAY, THE SELLER MAY TERMINATE THE AGREEMENT.",
+        "WHERE THE BUYER IS UNABLE TO PAY, THE SELLER MAY SUSPEND DELIVERY.",
+        "\u0130F THE BUYER DOE\u017fN\u2019T DEL\u0131VER, THE \u017fELLER MAY TERMINATE.",
+        "ON NON-PAYMENT THE COMPANY MAY WITHHOLD ITS SERVICES.",
+    ],
+)
+def test_uppercase_and_unicode_remedies_keep_the_original_words(clause):
+    ((place, both, _, _),) = Look(ContractGraph({"d": clause})).remedies()
+    assert both
+    assert place.text == clause
+
+
+@pytest.mark.parametrize(
+    "first", ["ON DEFAULT", "\u0130F NO PAYMENT ARRIVES", "IF THE PARTY CAN\u2019T ACT"]
+)
+def test_long_uppercase_excerpt_is_centred_on_the_original_failure(first):
+    text = "\u0130stanbul " * 130 + first + " item" * 140
+    assert first in glimpse(text)
+
+
+def test_uppercase_cap_and_contract_end_preserve_unicode_matching():
+    text = "THE BUYER\u2019S L\u0131AB\u0131LITY SHALL NOT EXCEED TEN DOLLARS."
+    lookup = Look(ContractGraph({"d": text}))
+    assert lookup.about(set(), caps=True) == [(Span("d", 0, len(text)), None)]
+    assert "contract" in subject("THE AGREEMENT MAY BE TERM\u0130NATED.")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("pre-paid, pre-paid or unpaid", {"pay", "pre", "pre-paid", "unpaid"}),
+        ("re-sign re-signs don't didn\u2019t", {"re", "sign", "re-sign"}),
+        ("\u0130STANBUL'S invoice", {"i\u0307stanbul", "invoic"}),
+        (
+            "Stra\u00dfe \u00c5land \u039a\u038c\u03a3\u039c\u039f\u03a3",
+            {"stra\u00df", "\u00e5land", "\u03ba\u03cc\u03c3\u03bc\u03bf\u03c2"},
+        ),
+    ],
+)
+def test_contract_words_case_and_hyphenated_terms(text, expected):
+    assert subject(text) == expected
