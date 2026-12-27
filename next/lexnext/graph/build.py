@@ -434,7 +434,10 @@ class _Builder:
         if found:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
-        matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
+        roles = {d.norm.id: d.who.role for d in self.duties if d.who.role}
+        matches = read_named(
+            self.f, self.parties, bound, roles=roles, parts=parts, terms=self.duty_terms
+        )
         if self.specific_triggers:
             # A nearby report about a service or fee can share all its
             # words. Do not let the word matcher retry a resolved object.
@@ -564,7 +567,9 @@ class _Builder:
 
     def bound(self, duty: _Duty, party: str, who: Who) -> None:
         evidence = who.evidence or ((duty.norm.bearer,) if duty.norm.bearer else ())
-        attrs = {"any_party": True} if who.generic else {}
+        attrs: dict[str, object] = {"any_party": True} if who.generic else {}
+        if who.role:
+            attrs["role"] = who.role
         self.link(
             duty.norm.id,
             party,
