@@ -544,7 +544,15 @@ def _select(
             fits = _bans_beside(graph, fits, query, scope)
     # An explicitly requested command can itself follow an earlier default.
     # A question about missing that command should keep it as the answer.
-    if fits and query.consequences and not failure and (query.topic or query._original_debt):
+    # A deadline for paying damages is distinct from the time to perform
+    # the obligation whose breach triggered the payment.
+    payment_time = money and query.prefer_dated and not query.payee
+    if (
+        fits
+        and query.consequences
+        and not (failure or payment_time)
+        and (query.topic or query._original_debt)
+    ):
         fits = _causes(graph, fits, query, scope)
     return fits
 
@@ -2363,7 +2371,10 @@ def _check_question(
             reason = "The question could not be matched to anything specific."
             return replace(query, refusal=_Refusal(reason)), "", ""
     if not (query.receipt or query.condition):
-        if _WHEN.search(question) and _MUST_ASK.search(question) and graph._cached(_has_deadlines):
+        if _WHEN.match(question) and (
+            payment_questions.seeks_payment(query.topic)
+            or (_MUST_ASK.search(question) and graph._cached(_has_deadlines))
+        ):
             query = replace(query, prefer_dated=True)
         if query.party and query.topic and _could_receive(query, asked):
             query = replace(
@@ -2865,8 +2876,8 @@ def _read_command(
     )
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
-    second = _AND_IF_NOT.search(rest)
-    if second and _MUST_ASK.search(rest[: second.start()]):
+    second, split = _follow_up(rest, original, names)
+    if second and split:
         breach = True
         rest = rest[: second.start()]
     if _CAP_ASK.search(question) or (payee and _CAP_ASK.search(original)):
@@ -2978,6 +2989,23 @@ def _asks_directly(rest: str) -> bool:
     return bool(direct and direct["verb"].lower() == "pay")
 
 
+def _follow_up(
+    rest: str, original: str, names: Mapping[str, str | None]
+) -> tuple[re.Match[str] | None, bool]:
+    """Identify a follow-up and decide whether to base the search on the first request."""
+    # Before parties are masked, “if the Agent is late” still names a
+    # distinct event. Only fold a reference to the payment itself.
+    if (
+        _WHEN.match(rest)
+        and (delay := payment_questions.LATE_FOLLOW_UP.search(rest))
+        and payment_questions.LATE_FOLLOW_UP.search(original)
+        and payment_questions.seeks_payment(_topic(rest[: delay.start()], names, False))
+    ):
+        return delay, True
+    second = _AND_IF_NOT.search(rest)
+    return second, bool(second and _MUST_ASK.search(rest[: second.start()]))
+
+
 def _open_payment(rest: str) -> str | None:
     """Read the payment in a question about who pays, when or how much."""
     if who := re.match(
@@ -3032,13 +3060,13 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
-    if (
-        stem("settle") in words
-        and words & payment_questions.BILLS
-        and (words - {stem("settle")} <= payment_questions.BILLS)
+    if words & payment_questions.BILLS and words - payment_questions.BILLS in (
+        {stem("settle")},
+        {stem("payable")},
     ):
         # The object can precede the verb in “Which bills must we settle?”
-        words.remove(stem("settle"))
+        # “When is the bill payable?” asks about the same act.
+        words.intersection_update(payment_questions.BILLS)
         words.add("pay")
     if ends_contract(plain):
         words.add("contract")
