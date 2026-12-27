@@ -543,7 +543,8 @@ class _Builder:
         return "".join(said)
 
     def bound(self, duty: _Duty, party: str, who: Who) -> None:
-        evidence = [duty.norm.bearer] if duty.norm.bearer else []
+        place = who.evidence or duty.norm.bearer
+        evidence = [place] if place else []
         attrs = {"any_party": True} if who.generic else {}
         self.link(
             duty.norm.id,
