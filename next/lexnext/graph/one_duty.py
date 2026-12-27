@@ -22,7 +22,15 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, breach_topics, duty_terms, late_payments, requirements, unmet
+from . import (
+    breach_refs,
+    breach_topics,
+    duty_terms,
+    late_payments,
+    requirements,
+    service_levels,
+    unmet,
+)
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -361,7 +369,7 @@ type _Fits = Callable[[_Duty], bool]
 
 
 def _untagged_event(
-    facts: Facts, parties: Parties, place: Range, event: unmet.Event
+    facts: Facts, parties: Parties, place: Range, event: unmet.Event | service_levels.Credit
 ) -> Named | None:
     """Keep a suggestion when the remedy itself has no norm to link to."""
     start, end = place
@@ -407,7 +415,7 @@ def read_named(
             if claim := standards.read(cue, stop):
                 out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
             taken.append((0, cue.end() - start))
-        if event := unmet.read(said) or unmet.charge(said):
+        if event := service_levels.credit(said) or unmet.read(said) or unmet.charge(said):
             # Even where receipt is missing, sending the notice might have
             # discharged the duty. Do not retry this as an admitted failure.
             taken.append(event.trigger)

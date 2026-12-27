@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Final
 
-from .facts import Norm, Range
+from .facts import Facts, Norm, Range
+from .who import Parties
 
 _ITEM: Final = r"(?:\d+(?:\.\d+)*[.)]?|\(\w{1,4}\))\s+"
 _FAILS: Final = (
@@ -93,3 +95,172 @@ def promised(text: str, norm: Norm, use: Range) -> bool:
         and _TARGET.fullmatch(text, norm.action[0], use[0])
         and not _QUALIFIED.search(text, *norm.range)
     )
+
+
+# Without a linked definition, require the same literal level and threshold.
+# A monthly availability report and a promise of monthly availability often
+# share every topical word. Only the latter commits to the level itself.
+_HAS_CREDIT: Final = re.compile(r"\bservice\s+credits?\b", re.I)
+_CREDIT: Final = re.compile(
+    r"\b(?:shall|will|may|can|must|is\s+entitled\s+to)\s+"
+    r"(?:(?P<issue>issue|pay|grant|give|provide)|claim|receive|deduct|recover|withhold)\s+"
+    r"(?:(?:the|an?|any|applicable|monthly|corresponding|\d+(?:\.\d+)?%(?:\s+in)?)\s+){0,3}"
+    r"service\s+credits?\b(?!\s+(?:cap|calculations?|claims?|reports?|requests?|formula"
+    r"|plan|schedule|process|information|records?|policy|table|statements?)\b)",
+    re.I,
+)
+_MEASURE: Final = (
+    r"(?P<metric>(?:[\w-]+\s+){0,4}?(?:uptime|availability|response\s+rate|success\s+rate"
+    r"|service\s+(?:levels?|standards?)|performance\s+(?:measures?|targets?|standards?)|KPIs?))"
+)
+_RATE: Final = r"(?P<rate>\d{1,3}(?:\.\d{1,8})?)\s*(?:%|per\s*cent\b)"
+_SAID_RATE: Final = re.compile(_RATE, re.I)
+_MINIMUM: Final = r"(?:(?:at\s+least|at\s+or\s+above|no\s+less\s+than)\s+)?"
+_GOALS: Final = (
+    rf"{_MEASURE}(?:\s+(?:of\s+)?{_MINIMUM}{_RATE})?",
+    rf"{_MINIMUM}{_RATE}\s+{_MEASURE}",
+)
+_NAMED: Final = tuple(re.compile(rf"{goal}\s*[.;]?", re.I) for goal in _GOALS)
+_WHEN: Final = r"\b(?:if|where|when)\s+"
+_LEVEL: Final = r"(?:(?:the|any|each|an?)\s+)?"
+_PERIOD: Final = (
+    r"(?P<period>\s+(?:in|for|during|after|before|within|and|or)\s+"
+    r"(?:[^.,;:\n]|\.(?=\d)){1,85})?"
+    r"(?=\s*[,.;]|\s*$)"
+)
+_SHORTFALL: Final = (
+    *(
+        re.compile(
+            rf"{_WHEN}(?P<actor>[\w-]+(?:\s+[\w-]+){{0,4}}?)\s+"
+            r"(?:fails?\s+to|does\s+not|do\s+not)\s+(?:meet|achieve|attain|maintain)\s+"
+            rf"{_LEVEL}{goal}{_PERIOD}",
+            re.I,
+        )
+        for goal in _GOALS
+    ),
+    re.compile(
+        rf"(?:{_WHEN}|\bfor\s+(?:each|every)\s+percentage\s+point\s+by\s+which\s+)"
+        rf"{_LEVEL}{_MEASURE}\s+(?:falls?|drops?|is)\s+(?:below|under|less\s+than)\s+{_RATE}{_PERIOD}",
+        re.I,
+    ),
+    *(
+        re.compile(
+            rf"{_WHEN}{_LEVEL}{goal}\s+(?:is|are)\s+not\s+"
+            rf"(?:met|achieved|attained|maintained){_PERIOD}",
+            re.I,
+        )
+        for goal in _GOALS
+    ),
+)
+_CONTINGENT: Final = re.compile(
+    r"\b(?:if|unless|though|even|where|when|and|or|without|only)\b", re.I
+)
+_CAPPED: Final = re.compile(
+    r"\bsubject\s+to\s+(?:(?:an?|the|monthly|quarterly|annual|contractual)\s+){0,2}"
+    r"(?:service\s+credit\s+)?(?:limit|cap)\b",
+    re.I,
+)
+_MUST: Final = re.compile(r"\b(?:must|shall|will|undertakes?\s+to|agrees?\s+to)\s+", re.I)
+
+
+def _goal(match: re.Match[str]) -> tuple[str, Decimal | None]:
+    metric = " ".join(match["metric"].casefold().split())
+    return metric, Decimal(match["rate"]) if match["rate"] else None
+
+
+@dataclass(frozen=True, slots=True)
+class Credit:
+    """A credit tied to one failed performance target."""
+
+    trigger: Range
+    grant: Range | None
+    """Absent for a cap, request or calculation that does not grant a credit."""
+    goal: tuple[str, Decimal | None]
+    performer: str
+    issue: bool
+    qualified: bool
+
+    @property
+    def explicit(self) -> bool:
+        """Whether one named failure is sufficient for the credit."""
+        return bool(self.performer) and not self.qualified
+
+    def actor(self, _text: str, place: Range, parties: Parties) -> str | None:
+        """Identify the party issuing or claiming the credit in an untagged sentence."""
+        if not self.grant:
+            return None
+        start = place[0]
+        first = self.trigger[1] if self.trigger[1] <= self.grant[0] else 0
+        names = {p for _, _, p in parties.named_in(start + first, start + self.grant[0])}
+        return names.pop() if len(names) == 1 else None
+
+    def source(self, facts: Facts, before: int, parties: Parties, holder: str) -> Norm | None:
+        """Require exactly one promise to meet this level by the correct performer."""
+        if not self.grant or any(t.term.casefold() == self.goal[0] for t in facts.terms):
+            return None  # The linked-definition reader handles defined levels.
+        actor = parties.lookup(self.performer) if self.performer else None
+        if self.performer and not actor:
+            return None
+        matches = []
+        for n in facts.norms:
+            if n.end > before or not n.bearer or not self.matches(facts.text, n):
+                continue
+            who = parties.subject(n.bearer).parties
+            if len(who) != 1 or (actor and who != (actor,)):
+                continue
+            if self.issue == (holder in who):
+                matches.append(n)
+        return matches[0] if len(matches) == 1 else None
+
+    def matches(self, text: str, norm: Norm) -> bool:
+        """Distinguish achieving a target from monitoring it or trying to achieve it."""
+        if norm.kind != "obligation" or norm.conditions or norm.exceptions:
+            return False
+        if _QUALIFIED.search(text, *norm.range):
+            return False
+        if norm.action:
+            a, b = norm.action
+        elif modal := _MUST.search(text, *norm.range):
+            a, b = modal.end(), norm.end
+        else:
+            return False
+        target = _TARGET.match(text, a, b)
+        if not target:
+            return False
+        # A supplied action can stop before the rate. Read the rest of
+        # the promise too, so a contradictory figure cannot disappear.
+        if b < norm.end and _SAID_RATE.search(text, b, norm.end):
+            b = norm.end
+        return any(
+            (goal := pattern.fullmatch(text, target.end(), b)) and _goal(goal) == self.goal
+            for pattern in _NAMED
+        )
+
+
+def credit(said: str) -> Credit | None:
+    """Read an explicit grant and retain any period needed to earn it."""
+    if not _HAS_CREDIT.search(said):
+        return None
+    for pattern in _SHORTFALL:
+        if match := pattern.search(said):
+            rest = said[: match.start()] + " " + said[match.end() :]
+            rest, capped = _CAPPED.subn(" ", rest)
+            goal = _goal(match)
+            grant = _CREDIT.search(said)
+            if (
+                _QUALIFIED.search(rest)
+                or _CONTINGENT.search(rest)
+                or _CONTINGENT.search(match["period"] or "")
+                or (goal[1] is not None and goal[1] > 100)
+            ):
+                # Do not retry a qualified claim using only shared words.
+                grant = None
+            return Credit(
+                match.span(),
+                grant.span() if grant else None,
+                goal,
+                match.groupdict().get("actor", ""),
+                bool(grant and grant["issue"]),
+                bool(capped or match["period"]),
+            )
+    return None
