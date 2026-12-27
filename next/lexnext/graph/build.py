@@ -1036,6 +1036,46 @@ class _Builder:
                 *missed.conditions,
             )
 
+    def link_credit(self, remedy: _Duty) -> bool:
+        """Require one literal performance target when the credit has no linked definition."""
+        norm = remedy.norm
+        if norm.kind not in {"obligation", "permission", "right"}:
+            return False
+        start = norm.start
+        if not norm.conditions and self.text[max(0, start - 12) : start].rstrip().endswith(","):
+            # A percentage-point formula can end just before the extracted grant.
+            start = max(self.sentence(start)[0], start - 180)
+        credit = service_levels.credit(self.text[start : norm.end])
+        if not credit:
+            return False
+        trigger = start + credit.trigger[0], start + credit.trigger[1]
+        if self.refs_in(*trigger):
+            return False
+        if any(e.rule == "service_level" for e in self.g.into(norm.id, "on_breach")):
+            return True
+        if norm.conditions and norm.conditions != (trigger,):
+            return True  # The supplied conditions add other requirements.
+        if norm.exceptions or len(remedy.who.parties) != 1:
+            return True
+        holder = remedy.who.parties[0]
+        actor = credit.actor(self.text, (start, norm.end), self.parties)
+        if actor and actor != holder:
+            return True
+        if source := credit.source(self.f, start, self.parties, holder):
+            duty = next(d for d in self.duties if d.norm.id == source.id)
+            self.breach(
+                duty,
+                remedy,
+                "duty",
+                "service_credit",
+                trigger,
+                0.87,
+                source.range,
+                certain=credit.explicit and actor == holder and remedy.who.rule == "named",
+            )
+        # A report or a different number must not win on topic overlap.
+        return True
+
     def titled_section(self, home: str | None) -> Clause | None:
         """Return the closest clause with a title of its own."""
         while home:
@@ -1138,7 +1178,7 @@ class _Builder:
                 continue
             if self.f.terms:
                 self.link_service_level(duty)
-            if self.link_unmet(duty):
+            if self.link_credit(duty) or self.link_unmet(duty):
                 continue
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
@@ -1204,20 +1244,28 @@ class _Builder:
         """Suggest one earlier promise that could have prevented the stated event."""
         norm = remedy.norm
         if (
-            norm.kind not in {"right", "permission"}
+            norm.kind not in {"right", "permission", "obligation"}
             or norm.exceptions
             or len(norm.conditions) > 1
-            or len(remedy.who.parties) != 1
         ):
             return False
-        event = unmet.read(self.says(norm.range))
+        said = self.says(norm.range)
+        event = unmet.charge(said)
+        if not event and norm.kind in {"right", "permission"}:
+            event = unmet.read(said)
         if not event:
+            return False
+        if event.recipient:
+            holder = self.parties.lookup(event.recipient)
+        else:
+            holder = remedy.who.parties[0] if len(remedy.who.parties) == 1 else None
+        if not holder:
             return False
         a, b = event.trigger
         trigger = norm.start + a, norm.start + b
         if (norm.conditions and norm.conditions[0] != trigger) or self.refs_in(*trigger):
             return False
-        if source := event.source(self.f, norm.start, self.parties, remedy.who.parties[0]):
+        if source := event.source(self.f, norm.start, self.parties, holder):
             duty = next(d for d in self.duties if d.norm.id == source.id)
             self.breach(duty, remedy, "duty", event.rule, trigger, 0.8, source.range, certain=False)
         # A shared topic alone cannot turn a report of a fault into a duty to cure it.

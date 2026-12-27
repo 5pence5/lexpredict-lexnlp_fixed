@@ -7,6 +7,7 @@ from __future__ import annotations
 import itertools
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from lexnext.scanning import Scanner
@@ -43,6 +44,15 @@ _BARE_LABEL = Scanner(
     r"(?:(?<=\n)[ \t]{0,40}|(?:(?<=[:;])|(?<=:-)|(?<=[;,] and)|(?<=[;,] or))\s{0,9})"
     r"(\d{1,2}(?:\.\d{1,2}){2,3}\.?|(?:[a-zA-Z]|[IVX]{2,4})\.)(?=\s)"
     r"|([•●▪◦])(?=\s)"
+)
+# A single '1.2' might be a quantity. Require an ordered run of actions below
+# a colon before treating shorter numbers and mixed references as list labels.
+_CHILD = Scanner(
+    r"(?:(?<=\n)[ \t]{0,40}|(?:(?<=[:;])|(?<=[;,] and)|(?<=[;,] or))\s{0,9})"
+    r"((?:\d{1,2}(?:\.[A-Za-z])?|[A-Za-z])\.)(\d{1,2})\.?(?=\s+([A-Za-z]+)\b)"
+)
+_ITEM_WORDS = lx.LIST_VERBS | lx.word_set(
+    "if where when unless upon within provided subject be to not never immediately promptly"
 )
 _PLURAL = re.compile(r"[(\[]e?s[)\]]$")
 _SHORT = re.compile(r"(\w+?)(n't|'ll|'re|'ve)")
@@ -114,11 +124,40 @@ class Token:
         return any(c.isupper() or c == "_" for c in text)
 
 
+def _child_labels(text: str) -> Iterator[tuple[int, int]]:
+    """Recognise a list starting with '2.a.1 deliver ...; 2.a.2 install ...'."""
+    previous: tuple[int, int] | None = None
+    parent, number = "", 0
+    for mark in _CHILD.finditer(text):
+        here = mark.start(1), mark.end()
+        n = int(mark[2])
+        # A semicolon can separate a later item with an unfamiliar verb.
+        # A complete sentence can instead introduce a new numbered section.
+        lead = text[max(0, here[0] - 60) : here[0]].rstrip()
+        if mark[3].lower() not in _ITEM_WORDS and (
+            n <= 2 or not lead.endswith((";", "; and", "; or", "; and/or"))
+        ):
+            previous = None
+            continue
+        if n == 1:
+            previous = here if lead.endswith(":") else None
+        elif previous and mark[1] == parent and n == number + 1 and here[0] - previous[1] <= 1600:
+            if number == 1:
+                yield previous
+            yield here
+            previous = here
+        else:
+            previous = None
+        parent, number = mark[1], n
+
+
 def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
     bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
+    if rules and ":" in text and "." in text:
+        bare.update(_child_labels(text))
     out: list[Token] = []
     last, d = 0, 0
     pattern = _RULE_TOKEN if rules else _TOKEN
@@ -285,6 +324,10 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
         if cut:
             cuts.append(i)
             open_list = False
+            if rules and i == line and not t.label:
+                # A heading on a new line can follow the final list item.
+                # Its words, such as "before opening", cannot time the next duty.
+                listed = False
     cuts.append(len(toks))
     return [(a, b) for a, b in itertools.pairwise(cuts) if b > a]
 
@@ -339,6 +382,26 @@ def _subclauses(toks: list[Token], start: int, end: int) -> int:
     return start
 
 
+def after_reference(toks: list[Token], lo: int, end: int) -> int:
+    """Find the end of a named cross-reference such as 'clauses 4.2(b) and 5'."""
+    if lo >= end or (toks[lo].low not in _CITES and toks[lo].text != "§"):
+        return lo
+    number = lo + 1
+    if number < end and toks[number].text == "§" and toks[lo].text == "§":
+        number += 1
+    while number < end:
+        if _CLAUSE_NO.fullmatch(toks[number].text):
+            finish = _subclauses(toks, number + 1, end)
+        elif (finish := _subclauses(toks, number, end)) == number:
+            return lo
+        if finish >= end or toks[finish].low not in ("and", "or"):
+            return finish
+        number = finish + 1
+        if number < end and toks[number].low in _CITES:
+            number += 1
+    return lo
+
+
 def after_number(toks: list[Token], lo: int, end: int) -> int:
     """Find the subject after "Section 1.2(a)" or "1. DELIVERY 1.1"."""
     if lo >= end:
@@ -348,6 +411,8 @@ def after_number(toks: list[Token], lo: int, end: int) -> int:
     k = lo
     if number < end and toks[number].text[0].isdigit():
         k = number + 1
+        if "." in toks[number].text and _CLAUSE_NO.fullmatch(toks[number].text):
+            explicit = True
         if k < end and toks[k].text in ".:":
             k += 1
         # Some flattened contracts have lost every line break. Require

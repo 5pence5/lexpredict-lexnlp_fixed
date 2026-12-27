@@ -314,8 +314,38 @@ class TextReader:
                 return k, stop
         return k, 0
 
+    def _item_opening(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Pass over the condition in '(b) if no payments remain, issue a refund'."""
+        hit = cue_at(self.toks, k, b) if k < b else None
+        if not hit or hit[1] not in ("condition", "exception"):
+            return k
+        for j in range(hit[2], min(k + 36, b - 1)):
+            if self.toks[j].label or self.toks[j].text in ".;:":
+                break
+            if not self._comma(j):
+                continue
+            first = j + 1 + (self._low(j + 1) == "then")
+            if first >= b:
+                break
+            if (
+                (who := self.people.full_phrase(first, b))
+                and who < b
+                and self._low(who) in lx.MODALS
+            ):
+                return b  # "If late, the Buyer shall ..." supplies its own subject and modal.
+            v, _ = self._modifiers(first, b, [])
+            v += self._low(v) == "to"
+            if v < b and (self._low(v) in lx.LIST_VERBS or self._low(v) == "be"):
+                mid.append((k, j))
+                return first
+            break
+        return k
+
     def _list_action(self, k: int, b: int, mid: list[tuple[int, int]]) -> tuple[int, bool]:
         """Find the verb in an item like 'never to sell' or 'to never sell'."""
+        k = self._item_opening(k, b, mid)
+        if self._low(k) == "do" and self._low(k + 1) == "not" and self._negative_end(k + 1, b):
+            k += 1
         k, before = self._modifiers(k, b, mid)
         if k < b and self.toks[k].low == "to":
             k, after = self._modifiers(k + 1, b, mid)

@@ -531,6 +531,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                         p.b - p.a < 7
                         and p.cue.startswith(("except", "provided"))
                         and "that" in (self._low(p.a + 1), self._low(p.b - 1))
+                        and not (p.cue == "provided that" and self._has_finite(p.a + 2, p.b))
                     )
                 ]
         return out
@@ -645,7 +646,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 verb, neg = self._list_action(start, end, mid)
                 if verb >= end or not self.toks[verb].word:
                     continue
-                if self._own_clause(start, end):
+                # The finite verb inside "If the goods are damaged, ..." says
+                # nothing about whether the item supplies its own subject.
+                if self._own_clause(verb if mid else start, end):
                     continue
                 act = verb
                 if self._low(verb) == "be" and verb + 1 < end:

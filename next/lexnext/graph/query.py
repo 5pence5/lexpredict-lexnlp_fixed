@@ -1401,6 +1401,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     clause = _clause_label(graph, remedy.id)
     caps = graph.into(remedy.id, "limits")
     indemnity = indemnities.evidence(graph, edge, remedy)
+    credit = edge.rule == "service_credit" and edge.attrs.get("certain")
     return Consequence(
         duty=remedy.id,
         scope=str(edge.attrs["scope"]),
@@ -1415,7 +1416,9 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             _quote(graph, s, clause if remedy.spans[0].contains(s) else _innermost(graph, s))
             for s in indemnity or edge.evidence
         ),
-        rule=NAMES_DUTY if indemnity or duty_terms.names_duty(graph, edge, remedy) else edge.rule,
+        rule=NAMES_DUTY
+        if indemnity or credit or duty_terms.names_duty(graph, edge, remedy)
+        else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
     )
@@ -1622,11 +1625,14 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_YES_NO: Final = r"(?:can|may|could|must|shall|do|does|is|are|am)"
+_ACTOR: Final = r"(?:the\s+)?(?:it|we|I)"
 _DIRECT_ACT: Final = re.compile(
-    r"^\s*(?:(?:can|may|could)\s+(?:the\s+)?(?:it|we|I)"
-    r"|(?:is|are|am)\s+(?:the\s+)?(?:it|we|I)\s+(?:allowed|permitted|entitled)\s+to)"
-    r"\s+(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
-    r"(?!access\s+to\b)([^\W\d_]+)\b",
+    rf"^\s*(?:(?:can|may|could|must|shall)\s+{_ACTOR}"
+    rf"|(?:do|does)\s+{_ACTOR}\s+(?:have|need)\s+to"
+    rf"|(?:is|are|am)\s+{_ACTOR}\s+(?:allowed|permitted|entitled|required|obliged|obligated)\s+to)"
+    r"\s+(?P<act>(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)(?P<verb>[^\W\d_]+)\b)",
     re.I,
 )
 _MUST_ASK: Final = re.compile(
@@ -1701,7 +1707,13 @@ _ACTIONS: Final = re.compile(
     r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
     re.I,
 )
-_CONDITION: Final = re.compile(r"\b(?:if|when|unless)\b", re.I)
+# Separate “without the Owner's approval” from the act being approved.
+# Other uses of “without”, e.g. “terminate without cause”, describe the act.
+_APPROVAL: Final = r"(?:permission|consent|approval|authori[sz]ation)"
+_MY_APPROVAL: Final = re.compile(r"without\s+(my|our)\b", re.I)
+_CONDITION: Final = re.compile(
+    rf"\b(?:if|when|unless|without(?=\s+(?:[\w.'\u2019&-]+\s+){{0,8}}{_APPROVAL}\b))\b", re.I
+)
 _NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
@@ -1789,7 +1801,7 @@ def ask(
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
     if condition:
-        return _conditioned(graph, query, commanded, condition, names, confirm)
+        return _conditioned(graph, query, commanded, condition, names, confirm, asked_by)
     answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
@@ -1843,7 +1855,11 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     if question[: cut.start()].strip():
         command = question[: cut.start()]
         condition = question[cut.start() :]
-    elif main := re.search(r",\s*(?=(?:what|which|who|list|show)\b)", question, re.I):
+    elif main := re.search(
+        rf",\s*(?=(?:what|which|who|list|show|{_YES_NO})\b)",
+        question,
+        re.I,
+    ):
         command = question[main.end() :]
         condition = question[: main.start()]
     else:
@@ -1852,11 +1868,15 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         r"\band\s+(?:what|who|which|how)\b", command, re.I
     ):
         return question, ""
+    # A request for a specific right is about the named holder, even
+    # when a different party's failure would trigger that right.
+    masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
     if (
-        _REQUIRED.search(command)
-        or _NOT_REQUIRED.search(command)
-        or _NOT_DO.search(command)
-        or failure_questions.asks_permission(command, condition, known)
+        _REQUIRED.search(masked)
+        or _NOT_REQUIRED.search(masked)
+        or _NOT_DO.search(masked)
+        or _DIRECT_ACT.match(masked)
+        or failure_questions.asks_permission(masked, condition)
         or (
             _LIST.match(command)
             and re.search(rf"\b(?:{_LIST_NOUN}|allowed|permitted|entitled|exempt)\b", command, re.I)
@@ -1867,13 +1887,28 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
 
 
 def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    if (known := _names_pattern(names, condition)) and (
-        match := re.match(
+    if not (known := _names_pattern(names, condition)):
+        return None, None
+    if re.match(r"without\s+", condition, re.I):
+        # Look next to the permission, so a party merely receiving notice
+        # elsewhere in the exception cannot be taken for the approver.
+        match = re.search(
+            rf"\b{_APPROVAL}\s+(?:of|from)\s+(?:the\s+)?({known})(?!\w|['\u2019]s)",
+            condition,
+            re.I,
+        ) or re.match(
+            rf"without\s+(?:the\s+)?({known})(?:['\u2019]s|(?<=s)['\u2019])?\s+"
+            rf"(?:[\w-]+\s+){{0,4}}{_APPROVAL}\b",
+            condition,
+            re.I,
+        )
+    else:
+        match = re.match(
             rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({known})(?!\w|['\u2019]s)",
             condition,
             re.I,
         )
-    ):
+    if match:
         actor = names.get(match[1].lower())
         return actor, match[1] if actor is None else None
     return None, None
@@ -1893,9 +1928,18 @@ def _conditioned(
     condition: str,
     names: Mapping[str, str | None],
     confirm: Confirm | None,
+    asked_by: str | None,
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
     actor, _ = _event_actor(condition, names)
+    others, _ = _party_mentions(condition, names)
+    if actor:
+        others.discard(actor)
+    elif asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
+        actor = asked_by
+    if asked_by and _MY_APPROVAL.match(condition):
+        actor = asked_by
+    condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
     words = _event_words(condition, names)
     limit, strict, _ = _time_limit(condition)
@@ -1903,7 +1947,8 @@ def _conditioned(
     if odd:
         return Answer(query, reason=f'The time limit "{odd[0]}" in the condition was unclear.')
 
-    kinds: tuple[str, ...] = ("unless",) if condition.lower().startswith("unless") else ("if",)
+    exception = condition.lower().startswith(("unless", "without"))
+    kinds: tuple[str, ...] = ("unless",) if exception else ("if",)
     if condition.lower().startswith("when"):
         kinds = ("if", "due")
 
@@ -1913,6 +1958,13 @@ def _conditioned(
             text = graph.quote(part.spans[0])
             if actor and _event_actor(text, names)[0] != actor:
                 continue
+            # The named payee or approver must appear in this event,
+            # even if the same act is allowed on some other condition.
+            if others and not others <= _party_mentions(text, names)[0]:
+                continue
+            if failure_questions.problem(text):
+                continue
+            text = failure_questions.condition_words(text)
             if bool(_NOT_DONE.search(text)) != negative:
                 continue
             if limit:
@@ -2021,8 +2073,10 @@ def _read_command(
     cutoff: date | None,
 ) -> Query:
     party, payee, ambiguous, question, missed = _question_parties(question, names, asked_by)
-    if condition and (unclear_event := _event_actor(condition, names)[1]):
+    if condition and (unclear_event := _party_mentions(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
+    if not asked_by and (personal := _MY_APPROVAL.match(condition)):
+        party, ambiguous = None, ambiguous or personal[1]
     if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
         noun = assigned[1]
         if noun.lower() in {"tasks", "task", "jobs", "job"}:
@@ -2071,16 +2125,20 @@ def _read_command(
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    topic = _topic(rest, names, breach)
     verb = None
     if (
-        party
-        and not (payee or breach or condition)
+        (party or condition)
+        and not (payee or breach)
         and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
         and (act := _DIRECT_ACT.match(wording(rest)))
-        and stem(act[1]) in topic
     ):
-        verb = act[1].lower()
+        # “Am I required to file?” and “Is Pike permitted to file?” look
+        # for the same act. A ban or exemption can also answer them.
+        rest = act.string[act.start("act") :]
+        verb = act["verb"].lower()
+    topic = _topic(rest, names, breach)
+    if verb and stem(verb) not in topic:
+        verb = None
     return Query(
         party=party,
         payee=payee,
@@ -2119,7 +2177,7 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
     if not words and re.search(
-        r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
+        r"(?:^|\s)(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):
         # "What must I give?" is about an act. "Give me my duties" is a list,
         # and "give to the Buyer" can mean anything the Buyer is to receive.
@@ -2362,16 +2420,22 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
     return None, False, question
 
 
-def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    """Find the party named in a question about caps, even without a verb."""
-    found = set()
+def _party_mentions(question: str, names: Mapping[str, str | None]) -> tuple[set[str], str | None]:
+    """Return the parties identified by name and any role that needs clarification."""
+    found: set[str] = set()
     if known := _names_pattern(names, question):
         for mention in re.finditer(rf"(?<!\w)({known})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
-                return None, mention[1]
+                return found, mention[1]
             found.add(party)
-    return (found.pop() if len(found) == 1 else None), None
+    return found, None
+
+
+def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Find the party named in a question about caps, even without a verb."""
+    found, unclear = _party_mentions(question, names)
+    return (found.pop() if len(found) == 1 and not unclear else None), unclear
 
 
 def _plain_marks(text: str) -> str:

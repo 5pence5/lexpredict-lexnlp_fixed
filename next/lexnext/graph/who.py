@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Final
 
-from .facts import Facts, Norm, Party, Range
+from .facts import Facts, Norm, Party, Range, Term
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -28,6 +28,22 @@ _FIRST_FEW: Final = re.compile(
     re.I,
 )
 _COUNT: Final = {"two": 2, "three": 3, "four": 4}
+_SPEAKERS: Final = re.compile(
+    r"^[ \t]*(?:(?:although|though)\s+)?we\s+"
+    r"(?:are\s+(?:made\s+up\s+of|composed\s+of|a\s+group\s+of)|consist\s+of)\s+"
+    r"(two|three|four)\s+(organi[sz]ations|companies|partners|agencies|institutions)\b",
+    re.I | re.M,
+)
+_INTRODUCTION: Final = re.compile(
+    r"\b(?:agreement|contract)\s+(?:is\s+)?(?:made\s+|entered\s+into\s+)?"
+    r"(?:by\s+and\s+)?(?:between|among)\s+(?:the\s+)?$",
+    re.I,
+)
+_BULLET: Final = re.compile(r"(?:\r?\n[ \t]*)+[-*\u2022][ \t]+([^\r\n]{1,1500})(?=[\r\n]|\Z)")
+_BULLET_START: Final = re.compile(r"(?:\r?\n[ \t]*)+[-*\u2022]")
+_HEADING: Final = re.compile(
+    r"([^()]{1,180}?)(?:\s+\(([A-Za-z.-]{2,15})\))?(?:,\s+including\s+.+)?"
+)
 _OTHER: Final = re.compile(
     r"\b(?:the\s+)?other\s+(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b|\b(?:the|those)\s+others?\s*$",
     re.I,
@@ -135,6 +151,19 @@ _COLLECTIVE: Final = re.compile(
     r"""(?P<e2>["'\u2019\u201d])\.?$""",
     re.I,
 )
+_LIST_LABEL: Final = re.compile(
+    r"\(\s*(?:each\s+an?\s+"
+    r"""(?P<q>["'\u2018\u201c])(?P<one>[\w -]{3,80})(?P<e>["'\u2019\u201d])\s+and\s+)?"""
+    r"(?:collectively|jointly|together)\s*,?\s*(?:as\s+)?(?:the\s+)?"
+    r"""(?P<open>["'\u2018\u201c])(?P<label>[\w -]{3,80})(?P<close>["'\u2019\u201d])\s*\)""",
+    re.I,
+)
+_GROUP_CUE: Final = re.compile(r"\b(?:collectively|jointly|together)\b", re.I)
+_LEGAL_FORM: Final = re.compile(
+    r",\s+an?\s+(?:[A-Z][a-z]+\s+){0,3}"
+    r"(?:corporation|limited partnership|limited liability company|private limited company)"
+)
+
 _GENERIC: Final = frozenset(
     {
         "party",
@@ -233,10 +262,142 @@ def _introduced(facts: Facts) -> tuple[Party, ...]:
     )
 
 
+def _list_members(
+    facts: Facts, start: int, end: int, names: dict[str, set[str]]
+) -> tuple[str, ...]:
+    """Read complete party names at tagged locations, including repeated introductions."""
+    text = facts.text
+    people = sorted(
+        {
+            (a, b, p.id)
+            for p in facts.parties
+            if names.get(_bare(p.name).casefold()) == {p.id}
+            for a, b in (p.range, *p.mentions)
+            if start <= a < b <= end and _full_name(text[a:b]) == _full_name(p.name)
+        }
+    )
+    ids = tuple(owner for _, _, owner in people)
+    if len(ids) < 2 or len(set(ids)) != len(ids):
+        return ()
+    pos = start
+    for i, (a, b, _) in enumerate(people):
+        if a < pos:
+            return ()
+        gap = " ".join(text[pos:a].split()).casefold()
+        if not i:
+            if gap not in ("", "the"):
+                return ()
+        else:
+            joins = ("and", ", and", "; and") if i == len(people) - 1 else (",", ";")
+            if gap.removesuffix(" the") not in joins:
+                return ()
+        company = _LEGAL_FORM.match(text, b, end)
+        pos = company.end() if company else b
+    return () if text[pos:end].strip() else ids
+
+
+@dataclass(frozen=True, slots=True)
+class _Speakers:
+    after: int
+    counted: str
+    who: Who
+
+    def refers(self, text: str, where: Range) -> bool:
+        """Limit first-person references to direct statements after the list."""
+        start, end = where
+        if start < self.after or " ".join(text[start:end].split()).casefold() not in (
+            "we",
+            self.counted,
+        ):
+            return False
+        lead = text[max(0, start - 256) : start].rsplit("\n", 1)[-1].rstrip()
+        return not (
+            lead.count('"') % 2
+            or lead.rfind("“") > lead.rfind("”")
+            or lead.endswith((":", "'", "\u2018"))
+            or re.search(r"\b(?:how|whether|why|that|says?|said|states?|wrote)$", lead, re.I)
+        )
+
+
+def _speakers(facts: Facts, names: dict[str, set[str]]) -> _Speakers | None:
+    """Read 'we are made up of three companies' only with two matching lists of names."""
+    if len(facts.parties) < 2 or {"we", "us", "our"}.intersection(names):
+        return None
+    text = facts.text
+    parties = sorted(facts.parties, key=lambda p: p.start)
+    start = parties[0].start
+    if not _INTRODUCTION.search(text, max(0, start - 120), start):
+        return None
+    mark = _SPEAKERS.search(text)
+    if (
+        not mark
+        or _SPEAKERS.search(text, mark.end())
+        or any(_bare(t.term).casefold() in ("we", "our", "us") for t in facts.terms)
+    ):
+        return None
+    count = _COUNT[mark[1].lower()]
+    parties = parties[:count]
+    end = parties[-1].end
+    if len(parties) != count or end >= mark.start() or text[end] not in ".;\r\n":
+        return None
+    ids = _list_members(facts, start, end, names)
+    if len(ids) != count:
+        return None
+    # A list of other bodies, even if the count agrees, tells us nothing
+    # about the speaker. Match each separate heading to one full name.
+    remaining = {_full_name(p.name): p.id for p in parties}
+    pos = text.find("\n", mark.end(), mark.end() + 240)
+    if pos == -1 or re.search(r"[.:?!;]\s*\S", text[mark.end() : pos]):
+        return None
+    for _ in range(count):
+        item = _BULLET.match(text, pos)
+        if not item:
+            return None
+        heading = _HEADING.fullmatch(item[1].partition(":")[0].strip())
+        if not heading or not (owner := remaining.pop(_full_name(heading[1]), None)):
+            return None
+        if heading[2] and names.get(heading[2].casefold()) != {owner}:
+            return None
+        pos = item.end()
+    if _BULLET_START.match(text, pos):
+        return None
+    counted = f"the {mark[1]} {mark[2]}".casefold()
+    return _Speakers(pos, counted, Who(ids, "collective", 0.85))
+
+
+def _listed_group(
+    facts: Facts, term: Term, names: dict[str, set[str]]
+) -> tuple[tuple[str, ...], str] | None:
+    """Require a complete list of party introductions before '(collectively, the "Sellers")'."""
+    text = facts.text
+    # A tag may end at the last letter of the name. Read its closing
+    # punctuation from the document, never infer a missing quote.
+    end = term.end
+    if text[end : end + 1] in _CLOSE.values():
+        end += 1
+    if text[end : end + 1] == ")":
+        end += 1
+    marker = _LIST_LABEL.search(text, term.start, end)
+    if not marker or marker.end() != end:
+        return None
+    label = _quoted_alias(marker["open"], marker["label"], marker["close"])
+    if not label or label.casefold() != _bare(term.term).casefold():
+        return None
+    ids = _list_members(facts, term.start, marker.start(), names)
+    if not ids:
+        return None
+    if not marker["one"]:
+        return ids, ""
+    role = _quoted_alias(marker["q"], marker["one"], marker["e"])
+    if not role or names.get(role.casefold()) != set(ids):
+        return None
+    return ids, role.casefold()
+
+
 def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[str, ...]]:
     """Recognise a plural name only for exactly the parties declared to share the role."""
     groups: dict[str, tuple[str, ...]] = {}
-    if not any(len(ids) > 1 for ids in names.values()):
+    if len(facts.parties) < 2:
         return groups
 
     def members(name: str) -> tuple[str, ...]:
@@ -245,9 +406,19 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         return tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
 
     counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    shared = any(len(ids) > 1 for ids in names.values())
     for term in sorted(facts.terms, key=lambda t: t.end):
         label = _bare(term.term).casefold()
         if label in names or counts[label] != 1 or not label.endswith("s"):
+            continue
+        if listed := _listed_group(facts, term, names):
+            ids, role = listed
+            groups[label] = ids
+            if role and counts[role] <= 1 and f"each {role}" not in names:
+                # Only the complete distributive phrase names the whole group.
+                groups[f"each {role}"] = ids
+            continue
+        if not shared:
             continue
         said = " ".join(facts.text[term.start : term.end].split())
         match = _COLLECTIVE.search(said)
@@ -260,6 +431,19 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         if left and right and set(left).isdisjoint(right) and set(left + right) == names.get(role):
             groups[label] = left + right
     return groups
+
+
+def _reserved_names(facts: Facts, groups: dict[str, tuple[str, ...]]) -> re.Pattern[str] | None:
+    """Keep a broken declaration of “East Parties” from binding every party."""
+    protected = set(groups)
+    for term in facts.terms:
+        key = _bare(term.term).casefold()
+        if key.endswith((" parties", " sides")) and _GROUP_CUE.search(
+            facts.text, term.start, term.end
+        ):
+            protected.add(key)
+    reserved = "|".join(map(re.escape, sorted(protected))).replace(r"\ ", r"\s+")
+    return re.compile(rf"\b(?:{reserved})\b", re.I) if reserved else None
 
 
 def _pronouns(party: Party, text: str) -> list[str]:
@@ -333,7 +517,11 @@ class Parties:
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
         self._groups = _collectives(facts, names)
-        labels = "|".join(map(re.escape, self._groups)).replace(r"\ ", r"\s+")
+        self._speakers = _speakers(facts, names)
+        labels = "|".join(map(re.escape, sorted(self._groups, key=len, reverse=True))).replace(
+            r"\ ", r"\s+"
+        )
+        self._group_name = _reserved_names(facts, self._groups)
         self._group = (
             re.compile(
                 r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
@@ -514,6 +702,8 @@ class Parties:
         if where is None:
             return UNKNOWN
         text = self._text[where[0] : where[1]]
+        if self._speakers and self._speakers.refers(self._text, where) and not self._inside(*where):
+            return self._speakers.who
         if self._group and (group := self._group.fullmatch(text.rstrip())):
             return self.collective(group[1])
         if first := _first_parties(text, self.entries):
@@ -532,6 +722,8 @@ class Parties:
             return Who(named, "named", 0.98, alternatives=pair)
         if mentions:
             return _AMBIGUOUS
+        if self._group_name and self._group_name.search(text):
+            return _AMBIGUOUS  # "one of the East Parties" does not mean every party.
         if self._role and (role := self._role.search(text)):
             return Who(self.ids, "role", 0.8, role[0].lower())
         if _OF_THEM.search(text):
@@ -562,7 +754,7 @@ class Parties:
             and (group := self._group.match(text))
             and not _COMPOUND.match(text, group.end())
         ):
-            hits.append((group.start(1), self.collective(group[1])))
+            return self.collective(group[1])
         if named:
             first = named[0]
             offset = first[0] - where[0]
@@ -579,6 +771,9 @@ class Parties:
             end = first[1] - where[0]
             generic = text[offset:end].casefold() in {"party", "parties"}
             text = text[: end if generic else offset]
+        if self._group_name and (partial := self._group_name.search(text)):
+            hits.append((partial.start(), _AMBIGUOUS))
+            text = text[: partial.start()]
         role = self._role.search(text) if self._role else None
         if role:
             hits.append((role.start(), Who(self.ids, "role", 0.8, role[0].lower())))
@@ -599,7 +794,11 @@ class Parties:
         )
         named = self.named_in(start, where[1])
         direct = lead is not None and bool(named) and named[0][0] <= lead.end()
-        if direct or (who.generic and _ALL.match(self._text, start, where[1])):
+        if (
+            direct
+            or who.rule == "collective"
+            or (who.generic and _ALL.match(self._text, start, where[1]))
+        ):
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
