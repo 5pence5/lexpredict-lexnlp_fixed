@@ -29,6 +29,7 @@ from . import (
     indemnities,
     inspection_questions,
     late_payments,
+    marking_questions,
     payment_questions,
     price_lists,
     receipt_questions,
@@ -438,16 +439,20 @@ def _search(
     )
 
 
-type _FailedAction = inspection_questions.Request | shipment_questions.Request
+type _FailedAction = (
+    inspection_questions.Request | shipment_questions.Request | marking_questions.Request
+)
 
 
 def _failed_action(query: Query) -> _FailedAction | None:
     """Restrict a clear omission to the exact act and object that could be missed."""
     if not (query.consequences and query.failed_verb) or query.action_verb or query.payee:
         return None
-    return inspection_questions.requested(
-        query.failed_verb, query.topic
-    ) or shipment_questions.requested(query.failed_verb, query.topic)
+    return (
+        inspection_questions.requested(query.failed_verb, query.topic)
+        or shipment_questions.requested(query.failed_verb, query.topic)
+        or marking_questions.requested(query.failed_verb, query.topic)
+    )
 
 
 def _select(
@@ -2664,6 +2669,7 @@ def _interpret(
         event_problem = failure_questions.problem(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
+    event_problem = event_problem or marking_questions.problem(plain)
     if not (condition or cutoff or problem or event_problem) and (
         cut := failure_questions.CUE.search(command)
     ):
@@ -2707,7 +2713,11 @@ def _interpret(
 
 
 def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
-    return inspection_questions.rephrase(text, names) or shipment_questions.rephrase(text, names)
+    return (
+        inspection_questions.rephrase(text, names)
+        or shipment_questions.rephrase(text, names)
+        or marking_questions.rephrase(text, names)
+    )
 
 
 def _read_command(
