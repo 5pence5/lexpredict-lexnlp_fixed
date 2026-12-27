@@ -279,8 +279,11 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
             message = f"{where}: {error}"
             if suggest and isinstance(reference, str):
                 for candidate, a, b in quotes.candidates(reference):
-                    context = text[max(a - 24, 0) : b + 24]
-                    message += f"\n  Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b}) in {context!r}"
+                    # Short passages can fit several matches in the same excerpt.
+                    before = json.dumps(text[max(a - 24, 0) : a], ensure_ascii=False)
+                    after = json.dumps(text[b : b + 24], ensure_ascii=False)
+                    message += f"\n  Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b})"
+                    message += f"\n    Before {before}  After {after}"
             problems.append(message)
             return None
         return {"start": start, "end": end, "quote": text[start:end]}
