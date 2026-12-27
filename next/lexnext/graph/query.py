@@ -59,7 +59,7 @@ from .topics import (
     subject,
     wording,
 )
-from .words import FAILURE, ONLY_OWED, STOP, content, may_contain_stem, stem
+from .words import FAILURE, ONLY_OWED, STOP, content, find_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -2415,6 +2415,11 @@ def _contract_words(graph: ContractGraph) -> set[str]:
     return content(graph._cached(_plain_contract))
 
 
+def _has_stem(graph: ContractGraph, text: str, root: str) -> bool:
+    found = find_stem(text, root)
+    return root in graph._cached(_contract_words) if found is None else found
+
+
 def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = graph._cached(_plain_contract)
@@ -2428,10 +2433,7 @@ def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | 
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
         if len(parts) > 1 and all(p in names.plain or p in text for p in parts):
             continue
-        if " " not in name and all(
-            may_contain_stem(text, root) and root in graph._cached(_contract_words)
-            for root in map(stem, name.split())
-        ):
+        if " " not in name and all(_has_stem(graph, text, stem(w)) for w in name.split()):
             continue
         return name
     role = _ROLE_ASKED.search(question)
@@ -2446,7 +2448,7 @@ def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | 
     ):
         return None
     for near in NEAR.get(said, ()):
-        if near != said and may_contain_stem(text, near) and near in graph._cached(_contract_words):
+        if near != said and _has_stem(graph, text, near):
             return None
     return f"the {role[1]}"
 
