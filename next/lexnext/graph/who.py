@@ -99,6 +99,8 @@ class Who:
     """A role that passes between the parties, such as "receiving party"."""
     alternatives: bool = False
     """The two sides can trade places, as in "neither Alder nor Birch may bind the other"."""
+    evidence: Range | None = None
+    """A holder stated outside the extracted bearer, as in 'it is the duty of Orla'."""
 
     @property
     def generic(self) -> bool:
@@ -117,6 +119,19 @@ _POSSESSIVE: Final = re.compile(
     r"(?:['\u2019]s|(?<=s)['\u2019])\s+"
     r"(?:(?:material|substantial|repeated|serious|continued|persistent|wilful|willful|uncured|own)\s+){0,2}$",
     re.I,
+)
+_HOLDER: Final = r"[\w][\w\s.,&'\u2019-]{0,99}?"
+_GENITIVE: Final = r"(?:['\u2019]s|(?<=s)['\u2019])"
+_DUTY: Final = r"(?:(?:sole|primary|exclusive)\s+)?(?:duty|responsibility|obligation)"
+_IS: Final = r"(?:is|remains|(?:shall|will)\s+(?:be|remain))"
+_DUTY_OF: Final = re.compile(
+    rf"\bit\s+{_IS}\s+(?:(?P<owner>{_HOLDER}){_GENITIVE}\s+{_DUTY}"
+    rf"|(?:the\s+)?{_DUTY}\s+of\s+(?P<holder>{_HOLDER}))\s+to\s+"
+    r"(?:[a-z]{2,30},?\s+and\s+(?:from\s+time\s+to\s+time\s+)?(?:to\s+)?)?\Z",
+    re.I,
+)
+_DUTY_SUBJECT: Final = re.compile(
+    rf"(?P<owner>{_HOLDER}){_GENITIVE}\s+(?:{_DUTY}|role)\s+{_IS}\s+to\s+", re.I
 )
 _GENERIC_OWNER: Final = re.compile(
     r"\b(?:(?:either|any|each|all|both|breaching|defaulting|the\s+other|a|one|such)\s+"
@@ -187,6 +202,12 @@ _SIDE_EXTRA: Final = re.compile(
 _LEGAL_FORM: Final = re.compile(
     r",\s+an?\s+(?:[A-Z][a-z]+\s+){0,3}"
     r"(?:corporation|limited partnership|limited liability company|private limited company)"
+)
+_ATTACHMENT: Final = re.compile(r"(?:exhibit|schedule|appendix|annex)\s+[\w.-]+", re.I)
+_ATTACHED_ROLE: Final = re.compile(
+    r"(?:\s+with\s+(?:its|a)\s+principal\s+place\s+of\s+business\s+at\s+"
+    r"[\w\s,.#*\[\]\-]{1,160})?\s*\(\s*(?:the\s+)?"
+    r"""(["'\u2018\u201c])([\w -]{3,60})(["'\u2019\u201d])\s*\)"""
 )
 
 _GENERIC: Final = frozenset(
@@ -287,12 +308,12 @@ def _introduced(facts: Facts) -> tuple[Party, ...]:
     )
 
 
-def _list_members(
+def _full_mentions(
     facts: Facts, start: int, end: int, names: dict[str, set[str]]
-) -> tuple[str, ...]:
+) -> list[tuple[int, int, str]]:
     """Read complete party names at tagged locations, including repeated introductions."""
     text = facts.text
-    people = sorted(
+    return sorted(
         {
             (a, b, p.id)
             for p in facts.parties
@@ -301,6 +322,13 @@ def _list_members(
             if start <= a < b <= end and _full_name(text[a:b]) == _full_name(p.name)
         }
     )
+
+
+def _list_members(
+    facts: Facts, start: int, end: int, names: dict[str, set[str]]
+) -> tuple[str, ...]:
+    text = facts.text
+    people = _full_mentions(facts, start, end, names)
     ids = tuple(owner for _, _, owner in people)
     if len(ids) < 2 or len(set(ids)) != len(ids):
         return ()
@@ -319,6 +347,81 @@ def _list_members(
         company = _LEGAL_FORM.match(text, b, end)
         pos = company.end() if company else b
     return () if text[pos:end].strip() else ids
+
+
+def _attachment_limits(facts: Facts) -> dict[int, int]:
+    """Stop at a new attachment even if a parent clause includes it."""
+    attachments = [(c.start, c.end) for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)]
+    scopes: dict[int, int] = {}
+    following = len(facts.text)
+    for start, end in sorted(attachments, reverse=True):
+        if start == following:
+            scopes.pop(start, None)  # disagreeing boundaries
+        else:
+            scopes[start] = min(end, following)
+        following = start
+    return scopes
+
+
+def _attached_names(
+    facts: Facts, names: dict[str, set[str]]
+) -> tuple[dict[str, str], dict[Range, list[str]]]:
+    """Bind only tagged uses of two roles introduced in an attached agreement."""
+    text = facts.text
+    owners: dict[str, str] = {}
+    uses: dict[Range, list[str]] = {}
+    if not facts.terms or len(facts.parties) < 2 or not (scopes := _attachment_limits(facts)):
+        return owners, uses
+    starts: dict[int, list[Term]] = {}
+    for term in facts.terms:
+        if (
+            term.uses
+            and term.start in scopes
+            and term.end <= min(scopes[term.start], term.start + 1200)
+        ):
+            starts.setdefault(term.start, []).append(term)
+    if not starts:
+        return owners, uses
+    counts = Counter(_bare(t.term).casefold() for t in facts.terms)
+    for start, terms in starts.items():
+        end = max(t.end for t in terms)
+        people = _full_mentions(facts, start, end, names)
+        if (
+            len(people) != 2
+            or people[0][2] == people[1][2]
+            or any(len(_full_name(text[a:b]).split()) < 2 for a, b, _ in people)
+        ):
+            continue
+        before = text[start : people[0][0]]
+        if not re.search(r"\bagreement\b", before, re.I) or not re.search(
+            r"\bbetween\s+(?:the\s+)?$", before, re.I
+        ):
+            continue
+        pair: list[tuple[Term, str]] = []
+        for _, b, party in people:
+            company = _LEGAL_FORM.match(text, b, end)
+            pos = company.end() if company else b
+            for term in terms:
+                label = _bare(term.term)
+                if label.casefold() in names or counts[label.casefold()] != 1:
+                    continue
+                role = _ATTACHED_ROLE.fullmatch(text, pos, term.end)
+                if role and _quoted_alias(role[1], role[2], role[3]) == label:
+                    pair.append((term, party))
+        if len(pair) != 2 or pair[0][1] == pair[1][1]:
+            continue
+        first, last = pair[0][0], pair[1][0]
+        if not re.fullmatch(r",?\s+and\s+(?:the\s+)?", text[first.end : people[1][0]], re.I):
+            continue
+        if not re.match(r"\s*(?:[.;(]|$)", text[last.end : scopes[start]]):
+            continue
+        for term, party in pair:
+            owners[term.id] = party
+            for a, b in term.uses:
+                if last.end <= a < b <= scopes[start] and _bare(text[a:b]) == _bare(term.term):
+                    article = _ARTICLE.match(text, a, b)
+                    uses.setdefault((article.end() if article else a, b), []).append(party)
+    return owners, uses
 
 
 @dataclass(frozen=True, slots=True)
@@ -419,6 +522,30 @@ def _listed_group(
     return ids, role.casefold()
 
 
+def _paired_roles(
+    text: str, one: Term, many: Term, match: re.Match[str], end: int, previous: int
+) -> bool:
+    """Check two term spans naming the same people, down to the singular label."""
+    if one.start != many.start or match.start() or one.end >= many.end:
+        return False
+    first = " ".join(text[one.start : one.end].split())
+    if first not in (match.string[: match.end("one")], match.string[: match.end("e1")]):
+        return False
+    # Allow a series of definitions, never a local qualification before or after it.
+    prior = text[max(0, many.start - 50) : many.start].rstrip()
+    if (
+        prior
+        and not _BOUNDARY.search(prior)
+        and not (
+            0 < previous < many.start <= previous + 32
+            and re.fullmatch(r"\s*,\s*(?:and\s+)?", text[previous : many.start], re.I)
+        )
+    ):
+        return False
+    after = text[end : end + 80].lstrip()
+    return not after or bool(re.match(r"[.;]|,\s*(?:and\s+)?each\s+of\b", after, re.I))
+
+
 def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[str, ...]]:
     """Recognise a plural name only for exactly the parties declared to share the role."""
     groups: dict[str, tuple[str, ...]] = {}
@@ -431,7 +558,10 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         return tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
 
     counts = Counter(_bare(t.term).casefold() for t in facts.terms)
-    shared = any(len(ids) > 1 for ids in names.values())
+    single = {
+        _bare(t.term).casefold(): t for t in facts.terms if counts[_bare(t.term).casefold()] == 1
+    }
+    previous = 0
     for term in sorted(facts.terms, key=lambda t: t.end):
         label = _bare(term.term).casefold()
         if label in names or counts[label] != 1 or not label.endswith("s"):
@@ -443,9 +573,12 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
                 # Only the complete distributive phrase names the whole group.
                 groups[f"each {role}"] = ids
             continue
-        if not shared:
+        if label[:-1] not in names and label[:-1] not in single:
             continue
-        said = " ".join(facts.text[term.start : term.end].split())
+        end = term.end
+        if facts.text[end : end + 1] in _CLOSE.values():
+            end += 1
+        said = " ".join(facts.text[term.start : end].split())
         match = _COLLECTIVE.search(said)
         if not match or any(_CLOSE[match[q]] != match[e] for q, e in (("q1", "e1"), ("q2", "e2"))):
             continue
@@ -453,8 +586,19 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         if role in _GENERIC or role + "s" != label or _bare(match["many"]).casefold() != label:
             continue
         left, right = members(match["left"]), members(match["right"])
-        if left and right and set(left).isdisjoint(right) and set(left + right) == names.get(role):
-            groups[label] = left + right
+        if not left or not right or not set(left).isdisjoint(right):
+            continue
+        if role in names:
+            if set(left + right) != names[role]:
+                continue
+        elif role not in single or not _paired_roles(
+            facts.text, single[role], term, match, end, previous
+        ):
+            continue
+        elif f"each {role}" not in names:
+            groups[f"each {role}"] = left + right
+        groups[label] = left + right
+        previous = end
     return groups
 
 
@@ -658,7 +802,7 @@ class Parties:
             if labels
             else None
         )
-        found: dict[Range, list[str]] = {}
+        self._local_names, found = _attached_names(contract, names)
         for party in facts.parties:
             for mention in party.mentions:
                 start, end = mention
@@ -722,6 +866,10 @@ class Parties:
     def lookup(self, name: str) -> str | None:
         """Return the party with exactly this name or role name."""
         return self._names.get(_bare(name).casefold())
+
+    def definition(self, term: Term) -> str | None:
+        """Look up a term at its definition, including a role local to an exhibit."""
+        return self._local_names.get(term.id) or self.lookup(term.term)
 
     def collective(self, name: str) -> Who:
         """Return the members of an expressly named group, if there is one."""
@@ -933,6 +1081,25 @@ class Parties:
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
+    def _responsible(self, norm: Norm) -> Who:
+        """Read an explicit assignment of responsibility immediately before the action."""
+        if norm.kind != "obligation" or not norm.action:
+            return UNKNOWN
+        start = (norm.bearer or norm.range)[0]
+        end = norm.action[0]
+        # The extracted words can start at "is" or just at the possessive.
+        match = _DUTY_OF.search(self._text, max(0, start - 24, end - 220), end)
+        if not match and norm.bearer:
+            match = _DUTY_SUBJECT.fullmatch(self._text, start, end)
+        if not match:
+            return UNKNOWN
+        group = "owner" if match["owner"] else "holder"
+        name = match[group]
+        # Require the whole name. The Supplier's manager is a different person.
+        if _bare(name).casefold() in _GENERIC or not (party := self.lookup(name)):
+            return _AMBIGUOUS  # The introductory "it" cannot refer to the previous actor.
+        return Who((party,), "responsibility", 0.9, evidence=match.span(group))
+
     def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
         """Prefer the doer of a forbidden act over the person protected from it."""
         if norm.kind == "prohibition" and norm.bearer:
@@ -941,6 +1108,10 @@ class Parties:
             if protected and (not norm.action or norm.action[0] <= protected.start("act")):
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
+        if who.rule in ("unknown", "pronoun"):
+            assigned = self._responsible(norm)
+            if assigned is not UNKNOWN:
+                return assigned
         return who if who.parties else self.doer(norm.action or norm.range)
 
     def _antecedent(self, before: Sequence[Range | Who]) -> Who:
@@ -950,7 +1121,9 @@ class Parties:
                 return _AMBIGUOUS
             if who.parties:
                 rule = who.rule if who.generic else "pronoun"
-                return replace(who, rule=rule, confidence=round(who.confidence * 0.85, 3))
+                return replace(
+                    who, rule=rule, confidence=round(who.confidence * 0.85, 3), evidence=None
+                )
         return UNKNOWN
 
     def _whole_side(self, place: Range | Who, who: Who) -> bool:

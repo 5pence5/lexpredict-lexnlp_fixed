@@ -10,6 +10,8 @@ from typing import Final
 
 _WORD: Final = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 _ASCII_WORD: Final = re.compile(r"[a-z]+(?:-[a-z]+)*")
+_LETTERS: Final = re.compile(r"[^\W\d_]+")
+_ASCII_LETTERS: Final = re.compile(r"[a-z]+")
 # "Isn't", "we'll", "the Supplier's": what is left over is no word.
 _SHORT_FORM: Final = re.compile(
     r"\b(?:wo|ca|sha)n['\u2019]t\b|(?<=\w)(?:n['\u2019]t|['\u2019](?:s|re|ve|ll|d|m))\b", re.I
@@ -280,11 +282,13 @@ def content(text: str, drop: Iterable[str] = ()) -> set[str]:
         text = (_SHORT_FORM if negative else _APOSTROPHE).sub(" ", text)
     # Only ASCII can be lowercased before splitting without changing word
     # boundaries. For example, lowercasing İ introduces a combining mark.
+    compound = "-" in text
     if text.isascii():
-        words = set(_ASCII_WORD.findall(text.lower()))
+        words = set((_ASCII_WORD if compound else _ASCII_LETTERS).findall(text.lower()))
     else:
-        words = {word.lower() for word in _WORD.findall(text)}
-    if "-" in text:
+        pattern = _WORD if compound else _LETTERS
+        words = {word.lower() for word in pattern.findall(text)}
+    if compound:
         words.update([part for word in words if "-" in word for part in word.split("-")])
     words.difference_update(STOP)
     out = {stem(word) for word in words if len(word) > 1}

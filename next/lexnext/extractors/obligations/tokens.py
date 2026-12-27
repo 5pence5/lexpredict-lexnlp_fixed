@@ -9,6 +9,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
+from unicodedata import category
 
 from lexnext.scanning import Scanner
 
@@ -278,6 +279,19 @@ def ends_citation(toks: list[Token], a: int, b: int) -> bool:
     return a < b < end and toks[b - 1].low in _CITES | {"annex", "appendix"}
 
 
+def role_marker(toks: list[Token], start: int) -> bool:
+    """Recognise a separate symbol at the start of a line before a possible role."""
+    mark = toks[start]
+    return (
+        start + 2 < len(toks)
+        and (not start or "\n" in mark.gap)
+        and len(mark.text) == 1
+        and category(mark.text) == "So"
+        and bool(toks[start + 1].gap)
+        and toks[start + 1].low in ("the", "each", "any")
+    )
+
+
 def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
     """Split into sentences. A labelled list stays with the words that introduce it."""
     cuts = [0]
@@ -292,7 +306,7 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
                 rules and not open_list and _numbered_rule(toks, line, i)
             )
             line, listed = i, open_list and not title
-            if title:
+            if title or (rules and p.text in (".", ";") and role_marker(toks, i)):
                 cuts.append(i)
                 open_list = bool(t.label)
                 continue
