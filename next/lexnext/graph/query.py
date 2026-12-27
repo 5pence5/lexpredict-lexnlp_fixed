@@ -359,14 +359,25 @@ def _select(
             continue
         if act and not money and not _has_action(graph, duty, act, query.topic):
             continue
+        other_failure = query.consequences and _other_failure(duty, query)
         if index and (
-            money or applies or (query.consequences and duty.id in index.payment_conditions)
+            money
+            or applies
+            or other_failure
+            or (query.consequences and duty.id in index.payment_conditions)
         ):
             # A payment in a positive condition cannot establish another
             # duty to pay. Likewise, only the commanded action can answer
             # "What must Orla sign if Pike fails to sign the lease?"
             words = _action_words(graph, duty, query.topic, payment=money)
             if money and not mentions_act(words, "pay", query.topic):
+                continue
+            if (
+                other_failure
+                and query.failed_verb
+                and stem(query.failed_verb) in query.topic
+                and not mentions_act(words, query.failed_verb, query.topic)
+            ):
                 continue
             score = index.cover(dict.fromkeys(words, 1.0), query.topic)
         else:
@@ -779,9 +790,15 @@ def _mixed_failure(graph: ContractGraph, index: _Index, duty: Node, query: Query
     )
 
 
+def _other_failure(duty: Node, query: Query) -> bool:
+    """Check who failed separately from who holds the right that follows."""
+    at_fault = duty.attrs.get("at_fault")
+    return bool(query.party and at_fault and query.party not in at_fault)
+
+
 def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
     failed = index.failures.get(duty.id)
-    if not failed or graph.into(duty.id, "on_breach"):
+    if not failed or graph.into(duty.id, "on_breach") or _other_failure(duty, query):
         return False
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
@@ -818,8 +835,7 @@ def _follows(
         if key in known or graph.into(key, "on_breach"):
             continue
         duty = graph.node(key)
-        at_fault = duty.attrs.get("at_fault")
-        if query.party and at_fault and query.party not in at_fault:
+        if _other_failure(duty, query):
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score < _SAME_FAILURE:
@@ -1742,10 +1758,21 @@ _ASSIGNED: Final = re.compile(
     rf"\b({_LIST_NOUN}|jobs?|tasks?)\s+{_APPLY}\s+(?:the\s+)?(it|me|us)\b", re.I
 )
 # The asker or the party named is on the receiving side.
+_TO_RECIPIENT: Final = (
+    r"(?:paid|given|told|sent|notified|informed|reimbursed|refunded|credited|protected|"
+    r"indemnified|compensated)"
+)
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
-    r"|\bbe\s+(?:paid|given|told|sent|notified|informed|reimbursed|refunded|credited|protected"
-    r"|indemnified|compensated)\b|\bprotect",
+    rf"|\bbe\s+{_TO_RECIPIENT}\b|\bprotect",
+    re.I,
+)
+# “What if Pike is not sent the report?” can be about Orla's duty to send
+# it to Pike. “What if Pike has not sent the report?” asks about Pike's.
+_NOT_RECEIVED: Final = re.compile(
+    r"\b(?:never|cannot|not|\w+n['\u2019]t|fail(?:s|ed)?\s+to)\s+"
+    rf"(?:gets?|got|receive[ds]?|(?:be|been)\s+{_TO_RECIPIENT})\b"
+    rf"|\b(?:is|are|am|was|were)(?:n['\u2019]t|\s+(?:not|never))\s+{_TO_RECIPIENT}\b",
     re.I,
 )
 _NEGATIVE: Final = (
@@ -2091,6 +2118,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if (
         query.payee
         or query.remedy_for
+        or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
         or payment_questions.seeks_payment(query.topic)
     ):
@@ -2445,6 +2473,10 @@ def _actor(
         )
         if (match := re.search(pattern, question, re.I))
     ]
+    if question.lower().startswith("what happens if "):
+        first = re.match(rf"what happens if (?:the )?({known})\s+", question, re.I)
+        if first and failure_questions.PREDICATE.match(question, first.end()):
+            found.append(first)
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
         actor = min(found, key=lambda m: m.start(1))
         name = actor[1]
