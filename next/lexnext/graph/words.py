@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import Final
 
 _WORD: Final = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
+_ASCII_WORD: Final = re.compile(r"[a-z]+(?:-[a-z]+)*")
 # "Isn't", "we'll", "the Supplier's": what is left over is no word.
 _SHORT_FORM: Final = re.compile(
     r"\b(?:wo|ca|sha)n['\u2019]t\b|(?<=\w)(?:n['\u2019]t|['\u2019](?:s|re|ve|ll|d|m))\b", re.I
@@ -249,17 +250,19 @@ def may_contain_stem(text: str, root: str) -> bool:
 
 def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
-    dropped = set(drop)
-    out = set()
     if "'" in text or "\u2019" in text:
         text = _SHORT_FORM.sub(" ", text)
-    for token in _WORD.findall(text):
-        for piece in (token, *token.split("-")) if "-" in token else (token,):
-            word = piece.lower()
-            if word not in STOP and len(word) > 1:
-                root = stem(word)
-                if root not in dropped:
-                    out.add(root)
+    # Only ASCII can be lowercased before splitting without changing word
+    # boundaries. For example, lowercasing İ introduces a combining mark.
+    if text.isascii():
+        words = set(_ASCII_WORD.findall(text.lower()))
+    else:
+        words = {word.lower() for word in _WORD.findall(text)}
+    if "-" in text:
+        words.update([part for word in words if "-" in word for part in word.split("-")])
+    words.difference_update(STOP)
+    out = {stem(word) for word in words if len(word) > 1}
+    out.difference_update(drop)
     return out
 
 

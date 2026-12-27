@@ -306,6 +306,10 @@ _ENDS_CONTRACT: Final = re.compile(
 
 def ends_contract(text: str) -> bool:
     """Look for termination with the contract itself as its object."""
+    if text.isascii():
+        lower = text.lower()
+        if "terminat" not in lower and "cancel" not in lower and "end" not in lower:
+            return False
     return bool(_ENDS_CONTRACT.search(text))
 
 
