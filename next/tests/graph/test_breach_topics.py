@@ -106,3 +106,57 @@ def test_issuing_a_prohibited_notice_can_itself_be_a_breach():
     (edge,) = saved(facts).into("end", "on_breach")
     assert edge.source == "ban"
     assert edge.attrs["certain"]
+
+
+@pytest.mark.parametrize(
+    ("promised", "nearby", "event"),
+    [
+        ("inspect the pipes", "test the pipes after inspection", "If the pipes are not inspected"),
+        ("test the pipes", "inspect the pipes before testing", "If the pipes have not been tested"),
+        (
+            "review the records",
+            "audit the records after review",
+            "If Pike fails to review the records",
+        ),
+    ],
+)
+@pytest.mark.parametrize("tagged", [True, False])
+def test_the_named_act_takes_precedence_over_another_that_mentions_it(
+    promised, nearby, event, tagged
+):
+    result = f"{event}, Orla may terminate the lease"
+    jobs = [
+        duty("job", f"Pike shall {promised}", "Pike", action=promised),
+        duty("other", f"Pike must {nearby}", "Pike", action=nearby),
+    ]
+    text = f"{jobs[0][1]}. {jobs[1][1]}. {result}."
+    if tagged:
+        jobs.append(duty("end", result, "Orla", kind="right", conditions=[event]))
+    graph = saved(contract(text, jobs))
+    assert any(c.stated for c in describe(graph, "job").consequences)
+    assert not describe(graph, "other").consequences
+    if tagged:
+        (link,) = graph.into("end", "on_breach")
+        assert link.source == "job"
+
+
+def test_giving_notice_of_a_defect_is_distinct_from_curing_it():
+    repair = "Pike shall cure any defect within ten days after written notice"
+    notify = "Orla shall give written notice of any defect"
+    event = "if the defect is not cured within ten days after written notice"
+    result = f"Orla may terminate the lease {event}"
+    graph = saved(
+        contract(
+            f"{repair}. {notify}. {result}.",
+            [
+                duty("repair", repair, "Pike"),
+                duty("notify", notify, "Orla"),
+                duty("end", result, "Orla", kind="right", conditions=[event]),
+            ],
+        )
+    )
+    (link,) = graph.into("end", "on_breach")
+    assert link.source == "repair"
+    assert [graph.quote(s) for s in link.evidence] == [event, repair]
+    assert not link.attrs["certain"]
+    assert not describe(graph, "notify").consequences

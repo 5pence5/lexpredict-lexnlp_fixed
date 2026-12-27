@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, breach_topics, duty_terms, late_payments, requirements
+from . import breach_refs, breach_topics, duty_terms, late_payments, requirements, unmet
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -317,7 +317,7 @@ class Named:
     trigger: Range
     duties: tuple[str, ...]
     how: str
-    """What kind of failure it is: "unpaid", "not_done", "banned", "broken" or "same"."""
+    """How the failure was identified, including adverse events that still need review."""
     score: float
 
     def as_data(self) -> dict[str, object]:
@@ -360,6 +360,24 @@ type _Found = tuple[Sequence[_Duty], float]
 type _Fits = Callable[[_Duty], bool]
 
 
+def _untagged_event(
+    facts: Facts, parties: Parties, place: Range, event: unmet.Event
+) -> Named | None:
+    """Keep a suggestion when the remedy itself has no norm to link to."""
+    start, end = place
+    a, b = event.trigger
+    trigger = start + a, start + b
+    if any(n.start <= trigger[0] < n.end for n in facts.norms):
+        return None
+    if breach_refs.denies_remedy(facts.text[start:end]):
+        return None
+    holders = {p for a, b, p in parties.named_in(start, end) if b <= trigger[0] or a >= trigger[1]}
+    if len(holders) != 1:
+        return None
+    source = event.source(facts, start, parties, holders.pop())
+    return Named(start, end, trigger, (source.id,), "event", 0.8) if source else None
+
+
 def read_named(
     facts: Facts,
     parties: Parties,
@@ -390,13 +408,19 @@ def read_named(
             if claim := standards.read(cue, stop):
                 out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
             taken.append((0, cue.end() - start))
+        if event := unmet.read(said):
+            # Even where receipt is missing, sending the notice might have
+            # discharged the duty. Do not retry this as an admitted failure.
+            taken.append(event.trigger)
+            if named := _untagged_event(facts, parties, (start, end), event):
+                out.append(named)
         failures = _Reader.failures(said)
         if failures and default_only(said):
             continue
         for one in failures:
-            if any(a < one.end and one.start < b for a, b in taken):
-                continue
-            if _Reader.turned_down(one, said):
+            if any(a < one.end and one.start < b for a, b in taken) or _Reader.turned_down(
+                one, said
+            ):
                 continue
             if reader is None:
                 reader = _Reader(facts, parties, bound)
@@ -628,6 +652,8 @@ class _Reader:
                     continue
                 what = said[opened[-1].end() : begin] + " " + what
                 begin = opened[-1].end()
+            if key in {"none", "not"} and unmet.nonreceipt(said[begin:end]):
+                continue  # Handled as an event, not proof of a failure to send.
             out.append(_Failure("not_done", begin, end, what, verb))
         return out
 
@@ -816,6 +842,11 @@ class _Reader:
                 score += 0.2 + (0.25 if duty is last else near)
             score += 0.1 if blames and duty.who else 0.0
             scored.append((score, duty))
+        if one.verb and len(scored) > 1:
+            # Proximity can break a tie, but cannot turn a related task
+            # into the named act when another duty requires that very act.
+            direct = [(s, d) for s, d in scored if breach_topics.same_act(one.verb, firm, d.act)]
+            scored = direct or scored
         best = max((s for s, _ in scored), default=0.0)
         if best < _ENOUGH:
             return None
@@ -857,7 +888,7 @@ class _Reader:
         """Find the payments that a failure to pay is about."""
         pays = [d for d in self.payments if fits(d)]
         if debts := late_payments.debts(what):
-            pays = [d for d in pays if late_payments.debts(d.said, action=d.act) & debts]
+            pays = [d for d in pays if late_payments.owed(self.text, d.norm.range, d.act) & debts]
             if len(debts) == 1 and named_payer:
                 pays = [d for d in pays if d.who] or pays
         home = self.home(at)

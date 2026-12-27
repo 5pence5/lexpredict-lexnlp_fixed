@@ -20,22 +20,38 @@ function showWarning(message) {
   $("warning").hidden = false;
 }
 
-function browserReview(key) {
-  let saved, previous, stopped = false;
-  function stop(message) {
+function browserReview(key, legacyKey) {
+  let saved, previous, inherited = null, stopped = false;
+  function stop(message = "Progress cannot be saved in this browser. Export your answers before closing.") {
     stopped = true;
     showWarning(message);
   }
   try {
     previous = localStorage.getItem(key);
     if (previous !== null) saved = parseReview(previous);
+    else if (legacyKey) {
+      // Older whole-contract pages shared a key across editions. Leave it
+      // untouched for the original page, even when importing into this one.
+      const raw = localStorage.getItem(legacyKey);
+      if (raw !== null) {
+        try {
+          const old = parseReview(raw);
+          if (!old || typeof old !== "object" || Array.isArray(old)) throw Error();
+          if (!Object.hasOwn(old, "revision") || old.revision === revision) {
+            saved = old;
+            inherited = raw;
+          }
+        } catch { showWarning("An older saved review could not be read. It remains in this browser."); }
+      }
+    }
   } catch { stop(); }
   // Always compare before saving. Two tabs can edit the same offline page
   // even when a browser delivers no storage events for local files.
   function keep(state) {
     if (stopped) return;
     try {
-      if (localStorage.getItem(key) !== previous) {
+      if (localStorage.getItem(key) !== previous ||
+          (inherited !== null && localStorage.getItem(legacyKey) !== inherited)) {
         stop("Another tab changed the saved review. This tab has stopped saving. Export your answers before closing.");
         return;
       }

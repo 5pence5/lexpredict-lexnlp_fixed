@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Keep the complete party name when a company ending is a dotted abbreviation."""
+"""Keep the complete party name when a company ending is an abbreviation."""
 
 import pytest
 
@@ -45,3 +45,51 @@ def test_an_inserted_phrase_still_ends_outside_the_name() -> None:
     (norm,) = extract("Alder Labs, L.L.C., acting in good faith, shall give notice.").norms
     assert norm.bearer is not None
     assert norm.bearer.text == "Alder Labs, L.L.C."
+
+
+@pytest.mark.parametrize(
+    "actor",
+    [
+        "Elder Services plc",
+        "Sander Products plc.",
+        "North Network, ltd.",
+        "Elder Services, llc",
+        "Linden Holdings gmbh",
+        "Elder Services PLC",
+        "North Network plc and Eastport Group ltd",
+    ],
+)
+def test_the_abbreviation_completes_the_name_even_after_a_common_noun(actor: str) -> None:
+    text = f"If the Buyer defaults, {actor} may suspend access."
+    (norm,) = extract(text).norms
+    assert norm.subject == norm.bearer
+    assert norm.bearer is not None
+    assert norm.bearer.text == text[norm.bearer.start : norm.bearer.end] == actor
+    assert [part.text for part in norm.conditions] == ["If the Buyer defaults"]
+    assert norm.action.text == "suspend access"
+
+
+@pytest.mark.parametrize(
+    ("phrase", "actor"),
+    [
+        ("Willow Services plc, trading as Cypress House,", "Willow Services plc"),
+        ("Willow Services plc, of 88 Cedar Street, Leeds,", "Willow Services plc"),
+        ("The Tenant, with offices at Willow Services plc,", "The Tenant"),
+        ("The Agent, trading as Willow Services plc,", "The Agent"),
+        ("Graham Dale, Jr.,", "Graham Dale"),
+        ("The Agent trading as Willow Services plc", "The Agent trading as Willow Services plc"),
+    ],
+)
+def test_address_trading_name_and_personal_suffix_do_not_become_actors(
+    phrase: str, actor: str
+) -> None:
+    (norm,) = extract(f"{phrase} shall send notice.").norms
+    assert norm.bearer is not None
+    assert norm.bearer.text == actor
+
+
+@pytest.mark.parametrize(
+    "phrase", ["plc", "the plc", "the services limited", "the goods incorporated"]
+)
+def test_a_suffix_alone_is_no_evidence_of_a_name(phrase: str) -> None:
+    assert not extract(f"{phrase} shall send notice.").norms

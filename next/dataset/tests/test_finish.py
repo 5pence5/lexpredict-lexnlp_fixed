@@ -407,6 +407,27 @@ def test_impact_needs_a_valid_baseline_and_continues_the_batch(
     assert report.rstrip().endswith("No changes to current records.")
 
 
+def test_impact_names_every_skipped_input_and_still_checks_valid_drafts(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    bad_json = store.DRAFTS / "second.bad.json"
+    bad_json.write_bytes(b"{")
+    no_text = store.DRAFTS / "absent.candidate.json"
+    no_text.write_text(json.dumps(DRAFT), encoding="utf-8")
+    bad_quote = store.DRAFTS / "first.candidate.json"
+    bad_quote.write_text(json.dumps({"norms": [dict(DRAFT["norms"][0], action="1|refund")]}), encoding="utf-8")
+    valid = store.DRAFTS / "second.final.json"
+    inputs = [bad_json, no_text, bad_quote, valid]
+    previous = {p: p.read_bytes() for p in [*inputs, *store.LABELS.iterdir()]}
+    assert commands.check_draft(argparse.Namespace(files=inputs, impact=True, suggest=True)) == 1
+    report = capsys.readouterr().out
+    skipped = [row.split(":")[0] for row in report.splitlines() if "Impact comparison skipped" in row]
+    assert skipped == [bad_json.name, no_text.name, bad_quote.name]
+    assert report.rstrip().endswith("No changes to current records.")
+    assert all(p.read_bytes() == data for p, data in previous.items())
+
+
 @pytest.mark.parametrize("preview", [True, False])
 @pytest.mark.parametrize(
     ("problem", "message"),

@@ -6,6 +6,8 @@ from __future__ import annotations
 import re
 from typing import Final
 
+from .words import content, stem
+
 # "The damage is not due to the equipment" rules out a cause. "The
 # overpayment is due to a default" leaves the breached duty unnamed.
 _STATUS: Final = re.compile(
@@ -43,6 +45,39 @@ _DECISION: Final = re.compile(
 _ACT: Final = re.compile(rf"\b{_CHOICE}\b", re.I)
 _DECLINED: Final = re.compile(r"\bnot\s+(?:been\s+)?(?:approved|accepted|authori[sz]ed)\b", re.I)
 _REVISION: Final = re.compile(r"\b(?:amended|revised|resubmitted|replacement)\b", re.I)
+_MISSED: Final = re.compile(
+    r"\b(?:fail(?:s|ed|ure|ing)?\s+to|not|never|no\s+longer)\s+"
+    r"(?:(?:yet|been|being|be|then|duly|[a-z]+ly)\s+){0,3}([a-z]+)\b",
+    re.I,
+)
+_PROMISE: Final = re.compile(r"\b(?:shall|must|will|undertakes?\s+to|agrees?\s+to)\s+", re.I)
+_ACTS: Final = re.compile(r"\s*(?:(?:also|first|[a-z]+ly)\s+){0,3}([a-z]+)\b", re.I)
+
+
+def missed_act(failure: str) -> str:
+    """Read the verb in phrases such as 'is not inspected' or 'fails to inspect'."""
+    missed = _MISSED.search(failure)
+    return stem(missed[1]) if missed else ""
+
+
+def same_act(verb: str, words: set[str], action: str) -> bool:
+    """Require the same verb and object before preferring an exact match.
+
+    An instruction to test the pumps after inspection mentions inspection
+    but does not itself require it. A nearby instruction to inspect some
+    other product is no better.
+    """
+    if verb not in words or len(words) < 2:
+        return False
+    modal = _PROMISE.search(action)
+    head = _ACTS.match(action, modal.end() if modal else 0)
+    if not head:
+        return False
+    act = stem(head[1])
+    # Short verbs such as "cure" and "file" keep their final e when stemmed.
+    if act != verb and not (act.endswith("e") and act + "d" == verb):
+        return False
+    return words - {verb} <= content(action[head.end() :])
 
 
 def missed_report(text: str, start: int, end: int) -> bool:

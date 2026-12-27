@@ -8,19 +8,23 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const script = readFileSync(join(__dirname, "../resume.js"), "utf8");
 
-function page(localStorage) {
+function page(localStorage, revision = "example") {
   const controls = {};
   const $ = id => controls[id] ??= { hidden: true };
-  const view = { $, localStorage, TextDecoder, revision: "example" };
+  const view = { $, localStorage, TextDecoder, revision };
   runInNewContext(script, view);
   return view;
 }
 
-test("one tab cannot silently replace a correction another has already saved", () => {
-  const storage = {
+function memory() {
+  return {
     getItem(key) { return this[key] ?? null; },
     setItem(key, value) { this[key] = value; }
   };
+}
+
+test("one tab cannot silently replace a correction another has already saved", () => {
+  const storage = memory();
   const first = page(storage).browserReview("page");
   const second = page(storage);
   const old = second.browserReview("page");
@@ -31,6 +35,62 @@ test("one tab cannot silently replace a correction another has already saved", (
   assert.match(second.$("warning").textContent, /Another tab/);
   assert.equal(second.$("warning").hidden, false);
   assert.equal(page(storage).browserReview("page").saved.note, "Keep this");
+});
+
+test("an earlier whole-contract key is a read-only fallback for its own edition", () => {
+  const storage = memory();
+  const raw = JSON.stringify({ revision: "original", note: "Original correction" });
+  storage.setItem("contract", raw);
+  const open = version => page(storage, version).browserReview("contract:" + version, "contract");
+  assert.equal(open("original").saved.note, "Original correction");
+  const changed = open("changed");
+  assert.equal(changed.saved, undefined);
+  changed.keep({ revision: "changed", name: "Another reviewer" });
+  assert.equal(open("original").saved.note, "Original correction");
+  open("original").keep({ revision: "original", note: "Updated" });
+  assert.equal(open("changed").saved.name, "Another reviewer");
+  assert.equal(open("original").saved.note, "Updated");
+  open("original").keep({ revision: "original", answers: {} });
+  assert.equal(open("original").saved.note, undefined, "reset must take priority over old data");
+  assert.equal(storage.getItem("contract"), raw);
+});
+
+test("an older tab changing the fallback stops the imported tab from saving", () => {
+  const storage = memory();
+  storage.setItem("legacy", JSON.stringify({ note: "Before revision identifiers" }));
+  const tab = page(storage);
+  const imported = tab.browserReview("current", "legacy");
+  assert.equal(imported.saved.note, "Before revision identifiers");
+  storage.setItem("legacy", JSON.stringify({ note: "Newer correction" }));
+  imported.keep({ note: "Overlapping correction" });
+  assert.match(tab.$("warning").textContent, /Another tab/);
+  assert.equal(storage.getItem("current"), null);
+  assert.equal(JSON.parse(storage.getItem("legacy")).note, "Newer correction");
+});
+
+test("an unreadable earlier key does not prevent saving in a separate edition", () => {
+  const storage = memory();
+  storage.setItem("legacy", "{");
+  const tab = page(storage);
+  const current = tab.browserReview("current", "legacy");
+  assert.equal(current.saved, undefined);
+  assert.equal(tab.$("warning").hidden, false);
+  current.keep({ note: "New correction" });
+  assert.equal(JSON.parse(storage.getItem("current")).note, "New correction");
+  assert.equal(storage.getItem("legacy"), "{");
+});
+
+test("a full browser still keeps the older draft and warns to export", () => {
+  const storage = memory();
+  const raw = JSON.stringify({ revision: "example", note: "Keep me" });
+  storage.setItem("legacy", raw);
+  const tab = page(storage);
+  const current = tab.browserReview("current", "legacy");
+  storage.setItem = () => { throw Error("quota"); };
+  current.keep({ note: "Unsaved edit" });
+  assert.equal(storage.getItem("legacy"), raw);
+  assert.equal(storage.getItem("current"), null);
+  assert.match(tab.$("warning").textContent, /Export your answers/);
 });
 
 test("blocked storage leaves the review usable and warns before closing", () => {

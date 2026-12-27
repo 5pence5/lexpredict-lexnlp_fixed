@@ -98,3 +98,27 @@ def test_seconds_require_a_clock_unit():
 
 def test_overflow_is_not_a_limit():
     assert read_length("9" * 500 + " hours") is None
+
+
+@pytest.mark.parametrize(
+    "amount",
+    [
+        "thirty business days",
+        "half an hour",
+        "six (6) MONTHS",
+        "three weeks",
+        "a couple of years",
+        "six quarters",
+        "two fortnights",
+        "twenty minutes",
+        "45 seconds",
+        "one annum",
+    ],
+)
+def test_a_long_passage_has_the_same_unit_and_exact_position_as_an_anchored_limit(amount):
+    opening = "The Buyer shall supply the original supporting documents to the Seller within "
+    text = opening + amount + " of receipt."
+    result = read_length(text)
+    assert result is not None
+    assert result == read_length(text, at=len(opening))
+    assert text[slice(*result[1])] == amount

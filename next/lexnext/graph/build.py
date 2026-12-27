@@ -31,6 +31,7 @@ from . import (
     requirements,
     service_levels,
     submissions,
+    unmet,
 )
 from .any_breach import (
     MAY_BREACH,
@@ -262,6 +263,10 @@ def _timed_duties(facts: Facts) -> ContractGraph:
     facts.check()
     builder = _Builder(facts, BuildOptions())
     builder.link_duties()
+    # A remittance can be a document or a sum. Only the second case
+    # supports a payment answer. Other timing queries need no amount links.
+    if facts.amounts and "remit" in facts.text.lower():
+        builder.link_amounts()
     return builder.g
 
 
@@ -1133,6 +1138,8 @@ class _Builder:
                 continue
             if self.f.terms:
                 self.link_service_level(duty)
+            if self.link_unmet(duty):
+                continue
             places = self.failures(duty)
             sentence = self.sentence(duty.norm.start)
             if duty.norm.kind == "exemption":
@@ -1192,6 +1199,29 @@ class _Builder:
         for limb, actor, report in parts:
             who = shared if shared and not report and not actor.parties else actor
             yield limb, who, bool(report and report.missed)
+
+    def link_unmet(self, remedy: _Duty) -> bool:
+        """Suggest one earlier promise that could have prevented the stated event."""
+        norm = remedy.norm
+        if (
+            norm.kind not in {"right", "permission"}
+            or norm.exceptions
+            or len(norm.conditions) > 1
+            or len(remedy.who.parties) != 1
+        ):
+            return False
+        event = unmet.read(self.says(norm.range))
+        if not event:
+            return False
+        a, b = event.trigger
+        trigger = norm.start + a, norm.start + b
+        if (norm.conditions and norm.conditions[0] != trigger) or self.refs_in(*trigger):
+            return False
+        if source := event.source(self.f, norm.start, self.parties, remedy.who.parties[0]):
+            duty = next(d for d in self.duties if d.norm.id == source.id)
+            self.breach(duty, remedy, "duty", event.rule, trigger, 0.8, source.range, certain=False)
+        # A shared topic alone cannot turn a report of a fault into a duty to cure it.
+        return True
 
     def defect_claim(self, remedy: _Duty) -> bool:
         """Offer a warranty for review when its maker indemnifies for that defect."""
@@ -1659,7 +1689,8 @@ class _Builder:
             self.fail_by_payment(remedy, place, said, words, targets, at_fault, debts)
             if debts or self.g.into(remedy.norm.id, "on_breach"):
                 return
-        self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+        if not unmet.nonreceipt(said):
+            self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
 
     def fail_previous_list(
         self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
@@ -1883,6 +1914,9 @@ class _Builder:
             owed = [d for d in owed if self.payment(d).debts & debts]
         words = late_payments.sum_words(said, words)
         apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+        qualifier = set()
+        if debts == {"invoice"} and (bill := re.search(r"\binvoices?\b", said, re.I)):
+            qualifier = apart & content(said[: bill.start()])
         any_sum = bool(ANY_SUM.search(said))
         asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
         charge = len(debts) == 1 and bool(
@@ -1902,6 +1936,7 @@ class _Builder:
             plain = (
                 owes
                 and (named or any_sum or (charge and bool(duty.who.parties)))
+                and (not qualifier or bool(qualifier & duty.words))
                 and late
                 and local
             )
@@ -2144,7 +2179,7 @@ class _Builder:
                 back=bool(re.search(r"\b(?:refund|reimburse)", action, re.I)),
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
-                debts=frozenset(late_payments.debts(said, action=action)),
+                debts=frozenset(late_payments.owed(self.text, norm.range, action)),
             )
         return known
 
@@ -2315,6 +2350,13 @@ class _Builder:
             elif self.siblings(duty, remedy):
                 score *= 1.25
             scored.append((score, duty))
+        if len(scored) > 1 and (verb := breach_topics.missed_act(said)):
+            direct = [
+                (score, d)
+                for score, d in scored
+                if breach_topics.same_act(verb, words, self.says(d.norm.action or d.norm.range))
+            ]
+            scored = direct or scored
         scored.sort(key=lambda s: (-s[0], abs(s[1].norm.start - remedy.norm.start)))
         best = scored[0][0] if scored else 0.0
         back = SAME_THING.search(said)

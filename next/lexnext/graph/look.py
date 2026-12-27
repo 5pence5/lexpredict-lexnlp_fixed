@@ -10,9 +10,8 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
-from collections.abc import Set
+from collections.abc import Iterator, Set
 from dataclasses import dataclass, field
-from itertools import pairwise
 from math import log
 from typing import Final
 
@@ -27,25 +26,23 @@ _FEWEST: Final = 5  # words; what is shorter is a heading
 _ENOUGH: Final = 1.5
 _SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
 _NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
-# Start a paragraph break once per run of whitespace. A long, padded
-# line in a PDF need not be rescanned at every possible starting space.
-_ENDS: Final = re.compile(
-    r"(?<=[.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|(?<!\s)[^\S\n]*+\n[^\S\n]*+\n\s*+"
-)
+# Start only at punctuation or a newline. This lets the reader skip
+# uninterrupted text without trying lookbehinds at every character.
+_ENDS: Final = re.compile(r"([.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|\n[^\S\n]*+\n\s*+")
+# These patterns are boolean tests on a lowercased working copy. A single
+# pass over a long sentence saves case-insensitive comparisons at each word.
 _FAILS: Final = re.compile(
     r"\b(?:fail\w*|breach\w*|default\w*|non-?(?:payment|compliance|performance|delivery)|unpaid"
     r"|overdue|in\s+arrears|past\s+due|late(?:r\s+than)?|delay\w*|refus\w+|neglect\w*|violat\w+"
     r"|contraven\w+|not\s+(?:been\s+|be\s+|so\s+)?(?:perform|pa(?:y|id)|compl|deliver|ma[dk]e|cure|remed"
     r"|observ|receiv|provid|return|sign|obtain|agree)\w*)\b"
     r"|\botherwise\b",
-    re.I,
 )
 # If a later "if" is followed by a negative, the first one in the same
 # clause is too. Commit to the first and test its suffix just once.
 _NEGATIVE_CONDITION: Final = re.compile(
     r"(?:\A|[.;])(?>[^.;]*?(\b(?:if|where|unless|should)\b))"
     r"[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)",
-    re.I,
 )
 _ANY_DUTY: Final = re.compile(  # "if the provisions of this Agreement were not performed"
     r"\b(?:this|the)\s+(?:\w+\s+)?(?:agreement|contract|lease|licen[cs]e|deed|note|warrant)\b"
@@ -59,7 +56,6 @@ _REMEDY: Final = re.compile(
     r"|accelerat\w+|service\s+credits?|deduct\w*|set[\s-]off|step\s+in|replacement|re-?perform\w*"
     r"|at\s+(?:its|their|his|her|the\s+\w+'?s?)\s+(?:own\s+)?(?:cost|expense)"
     r"|no\s+longer|cease\w*|void|entitled|deemed)\b",
-    re.I,
 )
 _PROHIBITS: Final = re.compile(
     r"\b(?:not|no|nor|neither|never|cannot|without|prohibit\w*|forbidden|refrain\w*)\b", re.I
@@ -70,7 +66,6 @@ _CAPS: Final = re.compile(
     r"(?>[^.;]*?\b(?:liab(?:le|ility)|damages)\b)[^.;]*\b(?:exceed\w*|limit\w*|cap(?:ped)?|maximum"
     r"|more\s+than|aggregate|total)\b"
     r"|(?>[^.;]*?\b(?:exceed|limit|maximum|aggregate|total)\w*\b)[^.;]*\bliabilit(?:y|ies)\b)",
-    re.I,
 )
 
 
@@ -89,13 +84,37 @@ _THAT_FAILURE: Final = re.compile(
 _SHOWN: Final = 500
 
 
+def _sentences(text: str) -> Iterator[tuple[int, int]]:
+    """Leave punctuation inside its sentence and omit padding before a blank line."""
+    start = 0
+    for mark in _ENDS.finditer(text):
+        end = mark.start()
+        if mark[1]:
+            end += 1
+        else:
+            while end > start and text[end - 1].isspace():
+                end -= 1
+        yield start, end
+        start = mark.end()
+    yield start, len(text)
+
+
+def _fold(text: str) -> str:
+    """Match the ASCII literals accepted by re.I without changing word boundaries."""
+    if not text.isascii():
+        # Python also matches the Kelvin sign, which lower() already handles.
+        text = text.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
+    return text.lower()
+
+
 def glimpse(text: str) -> str:
     """Return a passage on one line. A long one is cut around the failure it speaks of."""
     text = " ".join(text.split())
     if len(text) <= _SHOWN:
         return text
-    fails = _FAILS.search(text)
-    conditional = _NEGATIVE_CONDITION.search(text)
+    folded = _fold(text)
+    fails = _FAILS.search(folded)
+    conditional = _NEGATIVE_CONDITION.search(folded)
     first = fails.start() if fails else len(text)
     if conditional:
         first = min(first, conditional.start(1))
@@ -149,11 +168,10 @@ class Look:
         for doc, text in graph.documents.items():
             if known and doc not in known:
                 continue
-            cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
             mine = [
-                _Place(Span(doc, a, b), text[a:b], words=subject(text[a:b]))
-                for a, b in pairwise(cuts)
-                if len(text[a:b].split()) >= _FEWEST
+                _Place(Span(doc, a, b), line, words=subject(line))
+                for a, b in _sentences(text)
+                if len((line := text[a:b]).split(None, _FEWEST - 1)) >= _FEWEST
             ]
             starts = [p.span.start for p in mine]
             clauses = [n for n in graph.nodes("clause") if n.spans and n.spans[0].doc == doc]
@@ -205,13 +223,16 @@ class Look:
         for place in places:
             if scope and not scope.includes(place.span, place.clause):
                 continue
-            score = self._share(weights, place)
             if caps:
-                score = 1.0 if _CAPS.search(place.text) else 0.0
+                text = _fold(place.text)
+                possible = "liab" in text or "damages" in text
+                score = 1.0 if possible and _CAPS.search(text) else 0.0
             elif not topic and prohibits:
                 score = 1.0 if _PROHIBITS.search(place.text) else 0.0
-            elif score and prohibits and _PROHIBITS.search(place.text):
-                score += 0.3
+            else:
+                score = self._share(weights, place)
+                if score and prohibits and _PROHIBITS.search(place.text):
+                    score += 0.3
             if within and (found := read_length(place.text)) and found[0] == within:
                 score += 0.3
             if score:
@@ -230,8 +251,10 @@ class Look:
     def _find_remedies(graph: ContractGraph) -> list[tuple[_Place, bool, bool, bool]]:
         out = []
         for place in Look(graph).places:
-            fails = bool(_FAILS.search(place.text) or _NEGATIVE_CONDITION.search(place.text))
-            helps = bool(_REMEDY.search(place.text))
+            text = _fold(place.text)
+            negative = "no" in text or "unable" in text or "n't" in text or "n\u2019t" in text
+            fails = bool(_FAILS.search(text) or (negative and _NEGATIVE_CONDITION.search(text)))
+            helps = bool(_REMEDY.search(text))
             if not fails and not helps:
                 continue
             whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
