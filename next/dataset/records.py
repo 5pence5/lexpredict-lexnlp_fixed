@@ -174,7 +174,7 @@ def _shape(layer: str, record: Any, *, draft: bool = False) -> list[str]:
         known |= {"found_by", "checked", "disputed", "mentions", "uses"}
     problems += [f"has an unknown field {field!r}" for field in sorted(record.keys() - known)]
     for field, value in record.items():
-        if value is None and field not in needed | values:
+        if draft and value is None and field not in needed | values:
             continue
         if field in values and not _text(value):
             problems.append(f"{field} must be nonempty text")

@@ -404,3 +404,63 @@ def test_impact_needs_a_valid_baseline_and_continues_the_batch(
     assert "first.final.json: cannot compare against invalid current labels" in report
     assert "sha256 does not match" in report
     assert report.rstrip().endswith("No changes to current records.")
+
+
+@pytest.mark.parametrize("preview", [True, False])
+@pytest.mark.parametrize(
+    ("problem", "message"),
+    [
+        ("text", r"second\.json.*text has changed"),
+        ("contract", r"second\.json.*contract id"),
+        ("empty", r"second\.final\.json.*no records"),
+    ],
+)
+def test_rebuild_cannot_silently_replace_an_edition_or_clear_the_set(
+    contracts: dict[str, dict], preview: bool, problem: str, message: str
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    if problem == "text":
+        # Every named span still resolves, but this is now a prohibition.
+        (store.TEXTS / "second.txt").write_text(TEXT.replace("shall", "shall not"))
+    elif problem == "contract":
+        (store.LABELS / "second.json").write_bytes((store.LABELS / "first.json").read_bytes())
+    else:
+        (store.DRAFTS / "second.final.json").write_text('{"norms": []}')
+    before = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    with pytest.raises(SystemExit, match=message):
+        commands.finish(argparse.Namespace(dry_run=preview))
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == before
+
+
+def test_preview_lists_removals_even_if_the_records_have_no_approvals_or_disputes(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    (store.DRAFTS / "second.final.json").write_text(json.dumps({"parties": DRAFT["parties"]}))
+    assert commands.finish(argparse.Namespace(dry_run=True)) == 0
+    assert "second.json: records to remove (1): n1" in capsys.readouterr().out
+    assert len(store.labels("second")["norms"]) == 1
+
+
+@pytest.mark.parametrize("command", ["review", "quick", "impact"])
+def test_invalid_labels_never_crash_a_review_or_impact_check(
+    contracts: dict[str, dict], command: str, capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    old = store.labels("first")
+    old["norms"][0]["bearers"] = None
+    store.save(old)
+    if command == "impact":
+        args = argparse.Namespace(files=[store.DRAFTS / "first.final.json"], impact=True)
+        assert commands.check_draft(args) == 1
+        assert "bearers" in capsys.readouterr().out
+        return
+    out = store.LABELS.parent / "review.html"
+    out.write_text("previous page")
+    args = argparse.Namespace(
+        id="first", ids=["first"], split="dev", out=out, first=None, disputed=False, random=1, doubtful=1, context=False
+    )
+    with pytest.raises(SystemExit, match="bearers"):
+        (commands.review_page if command == "review" else commands.quick_page)(args)
+    assert out.read_text() == "previous page"

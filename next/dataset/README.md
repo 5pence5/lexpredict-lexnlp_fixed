@@ -45,6 +45,8 @@ Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, d
 
 The preview lists checks that would be lost and warns when a previously reviewed contract has no submissions. Recover missing downloads before rebuilding. A dispute must include its reason in `why`. The rebuild lists historical disputes whose ids are no longer in the final draft. Check for a typo or a deliberately removed record. The original check file stays intact. Restore a lost `passes/<id>.check.json` before removing existing disputes. To record that all disputes have been resolved, retain the check file and set its `disputed` field to `{}`. The AI rebuild cannot replace entirely human labels.
 
+The preview names records that would disappear, including ones nobody has reviewed yet. Check these against the old draft. An empty final pass cannot clear a populated label file. If the contract id or source text has changed, the rebuild stops even when every quote still resolves. Restore the matching text, including its original line endings. For a deliberate new edition, keep the old checkout and its reviews together and label the new edition separately.
+
 The rebuild checks the entire selected batch before the first write. Each file is replaced individually. If a write is interrupted, run the preview again to see which files remain, then rerun the rebuild. `check` reports a missing finished file even when the rest of the selection is complete.
 
 ## How the labels were made

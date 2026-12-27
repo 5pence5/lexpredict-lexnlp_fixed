@@ -165,6 +165,11 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         return
     if old.get("labelled_by") == "human":
         raise ValueError("cannot replace human labels with labels rebuilt from AI drafts")
+    if "id" in old and old["id"] != data["id"]:
+        raise ValueError(f"{path.name}: contract id does not match the file name")
+    if "sha256" in old and old["sha256"] != data["sha256"]:
+        # A changed sentence can reverse a duty even when all the quotes still resolve.
+        raise ValueError(f"{path.name}: contract text has changed. Restore the matching edition before rebuilding.")
 
     def ids(labels: dict, key: str) -> set[str]:
         return {
@@ -175,6 +180,11 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
             if isinstance(row, dict) and isinstance(row.get("id"), str) and key in row
         }
 
+    previous, rebuilt = ids(old, "id"), ids(data, "id")
+    if previous and not rebuilt:
+        raise ValueError(f"{data['id']}.final.json: no records. Restore the completed draft before rebuilding.")
+    if removed := previous - rebuilt:
+        print(f"{path.name}: records to remove ({len(removed)}): {', '.join(sorted(removed))}")
     if old.get("review") and not submitted:
         print(f"{path.name}: no review downloads found for this previously reviewed contract.")
     if reopened := ids(old, "checked") - ids(data, "checked"):
@@ -227,6 +237,8 @@ def _contract(name: str) -> tuple[dict, str]:
     data, text = store.labels(name), store.text(name)
     if data.get("id") != name or data.get("sha256") != records.digest(text):
         raise SystemExit(f"The labels do not match the current text of {name}.")
+    if problems := records.check(data, text):
+        raise SystemExit("\n".join(f"{name}.json: {problem}" for problem in problems))
     return data, text
 
 
