@@ -1204,20 +1204,28 @@ class _Builder:
         """Suggest one earlier promise that could have prevented the stated event."""
         norm = remedy.norm
         if (
-            norm.kind not in {"right", "permission"}
+            norm.kind not in {"right", "permission", "obligation"}
             or norm.exceptions
             or len(norm.conditions) > 1
-            or len(remedy.who.parties) != 1
         ):
             return False
-        event = unmet.read(self.says(norm.range))
+        said = self.says(norm.range)
+        event = unmet.charge(said)
+        if not event and norm.kind in {"right", "permission"}:
+            event = unmet.read(said)
         if not event:
+            return False
+        if event.recipient:
+            holder = self.parties.lookup(event.recipient)
+        else:
+            holder = remedy.who.parties[0] if len(remedy.who.parties) == 1 else None
+        if not holder:
             return False
         a, b = event.trigger
         trigger = norm.start + a, norm.start + b
         if (norm.conditions and norm.conditions[0] != trigger) or self.refs_in(*trigger):
             return False
-        if source := event.source(self.f, norm.start, self.parties, remedy.who.parties[0]):
+        if source := event.source(self.f, norm.start, self.parties, holder):
             duty = next(d for d in self.duties if d.norm.id == source.id)
             self.breach(duty, remedy, "duty", event.rule, trigger, 0.8, source.range, certain=False)
         # A shared topic alone cannot turn a report of a fault into a duty to cure it.

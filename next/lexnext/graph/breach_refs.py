@@ -52,6 +52,15 @@ _NO_LIABILITY: Final = re.compile(
     r"|no\s+liability\s+(?:shall|will|may|can)\s+(?:arise|attach|accrue|be\s+incurred))\b",
     re.I,
 )
+_CHARGE: Final = r"(?:(?:liquidated|delay|agreed)\s+damages|service\s+credits?)"
+_NO_CHARGE: Final = re.compile(
+    rf"\b(?:{_CHARGE}\s+(?:shall|may|will|must|is|are)\s+(?:not|never)\s+"
+    r"(?:be\s+)?(?:payable|due|paid|applied|deducted|claimed|assessed|apply|accrue|exceed)"
+    rf"|no\s+{_CHARGE}\s+(?:shall|may|will|is|are)\s+(?:be\s+)?(?:payable|due|paid|apply|accrue)"
+    r"|(?:shall|will|may|must)\s+(?:not|never)\s+(?:pay|issue|grant|provide|award)\s+"
+    rf"(?:(?:any|the|an?)\s+)?{_CHARGE})\b",
+    re.I,
+)
 _SEPARATE_GRANT: Final = re.compile(
     r"\b(?:shall|must|will|may|can|(?:is|are)\s+entitled\s+to)\s+"
     r"(?:(?:still|also|nevertheless|immediately|promptly|then)\s+){0,2}"
@@ -70,7 +79,7 @@ def denies_remedy(said: str, at: int | None = None) -> bool:
         return False
     if _DENIED_REMEDY.search(said):
         return True
-    denial = _NO_LIABILITY.search(said)
+    denial = _NO_LIABILITY.search(said) or _NO_CHARGE.search(said)
     return bool(
         denial
         and not _SEPARATE_GRANT.search(said, 0, denial.start())

@@ -371,10 +371,9 @@ def _untagged_event(
         return None
     if breach_refs.denies_remedy(facts.text[start:end]):
         return None
-    holders = {p for a, b, p in parties.named_in(start, end) if b <= trigger[0] or a >= trigger[1]}
-    if len(holders) != 1:
+    if not (holder := event.actor(facts.text, place, parties)):
         return None
-    source = event.source(facts, start, parties, holders.pop())
+    source = event.source(facts, start, parties, holder)
     return Named(start, end, trigger, (source.id,), "event", 0.8) if source else None
 
 
@@ -408,7 +407,7 @@ def read_named(
             if claim := standards.read(cue, stop):
                 out.append(Named(start, stop, claim.trigger, claim.duties, "same", 0.9))
             taken.append((0, cue.end() - start))
-        if event := unmet.read(said):
+        if event := unmet.read(said) or unmet.charge(said):
             # Even where receipt is missing, sending the notice might have
             # discharged the duty. Do not retry this as an admitted failure.
             taken.append(event.trigger)
