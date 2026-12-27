@@ -90,3 +90,37 @@ def test_nested_omission_keeps_its_original_span_even_for_an_unknown_document():
     match = signing.omission(text)
     assert match
     assert text[match.start() : match.end()] == "fails to sign"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("sign Annex A and Annex B", True),
+        ("execute Schedule 1 or 2", True),
+        ("sign the agreement and an annex", True),
+        ("sign Annex A and B", True),
+        ("sign Annex A and execute the contract", True),
+        ("fail to sign and return the agreement and the Addendum", True),
+        ("sign Annex A and send a copy to Rill", False),
+        ("sign Annex A and a report", False),
+        ("sign the agreement in Annex B", False),
+        ("under Annex A and Annex B, sign the agreement", False),
+        ("when Rill has signed Annex A, sign Annex B", False),
+    ],
+)
+def test_distinguish_competing_documents_from_qualifications(text, expected):
+    assert signing.several(text) is expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("sign Schedule II", "schedule:ii"),
+        ("sign Schedule III", "schedule:iii"),
+        ("sign Annex 2(b)(i)", "annex:2(b)(i)"),
+        ("execute Annex 2 (B)", "annex:2(b)"),
+        ("sign Schedule 3.1 receipt", None),
+    ],
+)
+def test_keep_the_full_identifier(text, expected):
+    assert signing.direct(text) == expected

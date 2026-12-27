@@ -8,17 +8,23 @@ from typing import Final
 
 # In "sign the contract amendment" the amendment is the object. A new
 # clause or a modifier can follow it, but not a further unrecognised noun.
+_LABEL: Final = (
+    r"(?>(?:[ivxl]{2,8}|[a-z](?:-?[0-9]+)?|[0-9]+(?:\.[0-9]+)*[a-z]?)"
+    r"(?:\s*\([a-z0-9]{1,4}\)){0,3})"
+)
 _DOCUMENT: Final = re.compile(
     r"\s+(?:(?:the|this|that|an?)\s+)?"
     r"(?:(?:agreement|contract)\b|(?:(?:agreement|contract)\s+)?"
     r"(?P<attachment>annex|amendment|addendum|schedule)\b"
     r"(?:\s+(?:(?:no\.?|number)\s+|#\s*)?"
-    r"(?P<id>[a-z](?:-?[0-9]+)?|[0-9]+[a-z]?(?:\.[0-9]+)*))?)"
+    rf"(?P<id>{_LABEL}))?)"
     r"(?=\s*(?:$|[.,;:?!()])|\s+(?:and|or|with|without|on|by|before|after|within|under|in|at|"
     r"for|to|if|unless|when|upon|as|no|immediately|alone|promptly|following|today|now|"
     r"using|electronically)\b)",
     re.I,
 )
+_JOIN: Final = re.compile(r"\s*,?\s*(?:and(?:/or)?|or)\b(?:\s+(?:signs?|executes?))?", re.I)
+_ANOTHER: Final = re.compile(rf"\s+{_LABEL}(?=\s*(?:$|[.,;:?!()]))", re.I)
 _MODAL: Final = r"(?:shall|must|may|can|could|will|should)"
 _UNDONE: Final = (
     r"(?:(?:(?:has|have|had)\s+)?(?:fails?|failed|failure|refuses?|refused)\s+to|"
@@ -49,7 +55,8 @@ def _document(text: str, verb: re.Match[str] | None) -> str | None:
     if not verb or not (item := _DOCUMENT.match(text, verb.end())):
         return None
     name = (item["attachment"] or "contract").lower()
-    return f"{name}:{item['id'].lower()}" if item["id"] else name
+    label = "".join(item["id"].split()).lower() if item["id"] else ""
+    return f"{name}:{label}" if label else name
 
 
 def direct(text: str) -> str | None:
@@ -64,6 +71,17 @@ def direct(text: str) -> str | None:
 def requested(text: str) -> str | None:
     """Recognise an express request or omission, after masking party names."""
     return direct(text) or _document(text, _CONTEXT.search(text))
+
+
+def several(text: str) -> bool:
+    """Detect competing document names after a single signing request."""
+    for verb in _SIGN.finditer(text):
+        item = _DOCUMENT.match(text, verb.end())
+        if not item or not (join := _JOIN.match(text, item.end())):
+            continue
+        if _DOCUMENT.match(text, join.end()) or (item["id"] and _ANOTHER.match(text, join.end())):
+            return True
+    return False
 
 
 def signed_attachment(text: str, pos: int) -> bool:
