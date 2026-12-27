@@ -105,7 +105,7 @@ class Query:
     ambiguous_party: str | None = None
     """A name used for two parties. Do not search all parties in its place."""
     payee: str | None = None
-    """Recipient id for a payment, including one linked to a breach if asking for consequences."""
+    """Recipient id for a payment or, with caps=True, the party to whom liability is limited."""
     payee_on_duty: bool = field(default=False, kw_only=True)
     """Apply the payee filter to the original debt only and keep all its remedies."""
     calendar_problem: str | None = field(default=None, kw_only=True)
@@ -891,7 +891,14 @@ def _eligible(
     if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
         return None
     review: tuple[str, ...] = ()
-    if query.payee and not query._direct_payment and not _pays(graph, duty, query.payee):
+    if query.caps and query.payee:
+        if query.payee == query.party:
+            return None
+        cap = _cap_recipient(graph, duty, query.payee)
+        if cap is None:
+            return None
+        review = cap
+    elif query.payee and not query._direct_payment and not _pays(graph, duty, query.payee):
         if _invoice_remedy(graph, duty, query):
             review = (_CHECK_PAYEE,)
         elif (
@@ -1191,6 +1198,28 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
         if not causes or (relevant and not replaced):
             out[duty.id] = (score, duty, notes, named)
     return list(out.values())
+
+
+def _cap_recipient(graph: ContractGraph, duty: Node, payee: str) -> tuple[str, ...] | None:
+    """Use a payment link or a recipient stated in the same liability clause."""
+    if {edge.target for edge in graph.out(duty.id, "bound")} == {payee}:
+        return None
+    links = graph.out(duty.id, "owed_to")
+    if links and not any(edge.target == payee for edge in links):
+        return None
+    span = duty.spans[0]
+    body = graph.documents[span.doc][span.start : span.end]
+    names = graph._cached(_party_names)
+    target, unclear = cap_questions.recipient(
+        body, names, _names_pattern(names, body), statement=True
+    )
+    if unclear or (target and target != payee):
+        return None
+    if target or links:
+        return ()
+    if cap_questions.GENERAL.search(body):
+        return ("This shared limit does not name a recipient. Check whether it applies.",)
+    return None
 
 
 def _is_cap(graph: ContractGraph, duty: Node) -> bool:
@@ -2747,11 +2776,10 @@ def _read_command(
         breach = True
         rest = rest[: second.start()]
     if _CAP_ASK.search(question) or (payee and _CAP_ASK.search(original)):
-        if not ambiguous:
-            party, ambiguous = _cap_party(original, names, party, asked_by)
-        return Query(
-            party=party, ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff
-        )
+        if ambiguous:
+            return Query(ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff)
+        cap = _read_cap(original, names, party, asked_by)
+        return replace(cap, clause=clause, due_by=cutoff)
     kinds = (
         _MUST
         if (payee and not breach) or ((limit or cutoff) and not _CAN.search(question))
@@ -2811,18 +2839,37 @@ def _read_command(
     )
 
 
-def _cap_party(
+def _read_cap(
     question: str, names: Mapping[str, str | None], actor: str | None, asked_by: str | None
-) -> tuple[str | None, str | None]:
-    """Identify the owner before considering other parties mentioned in the question."""
-    command = _clause_command(question)[1]
-    owner = cap_questions.owner(command, _names_pattern(names, command))
-    if owner:
-        if cap_questions.SHARED.fullmatch(owner):
-            return None, None
+) -> Query:
+    """Read the owner's limit separately from a named recipient of damages."""
+    clause, command = _clause_command(question)
+    # A party mentioned only in a condition need not own or receive the limit.
+    command = re.split(r"\b(?:if|unless|when)\b", command, maxsplit=1, flags=re.I)[0] or command
+    known = _names_pattern(names, command)
+    owner = cap_questions.owner(command, known)
+    payee, unclear = cap_questions.recipient(command, names, known, asked_by=asked_by)
+    if unclear:
+        return Query(caps=True, refusal=_Refusal("Identify a single recipient of the payment."))
+    ambiguous = None
+    if owner and cap_questions.SHARED.fullmatch(owner):
+        party = None
+    elif owner:
         party = asked_by if owner in cap_questions.SPEAKER else names.get(owner)
-        return party, None if party else owner
-    return (actor, None) if actor else _mentioned(question, names)
+        ambiguous = None if party else owner
+    elif actor and actor != payee:
+        party = actor
+    elif payee:
+        mentioned, ambiguous = _party_mentions(command, names)
+        mentioned.discard(payee)
+        if len(mentioned) > 1:
+            return Query(caps=True, refusal=_Refusal("Identify whose liability is limited."))
+        party = next(iter(mentioned), None)
+    else:
+        party, ambiguous = _mentioned(command, names)
+    if party and party == payee:
+        return Query(caps=True, refusal=_Refusal("Identify two different parties to the payment."))
+    return Query(caps=True, party=party, payee=payee, ambiguous_party=ambiguous, clause=clause)
 
 
 def _asks_directly(rest: str) -> bool:
