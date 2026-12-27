@@ -31,8 +31,10 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    recoveries,
     remittances,
     requirements,
+    restoration,
     service_levels,
     submissions,
     unmet,
@@ -507,7 +509,24 @@ class _Builder:
                 for member in self.parties.collective(fact.term).parties:
                     self.link(fact.id, member, "names", "collective", [fact.range])
 
+    def listed_actors(self) -> dict[str, Who]:
+        """Read a shared subject only for complete, non-overlapping sets of leaf clauses."""
+        actors: dict[str, Who] = {}
+        for parent, children in self.children.items():
+            if len(children) < 2 or any(self.children.get(key) for key in children):
+                continue
+            items = sorted((self.clauses[key] for key in children), key=lambda c: c.start)
+            if any(
+                left.end > right.start or self.text[left.end : right.start].strip()
+                for left, right in pairwise(items)
+            ):
+                continue
+            commands = [(c, [d.norm for d in self.by_clause.get(c.id, ())]) for c in items]
+            actors.update(self.parties.command_list(self.clauses[parent], commands))
+        return actors
+
     def bind(self) -> None:
+        listed = self.listed_actors()
         previous: _Duty | None = None
         for duty in self.duties:
             norm = duty.norm
@@ -518,7 +537,7 @@ class _Builder:
                     before.append((sentence[0], norm.bearer[0]))
             if previous and previous.clause == duty.clause:
                 before.append(previous.who)
-            who = self.parties.bearer(norm, before)
+            who = self.parties.bearer(norm, before, listed.get(norm.id, UNKNOWN))
             duty.who = who
             for party in who.parties:
                 self.bound(duty, party, who)
@@ -543,8 +562,7 @@ class _Builder:
         return "".join(said)
 
     def bound(self, duty: _Duty, party: str, who: Who) -> None:
-        place = who.evidence or duty.norm.bearer
-        evidence = [place] if place else []
+        evidence = who.evidence or ((duty.norm.bearer,) if duty.norm.bearer else ())
         attrs = {"any_party": True} if who.generic else {}
         self.link(
             duty.norm.id,
@@ -1335,6 +1353,149 @@ class _Builder:
         self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
         return True
 
+    def link_decisions(self, remedy: _Duty) -> list[Range]:
+        """Keep each reason for refusing or recovering funds with the relevant duty."""
+        if filing := self.link_filing_decision(remedy):
+            return [filing]
+        cases = recoveries.read(
+            self.text, remedy.norm, self.parties, self.sentence(remedy.norm.start)[1]
+        )
+        for case in cases:
+            self.specific_triggers.append(case.trigger)
+            if isinstance(case, recoveries.Access):
+                if case.place:
+                    self.link_denied_access(remedy, case)
+                continue
+            if not case.owner:
+                continue
+            actor = Who((case.owner,), "named", 0.9)
+            matches = []
+            for duty in self.able_to_fail(remedy, case.trigger, actor):
+                if duty.who.parties != actor.parties or duty.who.rule not in {"named", "addressed"}:
+                    continue
+                match = case.requires(self.text, duty.norm, self.parties)
+                if match is not None:
+                    matches.append((duty, match))
+            if len(matches) == 1:
+                duty, certain = matches[0]
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.88,
+                    duty.norm.range,
+                    certain=certain,
+                )
+        return [case.trigger for case in cases]
+
+    def link_denied_access(self, remedy: _Duty, case: recoveries.Access) -> None:
+        """Keep inspection by unspecified authorised staff for review."""
+        eligible = [
+            d
+            for d in self.duties
+            if d.norm.kind == "obligation"
+            and not d.norm.exceptions
+            and d.who.rule in {"named", "addressed"}
+            and len(d.who.parties) == 1
+            and d.who.parties[0] != case.recipient
+        ]
+        if not case.delegated:
+            entries = [d for d in eligible if case.requires(self.text, d.norm, self.parties)]
+            if len(entries) == 1:
+                self.breach(
+                    entries[0],
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.88,
+                    entries[0].norm.range,
+                    certain=case.clear,
+                )
+            return
+        pairs = [
+            (visit, books)
+            for visit, books in pairwise(eligible)
+            if visit.clause == books.clause
+            and visit.who.parties == books.who.parties
+            and case.pair(self.text, visit.norm, books.norm, self.parties)
+        ]
+        if len(pairs) == 1:
+            visit, books = pairs[0]
+            for duty in (visit, books):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "grant_recovery",
+                    case.trigger,
+                    0.78,
+                    visit.norm.range,
+                    books.norm.range,
+                    certain=False,
+                )
+
+    def link_restoration(self, remedy: _Duty) -> bool:
+        """Match a repair to the harm avoided or reconnection to a local disconnection."""
+        if remedy.who.rule != "named" or len(remedy.who.parties) != 1:
+            return False
+        owner = remedy.who.parties[0]
+        case = restoration.read(self.text, remedy.norm, owner, self.parties)
+        if not case:
+            return False
+        matches = []
+        for duty in self.able_to_fail(remedy, case.trigger, remedy.who):
+            if duty.who.parties != (owner,) or duty.who.rule != "named":
+                continue
+            end, start = duty.norm.end, remedy.norm.start
+            adjacent = (
+                duty.clause == remedy.clause
+                and end <= start <= end + 15
+                and not self.text[end:start].strip(" \t\r\n.")
+            )
+            if case.follows(self.text, duty.norm, local=adjacent):
+                matches.append(duty)
+        if len(matches) == 1:
+            duty = matches[0]
+            rule = "caused_damage" if case.item else "reconnection"
+            self.breach(
+                duty,
+                remedy,
+                "duty",
+                rule,
+                case.trigger,
+                0.88,
+                duty.norm.range,
+                certain=case.certain(self.text, duty.norm),
+            )
+        return True
+
+    def link_filing_decision(self, remedy: _Duty) -> Range | None:
+        """Check the sender, recipient and named filing before linking a refusal."""
+        actors = remedy.who.parties
+        holder = actors[0] if len(actors) == 1 and remedy.who.rule == "named" else ""
+        case = submissions.decision(self.text, remedy.norm, holder, self.parties)
+        if not case:
+            return None
+        self.specific_triggers.append(case.fault)
+        if case.sender:
+            sender = Who((case.sender,), "named", 0.9)
+            matches = [
+                d
+                for d in self.able_to_fail(remedy, case.fault, sender)
+                if d.who.parties == sender.parties
+                and d.who.rule == "named"
+                and case.requires(self.text, d.norm, holder, self.parties)
+            ]
+            if len(matches) == 1:
+                duty = matches[0]
+                self.breach(
+                    duty, remedy, "duty", "filing_refusal", case.fault, 0.9, duty.norm.range
+                )
+        return case.fault
+
     def link_invoice_rejection(self, remedy: _Duty) -> bool:
         """Keep a refusal tied to the specified sender, invoice form and supporting document."""
         case = submissions.rejection(self.text, remedy.norm)
@@ -1416,9 +1577,20 @@ class _Builder:
                 or self.link_late_filing(duty)
             ):
                 continue
+            resolved = self.link_decisions(duty)
+            if (
+                resolved
+                and len(duty.norm.conditions) == 1
+                and any(
+                    a < duty.norm.conditions[0][1] and duty.norm.conditions[0][0] < b
+                    for a, b in resolved
+                )
+            ):
+                continue
             if (
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
+                or self.link_restoration(duty)
                 or self.link_service_charge(duty)
             ):
                 continue
@@ -1435,7 +1607,9 @@ class _Builder:
             if places:
                 shared = (sentence, places)
             for limb, at_fault, missed in self.failure_parts(duty, places):
-                if claimed.get(duty.norm.id) == limb:
+                if claimed.get(duty.norm.id) == limb or any(
+                    a < limb[1] and limb[0] < b for a, b in resolved
+                ):
                     continue
                 before = len(self.g.into(duty.norm.id, "on_breach"))
                 self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)

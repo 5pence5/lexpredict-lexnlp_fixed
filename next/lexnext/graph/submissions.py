@@ -77,6 +77,38 @@ _QUALIFIES: Final = re.compile(
     re.I,
 )
 _OUTCOME: Final = re.compile(rf"\b(?:{_LOSS}|non[\s-]?payment|ineligibility)\b", re.I)
+_DECISION: Final = re.compile(
+    r"\s*(?:(?P<allow>grant|approve|accept|process|pay)|reject|refuse|deny|decline)\s+"
+    r"(?:an?|the|any|your|its)\s+(?:[\w-]+\s+){0,2}(?:application|claim|request)\b",
+    re.I,
+)
+_MODAL: Final = re.compile(r"\s*(may|can|will|must|shall)\s+(?:(not)\s+)?", re.I)
+_IF: Final = re.compile(r"\s*,?\s*(?:if|where|when)\s*:?\s*(?:\([\da-z]+\)\s*)?", re.I)
+_MISSED: Final = re.compile(
+    rf"(?P<sender>{_NAME})\s+(?:(?:(?:has|have|had)\s+)?(?:not\s+)?fail(?:s|ed)?\s+to"
+    r"|(?:does|do|did)\s+not)\s+",
+    re.I,
+)
+_SUBMIT: Final = re.compile(
+    rf"\s*(?:submit|provide|send|deliver|file)\s+(?:(?:to\s+)?(?P<to>{_NAME})\s+(?:with\s+)?)??"
+    r"(?:an?|the|its|your)\s+"
+    r"(?P<document>(?:(?!(?:of|to|for|with|and|or|the|an?)\b)[\w-]+\s+){1,4}?"
+    r"(?:plan|form|report|certificate|statement|schedule|declaration|checklist))\b",
+    re.I,
+)
+_SENT_TO: Final = re.compile(
+    rf"\s+(?:to|with)\s+(?P<to>{_NAME})(?=\s*(?:$|[.;,]|\b(?:within|before|by)\b))", re.I
+)
+_DETAIL: Final = re.compile(
+    r"\s*(?:[.;,(]?\s*$|(?:setting\s+out|which|that|showing|detailing|listing|"
+    r"including|containing|specifying|describing|by|within|before)\b)",
+    re.I,
+)
+_LIMIT: Final = re.compile(
+    r"\b(?:unless|except|subject\s+to|provided\s+that|waiv\w*|another|different|separate)\b", re.I
+)
+_TIME: Final = re.compile(r"\b(?:within|before|by)\b.*", re.I | re.S)
+_LATER: Final = re.compile(r";\s*or\s+\([\da-z]+\)\s*$", re.I)
 
 
 def _normalized(value: str) -> str:
@@ -137,6 +169,97 @@ def rejection(text: str, norm: Norm) -> Rejection | None:
         result.span("fault"),
         result.span("invoice"),
         result.span("document") if result["document"] else None,
+    )
+
+
+def _addressed(item: re.Match[str], holder: str, parties: Parties, *, required: bool) -> bool:
+    """Match an explicit recipient on either side of the document title."""
+    recipient, start = item["to"], item.end()
+    if after := _SENT_TO.match(item.string, start, item.endpos):
+        if recipient:
+            return False
+        recipient, start = after["to"], after.end()
+    if not _DETAIL.match(item.string, start, item.endpos):
+        return False
+    return parties.lookup(recipient) == holder if recipient else not required
+
+
+def _deadline(text: str, start: int, end: int) -> str:
+    due = _TIME.search(text, start, end)
+    return _normalized(due[0]).rstrip(",.;") if due else ""
+
+
+@dataclass(frozen=True, slots=True)
+class Decision:
+    """A refusal for a missing document. Keep ambiguous cases out of word matching."""
+
+    fault: Range
+    sender: str | None
+    document: str
+    deadline: str
+
+    def requires(self, text: str, norm: Norm, holder: str, parties: Parties) -> bool:
+        """Check for a duty to send this document to the decision maker."""
+        if norm.kind != "obligation" or not norm.action or norm.exceptions or norm.conditions:
+            return False
+        item = _SUBMIT.match(text, *norm.action)
+        return bool(
+            item
+            and _normalized(item["document"]) == self.document
+            and (not self.deadline or self.deadline == _deadline(text, item.end(), norm.end))
+            and not _LIMIT.search(text, *norm.range)
+            and not _QUALIFIES.search(text, norm.start, norm.action[0])
+            and _addressed(item, holder, parties, required=True)
+        )
+
+
+def decision(text: str, norm: Norm, holder: str, parties: Parties) -> Decision | None:
+    """Read a refusal, including 'will not grant an application where (a) ...'."""
+    if not norm.action or not norm.bearer or not norm.conditions:
+        return None
+    act = _DECISION.match(text, *norm.action)
+    if not act:
+        return None
+    fault = min(norm.conditions)
+    if fault[1] <= norm.bearer[0]:
+        if text[fault[1] : norm.bearer[0]].strip(" \t\n\r,"):
+            return None
+        condition = _IF.match(text, *fault)
+    else:
+        condition = _IF.match(text, norm.action[1], fault[1])
+    if not condition or condition.end() < fault[0]:
+        return None
+    missed = _MISSED.match(text, condition.end(), fault[1])
+    if not missed or not (item := _SUBMIT.match(text, missed.end(), fault[1])):
+        return None
+    modal = _MODAL.fullmatch(text, norm.bearer[1], norm.action[0])
+    sender = parties.lookup(missed["sender"])
+    # An exception expressly attached to a later list item need not
+    # disqualify the first. Leave all other exclusions unresolved.
+    excluded = any(
+        not any(
+            other[0] > fault[1]
+            and 0 <= start - other[1] <= 2
+            and _LATER.search(text, fault[1], other[0])
+            for other in norm.conditions
+        )
+        for start, _ in norm.exceptions
+    )
+    if (
+        not modal
+        or bool(modal[2]) != bool(act["allow"])
+        or bool(modal[2]) != (norm.kind in {"prohibition", "exemption"})
+        or (modal[2] and modal[1].lower() in {"may", "can"})
+        or not holder
+        or sender == holder
+        or excluded
+        or _LIMIT.search(text, norm.start, max(fault[1], norm.end))
+        or not _addressed(item, holder, parties, required=False)
+        or re.search(r"\bnot\s+fail", missed[0], re.I)
+    ):
+        sender = None
+    return Decision(
+        fault, sender, _normalized(item["document"]), _deadline(text, item.end(), fault[1])
     )
 
 

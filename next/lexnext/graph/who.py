@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from typing import Final
 
 from .agencies import AGENCY
-from .facts import Facts, Norm, Party, Range, Term
+from .facts import Clause, Facts, Norm, Party, Range, Term
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -99,8 +99,8 @@ class Who:
     """A role that passes between the parties, such as "receiving party"."""
     alternatives: bool = False
     """The two sides can trade places, as in "neither Alder nor Birch may bind the other"."""
-    evidence: Range | None = None
-    """A holder stated outside the extracted bearer, as in 'it is the duty of Orla'."""
+    evidence: tuple[Range, ...] = ()
+    """Citations when the extracted bearer alone does not identify the holder."""
 
     @property
     def generic(self) -> bool:
@@ -124,6 +124,50 @@ _HOLDER: Final = r"[\w][\w\s.,&'\u2019-]{0,99}?"
 _GENITIVE: Final = r"(?:['\u2019]s|(?<=s)['\u2019])"
 _DUTY: Final = r"(?:(?:sole|primary|exclusive)\s+)?(?:duty|responsibility|obligation)"
 _IS: Final = r"(?:is|remains|(?:shall|will)\s+(?:be|remain))"
+_AS_ROLE: Final = re.compile(
+    rf"\b(?:(?P<duty>it\s+{_IS}\s+your\s+{_DUTY})|you,?)\s+as\s+"
+    r"(?P<label>(?:the|an?)\s+(?:original\s+)?)",
+    re.I,
+)
+_READER_DEFINITION: Final = re.compile(
+    r"""["'\u2018“]you(?:rs?)?["'\u2019”]|\byou\s+(?:means|refers\s+to)\b""", re.I
+)
+_ADDRESS_START: Final = re.compile(
+    r"(?:\A|(?<=[.!?;])|(?<=\n\n))\s*"
+    r"(?:(?:additionally|furthermore|in\s+particular|on\s+request|however),\s+)?\Z",
+    re.I,
+)
+_DIRECT_DUTY: Final = re.compile(
+    r"\s+(?:must|shall|will|cannot|may\s+not|are\s+(?:required|obliged|expected)\s+to)\b",
+    re.I,
+)
+_ACTIVE_SUBJECT: Final = re.compile(
+    r"(?:\A|\r?\n[ \t]*\r?\n)\s*"
+    r"(?:(?:\((?:\d+|[a-z]|[ivx]{1,5})\)|\d+[.)]|\d+(?:\.\d+)+[.)]?)\s+)?"
+    r"(?P<name>\S(?:[^\r\n]{0,148}\S)?)\s+"
+    r"(?:(?:must|shall|will)(?:\s+not)?|cannot|may\s+not)\s+\Z",
+    re.I,
+)
+_PASSIVE_OPEN: Final = re.compile(r"(?:\w+\s+){0,3}(?:be|been|become|get)\b", re.I)
+_COMMANDS: Final = re.compile(
+    r"\s*(?P<number>\d+(?:\.\d+)*)[.)]?\s+(?P<holder>\w[\w ,.&'\u2019-]{0,99}?)(?<!\s)\s+"
+    r"(?:(?:shall|must|will)\s++(?P<earlier>[^.:;!?()]{1,320}?)(?<!\s)\s+and\s+"
+    r"(?:(?:also|in\s+particular|without\s+limitation)\s+){0,2})?"
+    r"(?P<modal>shall|must|will)"
+    r"(?:\s+\(and\s+(?:shall|must|will)\s+(?:procure|ensure)\s+that\s+"
+    r"(?:its|their)\s++[^.:;!?()]{1,96}(?<!\s)\s+(?:shall|must|will)\))?"
+    r"(?:\s+at\s+(?:its|their)\s+own\s+(?:cost|expense))?\s*:\s*(?:[-\u2013\u2014]\s*)?",
+    re.I,
+)
+_OTHER_CLAUSE: Final = re.compile(
+    r"\b(?:shall|must|will|may|cannot|if|unless|whether|when|where|that|which|who|"
+    r"ensure|require|procure|instruct)\b",
+    re.I,
+)
+_INSTRUCTION: Final = re.compile(
+    r"(?!(?:the|a|an|not|its|their|if|unless|where)\b)[a-z-]{2,32}\s++"
+    r"(?!(?:shall|must|may|will|cannot)\b)"
+)
 _DUTY_OF: Final = re.compile(
     rf"\bit\s+{_IS}\s+(?:(?P<owner>{_HOLDER}){_GENITIVE}\s+{_DUTY}"
     rf"|(?:the\s+)?{_DUTY}\s+of\s+(?P<holder>{_HOLDER}))\s+to\s+"
@@ -424,6 +468,17 @@ def _attached_names(
     return owners, uses
 
 
+def _direct_statement(text: str, start: int) -> bool:
+    """Exclude quotations and reports of what someone else said."""
+    lead = text[max(0, start - 256) : start].rsplit("\n", 1)[-1].rstrip()
+    return not (
+        lead.count('"') % 2
+        or lead.rfind("“") > lead.rfind("”")
+        or lead.endswith((":", "'", "\u2018"))
+        or re.search(r"\b(?:how|whether|why|that|says?|said|states?|wrote)$", lead, re.I)
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class _Speakers:
     after: int
@@ -438,13 +493,7 @@ class _Speakers:
             self.counted,
         ):
             return False
-        lead = text[max(0, start - 256) : start].rsplit("\n", 1)[-1].rstrip()
-        return not (
-            lead.count('"') % 2
-            or lead.rfind("“") > lead.rfind("”")
-            or lead.endswith((":", "'", "\u2018"))
-            or re.search(r"\b(?:how|whether|why|that|says?|said|states?|wrote)$", lead, re.I)
-        )
+        return _direct_statement(text, start)
 
 
 def _speakers(facts: Facts, names: dict[str, set[str]]) -> _Speakers | None:
@@ -491,6 +540,89 @@ def _speakers(facts: Facts, names: dict[str, set[str]]) -> _Speakers | None:
         return None
     counted = f"the {mark[1]} {mark[2]}".casefold()
     return _Speakers(pos, counted, Who(ids, "collective", 0.85))
+
+
+@dataclass(frozen=True, slots=True)
+class _Addressee:
+    start: int
+    end: int
+    party: str
+    declaration: Range
+    reference: Range
+
+    def duty(self, text: str, norm: Norm) -> Who:
+        """Only direct instructions to the reader, never an alias throughout the graph."""
+        if norm.kind not in ("obligation", "prohibition") or not norm.bearer:
+            return UNKNOWN
+        a, b = norm.bearer
+        # "It" in the declaration is a placeholder, even after a named duty.
+        if (
+            norm.kind == "obligation"
+            and norm.action
+            and a == self.declaration[0]
+            and text[a:b].casefold() == "it"
+            and re.fullmatch(r"\s+to\s+", text[self.declaration[1] : norm.action[0]], re.I)
+        ):
+            return Who((self.party,), "responsibility", 0.9, evidence=(self.declaration,))
+        if (
+            self.start <= a < b <= self.end
+            and re.fullmatch(r"(?:however,?\s+)?you", text[a:b], re.I)
+            and _ADDRESS_START.search(text, max(0, a - 80), a)
+            and _direct_statement(text, a)
+            and _DIRECT_DUTY.match(text, b, self.end)
+        ):
+            evidence = (norm.bearer, self.declaration, self.reference)
+            return Who((self.party,), "addressed", 0.85, evidence=evidence)
+        return UNKNOWN
+
+
+def _addressee(
+    facts: Facts, names: dict[str, set[str]], signers: tuple[str, ...]
+) -> _Addressee | None:
+    """Require both 'your duty as the X' and a separate 'you as the X'."""
+    pronouns = {"you", "your", "yours"}
+    text = facts.text
+    if not signers or pronouns.intersection(names) or not _AS_ROLE.search(text):
+        return None
+    if _READER_DEFINITION.search(text) or any(
+        _bare(t.term).casefold() in pronouns for t in facts.terms
+    ):
+        return None
+    end = min((c.start for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)), default=len(text))
+    mentions: dict[int, list[tuple[int, Party]]] = {}
+    for party in facts.parties:
+        for a, b in party.mentions:
+            if _bare(text[a:b]).casefold() in pronouns:
+                return None
+            mentions.setdefault(a, []).append((b, party))
+    holders: set[tuple[str, int, str]] = set()
+    declaration = reference = None
+    for mark in _AS_ROLE.finditer(text, 0, end):
+        hits = mentions.get(mark.end(), [])
+        if len(hits) != 1 or not _direct_statement(text, mark.start()):
+            return None
+        b, party = hits[0]
+        key = _bare(text[mark.end() : b]).casefold()
+        if not party.end <= mark.start() < b <= end:
+            return None
+        if party.id not in signers or key in _GENERIC or names.get(key) != {party.id}:
+            return None
+        if mark["duty"]:
+            if not _ADDRESS_START.search(text, max(0, mark.start() - 80), mark.start()):
+                return None
+            if not re.match(r"\s+to\b", text[b : b + 12], re.I):
+                return None
+            declaration = mark.start(), b
+        else:
+            if text[b : b + 1] not in (".", ";", ","):
+                return None
+            reference = mark.start(), b
+        label = " ".join(text[mark.start("label") : b].split()).casefold()
+        holders.add((party.id, party.end, label))
+    if len(holders) != 1 or not declaration or not reference:
+        return None
+    owner, start, _ = holders.pop()
+    return _Addressee(start, end, owner, declaration, reference)
 
 
 def _listed_group(
@@ -770,6 +902,41 @@ def _names_for(entries: tuple[Party, ...], text: str) -> tuple[dict[str, set[str
     return names, as_given
 
 
+def _group_pattern(groups: dict[str, tuple[str, ...]]) -> re.Pattern[str] | None:
+    labels = "|".join(map(re.escape, sorted(groups, key=len, reverse=True))).replace(r"\ ", r"\s+")
+    if not labels:
+        return None
+    return re.compile(
+        r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
+        rf"({labels})(?!\w|['\u2019])",
+        re.I,
+    )
+
+
+def _instructions(text: str, clause: Clause, norms: list[Norm], lead: Range) -> list[str]:
+    """Require an action at the item label and only coordinated actions after that."""
+    commands: list[str] = []
+    pos = clause.start
+    for norm in sorted(norms, key=lambda n: n.action or n.range):
+        if norm.kind != "obligation" or not norm.action:
+            return []
+        if norm.bearer and not lead[0] <= norm.bearer[0] < norm.bearer[1] <= lead[1]:
+            return []
+        a, b = norm.action
+        if not pos <= a < b <= clause.end or not _INSTRUCTION.match(text, a, b):
+            return []
+        if _PASSIVE_OPEN.match(text, a, b):
+            return []
+        if commands:
+            if not re.fullmatch(r",?\s+and\s+", text[pos:a], re.I):
+                return []
+        elif text[pos:a].strip().rstrip(".") != clause.label.rstrip("."):
+            return []
+        commands.append(norm.id)
+        pos = b
+    return commands
+
+
 class Parties:
     """Finds the parties named, or meant, in any range of one document."""
 
@@ -789,19 +956,9 @@ class Parties:
         self._groups = _collectives(contract, roles)
         self._signers = _agreement_parties(contract, roles, self._groups) or _Signatories(self.ids)
         self._speakers = _speakers(contract, roles)
-        labels = "|".join(map(re.escape, sorted(self._groups, key=len, reverse=True))).replace(
-            r"\ ", r"\s+"
-        )
+        self._addressee = _addressee(facts, names, self._signers.members)
         self._reserved = _reserved_names(facts, self._groups)
-        self._group = (
-            re.compile(
-                r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
-                rf"({labels})(?!\w|['\u2019])",
-                re.I,
-            )
-            if labels
-            else None
-        )
+        self._group = _group_pattern(self._groups)
         self._local_names, found = _attached_names(contract, names)
         for party in facts.parties:
             for mention in party.mentions:
@@ -1081,6 +1238,71 @@ class Parties:
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
+    def _confirmed_name(self, name: str, where: Range) -> str | None:
+        """Require one complete party name and one matching mention."""
+        key = _bare(name).casefold()
+        if key in _GENERIC or not (party := self._names.get(key)):
+            return None
+        return party if [ids for _, _, ids in self._inside(*where)] == [(party,)] else None
+
+    def command_list(
+        self, parent: Clause, items: list[tuple[Clause, list[Norm]]]
+    ) -> dict[str, Who]:
+        """Carry a named actor across an explicit 'X shall: 1.1 inspect ... 1.2 supply ...'."""
+        if len(items) < 2:
+            return {}
+        start, end = parent.start, items[0][0].start
+        if not 0 < end - start <= 600 or items[-1][0].end > parent.end:
+            return {}
+        match = _COMMANDS.fullmatch(self._text, start, end)
+        if not match or match["number"] != parent.label:
+            return {}
+        if match["earlier"] and _OTHER_CLAUSE.search(match["earlier"]):
+            return {}
+        if not (party := self._confirmed_name(match["holder"], match.span("holder"))):
+            return {}
+        actor = Who(
+            (party,), "numbered_list", 0.85, evidence=(match.span("holder"), match.span("modal"))
+        )
+        found: dict[str, Who] = {}
+        for number, (clause, norms) in enumerate(items, 1):
+            if clause.heading or clause.label != f"{parent.label}.{number}":
+                return {}
+            commands = _instructions(self._text, clause, norms, (start, end))
+            if not commands:
+                return {}  # A new subject or a gap breaks the chain.
+            found.update(dict.fromkeys(commands, actor))
+        return found
+
+    def _active_subject(self, norm: Norm) -> Who:
+        """Recover an omitted subject only from a complete, active 'X shall act'."""
+        if not norm.action or norm.kind not in ("obligation", "prohibition"):
+            return UNKNOWN
+        end = norm.action[0]
+        if end <= norm.start or _PASSIVE_OPEN.match(self._text, *norm.action):
+            return UNKNOWN
+        # A tagged condition can precede the subject, as can a separate heading.
+        start = max(
+            (b for a, b in (*norm.conditions, *norm.exceptions) if norm.start == a < b < end),
+            default=norm.start,
+        )
+        if start > norm.start:
+            if self._text[start] == ",":
+                start += 1
+            elif self._text[start - 1] != ",":
+                return UNKNOWN
+        if end - start > 400:
+            return UNKNOWN
+        match = _ACTIVE_SUBJECT.search(self._text[start:end])
+        if not match:
+            return UNKNOWN
+        name = match["name"]
+        form = re.fullmatch(r"\((?:insert\s+)?(.+\s+name)\)", name, re.I)
+        holder = start + match.start("name"), start + match.end("name")
+        if not (party := self._confirmed_name(form[1] if form else name, holder)):
+            return UNKNOWN
+        return Who((party,), "active_subject", 0.9, evidence=(holder,))
+
     def _responsible(self, norm: Norm) -> Who:
         """Read an explicit assignment of responsibility immediately before the action."""
         if norm.kind != "obligation" or not norm.action:
@@ -1098,9 +1320,9 @@ class Parties:
         # Require the whole name. The Supplier's manager is a different person.
         if _bare(name).casefold() in _GENERIC or not (party := self.lookup(name)):
             return _AMBIGUOUS  # The introductory "it" cannot refer to the previous actor.
-        return Who((party,), "responsibility", 0.9, evidence=match.span(group))
+        return Who((party,), "responsibility", 0.9, evidence=(match.span(group),))
 
-    def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
+    def bearer(self, norm: Norm, before: Sequence[Range | Who], listed: Who = UNKNOWN) -> Who:
         """Prefer the doer of a forbidden act over the person protected from it."""
         if norm.kind == "prohibition" and norm.bearer:
             tail = norm.bearer[1], (norm.action or norm.range)[1]
@@ -1108,7 +1330,13 @@ class Parties:
             if protected and (not norm.action or norm.action[0] <= protected.start("act")):
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
+        if who is UNKNOWN and listed.parties:
+            return listed
         if who.rule in ("unknown", "pronoun"):
+            if not norm.bearer and (subject := self._active_subject(norm)).parties:
+                return subject
+            if self._addressee and (reader := self._addressee.duty(self._text, norm)).parties:
+                return reader
             assigned = self._responsible(norm)
             if assigned is not UNKNOWN:
                 return assigned
@@ -1122,7 +1350,7 @@ class Parties:
             if who.parties:
                 rule = who.rule if who.generic else "pronoun"
                 return replace(
-                    who, rule=rule, confidence=round(who.confidence * 0.85, 3), evidence=None
+                    who, rule=rule, confidence=round(who.confidence * 0.85, 3), evidence=()
                 )
         return UNKNOWN
 

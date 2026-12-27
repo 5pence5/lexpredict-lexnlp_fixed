@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """A right to charge a fee and a right to receive one are different actions."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 import pytest
 
@@ -71,9 +71,10 @@ def test_a_sender_must_transfer_the_item_to_the_requested_recipient(
     assert match.quote.clause == pick.clause == clause
     assert match.who
     assert match.notes
-    # A structured query for one actor stays on that actor. The extra
-    # search for a sender on the other side is specific to plain questions.
-    assert not find(graph, answer.query)
+    assert find(graph, answer.query) == answer
+    # Without the plain question's receipt context, the structured
+    # search still requires the requested actor to be the bearer.
+    assert not find(graph, replace(answer.query, receipt=None))
 
 
 @pytest.mark.parametrize(
