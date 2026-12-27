@@ -24,6 +24,7 @@ from typing import Any, Final, Literal
 
 from . import (
     breach_refs,
+    cap_questions,
     duty_terms,
     failure_questions,
     indemnities,
@@ -2163,7 +2164,8 @@ _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)"
 _ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default cannot"))
 _FAIL: Final = frozenset(content("fail fails failed"))
 _ROLE_ASKED: Final = re.compile(
-    rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
+    rf"\b{_HELPS}\s+(?:the|an?)\s+(?!upper\s+limits?\b)"
+    r"((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
     r"(?!be\b|have\b|been\b|of\b)[a-z]",
     re.I,
 )
@@ -2713,13 +2715,13 @@ def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | N
 
 
 def _read_command(
-    question: str,
+    original: str,
     condition: str,
     names: Mapping[str, str | None],
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    roles = _question_parties(question, names, asked_by)
+    roles = _question_parties(original, names, asked_by)
     if roles.problem:
         return Query(refusal=_Refusal(roles.problem))
     party, payee, ambiguous, question = roles.party, roles.payee, roles.ambiguous, roles.rest
@@ -2744,9 +2746,9 @@ def _read_command(
     if second and _MUST_ASK.search(rest[: second.start()]):
         breach = True
         rest = rest[: second.start()]
-    if _CAP_ASK.search(question):
-        if not party and not ambiguous:
-            party, ambiguous = _mentioned(question, names)
+    if _CAP_ASK.search(question) or (payee and _CAP_ASK.search(original)):
+        if not ambiguous:
+            party, ambiguous = _cap_party(original, names, party, asked_by)
         return Query(
             party=party, ambiguous_party=ambiguous, clause=clause, caps=True, due_by=cutoff
         )
@@ -2807,6 +2809,20 @@ def _read_command(
         clause=clause,
         consequences=breach,
     )
+
+
+def _cap_party(
+    question: str, names: Mapping[str, str | None], actor: str | None, asked_by: str | None
+) -> tuple[str | None, str | None]:
+    """Identify the owner before considering other parties mentioned in the question."""
+    command = _clause_command(question)[1]
+    owner = cap_questions.owner(command, _names_pattern(names, command))
+    if owner:
+        if cap_questions.SHARED.fullmatch(owner):
+            return None, None
+        party = asked_by if owner in cap_questions.SPEAKER else names.get(owner)
+        return party, None if party else owner
+    return (actor, None) if actor else _mentioned(question, names)
 
 
 def _asks_directly(rest: str) -> bool:

@@ -167,6 +167,8 @@ WANTS: Final = (
         _pattern(
             r"""\b(?:cap|limit|ceiling|maximum|upper|most|max|worst-case)\w*\b.{0,90}\b(?:liab\w+|damages|owe|pay(?:s|ing)?\s*out
             |(?:have|made|forced|required|ordered)\s+to\s+pay|claim|compensation|on\s+the\s+hook|lose|exposure|responsib\w+|sued|get\s+back)\b
+            |\b(?:cap|(?:upper\s+)?limit|ceiling)\s+on\s+what\b.{0,90}\b(?:pays?|owes?)\b
+            |\bmost\s+(?:[\w.'-]+\s+){1,8}(?:must|shall)\s+pay\b
             |\b(?:liab\w+|damages|exposure|compensation)\b.{0,40}\b(?:cap(?:ped)?|limit\w*|ceiling|maximum|at\s+most)\b"""
         ),
         _pattern(

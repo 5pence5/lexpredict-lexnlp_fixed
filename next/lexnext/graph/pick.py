@@ -33,7 +33,7 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import failure_questions, receipt_questions
+from . import cap_questions, failure_questions, receipt_questions
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope
@@ -175,17 +175,6 @@ _LONG_NAME: Final = re.compile(
     r"([A-Z][\w&.'\u2019-]*(?:,?\s+[A-Z][\w&.'\u2019-]*){0,6},?\s+"
     r"(?i:plc|ltd|llp|llc|inc|corp|limited|incorporated|corporation|group|holdings|foundation))"
     r"\.?\s+(?=[a-z])"
-)
-_CAP_TITLE: Final = r"([\w&.'-]+(?:,? [\w&.'-]+){0,6}?)"
-_CAP_QUALIFIERS: Final = r"(?:(?:total|aggregate|cumulative|overall|maximum|entire)\s+){0,3}"
-_CAP_AFTER: Final = r"(?=$|[?!,.]| (?:to|for|in|under|if|on|when|from|against|arising)\b)"
-_CAP_OWNER: Final = re.compile(
-    rf"\b(?:most|maximum)(?: amount)?(?: that)? (?:the )?{_CAP_TITLE}"
-    r" (?:can|could|will|would|may|might|must|shall|has)\b"
-    rf"|\b(?:liability of|exposure of|owed by|paid by) (?:the )?{_CAP_TITLE}{_CAP_AFTER}"
-    rf"|^(?:the )?{_CAP_TITLE}'s? {_CAP_QUALIFIERS}(?:liability|exposure)\b"
-    rf"|^(?:the )?{_CAP_TITLE} (?:be )?liable\b",
-    re.I,
 )
 _CAP_AMOUNT: Final = re.compile(
     r"[£€$]\s*[\d\[]|\d\s*%|\b(?:fees?|charges?|price|amounts?\s+(?:paid|payable))\b", re.I
@@ -720,7 +709,9 @@ class FactPicker:
                     # A possessive or "liability of" identifies the owner.
                     before = _label(self._text[start : part.start]) + " "
                     names = rf"({_names_pattern(self._cap_names)}|{_EACH.pattern})"
-                    owner = re.search(rf"(?<!\w){names}'s? {_CAP_QUALIFIERS}$", before) or re.match(
+                    owner = re.search(
+                        rf"(?<!\w){names}'s? {cap_questions.QUALIFIERS}$", before
+                    ) or re.match(
                         rf"of (?:the )?{names}(?!\w)", _label(self._text[part.end : fact.start])
                     )
                     if not owner:
@@ -1186,19 +1177,12 @@ def _literal_names(surface: str, fact: Fact) -> tuple[str, ...]:
 
 def _cap_query(text: str, duty: Query, names: dict[str, str | None]) -> Query:
     """Distinguish an explicit owner from the recipient of a potential payment."""
-    plain = re.sub(r"^(?:what(?:'s| is)|how much is) (?:the )?", "", _label(text))
-    plain = re.sub(r"^(?:cap|limit|ceiling) on (?:the )?", "", plain)
-    match = _CAP_OWNER.search(plain)
-    if match and match.lastindex:
-        key = _label(match[match.lastindex])
-        # "For" and commas can be part of a longer registered company name.
-        start = match.start(match.lastindex)
-        known = re.match(rf"{_names_pattern(names)}(?!\w)", plain[start:])
-        if known and len(known[0]) > len(key):
-            key = known[0]
-        if key not in STOP and stem(key) not in _FILLER and not _EACH.fullmatch(key):
-            party = names.get(key)
-            return Query(caps=True, party=party, ambiguous_party=None if party else key)
+    key = cap_questions.owner(_clause_command(text)[1], _names_pattern(names))
+    if key and cap_questions.SHARED.fullmatch(key):
+        return Query(caps=True)
+    if key and key not in STOP and stem(key) not in _FILLER:
+        party = names.get(key)
+        return Query(caps=True, party=party, ambiguous_party=None if party else key)
     if duty.party or duty.ambiguous_party:
         return duty
     party, unclear = _mentioned(text, names)
