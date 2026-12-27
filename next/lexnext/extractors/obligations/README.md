@@ -18,6 +18,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 ## What to expect
 
+- In “Parking is forbidden in the courtyard”, the action is “Parking” and the quote keeps “in the courtyard”. No actor is named. “Parking may be prohibited” expresses a possibility, and “Parking is not expressly permitted” leaves the rule unresolved. Neither is read as a ban.
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions. In “The Tenant is not permitted without consent to (a) sublet the flat or (b) alter the roof”, both prohibitions carry the same consent exception.
 - In “Subject to section 3.1 the Buyer may cancel”, the clause reference qualifies the right. The reader can also separate a short opening such as “Unless otherwise agreed” from the actor without a comma. More complex openings can still be ambiguous.

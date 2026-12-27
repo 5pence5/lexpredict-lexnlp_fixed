@@ -1,5 +1,6 @@
 # Sources
 
+- The activity names and phrases for permission, prohibition and incurring costs in `activities.py` and `triggers.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented sentences and the development split of the linked contracts.
 - **Word lists** in `lexicon.py` and the cue phrases in `phrases.py` and `triggers.py`: written for this project by Claude, 2026-12-23, and extended by reading the `dev` half of the labelled passages below. Not copied from any list or library. MIT, like the code.
 - **Labelled passages** used for tuning and measuring are test data and are not part of the package. See `tests/extractors/obligations/data/SOURCES.md`.
 - **Negation and timing** phrases added on 2026-12-26 were written for this project, using the same MIT licence. They include variants of the negative openings already in `triggers.py`.

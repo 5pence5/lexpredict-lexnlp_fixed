@@ -12,6 +12,7 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import replace
 
+from . import activities
 from . import lexicon as lx
 from .judge import JudgeReader
 from .lists import Action, ListReader, trigger_of
@@ -205,15 +206,26 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         out: list[Draft] = []
         i = a
         while i < b:
-            t = self._trigger(i, b)
-            if t is None:
-                i += 1
-                continue
-            # "If (A) the Company shall declare a dividend, it shall ..."
-            d = None if t.a in stated else self._draft(t, a, b, its, out)
-            if d is None:
-                i += 1
-                continue
+            t: Trigger | None
+            if (
+                self.toks[i].low in activities.AUXILIARIES
+                and i not in stated
+                and (reading := self._activity_rule(i, a, b, out))
+            ):
+                i, d = reading
+                if d is None:
+                    continue
+                t = d.trig
+            else:
+                t = self._trigger(i, b)
+                if t is None:
+                    i += 1
+                    continue
+                # "If (A) the Company shall declare a dividend, it shall ..."
+                d = None if t.a in stated else self._draft(t, a, b, its, out)
+                if d is None:
+                    i += 1
+                    continue
             twin = self._twin(d, b)
             if out and not out[-1].spread and out[-1].end > d.clause:
                 # A list of objects such as "supply: (a) boxes; (b) labels."
@@ -234,6 +246,41 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         if its and len(out) > 1:
             self._end_list_items(its, out)
         return out
+
+    def _activity_rule(
+        self, i: int, a: int, b: int, out: list[Draft]
+    ) -> tuple[int, Draft | None] | None:
+        """Read 'parking is prohibited' without inventing an actor.
+
+        When only the possibility of a ban is mentioned, skip its predicate
+        so that the ordinary passive reader cannot treat it as a duty.
+        """
+        pred = activities.predicate(self.toks, i, b)
+        if pred is None:
+            return None
+        lo = self._left_edge_at(i, a)
+        cut = lo
+        # "Smoking is prohibited, but vaping is permitted." A conjunction
+        # after an exception or condition might still belong to that phrase.
+        if out and out[-1].trig.rule == "activity" and out[-1].trig.a >= lo:
+            join = out[-1].trig.b
+            join += self._low(join) == ","
+            if join < i and self._low(join) in ("and", "but", "whereas", "while", "yet"):
+                lo = join + 1
+                cut = join
+        activity = activities.activity(self.toks, lo, i)
+        if activity is None:
+            return None
+        start, act = activity
+        kind = pred.kind
+        if self._low(start) == "no":
+            kind = "prohibition" if kind == "right" else None
+        if not kind:
+            return pred.end, None
+        trigger = Trigger(i, pred.end, kind, pred.end - 1, "activity", passive=True)
+        subject = Subject(start, i, lo, False)
+        end = self._right_edge(trigger, b, None)
+        return pred.end, Draft(trigger, subject, kind, act, end, [], None, [], 0.8, clause=cut)
 
     def _end_list_items(self, labels: list[Item], drafts: list[Draft]) -> None:
         """End '(b) inspect goods' before 'and the Seller shall pay' in that item."""
@@ -666,6 +713,13 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
     def _norm(
         self, d: Draft, count: int, last: tuple[int, int] | None
     ) -> tuple[list[Norm], tuple[int, int] | None]:
+        if d.trig.rule == "activity":
+            # Keep any location or exception after the rule in the full quote.
+            # Only the activity itself belongs in the action span.
+            d.fronted.extend(phrases(self.toks, d.trig.b, d.end))
+            norm = self._build(d, count, d.kind, d.act, d.act, d.trig.a, None, d.label)
+            end = self._span(d.trig.a, max(d.trig.b, d.end)).end
+            return [replace(norm, span=self._quote(norm.span.start, end))], last
         resolved = None
         if d.bearer and self._low(d.bearer[0]) in ("it", "they", "he", "she", "such"):
             ref = (
