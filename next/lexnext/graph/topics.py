@@ -249,9 +249,32 @@ def wording(text: str) -> str:
     return text
 
 
+# “Contract” and “agreement” are usually filler. After an act of
+# cancellation they distinguish ending the deal from cancelling an order.
+_ENDS_CONTRACT: Final = re.compile(
+    r"\b(?:terminat(?:e[ds]?|ing|ion\s+of)|end(?:s|ed|ing)?|cancel(?:s|l?ed|l?ing|lation\s+of)?)"
+    r"\s+(?:(?:the|this|that|an?|its|our|their|any)\s+)?(?:contract|agreement|deal)\b"
+    r"(?=\s*(?:$|[.,;!?]|(?:at|on|by|for|from|in|as|before|after|when|unless|if|"
+    r"and|or|early|earlier|without|with|upon|immediately|following|once|whenever|"
+    r"must|shall|will|may|is|can)\b))"
+    r"|\b(?:contract|agreement|deal)\s+(?:(?:can|may|must|shall|will|could|is|be|been|"
+    r"being|also|only|not|immediately|automatically)\s+){0,4}(?:terminated|ended|cancell?ed)\b",
+    re.I,
+)
+
+
+def ends_contract(text: str) -> bool:
+    """Look for termination with the contract itself as its object."""
+    return bool(_ENDS_CONTRACT.search(text))
+
+
 def subject(text: str) -> set[str]:
     """Words to index for a question, independent of the graph builder's word list."""
-    return content(wording(text))
+    plain = wording(text)
+    words = content(plain)
+    if ends_contract(plain):
+        words.add("contract")
+    return words
 
 
 def matching_positions(by_word: Mapping[str, list[int]], topic: Set[str]) -> list[int]:
@@ -264,6 +287,12 @@ def matching_positions(by_word: Mapping[str, list[int]], topic: Set[str]) -> lis
     return sorted(found)
 
 
+_END_ACTIONS: Final = frozenset(content("end terminate cancel"))
+_EXIT_TERMS: Final = frozenset(
+    content("early earlier notice warning fault cause reason convenience discretion immediately")
+)
+
+
 def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
     """Require the act and, where given, evidence for what it concerns."""
     action = stem(verb)
@@ -271,6 +300,11 @@ def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
         return False
     # “Store the records” and “store the tools” are distinct permissions.
     other = topic - {action}
+    if action in _END_ACTIONS:
+        if "contract" in topic and "contract" not in words:
+            return False
+        # Notice alone cannot answer “Can Pike cancel an order without notice?”
+        other = other - _EXIT_TERMS or other
     return not other or any(w in words or not words.isdisjoint(RELATED.get(w, ())) for w in other)
 
 
@@ -285,6 +319,7 @@ __all__ = [
     "RELATED",
     "SYNONYMS",
     "content",
+    "ends_contract",
     "matching_positions",
     "mentions_act",
     "subject",

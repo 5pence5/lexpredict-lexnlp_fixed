@@ -51,6 +51,7 @@ from .topics import (
     NEAR,
     RELATED,
     SYNONYMS,
+    ends_contract,
     matching_positions,
     mentions_act,
     subject,
@@ -1982,6 +1983,8 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if ends_contract(plain):
+        words.add("contract")
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
     if not words and re.search(
