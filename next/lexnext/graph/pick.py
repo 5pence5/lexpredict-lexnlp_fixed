@@ -43,6 +43,7 @@ from .query import (
     ALL_KINDS,
     Query,
     _actor,
+    _command_and_condition,
     _eligible,
     _mentioned,
     _names_pattern,
@@ -266,9 +267,9 @@ class FactPicker:
             return ()
         if not ask.terms and self._missing_name(question):
             return ()
-        payments = self._payments(question, ask) if self._names and not ask.terms else None
-        if payments is not None:
-            ranked = payments
+        linked = self._linked(question, ask) if self._names and not ask.terms else None
+        if linked is not None:
+            ranked = linked
         else:
             if (
                 not ask.duty.party
@@ -293,7 +294,7 @@ class FactPicker:
                 break
             s = self._sentences[index]
             span = self._whole(index, any_line=kind == "parties")
-            if payments is None and not ask.wants and not ask.terms:
+            if linked is None and not ask.wants and not ask.terms:
                 span = self._around(index, span)
             if any(p.start < span.end and span.start < p.end for p in out):
                 continue
@@ -386,22 +387,29 @@ class FactPicker:
 
     @cached_property
     def _timeline(self) -> ContractGraph:
-        """Read links once, only for questions about specific deadlines or payments."""
+        """Read links once for deadlines, payments and acts with specific conditions."""
         return _timed_duties(facts_from_result(self._result))
 
-    def _payments(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
-        """Locate a requested payment or a payment to a named recipient.
+    def _linked(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
+        """Use the same actor and event checks for payments and conditional acts.
 
-        An empty list means no payment met the conditions. None leaves the
+        An empty list means no duty met the conditions. None leaves the
         question to ordinary passage ranking, including searches for remedies.
         """
-        if (ask.wants or not seeks_payment(ask.duty.topic)) and not could_name_recipient(question):
+        conditional = (ask.duty.party or ask.duty.action_verb) and _command_and_condition(
+            question, self._names
+        )[1]
+        if (
+            not conditional
+            and (ask.wants or not seeks_payment(ask.duty.topic))
+            and not could_name_recipient(question)
+        ):
             return None
         graph = self._timeline
         query = read_question(graph, question)
         if query.ambiguous_party:
             return []
-        if not (query.payee or seeks_payment(query.topic)) or query.consequences:
+        if not (conditional or query.payee or seeks_payment(query.topic)) or query.consequences:
             return None
         wanted = {m.duty for m in ask_graph(graph, question).matches}
         found = []

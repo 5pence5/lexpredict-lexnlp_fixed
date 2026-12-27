@@ -46,7 +46,7 @@ _FEE_PAYMENT: Final = re.compile(
 _NEGATED: Final = re.compile(
     r"\b(?:not|never|cannot|\w+n['\u2019]t)\s+(?:(?:been|be|ever|have|actually)\s+){0,2}"
     r"(?:fail(?:s|ed|ing)?|miss(?:es|ed)?|default(?:s|ed)?|breach(?:es|ed)?|in\s+(?:default|breach)|"
-    r"late|overdue|unable|not|refus(?:e|es|ed)|forget|forgot)\b"
+    r"late|overdue|unable|uncured|unremedied|not|refus(?:e|es|ed)|forget|forgot)\b"
     r"|\bfail(?:s|ed)?\s+(?:not\s+to|to\s+not)\b",
     re.I,
 )
@@ -56,6 +56,7 @@ _FAILURE: Final = re.compile(
     r"cannot|never|not(?!\s+(?:only|later|more|less|fewer)\b)|\w+n['\u2019]t)\b",
     re.I,
 )
+_UNCURED: Final = re.compile(r"\b(?:(?:remains?|remained)\s+)?(?:uncured|unremedied)\b", re.I)
 _OMISSION: Final = re.compile(
     r"\b(?:refus(?:es?|ed)|forgets?|forgot|neglect(?:s|ed)?|(?:is|are|was|were)\s+unable"
     r"|never\s+manages?|(?:is|are|was|were)\s+late)\s+to\s+",
@@ -92,16 +93,19 @@ def paid_charge(event: str) -> bool:
     return bool(fee and _FEE_PAYMENT.search(event, 0, fee.start()) and not _failed(event))
 
 
+def condition_words(text: str) -> str:
+    """Compare negative conditions such as “remains uncured” and “is not cured”."""
+    return _UNCURED.sub("not cured", _OMISSION.sub("fails to ", text, count=1))
+
+
 def _failed(event: str) -> bool:
     return bool(_OMISSION.search(event) or _FAILURE.search(LATE_CHARGE.sub("fee", event)))
 
 
-def asks_permission(command: str, condition: str, known: str) -> bool:
+def asks_permission(command: str, condition: str) -> bool:
     """Read a positive condition as a request for the first party's permitted actions."""
     if _failed(condition):
         return False
-    if known:
-        command = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I)
     return bool(re.fullmatch(_CAN_DO, command.rstrip(" ,;?."), re.I))
 
 

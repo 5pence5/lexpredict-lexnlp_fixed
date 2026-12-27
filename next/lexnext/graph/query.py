@@ -1788,7 +1788,7 @@ def ask(
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
     if condition:
-        return _conditioned(graph, query, commanded, condition, names, confirm)
+        return _conditioned(graph, query, commanded, condition, names, confirm, asked_by)
     answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
@@ -1842,7 +1842,11 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     if question[: cut.start()].strip():
         command = question[: cut.start()]
         condition = question[cut.start() :]
-    elif main := re.search(r",\s*(?=(?:what|which|who|list|show)\b)", question, re.I):
+    elif main := re.search(
+        r",\s*(?=(?:what|which|who|list|show|can|may|could|must|shall|do|does|is|are|am)\b)",
+        question,
+        re.I,
+    ):
         command = question[main.end() :]
         condition = question[: main.start()]
     else:
@@ -1851,11 +1855,15 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         r"\band\s+(?:what|who|which|how)\b", command, re.I
     ):
         return question, ""
+    # A request for a specific right is about the named holder, even
+    # when a different party's failure would trigger that right.
+    masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
     if (
-        _REQUIRED.search(command)
-        or _NOT_REQUIRED.search(command)
-        or _NOT_DO.search(command)
-        or failure_questions.asks_permission(command, condition, known)
+        _REQUIRED.search(masked)
+        or _NOT_REQUIRED.search(masked)
+        or _NOT_DO.search(masked)
+        or _DIRECT_ACT.match(masked)
+        or failure_questions.asks_permission(masked, condition)
         or (
             _LIST.match(command)
             and re.search(rf"\b(?:{_LIST_NOUN}|allowed|permitted|entitled|exempt)\b", command, re.I)
@@ -1892,9 +1900,13 @@ def _conditioned(
     condition: str,
     names: Mapping[str, str | None],
     confirm: Confirm | None,
+    asked_by: str | None,
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
     actor, _ = _event_actor(condition, names)
+    if not actor and asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
+        actor = asked_by
+    condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
     words = _event_words(condition, names)
     limit, strict, _ = _time_limit(condition)
@@ -1912,6 +1924,9 @@ def _conditioned(
             text = graph.quote(part.spans[0])
             if actor and _event_actor(text, names)[0] != actor:
                 continue
+            if failure_questions.problem(text):
+                continue
+            text = failure_questions.condition_words(text)
             if bool(_NOT_DONE.search(text)) != negative:
                 continue
             if limit:
@@ -2072,8 +2087,8 @@ def _read_command(
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
     verb = None
     if (
-        party
-        and not (payee or breach or condition)
+        (party or condition)
+        and not (payee or breach)
         and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
         and (act := _DIRECT_ACT.match(wording(rest)))
     ):
