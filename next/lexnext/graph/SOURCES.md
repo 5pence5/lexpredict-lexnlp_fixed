@@ -12,6 +12,8 @@ The service names, wording for included and chargeable items, and customer check
 
 The references to restrictions, exceptions and dated price changes in `restrictions.py` were written for this project on 2026-12-27 under the MIT licence. The checks use original examples and the development split of the graph questions.
 
+The checks in `fit.py` for periods covered by a payment, refunded fees and recurring payments were written here on 2026-12-27 under the MIT licence. We used invented examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for text licences and the CC BY 4.0 labels.
+
 The checks on requests, demands and names of on-demand services in `condition_times.py` and `fit.py` were written for this project on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
 The preliminary checks on adverse events, payments and denials in `one_duty.py` and `breach_refs.py` use this project's MIT expressions. We checked them on 2026-12-27 with original examples and the development split of the [linked contracts](../../dataset/README.md).
