@@ -70,6 +70,8 @@ The expressions for payable invoices and follow-up questions about late payment 
 
 The invoice dispute expressions and checks for a repeated invoice deadline in `billing_questions.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
+The expressions for payment recipients in `payment_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and examples of debt, notices and billing.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
