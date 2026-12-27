@@ -124,10 +124,7 @@ class Query:
     """Verb in an explicit failure, used to separate the breach from its remedy."""
 
     def __setstate__(self, state: list[object]) -> None:
-        """Use defaults for trailing fields missing in older frozen dataclass pickles."""
-        for i, item in enumerate(fields(self)):
-            value = state[i] if i < len(state) else item.default
-            object.__setattr__(self, item.name, value)
+        _restore(self, state)
 
     @property
     def _original_debt(self) -> bool:
@@ -219,6 +216,18 @@ class Match:
 
     Keep the full schedule in amounts, including when no row can be singled out.
     """
+    price_review: Quote | None = field(default=None, kw_only=True)
+    """A fee list that needs reading as a whole before assigning any amount."""
+
+    def __setstate__(self, state: list[object]) -> None:
+        _restore(self, state)
+
+
+def _restore(saved: Query | Match, state: list[object]) -> None:
+    """Use defaults for trailing fields missing in older frozen dataclass pickles."""
+    for i, item in enumerate(fields(saved)):
+        value = state[i] if i < len(state) else item.default
+        object.__setattr__(saved, item.name, value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -1191,7 +1200,9 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
     return citation(graph, graph.clause_of(node_id))
 
 
-_PRICE_GROUPS: Final = frozenset({"price_table", "rate_list", "instalments", "defined_limits"})
+_PRICE_GROUPS: Final = frozenset(
+    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits"}
+)
 
 
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
@@ -1264,7 +1275,10 @@ def _match(
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
+    review = duty.attrs.get("price_review")
     cautions = [_time_caution(graph, duty, edge) for edge in due]
+    if review:
+        cautions.append(str(duty.attrs["price_note"]))
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
     notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
@@ -1305,6 +1319,7 @@ def _match(
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, amounts),
+        price_review=_quote(graph, Span(duty.spans[0].doc, *review), label) if review else None,
         matched_instalments=tuple(_quote(graph, row, label) for row in rows),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),

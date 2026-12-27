@@ -14,7 +14,7 @@ The wording for yes/no questions about obligations, rights and required approval
 
 The expressions in `who.py` for joint declarations, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 
-The patterns for defined percentages and limits in `price_lists.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented examples and the development split of the linked contract dataset.
+The patterns for labelled fees, defined percentages and limits in `price_lists.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented examples and the development split of the linked contract dataset.
 
 The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
 

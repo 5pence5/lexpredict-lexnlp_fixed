@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Keep the labels on an inline list of rates or a payment schedule.
+"""Keep the labels on an inline list of fees, rates or a payment schedule.
 
 The duty may end at the colon, in the first row, or after the entire list.
 Read only the immediately following entries with the same form. Each
@@ -22,6 +22,30 @@ _PAY: Final = re.compile(r"(?:pay|remit|be\s+paid|charge|be\s+charged)\b", re.I)
 _RATES: Final = re.compile(
     r"\bfollowing\s+(?:(?:hourly|daily|weekly|monthly|annual)\s+)?rates?\s*$", re.I
 )
+_PAYEE: Final = r"(?:(?i:the)\s+)?[A-Z][\w'\u2019-]*(?:\s+[A-Z][\w'\u2019-]*){0,2}"
+_FEE_HEADING: Final = re.compile(
+    r"(?i:pay|remit|be\s+paid|charge|be\s+charged)\s+"
+    rf"(?:(?!(?i:the\s+following)\b)(?P<recipient>{_PAYEE})\s+)?"
+    r"(?i:(?:(?:the\s+)?following|these)\s+(?:service\s+)?"
+    r"(?P<fees>fees(?:\s+and\s+charges)?|charges|prices))"
+    rf"(?:\s+(?i:to)\s+(?P<to>{_PAYEE}))?\s*"
+)
+_FEE_SEPARATOR: Final = re.compile(r"(?:[ \t]*(?:[.,;|\n]|\r\n)\s*(?:and\s+)?|\s+and\s+)", re.I)
+_FEE_ROW: Final = re.compile(
+    r"(?:(?:\([a-z\d]{1,4}\)|[a-z\d]{1,2}[.)]|[\u2022-])\s*)?"
+    r"(?P<label>[^\W\d_]+(?:[ '&/\u2019-]+[^\W\d_]+)*)"
+    r"(?:\s*[:\u2013\u2014]|\s+-)\s*",
+    re.I,
+)
+_OTHER_PRICE: Final = re.compile(
+    r"\b(?:or|no|not|optional|additional|extra|waive[ds]?|tax(?:es)?|vat|total|subtotal|net|"
+    r"examples?|sample|estimates?|maximum|minimum|limit|cap|balance|credits?|deductions?|"
+    r"rebates?|discounts?|available|including|interest|penalt(?:y|ies)|late|damages|"
+    r"liability|deposits?|invoices?|costs?|when|upon|until|reduced|discounted|previous|"
+    r"except|any|other|prior|free|deducted|allowances?|grants?|overdue|subject|minus)\b",
+    re.I,
+)
+_PARAGRAPH: Final = re.compile(r"\n[ \t\r]*\n")
 _QUALIFIER: Final = (
     r"if|unless|except|or|whichever|provided\s+that|subject\s+to|only\s+when|"
     r"instead|alternatively|on\s+condition\s+that"
@@ -99,7 +123,7 @@ _NET: Final = re.compile(r"\bnet\b", re.I)
 
 @dataclass(frozen=True, slots=True)
 class PriceList:
-    """A group of figures that need their row labels to be understood."""
+    """A group of figures with their row labels. Empty entries mean review only."""
 
     rule: str
     lead: Range
@@ -196,17 +220,39 @@ def _lead(text: str, norm: Norm, stop: int) -> Range | None:
     if not (verb := _PAY.match(text, start, end)):
         return None
     colon = text.find(":", start, min(end + 3, start + 128, stop))
-    if colon < 0 or _NEW_ACT.search(text, verb.end(), colon):
+    if colon < 0:
         return None
+    if act := _NEW_ACT.search(text, verb.end(), colon):
+        # "Charges" may be a noun in a fee heading.
+        heading = _FEE_HEADING.fullmatch(text, start, colon)
+        if not heading or not heading.start("fees") <= act.start() < heading.end("fees"):
+            return None
     return start, colon
 
 
 def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> PriceList | None:
-    """Keep the printed rates or instalment amounts beside their labels."""
+    """Keep the printed fees, rates or instalment amounts beside their labels."""
     lead = _lead(text, norm, stop)
     if not lead:
         return None
     start, colon = lead
+    if fee := _FEE_HEADING.fullmatch(text, start, colon):
+        if fee["recipient"] and fee["to"]:
+            return None
+        recipient = fee["recipient"] or fee["to"]
+        if recipient and (_NEW_ACT.search(recipient) or _OTHER_PRICE.search(recipient)):
+            return None
+        end = stop
+        if blank := _PARAGRAPH.search(text, colon + 1, min(stop, colon + _LIMIT + 2)):
+            end = blank.start()
+        if end - colon <= _LIMIT:
+            rows = [a for _, _, a in amounts.overlapping(colon + 1, end)]
+            if (
+                rows
+                and 0 < rows[0].start - colon <= 101
+                and _FEE_ROW.fullmatch(text[colon + 1 : rows[0].start].lstrip())
+            ):
+                return _fees(text, start, colon, end, rows)
     stop = min(stop, colon + _LIMIT)
     rows = [a for _, _, a in amounts.overlapping(colon + 1, stop)]
     if len(rows) < 2 or rows[0].start < colon + 1:
@@ -220,6 +266,60 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
     if not schedule:
         return None
     return _instalments(text, norm, colon, schedule, rows, amounts)
+
+
+def _fees(text: str, start: int, colon: int, stop: int, rows: list[Amount]) -> PriceList:
+    """Do not detach a single fee when we cannot read its neighbours safely."""
+    review = PriceList(
+        "fee_review",
+        (start, colon + 1),
+        (start, start + len(text[start:stop].rstrip())),
+        (),
+        "Check the fee list and any qualifications before relying on an individual charge.",
+    )
+    prev = colon + 1
+    entries: list[Amount] = []
+    labels: set[str] = set()
+    for amount in rows:
+        left, right = amount.range
+        if (
+            left < prev
+            or left - prev > 100
+            or right > stop
+            or amount.kind not in ("fixed", "rate")
+            or (amount.kind == "rate") != bool(amount.per)
+            or not amount.currency
+            or (entries and amount.currency != entries[0].currency)
+            or amount.caution
+            or amount.cap is not None
+            or amount.base
+            or not re.fullmatch(r"\d+(?:\.\d+)?", amount.value or "")
+        ):
+            return review
+        gap = text[prev:left]
+        if entries:
+            separator = _FEE_SEPARATOR.match(gap)
+            if not separator:
+                return review
+            gap = gap[separator.end() :]
+        row = _FEE_ROW.fullmatch(gap.lstrip())
+        if not row:
+            return review
+        label = row["label"].casefold()
+        if label in labels or _NEW_ACT.search(label) or _OTHER_PRICE.search(label):
+            return review
+        labels.add(label)
+        entries.append(amount)
+        prev = right
+    if len(entries) < 2 or text[prev:stop].strip() not in ("", ".", ";"):
+        return review
+    return PriceList(
+        "fee_list",
+        (start, colon + 1),
+        (start, prev),
+        tuple(entries),
+        "Read each fee with its label and billing period. The amounts may recur.",
+    )
 
 
 def _rates(text: str, start: int, colon: int, rows: list[Amount]) -> PriceList | None:
