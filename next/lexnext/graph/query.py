@@ -104,7 +104,7 @@ class Query:
     caps: bool = False
     """Only limits on what a party can be made to pay."""
     consequences: bool = False
-    """Also say what applies when each duty is not performed."""
+    """Search by a breach and look for what follows from it. See also show_remedies."""
     minimum_topic: float = 0.4
     """How much of the topic a duty must cover."""
     action_verb: str | None = field(default=None, kw_only=True)
@@ -133,6 +133,8 @@ class Query:
     """Verb in an explicit failure, used to separate the breach from its remedy."""
     receipt: _Receipt | None = field(default=None, kw_only=True, repr=False)
     """Sender and direction checks from read_question. Manual queries stay on the bearer."""
+    show_remedies: bool = field(default=False, kw_only=True)
+    """Include remedies for the obligations and bans found by the ordinary search."""
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
@@ -279,6 +281,11 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     ``confirm`` is asked about each remedy that may follow from a breach of those duties.
     Raises ``ValueError`` if a party id in the query is absent from the graph.
     """
+    if query.show_remedies:
+        # Asking about a failure changes the search. Asking for the remedies
+        # alongside an ordinary answer must keep the original duties and order.
+        answer = find(graph, replace(query, show_remedies=False), confirm=confirm)
+        return _add_remedies(graph, answer, confirm)
     if query.remedy_for is not None:
         _check_party(graph, query.remedy_for)
         if not query.consequences:
@@ -1399,17 +1406,8 @@ def _match(
                     *notes,
                     "Different instalments may meet the two time limits. Check each row.",
                 )
-    remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")] if breach else []
     look = look or Look(graph)
-    if breach:
-        remedies = _with_next_sentence(graph, duty, remedies, look)
-        remedies = _with_named(graph, duty, remedies)
-    if confirm and breach:
-        remedies = _read_by_model(graph, duty, remedies, look, confirm)
-    if breach:
-        remedies = _with_any_breach(graph, duty, remedies)
-    order = {"duty": 0, "clause": 1, "agreement": 2}
-    remedies.sort(key=lambda c: (order.get(c.scope, 3), -c.confidence))
+    remedies = _remedies(graph, duty, look, confirm) if breach else ()
     lost = breach and not any(c.stated and c.scope != "agreement" for c in remedies)
     shown = [c.quote.span for c in remedies]
     places = look.after_failure(duty) if lost else []
@@ -1432,10 +1430,46 @@ def _match(
             _quote(graph, graph.node(e.source).spans[0], citation(graph, graph.node(e.source)))
             for e in first
         ),
-        consequences=tuple(remedies),
+        consequences=remedies,
         confidence=round(min([duty.confidence, *used]), 3),
         notes=notes,
         look_at=tuple(_quote(graph, span, label) for span, label in places),
+    )
+
+
+def _remedies(
+    graph: ContractGraph, duty: Node, look: Look, confirm: Confirm | None
+) -> tuple[Consequence, ...]:
+    """Read duty, clause and agreement remedies in that order."""
+    remedies = [_consequence(graph, e) for e in graph.out(duty.id, "on_breach")]
+    remedies = _with_next_sentence(graph, duty, remedies, look)
+    remedies = _with_named(graph, duty, remedies)
+    if confirm:
+        remedies = _read_by_model(graph, duty, remedies, look, confirm)
+    remedies = _with_any_breach(graph, duty, remedies)
+    order = {"duty": 0, "clause": 1, "agreement": 2}
+    remedies.sort(key=lambda c: (order.get(c.scope, 3), -c.confidence))
+    return tuple(remedies)
+
+
+def _add_remedies(graph: ContractGraph, answer: Answer, confirm: Confirm | None) -> Answer:
+    """Add evidence to the matched actions without broadening the search."""
+    query = replace(answer.query, show_remedies=True)
+    if query.consequences or query.caps or not (answer.matches or answer.unnamed):
+        return replace(answer, query=query)
+    look = Look(graph)
+
+    def include(match: Match) -> Match:
+        if match.kind not in ("obligation", "prohibition"):
+            return match
+        remedies = _remedies(graph, graph.node(match.duty), look, confirm)
+        return replace(match, consequences=remedies)
+
+    return replace(
+        answer,
+        query=query,
+        matches=tuple(map(include, answer.matches)),
+        unnamed=tuple(map(include, answer.unnamed)),
     )
 
 
@@ -2030,15 +2064,18 @@ def ask(
     *,
     asked_by: str | None = None,
     confirm: Confirm | None = None,
+    show_remedies: bool = False,
 ) -> Answer:
     """Answer a plain question. ``asked_by`` is the party id that "we" stands for.
 
+    ``show_remedies`` adds the remedies linked to the resulting obligations and bans.
     ``confirm`` reads each remedy that may follow from a breach. See ``by_asking``.
     """
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
     query, question = _interpret(question, names, asked_by)
-    return _answer_question(graph, query, question, names, confirm)
+    answer = _answer_question(graph, query, question, names, confirm)
+    return _add_remedies(graph, answer, confirm) if show_remedies else answer
 
 
 def _answer_question(
@@ -2430,13 +2467,21 @@ def _and(names: Iterable[str]) -> str:
     return " and ".join(names) or "nobody by name"
 
 
-def read_question(graph: ContractGraph, question: str, *, asked_by: str | None = None) -> Query:
+def read_question(
+    graph: ContractGraph,
+    question: str,
+    *,
+    asked_by: str | None = None,
+    show_remedies: bool = False,
+) -> Query:
     """How ``ask`` understands a question.
 
+    ``show_remedies`` asks ``find`` to add remedies after selecting the requested duties.
     Keep ``Query.receipt`` when replaying a receipt question with ``find``.
     It records the requested sender and whether to check another party's duty.
     """
-    return _read_question(question, graph._cached(_party_names), asked_by)
+    query = _read_question(question, graph._cached(_party_names), asked_by)
+    return replace(query, show_remedies=True) if show_remedies else query
 
 
 def _read_question(question: str, names: Mapping[str, str | None], asked_by: str | None) -> Query:

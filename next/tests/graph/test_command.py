@@ -159,3 +159,31 @@ def test_a_blank_line_finishes_an_interactive_session(monkeypatch):
     monkeypatch.setattr(sys, "stdin", stream)
     assert list(command._questions()) == ["Who must pay the Seller?"]
     assert stream.readline() == "Do not read this line.\n"
+
+
+def test_optional_remedies_keep_the_literal_words_and_the_normal_search(run, tmp_path):
+    path = tmp_path / "delivery.txt"
+    contract = (
+        'Agreement between Orla Limited (the "Buyer") and Pike Limited (the "Supplier").\n\n'
+        "1. The Supplier shall deliver the goods within 30 days.\n"
+        "2. If the Supplier fails to deliver the goods in time, the Supplier shall pay £500.\n"
+    )
+    path.write_text(contract, encoding="utf-8")
+    args = (str(path), "--json", "-q", "What must the Supplier do within 30 days?")
+    plain, _ = run(*args)
+    extra, _ = run(*args, "--show-remedies")
+    answer = json.loads(extra)["answer"]
+    assert answer["query"]["show_remedies"]
+    assert not answer["query"]["consequences"]
+    (match,) = answer["matches"]
+    (original,) = json.loads(plain)["answer"]["matches"]
+    assert dict(match, consequences=[]) == original
+    (remedy,) = match["consequences"]
+    assert remedy["stated"]
+    assert remedy["quote"]["clause"] == "2"
+    assert remedy["amounts"][0]["text"] == "£500"
+    for quote in [remedy["quote"], *remedy["amounts"], *remedy["why"]]:
+        span = quote["span"]
+        assert contract[span["start"] : span["end"]] == quote["text"]
+    _, error = run(str(path), "--show-remedies", "--parties", status=2)
+    assert "--parties" in error

@@ -48,6 +48,11 @@ def _parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--parties", action="store_true", help="List the party IDs and exit")
     mode.add_argument("--as-party", metavar="ID", help="Which party 'we' or 'I' refers to")
+    parser.add_argument(
+        "--show-remedies",
+        action="store_true",
+        help="Include remedies for each matched obligation or prohibition",
+    )
     parser.add_argument("--json", action="store_true", help="Write one JSON object per line")
     return parser
 
@@ -116,7 +121,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
     asked = False
     for question in args.question or (_QUESTIONS if args.demo else _questions()):
         asked = True
-        answer = ask(graph, question, asked_by=args.as_party)
+        answer = ask(graph, question, asked_by=args.as_party, show_remedies=args.show_remedies)
         rendered = "" if args.json else f"\n{plain(question)}\n{to_markdown(answer)}"
         emit(rendered, question=question, answer=answer)
     if not asked and not sys.stdin.isatty():
@@ -127,7 +132,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     """Run a local session. A search with no match still produces a valid answer."""
     parser = _parser()
     args = parser.parse_args(arguments)
-    if args.question and args.parties:
+    if (args.question or args.show_remedies) and args.parties:
         parser.error("Use --parties by itself to look up party IDs.")
     if args.question and any(not q.strip() for q in args.question):
         parser.error("Questions must contain text.")
