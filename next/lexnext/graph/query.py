@@ -23,6 +23,7 @@ from math import isfinite, log
 from typing import Any, Final, Literal
 
 from . import (
+    access_questions,
     breach_refs,
     duty_terms,
     failure_questions,
@@ -454,18 +455,22 @@ def _search(
 
 
 type _FailedAction = (
-    inspection_questions.Request | shipment_questions.Request | marking_questions.Request
+    inspection_questions.Request
+    | shipment_questions.Request
+    | marking_questions.Request
+    | access_questions.Request
 )
 
 
 def _failed_action(query: Query) -> _FailedAction | None:
-    """Restrict a clear omission to the exact act and object that could be missed."""
+    """Restrict a clear failure to the exact act and object in the question."""
     if not (query.consequences and query.failed_verb) or query.action_verb or query.payee:
         return None
     return (
         inspection_questions.requested(query.failed_verb, query.topic)
         or shipment_questions.requested(query.failed_verb, query.topic)
         or marking_questions.requested(query.failed_verb, query.topic)
+        or access_questions.requested(query.failed_verb, query.topic, query.kinds == _MUST_NOT)
     )
 
 
@@ -478,14 +483,13 @@ def _select(
 ) -> list[_Fit]:
     """Rank only the duties that meet the explicit constraints."""
     fits: list[_Fit] = []
-    duties = (
-        index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
-    )
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
     failure = None if act or applies else _failed_action(query)
+    terms = failure.terms if isinstance(failure, access_questions.Request) else query.topic
+    duties = index.candidates(terms) if index and query.minimum_topic > 0 else graph.nodes("duty")
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -539,7 +543,7 @@ def _select(
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
         fits = _near_best(graph, query, index, fits, failure)
-        if query.kinds == _MUST_NOT and not (applies or item or direct_pay):
+        if query.kinds == _MUST_NOT and not (applies or item or direct_pay or failure):
             fits = _bans_beside(graph, fits, query, scope)
     # An explicitly requested command can itself follow an earlier default.
     # A question about missing that command should keep it as the answer.
@@ -2709,6 +2713,8 @@ def _interpret(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
     event_problem = event_problem or marking_questions.problem(plain)
+    if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
+        return _sharing(access, names, asked_by), plain
     if not (condition or cutoff or problem or event_problem) and (
         cut := failure_questions.CUE.search(command)
     ):
@@ -2749,6 +2755,27 @@ def _interpret(
             condition=_Condition(question, trigger_only, asked_by),
         )
     return query, question
+
+
+def _sharing(
+    event: access_questions.Event, names: Mapping[str, str | None], asked_by: str | None
+) -> Query:
+    """Check bans for sharing a login and obligations for failures to share."""
+    actor = event.actor.lower().removeprefix("the ")
+    if actor in {"i", "we"}:
+        party = asked_by
+    elif actor in names:
+        party = names[actor]
+    else:
+        return Query(event_problem="Specify which party shared or withheld the credentials.")
+    return Query(
+        party=party,
+        ambiguous_party=event.actor if actor in names and party is None else None,
+        kinds=ALL_KINDS if event.missed else _MUST_NOT,
+        consequences=True,
+        failed_verb=event.verb,
+        topic=event.topic,
+    )
 
 
 def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
