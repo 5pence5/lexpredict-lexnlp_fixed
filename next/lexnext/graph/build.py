@@ -2297,7 +2297,7 @@ class _Builder:
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
         if not general and (verb := breach_topics.missed_act(self.says(place))):
-            recipient = self.recipients.missed(self.says(place), verb)
+            recipient = self.recipients.missed(self.says(place), verb, place[0])
             operation = breach_topics.invoice_operation(self.says(place))
             targets = dict.fromkeys(
                 d
@@ -2315,7 +2315,9 @@ class _Builder:
                 )
             )
         if not general and (
-            creditor := late_payments.creditor(self.says(place), self.parties, failed=True)
+            creditor := late_payments.creditor(
+                self.says(place), self.recipients, place[0], failed=True
+            )
         ):
             # Exclude only contradictions. An unnamed recipient is not evidence
             # either way. Keep the limit through citation and topic fallbacks.
@@ -3085,7 +3087,7 @@ class _Builder:
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
                 debts=frozenset(late_payments.owed(self.text, norm.range, action)),
-                creditor=late_payments.owed_to(self.text, norm, self.parties),
+                creditor=late_payments.owed_to(norm, self.recipients),
             )
         return known
 
