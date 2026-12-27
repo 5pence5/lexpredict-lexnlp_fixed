@@ -574,6 +574,9 @@ class _Builder:
         attrs: dict[str, object] = {"any_party": True} if who.generic else {}
         if who.role:
             attrs["role"] = who.role
+            if condition := self.parties.role_condition(who.role):
+                attrs["role_condition"] = condition
+                evidence = (*evidence, condition)
         self.link(
             duty.norm.id,
             party,

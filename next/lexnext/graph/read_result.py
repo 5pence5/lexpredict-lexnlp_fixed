@@ -321,6 +321,22 @@ def _role(text: str) -> str:
     return _ARTICLE.sub("", " ".join(text.split()))
 
 
+def _blank_names(entries: list[Found]) -> dict[str, str]:
+    """Give two unlabelled name fields distinct display names in introduction order."""
+    if len(entries) != 2:
+        return {}
+    for item in entries:
+        if (
+            getattr(item.value, "name", "") is not None
+            or getattr(item.value, "aliases", None)
+            or getattr(item.value, "role", None)
+            or not re.fullmatch(r"(?i)\[[^\[\]]*\bname\b[^\[\]]*\]", item.text)
+        ):
+            return {}
+    first, second = sorted(entries, key=lambda i: i.start)
+    return {first.id: "First party", second.id: "Second party"} if first.end <= second.start else {}
+
+
 def _labelled_party(text: str, where: Range, labels: list[str]) -> Party | None:
     """Read the complete introduction, not an earlier name in a long recital."""
     start, end = where
@@ -514,7 +530,9 @@ class _Reader:
 
     def parties(self, *, short_names: bool = True) -> Iterator[Party]:
         pronouns = self.pronouns()
-        for item in self.of("party"):
+        entries = self.of("party")
+        blanks = _blank_names(entries)
+        for item in entries:
             value = item.value
             names = (
                 *getattr(value, "aliases", ()),
@@ -528,7 +546,7 @@ class _Reader:
             ]
             yield Party(
                 **self.common(item),
-                name=str(getattr(value, "name", None) or item.text),
+                name=str(getattr(value, "name", None) or blanks.get(item.id) or item.text),
                 aliases=tuple(dict.fromkeys(n for n in names if n)),
                 mentions=tuple(sorted({*self.ranges(mentions), *pronouns.get(item.id, ())})),
             )
