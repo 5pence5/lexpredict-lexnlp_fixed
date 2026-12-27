@@ -141,6 +141,14 @@ _DIRECT_DUTY: Final = re.compile(
     r"\s+(?:must|shall|will|cannot|may\s+not|are\s+(?:required|obliged|expected)\s+to)\b",
     re.I,
 )
+_ACTIVE_SUBJECT: Final = re.compile(
+    r"(?:\A|\r?\n[ \t]*\r?\n)\s*"
+    r"(?:(?:\((?:\d+|[a-z]|[ivx]{1,5})\)|\d+[.)]|\d+(?:\.\d+)+[.)]?)\s+)?"
+    r"(?P<name>\S(?:[^\r\n]{0,148}\S)?)\s+"
+    r"(?:(?:must|shall|will)(?:\s+not)?|cannot|may\s+not)\s+\Z",
+    re.I,
+)
+_PASSIVE_OPEN: Final = re.compile(r"(?:\w+\s+){0,3}(?:be|been|become|get)\b", re.I)
 _DUTY_OF: Final = re.compile(
     rf"\bit\s+{_IS}\s+(?:(?P<owner>{_HOLDER}){_GENITIVE}\s+{_DUTY}"
     rf"|(?:the\s+)?{_DUTY}\s+of\s+(?P<holder>{_HOLDER}))\s+to\s+"
@@ -1187,6 +1195,38 @@ class Parties:
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
+    def _active_subject(self, norm: Norm) -> Who:
+        """Recover an omitted subject only from a complete, active 'X shall act'."""
+        if not norm.action or norm.kind not in ("obligation", "prohibition"):
+            return UNKNOWN
+        end = norm.action[0]
+        if end <= norm.start or _PASSIVE_OPEN.match(self._text, *norm.action):
+            return UNKNOWN
+        # A tagged condition can precede the subject, as can a separate heading.
+        start = max(
+            (b for a, b in (*norm.conditions, *norm.exceptions) if norm.start == a < b < end),
+            default=norm.start,
+        )
+        if start > norm.start:
+            if self._text[start] == ",":
+                start += 1
+            elif self._text[start - 1] != ",":
+                return UNKNOWN
+        if end - start > 400:
+            return UNKNOWN
+        match = _ACTIVE_SUBJECT.search(self._text[start:end])
+        if not match:
+            return UNKNOWN
+        name = match["name"]
+        form = re.fullmatch(r"\((?:insert\s+)?(.+\s+name)\)", name, re.I)
+        key = _bare(form[1] if form else name).casefold()
+        if key in _GENERIC or not (party := self._names.get(key)):
+            return UNKNOWN
+        holder = start + match.start("name"), start + match.end("name")
+        if [ids for _, _, ids in self._inside(*holder)] != [(party,)]:
+            return UNKNOWN
+        return Who((party,), "active_subject", 0.9, evidence=(holder,))
+
     def _responsible(self, norm: Norm) -> Who:
         """Read an explicit assignment of responsibility immediately before the action."""
         if norm.kind != "obligation" or not norm.action:
@@ -1215,6 +1255,8 @@ class Parties:
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
         if who.rule in ("unknown", "pronoun"):
+            if not norm.bearer and (subject := self._active_subject(norm)).parties:
+                return subject
             if self._addressee and (reader := self._addressee.duty(self._text, norm)).parties:
                 return reader
             assigned = self._responsible(norm)
