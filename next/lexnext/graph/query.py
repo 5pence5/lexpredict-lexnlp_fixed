@@ -1619,11 +1619,13 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_ACTOR: Final = r"(?:the\s+)?(?:it|we|I)"
 _DIRECT_ACT: Final = re.compile(
-    r"^\s*(?:(?:can|may|could)\s+(?:the\s+)?(?:it|we|I)"
-    r"|(?:is|are|am)\s+(?:the\s+)?(?:it|we|I)\s+(?:allowed|permitted|entitled)\s+to)"
-    r"\s+(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
-    r"(?!access\s+to\b)([^\W\d_]+)\b",
+    rf"^\s*(?:(?:can|may|could|must|shall)\s+{_ACTOR}"
+    rf"|(?:do|does)\s+{_ACTOR}\s+(?:have|need)\s+to"
+    rf"|(?:is|are|am)\s+{_ACTOR}\s+(?:allowed|permitted|entitled|required|obliged|obligated)\s+to)"
+    r"\s+(?P<act>(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)(?P<verb>[^\W\d_]+)\b)",
     re.I,
 )
 _MUST_ASK: Final = re.compile(
@@ -2068,16 +2070,20 @@ def _read_command(
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    topic = _topic(rest, names, breach)
     verb = None
     if (
         party
         and not (payee or breach or condition)
         and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
         and (act := _DIRECT_ACT.match(wording(rest)))
-        and stem(act[1]) in topic
     ):
-        verb = act[1].lower()
+        # “Am I required to file?” and “Is Pike permitted to file?” look
+        # for the same act. A ban or exemption can also answer them.
+        rest = act.string[act.start("act") :]
+        verb = act["verb"].lower()
+    topic = _topic(rest, names, breach)
+    if verb and stem(verb) not in topic:
+        verb = None
     return Query(
         party=party,
         payee=payee,
@@ -2116,7 +2122,7 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
     if not words and re.search(
-        r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
+        r"(?:^|\s)(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):
         # "What must I give?" is about an act. "Give me my duties" is a list,
         # and "give to the Buyer" can mean anything the Buyer is to receive.

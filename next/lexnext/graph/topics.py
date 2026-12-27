@@ -346,7 +346,8 @@ _EXIT_TERMS: Final = frozenset(
 def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
     """Require the act and, where given, evidence for what it concerns."""
     action = stem(verb)
-    if action not in words and words.isdisjoint(RELATED.get(action, ())):
+    evidence = words & {action, *RELATED.get(action, ())}
+    if not evidence:
         return False
     # “Store the records” and “store the tools” are distinct permissions.
     other = topic - {action}
@@ -359,6 +360,10 @@ def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
             return False
         # Notice alone cannot answer “Can Pike cancel an order without notice?”
         other = other - _EXIT_TERMS or other
+    # "Review" can paraphrase "audit", but one verb cannot also
+    # supply the missing object in "Can we review the audit?".
+    if len(evidence) == 1:
+        words = words - evidence
     return not other or any(w in words or not words.isdisjoint(RELATED.get(w, ())) for w in other)
 
 
