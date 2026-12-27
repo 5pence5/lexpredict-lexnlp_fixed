@@ -1212,6 +1212,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         k = verb + 1
         while k < min(end, verb + 60):
             t = toks[k]
+            if bearer and bearer.start <= t.start < bearer.end:
+                k += 1  # A word inside the agent's name cannot be a separate recipient.
+                continue
             if t.low == "whether" and toks[verb].low in _QUESTIONS:
                 k = self._question_end(k, min(end, verb + 60))
                 continue

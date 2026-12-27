@@ -7,7 +7,7 @@ from __future__ import annotations
 from . import lexicon as lx
 from .base import TextReader
 from .people import _COMPANY, is_adverb
-from .phrases import cue_at
+from .phrases import EVENTS, cue_at
 from .records import Draft, Subject, Trigger
 from .tokens import after_number, after_reference
 
@@ -104,6 +104,20 @@ class SubjectReader(TextReader):
 
     def _subject(self, t: Trigger, lo: int, prev: Draft | None) -> Subject | None:
         """Read the clause left of the trigger. ``None`` means the clause lays down no rule."""
+        if t.modal == "need":
+            if self._low(lo) in _EMBEDDED and not any(self._comma(i) for i in range(lo, t.a)):
+                return None  # “If ... and no notice need be given, ...”
+            # In “and in such event no notice need be given”, the earlier
+            # subject does not carry over to the exemption.
+            for i in range(max(lo, t.a - 6), t.a):
+                if self._low(i) != "no":
+                    continue
+                j = i - (self._low(i - 1) == ",")
+                clause = i
+                if j >= lo + 3 and (cue := cue_at(self.toks, j - 3, j)) and cue[0] in EVENTS:
+                    clause = j - 3
+                if clause == lo or self._low(clause - 1) in ("and", "but"):
+                    return Subject(i, t.a, clause, False, True)
         if not t.inverted and (actor := self._paragraph_actor(lo, t.a)) is not None:
             return Subject(actor, t.a, actor, True, self._neg(actor))
         lo = self._wrapped_actor(lo, t.a)

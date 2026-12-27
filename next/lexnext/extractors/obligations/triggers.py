@@ -99,6 +99,10 @@ class TriggerReader(TextReader):
             return Trigger(i, i + 1, "obligation", i, "indemnify")
         if low == "need" and self._low(i + 1) == "not":
             return self._done(Trigger(i, i + 2, "exemption", i + 2, "need-not"), b)
+        if low == "need" and self._low(i + 1) == "be" and self._low(i + 2) == "given":
+            # “No prior notice need be given.” The subject supplies the negative.
+            t = Trigger(i, i + 1, "exemption", i + 1, "modal-passive", modal="need")
+            return self._done(t, b)
         if low in ("do", "does") and self._low(i + 1) == "not":
             if self._low(i + 2) in ("accept", "assume"):  # "does not assume any liability for"
                 for j in range(i + 3, min(b, i + 7)):
