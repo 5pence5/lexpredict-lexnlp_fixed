@@ -424,6 +424,7 @@ class FactPicker:
             not (
                 conditional
                 or query.payee
+                or query.action_verb == "pay"
                 or seeks_payment(query.topic)
                 or receipt_questions.item(query.action_verb, query.topic)
             )

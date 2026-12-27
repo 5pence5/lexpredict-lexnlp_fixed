@@ -7,6 +7,7 @@ import re
 from collections.abc import Mapping
 from typing import Final
 
+from . import payment_questions
 from .topics import subject
 from .words import stem
 
@@ -42,7 +43,8 @@ _SEND: Final = re.compile(
     re.I,
 )
 _END: Final = re.compile(
-    r"[.,;:]|\b(?:within|before|after|by|under|when|if|unless|for|about|concerning|"
+    r"[.,;:]|\b(?:issued|submitted|sent|received|approved)(?=\s+by\b)"
+    r"|\b(?:within|before|after|by|under|when|if|unless|for|about|concerning|"
     r"regarding|against|from|on|upon|subject\s+to|in\s+respect\s+of|worth|equal\s+to|and|or|but)\b",
     re.I,
 )
@@ -79,13 +81,73 @@ def holder(text: str, kind: str, wanted: frozenset[str]) -> bool:
     return bool(start and _describes(text[start.end() :], wanted))
 
 
+_PAY: Final = re.compile(
+    _MODAL
+    + r"(?:(?:collect\s+and\s+)?(?:pay|settle|remit)\b|"
+    + rf"{payment_questions.TRANSFER}(?:\s+of\b)?)\s*",
+    re.I,
+)
+_PAY_TERMS: Final = re.compile(
+    r"\s+(?:directly|in\s+(?:full|(?:\d+\s+)?instal{1,2}ments?))\s*(?=to\b|$)", re.I
+)
+_PASSIVE: Final = re.compile(
+    r"^\W*(?P<subject>[\w'\u2019 -]+?)\s+(?:must|shall|may|will)\s+(?:not\s+)?be\s+paid\b",
+    re.I,
+)
+
+
+def active_payment(text: str) -> str:
+    """Restore the payment subject when the named payer follows 'by'."""
+    if passive := _PASSIVE.match(text):
+        tail = re.sub(r"\bby\s*(?=$|[.,;]|to\b)", " ", text[passive.end() :], flags=re.I)
+        return f"pay {passive['subject']} {tail.strip()}"
+    return text
+
+
+def payment(
+    text: str,
+    recipient: str | None,
+    wanted: frozenset[str],
+    names: Mapping[str, str | None],
+    known: str,
+) -> bool:
+    """Require a requested payment itself, excluding a request or receipt for one."""
+    if not (start := _PAY.match(text)):
+        return False
+    rest = _PAY_TERMS.sub(" ", text[start.end() :])
+    # Treat an invoice and a bill as equivalent here. A party can also
+    # be called “Bill”, so leave the original words in the transfer.
+    bills = payment_questions.BILLS
+    items = (
+        (wanted,) if wanted.isdisjoint(bills) else tuple(wanted - bills | {name} for name in bills)
+    )
+    if recipient:
+        return any(_transfer(rest, recipient, obj, names, known) for obj in items)
+    if not wanted:
+        return True
+    for number, part in enumerate(re.split(r"\s+and\s+", rest, flags=re.I)):
+        if number and not (_NOUN.match(part) or (known and re.match(known, part, re.I))):
+            continue
+        obj = re.split(r"\s+to\b", part, maxsplit=1, flags=re.I)[0]
+        if any(_describes(obj, words) for words in items):
+            return True
+    return False
+
+
 def sends(
     text: str, recipient: str, wanted: frozenset[str], names: Mapping[str, str | None], known: str
 ) -> bool:
     """Check 'pay Pike a rebate' and 'pay a rebate to Pike' in the same action."""
     if not known or not (start := _SEND.match(text)):
         return False
-    rest = text[start.end() :]
+    return _transfer(text[start.end() :], recipient, wanted, names, known)
+
+
+def _transfer(
+    rest: str, recipient: str, wanted: frozenset[str], names: Mapping[str, str | None], known: str
+) -> bool:
+    if not known:
+        return False
     # Match whole names before separating “Pike a fee and Tor a rebate”.
     # The word “and” may also be part of the name “Pike and Sons”.
     party = rf"(?:^|\band\s+|(?P<to>\bto\s+))(?:the\s+)?(?P<name>{known})(?!\w|['\u2019]s)"
@@ -95,10 +157,19 @@ def sends(
         if match["to"]:
             parts = re.split(r"\s+and\s+", rest[: match.start()], flags=re.I)
             obj = parts[-1]
-            if len(parts) > 1 and not _NOUN.match(obj):
+            # In “pay a fee for delivery to Pike”, Pike receives a
+            # delivery. A name inside that purpose cannot bind the fee.
+            if (len(parts) > 1 and not _NOUN.match(obj)) or re.search(
+                r"\b(?:to|for|by|after|before|upon|when|if|unless|about|against|from|on)\b",
+                obj,
+                re.I,
+            ):
+                continue
+            tail = rest[match.end() :].lstrip()
+            if tail and not _END.match(tail):
                 continue
         else:
             obj = rest[match.end() :]
-        if _describes(obj, wanted):
+        if not wanted or _describes(obj, wanted):
             return True
     return False

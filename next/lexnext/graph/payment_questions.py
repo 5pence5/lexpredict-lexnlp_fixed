@@ -44,7 +44,8 @@ _PAY: Final = re.compile(
     r"|(?:^\s*|\b(?:be|is|are|been)\s+(?:fully\s+)?)paid\b",
     re.I,
 )
-_TRANSFER: Final = re.compile(_SEND + PAYMENT_END, re.I)
+TRANSFER: Final = _SEND + PAYMENT_END
+_TRANSFER: Final = re.compile(TRANSFER, re.I)
 _MONEY: Final = frozenset(content("pay payment"))
 BILLS: Final = frozenset(content("invoice bill"))
 _PAYMENT_TOPIC: Final = _MONEY | BILLS
@@ -94,6 +95,37 @@ def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> 
     if name in ("Us", "us", "me", "Me", "we", "We", "I") and asked_by:
         return asked_by
     return names.get(word)
+
+
+# A party before an unmarked noun may be a modifier (“pay Pike invoices”).
+# Some objects, e.g. “pay Pike rent”, ordinarily take no article.
+_PAYEE_OBJECT: Final = re.compile(
+    r"\s*(?:$|[?.!$£€]|(?:an?|the|its|my|our|their|each|any|all|some|"
+    r"rent|damages|interest|compensation|royalties|fees?|rebates?|bonuses|commissions?)\b)",
+    re.I,
+)
+
+
+def named_payee(
+    question: str, names: Mapping[str, str | None], known: str, asked_by: str | None
+) -> tuple[str | None, str | None]:
+    """Keep the name in a direct 'pay Pike a fee' or 'pay a fee to Pike' question."""
+    body = re.split(r"\bpay\s+", question, maxsplit=1, flags=re.I)[-1]
+    word = rf"(?<!\w)(?:the\s+)?(?P<name>{known or r'(?!)'}|us|me)(?!\w|['\u2019]s)"
+    parties = list(re.finditer(word, body, re.I))
+    if len(parties) > 1 and re.search(
+        r"\b(?:and|or)\b", body[parties[0].end() : parties[-1].start()], re.I
+    ):
+        return None, " and ".join(p["name"] for p in parties)
+    for match in parties:
+        before, after = body[: match.start()], body[match.end() :]
+        if (not before and _PAYEE_OBJECT.match(after)) or (
+            re.search(r"\bto\s+$", before, re.I) and _AFTER_NAME.match(after)
+        ):
+            name = match["name"]
+            party = _party(name, names, asked_by)
+            return party, name if not party else None
+    return None, None
 
 
 def _joint(tail: str, known: str) -> str | None:

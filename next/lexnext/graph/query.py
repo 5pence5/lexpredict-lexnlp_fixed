@@ -131,6 +131,11 @@ class Query:
             object.__setattr__(self, item.name, value)
 
     @property
+    def _direct_payment(self) -> bool:
+        """Check who pays for which item in a direct question, including bans and permissions."""
+        return self.action_verb == "pay" and not self.consequences
+
+    @property
     def _original_debt(self) -> bool:
         """Return whether nonpayment is the failure being asked about."""
         return bool(self.payee and self.payee_on_duty and self.consequences)
@@ -340,6 +345,7 @@ def _select(
     )
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
+    direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
@@ -350,19 +356,15 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if act and not (money or item) and not _has_action(graph, duty, act, query.topic):
+        if (
+            act
+            and not (money or item or direct_pay)
+            and not _has_action(graph, duty, act, query.topic)
+        ):
             continue
         other_failure = query.consequences and _other_failure(duty, query)
-        if item:
-            if (
-                query.party
-                and not bound
-                and (targets := graph.out(duty.id, "owed_to"))
-                and not any(e.target == query.party for e in targets)
-            ):
-                continue
-            body = _action_text(graph, duty, item)
-            if not receipt_questions.holder(body, str(duty.attrs["kind"]), item):
+        if item or direct_pay:
+            if not _transfer_matches(graph, duty, query, item, bool(bound)):
                 continue
             score = 1.0
         elif index and (
@@ -401,7 +403,7 @@ def _select(
             direct = [f for f in fits if index.mentions(f[1].id, query.topic)]
             if any(f[0] == best for f in direct):
                 fits = direct
-        if query.kinds == _MUST_NOT and not applies:
+        if query.kinds == _MUST_NOT and not (applies or item or direct_pay):
             fits = _bans_beside(graph, fits, query, scope)
     if fits and query.consequences and (query.topic or query._original_debt):
         fits = _causes(graph, fits, query, scope)
@@ -478,12 +480,19 @@ def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[st
 
 
 def _action_text(
-    graph: ContractGraph, duty: Node, requested: frozenset[str], *, payment: bool = False
+    graph: ContractGraph,
+    duty: Node,
+    requested: frozenset[str],
+    *,
+    payment: bool = False,
+    include_subject: bool = False,
 ) -> str:
     """Read one action without its actor, triggers or exceptions."""
     quote = duty.spans[0]
     start, end = duty.attrs.get("action") or (quote.start, quote.end)
     text = graph.documents[quote.doc]
+    if include_subject:
+        start = quote.start
     if payment and quote.start < start:
         # "Invoices shall be paid" can have just "paid" as its action.
         for passive in payment_questions.PASSIVE.finditer(text, quote.start, end):
@@ -526,6 +535,44 @@ def _action_words(
     if payment and not words.isdisjoint(payment_questions.BILLS):
         words.update(payment_questions.BILLS)
     return words
+
+
+def _transfer_matches(
+    graph: ContractGraph,
+    duty: Node,
+    query: Query,
+    receipt: frozenset[str] | None,
+    bound: bool,
+) -> bool:
+    """Keep the item and both parties in the same transfer, in the requested direction."""
+    if receipt:
+        if (
+            query.party
+            and not bound
+            and (targets := graph.out(duty.id, "owed_to"))
+            and not any(e.target == query.party for e in targets)
+        ):
+            return False
+        body = _action_text(graph, duty, receipt)
+        return receipt_questions.holder(body, str(duty.attrs["kind"]), receipt)
+
+    body = _action_text(graph, duty, frozenset())
+    if re.search(r"\bpaid\b", body, re.I):
+        # “Orla shall be paid a rebate” identifies the recipient. Only
+        # “by Pike” can identify a payer here. Include the passive subject.
+        bearer = duty.attrs.get("bearer")
+        quote = duty.spans[0]
+        if bearer and re.search(
+            r"\bby\s+(?:the\s+)?$", graph.documents[quote.doc][quote.start : bearer[0]], re.I
+        ):
+            body = _action_text(graph, duty, frozenset(), include_subject=True)
+            body = receipt_questions.active_payment(body)
+    if not (payment_questions.pays(body) or _remits(graph, duty)):
+        return False
+    names = graph._cached(_party_names)
+    return receipt_questions.payment(
+        body, query.payee, query.topic - {"pay", "payment"}, names, _names_pattern(names, body)
+    )
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -693,7 +740,7 @@ def _eligible(
     if not scope.allows(duty) or (query.caps and not _is_cap(graph, duty)):
         return None
     review: tuple[str, ...] = ()
-    if query.payee and not _pays(graph, duty, query.payee):
+    if query.payee and not query._direct_payment and not _pays(graph, duty, query.payee):
         if _invoice_remedy(graph, duty, query):
             review = (_CHECK_PAYEE,)
         elif (
@@ -1721,6 +1768,7 @@ _YES_NO: Final = r"(?:can|may|could|must|shall|do|does|is|are|am)"
 _ACTOR: Final = r"(?:the\s+)?(?:it|we|I)"
 _DIRECT_ACT: Final = re.compile(
     rf"^\s*(?:(?:can|may|could|must|shall)\s+{_ACTOR}"
+    rf"|(?:do|does|will)\s+{_ACTOR}(?=\s+pay\b)"
     rf"|(?:do|does)\s+{_ACTOR}\s+(?:have|need)\s+to"
     rf"|(?:is|are|am)\s+{_ACTOR}\s+(?:allowed|permitted|entitled|required|obliged|obligated)\s+to)"
     r"\s+(?P<act>(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
@@ -2206,6 +2254,7 @@ def _could_receive(query: Query, question: str) -> bool:
         or query.remedy_for
         or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
+        or query._direct_payment
         or payment_questions.seeks_payment(query.topic)
     ):
         return False
@@ -2349,9 +2398,16 @@ def _read_command(
         and (
             not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
             or (receipt_questions.ASKS.match(rest) and re.search(r"\bfrom\s+", rest, re.I))
+            or ((direct := _DIRECT_ACT.match(rest)) and direct["verb"].lower() == "pay")
         )
     ):
         verb, topic = _direct_topic(rest, names)
+        if verb == "pay":
+            payee, unclear = payment_questions.named_payee(
+                rest, names, _names_pattern(names, rest), asked_by
+            )
+            if unclear:
+                party, ambiguous = None, ambiguous or unclear
     else:
         verb, topic = None, _topic(rest, names, breach)
     if (
@@ -2393,6 +2449,8 @@ def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | Non
     elif receipt := receipt_questions.ASKS.match(rest):
         rest = rest[receipt.start("verb") :]
         verb = receipt["verb"].lower()
+    if verb == "pay":
+        rest = re.sub(r"\bdirectly\s+to\b", "to", rest, flags=re.I)
     topic = _topic(rest, names, False)
     if verb == "get" and topic and receipt_questions.GET_ITEM.match(rest):
         topic.add(verb)  # “get” is a stop word in other questions.
