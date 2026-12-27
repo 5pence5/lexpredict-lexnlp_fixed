@@ -37,6 +37,7 @@ from . import (
     restoration,
     service_levels,
     submissions,
+    transfer_events,
     unmet,
 )
 from .agencies import AGENCY
@@ -331,6 +332,7 @@ class _Builder:
                 self.children[clause.parent].append(clause.id)
         self.homes = _Smallest([(c.start, c.end, c.id) for c in reversed(facts.clauses)])
         self.parties = Parties(facts)
+        self.recipients = transfer_events.Recipients(self.text, self.parties)
         self.joined = joined_actions(facts.norms)
         self.duties = [
             _Duty(n, self.clause_at(n.start, n.end))
@@ -2176,11 +2178,15 @@ class _Builder:
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
         if not general and (verb := breach_topics.missed_act(self.says(place))):
+            recipient = self.recipients.missed(self.says(place), verb)
             targets = dict.fromkeys(
                 d
                 for d in targets
-                if d.norm.kind != "prohibition"
-                or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+                if (
+                    d.norm.kind != "prohibition"
+                    or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+                )
+                and (not recipient or self.recipients.command(d.norm) in {None, recipient})
             )
         if not general and (
             creditor := late_payments.creditor(self.says(place), self.parties, failed=True)

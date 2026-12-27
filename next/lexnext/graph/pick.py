@@ -39,8 +39,9 @@ from . import (
     failure_questions,
     payment_guarantees,
     receipt_questions,
+    transfer_events,
 )
-from .build import _timed_duties
+from .build import _timed_duties, build_graph
 from .facts import Party
 from .locations import Scope, citation
 from .model import ContractGraph
@@ -395,6 +396,11 @@ class FactPicker:
         """Read links once for deadlines, payments and acts with specific conditions."""
         return _timed_duties(facts_from_result(self._result))
 
+    @cached_property
+    def _with_remedies(self) -> ContractGraph:
+        """Resolve the direction of an omitted transfer and who can act on it."""
+        return build_graph(facts_from_result(self._result))
+
     def _linked(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
         """Use the same actor and event checks for payments, receipts and conditional acts.
 
@@ -419,8 +425,12 @@ class FactPicker:
             names = self._timeline._cached(_party_names)
             conditional = bool(_command_and_condition(question, names)[1])
         command = _clause_command(question)[1]
+        addressed = transfer_events.addressed(command)
         if (
             not conditional
+            and not ask.duty.receipt
+            and not ask.duty.refusal
+            and not addressed
             and not receipt_questions.CUE.search(command)
             and (ask.wants or not seeks_payment(ask.duty.topic))
             and not billing_questions.disputes_bill(ask.duty.topic, ask.duty.action_verb)
@@ -433,9 +443,15 @@ class FactPicker:
             return []
         if query.caps:
             return None  # The timeline omits cap amounts. Check each passage instead.
+        if query._recipient and query.consequences:
+            answer = ask_graph(self._with_remedies, question)
+            duties = {m.duty for m in answer.matches}
+            duties.update(c.duty for m in answer.matches for c in m.consequences if c.duty)
+            return self._passages(duties)
         if (
             not (
                 conditional
+                or (addressed and query.action_verb)
                 or query.payee
                 or query.action_verb == "pay"
                 or seeks_payment(query.topic)
@@ -834,7 +850,7 @@ class _Question:
                 wants = ()
             if "cap" in names_asked:
                 duty = _read_cap(plain, cap_names, duty.party, None)
-            if not duty.caps and (
+            if not (duty.caps or duty._recipient or duty.refusal) and (
                 duty.consequences
                 or duty.payee
                 or ((duty.clause or duty.ahead or duty.due_by) and not _timed_request(duty, wants))
@@ -1273,7 +1289,7 @@ def _opens_list(fact: Fact, span: Span, ask: _Question) -> bool:
 def _literal_act(sentence: _Sentence, ask: _Question) -> bool:
     """Offer the original passage when the reader missed the act or its subject."""
     duty = ask.duty
-    if not duty.action_verb or not duty.party:
+    if not duty.action_verb or not duty.party or duty._recipient:
         return False
     # A role such as Seller cannot stand in for "sell". Require the whole
     # topic here, without synonyms, or the name alone could decide the result.
@@ -1337,6 +1353,12 @@ def _acts(
         return _opens_list(fact, span, ask)
     if action and duty.action_verb and not ask.wants:
         act = fact.text[action.start - fact.start : action.end - fact.start]
+        if duty._recipient:
+            # Excerpts can lack a party list and use literal actor names.
+            # Require this recipient in the same action as the sender.
+            sent = transfer_events.read(act, _names_pattern(names), command=True)
+            if not sent or not sent.name or names.get(_label(sent.name)) != duty._recipient:
+                return False
         if not mentions_act(
             {stem(w) for w in _words(wording(act, duty=True)) if w not in names},
             duty.action_verb,
