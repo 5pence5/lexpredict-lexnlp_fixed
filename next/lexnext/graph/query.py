@@ -12,6 +12,7 @@ the passages to read before relying on that.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field, fields, replace
@@ -19,7 +20,7 @@ from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
-from typing import Final, Literal, NamedTuple
+from typing import Any, Final
 
 from . import (
     breach_refs,
@@ -36,6 +37,7 @@ from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
+from .query_state import _Condition, _Receipt, _Refusal, checked_fields, plain_fields, unique_keys
 from .timing import (
     CHECK_CLOCK,
     CLOCK,
@@ -68,29 +70,6 @@ _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
 _NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
-
-
-class _Condition(NamedTuple):
-    """Inputs needed to replay a conditional question, including after asdict()."""
-
-    question: str
-    trigger_only: frozenset[str]
-    asked_by: str | None
-
-
-class _Receipt(NamedTuple):
-    """Only the sender and search choices are needed, never the original question."""
-
-    sender: str | None
-    search_sender: bool
-    problem: Literal["sender", "time"] | None = None
-
-
-class _Refusal(NamedTuple):
-    """A reason for declining before search, and whether to suggest nearby quotes."""
-
-    reason: str
-    suggest: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,6 +126,24 @@ class Query:
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return JSON-ready fields, including any saved parts of the question."""
+        return plain_fields(self)
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Query:
+        """Read a complete query from the graph command, to_dict or dataclasses.asdict."""
+        return cls(**checked_fields(cls, data))
+
+    def to_json(self, *, indent: int | None = None) -> str:
+        """Save the query, which may include sensitive wording. The graph is separate."""
+        return json.dumps(self.to_dict(), ensure_ascii=False, allow_nan=False, indent=indent)
+
+    @classmethod
+    def from_json(cls, text: str) -> Query:
+        """Read a saved query, rejecting incomplete, repeated or unknown fields."""
+        return cls.from_dict(json.loads(text, object_pairs_hook=unique_keys))
 
     @property
     def _direct_payment(self) -> bool:
