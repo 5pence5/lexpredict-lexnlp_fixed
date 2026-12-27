@@ -138,3 +138,44 @@ def test_a_partys_staff_are_not_the_party_in_default(event):
     graph = claim(event, aliases=("p",))
     assert not graph.into("claim", "on_breach")
     assert not stated(graph)
+
+
+@pytest.mark.parametrize("first", [True, False])
+@pytest.mark.parametrize("tagged", [True, False])
+def test_either_of_two_named_parties_can_act_against_the_other_but_not_a_third(first, tagged):
+    event = ("If" if first else "if") + " the other party breaches this Agreement"
+    grant = ("either" if first else "Either") + " the Buyer or the Seller may recover damages"
+    phrase = f"{event}, {grant}" if first else f"{grant} {event}"
+    items = [
+        duty("milk", "Lark must supply milk", "Lark"),
+        duty("light", "Lighting must be installed", None),
+    ]
+    if tagged:
+        # The supplied bearer begins at the name, omitting "either the".
+        items.append(
+            duty(
+                "claim",
+                phrase,
+                "Buyer or the Seller",
+                kind="right",
+                action="recover damages",
+                conditions=[event],
+            )
+        )
+    facts = garden(
+        f"Lark Ltd agrees. Lark must supply milk. Lighting must be installed. {phrase}", *items
+    )
+    parties = (
+        party(facts.text, "o", "Orla Ltd", "Orla", "Buyer"),
+        party(facts.text, "p", "Pike Ltd", "Pike", "Seller"),
+        party(facts.text, "l", "Lark Ltd", "Lark"),
+    )
+    graph = saved(replace(facts, parties=parties))
+    assert stated(graph) == {"mow", "pay"}
+    assert not any(c.stated for c in describe(graph, "light").consequences)
+    if tagged:
+        assert {e.source for e in graph.into("claim", "on_breach")} == {"mow", "pay"}
+        for source in ("mow", "pay"):
+            (answer,) = describe(graph, source).consequences
+            assert answer.duty == "claim"
+            assert answer.why[0].text == event
