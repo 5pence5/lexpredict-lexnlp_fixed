@@ -22,10 +22,34 @@ _FAILS: Final = (
     r"|KPI)s?))"
 )
 _CAUSE: Final = re.compile(rf"\s*{_FAILS}\s*[,;]?\s*", re.I)
-_LEAD: Final = re.compile(
+_BEFORE: Final = (
     rf"(?:^|(?<=[.?!\n]))[ \t]*{_FAILS}"
     rf"(?:\s*;\s*or\s+{_ITEM}(?P<other>(?:(?:is|are)\s+likely\s+to\s+cause\s+or\s+)?"
-    r"causes?\s+(?:a|an|any)\s+(?:[\w-]+\s+){1,4}failure\s+to\s+occur))?\s*,\s*\Z",
+    r"causes?\s+(?:a|an|any)\s+(?:[\w-]+\s+){1,4}failure\s+to\s+occur))?\s*,\s*"
+)
+_LEAD: Final = re.compile(rf"{_BEFORE}\Z", re.I)
+_TELL: Final = re.compile(
+    rf"{_BEFORE}(?:(?P<sender>[\w-]+(?:\s+[\w-]+){{0,5}}?)\s+(?:shall|must|will)\s+"
+    r"(?:(?:immediately|promptly)\s+)?(?:notify|inform)\s+"
+    r"(?P<recipient>[\w-]+(?:\s+[\w-]+){0,5}?)(?:\s+in\s+writing)?\s+and\s+)?"
+    r"(?:the\s+)?\Z",
+    re.I,
+)
+_CHOICES: Final = re.compile(
+    r"\s*(?:,\s*(?:at|in)\s+(?:its|their)\s+(?:(?:sole|absolute)\s+)?discretion"
+    r"(?:\s+and\s+without\s+limiting\s+any\s+other\s+of\s+(?:its|their)\s+rights)?\s*,\s*)?"
+    r"(?:may|can|shall\s+be\s+entitled\s+to)\s*:",
+    re.I,
+)
+_NUMBER: Final = re.compile(
+    r"\s*(?:(?:and/or|and|or)\s+)?(?:(?P<series>(?:\w{1,4}\.){0,4})"
+    r"(?P<number>[1-9]\d{0,2})[.)]?|\((?P<letter>(?a:[a-z]))\))\s+",
+    re.I,
+)
+_BREAK: Final = re.compile(r"[.!?:]|\b(?:shall|must|may|can|will|unless|except|not)\b", re.I)
+_OCCURRED: Final = re.compile(
+    r"(?:if|where|when)\s+(?:(?:a|an|any)\s+)?(?:critical\s+)?"
+    r"(?P<measure>KPI|service|performance)(?:\s+level)?\s+failure\s+(?:has\s+)?occurred",
     re.I,
 )
 _RESPONSE: Final = re.compile(
@@ -81,6 +105,80 @@ def missed(text: str, remedy: Norm) -> Miss | None:
     ):
         return None
     return Miss(found["actor"], found.span("event"), found.span("measure"), other)
+
+
+def _item_start(text: str, start: int, end: int) -> int | None:
+    """Stay inside one uninterrupted list of semicolon-separated options."""
+    series = None
+    expected = 1
+    while label := _NUMBER.match(text, start, end):
+        number = (
+            int(label["number"]) if label["number"] else ord(label["letter"].lower()) - ord("a") + 1
+        )
+        if number != expected or (expected > 1 and series != label["series"]):
+            return None
+        series, expected = label["series"], expected + 1
+        stop = text.find(";", label.end(), end)
+        if stop < 0:
+            return label.end()
+        if _BREAK.search(text, label.end(), stop):
+            return None
+        start = stop + 1
+    return None
+
+
+def listed(text: str, remedy: Norm, parties: Parties, holder: str) -> Miss | None:
+    """Read 'if X fails ... Y may: (a) ...; (b) ...' from a shared bearer.
+
+    An intervening notice is allowed only from X to Y. A further condition
+    on the exercise of an option stays with that individual option.
+    """
+    if (
+        remedy.kind not in {"right", "permission"}
+        or not remedy.bearer
+        or not remedy.action
+        or remedy.exceptions
+        or remedy.bearer[1] >= remedy.start
+        or not _RESPONSE.match(text, *remedy.action)
+        or _QUALIFIED.search(text, *remedy.range)
+    ):
+        return None
+    a, b = remedy.bearer
+    action = remedy.action[0]
+    if action - b > 1600 or not (intro := _CHOICES.match(text, b, action)):
+        return None
+    lead = _TELL.search(text, max(0, a - 600), a)
+    if not lead or parties.lookup(text[a:b]) != holder:
+        return None
+    actor = parties.lookup(lead["actor"])
+    if not actor or actor == holder:
+        return None
+    if lead["sender"] and (
+        parties.lookup(lead["sender"]) != actor or parties.lookup(lead["recipient"]) != holder
+    ):
+        return None
+    start = _item_start(text, intro.end(), action)
+    if start is None:
+        return None
+    if remedy.conditions:
+        if len(remedy.conditions) != 1:
+            return None
+        c, d = remedy.conditions[0]
+        if c != start or d > action or text[d:action].strip() != ",":
+            return None
+        gate = _OCCURRED.fullmatch(text, c, d)
+        if not gate or gate["measure"].lower() not in lead["measure"].lower().split():
+            return None
+    elif start != action:
+        return None
+    extra = (lead.span("other"),) if lead["other"] else ()
+    opening = lead.start("sender") if lead["sender"] else a
+    return Miss(
+        lead["actor"],
+        lead.span("event"),
+        lead.span("measure"),
+        (*extra, (opening, intro.end()), *remedy.conditions),
+    )
 
 
 def promised(text: str, norm: Norm, use: Range) -> bool:

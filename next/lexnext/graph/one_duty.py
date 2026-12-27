@@ -31,6 +31,7 @@ from . import (
     remittances,
     requirements,
     service_levels,
+    transfer_events,
     unmet,
 )
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
@@ -547,6 +548,7 @@ class _Reader:
         roles: Mapping[str, str] | None = None,
     ) -> None:
         self.facts, self.parties, self.text = facts, parties, facts.text
+        self.recipients = transfer_events.Recipients(self.text, parties)
         self.roles = (
             roles
             if roles is not None
@@ -750,6 +752,7 @@ class _Reader:
             return self.just_stated(blamed, a, b, who.role)
         failure = self.text[a:b] if one.how == "not_done" else ""
         missed = breach_topics.missed_act(failure)
+        recipient = self.recipients.missed(failure, missed)
         # A generic retry can describe the same payment. In "if Ash
         # does not pay Elm", its normalized wording loses the negation.
         payment = one.what if one.how == "unpaid" else failure
@@ -773,6 +776,8 @@ class _Reader:
             if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
                 return False
             if creditor and self.creditors.get(d.norm.id) not in {None, creditor}:
+                return False
+            if recipient and self.recipients.command(d.norm) not in {None, recipient}:
                 return False
             if blamed and not (
                 self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)

@@ -55,9 +55,14 @@ def warranted(said: str) -> str | None:
 def claim(said: str) -> tuple[str, Range] | None:
     """Return the subject and trigger of an indemnity for harm caused by a defect."""
     grant = _INDEMNIFY.search(said)
-    if not grant or _QUALIFIED.search(said):
+    return harm(said, grant.end()) if grant else None
+
+
+def harm(said: str, after: int) -> tuple[str, Range] | None:
+    """Identify the product blamed for harm after an explicit promise of indemnity."""
+    if _QUALIFIED.search(said):
         return None
-    cause = _DEFECT.search(said, grant.end())
+    cause = _DEFECT.search(said, after)
     if not cause:
         return None
     item = _item(cause)

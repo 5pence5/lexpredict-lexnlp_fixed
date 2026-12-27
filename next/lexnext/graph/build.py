@@ -37,6 +37,7 @@ from . import (
     restoration,
     service_levels,
     submissions,
+    transfer_events,
     unmet,
 )
 from .agencies import AGENCY
@@ -331,6 +332,7 @@ class _Builder:
                 self.children[clause.parent].append(clause.id)
         self.homes = _Smallest([(c.start, c.end, c.id) for c in reversed(facts.clauses)])
         self.parties = Parties(facts)
+        self.recipients = transfer_events.Recipients(self.text, self.parties)
         self.joined = joined_actions(facts.norms)
         self.duties = [
             _Duty(n, self.clause_at(n.start, n.end))
@@ -574,6 +576,9 @@ class _Builder:
         attrs: dict[str, object] = {"any_party": True} if who.generic else {}
         if who.role:
             attrs["role"] = who.role
+            if condition := self.parties.role_condition(who.role):
+                attrs["role_condition"] = condition
+                evidence = (*evidence, condition)
         self.link(
             duty.norm.id,
             party,
@@ -1311,18 +1316,22 @@ class _Builder:
                 )
         return True
 
-    def link_service_level(self, remedy: _Duty) -> None:
+    def link_service_level(self, remedy: _Duty) -> bool:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
+        if not missed and len(remedy.who.parties) == 1:
+            missed = service_levels.listed(
+                self.text, remedy.norm, self.parties, remedy.who.parties[0]
+            )
         if not missed or not (actor := self.parties.lookup(missed.actor)):
-            return
+            return False
         terms = [
             term
             for a, b, term in self.uses.overlapping(*missed.measure)
             if isinstance(term, Term) and (a, b) == missed.measure
         ]
         if len(terms) != 1:
-            return
+            return False
         matches = [
             (d, use)
             for use in terms[0].uses
@@ -1343,6 +1352,8 @@ class _Builder:
                 terms[0].range,
                 *missed.conditions,
             )
+            return True
+        return False
 
     def link_credit(self, remedy: _Duty) -> bool:
         """Require one literal performance target when the credit has no linked definition."""
@@ -1706,8 +1717,8 @@ class _Builder:
                 or self.link_service_charge(duty)
             ):
                 continue
-            if self.f.terms:
-                self.link_service_level(duty)
+            if self.f.terms and self.link_service_level(duty):
+                continue
             if self.link_credit(duty) or self.link_unmet(duty):
                 continue
             places = self.failures(duty)
@@ -2176,11 +2187,15 @@ class _Builder:
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
         if not general and (verb := breach_topics.missed_act(self.says(place))):
+            recipient = self.recipients.missed(self.says(place), verb)
             targets = dict.fromkeys(
                 d
                 for d in targets
-                if d.norm.kind != "prohibition"
-                or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+                if (
+                    d.norm.kind != "prohibition"
+                    or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+                )
+                and (not recipient or self.recipients.command(d.norm) in {None, recipient})
             )
         if not general and (
             creditor := late_payments.creditor(self.says(place), self.parties, failed=True)

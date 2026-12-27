@@ -111,6 +111,15 @@ _ROLE: Final = re.compile(
     r"(?:that|which|who|named|identified|designated|appointed|shown|listed|giving|receiving|making|disclosing|seeking|entitled|liable|obliged|required|in\s+breach)\b",
     re.I,
 )
+_IN_TURN: Final = re.compile(
+    r"\beach\s+(?:party|of\s+the\s+parties)(?:\s+to\s+this\s+(?:agreement|contract|deed))?"
+    r"\s+(?:is|shall\s+be)\s+(?:referred\s+to\s+as|known\s+as|called)\s+"
+    r"(?:the\s+)?[\"'\u2018\u201c]?(?:the\s+)?(?P<role>[a-z]+(?:[- \t]+[a-z]+){0,2}?)"
+    r"[\"'\u2019\u201d]?,?\s+(?:when(?:ever)?|while|if)\s+(?:it|(?:that|such)\s+party)\s+"
+    r"(?:receives|discloses|provides|supplies|sends|uses|shares|delivers|borrows|lends)\b"
+    r"[^.;]{0,180}(?=[.;]|$)",
+    re.I,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -332,6 +341,40 @@ def _bare(name: str) -> str:
     name = " ".join(name.split())
     article = _ARTICLE.match(name)
     return name[article.end() :] if article else name
+
+
+def _passing_roles(
+    facts: Facts, names: dict[str, set[str]]
+) -> tuple[re.Pattern[str] | None, dict[str, Range]]:
+    """Find roles that pass from party to party, with their conditions when stated."""
+    definitions: dict[str, list[Term]] = {}
+    roles = []
+    for term in facts.terms:
+        key = _bare(term.term).casefold()
+        definitions.setdefault(key, []).append(term)
+        if len(names.get(key, ())) != 1 and _ROLE.search(facts.text[term.start : term.end]):
+            roles.append(term.term.lower())
+    # The end of a definition can be the closing quote, before "when it ...".
+    evidence = {}
+    if definitions:
+        for match in _IN_TURN.finditer(facts.text):
+            key = _bare(match["role"]).casefold()
+            if key in names or key in _GENERIC or len(definitions.get(key, ())) != 1:
+                continue
+            # "If each party is called ..." does not itself name the role.
+            before = facts.text[max(0, match.start() - 100) : match.start()].rstrip()
+            if (
+                before
+                and before[-1] not in ".:;)"
+                and not re.search(r"(?:^|\n)\s*\d{1,3}$", before)
+            ):
+                continue
+            term = definitions[key][0]
+            if term.start <= match.start("role") and match.end("role") <= term.end:
+                evidence[key] = match.span()
+                roles.append(key)
+    pattern = re.compile(rf"\b(?:{'|'.join(map(re.escape, roles))})\b", re.I) if roles else None
+    return pattern, evidence
 
 
 def _first_parties(text: str, parties: tuple[Party, ...]) -> tuple[str, ...]:
@@ -1074,17 +1117,7 @@ class Parties:
             ):
                 owners = ()
             self._mentions.append((start, end, owners))
-        self._roles = tuple(
-            term.term.lower()
-            for term in facts.terms
-            if _bare(term.term).casefold() not in self._names
-            and _ROLE.search(self._text[term.start : term.end])
-        )
-        self._role = (
-            re.compile(rf"\b(?:{'|'.join(map(re.escape, self._roles))})\b", re.I)
-            if self._roles
-            else None
-        )
+        self._role, self._turns = _passing_roles(facts, names)
 
         shared = [
             re.escape(term.term)
@@ -1241,6 +1274,10 @@ class Parties:
         if not pair or not join:
             return False
         return (pair[1].lower(), join[1].lower()) in {("either", "or"), ("neither", "nor")}
+
+    def role_condition(self, role: str) -> Range | None:
+        """Return the passage that states when a party acts in this capacity."""
+        return self._turns.get(role.casefold())
 
     def resolve(self, where: Range | None, before: Sequence[Range | Who] = ()) -> Who:
         """Who a bearer means.
