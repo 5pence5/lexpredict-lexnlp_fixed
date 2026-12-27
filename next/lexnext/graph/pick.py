@@ -40,6 +40,8 @@ from .locations import Scope
 from .model import ContractGraph
 from .payment_questions import could_name_recipient, seeks_payment
 from .query import (
+    _CONDITION,
+    _YES_NO,
     ALL_KINDS,
     Query,
     _actor,
@@ -47,6 +49,7 @@ from .query import (
     _eligible,
     _mentioned,
     _names_pattern,
+    _party_names,
     _read_question,
     _time_limit,
     read_question,
@@ -396,9 +399,16 @@ class FactPicker:
         An empty list means no duty met the conditions. None leaves the
         question to ordinary passage ranking, including searches for remedies.
         """
-        conditional = (ask.duty.party or ask.duty.action_verb) and _command_and_condition(
-            question, self._names
-        )[1]
+        conditional = False
+        if _CONDITION.search(question) and (
+            ask.duty.party
+            or ask.duty.action_verb
+            or re.search(rf"(?:^|,)\s*{_YES_NO}\b", question, re.I)
+        ):
+            # A short legal name may identify a party in the graph even
+            # when the introduction does not explicitly give it as an alias.
+            names = self._timeline._cached(_party_names)
+            conditional = bool(_command_and_condition(question, names)[1])
         if (
             not conditional
             and (ask.wants or not seeks_payment(ask.duty.topic))
