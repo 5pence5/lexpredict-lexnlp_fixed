@@ -24,6 +24,8 @@ from .tokens import ends_sentence, label_style
 PROMISES = lx.word_set("""
     covenants covenant agrees agree undertakes undertake promises promise
 """)
+_COMMIT = lx.word_set("commit commits pledge pledges")
+_PROMISE_HEAD = PROMISES | _COMMIT
 FORCE: dict[str, NormKind] = {
     "shall": "obligation",
     "must": "obligation",
@@ -211,6 +213,8 @@ class ListReader(SubjectReader):
             seen = k
             mark = self._mark(k)
             if style is not None and mark and "\n" in toks[k].gap:
+                if mark == style and mark != label and mark in ("a", "A", "i", "1"):
+                    return  # A restart after a sequence, unlike a repeated bullet.
                 if label and "." in label and label[0].isdigit() and mark[0].isdigit():
                     # A new section's 5.1 does not continue a list of 4.1, 4.2, ...
                     parent = label.rpartition(".")[0]
@@ -408,7 +412,29 @@ class ListReader(SubjectReader):
 
     def _new_list(self, colon: int) -> bool:
         """End the previous actor's list even when the next actor is unclear."""
-        return self._duties(colon) or self._lead(colon) is not None
+        objects = self._low(colon - 2) == "to" and self._low(colon - 3) in ("obligation", "duty")
+        return objects or self._duties(colon) or self._lead(colon) is not None
+
+    def _disclaimed_promise(self, actor: int, verb: int) -> bool:
+        """Check whether 'never commits to' or similar wording denies the promise itself."""
+        before = verb - 1 - (self._low(verb - 1) == "hereby")
+        return self._neg(actor) or self._low(before) in ("never", "not")
+
+    def _own_choice(self, actor: tuple[int, int], act: int) -> tuple[int, int] | None:
+        """Read 'at the Seller's discretion, to ...' only for that same Seller's promise."""
+        if self._low(act - 1) != "to":
+            return None
+        end = act - 1 - (self._low(act - 2) == ",")
+        if self._low(end - 1) != "discretion":
+            return None
+        stop = end - 1 - (self._low(end - 2) in ("sole", "absolute"))
+        a, b = actor
+        at = stop - (b - a) - 1
+        if at < 1 or self._low(at) != "at" or not self._mark(at - 1):
+            return None
+        holder = " ".join(self._low(k) for k in range(at + 1, stop))
+        subject = " ".join(self._low(k) for k in range(a, b))
+        return (at, end) if holder == subject + "'s" else None
 
     def _entry(self, lead: Lead, k: int, mark: str | None) -> Entry | None:
         toks = self.toks
@@ -454,8 +480,10 @@ class ListReader(SubjectReader):
         act = verb
         if self._low(verb) == "be" and verb + 1 < end:
             verb += 1
-        early = ((first, act),) if mid or (to is not None and first + prefix < to < end) else ()
-        return Entry(lead, Action(verb, end, neg, mid=early, act=act), mark)
+        if to is not None and first + prefix < to < end:
+            # The infinitive belongs to the action, not the introductory condition.
+            mid.insert(0, (first, to))
+        return Entry(lead, Action(verb, end, neg, mid=tuple(mid), act=act), mark)
 
     def _after_heading(self, k: int) -> int:
         """Pass over an item's heading, as in "Dealings: not to assign" or "Rent" on its line."""
@@ -509,7 +537,7 @@ class ListReader(SubjectReader):
                 break
             if toks[i].text in ".;:" or toks[i].label:
                 return None
-            if (low in PROMISES and self._low(i - 1) not in lx.MODALS) or (
+            if (low in _PROMISE_HEAD and self._low(i - 1) not in lx.MODALS) or (
                 low in FORCE
                 and (
                     colon - i <= 3
@@ -528,7 +556,7 @@ class ListReader(SubjectReader):
                 break
         else:
             return None
-        promise = low in PROMISES
+        promise = low in _PROMISE_HEAD
         between = [self._low(j) for j in range(i + 1, colon)]
         negative = "not" in between or "never" in between
         assignment = _assignment(low, between) if self._duties(colon) else "action"
@@ -537,9 +565,14 @@ class ListReader(SubjectReader):
         if any(w in lx.MODALS or w == "that" for w in between):
             return None
         if promise:
+            if low in _COMMIT and between not in (["to"], ["to", "the", "following"]):
+                return None
             if not (
-                between[:1] == ["with"] or between in ([], ["to"], ["not", "to"], ["never", "to"])
-            ) and ("follows" not in between):
+                between[:1] == ["with"]
+                or between
+                in ([], ["to"], ["not", "to"], ["never", "to"], ["to", "the", "following"])
+                or "follows" in between
+            ):
                 return None
         elif low != "free" and not (
             between in ([], ["not"], ["never"], ["also"])
@@ -559,6 +592,8 @@ class ListReader(SubjectReader):
         if k + 1 < len(toks) and self._mark(k) in ("-", "–") and "\n" in toks[k + 1].gap:
             k += 1  # "agree to: -" and then the first line
         actor = self._who(i)
+        if promise and actor and self._disclaimed_promise(actor[0], i):
+            return None
         if actor and self._duties(colon) and self._neg(actor[0]):
             return None
         if actor is None and not (promise and toks[i].cap and "\n" in toks[i].gap):

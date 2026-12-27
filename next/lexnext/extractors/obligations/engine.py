@@ -415,6 +415,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         else:
             if s is None:
                 return None
+            if t.rule == "promise" and t.list_next and self._disclaimed_promise(s.a, t.a):
+                return None
             opening = None
             if item and item.start <= s.clause <= item.start + 1:
                 opening = self._firsts[item.group].start
@@ -433,6 +435,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     q = next(q for q in range(g - 1, -1, -1) if self._low(q) in lx.PROMISE_VERBS)
                     s.promisor = self._promisor(q, a)
             receivers: list[tuple[int, int]] = []
+            # “Orla agrees that ... it will take the following steps” has a
+            # named promisor even if “it will take” alone looks like a forecast.
+            if (
+                s.promisor
+                and not self._neg(s.promisor[0])
+                and self._low(s.promisor[1]) in lx.PROMISE_VERBS
+                and self._low(s.a) == "it"
+                and t.modal == "will"
+                and [self._low(j) for j in range(t.verb, t.verb + 4)]
+                == ["take", "the", "following", "steps"]
+            ):
+                self._open_actions(t, b)
             judged = self._judge(t, s, b, receivers)
             if s.clause > lo and not s.inherited and not s.relative:
                 s.clause = self._clause_back(s.clause, lo)
@@ -477,30 +491,14 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 score,
                 clause=s.clause,
             )
-        if (
-            not t.list_next
-            and not t.passive
-            and self._low(t.verb)
-            in ("take", "do", "choose", "elect", "have", "undertake", "perform", "engage")
-        ):
-            k = t.verb + 1
-            told = "following" in (self._low(k), self._low(k + 1))
-            while (
-                k < min(b, t.verb + (45 if told else 18))
-                and not toks[k].label
-                and toks[k].text not in ".;"
-            ):
-                k += 1
-            if (
-                k < b - 1
-                and toks[k].label
-                and (toks[k - 1].text in ":—" or self._low(k - 1) == "to")
-            ):
-                v = self._skip(k + 1, b, [])
-                v += self._low(v) == "to"  # "take all steps in order— (a) to prevent"
-                sure = told or self._low(v - 1) == "to"
-                if v < b and (sure or (self._low(v) in lx.ACTION_VERBS and not toks[v].cap)):
-                    t.list_next, t.verb = True, k
+        self._open_actions(t, b)
+        if self._exempt_list(t, its):
+            # The shared verb belongs to the negative trigger. Each item
+            # supplies an object, as in “has no duty to replace: (a) glass”.
+            t.b += 1
+            t.verb = t.b
+            t.list_next = True
+            t.rule = "exempt-objects"
         if t.list_next:
             k = t.verb
             while k < b and not toks[k].label:
@@ -526,6 +524,56 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ahead = phrases(toks, self._left_edge(t, a, prev), t.a, True)
             d.fronted = [p for p in ahead if p.kind == "condition"]
         return d
+
+    def _exempt_list(self, t: Trigger, labels: list[Item]) -> bool:
+        """Only split an explicit exemption with at least two labelled objects."""
+        if (
+            t.rule not in ("have-obligation", "have-duty")
+            or t.kind != "exemption"
+            or t.verb != t.b
+            or self._low(t.verb) not in lx.ACTION_VERBS
+            or self._low(t.verb + 1) != ":"
+        ):
+            return False
+        first = next((it for it in labels if it.start == t.verb + 2), None)
+        if first is None:
+            return False
+        objects = [it for it in labels if it.group == first.group and it.start >= first.start]
+        return len(objects) > 1 and all(
+            it.start + 1 < it.end
+            and self.toks[it.start + 1].word
+            and self._low(it.start + 1) not in lx.PREPOSITIONS | lx.SUBORDINATORS | {"not", "never"}
+            and not self._own_clause(it.start + 1, it.end)
+            for it in objects
+        )
+
+    def _open_actions(self, t: Trigger, b: int) -> None:
+        """Find 'take the following steps' and similar lead-ins to a list of actions."""
+        toks = self.toks
+        if (
+            not t.list_next
+            and not t.passive
+            and self._low(t.verb)
+            in ("take", "do", "choose", "elect", "have", "undertake", "perform", "engage")
+        ):
+            k = t.verb + 1
+            told = "following" in (self._low(k), self._low(k + 1))
+            while (
+                k < min(b, t.verb + (45 if told else 18))
+                and not toks[k].label
+                and toks[k].text not in ".;"
+            ):
+                k += 1
+            if (
+                k < b - 1
+                and toks[k].label
+                and (toks[k - 1].text in ":—" or self._low(k - 1) == "to")
+            ):
+                v = self._skip(k + 1, b, [])
+                v += self._low(v) == "to"  # "take all steps in order— (a) to prevent"
+                sure = told or self._low(v - 1) == "to"
+                if v < b and (sure or (self._low(v) in lx.ACTION_VERBS and not toks[v].cap)):
+                    t.list_next, t.verb = True, k
 
     def _shared_object(self, prev: Draft, s: Subject) -> bool:
         """Keep the officer in 'appoint an officer who shall deliver the report'."""
@@ -741,6 +789,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         out: list[Norm] = []
         if d.spread:
             for it in d.spread:
+                if d.trig.rule == "exempt-objects":
+                    out.append(self._exempt_object(d, it, count + len(out), resolved))
+                    continue
                 start = it.start + 1
                 end = it.end
                 mid: list[tuple[int, int]] = []
@@ -776,7 +827,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                             item, count + len(out), kind, v, part.start, stop, resolved, label
                         )
                     )
-            self._share_ending(d.spread, out)
+            if d.trig.rule != "exempt-objects":
+                self._share_ending(d.spread, out)
         else:
             for item in self._joined(d):
                 n = count + len(out)
@@ -786,6 +838,56 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     )
                 )
         return out, last
+
+    def _exempt_object(self, d: Draft, it: Item, n: int, resolved: Span | None) -> Norm:
+        """Stop before a separate clause, keeping an item's own exclusions with it."""
+        a, b = it.start + 1, it.end
+        cut = next((j for j in range(a + 1, b) if self._low(j) == ";"), b)
+        if any(self._low(k) in lx.MODALS for k in range(cut + 1, b)):
+            b = cut
+        # In "parts damaged by use" the object is parts, not use.
+        head = next(
+            (
+                k
+                for k in range(a + 1, min(a + 14, b - 1))
+                if (self._participle(k) and self._low(k + 1) in lx.PREPOSITIONS)
+                or (self._low(k) == "other" and self._low(k + 1) == "than")
+            ),
+            b,
+        )
+        # In “cracked, chipped or broken panes” all three words modify panes.
+        first = a
+        while first + 2 < head and self._participle(first):
+            k = first + 1
+            k += self._low(k) == ","
+            k += self._low(k) in ("and", "or")
+            if k == first + 1 or k + 1 >= head or not self._participle(k):
+                break
+            first = k
+        noun = self._noun_action(replace(d.trig, b=first), head)
+        verb = noun.verb if noun else a
+        return self._build(d, n, d.kind, verb, a, b, resolved, self.toks[it.start].text)
+
+    def _object_modifiers(self, a: int, b: int) -> list[Phrase]:
+        """Keep 'other than the immediately previous version' as a single exception."""
+        for i in range(a, b - 2):
+            if self._low(i) != "other" or self._low(i + 1) != "than":
+                continue
+            stop = b
+            for j in range(i + 3, b):
+                # “use other than as specified, or other damage” resumes the object.
+                if self._low(i + 2) == "as" and self._low(j) == "," and self._low(j + 1) == "or":
+                    stop = j
+                    break
+                if self._low(j) in {"if", "unless", "provided", "except"}:
+                    stop = j
+                    break
+            return [
+                *phrases(self.toks, a, i),
+                Phrase("exception", i, stop, "other than"),
+                *phrases(self.toks, stop, b),
+            ]
+        return phrases(self.toks, a, b)
 
     def _share_ending(self, spread: list[Item], out: list[Norm]) -> None:
         """Give each item the ending of "shall not (a) settle or (b) admit it without consent"."""
@@ -894,7 +996,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         found = list(d.fronted) + [Phrase("timing", x, y, "") for x, y in d.trig.times]
         for a, b in d.trig.mid:
             found += phrases(toks, a, b, True)
-        inside = phrases(toks, max(verb + 1, act), end) if verb + 1 < end else []
+        if d.trig.rule == "exempt-objects":
+            inside = self._object_modifiers(verb + 1, end)
+        else:
+            inside = phrases(toks, max(verb + 1, act), end) if verb + 1 < end else []
         found = [p for p in (*found, *inside) if p.b > p.a]
         stop = self._without_tail(inside, verb, act, end)
         action = self._span(act, max(stop, verb + 1))
@@ -905,6 +1010,16 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 if sp not in groups[p.kind]:
                     groups[p.kind].append(sp)
         trigger = self._span(d.trig.a, max(d.trig.b, d.trig.a + 1))
+        if (
+            label
+            and kind == "obligation"
+            and d.bearer
+            and self._low(d.trig.a) in lx.PROMISE_VERBS
+            and (choice := self._own_choice(d.bearer, act))
+        ):
+            kind = "right"
+            trigger = self._span(*choice)
+            groups["condition"] = [s for s in groups["condition"] if s.start != trigger.start]
         bearer = self._span(*d.bearer) if d.bearer else None
         about = self._about(d.subj) if d.subj and d.subj.b > d.subj.a else None
         counter = (
