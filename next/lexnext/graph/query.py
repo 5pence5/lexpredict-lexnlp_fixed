@@ -13,7 +13,7 @@ the passages to read before relying on that.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field, fields, replace
 from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
@@ -29,6 +29,7 @@ from . import (
     late_payments,
     payment_questions,
     price_lists,
+    receipt_questions,
 )
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
@@ -348,6 +349,7 @@ def _select(
     )
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
+    item = receipt_questions.item(act, query.topic)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -357,10 +359,22 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if act and not money and not _has_action(graph, duty, act, query.topic):
+        if act and not (money or item) and not _has_action(graph, duty, act, query.topic):
             continue
         other_failure = query.consequences and _other_failure(duty, query)
-        if index and (
+        if item:
+            if (
+                query.party
+                and not bound
+                and (targets := graph.out(duty.id, "owed_to"))
+                and not any(e.target == query.party for e in targets)
+            ):
+                continue
+            body = _action_text(graph, duty, item)
+            if not receipt_questions.holder(body, str(duty.attrs["kind"]), item):
+                continue
+            score = 1.0
+        elif index and (
             money
             or applies
             or other_failure
@@ -472,9 +486,10 @@ def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[st
     return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
 
 
-def _action_words(
+def _action_text(
     graph: ContractGraph, duty: Node, requested: frozenset[str], *, payment: bool = False
-) -> set[str]:
+) -> str:
+    """Read one action without its actor, triggers or exceptions."""
     quote = duty.spans[0]
     start, end = duty.attrs.get("action") or (quote.start, quote.end)
     text = graph.documents[quote.doc]
@@ -505,7 +520,13 @@ def _action_words(
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    body = " ".join(parts)
+    return " ".join(parts)
+
+
+def _action_words(
+    graph: ContractGraph, duty: Node, requested: frozenset[str], *, payment: bool = False
+) -> set[str]:
+    body = _action_text(graph, duty, requested, payment=payment)
     words = subject(body)
     if "remit" in words and _remits(graph, duty):
         words.update(("pay", "payment"))
@@ -1872,11 +1893,16 @@ def ask(
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
     query, question = _interpret(question, names, asked_by)
-    return _answer_question(graph, query, question, names, confirm)
+    return _answer_question(graph, query, question, names, confirm, asked_by)
 
 
 def _answer_question(
-    graph: ContractGraph, query: Query, question: str, names: _PartyNames, confirm: Confirm | None
+    graph: ContractGraph,
+    query: Query,
+    question: str,
+    names: _PartyNames,
+    confirm: Confirm | None,
+    asked_by: str | None = None,
 ) -> Answer:
     """Keep the same name and time checks when replaying a conditional question."""
     if query.calendar_problem or query.event_problem:
@@ -1926,15 +1952,20 @@ def _answer_question(
     if saved := query.condition:
         if not condition:
             return Answer(query, reason="The saved condition could not be read in this contract.")
-        commanded = query.topic - saved.trigger_only
-        return _conditioned(graph, query, commanded, condition, names, confirm, saved.asked_by)
+        command_query = replace(query, topic=query.topic - saved.trigger_only, condition=None)
+        answer = _conditioned(
+            graph, command_query, asked, condition, names, confirm, saved.asked_by
+        )
+        return replace(answer, query=query)
+    if item := receipt_questions.item(query.action_verb, query.topic):
+        return _receipt_answer(graph, query, asked, item, names, asked_by)
     answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
         answer = replace(answer, matches=dated or answer.matches)
     direct = [m for m in answer.matches if BY_ITS_WORDS not in m.notes]
     if not direct and query.party and query.topic and _could_receive(query, asked):
-        # The party may be on the other side of the duty: "Does Pike get a rebate?"
+        # Other wording can also refer to the beneficiary of the duty.
         wider = find(graph, replace(query, party=None), confirm=confirm)
         other = bool(_IS_OWED.search(asked)) and sum(1 for _ in graph.nodes("party")) == 2
         owed = []
@@ -1948,16 +1979,7 @@ def _answer_question(
                 owed.append(match)
         name = graph.node(query.party).label
         if owed:
-            return replace(
-                answer,
-                reason="",
-                closest=(),
-                look_at=(),
-                matches=tuple(
-                    replace(m, notes=(*m.notes, f"This binds {_and(m.who)}, not {name}."))
-                    for m in owed
-                ),
-            )
+            return _owed_answer(answer, name, owed)
         if any(m.who for m in wider.matches) and not answer.unnamed and not answer.matches:
             others = _and(sorted({w for m in wider.matches for w in m.who}))
             return replace(answer, reason=f"This was not found for {name}, only for {others}.")
@@ -2005,6 +2027,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         or _NOT_REQUIRED.search(masked)
         or _NOT_DO.search(masked)
         or _DIRECT_ACT.match(masked)
+        or receipt_questions.ASKS.match(masked)
         or (start and (_CAPITALS.match(masked, start.end()) or _ROLE_ASKED.match(masked)))
         or failure_questions.asks_permission(masked, condition)
         or (
@@ -2054,9 +2077,9 @@ def _event_words(condition: str, names: Mapping[str, str | None]) -> set[str]:
 def _conditioned(
     graph: ContractGraph,
     query: Query,
-    commanded: frozenset[str],
+    asked: str,
     condition: str,
-    names: Mapping[str, str | None],
+    names: _PartyNames,
     confirm: Confirm | None,
     asked_by: str | None,
 ) -> Answer:
@@ -2110,8 +2133,100 @@ def _conditioned(
                 return True
         return False
 
-    answer = _search(graph, replace(query, topic=commanded, condition=None), confirm, applies)
-    return replace(answer, query=query)
+    if not query.consequences and (item := receipt_questions.item(query.action_verb, query.topic)):
+        return _receipt_answer(graph, query, asked, item, names, asked_by, applies)
+    return _search(graph, query, confirm, applies)
+
+
+def _owed_answer(answer: Answer, recipient: str, owed: Sequence[Match]) -> Answer:
+    """Preserve the question but identify the actual actor on every match."""
+    return replace(
+        answer,
+        reason="",
+        closest=(),
+        look_at=(),
+        matches=tuple(
+            replace(m, notes=(*m.notes, f"This binds {_and(m.who)}, not {recipient}."))
+            for m in owed
+        ),
+    )
+
+
+def _receipt_answer(
+    graph: ContractGraph,
+    query: Query,
+    asked: str,
+    item: frozenset[str],
+    names: _PartyNames,
+    asked_by: str | None,
+    applies: Callable[[Node], bool] | None = None,
+) -> Answer:
+    """Require the item and both parties in a request for receipt from a named sender."""
+    recipient = query.party
+    if not recipient:
+        return Answer(query, reason="Specify who receives the item.")
+    sender = None
+    if query.clause:
+        asked = read_clause(asked)[1]
+    command = _actor(asked, names)[2]
+    if source := re.search(r"\bfrom\s+", command, re.I):
+        tail = command[source.end() :]
+        sender = asked_by if re.match(r"(?:us|me)\b", tail, re.I) else _event_actor(tail, names)[0]
+        others, unclear = _party_mentions(tail, names)
+        if not sender or sender == recipient or unclear or others - {sender}:
+            return Answer(query, reason="Name one sender distinct from the recipient.")
+
+    def stated_source(duty: Node) -> bool:
+        if applies and not applies(duty):
+            return False
+        body = _action_text(graph, duty, frozenset())
+        part = re.search(r"\b(?:from|by)\s+", body, re.I)
+        return bool(part and _event_actor(body[part.end() :], names)[0] == sender)
+
+    answer = _search(graph, query, None, stated_source if sender else applies)
+    if answer.matches or not receipt_questions.ASKS.match(command):
+        return answer
+    # “Pike shall be paid a rebate” identifies the recipient even when
+    # the payer is unknown. Never make Pike the payer.
+    passive = tuple(
+        m
+        for m in answer.unnamed
+        if any(e.target == recipient for e in graph.out(m.duty, "owed_to"))
+    )
+    if passive:
+        note = "The clause names the recipient. Check who must provide the item."
+        return replace(
+            answer,
+            reason="",
+            matches=tuple(replace(m, notes=(*m.notes, note)) for m in passive),
+            unnamed=tuple(m for m in answer.unnamed if m not in passive),
+        )
+    if "obligation" not in query.kinds:
+        return answer
+    other = replace(query, party=sender, action_verb=None, topic=item, kinds=_MUST)
+    wider = _search(
+        graph,
+        other,
+        None,
+        lambda duty: (
+            _sends_to(graph, duty, recipient, item, names) and (applies is None or applies(duty))
+        ),
+    )
+    if wider.matches:
+        return _owed_answer(answer, graph.node(recipient).label, wider.matches)
+    return answer
+
+
+def _sends_to(
+    graph: ContractGraph, duty: Node, party: str, item: frozenset[str], names: _PartyNames
+) -> bool:
+    """Require an obligation to transfer this item to this recipient."""
+    senders = {e.target for e in graph.out(duty.id, "bound")}
+    recipients = {e.target for e in graph.out(duty.id, "owed_to")}
+    if not senders or party in senders or (recipients and party not in recipients):
+        return False
+    body = _action_text(graph, duty, frozenset())
+    return receipt_questions.sends(body, party, item, names, _names_pattern(names, body))
 
 
 def _could_receive(query: Query, question: str) -> bool:
@@ -2262,18 +2377,17 @@ def _read_command(
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    verb = None
     if (
         (party or condition)
         and not (payee or breach)
-        and not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
-        and (act := _DIRECT_ACT.match(wording(rest)))
+        and (
+            not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
+            or (receipt_questions.ASKS.match(rest) and re.search(r"\bfrom\s+", rest, re.I))
+        )
     ):
-        # “Am I required to file?” and “Is Pike permitted to file?” look
-        # for the same act. A ban or exemption can also answer them.
-        rest = act.string[act.start("act") :]
-        verb = act["verb"].lower()
-    topic = _topic(rest, names, breach)
+        verb, topic = _direct_topic(rest, names)
+    else:
+        verb, topic = None, _topic(rest, names, breach)
     if (
         breach
         and not (payee or second or ambiguous)
@@ -2300,6 +2414,23 @@ def _read_command(
         clause=clause,
         consequences=breach,
     )
+
+
+def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | None, set[str]]:
+    """Keep an explicit act in a yes/no question, including receipt of an item."""
+    verb = None
+    if act := _DIRECT_ACT.match(wording(rest)):
+        # “Am I required to file?” and “Is Pike permitted to file?” look
+        # for the same act. A ban or exemption can also answer them.
+        rest = act.string[act.start("act") :]
+        verb = act["verb"].lower()
+    elif receipt := receipt_questions.ASKS.match(rest):
+        rest = rest[receipt.start("verb") :]
+        verb = receipt["verb"].lower()
+    topic = _topic(rest, names, False)
+    if verb == "get" and topic and receipt_questions.GET_ITEM.match(rest):
+        topic.add(verb)  # “get” is a stop word in other questions.
+    return verb, topic
 
 
 def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]:

@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: MIT
+"""Read a requested item separately from who gives it and who receives it."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from typing import Final
+
+from .topics import subject
+from .words import stem
+
+# “Get out of a lease”, “get access to” and “get the deposit back”
+# have their own subject. Keep recovery after a breach in the remedy search.
+_GET: Final = (
+    r"get(?!\s+(?:to|out|back|rid|on|off|paid|started|access\s+to|into|away|up|down|through)\b)"
+    r"(?!(?:\s+[\w'\u2019-]+){1,8}\s+back\b)"
+)
+GET_ITEM: Final = re.compile(rf"^{_GET}\s+", re.I)
+# A passage may use a short company name that only the graph knows.
+CUE: Final = re.compile(
+    rf"^\s*(?:do|does|will|can|could|may|is|are|am|must|shall)\b[^?;]*?\b(?:receive|{_GET})\s+",
+    re.I,
+)
+ASKS: Final = re.compile(
+    rf"^(?:do|does|will|can|could|may)\s+(?:the\s+)?(?:it|we|I)\s+(?P<verb>{_GET}|receive)\s+", re.I
+)
+_MODAL: Final = (
+    r"^\W*(?:(?:shall|must|will|may|can|should|not|never|also|each)\s+|"
+    r"(?:is|are)\s+(?:entitled|permitted|required|allowed|obliged)\s+to\s+){0,4}"
+)
+_RECEIVE: Final = re.compile(
+    _MODAL + r"(?:get|receive|be\s+(?:sent|given|paid|issued|granted|provided))\s+", re.I
+)
+_NOUN: Final = re.compile(
+    _MODAL + r"(?=(?:an?|the|its|their|each|every|all|written|annual|monthly|quarterly)\s+)", re.I
+)
+_SEND: Final = re.compile(
+    r"^\W*(?:(?:shall|must|will|also|each)\s+|(?:is|are)\s+required\s+to\s+){0,3}"
+    r"(?:pay|give|send|deliver|grant|transfer|supply|return|submit|refund|reimburse|"
+    r"provide|issue|remit|release|furnish|convey|post|mail|assign|ship|award|credit)\s+",
+    re.I,
+)
+_END: Final = re.compile(
+    r"[.,;:]|\b(?:within|before|after|by|under|when|if|unless|for|about|concerning|"
+    r"regarding|against|from|on|upon|subject\s+to|in\s+respect\s+of|worth|equal\s+to|and|or|but)\b",
+    re.I,
+)
+
+
+def item(verb: str | None, topic: frozenset[str]) -> frozenset[str] | None:
+    """Separate an explicit receipt verb from the requested object."""
+    if verb in {"get", "receive"} and stem(verb) in topic:
+        return topic - {stem(verb)}
+    return None
+
+
+def _describes(text: str, wanted: frozenset[str]) -> bool:
+    # “A rebate request” and “an invoice for a rebate” do not give a rebate.
+    obj = _END.split(text, 1)[0].strip()
+    head = re.split(r"\s+of\s+", obj, maxsplit=1, flags=re.I)[0]
+    if head != obj and wanted <= subject(head):
+        obj = head
+    if not wanted <= subject(obj):
+        return False
+    last = re.search(r"\b([^\W\d_]+)\W*$", obj)
+    return bool(last and stem(last[1]) in wanted)
+
+
+def holder(text: str, kind: str, wanted: frozenset[str]) -> bool:
+    """Require receipt in the action itself and keep a right to charge separate."""
+    start = _RECEIVE.match(text)
+    if not start and kind in {"right", "permission"}:
+        start = _NOUN.match(text)
+        # An extracted entitlement can consist of a bare noun such as
+        # “compensation” in “is entitled to compensation”.
+        if not start and (noun := re.match(r"\W*(\w+)", text)) and stem(noun[1]) in wanted:
+            return _describes(text, wanted)
+    return bool(start and _describes(text[start.end() :], wanted))
+
+
+def sends(
+    text: str, recipient: str, wanted: frozenset[str], names: Mapping[str, str | None], known: str
+) -> bool:
+    """Check 'pay Pike a rebate' and 'pay a rebate to Pike' in the same action."""
+    if not known or not (start := _SEND.match(text)):
+        return False
+    rest = text[start.end() :]
+    # Match whole names before separating “Pike a fee and Tor a rebate”.
+    # The word “and” may also be part of the name “Pike and Sons”.
+    party = rf"(?:^|\band\s+|(?P<to>\bto\s+))(?:the\s+)?(?P<name>{known})(?!\w|['\u2019]s)"
+    for match in re.finditer(party, rest, re.I):
+        if names.get(match["name"].lower()) != recipient:
+            continue
+        if match["to"]:
+            parts = re.split(r"\s+and\s+", rest[: match.start()], flags=re.I)
+            obj = parts[-1]
+            if len(parts) > 1 and not _NOUN.match(obj):
+                continue
+        else:
+            obj = rest[match.end() :]
+        if _describes(obj, wanted):
+            return True
+    return False
