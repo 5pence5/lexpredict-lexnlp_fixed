@@ -1589,8 +1589,8 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         "maintained_standard",
         "defined_work",
     } and edge.attrs.get("certain")
-    filing = (
-        edge.rule == "filing_refusal"
+    complete_decision = (
+        edge.rule in {"filing_refusal", "grant_recovery"}
         and edge.attrs.get("certain")
         and edge.evidence
         and remedy.spans[0].contains(edge.evidence[0])
@@ -1623,7 +1623,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         rule=NAMES_DUTY
         if indemnity
         or explicit
-        or filing
+        or complete_decision
         or ends_with_trigger
         or duty_terms.names_duty(graph, edge, remedy)
         else edge.rule,
