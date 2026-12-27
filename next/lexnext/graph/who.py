@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Final
 
+from .agencies import AGENCY
 from .facts import Facts, Norm, Party, Range, Term
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
@@ -612,25 +613,38 @@ def _joint_labels(facts: Facts) -> dict[str, set[str]]:
     }
 
 
+def _names_for(entries: tuple[Party, ...], text: str) -> tuple[dict[str, set[str]], set[str]]:
+    """Keep explicit agency names out of first-person references to the parties."""
+    names: dict[str, set[str]] = {}
+    as_given: set[str] = set()
+    for party in entries:
+        pronouns = _pronouns(party, text) if party.rule != AGENCY else []
+        for name in (party.name, *party.aliases, *pronouns):
+            if bare := _bare(name):
+                as_given.add(bare)
+                names.setdefault(bare.casefold(), set()).add(party.id)
+    return names, as_given
+
+
 class Parties:
     """Finds the parties named, or meant, in any range of one document."""
 
     def __init__(self, facts: Facts) -> None:
         self._text = facts.text
         self.entries = _introduced(facts)
-        self.ids = tuple(p.id for p in self.entries)
-        names: dict[str, set[str]] = {}
-        as_given: set[str] = set()
-        for party in self.entries:
-            for name in (party.name, *party.aliases, *_pronouns(party, facts.text)):
-                if bare := _bare(name):
-                    as_given.add(bare)
-                    names.setdefault(bare.casefold(), set()).add(party.id)
+        # Agencies can be named duty holders without signing the contract.
+        self._contracting = tuple(p for p in self.entries if p.rule != AGENCY)
+        self.ids = tuple(p.id for p in self._contracting)
+        names, as_given = _names_for(self.entries, facts.text)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
-        self._groups = _collectives(facts, names)
-        self._signers = _agreement_parties(facts, names, self._groups) or _Signatories(self.ids)
-        self._speakers = _speakers(facts, names)
+        contract, roles = facts, names
+        if len(self.entries) != len(self.ids):
+            contract = replace(facts, parties=self._contracting)
+            roles = {name: ids for name, ids in names.items() if ids.issubset(self.ids)}
+        self._groups = _collectives(contract, roles)
+        self._signers = _agreement_parties(contract, roles, self._groups) or _Signatories(self.ids)
+        self._speakers = _speakers(contract, roles)
         labels = "|".join(map(re.escape, sorted(self._groups, key=len, reverse=True))).replace(
             r"\ ", r"\s+"
         )
@@ -821,7 +835,7 @@ class Parties:
             return self._speakers.who
         if self._group and (group := self._group.fullmatch(text.rstrip())):
             return self.collective(group[1])
-        if first := _first_parties(text, self.entries):
+        if first := _first_parties(text, self._contracting):
             return Who(first, "listed_order", 0.8)
         if other := _OTHER.search(text):
             return self.other_than(before, singular=not other[0].rstrip().lower().endswith("s"))
@@ -971,7 +985,7 @@ class Parties:
             who = place if isinstance(place, Who) else self.subject(place)
             if who is _AMBIGUOUS:
                 return _AMBIGUOUS
-            if members != self.ids and not set(who.parties) <= set(members):
+            if not set(who.parties) <= set(members):
                 return UNKNOWN
             if self._signers.joint and who.parties and not who.generic:
                 if not self._whole_side(place, who):
