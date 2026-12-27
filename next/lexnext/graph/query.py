@@ -1622,6 +1622,7 @@ _WHEN: Final = re.compile(
     r"^\W*(?:(?:by|until)\s+when|when|how\s+(?:soon|quickly|fast|long))\b", re.I
 )
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
+_YES_NO: Final = r"(?:can|may|could|must|shall|do|does|is|are|am)"
 _ACTOR: Final = r"(?:the\s+)?(?:it|we|I)"
 _DIRECT_ACT: Final = re.compile(
     rf"^\s*(?:(?:can|may|could|must|shall)\s+{_ACTOR}"
@@ -1703,7 +1704,13 @@ _ACTIONS: Final = re.compile(
     r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
     re.I,
 )
-_CONDITION: Final = re.compile(r"\b(?:if|when|unless)\b", re.I)
+# Separate “without the Owner's approval” from the act being approved.
+# Other uses of “without”, e.g. “terminate without cause”, describe the act.
+_APPROVAL: Final = r"(?:permission|consent|approval|authori[sz]ation)"
+_MY_APPROVAL: Final = re.compile(r"without\s+(my|our)\b", re.I)
+_CONDITION: Final = re.compile(
+    rf"\b(?:if|when|unless|without(?=\s+(?:[\w.'\u2019&-]+\s+){{0,8}}{_APPROVAL}\b))\b", re.I
+)
 _NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
@@ -1846,7 +1853,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         command = question[: cut.start()]
         condition = question[cut.start() :]
     elif main := re.search(
-        r",\s*(?=(?:what|which|who|list|show|can|may|could|must|shall|do|does|is|are|am)\b)",
+        rf",\s*(?=(?:what|which|who|list|show|{_YES_NO})\b)",
         question,
         re.I,
     ):
@@ -1877,13 +1884,28 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
 
 
 def _event_actor(condition: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    if (known := _names_pattern(names, condition)) and (
-        match := re.match(
+    if not (known := _names_pattern(names, condition)):
+        return None, None
+    if re.match(r"without\s+", condition, re.I):
+        # Look next to the permission, so a party merely receiving notice
+        # elsewhere in the exception cannot be taken for the approver.
+        match = re.search(
+            rf"\b{_APPROVAL}\s+(?:of|from)\s+(?:the\s+)?({known})(?!\w|['\u2019]s)",
+            condition,
+            re.I,
+        ) or re.match(
+            rf"without\s+(?:the\s+)?({known})(?:['\u2019]s|(?<=s)['\u2019])?\s+"
+            rf"(?:[\w-]+\s+){{0,4}}{_APPROVAL}\b",
+            condition,
+            re.I,
+        )
+    else:
+        match = re.match(
             rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?({known})(?!\w|['\u2019]s)",
             condition,
             re.I,
         )
-    ):
+    if match:
         actor = names.get(match[1].lower())
         return actor, match[1] if actor is None else None
     return None, None
@@ -1907,7 +1929,12 @@ def _conditioned(
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
     actor, _ = _event_actor(condition, names)
-    if not actor and asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
+    others, _ = _party_mentions(condition, names)
+    if actor:
+        others.discard(actor)
+    elif asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
+        actor = asked_by
+    if asked_by and _MY_APPROVAL.match(condition):
         actor = asked_by
     condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
@@ -1917,7 +1944,8 @@ def _conditioned(
     if odd:
         return Answer(query, reason=f'The time limit "{odd[0]}" in the condition was unclear.')
 
-    kinds: tuple[str, ...] = ("unless",) if condition.lower().startswith("unless") else ("if",)
+    exception = condition.lower().startswith(("unless", "without"))
+    kinds: tuple[str, ...] = ("unless",) if exception else ("if",)
     if condition.lower().startswith("when"):
         kinds = ("if", "due")
 
@@ -1926,6 +1954,10 @@ def _conditioned(
         for part in phrases:
             text = graph.quote(part.spans[0])
             if actor and _event_actor(text, names)[0] != actor:
+                continue
+            # The named payee or approver must appear in this event,
+            # even if the same act is allowed on some other condition.
+            if others and not others <= _party_mentions(text, names)[0]:
                 continue
             if failure_questions.problem(text):
                 continue
@@ -2038,8 +2070,10 @@ def _read_command(
     cutoff: date | None,
 ) -> Query:
     party, payee, ambiguous, question, missed = _question_parties(question, names, asked_by)
-    if condition and (unclear_event := _event_actor(condition, names)[1]):
+    if condition and (unclear_event := _party_mentions(condition, names)[1]):
         party, ambiguous = None, ambiguous or unclear_event
+    if not asked_by and (personal := _MY_APPROVAL.match(condition)):
+        party, ambiguous = None, ambiguous or personal[1]
     if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
         noun = assigned[1]
         if noun.lower() in {"tasks", "task", "jobs", "job"}:
@@ -2383,16 +2417,22 @@ def _time_limit(question: str) -> tuple[Length | None, bool, str]:
     return None, False, question
 
 
-def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
-    """Find the party named in a question about caps, even without a verb."""
-    found = set()
+def _party_mentions(question: str, names: Mapping[str, str | None]) -> tuple[set[str], str | None]:
+    """Return the parties identified by name and any role that needs clarification."""
+    found: set[str] = set()
     if known := _names_pattern(names, question):
         for mention in re.finditer(rf"(?<!\w)({known})(?!\w)", question, re.I):
             party = names.get(mention[1].lower())
             if party is None:
-                return None, mention[1]
+                return found, mention[1]
             found.add(party)
-    return (found.pop() if len(found) == 1 else None), None
+    return found, None
+
+
+def _mentioned(question: str, names: Mapping[str, str | None]) -> tuple[str | None, str | None]:
+    """Find the party named in a question about caps, even without a verb."""
+    found, unclear = _party_mentions(question, names)
+    return (found.pop() if len(found) == 1 and not unclear else None), unclear
 
 
 def _plain_marks(text: str) -> str:

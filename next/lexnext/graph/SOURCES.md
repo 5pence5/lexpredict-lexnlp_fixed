@@ -10,7 +10,7 @@ The wording for questions about failures, remedies, attendance, frequency, insur
 
 The expressions for one-line instalment schedules, remittances and settling invoices, and the examples in the local question command were written here on 2026-12-27 under the MIT licence. They use invented agreements.
 
-The wording for yes/no questions about obligations and rights in `query.py` and for uncured defects in `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
+The wording for yes/no questions about obligations, rights and required approvals in `query.py` and for uncured defects in `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
 
 The expressions in `who.py` for joint declarations, legal forms and the separators between party names were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 
