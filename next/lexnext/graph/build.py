@@ -2323,6 +2323,13 @@ class _Builder:
             elif self.siblings(duty, remedy):
                 score *= 1.25
             scored.append((score, duty))
+        if len(scored) > 1 and (verb := breach_topics.missed_act(said)):
+            direct = [
+                (score, d)
+                for score, d in scored
+                if breach_topics.same_act(verb, words, self.says(d.norm.action or d.norm.range))
+            ]
+            scored = direct or scored
         scored.sort(key=lambda s: (-s[0], abs(s[1].norm.start - remedy.norm.start)))
         best = scored[0][0] if scored else 0.0
         back = SAME_THING.search(said)
