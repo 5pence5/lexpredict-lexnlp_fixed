@@ -1552,11 +1552,12 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
 
 
 # "We'll pay it within 14 days": what "it" is stands in the duty before.
-_POINTS_AT_IT: Final = re.compile(
-    r"^\W*+(?:\S+\s+){1,5}?(?:pay|send|return|deliver|keep|give|complete|do|sign|repay|provide)\s+"
-    r"(?:it|them)\b|\b(?:any|some|all|part|none)\s+of\s+(?:it|them)\b",
+_ACT_ON_IT: Final = re.compile(
+    r"\W*+(?:\S+\s+){1,5}?(?:pay|send|return|deliver|keep|give|complete|do|sign|repay|provide)\s+"
+    r"(?:it|them)\b",
     re.I,
 )
+_PART_OF_IT: Final = re.compile(r"\b(?:any|some|all|part|none)\s+of\s+(?:it|them)\b", re.I)
 
 
 class _Index:
@@ -1596,7 +1597,11 @@ class _Index:
                         self.failures.setdefault(duty.id, []).append(part.label)
                     else:
                         self.payment_conditions.add(duty.id)
-            if before is not None and not joined and _POINTS_AT_IT.search(text):
+            if (
+                before is not None
+                and not joined
+                and (_ACT_ON_IT.match(text) or _PART_OF_IT.search(text))
+            ):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
             before = duty
@@ -1663,8 +1668,10 @@ class _Index:
             if direct < 1.0 and word in FORMS:
                 for form in FORMS[word]:
                     direct = max(direct, words.get(form, 0.0))
-            near = max((0.75 * words.get(f, 0.0) for f in SYNONYMS.get(word, ())), default=0.0)
-            got += weight * max(direct, near)
+            if direct < 0.75:
+                for near in SYNONYMS.get(word, ()):
+                    direct = max(direct, 0.75 * words.get(near, 0.0))
+            got += weight * direct
         return got / total if total else 0.0
 
 
@@ -2747,12 +2754,16 @@ def _has_stem(graph: ContractGraph, text: str, root: str) -> bool:
 
 def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
-    text = graph._cached(_plain_contract)
+    text = None
     question = _plain_marks(question)
     for match in _CAPITALS.finditer(question):
         name = match[0].removesuffix("'s").rstrip("'-")
         lower = name.lower()
-        if lower == "i" or lower.startswith("i'") or lower in names.plain or lower in text:
+        if lower == "i" or lower.startswith("i'") or lower in names.plain:
+            continue
+        if text is None:
+            text = graph._cached(_plain_contract)
+        if lower in text:
             continue
         # "Client Data and Personal Data", "the Buyer's Safety Officer": each part is known.
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
@@ -2768,9 +2779,15 @@ def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | 
     word = role[1].lower()
     if word in names.plain or said in _QUESTION_WORDS:
         return None
-    if (word in text or not (word.isascii() and text.isascii())) and re.search(
-        rf"\b{re.escape(role[1])}s?\b", text, re.I
-    ):
+    if text is None:
+        text = graph._cached(_plain_contract)
+    # Start at the first possible literal instead of checking every position
+    # in a long contract. In lowercase text, long s and dotless i can still
+    # match ASCII under re.I. Use the full search for those spellings.
+    start = 0
+    if role[1].isascii() and "\u0131" not in text and "\u017f" not in text:
+        start = text.find(word)
+    if start >= 0 and re.compile(rf"\b{re.escape(role[1])}s?\b", re.I).search(text, start):
         return None
     for near in NEAR.get(said, ()):
         if near != said and _has_stem(graph, text, near):
