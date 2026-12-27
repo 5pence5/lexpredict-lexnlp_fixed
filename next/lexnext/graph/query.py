@@ -27,6 +27,7 @@ from . import (
     billing_questions,
     breach_refs,
     cap_questions,
+    custody,
     disclosure_questions,
     duty_terms,
     failure_questions,
@@ -77,7 +78,7 @@ from .topics import (
 from .words import FAILURE, ONLY_OWED, STOP, content, find_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
-_SPECIFIC: Final = disclosure_questions.ACTIONS | {service_terms.COST}
+_SPECIFIC: Final = disclosure_questions.ACTIONS | {service_terms.COST, custody.KEEP_RELEASE}
 _MUST: Final = frozenset({"obligation"})
 _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
@@ -598,6 +599,8 @@ def _specific_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) 
     """Filter each related duty even when a different clause establishes its relevance."""
     if verb == service_terms.COST:
         return _service_fits(graph, query, scope)
+    if verb == custody.KEEP_RELEASE:
+        return _custody_fits(graph, query, scope)
     fits: list[_Fit] = []
     for key, caution in disclosure_questions.rules(graph, verb, query.topic).items():
         duty = graph.node(key)
@@ -628,6 +631,30 @@ def _service_fits(graph: ContractGraph, query: Query, scope: Scope) -> list[_Fit
                 notes = (*notes, "The question names the customer. Check the supplier's terms.")
         fits.append((1.0, duty, notes, bool(graph.out(duty.id, "bound"))))
     return fits
+
+
+def _custody_fits(graph: ContractGraph, query: Query, scope: Scope) -> list[_Fit]:
+    """Find the custodian and the release terms without assigning either duty to a recipient."""
+    storage: list[_Fit] = []
+    release: list[_Fit] = []
+    for duty in graph.nodes("duty"):
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        if not (role := custody.role(graph, duty, query.topic)):
+            continue
+        named = bool(graph.out(duty.id, "bound"))
+        if role == "keep":
+            storage.append((1.0, duty, notes, named))
+        elif not query.party or any(e.target == query.party for e in graph.out(duty.id, "owed_to")):
+            caution = "Check who can receive the item and on what conditions."
+            release.append((1.0, duty, (*notes, caution), named))
+    if query.party:
+        holders = {custody.actors(graph, f[1]) for f in release if f[3]}
+        storage = [f for f in storage if custody.actors(graph, f[1]) in holders]
+    if storage and not release:
+        warning = "This describes custody. No matching release was found."
+        return [(s, d, (*n, warning), b) for s, d, n, b in storage]
+    return [*storage, *release]
 
 
 def _near_best(
@@ -1046,15 +1073,21 @@ class _Show:
             payments = _paid_on_breach(self.graph, duty, self.query)
             linked = tuple(c for c in match.consequences if c.duty in payments)
             match = replace(match, consequences=linked)
+        if extra := self._related(duty, match):
+            quote = _quote(self.graph, extra.passage, _clause_label(self.graph, extra.duty))
+            match = replace(match, related=(quote,), notes=(*match.notes, extra.note))
+        return match
+
+    def _related(self, duty: Node, match: Match) -> related.Context | None:
+        if self.query.action_verb == custody.KEEP_RELEASE:
+            return custody.restriction(self.graph, duty, self.scope, self.query.topic)
         if (
             (self.query.within or self.query.due_by)
             and match.deadlines
             and not self.query.consequences
-            and (extra := related.confirmation(self.graph, duty, self.scope, self.query.party))
         ):
-            quote = _quote(self.graph, extra.passage, _clause_label(self.graph, extra.duty))
-            match = replace(match, related=(quote,), notes=(*match.notes, extra.note))
-        return match
+            return related.confirmation(self.graph, duty, self.scope, self.query.party)
+        return None
 
     def matches(self, index: _Index | None, fits: list[_Fit]) -> list[Match]:
         """Return the matches. An event described in the words of the question goes first."""
@@ -2968,10 +3001,12 @@ def _interpret(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
     event_problem = event_problem or marking_questions.problem(plain)
-    if not (condition or cutoff or problem or event_problem) and service_terms.CUE.search(plain):
+    if not (condition or cutoff or problem or event_problem) and (
+        service_terms.CUE.search(plain) or custody.CUE.search(plain)
+    ):
         clause, rest = _clause_command(plain)
-        if service := service_terms.request(rest):
-            return _price_query(service, names, asked_by, clause), plain
+        if item := service_terms.request(rest) or custody.request(rest):
+            return _item_query(item, names, asked_by, clause), plain
     if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
         return _scenario(access, names, asked_by), plain
     if not (cutoff or problem or event_problem) and (
@@ -3020,22 +3055,26 @@ def _interpret(
     return query, question
 
 
-def _price_query(
-    request: service_terms.Request,
+def _item_query(
+    request: service_terms.Request | custody.Request,
     names: Mapping[str, str | None],
     asked_by: str | None,
     clause: str | None,
 ) -> Query:
-    """Resolve 'do we pay extra' without treating a supplier as a payer."""
-    customer = (request.customer or "").lower().removeprefix("the ")
+    """Resolve the intended recipient or customer separately from the actor in a clause."""
+    if isinstance(request, custody.Request):
+        who, verb = request.recipient, custody.KEEP_RELEASE
+    else:
+        who, verb = request.customer, service_terms.COST
+    customer = (who or "").lower().removeprefix("the ")
     speaker = customer in {"we", "i"}
     if customer and not speaker and customer not in names:
-        return Query(event_problem="Specify which party pays for the service.")
+        return Query(event_problem="Specify which party the question is about.")
     return Query(
         party=asked_by if speaker else names.get(customer),
-        ambiguous_party=request.customer if customer in names and not names[customer] else None,
+        ambiguous_party=who if customer in names and not names[customer] else None,
         topic=request.item,
-        action_verb=service_terms.COST,
+        action_verb=verb,
         clause=clause,
     )
 
