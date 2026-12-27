@@ -38,6 +38,7 @@ from . import (
     price_lists,
     receipt_questions,
     restrictions,
+    service_terms,
     shipment_questions,
 )
 from .any_breach import from_data
@@ -73,6 +74,7 @@ from .topics import (
 from .words import FAILURE, ONLY_OWED, STOP, content, find_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
+_SPECIFIC: Final = disclosure_questions.ACTIONS | {service_terms.COST}
 _MUST: Final = frozenset({"obligation"})
 _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
@@ -489,8 +491,8 @@ def _select(
     applies: Callable[[Node], bool] | None,
 ) -> list[_Fit]:
     """Rank only the duties that meet the explicit constraints."""
-    if not applies and query.action_verb and query.action_verb in disclosure_questions.ACTIONS:
-        return _disclosure_fits(graph, query, scope, query.action_verb)
+    if not applies and query.action_verb and query.action_verb in _SPECIFIC:
+        return _specific_fits(graph, query, scope, query.action_verb)
     fits: list[_Fit] = []
     act = _requested_act(query)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
@@ -587,8 +589,10 @@ def _billing_terms(graph: ContractGraph, query: Query, scope: Scope, fits: list[
             fits.append((score, other, (*notes, billing_questions.BALANCE_NOTE), True))
 
 
-def _disclosure_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) -> list[_Fit]:
+def _specific_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) -> list[_Fit]:
     """Filter each related duty even when a different clause establishes its relevance."""
+    if verb == service_terms.COST:
+        return _service_fits(graph, query, scope)
     fits: list[_Fit] = []
     for key, caution in disclosure_questions.rules(graph, verb, query.topic).items():
         duty = graph.node(key)
@@ -598,6 +602,26 @@ def _disclosure_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str
         if query.party and bound and query.party not in bound:
             continue
         fits.append((1.0, duty, (*notes, *caution), bool(bound)))
+    return fits
+
+
+def _service_fits(graph: ContractGraph, query: Query, scope: Scope) -> list[_Fit]:
+    """Find a charge or an explicit inclusion, retaining the actor in the contract."""
+    fits: list[_Fit] = []
+    names = graph._cached(_party_names)
+    for duty in graph.nodes("duty"):
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        if not (role := service_terms.customer_role(graph, duty, query.topic, query.party, names)):
+            continue
+        if query.party:
+            if role != "charged" and not any(
+                e.target == query.party for e in graph.out(duty.id, role)
+            ):
+                continue
+            if role != "bound":
+                notes = (*notes, "The question names the customer. Check the supplier's terms.")
+        fits.append((1.0, duty, notes, bool(graph.out(duty.id, "bound"))))
     return fits
 
 
@@ -2796,7 +2820,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if (
         query.payee
         or query.remedy_for
-        or query.action_verb in disclosure_questions.ACTIONS
+        or query.action_verb in _SPECIFIC
         or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
         or query._direct_payment
@@ -2866,6 +2890,10 @@ def _interpret(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
     event_problem = event_problem or marking_questions.problem(plain)
+    if not (condition or cutoff or problem or event_problem) and service_terms.CUE.search(plain):
+        clause, rest = _clause_command(plain)
+        if service := service_terms.request(rest):
+            return _price_query(service, names, asked_by, clause), plain
     if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
         return _scenario(access, names, asked_by), plain
     if not (cutoff or problem or event_problem) and (
@@ -2912,6 +2940,26 @@ def _interpret(
             condition=_Condition(question, trigger_only, asked_by),
         )
     return query, question
+
+
+def _price_query(
+    request: service_terms.Request,
+    names: Mapping[str, str | None],
+    asked_by: str | None,
+    clause: str | None,
+) -> Query:
+    """Resolve 'do we pay extra' without treating a supplier as a payer."""
+    customer = (request.customer or "").lower().removeprefix("the ")
+    speaker = customer in {"we", "i"}
+    if customer and not speaker and customer not in names:
+        return Query(event_problem="Specify which party pays for the service.")
+    return Query(
+        party=asked_by if speaker else names.get(customer),
+        ambiguous_party=request.customer if customer in names and not names[customer] else None,
+        topic=request.item,
+        action_verb=service_terms.COST,
+        clause=clause,
+    )
 
 
 def _scenario(
