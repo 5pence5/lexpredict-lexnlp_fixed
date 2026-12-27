@@ -402,13 +402,18 @@ def read_named(
                 reader = _Reader(facts, parties, bound)
                 if not reader.duties:
                     return []
-            found = reader.match(one, (start, end))
+            place = (start + one.start, start + one.end)
+            actor = None
+            if owner := parties.failure_owner(place):
+                place, actor = owner
+                if not actor.parties:
+                    continue
+            found = reader.match(one, (start, end), actor)
             if not found and one.how == "unpaid" and late_payments.debts(one.what):
                 # Do not retry "fails to pay rent" as a generic failure of
                 # the only payment, such as a deposit measured by the rent.
                 taken.append((one.start, one.end))
             if found:
-                place = (start + one.start, start + one.end)
                 terms = terms or duty_terms.Index(facts)
                 if terms.due_by(place, end) or terms.invoked(place):
                     continue  # The definition supplies the clause to check.
@@ -633,15 +638,16 @@ class _Reader:
 
     # -- whose duty it was ----------------------------------------------------
 
-    def match(self, one: _Failure, sentence: Range) -> _Found | None:
+    def match(self, one: _Failure, sentence: Range, owner: Who | None = None) -> _Found | None:
         """Find the duties a failure is a failure of, or nothing when none fits well."""
         a, b = sentence[0] + one.start, sentence[0] + one.end
-        who = self.failing(sentence, a, b)
+        who = owner or self.failing(sentence, a, b)
         blamed = set(who.parties) if not who.generic else set()
         # In "Pike shall pay Orla a penalty", the nearest party is
         # the recipient. Use the payer when the clause singles one out.
         if (
             one.how == "unpaid"
+            and not owner
             and (not blamed or late_payments.PAYS_CHARGE.search(self.text, sentence[0], a))
             and (payer := late_payments.payer(self.text, sentence, (a, b), self.parties))
         ):
