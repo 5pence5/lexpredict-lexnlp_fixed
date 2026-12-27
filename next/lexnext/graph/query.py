@@ -1484,7 +1484,7 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
 
 
 _PRICE_GROUPS: Final = frozenset(
-    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits"}
+    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits", "single_price"}
 )
 
 
