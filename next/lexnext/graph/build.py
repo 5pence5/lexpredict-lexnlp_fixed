@@ -1316,6 +1316,52 @@ class _Builder:
                 )
         return True
 
+    def link_repayment(self, remedy: _Duty) -> bool:
+        """Match a loan by its definition and an express promise by the same borrower."""
+        norm = remedy.norm
+        if (
+            norm.kind != "obligation"
+            or not norm.action
+            or not PAYS.search(self.says(norm.action))
+            or not norm.bearer
+            or norm.exceptions
+            or len(norm.conditions) != 1
+            or not remedy.who.parties
+            or remedy.who.rule not in {"named", "collective"}
+            or remedy.who.alternatives
+            or not (event := late_payments.REPAYMENT.fullmatch(self.text, *norm.conditions[0]))
+            or self.says(norm.bearer).casefold() != event["actor"].casefold()
+        ):
+            return False
+        loans = [
+            t
+            for a, b, t in self.uses.overlapping(*event.span("debt"))
+            if isinstance(t, Term)
+            and (a, b) == event.span("debt")
+            and t.term.casefold() == event["debt"].casefold()
+        ]
+        if len(loans) != 1:
+            return False
+        debt = loans[0]
+        matches = [
+            d
+            for d in self.duties
+            if debt.end <= d.norm.start
+            and d.norm.end <= event.start()
+            and d.who.parties == remedy.who.parties
+            and not d.who.alternatives
+            and d.norm.bearer
+            and self.says(d.norm.bearer).casefold() == event["actor"].casefold()
+            and late_payments.promises_repayment(self.text, d.norm, debt)
+        ]
+        if len(matches) != 1:
+            return False
+        self.breach(
+            matches[0], remedy, "duty", "defined_repayment", event.span(), 0.9,
+            debt.range, matches[0].norm.range,
+        )  # fmt: skip
+        return True
+
     def link_service_level(self, remedy: _Duty) -> bool:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
@@ -1659,6 +1705,31 @@ class _Builder:
             self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
         return True
 
+    def link_omitted_notice(self, remedy: _Duty) -> bool:
+        """Link the cost of proceeding without the notice required just before."""
+        who = remedy.who
+        if len(who.parties) != 1 or who.rule not in {"named", "pronoun"}:
+            return False
+        event = breach_reports.omitted(self.text, remedy.norm, self.parties, who.parties[0])
+        if not event:
+            return False
+        matches = [
+            duty
+            for duty in self.able_to_fail(remedy, event.span(), who)
+            if duty.clause == remedy.clause
+            and duty.who.parties == who.parties
+            and duty.who.rule in {"named", "pronoun"}
+            and breach_reports.required_notice(self.text, duty.norm, event)
+        ]
+        if len(matches) == 1:
+            duty = matches[0]
+            self.breach(
+                duty, remedy, "duty", "omitted_notice", event.span(), 0.88,
+                duty.norm.range, *duty.norm.conditions,
+            )  # fmt: skip
+            return True
+        return False
+
     def link_service_charge(self, remedy: _Duty) -> bool:
         """Read 'late payments will be assessed a service fee' even with a statutory proviso."""
         norm = remedy.norm
@@ -1714,10 +1785,11 @@ class _Builder:
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
                 or self.link_restoration(duty)
+                or self.link_omitted_notice(duty)
                 or self.link_service_charge(duty)
             ):
                 continue
-            if self.f.terms and self.link_service_level(duty):
+            if self.f.terms and (self.link_service_level(duty) or self.link_repayment(duty)):
                 continue
             if self.link_credit(duty) or self.link_unmet(duty):
                 continue
@@ -2058,8 +2130,9 @@ class _Builder:
         return event
 
     def faults(self, place: Range) -> str:
-        """Blank out words of fees and sums owed that do not imply a failure."""
+        """Blank out terms that describe an item or charge without implying a failure."""
         said = late_payments.without_fee_label(self.says(place))
+        said = breach_topics.without_description(said)
         return ONLY_OWED.sub(lambda m: " " * len(m[0]), said)
 
     def is_remedy(self, duty: _Duty) -> bool:
@@ -2995,6 +3068,41 @@ class _Builder:
                 )  # fmt: skip
         return True
 
+    def scheduled_balance(
+        self,
+        label: str,
+        here: list[_Duty],
+        chosen: list[_Duty],
+        at_fault: Who,
+    ) -> tuple[_Duty, Range] | None:
+        """Tie an accelerated balance to the named debt in the cited schedule."""
+        if len(at_fault.parties) != 1 or at_fault.rule != "named":
+            return None
+        promise = [
+            (d, creditor)
+            for d in chosen
+            if d.norm.kind == "obligation"
+            and d.who.parties == at_fault.parties
+            and d.who.rule == "named"
+            and not d.norm.conditions
+            and not d.norm.exceptions
+            and (creditor := late_payments.principal(self.text, d.norm, self.parties, label))
+        ]
+        if len(promise) != 1:
+            return None
+        anchor, creditor = promise[0]
+        if creditor in at_fault.parties:
+            return None
+        payments = set(chosen)
+        balances = [
+            d
+            for d in here
+            if d not in payments
+            and d.norm.start >= anchor.norm.end
+            and late_payments.accelerated_to(self.text, d.norm, self.parties, label) == creditor
+        ]
+        return (balances[0], anchor.norm.range) if len(balances) == 1 else None
+
     def fail_by_reference(
         self,
         remedy: _Duty,
@@ -3045,6 +3153,21 @@ class _Builder:
                     bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
                 )
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
+                if (
+                    sure
+                    and unpaid
+                    and not all_duties
+                    and len(refs) == len(ref.targets) == 1
+                    and (schedule := late_payments.SCHEDULE.search(before))
+                    and (
+                        balance := self.scheduled_balance(schedule["label"], here, chosen, at_fault)
+                    )
+                ):
+                    owing, promise = balance
+                    self.breach(
+                        owing, remedy, "clause", "scheduled_balance", place, 0.88,
+                        ref.range, promise, *owing.norm.conditions, *via,
+                    )  # fmt: skip
                 for duty in chosen:
                     basis = self.clause_promise(duty, whole=all_duties and not via)
                     goal = not all_duties and breach_refs.unmet_goal(

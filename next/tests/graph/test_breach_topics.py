@@ -92,6 +92,33 @@ def test_an_explicit_failure_of_that_same_act_remains_direct(act, event):
     assert edge.source == "act"
 
 
+@pytest.mark.parametrize(
+    "event",
+    [
+        "If Pike inspects a broken door",
+        "If Pike finds a broken door",
+        "If Pike observes broken doors",
+        "If Pike uses the broken door",
+    ],
+)
+def test_a_broken_item_does_not_indicate_failure_to_inspect(event):
+    assert not claimed("inspect the broken door", event).into("end", "on_breach")
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        "If Pike fails to inspect the broken door",
+        "If Pike has broken the agreement",
+    ],
+)
+def test_damage_wording_preserves_a_separate_failure_and_its_quote(event):
+    graph = claimed("inspect the broken door", event)
+    (edge,) = graph.into("end", "on_breach")
+    assert edge.attrs["certain"]
+    assert graph.quote(edge.evidence[0]) == event
+
+
 def test_issuing_a_prohibited_notice_can_itself_be_a_breach():
     ban = f"Pike shall not {NOTICE}"
     event = "If Pike has provided Orla with a Notice of Default"
