@@ -241,6 +241,14 @@ def _clock(toks: list[Token], i: int, b: int) -> int | None:
 
 def named_date(toks: list[Token], i: int, b: int) -> int | None:
     """Distinguish 'by the Closing Date' from 'by the Buyer'."""
+    if (
+        i + 1 < b
+        and toks[i].low in ("this", "that", "such")
+        and toks[i + 1].low in ("day", "date", "deadline")
+        and not (i > 1 and toks[i - 2].low == "as" and toks[i - 1].low == "on")
+        and (i + 2 >= b or toks[i + 2].low not in ("as", "of", "when", "which", "that"))
+    ):
+        return i + 2  # “after that date” keeps the reference to the date in the text.
     k = i + (i < b and toks[i].low == "the")
     if day := _day(toks, k, b):
         return day

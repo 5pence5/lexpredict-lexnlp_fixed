@@ -20,6 +20,9 @@ _AGREED = lx.word_set("agreed provided stated directed specified authorised auth
 _CONSENT = lx.word_set("consent permission approval authorisation authorization")
 _QUALIFIERS = lx.word_set("the prior written express specific signed advance")
 _STATE = lx.word_set("late overdue due complete correct valid final outstanding unpaid")
+_OPENING = lx.word_set("""
+    subject unless provided in after before on at by from until following prior as no not
+""")
 
 
 class SubjectReader(TextReader):
@@ -126,8 +129,8 @@ class SubjectReader(TextReader):
             lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
         if (
             not t.inverted
-            and t.a - lo > 3
-            and self._low(lo) in ("subject", "unless", "provided", "in")
+            and t.a - lo > 2
+            and self._low(lo) in _OPENING
             and (actor := self._qualified_actor(lo, t.a)) is not None
         ):
             return Subject(actor, t.a, lo, True, self._neg(actor))
@@ -151,7 +154,9 @@ class SubjectReader(TextReader):
         if not hit:
             return None
         cue, _, k = hit
-        if cue == "subject to":
+        if cue == "calendar":
+            actor = k  # “After the due date Orla may …”
+        elif cue == "subject to":
             actor = after_reference(self.toks, k, end)
             if actor == k:
                 while k < end and self._low(k) in _QUALIFIERS:

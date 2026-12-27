@@ -235,6 +235,16 @@ class JudgeReader(TextReader):
         happens = ("incurred", "suffered", "sustained", "arise", "occur", "result", "happen")
         if t.modal in ("may", "can") and verb in happens and not t.negative and not neg:
             return None  # "expenses that may be incurred by the Buyer"
+        if (
+            t.modal in ("may", "can")
+            and not t.negative
+            and verb in ("increase", "decrease", "rise", "fall", "drop")
+            and s.clause < s.a
+            and s.b == s.a + 1
+            and self._low(s.a) not in lx.PERSON_NOUNS | lx.PRONOUNS
+            and (t.verb + 1 >= b or self._low(t.verb + 1) in ("by", "to", "from", ".", ";", ","))
+        ):
+            return None  # “After that date Demand may increase” describes a possibility.
         if verb == "operate" and self._low(t.verb + 1) in ("to", "as"):
             return None  # "delay shall operate to extend the Term"
         if t.passive:
