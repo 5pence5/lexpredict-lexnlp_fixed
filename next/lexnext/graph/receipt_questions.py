@@ -31,7 +31,8 @@ _MODAL: Final = (
     r"(?:is|are)\s+(?:entitled|permitted|required|allowed|obliged)\s+to\s+){0,4}"
 )
 _RECEIVE: Final = re.compile(
-    _MODAL + r"(?:get|receive|be\s+(?:sent|given|paid|issued|granted|provided))\s+", re.I
+    _MODAL + r"(?:get|receive|(?P<passive>be\s+(?:sent|given|paid|issued|granted|provided)))\s+",
+    re.I,
 )
 _NOUN: Final = re.compile(
     _MODAL + r"(?=(?:an?|the|its|their|each|every|all|written|annual|monthly|quarterly)\s+)", re.I
@@ -54,6 +55,33 @@ def item(verb: str | None, topic: frozenset[str]) -> frozenset[str] | None:
     """Separate an explicit receipt verb from the requested object."""
     if verb in {"get", "receive"} and stem(verb) in topic:
         return topic - {stem(verb)}
+    return None
+
+
+def sender(
+    tail: str, names: Mapping[str, str | None], known: str, asked_by: str | None = None
+) -> str | None:
+    """Resolve a single source. “Orla Services” need not be “Orla”."""
+    found = re.match(
+        rf"(?:the\s+)?({known or r'(?!)'}|us|me)(?!\w|['\u2019]s)"
+        r"\s*(?:$|[.,;?!]$|(?:within|in|under|by|before|after|upon|during|on|for|at|unless|if)\b)",
+        tail,
+        re.I,
+    )
+    if not found:
+        return None
+    name = found[1].lower()
+    return asked_by if name in {"us", "me"} else names.get(name)
+
+
+def stated_sender(text: str, names: Mapping[str, str | None], known: str) -> str | None:
+    """“Paid by Pike” identifies a sender. “Approved by Pike” identifies an approver."""
+    receive = _RECEIVE.match(text)
+    part = _END.search(text, receive.end() if receive else 0)
+    if part and (
+        part[0].lower() == "from" or (receive and receive["passive"] and part[0].lower() == "by")
+    ):
+        return sender(text[part.end() :].lstrip(), names, known)
     return None
 
 
