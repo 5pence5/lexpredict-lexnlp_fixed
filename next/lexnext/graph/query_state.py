@@ -133,6 +133,8 @@ def checked_fields(cls: type[Query], data: Mapping[str, Any]) -> dict[str, Any]:
                 raise ValueError(f"Expected a boolean for {name} in saved query")
         elif value is None:
             continue
+        elif name == "recipient_fallback" and value not in ("two_party", "named"):
+            raise ValueError("Invalid recipient_fallback in saved query")
         elif name in {"within", "ahead"}:
             result[name] = _length(value)
         elif name == "due_by":

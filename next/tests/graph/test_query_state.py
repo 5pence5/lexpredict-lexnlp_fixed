@@ -7,9 +7,20 @@ from datetime import date, datetime
 
 import pytest
 
-from lexnext.graph import Length, Query, Span, ask, find, read_question
+from lexnext.graph import (
+    ContractGraph,
+    Edge,
+    Length,
+    Query,
+    Span,
+    ask,
+    build_graph,
+    find,
+    read_question,
+)
 from lexnext.graph.__main__ import _encode
 
+from .test_graph_links import contract, duty
 from .test_graph_query import pair
 
 
@@ -104,6 +115,8 @@ def test_passages_calendar_and_lengths_restore_their_own_types():
         ("condition", ["what", [], 1]),
         ("receipt", [None, 0, "time"]),
         ("receipt", ["p", True, "unknown"]),
+        ("prefer_dated", 1),
+        ("recipient_fallback", "always"),
         ("refusal", ["", False]),
         ("refusal", ["stop", "true"]),
     ],
@@ -132,3 +145,63 @@ def test_nested_json_keys_cannot_overwrite_a_filter():
     repeated = saved.replace('"value": 3', '"value": 3, "value": 30')
     with pytest.raises(ValueError, match="Repeated"):
         Query.from_json(repeated)
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("When must Pike do it?", ["invoice"]),
+        ("How soon must Pike pay?", ["invoice"]),
+        ("When must Pike keep insurance?", ["insure"]),
+        ("What must Pike do?", ["invoice", "insure"]),
+        ("Must Orla have insurance?", []),
+        ("Can Pike subcontract?", []),
+    ],
+)
+@pytest.mark.parametrize("show", [False, True])
+def test_replaying_when_preserves_the_deadline_preference_and_other_party_notes(
+    graph, question, wanted, show
+):
+    answer = ask(graph, question, show_remedies=show)
+    assert [m.duty for m in answer.matches] == wanted
+    query = read_question(graph, question, show_remedies=show)
+    assert query == answer.query
+    assert query.prefer_dated == question.startswith(("When", "How soon"))
+    if not wanted:
+        assert "was not found for" in answer.reason
+        assert query.recipient_fallback == "named"
+    assert find(graph, Query.from_json(query.to_json())) == answer
+
+
+def test_manual_deadline_preference_keeps_undated_matches_when_none_have_dates(graph):
+    both = Query("p", kinds=frozenset({"obligation"}))
+    assert [m.duty for m in find(graph, both).matches] == ["invoice", "insure"]
+    query = Query("p", kinds=both.kinds, prefer_dated=True)
+    assert [m.duty for m in find(graph, query).matches] == ["invoice"]
+    with pytest.raises(ValueError, match="recipient_fallback"):
+        find(graph, Query(recipient_fallback="any"))
+
+
+def test_overriding_clauses_appear_in_source_order_before_and_after_graph_storage():
+    clauses = [
+        ("1", "1 Pike shall send annual reports."),
+        ("2", "2 Orla may cancel a report."),
+        ("3", "3 Orla may postpone a report."),
+    ]
+    graph = build_graph(
+        contract(
+            " ".join(body for _, body in clauses),
+            [
+                duty("send", "Pike shall send annual reports", "Pike"),
+                duty("cancel", "Orla may cancel a report", "Orla", kind="permission"),
+                duty("wait", "Orla may postpone a report", "Orla", kind="permission"),
+            ],
+            clauses=clauses,
+        )
+    )
+    graph.add_edge(Edge("c3", "c1", "overrides", "explicit"))
+    graph.add_edge(Edge("c2", "c1", "overrides", "explicit"))
+    answer = ask(graph, "What must Pike send?")
+    (send,) = answer.matches
+    assert [q.clause for q in send.gives_way_to] == ["2", "3"]
+    assert answer == find(ContractGraph.from_json(graph.to_json()), answer.query)
