@@ -161,14 +161,16 @@ def test_a_blank_line_finishes_an_interactive_session(monkeypatch):
     assert stream.readline() == "Do not read this line.\n"
 
 
-def test_optional_remedies_keep_the_literal_words_and_the_normal_search(run, tmp_path):
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_optional_remedies_keep_the_literal_words_and_the_normal_search(run, tmp_path, newline):
     path = tmp_path / "delivery.txt"
     contract = (
         'Agreement between Orla Limited (the "Buyer") and Pike Limited (the "Supplier").\n\n'
         "1. The Supplier shall deliver the goods within 30 days.\n"
         "2. If the Supplier fails to deliver the goods in time, the Supplier shall pay £500.\n"
     )
-    path.write_text(contract, encoding="utf-8")
+    contract = contract.replace("\n", newline)
+    path.write_bytes(contract.encode("utf-8"))
     args = (str(path), "--json", "-q", "What must the Supplier do within 30 days?")
     plain, _ = run(*args)
     extra, _ = run(*args, "--show-remedies")
