@@ -3,7 +3,7 @@
 
 import pytest
 
-from lexnext.graph import ContractGraph, build_graph
+from lexnext.graph import ContractGraph, build_graph, describe
 
 from .test_graph_links import contract, duty
 
@@ -214,3 +214,59 @@ def test_breach_of_earlier_promises_cannot_apply_to_every_duty(subject):
         ],
     )
     assert not any(e.attrs["scope"] == "agreement" for e in build_graph(facts).edges("on_breach"))
+
+
+def joined_rules(target, *, tagged=True, excepted=False):
+    a = "(a) insure the vessel"
+    b = "(b) obtain a permit"
+    shared = f"Pike shall {a} and {b}"
+    section = f"3 {shared}."
+    condition = f"If Pike breaches clause {target}"
+    refs = [(f"clause {target}", f"c{target}")]
+    if excepted:
+        condition += " except clause 3(a)"
+        refs.append(("clause 3(a)", "c3(a)"))
+    remedy = f"{condition}, Orla may terminate this Agreement"
+    duties = [
+        duty("cover", shared, "Pike", action="insure the vessel"),
+        duty("permit", shared, "Pike", action="obtain a permit"),
+    ]
+    if tagged:
+        duties.append(duty("end", remedy, "Orla", kind="right", conditions=[condition]))
+    return contract(
+        f"{section} 4 {remedy}.",
+        duties,
+        clauses=[("3", section), ("3(a)", a, "c3"), ("3(b)", b, "c3"), ("4", f"4 {remedy}.")],
+        refs=refs,
+    )
+
+
+@pytest.mark.parametrize("tagged", [True, False])
+@pytest.mark.parametrize(
+    ("target", "expected"), [("3(a)", {"cover"}), ("3(b)", {"permit"}), ("3", {"cover", "permit"})]
+)
+def test_a_cited_list_item_follows_its_own_action_even_with_a_shared_quotation(
+    target, expected, tagged
+):
+    facts = joined_rules(target, tagged=tagged)
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    if tagged:
+        edges = graph.into("end", "on_breach")
+        assert {e.source for e in edges} == expected
+        assert all(e.attrs["certain"] for e in edges)
+        assert all(graph.quote(e.evidence[1]) == f"clause {target}" for e in edges)
+    assert {
+        d for d in ("cover", "permit") if any(c.stated for c in describe(graph, d).consequences)
+    } == expected
+    for d in ("cover", "permit"):
+        assert describe(graph, d).quote.text.startswith("Pike shall")
+
+
+@pytest.mark.parametrize("tagged", [True, False])
+def test_an_excepted_list_item_remains_excluded_even_with_a_shared_quotation(tagged):
+    facts = joined_rules("3", tagged=tagged, excepted=True)
+    graph = build_graph(facts)
+    if tagged:
+        assert [e.source for e in graph.into("end", "on_breach")] == ["permit"]
+    assert not describe(graph, "cover").consequences
+    assert any(c.stated for c in describe(graph, "permit").consequences)

@@ -9,7 +9,7 @@ the right and cut conditions, exceptions and timing out of it.
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import replace
 
 from . import lexicon as lx
@@ -701,12 +701,26 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         """Split joined promises once, keeping the opening and the local negative distinct."""
         t = d.trig
         ban = d.kind == "prohibition"
-        if not (
-            (d.kind == "obligation" and self._low(t.b - 1) == "to") or (ban and t.rule == "promise")
+        parts: Iterable[Action]
+        if (
+            t.rule == "modal"
+            and t.verb == t.b
+            and d.bearer
+            and d.kind in ("obligation", "right")
+            and not t.negative
         ):
+            parts = self._modal_actions(t.verb, d.end, allow_ban=d.kind == "obligation")
+            if not parts:
+                yield d
+                return
+        elif (d.kind == "obligation" and self._low(t.b - 1) == "to") or (
+            ban and t.rule == "promise"
+        ):
+            parts = self._actions(Action(t.verb, d.end, ban), listed=False)
+        else:
             yield d
             return
-        for part in self._actions(Action(t.verb, d.end, ban), listed=False):
+        for part in parts:
             if part.verb == t.verb:
                 yield d if part.end == d.end else replace(d, end=part.end)
                 continue
@@ -714,9 +728,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             # condition before "to", while "promptly" modifies only "pay".
             mid = [p for p in t.mid if p[0] < t.b]
             mid.extend(part.mid)
-            kind: NormKind = "prohibition" if part.negative else "obligation"
+            kind: NormKind = "prohibition" if part.negative else ("obligation" if ban else d.kind)
             a, b = part.negative_words or (t.a, t.a + 1 if ban else t.b)
-            rule = "promise-not" if part.negative else t.rule
+            rule = "promise-not" if part.negative and t.rule != "modal" else t.rule
             trig = replace(t, a=a, b=b, kind=kind, verb=part.verb, rule=rule, mid=mid)
             yield replace(d, trig=trig, kind=kind, act=part.start, end=part.end)
 

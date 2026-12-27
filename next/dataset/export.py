@@ -125,9 +125,16 @@ def broad_kind(exact: str) -> str:
 
 
 def _money(amount: dict[str, Any]) -> str | None:
-    if amount["kind"] == "percent" or (amount.get("value") and not amount.get("currency")):
+    if amount["kind"] == "percent" or (amount.get("value") is not None and not amount.get("currency")):
         return "percent"
     return "money" if amount.get("currency") else None
+
+
+def _plain(value: str | int | float) -> str:
+    """Remove trailing fractional zeros without rounding to the active decimal context."""
+    # Decimal(float) would also expose the binary approximation of a JSON number.
+    digits = format(Decimal(str(value)), "f")
+    return digits.rstrip("0").rstrip(".") if "." in digits else digits
 
 
 def flat(data: dict[str, Any], text: str) -> dict[str, Any]:
@@ -153,7 +160,7 @@ def flat(data: dict[str, Any], text: str) -> dict[str, Any]:
         if kind is None:  # a formula or a blank, with nothing to say what it is
             add("money", amount["at"], None, scored=False)
             continue
-        plain = format(Decimal(value).normalize(), "f") if value else None
+        plain = _plain(value) if value is not None else None
         add(
             kind,
             amount["at"],

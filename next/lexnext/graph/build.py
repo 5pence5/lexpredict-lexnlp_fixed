@@ -321,8 +321,10 @@ class _Builder:
         self.dated = {d.id for d in facts.deadlines if d.value is not None or d.date is not None}
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
-            if duty.clause:
-                self.by_clause[duty.clause].append(duty)
+            # A reference to a list item follows the act in it. The graph's
+            # containment edge still describes the full quotation.
+            if home := self.clause_at(*breach_refs.target(duty.norm)):
+                self.by_clause[home].append(duty)
         # Two duties may quote the same sentence. Prefer the local action
         # for a sum, date or reference, retaining the shared lead as fallback.
         places = [(*self.joined[d.norm.id], d) for d in self.duties if d.norm.id in self.joined]
@@ -1674,10 +1676,12 @@ class _Builder:
             and bool(ACTS_ON_BREACH.search(act))
         )
         extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
+        # A reciprocal right for a named pair does not cover an unknown outsider.
+        unnamed = len(at_fault.parties) > 1 and not at_fault.alternatives
         for duty in targets:
             if self.states_fact(duty):
                 continue
-            if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
+            if duty.who.parties or (unnamed and self.can_be_broken(duty)):
                 self.breach(
                     duty,
                     remedy,

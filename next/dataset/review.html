@@ -86,21 +86,37 @@ function resumed() {
   $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
   $("resume").hidden = false;
 }
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (saved) {
-    for (const [id, a] of Object.entries(saved.answers || {})) {
-      if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") continue;
-      state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
+function missedItem(item) {
+  if (!item) return;
+  const { start, end, quote, note } = item;
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
+      typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
+  return { start, end, quote, note };
+}
+const progress = browserReview(key);
+const saved = progress.saved;
+if (saved) {
+  let skipped = !Array.isArray(saved.missed) || !saved.answers ||
+    typeof saved.answers !== "object" || Array.isArray(saved.answers);
+  for (const [id, a] of Object.entries(saved.answers || {})) {
+    if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") {
+      skipped = true;
+      continue;
     }
-    if (Array.isArray(saved.missed)) state.missed = saved.missed;
-    state.through = saved.revision === revision && saved.through === true && !state.missed.length;
-    if (!blank() && typeof saved.name === "string") state.name = saved.name;
-    if (!blank()) resumed();
+    state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
   }
-} catch { $("warning").hidden = false; }
+  if (Array.isArray(saved.missed)) for (const item of saved.missed) {
+    const valid = missedItem(item);
+    if (valid) state.missed.push(valid);
+    else skipped = true;
+  }
+  if (skipped) showWarning("Some saved items could not be matched. Check the restored answers against your last download.");
+  state.through = !skipped && saved.revision === revision && saved.through === true && !state.missed.length;
+  if (!blank() && typeof saved.name === "string") state.name = saved.name;
+  if (!blank()) resumed();
+}
 let current = null;
-const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
+const keep = () => progress.keep(state);
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const short = s => { s = s.replace(/\s+/g, " "); return s.length > 220 ? s.slice(0, 150) + " … " + s.slice(-60) : s; };
 const spot = (layer, r) => r[main[layer] || "at"];
@@ -247,10 +263,10 @@ offerResume(blank, doc => {
         Object.hasOwn(saved.answers, a.record)) return;
     saved.answers[a.record] = { print: a.print, right: a.right, note: a.note };
   }
-  for (const { start, end, quote, note } of doc.missed) {
-    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
-        typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
-    saved.missed.push({ start, end, quote, note });
+  for (const item of doc.missed) {
+    const valid = missedItem(item);
+    if (!valid) return;
+    saved.missed.push(valid);
   }
   return saved;
 }, saved => {

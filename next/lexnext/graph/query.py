@@ -13,15 +13,22 @@ the passages to read before relying on that.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import dataclass, field, replace
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from dataclasses import dataclass, field, fields, replace
 from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms, indemnities, payment_questions, price_lists
+from . import (
+    breach_refs,
+    duty_terms,
+    failure_questions,
+    indemnities,
+    payment_questions,
+    price_lists,
+)
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -96,6 +103,16 @@ class Query:
     """Why a stated date cannot be used. Preserve the rest of the question for review."""
     due_by: date | None = None
     """Only duties with a calendar deadline falling on or before this day."""
+    remedy_for: str | None = field(default=None, kw_only=True)
+    """Whose right or benefit is requested when asking what follows from a breach."""
+    event_problem: str | None = field(default=None, kw_only=True)
+    """Why a description of failure cannot be interpreted safely."""
+
+    def __setstate__(self, state: list[object]) -> None:
+        """Use defaults for trailing fields missing in older frozen dataclass pickles."""
+        for i, item in enumerate(fields(self)):
+            value = state[i] if i < len(state) else item.default
+            object.__setattr__(self, item.name, value)
 
     @property
     def _original_debt(self) -> bool:
@@ -222,6 +239,23 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     ``confirm`` is asked about each remedy that may follow from a breach of those duties.
     Raises ``ValueError`` if a party id in the query is absent from the graph.
     """
+    if query.remedy_for is not None:
+        _check_party(graph, query.remedy_for)
+        if not query.consequences:
+            raise ValueError("remedy_for requires consequences=True")
+    answer = _search(graph, query, confirm)
+    if query.remedy_for and (answer.matches or answer.unnamed):
+        return _for_party(graph, answer, query.remedy_for)
+    return answer
+
+
+def _search(
+    graph: ContractGraph,
+    query: Query,
+    confirm: Confirm | None,
+    applies: Callable[[Node], bool] | None = None,
+) -> Answer:
+    """Check each requested condition before comparing the scores of competing duties."""
     _check_party(graph, query.party)
     if query.payee is not None:
         _check_party(graph, query.payee)
@@ -229,8 +263,8 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         not isinstance(query.due_by, date) or isinstance(query.due_by, datetime)
     ):
         raise TypeError("due_by must be a calendar date without a time")
-    if query.calendar_problem:
-        return Answer(query, reason=query.calendar_problem)
+    if problem := query.calendar_problem or query.event_problem:
+        return Answer(query, reason=problem)
     if query.ambiguous_party and query.party is None:
         return Answer(
             query,
@@ -243,30 +277,7 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     index = graph._cached(_Index) if query.topic else None
-    fits: list[_Fit] = []
-    duties = (
-        index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
-    )
-    for duty in duties:
-        notes = _eligible(graph, duty, query, scope)
-        if notes is None:
-            continue
-        bound = {e.target for e in graph.out(duty.id, "bound")}
-        if query.party and bound and query.party not in bound:
-            continue
-        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
-            continue
-        score = index.score(duty.id, query.topic) if index else 1.0
-        if score >= (query.minimum_topic if query.topic else 0):
-            fits.append((score, duty, notes, bool(bound)))
-    if query.topic and fits:
-        best = max(f[0] for f in fits)
-        near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
-        fits = [f for f in fits if f[0] >= near * best]
-        if query.kinds == _MUST_NOT:
-            fits = _bans_beside(graph, fits, query, scope)
-    if fits and query.consequences and (query.topic or query._original_debt):
-        fits = _causes(graph, fits, query, scope)
+    fits = _select(graph, query, scope, index, applies)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
@@ -282,9 +293,56 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     if loose:
         return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
     places = _places(graph, query, scope, show.look)
+    if applies:
+        return Answer(
+            query, reason="No matching duty with that condition was found.", look_at=places
+        )
     return Answer(
         query, reason=NOT_FOUND, look_at=places, closest=_closest(graph, query, places, scope)
     )
+
+
+def _select(
+    graph: ContractGraph,
+    query: Query,
+    scope: Scope,
+    index: _Index | None,
+    applies: Callable[[Node], bool] | None,
+) -> list[_Fit]:
+    """Rank only the duties that meet the explicit constraints."""
+    fits: list[_Fit] = []
+    duties = (
+        index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
+    )
+    for duty in duties:
+        notes = _eligible(graph, duty, query, scope)
+        if notes is None:
+            continue
+        bound = {e.target for e in graph.out(duty.id, "bound")}
+        if query.party and bound and query.party not in bound:
+            continue
+        if applies and not applies(duty):
+            continue
+        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+            continue
+        if applies and index:
+            # The event has its own test. Only the commanded action can answer
+            # "What must Orla sign if Pike fails to sign the lease?"
+            words = _action_words(graph, duty, query.topic)
+            score = index.cover(dict.fromkeys(words, 1.0), query.topic)
+        else:
+            score = index.score(duty.id, query.topic) if index else 1.0
+        if score >= (query.minimum_topic if query.topic else 0):
+            fits.append((score, duty, notes, bool(bound)))
+    if query.topic and fits:
+        best = max(f[0] for f in fits)
+        near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
+        fits = [f for f in fits if f[0] >= near * best]
+        if query.kinds == _MUST_NOT and not applies:
+            fits = _bans_beside(graph, fits, query, scope)
+    if fits and query.consequences and (query.topic or query._original_debt):
+        fits = _causes(graph, fits, query, scope)
+    return fits
 
 
 _PAID_TO: Final = re.compile(
@@ -303,6 +361,10 @@ _PAYMENT: Final = re.compile(
 
 def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
     """Look for the act itself, excluding actors, headings and separate conditions."""
+    return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
+
+
+def _action_words(graph: ContractGraph, duty: Node, requested: frozenset[str]) -> set[str]:
     quote = duty.spans[0]
     start, end = duty.attrs.get("action") or (quote.start, quote.end)
     omit = [
@@ -316,7 +378,7 @@ def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[st
         omit.append(bearer)
     for edge in graph.out(duty.id, "owed_to"):
         for s in edge.evidence:
-            if s.doc == quote.doc and stem(verb) in subject(graph.quote(s)):
+            if s.doc == quote.doc and not requested.isdisjoint(subject(graph.quote(s))):
                 omit.append((s.start, s.end))  # "to the Seller" cannot establish a sale.
     text = graph.documents[quote.doc]
     parts = []
@@ -325,7 +387,7 @@ def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[st
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    return mentions_act(subject(" ".join(parts)), verb, topic)
+    return subject(" ".join(parts))
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -354,6 +416,73 @@ def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
             ):
                 return True
     return False
+
+
+def _benefits(graph: ContractGraph, key: str, party: str) -> bool:
+    """Look for the holder of a right or the recipient of a duty."""
+    if not key:
+        return False  # unparsed text can only be offered for review
+    duty = graph.node(key)
+    if duty.attrs["kind"] in _MAY | _NEED_NOT:
+        return any(e.target == party for e in graph.out(key, "bound"))
+    if duty.attrs["kind"] != "obligation":
+        return False
+    span = duty.spans[0]
+    if action := duty.attrs.get("action"):
+        span = Span(span.doc, *action)
+    return any(
+        span.contains(mention)
+        and not any(
+            item.spans[0].contains(mention)
+            for kind in ("if", "unless")
+            for item in graph.targets(key, kind)
+        )
+        for edge in graph.out(key, "owed_to")
+        if edge.target == party
+        for mention in edge.evidence
+    )
+
+
+def _for_party(graph: ContractGraph, answer: Answer, party: str) -> Answer:
+    """Require evidence for the requested party before attributing a remedy to it."""
+    review: list[Quote] = []
+    context: list[Match] = []
+
+    def relevant(matches: tuple[Match, ...]) -> tuple[Match, ...]:
+        kept = []
+        for match in matches:
+            own = []
+            other = []
+            for effect in match.consequences:
+                supported = effect.confirmed
+                if supported is None:
+                    supported = not any(failure_questions.paid_charge(q.text) for q in effect.why)
+                if supported and _benefits(graph, effect.duty, party):
+                    own.append(effect)
+                else:
+                    other.append(effect.quote)
+            if own or (BY_ITS_WORDS in match.notes and _benefits(graph, match.duty, party)):
+                kept.append(
+                    replace(match, consequences=tuple(own), look_at=(*match.look_at, *other))
+                )
+            else:
+                context.append(replace(match, consequences=()))
+                review.extend((*match.look_at, *other))
+        return tuple(kept)
+
+    matches = relevant(answer.matches)
+    unnamed = relevant(answer.unnamed)
+    check = tuple(m for m in answer.check if _benefits(graph, m.duty, party))
+    if matches or unnamed:
+        reason = "" if matches else "It was not found who this applies to."
+        return replace(answer, matches=matches, unnamed=unnamed, check=check, reason=reason)
+    name = graph.node(party).label
+    return Answer(
+        answer.query,
+        reason=f"No remedy for {name} was linked to the duty. Check who is entitled to act.",
+        closest=tuple(context),
+        look_at=tuple(dict.fromkeys([*review, *(m.quote for m in check)])),
+    )
 
 
 def _paid_on_breach(graph: ContractGraph, duty: Node, query: Query) -> set[str]:
@@ -1495,8 +1624,8 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
-    query, question = _interpret(question, names, asked_by)
-    if query.calendar_problem:
+    query, question, commanded = _interpret(question, names, asked_by)
+    if query.calendar_problem or query.event_problem:
         return find(graph, query)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
@@ -1540,9 +1669,9 @@ def ask(
         and not _MUST_ASK.search(question)
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
-    answer = find(graph, query, confirm=confirm)
     if condition:
-        return _conditioned(answer, condition, names)
+        return _conditioned(graph, query, commanded, condition, names, confirm)
+    answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
         answer = replace(answer, matches=dated or answer.matches)
@@ -1608,6 +1737,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         _REQUIRED.search(command)
         or _NOT_REQUIRED.search(command)
         or _NOT_DO.search(command)
+        or failure_questions.asks_permission(command, condition, known)
         or (
             _LIST.match(command)
             and re.search(rf"\b(?:{_LIST_NOUN}|allowed|permitted|entitled|exempt)\b", command, re.I)
@@ -1637,7 +1767,14 @@ def _event_words(condition: str, names: Mapping[str, str | None]) -> set[str]:
     return words
 
 
-def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]) -> Answer:
+def _conditioned(
+    graph: ContractGraph,
+    query: Query,
+    commanded: frozenset[str],
+    condition: str,
+    names: Mapping[str, str | None],
+    confirm: Confirm | None,
+) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
     actor, _ = _event_actor(condition, names)
     negative = bool(_NOT_DONE.search(condition))
@@ -1645,42 +1782,35 @@ def _conditioned(answer: Answer, condition: str, names: Mapping[str, str | None]
     limit, strict, _ = _time_limit(condition)
     odd = _SEVERAL_LIMITS.search(condition) if limit else _ODD_LIMIT.search(condition)
     if odd:
-        return Answer(
-            answer.query, reason=f'The time limit "{odd[0]}" in the condition was unclear.'
-        )
+        return Answer(query, reason=f'The time limit "{odd[0]}" in the condition was unclear.')
 
-    def applies(match: Match) -> bool:
-        phrases = match.exceptions if condition.lower().startswith("unless") else match.conditions
-        if condition.lower().startswith("when"):
-            phrases = (*phrases, *match.deadlines)
-        for quote in phrases:
-            if actor and _event_actor(quote.text, names)[0] != actor:
+    kinds: tuple[str, ...] = ("unless",) if condition.lower().startswith("unless") else ("if",)
+    if condition.lower().startswith("when"):
+        kinds = ("if", "due")
+
+    def applies(duty: Node) -> bool:
+        phrases = (part for kind in kinds for part in graph.targets(duty.id, kind))
+        for part in phrases:
+            text = graph.quote(part.spans[0])
+            if actor and _event_actor(text, names)[0] != actor:
                 continue
-            if bool(_NOT_DONE.search(quote.text)) != negative:
+            if bool(_NOT_DONE.search(text)) != negative:
                 continue
             if limit:
-                stated, exclusive, _ = _time_limit(quote.text)
+                stated, exclusive, _ = _time_limit(text)
                 if (
                     not stated
                     or strict != exclusive
                     or not (limit.fits(stated) == stated.fits(limit) == "yes")
                 ):
                     continue
-            actual = _event_words(quote.text, names)
+            actual = _event_words(text, names)
             if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
                 return True
         return False
 
-    matches = tuple(m for m in answer.matches if applies(m))
-    unnamed = tuple(m for m in answer.unnamed if applies(m))
-    if not matches and not unnamed:
-        return Answer(
-            answer.query,
-            reason="No matching duty with that condition was found.",
-            look_at=answer.look_at,
-        )
-    reason = "" if matches else "It was not found who this applies to."
-    return replace(answer, matches=matches, unnamed=unnamed, reason=reason)
+    answer = _search(graph, replace(query, topic=commanded), confirm, applies)
+    return replace(answer, query=query)
 
 
 def _could_receive(query: Query, question: str) -> bool:
@@ -1689,7 +1819,7 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee:
+    if query.payee or query.remedy_for:
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
@@ -1716,7 +1846,7 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
 
 def _interpret(
     question: str, names: Mapping[str, str | None], asked_by: str | None
-) -> tuple[Query, str]:
+) -> tuple[Query, str, frozenset[str]]:
     """Remove the cutoff before interpreting a month name as a party or a topic."""
     plain = " ".join(question.split())
     command, condition = _command_and_condition(plain, names)
@@ -1730,10 +1860,33 @@ def _interpret(
         body = command.removesuffix(asked) + remaining
         command = re.sub(r"\bfall(?:s|ing)?\s+due\b", "due", body, flags=re.I)
         question = plain.replace(asked, remaining, 1)
+    event = None
+    event_problem = failure_questions.problem(plain)
+    if event_problem and (known := _names_pattern(names, plain)):
+        event_problem = failure_questions.problem(
+            re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
+        )
+    if not (condition or cutoff or problem or event_problem) and (
+        cut := failure_questions.CUE.search(command)
+    ):
+        event = failure_questions.focus(
+            command, cut, names, _names_pattern(names, command), asked_by
+        )
+        if event:
+            command = event.question
     query = _read_command(command, condition, names, asked_by, cutoff)
+    if event_problem:
+        query = replace(query, consequences=False, payee_on_duty=False, event_problem=event_problem)
+    if event and event.unclear:
+        query = replace(query, party=None, ambiguous_party=event.unclear)
+    elif event and event.remedy_for and query.consequences:
+        query = replace(query, remedy_for=event.remedy_for)
     if problem:
         query = replace(query, calendar_problem=problem, due_by=None)
-    return query, question
+    commanded = query.topic
+    if condition and not query.caps:
+        query = replace(query, topic=commanded | _event_words(condition, names))
+    return query, question, commanded
 
 
 def _read_command(
@@ -1766,7 +1919,12 @@ def _read_command(
     clause, rest = read_clause(rest)
     if clause:
         rest = re.sub(r"^\s*(?:under|in|from|per)\s*,?\s*(?=what|which|who)", "", rest, flags=re.I)
-    breach = bool(_BREACH.search(question) or (payee and re.search(r"\bif\b", question, re.I)))
+    # An explicit "What penalty must X pay if ...?" already names a result.
+    # Do not swap it for the cause when checking that very condition.
+    breach = not condition and bool(
+        _BREACH.search(failure_questions.LATE_CHARGE.sub("fee", question))
+        or (payee and re.search(r"\bif\b", question, re.I))
+    )
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
     second = _AND_IF_NOT.search(rest)
@@ -1790,8 +1948,6 @@ def _read_command(
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
     topic = _topic(rest, names, breach)
-    if condition:
-        topic.update(_event_words(condition, names))
     verb = None
     if (
         party
@@ -1826,6 +1982,8 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if failure_questions.LATE_CHARGE.search(plain):
+        words.add(stem("late"))
     if not words and re.search(
         r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):

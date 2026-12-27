@@ -37,6 +37,27 @@ This gives one row for each contract, the words behind each value, and a calenda
 
 `--party Buyer` puts what is worse for the Buyer first. [More](../lexnext/compare/README.md)
 
+## Ask about duties locally
+
+This experimental reader uses English rules. It runs on your computer with the standard installation. Start with an invented agreement.
+
+    python -m lexnext.graph --demo
+
+The Buyer owes $500 within 14 days. The Seller owes a $25 refund within 7 days. The third question asks what the Buyer must pay within 10 days, so neither amount matches.
+
+    python -m lexnext.graph contract.docx -q "What must the Seller deliver?" -q "When must the Buyer pay?"
+    python -m lexnext.graph contract.docx --parties
+    python -m lexnext.graph contract.docx --as-party PARTY_ID -q "What must we pay?"
+    python -m lexnext.graph contract.docx --json < questions.txt > answers.jsonl
+
+Replace `PARTY_ID` with an ID from `--parties` for the same text. You can also run `python -m lexnext.graph contract.docx` and type a question per line. A blank line ends an interactive session. With redirected input, empty lines are skipped. The contract is read once per session.
+
+**Check every answer against the contract.** A missing answer can mean the reader missed a duty. A match may omit a condition, and a suggested remedy may concern another duty. [How the reader works](../lexnext/graph/README.md).
+
+Add `--json` for one record per question. Each includes the question, the answer, any reading issues and the SHA-256 of the reader's UTF-8 text. A quote uses character positions in that text, starting at zero and excluding the end. Keep the exact line endings. In an answer, `unnamed` holds duties whose actor could not be established. A consequence with `stated: false` is a passage to check. Even a stated link needs review. Output can contain sensitive contract text.
+
+An answered or unanswered search exits with status 0. Status 1 indicates a processing error and 2 indicates invalid arguments or input. For PDFs install the `pdf` extra. Scans need readable text first.
+
 ## Ask a question
 
     python -m lexnext.ai contract.docx "Who pays for delivery?" --ollama gemma4:e4b-it-qat

@@ -22,6 +22,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 - Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
 - A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
 - An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
+- A shared “shall”, “must”, “will” or “may” can cover several actions. “Shall notify the Buyer within five days and reimburse the Agent within thirty days” gives each action its own recipient and deadline. “Inspect and repair the Goods” shares an object and stays together. Alternatives, nested instructions and ambiguous conditions can also stay together. Read the full quote before deciding which qualifications apply.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
 - In “may withdraw by giving the Tenant thirty days' notice”, `counterparties` includes “the Tenant” and `timing` keeps the full notice requirement. A phrase like “upon receipt of notice to the Tenant” does not identify the sender of that notice.

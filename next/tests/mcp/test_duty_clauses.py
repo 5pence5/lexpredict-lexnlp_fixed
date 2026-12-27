@@ -82,14 +82,17 @@ def test_an_invalid_cutoff_is_refused_before_opening_the_file(tmp_path, due_by):
         tools.find_duties("duties.txt", due_by=due_by)
 
 
-def test_fixed_deadlines_keep_their_quotes_and_payment_schedules(tmp_path):
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["LF", "CRLF"])
+def test_fixed_deadlines_keep_their_quotes_and_payment_schedules(tmp_path, newline):
     text = """1. The Supplier shall deliver the goods before July 1, 2027.
 2. The Supplier shall issue a receipt on July 1, 2027.
 3. The Buyer shall pay on June 15 and July 15, 2027.
 4. The Buyer shall pay within 15 days of June 15, 2027.
 5. The Buyer shall pay on June 30, 2027.
 """
-    (tmp_path / "duties.txt").write_text(text, encoding="utf-8")
+    # Offsets refer to the exact text on disk, including both characters of CRLF.
+    text = text.replace("\n", newline)
+    (tmp_path / "duties.txt").write_bytes(text.encode())
     tools = Toolbox(Folders([tmp_path]), locale="en")
     cutoff = "2027-06-30"
     assert tools.find_duties("duties.txt")["total"] == 5

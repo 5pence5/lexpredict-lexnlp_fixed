@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from .facts import Facts, Range, Term
+from .facts import Facts, Norm, Range, Term
 from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED, SUCH_BREACH
 
 # "This clause 3" already says which clause. Leave numbered references alone.
@@ -94,6 +94,13 @@ _NARROW: Final = re.compile(
     r"\s*(?:relating\s+to|concerning|as\s+to|in\s+respect\s+of|regarding|to\s+the\s+extent)\b",
     re.I,
 )
+
+
+def target(norm: Norm) -> Range:
+    """Locate a duty by its own act when the quotation includes a shared list opening."""
+    if norm.action and norm.start <= norm.action[0] < norm.action[1] <= norm.end:
+        return norm.action
+    return norm.range
 
 
 def whole(before: str, after: str) -> bool:

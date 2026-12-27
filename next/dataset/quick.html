@@ -89,10 +89,11 @@ const $ = id => document.getElementById(id);
 const revision = /*REVISION*/null;
 /*RESUME*/
 const key = "quick-check:" + revision;
+const progress = browserReview(key);
 const idOf = c => c.file + " " + c.record;
 const empty = () => ({ revision, at: 0, name: "", answers: {} });
 let state = empty();
-const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
+const keep = () => progress.keep(state);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
 function passage(c, full) {
@@ -178,22 +179,29 @@ addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if (k === "y") answer(true); else if (k === "n") answer(false); else if (k === "u") answer(null); else if (k === "arrowleft") go(-1); else if (k === "arrowright" && !$("next").hidden) go(1);
 });
+function firstOpen(answers) {
+  const i = cards.findIndex(c => !Object.hasOwn(answers, idOf(c)));
+  return i < 0 ? cards.length : i;
+}
 function start(saved) {
   // The same record ID can denote a different claim in another edition.
   // Never reuse an answer, reviewer name or position across editions.
-  if (saved?.revision !== revision) {
-    try { saved = JSON.parse(localStorage.getItem(key)); } catch { $("warning").hidden = false; }
-  }
+  if (saved?.revision !== revision) saved = progress.saved;
   if (saved?.revision === revision && saved.answers) {
     for (const c of cards) {
       const a = saved.answers[idOf(c)];
       if (!a || ![true, false, null].includes(a.right)) continue;
       state.answers[idOf(c)] = { right: a.right, note: a.right !== true && typeof a.note === "string" ? a.note : "" };
     }
-    if (Object.keys(state.answers).length) {
+    const done = Object.keys(state.answers).length, next = firstOpen(state.answers);
+    const paused = saved.at === cards.length && Number.isInteger(saved.left) &&
+      saved.left >= 0 && saved.left < cards.length && saved.left <= next;
+    const gap = done > next || done !== Object.keys(saved.answers).length || (saved.at > next && !paused);
+    if (gap) showWarning("Some answers are missing. Check the next unanswered card and review your saved answers.");
+    if (done) {
       if (typeof saved.name === "string") state.name = saved.name;
-      if (Number.isInteger(saved.at) && saved.at >= 0 && saved.at <= cards.length) state.at = saved.at;
-      if (Number.isInteger(saved.left) && saved.left >= 0 && saved.left < cards.length) state.left = saved.left;
+      state.at = !gap && Number.isInteger(saved.at) && saved.at >= 0 ? saved.at : next;
+      if (paused && !gap) state.left = saved.left;
       $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
       $("resume").hidden = false;
     }
@@ -205,13 +213,17 @@ offerResume(() => !Object.keys(state.answers).length, doc => {
   if (!Array.isArray(doc.quick) || !doc.quick.length || doc.quick.length > cards.length) return;
   const saved = empty();
   saved.name = doc.by;
-  // A quick download contains the answered prefix, in the order shown.
+  // A recovered session can have a gap. Answers must still match the
+  // original cards in order, with no repeated or out-of-date votes.
+  let i = 0;
   for (const a of doc.quick) {
-    const c = cards[saved.at++];
-    if (!validAnswer(a, true) || a.file !== c.file || a.sha256 !== c.sha256 ||
-        a.record !== c.record || a.print !== c.print || a.picked !== c.picked) return;
+    if (!validAnswer(a, true)) return;
+    while (i < cards.length && (cards[i].file !== a.file || cards[i].record !== a.record)) i++;
+    const c = cards[i++];
+    if (!c || a.sha256 !== c.sha256 || a.print !== c.print || a.picked !== c.picked) return;
     saved.answers[idOf(c)] = { right: a.right, note: a.note };
   }
+  saved.at = firstOpen(saved.answers);
   return saved;
 }, saved => { start(saved); keep(); scrollTo(0, 0); });
 const hot = window.claude?.hot;

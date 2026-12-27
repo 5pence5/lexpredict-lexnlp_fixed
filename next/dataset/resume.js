@@ -1,4 +1,51 @@
 // SPDX-License-Identifier: MIT
+// Keep malformed downloads from turning into different answers on re-export.
+function parseReview(text) {
+  let fields = 0;
+  const broken = /[\ud800-\udfff]/u;
+  const doc = JSON.parse(text, (key, value) => {
+    if (broken.test(key) || (typeof value === "string" && broken.test(value))) throw Error();
+    if (value && typeof value === "object" && !Array.isArray(value)) fields += Object.keys(value).length;
+    return value;
+  });
+  // Each colon outside a string introduces a field. JSON.parse keeps only
+  // the last value for a repeated key, even if it was spelled with escapes.
+  const outside = text.replace(/"(?:[^"\\]|\\.)*"/g, "");
+  if (outside.split(":").length - 1 !== fields) throw Error();
+  return doc;
+}
+
+function showWarning(message) {
+  if (message) $("warning").textContent = message;
+  $("warning").hidden = false;
+}
+
+function browserReview(key) {
+  let saved, previous, stopped = false;
+  function stop(message) {
+    stopped = true;
+    showWarning(message);
+  }
+  try {
+    previous = localStorage.getItem(key);
+    if (previous !== null) saved = parseReview(previous);
+  } catch { stop(); }
+  // Always compare before saving. Two tabs can edit the same offline page
+  // even when a browser delivers no storage events for local files.
+  function keep(state) {
+    if (stopped) return;
+    try {
+      if (localStorage.getItem(key) !== previous) {
+        stop("Another tab changed the saved review. This tab has stopped saving. Export your answers before closing.");
+        return;
+      }
+      previous = JSON.stringify(state);
+      localStorage.setItem(key, previous);
+    } catch { stop(); }
+  }
+  return { saved, keep };
+}
+
 // Embedded in both review pages. Only restore a complete, matching download
 // into a blank review. Leave the live answers untouched if any entry fails.
 function validAnswer(answer, allowUnsure) {
@@ -15,7 +62,8 @@ function offerResume(blank, read, restore) {
     input.value = "";
     let saved;
     try {
-      const doc = JSON.parse(await file.text());
+      const doc = parseReview(new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer()));
+      if ("quick" in doc && ("answers" in doc || "missed" in doc || "read_through" in doc)) throw Error();
       if (!blank() || doc.revision !== revision || typeof doc.by !== "string" || !doc.by.trim() ||
           typeof doc.on !== "string" || !/^\d{4}-\d\d-\d\d$/.test(doc.on) || doc.on.startsWith("0000") ||
           new Date(doc.on).toISOString().slice(0, 10) !== doc.on) throw Error();

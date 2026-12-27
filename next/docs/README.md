@@ -9,6 +9,7 @@ Start with the [quick start](quick-start.md): install it and read your own contr
 | See the main points of one contract | `lexnext contract.docx --format summary` | [Quick start](quick-start.md#2-read-a-contract) |
 | Find risks and gaps, with the exact words | `python -m lexnext.review contract.docx` | [Second look](../lexnext/review/README.md) |
 | Put a folder of contracts in one spreadsheet, with a calendar of their dates | `python -m lexnext.portfolio contracts/ -o contracts.xlsx` | [Spreadsheet](../lexnext/portfolio/README.md) |
+| Ask about duties and deadlines locally (experimental) | `python -m lexnext.graph --demo` | [Local questions](command-line.md#ask-about-duties-locally) |
 | Ask Claude about my contracts in plain words | Set it up once | [Use it from Claude](assistants.md) |
 | Compare two versions | `python -m lexnext.compare old.docx new.docx` | [Comparing](../lexnext/compare/README.md) |
 | See what the wording is after amendments (experimental) | `python -m lexnext.inforce contract.docx amendment.docx -o now.html` | [Wording in force](../lexnext/inforce/README.md) |
