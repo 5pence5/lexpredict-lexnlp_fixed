@@ -312,7 +312,16 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
                 continue
         if (
             rules
-            and p.low in ("p.m.", "a.m.")
+            and (
+                p.low in ("p.m.", "a.m.")
+                or (
+                    i >= 2
+                    and p.text.endswith(".")
+                    and p.text.isupper()
+                    and p.text.count(".") >= 2
+                    and toks[i - 2].low in _CITES
+                )
+            )
             and t.cap
             and t.gap
             and (
@@ -320,7 +329,7 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
                 or (i + 1 < len(toks) and toks[i + 1].low in lx.MODALS)
             )
         ):
-            cut = True  # The full stop also belongs to the clock abbreviation.
+            cut = True  # The stop also belongs to “p.m.” or “paragraph I.C.”
         elif rules and t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i):
             cut = True
         elif ends_sentence(toks, i):
