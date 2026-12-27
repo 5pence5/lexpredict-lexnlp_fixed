@@ -18,6 +18,8 @@ The expressions for comparing an omitted act with a prohibited act in `breach_to
 
 The checks for permission lists, notices and local conditions in `service_levels.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented service schedules and the development split of the linked contracts.
 
+The expressions for accelerated balances in cited payment schedules in `late_payments.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
 The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.

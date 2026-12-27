@@ -2995,6 +2995,41 @@ class _Builder:
                 )  # fmt: skip
         return True
 
+    def scheduled_balance(
+        self,
+        label: str,
+        here: list[_Duty],
+        chosen: list[_Duty],
+        at_fault: Who,
+    ) -> tuple[_Duty, Range] | None:
+        """Tie an accelerated balance to the named debt in the cited schedule."""
+        if len(at_fault.parties) != 1 or at_fault.rule != "named":
+            return None
+        promise = [
+            (d, creditor)
+            for d in chosen
+            if d.norm.kind == "obligation"
+            and d.who.parties == at_fault.parties
+            and d.who.rule == "named"
+            and not d.norm.conditions
+            and not d.norm.exceptions
+            and (creditor := late_payments.principal(self.text, d.norm, self.parties, label))
+        ]
+        if len(promise) != 1:
+            return None
+        anchor, creditor = promise[0]
+        if creditor in at_fault.parties:
+            return None
+        payments = set(chosen)
+        balances = [
+            d
+            for d in here
+            if d not in payments
+            and d.norm.start >= anchor.norm.end
+            and late_payments.accelerated_to(self.text, d.norm, self.parties, label) == creditor
+        ]
+        return (balances[0], anchor.norm.range) if len(balances) == 1 else None
+
     def fail_by_reference(
         self,
         remedy: _Duty,
@@ -3045,6 +3080,21 @@ class _Builder:
                     bool(BROKE_CLAUSE.search(before)) and not ONLY_NAMED.search(before)
                 )
                 sure = sure or bool(IS_BROKEN.match(self.text, ref.end, place[1]))
+                if (
+                    sure
+                    and unpaid
+                    and not all_duties
+                    and len(refs) == len(ref.targets) == 1
+                    and (schedule := late_payments.SCHEDULE.search(before))
+                    and (
+                        balance := self.scheduled_balance(schedule["label"], here, chosen, at_fault)
+                    )
+                ):
+                    owing, promise = balance
+                    self.breach(
+                        owing, remedy, "clause", "scheduled_balance", place, 0.88,
+                        ref.range, promise, *owing.norm.conditions, *via,
+                    )  # fmt: skip
                 for duty in chosen:
                     basis = self.clause_promise(duty, whole=all_duties and not via)
                     goal = not all_duties and breach_refs.unmet_goal(

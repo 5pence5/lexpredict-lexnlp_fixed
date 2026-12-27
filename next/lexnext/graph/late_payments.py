@@ -157,6 +157,71 @@ _DEBTOR: Final = re.compile(
 )
 
 
+SCHEDULE: Final = re.compile(
+    r"\b(?:fail(?:s|ed)?\s+to|(?:does|did)\s+not)\s+pay\s+the\s+"
+    r"(?P<label>[\w-]+)\s+amount\s+(?:as\s+provided\s+in|under|in\s+accordance\s+with)"
+    r"\s+the\s+payment\s+schedule\s+(?:(?:set\s+forth|set\s+out|stated)\s+)?in\s+$",
+    re.I,
+)
+_PRINCIPAL: Final = re.compile(
+    r"pay\s+(?:to\s+)?(?P<creditor>[\w-]+(?:\s+[\w-]+){0,4}?)\s+"
+    r"(?:(?:the\s+sum\s+of\s+)?[$£€]?\d[\d,.]*(?:\s+\([^()]{1,100}\))?\s*(?P<open>\())?"
+    r"the\s+(?P<label>[\w-]+)\s+amount(?(open)\))\s*\.?",
+    re.I,
+)
+_REMAINING: Final = re.compile(
+    r"\ball\s+(?:the\s+)?(?:remaining\s+payments|payments\s+remaining)"
+    r"(?:\s+under\s+(?:this\s+agreement|the\s+(?P<label>[\w-]+)\s+agreement))?"
+    r"\s+(?:shall|will|must)\s+$",
+    re.I,
+)
+_DUE_TO: Final = re.compile(
+    r"become\s+due\s+and\s+payable\s+to\s+(?P<creditor>[\w-]+(?:\s+[\w-]+){0,4})",
+    re.I,
+)
+_WITHIN: Final = re.compile(
+    r"\s+within\s+(?:\d+|[a-z]+(?:-[a-z]+)?(?:\s+\(\d+\))?)\s+(?:business\s+|calendar\s+)?"
+    r"(?:days?|weeks?|months?)\b",
+    re.I,
+)
+_DEFAULT: Final = re.compile(
+    r"\b(?:default\w*|breach\w*|fail\w*|unless|except|not|overdue|arrears|unpaid"
+    r"|non[- ]?payment)\b",
+    re.I,
+)
+
+
+def principal(text: str, norm: Norm, parties: Parties, label: str) -> str | None:
+    """Require the debt itself or a sum expressly named by the payment promise."""
+    # The parenthetical name may be just outside the supplied action.
+    if (
+        norm.action
+        and (pay := _PRINCIPAL.fullmatch(text, norm.action[0], norm.end))
+        and pay["label"].lower() == label.lower()
+    ):
+        return parties.lookup(pay["creditor"])
+    return None
+
+
+def accelerated_to(text: str, norm: Norm, parties: Parties, label: str) -> str | None:
+    """Require a new deadline for all remaining payments. Exclude remedies for default."""
+    if norm.exceptions or norm.kind != "obligation" or not norm.action:
+        return None
+    start, end = norm.action
+    if not (action := _DUE_TO.fullmatch(text, start, end)):
+        return None
+    subject = _REMAINING.search(text, norm.start, start)
+    if not subject or (subject["label"] and subject["label"].lower() != label.lower()):
+        return None
+    if (
+        not _WITHIN.match(text, end, norm.end)
+        or _DEFAULT.search(text, norm.start, norm.end)
+        or any(_DEFAULT.search(text, *condition) for condition in norm.conditions)
+    ):
+        return None
+    return parties.lookup(action["creditor"])
+
+
 def without_fee_label(said: str) -> str:
     """'Pays the late fee' is performance. Keep all source offsets intact."""
     return _FEE_LABEL.sub("    ", said)
