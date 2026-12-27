@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from .records import LAYERS, digest, links
+from .records import LAYERS, digest, links, review_problem
 
 TEMPLATE = Path(__file__).with_name("review.html")
 OURS = {"found_by", "checked", "disputed"}
@@ -171,6 +171,67 @@ def validate(review: Mapping[str, Any]) -> None:
                 raise ValueError("a missed item's offsets must span its quote")
 
 
+def _current(submission: dict[str, Any], prints: dict[str, str], record_set: str) -> bool:
+    # Older downloads lack a record-set stamp. Only an exhaustive set of
+    # matching answers can establish which edition was read.
+    answers = submission.get("answers", [])
+    if "record_set" in submission:
+        matches = submission["record_set"] == record_set
+    else:
+        matches = len(answers) == len(prints)
+    return matches and all(prints.get(a["record"]) == a["print"] for a in answers)
+
+
+def _participation(keys: set[str], prints: dict[str, str], reviews: list[dict[str, Any]]) -> dict[str, Any]:
+    """Count distinct readers of each contested claim, regardless of their verdict."""
+    readers: dict[str, set[str]] = {key: set() for key in keys if key in prints}
+    for submission in reviews:
+        for answer in submission.get("answers", []):
+            key = answer["record"]
+            if key in readers and answer["print"] == prints[key]:
+                readers[key].add(submission["by"].strip())
+    return {key: {"print": prints[key], "reviewers": len(readers[key])} for key in sorted(readers)}
+
+
+def _completeness(prints: dict[str, str], reviews: list[dict[str, Any]]) -> dict[str, Any]:
+    """A quick answer cannot stand in for a reader's report of a missing label."""
+    record_set = _stamp(prints)
+    readers = {
+        item["by"].strip()
+        for item in reviews
+        if item.get("missed") or (item.get("read_through") and _current(item, prints, record_set))
+    }
+    return {"print": record_set, "reviewers": len(readers)}
+
+
+def _fewer(old: dict[str, Any], current: dict[str, Any]) -> bool:
+    return current["print"] == old["print"] and current["reviewers"] < old["reviewers"]
+
+
+def missing_inputs(summary: dict[str, Any], data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
+    """Flag missing readers and missing responses to an unchanged contested claim."""
+    problems = []
+    # A correction may invalidate all of a reader's answers. The download
+    # itself establishes whether their evidence is still available.
+    if problem := review_problem(summary):
+        raise ValueError(f"previous review: {problem}")
+    absent = {name.strip() for name in summary["by"]} - {item["by"].strip() for item in reviews}
+    if absent:
+        problems.append(f"Missing review downloads from {', '.join(sorted(absent))}")
+    # Older files name the readers but do not identify contested records.
+    previous = summary.get("contested", {})
+    if not previous and "incomplete" not in summary:
+        return problems
+    prints = fingerprints(data)
+    current = _participation(set(previous), prints, reviews)
+    lost = [key for key, count in current.items() if _fewer(previous[key], count)]
+    if lost:
+        problems.append(f"Fewer reviewers for unchanged contested records: {', '.join(lost)}")
+    if "incomplete" in summary and _fewer(summary["incomplete"], _completeness(prints, reviews)):
+        problems.append("Fewer readers reporting on the same edition with missing labels")
+    return problems
+
+
 def apply(
     data: dict[str, Any],
     reviews: list[dict[str, Any]],
@@ -196,14 +257,11 @@ def apply(
         if review.get("id") != data["id"] or review.get("sha256") != data["sha256"]:
             raise ValueError(f"{source}: this review is not for the current text of {data['id']}")
         answers = review.get("answers", [])
-        # Older downloads lack a record-set stamp. Only an exhaustive set
-        # of matching answers can establish which edition was read.
-        current = review["record_set"] == record_set if "record_set" in review else len(answers) == len(known)
+        current = _current(review, prints, record_set)
         outdated = []
         for answer in answers:
             key = answer["record"]
             if prints.get(key) != answer["print"]:
-                current = False
                 outdated.append(key)
                 continue
             people.add(by)
@@ -245,5 +303,9 @@ def apply(
         else:
             record.pop("checked", None)
     data["review"] = {"by": sorted(people), "checked": len(checked), "of": len(known)} if people else None
+    if disputed:
+        data["review"]["contested"] = _participation(disputed, prints, reviews)
+    if any(not item.get("fixed") for submission in reviews for item in submission.get("missed", [])):
+        data["review"]["incomplete"] = _completeness(prints, reviews)
     data["labelled_by"] = "ai+human" if people and not left else "ai"
     return left
