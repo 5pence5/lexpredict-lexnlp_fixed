@@ -318,6 +318,7 @@ def _select(
         index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
     )
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
+    money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -327,13 +328,17 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if act and not _has_action(graph, duty, act, query.topic):
+        if act and not money and not _has_action(graph, duty, act, query.topic):
             continue
-        if index and (applies or (query.consequences and duty.id in index.payment_conditions)):
+        if index and (
+            money or applies or (query.consequences and duty.id in index.payment_conditions)
+        ):
             # A payment in a positive condition cannot establish another
             # duty to pay. Likewise, only the commanded action can answer
             # "What must Orla sign if Pike fails to sign the lease?"
-            words = _action_words(graph, duty, query.topic)
+            words = _action_words(graph, duty, query.topic, payment=money)
+            if money and not mentions_act(words, "pay", query.topic):
+                continue
             score = index.cover(dict.fromkeys(words, 1.0), query.topic)
         else:
             score = index.score(duty.id, query.topic) if index else 1.0
@@ -357,7 +362,7 @@ def _select(
 
 
 _PAID_TO: Final = re.compile(
-    r"\b(?:pay|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|"
+    r"\b(?:(?P<pay>pay)|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|"
     r"credit(?:ed)?|(?P<remit>remit))\s+"
     r"(?:(?:(?!(?:and|or|if|when|but|to|then|shall|must)\b)"
     r"(?:[\w-]+|[$£€]?\d[\d.,]*%?)\s+){0,7}to\s+)?(?:the\s+)?$",
@@ -371,7 +376,8 @@ _FUNDS: Final = re.compile(
     r"(?:fees?|payments?|funds?|balance|proceeds|price|charges?|rent|sums?|amounts?|"
     r"commissions?|royalt(?:y|ies)|premiums?|money|deposits?|tax(?:es)?|dues)\b"
     r"(?!\s+(?:returns?|instructions?|receipts?|notices?|schedules?|lists?|tables?|"
-    r"statements?|invoices?|reports?|certificates?|forms?|records?|information)\b)",
+    r"statements?|invoices?|reports?|certificates?|forms?|records?|requests?|disputes?|"
+    r"reminders?|information)\b)",
     re.I,
 )
 
@@ -413,7 +419,7 @@ def _remits(graph: ContractGraph, duty: Node) -> bool:
 
 _GIVE: Final = re.compile(r"\b(?:give|grant|issue|provide)\s+(?:the\s+)?$", re.I)
 _PAYMENT: Final = re.compile(
-    r"\s+(?:with\s+)?(?:an?\s+|the\s+)?(?:payment|refund|rebate|compensation|"
+    rf"\s+(?:with\s+)?(?:an?\s+|the\s+)?(?:payment{payment_questions.PAYMENT_END}|refund|rebate|compensation|"
     r"credit(?!\s+(?:report|check|rating|score|card|line|history)\b))\b",
     re.I,
 )
@@ -424,9 +430,18 @@ def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[st
     return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
 
 
-def _action_words(graph: ContractGraph, duty: Node, requested: frozenset[str]) -> set[str]:
+def _action_words(
+    graph: ContractGraph, duty: Node, requested: frozenset[str], *, payment: bool = False
+) -> set[str]:
     quote = duty.spans[0]
     start, end = duty.attrs.get("action") or (quote.start, quote.end)
+    text = graph.documents[quote.doc]
+    if payment and quote.start < start:
+        # "Invoices shall be paid" can have just "paid" as its action.
+        for passive in payment_questions.PASSIVE.finditer(text, quote.start, end):
+            if passive.start() < start < passive.end():
+                start = passive.start()
+                break
     omit = [
         (s.start, s.end)
         for kind in ("if", "unless")
@@ -438,18 +453,24 @@ def _action_words(graph: ContractGraph, duty: Node, requested: frozenset[str]) -
         omit.append(bearer)
     for edge in graph.out(duty.id, "owed_to"):
         for s in edge.evidence:
-            if s.doc == quote.doc and not requested.isdisjoint(subject(graph.quote(s))):
+            if s.doc == quote.doc and (
+                payment or not requested.isdisjoint(subject(graph.quote(s)))
+            ):
                 omit.append((s.start, s.end))  # "to the Seller" cannot establish a sale.
-    text = graph.documents[quote.doc]
     parts = []
     for a, b in sorted(omit):
         if a < end and b > start:
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    words = subject(" ".join(parts))
+    body = " ".join(parts)
+    words = subject(body)
     if "remit" in words and _remits(graph, duty):
-        words.add("pay")
+        words.update(("pay", "payment"))
+    elif payment and not payment_questions.pays(body):
+        return set()
+    if payment and not words.isdisjoint(payment_questions.BILLS):
+        words.update(payment_questions.BILLS)
     return words
 
 
@@ -471,7 +492,13 @@ def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
             paid = _PAID_TO.search(lead)
             if paid and paid["remit"] and not _remits(graph, duty):
                 continue
-            if not paid and not (_GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end)):
+            if paid and paid["pay"] and not payment_questions.pays(lead[paid.start() :]):
+                continue
+            if not (
+                paid
+                or payment_questions.SEND_TO.search(lead)
+                or (_GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end))
+            ):
                 continue
             if not any(
                 part.spans[0].contains(name)
@@ -1421,7 +1448,7 @@ class _Index:
             text = graph.quote(Span(span.doc, *action) if action else span)
             words = dict.fromkeys(stems(text), 1.0)
             if "remit" in words and _remits(graph, duty):
-                words["pay"] = 1.0
+                words["pay"] = words["payment"] = 1.0
             if bearer := duty.attrs.get("bearer"):
                 actor = stems(graph.quote(Span(span.doc, *bearer)))
                 self.actors[duty.id] = actor
@@ -1910,7 +1937,12 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee or query.remedy_for or asks_for_reply(query.topic):
+    if (
+        query.payee
+        or query.remedy_for
+        or asks_for_reply(query.topic)
+        or payment_questions.seeks_payment(query.topic)
+    ):
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
@@ -2073,6 +2105,14 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if (
+        stem("settle") in words
+        and words & payment_questions.BILLS
+        and (words - {stem("settle")} <= payment_questions.BILLS)
+    ):
+        # The object can precede the verb in “Which bills must we settle?”
+        words.remove(stem("settle"))
+        words.add("pay")
     if ends_contract(plain):
         words.add("contract")
     if failure_questions.LATE_CHARGE.search(plain):

@@ -16,6 +16,7 @@ from lexnext.graph import (
     Query,
     ask,
     build_graph,
+    facts_from_result,
     find,
     read_question,
     to_markdown,
@@ -372,3 +373,21 @@ def test_a_separate_failure_in_the_same_condition_can_still_supply_a_remedy(cond
     (right,) = answer.matches
     assert right.duty == "right"
     assert right.notes[0].startswith("Its own words describe the failure.")
+
+
+def test_a_lowercase_company_suffix_still_names_the_holder_of_the_remedy():
+    text = (
+        'This Agreement is between Oak Limited (the "Operator") and '
+        'Fern Services plc (the "Client").\n\n'
+        "1. Oak Limited shall file the safety report.\n"
+        "2. If Oak Limited fails to file the safety report, Fern Services plc may suspend access."
+    )
+    graph = build_graph(facts_from_result(extract(text, locale="en")))
+    event = "if the Operator fails to file the safety report?"
+    for holder in ("the Client", "Fern Services plc"):
+        (match,) = ask(graph, f"What can {holder} do {event}").matches
+        assert match.who == ("Oak Limited",)
+        (effect,) = match.consequences
+        assert effect.stated
+        assert effect.who == ("Fern Services plc",)
+    assert not ask(graph, f"What can Oak Limited do {event}")

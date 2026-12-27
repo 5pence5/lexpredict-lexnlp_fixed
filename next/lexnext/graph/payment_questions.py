@@ -4,8 +4,67 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from typing import Final
+
+from .words import PAYMENT_MADE, content
+
+# In “settle an invoice dispute” the object is the dispute.
+SETTLE: Final = re.compile(
+    r"\bsettl(?:e[ds]?|ing)\s+(?=(?:(?:the|an?|each|all|any|its|our|their|these|those|"
+    r"such|valid|approved|open|remaining|outstanding|annual|monthly|service|licen[cs]e|"
+    r"undisputed|overdue|unpaid|final)\s+){0,5}"
+    r"(?:invoices?|bills?|balances?|fees?|debts?|charges?|prices?|amounts?|sums?|"
+    r"rent|tax(?:es)?|instal{1,2}ments?)\b"
+    r"(?![\s-]+(?:claims?|disputes?|objections?|appeals?|complaints?|questions?|"
+    r"records?|schedules?|notices?|differences?|of\s+lading)\b))",
+    re.I,
+)
+PASSIVE: Final = re.compile(
+    r"\b(?:payments?|invoices?|bills?)\s+"
+    r"(?:(?:shall|must|will|is|are|be|becomes?|fully|only|not)\s+){1,4}"
+    r"(?:due|payable|made|paid)\b",
+    re.I,
+)
+# A payment can be sent or made. “Send payment instructions” deals with
+# a document. Check the word following “payment” in either word order.
+PAYMENT_END: Final = (
+    r"(?=\s*(?:$|[.,;:!?$£€]|(?:to|of|for|by|on|in|with|within|no|under|after|before|"
+    r"as|and|or|each|every|unless|if|when|upon|annually|weekly|monthly|quarterly)\b))"
+)
+_SEND: Final = (
+    r"\b(?:makes?|making|made|send(?:s|ing)?|sent|issue[ds]?|provide[ds]?|give[sn]?|gave)"
+    r"\s+(?:with\s+)?(?:(?:the|an?|all|any|such|each|its|their|our|monthly|annual|final|first|"
+    r"last|remaining|outstanding|full|due|advance)\s+){0,4}payments?\b"
+)
+SEND_TO: Final = re.compile(_SEND + r"\s+to\s+(?:the\s+)?$", re.I)
+_PAY: Final = re.compile(
+    r"\bpay(?:s|ing)?\b(?![\s-]+(?:attention|regard|respects?|heed|tribute|"
+    r"(?:a\s+)?visit|slips?|stubs?|scales?|rates?|grades?|records?)\b)"
+    r"|(?:^\s*|\b(?:be|is|are|been)\s+(?:fully\s+)?)paid\b",
+    re.I,
+)
+_TRANSFER: Final = re.compile(_SEND + PAYMENT_END, re.I)
+_MONEY: Final = frozenset(content("pay payment"))
+BILLS: Final = frozenset(content("invoice bill"))
+_PAYMENT_TOPIC: Final = _MONEY | BILLS
+
+
+def seeks_payment(topic: Set[str]) -> bool:
+    """Require evidence of a payment for a request about paying or settling a bill."""
+    return not _MONEY.isdisjoint(topic) and topic <= _PAYMENT_TOPIC
+
+
+def pays(text: str) -> bool:
+    """Check for an act of making a payment."""
+    return bool(
+        _PAY.search(text)
+        or _TRANSFER.search(text)
+        or SETTLE.search(text)
+        or PASSIVE.search(text)
+        or PAYMENT_MADE.search(text)
+    )
+
 
 DEBT: Final = re.compile(
     r"\b(?:owes?(?:\s+to)?|(?:owed|paid|payable)\s+to)\s+(?P<article>the\s+)?", re.I

@@ -38,7 +38,7 @@ from .build import _timed_duties
 from .facts import Party
 from .locations import Scope
 from .model import ContractGraph
-from .payment_questions import could_name_recipient
+from .payment_questions import could_name_recipient, seeks_payment
 from .query import (
     ALL_KINDS,
     Query,
@@ -266,7 +266,7 @@ class FactPicker:
             return ()
         if not ask.terms and self._missing_name(question):
             return ()
-        payments = self._payments(question) if self._names and not ask.terms else None
+        payments = self._payments(question, ask) if self._names and not ask.terms else None
         if payments is not None:
             ranked = payments
         else:
@@ -389,19 +389,19 @@ class FactPicker:
         """Read links once, only for questions about specific deadlines or payments."""
         return _timed_duties(facts_from_result(self._result))
 
-    def _payments(self, question: str) -> list[tuple[float, int, str]] | None:
-        """Locate the actual payment actions when a question specifies a recipient.
+    def _payments(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
+        """Locate a requested payment or a payment to a named recipient.
 
         An empty list means no payment met the conditions. None leaves the
         question to ordinary passage ranking, including searches for remedies.
         """
-        if not could_name_recipient(question):
+        if (ask.wants or not seeks_payment(ask.duty.topic)) and not could_name_recipient(question):
             return None
         graph = self._timeline
         query = read_question(graph, question)
         if query.ambiguous_party:
             return []
-        if not query.payee or query.consequences:
+        if not (query.payee or seeks_payment(query.topic)) or query.consequences:
             return None
         wanted = {m.duty for m in ask_graph(graph, question).matches}
         found = []
