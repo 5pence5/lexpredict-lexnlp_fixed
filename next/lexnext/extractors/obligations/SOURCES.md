@@ -9,5 +9,6 @@
 - **Entitlement and notice recipients** in `triggers.py`, `engine.py` and `phrases.py` were written here on 2026-12-26 under the MIT licence. The checks use original examples and the development passages.
 - **Recipients of payments and disclosures** in `engine.py` use original word lists written here on 2026-12-26 under the MIT licence. They were checked on the same development material.
 - **Shared modals** in `lists.py` use original English word lists written for this project on 2026-12-27 under the MIT licence. The checks use invented contracts and the development split of the [linked contracts](../../../dataset/README.md).
+- **Qualifiers before lists** in `triggers.py` use original rules written here on 2026-12-27 under the MIT licence. We checked the rules against invented examples and development contracts. They reuse the reader's existing list markers and verb vocabulary.
 
 Datasets with non-commercial terms (LEXDEMOD, ContractScrub, DEFT) were not used.
