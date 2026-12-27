@@ -303,6 +303,19 @@ def ends_citation(toks: list[Token], a: int, b: int) -> bool:
     return a < b < end and toks[b - 1].low in _CITES | {"annex", "appendix"}
 
 
+def reference_letter(toks: list[Token], k: int) -> bool:
+    """Recognise an upper-case reference label such as the A in Annex A."""
+    return (
+        k > 0
+        and len(toks[k].text) == 1
+        and toks[k].cap
+        and (
+            ends_citation(toks, k - 1, k + 1)
+            or toks[k - 1].low in {"addendum", "amendment", "attachment", "part"}
+        )
+    )
+
+
 def role_marker(toks: list[Token], start: int) -> bool:
     """Recognise a separate symbol at the start of a line before a possible role."""
     mark = toks[start]
@@ -354,7 +367,10 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
             )
         ):
             cut = True  # The stop also belongs to “p.m.” or “paragraph I.C.”
-        elif rules and t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i):
+        elif rules and (
+            (p.text == "." and _number_after_reference(toks, i))
+            or (t.text == "Failure" and _failure_after_citation(toks, cuts[-1], i))
+        ):
             cut = True
         elif ends_sentence(toks, i):
             cut = not (t.label and open_list) or _outer(toks, cuts[-1], i)
@@ -504,6 +520,21 @@ def _with_modal(toks: list[Token], start: int) -> bool:
         ):
             break
     return False
+
+
+def _number_after_reference(toks: list[Token], i: int) -> bool:
+    """Keep a fresh numbered rule after “Annex B.” out of the previous sentence."""
+    if i < 3 or not toks[i].gap or not reference_letter(toks, i - 2):
+        return False
+    number = i + (toks[i].low in _CLAUSE_WORDS)
+    if number + 1 >= len(toks) or not _CLAUSE_NO.fullmatch(toks[number].text):
+        return False
+    first = number + 1 + (toks[number + 1].text in (".", ")"))
+    return (
+        first < len(toks)
+        and toks[first].cap
+        and (toks[first].low in lx.SENTENCE_STARTERS or _with_modal(toks, first))
+    )
 
 
 def _numbered_rule(toks: list[Token], a: int, i: int) -> bool:

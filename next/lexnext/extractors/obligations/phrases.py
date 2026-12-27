@@ -17,7 +17,7 @@ from .times import (
     named_date,
     recurrence,
 )
-from .tokens import Token, ends_citation
+from .tokens import Token, ends_citation, reference_letter
 
 EVENTS = frozenset(("in such event", "in this event", "in such case", "in such cases"))
 REQUESTS = frozenset(("on demand", "on request"))
@@ -832,20 +832,11 @@ def _date_event(toks: list[Token], k: int, b: int) -> bool:
 
 def _lettered_reference(toks: list[Token], k: int, b: int) -> bool:
     """Keep the label in “sign Annex A” apart from an article in “a revised invoice”."""
-    if toks[k].text != "A":
+    if toks[k].text != "A" or not reference_letter(toks, k):
         return False
-    if (
-        k + 1 < b
-        and toks[k + 1].word
-        and toks[k + 1].low not in lx.PREPOSITIONS | lx.CONJ | _FINITE
-    ):
-        return False
-    return ends_citation(toks, k - 1, k + 1) or toks[k - 1].low in {
-        "addendum",
-        "amendment",
-        "attachment",
-        "part",
-    }
+    return (
+        k + 1 >= b or not toks[k + 1].word or toks[k + 1].low in lx.PREPOSITIONS | lx.CONJ | _FINITE
+    )
 
 
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
