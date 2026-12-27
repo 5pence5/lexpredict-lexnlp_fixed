@@ -21,7 +21,14 @@ from functools import lru_cache
 from math import isfinite, log
 from typing import Final
 
-from . import breach_refs, duty_terms, indemnities, payment_questions, price_lists
+from . import (
+    breach_refs,
+    duty_terms,
+    failure_questions,
+    indemnities,
+    payment_questions,
+    price_lists,
+)
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
@@ -1768,7 +1775,14 @@ def _interpret(
         body = command.removesuffix(asked) + remaining
         command = re.sub(r"\bfall(?:s|ing)?\s+due\b", "due", body, flags=re.I)
         question = plain.replace(asked, remaining, 1)
+    unclear = None
+    if not (condition or cutoff or problem) and (cut := failure_questions.CUE.search(command)):
+        command, unclear = failure_questions.focus(
+            command, cut, names, _names_pattern(names, command)
+        )
     query = _read_command(command, condition, names, asked_by, cutoff)
+    if unclear:
+        query = replace(query, party=None, ambiguous_party=unclear)
     if problem:
         query = replace(query, calendar_problem=problem, due_by=None)
     commanded = query.topic
