@@ -29,6 +29,7 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    remittances,
     requirements,
     service_levels,
     submissions,
@@ -1708,6 +1709,35 @@ class _Builder:
             )
         return targets, at_fault
 
+    def specified_failure(
+        self,
+        index: int,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        via: tuple[Range, ...],
+        omitted: breach_refs.Exclusions,
+    ) -> bool:
+        """Resolve the source of a named performance before falling back to shared words."""
+        if remittances.UNREMITTED.search(self.text, *place):
+            if not via and index and not omitted.clauses:
+                self.link_remittance(self.duties[index - 1], remedy, place)
+            return True
+        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
+            if (
+                not via
+                and not omitted.clauses
+                and not remedy.norm.exceptions
+                and self.parties.lookup(assessment["party"]) in at_fault.parties
+            ):
+                self.link_assessment(remedy, place, assessment.end(), at_fault)
+            return True
+        if groups := self.duty_terms.invoked(place):
+            if len(groups) == 1 and not via:
+                self.fail_defined_duties(remedy, place, groups[0], omitted)
+            return True
+        return False
+
     def link_failure(
         self,
         index: int,
@@ -1727,18 +1757,7 @@ class _Builder:
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
         if omitted is None or self.elsewhere(said):
             return
-        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
-            if (
-                not via
-                and not omitted.clauses
-                and not remedy.norm.exceptions
-                and self.parties.lookup(assessment["party"]) in at_fault.parties
-            ):
-                self.link_assessment(remedy, place, assessment.end(), at_fault)
-            return
-        if groups := self.duty_terms.invoked(place):
-            if len(groups) == 1 and not via:
-                self.fail_defined_duties(remedy, place, groups[0], omitted)
+        if self.specified_failure(index, remedy, place, at_fault, via, omitted):
             return
         broad = GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
         general = (
@@ -1763,6 +1782,12 @@ class _Builder:
         targets, at_fault = self.failure_targets(
             remedy, place, at_fault, omitted, broad if general and not refs else None
         )
+        if remittances.paperwork(said):
+            targets = {
+                d: None
+                for d in targets
+                if remittances.describes_form(self.says(d.norm.action or d.norm.range))
+            }
         if (
             not refs
             and not via
@@ -1811,6 +1836,16 @@ class _Builder:
                 return
         if not unmet.nonreceipt(said):
             self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def link_remittance(self, duty: _Duty, remedy: _Duty, place: Range) -> None:
+        """Keep a default on 'these amounts' with the person bound to remit them."""
+        if (
+            len(duty.who.parties) == 1
+            and duty.who.parties == remedy.who.parties
+            and duty.who.rule == remedy.who.rule == "named"
+            and remittances.follows(self.text, duty.norm, remedy.norm, place)
+        ):
+            self.breach(duty, remedy, "duty", "unremitted", place, 0.9, duty.norm.range)
 
     def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
         """Identify the promise being assessed, without asserting an actual failure."""
@@ -2083,14 +2118,24 @@ class _Builder:
             # Prefer an obligation of the payer to a passive restatement
             # of the same sum, such as where it is to be remitted.
             owed = [d for d in owed if d.who.parties] or owed
+        invoice = (
+            debts == {"invoice"}
+            and len(owed) == 1
+            and len(at_fault.parties) == 1
+            and len(self.f.parties) == 2
+            and remedy.norm.kind in {"right", "permission"}
+            and len(remedy.who.parties) == 1
+            and remedy.who.parties != at_fault.parties
+            and remittances.invoice(said, self.parties, remedy.who.parties)
+        )
         for duty in owed:
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
             local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
             plain = (
                 owes
-                and (named or any_sum or (charge and bool(duty.who.parties)))
-                and (not qualifier or bool(qualifier & duty.words))
+                and (named or any_sum or invoice or (charge and bool(duty.who.parties)))
+                and (not qualifier or invoice or bool(qualifier & duty.words))
                 and late
                 and local
             )
@@ -2329,6 +2374,7 @@ class _Builder:
                 pays=not late_payments.other_act(action)
                 and bool(
                     PAYS.search(action)
+                    or remittances.INVOICED.match(action)
                     or breach_refs.makes_payment(action)
                     or PAYMENT_MADE.search(said)
                     or (norm.action is None and PAYING.search(action))

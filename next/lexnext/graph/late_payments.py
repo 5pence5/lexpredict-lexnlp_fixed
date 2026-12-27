@@ -6,6 +6,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
+from . import remittances
 from .breach_refs import makes_payment
 from .facts import Facts, Norm, Range
 from .who import Parties
@@ -179,6 +180,7 @@ def owed(text: str, duty: Range, action: str) -> set[str]:
     }
     if (
         _INVOICE_DUE.search(words)
+        or remittances.INVOICED.match(action)
         or _ON_RECEIPT.search(said)
         or (_SUM.search(words) and _BILL_NEXT.match(text, duty[1], duty[1] + 150))
     ):
@@ -285,6 +287,8 @@ def service_charge(
 
 def unpaid(said: str) -> bool:
     """Distinguish monetary failures from other overdue items such as reports."""
+    if remittances.missed_payment(said):
+        return True
     late = UNPAID.search(said)
     if not late or LATE_ITEM.match(said, late.start()):
         return False

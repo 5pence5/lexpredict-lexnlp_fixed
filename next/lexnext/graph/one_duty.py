@@ -28,6 +28,7 @@ from . import (
     breach_topics,
     duty_terms,
     late_payments,
+    remittances,
     requirements,
     service_levels,
     unmet,
@@ -414,6 +415,7 @@ def read_named(
         taken = [
             *(m.span() for m in breach_refs.RESTRAINT.finditer(said)),
             *(m.span() for m in late_payments.SERVICE_CHARGE.finditer(said)),
+            *(m.span() for m in remittances.UNREMITTED.finditer(said)),
             *breach_reviews.statements(said),
         ]
         if cue := requirements.CAUSE.match(facts.text, start, end):
