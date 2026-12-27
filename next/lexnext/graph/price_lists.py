@@ -119,6 +119,26 @@ _ILLUSTRATION: Final = re.compile(
 )
 _GROSS: Final = re.compile(r"\bgross\b", re.I)
 _NET: Final = re.compile(r"\bnet\b", re.I)
+_FOLLOWS: Final = re.compile(r"\s*,?\s*(?:payable\s+)?as\s+follows\s*:", re.I)
+_ONE_PRICE: Final = re.compile(
+    r"(?i:pay|remit|be\s+paid|charge|be\s+charged)\s+"
+    rf"(?:(?:(?i:to)\s+)?(?P<recipient>{_PAYEE})\s+)?"
+    r"(?i:(?:(?:(?:an?|the|its|their)\s+)?"
+    r"(?:(?:annual|quarterly|monthly|weekly|yearly|earned|licen[cs]e|service)\s+){0,2}"
+    r"(?:royalty|commission|fee|sum|price|amount|payment)\s+)?as\s+follows)\s*"
+)
+_NUMBERED: Final = re.compile(r"(?P<number>\d{1,3}(?:\.\d{1,3}){1,6})\.?\s+")
+_FIRST: Final = re.compile(r"(?:\((?:a|i|1)\)|(?:a|i|1)[.)])\s*", re.I)
+_OF: Final = re.compile(r"\bof\b", re.I)
+_BASE: Final = re.compile(
+    r"\bof\s+(?:(?:the\s+)?(?:sum|amount|value|total)\s+of\s+)?"
+    r"(?:(?:the|its|their)\s+)?"
+    r"(?:(?:annual|yearly|monthly|quarterly|weekly|adjusted|gross|net|total|invoiced)\s+){0,4}"
+    r"(?:sales|revenues?|profits?|proceeds|receipts|income|turnover|premiums?|"
+    r"royalties|earnings|fees|invoice\s+(?:amount|value)|purchase\s+price)$",
+    re.I,
+)
+_FULL_STOP: Final = re.compile(r"\.(?=\s|$)")
 
 
 @dataclass(frozen=True, slots=True)
@@ -221,7 +241,12 @@ def _lead(text: str, norm: Norm, stop: int) -> Range | None:
         return None
     colon = text.find(":", start, min(end + 3, start + 128, stop))
     if colon < 0:
-        return None
+        # Some readers end the action before "as follows", but keep
+        # the words in the duty. Do not reach into a different sentence.
+        follows = _FOLLOWS.match(text, end, min(norm.end + 3, start + 128, stop))
+        if not follows:
+            return None
+        colon = follows.end() - 1
     if act := _NEW_ACT.search(text, verb.end(), colon):
         # "Charges" may be a noun in a fee heading.
         heading = _FEE_HEADING.fullmatch(text, start, colon)
@@ -253,19 +278,87 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
                 and _FEE_ROW.fullmatch(text[colon + 1 : rows[0].start].lstrip())
             ):
                 return _fees(text, start, colon, end, rows)
-    stop = min(stop, colon + _LIMIT)
-    rows = [a for _, _, a in amounts.overlapping(colon + 1, stop)]
-    if len(rows) < 2 or rows[0].start < colon + 1:
+    end = min(stop, colon + _LIMIT)
+    rows = [a for _, _, a in amounts.overlapping(colon + 1, end)]
+    if not rows or rows[0].start < colon + 1:
         return None
-    if _RATES.search(text, start, colon):
+    if len(rows) >= 2 and _RATES.search(text, start, colon):
         return _rates(text, start, colon, rows)
-    if not re.match(r"(?:pay|remit)\b", text[start:colon], re.I):
+    if len(rows) >= 2 and re.match(r"(?:pay|remit)\b", text[start:colon], re.I):
+        figures = [(a.start, a.end, "money" if a.kind == "fixed" else a.kind) for a in rows]
+        if schedule := _schedule(text, start, colon, end, figures):
+            return _instalments(text, norm, colon, schedule, rows, amounts)
+    return _one_price(text, start, colon, stop, rows)
+
+
+def _one_price(
+    text: str, start: int, colon: int, stop: int, rows: list[Amount]
+) -> PriceList | None:
+    """Keep the base of a single royalty or commission with the figure after a colon."""
+    lead = _ONE_PRICE.fullmatch(text, start, colon)
+    if not lead or (lead["recipient"] and _OTHER_PRICE.search(lead["recipient"])):
         return None
-    figures = [(a.start, a.end, "money" if a.kind == "fixed" else a.kind) for a in rows]
-    schedule = _schedule(text, start, colon, stop, figures)
-    if not schedule:
+    first = rows[0]
+    if first.start - colon > 64 or first.end > stop:
         return None
-    return _instalments(text, norm, colon, schedule, rows, amounts)
+    gap = text[colon + 1 : first.start].lstrip()
+    marker = _NUMBERED.fullmatch(gap)
+    if marker:
+        if marker["number"].split(".")[-1] != "1":
+            return None
+    elif gap and not _FIRST.fullmatch(gap):
+        return None
+    # An amount with its own payment event may introduce instalments.
+    if _DUE.match(text, first.end, stop):
+        return None
+    end = min(stop, colon + _LIMIT)
+    # A blank line can separate two rates or a rate and its cap.
+    # It cannot establish that the first rate stands alone.
+    if punctuation := _FULL_STOP.search(text, first.start, end):
+        row_end = punctuation.start()
+        after = text[punctuation.end() : end].lstrip()
+        # "2.1.1 5% of net sales. 2.2 Returns." ends the subsection.
+        # "2.1.2" is a sibling of the price and needs the rest of the list.
+        if marker and (heading := _NUMBERED.match(after)):
+            if heading["number"].count(".") < marker["number"].count("."):
+                end = row_end
+        elif not after:
+            end = row_end
+    else:
+        row_end = end
+    if end == colon + _LIMIT or first.end > end:
+        return None
+    span = (start, start + len(text[start:end].rstrip()))
+    value = text[first.start : row_end].rstrip()
+    one = first.end == first.start + len(value)
+    if first.kind == "percent":
+        base = _OF.search(value)
+        one = (
+            base is not None
+            and _BASE.fullmatch(value, base.start()) is not None
+            and len(value[: base.start()].rstrip()) <= first.end - first.start
+            and not _NEW_ACT.search(value)
+        )
+        note = "Read the percentage with its quoted base."
+    else:
+        one = one and first.kind in ("fixed", "rate") and bool(first.currency)
+        note = "Read the price with its billing period and terms."
+    if (
+        not one
+        or end != row_end
+        or (len(rows) > 1 and rows[1].start < end)
+        or not re.fullmatch(r"\d+(?:\.\d+)?", first.value or "")
+        or first.caution
+        or first.cap is not None
+    ):
+        return PriceList(
+            "fee_review",
+            (start, colon + 1),
+            span,
+            (),
+            "Check the complete payment terms before relying on this figure.",
+        )
+    return PriceList("single_price", (start, colon + 1), span, (first,), note)
 
 
 def _fees(text: str, start: int, colon: int, stop: int, rows: list[Amount]) -> PriceList:

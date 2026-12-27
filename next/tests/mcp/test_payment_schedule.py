@@ -40,6 +40,24 @@ def test_a_short_schedule_still_gives_all_the_context(tmp_path):
     assert [row["quote"] for row in m["matched_instalments"]] == ["$100 by 3 May 2030"]
 
 
+def test_one_royalty_keeps_its_base_while_several_terms_need_review(tmp_path):
+    lead = "pay the Seller as follows: "
+    row = "3.1.1 Four percent (4%) of the sum of NET SALES"
+    doc = f"The Buyer must {lead}{row}."
+    (tmp_path / "royalty.txt").write_bytes(doc.encode())
+    extra = doc + "\n\n3.1.2 Two percent (2%) of imports."
+    (tmp_path / "rates.txt").write_bytes(extra.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    (single,) = tools.find_duties("royalty.txt")["items"]
+    assert single["amounts"] == [lead + row]
+    assert "price_review" not in single
+    (multiple,) = tools.find_duties("rates.txt")["items"]
+    assert "amounts" not in multiple
+    review = multiple["price_review"]
+    assert extra[slice(*review["at"])] == extra[extra.index(lead) :]
+    assert "imports" in review["quote"]
+
+
 def test_ambiguous_fee_list_is_returned_for_review_with_positions(tmp_path):
     text = "The Buyer shall pay the following fees: Setup: £100; Optional support: £20 per month."
     (tmp_path / "contract.txt").write_text(text, encoding="utf-8")
