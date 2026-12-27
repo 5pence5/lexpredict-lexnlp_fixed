@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from typing import Final
 
 from .facts import Facts, Norm, Range
+from .timing import last_day, read_date
 from .who import Parties
 from .words import content, stem
 
@@ -67,26 +69,43 @@ _RATE: Final = (
     r"(?:day|hour|week|month)\s+"
 )
 _STOP: Final = r"(?=\s*[,.;:]|\s*$)"
+_OBJECT: Final = _WHICH + r"(?P<item>(?:(?:\d{1,3}(?:,\d{3})+|\d+)\s+)?[\w-]+(?:\s+[\w-]+){0,3}?)"
+_COUNT: Final = re.compile(r"\d+(?:,\d{3})*")
+_BY: Final = r"(?:by|before|no\s+later\s+than)"
+_CUTOFF: Final = re.compile(rf"\b({_BY})\s+$", re.I)
+_WHEN: Final = rf"(?P<when>{_BY}\s+[^,;:\n]{{1,38}}?(?:,\s*\d{{4}})?)"
 _LATE: Final = (
     re.compile(
         rf"{_RATE}of\s+delay\s+in\s+"
         r"(?P<verb>delivering|shipping|returning|supplying|submitting|installing|completing"
-        rf"|(?:delivery|shipment)(?=\s+of\b))\s+(?:of\s+)?{_ITEM}{_STOP}",
+        rf"|(?:delivery|shipment)(?=\s+of\b))\s+(?:of\s+)?{_OBJECT}{_STOP}",
         re.I,
     ),
     re.compile(
-        rf"(?:{_IF}|{_RATE}(?:that\s+)?)(?:the\s+)?(?P<verb>delivery|shipment)\s+of\s+{_ITEM}"
+        rf"(?:{_IF}|{_RATE}(?:that\s+)?)(?:the\s+)?(?P<verb>delivery|shipment)\s+of\s+{_OBJECT}"
         rf"\s+is\s+(?:late|overdue|delayed){_STOP}",
         re.I,
     ),
     re.compile(
-        rf"{_IF}{_ITEM}\s+(?:is|are|has\s+been|have\s+been)\s+"
+        rf"{_IF}{_OBJECT}\s+(?:is|are|has\s+been|have\s+been)\s+"
         rf"(?P<not>not\s+)?(?P<verb>delivered|shipped|returned|submitted|installed)\s+"
         rf"(?(not)(?:on\s+time|by\s+(?:the\s+)?(?:deadline|due\s+date))|late){_STOP}",
         re.I,
     ),
     re.compile(
-        rf"\bin\s+the\s+event\s+of\s+late\s+(?P<verb>delivery|shipment)\s+of\s+{_ITEM}{_STOP}",
+        rf"\bin\s+the\s+event\s+of\s+late\s+(?P<verb>delivery|shipment)\s+of\s+{_OBJECT}{_STOP}",
+        re.I,
+    ),
+    re.compile(
+        rf"{_IF}(?P<performer>[\w-]+(?:\s+[\w-]+){{0,3}}?)\s+"
+        r"(?:fails?\s+to|does\s+not|do\s+not)\s+"
+        rf"(?P<verb>deliver|ship|return|supply|submit|install|complete)\s+{_OBJECT}"
+        rf"(?:\s+(?:{_WHEN}|on\s+time))?{_STOP}",
+        re.I,
+    ),
+    re.compile(
+        rf"{_IF}{_OBJECT}\s+(?:is|are)\s+not\s+(?P<verb>delivered|shipped|returned|submitted|installed)"
+        rf"\s+{_WHEN}{_STOP}",
         re.I,
     ),
 )
@@ -104,9 +123,10 @@ _REMEDY: Final = re.compile(
 )
 _MODAL: Final = re.compile(r"\b(?:shall|must|will|undertakes?\s+to|agrees?\s+to)\s+", re.I)
 _BOUND: Final = (
-    r"(?=\s+(?:to|within|by|after|before|in|on|at|throughout|for|during|promptly)\b|\s*[,.;:]|\s*$)"
+    r"(?=\s+(?:to|within|by|no\s+later\s+than|after|before|in|on|at|throughout|for|during|promptly)\b"
+    r"|\s*[,.;:]|\s*$)"
 )
-_PERFORM: Final = re.compile(rf"(?P<act>[a-z]+)\s+{_ITEM}{_BOUND}", re.I)
+_PERFORM: Final = re.compile(rf"(?P<act>[a-z]+)\s+{_OBJECT}{_BOUND}", re.I)
 _RECIPIENT: Final = r"(?P<who>[\w-]+(?:\s+[\w-]+){0,3}?)"
 _SEND: Final = re.compile(
     rf"(?:notify|inform)\s+{_RECIPIENT}\s+(?:in\s+writing\s+)?"
@@ -124,6 +144,43 @@ _KEEP: Final = re.compile(rf"(?:maintain|keep\s+in\s+force)\s+{_POLICY}{_BOUND}"
 _WRITTEN: Final = re.compile(r"\b(?:written|in\s+writing)\b", re.I)
 
 
+def _numbers(item: str) -> tuple[str, ...]:
+    return tuple(n.replace(",", "") for n in _COUNT.findall(item))
+
+
+def _due(said: str) -> date | None:
+    """Read a single, complete deadline without guessing an ambiguous calendar date."""
+    found = read_date(said)
+    if not found:
+        return None
+    day, (start, end) = found
+    by = _CUTOFF.search(said, 0, start)
+    if not by or read_date(said[end:]):
+        return None
+    return last_day(day, before=by[1].lower() == "before")
+
+
+@dataclass(frozen=True, slots=True)
+class Performance:
+    """The act, quantity and deadline identified by a charge for delay."""
+
+    verb: str
+    numbers: tuple[str, ...]
+    performer: str
+    when: str
+
+    def matches(self, action: re.Match[str], said: str) -> bool:
+        """Keep dates and quantities even though the topic index discards numbers."""
+        if stem(action["act"]) != self.verb:
+            return False
+        if self.numbers and self.numbers != _numbers(action["item"]):
+            return False
+        if self.when:
+            due = _due(self.when)
+            return due is not None and due == _due(said)
+        return True
+
+
 @dataclass(frozen=True, slots=True)
 class Event:
     """The promise needed, the thing it concerns, and where the condition is stated."""
@@ -132,7 +189,7 @@ class Event:
     trigger: Range
     item: frozenset[str]
     written: bool = False
-    verb: str = ""
+    performance: Performance | None = None
     recipient: str = ""
 
     def actor(self, text: str, place: Range, parties: Parties) -> str | None:
@@ -159,6 +216,12 @@ class Event:
             return None
         duty = duties[0]
         who = parties.subject(duty.bearer).parties if duty.bearer else ()
+        if (
+            self.performance
+            and self.performance.performer
+            and parties.lookup(self.performance.performer) not in who
+        ):
+            return None
         if self.rule == "delay_charge":
             return duty if who == (holder,) else None
         return duty if len(who) == 1 and holder not in who else None
@@ -173,9 +236,9 @@ class Event:
         act = text[slice(*norm.action)] if norm.action else said
         modal = _MODAL.search(act)
         start = modal.end() if modal else 0
-        if self.verb:
+        if self.performance:
             match = _PERFORM.match(act, start)
-            if not match or stem(match["act"]) != self.verb:
+            if not match or not self.performance.matches(match, said):
                 return False
         elif self.rule == "missing_notice":
             if self.written and not _WRITTEN.search(said):
@@ -217,7 +280,15 @@ def charge(said: str) -> Event | None:
             rule = "delay_award"
         else:
             return None
-        return Event(rule, delay.span(), frozenset(what), verb=verb, recipient=recipient)
+        fields = delay.groupdict()
+        count = _numbers(delay["item"])
+        performer, when = fields.get("performer") or "", fields.get("when") or ""
+        if performer and not (count or when):
+            continue  # Leave ordinary named failures to the general reader.
+        performance = Performance(verb, count, performer, when)
+        return Event(
+            rule, delay.span(), frozenset(what), performance=performance, recipient=recipient
+        )
     return None
 
 
