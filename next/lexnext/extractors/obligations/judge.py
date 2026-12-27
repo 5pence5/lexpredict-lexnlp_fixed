@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
+from . import custody, quality
 from . import lexicon as lx
-from . import quality
 from .base import TextReader
 from .model import NormKind
 from .phrases import cue_at, request_end
@@ -234,6 +234,16 @@ class JudgeReader(TextReader):
                     return kind, None, 0.5
                 return None
             return kind, bearer, score
+        if (
+            verb == "held"
+            and t.passive
+            and t.modal in ("shall", "must", "will")
+            and self._low(t.verb + 1) == "by"
+            and (custodian := self._by_agent(t.verb, b))
+            and custodian[0] == t.verb + 2
+            and custody.held(self.toks, s, custodian[1], b)
+        ):
+            return kind, custodian, 0.85
         if verb in ("held", "deemed") and self._low(t.verb + 1) in (
             "to",
             "invalid",
@@ -280,6 +290,8 @@ class JudgeReader(TextReader):
                 and not neg
                 and not by
             ):
+                if verb == "deleted" and custody.disposal(self.toks, s, t, b):
+                    return kind, s.promisor, 0.75
                 return None
             near = {self._low(q) for q in range(t.verb + 1, min(b, t.verb + 6))}
             about = {self._low(q) for q in range(s.a, s.b)}
