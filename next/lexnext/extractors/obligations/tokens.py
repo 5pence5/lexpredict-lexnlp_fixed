@@ -363,6 +363,8 @@ def blocks(toks: list[Token], *, rules: bool = False) -> list[tuple[int, int]]:
         elif "\n" in t.gap and t.gap.count("\n") >= 2:
             starts = t.cap or t.label is not None or t.text[0].isdigit()
             ends = p.text in ".:;" or (p.word and p.cap)
+            if rules and starts and p.low not in _CONTINUES and _fresh_opening(toks, i):
+                ends = True
             cut = starts and ends and not (p.text in ":;" or (t.label and open_list))
         if p.text == ":":
             open_list = True
@@ -419,13 +421,21 @@ def _outer(toks: list[Token], a: int, i: int) -> bool:
 def _subclauses(toks: list[Token], start: int, end: int) -> int:
     """Pass over the bracketed part of a clause number such as "1.2(b)(ii)"."""
     end = min(end, start + 12)
-    while (
-        start + 2 < end
-        and toks[start].text == "("
-        and _SUBLABEL.fullmatch(toks[start + 1].text)
-        and toks[start + 2].text == ")"
-    ):
-        start += 3
+    while start + 2 < end and toks[start].text == "(" and _SUBLABEL.fullmatch(toks[start + 1].text):
+        close = start + 2
+        # A newly inserted provision can have a suffix, as in “(3A)”.
+        letter = toks[close]
+        if (
+            close + 1 < end
+            and toks[start + 1].text.isdigit()
+            and not letter.gap
+            and len(letter.text) == 1
+            and letter.text.isupper()
+        ):
+            close += 1
+        if toks[close].text != ")":
+            break
+        start = close + 1
     return start
 
 
@@ -462,8 +472,15 @@ def after_number(toks: list[Token], lo: int, end: int) -> int:
             explicit = True
         if k < end and toks[k].text in ".:":
             k += 1
-        # Some flattened contracts have lost every line break. Require
-        # both a short capitalised heading and its own subclause number.
+        # Some flattened contracts have lost every line break. A punctuated
+        # parent number can also precede a mixed-case title. “4. Duties of
+        # the Agent 4.1 The Buyer shall …” binds the Buyer, not the Agent.
+        title = (
+            k > number + 1
+            and k + 2 < end
+            and toks[k].cap
+            and toks[k + 1].low in ("of", "for", "and")
+        )
         for j in range(k, min(end, k + 11)):
             token = toks[j]
             if (
@@ -474,19 +491,59 @@ def after_number(toks: list[Token], lo: int, end: int) -> int:
                 k = j + 1
                 explicit = True
                 break
-            if token.low in lx.MODALS or not (token.text.isupper() or token.low in _TITLE_LINKS):
+            if token.low in lx.MODALS or not (
+                token.text.isupper()
+                or token.low in _TITLE_LINKS
+                or (title and token.cap and token.word)
+            ):
                 break
-    elif toks[lo].text != "(" or "\n" not in toks[lo].gap:
+    elif toks[lo].text != "(" or (lo > 0 and "\n" not in toks[lo].gap):
         return lo
     first = _subclauses(toks, k, end)
     return first if (explicit or first > k) and first < end and toks[first].cap else lo
 
 
-def _with_modal(toks: list[Token], start: int) -> bool:
+def after_opening(toks: list[Token], start: int, end: int) -> int:
+    """Skip a complete introductory phrase when the following party lacks a comma."""
+    if (
+        start + 3 < end
+        and toks[start].low == "as"
+        and toks[start + 1].low == "a"
+        and toks[start + 2].low == "result"
+        and toks[start + 3].low != "of"
+    ):
+        return start + 3
+    # “Depending on the length of the lease the Tenant must …”.
+    # Require both nouns, keeping “depending on whether the Tenant
+    # must …” inside the condition.
+    k = start + 2
+    if (
+        k + 5 < end
+        and toks[start].low == "depending"
+        and toks[start + 1].low == "on"
+        and toks[k].low in ("the", "a", "an")
+        and toks[k + 1].word
+        and toks[k + 2].low == "of"
+        and toks[k + 3].low in ("the", "a", "an", "this", "that")
+        and toks[k + 4].word
+        and toks[k + 5].low in lx.DETERMINERS
+    ):
+        return k + 5
+    return start
+
+
+def _fresh_opening(toks: list[Token], i: int) -> bool:
+    """Recognise a complete new clause after a heading or a table without a full stop."""
+    start = after_number(toks, i, len(toks)) if "." in toks[i].text else i
+    who = after_opening(toks, start, len(toks))
+    return who > start and _with_modal(toks, who, allow_article=True)
+
+
+def _with_modal(toks: list[Token], start: int, *, allow_article: bool = False) -> bool:
     """Check for an explicit subject and modal before a line or punctuation break."""
     if (
         start >= len(toks)
-        or not toks[start].cap
+        or not (toks[start].cap or (allow_article and toks[start].low in lx.DETERMINERS))
         or "\n" in toks[start].gap
         or toks[start].low in lx.MONTHS
     ):

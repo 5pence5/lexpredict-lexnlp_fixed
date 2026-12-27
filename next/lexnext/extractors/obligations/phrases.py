@@ -560,7 +560,10 @@ def phrases(toks: list[Token], a: int, b: int, front: bool = False) -> list[Phra
     out: list[Phrase] = []
     i = a
     while i < b:
-        hit = cue_at(toks, i, b)
+        if front and i + 2 < b and toks[i].low == "depending" and toks[i + 1].low == "on":
+            hit: tuple[str, PhraseKind, int] | None = "depending on", "condition", i + 2
+        else:
+            hit = cue_at(toks, i, b)
         if hit is None:
             i += 1
             continue

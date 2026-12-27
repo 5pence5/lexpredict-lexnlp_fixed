@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from . import custody, quality
+from . import custody, quality, referrals
 from . import lexicon as lx
 from .base import TextReader
 from .model import NormKind
@@ -283,6 +283,27 @@ class JudgeReader(TextReader):
             return None  # "delay shall operate to extend the Term"
         if t.passive:
             by = self._by_agent(t.verb, b) if verb not in ("received", "affected") else None
+            if t.rule == "modal-referral":
+                # “By arbitration” is a method, “appointed by X” names
+                # the appointer. Only a direct agent can be the referrer.
+                if by and self._low(by[0]) in _DELIVERY | {"arbitration", "mediation"}:
+                    by = None
+                before = by if by and by[0] == t.verb + 2 else None
+                end = referrals.destination(self.toks, before[1] if before else t.verb + 1, b)
+                if not end or self._low(b - 1) == "?":
+                    return None
+                after = (
+                    by
+                    if by
+                    and by[0] == end + 1
+                    and self._low(end - 1) not in ("arbitration", "mediation")
+                    else None
+                )
+                if kind == "right" and not (
+                    before or after or referrals.authority(self.toks, end, b)
+                ):
+                    return None
+                return kind, before or after, 0.8
             if (
                 verb in ("renewed", "deleted", "replaced", "amended", "extended", "terminated")
                 and t.modal in ("shall", "will")
