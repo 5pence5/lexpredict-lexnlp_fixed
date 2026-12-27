@@ -18,7 +18,7 @@ from decimal import Decimal
 from itertools import accumulate, pairwise
 from typing import Any, Final, cast
 
-from lexnext import Extraction, ExtractionResult
+from lexnext import Engine, Extraction, ExtractionResult, default_engine
 
 from .agencies import agencies
 from .condition_times import trim_demands
@@ -72,6 +72,30 @@ _NORMS: Final[dict[str, NormKind]] = {
     "consequence": "obligation",
 }
 _RELATIONS: Final = frozenset({"refers_to", "subject_to", "notwithstanding", "breach_of"})
+_GRAPH_INPUTS: Final = frozenset(
+    {
+        *_NORMS,
+        *_FIGURES,
+        "clause.numbered",
+        "date",
+        "deadline",
+        "duration",
+        "measure",
+        "mention.party",
+        "mention.reference",
+        "party",
+        "payment",
+        "period.event",
+        "period.lookback",
+        "reference.clause",
+        "term.definition",
+        "term.use",
+    }
+)
+_GRAPH_PREFIXES: Final = tuple(k + "." for k in sorted(_GRAPH_INPUTS))
+_GRAPH_LINKS: Final = frozenset(
+    {"clause.part_of", "mention.refers_to", "reference.points_to", "term.refers_to"}
+)
 _FIXES: Final = r"(?:un)?(?:cur|remed|rectif|correct)\w*"
 _NOT_FIXED: Final = re.compile(
     rf"\b(?:if|unless|where|when)\b|\b(?:not|never|without)\b.*\b{_FIXES}|\bfail\w*\b|\buncured\b"
@@ -297,6 +321,22 @@ _BUSINESS_DAY: Final = re.compile(
 _LIABILITY_OF: Final = re.compile(
     r"^(?:the\s+)?(.{2,60}?)['\u2019]s?\s+(?:\w+\s+){0,3}liability\b", re.I
 )
+
+
+def graph_kinds(*, locale: str = "en", engine: Engine | None = None) -> frozenset[str]:
+    """Return the kinds to request from extract() when building a contract graph.
+
+    Use the same engine and locale for both calls. Ask for the links as well
+    as their endpoints. A plug-in can declare a link on a separate linker,
+    and some of the kinds this reader accepts are optional.
+    """
+    plan = (engine or default_engine()).plan(locale)
+    kinds = {k for k in plan.returned if k in _GRAPH_INPUTS or k.startswith(_GRAPH_PREFIXES)}
+    for step in plan.steps:
+        kinds.update(_GRAPH_LINKS.intersection(step.spec.relations))
+    for linker in plan.linkers:
+        kinds.update(_GRAPH_LINKS.intersection(linker.relations))
+    return frozenset(kinds)
 
 
 def facts_from_result(result: ExtractionResult, *, doc: str = "contract", title: str = "") -> Facts:
