@@ -32,6 +32,9 @@ _COMPANY = frozenset(
         *(form + stop for form in _DOTTED for stop in ("", ".")),
     ]
 )
+# A lower-case abbreviation may end a proper name. The words "limited"
+# and "incorporated" can also modify an ordinary noun.
+_ABBREVIATIONS = _COMPANY - {"limited", "incorporated"}
 _QUOTED = re.compile(
     r"[(,]\s*(?:the|each|a|an|hereinafter|collectively|together|individually|or|,|\s)*[\"“]([^\"”]{2,40})[\"”]",
     re.I,
@@ -198,6 +201,29 @@ class People:
                 return k + 1 if self.toks[k].low == "name" else None
         return None
 
+    def _company(self, i: int, b: int) -> int | None:
+        """Keep an abbreviation attached to the proper name in “Alder Services, plc”."""
+        toks = self.toks
+        for k in range(i, min(b - 1, i + 7)):
+            part = toks[k]
+            if not part.word or not part.cap or part.low in _STOP or part.low in lx.DETERMINERS:
+                break
+            end = k + 1 + (toks[k + 1].text == ",")
+            if end >= b or toks[end].low not in _ABBREVIATIONS:
+                continue
+            # Don't turn any part of a trading name into a second subject.
+            start = i
+            while start > max(0, i - 7) and toks[start - 1].cap and toks[start - 1].word:
+                start -= 1
+            if start and toks[start - 1].low == "as":
+                return None
+            end += 1
+            if end < b and toks[end].text == ".":
+                end += 1
+            if end == b or toks[end].low in (",", "and", "or", "nor", "&", "trading"):
+                return end
+        return None
+
     def phrase(self, i: int, b: int) -> int | None:
         """If a noun phrase naming a person starts at ``i``, return the index after it."""
         if i >= len(self.toks):
@@ -209,6 +235,8 @@ class People:
             return blank
         if not t.word or (t.low in _STOP - lx.RELATIVES and t.low != "both"):
             return None
+        if t.cap and (company := self._company(i, b)):
+            return company
         j, last = i, None
         det = t.low in lx.DETERMINERS
         if (
