@@ -32,6 +32,7 @@ from . import (
     payment_questions,
     price_lists,
     receipt_questions,
+    shipment_questions,
 )
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
@@ -453,11 +454,9 @@ def _select(
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
-    inspection = (
-        query.consequences
-        and not (act or applies or query.payee)
-        and inspection_questions.requested(query.failed_verb, query.topic)
-    )
+    failure = query.consequences and not (act or applies or query.payee)
+    inspection = failure and inspection_questions.requested(query.failed_verb, query.topic)
+    shipment = shipment_questions.requested(query.failed_verb, query.topic) if failure else None
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -474,9 +473,12 @@ def _select(
         ):
             continue
         other_failure = query.consequences and _other_failure(duty, query)
-        if inspection:
-            score, caution = inspection_questions.fit(
-                graph, duty, _action_text(graph, duty, query.topic), query.topic
+        if inspection or shipment:
+            action = _action_text(graph, duty, query.topic)
+            score, caution = (
+                shipment.fit(graph, duty, action)
+                if shipment
+                else inspection_questions.fit(graph, duty, action, query.topic)
             )
             if not score:
                 continue
@@ -512,16 +514,36 @@ def _select(
                 continue
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
-        fits = _near_best(query, index, fits)
+        fits = _near_best(graph, query, index, fits, shipment)
         if query.kinds == _MUST_NOT and not (applies or item or direct_pay):
             fits = _bans_beside(graph, fits, query, scope)
-    if fits and query.consequences and (query.topic or query._original_debt):
+    # A commanded inspection or enclosure can itself follow an earlier default.
+    # The question asks about missing that act, not the act that triggered it.
+    if (
+        fits
+        and query.consequences
+        and not (inspection or shipment)
+        and (query.topic or query._original_debt)
+    ):
         fits = _causes(graph, fits, query, scope)
     return fits
 
 
-def _near_best(query: Query, index: _Index | None, fits: list[_Fit]) -> list[_Fit]:
+def _near_best(
+    graph: ContractGraph,
+    query: Query,
+    index: _Index | None,
+    fits: list[_Fit],
+    shipment: shipment_questions.Request | None,
+) -> list[_Fit]:
     """Keep the closest matches, preferring explicit descriptions of the failure."""
+    if shipment and shipment.packing and shipment.document:
+        keep = shipment.related(
+            graph, [(d, _action_text(graph, d, query.topic)) for _, d, _, _ in fits]
+        )
+        fits = [f for f in fits if f[1].id in keep]
+        if not fits:
+            return []
     best = max(f[0] for f in fits)
     near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
     fits = [f for f in fits if f[0] >= near * best]
@@ -987,10 +1009,19 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     failed = index.failures.get(duty.id)
     if not failed or graph.into(duty.id, "on_breach") or _other_failure(duty, query):
         return False
+    return _failure_score(graph, index, duty, query, failed) >= _SAME_FAILURE
+
+
+def _failure_score(
+    graph: ContractGraph, index: _Index, duty: Node, query: Query, failed: Sequence[str]
+) -> float:
+    """Check a trigger's own act and object before falling back on shared words."""
     if inspection_questions.requested(query.failed_verb, query.topic):
-        return inspection_questions.states(graph, duty, failed, query.topic)
+        return float(inspection_questions.states(graph, duty, failed, query.topic))
+    if shipment := shipment_questions.requested(query.failed_verb, query.topic):
+        return float(shipment.stated(failed))
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
-    return index.cover(words, query.topic) >= _SAME_FAILURE
+    return index.cover(words, query.topic)
 
 
 def _closest(
@@ -1026,11 +1057,7 @@ def _follows(
         duty = graph.node(key)
         if _other_failure(duty, query):
             continue
-        if inspection_questions.requested(
-            query.failed_verb, query.topic
-        ) and not inspection_questions.states(graph, duty, failed, query.topic):
-            continue
-        score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
+        score = _failure_score(graph, index, duty, query, failed)
         if score < _SAME_FAILURE:
             continue
         if query.failed_verb and _mixed_failure(graph, index, duty, query):
@@ -2637,14 +2664,10 @@ def _interpret(
         )
         if event:
             command = event.question
-    inspection = (
-        None
-        if condition or cutoff or problem or event_problem
-        else inspection_questions.rephrase(plain, names)
-    )
-    query = _read_command(inspection or command, condition, names, asked_by, cutoff)
-    if inspection and query.consequences and "inspect" in query.topic:
-        query = replace(query, failed_verb="inspect")
+    omission = None if condition or cutoff or problem or event_problem else _omission(plain, names)
+    query = _read_command(omission[0] if omission else command, condition, names, asked_by, cutoff)
+    if omission and query.consequences and stem(omission[1]) in query.topic:
+        query = replace(query, failed_verb=omission[1])
     if event_problem:
         query = replace(query, consequences=False, payee_on_duty=False, event_problem=event_problem)
     if event and event.unclear:
@@ -2673,6 +2696,12 @@ def _interpret(
             condition=_Condition(question, trigger_only, asked_by),
         )
     return query, question
+
+
+def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
+    if asked := inspection_questions.rephrase(text, names):
+        return asked, "inspect"
+    return shipment_questions.rephrase(text, names)
 
 
 def _read_command(
