@@ -25,6 +25,7 @@ from typing import Any, Final, Literal
 from . import (
     access_questions,
     breach_refs,
+    disclosure_questions,
     duty_terms,
     failure_questions,
     indemnities,
@@ -482,6 +483,8 @@ def _select(
     applies: Callable[[Node], bool] | None,
 ) -> list[_Fit]:
     """Rank only the duties that meet the explicit constraints."""
+    if not applies and query.action_verb and query.action_verb in disclosure_questions.ACTIONS:
+        return _disclosure_fits(graph, query, scope, query.action_verb)
     fits: list[_Fit] = []
     act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
@@ -549,6 +552,20 @@ def _select(
     # A question about missing that command should keep it as the answer.
     if fits and query.consequences and not failure and (query.topic or query._original_debt):
         fits = _causes(graph, fits, query, scope)
+    return fits
+
+
+def _disclosure_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) -> list[_Fit]:
+    """Filter each related duty even when a different clause establishes its relevance."""
+    fits: list[_Fit] = []
+    for key, caution in disclosure_questions.rules(graph, verb, query.topic).items():
+        duty = graph.node(key)
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        bound = {e.target for e in graph.out(key, "bound")}
+        if query.party and bound and query.party not in bound:
+            continue
+        fits.append((1.0, duty, (*notes, *caution), bool(bound)))
     return fits
 
 
@@ -2645,6 +2662,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if (
         query.payee
         or query.remedy_for
+        or query.action_verb in disclosure_questions.ACTIONS
         or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
         or query._direct_payment
@@ -2714,7 +2732,11 @@ def _interpret(
         )
     event_problem = event_problem or marking_questions.problem(plain)
     if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
-        return _sharing(access, names, asked_by), plain
+        return _scenario(access, names, asked_by), plain
+    if not (cutoff or problem or event_problem) and (
+        disclosure := disclosure_questions.event(plain)
+    ):
+        return _scenario(disclosure, names, asked_by), plain
     if not (condition or cutoff or problem or event_problem) and (
         cut := failure_questions.CUE.search(command)
     ):
@@ -2757,20 +2779,29 @@ def _interpret(
     return query, question
 
 
-def _sharing(
-    event: access_questions.Event, names: Mapping[str, str | None], asked_by: str | None
+def _scenario(
+    event: access_questions.Event | disclosure_questions.Event,
+    names: Mapping[str, str | None],
+    asked_by: str | None,
 ) -> Query:
-    """Check bans for sharing a login and obligations for failures to share."""
+    """Keep the person in the event separate from the questioner's perspective."""
+    if isinstance(event, disclosure_questions.Event) and event.problem:
+        return Query(event_problem=event.problem)
     actor = event.actor.lower().removeprefix("the ")
-    if actor in {"i", "we"}:
+    if actor in {"i", "we", "me", "us"}:
         party = asked_by
     elif actor in names:
         party = names[actor]
     else:
-        return Query(event_problem="Specify which party shared or withheld the credentials.")
+        return Query(event_problem="Specify which party is involved in the event.")
+    ambiguous = event.actor if actor in names and party is None else None
+    if isinstance(event, disclosure_questions.Event):
+        return Query(
+            party=party, ambiguous_party=ambiguous, action_verb=event.verb, topic=event.topic
+        )
     return Query(
         party=party,
-        ambiguous_party=event.actor if actor in names and party is None else None,
+        ambiguous_party=ambiguous,
         kinds=ALL_KINDS if event.missed else _MUST_NOT,
         consequences=True,
         failed_verb=event.verb,
