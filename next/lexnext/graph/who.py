@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from typing import Final
 
 from .agencies import AGENCY
-from .facts import Facts, Norm, Party, Range, Term
+from .facts import Clause, Facts, Norm, Party, Range, Term
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -149,6 +149,25 @@ _ACTIVE_SUBJECT: Final = re.compile(
     re.I,
 )
 _PASSIVE_OPEN: Final = re.compile(r"(?:\w+\s+){0,3}(?:be|been|become|get)\b", re.I)
+_COMMANDS: Final = re.compile(
+    r"\s*(?P<number>\d+(?:\.\d+)*)[.)]?\s+(?P<holder>\w[\w ,.&'\u2019-]{0,99}?)(?<!\s)\s+"
+    r"(?:(?:shall|must|will)\s++(?P<earlier>[^.:;!?()]{1,320}?)(?<!\s)\s+and\s+"
+    r"(?:(?:also|in\s+particular|without\s+limitation)\s+){0,2})?"
+    r"(?P<modal>shall|must|will)"
+    r"(?:\s+\(and\s+(?:shall|must|will)\s+(?:procure|ensure)\s+that\s+"
+    r"(?:its|their)\s++[^.:;!?()]{1,96}(?<!\s)\s+(?:shall|must|will)\))?"
+    r"(?:\s+at\s+(?:its|their)\s+own\s+(?:cost|expense))?\s*:\s*(?:[-\u2013\u2014]\s*)?",
+    re.I,
+)
+_OTHER_CLAUSE: Final = re.compile(
+    r"\b(?:shall|must|will|may|cannot|if|unless|whether|when|where|that|which|who|"
+    r"ensure|require|procure|instruct)\b",
+    re.I,
+)
+_INSTRUCTION: Final = re.compile(
+    r"(?!(?:the|a|an|not|its|their|if|unless|where)\b)[a-z-]{2,32}\s++"
+    r"(?!(?:shall|must|may|will|cannot)\b)"
+)
 _DUTY_OF: Final = re.compile(
     rf"\bit\s+{_IS}\s+(?:(?P<owner>{_HOLDER}){_GENITIVE}\s+{_DUTY}"
     rf"|(?:the\s+)?{_DUTY}\s+of\s+(?P<holder>{_HOLDER}))\s+to\s+"
@@ -894,6 +913,30 @@ def _group_pattern(groups: dict[str, tuple[str, ...]]) -> re.Pattern[str] | None
     )
 
 
+def _instructions(text: str, clause: Clause, norms: list[Norm], lead: Range) -> list[str]:
+    """Require an action at the item label and only coordinated actions after that."""
+    commands: list[str] = []
+    pos = clause.start
+    for norm in sorted(norms, key=lambda n: n.action or n.range):
+        if norm.kind != "obligation" or not norm.action:
+            return []
+        if norm.bearer and not lead[0] <= norm.bearer[0] < norm.bearer[1] <= lead[1]:
+            return []
+        a, b = norm.action
+        if not pos <= a < b <= clause.end or not _INSTRUCTION.match(text, a, b):
+            return []
+        if _PASSIVE_OPEN.match(text, a, b):
+            return []
+        if commands:
+            if not re.fullmatch(r",?\s+and\s+", text[pos:a], re.I):
+                return []
+        elif text[pos:a].strip().rstrip(".") != clause.label.rstrip("."):
+            return []
+        commands.append(norm.id)
+        pos = b
+    return commands
+
+
 class Parties:
     """Finds the parties named, or meant, in any range of one document."""
 
@@ -1195,6 +1238,42 @@ class Parties:
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
+    def _confirmed_name(self, name: str, where: Range) -> str | None:
+        """Require one complete party name and one matching mention."""
+        key = _bare(name).casefold()
+        if key in _GENERIC or not (party := self._names.get(key)):
+            return None
+        return party if [ids for _, _, ids in self._inside(*where)] == [(party,)] else None
+
+    def command_list(
+        self, parent: Clause, items: list[tuple[Clause, list[Norm]]]
+    ) -> dict[str, Who]:
+        """Carry a named actor across an explicit 'X shall: 1.1 inspect ... 1.2 supply ...'."""
+        if len(items) < 2:
+            return {}
+        start, end = parent.start, items[0][0].start
+        if not 0 < end - start <= 600 or items[-1][0].end > parent.end:
+            return {}
+        match = _COMMANDS.fullmatch(self._text, start, end)
+        if not match or match["number"] != parent.label:
+            return {}
+        if match["earlier"] and _OTHER_CLAUSE.search(match["earlier"]):
+            return {}
+        if not (party := self._confirmed_name(match["holder"], match.span("holder"))):
+            return {}
+        actor = Who(
+            (party,), "numbered_list", 0.85, evidence=(match.span("holder"), match.span("modal"))
+        )
+        found: dict[str, Who] = {}
+        for number, (clause, norms) in enumerate(items, 1):
+            if clause.heading or clause.label != f"{parent.label}.{number}":
+                return {}
+            commands = _instructions(self._text, clause, norms, (start, end))
+            if not commands:
+                return {}  # A new subject or a gap breaks the chain.
+            found.update(dict.fromkeys(commands, actor))
+        return found
+
     def _active_subject(self, norm: Norm) -> Who:
         """Recover an omitted subject only from a complete, active 'X shall act'."""
         if not norm.action or norm.kind not in ("obligation", "prohibition"):
@@ -1219,11 +1298,8 @@ class Parties:
             return UNKNOWN
         name = match["name"]
         form = re.fullmatch(r"\((?:insert\s+)?(.+\s+name)\)", name, re.I)
-        key = _bare(form[1] if form else name).casefold()
-        if key in _GENERIC or not (party := self._names.get(key)):
-            return UNKNOWN
         holder = start + match.start("name"), start + match.end("name")
-        if [ids for _, _, ids in self._inside(*holder)] != [(party,)]:
+        if not (party := self._confirmed_name(form[1] if form else name, holder)):
             return UNKNOWN
         return Who((party,), "active_subject", 0.9, evidence=(holder,))
 
@@ -1246,7 +1322,7 @@ class Parties:
             return _AMBIGUOUS  # The introductory "it" cannot refer to the previous actor.
         return Who((party,), "responsibility", 0.9, evidence=(match.span(group),))
 
-    def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
+    def bearer(self, norm: Norm, before: Sequence[Range | Who], listed: Who = UNKNOWN) -> Who:
         """Prefer the doer of a forbidden act over the person protected from it."""
         if norm.kind == "prohibition" and norm.bearer:
             tail = norm.bearer[1], (norm.action or norm.range)[1]
@@ -1254,6 +1330,8 @@ class Parties:
             if protected and (not norm.action or norm.action[0] <= protected.start("act")):
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
+        if who is UNKNOWN and listed.parties:
+            return listed
         if who.rule in ("unknown", "pronoun"):
             if not norm.bearer and (subject := self._active_subject(norm)).parties:
                 return subject
