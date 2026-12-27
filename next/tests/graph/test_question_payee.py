@@ -494,3 +494,21 @@ def test_remitted_instalments_are_searchable_as_payments():
     (match,) = ask(graph, "Which payments are due within 7 days?").matches
     assert [q.text for q in match.matched_instalments] == ["$100 within 7 days"]
     assert [q.text for q in match.amounts] == [text]
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("What does Orla owe Pike?", ["fee"]),
+        ("How much is owed to Pike?", ["fee", "credit"]),
+        ("How much is owed to Pike by Halden?", ["credit"]),
+        ("What must Pike pay Orla?", []),
+    ],
+)
+def test_listing_remedies_keeps_the_original_recipient(graph, question, wanted):
+    query = read_question(graph, question, show_remedies=True)
+    answer = ask(graph, question, show_remedies=True)
+    assert query == answer.query
+    assert query.payee
+    assert [m.duty for m in answer.matches] == wanted
+    assert find(graph, Query(**asdict(query))) == answer

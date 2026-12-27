@@ -65,12 +65,20 @@ def to_markdown(answer: Answer) -> str:
             lines.append("These passages use similar words. Check them:")
             lines += [f"- {_cut(q)}" for q in answer.look_at]
         return "\n".join(lines)
+
+    def show_remedies(match: Match) -> bool:
+        return answer.query.consequences or (
+            answer.query.show_remedies
+            and not answer.query.caps
+            and match.kind in ("obligation", "prohibition")
+        )
+
     for match in answer.matches:
-        lines += _match(match, answer.query.consequences)
+        lines += _match(match, show_remedies(match))
     if answer.unnamed:
         lines.append("It is not clear who must do these. Check the text:")
         for match in answer.unnamed:
-            lines += _match(match, answer.query.consequences)
+            lines += _match(match, show_remedies(match))
     everyone = (*answer.matches, *answer.unnamed)
     general: dict[tuple[Quote, str], tuple[Quote, set[str]]] = {}
     for match in everyone:
@@ -123,11 +131,12 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
 
 
 def _if_not_done(match: Match) -> Iterable[str]:
+    label = "If breached" if match.kind == "prohibition" else "If not done"
     general = any(c.stated and c.scope == "agreement" for c in match.consequences)
     # What follows from any breach is said once, for all duties together.
     stated = [c for c in match.consequences if c.stated and c.scope != "agreement"]
     for item in stated:
-        yield f"  - If not done: {_cite(item.quote)}"
+        yield f"  - {label}: {_cite(item.quote)}"
         for quote in item.amounts:
             yield f"    - Amount: {_cite(quote)}"
         for quote in item.limits:
@@ -142,10 +151,10 @@ def _if_not_done(match: Match) -> Iterable[str]:
     places = [*ahead, *match.look_at[:_SHOWN], *behind][: 2 * _SHOWN]
     if general:
         if places:
-            yield "  - If not done: see what follows from any breach, below. Also check:"
+            yield f"  - {label}: see what follows from any breach, below. Also check:"
     else:
         yield (
-            "  - If not done: no consequence was confirmed for this duty. That does not mean there"
+            f"  - {label}: no consequence was confirmed for this duty. That does not mean there"
             " is none." + (" Check:" if places else "")
         )
     for quote in places:
