@@ -530,3 +530,102 @@ def test_a_separate_billing_duty_needs_a_reference_to_the_payment(later, billed,
     assert bool(describe(graph, "fee").consequences) is billed
     if tagged:
         assert bool(list(graph.into("claim", "on_breach"))) is billed
+
+
+def assessment(phrase, *, second=None, legal_limit=False, clipped=False):
+    price = "Pike must pay Orla rent each month"
+    bill = "Pike must pay each invoice"
+    refund = "If the machine is returned, Orla shall refund Pike the deposit"
+    limit = "to the extent allowed by law"
+    claim = phrase + (f", {limit}" if legal_limit else "")
+    quote = claim.split(",")[0] if clipped else claim
+    obligations = [
+        duty("rent", price, "Pike", action="pay Orla rent each month"),
+        duty("invoice", bill, "Pike", action="pay each invoice"),
+        duty(
+            "return",
+            refund,
+            "Orla",
+            action="refund Pike the deposit",
+            conditions=["If the machine is returned"],
+        ),
+        duty("interest", quote, None, conditions=[limit] if legal_limit else []),
+    ]
+    if second:
+        obligations.append(duty("fee", second, "Orla", action="pay Pike a brokerage fee"))
+    text = f"{price}. {bill}. {refund}. {second + '. ' if second else ''}{claim}."
+    return contract(text, obligations)
+
+
+@pytest.mark.parametrize(
+    ("trigger", "name"),
+    [
+        ("Any late payments under this Agreement", "service fee"),
+        ("Each overdue sum", "service charge"),
+        ("Late payments by Pike", "processing fee"),
+        ("All overdue payments", "administrative charge"),
+    ],
+)
+@pytest.mark.parametrize("legal_limit", [True, False])
+def test_a_charge_assessed_on_payments_does_not_reach_a_contingent_refund(
+    trigger, name, legal_limit
+):
+    article = "an" if name.startswith("a") else "a"
+    facts = assessment(
+        f"{trigger} will be assessed {article} {name} of $20", legal_limit=legal_limit
+    )
+    assert consequences(facts) == ({"rent": (trigger,), "invoice": (trigger,)}, {"rent", "invoice"})
+
+
+@pytest.mark.parametrize(
+    ("trigger", "debt"),
+    [
+        ("Any late payment of rent", "rent"),
+        ("Each overdue invoice", "invoice"),
+        ("A late payment by Orla", "fee"),
+    ],
+)
+def test_a_service_charge_respects_the_named_debt_and_payer(trigger, debt):
+    facts = assessment(
+        f"{trigger} shall be subject to a service charge of $12",
+        second="Orla must pay Pike a brokerage fee",
+    )
+    assert consequences(facts) == ({debt: (trigger,)}, {debt})
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "No late payments shall be assessed a service charge",
+        "Late payments will not be subject to an administrative charge",
+        "Any late payments under another agreement will be assessed a service fee",
+        "Each late payment by a reseller shall be assessed a service fee",
+        "Any late payment by Orla shall be assessed a service fee",
+        "Any late payment will be assessed a service fee unless disputed",
+        "Any late payment will be assessed a service fee, which Orla waives",
+        "Any late payment will be assessed a service charge, but no fee shall be due",
+    ],
+)
+def test_assessment_needs_an_applicable_grant_even_if_the_extracted_duty_stops_short(claim):
+    assert consequences(assessment(claim, clipped=True)) == ({}, set())
+
+
+def test_an_unnamed_payer_with_reciprocal_fees_is_unresolved():
+    facts = assessment(
+        "Any late payments will be assessed a service fee of $50",
+        second="Orla must pay Pike a brokerage fee",
+    )
+    assert consequences(facts) == ({}, set())
+
+
+def test_recipient_of_a_passive_payment_is_not_the_late_payer():
+    price = "Pike shall be paid a daily fee"
+    charge = "Any late payments by Pike shall be assessed a service fee of $15"
+    facts = contract(
+        f"{price}. {charge}.",
+        [
+            duty("price", price, "Pike", action="be paid a daily fee"),
+            duty("interest", charge, None),
+        ],
+    )
+    assert consequences(facts) == ({}, set())
