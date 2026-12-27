@@ -201,3 +201,40 @@ def test_an_isolated_item_number_stays_outside_the_next_quote():
     (place,) = Look(ContractGraph({"d": text})).places
     assert place.text == text[3:]
     assert place.span == Span("d", 3, len(text))
+
+
+@pytest.mark.parametrize(
+    ("passage", "word"),
+    [
+        ("Turn up for the meeting.", "attend"),
+        ("\u017fHOW UP FOR A HEARING.", "attend"),
+        ("Approve or decl\u0130ne an offer.", "respond"),
+        ("Accept or reject the order.", "respond"),
+        ("PUT THE RATE UP.", "increas"),
+        ("The prices have gone down.", "reduc"),
+        ("The fee went up.", "increas"),
+        ("End this agreement.", "contract"),
+        ("Terminate the deal.", "contract"),
+        ("The contract will be cancelled.", "contract"),
+    ],
+)
+def test_phrase_checks_keep_each_way_of_saying_it(passage, word):
+    assert word in subject(passage)
+
+
+@pytest.mark.parametrize(
+    "passage",
+    [
+        "Pay him.",
+        "PA\u0130D TO THE ACCOUNT",
+        "Send the payment to her.",
+        "\u017fETTLE THE BILLS.",
+        "The \u0130nvo\u0131ce shall be due.",
+        "The bill becomes payable.",
+        "The payments will be made.",
+    ],
+)
+def test_payment_checks_keep_non_ascii_spellings_and_passives(passage):
+    from lexnext.graph.payment_questions import pays
+
+    assert pays(passage)
