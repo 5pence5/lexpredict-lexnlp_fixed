@@ -52,7 +52,7 @@ from .query import (
 )
 from .query import ask as ask_graph
 from .read_result import _stated_parties, facts_from_result
-from .topics import FORMS, RELATED, ends_contract, mentions_act, subject, wording
+from .topics import FORMS, RELATED, asks_for_reply, ends_contract, mentions_act, subject, wording
 from .wants import (
     BARRED,
     BREACH,
@@ -564,6 +564,12 @@ class FactPicker:
             if fit > 0:
                 return fit + 0.4 * base + (_NAMED_DUTY if kind else 0), want.name
             return 0.0, ""
+        if (
+            not ask.duty.party
+            and asks_for_reply(ask.words.keys())
+            and not mentions_act(s.words, "respond", frozenset(ask.words))
+        ):
+            return 0.0, ""
         if ask.duty.action_verb:
             if not mentions_act(s.words, ask.duty.action_verb, ask.duty.topic):
                 return 0.0, ""
@@ -751,6 +757,10 @@ class _Question:
         others = frozenset[str]()
         if names and not (found or "parties" in names_asked):
             duty = _read_question(plain, names, None)
+            if duty.party and not (wants or duty.action_verb) and asks_for_reply(duty.topic):
+                # Keep the party who owes the reply, including in “what if”
+                # questions where a passage repeating the order is insufficient.
+                duty = replace(duty, action_verb="respond", consequences=False)
             if duty.action_verb and names_asked == {"notice"}:
                 # “Can the Buyer cancel orders?” asks about the act itself.
                 # A notice period for ending the contract cannot answer it.
@@ -850,7 +860,7 @@ def _read(result: ExtractionResult) -> list[_Sentence]:
                     path=piece.path,
                     clause=_citation(analysis.clauses, positions, at)
                     or labels.get(piece.clause or ""),
-                    words=frozenset((*_stems(wording(words)), *terms(words))),
+                    words=frozenset((*_stems(wording(words, duty=True)), *terms(words))),
                     title=title,
                     facts=[],
                     first=span.start in opens or span.start in tops,
@@ -1282,7 +1292,9 @@ def _acts(
     if action and duty.action_verb and not ask.wants:
         act = fact.text[action.start - fact.start : action.end - fact.start]
         if not mentions_act(
-            {stem(w) for w in _words(wording(act)) if w not in names}, duty.action_verb, duty.topic
+            {stem(w) for w in _words(wording(act, duty=True)) if w not in names},
+            duty.action_verb,
+            duty.topic,
         ):
             return False
     if ask.others or (action and ask.words and duty.kinds != ALL_KINDS and not ask.wants):

@@ -51,6 +51,7 @@ from .topics import (
     NEAR,
     RELATED,
     SYNONYMS,
+    asks_for_reply,
     ends_contract,
     matching_positions,
     mentions_act,
@@ -315,6 +316,7 @@ def _select(
     duties = (
         index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
     )
+    act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -324,7 +326,7 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+        if act and not _has_action(graph, duty, act, query.topic):
             continue
         if applies and index:
             # The event has its own test. Only the commanded action can answer
@@ -1539,7 +1541,7 @@ _HELPS: Final = (
 )
 _ACTS: Final = (
     rf"(?:{_HELPS}|needs?|fails?|owes?|gets?|goes|ships?|pays?|delivers?|misses|breach(?:es|ed)"
-    r"|defaults?)"
+    r"|defaults?|answers?|responds?|repl(?:y|ies)|(?:gives?|sends?|provides?)\s+a\s+response)"
 )
 _TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
 _RIGHTS: Final = r"(?:rights?|permissions?)"
@@ -1836,7 +1838,7 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee or query.remedy_for:
+    if query.payee or query.remedy_for or asks_for_reply(query.topic):
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
