@@ -1194,6 +1194,22 @@ class _Builder:
             self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
         return True
 
+    def link_service_charge(self, remedy: _Duty) -> bool:
+        """Read 'late payments will be assessed a service fee' even with a statutory proviso."""
+        norm = remedy.norm
+        if not (fee := late_payments.SERVICE_CHARGE.search(self.text, *norm.range)):
+            return False
+        if norm.kind == "obligation" and not norm.exceptions:
+            start, end = self.sentence(fee.start())
+            charge = late_payments.service_charge(self.f, (start, max(end, norm.end)), self.parties)
+            if charge:
+                trigger, payer, debts = charge
+                sources = {n.id for n in debts}
+                for duty in self.duties:
+                    if duty.norm.id in sources and duty.who.parties == (payer,):
+                        self.breach(duty, remedy, "duty", "assessed_charge", trigger, 0.88)
+        return True
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -1217,7 +1233,11 @@ class _Builder:
                 or self.link_late_filing(duty)
             ):
                 continue
-            if breach_refs.denies_remedy(self.says(duty.norm.range)) or self.link_restraint(duty):
+            if (
+                breach_refs.denies_remedy(self.says(duty.norm.range))
+                or self.link_restraint(duty)
+                or self.link_service_charge(duty)
+            ):
                 continue
             if self.f.terms:
                 self.link_service_level(duty)

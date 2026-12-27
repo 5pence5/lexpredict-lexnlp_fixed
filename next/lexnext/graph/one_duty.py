@@ -413,6 +413,7 @@ def read_named(
         # the previous duty would lose that constraint and the clause boundary.
         taken = [
             *(m.span() for m in breach_refs.RESTRAINT.finditer(said)),
+            *(m.span() for m in late_payments.SERVICE_CHARGE.finditer(said)),
             *breach_reviews.statements(said),
         ]
         if cue := requirements.CAUSE.match(facts.text, start, end):
