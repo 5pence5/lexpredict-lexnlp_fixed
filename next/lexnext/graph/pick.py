@@ -33,7 +33,13 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import billing_questions, cap_questions, failure_questions, receipt_questions
+from . import (
+    billing_questions,
+    cap_questions,
+    failure_questions,
+    payment_guarantees,
+    receipt_questions,
+)
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope, citation
@@ -399,6 +405,7 @@ class FactPicker:
         if _CONDITION.search(question) and (
             ask.duty.party
             or ask.duty.action_verb
+            or payment_guarantees.REQUEST.search(question)
             or re.search(rf"(?:^|,)\s*{_YES_NO}\b", question, re.I)
         ):
             # A short legal name may identify a party in the graph even

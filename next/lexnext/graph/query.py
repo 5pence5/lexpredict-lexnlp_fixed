@@ -35,6 +35,7 @@ from . import (
     late_payments,
     marking_questions,
     payment_events,
+    payment_guarantees,
     payment_questions,
     price_lists,
     receipt_questions,
@@ -2516,6 +2517,16 @@ def _answer_question(
     return find(graph, query, confirm=confirm)
 
 
+def _asks_who_covers(command: str) -> bool:
+    """Keep clause and time filters on an explicit request for a substitute payment."""
+    if not payment_guarantees.REQUEST.search(command):
+        return False
+    body = _time_limit(_clause_command(command)[1])[2]
+    return bool(
+        payment_guarantees.REQUEST.fullmatch(payment_guarantees.without_timing(body).strip(" ,;?."))
+    )
+
+
 def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tuple[str, str]:
     """Keep a condition separate from an explicit request for duties.
 
@@ -2550,6 +2561,8 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         condition = question[: main.start()]
     else:
         return question, ""
+    if _asks_who_covers(command):
+        return command, payment_guarantees.without_timing(condition)
     if payment_questions.DEBT.search(command) or re.search(
         r"\band\s+(?:what|who|which|how)\b", command, re.I
     ):
@@ -2635,6 +2648,21 @@ def _event_words(condition: str, names: Mapping[str, str | None]) -> set[str]:
     return words
 
 
+def _event_parties(
+    condition: str, names: _PartyNames, asked_by: str | None
+) -> tuple[str | None, set[str]]:
+    """Separate the subject of the event from any other named participants."""
+    actor, _ = _event_actor(condition, names)
+    others, _ = _party_mentions(condition, names)
+    if actor:
+        others.discard(actor)
+    elif asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
+        actor = asked_by
+    if asked_by and _MY_APPROVAL.match(condition):
+        actor = asked_by
+    return actor, others
+
+
 def _conditioned(
     graph: ContractGraph,
     query: Query,
@@ -2645,21 +2673,19 @@ def _conditioned(
     asked_by: str | None,
 ) -> Answer:
     """Require evidence for the event, including its actor and polarity."""
-    actor, _ = _event_actor(condition, names)
+    actor, others = _event_parties(condition, names, asked_by)
     recipient, unclear = _event_payee(condition, names, asked_by)
     if unclear:
         return Answer(query, reason=f'Identify the recipient meant by "{unclear}".')
-    others, _ = _party_mentions(condition, names)
-    if actor:
-        others.discard(actor)
-    elif asked_by and re.match(r"(?:if|when|unless)\s+(?:I|we)\b", condition, re.I):
-        actor = asked_by
-    if asked_by and _MY_APPROVAL.match(condition):
-        actor = asked_by
     condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
     payment = failure_questions.ordinary_payment(condition)
     direct = payment_events.direct(condition, _names_pattern(names, condition))
+    substitute = _asks_who_covers(asked)
+    if substitute and not (actor and direct and negative):
+        return Answer(
+            query, reason="Name the original debtor and specify which payment was missed."
+        )
     words = _event_words(condition, names)
     limit, strict, _ = _time_limit(condition)
     odd = _SEVERAL_LIMITS.search(condition) if limit else _ODD_LIMIT.search(condition)
@@ -2700,6 +2726,16 @@ def _conditioned(
                     or not (limit.fits(stated) == stated.fits(limit) == "yes")
                 ):
                     continue
+            if substitute and not payment_guarantees.covers(
+                graph,
+                duty,
+                _action_text(graph, duty, frozenset()),
+                actor,
+                _event_payee(text, names)[0],
+                names,
+                _names_pattern(names),
+            ):
+                continue
             actual = _event_words(text, names)
             if all(w in actual or actual.intersection(RELATED.get(w, ())) for w in words):
                 return True
@@ -2911,6 +2947,10 @@ def _interpret(
     if requested := _category_request(plain):
         return requested, plain
     command, condition = _command_and_condition(plain, names)
+    if condition and _asks_who_covers(command):
+        command = payment_guarantees.REQUEST.sub(
+            "Who must pay", payment_guarantees.without_timing(command), count=1
+        )
     asked = _question_part(command)
     cutoff, remaining, problem = read_cutoff(asked)
     if condition and read_cutoff(condition) != (None, condition, None):

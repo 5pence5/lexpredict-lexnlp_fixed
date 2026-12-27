@@ -57,7 +57,11 @@ def recipient(text: str, known: str) -> re.Match[str] | None:
     if not (pay := _PAY.search(text)):
         return None
     to = _TO.match(text, pay.end())
-    pos = to.end() if to else pay.end()
+    return named_at(text, to.end() if to else pay.end(), known)
+
+
+def named_at(text: str, pos: int, known: str) -> re.Match[str] | None:
+    """Require one complete party name after a payment or a destination marker."""
     name = re.compile(
         rf"(?:the\s+)?(?P<name>{known or r'(?!)'}|(?-i:us|Us|me|Me))(?![\w'\u2019-])",
         re.I,
