@@ -6,8 +6,9 @@ from __future__ import annotations
 import re
 from typing import Final
 
+from . import remittances
 from .breach_refs import makes_payment
-from .facts import Facts, Range
+from .facts import Facts, Norm, Range
 from .who import Parties
 from .words import FAILURE, PAYMENT_MADE, PAYS, UNPAID
 
@@ -118,6 +119,35 @@ _CAPTION: Final = re.compile(
     re.I,
 )
 INTEREST_DUE: Final = re.compile(rf"\b{_CHARGE}\b", re.I)
+_SERVICE: Final = r"(?:service|administrative|processing)\s+(?:fees?|charges?)\b"
+_ASSESSED: Final = r"(?:assessed|charged|subject\s+to)"
+_LATE_SUM: Final = r"(?:late|overdue)\s+(?:payments?|amounts?|sums?|invoices?)\b"
+SERVICE_CHARGE: Final = re.compile(
+    rf"\b{_LATE_SUM}[^;.!?]{{0,120}}?\b{_ASSESSED}\s+"
+    rf"(?:(?:an?|any|no|the)\s+)?{_SERVICE}",
+    re.I,
+)
+_ASSESSMENT: Final = re.compile(
+    r"\s*(?:\d+(?:\.\d+)*\.?\s+)?"
+    rf"(?P<late>(?:(?:any|all|each|every|an?)\s+)?{_LATE_SUM}"
+    r"(?:\s+of\s+(?:the\s+)?(?:rent|premiums?|deposits?|royalties))?"
+    r"(?:\s+by\s+(?P<actor>[\w-]+(?:\s+[\w-]+){0,4}?))?"
+    r"(?:\s+under\s+this\s+(?:agreement|contract|lease|licen[cs]e))?)\s+"
+    rf"(?:(?:shall|will|may|must)\s+be|is|are)\s+{_ASSESSED}\s+(?:an?\s+)?{_SERVICE}",
+    re.I,
+)
+_LIMITED: Final = re.compile(
+    r"\b(?:unless|except|without|no|not|never|if|provided|subject\s+to|but|waiv\w*)\b", re.I
+)
+_REMEDIAL: Final = re.compile(
+    r"\b(?:refund\w*|reimburse\w*|indemnify|compensate|damages|penalt(?:y|ies)"
+    r"|audit\s+costs?|costs?\s+of\s+(?:the\s+)?audit)\b",
+    re.I,
+)
+_OWES: Final = re.compile(
+    r"^\s*(?:(?:must|shall|will|agrees?\s+to|also|promptly|then|to)\s+){0,4}(?:pay|repay)\b",
+    re.I,
+)
 
 
 def without_fee_label(said: str) -> str:
@@ -150,6 +180,7 @@ def owed(text: str, duty: Range, action: str) -> set[str]:
     }
     if (
         _INVOICE_DUE.search(words)
+        or remittances.INVOICED.match(action)
         or _ON_RECEIPT.search(said)
         or (_SUM.search(words) and _BILL_NEXT.match(text, duty[1], duty[1] + 150))
     ):
@@ -208,8 +239,56 @@ def denied(said: str) -> bool:
     return bool(_STATUTE.search(said)) and not UNPAID.search(_STATUTE.sub(" ", said))
 
 
+def regular_payment(text: str, norm: Norm, parties: Parties) -> str | None:
+    """Identify the named debtor of an ordinary payment, excluding refunds and penalties."""
+    if norm.kind != "obligation" or norm.conditions or norm.exceptions or not norm.bearer:
+        return None
+    start, end = norm.action or (norm.bearer[1], norm.end)
+    action = text[start:end]
+    if (
+        not (_OWES.match(action) or makes_payment(action))
+        or INTEREST_DUE.search(action)
+        or _REMEDIAL.search(action)
+    ):
+        return None
+    payer = parties.subject(norm.bearer).parties
+    return payer[0] if len(payer) == 1 else None
+
+
+def service_charge(
+    facts: Facts, where: Range, parties: Parties
+) -> tuple[Range, str, tuple[Norm, ...]] | None:
+    """Resolve a fee imposed directly on late payments, preserving any named payer."""
+    text = facts.text
+    case = _ASSESSMENT.match(text, *where)
+    if not case or _LIMITED.search(text, case.end(), where[1]):
+        return None
+    owner = parties.lookup(case["actor"]) if case["actor"] else None
+    if case["actor"] and not owner:
+        return None
+    trigger = case.span("late")
+    group = local_group(facts, trigger)
+    owing = debts(case["late"])
+    found: dict[str, list[Norm]] = {}
+    for n in facts.norms:
+        if n.end > trigger[0] or (group and not (group[0] <= n.start and n.end <= group[1])):
+            continue
+        payer = regular_payment(text, n, parties)
+        if not payer or (owner and owner != payer):
+            continue
+        if owing and not owing & owed(text, n.range, text[slice(*(n.action or n.range))]):
+            continue
+        found.setdefault(payer, []).append(n)
+    if len(found) != 1:
+        return None
+    (actor,) = found
+    return trigger, actor, tuple(found[actor])
+
+
 def unpaid(said: str) -> bool:
     """Distinguish monetary failures from other overdue items such as reports."""
+    if remittances.missed_payment(said):
+        return True
     late = UNPAID.search(said)
     if not late or LATE_ITEM.match(said, late.start()):
         return False

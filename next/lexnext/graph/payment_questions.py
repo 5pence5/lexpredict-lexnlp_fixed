@@ -57,12 +57,21 @@ def seeks_payment(topic: Set[str]) -> bool:
 
 def pays(text: str) -> bool:
     """Check for an act of making a payment."""
+    # Avoid checking all five constructions for every mention of an invoice.
+    # "Pay" and "payment" have no special Unicode case pairs. For "paid",
+    # "settle", "invoice" and "bill" leave non-ASCII matching to the patterns.
+    lower = text.lower()
+    unicode_letters = not text.isascii()
+    payment = "payment" in lower
     return bool(
-        _PAY.search(text)
-        or _TRANSFER.search(text)
-        or SETTLE.search(text)
-        or PASSIVE.search(text)
-        or PAYMENT_MADE.search(text)
+        ((unicode_letters or "pay" in lower or "paid" in lower) and _PAY.search(text))
+        or (payment and _TRANSFER.search(text))
+        or ((unicode_letters or "settl" in lower) and SETTLE.search(text))
+        or (
+            (unicode_letters or payment or "invoice" in lower or "bill" in lower)
+            and PASSIVE.search(text)
+        )
+        or (payment and PAYMENT_MADE.search(text))
     )
 
 

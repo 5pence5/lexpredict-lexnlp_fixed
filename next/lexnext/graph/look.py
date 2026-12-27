@@ -44,10 +44,13 @@ _NEGATIVE_CONDITION: Final = re.compile(
     r"(?:\A|[.;])(?>[^.;]*?(\b(?:if|where|unless|should)\b))"
     r"[^.;]*?(?:\b(?:not|no|unable)\b|n['\u2019]t\b)",
 )
+# The shared payment and breach patterns are also used on original text.
+# For the passage scan we already have the folded copy of every sentence.
+_BREACH: Final = re.compile(GENERAL_BREACH.pattern, GENERAL_BREACH.flags & ~re.I)
+_LATE_PAY: Final = re.compile(UNPAID.pattern, UNPAID.flags & ~re.I)
 _ANY_DUTY: Final = re.compile(  # "if the provisions of this Agreement were not performed"
     r"\b(?:this|the)\s+(?:\w+\s+)?(?:agreement|contract|lease|licen[cs]e|deed|note|warrant)\b"
-    r"|\b(?:its|their|any)\s+(?:\w+\s+)?obligations?\b",
-    re.I,
+    r"|\b(?:its|their|any)\s+(?:\w+\s+)?obligations?\b"
 )
 _REMEDY: Final = re.compile(
     r"\b(?:terminat\w+|cancel\w*|rescind\w*|rescission|suspend\w*|withh[eo]ld\w*|forfeit\w*"
@@ -252,13 +255,15 @@ class Look:
         out = []
         for place in Look(graph).places:
             text = _fold(place.text)
-            negative = "no" in text or "unable" in text or "n't" in text or "n\u2019t" in text
-            fails = bool(_FAILS.search(text) or (negative and _NEGATIVE_CONDITION.search(text)))
+            conditional = (
+                "no" in text or "unable" in text or "n't" in text or "n\u2019t" in text
+            ) and ("if" in text or "where" in text or "unless" in text or "should" in text)
+            fails = bool(_FAILS.search(text) or (conditional and _NEGATIVE_CONDITION.search(text)))
             helps = bool(_REMEDY.search(text))
             if not fails and not helps:
                 continue
-            whole = bool(GENERAL_BREACH.search(place.text) or _ANY_DUTY.search(place.text))
-            unpaid = bool(UNPAID.search(place.text))
+            whole = bool(_BREACH.search(text) or _ANY_DUTY.search(text))
+            unpaid = bool(_LATE_PAY.search(text))
             out.append((place, fails and helps, whole, unpaid))
         return out
 

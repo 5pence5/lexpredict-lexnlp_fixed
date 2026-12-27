@@ -19,7 +19,7 @@ from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
-from typing import Final
+from typing import Final, NamedTuple
 
 from . import (
     breach_refs,
@@ -59,7 +59,7 @@ from .topics import (
     subject,
     wording,
 )
-from .words import FAILURE, ONLY_OWED, STOP, content, may_contain_stem, stem
+from .words import FAILURE, ONLY_OWED, STOP, content, find_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -67,6 +67,14 @@ _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
 _NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
+
+
+class _Condition(NamedTuple):
+    """Inputs needed to replay a conditional question, including after asdict()."""
+
+    question: str
+    trigger_only: frozenset[str]
+    asked_by: str | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,12 +118,13 @@ class Query:
     """Whose right or benefit is requested when asking what follows from a breach."""
     event_problem: str | None = field(default=None, kw_only=True)
     """Why a description of failure cannot be interpreted safely."""
+    condition: _Condition | None = field(default=None, kw_only=True, repr=False)
+    """Conditional question and caller context from read_question, for replay with find."""
+    failed_verb: str | None = field(default=None, kw_only=True, repr=False)
+    """Verb in an explicit failure, used to separate the breach from its remedy."""
 
     def __setstate__(self, state: list[object]) -> None:
-        """Use defaults for trailing fields missing in older frozen dataclass pickles."""
-        for i, item in enumerate(fields(self)):
-            value = state[i] if i < len(state) else item.default
-            object.__setattr__(self, item.name, value)
+        _restore(self, state)
 
     @property
     def _original_debt(self) -> bool:
@@ -207,6 +216,18 @@ class Match:
 
     Keep the full schedule in amounts, including when no row can be singled out.
     """
+    price_review: Quote | None = field(default=None, kw_only=True)
+    """A fee list that needs reading as a whole before assigning any amount."""
+
+    def __setstate__(self, state: list[object]) -> None:
+        _restore(self, state)
+
+
+def _restore(saved: Query | Match, state: list[object]) -> None:
+    """Use defaults for trailing fields missing in older frozen dataclass pickles."""
+    for i, item in enumerate(fields(saved)):
+        value = state[i] if i < len(state) else item.default
+        object.__setattr__(saved, item.name, value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -246,7 +267,15 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         _check_party(graph, query.remedy_for)
         if not query.consequences:
             raise ValueError("remedy_for requires consequences=True")
-    answer = _search(graph, query, confirm)
+    if query.condition is not None:
+        if not isinstance(query.condition, _Condition):
+            raise TypeError("condition must be the conditional context from read_question")
+        _check_party(graph, query.condition.asked_by)
+        answer = _answer_question(
+            graph, query, query.condition.question, graph._cached(_party_names), confirm
+        )
+    else:
+        answer = _search(graph, query, confirm)
     if query.remedy_for and (answer.matches or answer.unnamed):
         return _for_party(graph, answer, query.remedy_for)
     return answer
@@ -330,8 +359,12 @@ def _select(
             continue
         if act and not money and not _has_action(graph, duty, act, query.topic):
             continue
+        other_failure = query.consequences and _other_failure(duty, query)
         if index and (
-            money or applies or (query.consequences and duty.id in index.payment_conditions)
+            money
+            or applies
+            or other_failure
+            or (query.consequences and duty.id in index.payment_conditions)
         ):
             # A payment in a positive condition cannot establish another
             # duty to pay. Likewise, only the commanded action can answer
@@ -339,10 +372,19 @@ def _select(
             words = _action_words(graph, duty, query.topic, payment=money)
             if money and not mentions_act(words, "pay", query.topic):
                 continue
+            if (
+                other_failure
+                and query.failed_verb
+                and stem(query.failed_verb) in query.topic
+                and not mentions_act(words, query.failed_verb, query.topic)
+            ):
+                continue
             score = index.cover(dict.fromkeys(words, 1.0), query.topic)
         else:
             score = index.score(duty.id, query.topic) if index else 1.0
         if score >= (query.minimum_topic if query.topic else 0):
+            if query.failed_verb and index and _mixed_failure(graph, index, duty, query):
+                continue
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
         best = max(f[0] for f in fits)
@@ -713,9 +755,50 @@ def _states_failure(text: str) -> bool:
     return bool(FAILURE.search(plain))
 
 
+def _mixed_failure(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
+    """Avoid making an act from the verb in a remedy and the object in its trigger."""
+    if not query.consequences or not index.failures:
+        return False
+    act = query.failed_verb
+    if not act or len(query.topic) < 2 or (verb := stem(act)) not in query.topic:
+        return False
+
+    asked = frozenset({verb})
+    other = query.topic - asked
+
+    def split(key: str) -> bool:
+        if not (failed := index.failures.get(key)) or verb not in index.words[key]:
+            return False
+        # “If Pike fails to copy the records, Orla may retain the deposit”
+        # does not say Pike was meant to retain the records.
+        triggers = subject(" ".join(failed))
+        if mentions_act(triggers, act, asked) or not any(
+            w in triggers or not triggers.isdisjoint(RELATED.get(w, ())) for w in other
+        ):
+            return False
+        remedy = _action_words(graph, graph.node(key), asked)
+        return verb in remedy and not mentions_act(remedy, act, query.topic)
+
+    # A partial match to “copy the records” would bring back the same
+    # unrelated remedy even after discarding the direct hit to its text.
+    return split(duty.id) or (
+        any(
+            edge.attrs.get("scope") == "duty" and split(edge.target)
+            for edge in graph.out(duty.id, "on_breach")
+        )
+        and not _has_action(graph, duty, act, asked)
+    )
+
+
+def _other_failure(duty: Node, query: Query) -> bool:
+    """Check who failed separately from who holds the right that follows."""
+    at_fault = duty.attrs.get("at_fault")
+    return bool(query.party and at_fault and query.party not in at_fault)
+
+
 def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
     failed = index.failures.get(duty.id)
-    if not failed or graph.into(duty.id, "on_breach"):
+    if not failed or graph.into(duty.id, "on_breach") or _other_failure(duty, query):
         return False
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
@@ -752,11 +835,14 @@ def _follows(
         if key in known or graph.into(key, "on_breach"):
             continue
         duty = graph.node(key)
-        at_fault = duty.attrs.get("at_fault")
-        if query.party and at_fault and query.party not in at_fault:
+        if _other_failure(duty, query):
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
-        if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
+        if score < _SAME_FAILURE:
+            continue
+        if query.failed_verb and _mixed_failure(graph, index, duty, query):
+            continue
+        if (notes := _eligible(graph, duty, query, scope)) is not None:
             scored.append((score, duty, notes))
     best = max((s for s, _, _ in scored), default=0.0)
     return [(d, notes) for s, d, notes in scored if s >= 0.8 * best]
@@ -1130,7 +1216,9 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
     return citation(graph, graph.clause_of(node_id))
 
 
-_PRICE_GROUPS: Final = frozenset({"price_table", "rate_list", "instalments"})
+_PRICE_GROUPS: Final = frozenset(
+    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits"}
+)
 
 
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
@@ -1203,7 +1291,10 @@ def _match(
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
+    review = duty.attrs.get("price_review")
     cautions = [_time_caution(graph, duty, edge) for edge in due]
+    if review:
+        cautions.append(str(duty.attrs["price_note"]))
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
     notes = (*notes, *dict.fromkeys(note for note in cautions if note))
     used = [e.confidence for e in due] + [max((e.confidence for e in bound), default=1.0)]
@@ -1244,6 +1335,7 @@ def _match(
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         amounts=_quotes(graph, amounts),
+        price_review=_quote(graph, Span(duty.spans[0].doc, *review), label) if review else None,
         matched_instalments=tuple(_quote(graph, row, label) for row in rows),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),
@@ -1401,7 +1493,15 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     clause = _clause_label(graph, remedy.id)
     caps = graph.into(remedy.id, "limits")
     indemnity = indemnities.evidence(graph, edge, remedy)
-    credit = edge.rule == "service_credit" and edge.attrs.get("certain")
+    explicit = edge.rule in {"service_credit", "unremitted"} and edge.attrs.get("certain")
+    restraint = (
+        edge.rule == "restrained_party"
+        and edge.attrs.get("certain")
+        and edge.evidence
+        and not graph.out(edge.source, "unless")
+        and not graph.out(edge.source, "if")
+        and graph.quote(remedy.spans[0]).rstrip(" .").endswith(graph.quote(edge.evidence[0]))
+    )
     return Consequence(
         duty=remedy.id,
         scope=str(edge.attrs["scope"]),
@@ -1417,7 +1517,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             for s in indemnity or edge.evidence
         ),
         rule=NAMES_DUTY
-        if indemnity or credit or duty_terms.names_duty(graph, edge, remedy)
+        if indemnity or explicit or restraint or duty_terms.names_duty(graph, edge, remedy)
         else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
@@ -1658,10 +1758,21 @@ _ASSIGNED: Final = re.compile(
     rf"\b({_LIST_NOUN}|jobs?|tasks?)\s+{_APPLY}\s+(?:the\s+)?(it|me|us)\b", re.I
 )
 # The asker or the party named is on the receiving side.
+_TO_RECIPIENT: Final = (
+    r"(?:paid|given|told|sent|notified|informed|reimbursed|refunded|credited|protected|"
+    r"indemnified|compensated)"
+)
 _IS_OWED: Final = re.compile(
     r"\bow(?:e|es|ed)\b|\b(?:gets?|receives?|expect|claim|entitled)\b|\b(?:for|to)\s+us\b"
-    r"|\bbe\s+(?:paid|given|told|sent|notified|informed|reimbursed|refunded|credited|protected"
-    r"|indemnified|compensated)\b|\bprotect",
+    rf"|\bbe\s+{_TO_RECIPIENT}\b|\bprotect",
+    re.I,
+)
+# “What if Pike is not sent the report?” can be about Orla's duty to send
+# it to Pike. “What if Pike has not sent the report?” asks about Pike's.
+_NOT_RECEIVED: Final = re.compile(
+    r"\b(?:never|cannot|not|\w+n['\u2019]t|fail(?:s|ed)?\s+to)\s+"
+    rf"(?:gets?|got|receive[ds]?|(?:be|been)\s+{_TO_RECIPIENT})\b"
+    rf"|\b(?:is|are|am|was|were)(?:n['\u2019]t|\s+(?:not|never))\s+{_TO_RECIPIENT}\b",
     re.I,
 )
 _NEGATIVE: Final = (
@@ -1717,7 +1828,7 @@ _CONDITION: Final = re.compile(
 _NOT_DONE: Final = re.compile(rf"\b(?:{_NEGATIVE}|fails?\b|cannot\b|\w+n['\u2019]t\b)", re.I)
 _BANS: Final = re.compile(r"\b(?:prohibited|barred|forbidden|permitted|doing)\b", re.I)
 _ALLOWED: Final = re.compile(r"\b(?:permitted|entitled|free)(?=\s+(?:to|for)\b)", re.I)
-_ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default"))
+_ANY_BREACH: Final = frozenset(content("breach breaches breached fail fails failed default cannot"))
 _FAIL: Final = frozenset(content("fail fails failed"))
 _ROLE_ASKED: Final = re.compile(
     rf"\b{_HELPS}\s+(?:the|an?)\s+((?-i:[a-z])\w+(?:er|or|[^f]ee|lord|ant|ist|ian))\s+"
@@ -1755,9 +1866,16 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
-    query, question, commanded = _interpret(question, names, asked_by)
+    query, question = _interpret(question, names, asked_by)
+    return _answer_question(graph, query, question, names, confirm)
+
+
+def _answer_question(
+    graph: ContractGraph, query: Query, question: str, names: _PartyNames, confirm: Confirm | None
+) -> Answer:
+    """Keep the same name and time checks when replaying a conditional question."""
     if query.calendar_problem or query.event_problem:
-        return find(graph, query)
+        return _search(graph, query, None)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
         reason = f'"{stranger}" was not found in this contract. It may use another name.'
@@ -1772,15 +1890,15 @@ def ask(
             closest=_closest(graph, query, places, scope),
         )
     if query.ambiguous_party:
-        return find(graph, query)
+        return _search(graph, query, None)
     command, condition = _command_and_condition(" ".join(question.split()), names)
     asked = _question_part(command)
     if unused := _unused_limit(asked, query):
         return Answer(
             query, (), reason=f'The time limit "{unused}" could not be used to search the contract.'
         )
-    if query.caps:
-        return find(graph, query)
+    if query.caps and query.condition is None:
+        return _search(graph, query, None)
     if (
         not query.topic
         and not (query.within or query.ahead or query.due_by)
@@ -1800,8 +1918,11 @@ def ask(
         and not _MUST_ASK.search(question)
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
-    if condition:
-        return _conditioned(graph, query, commanded, condition, names, confirm, asked_by)
+    if saved := query.condition:
+        if not condition:
+            return Answer(query, reason="The saved condition could not be read in this contract.")
+        commanded = query.topic - saved.trigger_only
+        return _conditioned(graph, query, commanded, condition, names, confirm, saved.asked_by)
     answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
@@ -1871,11 +1992,15 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     # A request for a specific right is about the named holder, even
     # when a different party's failure would trigger that right.
     masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
+    # Keep an unfamiliar subject attached to the command too. Otherwise
+    # a replay could attribute its requested act to the party in the event.
+    start = re.match(rf"^\s*{_YES_NO}\s+(?:the\s+)?", masked, re.I)
     if (
         _REQUIRED.search(masked)
         or _NOT_REQUIRED.search(masked)
         or _NOT_DO.search(masked)
         or _DIRECT_ACT.match(masked)
+        or (start and (_CAPITALS.match(masked, start.end()) or _ROLE_ASKED.match(masked)))
         or failure_questions.asks_permission(masked, condition)
         or (
             _LIST.match(command)
@@ -1980,7 +2105,7 @@ def _conditioned(
                 return True
         return False
 
-    answer = _search(graph, replace(query, topic=commanded), confirm, applies)
+    answer = _search(graph, replace(query, topic=commanded, condition=None), confirm, applies)
     return replace(answer, query=query)
 
 
@@ -1993,6 +2118,7 @@ def _could_receive(query: Query, question: str) -> bool:
     if (
         query.payee
         or query.remedy_for
+        or (query.consequences and not _NOT_RECEIVED.search(question))
         or asks_for_reply(query.topic)
         or payment_questions.seeks_payment(query.topic)
     ):
@@ -2022,7 +2148,7 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
 
 def _interpret(
     question: str, names: Mapping[str, str | None], asked_by: str | None
-) -> tuple[Query, str, frozenset[str]]:
+) -> tuple[Query, str]:
     """Remove the cutoff before interpreting a month name as a party or a topic."""
     plain = " ".join(question.split())
     command, condition = _command_and_condition(plain, names)
@@ -2059,10 +2185,16 @@ def _interpret(
         query = replace(query, remedy_for=event.remedy_for)
     if problem:
         query = replace(query, calendar_problem=problem, due_by=None)
-    commanded = query.topic
     if condition and not query.caps:
-        query = replace(query, topic=commanded | _event_words(condition, names))
-    return query, question, commanded
+        # Keep the full topic for passage search. In “what must Orla sign
+        # if Pike fails to sign?”, sign is needed in both halves.
+        trigger_only = frozenset(_event_words(condition, names) - query.topic)
+        query = replace(
+            query,
+            topic=query.topic | trigger_only,
+            condition=_Condition(question, trigger_only, asked_by),
+        )
+    return query, question
 
 
 def _read_command(
@@ -2137,12 +2269,21 @@ def _read_command(
         rest = act.string[act.start("act") :]
         verb = act["verb"].lower()
     topic = _topic(rest, names, breach)
+    if (
+        breach
+        and not (payee or second or ambiguous)
+        and len(topic) > 1
+        and not payment_questions.seeks_payment(topic)
+        and not asks_for_reply(topic)
+    ):
+        verb = failure_questions.missed_act(wording(rest))
     if verb and stem(verb) not in topic:
         verb = None
     return Query(
         party=party,
         payee=payee,
-        action_verb=verb,
+        action_verb=None if breach else verb,
+        failed_verb=verb if breach else None,
         payee_on_duty=bool(payee and breach and (missed or second)),
         ambiguous_party=ambiguous,
         kinds=kinds,
@@ -2332,6 +2473,10 @@ def _actor(
         )
         if (match := re.search(pattern, question, re.I))
     ]
+    if question.lower().startswith("what happens if "):
+        first = re.match(rf"what happens if (?:the )?({known})\s+", question, re.I)
+        if first and failure_questions.PREDICATE.match(question, first.end()):
+            found.append(first)
     if found:  # who comes first acts: "if the Buyer does not pay the Seller"
         actor = min(found, key=lambda m: m.start(1))
         name = actor[1]
@@ -2458,6 +2603,11 @@ def _contract_words(graph: ContractGraph) -> set[str]:
     return content(graph._cached(_plain_contract))
 
 
+def _has_stem(graph: ContractGraph, text: str, root: str) -> bool:
+    found = find_stem(text, root)
+    return root in graph._cached(_contract_words) if found is None else found
+
+
 def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | None:
     """Return a proper name in the question that appears nowhere in the contract."""
     text = graph._cached(_plain_contract)
@@ -2471,10 +2621,7 @@ def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | 
         parts = [p for p in re.split(r"\s+and\s+|'s\s+|(?<=s)'\s+", lower) if p]
         if len(parts) > 1 and all(p in names.plain or p in text for p in parts):
             continue
-        if " " not in name and all(
-            may_contain_stem(text, root) and root in graph._cached(_contract_words)
-            for root in map(stem, name.split())
-        ):
+        if " " not in name and all(_has_stem(graph, text, stem(w)) for w in name.split()):
             continue
         return name
     role = _ROLE_ASKED.search(question)
@@ -2489,7 +2636,7 @@ def _stranger(graph: ContractGraph, question: str, names: _PartyNames) -> str | 
     ):
         return None
     for near in NEAR.get(said, ()):
-        if near != said and may_contain_stem(text, near) and near in graph._cached(_contract_words):
+        if near != said and _has_stem(graph, text, near):
             return None
     return f"the {role[1]}"
 

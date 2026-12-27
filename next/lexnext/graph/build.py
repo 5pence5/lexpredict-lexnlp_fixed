@@ -19,6 +19,7 @@ from typing import Final
 from . import (
     breach_refs,
     breach_reports,
+    breach_reviews,
     breach_topics,
     confidentiality,
     defects,
@@ -28,11 +29,13 @@ from . import (
     previous,
     price_lists,
     price_tables,
+    remittances,
     requirements,
     service_levels,
     submissions,
     unmet,
 )
+from .agencies import AGENCY
 from .any_breach import (
     MAY_BREACH,
     OTHER_PARTY,
@@ -440,6 +443,8 @@ class _Builder:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
         for party in self.parties.entries:
             self.node(party, "party", party.name, skip=("mentions", "name"))
+            if party.rule == AGENCY:
+                self.g.mark(party.id, contracting=False)
         for term in f.terms:
             self.node(term, "term", term.term, skip=("uses", "term"))
         for deadline in f.deadlines:
@@ -727,11 +732,19 @@ class _Builder:
 
     def link_amounts(self) -> None:
         found: set[str] = set()
+        limited: set[str] = set()
+        review: set[str] = set()
         tables: dict[str, price_tables.PriceTable | None] = {}
-        if len(self.f.amounts) > 1:
+        if self.f.amounts:
             for duty in self.duties:
-                if duty.norm.id not in self.joined and self.link_price_list(duty):
+                if duty.norm.id in self.joined:
+                    continue
+                if group := self.link_price_list(duty):
                     found.add(duty.norm.id)
+                    if group.rule == "defined_limits":
+                        limited.add(duty.norm.id)
+                    elif not group.entries:
+                        review.add(duty.norm.id)
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -747,6 +760,10 @@ class _Builder:
             if home is None:
                 continue
             norm = home.norm
+            if norm.id in review:
+                continue  # Rows are available together for review, not as individual prices.
+            if norm.id in limited and amount.kind == "formula":
+                continue  # The defined limits replace the placeholder reference.
             asked = norm.action is not None and self.inside_any(amount, [norm.action])
             if not asked and self.inside_any(amount, (*norm.conditions, *norm.exceptions)):
                 continue
@@ -783,23 +800,35 @@ class _Builder:
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
 
-    def link_price_list(self, duty: _Duty) -> bool:
+    def link_price_list(self, duty: _Duty) -> price_lists.PriceList | None:
         """Check an explicit list before treating its first figure as a standalone price."""
         n = self.order[duty] + 1
         stop = self.duty_starts[n] if n < len(self.duties) else len(self.text)
         prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
+        if not prices and self.f.terms:
+            prices = price_lists.defined_limits(self.text, duty.norm, self.amounts, self.uses)
         if not prices:
-            return False
+            return None
+        if not prices.entries:
+            self.g.mark(duty.norm.id, price_review=prices.span, price_note=prices.note)
+            for left, right, amount in self.amounts.overlapping(*prices.span):
+                if prices.span[0] <= left and right <= prices.span[1] and not amount.caution:
+                    self.g.mark(amount.id, caution=prices.note)
+            return prices
         for i, entry in enumerate(prices.entries):
             attrs: dict[str, object] = {"caution": prices.note}
+            confidence = entry.confidence
+            if prices.definition:
+                attrs["via"] = prices.definition.id
+                confidence = min(confidence, prices.definition.confidence)
             if prices.events and (event := prices.events[i]):
                 attrs["payment_time"] = event
             self.link(
                 duty.norm.id, entry.id, "amount", prices.rule,
-                [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
+                [prices.lead, entry.range, prices.span], 0.85 * confidence,
                 attrs,
             )  # fmt: skip
-        return True
+        return prices
 
     def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
         """Keep an explicit price schedule with its action, reading each table at most once."""
@@ -1111,6 +1140,52 @@ class _Builder:
                         duty, remedy, "clause", kind, case.event, 0.85, title, case.grant, where
                     )
 
+    def link_restraint(self, remedy: _Duty) -> bool:
+        """Resolve 'restrain Pike from violating this covenant' within its own clause."""
+        norm = remedy.norm
+        if norm.kind not in {"right", "permission"}:
+            return False
+        act = norm.action or norm.range
+        case = breach_refs.RESTRAINT.search(self.text, *act)
+        if not case:
+            return False
+        owner = self.parties.lookup(case["actor"])
+        home = remedy.clause
+        if (
+            not owner
+            or not home
+            or len(remedy.who.parties) != 1
+            or remedy.who.rule != "named"
+            or norm.exceptions
+            or norm.conditions
+            or owner in remedy.who.parties
+            or not breach_refs.INJUNCTION.search(self.text, norm.start, case.start())
+            or re.match(r"\s+\w", self.text[case.end() : norm.end])
+            or any(r.targets != (home,) for r in self.refs_in(*case.span("ref")))
+        ):
+            return True
+        earlier = [
+            duty
+            for duty in self.by_clause[home]
+            if duty.norm.end <= norm.start
+            and duty.norm.kind == "prohibition"
+            and (not duty.who.parties or owner in duty.who.parties)
+        ]
+        if len(earlier) != 1:
+            return True
+        duty = earlier[0]
+        if duty.who.parties != (owner,) or duty.who.rule != "named":
+            return True
+        if any(
+            d.norm.kind == "obligation"
+            and owner in d.who.parties
+            and duty.norm.end <= d.norm.start < norm.start
+            for d in self.by_clause[home]
+        ):
+            return True  # A later undertaking could be "this covenant".
+        self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
+        return True
+
     def link_invoice_rejection(self, remedy: _Duty) -> bool:
         """Keep a refusal tied to the specified sender, invoice form and supporting document."""
         case = submissions.rejection(self.text, remedy.norm)
@@ -1151,6 +1226,22 @@ class _Builder:
             self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
         return True
 
+    def link_service_charge(self, remedy: _Duty) -> bool:
+        """Read 'late payments will be assessed a service fee' even with a statutory proviso."""
+        norm = remedy.norm
+        if not (fee := late_payments.SERVICE_CHARGE.search(self.text, *norm.range)):
+            return False
+        if norm.kind == "obligation" and not norm.exceptions:
+            start, end = self.sentence(fee.start())
+            charge = late_payments.service_charge(self.f, (start, max(end, norm.end)), self.parties)
+            if charge:
+                trigger, payer, debts = charge
+                sources = {n.id for n in debts}
+                for duty in self.duties:
+                    if duty.norm.id in sources and duty.who.parties == (payer,):
+                        self.breach(duty, remedy, "duty", "assessed_charge", trigger, 0.88)
+        return True
+
     def link_breaches(self) -> None:
         self.duty_terms = duty_terms.Index(self.f)
         self.read_failure_terms()
@@ -1174,7 +1265,11 @@ class _Builder:
                 or self.link_late_filing(duty)
             ):
                 continue
-            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+            if (
+                breach_refs.denies_remedy(self.says(duty.norm.range))
+                or self.link_restraint(duty)
+                or self.link_service_charge(duty)
+            ):
                 continue
             if self.f.terms:
                 self.link_service_level(duty)
@@ -1645,6 +1740,35 @@ class _Builder:
             )
         return targets, at_fault
 
+    def specified_failure(
+        self,
+        index: int,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        via: tuple[Range, ...],
+        omitted: breach_refs.Exclusions,
+    ) -> bool:
+        """Resolve the source of a named performance before falling back to shared words."""
+        if remittances.UNREMITTED.search(self.text, *place):
+            if not via and index and not omitted.clauses:
+                self.link_remittance(self.duties[index - 1], remedy, place)
+            return True
+        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
+            if (
+                not via
+                and not omitted.clauses
+                and not remedy.norm.exceptions
+                and self.parties.lookup(assessment["party"]) in at_fault.parties
+            ):
+                self.link_assessment(remedy, place, assessment.end(), at_fault)
+            return True
+        if groups := self.duty_terms.invoked(place):
+            if len(groups) == 1 and not via:
+                self.fail_defined_duties(remedy, place, groups[0], omitted)
+            return True
+        return False
+
     def link_failure(
         self,
         index: int,
@@ -1664,9 +1788,7 @@ class _Builder:
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
         if omitted is None or self.elsewhere(said):
             return
-        if groups := self.duty_terms.invoked(place):
-            if len(groups) == 1 and not via:
-                self.fail_defined_duties(remedy, place, groups[0], omitted)
+        if self.specified_failure(index, remedy, place, at_fault, via, omitted):
             return
         broad = GENERAL_BREACH.search(said) or breach_refs.OF_AGREEMENT.search(said)
         general = (
@@ -1691,6 +1813,12 @@ class _Builder:
         targets, at_fault = self.failure_targets(
             remedy, place, at_fault, omitted, broad if general and not refs else None
         )
+        if remittances.paperwork(said):
+            targets = {
+                d: None
+                for d in targets
+                if remittances.describes_form(self.says(d.norm.action or d.norm.range))
+            }
         if (
             not refs
             and not via
@@ -1739,6 +1867,50 @@ class _Builder:
                 return
         if not unmet.nonreceipt(said):
             self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def link_remittance(self, duty: _Duty, remedy: _Duty, place: Range) -> None:
+        """Keep a default on 'these amounts' with the person bound to remit them."""
+        if (
+            len(duty.who.parties) == 1
+            and duty.who.parties == remedy.who.parties
+            and duty.who.rule == remedy.who.rule == "named"
+            and remittances.follows(self.text, duty.norm, remedy.norm, place)
+        ):
+            self.breach(duty, remedy, "duty", "unremitted", place, 0.9, duty.norm.range)
+
+    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
+        """Identify the promise being assessed, without asserting an actual failure."""
+        if len(at_fault.parties) != 1 or remedy.norm.kind not in {
+            "right",
+            "permission",
+            "obligation",
+        }:
+            return
+        body = start, place[1]
+        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
+        if not case:
+            return
+        targets = self.able_to_fail(remedy, place, at_fault)
+        if case.ref:
+            targets = {d: None for d in self.duties_under(case.ref.targets) if d in targets}
+        matches = [
+            d
+            for d in targets
+            if d.norm.kind == "obligation"
+            and d.norm.end <= place[0]
+            and d.who.parties == at_fault.parties
+            and d.who.rule == "named"
+            and not d.norm.conditions
+            and not d.norm.exceptions
+            and case.matches(self.says(d.norm.action or d.norm.range))
+        ]
+        if len(matches) == 1:
+            duty = matches[0]
+            cited = (case.ref.range,) if case.ref else ()
+            self.breach(
+                duty, remedy, "duty", "performance_review", place, 0.88,
+                *cited, duty.norm.action or duty.norm.range, certain=bool(case.ref),
+            )  # fmt: skip
 
     def fail_previous_list(
         self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
@@ -1977,14 +2149,24 @@ class _Builder:
             # Prefer an obligation of the payer to a passive restatement
             # of the same sum, such as where it is to be remitted.
             owed = [d for d in owed if d.who.parties] or owed
+        invoice = (
+            debts == {"invoice"}
+            and len(owed) == 1
+            and len(at_fault.parties) == 1
+            and len(self.f.parties) == 2
+            and remedy.norm.kind in {"right", "permission"}
+            and len(remedy.who.parties) == 1
+            and remedy.who.parties != at_fault.parties
+            and remittances.invoice(said, self.parties, remedy.who.parties)
+        )
         for duty in owed:
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
             local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
             plain = (
                 owes
-                and (named or any_sum or (charge and bool(duty.who.parties)))
-                and (not qualifier or bool(qualifier & duty.words))
+                and (named or any_sum or invoice or (charge and bool(duty.who.parties)))
+                and (not qualifier or invoice or bool(qualifier & duty.words))
                 and late
                 and local
             )
@@ -2134,6 +2316,9 @@ class _Builder:
 
     def blame(self, remedy: _Duty, place: Range) -> Who:
         """Who a passage says has failed."""
+        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
+            actor = self.parties.lookup(assessment["party"])
+            return Who((actor,), "named", 0.9) if actor else UNKNOWN
         cue = FAILURE.search(self.says(place))
         return self.at_fault(remedy, place, cue.start() if cue else place[1] - place[0])
 
@@ -2220,6 +2405,7 @@ class _Builder:
                 pays=not late_payments.other_act(action)
                 and bool(
                     PAYS.search(action)
+                    or remittances.INVOICED.match(action)
                     or breach_refs.makes_payment(action)
                     or PAYMENT_MADE.search(said)
                     or (norm.action is None and PAYING.search(action))
@@ -2255,6 +2441,44 @@ class _Builder:
         named = at_fault.parties and duty.who.parties
         return bool(about.pays or (named and about.owing))
 
+    def follow_assessment(
+        self,
+        remedy: _Duty,
+        place: Range,
+        ref: Reference,
+        referral: _Duty,
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> bool:
+        """Follow a finding citing a referral clause back to the question under review."""
+        norm = referral.norm
+        if (
+            not norm.action
+            or not breach_reviews.REFERRAL.match(self.text, *norm.action)
+            or not any(breach_reviews.ASSESSMENT.search(self.text, *c) for c in norm.conditions)
+            or not (finding := breach_reviews.FINDING.search(self.text, *place))
+        ):
+            return False
+        # A passive referral is not the performance being challenged. Suggest
+        # the subject of a single earlier review only for the same actor and act.
+        prior = self.g.into(norm.id, "on_breach")
+        case = breach_reviews.performance(self.text, (finding.end(), place[1]), [ref])
+        if not case or len(prior) != 1 or prior[0].rule != "performance_review":
+            return True
+        review = prior[0]
+        for duty in targets:
+            if (
+                duty.norm.id == review.source
+                and duty.who.parties == at_fault.parties
+                and case.matches(self.says(duty.norm.action or duty.norm.range))
+            ):
+                evidence = [(s.start, s.end) for s in review.evidence]
+                self.breach(
+                    duty, remedy, "duty", "review_finding", place, 0.79,
+                    ref.range, norm.action, *evidence, certain=False,
+                )  # fmt: skip
+        return True
+
     def fail_by_reference(
         self,
         remedy: _Duty,
@@ -2273,6 +2497,13 @@ class _Builder:
             for clause_id in ref.targets:
                 here = [d for d in self.duties_under([clause_id]) if d in targets]
                 if not here:
+                    continue
+                if (
+                    not all_duties
+                    and not via
+                    and len(refs) == len(here) == 1
+                    and self.follow_assessment(remedy, place, ref, here[0], targets, at_fault)
+                ):
                     continue
                 chosen = here
                 if not all_duties and unpaid:

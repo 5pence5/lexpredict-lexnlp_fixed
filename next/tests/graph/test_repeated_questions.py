@@ -188,3 +188,58 @@ def test_compounds_and_contractions_keep_their_words():
     assert content("Orla's work-order") == content("Orla\u2019s work-order")
     assert content("work-order") == {"work-ord", "work", "order"}
     assert content("won't pay") == {"pay"}
+
+
+@pytest.mark.parametrize(
+    ("text", "roots"),
+    [
+        ("Paid, kept, sent and given.", "pay keep send give leave repay"),
+        ("The sub-owner\u2019s co-owners re-signed.", "owner co-own co re re-sign sign"),
+        ("A rental quote is no rent.", "rent rental quot rentab"),
+        ("Owners of Oakshire or homeowners?", "owner owe own homeowner or"),
+        ("Won\u2019t, CAN'T, shan't or I\u2019LL.", "won can sha i ll"),
+        ("My client's reply hasn't come.", "client reply re hasn"),
+        ("Διανομή. XİŞ. 20foo-bar_23", "διανομή xi iş foo bar foo-bar"),
+    ],
+)
+def test_checking_a_single_stem_has_the_same_boundaries_as_the_full_index(text, roots):
+    from lexnext.graph.words import find_stem
+
+    text = text.lower()
+    words = content(text)
+    for root in roots.split():
+        assert find_stem(text, root) is (root in words)
+
+
+def test_a_rare_prefix_checks_the_complete_word_without_indexing_the_document(monkeypatch):
+    from lexnext.graph import query
+
+    graph = ContractGraph({"d": "The homeowner kept a list. The co-owner signed it."})
+
+    def unexpected(_graph):
+        pytest.fail("the matching fragments suffice")
+
+    monkeypatch.setattr(query, "_contract_words", unexpected)
+    assert "another name" not in ask(graph, "What must Owners do?").reason
+    assert "another name" not in ask(graph, "What must Keep do?").reason
+    graph.documents["d"] = "The homeowner signed the list."
+    assert "another name" in ask(graph, "What must Owners do?").reason
+
+
+@pytest.mark.parametrize("prefix", ["The homeowner signed. " * 120, "homeowner" * 1000 + " "])
+def test_common_or_unbroken_prefixes_use_the_full_index_and_follow_text_changes(prefix):
+    graph = ContractGraph({"d": prefix})
+    assert "another name" in ask(graph, "What must Owners do?").reason
+    graph.documents["d"] += "The owner accepted."
+    assert "another name" not in ask(graph, "What must Owners do?").reason
+
+
+@pytest.mark.parametrize("quote", ["'", "\u2019"])
+@pytest.mark.parametrize("upper", [True, False])
+def test_suffixes_keep_word_boundaries_and_standalone_fragments(quote, upper):
+    text = "co-owner's, I\u2019ll, they'll, you've, we\u2019re, I'd, I'm. 're state-of-the-art's."
+    text = text.replace("'", quote).replace("\u2019", quote)
+    if upper:
+        text = text.upper()
+    assert content(text) == content("co-owner re state-of-the-art")
+    assert content(text + " WON'T shan\u2019t") == content(text)

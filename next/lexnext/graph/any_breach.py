@@ -696,6 +696,18 @@ class _Reader:
 
     def interest(self, sentence: Range, said: str) -> Remedy | None:
         """Read the unpaid sum and any restriction on its payer or its source."""
+        if late_payments.SERVICE_CHARGE.search(said):
+            charge = late_payments.service_charge(self.facts, sentence, self.parties)
+            if not charge:
+                return None
+            trigger, debtor, debts = charge
+            return Remedy(
+                *self.trimmed(sentence, trigger),
+                trigger,
+                (debtor,),
+                late=True,
+                within=tuple(n.range for n in debts),
+            )
         if (
             not _INTEREST.search(said)
             or _NO_INTEREST.search(said)

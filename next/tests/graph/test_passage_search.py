@@ -201,3 +201,63 @@ def test_an_isolated_item_number_stays_outside_the_next_quote():
     (place,) = Look(ContractGraph({"d": text})).places
     assert place.text == text[3:]
     assert place.span == Span("d", 3, len(text))
+
+
+@pytest.mark.parametrize(
+    ("passage", "word"),
+    [
+        ("Turn up for the meeting.", "attend"),
+        ("\u017fHOW UP FOR A HEARING.", "attend"),
+        ("Approve or decl\u0130ne an offer.", "respond"),
+        ("Accept or reject the order.", "respond"),
+        ("PUT THE RATE UP.", "increas"),
+        ("The prices have gone down.", "reduc"),
+        ("The fee went up.", "increas"),
+        ("End this agreement.", "contract"),
+        ("Terminate the deal.", "contract"),
+        ("The contract will be cancelled.", "contract"),
+    ],
+)
+def test_phrase_checks_keep_each_way_of_saying_it(passage, word):
+    assert word in subject(passage)
+
+
+@pytest.mark.parametrize(
+    "passage",
+    [
+        "Pay him.",
+        "PA\u0130D TO THE ACCOUNT",
+        "Send the payment to her.",
+        "\u017fETTLE THE BILLS.",
+        "The \u0130nvo\u0131ce shall be due.",
+        "The bill becomes payable.",
+        "The payments will be made.",
+    ],
+)
+def test_payment_checks_keep_non_ascii_spellings_and_passives(passage):
+    from lexnext.graph.payment_questions import pays
+
+    assert pays(passage)
+
+
+@pytest.mark.parametrize(
+    ("opening", "any_breach", "late"),
+    [
+        ("On ANY BREACH OF TH\u0130S AGREEMENT", True, False),
+        ("In the event of a material default", True, False),
+        ("For delay in any of their OBL\u0131GATIONS", True, False),
+        ("When a payment is not made", False, True),
+        ("If an invoice is UNPA\u0130D", False, True),
+        ("\u0130F no receipt is issued", False, False),
+        ("\u017fHOULD no receipt arrive", False, False),
+        ("Where the agency is unable to apply", False, False),
+        ("Unless the work is not ready", False, False),
+    ],
+)
+def test_remedy_scan_keeps_the_same_scope_and_payment_flags(opening, any_breach, late):
+    text = opening + ", the Provider may suspend the service."
+    ((place, both, general, unpaid),) = Look(ContractGraph({"d": text})).remedies()
+    assert both
+    assert general is any_breach
+    assert unpaid is late
+    assert place.text == text

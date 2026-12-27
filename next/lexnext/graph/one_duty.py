@@ -24,9 +24,11 @@ from typing import Final
 
 from . import (
     breach_refs,
+    breach_reviews,
     breach_topics,
     duty_terms,
     late_payments,
+    remittances,
     requirements,
     service_levels,
     unmet,
@@ -408,7 +410,14 @@ def read_named(
         if end - start > _TOO_LONG:
             continue
         said = facts.text[start:end]
-        taken: list[Range] = []
+        # A restraint names the person bound by "this covenant". Guessing
+        # the previous duty would lose that constraint and the clause boundary.
+        taken = [
+            *(m.span() for m in breach_refs.RESTRAINT.finditer(said)),
+            *(m.span() for m in late_payments.SERVICE_CHARGE.finditer(said)),
+            *(m.span() for m in remittances.UNREMITTED.finditer(said)),
+            *breach_reviews.statements(said),
+        ]
         if cue := requirements.CAUSE.match(facts.text, start, end):
             stop = facts.text.find(";", cue.end(), end)
             stop = stop if stop >= 0 else end

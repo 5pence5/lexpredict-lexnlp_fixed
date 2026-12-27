@@ -103,6 +103,8 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
     yield f"- **{plain(who)}** {verb}: {_cite(match.quote)}"
     if match.matched_action:
         yield f"  - Matched action: {_cite(match.matched_action)}"
+    if match.price_review:
+        yield f"  - Fees to check: {_cite(match.price_review)}"
     for row in match.matched_instalments:
         yield f"  - Matching instalment: {_cite(row)}"
     for title, quotes in (

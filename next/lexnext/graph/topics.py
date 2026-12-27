@@ -265,7 +265,12 @@ def asks_for_reply(topic: Set[str]) -> bool:
 def wording(text: str, *, duty: bool = False) -> str:
     """Read everyday expressions in a working copy, keeping the original quotes intact."""
     lower = text.lower()
-    if duty and "or" in lower and _DECISION.search(text):
+    if (
+        duty
+        and ("accept" in lower or "approv" in lower)
+        and ("reject" in lower or "decl" in lower)
+        and _DECISION.search(text)
+    ):
         # Accepting or rejecting a request is one way to answer it. The
         # reverse need not hold, so add the word to the index only.
         text += " respond"
@@ -273,7 +278,7 @@ def wording(text: str, *, duty: bool = False) -> str:
         text = payment_questions.SETTLE.sub("pay ", text)
     if "answer" in lower or "repl" in lower or "response" in lower:
         text = _REPLY.sub("respond to ", text)
-    if "up" in lower:
+    if "up" in lower and ("turn" in lower or "how" in lower):
         text = _ATTEND.sub("attend ", text)
     if "each" in lower or "every" in lower or "once" in lower:
         text = _FREQUENCY.sub(lambda m: _HOW_OFTEN[m[1].lower()], text)
@@ -284,8 +289,9 @@ def wording(text: str, *, duty: bool = False) -> str:
         text = _WITHDRAW.sub(_leaving, text)
     if "back" in lower:
         text = _BACK.sub(r"return\1", text)
-    if "up" in lower or "down" in lower:
+    if "up" in lower and "put" in lower:
         text = _PUT_UP.sub(r"increase \1\2", text)
+    if ("up" in lower or "down" in lower) and ("go" in lower or "went" in lower):
         text = _DIRECTION.sub(
             lambda m: m[1] + (" increase" if m[2].lower() == "up" else " reduce"), text
         )
@@ -310,10 +316,13 @@ _ENDS_CONTRACT: Final = re.compile(
 
 def ends_contract(text: str) -> bool:
     """Look for termination with the contract itself as its object."""
-    if text.isascii():
-        lower = text.lower()
-        if "terminat" not in lower and "cancel" not in lower and "end" not in lower:
-            return False
+    lower = text.lower()
+    # The short prefix also admits an i with a dot or a dotless i in
+    # "terminate". Both are accepted by the case-insensitive expression.
+    if "term" not in lower and "cancel" not in lower and "end" not in lower:
+        return False
+    if "contract" not in lower and "agreement" not in lower and "deal" not in lower:
+        return False
     return bool(_ENDS_CONTRACT.search(text))
 
 
