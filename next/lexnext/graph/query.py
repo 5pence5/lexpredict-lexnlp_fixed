@@ -1191,8 +1191,8 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         and not graph.out(remedy.id, "unless")
         and not graph.quote(remedy.spans[0]).rstrip().endswith(("(", ":", ","))
     )
-    restraint = (
-        edge.rule == "restrained_party"
+    ends_with_trigger = (
+        edge.rule in {"restrained_party", "caused_damage", "reconnection"}
         and edge.attrs.get("certain")
         and edge.evidence
         and not graph.out(edge.source, "unless")
@@ -1217,7 +1217,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         if indemnity
         or explicit
         or filing
-        or restraint
+        or ends_with_trigger
         or duty_terms.names_duty(graph, edge, remedy)
         else edge.rule,
         confidence=edge.confidence,
