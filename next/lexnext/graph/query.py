@@ -1299,7 +1299,9 @@ def _with_any_breach(
     home = f"doc:{own.doc}"
     for data in graph.node(home).attrs.get("remedies", ()) if home in graph else ():
         remedy = from_data(data)
-        covers = remedy.covers((own.start, own.end), str(duty.attrs["kind"]), bearers, said, act)
+        covers = remedy.covers(
+            (own.start, own.end), str(duty.attrs["kind"]), bearers, graph.documents[own.doc], act
+        )
         if covers is False:
             continue
         span = Span(own.doc, remedy.start, remedy.end)
