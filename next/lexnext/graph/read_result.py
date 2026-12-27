@@ -955,9 +955,19 @@ class _Reader:
                     yield day
         if self.dates.items or self.durations.items:
             short_terms = _Ranges(short)
+            # List items can each inherit the same opening condition.
+            # A date reader may supply the day there without a deadline.
+            context = _Ranges(
+                {
+                    place
+                    for n in norms
+                    for place in (*n.conditions, *n.exceptions)
+                    if place[0] < n.start or place[1] > n.end
+                }
+            )
             # Dates have priority over durations even if the duration occurs earlier.
             for group in (self.dates, self.durations):
-                yield from self.loose(group, done, occupied, short_terms, homes)
+                yield from self.loose(group, done, occupied, short_terms, homes, context)
         elif not taken:
             for place in short:
                 if not _touches(place, done):
@@ -1208,6 +1218,7 @@ class _Reader:
         taken: _Ranges,
         short: _Ranges,
         homes: _Ranges,
+        context: _Ranges,
     ) -> Iterator[Deadline]:
         """Read otherwise unexplained dates or lengths, once each."""
         earlier = _Ranges(done)
@@ -1238,8 +1249,11 @@ class _Reader:
             cue = _DATE_CUE.search(self.text[max(0, found.start - 40) : found.start])
             if short.covers(spot):
                 yield self.plain(spot, found)
-            elif cue and homes.covers(spot):
-                yield self.plain((found.start - len(cue[0]), found.end), found)
+            elif cue:
+                phrase = found.start - len(cue[0]), found.end
+                if not (homes.covers(spot) or context.covers(phrase)):
+                    continue
+                yield self.plain(phrase, found)
             else:
                 continue
             done.add(spot)

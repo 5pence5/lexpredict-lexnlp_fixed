@@ -7,7 +7,7 @@ from datetime import date
 
 import pytest
 
-from lexnext import extract
+from lexnext import DateValue, extract
 from lexnext.graph import (
     ConditionTime,
     ContractGraph,
@@ -25,6 +25,7 @@ from lexnext.graph.__main__ import _encode
 
 from .helpers import at
 from .test_graph_links import contract, duty
+from .test_read_result import Builder, days
 
 
 def read(text):
@@ -134,6 +135,54 @@ def test_a_shared_condition_is_never_the_deadline_for_each_item(lead, kind, limi
     assert not find(graph, Query(within=Length(30, "day")))
     assert not find(graph, Query(due_by=date(2027, 5, 1)))
     assert find(graph, Query(within=Length(40, "day"))).matches == (items[2],)
+
+
+@pytest.mark.parametrize(
+    ("lead", "role", "name", "literal", "value", "expected"),
+    [
+        (
+            "If Orla fails to pay by 1 May 2027",
+            "condition",
+            "date",
+            "1 May 2027",
+            DateValue(2027, 5, 1),
+            "by 1 May 2027",
+        ),
+        (
+            "Unless Orla replies within 5 days",
+            "exception",
+            "duration",
+            "5 days",
+            days(5),
+            "within 5 days",
+        ),
+    ],
+)
+def test_an_inherited_limit_only_needs_the_date_or_duration_once(
+    lead, role, name, literal, value, expected
+):
+    source = Builder(f"{lead}, Pike must: (a) notify Orla; (b) return the deposit.")
+    source.add(name, literal, value)
+    for action in ("notify Orla", "return the deposit"):
+        source.add("obligation", action, action=action, **{role: lead})
+    facts = source.facts()
+    (deadline,) = facts.deadlines
+    assert facts.text[slice(*deadline.range)] == expected
+    graph = build_graph(facts)
+    assert not list(graph.edges("due"))
+    assert len(list(graph.edges("condition_time"))) == 2
+    for action in facts.norms:
+        (item,) = describe(graph, action.id).condition_times
+        assert item.context.text == lead
+        assert item.quote.text == expected
+
+
+@pytest.mark.parametrize("partial", ["1 May 2027", "Orla fails to pay", "fails to pay by 1 May"])
+def test_dates_and_their_cues_must_both_be_inside_the_shared_condition(partial):
+    source = Builder("If Orla fails to pay by 1 May 2027, Pike must: (a) notify Orla.")
+    source.add("date", "1 May 2027", DateValue(2027, 5, 1))
+    source.add("obligation", "notify Orla", action="notify Orla", condition=partial)
+    assert not source.facts().deadlines
 
 
 @pytest.mark.parametrize("marked", [True, False])
