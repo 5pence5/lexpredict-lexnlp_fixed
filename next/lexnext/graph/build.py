@@ -1316,18 +1316,22 @@ class _Builder:
                 )
         return True
 
-    def link_service_level(self, remedy: _Duty) -> None:
+    def link_service_level(self, remedy: _Duty) -> bool:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
+        if not missed and len(remedy.who.parties) == 1:
+            missed = service_levels.listed(
+                self.text, remedy.norm, self.parties, remedy.who.parties[0]
+            )
         if not missed or not (actor := self.parties.lookup(missed.actor)):
-            return
+            return False
         terms = [
             term
             for a, b, term in self.uses.overlapping(*missed.measure)
             if isinstance(term, Term) and (a, b) == missed.measure
         ]
         if len(terms) != 1:
-            return
+            return False
         matches = [
             (d, use)
             for use in terms[0].uses
@@ -1348,6 +1352,8 @@ class _Builder:
                 terms[0].range,
                 *missed.conditions,
             )
+            return True
+        return False
 
     def link_credit(self, remedy: _Duty) -> bool:
         """Require one literal performance target when the credit has no linked definition."""
@@ -1711,8 +1717,8 @@ class _Builder:
                 or self.link_service_charge(duty)
             ):
                 continue
-            if self.f.terms:
-                self.link_service_level(duty)
+            if self.f.terms and self.link_service_level(duty):
+                continue
             if self.link_credit(duty) or self.link_unmet(duty):
                 continue
             places = self.failures(duty)
