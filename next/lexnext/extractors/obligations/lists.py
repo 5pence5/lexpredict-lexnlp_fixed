@@ -150,6 +150,19 @@ class Entry:
 class ListReader(SubjectReader):
     """Finds the lists and their items."""
 
+    def _limited_choice(self, k: int) -> bool:
+        """Keep an instruction to choose a subset distinct from one requiring every item."""
+        if self._low(k) == "at" and self._low(k + 1) in ("least", "most"):
+            k += 2
+        k += self._low(k) in ("only", "exactly", "any")
+        word = self._low(k)
+        if word not in NUMBERS | {"either"} and not word.isdigit():
+            return False
+        k += 1
+        if self._low(k) == "or" and self._low(k + 1) in NUMBERS | {"more", "fewer"}:
+            k += 2
+        return self._low(k) == "of"
+
     def _entries(self) -> Iterator[Entry]:
         toks = self.toks
         schedules = self._schedules()
