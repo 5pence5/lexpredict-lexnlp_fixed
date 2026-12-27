@@ -163,7 +163,24 @@ def save(data: dict[str, Any]) -> None:
 def replace_label(path: Path, content: bytes) -> None:
     """Replace a single checked label file without exposing a partial write."""
     LABELS.mkdir(exist_ok=True)
-    with NamedTemporaryFile(dir=LABELS, delete_on_close=False) as draft:
+    _replace(path, content)
+
+
+def write_page(path: Path, html: str, *, questions: Path | None = None) -> None:
+    """Keep the previous review page available until the new one is complete."""
+    target = path.resolve()
+    inputs = (review.TEMPLATE, quick.TEMPLATE, HERE / "resume.js", HERE / "sources.toml", HERE / "quick.txt")
+    if (
+        target in inputs
+        or (questions and target == questions.resolve())
+        or (target.parent in (TEXTS, LABELS, DRAFTS, REVIEWS) and target.suffix.lower() in {".txt", ".json"})
+    ):
+        raise ValueError(f"{path} is a dataset input. Choose a different output file.")
+    _replace(path, html.encode("utf-8"))
+
+
+def _replace(path: Path, content: bytes) -> None:
+    with NamedTemporaryFile(dir=path.parent, delete_on_close=False) as draft:
         draft.write(content)
         draft.close()
         Path(draft.name).replace(path)

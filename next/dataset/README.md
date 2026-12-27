@@ -106,6 +106,8 @@ Add `--context` to include **Read full contract** on each card. It opens the ent
 
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
+Use UTF-8 for the question list and a separate HTML file for each batch. Both commands write UTF-8 even on machines with another default encoding. They replace the previous page only after the new one is complete. Keep a copy of the original page if anyone has started answering it.
+
 Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
 
 To switch devices, take the original HTML page and your latest JSON download with you. Open the blank page, select **Resume** or **Resume from file** and choose the JSON. Quick checks continue at the next unanswered card. A file for a different edition leaves the page unchanged. Older downloads without a page revision can still go to `finish` for checks against individual labels.

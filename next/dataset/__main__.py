@@ -243,7 +243,7 @@ def _contract(name: str) -> tuple[dict, str]:
 
 
 def review_page(args: argparse.Namespace) -> int:
-    args.out.write_text(review.page(*_contract(args.id)))
+    store.write_page(args.out, review.page(*_contract(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
     return 0
 
@@ -251,7 +251,7 @@ def review_page(args: argparse.Namespace) -> int:
 def _questions(path: Path, files: dict[str, tuple[dict, str]], known: set[str]) -> dict[tuple[str, str], str]:
     """Keep named questions for the selected contracts. Report stale labels."""
     first = {}
-    for number, line in enumerate(path.read_text().splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         words = line.split(maxsplit=2)
@@ -303,7 +303,7 @@ def quick_page(args: argparse.Namespace) -> int:
         html = quick.page(files, args.doubtful, sample, first, context=args.context)
     except ValueError as error:
         raise SystemExit(str(error)) from error
-    args.out.write_text(html)
+    store.write_page(args.out, html, questions=args.first)
     print(f"Open {args.out}. Save the quick.<name>.<page>.json download in {store.REVIEWS}, then run finish.")
     return 0
 

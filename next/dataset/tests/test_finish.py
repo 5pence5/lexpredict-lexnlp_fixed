@@ -464,3 +464,61 @@ def test_invalid_labels_never_crash_a_review_or_impact_check(
     with pytest.raises(SystemExit, match="bearers"):
         (commands.review_page if command == "review" else commands.quick_page)(args)
     assert out.read_text() == "previous page"
+
+
+def test_review_pages_keep_utf8_questions_and_names_across_machines(contracts: dict[str, dict]) -> None:
+    title = "Prêt № 7 · 東京"
+    texts.sources()["first"]["title"] = title
+    assert commands.finish(argparse.Namespace()) == 0
+    out = store.LABELS.parent / "check.html"
+    assert commands.review_page(argparse.Namespace(id="first", out=out)) == 0
+    assert title in out.read_text(encoding="utf-8")
+    questions = out.with_suffix(".txt")
+    questions.write_text("first n1 £450 or €500?", encoding="utf-8-sig")
+    args = argparse.Namespace(
+        ids=["first"], split="dev", out=out, first=questions, disputed=False, random=0, doubtful=1, context=False
+    )
+    assert commands.quick_page(args) == 0
+    page = out.read_text(encoding="utf-8")
+    assert title in page and "£450 or €500?" in page
+    assert "/*DATA*/null" not in page and "/*RESUME*/" not in page
+
+
+def test_a_failed_export_keeps_the_original_review_page(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    out = store.LABELS.parent / "check.html"
+    out.write_text("original page")
+    before = set(out.parent.iterdir())
+
+    def interrupted(_path: Path, _target: Path) -> None:
+        raise OSError("offline")
+
+    monkeypatch.setattr(Path, "replace", interrupted)
+    with pytest.raises(OSError, match="offline"):
+        commands.review_page(argparse.Namespace(id="first", out=out))
+    assert out.read_text() == "original page"
+    assert set(out.parent.iterdir()) == before
+
+
+def test_a_review_page_cannot_overwrite_its_own_inputs(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    template = store.LABELS.parent / "review.html"
+    template.write_bytes(review.TEMPLATE.read_bytes())
+    monkeypatch.setattr(review, "TEMPLATE", template)
+    answers = store.REVIEWS / "first.person.json"
+    answers.write_text(json.dumps(contracts["first"]))
+    inputs = [template, answers, store.LABELS / "first.json", store.TEXTS / "first.txt", store.DRAFTS / "first.a.json"]
+    for out in inputs:
+        before = out.read_bytes()
+        with pytest.raises(ValueError, match="different output"):
+            commands.review_page(argparse.Namespace(id="first", out=out))
+        assert out.read_bytes() == before
+    questions = template.with_suffix(".txt")
+    questions.write_text("first n1 What does the buyer owe?")
+    with pytest.raises(ValueError, match="different output"):
+        store.write_page(questions, "new page", questions=questions)
+    assert questions.read_text() == "first n1 What does the buyer owe?"
