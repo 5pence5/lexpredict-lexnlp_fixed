@@ -816,6 +816,11 @@ class _Reader:
                 score += 0.2 + (0.25 if duty is last else near)
             score += 0.1 if blames and duty.who else 0.0
             scored.append((score, duty))
+        if one.verb and len(scored) > 1:
+            # Proximity can break a tie, but cannot turn a related task
+            # into the named act when another duty requires that very act.
+            direct = [(s, d) for s, d in scored if breach_topics.same_act(one.verb, firm, d.act)]
+            scored = direct or scored
         best = max((s for s, _ in scored), default=0.0)
         if best < _ENOUGH:
             return None
