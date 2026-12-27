@@ -41,6 +41,18 @@ Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to che
 
 Use `python -m next.dataset check-draft --impact /path/to/<id>.candidate.json` to compare a proposed draft with the current labels without copying anything into `passes/`. It lists changed fields by record id, new or removed records and changes to linked claims. It also flags approvals that would no longer match and disputes that would lose their record. Keep ids stable for a meaningful comparison. The command never writes files, applies a correction or counts as a review.
 
+For a script or a batch labelling tool, add `--json`. This example writes the report to a local file. It can contain contract text, so keep it with the drafts.
+
+```sh
+python -m next.dataset check-draft --json --impact --suggest /path/to/*.candidate.json > checks.jsonl
+```
+
+Read one JSON object per line in input order, including after an error. The exit code is 1 if any file fails. A missing output line can mean the run was interrupted. The report uses schema `draft-check/1`.
+
+- Check `ok` before using the result. `file` is the basename and `contract` is the id before the first dot. `stage` identifies a failure in `input`, `source`, `records` or `impact`. A successful check ends at `complete`. On an invalid draft, `counts` can be partial.
+- Each entry in `quote_issues` gives an index into `problems` and a field path such as `["norms", 2, "action"]` for the third norm in the input. Both use zero-based indices. The contract boundary has path `["end"]`. With `--suggest`, `candidates` can contain a reference, its start and end and the surrounding text. Check `source_sha256` against the source before using these offsets. They count Unicode code points from zero, keep the original line endings and exclude the end position.
+- Use `impact` only when `impact_status` is `complete`. The other states are `not_requested`, `skipped` for invalid inputs and `error` for a failed comparison. Check `edits`, `added`, `removed`, `linked`, `lost_checks` and `lost_disputes` before deciding whether to adopt a draft.
+
 If a quote starts in a different unit, the checker lists up to four exact starts to inspect, nearest to the given unit first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
 
 For a repeated or mistyped phrase, run `python -m next.dataset check-draft --suggest /path/to/<id>.candidate.json`. Each excerpt gives a JSON reference, its exact source offsets and nearby text. If no exact match exists, the checker can show short phrases in the named unit with the same first and last words and at most one changed, added or omitted word. It skips approximate suggestions for `>>` references. Read each excerpt carefully, since a single word can change the meaning. The draft still fails until you correct it yourself.

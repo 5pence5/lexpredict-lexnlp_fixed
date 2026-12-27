@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from .. import __main__ as commands
-from .. import export, quick, records, review, store, texts
+from .. import export, quick, records, review, spans, store, texts
 
 TEXT = "The Buyer shall pay today."
 DRAFT = {
@@ -350,6 +350,93 @@ def test_impact_includes_changes_through_links_but_never_writes(
     assert "Approvals that would no longer match: n1, p1" in report
     assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == old
     assert candidate.read_bytes() == body
+
+
+def test_json_check_reports_each_input_in_order_and_identifies_skipped_impact(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    capsys.readouterr()
+    first = store.DRAFTS / "first.invalid.json"
+    first.write_text('{"norms":[],"norms":[]}')
+    unknown = store.DRAFTS / "no-source.json"
+    unknown.write_text(json.dumps(DRAFT))
+    bad = store.DRAFTS / "first.unresolved.json"
+    bad.write_text(json.dumps({"parties": [dict(DRAFT["parties"][0], at="7|Buyer")]}))
+    broken = store.DRAFTS / "second.final.json"
+    (store.LABELS / "second.json").write_text("broken")
+    valid = store.DRAFTS / "first.final.json"
+    paths = [first, unknown, bad, broken, valid]
+    previous = {p: p.read_bytes() for p in [*paths, *store.LABELS.iterdir()]}
+    monkeypatch.setattr(sys, "argv", ["dataset", "check-draft", "--impact", "--json", *map(str, paths)])
+    assert commands.main() == 1
+    lines = capsys.readouterr().out.splitlines()
+    rows = [json.loads(line) for line in lines]
+    assert [row["file"] for row in rows] == [path.name for path in paths]
+    assert {row["schema"] for row in rows} == {"draft-check/1"}
+    assert [row["stage"] for row in rows] == ["input", "source", "records", "impact", "complete"]
+    assert [row["impact_status"] for row in rows] == ["skipped", "skipped", "skipped", "error", "complete"]
+    assert [row["ok"] for row in rows] == [False, False, False, False, True]
+    assert all(row["problems"] and row["impact"] is None for row in rows[:-1])
+    assert rows[0]["counts"] is None
+    assert rows[1]["source_sha256"] is None
+    assert rows[2]["quote_issues"] == [{"path": ["parties", 0, "at"], "problem": 0, "candidates": []}]
+    assert rows[-1]["counts"]["norms"] == 1
+    assert not any(rows[-1]["impact"].values())
+    assert all(path.read_bytes() == body for path, body in previous.items())
+
+
+def test_json_impact_names_only_affected_review_records(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    capsys.readouterr()
+    path = store.DRAFTS / "first.change.json"
+    path.write_text(json.dumps(dict(DRAFT, parties=[dict(DRAFT["parties"][0], kind="person")])))
+    assert commands.check_draft(argparse.Namespace(files=[path], json=True, impact=True)) == 0
+    output = capsys.readouterr().out
+    row = json.loads(output)
+    assert row["ok"] and row["source_sha256"] == records.digest(TEXT)
+    assert row["contract"] == "first"
+    assert row["impact"]["edits"] == {"p1": ["kind"]}
+    assert row["impact"]["linked"] == ["n1"]
+    assert row["impact"]["lost_checks"] == ["n1", "p1"]
+    assert "A Person" not in output
+    assert TEXT not in output
+
+
+def test_json_quote_paths_follow_the_input_rows_and_offsets_are_unicode(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    text = "📄 Terms for “Côte”\r\n\r\nThe Buyer shall pay today. The Buyer shall pay tomorrow."
+    (store.TEXTS / "first.txt").write_bytes(text.encode())
+    repeated = dict(DRAFT["parties"][0], at="9|Buyer")
+    candidate = {"parties": [None, repeated, repeated], "end": "9|tomorrow"}
+    path = store.DRAFTS / "first.edit.json"
+    path.write_text(json.dumps(candidate))
+    assert commands.check_draft(argparse.Namespace(files=[path], json=True, suggest=True)) == 1
+    output = capsys.readouterr().out
+    assert len(output.splitlines()) == 1
+    assert output.isascii()
+    row = json.loads(output)
+    assert row["source_sha256"] == records.digest(text)
+    assert row["impact_status"] == "not_requested"
+    assert row["stage"] == "records"
+    issues = row["quote_issues"]
+    assert [issue["path"] for issue in issues] == [["parties", 1, "at"], ["parties", 2, "at"], ["end"]]
+    assert len(issues[0]["candidates"]) == 2
+    assert len(issues[-1]["candidates"]) == 1
+    for issue in issues:
+        message = row["problems"][issue["problem"]]
+        assert "9|" in message and "Inspect" not in message
+        for hint in issue["candidates"]:
+            a, b = hint["start"], hint["end"]
+            assert spans.Quotes(text).find(hint["reference"]) == (a, b)
+            assert hint["reference"].partition("|")[2] == text[a:b]
+            assert hint["before"] == text[max(a - 24, 0) : a]
+            assert hint["after"] == text[b : b + 24]
+    assert json.loads(path.read_text()) == candidate
 
 
 def test_impact_uses_the_same_content_fingerprints_as_review_imports(

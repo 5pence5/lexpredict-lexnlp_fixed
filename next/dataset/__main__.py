@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 from . import compare, export, quick, records, review, spans, store, texts
 
@@ -32,14 +34,17 @@ def _diagnostic(message: str) -> None:
     print(message)
 
 
-def _impact(name: str, text: str, proposed: dict) -> None:
+def _impact(name: str, text: str, proposed: dict) -> dict[str, Any]:
     """Report the impact of a candidate without copying it into the live passes."""
     current = store.labels(name)
     if current.get("id") != name:
         raise ValueError("the current label file has the wrong contract id")
     if errors := records.check(current, text):
         raise ValueError("cannot compare against invalid current labels\n" + "\n".join(errors))
-    report = review.impact(current, proposed)
+    return review.impact(current, proposed)
+
+
+def _print_impact(report: dict[str, Any]) -> None:
     if not any(report.values()):
         _diagnostic("No changes to current records.")
         return
@@ -56,33 +61,81 @@ def _impact(name: str, text: str, proposed: dict) -> None:
             _diagnostic(f"  {action}: {', '.join(ids)}")
 
 
+@dataclasses.dataclass
+class _DraftCheck:
+    file: str
+    contract: str
+    impact_status: str
+    stage: str = "input"
+    source_sha256: str | None = None
+    counts: dict[str, int] | None = None
+    problems: list[str] = dataclasses.field(default_factory=list)
+    quote_issues: list[dict[str, Any]] = dataclasses.field(default_factory=list)
+    impact: dict[str, Any] | None = None
+
+    def show(self) -> None:
+        if self.counts is not None:
+            _diagnostic(f"{self.file}: " + ", ".join(f"{n} {layer}" for layer, n in self.counts.items()))
+            if self.stage == "complete":
+                _diagnostic("No problems.")
+        for problem in self.problems:
+            _diagnostic(problem)
+        if self.impact_status == "skipped":
+            _diagnostic(f"{self.file}: Impact comparison skipped. Fix the errors and rerun --impact.")
+        if self.impact is not None:
+            _print_impact(self.impact)
+
+
+def _check_file(path: Path, *, impact: bool, suggest: bool, structured: bool) -> _DraftCheck:
+    name = path.name.split(".")[0]
+    report = _DraftCheck(path.name, name, "skipped" if impact else "not_requested")
+    try:
+        draft = store.read_json(path)
+        report.stage = "source"
+        text = store.text(name)
+    except ValueError as error:
+        report.problems.append(str(error))
+        return report
+    except OSError as error:
+        report.problems.append(f"{path.name}: cannot read the contract text: {error}")
+        return report
+    report.stage = "records"
+    report.source_sha256 = records.digest(text)
+    out, report.problems = records.build(
+        draft, text, suggest=suggest, quote_issues=report.quote_issues if structured else None
+    )
+    report.counts = {layer: len(out[layer]) for layer in records.LAYERS}
+    if report.problems:
+        return report
+    if impact:
+        report.stage = "impact"
+        try:
+            report.impact = _impact(name, text, out)
+        except ValueError as error:
+            report.problems.append(f"{path.name}: {error}")
+            report.impact_status = "error"
+            return report
+        report.impact_status = "complete"
+    report.stage = "complete"
+    return report
+
+
 def check_draft(args: argparse.Namespace) -> int:
     failed = 0
-    impact = getattr(args, "impact", False)
+    structured = getattr(args, "json", False)
     for path in args.files:
-        name = path.name.split(".")[0]
-        skipped = f"\n{path.name}: Impact comparison skipped. Fix the errors and rerun --impact." if impact else ""
-        try:
-            draft = store.read_json(path)
-            text = store.text(name)
-        except ValueError as error:
-            _diagnostic(f"{error}{skipped}")
-            failed = 1
-            continue
-        except OSError as error:
-            _diagnostic(f"{path.name}: cannot read the contract text: {error}{skipped}")
-            failed = 1
-            continue
-        out, problems = records.build(draft, text, suggest=getattr(args, "suggest", False))
-        _diagnostic(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
-        _diagnostic("\n".join(problems) + skipped if problems else "No problems.")
-        failed |= bool(problems)
-        if impact and not problems:
-            try:
-                _impact(name, text, out)
-            except ValueError as error:
-                _diagnostic(f"{path.name}: {error}")
-                failed = 1
+        report = _check_file(
+            path,
+            impact=getattr(args, "impact", False),
+            suggest=getattr(args, "suggest", False),
+            structured=structured,
+        )
+        if structured:
+            row = {"schema": "draft-check/1", "ok": not report.problems, **dataclasses.asdict(report)}
+            print(json.dumps(row), flush=True)
+        else:
+            report.show()
+        failed |= bool(report.problems)
     return failed
 
 
@@ -405,6 +458,7 @@ def main() -> int:
     add("show", show, "print a contract with numbered units").add_argument("id")
     command = add("check-draft", check_draft, "check drafts and list what to fix")
     command.add_argument("files", nargs="+", type=Path)
+    command.add_argument("--json", action="store_true", help="write one JSON diagnostic per input file")
     command.add_argument("--suggest", action="store_true", help="show source excerpts to inspect for failed quotes")
     command.add_argument(
         "--impact", action="store_true", help="compare valid drafts to current labels and flag affected checks"
