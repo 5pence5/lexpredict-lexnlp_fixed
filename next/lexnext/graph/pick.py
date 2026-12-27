@@ -33,7 +33,7 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import failure_questions
+from . import failure_questions, receipt_questions
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope
@@ -394,7 +394,7 @@ class FactPicker:
         return _timed_duties(facts_from_result(self._result))
 
     def _linked(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
-        """Use the same actor and event checks for payments and conditional acts.
+        """Use the same actor and event checks for payments, receipts and conditional acts.
 
         An empty list means no duty met the conditions. None leaves the
         question to ordinary passage ranking, including searches for remedies.
@@ -411,6 +411,7 @@ class FactPicker:
             conditional = bool(_command_and_condition(question, names)[1])
         if (
             not conditional
+            and not receipt_questions.CUE.search(question)
             and (ask.wants or not seeks_payment(ask.duty.topic))
             and not could_name_recipient(question)
         ):
@@ -419,7 +420,15 @@ class FactPicker:
         query = read_question(graph, question)
         if query.ambiguous_party:
             return []
-        if not (conditional or query.payee or seeks_payment(query.topic)) or query.consequences:
+        if (
+            not (
+                conditional
+                or query.payee
+                or seeks_payment(query.topic)
+                or receipt_questions.item(query.action_verb, query.topic)
+            )
+            or query.consequences
+        ):
             return None
         wanted = {m.duty for m in ask_graph(graph, question).matches}
         found = []
