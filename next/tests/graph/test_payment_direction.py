@@ -164,3 +164,88 @@ def test_a_supplied_bearer_of_a_right_to_be_paid_does_not_owe_the_payment():
     assert not ask(graph, "Can Orla pay Pike a rebate?")
     assert ask(graph, "Can Orla pay Tor a rebate?")
     assert ask(graph, "Does Pike get a rebate?")
+
+
+@pytest.mark.parametrize(
+    ("rule", "item"),
+    [
+        ("Orla shall be paid a rebate by Pike.", "a rebate"),
+        ("A rebate of $50.00 shall be paid to Orla by Pike.", "a rebate"),
+        ("A rebate shall be paid by Pike to Orla.", "a rebate"),
+        ("The Vendor shall be given a rebate by the Buyer.", "a rebate"),
+        ("If Tor signs the deed, Orla shall be granted a rebate by Pike.", "a rebate"),
+        ("Orla must be sent the report by Pike.", "the report"),
+        ("The report must be sent by Pike to the Vendor.", "the report"),
+        ("Orla shall be provided with the report by Pike.", "the report"),
+        ("Orla shall be given notice of the claim by Pike.", "notice"),
+    ],
+)
+def test_a_passive_transfer_keeps_the_sender_distinct_from_the_recipient(rule, item):
+    graph, picker, _ = _read(rule)
+    for source in ("", " from Pike"):
+        question = f"Does Orla get {item}{source}?"
+        answer = ask(graph, question)
+        assert answer == find(graph, answer.query)
+        (match,) = answer.matches
+        assert match.who == ("Pike Limited",)
+        assert match.quote.text in rule
+        assert picker.choose(question)
+    for other in (
+        f"Does Pike receive {item}?",
+        f"Does Orla receive {item} from Tor?",
+        f"Does Tor receive {item} from Pike?",
+    ):
+        assert not ask(graph, other)
+        assert not picker.choose(other)
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "Pike shall pay Tor a fee and Orla a rebate.",
+        "Pike shall pay the Agent royalties and the Vendor a rebate.",
+        "Pike must make a payment of the rebate to Orla.",
+        "Pike shall pay the rebate in two instalments to Orla.",
+    ],
+)
+def test_both_directions_find_the_same_item_even_with_another_recipient(rule):
+    graph, picker, _ = _read(rule)
+    payment = "Can Pike pay Orla a rebate?"
+    receipt = "Does Orla get a rebate from Pike?"
+    (paid,) = ask(graph, payment).matches
+    (got,) = ask(graph, receipt).matches
+    assert paid.duty == got.duty
+    assert picker.choose(payment) == picker.choose(receipt)
+    assert not ask(graph, "Does Tor receive a rebate?")
+    assert not ask(graph, "Does Orla get a fee?")
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "Pike shall pay Orla Services a rebate.",
+        "Pike shall pay Orla Services Limited a rebate.",
+        "Pike must pay a rebate to Orla Services.",
+        "Pike shall pay Orla's agent a rebate.",
+    ],
+)
+def test_a_partial_name_or_a_possessive_cannot_bind_the_recipient(rule):
+    graph, picker, _ = _read(rule)
+    for question in ("Can Pike pay Orla a rebate?", "Does Orla get a rebate from Pike?"):
+        assert not ask(graph, question)
+        assert not picker.choose(question)
+
+
+@pytest.mark.parametrize(
+    "modifier",
+    ["approved", "after completion", "for services", "of the amount billed"],
+)
+def test_the_party_in_another_action_is_neither_payer_nor_recipient(modifier):
+    graph, picker, _ = _read(f"Orla shall be paid a rebate {modifier} by Pike.")
+    for question in (
+        "Can Pike pay Orla a rebate?",
+        "Does Pike receive a rebate?",
+        "Does Orla receive a rebate from Pike?",
+    ):
+        assert not ask(graph, question)
+        assert not picker.choose(question)
