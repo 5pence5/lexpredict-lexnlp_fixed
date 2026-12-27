@@ -101,3 +101,57 @@ def test_a_similar_object_a_different_debtor_a_denial_or_a_cap_is_not_a_charge(
     assert not list(graph.edges("on_breach"))
     for name in ("job", "other", "inspect"):
         assert not describe(graph, name).consequences
+
+
+@pytest.mark.parametrize("split", [True, False])
+@pytest.mark.parametrize("tagged", [True, False])
+@pytest.mark.parametrize(
+    ("trigger", "expected"),
+    [
+        ("If Pike fails to deliver 40 lamps by 1 June 2028", "first"),
+        ("If Pike fails to deliver 60 lamps by June 15, 2028", "second"),
+        ("If 40 lamps are not delivered by 2028-06-01", "first"),
+        ("If the lamps are not delivered before 16 June 2028", "second"),
+        ("For each day of delay in delivering 60 lamps", "second"),
+        ("If Pike fails to deliver 40 lamps on time", "first"),
+        ("If Pike fails to deliver 60 lamps by 1 June 2028", None),
+        ("If Pike fails to deliver 80 lamps", None),
+        ("If Pike fails to deliver the lamps by 1 June 2027", None),
+        ("If Pike fails to deliver 40 lamps by 01/06/2028", None),
+        ("If Pike fails to deliver 40 lamps by 31 June 2028", None),
+        ("If Orla fails to deliver 40 lamps by 1 June 2028", None),
+        ("If the lamps are delivered late", None),
+    ],
+)
+def test_a_charge_identifies_one_batch_by_all_the_details_given(trigger, expected, tagged, split):
+    items = []
+    for name, count, day in [("first", 40, 1), ("second", 60, 15)]:
+        act = f"deliver {count} lamps"
+        deadline = f"by {day} June 2028"
+        clause = f"Pike shall {act} {deadline}"
+        items.append(
+            duty(
+                name,
+                clause,
+                "Pike",
+                action=act if split else f"{act} {deadline}",
+                timing=[deadline] if split else [],
+            )
+        )
+    charge = f"{trigger}, Pike shall pay Orla £80 as liquidated damages"
+    text = ". ".join([*(item[1] for item in items), charge]) + "."
+    if tagged:
+        items.append(duty("charge", charge, "Pike", kind="obligation", conditions=[trigger]))
+    graph = saved(contract(text, items))
+    for name in ("first", "second"):
+        hits = describe(graph, name).consequences
+        if name != expected:
+            assert not hits
+        else:
+            (hit,) = hits
+            assert not hit.stated
+            assert trigger in {q.text for q in hit.why}
+    if tagged:
+        assert {e.source for e in graph.into("charge", "on_breach")} == (
+            {expected} if expected else set()
+        )
