@@ -2175,6 +2175,13 @@ class _Builder:
             targets = dict.fromkeys(
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
+        if not general and (verb := breach_topics.missed_act(self.says(place))):
+            targets = dict.fromkeys(
+                d
+                for d in targets
+                if d.norm.kind != "prohibition"
+                or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+            )
         if not general and (
             creditor := late_payments.creditor(self.says(place), self.parties, failed=True)
         ):
