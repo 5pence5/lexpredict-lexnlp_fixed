@@ -327,6 +327,12 @@ def _count(words: str) -> float:
 
 def read_length(text: str, *, at: int | None = None) -> tuple[Length, Range] | None:
     """Return the first length of time and its range, or require one to start at ``at``."""
+    # Passage searches often test every sentence in a contract. The grammar
+    # always requires a literal unit, even after a count written in words.
+    if at is None and 48 <= len(text) <= 8192:
+        lower = text.lower()
+        if not any(unit in lower for unit in UNITS):
+            return None
     match = _LENGTH.search(text) if at is None else _LENGTH.match(text, at)
     if not match:
         return None

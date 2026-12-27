@@ -10,9 +10,8 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left
-from collections.abc import Set
+from collections.abc import Iterator, Set
 from dataclasses import dataclass, field
-from itertools import pairwise
 from math import log
 from typing import Final
 
@@ -27,11 +26,9 @@ _FEWEST: Final = 5  # words; what is shorter is a heading
 _ENOUGH: Final = 1.5
 _SAME_SENTENCE: Final = 300  # characters that may still follow a duty in its sentence
 _NEXT_TO: Final = 600  # characters after a duty where its remedy often stands
-# Start a paragraph break once per run of whitespace. A long, padded
-# line in a PDF need not be rescanned at every possible starting space.
-_ENDS: Final = re.compile(
-    r"(?<=[.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|(?<!\s)[^\S\n]*+\n[^\S\n]*+\n\s*+"
-)
+# Start only at punctuation or a newline. This lets the reader skip
+# uninterrupted text without trying lookbehinds at every character.
+_ENDS: Final = re.compile(r"([.;])\s++(?=[\"\u201c'(\[]?[A-Z(\[\d])|\n[^\S\n]*+\n\s*+")
 # These patterns are boolean tests on a lowercased working copy. A single
 # pass over a long sentence saves case-insensitive comparisons at each word.
 _FAILS: Final = re.compile(
@@ -85,6 +82,21 @@ _THAT_FAILURE: Final = re.compile(
     re.I,
 )
 _SHOWN: Final = 500
+
+
+def _sentences(text: str) -> Iterator[tuple[int, int]]:
+    """Leave punctuation inside its sentence and omit padding before a blank line."""
+    start = 0
+    for mark in _ENDS.finditer(text):
+        end = mark.start()
+        if mark[1]:
+            end += 1
+        else:
+            while end > start and text[end - 1].isspace():
+                end -= 1
+        yield start, end
+        start = mark.end()
+    yield start, len(text)
 
 
 def _fold(text: str) -> str:
@@ -156,10 +168,9 @@ class Look:
         for doc, text in graph.documents.items():
             if known and doc not in known:
                 continue
-            cuts = [0, *(x for m in _ENDS.finditer(text) for x in m.span()), len(text)]
             mine = [
                 _Place(Span(doc, a, b), line, words=subject(line))
-                for a, b in pairwise(cuts)
+                for a, b in _sentences(text)
                 if len((line := text[a:b]).split(None, _FEWEST - 1)) >= _FEWEST
             ]
             starts = [p.span.start for p in mine]

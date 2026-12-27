@@ -172,3 +172,32 @@ def test_uppercase_cap_and_contract_end_preserve_unicode_matching():
 )
 def test_contract_words_case_and_hyphenated_terms(text, expected):
     assert subject(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("mark", "following"),
+    [
+        (".  ", "The Seller will insure the goods."),
+        ("; \t", "2.1 The Seller will insure the goods."),
+        ("  \t\r\n \r\n\t", "the Seller will insure the goods."),
+        (". \t\n\n   ", "the Seller will insure the goods."),
+        ("; \n\t\n", '"The Seller will insure the goods."'),
+    ],
+)
+def test_sentence_cuts_keep_punctuation_and_drop_only_the_intervening_space(mark, following):
+    opening = "The Buyer has agreed to arrange carriage"
+    text = opening + mark + following
+    a, b = Look(ContractGraph({"d": text})).places
+    assert a.text == opening + mark.rstrip()
+    assert b.text == following
+    assert a.span.start == 0
+    assert a.span.end == len(a.text)
+    assert b.span.start == len(opening) + len(mark)
+    assert b.span.end == len(text)
+
+
+def test_an_isolated_item_number_stays_outside_the_next_quote():
+    text = "2. The Seller will insure the goods."
+    (place,) = Look(ContractGraph({"d": text})).places
+    assert place.text == text[3:]
+    assert place.span == Span("d", 3, len(text))
