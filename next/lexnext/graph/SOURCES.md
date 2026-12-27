@@ -20,6 +20,8 @@ The wording for breaches by a party in a defined role or by its representative w
 
 The phrases for questions about orders to disclose protected information, associated notices and assistance were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
+The checks for questions about sharing information with professional advisers, their status under a definition and responsibility for their conduct were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements and the development split of the graph questions.
+
 The phrases for missing labels and the distinction between a marking and the item that carries it were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
 The phrases for sharing credentials, granting access and identifying authorised users in `access_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
