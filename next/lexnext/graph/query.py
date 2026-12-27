@@ -37,6 +37,7 @@ from . import (
     payment_questions,
     price_lists,
     receipt_questions,
+    restrictions,
     shipment_questions,
 )
 from .any_breach import from_data
@@ -435,6 +436,7 @@ def _search(
     fits = _select(graph, query, scope, index, applies)
     if fits and not (applies or query.consequences) and query.kinds == ALL_KINDS:
         _billing_terms(graph, query, scope, fits)
+        _qualifications(graph, query, scope, fits)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
@@ -1195,6 +1197,26 @@ def _unlinked(graph: ContractGraph, matches: list[Match]) -> tuple[Match, ...]:
 
 
 type _Fit = tuple[float, Node, tuple[str, ...], bool]
+
+
+def _qualifications(graph: ContractGraph, query: Query, scope: Scope, fits: list[_Fit]) -> None:
+    """Keep express qualifications with a matched ban, applying the same search limits."""
+    if not query.topic or query.payee or query.caps or query.receipt or query._direct_payment:
+        return
+    if not any(d.attrs["kind"] == "prohibition" for _, d, _, _ in fits):
+        return
+    related = graph._cached(restrictions.qualifications)
+    if not related:
+        return
+    known = {d.id for _, d, _, _ in fits}
+    for key in sorted(known & related.keys()):
+        other, note = related[key]
+        if other in known:
+            continue
+        duty = graph.node(other)
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        fits.append((query.minimum_topic, duty, (*notes, note), bool(graph.out(other, "bound"))))
 
 
 def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
