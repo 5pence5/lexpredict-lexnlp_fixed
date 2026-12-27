@@ -321,8 +321,10 @@ class _Builder:
         self.dated = {d.id for d in facts.deadlines if d.value is not None or d.date is not None}
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
-            if duty.clause:
-                self.by_clause[duty.clause].append(duty)
+            # A reference to a list item follows the act in it. The graph's
+            # containment edge still describes the full quotation.
+            if home := self.clause_at(*breach_refs.target(duty.norm)):
+                self.by_clause[home].append(duty)
         # Two duties may quote the same sentence. Prefer the local action
         # for a sum, date or reference, retaining the shared lead as fallback.
         places = [(*self.joined[d.norm.id], d) for d in self.duties if d.norm.id in self.joined]

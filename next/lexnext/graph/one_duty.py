@@ -482,8 +482,11 @@ class _Reader:
         self.inside: defaultdict[str, list[_Duty]] = defaultdict(list)
         """The duties in each clause."""
         for d in self.duties:
-            for home in d.home:
-                self.inside[home].append(d)
+            start, end = breach_refs.target(d.norm)
+            covers_end = set(self.home(end - 1))
+            for home in self.home(start):
+                if home in covers_end:
+                    self.inside[home].append(d)
         self.bearers = {
             w for d in self.duties if d.norm.bearer for w in content(self.says(d.norm.bearer))
         }
