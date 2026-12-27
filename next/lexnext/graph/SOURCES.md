@@ -22,6 +22,8 @@ The direct address and reader identification checks in `who.py` were written for
 
 The expressions for active subjects after headings and conditions in `who.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
+The checks for a shared actor in consecutively numbered instructions in `who.py` and `build.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
 The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
 
 Used to develop and measure them, and not shipped in the package:
