@@ -5,7 +5,17 @@ from dataclasses import replace
 
 import pytest
 
-from lexnext.graph import Deadline, Facts, Length, Query, ask, build_graph, find, read_question
+from lexnext.graph import (
+    Deadline,
+    Facts,
+    Length,
+    Query,
+    Term,
+    ask,
+    build_graph,
+    find,
+    read_question,
+)
 
 from .helpers import at, clause, norm, party
 
@@ -152,3 +162,102 @@ def test_query_replay_keeps_clause_party_kind_and_time_filters():
     assert [m.duty for m in find(graph, replace(query, within=Length(2, "day"))).matches] == [
         "tell"
     ]
+
+
+def sharing(definition="officers and professional advisors", *, liable="Ash", group="Agents"):
+    defined = f'"Agents" includes {definition}.'
+    transfer = f"show protected information to its {group}"
+    when = "provided they have signed confidentiality undertakings"
+    rule = f"Ash may {transfer} {when}."
+    acts = "the conduct of its Agents"
+    liability = f"{liable} is responsible for {acts}."
+    section = f"2. {rule} {liability}"
+    fees = "Ash must pay its accountants for advice."
+    other = "Elm may share confidential information with its accountants."
+    text = f"Agreement between Ash and Elm.\n1. {defined}\n{section}\n3. {fees}\n4. {other}"
+    start, end = at(text, defined)
+    uses = (at(text, "Agents", end),) if group == "Agents" else ()
+    return build_graph(
+        Facts(
+            doc="consultants",
+            text=text,
+            parties=(party(text, "a", "Ash"), party(text, "e", "Elm")),
+            clauses=(clause(text, "2", section),),
+            terms=(Term(id="agents", term="Agents", start=start, end=end, uses=uses),),
+            norms=(
+                norm(
+                    text,
+                    "show",
+                    rule,
+                    kind="permission",
+                    bearer="Ash",
+                    action=transfer,
+                    conditions=(when,),
+                ),
+                norm(text, "risk", liability, bearer=liable, action=acts),
+                norm(text, "fees", fees, bearer="Ash", action="pay its accountants for advice"),
+                norm(
+                    text,
+                    "other",
+                    other,
+                    bearer="Elm",
+                    kind="permission",
+                    action="share confidential information with its accountants",
+                ),
+            ),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Do we breach the agreement by sharing the files with our accountants?",
+        "Can we show research data to our solicitors?",
+        "Is it a breach to disclose those records to our lawyers?",
+        "Would showing the documents to our auditors breach the contract?",
+        "Are we allowed to give our records to our legal counsel?",
+        "Can Ash let its accountants see the files?",
+        "May I send confidential information to my outside counsel?",
+    ],
+)
+def test_permission_conditions_and_responsibility_stay_together(question):
+    graph = sharing()
+    answer = ask(graph, question, asked_by="a")
+    assert [m.duty for m in answer.matches] == ["show", "risk"]
+    assert "undertakings" in answer.matches[0].conditions[0].text
+    assert any("recipient" in note for note in answer.matches[0].notes)
+    assert find(graph, Query.from_json(answer.query.to_json())) == answer
+    permissions = replace(answer.query, kinds=frozenset({"permission"}))
+    assert [m.duty for m in find(graph, permissions).matches] == ["show"]
+
+
+@pytest.mark.parametrize(
+    "definition",
+    [
+        "employees and directors",
+        "accounting software suppliers",
+        "lawyers and auditors",
+        "professional advisers other than accountants",
+        "our directors but not our accountants",
+        "officers, excluding external accountants",
+    ],
+)
+def test_do_not_assume_all_representatives_are_accountants(definition):
+    answer = ask(sharing(definition), "May we show the files to our accountants?", asked_by="a")
+    assert not answer.matches + answer.unnamed
+
+
+def test_a_named_recipient_and_the_person_responsible_are_independent():
+    graph = sharing("employees and accountants", liable="Elm")
+    question = "Can we share the records with our accountants?"
+    assert [m.duty for m in ask(graph, question, asked_by="a").matches] == ["show"]
+    assert [m.duty for m in ask(graph, question, asked_by="e").matches] == ["other"]
+    assert not ask(graph, "May we show documents to our lawyers?", asked_by="a").matches
+    assert not ask(graph, "May we show documents to our competitors?", asked_by="a").matches
+
+
+def test_a_direct_permission_does_not_depend_on_an_unrelated_definition():
+    graph = sharing("officers", group="auditors")
+    answer = ask(graph, "May we send documents to our auditors?", asked_by="a")
+    assert [m.duty for m in answer.matches] == ["show"]
