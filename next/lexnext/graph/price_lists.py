@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Final
 
-from .facts import Amount, Norm, Range
+from .facts import Amount, Norm, Range, Term
 from .intervals import Within
 from .model import ContractGraph, Edge, Span
 
@@ -74,6 +74,27 @@ _LIMITED: Final = re.compile(
     re.I,
 )
 _LIMIT: Final = 1800
+_SELECT: Final = re.compile(
+    r"(?:pay|repay|prepay|withdraw|redeem|transfer|distribute|contribute)\s+"
+    r"(?:(?:the|an?|its|their)\s+)?",
+    re.I,
+)
+_SHARE: Final = re.compile(r"\b(?:percentage|proportion|fraction|share|rate)$", re.I)
+_BOUND: Final = re.compile(
+    r"\b(?:(?:minimum|maximum)(?:\s+of)?|at\s+(?:least|most)|"
+    r"(?:more|less|greater|lower)\s+than|up\s+to|not\s+exceed(?:ing)?)\s*$",
+    re.I,
+)
+_OTHER_SUM: Final = re.compile(
+    r"[$£€¥%]|\d|\b(?:plus|minus|less|and|or|except|net\s+of|subject\s+to)\b", re.I
+)
+_ILLUSTRATION: Final = re.compile(
+    r"\b(?:e\.g\.|(?:examples?|illustrations?|illustrative|estimated?|hypothetical|"
+    r"formerly|replaced|for\s+instance|without\s+limitation)\b)",
+    re.I,
+)
+_GROSS: Final = re.compile(r"\bgross\b", re.I)
+_NET: Final = re.compile(r"\bnet\b", re.I)
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,6 +107,76 @@ class PriceList:
     entries: tuple[Amount, ...]
     note: str
     events: tuple[Range | None, ...] = ()
+    definition: Term | None = None
+
+
+def defined_limits(
+    text: str, norm: Norm, amounts: Within[Amount], uses: Within[Term]
+) -> PriceList | None:
+    """Quote all bounds on a defined percentage together, including retained shares."""
+    if not norm.action or norm.kind not in ("obligation", "permission", "right"):
+        return None
+    start, stop = norm.action
+    intro = _SELECT.match(text, start, stop)
+    if not intro:
+        return None
+    terms = [
+        (a, b, term)
+        for a, b, term in uses.overlapping(start, stop)
+        if a == intro.end() and b <= stop and _SHARE.search(term.term)
+    ]
+    if len(terms) != 1:
+        return None
+    a, b, term = terms[0]
+    if any(s < b and a < e for s, e in (*norm.conditions, *norm.exceptions, *norm.timing)):
+        return None
+    if term.end - term.start > 640 or not (b <= term.start or term.end <= a):
+        return None
+    if text[a:b].casefold().split() != term.term.casefold().split():
+        return None
+    if _OTHER_SUM.search(text, b, stop) or _ILLUSTRATION.search(text, term.start, term.end):
+        return None
+    if (_GROSS.search(text, b, stop) and _NET.search(text, term.start, term.end)) or (
+        _NET.search(text, b, stop) and _GROSS.search(text, term.start, term.end)
+    ):
+        return None
+    # A formula reader may only have found the reference itself, extending
+    # into a deadline. Never replace a separate price printed in the action.
+    for left, right, amount in amounts.overlapping(*norm.range):
+        if (
+            amount.kind != "formula"
+            or amount.value is not None
+            or amount.caution
+            or amount.currency
+            or amount.cap is not None
+            or not (left == a and right >= b)
+        ):
+            return None
+    entries = []
+    for left, right, amount in amounts.overlapping(*term.range):
+        if (
+            left < term.start
+            or right > term.end
+            or amount.kind not in ("percent", "floor", "cap")
+            or amount.currency
+            or amount.per
+            or amount.value is None
+            or amount.cap is not None
+            or not re.search(r"%|\bper\s*cent\b", text[left:right], re.I)
+            or not _BOUND.search(text, max(term.start, left - 48), left)
+        ):
+            return None
+        entries.append(amount)
+    if not 2 <= len(entries) <= 4:
+        return None
+    return PriceList(
+        "defined_limits",
+        (a, b),
+        term.range,
+        tuple(entries),
+        "Read the limits together. A percentage may apply to the remaining balance.",
+        definition=term,
+    )
 
 
 @dataclass(frozen=True, slots=True)

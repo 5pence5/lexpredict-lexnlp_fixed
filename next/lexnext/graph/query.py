@@ -1148,7 +1148,7 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
     return citation(graph, graph.clause_of(node_id))
 
 
-_PRICE_GROUPS: Final = frozenset({"price_table", "rate_list", "instalments"})
+_PRICE_GROUPS: Final = frozenset({"price_table", "rate_list", "instalments", "defined_limits"})
 
 
 def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:

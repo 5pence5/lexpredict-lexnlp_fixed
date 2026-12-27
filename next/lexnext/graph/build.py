@@ -727,11 +727,16 @@ class _Builder:
 
     def link_amounts(self) -> None:
         found: set[str] = set()
+        limited: set[str] = set()
         tables: dict[str, price_tables.PriceTable | None] = {}
         if len(self.f.amounts) > 1:
             for duty in self.duties:
-                if duty.norm.id not in self.joined and self.link_price_list(duty):
+                if duty.norm.id in self.joined:
+                    continue
+                if group := self.link_price_list(duty):
                     found.add(duty.norm.id)
+                    if group.rule == "defined_limits":
+                        limited.add(duty.norm.id)
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -747,6 +752,8 @@ class _Builder:
             if home is None:
                 continue
             norm = home.norm
+            if norm.id in limited and amount.kind == "formula":
+                continue  # The defined limits replace the placeholder reference.
             asked = norm.action is not None and self.inside_any(amount, [norm.action])
             if not asked and self.inside_any(amount, (*norm.conditions, *norm.exceptions)):
                 continue
@@ -783,23 +790,29 @@ class _Builder:
                         [(start, end), stated.range], 0.88 * stated.confidence, {"via": term.id},
                     )  # fmt: skip
 
-    def link_price_list(self, duty: _Duty) -> bool:
+    def link_price_list(self, duty: _Duty) -> price_lists.PriceList | None:
         """Check an explicit list before treating its first figure as a standalone price."""
         n = self.order[duty] + 1
         stop = self.duty_starts[n] if n < len(self.duties) else len(self.text)
         prices = price_lists.following(self.text, duty.norm, self.amounts, stop)
+        if not prices and self.f.terms:
+            prices = price_lists.defined_limits(self.text, duty.norm, self.amounts, self.uses)
         if not prices:
-            return False
+            return None
         for i, entry in enumerate(prices.entries):
             attrs: dict[str, object] = {"caution": prices.note}
+            confidence = entry.confidence
+            if prices.definition:
+                attrs["via"] = prices.definition.id
+                confidence = min(confidence, prices.definition.confidence)
             if prices.events and (event := prices.events[i]):
                 attrs["payment_time"] = event
             self.link(
                 duty.norm.id, entry.id, "amount", prices.rule,
-                [prices.lead, entry.range, prices.span], 0.85 * entry.confidence,
+                [prices.lead, entry.range, prices.span], 0.85 * confidence,
                 attrs,
             )  # fmt: skip
-        return True
+        return prices
 
     def link_schedule(self, norm: Norm, tables: dict[str, price_tables.PriceTable | None]) -> bool:
         """Keep an explicit price schedule with its action, reading each table at most once."""
