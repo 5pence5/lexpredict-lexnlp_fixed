@@ -53,6 +53,16 @@ def test_one_unit_slips_prioritise_neighbours_even_late_in_a_long_contract() -> 
     assert len(set(options)) == 4
 
 
+def test_repeated_phrases_surface_the_nearest_units_even_when_neither_is_adjacent() -> None:
+    text = "Buyer.\n\n" * 24 + "Buyer Buyer.\n\nOne.\n\nTwo.\n\nThree.\n\nBuyer."
+    assert suggest(text, "27|Buyer") == ["25#1|", "25#2|", "29#1|", "24#1|"]
+
+
+def test_nearby_heads_still_need_an_exact_later_ending() -> None:
+    text = "shall pay.\n\n" * 20 + "shall pay, shall pay.\n\nfee.\n\nOther.\n\nOther.\n\nshall pay."
+    assert suggest(text, "23|shall >> fee") == ["21#1|", "21#2|", "20#1|", "19#1|"]
+
+
 def test_a_unique_alternative_is_still_an_error_with_the_field_name() -> None:
     draft = {"norms": [{"id": "n2", "type": "obligation", "action": "1|pay the fee"}]}
     _, problems = records.build(draft, "Summary.\n\nBuyer shall pay the fee.")
