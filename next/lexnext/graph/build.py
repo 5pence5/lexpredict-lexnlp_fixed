@@ -2058,8 +2058,9 @@ class _Builder:
         return event
 
     def faults(self, place: Range) -> str:
-        """Blank out words of fees and sums owed that do not imply a failure."""
+        """Blank out terms that describe an item or charge without implying a failure."""
         said = late_payments.without_fee_label(self.says(place))
+        said = breach_topics.without_description(said)
         return ONLY_OWED.sub(lambda m: " " * len(m[0]), said)
 
     def is_remedy(self, duty: _Duty) -> bool:
