@@ -505,3 +505,50 @@ def test_an_extracted_fee_list_ends_before_another_duty():
     assert list_quote.text == text[text.index("pay") : text.index(".\nBeryl")]
     assert graph.quote(list_quote.span) == list_quote.text
     assert [q.text for q in describe(graph, insurance.id).amounts] == ["$90"]
+
+
+@pytest.mark.parametrize("long", [False, True])
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "Optional training: £12/day.",
+        "Maintenance: £22/hr, subject to approval.",
+        "Annual fee: TBD.",
+        "Discount: £50.",
+        "Review: $100.",
+        "Total: £90.",
+    ],
+)
+def test_ambiguous_rows_are_quoted_for_review_without_detached_amounts(tail, long):
+    from lexnext.graph import Answer, Query, to_markdown
+
+    lead = "pay the following fees"
+    rows = "Registration: £75; " + tail
+    f = _facts(rows, verb=lead, long=long, after="\n\nInsurance: £25/day.")
+    graph = ContractGraph.from_json(build_graph(f).to_json())
+    match = describe(graph, "n", consequences=False)
+    assert not match.amounts
+    assert not graph.out("n", "amount")
+    assert match.price_review.text == graph.quote(match.price_review.span) == lead + ": " + rows
+    assert "Check the fee list" in " ".join(match.notes)
+    assert "Fees to check" in to_markdown(Answer(Query(), (match,)))
+    for figure in f.amounts[:-1]:
+        assert cost_of_delay(graph, figure.id, 3) is None
+    assert cost_of_delay(graph, f.amounts[-1].id, 3) == 75
+
+
+def test_a_list_with_one_detected_price_does_not_turn_into_a_single_charge():
+    f = _facts("Setup: £10. Hosting: as agreed.", verb="pay these fees", long=True)
+    match = _answer(f)
+    assert not match.amounts
+    assert match.price_review.text.endswith("Hosting: as agreed.")
+
+
+def test_previous_match_state_defaults_to_no_fee_review():
+    import pickle
+
+    original = _answer(_facts(_RATES, verb="pay at the following rates"))
+    clone = type(original).__new__(type(original))
+    clone.__setstate__(original.__getstate__()[:-1])
+    assert clone.price_review is None
+    assert original == clone == pickle.loads(pickle.dumps(original))

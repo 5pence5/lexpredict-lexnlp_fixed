@@ -123,7 +123,7 @@ _NET: Final = re.compile(r"\bnet\b", re.I)
 
 @dataclass(frozen=True, slots=True)
 class PriceList:
-    """A group of figures that need their row labels to be understood."""
+    """A group of figures with their row labels. Empty entries mean review only."""
 
     rule: str
     lead: Range
@@ -242,7 +242,17 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
         recipient = fee["recipient"] or fee["to"]
         if recipient and (_NEW_ACT.search(recipient) or _OTHER_PRICE.search(recipient)):
             return None
-        return _fees(text, start, colon, stop, amounts)
+        end = stop
+        if blank := _PARAGRAPH.search(text, colon + 1, min(stop, colon + _LIMIT + 2)):
+            end = blank.start()
+        if end - colon <= _LIMIT:
+            rows = [a for _, _, a in amounts.overlapping(colon + 1, end)]
+            if (
+                rows
+                and 0 < rows[0].start - colon <= 101
+                and _FEE_ROW.fullmatch(text[colon + 1 : rows[0].start].lstrip())
+            ):
+                return _fees(text, start, colon, end, rows)
     stop = min(stop, colon + _LIMIT)
     rows = [a for _, _, a in amounts.overlapping(colon + 1, stop)]
     if len(rows) < 2 or rows[0].start < colon + 1:
@@ -258,18 +268,20 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
     return _instalments(text, norm, colon, schedule, rows, amounts)
 
 
-def _fees(
-    text: str, start: int, colon: int, stop: int, amounts: Within[Amount]
-) -> PriceList | None:
-    """Require a complete, explicitly labelled fee list before the next duty or paragraph."""
-    if blank := _PARAGRAPH.search(text, colon + 1, min(stop, colon + _LIMIT + 2)):
-        stop = blank.start()
-    if stop - colon > _LIMIT:
-        return None
+def _fees(text: str, start: int, colon: int, stop: int, rows: list[Amount]) -> PriceList:
+    """Do not detach a single fee when we cannot read its neighbours safely."""
+    review = PriceList(
+        "fee_review",
+        (start, colon + 1),
+        (start, start + len(text[start:stop].rstrip())),
+        (),
+        "Check the fee list and any qualifications before relying on an individual charge.",
+    )
     prev = colon + 1
     entries: list[Amount] = []
     labels: set[str] = set()
-    for left, right, amount in amounts.overlapping(prev, stop):
+    for amount in rows:
+        left, right = amount.range
         if (
             left < prev
             or left - prev > 100
@@ -283,24 +295,24 @@ def _fees(
             or amount.base
             or not re.fullmatch(r"\d+(?:\.\d+)?", amount.value or "")
         ):
-            return None
+            return review
         gap = text[prev:left]
         if entries:
             separator = _FEE_SEPARATOR.match(gap)
             if not separator:
-                return None
+                return review
             gap = gap[separator.end() :]
         row = _FEE_ROW.fullmatch(gap.lstrip())
         if not row:
-            return None
+            return review
         label = row["label"].casefold()
         if label in labels or _NEW_ACT.search(label) or _OTHER_PRICE.search(label):
-            return None
+            return review
         labels.add(label)
         entries.append(amount)
         prev = right
     if len(entries) < 2 or text[prev:stop].strip() not in ("", ".", ";"):
-        return None
+        return review
     return PriceList(
         "fee_list",
         (start, colon + 1),

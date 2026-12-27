@@ -728,8 +728,9 @@ class _Builder:
     def link_amounts(self) -> None:
         found: set[str] = set()
         limited: set[str] = set()
+        review: set[str] = set()
         tables: dict[str, price_tables.PriceTable | None] = {}
-        if len(self.f.amounts) > 1:
+        if self.f.amounts:
             for duty in self.duties:
                 if duty.norm.id in self.joined:
                     continue
@@ -737,6 +738,8 @@ class _Builder:
                     found.add(duty.norm.id)
                     if group.rule == "defined_limits":
                         limited.add(duty.norm.id)
+                    elif not group.entries:
+                        review.add(duty.norm.id)
         for amount in self.f.amounts:
             home = self.smallest_home(amount)
             if home is None and amount.kind == "rate" and amount.cap is not None:
@@ -752,6 +755,8 @@ class _Builder:
             if home is None:
                 continue
             norm = home.norm
+            if norm.id in review:
+                continue  # Rows are available together for review, not as individual prices.
             if norm.id in limited and amount.kind == "formula":
                 continue  # The defined limits replace the placeholder reference.
             asked = norm.action is not None and self.inside_any(amount, [norm.action])
@@ -799,6 +804,12 @@ class _Builder:
             prices = price_lists.defined_limits(self.text, duty.norm, self.amounts, self.uses)
         if not prices:
             return None
+        if not prices.entries:
+            self.g.mark(duty.norm.id, price_review=prices.span, price_note=prices.note)
+            for left, right, amount in self.amounts.overlapping(*prices.span):
+                if prices.span[0] <= left and right <= prices.span[1] and not amount.caution:
+                    self.g.mark(amount.id, caution=prices.note)
+            return prices
         for i, entry in enumerate(prices.entries):
             attrs: dict[str, object] = {"caution": prices.note}
             confidence = entry.confidence
