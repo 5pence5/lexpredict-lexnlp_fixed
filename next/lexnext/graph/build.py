@@ -53,7 +53,7 @@ from .any_breach import (
     relative_actor,
     sentences,
 )
-from .condition_times import interruptions, named_period
+from .condition_times import interruptions, named_period, on_demand
 from .facts import (
     Amount,
     Clause,
@@ -653,9 +653,13 @@ class _Builder:
                 for deadline in by_duty.get(duty, ()):
                     if deadline.id in interrupted:
                         continue
-                    if not self.inside_any(
-                        deadline, (*norm.conditions, *norm.exceptions)
-                    ) and is_its_time(self.text, norm, deadline):
+                    if self.inside_any(deadline, norm.exceptions):
+                        continue
+                    if self.inside_any(deadline, norm.conditions) and not on_demand(
+                        self.text, norm, deadline
+                    ):
+                        continue
+                    if is_its_time(self.text, norm, deadline):
                         duty.timed = True
                         self.link(
                             norm.id, deadline.id, "due", "same_words", [deadline.range],

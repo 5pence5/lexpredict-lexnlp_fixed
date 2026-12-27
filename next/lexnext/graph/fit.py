@@ -177,6 +177,10 @@ _RETURN: Final = re.compile(
     re.I,
 )
 _ON_DAY: Final = re.compile(r"on\s+(?!or\b)", re.I)
+_PRODUCT: Final = re.compile(r"\b(?:the|an?|their|our|its|any)\s+$", re.I)
+_ON_DEMAND: Final = re.compile(
+    r"on\s+demand\s+(?:services?|products?|program(?:me)?s?|videos?|content|reports?)\b", re.I
+)
 _AS_OF: Final = re.compile(r"as\s+of\b", re.I)
 _FIGURES: Final = re.compile(r"\b(?:published|figures|statistics|values|data)\s*,?\s*$", re.I)
 _TAKES_EFFECT: Final = re.compile(
@@ -196,6 +200,8 @@ def is_its_time(text: str, duty: Norm, deadline: Deadline) -> bool:
     before, after = _around(text, deadline)
     said = text[deadline.start : deadline.end].strip()
     lead = before[-(max(0, deadline.start - duty.start)) :] if deadline.start > duty.start else ""
+    if deadline.relation == "on" and _ON_DEMAND.match(said) and _PRODUCT.search(lead):
+        return False  # "provide the On Demand Services" names the product.
     if duty.action and duty.action[0] < deadline.start:
         # 'Provide keys which shall be returned on expiry' can yield a separate
         # return duty. Only the first action starts before the relative clause.
