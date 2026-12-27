@@ -10,6 +10,7 @@ Labels exist in two forms. A **draft** is what a labeller writes: spans are
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from collections.abc import Iterator
 from datetime import date
@@ -261,7 +262,7 @@ def _graph(data: dict[str, Any], subtrees: dict[str, tuple[int, int]] | None = N
     return problems
 
 
-def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
+def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[dict[str, Any], list[str]]:
     """Turn a draft into label layers. Returns the layers and every problem found."""
     out: dict[str, Any] = {layer: [] for layer in LAYERS}
     if not isinstance(draft, dict):
@@ -275,7 +276,12 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
         try:
             start, end = quotes.find(reference if isinstance(reference, str) else str(reference))
         except QuoteError as error:
-            problems.append(f"{where}: {error}")
+            message = f"{where}: {error}"
+            if suggest and isinstance(reference, str):
+                for candidate, a, b in quotes.candidates(reference):
+                    context = text[max(a - 24, 0) : b + 24]
+                    message += f"\n  Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b}) in {context!r}"
+            problems.append(message)
             return None
         return {"start": start, "end": end, "quote": text[start:end]}
 
@@ -284,6 +290,7 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
         if not isinstance(rows, list):
             problems.append(f"{layer} must be a list of records")
             continue
+        fields = sorted(needed | optional)
         for raw in rows:
             name = raw.get("id") if isinstance(raw, dict) else None
             if wrong := _shape(layer, raw, draft=True):
@@ -291,7 +298,7 @@ def build(draft: dict[str, Any], text: str) -> tuple[dict[str, Any], list[str]]:
                 continue
             record = {key: value for key, value in raw.items() if value not in (None, [], "")}
             good = True
-            for field in needed | optional:
+            for field in fields:
                 if field in record:
                     record[field] = span(record[field], f"{layer} {name} {field}")
                     good = good and record[field] is not None
