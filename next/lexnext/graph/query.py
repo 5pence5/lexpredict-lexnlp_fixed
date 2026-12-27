@@ -26,6 +26,7 @@ from . import (
     access_questions,
     billing_questions,
     breach_refs,
+    breach_topics,
     cap_questions,
     disclosure_questions,
     duty_terms,
@@ -488,6 +489,21 @@ def _failed_action(query: Query) -> _FailedAction | None:
     )
 
 
+def _can_miss(graph: ContractGraph, duty: Node, query: Query) -> bool:
+    """Check an explicit omission against the act required of the party.
+
+    This applies only to candidates for the original duty. A permission
+    that expressly follows the omission can still answer in its own words.
+    """
+    if not (query.consequences and query.failed_verb and query.kinds == ALL_KINDS):
+        return True
+    if duty.attrs["kind"] == "prohibition":
+        return not breach_topics.forbids(
+            stem(query.failed_verb), _action_text(graph, duty, query.topic)
+        )
+    return bool(duty.attrs["kind"] == "obligation")
+
+
 def _select(
     graph: ContractGraph,
     query: Query,
@@ -508,7 +524,7 @@ def _select(
     duties = index.candidates(terms) if index and query.minimum_topic > 0 else graph.nodes("duty")
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
-        if notes is None:
+        if notes is None or not _can_miss(graph, duty, query):
             continue
         bound = {e.target for e in graph.out(duty.id, "bound")}
         if query.party and bound and query.party not in bound:
@@ -1360,6 +1376,8 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
         replaced = False
         relevant = False
         for cause in known or causes:
+            if not _can_miss(graph, cause, query):
+                continue
             bound = {e.target for e in graph.out(cause.id, "bound")}
             if query.party and bound and query.party not in bound:
                 continue

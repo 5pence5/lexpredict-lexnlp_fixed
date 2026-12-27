@@ -45,19 +45,42 @@ _DECISION: Final = re.compile(
 _ACT: Final = re.compile(rf"\b{_CHOICE}\b", re.I)
 _DECLINED: Final = re.compile(r"\bnot\s+(?:been\s+)?(?:approved|accepted|authori[sz]ed)\b", re.I)
 _REVISION: Final = re.compile(r"\b(?:amended|revised|resubmitted|replacement)\b", re.I)
+# "Promptly supply the records" has one adverb. Keep the verb even
+# where a second word ending in -ly follows the first.
+_ADVERB: Final = r"(?!(?:supply|comply|(?:re)?apply|reply|rely|fly|multiply)\b)[a-z]+ly"
 _MISSED: Final = re.compile(
-    r"\b(?:fail(?:s|ed|ure|ing)?\s+to|not|never|no\s+longer)\s+"
-    r"(?:(?:yet|been|being|be|then|duly|[a-z]+ly)\s+){0,3}([a-z]+)\b",
+    r"\b(?:fail(?:s|ed|ure|ing)?\s+to|not|never|no\s+longer|cannot|\w+n['\u2019]t)\s+"
+    rf"(?:(?:yet|been|being|be|then|{_ADVERB})\s+){{0,3}}([a-z]+)\b",
     re.I,
 )
 _PROMISE: Final = re.compile(r"\b(?:shall|must|will|undertakes?\s+to|agrees?\s+to)\s+", re.I)
-_ACTS: Final = re.compile(r"\s*(?:(?:also|first|[a-z]+ly)\s+){0,3}([a-z]+)\b", re.I)
+_ACTS: Final = re.compile(rf"\s*(?:(?:also|first|{_ADVERB})\s+){{0,3}}([a-z]+)\b", re.I)
+_BAN: Final = re.compile(
+    r"(?:^\s*|\b(?:must|shall|may|will|can)\s+)(?:not|never)\s+|\bcannot\s+", re.I
+)
 
 
 def missed_act(failure: str) -> str:
     """Read the verb in phrases such as 'is not inspected' or 'fails to inspect'."""
     missed = _MISSED.search(failure)
     return stem(missed[1]) if missed else ""
+
+
+def _same_verb(verb: str, head: str) -> bool:
+    act = stem(head)
+    # Short verbs such as "cure" and "file" keep their final e when stemmed.
+    return act == verb or (act.endswith("e") and act + "d" == verb)
+
+
+def forbids(verb: str, action: str) -> bool:
+    """Check whether a prohibition forbids the very act that was omitted.
+
+    The action may omit the modal. Compare its head, so that a ban on
+    *failing* to send records can still match the omission.
+    """
+    modal = _BAN.search(action)
+    head = _ACTS.match(action, modal.end() if modal else 0)
+    return bool(head and _same_verb(verb, head[1]))
 
 
 def same_act(verb: str, words: set[str], action: str) -> bool:
@@ -71,11 +94,7 @@ def same_act(verb: str, words: set[str], action: str) -> bool:
         return False
     modal = _PROMISE.search(action)
     head = _ACTS.match(action, modal.end() if modal else 0)
-    if not head:
-        return False
-    act = stem(head[1])
-    # Short verbs such as "cure" and "file" keep their final e when stemmed.
-    if act != verb and not (act.endswith("e") and act + "d" == verb):
+    if not head or not _same_verb(verb, head[1]):
         return False
     return words - {verb} <= content(action[head.end() :])
 

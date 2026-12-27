@@ -749,6 +749,7 @@ class _Reader:
         if one.how == "same":
             return self.just_stated(blamed, a, b, who.role)
         failure = self.text[a:b] if one.how == "not_done" else ""
+        missed = breach_topics.missed_act(failure)
         # A generic retry can describe the same payment. In "if Ash
         # does not pay Elm", its normalized wording loses the negation.
         payment = one.what if one.how == "unpaid" else failure
@@ -768,6 +769,8 @@ class _Reader:
             if d.norm.start <= a < d.norm.end:
                 return False
             if failure and breach_refs.unmet_goal(d.act, failure):
+                return False
+            if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
                 return False
             if creditor and self.creditors.get(d.norm.id) not in {None, creditor}:
                 return False
