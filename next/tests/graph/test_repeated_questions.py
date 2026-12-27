@@ -121,6 +121,34 @@ def test_unmentioned_names_do_not_require_stemming_the_whole_document(graph, mon
     assert "landlord" in ask(graph, "What does the landlord owe?").reason
 
 
+def test_generic_and_recognised_names_need_no_extra_copy_of_the_contract(graph, monkeypatch):
+    from lexnext.graph import query
+
+    def unexpected(_graph):
+        pytest.fail("a known party does not need a full-text name check")
+
+    monkeypatch.setattr(query, "_plain_contract", unexpected)
+    ask(graph, "Who must pay?")
+    ask(graph, "What must Orla do?")
+
+
+@pytest.mark.parametrize(
+    ("role", "text", "missing"),
+    [
+        ("director", "The indirectors receive a fee.", True),
+        ("holder", "The name is holder_1.", True),
+        ("director", "The directorship is vacant. Our directors meet weekly.", False),
+        ("supplier", "The \u017fuppl\u0131ers deliver all orders.", False),
+        ("insurer", "The in\u017furer receives a premium.", False),
+        ("trustee", "The TRU\u017fTEES shall meet annually.", False),
+    ],
+)
+def test_a_role_in_the_text_needs_a_whole_word(role, text, missing):
+    graph = ContractGraph({"d": text})
+    answer = ask(graph, f"What must the {role} do?")
+    assert ("another name" in answer.reason) is missing
+
+
 @pytest.mark.parametrize("word", ["Keep", "Notices", "Notify", "Sender", "Owners"])
 def test_related_spellings_are_not_reported_as_missing_names(word):
     graph = ContractGraph({"d": "An owner kept the books and sent a notice."})
