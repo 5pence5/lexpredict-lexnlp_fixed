@@ -19,7 +19,8 @@ from .times import (
 )
 from .tokens import Token, ends_citation
 
-WHOLE = frozenset(("without consent", "without approval"))
+EVENTS = frozenset(("in such event", "in this event", "in such case", "in such cases"))
+WHOLE = frozenset(("without consent", "without approval")) | EVENTS
 """Cues that say enough with nothing after them."""
 
 type PhraseKind = Literal["condition", "exception", "timing", "override"]

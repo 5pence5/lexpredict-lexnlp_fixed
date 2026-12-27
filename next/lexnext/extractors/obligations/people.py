@@ -222,6 +222,12 @@ class People:
                 end += 1
             if end == b or toks[end].low in (",", "and", "or", "nor", "&", "trading"):
                 return end
+            if (
+                i
+                and toks[i - 1].low == "by"
+                and toks[end].low in ("to", "within", "before", "after", "on", "by")
+            ):
+                return end  # “by North Transfer Ltd within seven days”
         return None
 
     def phrase(self, i: int, b: int) -> int | None:

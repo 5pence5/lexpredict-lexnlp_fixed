@@ -1,5 +1,6 @@
 # Sources
 
+- The checks for passive transfers, recipients, delivery methods and notice exemptions in `judge.py`, `people.py`, `engine.py`, `subjects.py`, `triggers.py` and `phrases.py` were written for this project on 2026-12-27 under the MIT licence. They use original examples and the development split of the linked contracts.
 - The list boundaries, promises, discretion qualifiers and object exemptions in `lists.py`, `phrases.py` and `engine.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 - The wording for interrupted descriptions of failure in `phrases.py` was written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 - The activity names and phrases for permission, prohibition and incurring costs in `activities.py` and `triggers.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented sentences and the development split of the linked contracts.
