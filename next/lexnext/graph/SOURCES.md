@@ -54,6 +54,8 @@ The wording for liability caps in `cap_questions.py`, `query.py`, `pick.py` and 
 
 The expressions in `query.py` for commands triggered by an earlier breach and for failing to pay a penalty or costs were written here on 2026-12-27 under the MIT licence. We checked them with invented chains of duties and remedies.
 
+The expressions for payable invoices and follow-up questions about late payment in `payment_questions.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented payment schedules and the development split of the linked contracts.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
