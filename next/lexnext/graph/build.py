@@ -21,6 +21,7 @@ from . import (
     breach_reports,
     breach_topics,
     confidentiality,
+    defects,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -1152,6 +1153,8 @@ class _Builder:
             if (TAKE_FROM.search(said) or second) and not places:
                 self.follow_remedy(index, duty, second=bool(second))
             if not places and DEFECTS.search(said) and not WARRANTY.search(said):
+                if self.defect_claim(duty):
+                    continue
                 self.make_good(duty)
             if not places and PUTS_RIGHT.search(said):
                 wrong = [c for c in duty.norm.conditions if GONE_WRONG.search(self.says(c))]
@@ -1190,15 +1193,64 @@ class _Builder:
             who = shared if shared and not report and not actor.parties else actor
             yield limb, who, bool(report and report.missed)
 
+    def defect_claim(self, remedy: _Duty) -> bool:
+        """Offer a warranty for review when its maker indemnifies for that defect."""
+        norm = remedy.norm
+        if (
+            norm.kind != "obligation"
+            or norm.exceptions
+            or len(norm.conditions) > 1
+            or len(remedy.who.parties) != 1
+            or remedy.who.rule != "named"
+        ):
+            return False
+        claim = defects.claim(self.says(norm.range))
+        if claim is None:
+            return False
+        item, (a, b) = claim
+        trigger = norm.start + a, norm.start + b
+        if norm.conditions:
+            start, end = norm.conditions[0]
+            if not (start <= trigger[0] and trigger[1] <= end):
+                return False
+            trigger = start, end
+        warranties = [
+            d
+            for d in self.duties
+            if d.norm.end <= norm.start
+            and d.norm.kind == "obligation"
+            and not (d.norm.conditions or d.norm.exceptions)
+            and d.who.rule == "named"
+            and d.who.parties == remedy.who.parties
+            and defects.warranted(self.says(d.norm.range)) == item
+        ]
+        if len(warranties) != 1:
+            return False
+        # A warranty period and an injury requirement can differ. Neither
+        # the warranty nor the existence of a defect establishes liability.
+        duty = warranties[0]
+        self.breach(
+            duty, remedy, "duty", "defect_claim", trigger, 0.8, duty.norm.range, certain=False
+        )
+        return True
+
     def make_good(self, remedy: _Duty) -> None:
         """Link "any defects must be replaced" to the warranty beside it."""
         said = self.says(remedy.norm.range)
         if remedy.norm.kind != "obligation" or not _MADE_GOOD.search(said):
             return
-        for duty in self.duties:
-            near = duty.clause == remedy.clause or self.siblings(duty, remedy)
-            if near and duty is not remedy and WARRANTY.search(self.says(duty.norm.range)):
-                self.breach(duty, remedy, "duty", "warranty", remedy.norm.range, 0.8)
+        warranties = [
+            duty
+            for duty in self.duties
+            if duty is not remedy
+            and duty.norm.kind == "obligation"
+            and self.may_fail(duty, remedy.who)
+            and (duty.clause == remedy.clause or self.siblings(duty, remedy))
+            and WARRANTY.search(self.says(duty.norm.range))
+            and defects.compatible(self.says(duty.norm.range), said)
+        ]
+        if len(warranties) == 1:
+            self.breach(warranties[0], remedy, "duty", "warranty", remedy.norm.range, 0.8)
 
     def excuses(self, duty: _Duty) -> bool:
         """Link "not liable for a failure beyond its control" to all it excuses."""
