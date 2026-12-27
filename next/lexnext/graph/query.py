@@ -1515,6 +1515,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     caps = graph.into(remedy.id, "limits")
     indemnity = indemnities.evidence(graph, edge, remedy)
     explicit = edge.rule in {
+        "audit_adjustment",
         "service_credit",
         "unremitted",
         "maintained_standard",

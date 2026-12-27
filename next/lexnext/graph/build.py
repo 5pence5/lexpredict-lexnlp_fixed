@@ -17,6 +17,7 @@ from itertools import pairwise
 from typing import Final
 
 from . import (
+    audit_charges,
     breach_refs,
     breach_reports,
     breach_reviews,
@@ -316,7 +317,7 @@ class _Builder:
         self.judge = judge
         self.o = options
         self.text = facts.text
-        self.work_triggers: list[Range] = []
+        self.specific_triggers: list[Range] = []
         self.g = ContractGraph({facts.doc: facts.text})
         self.clauses: dict[str, Clause] = {c.id: c for c in facts.clauses}
         self.children: dict[str, list[str]] = defaultdict(list)
@@ -432,13 +433,13 @@ class _Builder:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
         matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
-        if self.work_triggers:
-            # A nearby report *about* a defined service is not the work
-            # itself. Do not let the word matcher retry a resolved object.
+        if self.specific_triggers:
+            # A nearby report about a service or fee can share all its
+            # words. Do not let the word matcher retry a resolved object.
             matches = [
                 m
                 for m in matches
-                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.work_triggers)
+                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.specific_triggers)
             ]
         named = [n.as_data() for n in matches]
         if named:
@@ -1042,6 +1043,78 @@ class _Builder:
                     )
         return {d.norm.id for d, _ in claims}
 
+    def link_audit(self, remedy: _Duty) -> bool:
+        """Apply a finding of underpayment only to the named debtor and audited fee."""
+        norm = remedy.norm
+        if len(norm.conditions) != 1:
+            return False
+        place = norm.conditions[0]
+        finding = audit_charges.FINDING.match(self.text, *place)
+        if not finding:
+            return False
+        self.specific_triggers.append(place)
+        payer = self.parties.lookup(finding["payer"])
+        if (
+            not payer
+            or remedy.who.parties != (payer,)
+            or remedy.who.rule != "named"
+            or not norm.action
+            or not audit_charges.follows(self.text, norm, finding)
+            or breach_refs.denies_remedy(self.says(norm.range))
+            or self.elsewhere(self.says(place))
+        ):
+            return True
+        payments = [
+            d
+            for d in self.duties
+            if d.norm.action
+            and d.who.rule == "named"
+            and d.who.parties == (payer,)
+            and late_payments.regular_payment(self.text, d.norm, self.parties) == payer
+        ]
+        debt = finding["debt"]
+        matches = [
+            d for d in payments if audit_charges.same_sum(self.text, d.norm, self.parties, debt)
+        ]
+        if len(matches) == 1:
+            source = matches[0]
+            if audit_charges.adjustment(self.text, norm, source.norm, self.parties):
+                self.breach(
+                    source, remedy, "duty", "audit_adjustment", place, 0.88, source.norm.range
+                )
+        elif not matches and len(payments) == 1 and debt.lower() == "fees":
+            self.review_revenue_share(payments[0], remedy, finding)
+        return True
+
+    def review_revenue_share(self, source: _Duty, remedy: _Duty, finding: re.Match[str]) -> None:
+        """Require a correction to the same payee before suggesting a share could be a fee."""
+        place = remedy.norm.conditions[0]
+        for _, _, other in self.triggers.overlapping(*place):
+            payment = other.norm
+            if (
+                payment.conditions == (place,)
+                and payment.action
+                and other.who.rule == "named"
+                and other.who.parties == remedy.who.parties
+                and audit_charges.follows(self.text, payment, finding)
+                and not breach_refs.denies_remedy(self.says(payment.range))
+                and audit_charges.same_recipient(
+                    self.text, source.norm, remedy.norm, payment, self.parties
+                )
+            ):
+                self.breach(
+                    source,
+                    remedy,
+                    "duty",
+                    "audit_adjustment",
+                    place,
+                    0.78,
+                    source.norm.range,
+                    payment.action,
+                    certain=False,
+                )
+                break
+
     def link_defined_work(self, remedy: _Duty) -> bool:
         """Follow the defined object of a failure to provide work back to the promise."""
         case = defined_work.shortfall(self.text, remedy.norm)
@@ -1062,7 +1135,7 @@ class _Builder:
                 sources.append((source, (a, b)))
         if not sources:
             return False
-        self.work_triggers.append(case.trigger)
+        self.specific_triggers.append(case.trigger)
         actor = self.parties.lookup(case.actor)
         if (
             not actor
@@ -1335,6 +1408,7 @@ class _Builder:
         for index, duty in enumerate(self.duties):
             if (
                 duty.norm.id in standards
+                or self.link_audit(duty)
                 or (self.f.terms and self.link_defined_work(duty))
                 or self.excuses(duty)
                 or self.link_invoice_rejection(duty)
