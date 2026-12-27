@@ -32,6 +32,7 @@ _SIGNED: Final = rf"{_HOW}(?:signed|executed)\b(?:\s+and\s+(?:returned|delivered
 _MISSED: Final = re.compile(
     rf"\b(?:{_UNDONE}\s+{_ACT}|(?:has|have|had)(?:\s+not|n['\u2019]t)\s+{_SIGNED})", re.I
 )
+_SIGN: Final = re.compile(rf"\b(?:{_ACT}|(?:has|have|had)(?:\s+not)?\s+{_SIGNED})", re.I)
 _DONE: Final = re.compile(rf"{_ACT}|(?:(?:has|have|had)\s+)?{_SIGNED}", re.I)
 _DIRECT: Final = re.compile(
     rf"^\W*(?:(?:{_MODAL}|not|(?:is|are)\s+(?:required|entitled|obliged)\s+to)\s+){{0,2}}{_ACT}",
@@ -65,9 +66,23 @@ def requested(text: str) -> str | None:
     return direct(text) or _document(text, _CONTEXT.search(text))
 
 
+def signed_attachment(text: str, pos: int) -> bool:
+    """Check whether the named attachment at this offset is being signed."""
+    for verb in _SIGN.finditer(text, 0, pos):
+        item = _DOCUMENT.match(text, verb.end())
+        if item and item.start("attachment") == pos and item["id"]:
+            return True
+    return False
+
+
+def omission(text: str) -> re.Match[str] | None:
+    """Locate a failure to sign, including a reported or nested one."""
+    return _MISSED.search(text)
+
+
 def failed(text: str) -> bool:
     """Detect even a nested failure to sign, including an unknown document."""
-    return bool(_MISSED.search(text))
+    return bool(omission(text))
 
 
 def actor(text: str, known: str) -> re.Match[str] | None:

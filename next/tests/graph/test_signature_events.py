@@ -68,3 +68,25 @@ def test_act_and_omission_have_distinct_polarity(event, document, missed):
 def test_nested_or_unknown_event_is_not_a_direct_signature(text, failure):
     assert signing.failed(text) is failure
     assert signing.event(text, _NAMES) is None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Must the Agent sign Annex A under clause 4?", True),
+        ("Who must sign and return Annex A?", True),
+        ("Will we pay if the Agent has signed Annex A?", True),
+        ("What duties are in the signed Annex A?", False),
+        ("Who must sign the agreement under Annex A?", False),
+        ("Must the Agent sign a report on Annex A?", False),
+    ],
+)
+def test_the_attachment_may_be_an_object_or_a_location(text, expected):
+    assert signing.signed_attachment(text, text.index("Annex")) is expected
+
+
+def test_nested_omission_keeps_its_original_span_even_for_an_unknown_document():
+    text = "If the Agent reports that Rill fails to sign a lease"
+    match = signing.omission(text)
+    assert match
+    assert text[match.start() : match.end()] == "fails to sign"
