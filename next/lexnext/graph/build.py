@@ -488,7 +488,7 @@ class _Builder:
             if isinstance(fact, Term):
                 if home != self.document:
                     self.link(home, fact.id, "defines", "position", [fact.range])
-                named = self.parties.lookup(fact.term)
+                named = self.parties.definition(fact)
                 if named:
                     self.link(fact.id, named, "names", "same_name", [fact.range])
                 for member in self.parties.collective(fact.term).parties:

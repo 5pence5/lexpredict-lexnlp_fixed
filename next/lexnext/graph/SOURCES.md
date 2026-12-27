@@ -10,7 +10,7 @@ The wording for questions about failures, remedies, attendance, frequency, insur
 
 The expressions for one-line instalment schedules, remittances and settling invoices, and the examples in the local question command were written here on 2026-12-27 under the MIT licence. They use invented agreements.
 
-The expressions in `who.py` for joint declarations, paired role definitions, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
+The expressions in `who.py` for joint declarations, paired role definitions, roles in attached agreements, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 
 The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
 
