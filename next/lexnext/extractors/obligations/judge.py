@@ -423,8 +423,20 @@ class JudgeReader(TextReader):
         return False
 
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
+        recipient_end = 0
         for j in range(k + 1, min(b, k + 40)):
+            if j < recipient_end:
+                continue
             t = self.toks[j]
+            if (
+                t.low == "to"
+                and (end := self.people.company_end(j + 1, b))
+                and end < b
+                and self.toks[end].low == "by"
+            ):
+                # “to Reed & May Inc. by …” contains no modal or sentence break.
+                recipient_end = end
+                continue
             if t.low == "may" and self._month_of_may(j):
                 continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS | lx.RELATIVES | lx.SUBORDINATORS:
@@ -454,6 +466,7 @@ class JudgeReader(TextReader):
                 p = self._low(j - 1)
                 if e is None or (
                     self._participle(j - 1)
+                    and j != recipient_end  # “Limited” ends the name here.
                     and j - 1 != k
                     and self._low(j - 2) not in ("and", "or", ",", "otherwise")
                 ):

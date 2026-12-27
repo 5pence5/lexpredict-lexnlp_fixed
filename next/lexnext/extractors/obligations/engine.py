@@ -1189,7 +1189,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         if t.low == "each" and (k + 1 >= end or self._low(k + 1) not in lx.PERSON_NOUNS):
             return None
         if t.low in lx.MONTHS:
-            return None
+            return self.people.company_end(k, end)  # “to June & Coates Ltd”, never “to June”
         e = self.people.phrase(k, end)
         if e is None and self._name_like(k, k + 1) and not (k + 1 < end and toks[k + 1].cap):
             e = k + 1
