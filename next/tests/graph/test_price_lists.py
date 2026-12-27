@@ -381,3 +381,127 @@ def test_a_figure_qualifying_the_payer_is_not_a_total():
         "$100 on signing and $400 on delivery.", verb="pay Orla for orders above $450 as follows"
     )
     assert not any("add up" in note for note in _answer(f).notes)
+
+
+@pytest.mark.parametrize(
+    "verb",
+    [
+        "pay the following fees",
+        "pay the Seller the following fees",
+        "PAY THE FOLLOWING FEES TO THE SELLER",
+        "pay the following fees and charges",
+        "pay these fees",
+        "pay Orla the following charges",
+        "be paid the following prices",
+        "remit the following service fees",
+        "charge the following fees",
+        "be charged these fees",
+    ],
+)
+@pytest.mark.parametrize("long", [False, True])
+def test_labelled_fees_keep_one_price_per_row_and_never_add_rates_to_a_fixed_fee(verb, long):
+    rows = "(a) Setup: £150.\r\n(b) Maintenance: £30/day.\r\n(c) Call-out: £10/hr."
+    f = _facts(rows, verb=verb, before="🍃\r\n", long=long, after="\r\n\r\nClaim: £40.")
+    g = ContractGraph.from_json(build_graph(f).to_json())
+    edges = g.out("n", "amount")
+    assert [e.target for e in edges] == ["a0", "a1", "a2"]
+    for edge in edges:
+        assert edge.rule == "fee_list"
+        assert g.quote(edge.evidence[0]) == verb + ":"
+        assert g.quote(edge.evidence[1]) == g.node(edge.target).label
+        assert cost_of_delay(g, edge.target, 5) is None
+    result = describe(g, "n", consequences=False)
+    (quotation,) = result.amounts
+    assert quotation.text == g.quote(quotation.span) == verb + ": " + rows.rstrip(".")
+    assert "billing period" in " ".join(result.notes)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "Setup: $10; Annual support: $3.",
+        "Setup - $10, Training - $3/hr and Travel - $2.",
+        "• Setup — $10\n• Training \u2013 $3/day",
+        "Design & layout: $50\nWeb hosting: $20",
+        "1. Initial licence: £12; and 2. Support: £20.",
+        "Setup: $0.00.\nSupport: $2.50/hr.",
+    ],
+)
+def test_an_explicit_fee_heading_allows_different_row_markers(rows):
+    f = _facts(rows, verb="pay the following fees")
+    assert [e.target for e in build_graph(f).out("n", "amount")] == [a.id for a in f.amounts]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "Setup: $10.",
+        "Setup: $10. Setup: $20.",
+        "Setup: $10, or training: $30.",
+        "Setup: $20. Maximum: $25.",
+        "Setup: $20. Sales tax: $2.",
+        "Setup: $10. Optional training: $40.",
+        "Setup: $10; Training: $40; Total: $50.",
+        "Setup: $10; Training: $40, subject to approval.",
+        "Setup: $10; Training: $40; Additional service: TBD.",
+        "Setup: $10; Training: $40. Service: -$5.",
+        "Setup: $10; Training: $40, less a credit of $5.",
+        "Setup: $10; Training: $40 for up to three people.",
+        "Setup: $10; Training: $40 unless waived.",
+        "Setup: $10 on signing; Training: $40 on delivery.",
+        "Setup: $10; or instead license: $10.",
+        "Setup: $10; Discount: $5.",
+        "Setup: $10; Training: £14.",
+        "Setup: $10; Commission: 5%.",
+        "Setup: $10; If accepted: $15.",
+        "Setup: $10. Pike must pay: $20.",
+        "Setup: $10.\n\nTraining: $20.",
+        "Setup: $10; Training $40.",
+        "Setup: $10. Example: $40.",
+        "Setup: $10; Renewal: $30; Training up to $5.",
+        "Setup: $10; Renewal: $30; Alternative: $25.",
+    ],
+)
+def test_mixed_or_unclear_fee_lists_do_not_attach_new_prices_to_an_action(rows):
+    assert not _answer(_facts(rows, verb="pay the following fees")).amounts
+
+
+@pytest.mark.parametrize(
+    "verb",
+    [
+        "present the following fees",
+        "pay a share of the following fees",
+        "pay the following invoices",
+        "pay the following fees if asked",
+        "pay the following fees unless exempt",
+        "pay Orla the following fees to Nile",
+        "pay OR the following charges",
+        "charge NO additional fees",
+        "pay the following charges to No Other",
+        "pay the maximum of the following fees",
+    ],
+)
+def test_fees_must_have_a_clear_payment_heading(verb):
+    assert not _answer(_facts("Setup: $10. Training: $12.", verb=verb)).amounts
+
+
+@pytest.mark.parametrize("attr", [{"caution": "Ambiguous."}, {"cap": "100"}, {"value": None}])
+def test_capped_or_uncertain_prices_are_not_used_for_a_fee_list(attr):
+    facts = _facts("Setup: £10; Review: £11/day.", verb="pay the following fees")
+    first, second = facts.amounts
+    assert not _answer(replace(facts, amounts=(first, replace(second, **attr)))).amounts
+
+
+def test_an_extracted_fee_list_ends_before_another_duty():
+    text = (
+        "Asha must pay the following fees:\n"
+        "Setup: $100.\nMaintenance: $500 per year.\nShipping: $50.\n"
+        "Beryl must pay $90 for insurance."
+    )
+    facts = facts_from_result(extract(text, locale="en"))
+    setup, insurance = facts.norms
+    graph = build_graph(facts)
+    (list_quote,) = describe(graph, setup.id).amounts
+    assert list_quote.text == text[text.index("pay") : text.index(".\nBeryl")]
+    assert graph.quote(list_quote.span) == list_quote.text
+    assert [q.text for q in describe(graph, insurance.id).amounts] == ["$90"]
