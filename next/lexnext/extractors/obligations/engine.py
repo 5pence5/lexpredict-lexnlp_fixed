@@ -730,6 +730,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         out: list[Phrase] = []
         if s.inherited and prev:
             out = list(prev.fronted)
+            for start, end in prev.trig.mid:
+                if s.b <= start < end <= prev.trig.a:
+                    # “The parts, except the seals, shall … and shall …”
+                    out.extend(p for p in phrases(toks, start, end, True) if p.kind == "exception")
             if f_lo < s.clause < t.a and s.clause >= prev.trig.verb:
                 out += phrases(toks, s.clause, t.a, True)
         elif f_lo < f_hi:
