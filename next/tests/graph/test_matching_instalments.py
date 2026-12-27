@@ -113,3 +113,64 @@ def test_missing_or_inconsistent_payment_times_do_not_assert_a_match(event):
     (m,) = find(graph, Query(due_by=_MAY)).matches
     assert not m.matched_instalments
     assert m.amounts[0].text == _OPEN + _ROWS
+
+
+@pytest.mark.parametrize("separator", [" and ", ", ", ", and ", "; and "])
+def test_inline_amounts_are_matched_to_their_own_days(separator):
+    text = (
+        "The Buyer shall pay the Seller $500 as follows: $100 within 7 days"
+        + separator
+        + "$400 within 30 days."
+    )
+    graph = ContractGraph.from_json(
+        build_graph(facts_from_result(extract(text, locale="en"))).to_json()
+    )
+    answer = ask(graph, "How much must the Buyer pay within 7 days?")
+    (match,) = answer.matches
+    assert [q.text for q in match.amounts] == [text]
+    assert [q.text for q in match.matched_instalments] == ["$100 within 7 days"]
+    assert "Count each" in " ".join(match.notes)
+
+
+def test_an_oxford_comma_preserves_all_three_percentages_and_prices():
+    text = (
+        "The Buyer shall pay $500 in three instalments: 20% ($100) within 7 days, "
+        "30% ($150) within 15 days, and 50% ($250) within 30 days."
+    )
+    graph = build_graph(facts_from_result(extract(text, locale="en")))
+    (match,) = ask(graph, "What must the Buyer pay within 15 days?").matches
+    assert [q.text for q in match.amounts] == [text]
+    assert [q.text for q in match.matched_instalments] == [
+        "20% ($100) within 7 days",
+        "30% ($150) within 15 days",
+    ]
+    assert "Count each" in " ".join(match.notes)
+
+
+@pytest.mark.parametrize("separator", [" and ", "\n"])
+@pytest.mark.parametrize(
+    ("first", "second"), [("$100", "$400"), ("20%", "80%"), ("20% ($100)", "80% ($400)")]
+)
+def test_the_second_date_does_not_make_the_first_instalment_ambiguous(first, second, separator):
+    text = (
+        f"The Buyer shall pay $500 as follows: {first} by 5 May 2030"
+        f"{separator}{second} by 6 June 2030."
+    )
+    facts = facts_from_result(extract(text, locale="en"))
+    graph = ContractGraph.from_json(build_graph(facts).to_json())
+    (match,) = ask(graph, "Which payments are due by 5 May 2030?").matches
+    assert [q.text for q in match.matched_instalments] == [f"{first} by 5 May 2030"]
+    assert [q.text for q in match.deadlines] == ["by 5 May 2030", "by 6 June 2030"]
+    assert [q.text for q in match.amounts] == [text]
+
+
+def test_an_opening_event_cannot_swallow_the_next_price_as_part_of_its_condition():
+    text = "The Buyer shall pay $500 in two instalments: $100 upon delivery, $400 at closing."
+    facts = facts_from_result(extract(text, locale="en"))
+    graph = build_graph(facts)
+    (duty,) = facts.norms
+    assert [text[slice(*r)] for r in duty.conditions] == ["upon delivery"]
+    assert [text[slice(*r)] for r in duty.timing] == ["upon delivery", "at closing"]
+    match = describe(graph, duty.id)
+    assert [q.text for q in match.amounts] == [text]
+    assert [q.text for q in match.conditions] == ["upon delivery"]
