@@ -466,7 +466,7 @@ class TriggerReader(TextReader):
             w == "to"
             and not modal
             and self.toks[min(k + 1, b - 1)].word
-            and (n in lx.ACTION_VERBS or n == "be")
+            and (n in lx.ACTION_VERBS or n in ("be", "incur"))
         ):
             return self._done(
                 Trigger(a, k + 1, "prohibition" if neg else "obligation", k + 1, "be-to"), b
