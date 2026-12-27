@@ -60,6 +60,7 @@ PERSON_NOUNS = word_set(
     "owners sponsor sponsors host publisher author artist athlete executive professional "
     "physician hospital university institution government authority authorities agency "
     "agencies court courts arbitrator arbitrators tribunal mediator auditor auditors "
+    "inspector inspectors assessor assessors nominee nominees "
     "accountant accountants insurer insurers attorney attorneys counsel advisor advisors "
     "adviser advisers successor successors assignee assignees assignor assigns transferee "
     "transferor recipient discloser firm group team management manager managers president "

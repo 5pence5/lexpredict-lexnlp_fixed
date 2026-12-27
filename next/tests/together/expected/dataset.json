@@ -43,7 +43,7 @@
   "eu.references.en": "1 19718dd65925",
   "keyfacts.rules": "6 23f88aac55d2",
   "money.en": "3 c9a5015962fe",
-  "obligations.rules": "52 ee8fdfe8280a",
+  "obligations.rules": "52 28568c89ccae",
   "parties.contract": "166 37942cc691cc",
   "terms.contract": "387 231fe78aad07",
   "uk.legislation": "43 fcd625ad6bc3",
@@ -148,7 +148,7 @@
   "deadlines.time": "44 a89637dc9b0b",
   "keyfacts.rules": "12 8d0456e4d738",
   "money.en": "8 d1958ababebc",
-  "obligations.rules": "50 8298fd45d7c9",
+  "obligations.rules": "50 dd9037d64d9b",
   "parties.contract": "225 f0d9913b96be",
   "terms.contract": "459 760aadf396ec"
  },
@@ -199,7 +199,7 @@
   "deadlines.time": "26 6208df288ced",
   "keyfacts.rules": "2 e9a9d5224808",
   "money.en": "4 eda35cfeb732",
-  "obligations.rules": "10 9dc73cbb9151",
+  "obligations.rules": "10 5d6ba3b5fcc2",
   "parties.contract": "41 b68deeb59a42",
   "terms.contract": "92 e852ba958f63"
  },

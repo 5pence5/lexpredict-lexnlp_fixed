@@ -15,7 +15,7 @@ _HEADINGS = lx.word_set(
     "responsibilities duties requirements obligations restrictions terms conditions rules "
     "provisions arrangements"
 )
-_EMBEDDED = lx.word_set("which who whom if unless whether when where whenever while until")
+_EMBEDDED = lx.word_set("as which who whom if unless whether when where whenever while until")
 _AGREED = lx.word_set("agreed provided stated directed specified authorised authorized permitted")
 _CONSENT = lx.word_set("consent permission approval authorisation authorization")
 _QUALIFIERS = lx.word_set("the prior written express specific signed advance")
@@ -420,12 +420,21 @@ class SubjectReader(TextReader):
         if prev is not None and cs == lo:
             for k in range(e - 1, lo, -1):
                 if (
-                    toks[k].low in ("and", "but")
+                    toks[k].low in ("and", "but", "or")
                     and self._starts_np(k + 1)
                     and self.people.full_phrase(k + 1, e) == e
                 ):
-                    if toks[k].low == "and" and self._embedded_pair(lo, k):
+                    if toks[k].low in ("and", "or") and self._embedded_pair(lo, k):
                         return None
+                    # "Pay A or B shall sign" has a payee before "or".
+                    if toks[k].low == "or" and not (
+                        lo == prev.trig.verb + 1
+                        and (
+                            self.people.phrase(lo, k) == k
+                            or (k == lo + 1 and self._name_like(lo, k))
+                        )
+                    ):
+                        continue
                     return Subject(k + 1, e, k, True, self._neg(k + 1))
         if prev is None and self._has_finite(start, e):
             for k in range(e - 1, start, -1):
@@ -467,6 +476,8 @@ class SubjectReader(TextReader):
             if first in lx.PREPOSITIONS and left.low not in lx.PREPOSITIONS | lx.CONJ:
                 return Subject(best, e, clause, True, self._neg(best))
             if left.low in ("and", "or", "but", "nor") and prev is not None:
+                if left.low in ("and", "or") and self._embedded_pair(lo, best - 1):
+                    return None
                 return Subject(best, e, best - 1, True, self._neg(best))
             if left.low in ("whom", "which", "that", "as", "what", "whatever"):
                 return None
@@ -517,6 +528,8 @@ class SubjectReader(TextReader):
         for cue in range(join - 2, max(lo - 1, join - 14), -1):
             if self._low(cue) not in _EMBEDDED:
                 continue
+            if self._low(cue) == "as" and cue == lo:
+                return False  # "serve as the Agent and the Seller must sign"
             if self._low(cue) == "which" and self._low(cue - 1) in ("during", "within"):
                 return False  # "five days during which ... may respond"
             start = cue + 1
