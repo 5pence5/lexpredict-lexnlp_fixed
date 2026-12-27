@@ -220,6 +220,10 @@ ACTION_VERBS = word_set(
     "update deploy integrate link recruit rent lease sublease occupy"
 )
 
+# These additional acts also name things outside labelled instructions.
+LIST_VERBS = ACTION_VERBS | word_set(
+    "appeal apply archive demand invoke refer refuse restart reverse waive"
+)
 BE_RIGHT = word_set(
     "eligible entitled permitted allowed authorized authorised free licensed empowered"
 )
