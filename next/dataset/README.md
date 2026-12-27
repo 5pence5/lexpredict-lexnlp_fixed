@@ -110,6 +110,8 @@ Use UTF-8 for the question list and a separate HTML file for each batch. Both co
 
 Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
 
+Use one tab for each review. If another tab has changed the saved answers, the next save in this tab stops with a warning. Export both copies before closing either tab. Keep the copies separate until the reviewer has resolved any differences.
+
 To switch devices, take the original HTML page and your latest JSON download with you. Open the blank page, select **Resume** or **Resume from file** and choose the JSON. Quick checks continue at the next unanswered card. A file for a different edition leaves the page unchanged. Older downloads without a page revision can still go to `finish` for checks against individual labels.
 
 Quick downloads include a short page identifier so that different batches have distinct file names. Keep the `quick.` prefix. If downloads overlap, the tally counts each person once per version of a label. Conflicting answers count as unsure. If a person also saw the label in a targeted check, their answer goes in the targeted group.
