@@ -46,6 +46,7 @@ _BARE_LABEL = Scanner(
     r"(\d{1,2}(?:\.\d{1,2}){2,3}\.?|(?:[a-zA-Z]|[IVX]{2,4})\.)(?=\s)"
     r"|([•●▪◦])(?=\s)"
 )
+_MIDDLE_DOT = Scanner(r"(:|;(?: and| or)?)\s{0,40}(·)(?=\s+[A-Za-z])")
 # A single '1.2' might be a quantity. Require an ordered run of actions below
 # a colon before treating shorter numbers and mixed references as list labels.
 _CHILD = Scanner(
@@ -152,11 +153,34 @@ def _child_labels(text: str) -> Iterator[tuple[int, int]]:
         parent, number = mark[1], n
 
 
+def _dot_labels(text: str) -> Iterator[tuple[int, int]]:
+    """Require a run of middle dots after a colon, as in “: · sign; · return”."""
+    first: tuple[int, int] | None = None
+    last = -1
+    for mark in _MIDDLE_DOT.finditer(text):
+        here = mark.span(2)
+        if mark[1] == ":":
+            first = here
+        elif last < 0 or here[0] - last > 1600:
+            first = None
+            last = -1
+            continue
+        else:
+            if first:
+                yield first
+                first = None
+            yield here
+        last = here[1]
+
+
 def tokenize(text: str, *, rules: bool = False) -> list[Token]:
     """Split a text into tokens, leaving out page furniture."""
     dead = [(m.start(), m.end()) for m in _NOISE.finditer(text)]
     labels = {m.start(): m.end() for m in _LABEL.finditer(text)}
     bare = {m.start(m.lastindex or 0): m.end() for m in _BARE_LABEL.finditer(text)}
+    if rules and "·" in text:
+        # A middle dot can also separate quantities or units.
+        bare.update(_dot_labels(text))
     if rules and ":" in text and "." in text:
         bare.update(_child_labels(text))
     out: list[Token] = []

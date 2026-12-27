@@ -415,6 +415,21 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
     return None
 
 
+_AMOUNTS = lx.word_set("sum sums amount amounts balance payment fee fees price proceeds profits")
+_DEDUCTIONS = lx.word_set("deductions taxes withholding credits offsets expenses adjustments")
+
+
+def _net_amount(toks: list[Token], i: int, j: int, b: int) -> bool:
+    """Keep the amount in “pay the balance after taxes” distinct from a due date."""
+    head = i - 1 - (i > 0 and toks[i - 1].text == ",")
+    if head < 0 or toks[head].low not in _AMOUNTS or j >= b or toks[j].low not in _DEDUCTIONS:
+        return False
+    k = j + 1
+    while k + 1 < b and toks[k].low in ("and", "or", ",") and toks[k + 1].low in _DEDUCTIONS:
+        k += 2
+    return k >= b or toks[k].text in ",.;:"
+
+
 def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
     prev = toks[i - 1].low if i else ""
     nxt = toks[j].low if j < b else ""
@@ -442,6 +457,8 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                 "following", "after", "before", "immediately",
             )  # fmt: skip
         case "through" | "before" | "following" | "after" | "by":
+            if cue == "after" and _net_amount(toks, i, j, b):
+                return False
             if cue == "through":
                 return any(
                     t.low in UNITS or (t.text.isdigit() and len(t.text) == 4)
@@ -495,6 +512,14 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "when" | "once" | "should":
             return prev not in ("as", "and", "date", "time") if cue == "when" else bool(nxt)
         case "upon":
+            if (
+                nxt in ("and", "or")
+                and j + 1 < b
+                and toks[j + 1].low in lx.ACTION_VERBS | {"otherwise"}
+            ):
+                return False  # “rely upon and use”, “act upon or otherwise obtain”
+            if prev == "demand" and i >= 2 and toks[i - 2].low in ("making", "serving"):
+                return False  # “without making demand upon the borrower”
             return prev not in (
                 "agreed", "based", "rely", "relied", "reliance", "conditioned", "conditional",
                 "contingent", "imposed",

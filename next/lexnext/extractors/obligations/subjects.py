@@ -22,7 +22,7 @@ _CONSENT = lx.word_set("consent permission approval authorisation authorization"
 _QUALIFIERS = lx.word_set("the prior written express specific signed advance")
 _STATE = lx.word_set("late overdue due complete correct valid final outstanding unpaid")
 _OPENING = lx.word_set("""
-    subject unless provided in after before on at by from until following prior as no not
+    subject unless provided in after before on at by from until following prior as no not if when
 """)
 
 
@@ -205,6 +205,24 @@ class SubjectReader(TextReader):
                 actor = k + 1
         elif cue == "unless" and self._low(k) == "otherwise" and self._low(k + 1) in _AGREED:
             actor = k + 2
+        elif cue in ("if", "when"):
+            # “If the rules require that notice be sent the Agent shall …”
+            if end - k > 30 or any(w.low in lx.SUBORDINATORS for w in self.toks[k:end]):
+                return None
+            for q in range(k + 1, min(k + 9, end)):
+                if self._low(q) in lx.MODALS or self.toks[q].text in ",;:":
+                    break
+                if self._low(q) == "that" and self._low(q - 1) in (
+                    "require",
+                    "requires",
+                    "order",
+                    "orders",
+                    "direct",
+                    "directs",
+                ):
+                    k = q + 1
+                    break
+            return self._after_predicate(k, end)
         elif cue == "provided that" or (cue == "in the event" and self._low(k) == "that"):
             return self._after_predicate(k + (cue == "in the event"), end)
         else:
