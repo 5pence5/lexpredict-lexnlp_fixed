@@ -28,14 +28,30 @@ SHORT = 160
 _BREAK = re.compile(r"(?<=[.;:])([\"”')]*)\s+(?=[A-Z0-9(\"“'‘\[])")
 _REFERENCE = re.compile(r"(\d+)(?:#(\d+))?\|(.+)", re.DOTALL)
 _WORD = re.compile(r"\w+")
+# Compare these markers in order before suggesting a similar phrase. They
+# constrain the optional hints only. Exact quote matching never uses this list.
 _PROTECTED = re.compile(
-    r"\b(?:no|not|nor|never|except|only|unless|without|excluding|may|shall|must|before|after)\b"
-    r"|[+-]?\d+(?:[.,/]\d+)*|[£$€%]"
+    r"\b[a-z]{3} */ *[a-z]{3}\b|\b[a-z]{1,3}\$|\b(?:us|ca|au|nz|hk|sg) \$"
+    r"|\b(?:no|not|nor|never|cannot|[a-z]+n't|except|only|unless|without|may|shall|must|or"
+    r"|before|after|by|within|until|through|from|earlier|later|inclusive|exclusive|including|excluding"
+    r"|(?:(?:business|calendar|working)[ -])?(?:day|week|month|year|quarter|hour)s?|[ap]\.?m"
+    r"|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|jun(?:e)?|jul(?:y)?|aug(?:ust)?"
+    r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+    r"|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?"
+    r"|least|most|more|less|fewer|greater|over|under|above|below|equal|minimum|maximum"
+    r"|usd|cad|aud|eur|gbp|chf|jpy|cny|sgd|(?:[a-z]+ )?dollars?|pounds?|euros?)\b"
+    r"|!=|[<>=≤≥≠]|[+-]?\d+(?:[.,/]\d+)*(?:[ap]\.?m\b)?|[£$¥\u20a0-\u20cf%]"
 )
 
 
 class QuoteError(ValueError):
     """A quote that doesn't point at exactly one place."""
+
+
+def _markers(text: str) -> list[str]:
+    """Treat curly apostrophes, hyphenated units and currency pair spacing consistently."""
+    words = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", fold(text)[0].casefold())
+    return [mark.replace(" ", "") for mark in _PROTECTED.findall(words)]
 
 
 def _one_edit(left: list[str], right: list[str]) -> bool:
@@ -216,7 +232,7 @@ class Quotes:
             return []
         tokens = list(_WORD.finditer(self.text, *self.units[number - 1]))
         words = [token[0].casefold() for token in tokens]
-        protected = _PROTECTED.findall(head.casefold())
+        protected = _markers(head)
         same_words, one_edit = [], []
         for i, token in enumerate(tokens):
             if words[i] != wanted[0]:
@@ -227,7 +243,7 @@ class Quotes:
                 a, b = token.start(), tokens[j - 1].end()
                 if b - a > 200:
                     continue
-                if _PROTECTED.findall(fold(self.text[a:b])[0].casefold()) != protected:
+                if _markers(self.text[a:b]) != protected:
                     continue
                 found = words[i:j]
                 if wanted == found:

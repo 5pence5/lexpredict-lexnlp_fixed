@@ -129,6 +129,52 @@ def test_no_guess_for_changed_figures_polarity_or_unanchored_phrases(words: str,
     assert excerpts(source, "1|" + words) == []
 
 
+@pytest.mark.parametrize(
+    ("left", "right"),
+    [
+        ("Buyer can pay the fee", "Buyer cannot pay the fee"),
+        ("Buyer can pay the fee", "Buyer can’t pay the fee"),
+        ("Buyer won't pay the fee", "Buyer can’t pay the fee"),
+        ("Buyer isn't liable for loss", "Buyer wasn’t liable for loss"),
+        ("pay by 1 June", "pay on 1 June"),
+        ("pay through 1 June", "pay until 1 June"),
+        ("pay within 30 business days", "pay within 30 calendar days"),
+        ("pay within 30 days of delivery", "pay within 30 months of delivery"),
+        ("pay by 1 Jun 2027", "pay by 1 Jul 2027"),
+        ("pay by Monday next week", "pay by Friday next week"),
+        ("pay before 5am on Monday", "pay before 5pm on Monday"),
+        ("pay at least 5 pounds", "pay at most 5 pounds"),
+        ("pay no more than 5 pounds", "pay no fewer than 5 pounds"),
+        ("pay on or before 1 June", "pay on and before 1 June"),
+        ("pay < 50 per item", "pay <= 50 per item"),
+        ("pay ≤ 50 per item", "pay ≥ 50 per item"),
+        ("pay the 50 USD fee", "pay the 50 GBP fee"),
+        ("pay the US$50 fee", "pay the C$50 fee"),
+        ("pay 50 US dollars today", "pay 50 Canadian dollars today"),
+        ("pay the ₩50 fee", "pay the ₽50 fee"),
+        ("convert the USD/EUR balance", "convert the USD/GBP balance"),
+        ("convert the HKD / NZD balance", "convert the HKD / MXN balance"),
+    ],
+)
+def test_similar_phrases_cannot_swap_critical_terms(left: str, right: str) -> None:
+    assert excerpts(left, "1|" + right) == []
+    assert excerpts(right, "1|" + left) == []
+
+
+@pytest.mark.parametrize(
+    ("words", "source"),
+    [
+        ("Buyer won't pay the fee", "Buyer won’t pay the full fee"),
+        ("Buyer isn’t liable for loss", "Buyer isn't liable for that loss"),
+        ("convert the USD/EUR balance", "convert the USD / EUR balance"),
+        ("pay a $50 fee", "pay the $50 fee"),
+        ("pay a business-day fee", "pay a business day fee"),
+    ],
+)
+def test_equivalent_typography_and_small_edits_still_offer_the_original(words: str, source: str) -> None:
+    assert excerpts(source, "1|" + words) == ["1#1|" + source]
+
+
 def test_inspection_is_opt_in_and_never_accepts_or_edits_a_draft(
     tmp_path: Path, capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
