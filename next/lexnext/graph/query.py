@@ -1168,6 +1168,42 @@ def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Sc
     return fits
 
 
+_COMMAND_HEAD: Final = re.compile(
+    r"^\W*(?:(?:shall|must|will|also|promptly|immediately|again)\s+"
+    r"|(?:is|are)\s+(?:required|obliged)\s+to\s+){0,3}([^\W\d_]+)\b",
+    re.I,
+)
+
+
+def _commands_failed_act(graph: ContractGraph, duty: Node, query: Query) -> bool:
+    """Require the named act and its object in the command itself."""
+    verb = query.failed_verb
+    if (
+        not verb
+        or len(query.topic) < 2
+        or stem(verb) not in query.topic
+        or duty.attrs["kind"] != "obligation"
+    ):
+        return False
+    action = _action_text(graph, duty, query.topic)
+    if not (head := _COMMAND_HEAD.match(wording(action, duty=True))):
+        return False
+    return stem(head[1]) == stem(verb) and query.topic <= subject(action)
+
+
+def _later_command(graph: ContractGraph, cause: Node, result: Node, query: Query) -> bool:
+    """Keep the later obligation when the question asks about its own failure."""
+    if not _commands_failed_act(graph, result, query):
+        return False
+    if query.party and not any(edge.target == query.party for edge in graph.out(cause.id, "bound")):
+        return True
+    # Both the command and the trigger can describe the same task.
+    # A duty to try again still follows failure of that earlier task.
+    return not _commands_failed_act(graph, cause, query) and not any(
+        query.topic <= subject(trigger.label) for trigger in graph.targets(result.id, "if")
+    )
+
+
 def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
     """Swap a remedy for the duty whose breach triggers it.
 
@@ -1191,11 +1227,22 @@ def _causes(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) 
     # A plain duty that fits best is what is asked about, so no remedy stands in for it.
     plain = any(f[0] == best and not graph.into(f[1].id, "on_breach") for f in fits)
     for score, duty, notes, named in fits:
+        # In “If A misses delivery, B must return the deposit”, failure to
+        # return the deposit is a breach of B's own obligation. Keep that act
+        # and discard any partial hit on the duty that triggered it.
+        if query.failed_verb and any(
+            edge.attrs.get("scope") == "duty"
+            and _later_command(graph, duty, graph.node(edge.target), query)
+            for edge in graph.out(duty.id, "on_breach")
+        ):
+            continue
         causes = [
             graph.node(e.source)
             for e in graph.into(duty.id, "on_breach")
             if e.attrs.get("scope") == "duty"
         ]
+        if query.failed_verb:
+            causes = [c for c in causes if not _later_command(graph, c, duty, query)]
         if causes and plain and score < best:
             continue
         known = [c for c in causes if c.id in ids]
@@ -2997,6 +3044,21 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
         words.add("contract")
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
+    # In “fails to pay the penalty”, the penalty is the object of the
+    # payment. In “what penalty applies if it fails to pay?”, it is a remedy.
+    if (
+        breach
+        and (
+            payment := re.search(
+                r"\bpay\s+(?:(?:an?|the|its|our|their|any|all|late|payment)\s+){0,3}"
+                r"(penalt(?:y|ies)|costs?)\b",
+                plain,
+                re.I,
+            )
+        )
+        and failure_questions.missed_act(plain) == "pay"
+    ):
+        words.add(stem(payment[1]))
     if not words and re.search(
         r"(?:^|\s)(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):
