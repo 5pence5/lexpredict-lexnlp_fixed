@@ -347,11 +347,60 @@ def _select(
 
 
 _PAID_TO: Final = re.compile(
-    r"\b(?:pay|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|credit(?:ed)?)\s+"
+    r"\b(?:pay|paid|payable|repay|repaid|refund(?:ed)?|reimburse[ds]?|compensate[ds]?|"
+    r"credit(?:ed)?|(?P<remit>remit))\s+"
     r"(?:(?:(?!(?:and|or|if|when|but|to|then|shall|must)\b)"
     r"(?:[\w-]+|[$£€]?\d[\d.,]*%?)\s+){0,7}to\s+)?(?:the\s+)?$",
     re.I,
 )
+_REMIT: Final = re.compile(r"\bremit\s+", re.I)
+_RECIPIENT: Final = re.compile(r"(?:to\s+)?(?:the\s+)?", re.I)
+_FUNDS: Final = re.compile(
+    r"\s*(?:(?:a|an|the|all|any|such|remaining|outstanding|net|gross|unpaid|accrued|"
+    r"monthly|annual|licen[cs]e|service|purchase)\s+){0,4}"
+    r"(?:fees?|payments?|funds?|balance|proceeds|price|charges?|rent|sums?|amounts?|"
+    r"commissions?|royalt(?:y|ies)|premiums?|money|deposits?|tax(?:es)?|dues)\b"
+    r"(?!\s+(?:returns?|instructions?|receipts?|notices?|schedules?|lists?|tables?|"
+    r"statements?|invoices?|reports?|certificates?|forms?|records?|information)\b)",
+    re.I,
+)
+
+
+def _remits(graph: ContractGraph, duty: Node) -> bool:
+    """Distinguish remitting funds from remitting a dispute or a document."""
+    span = duty.spans[0]
+    start, end = duty.attrs.get("action") or (span.start, span.end)
+    text = graph.documents[span.doc]
+    verb = _REMIT.search(text, start, end)
+    if not verb or any(
+        part.spans[0].doc == span.doc and part.spans[0].start <= verb.start() < part.spans[0].end
+        for role in ("if", "unless")
+        for part in graph.targets(duty.id, role)
+    ):
+        return False
+    positions = [verb.end()]
+    for edge in graph.out(duty.id, "owed_to"):
+        for name in edge.evidence:
+            if (
+                name.doc == span.doc
+                and verb.end() <= name.start < name.end <= end
+                and _RECIPIENT.fullmatch(text, verb.end(), name.start)
+            ):
+                positions.append(name.end)
+    for pos in positions:
+        if _FUNDS.match(text, pos, end):
+            return True
+        for amount in graph.targets(duty.id, "amount"):
+            quote = amount.spans[0]
+            if (
+                quote.doc == span.doc
+                and pos <= quote.start < quote.end <= end
+                and not text[pos : quote.start].strip()
+            ):
+                return True
+    return False
+
+
 _GIVE: Final = re.compile(r"\b(?:give|grant|issue|provide)\s+(?:the\s+)?$", re.I)
 _PAYMENT: Final = re.compile(
     r"\s+(?:with\s+)?(?:an?\s+|the\s+)?(?:payment|refund|rebate|compensation|"
@@ -388,7 +437,10 @@ def _action_words(graph: ContractGraph, duty: Node, requested: frozenset[str]) -
             parts.append(text[start:a])
             start = max(start, b)
     parts.append(text[start:end])
-    return subject(" ".join(parts))
+    words = subject(" ".join(parts))
+    if "remit" in words and _remits(graph, duty):
+        words.add("pay")
+    return words
 
 
 def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
@@ -406,9 +458,10 @@ def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
             if not span.contains(name):
                 continue
             lead = text[max(span.start, name.start - 120) : name.start]
-            if not _PAID_TO.search(lead) and not (
-                _GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end)
-            ):
+            paid = _PAID_TO.search(lead)
+            if paid and paid["remit"] and not _remits(graph, duty):
+                continue
+            if not paid and not (_GIVE.search(lead) and _PAYMENT.match(text, name.end, span.end)):
                 continue
             if not any(
                 part.spans[0].contains(name)
@@ -1347,6 +1400,8 @@ class _Index:
             action = duty.attrs.get("action") if joined else None
             text = graph.quote(Span(span.doc, *action) if action else span)
             words = dict.fromkeys(stems(text), 1.0)
+            if "remit" in words and _remits(graph, duty):
+                words["pay"] = 1.0
             if bearer := duty.attrs.get("bearer"):
                 actor = stems(graph.quote(Span(span.doc, *bearer)))
                 self.actors[duty.id] = actor
