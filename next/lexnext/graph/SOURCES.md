@@ -1,5 +1,7 @@
 # Sources
 
+The list of input kinds and relations in `graph_kinds` was derived on 2026-12-27 from this project’s [graph reader](read_result.py) and [kind catalogue](../../KINDS.md), both under the MIT licence. The examples are original.
+
 The tests for fee headings, dates and prices incorporated by reference in `price_tables.py` were written here on 2026-12-27 under the MIT licence. We used invented schedules and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
 The product names, defect descriptions and checks for repair terms and indemnities in `warranty_questions.py` were written for this project on 2026-12-27 under the MIT licence. We used original agreements and the development split of the graph questions.
@@ -13,6 +15,8 @@ The expressions for adjacent confirmation duties and the checks on shared quotat
 The service names, wording for included and chargeable items, and customer checks in `service_terms.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
 
 The references to restrictions, exceptions and dated price changes in `restrictions.py` were written for this project on 2026-12-27 under the MIT licence. The checks use original examples and the development split of the graph questions.
+
+The checks in `fit.py` for periods covered by a payment, refunded fees and recurring payments were written here on 2026-12-27 under the MIT licence. We used invented examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for text licences and the CC BY 4.0 labels.
 
 The checks on requests, demands and names of on-demand services in `condition_times.py` and `fit.py` were written for this project on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
@@ -29,6 +33,12 @@ The distinction between damaged items and broken obligations in `breach_topics.p
 The expressions for proceeding without a required notice and bearing the resulting costs in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The expressions for repayment of named loans and releases of guarantees in `late_payments.py` were written here on 2026-12-27 under the MIT licence. We checked them on original examples and the development split of the linked contracts.
+
+The expressions for missed signatures, local names, clipped document labels and literal acts of execution in `signature_failures.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
+The words for invoice handling and distinguishing payment from other steps in `breach_topics.py` were written for this project on 2026-12-27 under the MIT licence. We tested them with invented agreements and the development split of the linked contracts.
+
+The checks on reports of missed invoice actions in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. They use invented agreements and the development split of the linked contracts.
 
 The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
@@ -74,6 +84,8 @@ The expressions in `who.py` for joint declarations, paired role definitions, rol
 
 The patterns for labelled fees, defined percentages and limits in `price_lists.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented examples and the development split of the linked contract dataset.
 
+The checks in `who.py` for office holders named by employer and title were written here on 2026-12-27 under the MIT licence. We checked them with invented examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for text licences and CC BY 4.0 labels.
+
 The expressions in `who.py` for possessives and explicit assignments of responsibility were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The direct address and reader identification checks in `who.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
@@ -110,7 +122,7 @@ The expressions for the holder and scope of a specific conditional permission in
 
 The expressions for mandatory conditional actions and alternatives that depend on the object in `query.py` and `topics.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented maintenance, insurance and reporting agreements.
 
-The expressions for signing and executing a contract in `signature_events.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements involving amendments, reporting duties and multiple signers.
+The expressions for signing and executing a contract in `signature_events.py` and `signature_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements involving amendments, reporting duties and multiple signers.
 
 Used to develop and measure them, and not shipped in the package:
 

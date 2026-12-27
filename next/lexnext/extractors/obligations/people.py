@@ -130,6 +130,7 @@ class People:
         self.names = set(seen)
         self.roles = self._roles()
         self.bodies = self._bodies()
+        self.agents = self._agents()
 
     def _roles(self) -> set[str]:
         """Return small-letter roles this text gives duties to, such as "the crofter"."""
@@ -139,11 +140,18 @@ class People:
         for i in range(1, len(toks) - 3):
             t = toks[i]
             if (
-                toks[i + 1].low in ("shall", "must", "may")
-                and toks[i - 1].low in ("the", "a", "any", "every", "each")
+                toks[i - 1].low in ("the", "a", "any", "every", "each")
                 and t.low not in lx.THING_NOUNS
                 and _ROLE.search(t.low)
             ):
+                # “The Bidder agrees to …” corroborates the same role
+                # written in lower case in a later rule.
+                if t.cap and toks[i + 1].low in lx.PROMISE_VERBS and toks[i + 2].low == "to":
+                    seen[t.low] += 1
+                    acts.add(t.low)
+                    continue
+                if toks[i + 1].low not in ("shall", "must", "may"):
+                    continue
                 verb = toks[i + 2 + (toks[i + 2].low == "not")].low
                 seen[t.low] += verb not in lx.BE_FORMS
                 acts |= {t.low} if verb in _ACTIVE else set()
@@ -166,6 +174,35 @@ class People:
                 if toks[i + 1].low not in lx.MODALS or toks[k].low in _ACTIVE | {"close", "issue"}:
                     found.add(toks[i].low)
         return found
+
+    def _agents(self) -> set[tuple[str, ...]]:
+        """Find complete office names explicitly acting on behalf of someone."""
+        names = set()
+        toks = self.toks
+        for i in range(3, len(toks) - 4):
+            if (
+                toks[i].low != "acting"
+                or toks[i + 1].low != "on"
+                or toks[i + 2].low != "behalf"
+                or toks[i + 3].low != "of"
+                or not toks[i + 4].word
+            ):
+                continue
+            end = i - (toks[i - 1].text in ("(", ","))
+            if toks[end - 1].low not in BODIES:
+                continue
+            start = end
+            while (
+                start > 0
+                and end - start < 5
+                and toks[start - 1].cap
+                and toks[start - 1].word
+                and toks[start - 1].low != "the"
+            ):
+                start -= 1
+            if end - start >= 2 and start and toks[start - 1].low == "the":
+                names.add(tuple(w.text for w in toks[start:end]))
+        return names
 
     def _modifier(self, i: int) -> bool:
         """Return whether the name follows an article, as in "the Closing"."""
@@ -299,6 +336,13 @@ class People:
         j, last = i, None
         det = t.low in lx.DETERMINERS
         if (
+            self.agents
+            and t.low == "the"
+            and 3 <= b - i <= 6
+            and tuple(w.text for w in self.toks[i + 1 : b]) in self.agents
+        ):
+            return b
+        if (
             t.low in ("either", "both", "neither")
             and i + 3 < b
             and self.toks[i + 1].low in lx.PRONOUNS
@@ -362,7 +406,14 @@ class People:
                 break
             if last is not None and not w.cap and not self.noun(k):
                 break
-            if self.noun(k):
+            if self.noun(k) or (
+                w.cap
+                and w.low.endswith("s")
+                and w.low[:-1] in lx.PERSON_NOUNS
+                and w.low not in lx.THING_NOUNS
+                and k + 1 < b
+                and self.toks[k + 1].low == "and"
+            ):
                 before = self.toks[k - 1]
                 if (
                     last is None
@@ -394,6 +445,13 @@ class People:
             while n < b and self.toks[n].low in ("and", "or"):
                 n += 1
             nxt = self.phrase(n, b) if n < b else None
+            if (
+                nxt is None
+                and n + 1 < b
+                and self.toks[n].low == "participating"
+                and self.toks[n + 1].low in lx.PERSON_NOUNS
+            ):
+                nxt = self.phrase(n + 1, b)
             if nxt is None or self.toks[n].low == self.toks[k - 1].low:
                 break
             if self.toks[k].text == ",":  # a comma only joins inside a list that ends in and/or

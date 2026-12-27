@@ -12,7 +12,7 @@ from collections import defaultdict
 from collections.abc import Mapping, Set
 from typing import Final
 
-from . import payment_questions
+from . import payment_questions, signature_questions
 from .words import content, stem
 
 _GROUPS: Final = """
@@ -333,6 +333,7 @@ def subject(text: str) -> set[str]:
     """Words to index for a question, independent of the graph builder's word list."""
     plain = wording(text, duty=True)
     words = content(plain)
+    signature_questions.qualify(plain, words)
     if ends_contract(plain):
         words.add("contract")
     if not words.isdisjoint(_MONEY_WORDS) and payment_questions.pays(plain):

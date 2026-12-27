@@ -19,6 +19,12 @@ _COMPOUND: Final = re.compile(
     r"\s+(?!(?:Ltd|Limited|Inc|Incorporated|Corp|Corporation|Company|Group\s+(?:Ltd|Limited|plc)"
     r"|Shall|Must|Will|May|Agrees?|And|Or)\b)[A-Z][a-z]+(?:-[A-Z]?[a-z]+)*\b"
 )
+_OFFICE_HOLDER: Final = re.compile(
+    r"\s+(?:(?:project|program(?:me)?|contract|consortium|site|account|case|operations|"
+    r"principal|chief|senior|branch)\s+)?"
+    r"(?:manager|director|investigator|officer|co-?ordinator|supervisor|representative|employee)\b",
+    re.I,
+)
 _ALL: Final = re.compile(
     r"\b(?:each|every|either|neither|no|any|both|all|a|one|the|such|that|whichever|defaulting"
     r"|breaching|non-\w+)\s+(?:of\s+(?:the|them)\s*)?(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b(?!['\u2019]s)",
@@ -1241,6 +1247,14 @@ class Parties:
                 and self.lookup(self._text[s:end]) == owners[0]
             ):
                 e = end
+            if e < end and (title := _OFFICE_HOLDER.match(self._text, e, end)):
+                # “The ABX project manager” names an individual. Require
+                # the complete title, even when ABX is a known employer.
+                # Keep the slot when unresolved so a later payee cannot
+                # take the manager's place as subject of a condition.
+                e = title.end()
+                holder = self.lookup(self._text[s:e])
+                owners = (holder,) if holder else ()
             if e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if len(owners) > 1 and _SUBSET.search(self._text, max(start, s - 80), s):
                     owners = ()  # "one of the Vendors" does not identify a member
@@ -1340,6 +1354,7 @@ class Parties:
             self._group
             and (group := self._group.match(text))
             and not _COMPOUND.match(text, group.end())
+            and not _OFFICE_HOLDER.match(text, group.end())
         ):
             return self.collective(group[1])
         if named:

@@ -70,6 +70,65 @@ _BAN: Final = re.compile(
     r"(?:^\s*|\b(?:must|shall|may|will|can)\s+)(?:not|never)\s+|\bcannot\s+", re.I
 )
 
+# The same invoice may have separate requirements for issuing it, sending
+# it to a customer, checking it and paying it. Keep common synonyms together.
+_INVOICE: Final = re.compile(
+    r"\s+(?:(?:an?|the|this|that|any|each|every|all|its|such|correct|valid|proper|tax|"
+    r"original|monthly|quarterly|final|electronic|signed|itemi[sz]ed|revised)\s+){0,5}invoices?\b"
+    r"(?!\s+(?:amounts?|balances?|numbers?|references?|copies|copy|details|reports?)\b)",
+    re.I,
+)
+_OPERATIONS: Final = {
+    word: group
+    for group in (
+        "send mail transmit forward deliver",
+        "submit present",
+        "issue raise",
+        "approve authorise authorize",
+        "review check verify examine",
+        "accept",
+        "dispute contest challenge",
+        "refuse reject",
+        "return",
+        "record log",
+        "file",
+        "retain keep archive",
+        "alter amend change modify",
+        "process",
+        "correct",
+    )
+    for word in group.split()
+}
+_PAY: Final = frozenset({"pay", "settle", "discharge", "remit", "repay", "reimburse"})
+
+
+def invoice_operation(failure: str) -> str:
+    """Read a missed processing step with an invoice as its direct object."""
+    if "invoice" not in failure.lower():
+        return ""
+    missed = _MISSED.search(failure)
+    if not missed or not _INVOICE.match(failure, missed.end()):
+        return ""
+    return _OPERATIONS.get(missed[1].lower(), "")
+
+
+def compatible_invoice(operation: str, action: str, kind: str) -> bool:
+    """Exclude a different handling step or a command to pay the bill."""
+    if kind == "prohibition":
+        return invoice_operation(action) == operation
+    modal = _PROMISE.search(action)
+    head = _ACTS.match(action, modal.end() if modal else 0)
+    if not head:
+        return True
+    verb = head[1].lower()
+    if verb not in _PAY and _OPERATIONS.get(verb, operation) == operation:
+        return True
+    # A compound instruction can require both acts.
+    return any(
+        m[1].lower() in operation.split()
+        for m in re.finditer(r"\band\s+([a-z]+)\b", action[head.end() :], re.I)
+    )
+
 
 def without_description(said: str) -> str:
     """Mask an attributive 'broken' without changing positions in the text."""
