@@ -339,6 +339,12 @@ def _select(
         best = max(f[0] for f in fits)
         near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
         fits = [f for f in fits if f[0] >= near * best]
+        if index and query.consequences and len(query.topic) > 1 and len(fits) > 1:
+            # Two duties can share a heading and a defined term without
+            # describing the same failure. Prefer an explicit description.
+            direct = [f for f in fits if index.mentions(f[1].id, query.topic)]
+            if any(f[0] == best for f in direct):
+                fits = direct
         if query.kinds == _MUST_NOT and not applies:
             fits = _bans_beside(graph, fits, query, scope)
     if fits and query.consequences and (query.topic or query._original_debt):
@@ -1382,6 +1388,16 @@ class _Index:
     def candidates(self, topic: frozenset[str]) -> Iterable[Node]:
         """Yield duties that can score above zero, in the original order."""
         return (self.duties[i] for i in matching_positions(self.by_word, topic))
+
+    def mentions(self, key: str, topic: frozenset[str]) -> bool:
+        """Check for words in the duty beyond the party and surrounding context."""
+        words = self.words[key]
+        actor = self.actors.get(key, set())
+        return any(
+            words.get(term) == 1.0 and term not in actor
+            for word in topic
+            for term in (word, *RELATED.get(word, ()))
+        )
 
     def weight(self, word: str) -> float:
         # A word that no duty uses still counts: it is what the contract may not cover.
