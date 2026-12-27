@@ -19,7 +19,7 @@ from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
-from typing import Final
+from typing import Final, NamedTuple
 
 from . import (
     breach_refs,
@@ -69,6 +69,14 @@ _NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
 
 
+class _Condition(NamedTuple):
+    """Inputs needed to replay a conditional question, including after asdict()."""
+
+    question: str
+    trigger_only: frozenset[str]
+    asked_by: str | None
+
+
 @dataclass(frozen=True, slots=True)
 class Query:
     """What to look for. Every field that is set narrows the search."""
@@ -110,6 +118,8 @@ class Query:
     """Whose right or benefit is requested when asking what follows from a breach."""
     event_problem: str | None = field(default=None, kw_only=True)
     """Why a description of failure cannot be interpreted safely."""
+    condition: _Condition | None = field(default=None, kw_only=True, repr=False)
+    """Conditional question and caller context from read_question, for replay with find."""
 
     def __setstate__(self, state: list[object]) -> None:
         """Use defaults for trailing fields missing in older frozen dataclass pickles."""
@@ -246,7 +256,15 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         _check_party(graph, query.remedy_for)
         if not query.consequences:
             raise ValueError("remedy_for requires consequences=True")
-    answer = _search(graph, query, confirm)
+    if query.condition is not None:
+        if not isinstance(query.condition, _Condition):
+            raise TypeError("condition must be the conditional context from read_question")
+        _check_party(graph, query.condition.asked_by)
+        answer = _answer_question(
+            graph, query, query.condition.question, graph._cached(_party_names), confirm
+        )
+    else:
+        answer = _search(graph, query, confirm)
     if query.remedy_for and (answer.matches or answer.unnamed):
         return _for_party(graph, answer, query.remedy_for)
     return answer
@@ -1755,9 +1773,16 @@ def ask(
     """
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
-    query, question, commanded = _interpret(question, names, asked_by)
+    query, question = _interpret(question, names, asked_by)
+    return _answer_question(graph, query, question, names, confirm)
+
+
+def _answer_question(
+    graph: ContractGraph, query: Query, question: str, names: _PartyNames, confirm: Confirm | None
+) -> Answer:
+    """Keep the same name and time checks when replaying a conditional question."""
     if query.calendar_problem or query.event_problem:
-        return find(graph, query)
+        return _search(graph, query, None)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
         reason = f'"{stranger}" was not found in this contract. It may use another name.'
@@ -1772,15 +1797,15 @@ def ask(
             closest=_closest(graph, query, places, scope),
         )
     if query.ambiguous_party:
-        return find(graph, query)
+        return _search(graph, query, None)
     command, condition = _command_and_condition(" ".join(question.split()), names)
     asked = _question_part(command)
     if unused := _unused_limit(asked, query):
         return Answer(
             query, (), reason=f'The time limit "{unused}" could not be used to search the contract.'
         )
-    if query.caps:
-        return find(graph, query)
+    if query.caps and query.condition is None:
+        return _search(graph, query, None)
     if (
         not query.topic
         and not (query.within or query.ahead or query.due_by)
@@ -1800,8 +1825,11 @@ def ask(
         and not _MUST_ASK.search(question)
     ):
         return Answer(query, (), reason="The question could not be matched to anything specific.")
-    if condition:
-        return _conditioned(graph, query, commanded, condition, names, confirm, asked_by)
+    if saved := query.condition:
+        if not condition:
+            return Answer(query, reason="The saved condition could not be read in this contract.")
+        commanded = query.topic - saved.trigger_only
+        return _conditioned(graph, query, commanded, condition, names, confirm, saved.asked_by)
     answer = find(graph, query, confirm=confirm)
     if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
@@ -1871,11 +1899,15 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     # A request for a specific right is about the named holder, even
     # when a different party's failure would trigger that right.
     masked = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I) if known else command
+    # Keep an unfamiliar subject attached to the command too. Otherwise
+    # a replay could attribute its requested act to the party in the event.
+    start = re.match(rf"^\s*{_YES_NO}\s+(?:the\s+)?", masked, re.I)
     if (
         _REQUIRED.search(masked)
         or _NOT_REQUIRED.search(masked)
         or _NOT_DO.search(masked)
         or _DIRECT_ACT.match(masked)
+        or (start and (_CAPITALS.match(masked, start.end()) or _ROLE_ASKED.match(masked)))
         or failure_questions.asks_permission(masked, condition)
         or (
             _LIST.match(command)
@@ -1980,7 +2012,7 @@ def _conditioned(
                 return True
         return False
 
-    answer = _search(graph, replace(query, topic=commanded), confirm, applies)
+    answer = _search(graph, replace(query, topic=commanded, condition=None), confirm, applies)
     return replace(answer, query=query)
 
 
@@ -2022,7 +2054,7 @@ def _read_question(question: str, names: Mapping[str, str | None], asked_by: str
 
 def _interpret(
     question: str, names: Mapping[str, str | None], asked_by: str | None
-) -> tuple[Query, str, frozenset[str]]:
+) -> tuple[Query, str]:
     """Remove the cutoff before interpreting a month name as a party or a topic."""
     plain = " ".join(question.split())
     command, condition = _command_and_condition(plain, names)
@@ -2059,10 +2091,16 @@ def _interpret(
         query = replace(query, remedy_for=event.remedy_for)
     if problem:
         query = replace(query, calendar_problem=problem, due_by=None)
-    commanded = query.topic
     if condition and not query.caps:
-        query = replace(query, topic=commanded | _event_words(condition, names))
-    return query, question, commanded
+        # Keep the full topic for passage search. In “what must Orla sign
+        # if Pike fails to sign?”, sign is needed in both halves.
+        trigger_only = frozenset(_event_words(condition, names) - query.topic)
+        query = replace(
+            query,
+            topic=query.topic | trigger_only,
+            condition=_Condition(question, trigger_only, asked_by),
+        )
+    return query, question
 
 
 def _read_command(

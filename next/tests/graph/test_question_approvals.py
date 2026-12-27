@@ -4,7 +4,15 @@
 import pytest
 
 from lexnext import extract
-from lexnext.graph import FactPicker, Facts, ask, build_graph, facts_from_result
+from lexnext.graph import (
+    FactPicker,
+    Facts,
+    ask,
+    build_graph,
+    facts_from_result,
+    find,
+    read_question,
+)
 
 from .helpers import norm, party
 
@@ -84,7 +92,9 @@ def test_another_party_another_object_or_a_positive_condition_selects_its_own_cl
 )
 def test_do_not_drop_a_named_party_or_form_of_consent(lease, question):
     graph, picker, _ = lease
-    assert not ask(graph, question)
+    answer = ask(graph, question)
+    assert not answer
+    assert find(graph, read_question(graph, question)) == answer
     assert not picker.choose(question)
 
 
@@ -92,8 +102,10 @@ def test_my_approval_is_not_the_tenants_approval(lease):
     graph, _, parties = lease
     question = "May the Tenant sublet the Flat without my permission?"
     for role, clause in (("Landlord", "1.1(b)"), ("Agent", "1.2")):
-        (match,) = ask(graph, question, asked_by=parties[role]).matches
+        answer = ask(graph, question, asked_by=parties[role])
+        (match,) = answer.matches
         assert match.quote.clause == clause
+        assert find(graph, answer.query) == answer
     assert not ask(graph, question, asked_by=parties["Tenant"])
     assert ask(graph, question).query.ambiguous_party == "my"
 
