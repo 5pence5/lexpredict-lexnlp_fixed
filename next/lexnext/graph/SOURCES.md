@@ -6,7 +6,7 @@ The phrases for pricing schedules, payment failures, payer and recipient questio
 
 The expressions for reciprocal defaults, possessives identifying a party in breach, late fees and named debts were written here on 2026-12-27 under the MIT licence. We checked them with invented examples and the development split of the linked contracts.
 
-The wording for questions about failures, remedies, attendance, frequency, insurance and leaving an agreement was written for this project on 2026-12-27 under the MIT licence. The tests use invented contracts and the development split of the graph questions.
+The wording for questions about failures, remedies, attendance, frequency, insurance, replies to requests and leaving an agreement was written for this project on 2026-12-27 under the MIT licence. The tests use invented contracts and the development split of the graph questions.
 
 The expressions for one-line instalment schedules and remittances, and the examples in the local question command were written here on 2026-12-27 under the MIT licence. They use invented agreements.
 

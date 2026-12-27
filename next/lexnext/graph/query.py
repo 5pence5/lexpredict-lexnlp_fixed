@@ -26,6 +26,7 @@ from . import (
     duty_terms,
     failure_questions,
     indemnities,
+    late_payments,
     payment_questions,
     price_lists,
 )
@@ -51,13 +52,14 @@ from .topics import (
     NEAR,
     RELATED,
     SYNONYMS,
+    asks_for_reply,
     ends_contract,
     matching_positions,
     mentions_act,
     subject,
     wording,
 )
-from .words import FAILURE, STOP, content, may_contain_stem, stem
+from .words import FAILURE, ONLY_OWED, STOP, content, may_contain_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
 _MUST: Final = frozenset({"obligation"})
@@ -315,6 +317,7 @@ def _select(
     duties = (
         index.candidates(query.topic) if index and query.minimum_topic > 0 else graph.nodes("duty")
     )
+    act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -324,10 +327,11 @@ def _select(
             continue
         if applies and not applies(duty):
             continue
-        if query.action_verb and not _has_action(graph, duty, query.action_verb, query.topic):
+        if act and not _has_action(graph, duty, act, query.topic):
             continue
-        if applies and index:
-            # The event has its own test. Only the commanded action can answer
+        if index and (applies or (query.consequences and duty.id in index.payment_conditions)):
+            # A payment in a positive condition cannot establish another
+            # duty to pay. Likewise, only the commanded action can answer
             # "What must Orla sign if Pike fails to sign the lease?"
             words = _action_words(graph, duty, query.topic)
             score = index.cover(dict.fromkeys(words, 1.0), query.topic)
@@ -676,8 +680,14 @@ class _Show:
 BY_ITS_WORDS: Final = "Its own words describe the failure. The duty behind it was not found."
 
 
+def _states_failure(text: str) -> bool:
+    """Apply the graph builder's exclusions to unlinked conditions too."""
+    plain = ONLY_OWED.sub(" ", late_payments.without_fee_label(text))
+    return bool(FAILURE.search(plain))
+
+
 def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query) -> bool:
-    failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
+    failed = index.failures.get(duty.id)
     if not failed or graph.into(duty.id, "on_breach"):
         return False
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
@@ -711,12 +721,12 @@ def _follows(
     about the Provider, although the right is the Council's.
     """
     scored = []
-    for duty in graph.nodes("duty"):
-        if duty.id in known or graph.into(duty.id, "on_breach"):
+    for key, failed in index.failures.items():
+        if key in known or graph.into(key, "on_breach"):
             continue
-        failed = [n.label for n in graph.targets(duty.id, "if") if FAILURE.search(n.label)]
+        duty = graph.node(key)
         at_fault = duty.attrs.get("at_fault")
-        if not failed or (query.party and at_fault and query.party not in at_fault):
+        if query.party and at_fault and query.party not in at_fault:
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score >= _SAME_FAILURE and (notes := _eligible(graph, duty, query, scope)) is not None:
@@ -1397,6 +1407,8 @@ class _Index:
         stems = lru_cache(maxsize=128)(subject)
         self.words: dict[str, dict[str, float]] = {}
         self.actors: dict[str, set[str]] = {}
+        self.failures: dict[str, list[str]] = {}
+        self.payment_conditions: set[str] = set()
         before: Node | None = None
         for duty in graph.nodes("duty"):
             # A quote can start at a shared actor and run across other
@@ -1419,6 +1431,11 @@ class _Index:
                     words.update(dict.fromkeys(stems(part.label), 1.0))
             for part in graph.targets(duty.id, "if"):  # it may stand above a list of duties
                 words |= dict.fromkeys(stems(part.label), 1.0)
+                if FAILURE.search(part.label):
+                    if _states_failure(part.label):
+                        self.failures.setdefault(duty.id, []).append(part.label)
+                    else:
+                        self.payment_conditions.add(duty.id)
             if before is not None and not joined and _POINTS_AT_IT.search(text):
                 for word in self.words[before.id]:
                     words.setdefault(word, 0.6)
@@ -1594,7 +1611,7 @@ _HELPS: Final = (
 )
 _ACTS: Final = (
     rf"(?:{_HELPS}|needs?|fails?|owes?|gets?|goes|ships?|pays?|delivers?|misses|breach(?:es|ed)"
-    r"|defaults?)"
+    r"|defaults?|answers?|responds?|repl(?:y|ies)|(?:gives?|sends?|provides?)\s+a\s+response)"
 )
 _TASKS: Final = r"(?:obligations?|dut(?:y|ies)|responsibilit(?:y|ies))"
 _RIGHTS: Final = r"(?:rights?|permissions?)"
@@ -1891,7 +1908,7 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee or query.remedy_for:
+    if query.payee or query.remedy_for or asks_for_reply(query.topic):
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)

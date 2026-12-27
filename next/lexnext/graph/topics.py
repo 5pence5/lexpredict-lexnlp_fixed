@@ -225,9 +225,50 @@ def _leaving(match: re.Match[str]) -> str:
     return "withdraw from " if match[1] else "terminate "
 
 
-def wording(text: str) -> str:
+_REQUEST: Final = (
+    r"(?=(?:(?:an?|the|its|that|this|our|my|their|each|every|all|any|such|these|those|"
+    r"written|purchase|work|sales?|customer|\w+['\u2019]s)\s+){0,3}"
+    r"(?:orders?|requests?|proposals?|applications?|offers?|[ei]nquir(?:y|ies)|"
+    r"complaints?|invitations?|bids?)\b)"
+)
+_REPLY: Final = re.compile(
+    r"\b(?:answer(?:s|ed|ing)?|repl(?:y|ies|ied|ying)\s+to|"
+    r"(?:gives?|sends?|provides?)\s+(?:a\s+)?response\s+to)\s+" + _REQUEST,
+    re.I,
+)
+_REQUEST_TERMS: Final = frozenset(
+    content("order request proposal application offer enquiry inquiry complaint invitation bid")
+)
+_ACCEPT: Final = r"(?:accept(?:s|ed|ing)?|approv(?:es?|ed|ing))"
+_REJECT: Final = r"(?:reject(?:s|ed|ing)?|declin(?:es?|ed|ing))"
+_DECISION: Final = re.compile(
+    rf"\b(?:{_ACCEPT}\s+or\s+{_REJECT}|{_REJECT}\s+or\s+{_ACCEPT})\s+" + _REQUEST,
+    re.I,
+)
+
+
+_POSITIVE: Final = frozenset(content("accept approve"))
+_NEGATIVE: Final = frozenset(content("reject decline"))
+
+
+def _choice(words: Set[str]) -> bool:
+    return not _POSITIVE.isdisjoint(words) and not _NEGATIVE.isdisjoint(words)
+
+
+def asks_for_reply(topic: Set[str]) -> bool:
+    """Check for a requested response and the kind of request."""
+    return ("respond" in topic or _choice(topic)) and not _REQUEST_TERMS.isdisjoint(topic)
+
+
+def wording(text: str, *, duty: bool = False) -> str:
     """Read everyday expressions in a working copy, keeping the original quotes intact."""
     lower = text.lower()
+    if duty and "or" in lower and _DECISION.search(text):
+        # Accepting or rejecting a request is one way to answer it. The
+        # reverse need not hold, so add the word to the index only.
+        text += " respond"
+    if "answer" in lower or "repl" in lower or "response" in lower:
+        text = _REPLY.sub("respond to ", text)
     if "up" in lower:
         text = _ATTEND.sub("attend ", text)
     if "each" in lower or "every" in lower or "once" in lower:
@@ -270,7 +311,7 @@ def ends_contract(text: str) -> bool:
 
 def subject(text: str) -> set[str]:
     """Words to index for a question, independent of the graph builder's word list."""
-    plain = wording(text)
+    plain = wording(text, duty=True)
     words = content(plain)
     if ends_contract(plain):
         words.add("contract")
@@ -300,6 +341,10 @@ def mentions_act(words: Set[str], verb: str, topic: frozenset[str]) -> bool:
         return False
     # “Store the records” and “store the tools” are distinct permissions.
     other = topic - {action}
+    if action == "respond" and asks_for_reply(topic):
+        return not words.isdisjoint(topic & _REQUEST_TERMS) and (
+            not _choice(topic) or _choice(words)
+        )
     if action in _END_ACTIONS:
         if "contract" in topic and "contract" not in words:
             return False
@@ -318,6 +363,7 @@ __all__ = [
     "NEAR",
     "RELATED",
     "SYNONYMS",
+    "asks_for_reply",
     "content",
     "ends_contract",
     "matching_positions",
