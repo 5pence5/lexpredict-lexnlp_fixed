@@ -6,7 +6,7 @@ from __future__ import annotations
 from . import lexicon as lx
 from .base import TextReader
 from .model import NormKind
-from .phrases import cue_at
+from .phrases import cue_at, request_end
 from .records import Subject, Trigger
 from .tokens import Token
 
@@ -432,6 +432,10 @@ class JudgeReader(TextReader):
             if t.low == "by":
                 if (cue := cue_at(self.toks, j, b)) and cue[1] == "timing":
                     continue
+                if self._low(j - 1) in ("request", "demand") and any(
+                    request_end(self.toks, q, j) == j for q in range(max(k + 1, j - 4), j - 1)
+                ):
+                    continue  # “on demand by Pike” identifies the requester.
                 e = self.people.full_phrase(j + 1, b)
                 if (
                     e is None
