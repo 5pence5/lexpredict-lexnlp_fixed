@@ -692,10 +692,15 @@ class _Reader:
         ):
             return None
         place = late_payments.trigger(self.text, sentence)
-        late = _LATE.search(self.text, *place)
-        if not late or not _ANY_SUM.search(self.text, *place) or self.terms.deadlines(place):
+        payment = late_payments.without_fee_label(self.text[slice(*place)])
+        late = _LATE.search(payment)
+        if not late or not _ANY_SUM.search(payment) or self.terms.deadlines(place):
             return None
-        trigger = late.span()
+        # A particular debt such as rent belongs to the named-duty readers.
+        # "Any late rent payment" cannot apply to every sum in the contract.
+        if late_payments.debts(payment) or late_payments.LATE_ITEM.search(late[0]):
+            return None
+        trigger = place[0] + late.start(), place[0] + late.end()
         within = self.coverage(place, trigger)
         if within is None:
             return None

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Separate the payment that was late from the interest claimed on it."""
+"""Separate the payment that was late from the interest or penalty claimed on it."""
 
 from __future__ import annotations
 
@@ -11,13 +11,19 @@ from .facts import Facts, Range
 from .who import Parties
 from .words import FAILURE, PAYMENT_MADE, PAYS, UNPAID
 
+_CHARGE: Final = (
+    r"(?:(?:default\s+)?interest|penalt(?:y|ies)|surcharges?"
+    r"|(?:late|finance)\s+(?:payment\s+)?(?:charge|fee)s?)"
+)
+_LEVY: Final = r"(?:charge|claim|recover|collect|demand|impose|assess|levy)"
+_FEE_LABEL: Final = re.compile(r"\blate(?=(?:[\s-]+payment)?[\s-]+(?:fees?|charges?)\b)", re.I)
 _DENIED: Final = re.compile(
-    r"\b(?:no|without|free\s+of)\s+(?:default\s+)?interest\b"
+    rf"\b(?:no|without|free\s+of)\s+{_CHARGE}\b"
     r"|\b(?:shall|will|may|must|need|is|are)\s+(?:not|never)\s+(?:be\s+)?"
     r"(?:(?:entitled|required|have)\s+to\s+)?"
-    r"(?:bear|accrue|charge|claim|recover|pay)\s+(?:any\s+)?(?:default\s+)?interest\b"
-    r"|\binterest\s+(?:shall|will|is|may|must)\s+not\s+(?:be\s+)?"
-    r"(?:payable|due|paid|charged|claimed|recovered|accrue)\b",
+    rf"(?:bear|accrue|pay|{_LEVY})\s+(?:(?:a|any)\s+)?{_CHARGE}\b"
+    rf"|\b{_CHARGE}\s+(?:shall|will|is|are|may|must)\s+not\s+(?:be\s+)?"
+    r"(?:payable|due|paid|charged|claimed|recovered|imposed|assessed|levied|accrue)\b",
     re.I,
 )
 _STATUTE: Final = re.compile(
@@ -26,9 +32,25 @@ _STATUTE: Final = re.compile(
 )
 _SUM: Final = re.compile(
     r"\b(?:payments?|amounts?|sums?|invoices?|balances?|fees?|charges?|rent|mon(?:ey|ies)"
-    r"|costs?|royalt(?:y|ies)|debt|instal?lments?)\b",
+    r"|costs?|royalt(?:y|ies)|deposits?|premiums?|debt|instal?lments?)\b",
     re.I,
 )
+_SPECIFIC: Final = re.compile(
+    r"\b(?:(rent|deposit|premium)s?|(royalt)(?:y|ies))\b"
+    r"(?!\s+(?:agreement|deposit|account|schedule|notice)\b)",
+    re.I,
+)
+LATE_ITEM: Final = re.compile(
+    r"\b(?:late|overdue|past[\s-]due)\s+(?:\w+\s+){0,2}?"
+    r"(?:reports?|statements?|notices?|records?|receipts?|certificates?)\b",
+    re.I,
+)
+_OTHER_SUM: Final = re.compile(
+    r"\b(?:as|in\s+lieu\s+of|instead\s+of|equal\s+to|in\s+respect\s+of|for)\s+"
+    r"(?:(?:the|any|additional|a|monthly)\s+){0,3}$",
+    re.I,
+)
+_PASSIVE: Final = re.compile(r"^\s*(?:be\s+)?(?:paid|remitted|payable)\b", re.I)
 # A payment can discharge a debt. Discharging a security or settling a
 # disagreement does not imply that money changed hands.
 _OTHER_ACT: Final = re.compile(
@@ -39,16 +61,17 @@ _OTHER_ACT: Final = re.compile(
 )
 _PAYMENT: Final = re.compile(r"\b(?:pay|paid|payable|make\s+(?:\w+\s+){0,3}payments?)\b", re.I)
 _ON: Final = re.compile(
-    r"\binterest\s+(?:(?:shall|will|automatically|be|accrue|payable|due|charged|paid)\s+){0,4}"
+    rf"\b{_CHARGE}\s+"
+    r"(?:(?:shall|will|may|automatically|be|accrue|payable|due|charged|paid|imposed|assessed)\s+){0,4}"
     r"(?:on|upon|for|in\s+respect\s+of)\s+",
     re.I,
 )
-_CONDITION: Final = re.compile(r"\binterest\s+(?P<if>if|when|where)\b", re.I)
+_CONDITION: Final = re.compile(rf"\b{_CHARGE}\s+(?P<if>if|when|where)\b", re.I)
 _BEARS: Final = re.compile(
     r"\s+(?:(?:shall|will|must|is|are)\s+)?(?:bear|accrue|incur|carry|attract|bears|accrues)"
-    r"\s+(?:default\s+)?interest\b"
+    rf"\s+(?:a\s+)?{_CHARGE}\b"
     r"|,\s+(?:\w+\s+){1,5}(?:may|shall|will|must)\s+"
-    r"(?:claim|charge|recover|pay|collect|demand)\s+(?:default\s+)?interest\b",
+    rf"(?:{_LEVY}|pay)\s+(?:a\s+)?{_CHARGE}\b",
     re.I,
 )
 _WITHHELD: Final = re.compile(
@@ -73,9 +96,27 @@ _CAPTION: Final = re.compile(
     r"\s*(?:\d+(?:\.\d+)*\.?\s*)?(?:late|overdue)\s+payments?(?:[ \t]*[:.]|\s*\n)\s*",
     re.I,
 )
-INTEREST_DUE: Final = re.compile(
-    r"\b(?:interest|(?:late|finance)\s+(?:payment\s+)?(?:charge|fee)s?|surcharge)\b", re.I
-)
+INTEREST_DUE: Final = re.compile(rf"\b{_CHARGE}\b", re.I)
+
+
+def without_fee_label(said: str) -> str:
+    """'Pays the late fee' is performance. Keep all source offsets intact."""
+    return _FEE_LABEL.sub("    ", said)
+
+
+def debts(said: str, *, action: str | None = None) -> set[str]:
+    """Specific sums in a trigger, or in the payment action of a duty.
+
+    "Rent shall be paid" can have only "be paid" as its action. In
+    "pay a deposit equal to the rent", rent is just a measure of the sum.
+    """
+    if action is not None and not _PASSIVE.match(action):
+        said = action
+    return {
+        (m[1] or m[2]).lower()
+        for m in _SPECIFIC.finditer(said)
+        if action is None or not _OTHER_SUM.search(said, max(0, m.start() - 96), m.start())
+    }
 
 
 def sum_words(said: str, words: set[str]) -> set[str]:
@@ -132,7 +173,7 @@ def denied(said: str) -> bool:
 def unpaid(said: str) -> bool:
     """Distinguish monetary failures from other overdue items such as reports."""
     late = UNPAID.search(said)
-    if not late:
+    if not late or LATE_ITEM.match(said, late.start()):
         return False
     return not re.fullmatch(r"overdue|past[\s-]due", late[0], re.I) or bool(_SUM.search(said))
 
@@ -155,7 +196,8 @@ def trigger(text: str, place: Range) -> Range:
         start = condition.start("if")
     late = UNPAID.search(text, start, end)
     if not late:
-        return place
+        # "A late fee on rent" names the charge but says nothing was late.
+        return start, end
     if tail := _BEARS.search(text, late.end(), end):
         end = tail.start()
     # A reference here concerns the right to withhold. It neither selects
@@ -166,14 +208,28 @@ def trigger(text: str, place: Range) -> Range:
 
 
 _CLAIM: Final = re.compile(
-    r"\b(?:(?:may|can|shall|will|is\s+entitled\s+to)\s+"
-    r"(?:charge|claim|recover|collect|demand)|is\s+entitled\s+to)\s+"
-    r"(?:default\s+)?interest\b",
+    rf"\b(?:(?:may|can|shall|will|is\s+entitled\s+to)\s+(?:also\s+)?{_LEVY}"
+    rf"|is\s+entitled\s+to)\s+(?:a\s+)?{_CHARGE}\b",
     re.I,
 )
-_PAY: Final = re.compile(r"\b(?:shall|must|will)\s+pay\s+(?:default\s+)?interest\b", re.I)
-_BY: Final = re.compile(r"\s+by\s+(?:the\s+)?", re.I)
+PAYS_CHARGE: Final = re.compile(
+    rf"\b(?:shall|must|will)\s+pay\s+(?:(?:the\s+)?\w+\s+)?(?:a\s+)?{_CHARGE}\b", re.I
+)
+_IMPOSED: Final = re.compile(
+    rf"\b{_CHARGE}\s+(?:shall|will|may|must)\s+be\s+(?:imposed|assessed|charged|levied)\b",
+    re.I,
+)
+_BY: Final = re.compile(
+    r"(?:\s+payments?|\s+of\s+(?:the\s+)?(?:rent|royalties|deposits?|premiums?))?"
+    r"\s+by\s+(?:the\s+)?",
+    re.I,
+)
 _ACTIVE: Final = re.compile(r"(?:fail|neglect|refus|does\s+not\s+pay\b)", re.I)
+
+
+def charged(said: str) -> bool:
+    """Distinguish a grant or a duty from a mere mention of a penalty."""
+    return any(rule.search(said) for rule in (_CLAIM, PAYS_CHARGE, _IMPOSED, _BEARS))
 
 
 def payer(text: str, sentence: Range, late: Range, parties: Parties) -> tuple[str, ...]:
@@ -191,6 +247,6 @@ def payer(text: str, sentence: Range, late: Range, parties: Parties) -> tuple[st
         holder = parties.subject((start, claim.start()))
         if len(holder.parties) == 1:
             return parties.other_than([holder]).parties
-    if pays := _PAY.search(text, start, late[0]):
+    if pays := PAYS_CHARGE.search(text, start, late[0]):
         return parties.subject((start, pays.start())).parties
     return ()

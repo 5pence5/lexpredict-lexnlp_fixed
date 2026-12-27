@@ -300,3 +300,151 @@ def test_a_failure_to_pay_rent_is_not_the_only_other_duty_in_a_clause(action):
         refs=[("clause 1", "c1")],
     )
     assert not list(build_graph(facts).into("lock", "on_breach"))
+
+
+def lease(remedy, *, tagged):
+    rows = [
+        ("rent", "Pike", "pay the rent"),
+        ("deposit", "Pike", "pay a deposit equal to the rent"),
+        ("premium", "Pike", "pay the premium"),
+        ("report", "Pike", "file a report on rent"),
+        ("other", "Orla", "pay rent on a trailer"),
+    ]
+    items = [duty(k, f"{p} must {a}", p, action=a) for k, p, a in rows]
+    text = ". ".join([*(item[1] for item in items), remedy]) + "."
+    if tagged:
+        items.append(duty("claim", remedy, "Orla", kind="right"))
+    graph = ContractGraph.from_json(build_graph(contract(text, items)).to_json())
+    return graph, {key for key, _, _ in rows if describe(graph, key).consequences}
+
+
+@pytest.mark.parametrize("tagged", [False, True])
+@pytest.mark.parametrize(
+    ("charge", "trigger", "source"),
+    [
+        ("also impose penalties for", "late rent payments", "rent"),
+        ("assess a surcharge on", "late rent", "rent"),
+        ("charge a penalty", "if Pike fails to pay rent", "rent"),
+        ("levy a late fee on", "overdue rent", "rent"),
+        ("recover late fees on", "any overdue rent payment", "rent"),
+        ("charge interest on", "any late rent payments", "rent"),
+        ("charge interest on", "late payment of the rent", "rent"),
+        ("charge interest on", "any overdue premium payments", "premium"),
+        ("levy a penalty on", "overdue deposits", "deposit"),
+    ],
+)
+def test_a_penalty_follows_only_the_named_debt_of_the_late_payer(charge, trigger, source, tagged):
+    graph, answers = lease(f"Orla may {charge} {trigger}", tagged=tagged)
+    assert answers == {source}
+    if tagged:
+        (edge,) = graph.edges("on_breach")
+        assert (edge.source, edge.target, edge.attrs["certain"]) == (source, "claim", True)
+        assert [graph.quote(span) for span in edge.evidence] == [trigger]
+    else:
+        (answer,) = describe(graph, source).consequences
+        assert not answer.stated
+
+
+@pytest.mark.parametrize("tagged", [False, True])
+@pytest.mark.parametrize(
+    "remedy",
+    [
+        "Orla may not levy a late fee on overdue rent",
+        "Orla cannot impose penalties for late rent payments",
+        "Orla may not impose a penalty for late payment of rent",
+        "Orla may recover late fees on overdue reports about rent",
+        "Orla may record penalties for late rent payments",
+        "Orla may recover late fees on rent",
+    ],
+)
+def test_denials_and_mentions_of_fees_do_not_create_payment_defaults(remedy, tagged):
+    graph, answers = lease(remedy, tagged=tagged)
+    assert not answers
+    assert not list(graph.edges("on_breach"))
+
+
+@pytest.mark.parametrize("label", ["the late fee", "any late payment charge", "any late fees"])
+def test_paying_a_late_fee_is_not_itself_a_breach(label):
+    debt = "Orla must pay the bill"
+    trigger = f"If Orla pays {label}"
+    restore = f"{trigger}, Pike may restore access"
+    facts = contract(
+        f"{debt}. {restore}.",
+        [
+            duty("bill", debt, "Orla"),
+            duty("restore", restore, "Pike", kind="permission", conditions=[trigger]),
+        ],
+    )
+    graph = build_graph(facts)
+    assert not list(graph.edges("on_breach"))
+    assert not describe(graph, "bill").consequences
+
+
+def test_a_failure_to_pay_a_late_fee_can_itself_trigger_a_remedy():
+    fee = "Orla must pay the late fee"
+    trigger = "If Orla fails to pay the late fee"
+    suspend = f"{trigger}, Pike may suspend access"
+    facts = contract(
+        f"{fee}. {suspend}.",
+        [
+            duty("fee", fee, "Orla"),
+            duty("stop", suspend, "Pike", kind="right", conditions=[trigger]),
+        ],
+    )
+    (edge,) = build_graph(facts).edges("on_breach")
+    assert (edge.source, edge.target, edge.rule) == ("fee", "stop", "unpaid")
+
+
+def test_the_deposit_does_not_become_rent_when_no_one_owes_rent():
+    debt = "Pike shall pay a deposit equal to the rent"
+    claim = "Orla may charge interest if Pike fails to pay rent"
+    facts = contract(
+        f"{debt}. {claim}.",
+        [duty("deposit", debt, "Pike"), duty("claim", claim, "Orla", kind="right")],
+    )
+    graph = build_graph(facts)
+    assert not describe(graph, "deposit").consequences
+    assert not list(graph.edges("on_breach"))
+
+
+@pytest.mark.parametrize("named", [True, False])
+def test_a_named_rent_payer_takes_precedence_over_passive_payment_instructions(named):
+    rent = "Pike shall pay the rent"
+    method = "Rent shall be paid by bank transfer"
+    penalty = "Orla may levy a penalty on overdue rent"
+    items = [duty("rent", rent, "Pike", action="pay the rent")] if named else []
+    items.extend(
+        [
+            duty("method", method, None, action="be paid by bank transfer"),
+            duty("interest", penalty, "Orla", kind="right"),
+        ]
+    )
+    facts = contract(". ".join(item[1] for item in items) + ".", items)
+    graph = build_graph(facts)
+    (edge,) = graph.edges("on_breach")
+    assert edge.source == ("rent" if named else "method")
+    assert edge.attrs["certain"] is named
+    assert bool(describe(graph, "method").consequences) is not named
+
+
+@pytest.mark.parametrize(
+    ("remedy", "holder", "kind"),
+    [
+        ("Pike shall pay Orla a penalty on overdue rent", "Pike", "obligation"),
+        ("Orla may impose penalties for late rent payments by Pike", "Orla", "right"),
+        ("Orla may claim interest on any late payment of rent by Pike", "Orla", "right"),
+    ],
+)
+@pytest.mark.parametrize("tagged", [True, False])
+def test_a_named_payer_controls_even_with_two_possible_debtors(remedy, holder, kind, tagged):
+    rows = [("a", "Orla"), ("b", "Pike"), ("c", "Quinn")]
+    items = [duty(key, f"{name} must pay rent", name, action="pay rent") for key, name in rows]
+    text = ". ".join([*(item[1] for item in items), remedy]) + "."
+    if tagged:
+        items.append(duty("claim", remedy, holder, kind=kind))
+    facts = contract(text, items)
+    graph = build_graph(replace(facts, parties=(*facts.parties, party(facts.text, "q", "Quinn"))))
+    assert {key for key, _ in rows if describe(graph, key).consequences} == {"b"}
+    if tagged:
+        (edge,) = graph.edges("on_breach")
+        assert (edge.source, edge.target, edge.attrs["certain"]) == ("b", "claim", True)
