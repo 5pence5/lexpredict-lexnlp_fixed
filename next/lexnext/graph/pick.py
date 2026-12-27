@@ -33,6 +33,7 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
+from . import failure_questions
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope
@@ -255,6 +256,11 @@ class FactPicker:
         """
         if most < 1:
             raise ValueError("most must be at least 1")
+        if (
+            failure_questions.problem(question)
+            and _read_question(question, self._names, None).event_problem
+        ):
+            return ()
         ask = _Question.read(question, self._names, self._terms, self._cap_names)
         if not self._sentences or ask.duty.ambiguous_party:
             return ()
