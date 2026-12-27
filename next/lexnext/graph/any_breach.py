@@ -425,9 +425,11 @@ class Remedy:
     """The parts of the contract it covers, when that is not all of it."""
     invoices: bool = False
     """Whether the clause covers only invoiced sums."""
+    role: str = ""
+    """The role in which a party must act for this remedy to apply."""
 
     def covers(
-        self, duty: Range, kind: str, bearers: Iterable[str], text: str, act: str
+        self, duty: Range, kind: str, bearers: Iterable[str], text: str, act: str, *, role: str = ""
     ) -> bool | None:
         """Return whether it follows when a duty at this place is not performed.
 
@@ -439,6 +441,9 @@ class Remedy:
         if duty[0] < self.end and self.start < duty[1]:
             return False  # its own words are not what it is a remedy for
         if self.within and not any(a <= duty[0] and duty[1] <= b for a, b in self.within):
+            return False
+        bound = set(bearers)
+        if self.role and (not bound or (role and self.role != role)):
             return False
         if self.late:
             if late_payments.INTEREST_DUE.search(said) or late_payments.other_act(act):
@@ -453,9 +458,11 @@ class Remedy:
                 return True
             # A late-payment answer is shown as stated. An unknown bearer
             # cannot establish that it is this named payer's debt.
-            return bool(set(bearers).intersection(self.who))
-        bound = set(bearers)
+            if not bound:
+                return False
         if bound:
+            if self.role and not role and not bound.isdisjoint(self.who):
+                return None
             return bool(bound & set(self.who))
         if _NO_ACT.search(act):
             return False
@@ -604,6 +611,7 @@ def as_data(remedy: Remedy) -> dict[str, object]:
         "late": remedy.late,
         "within": remedy.within,
         **({"invoices": True} if remedy.invoices else {}),
+        **({"role": remedy.role} if remedy.role else {}),
     }
 
 
@@ -753,11 +761,17 @@ class _Reader:
             late=True,
             within=within,
             invoices=invoices,
+            role=who.role if owner else "",
         )
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:
         return Remedy(
-            *self.trimmed(place, trigger), trigger, who.parties, who.generic, within=within
+            *self.trimmed(place, trigger),
+            trigger,
+            who.parties,
+            who.generic and not who.role,
+            within=within,
+            role=who.role,
         )
 
     def trimmed(self, place: Range, trigger: Range) -> Range:

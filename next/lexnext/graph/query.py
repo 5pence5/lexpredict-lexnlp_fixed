@@ -1664,19 +1664,29 @@ def _with_any_breach(
     place = duty.attrs.get("action")
     said = graph.quote(own)
     act = graph.documents[own.doc][place[0] : place[1]] if place else said
-    bearers = [e.target for e in graph.out(duty.id, "bound")]
+    bound = graph.out(duty.id, "bound")
+    bearers = [e.target for e in bound]
+    roles = {str(e.attrs.get("role", "")) for e in bound}
+    role = next(iter(roles)) if len(roles) == 1 else ""
     out = list(remedies)
     home = f"doc:{own.doc}"
     for data in graph.node(home).attrs.get("remedies", ()) if home in graph else ():
         remedy = from_data(data)
         covers = remedy.covers(
-            (own.start, own.end), str(duty.attrs["kind"]), bearers, graph.documents[own.doc], act
+            (own.start, own.end),
+            str(duty.attrs["kind"]),
+            bearers,
+            graph.documents[own.doc],
+            act,
+            role=role,
         )
         if covers is False:
             continue
         span = Span(own.doc, remedy.start, remedy.end)
         trigger = Span(own.doc, *remedy.trigger)
-        rule = LATE_PAYMENT if remedy.late else ANY_BREACH if covers else MAYBE_ANY_BREACH
+        rule = (
+            LATE_PAYMENT if remedy.late and covers else ANY_BREACH if covers else MAYBE_ANY_BREACH
+        )
         scope = "duty" if remedy.late else "clause" if remedy.within else "agreement"
         same = _same_remedy(out, span, trigger)
         for i in same:
