@@ -88,6 +88,8 @@ The questions about a substitute payer and expressions for an outstanding debt i
 
 The expressions for single and competing clause references in conditions in `locations.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with multiple debts and reporting obligations.
 
+The expressions for the holder and scope of a specific conditional permission in `query.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with overlapping permissions, obligations and prohibitions.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.

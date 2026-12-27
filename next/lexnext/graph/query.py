@@ -2286,13 +2286,21 @@ _WHEN: Final = re.compile(
 _CAN: Final = re.compile(r"^\s*(?:can|may|could|is\s+\w+\s+allowed|are\s+\w+\s+allowed)\b", re.I)
 _YES_NO: Final = r"(?:can|may|could|must|shall|do|does|is|are|am)"
 _ACTOR: Final = r"(?:the\s+)?(?:it|we|I)"
+_ACT_PHRASE: Final = (
+    r"\s+(?P<act>(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
+    r"(?!access\s+to\b)(?P<verb>[^\W\d_]+)\b)"
+)
 _DIRECT_ACT: Final = re.compile(
     rf"^\s*(?:(?:can|may|could|must|shall)\s+{_ACTOR}"
     rf"|(?:do|does|will)\s+{_ACTOR}(?=\s+pay\b)"
     rf"|(?:do|does)\s+{_ACTOR}\s+(?:have|need)\s+to"
     rf"|(?:is|are|am)\s+{_ACTOR}\s+(?:allowed|permitted|entitled|required|obliged|obligated)\s+to)"
-    r"\s+(?P<act>(?:(?:ever|also|still|legally|lawfully|immediately|knowingly|annually)\s+)?"
-    r"(?!access\s+to\b)(?P<verb>[^\W\d_]+)\b)",
+    rf"{_ACT_PHRASE}",
+    re.I,
+)
+_OPEN_PERMISSION: Final = re.compile(
+    rf"^\s*(?:who\s+(?:can|may|could)|what\s+(?:can|may|could)\s+"
+    rf"(?P<holder>{_ACTOR}|you|they)){_ACT_PHRASE}",
     re.I,
 )
 _MUST_ASK: Final = re.compile(
@@ -2578,6 +2586,14 @@ def _asks_who_covers(command: str) -> bool:
     )
 
 
+def _open_permission(command: str) -> re.Match[str] | None:
+    """Keep a specific requested right separate from “What can we do if ...?”."""
+    act = _OPEN_PERMISSION.match(command)
+    if not act or act["verb"].lower() in {"be", "do", "have", "never", "not"}:
+        return None
+    return act
+
+
 def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tuple[str, str]:
     """Keep a condition separate from an explicit request for duties.
 
@@ -2634,6 +2650,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         or _NOT_REQUIRED.search(masked)
         or _NOT_DO.search(masked)
         or _DIRECT_ACT.match(masked)
+        or _open_permission(masked)
         or receipt_questions.ASKS.match(masked)
         or _open_payment(masked)
         or (
@@ -2802,7 +2819,7 @@ def _conditioned(
     ):
         # Older conditional queries already kept the command and the caller.
         context = query.receipt or _read_receipt(query, asked, names, asked_by)
-        return _receipt_answer(graph, query, context, names, applies)
+        return _receipt_answer(graph, query, context, names, applies, command=asked)
     return _search(graph, query, confirm, applies)
 
 
@@ -2864,15 +2881,20 @@ def _receipt_answer(
     context: _Receipt,
     names: _PartyNames,
     applies: Callable[[Node], bool] | None = None,
+    *,
+    command: str = "",
 ) -> Answer:
     """Require the item and both parties in a request for receipt from a named sender."""
     recipient, sender = query.party, context.sender
     _check_party(graph, recipient)
     if not recipient:
-        return Answer(query, reason="Specify who receives the item.")
+        # “Who may receive ...?” asks for the holder of an express right.
+        permission = _open_permission(_clause_command(command)[1])
+        if not permission or permission["holder"] or not query.kinds <= _MAY:
+            return Answer(query, reason="Specify who receives the item.")
     if context.problem == "time":
         return Answer(query, reason="The time limit could not be used to search the contract.")
-    if context.problem == "sender" or sender == recipient:
+    if context.problem == "sender" or (sender and sender == recipient):
         return Answer(query, reason="Name one sender distinct from the recipient.")
     item = receipt_questions.item(query.action_verb, query.topic)
     if not item or query.consequences or query.caps:
@@ -2885,7 +2907,7 @@ def _receipt_answer(
         return receipt_questions.stated_sender(body, names, _names_pattern(names, body)) == sender
 
     answer = _search(graph, query, None, stated_source if sender else applies)
-    if answer.matches or not context.search_sender:
+    if answer.matches or not context.search_sender or not recipient:
         return answer
     # “Pike shall be paid a rebate” identifies the recipient even when
     # the payer is unknown. Never make Pike the payer.
@@ -3140,6 +3162,16 @@ def _omission(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | N
     )
 
 
+def _unclear_event(
+    condition: str, names: Mapping[str, str | None], asked_by: str | None
+) -> str | None:
+    """Return the first unresolved role or personal reference in an event."""
+    unclear = _party_mentions(condition, names)[1] or _event_payee(condition, names, asked_by)[1]
+    if not unclear and not asked_by and (personal := _MY_APPROVAL.match(condition)):
+        return personal[1]
+    return unclear
+
+
 def _read_command(
     original: str,
     condition: str,
@@ -3147,21 +3179,13 @@ def _read_command(
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
-    roles = _question_parties(original, names, asked_by)
+    roles = _question_parties(original, names, asked_by, conditional=bool(condition))
     if roles.problem:
         return Query(refusal=_Refusal(roles.problem))
     party, payee, ambiguous, question = roles.party, roles.payee, roles.ambiguous, roles.rest
-    if condition and (
-        unclear_event := _party_mentions(condition, names)[1]
-        or _event_payee(condition, names, asked_by)[1]
-    ):
+    if condition and (unclear_event := _unclear_event(condition, names, asked_by)):
         party, ambiguous = None, ambiguous or unclear_event
-    if not asked_by and (personal := _MY_APPROVAL.match(condition)):
-        party, ambiguous = None, ambiguous or personal[1]
-    asked = _question_part(question)
-    ahead, rest = _time_ahead(asked)
-    limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
-    rest = question.removesuffix(asked) + rest
+    ahead, limit, strict, rest = _command_time(question)
     clause, rest = _clause_command(rest)
     # An explicit "What penalty must X pay if ...?" already names a result.
     # Do not swap it for the cause when checking that very condition.
@@ -3192,7 +3216,12 @@ def _read_command(
     payment = rest if roles.paid_item else None
     if not (payment or payee or breach):
         payment = _open_payment(rest)
-    if (party or condition) and not (payee or breach or payment) and _asks_directly(rest):
+    if condition and (permission := _open_permission(wording(rest))):
+        if not party and permission["holder"]:
+            ambiguous = ambiguous or permission["holder"]
+        kinds = _MAY
+        verb, topic = _direct_topic(rest, names, permission)
+    elif (party or condition) and not (payee or breach or payment) and _asks_directly(rest):
         verb, topic = _direct_topic(rest, names)
     elif payment:
         verb, topic = "pay", _topic(payment, names, False)
@@ -3322,10 +3351,12 @@ def _open_payment(rest: str) -> str | None:
     return None
 
 
-def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | None, set[str]]:
-    """Keep an explicit act in a yes/no question, including receipt of an item."""
+def _direct_topic(
+    rest: str, names: Mapping[str, str | None], permission: re.Match[str] | None = None
+) -> tuple[str | None, set[str]]:
+    """Keep an explicit act in a direct question, including receipt of an item."""
     verb = None
-    if act := _DIRECT_ACT.match(wording(rest)):
+    if act := permission or _DIRECT_ACT.match(wording(rest)):
         # “Am I required to file?” and “Is Pike permitted to file?” look
         # for the same act. A ban or exemption can also answer them.
         rest = act.string[act.start("act") :]
@@ -3480,7 +3511,11 @@ def _names_pattern(names: Mapping[str, str | None], text: str | None = None) -> 
 
 
 def _question_parties(
-    question: str, names: Mapping[str, str | None], asked_by: str | None
+    question: str,
+    names: Mapping[str, str | None],
+    asked_by: str | None,
+    *,
+    conditional: bool,
 ) -> payment_questions.Roles:
     """Find the payer and recipient before reading the topic and kind of duty."""
     known = _names_pattern(names, question)
@@ -3504,7 +3539,18 @@ def _question_parties(
         active = missed
     elif active:
         lead = question[: active.start()]
-        if _CAN.search(lead) or _NOT_DONE.search(lead) or _BREACH.search(lead):
+        # A right to pay needs the verb for the direct payment check.
+        # Resolve the recipient after reading the action in that case.
+        if (
+            _CAN.search(lead)
+            or _NOT_DONE.search(lead)
+            or _BREACH.search(lead)
+            or (
+                conditional
+                and active["act"].lower() == "pay"
+                and _open_permission(_clause_command(command)[1])
+            )
+        ):
             active = None
     payee, unclear, rest = payment_questions.recipient(
         command, names, payment_names, asked_by, active
@@ -3594,6 +3640,14 @@ def _unused_limit(question: str, query: Query) -> str | None:
         return None
     bare = _BARE_LIMIT.search(question)
     return bare[0] if bare else None
+
+
+def _command_time(question: str) -> tuple[Length | None, Length | None, bool, str]:
+    """Remove a deadline from the actual request, leaving earlier context intact."""
+    asked = _question_part(question)
+    ahead, rest = _time_ahead(asked)
+    limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
+    return ahead, limit, strict, question.removesuffix(asked) + rest
 
 
 def _time_ahead(question: str) -> tuple[Length | None, str]:
