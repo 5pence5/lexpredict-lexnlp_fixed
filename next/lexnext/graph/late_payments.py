@@ -40,6 +40,27 @@ _SPECIFIC: Final = re.compile(
     r"(?!\s+(?:agreement|deposit|account|schedule|notice)\b)",
     re.I,
 )
+_INVOICE: Final = r"invoices?\b(?!\s+(?:numbers?|references?|register|copies|copy|processing)\b)"
+_INVOICED: Final = r"invoiced\s+(?:amounts?|sums?|fees?|charges?)\b"
+_INVOICE_DUE: Final = re.compile(
+    rf"\b(?:{_INVOICED}|(?:pay|settle|discharge|clear|remit)\s+"
+    rf"(?:(?!(?:without|before|and|or|for|unless|per|about|on|copy|copies)\b)[\w-]+\s+){{0,4}}{_INVOICE}"
+    rf"|{_INVOICE}\s+(?:(?:shall|must|will|are|is|be)\s+){{0,3}}(?:paid|settled|payable)\b)",
+    re.I,
+)
+_INVOICE_NAMED: Final = re.compile(rf"\b(?:{_INVOICE}|{_INVOICED})", re.I)
+_ON_RECEIPT: Final = re.compile(
+    r"\b(?:on|upon|after|of|from|following)\s+(?:the\s+)?(?:receipt|date)\s+of\s+"
+    rf"(?:(?:an?|the|each|any|valid|correct|undisputed)\s+){{0,3}}{_INVOICE}",
+    re.I,
+)
+_BILL_NEXT: Final = re.compile(
+    r"\s*,?\s*(?:and\s+(?:(?:[\w'-]+\s+){1,4}(?:shall|must|will)\s+)?"
+    r"(?:invoice|bill)\s+(?:it|(?:that|this)\s+(?:sum|amount|fee|charge))"
+    r"|which\s+(?:[\w'-]+\s+){1,4}(?:shall|must|will)\s+(?:invoice|bill)"
+    r"(?!\s+(?:the|an?|another|its|their)\b))\b",
+    re.I,
+)
 LATE_ITEM: Final = re.compile(
     r"\b(?:late|overdue|past[\s-]due)\s+(?:\w+\s+){0,2}?"
     r"(?:reports?|statements?|notices?|records?|receipts?|certificates?)\b",
@@ -104,19 +125,36 @@ def without_fee_label(said: str) -> str:
     return _FEE_LABEL.sub("    ", said)
 
 
-def debts(said: str, *, action: str | None = None) -> set[str]:
-    """Specific sums in a trigger, or in the payment action of a duty.
+def debts(said: str) -> set[str]:
+    """Prefer the underlying debt, as in a late rent invoice."""
+    names = {m[1].lower() if m[1] else "royalty" for m in _SPECIFIC.finditer(said)}
+    if not names and _INVOICE_NAMED.search(said):
+        names.add("invoice")
+    return names
 
-    "Rent shall be paid" can have only "be paid" as its action. In
-    "pay a deposit equal to the rent", rent is just a measure of the sum.
+
+def owed(text: str, duty: Range, action: str) -> set[str]:
+    """Read a payment's object and how it is billed.
+
+    "Rent shall be paid" can have only "be paid" as its action. In "pay
+    a deposit equal to the rent", rent is just a measure of the sum.
+    The person issuing the bill may have a separate duty in the same
+    sentence, as in "the fee is payable now, and Orla shall invoice it".
     """
-    if action is not None and not _PASSIVE.match(action):
-        said = action
-    return {
-        (m[1] or m[2]).lower()
-        for m in _SPECIFIC.finditer(said)
-        if action is None or not _OTHER_SUM.search(said, max(0, m.start() - 96), m.start())
+    said = text[slice(*duty)]
+    words = said if _PASSIVE.match(action) else action
+    names = {
+        m[1].lower() if m[1] else "royalty"
+        for m in _SPECIFIC.finditer(words)
+        if not _OTHER_SUM.search(words, max(0, m.start() - 96), m.start())
     }
+    if (
+        _INVOICE_DUE.search(words)
+        or _ON_RECEIPT.search(said)
+        or (_SUM.search(words) and _BILL_NEXT.match(text, duty[1], duty[1] + 150))
+    ):
+        names.add("invoice")
+    return names
 
 
 def sum_words(said: str, words: set[str]) -> set[str]:

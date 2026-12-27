@@ -1883,6 +1883,9 @@ class _Builder:
             owed = [d for d in owed if self.payment(d).debts & debts]
         words = late_payments.sum_words(said, words)
         apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
+        qualifier = set()
+        if debts == {"invoice"} and (bill := re.search(r"\binvoices?\b", said, re.I)):
+            qualifier = apart & content(said[: bill.start()])
         any_sum = bool(ANY_SUM.search(said))
         asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
         charge = len(debts) == 1 and bool(
@@ -1902,6 +1905,7 @@ class _Builder:
             plain = (
                 owes
                 and (named or any_sum or (charge and bool(duty.who.parties)))
+                and (not qualifier or bool(qualifier & duty.words))
                 and late
                 and local
             )
@@ -2144,7 +2148,7 @@ class _Builder:
                 back=bool(re.search(r"\b(?:refund|reimburse)", action, re.I)),
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
-                debts=frozenset(late_payments.debts(said, action=action)),
+                debts=frozenset(late_payments.owed(self.text, norm.range, action)),
             )
         return known
 

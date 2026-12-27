@@ -300,6 +300,12 @@ _ANY_SUM: Final = re.compile(
           (?:payments?|amounts?|sums?|balances?|invoices?)""",
     _X,
 )
+_EACH_INVOICE: Final = re.compile(
+    r"\b(?:any|all|each|every)\s+(?P<late>late|overdue|unpaid|past[\s-]due|delinquent)\s+"
+    r"invoices?\b"
+    r"(?=\s*[,.;)]|\s*$|\s+(?:at|under|pursuant\s+to)\b)",
+    re.I,
+)
 _INTEREST: Final = re.compile(
     r"""\b(?:(?:bears?|accrues?|charge[ds]?|claim|collect|recover|demand|pay|paid|payable|incur|subject\s+to|together\s+with|add|plus
           |assess(?:ed)?|entitled\s+to|with|carry|attract)\s+(?:\w+\s+){0,4}?interest
@@ -417,14 +423,17 @@ class Remedy:
     late: bool = False
     within: tuple[Range, ...] = ()
     """The parts of the contract it covers, when that is not all of it."""
+    invoices: bool = False
+    """Whether the clause covers only invoiced sums."""
 
     def covers(
-        self, duty: Range, kind: str, bearers: Iterable[str], said: str, act: str
+        self, duty: Range, kind: str, bearers: Iterable[str], text: str, act: str
     ) -> bool | None:
         """Return whether it follows when a duty at this place is not performed.
 
         ``None`` means that it may, but that it is not clear who has to be in breach.
         """
+        said = text[slice(*duty)]
         if not can_fail(kind, said, act):
             return False
         if duty[0] < self.end and self.start < duty[1]:
@@ -433,6 +442,8 @@ class Remedy:
             return False
         if self.late:
             if late_payments.INTEREST_DUE.search(said) or late_payments.other_act(act):
+                return False
+            if self.invoices and "invoice" not in late_payments.owed(text, duty, act):
                 return False
             if kind != "obligation" or not (
                 PAYS.search(act) or _TO_PAY.search(act) or breach_refs.makes_payment(act)
@@ -592,6 +603,7 @@ def as_data(remedy: Remedy) -> dict[str, object]:
         "everyone": remedy.everyone,
         "late": remedy.late,
         "within": remedy.within,
+        **({"invoices": True} if remedy.invoices else {}),
     }
 
 
@@ -696,10 +708,17 @@ class _Reader:
         late = _LATE.search(payment)
         if not late or not _ANY_SUM.search(payment) or self.terms.deadlines(place):
             return None
-        # A particular debt such as rent belongs to the named-duty readers.
-        # "Any late rent payment" cannot apply to every sum in the contract.
-        if late_payments.debts(payment) or late_payments.LATE_ITEM.search(late[0]):
+        if late_payments.LATE_ITEM.search(late[0]):
             return None
+        # "Any overdue invoice" covers invoiced sums only. A qualified
+        # invoice, such as a repair invoice, needs the named-duty reader.
+        invoices = False
+        if names := late_payments.debts(payment):
+            each = _EACH_INVOICE.search(payment)
+            if names != {"invoice"} or not each or each.start("late") != late.start():
+                return None
+            late = each
+            invoices = True
         trigger = place[0] + late.start(), place[0] + late.end()
         within = self.coverage(place, trigger)
         if within is None:
@@ -713,7 +732,16 @@ class _Reader:
                 return None
         else:
             payer = late_payments.payer(self.text, sentence, trigger, self.parties)
-        return Remedy(*self.trimmed(sentence, trigger), trigger, payer, late=True, within=within)
+        if invoices and len(payer) > 1:
+            return None
+        return Remedy(
+            *self.trimmed(sentence, trigger),
+            trigger,
+            payer,
+            late=True,
+            within=within,
+            invoices=invoices,
+        )
 
     def remedy(self, place: Range, trigger: Range, who: Who, within: tuple[Range, ...]) -> Remedy:
         return Remedy(

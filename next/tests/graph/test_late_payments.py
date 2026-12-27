@@ -448,3 +448,85 @@ def test_a_named_payer_controls_even_with_two_possible_debtors(remedy, holder, k
     if tagged:
         (edge,) = graph.edges("on_breach")
         assert (edge.source, edge.target, edge.attrs["certain"]) == ("b", "claim", True)
+
+
+@pytest.mark.parametrize("tagged", [True, False])
+@pytest.mark.parametrize(
+    ("claim", "condition"),
+    [
+        ("Orla may charge interest on any overdue invoice", None),
+        (
+            "If Pike fails to pay an invoice, Orla may suspend service",
+            "If Pike fails to pay an invoice",
+        ),
+        (
+            "If an invoice is not paid when due, Orla may suspend service",
+            "If an invoice is not paid when due",
+        ),
+    ],
+)
+def test_invoice_defaults_cover_billed_sums_only(claim, condition, tagged):
+    actions = [
+        ("bill", "pay each invoice", ""),
+        ("fees", "pay the support fees", " within 10 days after receipt of the invoice"),
+        ("deposit", "pay a deposit", " on signing"),
+        ("cash", "pay a filing fee without an invoice", ""),
+        ("copy", "pay for printing the invoice register", ""),
+        ("travel", "pay travel charges and file an invoice", ""),
+        ("notice", "notify Orla about the invoice", ""),
+    ]
+    items = [duty(key, f"Pike must {act}{tail}", "Pike", action=act) for key, act, tail in actions]
+    text = ". ".join([*(item[1] for item in items), claim]) + "."
+    if tagged:
+        conditions = [condition] if condition else []
+        items.append(duty("claim", claim, "Orla", kind="right", conditions=conditions))
+    graph = ContractGraph.from_json(build_graph(contract(text, items)).to_json())
+    answers = {key: describe(graph, key).consequences for key, _, _ in actions}
+    assert {key for key, hits in answers.items() if hits} == {"bill", "fees"}
+    if tagged:
+        assert {e.source for e in graph.into("claim", "on_breach")} == {"bill", "fees"}
+    if condition is None:
+        for key in ("bill", "fees"):
+            (answer,) = answers[key]
+            assert answer.stated
+            assert "any overdue invoice" in {quote.text for quote in answer.why}
+
+
+def test_a_qualified_invoice_is_not_a_blanket_charge_on_all_invoices():
+    payment = "Pike must pay each invoice"
+    interest = "Orla may charge interest on any overdue repair invoice"
+    facts = contract(
+        f"{payment}. {interest}.",
+        [
+            duty("payment", payment, "Pike", action="pay each invoice"),
+            duty("interest", interest, "Orla", kind="right"),
+        ],
+    )
+    graph = build_graph(facts)
+    (edge,) = graph.edges("on_breach")
+    assert not edge.attrs["certain"]
+    assert not any(c.stated for c in describe(graph, "payment").consequences)
+
+
+@pytest.mark.parametrize(
+    ("later", "billed"),
+    [
+        (", and Orla shall invoice it each June", True),
+        (", and Orla will bill that amount quarterly", True),
+        (", which Orla must invoice within a month", True),
+        (", and Orla shall invoice the inspection fee separately", False),
+        (", and Orla will not invoice it", False),
+        (". Orla will invoice it", False),
+    ],
+)
+@pytest.mark.parametrize("tagged", [True, False])
+def test_a_separate_billing_duty_needs_a_reference_to_the_payment(later, billed, tagged):
+    charge = "The annual fee is payable in advance"
+    claim = "Orla may charge interest on any overdue invoice"
+    items = [duty("fee", charge, None, action="payable")]
+    if tagged:
+        items.append(duty("claim", claim, "Orla", kind="right"))
+    graph = build_graph(contract(f"{charge}{later}. {claim}.", items))
+    assert bool(describe(graph, "fee").consequences) is billed
+    if tagged:
+        assert bool(list(graph.into("claim", "on_breach"))) is billed

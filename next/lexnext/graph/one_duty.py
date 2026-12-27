@@ -857,7 +857,7 @@ class _Reader:
         """Find the payments that a failure to pay is about."""
         pays = [d for d in self.payments if fits(d)]
         if debts := late_payments.debts(what):
-            pays = [d for d in pays if late_payments.debts(d.said, action=d.act) & debts]
+            pays = [d for d in pays if late_payments.owed(self.text, d.norm.range, d.act) & debts]
             if len(debts) == 1 and named_payer:
                 pays = [d for d in pays if d.who] or pays
         home = self.home(at)
