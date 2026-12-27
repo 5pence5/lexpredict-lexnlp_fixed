@@ -49,7 +49,7 @@ class TriggerReader(TextReader):
     def _trigger(self, i: int, b: int) -> Trigger | None:
         low = self._low(i)
         if low in lx.MODALS:
-            return self._modal(i, b)
+            return None if self.people.modal_in_company(i, b) else self._modal(i, b)
         if low in ("is", "be") and (t := self._task(i, b)):
             return t
         if low in ("is", "are") or (
