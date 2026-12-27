@@ -21,7 +21,7 @@ from lexnext.graph import (
     read_question,
 )
 
-from .helpers import at, clause, norm, party
+from .helpers import at, clause, norm, party, query_before
 
 _QUESTION = "Does the Buyer receive a rebate from the Vendor?"
 _TRIGGER = "If Tor approves the statement"
@@ -150,7 +150,7 @@ def test_older_and_manual_queries_remain_restricted_to_the_named_bearer(terms):
     data = asdict(query)
     del data["receipt"]
     old = Query.__new__(Query)
-    old.__setstate__(query.__getstate__()[:-1])
+    old.__setstate__(query_before(query, "receipt"))
     assert Query(**data) == old == replace(query, receipt=None) == manual
     assert old.receipt is None
     assert not find(terms, old)

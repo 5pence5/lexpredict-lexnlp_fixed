@@ -8,7 +8,7 @@ import pytest
 
 from lexnext.graph import Facts, Query, ask, build_graph, find, read_question
 
-from .helpers import norm, party
+from .helpers import norm, party, query_before
 
 
 def records(*exclude):
@@ -152,7 +152,7 @@ def test_the_new_field_defaults_to_none_in_older_saved_queries():
     assert query.failed_verb is None
     assert "failed_verb" not in repr(query)
     restored = Query.__new__(Query)
-    restored.__setstate__(query.__getstate__()[:-1])
+    restored.__setstate__(query_before(query, "failed_verb"))
     assert restored == query
-    restored.__setstate__(query.__getstate__()[:-2])
+    restored.__setstate__(query_before(query, "condition"))
     assert restored == query

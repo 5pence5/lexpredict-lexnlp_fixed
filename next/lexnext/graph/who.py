@@ -29,11 +29,25 @@ _FIRST_FEW: Final = re.compile(
     re.I,
 )
 _COUNT: Final = {"two": 2, "three": 3, "four": 4}
+_BODY_NAME: Final = re.compile(
+    r"(?P<title>[\w'\u2019 -]{0,80}?\b(?P<body>[a-z]{3,30}))\s+(?:of|for|in)\s+\S", re.I
+)
 _SPEAKERS: Final = re.compile(
     r"^[ \t]*(?:(?:although|though)\s+)?we\s+"
     r"(?:are\s+(?:made\s+up\s+of|composed\s+of|a\s+group\s+of)|consist\s+of)\s+"
     r"(two|three|four)\s+(organi[sz]ations|companies|partners|agencies|institutions)\b",
     re.I | re.M,
+)
+_NAMED_VOICE: Final = re.compile(
+    r"\b(?P<declaration>(?P<subject>we)\s+\(\s*(?:the\s+)?(?P<name>[\w ,.&'\u2019-]{3,120})\))"
+    r"\s+(?:shall|must|will)\s+",
+    re.I,
+)
+_VOICE_START: Final = re.compile(
+    r"(?:\A|(?<=[.!?;\n]))\s*(?:for\s+(?:this|that|these|those)\s+purposes?,\s+)?\Z", re.I
+)
+_COMPETING_VOICE: Final = re.compile(
+    r"""\bwe\s+\(|["'\u2018“](?:we|our|us)["'\u2019”]|\bwe\s+(?:means|refers\s+to)\b""", re.I
 )
 _INTRODUCTION: Final = re.compile(
     r"\b(?:agreement|contract)\s+(?:is\s+)?(?:made\s+|entered\s+into\s+)?"
@@ -69,8 +83,18 @@ _IMPERSONAL: Final = re.compile(
 )
 _OF_THEM: Final = re.compile(r"\b(?:each|either|neither|both|all|any|none|one)\s+of\s+them\b", re.I)
 # "May be terminated by the Buyer": the party that acts comes after the verb.
+_PARTICIPLE: Final = r"\w+(?:ed|en|de|ld|nt|ought|aid)"
 _DONE_BY: Final = re.compile(
-    r"\bbe\s+(?:\w+\s+){0,3}?\w+(?:ed|en|de|ld|nt|ought|aid)\s+(?:[\w-]+\s+){0,4}?by\s+", re.I
+    rf"\bbe\s+(?:\w+\s+){{0,3}}?{_PARTICIPLE}\s+(?:[\w-]+\s+){{0,4}}?by\s+", re.I
+)
+_RELATIVE_PASSIVE: Final = re.compile(
+    r"\b(?:as|which|that|who)\s+(?:must|shall|will|may|might|can|could|would|should)\s+"
+    r"(?:not\s+)?(?:\w+ly\s+)?be\b",
+    re.I,
+)
+_MODIFIED_NOUN: Final = re.compile(
+    rf"\b(?:as|(?:on|to|in|under|with|for)\s+(?:the|an?|any)\s+[\w-]+)\s+{_PARTICIPLE}\s+by\s+\Z",
+    re.I,
 )
 # The tenant in “the tenant cannot be evicted” is protected by the ban.
 _PROTECTED: Final = re.compile(
@@ -393,6 +417,30 @@ def _list_members(
     return () if text[pos:end].strip() else ids
 
 
+def _repeated_opening(facts: Facts, parties: list[Party]) -> tuple[Range, Range] | None:
+    """Check that the entire opening list is repeated before 'agree as follows'."""
+    text = facts.text
+    a, b = parties[0].start, parties[-1].end
+    if not _INTRODUCTION.search(text, max(0, a - 120), a) or not 0 < b - a < 1000:
+        return None
+    names = {_bare(p.name).casefold(): {p.id} for p in parties}
+    if text[b : b + 1] != "." or _list_members(facts, a, b, names) != tuple(p.id for p in parties):
+        return None
+    labels = re.escape(" ".join(text[a:b].split())).replace(r"\ ", r"\s+")
+    repeat = re.compile(
+        r"^[ \t]*(?:now,?\s+therefore,?\s+)?(?:the\s+)?"
+        rf"(?P<list>{labels})\s+(?:do\s+)?(?:hereby\s+)?agree\s+as\s+follows\b",
+        re.I | re.M,
+    ).search(text, b, b + 5000)
+    return ((a, b), repeat.span("list")) if repeat else None
+
+
+def _first_attachment(facts: Facts) -> int:
+    return min(
+        (c.start for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)), default=len(facts.text)
+    )
+
+
 def _attachment_limits(facts: Facts) -> dict[int, int]:
     """Stop at a new attachment even if a parent clause includes it."""
     attachments = [(c.start, c.end) for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)]
@@ -588,7 +636,7 @@ def _addressee(
         _bare(t.term).casefold() in pronouns for t in facts.terms
     ):
         return None
-    end = min((c.start for c in facts.clauses if _ATTACHMENT.fullmatch(c.label)), default=len(text))
+    end = _first_attachment(facts)
     mentions: dict[int, list[tuple[int, Party]]] = {}
     for party in facts.parties:
         for a, b in party.mentions:
@@ -1223,6 +1271,15 @@ class Parties:
         match = _DONE_BY.search(self._text, *where)
         if not match:
             return UNKNOWN
+        # A party can approve the currency or the form without having to
+        # issue the document. Keep the agent of that modifier out of the duty.
+        relatives = _RELATIVE_PASSIVE.finditer(
+            self._text, max(where[0], match.start() - 64), match.end()
+        )
+        if any(m.end() > match.start() for m in relatives) or _MODIFIED_NOUN.search(
+            self._text, *match.span()
+        ):
+            return UNKNOWN
         start = match.end()
         who = self.subject((start, min(where[1], start + 100)))
         lead = re.compile(r"(?:the\s+|either\s+|both\s+|each\s+|any\s+)?", re.I).match(
@@ -1230,13 +1287,23 @@ class Parties:
         )
         named = self.named_in(start, where[1])
         direct = lead is not None and bool(named) and named[0][0] <= lead.end()
-        if (
-            direct
-            or who.rule == "collective"
-            or (who.generic and _ALL.match(self._text, start, where[1]))
+        if who.generic and (every := _ALL.match(self._text, start, where[1])):
+            end = every.end()
+        elif (
+            who.rule == "collective"
+            and self._group
+            and (group := self._group.match(self._text, start, where[1]))
         ):
-            return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
-        return UNKNOWN
+            end = group.end()
+        elif direct and who.parties:
+            actors = named[: len(who.parties)]
+            if tuple(p for _, _, p in actors) != who.parties:
+                return UNKNOWN
+            end = actors[-1][1]
+        else:
+            return UNKNOWN
+        rule = who.rule if who.generic else "done_by"
+        return Who(who.parties, rule, 0.85, who.role, evidence=((match.start(), end),))
 
     def _confirmed_name(self, name: str, where: Range) -> str | None:
         """Require one complete party name and one matching mention."""
@@ -1244,6 +1311,119 @@ class Parties:
         if key in _GENERIC or not (party := self._names.get(key)):
             return None
         return party if [ids for _, _, ids in self._inside(*where)] == [(party,)] else None
+
+    def counted_subjects(self, facts: Facts) -> dict[str, Who]:
+        """Resolve 'the two Councils' when both lists name the same two Councils."""
+        parties = sorted(self._contracting, key=lambda p: p.start)
+        if len(parties) < 2 or not (first := _BODY_NAME.match(_bare(parties[0].name).casefold())):
+            return {}
+        members: list[Party] = []
+        for party in parties:
+            name = _BODY_NAME.match(_bare(party.name).casefold())
+            if not name or name["body"] != first["body"]:
+                continue
+            if name["title"] != first["title"] or self.lookup(party.name) != party.id:
+                return {}
+            members.append(party)
+        count = next((word for word, size in _COUNT.items() if size == len(members)), None)
+        if not count or members != parties[: len(members)]:
+            return {}
+        if any(p.id not in self._signers.members for p in members):
+            return {}
+        body = first["body"]
+        plural = body[:-1] + "ies" if re.search(r"[^aeiou]y$", body) else body + "s"
+        label = f"{count} {plural}"
+        if any(_bare(t.term).casefold() in (label, plural) for t in facts.terms):
+            return {}
+        declarations = _repeated_opening(facts, members)
+        if not declarations:
+            return {}
+        end = _first_attachment(facts)
+        references = {f"the {label}", f"each of the {label}", f"and each of the {label}"}
+        out: dict[str, Who] = {}
+        for norm in facts.norms:
+            if not norm.bearer or not declarations[1][1] <= norm.bearer[0] < norm.bearer[1] <= end:
+                continue
+            a, b = norm.bearer
+            words = " ".join(facts.text[a:b].split()).casefold()
+            if (
+                words in references
+                and _direct_statement(facts.text, a)
+                and not _SUBSET.search(facts.text, max(0, a - 48), a)
+                and facts.text[b : b + 1] not in ("'", "\u2019")
+                and not _COMPOUND.match(facts.text, b)
+            ):
+                evidence = (norm.bearer, *declarations)
+                out[norm.id] = Who(tuple(p.id for p in members), "counted", 0.85, evidence=evidence)
+        return out
+
+    def named_voice(self, facts: Facts) -> dict[str, Who]:
+        """Limit 'we (the Full Name) will' to direct instructions in the same clause."""
+        text = self._text
+        mark = _NAMED_VOICE.search(text)
+        if not mark or self._speakers or not _direct_statement(text, mark.start()):
+            return {}
+        pronouns = {"we", "us", "our", "ours"}
+        if (
+            pronouns.intersection(self._names)
+            or any(
+                _bare(t.term).casefold() in pronouns and t.range != mark.span("subject")
+                for t in facts.terms
+            )
+            or any(
+                _bare(alias).casefold() in pronouns for p in facts.parties for alias in p.aliases
+            )
+            or not _VOICE_START.search(text, max(0, mark.start() - 80), mark.start())
+            or _COMPETING_VOICE.search(text, 0, mark.start())
+            or _COMPETING_VOICE.search(text, mark.end())
+        ):
+            return {}
+        name = mark["name"]
+        actor = self._confirmed_name(name, mark.span("name"))
+        if not actor or actor not in self._signers.members or len(name.split()) < 2:
+            return {}
+        party = next(p for p in self._contracting if p.id == actor)
+        if (
+            party.end > mark.start()
+            or _bare(party.name).casefold() != _bare(name).casefold()
+            or mark.span("name") not in party.mentions
+            or any(
+                _bare(text[a:b]).casefold() in pronouns
+                for other in facts.parties
+                if other.id != actor
+                for a, b in other.mentions
+            )
+        ):
+            return {}
+        # Without a containing clause only the declaration itself is local.
+        end = min(
+            (c.end for c in facts.clauses if c.start <= mark.start() < mark.end() <= c.end),
+            default=mark.end(),
+        )
+        end = min((c.start for c in facts.clauses if mark.end() <= c.start < end), default=end)
+        out: dict[str, Who] = {}
+        for norm in facts.norms:
+            if not norm.action or norm.kind not in ("obligation", "prohibition"):
+                continue
+            if _PASSIVE_OPEN.match(text, *norm.action):
+                continue
+            evidence: tuple[Range, ...] = (mark.span("declaration"),)
+            if norm.action[0] != mark.end():
+                if not norm.bearer or not mark.end() <= norm.bearer[0] < norm.action[0] < end:
+                    continue
+                a, b = norm.bearer
+                if (
+                    text[a:b].casefold() != "we"
+                    or not _direct_statement(text, a)
+                    or not _VOICE_START.search(text, max(0, a - 80), a)
+                    or not re.fullmatch(
+                        r"\s+(?:shall|must|will)\s+", text[b : norm.action[0]], re.I
+                    )
+                ):
+                    continue
+                evidence = (norm.bearer, *evidence)
+            out[norm.id] = Who((actor,), "named_voice", 0.9, evidence=evidence)
+        return out
 
     def command_list(
         self, parent: Clause, items: list[tuple[Clause, list[Norm]]]
@@ -1322,7 +1502,7 @@ class Parties:
             return _AMBIGUOUS  # The introductory "it" cannot refer to the previous actor.
         return Who((party,), "responsibility", 0.9, evidence=(match.span(group),))
 
-    def bearer(self, norm: Norm, before: Sequence[Range | Who], listed: Who = UNKNOWN) -> Who:
+    def bearer(self, norm: Norm, before: Sequence[Range | Who], local: Who = UNKNOWN) -> Who:
         """Prefer the doer of a forbidden act over the person protected from it."""
         if norm.kind == "prohibition" and norm.bearer:
             tail = norm.bearer[1], (norm.action or norm.range)[1]
@@ -1330,8 +1510,8 @@ class Parties:
             if protected and (not norm.action or norm.action[0] <= protected.start("act")):
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
-        if who is UNKNOWN and listed.parties:
-            return listed
+        if who is UNKNOWN and local.parties:
+            return local
         if who.rule in ("unknown", "pronoun"):
             if not norm.bearer and (subject := self._active_subject(norm)).parties:
                 return subject

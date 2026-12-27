@@ -261,3 +261,58 @@ def test_remedy_scan_keeps_the_same_scope_and_payment_flags(opening, any_breach,
     assert general is any_breach
     assert unpaid is late
     assert place.text == text
+
+
+def test_ascii_letters_and_word_boundaries_keep_their_original_meaning():
+    from lexnext.graph.words import content, stem
+
+    for code in range(128):
+        middle = chr(code)
+        joined = "BrIdGe" + middle + "WoRkS"
+        expected = {stem("bridge"), stem("works")}
+        if middle.isalpha():
+            expected = {stem(joined)}
+        elif middle == "-":
+            expected.add(stem(joined))
+        assert content(joined) == expected, repr(middle)
+
+
+@pytest.mark.parametrize(
+    ("words", "late"),
+    [
+        ("a fee is in arrears", True),
+        ("the rent remains outstanding", True),
+        ("charges are past-due", True),
+        ("the debt is not settled", True),
+        ("the price remains UNPA\u0130D", True),
+        ("the invoice is late", True),
+        ("they fail to make the payment", True),
+        ("the instruction is late", False),
+        ("the debt is settled", False),
+        ("the fee is due", False),
+    ],
+)
+def test_the_unpaid_filter_does_not_need_the_word_pay(words, late):
+    text = f"If {words}, the owner may terminate the lease."
+    ((place, _, _, unpaid),) = Look(ContractGraph({"d": text})).remedies()
+    assert unpaid is late
+    assert place.text == text
+
+
+@pytest.mark.parametrize(
+    ("words", "payment"),
+    [
+        ("The invoice must be PA\u0130D.", True),
+        ("PAY A V\u0131SIT", False),
+        ("The Bank issues the annual payment to Apex.", True),
+        ("\u017fEND THE PAYMENT TO HER.", True),
+        ("\u017fEND THE PAYMENT INSTRUCTIONS.", False),
+        ("The bill is approved.", False),
+        ("PAYMENT SHALL BE MADE.", True),
+        ("The buyer shall pay attention.", False),
+    ],
+)
+def test_payment_checks_distinguish_actions_from_instructions(words, payment):
+    from lexnext.graph.payment_questions import pays
+
+    assert pays(words) is payment
