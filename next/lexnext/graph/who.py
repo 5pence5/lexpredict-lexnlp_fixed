@@ -80,8 +80,18 @@ _IMPERSONAL: Final = re.compile(
 )
 _OF_THEM: Final = re.compile(r"\b(?:each|either|neither|both|all|any|none|one)\s+of\s+them\b", re.I)
 # "May be terminated by the Buyer": the party that acts comes after the verb.
+_PARTICIPLE: Final = r"\w+(?:ed|en|de|ld|nt|ought|aid)"
 _DONE_BY: Final = re.compile(
-    r"\bbe\s+(?:\w+\s+){0,3}?\w+(?:ed|en|de|ld|nt|ought|aid)\s+(?:[\w-]+\s+){0,4}?by\s+", re.I
+    rf"\bbe\s+(?:\w+\s+){{0,3}}?{_PARTICIPLE}\s+(?:[\w-]+\s+){{0,4}}?by\s+", re.I
+)
+_RELATIVE_PASSIVE: Final = re.compile(
+    r"\b(?:as|which|that|who)\s+(?:must|shall|will|may|might|can|could|would|should)\s+"
+    r"(?:not\s+)?(?:\w+ly\s+)?be\b",
+    re.I,
+)
+_MODIFIED_NOUN: Final = re.compile(
+    rf"\b(?:as|(?:on|to|in|under|with|for)\s+(?:the|an?|any)\s+[\w-]+)\s+{_PARTICIPLE}\s+by\s+\Z",
+    re.I,
 )
 # The tenant in “the tenant cannot be evicted” is protected by the ban.
 _PROTECTED: Final = re.compile(
@@ -1234,6 +1244,15 @@ class Parties:
         match = _DONE_BY.search(self._text, *where)
         if not match:
             return UNKNOWN
+        # A party can approve the currency or the form without having to
+        # issue the document. Keep the agent of that modifier out of the duty.
+        relatives = _RELATIVE_PASSIVE.finditer(
+            self._text, max(where[0], match.start() - 64), match.end()
+        )
+        if any(m.end() > match.start() for m in relatives) or _MODIFIED_NOUN.search(
+            self._text, *match.span()
+        ):
+            return UNKNOWN
         start = match.end()
         who = self.subject((start, min(where[1], start + 100)))
         lead = re.compile(r"(?:the\s+|either\s+|both\s+|each\s+|any\s+)?", re.I).match(
@@ -1241,13 +1260,23 @@ class Parties:
         )
         named = self.named_in(start, where[1])
         direct = lead is not None and bool(named) and named[0][0] <= lead.end()
-        if (
-            direct
-            or who.rule == "collective"
-            or (who.generic and _ALL.match(self._text, start, where[1]))
+        if who.generic and (every := _ALL.match(self._text, start, where[1])):
+            end = every.end()
+        elif (
+            who.rule == "collective"
+            and self._group
+            and (group := self._group.match(self._text, start, where[1]))
         ):
-            return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
-        return UNKNOWN
+            end = group.end()
+        elif direct and who.parties:
+            actors = named[: len(who.parties)]
+            if tuple(p for _, _, p in actors) != who.parties:
+                return UNKNOWN
+            end = actors[-1][1]
+        else:
+            return UNKNOWN
+        rule = who.rule if who.generic else "done_by"
+        return Who(who.parties, rule, 0.85, who.role, evidence=((match.start(), end),))
 
     def _confirmed_name(self, name: str, where: Range) -> str | None:
         """Require one complete party name and one matching mention."""
