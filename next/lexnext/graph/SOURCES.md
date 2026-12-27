@@ -6,6 +6,8 @@ The phrases for pricing schedules, payment failures, payer and recipient questio
 
 The wording for questions about failures and remedies was written for this project on 2026-12-27 under the MIT licence. The tests use invented contracts and the development split of the graph questions.
 
+The expressions for one-line instalment schedules and the examples in the local question command were written here on 2026-12-27 under the MIT licence. They use invented agreements.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
