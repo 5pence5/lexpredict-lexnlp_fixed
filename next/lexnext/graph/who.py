@@ -91,6 +91,22 @@ class Who:
 
 UNKNOWN: Final = Who()
 _AMBIGUOUS: Final = Who(rule="ambiguous")
+_NOMINAL_FAULT: Final = re.compile(
+    r"(?:breach(?:es)?|defaults?|failures?|refusals?|violations?|neglect|non-?compliance"
+    r"|non-?payment|late\s+(?:rent|payments?|instal{1,2}ments?)|overdue\s+payments?)\b",
+    re.I,
+)
+_POSSESSIVE: Final = re.compile(
+    r"(?:['\u2019]s|(?<=s)['\u2019])\s+"
+    r"(?:(?:material|substantial|repeated|serious|continued|persistent|wilful|willful|uncured|own)\s+){0,2}$",
+    re.I,
+)
+_GENERIC_OWNER: Final = re.compile(
+    r"\b(?:(?:either|any|each|all|both|breaching|defaulting|the\s+other|a|one|such)\s+"
+    r"part(?:y|ies)|the\s+parties|the\s+other)$",
+    re.I,
+)
+_JOINED_OWNER: Final = re.compile(r"(?:['\u2019]s?)?\s+(and|or)\s+(?:the\s+)?$", re.I)
 _ARTICLE: Final = re.compile(r"the(?:\s+|$)", re.I)
 _ALTERNATIVE: Final = re.compile(r"[,/&]|\b(?:and|or)\b", re.I)
 _OPEN: Final = re.compile(
@@ -407,6 +423,37 @@ class Parties:
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
         return [(s, e, p) for s, e, owners in self._inside(start, end) for p in owners]
+
+    def failure_owner(self, trigger: Range, *, at: int | None = None) -> tuple[Range, Who] | None:
+        """Read "Pike's breach", including a possessive outside a tagged trigger.
+
+        An unidentified owner still blocks guessing another party. In
+        "Pike's agent's breach" the agent is the one in breach.
+        """
+        at = trigger[0] if at is None else at
+        if not _NOMINAL_FAULT.match(self._text, at):
+            return None
+        mark = _POSSESSIVE.search(self._text, max(0, at - 80), at)
+        if not mark:
+            return None
+        end = mark.start()
+        if _GENERIC_OWNER.search(self._text, max(0, end - 40), end):
+            return None
+        names = self._inside(max(0, end - 160), end)
+        if not names or names[-1][1] != end:
+            return trigger, UNKNOWN
+        start, _, owners = names[-1]
+        if not owners:
+            return trigger, _AMBIGUOUS
+        # "Pike or Lark's breach" and "Pike's or Lark's breach".
+        either = False
+        if join := _JOINED_OWNER.search(self._text, max(0, start - 24), start):
+            prior = self._inside(max(0, join.start() - 160), join.start())
+            if prior and prior[-1][1] == join.start() and prior[-1][2]:
+                start = prior[-1][0]
+                owners = tuple(dict.fromkeys((*prior[-1][2], *owners)))
+                either = join[1].lower() == "or"
+        return (min(start, trigger[0]), trigger[1]), Who(owners, "named", 0.9, alternatives=either)
 
     def _inside(self, start: int, end: int) -> list[tuple[int, int, tuple[str, ...]]]:
         """Keep unresolved mentions so the next person named cannot take their place."""

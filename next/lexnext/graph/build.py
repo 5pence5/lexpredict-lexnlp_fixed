@@ -1176,7 +1176,13 @@ class _Builder:
                         general.append((limb, report.breaker, report))
                     continue
                 group = general if cue and not report else named
-                group.append((limb, self.blame(duty, limb), report))
+                failure = FAILURE.search(self.text, *limb)
+                if failure and (owner := self.parties.failure_owner(limb, at=failure.start())):
+                    span, actor = owner
+                    if actor.parties:
+                        group.append((span, actor, report))
+                else:
+                    group.append((limb, self.blame(duty, limb), report))
         # Named failures go first, so that a catch-all does not take their links.
         parts = named + general
         shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
