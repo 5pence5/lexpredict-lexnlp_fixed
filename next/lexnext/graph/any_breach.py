@@ -464,8 +464,9 @@ def _holder(text: str, parties: Parties, sentence: Range, default: Range) -> Who
     if after := _AFTER_DEFAULT.match(text, default[1], sentence[1]):
         if actor := parties.lookup(after["holder"]):
             return Who((actor,), "named", 0.9)
-        if _RELATIVE_ACTOR.fullmatch(after["holder"]):
-            return parties.subject(after.span("holder"))
+        who = parties.subject(after.span("holder"))
+        if who.alternatives or _RELATIVE_ACTOR.fullmatch(after["holder"]):
+            return who
         return UNKNOWN
     return parties.subject((sentence[0], min(default[0], sentence[0] + 200)))
 

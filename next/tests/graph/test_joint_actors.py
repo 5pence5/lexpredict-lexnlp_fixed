@@ -140,14 +140,28 @@ def test_a_party_is_generic_even_if_one_party_uses_the_label_party() -> None:
     assert reader.resolve(at(text, "they"), [at(text, "If a Party objects")]).parties == ("a", "b")
 
 
-def test_a_reciprocal_restriction_applies_to_the_two_named_parties() -> None:
+@pytest.mark.parametrize("bearer", ["Neither Alder nor Birch", "Alder nor Birch"])
+def test_a_reciprocal_restriction_applies_to_the_two_named_parties(bearer: str) -> None:
     text = "Alder, Birch and Cedar agree. Neither Alder nor Birch may bind the other."
     parties = tuple(
         party(text, key, name) for key, name in (("a", "Alder"), ("b", "Birch"), ("c", "Cedar"))
     )
     reader = Parties(Facts(doc="sale", text=text, parties=parties))
-    pair = reader.resolve(at(text, "Neither Alder nor Birch"))
+    pair = reader.resolve(at(text, bearer))
     assert reader.resolve(at(text, "the other"), [pair]).parties == ("a", "b")
+
+
+def test_an_unrelated_choice_does_not_turn_joint_parties_into_alternatives() -> None:
+    text = (
+        "Alder, Birch and Cedar agree. Alder and Birch may either charge a fee or "
+        "recover damages if the other party breaches this Agreement."
+    )
+    parties = tuple(
+        party(text, key, name) for key, name in (("a", "Alder"), ("b", "Birch"), ("c", "Cedar"))
+    )
+    reader = Parties(Facts(doc="sale", text=text, parties=parties))
+    holder = reader.subject(at(text, "Alder and Birch may either charge a fee or recover damages"))
+    assert reader.other_than([holder], singular=True).parties == ("c",)
 
 
 def test_an_impersonal_it_does_not_inherit_a_previous_actor() -> None:

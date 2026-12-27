@@ -1674,10 +1674,12 @@ class _Builder:
             and bool(ACTS_ON_BREACH.search(act))
         )
         extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
+        # A reciprocal right for a named pair does not cover an unknown outsider.
+        unnamed = len(at_fault.parties) > 1 and not at_fault.alternatives
         for duty in targets:
             if self.states_fact(duty):
                 continue
-            if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
+            if duty.who.parties or (unnamed and self.can_be_broken(duty)):
                 self.breach(
                     duty,
                     remedy,

@@ -37,7 +37,8 @@ _JOINT: Final = re.compile(
     r"""["“'\u2018]\s*(?:the\s+)?([^"“”'\u2019]{1,80})["”'\u2019]""",
     re.I,
 )
-_ALTERNATIVES: Final = re.compile(r"\b(?:either|neither)\b[^.;]{1,180}\b(?:or|nor)\b", re.I)
+_EITHER: Final = re.compile(r"\b(either|neither)\s+(?:the\s+)?$", re.I)
+_OR: Final = re.compile(r"\s*,?\s*(or|nor)\s+(?:the\s+)?", re.I)
 _SUBSET: Final = re.compile(
     r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+|some|several"
     r"|majority|minority|more|fewer|subset)\s+of\s+(?:the\s+)?$",
@@ -445,6 +446,19 @@ class Parties:
             return True
         return self._text[position : min(position + 2, end)] in {"'s", "\u2019s", "' ", "\u2019 "}
 
+    def _alternatives(self, mentions: Sequence[tuple[int, int, tuple[str, ...]]]) -> bool:
+        """Read 'either A or B' even when the bearer span starts at A."""
+        if len(mentions) != 2:
+            return False
+        (start, end, left), (second, _, right) = mentions
+        if len(left) != 1 or len(right) != 1 or left == right:
+            return False
+        pair = _EITHER.search(self._text, max(0, start - 40), start)
+        join = _OR.fullmatch(self._text, end, second)
+        if not pair or not join:
+            return False
+        return (pair[1].lower(), join[1].lower()) in {("either", "or"), ("neither", "nor")}
+
     def resolve(self, where: Range | None, before: Sequence[Range | Who] = ()) -> Who:
         """Who a bearer means.
 
@@ -467,7 +481,7 @@ class Parties:
         mentions = self._inside(*where)
         named = tuple(dict.fromkeys(p for _, _, owners in mentions for p in owners))
         if named:
-            pair = len(named) == 2 and bool(_ALTERNATIVES.search(text))
+            pair = self._alternatives(mentions)
             return Who(named, "named", 0.98, alternatives=pair)
         if mentions:
             return _AMBIGUOUS
@@ -510,7 +524,7 @@ class Parties:
                 between = self._text[first[1] : named[1][0]]
                 if re.fullmatch(r"\s*(?:,|and|or|nor|and/or)?\s*(?:the\s+)?", between, re.I):
                     parties = tuple(dict.fromkeys((*parties, *named[1][2])))
-            pair = len(parties) == 2 and bool(_ALTERNATIVES.search(text))
+            pair = len(parties) == 2 and self._alternatives(named[:2])
             who = Who(parties, "named", 0.9, alternatives=pair) if parties else _AMBIGUOUS
             hits.append((offset, who))
             # "A Party" is still generic even if someone uses the label
@@ -570,6 +584,9 @@ class Parties:
             who = place if isinstance(place, Who) else self.subject(place)
             if who is _AMBIGUOUS:
                 return _AMBIGUOUS
+            if who.alternatives and len(who.parties) < len(self.ids):
+                # The two sides can trade places. A third party cannot.
+                return Who(who.parties, "the_other", 0.7, alternatives=True)
             if who.generic or who.alternatives:
                 return Who(who.parties, "every_party", 0.7)
             if who.parties:
