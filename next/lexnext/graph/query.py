@@ -1052,7 +1052,8 @@ def _with_named(graph: ContractGraph, duty: Node, remedies: list[Consequence]) -
     """Add the clauses that tell of a failure of this very duty.
 
     Contracts hold many sums, and words such as "if payment is not made" rarely say which one,
-    so a clause about money unpaid is only offered to check.
+    so a clause about money unpaid is only offered to check. A condition such as
+    nonreceipt of a notice also leaves open whether a duty was actually broken.
     """
     out = list(remedies)
     doc = duty.spans[0].doc
@@ -1062,7 +1063,7 @@ def _with_named(graph: ContractGraph, duty: Node, remedies: list[Consequence]) -
             continue
         span, trigger = Span(doc, *data["place"]), Span(doc, *data["trigger"])
         same = _same_remedy(out, span, trigger)
-        rule = MAYBE_NAMES_DUTY if data["how"] == "unpaid" else NAMES_DUTY
+        rule = MAYBE_NAMES_DUTY if data["how"] in {"unpaid", "event"} else NAMES_DUTY
         for i in same:
             if rule == NAMES_DUTY and not out[i].stated:
                 out[i] = replace(out[i], rule=rule, certain=True)
