@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
-from typing import Final
+from typing import Final, NamedTuple
 
+from .failure_questions import omission
 from .model import ContractGraph, Node
 from .topics import FORMS, subject
 from .words import NO_FAILURE, stem
@@ -87,7 +88,7 @@ _SHIPMENT: Final = frozenset(subject("goods shipment delivery"))
 _VERIFY: Final = ("Check that the item inspected after delivery is the shipment in question.",)
 
 
-def rephrase(text: str, names: Mapping[str, str | None]) -> str | None:
+def rephrase(text: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
     """Read the omission in 'lose the right to reject by not checking the goods'."""
     if not re.search(r"\b(?:inspect|check|examin)", text, re.I):
         return None
@@ -101,51 +102,47 @@ def rephrase(text: str, names: Mapping[str, str | None]) -> str | None:
             actor, item = missed["actor"], "pre-shipment" if missed["stage"] else ""
         elif late := _LATE.fullmatch(event[1]) or _CHANCE.fullmatch(event[1]):
             actor, item = late["actor"], late["item"]
-        elif omission := _NOT.fullmatch(event[1]):
-            actor, item = "someone", omission["item"]
+        elif missing := _NOT.fullmatch(event[1]):
+            actor, item = "someone", missing["item"]
         else:
             return None
     else:
         return None
-    name = actor.lower().removeprefix("the ")
-    if name not in names and name not in {"i", "we", "it", "they", "someone", "you"}:
-        return None
-    fail = "fail" if name in {"i", "we", "they", "you"} else "fails"
-    return f"What happens if {actor} {fail} to inspect {item}".rstrip() + "?"
+    return omission(actor, f"inspect {item}", names)
 
 
-def requested(verb: str | None, topic: frozenset[str]) -> bool:
+def requested(verb: str, topic: frozenset[str]) -> Request | None:
     """Restrict the check to an explicit inspection act retained in the query."""
-    return bool(verb and verb in _INSPECT and stem(verb) in topic)
+    return Request(topic) if verb in _INSPECT and stem(verb) in topic else None
 
 
-def states(
-    graph: ContractGraph, duty: Node, failures: Iterable[str], topic: frozenset[str]
-) -> bool:
-    """Require an unlinked remedy to state the inspection failure itself."""
-    for trigger in failures:
-        if NO_FAILURE.search(trigger):
-            continue
-        missed = _MISSED.fullmatch(trigger.strip(" .,;"))
-        if missed and not re.search(r"\b(?:not|never|without)\b|n['\u2019]t\b", trigger, re.I):
-            extra = topic - {"inspect", "check", "examin"}
-            if not extra or (missed["stage"] and extra == {"pre-ship", "pre", "ship"}):
-                return True
-        for missing in _UNDONE.finditer(trigger):
-            if act := _ACT.match(trigger, missing.end()):
-                score, notes = _object(graph, duty, act, trigger, topic)
-                if score and not notes:
+class Request(NamedTuple):
+    """An inspection with the item and any specified stage of delivery."""
+
+    topic: frozenset[str]
+
+    def stated(self, graph: ContractGraph, duty: Node, failures: Iterable[str]) -> bool:
+        """Require an unlinked remedy to state the inspection failure itself."""
+        for trigger in failures:
+            if NO_FAILURE.search(trigger):
+                continue
+            missed = _MISSED.fullmatch(trigger.strip(" .,;"))
+            if missed and not re.search(r"\b(?:not|never|without)\b|n['\u2019]t\b", trigger, re.I):
+                extra = self.topic - {"inspect", "check", "examin"}
+                if not extra or (missed["stage"] and extra == {"pre-ship", "pre", "ship"}):
                     return True
-    return False
+            for missing in _UNDONE.finditer(trigger):
+                if act := _ACT.match(trigger, missing.end()):
+                    score, notes = _object(graph, duty, act, trigger, self.topic)
+                    if score and not notes:
+                        return True
+        return False
 
-
-def fit(
-    graph: ContractGraph, duty: Node, action: str, topic: frozenset[str]
-) -> tuple[float, tuple[str, ...]]:
-    """Check the object of the commanded inspection, without its heading or condition."""
-    if duty.attrs["kind"] != "obligation" or not (act := _ACT.match(action)):
-        return 0.0, ()
-    return _object(graph, duty, act, graph.quote(duty.spans[0]), topic)
+    def fit(self, graph: ContractGraph, duty: Node, action: str) -> tuple[float, tuple[str, ...]]:
+        """Check the object of the commanded inspection, without its heading or condition."""
+        if duty.attrs["kind"] != "obligation" or not (act := _ACT.match(action)):
+            return 0.0, ()
+        return _object(graph, duty, act, graph.quote(duty.spans[0]), self.topic)
 
 
 def _object(

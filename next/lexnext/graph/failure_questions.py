@@ -117,6 +117,15 @@ def missed_act(text: str) -> str | None:
     return match[1].lower()
 
 
+def omission(actor: str, action: str, names: Mapping[str, str | None]) -> tuple[str, str] | None:
+    """Rephrase a missed act only for a recognised name or an ordinary pronoun."""
+    name = actor.lower().removeprefix("the ")
+    if name not in names and name not in {"i", "we", "it", "they", "someone", "you"}:
+        return None
+    fail = "fail" if name in {"i", "we", "they", "you"} else "fails"
+    return f"What happens if {actor} {fail} to {action.strip()}?", action.partition(" ")[0]
+
+
 def condition_words(text: str) -> str:
     """Compare negative conditions such as “remains uncured” and “is not cured”."""
     return _UNCURED.sub("not cured", _OMISSION.sub("fails to ", text, count=1))
