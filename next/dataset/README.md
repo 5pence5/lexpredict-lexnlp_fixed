@@ -116,6 +116,8 @@ Use UTF-8 for the question list and a separate HTML file for each batch. Both co
 
 Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after exporting any work you want to keep. If the browser blocks storage, export before closing the page.
 
+Newly generated pages keep a separate draft for each edition. To recover earlier work, reopen the original HTML page in the same browser and location. If the current edition has no saved draft, a whole-contract page can read a matching draft from an older version of the tool. For drafts without an edition identifier it checks individual answers and requires a fresh read-through confirmation. Saving or starting over on the new page leaves the older tool's copy untouched.
+
 Open the page on its own to download your answers. If it is embedded in another site, use **Copy answers** or **Copy my answers**. If automatic copying is blocked, copy the selected text yourself. Save it as plain UTF-8 text with the displayed JSON filename. Keep it on your device to resume later or put it in `reviews/` for `finish`.
 
 Use one tab for each review. If another tab has changed the saved answers, the next save in this tab stops with a warning. Export both copies before closing either tab. Keep the copies separate until the reviewer has resolved any differences.
