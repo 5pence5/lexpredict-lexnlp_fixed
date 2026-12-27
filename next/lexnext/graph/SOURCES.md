@@ -74,6 +74,8 @@ The expressions for payment recipients in `payment_events.py` were written here 
 
 The expressions distinguishing a direct payment from a report, a promise or a late payment in `payment_events.py`, `query.py` and `failure_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented financing agreements with multiple creditors.
 
+The questions about a substitute payer and expressions for an outstanding debt in `payment_guarantees.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented financial arrangements and the development split of the linked contracts.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
