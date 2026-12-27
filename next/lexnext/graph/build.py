@@ -1335,6 +1335,30 @@ class _Builder:
         self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
         return True
 
+    def link_filing_decision(self, remedy: _Duty) -> Range | None:
+        """Check the sender, recipient and named filing before linking a refusal."""
+        actors = remedy.who.parties
+        holder = actors[0] if len(actors) == 1 and remedy.who.rule == "named" else ""
+        case = submissions.decision(self.text, remedy.norm, holder, self.parties)
+        if not case:
+            return None
+        self.specific_triggers.append(case.fault)
+        if case.sender:
+            sender = Who((case.sender,), "named", 0.9)
+            matches = [
+                d
+                for d in self.able_to_fail(remedy, case.fault, sender)
+                if d.who.parties == sender.parties
+                and d.who.rule == "named"
+                and case.requires(self.text, d.norm, holder, self.parties)
+            ]
+            if len(matches) == 1:
+                duty = matches[0]
+                self.breach(
+                    duty, remedy, "duty", "filing_refusal", case.fault, 0.9, duty.norm.range
+                )
+        return case.fault
+
     def link_invoice_rejection(self, remedy: _Duty) -> bool:
         """Keep a refusal tied to the specified sender, invoice form and supporting document."""
         case = submissions.rejection(self.text, remedy.norm)
@@ -1416,6 +1440,9 @@ class _Builder:
                 or self.link_late_filing(duty)
             ):
                 continue
+            filing = self.link_filing_decision(duty)
+            if filing and len(duty.norm.conditions) == 1:
+                continue
             if (
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
@@ -1435,7 +1462,9 @@ class _Builder:
             if places:
                 shared = (sentence, places)
             for limb, at_fault, missed in self.failure_parts(duty, places):
-                if claimed.get(duty.norm.id) == limb:
+                if claimed.get(duty.norm.id) == limb or (
+                    filing and filing[0] <= limb[0] < filing[1]
+                ):
                     continue
                 before = len(self.g.into(duty.norm.id, "on_breach"))
                 self.link_failure(index, duty, limb, at_fault, weights, missed_report=missed)
