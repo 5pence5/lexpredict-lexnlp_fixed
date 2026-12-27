@@ -41,7 +41,7 @@ Run `python -m next.dataset check-draft next/dataset/passes/*.final.json` to che
 
 Use `python -m next.dataset check-draft --impact /path/to/<id>.candidate.json` to compare a proposed draft with the current labels without copying anything into `passes/`. It lists changed fields by record id, new or removed records and changes to linked claims. It also flags approvals that would no longer match and disputes that would lose their record. Keep ids stable for a meaningful comparison. The command never writes files, applies a correction or counts as a review.
 
-If a quote starts in a different unit, the checker lists up to four exact starts to inspect, looking at the neighbouring units first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
+If a quote starts in a different unit, the checker lists up to four exact starts to inspect, nearest to the given unit first. For example, `8#2|` means the second occurrence in unit 8. Check the surrounding words with `python -m next.dataset show <id>` before changing a reference. Repeated words can appear in many clauses. The checker never moves a label for you.
 
 Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
 

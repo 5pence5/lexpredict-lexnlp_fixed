@@ -16,7 +16,7 @@ other. Nothing else does.
 from __future__ import annotations
 
 import re
-from bisect import bisect_left, bisect_right
+from bisect import bisect_left
 
 SAME = str.maketrans({
     "\u2018": "'", "\u2019": "'", "\u201b": "'", "\u00b4": "'", "`": "'",
@@ -73,7 +73,6 @@ class Quotes:
     def __init__(self, text: str) -> None:
         self.text = text
         self.units = units(text)
-        self._starts = [start for start, _ in self.units]
         self._folded, self._origin = fold(text)
 
     def _span(self, first: int, last: int) -> tuple[int, int]:
@@ -135,39 +134,36 @@ class Quotes:
             at = self._folded.find(head, at + 1, limit)
         return starts
 
-    def _locations(self, head: str, tail: str, number: int) -> str:
-        """Suggest exact starts to inspect. Never relocate a label automatically."""
+    def _closest(self, head: str, tail: str, number: int) -> list[tuple[int, int, int]]:
+        """The nearest exact starts as (unit, occurrence, folded position)."""
         if not head:
-            return ""
+            return []
         end = len(self._folded)
         if tail:
             end = self._folded.rfind(tail)
             while end >= 0 and not self._whole(end, end + len(tail)):
                 end = self._folded.rfind(tail, 0, end + len(tail) - 1)
             if end < 0:
-                return ""
-        # Check the units on either side of a misnumbered reference
-        # before offering the first few matches in a long contract.
-        choices = {
-            (unit, i)
-            for unit in (number - 1, number + 1)
-            if 1 <= unit <= len(self.units)
-            for i, start in enumerate(self._in_unit(head, unit)[:5], 1)
-            if start + len(head) <= end
-        }
-        previous = occurrence = 0
-        at = self._folded.find(head, 0, end)
-        while at >= 0:
-            if self._whole(at, at + len(head)):
-                unit = bisect_right(self._starts, self._origin[at])
-                occurrence = occurrence + 1 if unit == previous else 1
-                previous = unit
-                choices.add((unit, occurrence))
-                if len(choices) > 4:
+                return []
+        if self._folded.find(head, 0, end) < 0:
+            return []
+        choices = []
+        # Search outwards before limiting the list. Otherwise the first few
+        # copies of a common phrase crowd out nearby ones late in a contract.
+        nearest = min(max(number, 1), len(self.units))
+        for unit in sorted(range(1, len(self.units) + 1), key=lambda n: abs(n - nearest)):
+            for i, start in enumerate(self._in_unit(head, unit), 1):
+                if start + len(head) > end:
                     break
-            at = self._folded.find(head, at + 1, end)
-        ordered = sorted(choices, key=lambda item: (abs(item[0] - number), *item))
-        places = [f"{unit}#{nth}|" for unit, nth in ordered[:4]]
+                choices.append((unit, i, start))
+                if len(choices) > 4:
+                    return choices
+        return choices
+
+    def _locations(self, head: str, tail: str, number: int) -> str:
+        """Suggest exact starts to inspect. Never relocate a label automatically."""
+        ordered = self._closest(head, tail, number)
+        places = [f"{unit}#{nth}|" for unit, nth, _ in ordered[:4]]
         if len(ordered) > 4:
             places.append("...")
         return ". Check exact matches at " + ", ".join(places) if places else ""
