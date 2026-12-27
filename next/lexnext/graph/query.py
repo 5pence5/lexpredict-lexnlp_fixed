@@ -46,6 +46,7 @@ from . import (
     service_terms,
     shipment_questions,
     transfer_events,
+    warranty_questions,
 )
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
@@ -88,7 +89,11 @@ from .topics import (
 from .words import FAILURE, ONLY_OWED, STOP, content, find_stem, stem
 
 ALL_KINDS: Final = frozenset({"obligation", "prohibition", "permission", "right", "exemption"})
-_SPECIFIC: Final = disclosure_questions.ACTIONS | {service_terms.COST, custody.KEEP_RELEASE}
+_SPECIFIC: Final = (
+    disclosure_questions.ACTIONS
+    | warranty_questions.ACTIONS
+    | {service_terms.COST, custody.KEEP_RELEASE}
+)
 _MUST: Final = frozenset({"obligation"})
 _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
@@ -661,12 +666,25 @@ def _specific_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) 
     if verb == custody.KEEP_RELEASE:
         return _custody_fits(graph, query, scope)
     fits: list[_Fit] = []
-    for key, caution in disclosure_questions.rules(graph, verb, query.topic).items():
+    if verb == warranty_questions.CLAIM:
+        rules = warranty_questions.claims(
+            graph, query.topic, query.party, graph._cached(_party_names)
+        )
+    elif verb in warranty_questions.ACTIONS:
+        rules = warranty_questions.rules(graph, verb, query.topic, query.party)
+    else:
+        rules = disclosure_questions.rules(graph, verb, query.topic)
+    for key, caution in rules.items():
         duty = graph.node(key)
         if (notes := _eligible(graph, duty, query, scope)) is None:
             continue
         bound = {e.target for e in graph.out(key, "bound")}
-        if query.party and bound and query.party not in bound:
+        if (
+            query.party
+            and verb != warranty_questions.CLAIM
+            and query.party not in bound
+            and (bound or verb in warranty_questions.ACTIONS)
+        ):
             continue
         fits.append((1.0, duty, (*notes, *caution), bool(bound)))
     return fits
@@ -3155,12 +3173,10 @@ def _interpret(
             re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
     event_problem = event_problem or marking_questions.problem(plain)
-    if not (condition or cutoff or problem or event_problem) and (
-        service_terms.CUE.search(plain) or custody.CUE.search(plain)
+    if not (cutoff or problem or event_problem) and (
+        item := _item_request(plain, names, asked_by, condition)
     ):
-        clause, rest = _clause_command(plain)
-        if item := service_terms.request(rest) or custody.request(rest):
-            return _item_query(item, names, asked_by, clause), plain
+        return item, plain
     if not (cutoff or problem or event_problem) and (access := access_questions.event(plain)):
         return _scenario(access, names, asked_by), plain
     if not (cutoff or problem or event_problem) and (
@@ -3251,26 +3267,45 @@ def _outgoing(
     )
 
 
+def _item_request(
+    question: str, names: Mapping[str, str | None], asked_by: str | None, condition: str
+) -> Query | None:
+    """Distinguish a reported defect from an unrelated condition on a service or release."""
+    if warranty_questions.CUE.search(question):
+        clause, rest = _clause_command(question)
+        if repair := warranty_questions.request(rest):
+            return _item_query(repair, names, asked_by, clause)
+    if not condition and (service_terms.CUE.search(question) or custody.CUE.search(question)):
+        clause, rest = _clause_command(question)
+        if item := service_terms.request(rest) or custody.request(rest):
+            return _item_query(item, names, asked_by, clause)
+    return None
+
+
 def _item_query(
-    request: service_terms.Request | custody.Request,
+    request: service_terms.Request | custody.Request | warranty_questions.Request,
     names: Mapping[str, str | None],
     asked_by: str | None,
     clause: str | None,
 ) -> Query:
-    """Resolve the intended recipient or customer separately from the actor in a clause."""
+    """Resolve the participant requested for the named item or service."""
     if isinstance(request, custody.Request):
         who, verb = request.recipient, custody.KEEP_RELEASE
+    elif isinstance(request, warranty_questions.Request):
+        who, verb = request.party, request.action
     else:
         who, verb = request.customer, service_terms.COST
-    customer = (who or "").lower().removeprefix("the ")
-    speaker = customer in {"we", "i"}
-    if customer and not speaker and customer not in names:
+    label = (who or "").lower().removeprefix("the ")
+    product = isinstance(request, warranty_questions.Request)
+    speaker = label in {"we", "i"} or (product and label in {"us", "me"})
+    if (speaker and not asked_by and product) or (label and not speaker and label not in names):
         return Query(event_problem="Specify which party the question is about.")
     return Query(
-        party=asked_by if speaker else names.get(customer),
-        ambiguous_party=who if customer in names and not names[customer] else None,
+        party=asked_by if speaker else names.get(label),
+        ambiguous_party=who if label in names and not names[label] else None,
         topic=request.item,
         action_verb=verb,
+        kinds=_MUST if product else ALL_KINDS,
         clause=clause,
     )
 

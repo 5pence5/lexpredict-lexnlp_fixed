@@ -40,6 +40,7 @@ from . import (
     payment_guarantees,
     receipt_questions,
     transfer_events,
+    warranty_questions,
 )
 from .build import _timed_duties, build_graph
 from .facts import Party
@@ -272,6 +273,13 @@ class FactPicker:
         linked: list[tuple[float, int, str]] | None
         if category:
             linked = self._passages({m.duty for m in ask_graph(self._timeline, question).matches})
+        elif warranty_questions.CUE.search(question) and warranty_questions.request(
+            _clause_command(" ".join(question.split()))[1]
+        ):
+            # Also keep a refusal for an unknown beneficiary. Ranking on the
+            # product alone could suggest an indemnity owed in the other direction.
+            answer = ask_graph(self._with_remedies, question)
+            linked = self._passages({m.duty for m in answer.matches})
         else:
             linked = self._linked(question, ask) if self._names and not ask.terms else None
         if linked is not None:
@@ -398,7 +406,7 @@ class FactPicker:
 
     @cached_property
     def _with_remedies(self) -> ContractGraph:
-        """Resolve the direction of an omitted transfer and who can act on it."""
+        """Read direct links from original obligations to the actions that can follow."""
         return build_graph(facts_from_result(self._result))
 
     def _linked(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
