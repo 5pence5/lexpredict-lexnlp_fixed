@@ -509,9 +509,9 @@ class _Builder:
                 for member in self.parties.collective(fact.term).parties:
                     self.link(fact.id, member, "names", "collective", [fact.range])
 
-    def listed_actors(self) -> dict[str, Who]:
-        """Read a shared subject only for complete, non-overlapping sets of leaf clauses."""
-        actors: dict[str, Who] = {}
+    def local_actors(self) -> dict[str, Who]:
+        """Read subjects identified within one clause or a complete list of its children."""
+        actors = self.parties.named_voice(self.f)
         for parent, children in self.children.items():
             if len(children) < 2 or any(self.children.get(key) for key in children):
                 continue
@@ -526,7 +526,7 @@ class _Builder:
         return actors
 
     def bind(self) -> None:
-        listed = self.listed_actors()
+        local = self.local_actors()
         previous: _Duty | None = None
         for duty in self.duties:
             norm = duty.norm
@@ -537,7 +537,7 @@ class _Builder:
                     before.append((sentence[0], norm.bearer[0]))
             if previous and previous.clause == duty.clause:
                 before.append(previous.who)
-            who = self.parties.bearer(norm, before, listed.get(norm.id, UNKNOWN))
+            who = self.parties.bearer(norm, before, local.get(norm.id, UNKNOWN))
             duty.who = who
             for party in who.parties:
                 self.bound(duty, party, who)
