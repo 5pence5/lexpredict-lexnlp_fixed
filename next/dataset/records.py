@@ -290,6 +290,7 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
         if not isinstance(rows, list):
             problems.append(f"{layer} must be a list of records")
             continue
+        fields = sorted(needed | optional)
         for raw in rows:
             name = raw.get("id") if isinstance(raw, dict) else None
             if wrong := _shape(layer, raw, draft=True):
@@ -297,7 +298,7 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
                 continue
             record = {key: value for key, value in raw.items() if value not in (None, [], "")}
             good = True
-            for field in needed | optional:
+            for field in fields:
                 if field in record:
                     record[field] = span(record[field], f"{layer} {name} {field}")
                     good = good and record[field] is not None

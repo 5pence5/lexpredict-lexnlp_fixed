@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: MIT
 """Draft repair suggestions must resolve to actual words without changing any input."""
 
+import io
 import json
 import re
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import pytest
@@ -203,3 +205,50 @@ def test_inspection_is_opt_in_and_never_accepts_or_edits_a_draft(
     assert records.build(draft, source, suggest=True)[0]["norms"] == []
     draft["norms"][0]["action"] = candidate
     assert records.build(draft, source, suggest=True) == records.build(draft, source)
+
+
+def test_multiple_quote_failures_are_listed_in_stable_field_order() -> None:
+    draft = {
+        "norms": [dict(id="n1", type="obligation", trigger="1|must", action="1|send")],
+        "amounts": [dict(id="a1", kind="cap", measure="1|dollars", base="1|price", at="1|fee")],
+    }
+    _, errors = records.build(draft, "Other text.", suggest=True)
+    assert [error.partition(":")[0] for error in errors] == [
+        "amounts a1 at",
+        "amounts a1 base",
+        "amounts a1 measure",
+        "norms n1 action",
+        "norms n1 trigger",
+    ]
+
+
+@pytest.mark.parametrize("errors", ["strict", "replace"])
+def test_ascii_diagnostics_round_trip_json_and_continue_to_the_next_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, errors: str
+) -> None:
+    source = '📄 Buyer shall pay the “café” \\ "😀"\r\nfee.'
+    monkeypatch.setattr(store, "TEXTS", tmp_path)
+    monkeypatch.setattr(store, "LABELS", tmp_path)
+    (tmp_path / "demo.txt").write_text(source, encoding="utf-8", newline="")
+    row = dict(id="n1", type="obligation", action="1|pay")
+    layers, problems = records.build({"norms": [row]}, source)
+    assert not problems
+    store.save(store.prepare("demo", {}, layers, source_text=source, guide="1.7"))
+    first, second = tmp_path / "demo.é.json", tmp_path / "demo.next.json"
+    first.write_text(json.dumps({"norms": [dict(row, action="1|pay the service fee")]}), encoding="utf-8")
+    second.write_text(json.dumps({"norms": [dict(row, id="β")]}), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["dataset", "check-draft", "--suggest", "--impact", str(first), str(second)])
+    target = io.BytesIO()
+    with io.TextIOWrapper(target, encoding="ascii", errors=errors, write_through=True) as stream:
+        with redirect_stdout(stream):
+            assert commands.main() == 1
+            assert sys.stdout is stream
+            assert (stream.encoding, stream.errors) == ("ascii", errors)
+        report = target.getvalue().decode("ascii")
+    candidate, _ = json.JSONDecoder().raw_decode(report.partition("Inspect ")[2])
+    a, b = spans.Quotes(source).find(candidate)
+    assert source[a:b] == source[source.index("pay") : -1]
+    assert candidate.split("|", 1)[1] == source[a:b]
+    assert f"at [{a}, {b})" in report
+    assert "demo.next.json" in report
+    assert r"New records: \u03b2" in report

@@ -18,6 +18,20 @@ def show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _diagnostic(message: str) -> None:
+    """Keep suggested JSON strings usable on terminals with a limited encoding."""
+    encoding = getattr(sys.stdout, "encoding", None)
+    if encoding and not message.isascii():
+        # Check before writing. A stream configured to replace errors would
+        # otherwise silently change a quote. Python backslash escapes for
+        # non-BMP characters aren't valid JSON, so let json encode them.
+        try:
+            message.encode(encoding)
+        except UnicodeEncodeError:
+            message = "".join(c if c.isascii() else json.dumps(c)[1:-1] for c in message)
+    print(message)
+
+
 def _impact(name: str, text: str, proposed: dict) -> None:
     """Report the impact of a candidate without copying it into the live passes."""
     current = store.labels(name)
@@ -27,10 +41,10 @@ def _impact(name: str, text: str, proposed: dict) -> None:
         raise ValueError("cannot compare against invalid current labels\n" + "\n".join(errors))
     report = review.impact(current, proposed)
     if not any(report.values()):
-        print("No changes to current records.")
+        _diagnostic("No changes to current records.")
         return
     for key, fields in report["edits"].items():
-        print(f"  {key} would change: {', '.join(fields)}")
+        _diagnostic(f"  {key} would change: {', '.join(fields)}")
     for field, action in (
         ("added", "New records"),
         ("removed", "Removed records"),
@@ -39,7 +53,7 @@ def _impact(name: str, text: str, proposed: dict) -> None:
         ("lost_disputes", "Disputes that would lose their record"),
     ):
         if ids := report[field]:
-            print(f"  {action}: {', '.join(ids)}")
+            _diagnostic(f"  {action}: {', '.join(ids)}")
 
 
 def check_draft(args: argparse.Namespace) -> int:
@@ -50,22 +64,22 @@ def check_draft(args: argparse.Namespace) -> int:
             draft = store.read_json(path)
             text = store.text(name)
         except ValueError as error:
-            print(error)
+            _diagnostic(str(error))
             failed = 1
             continue
         except OSError as error:
-            print(f"{path.name}: cannot read the contract text: {error}")
+            _diagnostic(f"{path.name}: cannot read the contract text: {error}")
             failed = 1
             continue
         out, problems = records.build(draft, text, suggest=getattr(args, "suggest", False))
-        print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
-        print("\n".join(problems) if problems else "No problems.")
+        _diagnostic(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
+        _diagnostic("\n".join(problems) if problems else "No problems.")
         failed |= bool(problems)
         if getattr(args, "impact", False) and not problems:
             try:
                 _impact(name, text, out)
             except ValueError as error:
-                print(f"{path.name}: {error}")
+                _diagnostic(f"{path.name}: {error}")
                 failed = 1
     return failed
 
