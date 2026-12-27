@@ -1091,7 +1091,9 @@ class _Show:
             match = replace(match, consequences=linked)
         if extra := self._related(duty, match):
             quote = _quote(self.graph, extra.passage, _clause_label(self.graph, extra.duty))
-            match = replace(match, related=(quote,), notes=(*match.notes, extra.note))
+            match = replace(
+                match, related=(*match.related, quote), notes=(*match.notes, extra.note)
+            )
         return match
 
     def _related(self, duty: Node, match: Match) -> related.Context | None:
@@ -1734,6 +1736,24 @@ def _names(graph: ContractGraph, duty_id: str) -> tuple[str, ...]:
     return tuple(n.label for n in graph.targets(duty_id, "bound"))
 
 
+def _role_condition(graph: ContractGraph, edge: Edge, query: Query | None) -> tuple[Quote, ...]:
+    """Show the condition on a role only when the definition is in scope."""
+    where = edge.attrs.get("role_condition")
+    if not where or not edge.evidence:
+        return ()
+    place = Span(edge.evidence[0].doc, *where)
+    if place not in edge.evidence:
+        return ()
+    clause = min(
+        (c for c in graph.nodes("clause") if c.spans and c.spans[0].contains(place)),
+        key=lambda c: c.spans[0].end - c.spans[0].start,
+        default=None,
+    )
+    if query and not Scope(graph, query.clause, query.passages).includes(place, clause):
+        return ()
+    return (_quote(graph, place, citation(graph, clause)),)
+
+
 def _matched_rows(
     graph: ContractGraph, duty: Node, query: Query, prices: list[Edge], due: list[Edge]
 ) -> list[Span]:
@@ -1788,6 +1808,12 @@ def _match(
     amounts = graph.out(duty.id, "amount")
     review = duty.attrs.get("price_review")
     cautions = [_time_caution(graph, duty, edge) for edge in due]
+    context: tuple[Quote, ...] = ()
+    if bound and (role := bound[0].attrs.get("role")):
+        cautions.append(
+            f"Check which party acts as “{role}” here. The role can vary by transaction."
+        )
+        context = _role_condition(graph, bound[0], query)
     if review:
         cautions.append(str(duty.attrs["price_note"]))
     cautions.extend(str(c) for e in amounts if (c := graph.node(e.target).attrs.get("caution")))
@@ -1821,6 +1847,7 @@ def _match(
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
         condition_times=_condition_times(graph, duty),
+        related=context,
         amounts=_quotes(graph, amounts),
         price_review=_quote(graph, Span(duty.spans[0].doc, *review), label) if review else None,
         matched_instalments=tuple(_quote(graph, row, label) for row in rows),
