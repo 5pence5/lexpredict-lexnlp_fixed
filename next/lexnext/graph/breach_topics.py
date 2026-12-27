@@ -49,7 +49,8 @@ _REVISION: Final = re.compile(r"\b(?:amended|revised|resubmitted|replacement)\b"
 # where a second word ending in -ly follows the first.
 _ADVERB: Final = r"(?!(?:supply|comply|(?:re)?apply|reply|rely|fly|multiply)\b)[a-z]+ly"
 _MISSED: Final = re.compile(
-    r"\b(?:fail(?:s|ed|ure|ing)?\s+to|not|never|no\s+longer|cannot|\w+n['\u2019]t)\s+"
+    r"\b(?:(?:fail(?:s|ed|ure|ing)?|refus(?:es?|ed|al)|neglect(?:s|ed)?|"
+    r"omi(?:ts?|tted|ssion)|forgets?|forgot)\s+to|not|never|no\s+longer|cannot|\w+n['\u2019]t)\s+"
     rf"(?:(?:yet|been|being|be|then|{_ADVERB})\s+){{0,3}}([a-z]+)\b",
     re.I,
 )

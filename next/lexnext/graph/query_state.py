@@ -33,6 +33,13 @@ class _Receipt(NamedTuple):
     problem: Literal["sender", "time"] | None = None
 
 
+class _Transfer(NamedTuple):
+    """An outgoing transfer keeps the recipient separate from the bearer."""
+
+    direction: Literal["to"]
+    recipient: str
+
+
 class _Refusal(NamedTuple):
     """A reason for declining before search, and whether to suggest nearby quotes."""
 
@@ -100,12 +107,14 @@ def _span(value: Any) -> Span:
     return Span(**value)
 
 
-def _context(name: str, value: Any) -> _Condition | _Receipt | _Refusal:
+def _context(name: str, value: Any) -> _Condition | _Receipt | _Transfer | _Refusal:
     match (name, value):
         case "condition", [str(question), words, str() | None]:
             return _Condition(question, _words(words), value[2])
         case "receipt", [str() | None, bool(search), "sender" | "time" | None]:
             return _Receipt(value[0], search, value[2])
+        case "receipt", ["to", str(recipient)] if recipient.strip():
+            return _Transfer("to", recipient)
         case "refusal", [str(reason), bool(suggest)] if reason:
             return _Refusal(reason, suggest)
     raise ValueError(f"Invalid {name} in saved query")
