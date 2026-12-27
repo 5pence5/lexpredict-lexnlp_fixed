@@ -4,11 +4,11 @@
 
 from __future__ import annotations
 
+from . import custody, quality
 from . import lexicon as lx
-from . import quality
 from .base import TextReader
 from .people import _COMPANY, is_adverb
-from .phrases import EVENTS, cue_at, phrases
+from .phrases import EVENTS, cue_at, phrases, time_reference
 from .records import Draft, Subject, Trigger
 from .tokens import after_number, after_reference
 
@@ -149,6 +149,24 @@ class SubjectReader(TextReader):
                 s = Subject(lo, e, lo, True, self._neg(lo))  # "The Tenant, and any guest, shall"
         if s is None and not t.inverted and t.a > lo:
             s = self._after_opening(t, lo)
+        if s and s.a >= lo + 3 and time_reference(self.toks, s.a - 3, s.a):
+            s.clause = s.a - 3
+        if t.passive and self._low(t.verb) == "held" and (s is None or not s.person):
+            # A heading may precede “Contact information for … managers”.
+            start = s.a if s else lo
+            for k in range(t.a - 1, max(start, t.a - 24), -1):
+                if self.toks[k].gap.count("\n") >= 2:
+                    start = k
+                    break
+            if (
+                (s is None or start > s.a)
+                and 0 < t.a - start <= 24
+                and custody.asset(self.toks, start, t.a)
+                and all(
+                    w.word and w.low not in lx.MODALS | lx.BE_FORMS for w in self.toks[start : t.a]
+                )
+            ):
+                return Subject(start, t.a, start, False, self._neg(start))
         if (
             s
             and not s.inherited
@@ -486,6 +504,14 @@ class SubjectReader(TextReader):
                 start = best
             return Subject(start, e, clause, person, self._neg(start), promisor=promisor)
         first = toks[start].low
+        if (
+            start + 3 < e
+            and time_reference(toks, start, e)
+            and t.passive
+            and not self._has_finite(start + 3, e)
+        ):
+            who = start + 3
+            return Subject(who, e, start, self._is_person(who, e), self._neg(who))
         if (
             best == start
             and (prev is None or cs > lo or (lo and (toks[lo - 1].label or before == ";")))

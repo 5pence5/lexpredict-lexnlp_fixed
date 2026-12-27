@@ -336,9 +336,22 @@ def request_end(toks: list[Token], i: int, b: int) -> int | None:
     return None
 
 
+def time_reference(toks: list[Token], i: int, b: int) -> bool:
+    """Recognise the opening in “at which point the records will be reviewed”."""
+    return (
+        i >= 0
+        and i + 2 < b
+        and toks[i].low == "at"
+        and toks[i + 1].low == "which"
+        and toks[i + 2].low in ("point", "time")
+    )
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     low = toks[i].low
+    if low == "at" and time_reference(toks, i, b):
+        return "calendar", "timing", i + 3
     if low in _NOTICE_SPEED and _direct_notice(toks, i, b):
         return low, "timing", i + 1
     if end := recurrence(toks, i, b):
@@ -805,6 +818,18 @@ def _after_request(toks: list[Token], k: int, b: int) -> bool:
     return toks[k].text == "," or bool(hit and hit[1] in ("condition", "timing"))
 
 
+def _date_event(toks: list[Token], k: int, b: int) -> bool:
+    """Keep the subject of “the date the goods are delivered” inside the time phrase."""
+    if toks[k - 1].low not in ("date", "day"):
+        return False
+    for j in range(k + 1, min(b, k + 6)):
+        if toks[j].low in ("is", "are", "was", "were"):
+            return j > k + 1
+        if not toks[j].word or toks[j].low in lx.CONJ | lx.MODALS:
+            break
+    return False
+
+
 def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: bool) -> int:
     if cue in CLOSED:
         return _closed_end(toks, j, b, cue, front)
@@ -847,6 +872,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             and t.low in ("a", "an", "all", "any", "the")
             and not toks[k - 1].label
             and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
+            and not (kind == "timing" and _date_event(toks, k, b))
         ):
             return k  # "return, upon termination of this Agreement all copies"
         if t.low == "and" and k + 1 < b:
