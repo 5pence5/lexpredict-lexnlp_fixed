@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Final
 
 CUE: Final = re.compile(
@@ -16,10 +17,11 @@ _THEN: Final = re.compile(
 # A named party in these questions asks what follows. Only the party in the
 # event can owe the original duty. Keep requests for specific acts intact.
 _PARTY: Final = r"(?:(?:the\s+)?it|we|you|I|they|us|me|them)"
+_CAN_DO: Final = rf"what\s+(?:can|could|may|should)\s+{_PARTY}\s+do"
 _REQUEST: Final = re.compile(
     rf"""(?:
        what(?:\s+(?:happens?|follows)(?:\s+to\s+{_PARTY})?)?
-      |what\s+(?:can|could|may|should)\s+{_PARTY}\s+do
+      |{_CAN_DO}
       |how\s+(?:is|are)\s+{_PARTY}\s+protected
       |(?:what|which)\s+(?:remedies|options|recourse|penalt(?:y|ies)|consequences?)
         (?:\s+(?:
@@ -34,8 +36,22 @@ _REQUEST: Final = re.compile(
 )
 # Wholly ordinary conditions, like "What can Orla do if Pike pays?", are
 # not evidence of a failure. Nor is "if Pike notifies the inspectors".
+LATE_CHARGE: Final = re.compile(
+    r"\blate[-\s]+(?:payment[-\s]+)?(?:fees?|charges?|penalt(?:y|ies)|interest)\b", re.I
+)
+_FEE_PAYMENT: Final = re.compile(
+    r"\b(?:pays?|paid|paying|settles?|settled)\s+(?:(?:the|an?|any|all|its|every|such)\s+){0,2}$",
+    re.I,
+)
+_NEGATED: Final = re.compile(
+    r"\b(?:not|never|cannot|\w+n['\u2019]t)\s+(?:(?:been|be|ever|have|actually)\s+){0,2}"
+    r"(?:fail(?:s|ed|ing)?|miss(?:es|ed)?|default(?:s|ed)?|breach(?:es|ed)?|in\s+(?:default|breach)|"
+    r"late|overdue|unable|not|refus(?:e|es|ed)|forget|forgot)\b"
+    r"|\bfail(?:s|ed)?\s+(?:not\s+to|to\s+not)\b",
+    re.I,
+)
 _FAILURE: Final = re.compile(
-    r"\b(?:fails?|failed|miss(?:es|ed)?|late(?!\s+(?:fees?|charges?|penalt(?:y|ies))\b)"
+    r"\b(?:fails?|failed|miss(?:es|ed)?|late"
     r"|overdue|breach(?:es|ed)?|defaults?|"
     r"cannot|never|not(?!\s+(?:only|later|more|less|fewer)\b)|\w+n['\u2019]t)\b",
     re.I,
@@ -47,10 +63,56 @@ _OMISSION: Final = re.compile(
 )
 
 
+@dataclass(frozen=True, slots=True)
+class Event:
+    """The event to look for and, if asked, the party seeking a remedy."""
+
+    question: str
+    remedy_for: str | None = None
+    unclear: str | None = None
+
+
+def problem(question: str) -> str | None:
+    """Refuse to read a negated failure as a failure."""
+    cut = CUE.search(question)
+    if cut and _NEGATED.search(question, cut.end()):
+        return "The question negates a possible failure. State which event occurred."
+    if (
+        cut
+        and re.match(r"^what\s+(?:happens?|follows|if)\b", question, re.I)
+        and paid_charge(question[cut.end() :])
+    ):
+        return "The question describes paying a late charge. Specify which duty was missed."
+    return None
+
+
+def paid_charge(event: str) -> bool:
+    """Check a positive condition, including one read from a previously saved graph."""
+    fee = LATE_CHARGE.search(event)
+    return bool(fee and _FEE_PAYMENT.search(event, 0, fee.start()) and not _failed(event))
+
+
+def _failed(event: str) -> bool:
+    return bool(_OMISSION.search(event) or _FAILURE.search(LATE_CHARGE.sub("fee", event)))
+
+
+def asks_permission(command: str, condition: str, known: str) -> bool:
+    """Read a positive condition as a request for the first party's permitted actions."""
+    if _failed(condition):
+        return False
+    if known:
+        command = re.sub(rf"(?<!\w){known}(?!\w)", "it", command, flags=re.I)
+    return bool(re.fullmatch(_CAN_DO, command.rstrip(" ,;?."), re.I))
+
+
 def focus(
-    question: str, cut: re.Match[str], names: Mapping[str, str | None], known: str
-) -> tuple[str, str | None]:
-    """Read 'What can A do if B fails?' like 'What happens if B fails?'."""
+    question: str,
+    cut: re.Match[str],
+    names: Mapping[str, str | None],
+    known: str,
+    asked_by: str | None,
+) -> Event | None:
+    """Read 'What can A do if B fails?' as a request for A's remedies for B's failure."""
     if cut.start():
         request = question[: cut.start()].rstrip(" ,;")
         event = question[cut.end() :]
@@ -58,27 +120,33 @@ def focus(
         request = question[then.end() :].rstrip(" ?.")
         event = question[cut.end() : then.start()]
     else:
-        return question, None
+        return None
     if not event or CUE.search(event):
-        return question, None
+        return None
     unclear = None
+    holder = None
     if known:
         pattern = rf"(?<!\w){known}(?!\w)"
-        for match in re.finditer(pattern, request, re.I):
-            if names.get(match[0].lower()) is None:
+        if match := re.search(pattern, request, re.I):
+            holder = names.get(match[0].lower())
+            if holder is None:
                 unclear = match[0]
-                break
-        request = re.sub(pattern, "it", request, flags=re.I)
+            request = request[: match.start()] + "it" + request[match.end() :]
     if not _REQUEST.fullmatch(request):
-        return question, None
+        return None
+    if not holder and re.search(r"\b(?:we|I|us|me|our|my)\b", request, re.I):
+        holder = asked_by
+    # "What happens to us?" asks about exposure, not what we may enforce.
+    if re.search(r"\b(?:happens?|follows|penalt(?:y|ies)|consequences?)\b", request, re.I):
+        holder = None
     if cut["by"]:
         # "A failure by the Seller to sign" identifies who should have signed.
         if not known or not (who := re.match(rf"(?:the\s+)?({known})\s+to\s+", event, re.I)):
-            return question, None
+            return None
         event = f"{who[1]} fails to {event[who.end() :]}"
+    elif not _failed(event):
+        return None
     else:
         # Keep the subject and the act together even in "Orla forgot to sign".
         event = _OMISSION.sub("fails to ", event, count=1)
-    if not _FAILURE.search(event):
-        return question, None
-    return f"What happens if {event}", unclear
+    return Event(f"What happens if {event}", holder, unclear)

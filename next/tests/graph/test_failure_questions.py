@@ -1,11 +1,25 @@
 # SPDX-License-Identifier: MIT
 """Distinguish the party seeking a remedy from the party whose duty failed."""
 
+import copy
 from dataclasses import asdict
+from datetime import date
 
 import pytest
 
-from lexnext.graph import ContractGraph, Edge, Facts, Query, ask, build_graph, find, read_question
+from lexnext import extract
+from lexnext.graph import (
+    ContractGraph,
+    Edge,
+    FactPicker,
+    Facts,
+    Query,
+    ask,
+    build_graph,
+    find,
+    read_question,
+    to_markdown,
+)
 
 from .helpers import norm, party
 
@@ -104,3 +118,195 @@ def test_a_direct_conditional_request_retains_its_own_subject(exchange, question
     query = read_question(exchange, question)
     assert query.party == "p"
     assert not query.consequences
+
+
+def credit_terms(*remedies):
+    debt = "Orla must pay the bill."
+    stop = "Tor may suspend the service."
+    cancel = "Pike may cancel the agreement."
+    pay = "Orla shall refund Pike."
+    restore = "If Orla pays the late fee, Pike may restore access."
+    notify = "Tor may notify Pike of the suspension."
+    text = " ".join((debt, stop, cancel, pay, restore, notify))
+    graph = build_graph(
+        Facts(
+            doc="credit",
+            text=text,
+            parties=(party(text, "o", "Orla"), party(text, "p", "Pike"), party(text, "t", "Tor")),
+            norms=(
+                norm(text, "debt", debt, bearer="Orla"),
+                norm(text, "stop", stop, bearer="Tor", kind="permission"),
+                norm(text, "cancel", cancel, bearer="Pike", kind="right"),
+                norm(text, "pay", pay, bearer="Orla", counterparties=("Pike",)),
+                norm(
+                    text,
+                    "restore",
+                    restore,
+                    bearer="Pike",
+                    kind="permission",
+                    conditions=("If Orla pays the late fee",),
+                ),
+                norm(
+                    text,
+                    "notify",
+                    notify,
+                    bearer="Tor",
+                    kind="permission",
+                    counterparties=("Pike",),
+                ),
+            ),
+        )
+    )
+    for key in remedies:
+        graph.add_edge(
+            Edge("debt", key, "on_breach", "names_duty", attrs={"scope": "duty", "certain": True})
+        )
+    return graph
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What can Pike do if Orla fails to pay?",
+        "What options do we have if Orla doesn't pay?",
+        "If Orla fails to pay, what are Pike's remedies?",
+        "Which remedies are available to Pike when Orla pays late?",
+    ],
+)
+def test_a_right_for_a_third_party_is_only_a_pointer_to_read(question):
+    graph = credit_terms("stop", "notify")
+    answer = ask(graph, question, asked_by="p")
+    assert answer.query.remedy_for == "p"
+    assert answer.query.party == "o"
+    assert answer == find(graph, Query(**asdict(answer.query)))
+    assert not answer.matches
+    assert not answer.unnamed
+    assert not answer.query.event_problem
+    assert "No remedy for Pike" in answer.reason
+    assert "debt" in {m.duty for m in answer.closest}
+    assert "Tor may suspend the service." in {q.text for q in answer.look_at}
+    assert "If not done" not in to_markdown(answer)
+
+
+def test_the_recipient_of_a_payment_can_also_have_a_direct_right():
+    graph = credit_terms("stop", "cancel", "pay", "notify")
+    (debt,) = ask(graph, "What can Pike do if Orla fails to pay the bill?").matches
+    assert {c.duty for c in debt.consequences} == {"cancel", "pay"}
+    assert all(c.stated for c in debt.consequences)
+    (other,) = ask(graph, "What can Tor do if Orla fails to pay the bill?").matches
+    assert {c.duty for c in other.consequences} == {"stop", "notify"}
+    (everyone,) = ask(graph, "What happens if Orla fails to pay the bill?").matches
+    assert {c.duty for c in everyone.consequences if c.stated} == {
+        "stop",
+        "cancel",
+        "pay",
+        "notify",
+    }
+
+
+def test_a_paid_late_fee_is_a_condition_for_a_permission():
+    graph = credit_terms("stop", "cancel")
+    question = "What can Pike do if Orla pays the late fee?"
+    answer = ask(graph, question)
+    assert answer.query.party == "p"
+    assert not answer.query.consequences
+    assert not answer.query.event_problem
+    assert [m.duty for m in answer.matches] == ["restore"]
+    assert not ask(graph, "What can Tor do if Orla pays the late fee?")
+
+
+def test_a_filter_for_the_remedy_holder_requires_a_known_party_and_a_remedy_search(exchange):
+    with pytest.raises(ValueError, match="no party has the id"):
+        find(exchange, Query(remedy_for="missing", consequences=True))
+    with pytest.raises(ValueError, match="requires consequences"):
+        find(exchange, Query(remedy_for="o"))
+
+
+@pytest.mark.parametrize(
+    "trigger",
+    [
+        "does not fail to pay",
+        "doesn\u2019t fail to pay",
+        "never fails to pay",
+        "was not late paying",
+        "did not miss a payment",
+        "is not in default",
+        "fails not to pay",
+        "fails to not pay",
+    ],
+)
+def test_a_negated_failure_is_not_a_missed_payment(trigger):
+    graph = credit_terms("stop", "pay")
+    question = f"What can Pike do if Orla {trigger}?"
+    answer = ask(graph, question)
+    assert answer == find(graph, read_question(graph, question))
+    assert answer.query.event_problem == answer.reason
+    assert not answer.query.consequences
+    assert not answer.matches
+    assert not answer.closest
+    assert not answer.look_at
+
+
+def test_the_picker_also_leaves_a_negated_failure_unanswered():
+    result = extract(
+        "If the Buyer fails to pay the fee, the Seller may cancel the sale.", locale="en"
+    )
+    picker = FactPicker(result)
+    assert not picker.choose("What can the Seller do if the Buyer does not fail to pay the fee?")
+
+
+def test_a_positive_fee_condition_in_a_saved_graph_cannot_establish_a_remedy():
+    graph = credit_terms("stop")
+    graph.drop_edges("debt", "on_breach")
+    (condition,) = graph.targets("restore", "if")
+    graph.add_edge(
+        Edge(
+            "debt",
+            "restore",
+            "on_breach",
+            "same_subject",
+            evidence=condition.spans,
+            attrs={"scope": "duty", "certain": True},
+        )
+    )
+    stored = ContractGraph.from_json(graph.to_json())
+    answer = ask(stored, "What can Pike do if Orla fails to pay the bill?")
+    assert not answer.matches
+    assert "No remedy for Pike" in answer.reason
+    assert any("late fee" in quote.text for quote in answer.look_at)
+
+
+def test_a_charge_for_lateness_is_distinct_from_failure_to_pay_that_charge():
+    graph = credit_terms("stop")
+    unclear = ask(graph, "What happens if Orla pays the late fee?")
+    assert unclear.query.event_problem == unclear.reason
+    assert not unclear.matches
+    late = read_question(graph, "What happens if Orla fails to pay the late fee?")
+    assert late.consequences
+    assert not late.event_problem
+    direct = read_question(graph, "When must Orla pay the late fee?")
+    assert not direct.consequences
+    assert not direct.event_problem
+
+
+def test_the_query_keeps_older_positional_dictionary_and_saved_state_layouts():
+    due = date(2028, 6, 30)
+    current = Query("o", consequences=True, payee="p", due_by=due, remedy_for="p")
+    assert copy.deepcopy(current) == current
+    old = asdict(current)
+    del old["remedy_for"], old["event_problem"]
+    expected = Query("o", consequences=True, payee="p", due_by=due)
+    assert Query(**old) == expected
+    prefix = ["o", current.kinds, None, None, frozenset(), None, False, True, 0.4]
+    restored = Query.__new__(Query)
+    restored.__setstate__([*prefix, None, (), False, None, "p", False, None, due])
+    assert restored == expected
+    assert Query(*prefix, (), False, None, "p", due) == expected
+
+
+def test_a_party_name_cannot_turn_a_real_failure_into_a_double_negative(exchange):
+    graph = copy.deepcopy(exchange)
+    graph.mark("o", aliases=["Never Late Ltd"])
+    answer = ask(graph, "What can Pike do if Never Late Ltd fails to deliver the records?")
+    assert not answer.query.event_problem
+    assert [m.duty for m in answer.matches] == ["mine"]

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
@@ -103,6 +103,16 @@ class Query:
     """Why a stated date cannot be used. Preserve the rest of the question for review."""
     due_by: date | None = None
     """Only duties with a calendar deadline falling on or before this day."""
+    remedy_for: str | None = field(default=None, kw_only=True)
+    """Whose right or benefit is requested when asking what follows from a breach."""
+    event_problem: str | None = field(default=None, kw_only=True)
+    """Why a description of failure cannot be interpreted safely."""
+
+    def __setstate__(self, state: list[object]) -> None:
+        """Use defaults for trailing fields missing in older frozen dataclass pickles."""
+        for i, item in enumerate(fields(self)):
+            value = state[i] if i < len(state) else item.default
+            object.__setattr__(self, item.name, value)
 
     @property
     def _original_debt(self) -> bool:
@@ -229,7 +239,14 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     ``confirm`` is asked about each remedy that may follow from a breach of those duties.
     Raises ``ValueError`` if a party id in the query is absent from the graph.
     """
-    return _search(graph, query, confirm)
+    if query.remedy_for is not None:
+        _check_party(graph, query.remedy_for)
+        if not query.consequences:
+            raise ValueError("remedy_for requires consequences=True")
+    answer = _search(graph, query, confirm)
+    if query.remedy_for and (answer.matches or answer.unnamed):
+        return _for_party(graph, answer, query.remedy_for)
+    return answer
 
 
 def _search(
@@ -246,8 +263,8 @@ def _search(
         not isinstance(query.due_by, date) or isinstance(query.due_by, datetime)
     ):
         raise TypeError("due_by must be a calendar date without a time")
-    if query.calendar_problem:
-        return Answer(query, reason=query.calendar_problem)
+    if problem := query.calendar_problem or query.event_problem:
+        return Answer(query, reason=problem)
     if query.ambiguous_party and query.party is None:
         return Answer(
             query,
@@ -399,6 +416,73 @@ def _pays(graph: ContractGraph, duty: Node, payee: str) -> bool:
             ):
                 return True
     return False
+
+
+def _benefits(graph: ContractGraph, key: str, party: str) -> bool:
+    """Look for the holder of a right or the recipient of a duty."""
+    if not key:
+        return False  # unparsed text can only be offered for review
+    duty = graph.node(key)
+    if duty.attrs["kind"] in _MAY | _NEED_NOT:
+        return any(e.target == party for e in graph.out(key, "bound"))
+    if duty.attrs["kind"] != "obligation":
+        return False
+    span = duty.spans[0]
+    if action := duty.attrs.get("action"):
+        span = Span(span.doc, *action)
+    return any(
+        span.contains(mention)
+        and not any(
+            item.spans[0].contains(mention)
+            for kind in ("if", "unless")
+            for item in graph.targets(key, kind)
+        )
+        for edge in graph.out(key, "owed_to")
+        if edge.target == party
+        for mention in edge.evidence
+    )
+
+
+def _for_party(graph: ContractGraph, answer: Answer, party: str) -> Answer:
+    """Require evidence for the requested party before attributing a remedy to it."""
+    review: list[Quote] = []
+    context: list[Match] = []
+
+    def relevant(matches: tuple[Match, ...]) -> tuple[Match, ...]:
+        kept = []
+        for match in matches:
+            own = []
+            other = []
+            for effect in match.consequences:
+                supported = effect.confirmed
+                if supported is None:
+                    supported = not any(failure_questions.paid_charge(q.text) for q in effect.why)
+                if supported and _benefits(graph, effect.duty, party):
+                    own.append(effect)
+                else:
+                    other.append(effect.quote)
+            if own or (BY_ITS_WORDS in match.notes and _benefits(graph, match.duty, party)):
+                kept.append(
+                    replace(match, consequences=tuple(own), look_at=(*match.look_at, *other))
+                )
+            else:
+                context.append(replace(match, consequences=()))
+                review.extend((*match.look_at, *other))
+        return tuple(kept)
+
+    matches = relevant(answer.matches)
+    unnamed = relevant(answer.unnamed)
+    check = tuple(m for m in answer.check if _benefits(graph, m.duty, party))
+    if matches or unnamed:
+        reason = "" if matches else "It was not found who this applies to."
+        return replace(answer, matches=matches, unnamed=unnamed, check=check, reason=reason)
+    name = graph.node(party).label
+    return Answer(
+        answer.query,
+        reason=f"No remedy for {name} was linked to the duty. Check who is entitled to act.",
+        closest=tuple(context),
+        look_at=tuple(dict.fromkeys([*review, *(m.quote for m in check)])),
+    )
 
 
 def _paid_on_breach(graph: ContractGraph, duty: Node, query: Query) -> set[str]:
@@ -1541,7 +1625,7 @@ def ask(
     _check_party(graph, asked_by)
     names = graph._cached(_party_names)
     query, question, commanded = _interpret(question, names, asked_by)
-    if query.calendar_problem:
+    if query.calendar_problem or query.event_problem:
         return find(graph, query)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
@@ -1653,6 +1737,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         _REQUIRED.search(command)
         or _NOT_REQUIRED.search(command)
         or _NOT_DO.search(command)
+        or failure_questions.asks_permission(command, condition, known)
         or (
             _LIST.match(command)
             and re.search(rf"\b(?:{_LIST_NOUN}|allowed|permitted|entitled|exempt)\b", command, re.I)
@@ -1734,7 +1819,7 @@ def _could_receive(query: Query, question: str) -> bool:
     A time limit alone also selects obligations. The asker can still be on
     the receiving end in "Does Pike get a rebate within 30 days?".
     """
-    if query.payee:
+    if query.payee or query.remedy_for:
         return False
     if query.kinds == ALL_KINDS:
         return not _MUST_DO.search(question)
@@ -1775,14 +1860,27 @@ def _interpret(
         body = command.removesuffix(asked) + remaining
         command = re.sub(r"\bfall(?:s|ing)?\s+due\b", "due", body, flags=re.I)
         question = plain.replace(asked, remaining, 1)
-    unclear = None
-    if not (condition or cutoff or problem) and (cut := failure_questions.CUE.search(command)):
-        command, unclear = failure_questions.focus(
-            command, cut, names, _names_pattern(names, command)
+    event = None
+    event_problem = failure_questions.problem(plain)
+    if event_problem and (known := _names_pattern(names, plain)):
+        event_problem = failure_questions.problem(
+            re.sub(rf"(?<!\w){known}(?!\w)", "it", plain, flags=re.I)
         )
+    if not (condition or cutoff or problem or event_problem) and (
+        cut := failure_questions.CUE.search(command)
+    ):
+        event = failure_questions.focus(
+            command, cut, names, _names_pattern(names, command), asked_by
+        )
+        if event:
+            command = event.question
     query = _read_command(command, condition, names, asked_by, cutoff)
-    if unclear:
-        query = replace(query, party=None, ambiguous_party=unclear)
+    if event_problem:
+        query = replace(query, consequences=False, payee_on_duty=False, event_problem=event_problem)
+    if event and event.unclear:
+        query = replace(query, party=None, ambiguous_party=event.unclear)
+    elif event and event.remedy_for and query.consequences:
+        query = replace(query, remedy_for=event.remedy_for)
     if problem:
         query = replace(query, calendar_problem=problem, due_by=None)
     commanded = query.topic
@@ -1824,7 +1922,8 @@ def _read_command(
     # An explicit "What penalty must X pay if ...?" already names a result.
     # Do not swap it for the cause when checking that very condition.
     breach = not condition and bool(
-        _BREACH.search(question) or (payee and re.search(r"\bif\b", question, re.I))
+        _BREACH.search(failure_questions.LATE_CHARGE.sub("fee", question))
+        or (payee and re.search(r"\bif\b", question, re.I))
     )
     if breach and limit and _FAILS_IN.search(question):
         limit = None  # "if it does not pay within 60 days" says what fails, not what to find
@@ -1883,6 +1982,8 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     plain = re.sub(r"\b(\w+)n['\u2019]t\b|(?<=\w)['\u2019](?:s|re|ve|ll|d|m)\b", " ", rest)
     plain = wording(plain)
     words = content(plain, _QUESTION_WORDS | (_ANY_BREACH if breach else set()))
+    if failure_questions.LATE_CHARGE.search(plain):
+        words.add(stem("late"))
     if not words and re.search(
         r"\s(?:gives?|given|gave)\b(?!\s+(?:to|me|us|them|you|that)\b)", plain.strip(), re.I
     ):
