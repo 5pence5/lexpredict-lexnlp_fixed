@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from . import remittances
+from . import payment_events, remittances
 from .breach_refs import makes_payment
 from .facts import Facts, Norm, Range
 from .who import Parties
@@ -146,6 +146,13 @@ _REMEDIAL: Final = re.compile(
 )
 _OWES: Final = re.compile(
     r"^\s*(?:(?:must|shall|will|agrees?\s+to|also|promptly|then|to)\s+){0,4}(?:pay|repay)\b",
+    re.I,
+)
+_TRANSFER: Final = re.compile(r"\b(?:pay(?:s|ing)?|paid)\b", re.I)
+_DEBTOR: Final = re.compile(
+    r"\b(?:if|when|where)\s+(?P<name>[\w-]+(?:\s+[\w-]+){0,5}?)\s+"
+    r"(?P<failure>(?:fails?|failed|neglects?|refuses?)\s+to\s+pay|"
+    r"(?:does|do|did|has|have)(?:n['\u2019]t|\s+not)\s+(?:pay|paid))\b",
     re.I,
 )
 
@@ -295,6 +302,47 @@ def unpaid(said: str) -> bool:
     return not re.fullmatch(r"overdue|past[\s-]due", late[0], re.I) or bool(_SUM.search(said))
 
 
+def debtor(text: str, place: Range, failure: Range, parties: Parties) -> str | None:
+    """Resolve an exact name in 'if the borrower fails to pay', even in lower case."""
+    for match in _DEBTOR.finditer(text, *place):
+        if match.start("failure") < failure[1] and failure[0] < match.end("failure"):
+            return parties.lookup(match["name"])
+    return None
+
+
+def creditor(said: str, parties: Parties, *, failed: bool = False) -> str | None:
+    """Read a single explicit payee in the failed event or the commanded payment."""
+    if not failed and not (_OWES.match(said) or _PASSIVE.match(said)):
+        return None
+    pay = _TRANSFER.search(said)
+    if not pay or _TRANSFER.search(said, pay.end()):
+        return None
+    # A payee in the remedy itself may be a different person. For example,
+    # the surety might pay an agent if the customer fails to pay the lender.
+    if failed and not any(m.start() <= pay.start() < m.end() for m in UNPAID.finditer(said)):
+        return None
+    names = sorted(parties.names, key=lambda name: (-len(name), name))
+    known = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name in names)
+    if not (recipient := payment_events.recipient(said, known)):
+        return None
+    if known and re.search(
+        rf"\b(?:and|or)\s+(?:the\s+)?(?:{known})\b", said[recipient.end() :], re.I
+    ):
+        return None
+    return parties.lookup(recipient["name"])
+
+
+def owed_to(text: str, norm: Norm, parties: Parties) -> str | None:
+    """Read the name after 'pay' in the command, not one in a preceding condition."""
+    if norm.action:
+        start, end = norm.action
+    elif norm.bearer and norm.start <= norm.bearer[1] < norm.end:
+        start, end = norm.bearer[1], norm.end
+    else:
+        return None
+    return creditor(text[start:end], parties)
+
+
 def other_act(action: str) -> bool:
     """Exclude nonfinancial acts, preserving joined promises that also require payment."""
     return bool(_OTHER_ACT.search(action)) and not _PAYMENT.search(action)
@@ -352,6 +400,8 @@ def charged(said: str) -> bool:
 def payer(text: str, sentence: Range, late: Range, parties: Parties) -> tuple[str, ...]:
     """Identify the late payer even in passages with no extracted norm."""
     start, end = sentence
+    if actor := debtor(text, sentence, late, parties):
+        return (actor,)
     if _ACTIVE.match(text, *late):
         if condition := _CONDITION.search(text, start, late[0]):
             start = condition.start("if")
