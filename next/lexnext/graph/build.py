@@ -992,7 +992,7 @@ class _Builder:
             tables[clause.id] = price_tables.read_table(self.text, clause, self.amounts)
         table = tables[clause.id]
         if not table or table.subject != subject:
-            return False
+            return self.link_named_price(norm, clause, ref)
         for cell in table.entries:
             self.link(
                 norm.id, cell.id, "amount", "price_table",
@@ -1000,6 +1000,39 @@ class _Builder:
                 0.8 * min(cell.confidence, ref.confidence, clause.confidence),
                 {"via": clause.id},
             )  # fmt: skip
+        return True
+
+    def link_named_price(self, norm: Norm, schedule: Clause, ref: Reference) -> bool:
+        """Use one named price section when the schedule contains no matching table."""
+        if self.g.node(norm.id).attrs.get("price_review"):
+            return False
+        children = (self.clauses[key] for key in self.children.get(schedule.id, ()))
+        price = price_tables.named_price(self.text, norm, ref, schedule, children, self.amounts)
+        if not price:
+            return False
+        section = price.section
+        if price.figure is None:
+            self.g.mark(
+                norm.id,
+                price_review=section.range,
+                price_section=section.id,
+                price_note="Read the cited fee section before assigning an amount to this duty.",
+            )
+        else:
+            cell = price.figure
+            self.link(
+                norm.id,
+                cell.id,
+                "amount",
+                "named_price",
+                [ref.range, cell.range, section.range],
+                0.85
+                * min(cell.confidence, ref.confidence, schedule.confidence, section.confidence),
+                {
+                    "via": section.id,
+                    "caution": "Check the billing period and terms in the cited price section.",
+                },
+            )
         return True
 
     def is_priced(self, duty: _Duty) -> bool:
