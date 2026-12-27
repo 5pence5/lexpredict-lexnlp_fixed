@@ -270,3 +270,85 @@ def test_an_excepted_list_item_remains_excluded_even_with_a_shared_quotation(tag
         assert [e.source for e in graph.into("end", "on_breach")] == ["permit"]
     assert not describe(graph, "cover").consequences
     assert any(c.stated for c in describe(graph, "permit").consequences)
+
+
+def restraint(
+    *,
+    phrase="seek an injunction to restrain Pike from violating this covenant",
+    modal="may",
+    reference=None,
+    extra="",
+    separated=False,
+):
+    handoff = "Orla must supply the customer list"
+    forbidden = "Pike must not solicit the listed customers"
+    grant = f"Orla {modal} {phrase}"
+    first = f"2 {handoff}. {forbidden}."
+    second = f"{extra + '. ' if extra else ''}{grant}."
+    clauses = [("2", first), ("3", second)] if separated else [("2", f"{first} {second}")]
+    norms = [
+        duty("list", handoff, "Orla"),
+        duty("ban", forbidden, "Pike", kind="prohibition"),
+        duty("stop", grant, "Orla", kind="permission", action=phrase),
+    ]
+    if extra:
+        kind = "prohibition" if "not" in extra else "obligation"
+        norms.append(duty("other", extra, "Pike", kind=kind))
+    return contract(
+        f"{first} {second}",
+        norms,
+        clauses=clauses,
+        refs=[("this covenant", reference)] if reference else [],
+    )
+
+
+@pytest.mark.parametrize("reference", [None, "c2"])
+@pytest.mark.parametrize(
+    ("grant", "event"),
+    [
+        ("seek an injunction to ", "restrain Pike from violating this covenant"),
+        ("apply for an injunction ", "enjoining Pike from breaching this covenant"),
+        (
+            "obtain injunctive relief for the purpose of ",
+            "preventing Pike from violating this covenant",
+        ),
+    ],
+)
+def test_restraint_names_the_party_to_the_restriction(grant, event, reference):
+    facts = restraint(phrase=grant + event, reference=reference)
+    assert direct(facts) == {
+        ("ban", "stop"): (True, "duty", (event, "Pike must not solicit the listed customers"))
+    }
+    (answer,) = describe(build_graph(facts), "ban").consequences
+    assert answer.stated
+    assert answer.quote.text == f"Orla may {grant}{event}"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"phrase": "seek an injunction to restrain Orla from violating this covenant"},
+        {"phrase": "seek an injunction to restrain a vendor from violating this covenant"},
+        {"phrase": "discuss restraining Pike from violating this covenant"},
+        {
+            "phrase": "seek injunctive relief to restrain Pike from violating this covenant",
+            "modal": "shall not",
+        },
+        {"extra": "Pike shall not copy the list"},
+        {"extra": "Pike shall return the list"},
+        {"separated": True},
+    ],
+)
+def test_restraint_does_not_expand_to_all_covenants_or_earlier_sections(changes):
+    facts = restraint(reference="c2", **changes)
+    assert direct(facts) == {}
+    graph = build_graph(facts)
+    for item in facts.norms:
+        assert not any(c.stated for c in describe(graph, item.id).consequences)
+
+
+def test_incomplete_grant_is_available_for_review_only():
+    facts = restraint(phrase="seek an injunction to restrain Pike from violating this covenant (")
+    (suggestion,) = describe(build_graph(facts), "ban").consequences
+    assert suggestion.duty == "stop"
+    assert not suggestion.stated

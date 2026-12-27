@@ -408,7 +408,9 @@ def read_named(
         if end - start > _TOO_LONG:
             continue
         said = facts.text[start:end]
-        taken: list[Range] = []
+        # A restraint names the person bound by "this covenant". Guessing
+        # the previous duty would lose that constraint and the clause boundary.
+        taken: list[Range] = [m.span() for m in breach_refs.RESTRAINT.finditer(said)]
         if cue := requirements.CAUSE.match(facts.text, start, end):
             stop = facts.text.find(";", cue.end(), end)
             stop = stop if stop >= 0 else end
