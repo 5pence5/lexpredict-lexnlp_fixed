@@ -15,6 +15,7 @@ latest 2020-05-31
 from __future__ import annotations
 
 import re
+from calendar import monthrange
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
@@ -103,6 +104,7 @@ _CODES: Final[tuple[tuple[str, MissingCode], ...]] = (
     ("does not say when the term begins", "event_date"),
 )
 _NOT_IN_WINDOW: Final = "does not occur in the window"
+_OUTSIDE_CALENDAR: Final = "the date is outside the supported calendar range"
 _MEANING: Final[dict[tuple[str, str], Meaning]] = {
     ("after", "max"): "latest",
     ("after", "min"): "earliest",
@@ -304,7 +306,11 @@ class _Resolver:
         days, reason = self.event_dates(match.end(), end, window, depth + 1)
         moved = []
         for day in days:
-            result = change(day.date)
+            try:
+                result = change(day.date)
+            except (ValueError, OverflowError):
+                reason = _OUTSIDE_CALENDAR
+                continue
             step = f"{place} is {result.isoformat()}"
             moved.append(replace(day, date=result, steps=(*day.steps, step)))
         return moved, reason
@@ -598,13 +604,16 @@ class _Resolver:
         days, reason = self.event_dates(*item.link.trigger, window)
         if not days:
             return [replace(blank, missing=reason or _UNKNOWN)]
-        if item.link.rule == "before-date":
-            days = [_day_before(day) for day in days]
         roll, quoted = self._roll_for((item.start, item.end), item.link)
         calendar, notes = self._calendar(None, needed=roll is not None)
         used = calendar or get_calendar("WEEKENDS")
         entries = []
-        for day in days:
+        for event in days:
+            try:
+                day = _day_before(event) if item.link.rule == "before-date" else event
+            except OverflowError:
+                entries.append(replace(blank, missing=_OUTSIDE_CALENDAR))
+                continue
             due, steps, extra, unsure = day.date, day.steps, day.notes, day.doubts
             if not used.is_business_day(due):
                 if roll is None:
@@ -711,8 +720,7 @@ def _period_ends(unit: str, first: date, last: date) -> list[date]:
 
 
 def _last_day(year: int, month: int) -> int:
-    following = date(year + month // 12, month % 12 + 1, 1)
-    return date.fromordinal(following.toordinal() - 1).day
+    return monthrange(year, month)[1]
 
 
 def timeline(
@@ -729,7 +737,8 @@ def timeline(
     Args:
         text: The contract.
         events: Days on which events happened, by the words the contract uses,
-            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. A day
+            such as ``{"receipt of the invoice": date(2026, 5, 1)}``. For
+            hourly limits supply a ``datetime`` with or without a UTC offset. A day
             also applies with the usual words around it ("the date of the
             Buyer's receipt of the invoice"), but not to another event that
             mentions it ("the month in which the invoice is received").
@@ -737,7 +746,8 @@ def timeline(
             is used when this is left out, and weekends only when it has none.
         roll: What happens to due dates that are not business days. The
             contract's own clause is used when this is left out.
-        window: First and last due date to list for deadlines that repeat. The
+        window: First and last due date to list for deadlines that repeat.
+            A datetime endpoint uses its local calendar date. The
             event may lie outside: "10 days after the end of each month" is due
             on 10 February in a window that starts on 1 February.
         day_first: Whether 03/04/2020 is 3 April. Only used when no other date
@@ -747,8 +757,14 @@ def timeline(
         One entry per deadline, or one per occurrence when it repeats. An entry
         without a date says what is missing.
     """
-    if window is not None and window[0] > window[1]:
-        raise ValueError("the window ends before it begins")
+    if window is not None:
+        if len(window) != 2:
+            raise ValueError("a window needs a first day and a last day")
+        if any(not isinstance(day, date) for day in window):
+            raise TypeError("window endpoints must be dates or datetimes")
+        window = _local_day(window[0]), _local_day(window[1])
+        if window[0] > window[1]:
+            raise ValueError("the window ends before it begins")
     short = shorten(text)
     text = short.text
     found = scan(text, day_first=day_first)
@@ -796,14 +812,21 @@ def _in_window(
     first = window[0] - min(_MARGIN, window[0] - date.min)
     last = window[1] + min(_MARGIN, date.max - window[1])
     found = resolve((first, last))
-    due = [e for e in found if e.due and window[0].isoformat() <= _day(e) <= window[1].isoformat()]
-    if due or any(entry.due is None for entry in found):
-        return due or found
+    due = [e for e in found if e.due and window[0] <= _local_day(e.due.date) <= window[1]]
+    if due:
+        return due
+    # Preserve the reason for an uncountable series. An overflowing occurrence
+    # in the margin of a countable series does not belong in this window.
+    if found and all(entry.due is None for entry in found):
+        return found[:1]
     return [replace(entries[0], missing=_NOT_IN_WINDOW)]
+
+
+def _local_day(day: date) -> date:
+    return day.date() if isinstance(day, datetime) else day
 
 
 def _day(entry: TimelineEntry) -> str:
     if entry.due is None:
         return ""
-    day = entry.due.date
-    return (day.date() if isinstance(day, datetime) else day).isoformat()
+    return _local_day(entry.due.date).isoformat()

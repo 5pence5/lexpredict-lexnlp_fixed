@@ -60,6 +60,7 @@ PERSON_NOUNS = word_set(
     "owners sponsor sponsors host publisher author artist athlete executive professional "
     "physician hospital university institution government authority authorities agency "
     "agencies court courts arbitrator arbitrators tribunal mediator auditor auditors "
+    "inspector inspectors assessor assessors nominee nominees "
     "accountant accountants insurer insurers attorney attorneys counsel advisor advisors "
     "adviser advisers successor successors assignee assignees assignor assigns transferee "
     "transferor recipient discloser firm group team management manager managers president "
@@ -200,6 +201,7 @@ SENTENCE_STARTERS = word_set(
 ACTION_VERBS = word_set(
     "alter encumber hypothecate sublet underlet publicise erect pledge "
     "pay deliver provide notify use maintain keep obtain perform comply cooperate return "
+    "dispatch despatch "
     "destroy disclose assign transfer sell purchase buy indemnify defend hold reimburse "
     "furnish submit prepare make take give supply ship terminate promote market develop "
     "design manufacture install repair replace train support assist ensure cause procure "
@@ -219,6 +221,10 @@ ACTION_VERBS = word_set(
     "update deploy integrate link recruit rent lease sublease occupy"
 )
 
+# These additional acts also name things outside labelled instructions.
+LIST_VERBS = ACTION_VERBS | word_set(
+    "appeal apply archive demand invoke refer refuse restart reverse waive"
+)
 BE_RIGHT = word_set(
     "eligible entitled permitted allowed authorized authorised free licensed empowered"
 )

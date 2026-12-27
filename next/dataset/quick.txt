@@ -1,5 +1,4 @@
 # Labels a person's answer settles for many others like them. Contract, label, question.
-us-cfr-construction-fund n10 Does a rule for working out a sum count as a duty?
 us-cfr-construction-fund n13 “Shall be made only upon consent”: a right, or a ban without consent?
 us-cfr-tomato-insurance n1 “May select only one”: a right, or a ban on more?
 us-cuad-martin-transport n19 “Modified only by written agreement”: a duty, or a ban on other changes?

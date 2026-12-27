@@ -9,6 +9,9 @@ from collections import Counter
 from . import lexicon as lx
 from .tokens import Token
 
+# The tokenizer keeps a dotted abbreviation and its optional final stop together.
+# Both "Alder, L.L.C" and "Alder, L.L.C." need to pass the comma in one noun phrase.
+_DOTTED = ("l.l.c", "l.l.p", "l.p", "p.l.c", "n.v", "b.v", "s.a")
 _COMPANY = frozenset(
     [
         "inc",
@@ -23,15 +26,19 @@ _COMPANY = frozenset(
         "limited",
         "incorporated",
         "co.",
-        "l.p",
         "lp",
         "llp",
-        "n.v",
-        "b.v",
-        "s.a",
         "ag",
+        *(form + stop for form in _DOTTED for stop in ("", ".")),
     ]
 )
+# A lower-case abbreviation may end a proper name. The words "limited"
+# and "incorporated" can also modify an ordinary noun.
+_ABBREVIATIONS = _COMPANY - {"limited", "incorporated"}
+# These can also be place abbreviations or initials. Require capitals and
+# direct contact with a name, never a comma as in “Reno, NV”.
+_UPPER_ENDINGS = frozenset(("SA", "BV", "NV", "AB", "SARL", "SAS"))
+_LONG_ENDINGS = frozenset(("limited", "incorporated", "company", "corporation"))
 _QUOTED = re.compile(
     r"[(,]\s*(?:the|each|a|an|hereinafter|collectively|together|individually|or|,|\s)*[\"“]([^\"”]{2,40})[\"”]",
     re.I,
@@ -198,6 +205,65 @@ class People:
                 return k + 1 if self.toks[k].low == "name" else None
         return None
 
+    def company_end(self, i: int, b: int) -> int | None:
+        """Keep a legal ending attached to names such as “Alder & Reed Services, plc”."""
+        toks = self.toks
+        joined = i > 0 and toks[i - 1].text == "&"
+        recipient = i > 0 and toks[i - 1].low == "to"
+        for k in range(i, min(b - 1, i + 7)):
+            part = toks[k]
+            if part.text == "&" and i < k and toks[k - 1].word and toks[k + 1].cap:
+                # “Alder & Reed Ltd” still needs an ending after the next word.
+                joined = True
+                continue
+            if not part.word or not part.cap:
+                break
+            # Next to an ampersand, “A” can be an initial and “May” a surname.
+            beside_join = toks[k + 1].text == "&" or (k > 0 and toks[k - 1].text == "&")
+            if (part.low in _STOP or part.low in lx.DETERMINERS) and not (
+                beside_join and (part.text == "A" or part.low in lx.MODALS)
+            ):
+                break
+            end = k + 1 + (toks[k + 1].text == ",")
+            if end >= b:
+                break
+            suffix = toks[end]
+            if not (
+                suffix.low in _ABBREVIATIONS
+                or (end == k + 1 and suffix.text in _UPPER_ENDINGS)
+                or ((joined or recipient) and suffix.cap and suffix.low in _LONG_ENDINGS)
+            ):
+                continue
+            end += 1
+            if end < b and toks[end].text == ".":
+                end += 1
+            if end == b or toks[end].low in (",", "and", "or", "nor", "&", "trading"):
+                return end
+            if (
+                i
+                and toks[i - 1].low in ("by", "to")
+                and toks[end].low in ("to", "within", "before", "after", "on", "by")
+            ):
+                return end  # “by North Transfer Ltd within seven days”
+        return None
+
+    def modal_in_company(self, i: int, b: int) -> bool:
+        """In “Alder & May Ltd shall …” the later modal governs the company."""
+        if not self.toks[i].cap:
+            return False
+        if i >= 2 and self.toks[i - 1].text == "&":
+            start = i - 2
+        elif i + 1 < b and self.toks[i + 1].text == "&":
+            start = i
+        else:
+            return False
+        if self.company_end(start, b) is not None:
+            return True  # “to May & Alder Ltd by the Tenant”
+        for end in range(i + 2, min(i + 8, b)):
+            if self.toks[end].low in lx.MODALS:
+                return self.company_end(start, end) == end
+        return False
+
     def phrase(self, i: int, b: int) -> int | None:
         """If a noun phrase naming a person starts at ``i``, return the index after it."""
         if i >= len(self.toks):
@@ -207,8 +273,29 @@ class People:
             return i + 1
         if blank := self._blank(i, b):
             return blank
-        if not t.word or (t.low in _STOP - lx.RELATIVES and t.low != "both"):
+        if not t.word:
             return None
+        if t.cap:
+            # “The Agent trading as Willow Services SA” has one subject. Block
+            # the fallback below as well, or “SA” could stand alone as a name.
+            start = i
+            while start > max(0, i - 7):
+                prev = self.toks[start - 1]
+                if prev.text != "&" and not (prev.cap and prev.word and prev.low != "as"):
+                    break
+                start -= 1
+            if start and self.toks[start - 1].low == "as":
+                if start > 1 and self.toks[start - 2].low == "trading":
+                    return None
+            elif company := self.company_end(i, b):
+                return company
+        if t.low in _STOP - lx.RELATIVES and t.low != "both":
+            return None
+        return self._noun_phrase(i, b)
+
+    def _noun_phrase(self, i: int, b: int) -> int | None:
+        """Read a role, name or body with its articles and modifiers."""
+        t = self.toks[i]
         j, last = i, None
         det = t.low in lx.DETERMINERS
         if (

@@ -13,9 +13,10 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from math import isfinite
 from typing import Final, Protocol
 
-from lexnext.models import LocalModel, Tokens
+from lexnext.models import LocalModel, ModelFileError, Tokens
 
 from .model import Norm
 
@@ -102,23 +103,26 @@ def find_bearers(
     if not parties:
         return [None] * len(norms)
     phrases = [_phrase(n) for n in norms]
-    plain = [_named(phrase, parties) for phrase in phrases]
+    plain = _by_name(set(phrases), parties)
+    if all(phrase in plain for phrase in phrases):
+        return [plain[phrase] for phrase in phrases]
     scores = judge.scores(text, parties, norms)
     # "You" is the same party all through a contract, so every place where it is used counts.
     together: dict[str, list[Scores]] = defaultdict(list)
     for phrase, one in zip(phrases, scores, strict=True):
+        if any(not 0 <= k < len(parties) for k in one):
+            raise ValueError("a bearer score refers to an unknown party")
+        if any(not isfinite(p) or not 0 <= p <= 1 for p in one.values()):
+            raise ValueError("bearer scores must be finite probabilities")
         if one and (word := _YOU.get(phrase.lower())):
             together[word].append(one)
+    means = {word: _mean(votes) for word, votes in together.items()}
     out: list[Bearers | None] = []
-    for phrase, named, one in zip(phrases, plain, scores, strict=True):
-        if len(named) == 1:
-            out.append(Bearers((parties[named[0]].name,), named=True))
+    for phrase, one in zip(phrases, scores, strict=True):
+        if phrase in plain:
+            out.append(plain[phrase])
             continue
-        if len(parties) == 2 and _means_all(phrase):
-            out.append(Bearers(tuple(p.name for p in parties), named=True))
-            continue
-        votes = together.get(_YOU.get(phrase.lower(), ""))
-        chosen = _choose(_mean(votes) if votes else one)
+        chosen = _choose(means.get(_YOU.get(phrase.lower(), ""), one))
         if chosen:
             out.append(Bearers(tuple(parties[k].name for k in chosen), named=False))
         else:
@@ -186,11 +190,41 @@ def _choose(scores: Scores) -> list[int]:
 
 
 def _mean(votes: list[Scores]) -> Scores:
-    return {k: sum(v.get(k, 0.0) for v in votes) / len(votes) for k in votes[0]}
+    totals: dict[int, float] = defaultdict(float)
+    for vote in votes:
+        for k, p in vote.items():
+            totals[k] += p
+    return {k: totals[k] / len(votes) for k in sorted(totals)}
 
 
 def _means_all(phrase: str) -> bool:
     return bool(_ALL.search(phrase)) and not _NOT_ALL.search(phrase)
+
+
+def _name_key(name: str) -> str:
+    return _ARTICLE.sub("", name.lower().replace("\u2019", "'"))
+
+
+def _by_name(phrases: set[str], parties: Sequence[KnownParty]) -> dict[str, Bearers | None]:
+    """Read each distinct actor once. An exact role beats a shorter name inside it."""
+    exact: dict[str, set[int]] = defaultdict(set)
+    for k, party in enumerate(parties):
+        for name in party.all_names:
+            exact[_name_key(name)].add(k)
+    out: dict[str, Bearers | None] = {}
+    for phrase in phrases:
+        if not phrase:
+            continue
+        if len(parties) == 2 and _means_all(phrase):
+            out[phrase] = Bearers(tuple(p.name for p in parties), named=True)
+        elif ids := exact.get(_name_key(phrase)):
+            # A score cannot settle which of two parties a shared alias denotes.
+            out[phrase] = (
+                Bearers((parties[next(iter(ids))].name,), named=True) if len(ids) == 1 else None
+            )
+        elif len(named := _named(phrase, parties)) == 1:
+            out[phrase] = Bearers((parties[named[0]].name,), named=True)
+    return out
 
 
 def _named(phrase: str, parties: Sequence[KnownParty]) -> list[int]:
@@ -334,6 +368,8 @@ class ModelJudge:
         [sure] = self._model.run(
             "pairs", hidden=hidden, verb=[v for v, _ in pairs], party=[p for _, p in pairs]
         )
+        if len(sure) != len(pairs) or any(len(row) == 0 for row in sure):
+            raise ModelFileError("expected one bearer score per verb and party")
         width = len(piece.parties)
         return [
             (number, {k: float(sure[row * width + k][0]) for k in range(width)})
@@ -355,13 +391,16 @@ def _windows(text: str, norms: Sequence[Norm]) -> Iterable[tuple[int, int, list[
     for number in sorted(range(len(norms)), key=lambda k: norms[k].verb.start):
         span, verb = norms[number].span, norms[number].verb
         first, last = min(span.start, verb.start), max(span.end, verb.end)
-        begin = max(text.rfind("\n", 0, first) + 1, first - 600, 0)
-        line = text.find("\n", last)
-        end = min(len(text) if line < 0 else line, last + 400)
+        begin = max(first - 600, 0)
+        begin = max(begin, text.rfind("\n", begin, first) + 1)
+        end = min(len(text), last + 400)
+        if (line := text.find("\n", last, end)) >= 0:
+            end = line
         if out and (verb.end <= out[-1][1] or end - out[-1][0] < WINDOW):
             a, b, numbers = out[-1]
             grown = b if verb.end <= b else max(b, end)
-            out[-1] = (a, grown, [*numbers, number])
+            numbers.append(number)
+            out[-1] = (a, grown, numbers)
         else:
             out.append((begin, end, [number]))
     return out

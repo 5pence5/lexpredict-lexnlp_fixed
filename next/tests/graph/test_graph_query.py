@@ -264,8 +264,10 @@ def test_what_binds_somebody_else_is_no_answer(question):
     assert "was not found for" in answer.reason or "the sweeper" in answer.reason
 
 
-def test_what_a_party_is_owed_names_who_is_bound():
-    answer = ask(pair(), "Does Pike get a rebate?")
+@pytest.mark.parametrize("tail", ["", " within 30 days"])
+def test_what_a_party_is_owed_names_who_is_bound(tail):
+    answer = ask(pair(), f"Does Pike get a rebate{tail}?")
+    assert answer.query.party == "p"
     assert [m.duty for m in answer.matches] == ["rebate"]
     assert answer.matches[0].notes == ("This binds Orla Ltd, not Pike Ltd.",)
 
@@ -618,3 +620,75 @@ def test_all_bans_of_one_list_are_given():
     facts = replace(facts, norms=tuple(replace(n, bearer=(who, who + 4)) for n in facts.norms))
     answer = ask(build_graph(facts), "What must Pike not do with the barn?")
     assert {m.duty for m in answer.matches} == {"a", "b", "c"}
+
+
+def test_remedies_can_accompany_an_ordinary_search_without_changing_it(services):
+    question = "What must the Supplier do within 30 days?"
+    plain = ask(services, question)
+    answer = ask(services, question, show_remedies=True)
+    assert answer.query.show_remedies
+    assert not answer.query.consequences
+    assert answer.query == read_question(services, question, show_remedies=True)
+    assert find(services, answer.query) == answer
+    stripped = tuple(replace(m, consequences=()) for m in answer.matches)
+    assert replace(answer, matches=stripped, query=plain.query) == plain
+    assert not any(m.consequences for m in plain.matches)
+    by_id = {m.duty: m for m in answer.matches}
+    callout = by_id["n-5.1(a)-1"].consequences[0]
+    assert callout.stated
+    assert callout.quote.clause == "5.2"
+    assert [q.text for q in callout.amounts] == ["£400"]
+    assert [q.text for q in callout.limits] == ["£750,000"]
+    possible = by_id["n-3.3-1"].consequences[0]
+    assert possible.scope == "duty"
+    assert not possible.stated
+    assert any(c.scope == "agreement" for m in answer.matches for c in m.consequences)
+    assert "Read each consequence" in to_markdown(answer)
+
+
+def test_explicit_breach_question_is_not_read_or_confirmed_twice(services):
+    text = "What must the Supplier do within 30 days, and what does it cost if they don't?"
+    once, twice = [], []
+    plain = ask(services, text, confirm=once.append)
+    answer = ask(services, text, show_remedies=True, confirm=twice.append)
+    assert once
+    assert once == twice
+    assert replace(answer, query=plain.query) == plain
+    assert to_markdown(plain) == to_markdown(answer)
+
+
+def test_adding_remedies_preserves_refusals_and_does_not_pick_unrelated_passages():
+    graph = build_graph(adrift())
+    for question in ("What must I do?", "What must Orla file?", "What must Pike keep?"):
+        plain = ask(graph, question)
+        result = ask(graph, question, show_remedies=True)
+        assert replace(result, query=plain.query) == plain
+        assert not result.check
+    assert result.matches[0].duty == "bees"
+    assert "no consequence was confirmed" in to_markdown(result)
+    assert "vines" not in to_markdown(result)
+
+
+def test_showing_remedies_does_not_treat_a_right_or_a_cap_as_a_duty(services):
+    calls = []
+    for query in (Query(kinds=frozenset({"permission", "right"})), Query(caps=True)):
+        plain = find(services, query)
+        assert plain.matches or plain.unnamed
+        answer = find(services, replace(query, show_remedies=True), confirm=calls.append)
+        assert replace(answer, query=query) == plain
+        assert to_markdown(answer) == to_markdown(plain)
+    assert not calls
+
+
+def test_an_unnamed_ban_is_breached_by_doing_the_act():
+    graph = build_graph(
+        contract(
+            "Parking is prohibited.",
+            [duty("ban", "Parking is prohibited", None, kind="prohibition")],
+        )
+    )
+    answer = ask(graph, "What is prohibited for Pike?", show_remedies=True)
+    assert [m.duty for m in answer.unnamed] == ["ban"]
+    assert "If breached" in to_markdown(answer)
+    assert "If not done" not in to_markdown(answer)
+    assert find(graph, Query(party="p", show_remedies=True)).unnamed == answer.unnamed

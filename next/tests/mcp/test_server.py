@@ -98,6 +98,41 @@ def test_what_an_assistant_is_told_fits():
     assert "untrusted" in INSTRUCTIONS
 
 
+def test_find_duties_accepts_a_calendar_day_for_the_cutoff(tmp_path):
+    text = "The Buyer shall pay by February 29, 2028. The Buyer shall report by March 1, 2028."
+    (tmp_path / "duties.txt").write_text(text, encoding="utf-8")
+    args = {"contract": "duties.txt", "due_by": "2028-02-29"}
+    answer = call(tmp_path, "find_duties", args)
+    assert not answer.is_error
+    (row,) = json.loads(answer.content[0].text)["items"]
+    assert row["time_limits"] == ["by February 29, 2028"]
+    for invalid in ["2027-02-29", "2028-02-29T10:00", 20280229]:
+        refused = call(tmp_path, "find_duties", args | {"due_by": invalid})
+        assert refused.is_error
+        assert "due_by" in refused.content[0].text
+
+
+def test_work_out_deadlines_keeps_event_times_in_a_calendar_window(tmp_path):
+    text = "The Buyer shall pay within 5 hours after receipt of the invoice."
+    (tmp_path / "terms.txt").write_text(text, encoding="utf-8")
+    name = "work_out_deadlines"
+    event = "2027-06-30T23:15+01:00"
+    args = {"contract": "terms.txt", "events": {"receipt of the invoice": event}}
+    good = call(tmp_path, name, args)
+    assert not good.is_error
+    (row,) = json.loads(good.content[0].text)["items"]
+    assert row["date"] == "2027-07-01T04:15:00+01:00"
+    mixed = call(tmp_path, name, args | {"window_start": event, "window_end": "2027-07-01"})
+    assert not mixed.is_error
+    assert json.loads(mixed.content[0].text)["items"] == [row]
+    bad = call(
+        tmp_path, name, args | {"window_start": "2027-06-30T25:00", "window_end": "2027-07-01"}
+    )
+    assert bad.is_error
+    assert "window_start" in bad.content[0].text
+    assert "TypeError" not in bad.content[0].text
+
+
 def test_words_of_a_contract_stay_in_its_fields(folder):
     """A trap in a contract comes back only as quoted data, never as words of the server."""
     kinds = ["obligation", "clause", "finding"]
