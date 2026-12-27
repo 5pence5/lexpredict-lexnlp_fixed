@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: MIT
 """Draft repair suggestions must resolve to actual words without changing any input."""
 
+import json
 import re
+import sys
+from pathlib import Path
 
 import pytest
 
-from .. import records, spans
+from .. import __main__ as commands
+from .. import records, spans, store
 
 
 def suggest(text: str, reference: str) -> list[str]:
@@ -77,3 +81,79 @@ def test_a_quote_may_start_at_the_last_character_of_a_unit() -> None:
         start, end = quotes.find(f"{number}|A B")
         assert text[start:end] == "A\n\nB"
     assert suggest(text, "2|A B") == ["1#1|", "4#1|"]
+
+
+def excerpts(text: str, reference: str) -> list[str]:
+    quotes = spans.Quotes(text)
+    with pytest.raises(spans.QuoteError):
+        quotes.find(reference)
+    options = quotes.candidates(reference)
+    assert len(options) <= 4
+    for candidate, a, b in options:
+        assert quotes.find(candidate) == (a, b)
+        assert text[a:b] == candidate.split("|", 1)[1]
+    return [candidate for candidate, _, _ in options]
+
+
+def test_excerpts_distinguish_repeated_words_and_prefer_an_exact_match_elsewhere() -> None:
+    text = "Buyer must pay the full fee. Buyer may cancel.\n\nBuyer shall pay the fee."
+    assert excerpts(text, "1|Buyer") == ["1#1|Buyer", "1#2|Buyer", "2#1|Buyer"]
+    assert excerpts(text, "1|pay the fee") == ["2#1|pay the fee"]
+    assert excerpts("Buyer " * 8, "1#9|Buyer") == [f"1#{n}|Buyer" for n in range(1, 5)]
+
+
+@pytest.mark.parametrize(
+    "words", ["Pay the service fee", "pay the fee", "pay the contract fee", "pay the service, fee"]
+)
+def test_suggestions_copy_the_actual_words_and_whitespace(words: str) -> None:
+    text = "📄 Payable today. We must pay the “service”\r\nfee."
+    assert excerpts(text, "1|" + words) == ["1#1|pay the “service”\r\nfee"]
+
+
+@pytest.mark.parametrize(
+    ("words", "source"),
+    [
+        ("pay the $50 fee", "pay the £50 fee"),
+        ("pay within 60 days", "pay within 30 days"),
+        ("Buyer shall pay the fee", "Buyer shall not pay the fee"),
+        ("Buyer may pay the fee", "Buyer must pay the fee"),
+        ("give written notice before delivery", "give written notice after delivery"),
+        ("pay the charge", "pay the fee"),
+        ("pay the full charge promptly", "pay the overdue fee promptly"),
+        ("pay A to B promptly", "pay to A B promptly"),
+        ("pay the fee", "Other.\n\npay the full fee"),
+        ("pay >> charge", "pay the fee"),
+    ],
+)
+def test_no_guess_for_changed_figures_polarity_or_unanchored_phrases(words: str, source: str) -> None:
+    assert excerpts(source, "1|" + words) == []
+
+
+def test_inspection_is_opt_in_and_never_accepts_or_edits_a_draft(
+    tmp_path: Path, capsys: pytest.CaptureFixture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = "📄 Buyer shall pay the “service”\nfee."
+    ref = "1|pay the fee"
+    draft = {"norms": [{"id": "n1", "type": "obligation", "action": ref}]}
+    monkeypatch.setattr(store, "TEXTS", tmp_path)
+    (tmp_path / "demo.txt").write_text(source, encoding="utf-8", newline="")
+    path = tmp_path / "demo.candidate.json"
+    path.write_text(json.dumps(draft), encoding="utf-8")
+    before = {file: file.read_bytes() for file in tmp_path.iterdir()}
+    args = ["dataset", "check-draft", str(path)]
+    monkeypatch.setattr(sys, "argv", args)
+    assert commands.main() == 1
+    ordinary = capsys.readouterr().out
+    assert "norms n1 action" in ordinary
+    assert "Inspect" not in ordinary
+    monkeypatch.setattr(sys, "argv", [*args, "--suggest"])
+    assert commands.main() == 1
+    report = capsys.readouterr().out
+    assert ordinary.rstrip() in report
+    ((candidate, a, b),) = spans.Quotes(source).candidates(ref)
+    assert f"Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b})" in report
+    assert "Buyer shall" in report
+    assert {file: file.read_bytes() for file in tmp_path.iterdir()} == before
+    assert records.build(draft, source, suggest=True)[0]["norms"] == []
+    draft["norms"][0]["action"] = candidate
+    assert records.build(draft, source, suggest=True) == records.build(draft, source)

@@ -57,7 +57,7 @@ def check_draft(args: argparse.Namespace) -> int:
             print(f"{path.name}: cannot read the contract text: {error}")
             failed = 1
             continue
-        out, problems = records.build(draft, text)
+        out, problems = records.build(draft, text, suggest=getattr(args, "suggest", False))
         print(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
         print("\n".join(problems) if problems else "No problems.")
         failed |= bool(problems)
@@ -389,6 +389,7 @@ def main() -> int:
     add("show", show, "print a contract with numbered units").add_argument("id")
     command = add("check-draft", check_draft, "check drafts and list what to fix")
     command.add_argument("files", nargs="+", type=Path)
+    command.add_argument("--suggest", action="store_true", help="show source excerpts to inspect for failed quotes")
     command.add_argument(
         "--impact", action="store_true", help="compare valid drafts to current labels and flag affected checks"
     )
