@@ -159,6 +159,30 @@ _LIST_LABEL: Final = re.compile(
     re.I,
 )
 _GROUP_CUE: Final = re.compile(r"\b(?:collectively|jointly|together)\b", re.I)
+_SIDE_NAME: Final = re.compile(
+    r"""(?P<name>.+?) \((?:the )?(?P<q>["'\u2018\u201c])(?P<role>[\w -]{2,80})"""
+    r"""(?P<e>["'\u2019\u201d])\)""",
+    re.I,
+)
+_SIDES: Final = re.compile(
+    r"(?P<each>each of )?(?P<members>[^;]{3,400}?)"
+    r"(?:(?: (?:is|are)(?: hereafter| hereinafter)?(?: individually| each)?"
+    r"(?: referred to| known| called)(?: herein)?(?: each)?(?: as)?"
+    r"|,(?: each)?| (?P<paired>\()(?:each|individually)) "
+    r"""a (?P<q1>["'\u2018\u201c])Party(?P<e1>["'\u2019\u201d])"""
+    r"(?: to this (?:agreement|contract))?,? and (?:collectively|together),?(?: as)?"
+    r"| are(?: hereafter| hereinafter)? collectively (?:referred to|known) as"
+    r"| (?P<open>\()(?:collectively|together),?(?: as)?)"
+    r""" (?:the )?(?P<q2>["'\u2018\u201c])(?:the )?Parties\.?(?P<e2>["'\u2019\u201d])"""
+    r"(?(open)\))(?(paired)\))",
+    re.I,
+)
+_BOUNDARY: Final = re.compile(r"""(?:[.;(]|\.[\"'\u2019\u201d]|\bbetween|\bamong)$""", re.I)
+_END_LABEL: Final = re.compile(r"""[.]?["'\u2019\u201d]?\)?""")
+_SIDE_OPEN: Final = re.compile(r"\s*(?:(?:if|when|unless|where)\s+)?(?:the\s+)?", re.I)
+_SIDE_EXTRA: Final = re.compile(
+    r"\s*(?:[,/&]|\b(?:and|or|nor|acting|through|as|with|on\s+behalf)\b)", re.I
+)
 _LEGAL_FORM: Final = re.compile(
     r",\s+an?\s+(?:[A-Z][a-z]+\s+){0,3}"
     r"(?:corporation|limited partnership|limited liability company|private limited company)"
@@ -433,8 +457,95 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
     return groups
 
 
-def _reserved_names(facts: Facts, groups: dict[str, tuple[str, ...]]) -> re.Pattern[str] | None:
-    """Keep a broken declaration of “East Parties” from binding every party."""
+@dataclass(frozen=True, slots=True)
+class _Signatories:
+    """The parties to the agreement, and any expressly designated joint side."""
+
+    members: tuple[str, ...]
+    joint: tuple[tuple[str, ...], tuple[str, ...]] | None = None
+
+
+def _agreement_parties(
+    facts: Facts, names: dict[str, set[str]], groups: dict[str, tuple[str, ...]]
+) -> _Signatories | None:
+    """Limit 'either Party' to the two sides of a single explicit definition."""
+    if len(facts.parties) < 3 or not facts.terms or "parties" in names or "party" in names:
+        return None
+    terms = [t for t in facts.terms if _bare(t.term).casefold() == "parties"]
+    if len(terms) != 1:
+        return None
+    term = terms[0]
+    if any(
+        _bare(t.term).casefold() == "party" and not (t.start == term.start and t.end < term.end)
+        for t in facts.terms
+    ):
+        return None
+    text = facts.text
+    prior = text[max(0, term.start - 80) : term.start].rstrip()
+    if prior and not _BOUNDARY.search(prior):
+        return None  # "For the purposes of this clause only, ..."
+    # A term may end inside a quote. Only close it with actual punctuation.
+    close = _END_LABEL.match(text, term.end)
+    end = close.end() if close else term.end
+    said = " ".join(text[term.start : end].split())
+    following = text[end : end + 32].lstrip()
+    if (
+        following
+        and following[0] not in ".;"
+        and not re.search(r"""\.["'\u2019\u201d]?\)?$""", said)
+    ):
+        return None
+    said = said.removesuffix(".")
+    if prior.endswith("("):
+        if not said.endswith(")"):
+            return None
+        said = said[:-1]
+    match = _SIDES.fullmatch(said)
+    if not match or _CLOSE[match["q2"]] != match["e2"]:
+        return None
+    if match["q1"] and _CLOSE[match["q1"]] != match["e1"]:
+        return None
+
+    def side(name: str) -> tuple[str, ...]:
+        label = _SIDE_NAME.fullmatch(name)
+        key = _bare(label["name"] if label else name).casefold()
+        ids = names.get(key)
+        found = tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
+        if label and (
+            _CLOSE[label["q"]] != label["e"]
+            or names.get(_bare(label["role"]).casefold()) != set(found)
+        ):
+            return ()
+        return found
+
+    members = match["members"]
+    pairs = []
+    for split in re.finditer(r" and ", members, re.I):
+        left, right = side(members[: split.start()]), side(members[split.end() :])
+        if left and right and set(left).isdisjoint(right):
+            pairs.append((left, right))
+    if len(pairs) != 1:
+        return None
+    left, right = pairs[0]
+    # Two vendors are a single opposite side only when the agreement
+    # expressly calls each side a Party. A plural term alone is insufficient.
+    each = match["q1"] and (
+        match["each"]
+        or re.search(
+            r"\b(?:each|individually)\b", said[match.end("members") : match.start("q1")], re.I
+        )
+    )
+    members = left + right
+    joint = (left, right) if each and len(members) > 2 else None
+    if len(members) == len(facts.parties):
+        if not joint:
+            return None
+        members = tuple(p.id for p in facts.parties)
+    return _Signatories(members, joint)
+
+
+def _reserved_names(facts: Facts, groups: dict[str, tuple[str, ...]]) -> re.Pattern[str]:
+    """Keep an outsider or an incomplete reference to “East Parties” from binding every party."""
     protected = set(groups)
     for term in facts.terms:
         key = _bare(term.term).casefold()
@@ -442,8 +553,9 @@ def _reserved_names(facts: Facts, groups: dict[str, tuple[str, ...]]) -> re.Patt
             facts.text, term.start, term.end
         ):
             protected.add(key)
-    reserved = "|".join(map(re.escape, sorted(protected))).replace(r"\ ", r"\s+")
-    return re.compile(rf"\b(?:{reserved})\b", re.I) if reserved else None
+    labels = [r"(?:third|outside|external|unrelated)[\s-]+part(?:y|ies)"]
+    labels.extend(re.escape(name).replace(r"\ ", r"\s+") for name in sorted(protected))
+    return re.compile(rf"\b(?:{'|'.join(labels)})\b", re.I)
 
 
 def _pronouns(party: Party, text: str) -> list[str]:
@@ -517,11 +629,12 @@ class Parties:
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
         self._groups = _collectives(facts, names)
+        self._signers = _agreement_parties(facts, names, self._groups) or _Signatories(self.ids)
         self._speakers = _speakers(facts, names)
         labels = "|".join(map(re.escape, sorted(self._groups, key=len, reverse=True))).replace(
             r"\ ", r"\s+"
         )
-        self._group_name = _reserved_names(facts, self._groups)
+        self._reserved = _reserved_names(facts, self._groups)
         self._group = (
             re.compile(
                 r"\s*(?:(?:if|when|unless|where)\s+)?(?:(?:each|all)\s+of\s+)?(?:the\s+)?"
@@ -598,6 +711,8 @@ class Parties:
 
     def collective(self, name: str) -> Who:
         """Return the members of an expressly named group, if there is one."""
+        if self._signers.members != self.ids and _bare(name).casefold() == "parties":
+            return Who(self._signers.members, "every_party", 0.9)
         if not self._groups:
             return UNKNOWN
         ids = self._groups.get(_bare(name).casefold())
@@ -722,26 +837,28 @@ class Parties:
             return Who(named, "named", 0.98, alternatives=pair)
         if mentions:
             return _AMBIGUOUS
-        if self._group_name and self._group_name.search(text):
+        if self._reserved.search(text):
             return _AMBIGUOUS  # "one of the East Parties" does not mean every party.
         if self._role and (role := self._role.search(text)):
-            return Who(self.ids, "role", 0.8, role[0].lower())
+            return Who(self._signers.members, "role", 0.8, role[0].lower())
         if _OF_THEM.search(text):
             for place in before:
                 if not isinstance(place, Who):
                     them = tuple(dict.fromkeys(p for _, _, p in self.named_in(*place)))
                     if len(them) > 1:
                         return Who(them, "of_them", 0.85)
-            return Who(self.ids, "every_party", 0.7)
+            return Who(self._signers.members, "every_party", 0.7)
         if _PRONOUN.search(text) and not _ALL.search(text.replace("such", "")):
             if _IMPERSONAL.match(self._text, where[0]):
                 return UNKNOWN
             return self._antecedent(before)
         owner = _OWNER.search(text)
         if owner and self._shared and self._shared.search(text, owner.end()):
-            return Who(self.ids, "every_party", 0.5)  # whichever party the asset belongs to
+            return Who(
+                self._signers.members, "every_party", 0.5
+            )  # whichever party the asset belongs to
         if _ALL.search(text) or re.fullmatch(r"\s*part(?:y|ies)\s*", text, re.I):
-            return Who(self.ids, "every_party", 0.9)
+            return Who(self._signers.members, "every_party", 0.9)
         return UNKNOWN
 
     def subject(self, where: Range) -> Who:
@@ -771,15 +888,15 @@ class Parties:
             end = first[1] - where[0]
             generic = text[offset:end].casefold() in {"party", "parties"}
             text = text[: end if generic else offset]
-        if self._group_name and (partial := self._group_name.search(text)):
+        if partial := self._reserved.search(text):
             hits.append((partial.start(), _AMBIGUOUS))
             text = text[: partial.start()]
         role = self._role.search(text) if self._role else None
         if role:
-            hits.append((role.start(), Who(self.ids, "role", 0.8, role[0].lower())))
+            hits.append((role.start(), Who(self._signers.members, "role", 0.8, role[0].lower())))
         every = _ALL.search(text)
         if every and not (role and every.start() <= role.start() < every.end()):
-            hits.append((every.start(), Who(self.ids, "every_party", 0.8)))
+            hits.append((every.start(), Who(self._signers.members, "every_party", 0.8)))
         return min(hits, key=lambda h: h[0])[1] if hits else UNKNOWN
 
     def doer(self, where: Range) -> Who:
@@ -822,21 +939,56 @@ class Parties:
                 return replace(who, rule=rule, confidence=round(who.confidence * 0.85, 3))
         return UNKNOWN
 
+    def _whole_side(self, place: Range | Who, who: Who) -> bool:
+        """Check that the condition actually starts with the complete named side."""
+        if who.alternatives:
+            return False
+        if isinstance(place, Who):
+            return True
+        start, stop = place
+        if self._group and (group := self._group.match(self._text, start, stop)):
+            end = group.end()
+        else:
+            mentions = self._inside(*place)
+            if not mentions or not _SIDE_OPEN.fullmatch(self._text, start, mentions[0][0]):
+                return False
+            _, end, owners = mentions[0]
+            if len(mentions) > 1:
+                second, finish, others = mentions[1]
+                if re.fullmatch(r"\s+and\s+(?:the\s+)?", self._text[end:second], re.I):
+                    end = finish
+                    owners += others
+            if set(owners) != set(who.parties):
+                return False
+        return not _SIDE_EXTRA.match(self._text, end, stop)
+
     def other_than(self, before: Sequence[Range | Who], *, singular: bool = False) -> Who:
         """Who "the other party" is, given places that say who the first one is."""
-        if len(self.ids) < 2:
+        members = self._signers.members
+        if len(members) < 2:
             return UNKNOWN
         for place in before:
             who = place if isinstance(place, Who) else self.subject(place)
             if who is _AMBIGUOUS:
                 return _AMBIGUOUS
-            if who.alternatives and len(who.parties) < len(self.ids):
+            if members != self.ids and not set(who.parties) <= set(members):
+                return UNKNOWN
+            if self._signers.joint and who.parties and not who.generic:
+                if not self._whole_side(place, who):
+                    return UNKNOWN
+                left, right = self._signers.joint
+                if set(who.parties) == set(left):
+                    return Who(right, "the_other", 0.8)
+                if set(who.parties) == set(right):
+                    return Who(left, "the_other", 0.8)
+                return UNKNOWN
+            if who.alternatives and len(who.parties) < len(members):
                 # The two sides can trade places. A third party cannot.
                 return Who(who.parties, "the_other", 0.7, alternatives=True)
             if who.generic or who.alternatives:
                 return Who(who.parties, "every_party", 0.7)
             if who.parties:
-                rest = tuple(p for p in self.ids if p not in who.parties)
+                rest = tuple(p for p in members if p not in who.parties)
                 if not rest or (singular and len(rest) != 1):
                     return UNKNOWN
                 return Who(rest, "the_other", 0.8 if len(rest) == 1 else 0.5)
