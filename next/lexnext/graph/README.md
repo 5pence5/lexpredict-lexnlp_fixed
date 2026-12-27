@@ -55,6 +55,8 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - “When must Pike pay?” prefers matches that give a deadline. If none has a deadline, the reader keeps the undated matches for review. `Query.prefer_dated` carries this choice through replay. It differs from a `within` or `due_by` limit, which a duty must meet to appear.
+- “If Orla fails to pay within 3 days, Pike may terminate within 30 days” gives Pike 30 days. The 3 days belong to the condition. Look in `match.deadlines` for the time to act and `match.condition_times` for times mentioned in conditions and exceptions. Only the former count toward a `within` or `due_by` search.
+- Each `ConditionTime` quotes a time (`quote`) and its surrounding words (`context`). Its `kind` is `if` for a condition or `unless` for an exception. When a list has lost its boundaries, `failure` flags a possible missed deadline for review. Read the source to check which failure it belongs to. A period named without a length stays unquantified.
 - For wording that might identify the recipient, `Query.recipient_fallback` preserves the second search if no direct duty was found. `"named"` checks for a link to that recipient. `"two_party"` can also infer the other party when there are exactly two and no recipient is named. Check the cited words before relying on that inference. Manual searches have neither preference by default.
 - Keep `Query.refusal` when saving a question. If a name was missing, a time limit could not be applied or the request was too vague, `find` preserves that reason and any suggestions. A manually constructed `Query()` intentionally lists everything. The refusal can contain a name or time phrase from the question. Its printed representation omits that field.
 - To see what may follow a breach alongside ordinary results, use `ask(graph, "What must the Supplier deliver?", show_remedies=True)`. The same option works with `read_question` and `Query`. It looks up remedies only after selecting the obligations and prohibitions. It preserves the duties, their order and any refusal. It can include agreement-wide provisions and suggestions with `stated=False`. Check each quote before relying on a link. A missing link tells you nothing about whether the contract contains a remedy.
@@ -196,11 +198,14 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 | `bound`, `owed_to` | a duty to the party who must act, and to the one who benefits |
 | `if`, `unless` | a duty to its conditions and exceptions |
 | `due`, `amount` | a duty to its time limits and sums |
+| `condition_time` | a duty to a time in a condition, exception or possible failure. The first evidence span gives the surrounding words |
 | `on_breach` | a duty to what applies when it is not performed. `scope` is `duty`, `clause` or `agreement` |
 | `limits` | a cap to the duties whose cost it limits |
 | `uses`, `defines`, `names` | defined terms |
 | `refers_to`, `overrides` | clauses to each other |
 | `amends`, `makes`, `changes` | an amendment to its contract and clauses |
+
+Graphs saved before `condition_time` still load. Rebuild from the source to populate these links. Older readers with a fixed set of link names can reject graphs containing the new link.
 
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 

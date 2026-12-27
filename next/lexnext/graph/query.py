@@ -171,6 +171,18 @@ class Quote:
     clause: str | None
 
 
+@dataclass(frozen=True, slots=True)
+class ConditionTime:
+    """A time mentioned in an event, separate from the time to act."""
+
+    kind: str
+    """Condition (if), exception (unless) or a failure in an unsegmented list (failure)."""
+    quote: Quote
+    """The literal time phrase."""
+    context: Quote
+    """The surrounding condition, exception or failure, including the time phrase."""
+
+
 NEXT_SENTENCE: Final = "next_sentence"
 ANY_BREACH: Final = "any_breach"
 MAYBE_ANY_BREACH: Final = "maybe_any_breach"
@@ -248,6 +260,8 @@ class Match:
     """
     price_review: Quote | None = field(default=None, kw_only=True)
     """A fee list that needs reading as a whole before assigning any amount."""
+    condition_times: tuple[ConditionTime, ...] = field(default=(), kw_only=True)
+    """Times in conditions and exceptions. Only deadlines limit the requested act."""
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
@@ -1458,6 +1472,22 @@ def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
     return tuple(out)
 
 
+def _condition_times(graph: ContractGraph, duty: Node) -> tuple[ConditionTime, ...]:
+    times = []
+    for edge in graph.out(duty.id, "condition_time"):
+        span = graph.node(edge.target).spans[0]
+        label = _clause_label(graph, edge.target) or _clause_label(graph, duty.id)
+        context = edge.evidence[0] if edge.evidence else span
+        times.append(
+            ConditionTime(
+                str(edge.attrs.get("kind", "if")),
+                _quote(graph, span, label),
+                _quote(graph, context, label),
+            )
+        )
+    return tuple(sorted(times, key=lambda t: t.quote.span))
+
+
 def _names(graph: ContractGraph, duty_id: str) -> tuple[str, ...]:
     return tuple(n.label for n in graph.targets(duty_id, "bound"))
 
@@ -1548,6 +1578,7 @@ def _match(
         quote=_quote(graph, duty.spans[0], label),
         matched_action=_quote(graph, Span(duty.spans[0].doc, *action), label) if action else None,
         deadlines=_quotes(graph, due),
+        condition_times=_condition_times(graph, duty),
         amounts=_quotes(graph, amounts),
         price_review=_quote(graph, Span(duty.spans[0].doc, *review), label) if review else None,
         matched_instalments=tuple(_quote(graph, row, label) for row in rows),

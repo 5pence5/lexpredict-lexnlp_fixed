@@ -21,6 +21,7 @@ from typing import Any, Final, cast
 from lexnext import Extraction, ExtractionResult
 
 from .agencies import agencies
+from .condition_times import trim_demands
 from .facts import (
     Amount,
     AmountKind,
@@ -932,6 +933,7 @@ class _Reader:
             if getattr(f.value, "role", None) in {"lookback", "cure"}
         ]
         events = list(self.event_periods(homes, _Ranges(taken), ends, days))
+        trim_demands(self.text, norms, events)
         yield from made
         yield from events
         taken += [d.range for d in events]

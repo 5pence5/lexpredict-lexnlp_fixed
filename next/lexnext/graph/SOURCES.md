@@ -1,5 +1,7 @@
 # Sources
 
+The time phrases, failure verbs and checks on list boundaries in `condition_times.py` were written here on 2026-12-27 under the MIT licence. We checked them with original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the contract licences and the CC BY 4.0 labels.
+
 The ASCII word boundaries and payment checks in `words.py`, `payment_questions.py` and `look.py` were derived from the existing MIT rules here on 2026-12-27. Examples are original.
 
 The wording for lists by kind of rule in `query.py` was written for this project on 2026-12-27 under the MIT licence. The tests use invented questions and agreements.

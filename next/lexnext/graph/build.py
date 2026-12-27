@@ -53,6 +53,7 @@ from .any_breach import (
     relative_actor,
     sentences,
 )
+from .condition_times import interruptions, named_period
 from .facts import (
     Amount,
     Clause,
@@ -415,6 +416,7 @@ class _Builder:
         self.contain()
         self.bind()
         self.link_times()
+        self.link_condition_times()
 
     def run(self) -> ContractGraph:
         self.link_duties()
@@ -607,11 +609,18 @@ class _Builder:
                 by_duty[home].append(deadline)
         for duty in self.duties:
             norm = duty.norm
+            interrupted = self.link_interruptions(norm)
             for place in norm.timing:
                 stated = [
                     d for _, _, d in self.deadlines.overlapping(*place) if isinstance(d, Deadline)
                 ]
-                direct = [d for d in stated if is_its_time(self.text, norm, d)]
+                direct = [
+                    d
+                    for d in stated
+                    if d.id not in interrupted
+                    and not self.times_condition(norm, d)
+                    and is_its_time(self.text, norm, d)
+                ]
                 for deadline in direct:
                     duty.timed = True
                     self.link(
@@ -642,6 +651,8 @@ class _Builder:
                         )  # fmt: skip
             if not duty.timed:
                 for deadline in by_duty.get(duty, ()):
+                    if deadline.id in interrupted:
+                        continue
                     if not self.inside_any(
                         deadline, (*norm.conditions, *norm.exceptions)
                     ) and is_its_time(self.text, norm, deadline):
@@ -654,6 +665,89 @@ class _Builder:
         self.link_list_times(homes)
         self.link_same_act(homes)
         self.link_survival(homes)
+
+    def link_interruptions(self, norm: Norm) -> set[str]:
+        """Separate periods in 'failed, within ... , to ...' even in a flattened list."""
+        blocked: set[str] = set()
+        for when, context, role in interruptions(self.text, norm):
+            start, end = when
+            hits = [d for a, _, d in self.deadlines.overlapping(*when) if start <= a]
+            if not hits and not named_period(self.text, when):
+                continue
+            blocked.update(d.id for d in hits)
+            if hits and all(d.end <= end for d in hits):
+                for limit in hits:
+                    self.link(
+                        norm.id,
+                        limit.id,
+                        "condition_time",
+                        "interrupted_failure",
+                        [context, limit.range],
+                        min(norm.confidence, limit.confidence),
+                        {"kind": role},
+                    )
+                continue
+            # A named period can have no numeric value. A raw event can
+            # also extend into the resumed act. Quote only the insertion.
+            key = f"{norm.id}/period-{start}-{end}"
+            confidence = min(0.7, norm.confidence)
+            period = Deadline(
+                id=key,
+                start=start,
+                end=end,
+                relation=hits[0].relation if hits else read_relation(self.says(when)),
+                confidence=confidence,
+            )
+            self.node(period, "deadline", self.says(when))
+            home = self.clause_at(start, end) or self.document
+            self.link(home, key, "contains", "position")
+            self.link(
+                norm.id,
+                key,
+                "condition_time",
+                "interrupted_failure",
+                [context, when],
+                confidence,
+                {"kind": role},
+            )
+        return blocked
+
+    def is_limit(self, deadline: Deadline) -> bool:
+        # A standalone event, such as "upon request", can be both the
+        # condition and the time for acting. There is no period to separate.
+        return deadline.id in self.dated or deadline.relation in ("within", "by", "at_least_before")
+
+    def times_condition(self, norm: Norm, deadline: Deadline) -> bool:
+        """Check for a time in a condition, including one shared by an entire list."""
+        return (
+            bool(norm.conditions or norm.exceptions)
+            and self.is_limit(deadline)
+            and self.inside_any(deadline, (*norm.conditions, *norm.exceptions))
+        )
+
+    def link_condition_times(self) -> None:
+        """Keep time in a trigger apart from the time for exercising the right."""
+        for duty in self.duties:
+            norm = duty.norm
+            if not (norm.conditions or norm.exceptions):
+                continue
+            due = {e.target for e in self.g.out(norm.id, "due")}
+            for kind, places in (("unless", norm.exceptions), ("if", norm.conditions)):
+                for place in places:
+                    for start, end, limit in self.deadlines.overlapping(*place):
+                        if start < place[0] or end > place[1] or limit.id in due:
+                            continue
+                        if not isinstance(limit, Deadline) or not self.is_limit(limit):
+                            continue
+                        self.link(
+                            norm.id,
+                            limit.id,
+                            "condition_time",
+                            "inside_condition",
+                            [place, limit.range],
+                            min(norm.confidence, limit.confidence),
+                            {"kind": kind},
+                        )
 
     def link_opening_times(self, homes: Mapping[str, _Duty | None]) -> None:
         """Give "Within 15 days of a request, provide the records" to the duty that follows."""
@@ -668,7 +762,11 @@ class _Builder:
             stop = bisect_right(self.duty_starts, self.duty_starts[i], i + 1)
             duty = min(self.duties[i:stop], key=lambda d: d.norm.end)
             between = self.text[deadline.end : duty.norm.start]
-            if self.has_own_time(duty) or not _OPENS.fullmatch(between):
+            if (
+                self.has_own_time(duty)
+                or not _OPENS.fullmatch(between)
+                or self.times_condition(duty.norm, deadline)
+            ):
                 continue
             duty.timed = True
             self.link(
@@ -701,7 +799,7 @@ class _Builder:
                 if not last < place <= last + _SKIPPED:
                     break  # another list
                 last = place
-                if self.has_own_time(duty):
+                if self.has_own_time(duty) or self.times_condition(duty.norm, deadline):
                     continue
                 duty.timed = True
                 self.link(
@@ -734,6 +832,8 @@ class _Builder:
                 continue
             if home and home.clause != duty.clause:
                 continue
+            if self.times_condition(duty.norm, deadline):
+                continue
             duty.timed = True
             self.link(
                 duty.norm.id, deadline.id, "due", "same_act", [deadline.range],
@@ -760,7 +860,7 @@ class _Builder:
             refs = [r for r in self.refs_in(start, deadline.start) if r.end <= cue.start()]
             for ref in refs:
                 for duty in self.duties_under(ref.targets):
-                    if duty.norm.kind in _BINDING:
+                    if duty.norm.kind in _BINDING and not self.times_condition(duty.norm, deadline):
                         self.link(
                             duty.norm.id, deadline.id, "due", "survival",
                             [ref.range, deadline.range], 0.85 * deadline.confidence,
