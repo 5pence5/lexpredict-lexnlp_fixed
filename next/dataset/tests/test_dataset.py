@@ -562,7 +562,7 @@ def test_quick_reads_only_selected_contracts_and_reports_stale_questions(
     monkeypatch.setattr(sys, "argv", argv)
     assert commands.main() == 0
     assert "skipping demo old" in capsys.readouterr().err
-    cards, _ = json.JSONDecoder().raw_decode(out.read_text().split("const cards = ", 1)[1])
+    cards, _ = json.JSONDecoder().raw_decode(out.read_text(encoding="utf-8").split("const cards = ", 1)[1])
     assert [(c["file"], c["record"], c["ask"]) for c in cards] == [("demo", "p1", "Who signs?"), ("demo", "n2", "")]
 
 
@@ -580,13 +580,13 @@ def test_disputed_queue_has_no_random_fill_or_checked_items(
     checked = {"by": "Reviewer", "on": "2026-12-26"}
     labels["norms"][0]["checked"] = checked
     assert commands.main() == 0
-    page = out.read_text()
+    page = out.read_text(encoding="utf-8")
     cards, _ = json.JSONDecoder().raw_decode(page.split("const cards = ", 1)[1])
     assert [(c["file"], c["record"], c["ask"]) for c in cards] == [("demo", "n2", "")]
     labels["norms"][1]["checked"] = checked
     with pytest.raises(SystemExit, match="No disputed labels left"):
         commands.main()
-    assert out.read_text() == page
+    assert out.read_text(encoding="utf-8") == page
 
 
 @pytest.mark.parametrize(

@@ -404,3 +404,204 @@ def test_impact_needs_a_valid_baseline_and_continues_the_batch(
     assert "first.final.json: cannot compare against invalid current labels" in report
     assert "sha256 does not match" in report
     assert report.rstrip().endswith("No changes to current records.")
+
+
+@pytest.mark.parametrize("preview", [True, False])
+@pytest.mark.parametrize(
+    ("problem", "message"),
+    [
+        ("text", r"second\.json.*text has changed"),
+        ("contract", r"second\.json.*contract id"),
+        ("empty", r"second\.final\.json.*no records"),
+    ],
+)
+def test_rebuild_cannot_silently_replace_an_edition_or_clear_the_set(
+    contracts: dict[str, dict], preview: bool, problem: str, message: str
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    if problem == "text":
+        # Every named span still resolves, but this is now a prohibition.
+        (store.TEXTS / "second.txt").write_text(TEXT.replace("shall", "shall not"))
+    elif problem == "contract":
+        (store.LABELS / "second.json").write_bytes((store.LABELS / "first.json").read_bytes())
+    else:
+        (store.DRAFTS / "second.final.json").write_text('{"norms": []}')
+    before = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    with pytest.raises(SystemExit, match=message):
+        commands.finish(argparse.Namespace(dry_run=preview))
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == before
+
+
+def test_preview_lists_removals_even_if_the_records_have_no_approvals_or_disputes(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    (store.DRAFTS / "second.final.json").write_text(json.dumps({"parties": DRAFT["parties"]}))
+    assert commands.finish(argparse.Namespace(dry_run=True)) == 0
+    assert "second.json: records to remove (1): n1" in capsys.readouterr().out
+    assert len(store.labels("second")["norms"]) == 1
+
+
+@pytest.mark.parametrize("command", ["review", "quick", "impact"])
+def test_invalid_labels_never_crash_a_review_or_impact_check(
+    contracts: dict[str, dict], command: str, capsys: pytest.CaptureFixture
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    old = store.labels("first")
+    old["norms"][0]["bearers"] = None
+    store.save(old)
+    if command == "impact":
+        args = argparse.Namespace(files=[store.DRAFTS / "first.final.json"], impact=True)
+        assert commands.check_draft(args) == 1
+        assert "bearers" in capsys.readouterr().out
+        return
+    out = store.LABELS.parent / "review.html"
+    out.write_text("previous page")
+    args = argparse.Namespace(
+        id="first", ids=["first"], split="dev", out=out, first=None, disputed=False, random=1, doubtful=1, context=False
+    )
+    with pytest.raises(SystemExit, match="bearers"):
+        (commands.review_page if command == "review" else commands.quick_page)(args)
+    assert out.read_text() == "previous page"
+
+
+def test_review_pages_keep_utf8_questions_and_names_across_machines(contracts: dict[str, dict]) -> None:
+    title = "Prêt № 7 · 東京"
+    texts.sources()["first"]["title"] = title
+    assert commands.finish(argparse.Namespace()) == 0
+    out = store.LABELS.parent / "check.html"
+    assert commands.review_page(argparse.Namespace(id="first", out=out)) == 0
+    assert title in out.read_text(encoding="utf-8")
+    questions = out.with_suffix(".txt")
+    questions.write_text("first n1 £450 or €500?", encoding="utf-8-sig")
+    args = argparse.Namespace(
+        ids=["first"], split="dev", out=out, first=questions, disputed=False, random=0, doubtful=1, context=False
+    )
+    assert commands.quick_page(args) == 0
+    page = out.read_text(encoding="utf-8")
+    assert title in page and "£450 or €500?" in page
+    assert "/*DATA*/null" not in page and "/*RESUME*/" not in page
+
+
+def test_a_failed_export_keeps_the_original_review_page(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    out = store.LABELS.parent / "check.html"
+    out.write_text("original page")
+    before = set(out.parent.iterdir())
+
+    def interrupted(_path: Path, _target: Path) -> None:
+        raise OSError("offline")
+
+    monkeypatch.setattr(Path, "replace", interrupted)
+    with pytest.raises(OSError, match="offline"):
+        commands.review_page(argparse.Namespace(id="first", out=out))
+    assert out.read_text() == "original page"
+    assert set(out.parent.iterdir()) == before
+
+
+def test_a_review_page_cannot_overwrite_its_own_inputs(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert commands.finish(argparse.Namespace()) == 0
+    template = store.LABELS.parent / "review.html"
+    template.write_bytes(review.TEMPLATE.read_bytes())
+    monkeypatch.setattr(review, "TEMPLATE", template)
+    answers = store.REVIEWS / "first.person.json"
+    answers.write_text(json.dumps(contracts["first"]))
+    inputs = [template, answers, store.LABELS / "first.json", store.TEXTS / "first.txt", store.DRAFTS / "first.a.json"]
+    for out in inputs:
+        before = out.read_bytes()
+        with pytest.raises(ValueError, match="different output"):
+            commands.review_page(argparse.Namespace(id="first", out=out))
+        assert out.read_bytes() == before
+    questions = template.with_suffix(".txt")
+    questions.write_text("first n1 What does the buyer owe?")
+    with pytest.raises(ValueError, match="different output"):
+        store.write_page(questions, "new page", questions=questions)
+    assert questions.read_text() == "first n1 What does the buyer owe?"
+
+
+@pytest.mark.parametrize("quick", [False, True])
+def test_skipped_answers_are_reported_by_file_without_overruling_current_reviews(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture, quick: bool
+) -> None:
+    current = contracts["first"]
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(current))
+    old = dict(
+        current,
+        by="Older Reader",
+        answers=[
+            {"record": "p1", "print": "old version", "right": False},
+            {"record": "gone", "print": "deleted", "right": True},
+        ],
+    )
+    name = "quick.old.json" if quick else "first.old.json"
+    (store.REVIEWS / name).write_text(json.dumps(_quick_for(old) if quick else old))
+    for preview in (True, False):
+        assert commands.finish(argparse.Namespace(dry_run=preview)) == 0
+        report = capsys.readouterr().out
+        assert f"{name}: skipped outdated answers for p1, gone" in report
+        assert (f"{name}: skipped the read-through confirmation" in report) is not quick
+    assert store.labels("first")["labelled_by"] == "ai+human"
+    assert store.labels("first")["review"]["by"] == ["A Person"]
+
+
+def test_a_matching_edition_can_still_have_a_bad_missed_quote(contracts: dict[str, dict]) -> None:
+    submission = dict(contracts["second"], read_through=False, missed=[{"start": 4, "end": 9, "quote": "Wrong"}])
+    path = store.REVIEWS / "second.person.json"
+    path.write_text(json.dumps(submission))
+    with pytest.raises(SystemExit, match=r"second\.person\.json.*missed.*quote"):
+        commands.finish(argparse.Namespace())
+    assert (store.LABELS / "first.json").read_text() == "previous file for first"
+    submission["missed"][0]["quote"] = "Buyer"
+    path.write_text(json.dumps(submission))
+    assert commands.finish(argparse.Namespace()) == 0
+    assert store.labels("second")["labelled_by"] == "ai"
+
+
+@pytest.mark.parametrize("quick", [True, False])
+@pytest.mark.parametrize("damage", ["empty", "mixed"])
+def test_finish_refuses_empty_or_mixed_downloads(
+    contracts: dict[str, dict], quick: bool, damage: str
+) -> None:
+    full = contracts["second"]
+    if damage == "mixed":
+        given = {**full, **_quick_for(full)}
+    elif quick:
+        given = dict(_quick_for(full), quick=[])
+    else:
+        given = dict(full, answers=[], read_through=False)
+    name = "quick.person.json" if quick else "second.person.json"
+    (store.REVIEWS / name).write_text(json.dumps(given))
+    with pytest.raises(SystemExit, match=name):
+        commands.finish(argparse.Namespace())
+    assert (store.LABELS / "first.json").read_text() == "previous file for first"
+
+
+def test_reviews_are_not_silently_lost_to_extension_case_or_unreadable_directories(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (store.REVIEWS / "first.person.JSON").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    assert store.labels("first")["labelled_by"] == "ai+human"
+    assert store.reviews("first") == [contracts["first"]]
+    before = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    monkeypatch.setattr(store, "REVIEWS", store.REVIEWS / "first.person.JSON")
+    with pytest.raises(SystemExit, match="cannot list review downloads"):
+        commands.finish(argparse.Namespace())
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == before
+
+
+def test_a_missing_reviews_folder_only_blocks_rebuilds_that_would_lose_history(contracts: dict[str, dict]) -> None:
+    store.REVIEWS.rmdir()
+    assert commands.finish(argparse.Namespace()) == 0
+    store.REVIEWS.mkdir()
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    store.REVIEWS.rename(store.REVIEWS.with_name("archived"))
+    with pytest.raises(SystemExit, match="missing review directory"):
+        commands.finish(argparse.Namespace())
+    assert store.labels("first")["labelled_by"] == "ai+human"

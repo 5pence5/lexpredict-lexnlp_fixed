@@ -163,7 +163,24 @@ def save(data: dict[str, Any]) -> None:
 def replace_label(path: Path, content: bytes) -> None:
     """Replace a single checked label file without exposing a partial write."""
     LABELS.mkdir(exist_ok=True)
-    with NamedTemporaryFile(dir=LABELS, delete_on_close=False) as draft:
+    _replace(path, content)
+
+
+def write_page(path: Path, html: str, *, questions: Path | None = None) -> None:
+    """Keep the previous review page available until the new one is complete."""
+    target = path.resolve()
+    inputs = (review.TEMPLATE, quick.TEMPLATE, HERE / "resume.js", HERE / "sources.toml", HERE / "quick.txt")
+    if (
+        target in inputs
+        or (questions and target == questions.resolve())
+        or (target.parent in (TEXTS, LABELS, DRAFTS, REVIEWS) and target.suffix.lower() in {".txt", ".json"})
+    ):
+        raise ValueError(f"{path} is a dataset input. Choose a different output file.")
+    _replace(path, html.encode("utf-8"))
+
+
+def _replace(path: Path, content: bytes) -> None:
+    with NamedTemporaryFile(dir=path.parent, delete_on_close=False) as draft:
         draft.write(content)
         draft.close()
         Path(draft.name).replace(path)
@@ -194,11 +211,20 @@ def disputes(name: str) -> dict[str, Any]:
     return data
 
 
-def submissions() -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+def submissions(
+    *, include_download: bool = False
+) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     """Read each submission once and identify a bad file before any labels are saved."""
     groups: dict[str, list[dict[str, Any]]] = {}
     pages = []
-    for path in sorted(REVIEWS.glob("*.json")):
+    # glob() can silently treat an inaccessible folder as an empty inbox.
+    try:
+        paths = sorted(path for path in REVIEWS.iterdir() if path.suffix.lower() == ".json")
+    except FileNotFoundError:
+        paths = []
+    except OSError as error:
+        raise ValueError(f"cannot list review downloads in {REVIEWS}: {error}") from error
+    for path in paths:
         given = read_json(path)
         try:
             if path.name.startswith("quick."):
@@ -210,6 +236,8 @@ def submissions() -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]
                     raise ValueError("the contract id does not match the file name")
                 parts = [given]
             for part in parts:
+                if include_download:
+                    part["_download"] = path.name
                 groups.setdefault(part["id"], []).append(part)
         except ValueError as error:
             raise ValueError(f"{path.name}: {error}") from error

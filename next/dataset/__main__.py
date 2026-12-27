@@ -144,9 +144,10 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
             if question := asked["disputed"].get(record["id"]):
                 record["disputed"] = " Should be: ".join(question.values())
     data = store.prepare(name, source, out, source_text=text, guide=asked.get("guide", store.GUIDE))
-    outstanding = review.apply(data, submissions)
+    warnings: list[str] = []
+    outstanding = review.apply(data, submissions, text=text, warnings=warnings)
     if submissions:
-        for problem in outstanding:
+        for problem in warnings + outstanding:
             print(f"{name}: {problem}")
     if problems := records.check(data, text):
         raise ValueError("\n".join(problems))
@@ -165,6 +166,11 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         return
     if old.get("labelled_by") == "human":
         raise ValueError("cannot replace human labels with labels rebuilt from AI drafts")
+    if "id" in old and old["id"] != data["id"]:
+        raise ValueError(f"{path.name}: contract id does not match the file name")
+    if "sha256" in old and old["sha256"] != data["sha256"]:
+        # A changed sentence can reverse a duty even when all the quotes still resolve.
+        raise ValueError(f"{path.name}: contract text has changed. Restore the matching edition before rebuilding.")
 
     def ids(labels: dict, key: str) -> set[str]:
         return {
@@ -175,7 +181,14 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
             if isinstance(row, dict) and isinstance(row.get("id"), str) and key in row
         }
 
+    previous, rebuilt = ids(old, "id"), ids(data, "id")
+    if previous and not rebuilt:
+        raise ValueError(f"{data['id']}.final.json: no records. Restore the completed draft before rebuilding.")
+    if removed := previous - rebuilt:
+        print(f"{path.name}: records to remove ({len(removed)}): {', '.join(sorted(removed))}")
     if old.get("review") and not submitted:
+        if not store.REVIEWS.is_dir():
+            raise ValueError(f"{path.name}: missing review directory. Restore the original downloads before rebuilding.")
         print(f"{path.name}: no review downloads found for this previously reviewed contract.")
     if reopened := ids(old, "checked") - ids(data, "checked"):
         print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
@@ -190,7 +203,7 @@ def finish(args: argparse.Namespace) -> int:
     """Rebuild every selected contract, checking the entire batch before writing anything."""
     sources = texts.sources()
     try:
-        groups, pages = store.submissions()
+        groups, pages = store.submissions(include_download=True)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     if unknown := groups.keys() - sources.keys():
@@ -227,11 +240,13 @@ def _contract(name: str) -> tuple[dict, str]:
     data, text = store.labels(name), store.text(name)
     if data.get("id") != name or data.get("sha256") != records.digest(text):
         raise SystemExit(f"The labels do not match the current text of {name}.")
+    if problems := records.check(data, text):
+        raise SystemExit("\n".join(f"{name}.json: {problem}" for problem in problems))
     return data, text
 
 
 def review_page(args: argparse.Namespace) -> int:
-    args.out.write_text(review.page(*_contract(args.id)))
+    store.write_page(args.out, review.page(*_contract(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
     return 0
 
@@ -239,7 +254,7 @@ def review_page(args: argparse.Namespace) -> int:
 def _questions(path: Path, files: dict[str, tuple[dict, str]], known: set[str]) -> dict[tuple[str, str], str]:
     """Keep named questions for the selected contracts. Report stale labels."""
     first = {}
-    for number, line in enumerate(path.read_text().splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         words = line.split(maxsplit=2)
@@ -291,7 +306,7 @@ def quick_page(args: argparse.Namespace) -> int:
         html = quick.page(files, args.doubtful, sample, first, context=args.context)
     except ValueError as error:
         raise SystemExit(str(error)) from error
-    args.out.write_text(html)
+    store.write_page(args.out, html, questions=args.first)
     print(f"Open {args.out}. Save the quick.<name>.<page>.json download in {store.REVIEWS}, then run finish.")
     return 0
 
