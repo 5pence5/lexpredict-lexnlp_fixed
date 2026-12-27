@@ -19,7 +19,7 @@ from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
 from .topics import FORMS, RELATED, matching_positions, subject
-from .words import GENERAL_BREACH, UNPAID
+from .words import GENERAL_BREACH, UNPAID, fold_literals
 
 MOST: Final = 5
 _FEWEST: Final = 5  # words; what is shorter is a heading
@@ -102,20 +102,12 @@ def _sentences(text: str) -> Iterator[tuple[int, int]]:
     yield start, len(text)
 
 
-def _fold(text: str) -> str:
-    """Match the ASCII literals accepted by re.I without changing word boundaries."""
-    if not text.isascii():
-        # Python also matches the Kelvin sign, which lower() already handles.
-        text = text.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
-    return text.lower()
-
-
 def glimpse(text: str) -> str:
     """Return a passage on one line. A long one is cut around the failure it speaks of."""
     text = " ".join(text.split())
     if len(text) <= _SHOWN:
         return text
-    folded = _fold(text)
+    folded = fold_literals(text)
     fails = _FAILS.search(folded)
     conditional = _NEGATIVE_CONDITION.search(folded)
     first = fails.start() if fails else len(text)
@@ -227,7 +219,7 @@ class Look:
             if scope and not scope.includes(place.span, place.clause):
                 continue
             if caps:
-                text = _fold(place.text)
+                text = fold_literals(place.text)
                 possible = "liab" in text or "damages" in text
                 score = 1.0 if possible and _CAPS.search(text) else 0.0
             elif not topic and prohibits:
@@ -254,7 +246,7 @@ class Look:
     def _find_remedies(graph: ContractGraph) -> list[tuple[_Place, bool, bool, bool]]:
         out = []
         for place in Look(graph).places:
-            text = _fold(place.text)
+            text = fold_literals(place.text)
             conditional = (
                 "no" in text or "unable" in text or "n't" in text or "n\u2019t" in text
             ) and ("if" in text or "where" in text or "unless" in text or "should" in text)
@@ -263,7 +255,17 @@ class Look:
             if not fails and not helps:
                 continue
             whole = bool(_BREACH.search(text) or _ANY_DUTY.search(text))
-            unpaid = bool(_LATE_PAY.search(text))
+            # Each branch of UNPAID needs at least one of these fragments.
+            payment = (
+                "pay" in text
+                or "paid" in text
+                or "due" in text
+                or "late" in text
+                or "outstanding" in text
+                or "arrears" in text
+                or "settled" in text
+            )
+            unpaid = payment and bool(_LATE_PAY.search(text))
             out.append((place, fails and helps, whole, unpaid))
         return out
 

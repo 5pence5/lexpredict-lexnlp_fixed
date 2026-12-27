@@ -11,7 +11,11 @@ from typing import Final
 _WORD: Final = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 _ASCII_WORD: Final = re.compile(r"[a-z]+(?:-[a-z]+)*")
 _LETTERS: Final = re.compile(r"[^\W\d_]+")
-_ASCII_LETTERS: Final = re.compile(r"[a-z]+")
+# Lowercase and separate ASCII letter runs in one pass. The hyphen and
+# Unicode paths still need the original word boundaries.
+_ASCII_LETTERS: Final = str.maketrans(
+    {n: chr(n).lower() if chr(n).isalpha() else " " for n in range(128)}
+)
 # "Isn't", "we'll", "the Supplier's": what is left over is no word.
 _SHORT_FORM: Final = re.compile(
     r"\b(?:wo|ca|sha)n['\u2019]t\b|(?<=\w)(?:n['\u2019]t|['\u2019](?:s|re|ve|ll|d|m))\b", re.I
@@ -275,6 +279,14 @@ def find_stem(text: str, root: str) -> bool | None:
     return False
 
 
+def fold_literals(text: str) -> str:
+    """Match the ASCII literals accepted by re.I without changing word boundaries."""
+    if not text.isascii():
+        # Python also matches the Kelvin sign, which lower() already handles.
+        text = text.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
+    return text.lower()
+
+
 def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
     if "'" in text or "\u2019" in text:
@@ -284,7 +296,10 @@ def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     # boundaries. For example, lowercasing İ introduces a combining mark.
     compound = "-" in text
     if text.isascii():
-        words = set((_ASCII_WORD if compound else _ASCII_LETTERS).findall(text.lower()))
+        if compound:
+            words = set(_ASCII_WORD.findall(text.lower()))
+        else:
+            words = set(text.translate(_ASCII_LETTERS).split())
     else:
         pattern = _WORD if compound else _LETTERS
         words = {word.lower() for word in pattern.findall(text)}

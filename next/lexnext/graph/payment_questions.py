@@ -7,7 +7,7 @@ import re
 from collections.abc import Mapping, Set
 from typing import Final
 
-from .words import PAYMENT_MADE, content
+from .words import PAYMENT_MADE, content, fold_literals
 
 # In “settle an invoice dispute” the object is the dispute.
 SETTLE: Final = re.compile(
@@ -38,14 +38,14 @@ _SEND: Final = (
     r"last|remaining|outstanding|full|due|advance)\s+){0,4}payments?\b"
 )
 SEND_TO: Final = re.compile(_SEND + r"\s+to\s+(?:the\s+)?$", re.I)
+# These two tests only see text normalized with fold_literals.
 _PAY: Final = re.compile(
     r"\bpay(?:s|ing)?\b(?![\s-]+(?:attention|regard|respects?|heed|tribute|"
     r"(?:a\s+)?visit|slips?|stubs?|scales?|rates?|grades?|records?)\b)"
     r"|(?:^\s*|\b(?:be|is|are|been)\s+(?:fully\s+)?)paid\b",
-    re.I,
 )
 TRANSFER: Final = _SEND + PAYMENT_END
-_TRANSFER: Final = re.compile(TRANSFER, re.I)
+_TRANSFER: Final = re.compile(TRANSFER)
 _MONEY: Final = frozenset(content("pay payment"))
 BILLS: Final = frozenset(content("invoice bill"))
 _PAYMENT_TOPIC: Final = _MONEY | BILLS
@@ -58,21 +58,14 @@ def seeks_payment(topic: Set[str]) -> bool:
 
 def pays(text: str) -> bool:
     """Check for an act of making a payment."""
-    # Avoid checking all five constructions for every mention of an invoice.
-    # "Pay" and "payment" have no special Unicode case pairs. For "paid",
-    # "settle", "invoice" and "bill" leave non-ASCII matching to the patterns.
-    lower = text.lower()
-    unicode_letters = not text.isascii()
+    lower = fold_literals(text)
     payment = "payment" in lower
     return bool(
-        ((unicode_letters or "pay" in lower or "paid" in lower) and _PAY.search(text))
-        or (payment and _TRANSFER.search(text))
-        or ((unicode_letters or "settl" in lower) and SETTLE.search(text))
-        or (
-            (unicode_letters or payment or "invoice" in lower or "bill" in lower)
-            and PASSIVE.search(text)
-        )
-        or (payment and PAYMENT_MADE.search(text))
+        (("pay" in lower or "paid" in lower) and _PAY.search(lower))
+        or (payment and _TRANSFER.search(lower))
+        or ("settl" in lower and SETTLE.search(text))
+        or ((payment or "invoice" in lower or "bill" in lower) and PASSIVE.search(text))
+        or (payment and "made" in lower and PAYMENT_MADE.search(text))
     )
 
 
