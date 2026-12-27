@@ -19,6 +19,8 @@ from .spans import QuoteError, Quotes
 
 FORMAT = "1.0"
 
+# Decimal() alone accepts NaN, infinity, underscores and exponents.
+PLAIN_AMOUNT = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)")
 NORMS = {"obligation", "prohibition", "right", "exemption"}
 UNITS = {"hour", "day", "business_day", "week", "month", "quarter", "year"}
 CHOICES: dict[tuple[str, str], set[str]] = {
@@ -155,8 +157,7 @@ def _value_problem(layer: str, record: dict[str, Any]) -> str | None:
         if currency is not None and (not isinstance(currency, str) or not re.fullmatch("[A-Z]{3}", currency)):
             return f"currency {currency!r} is not a three-letter code"
         if value is not None:
-            # Decimal() alone accepts NaN, infinity, underscores and exponents.
-            if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", str(value)):
+            if not PLAIN_AMOUNT.fullmatch(str(value)):
                 return f"amount value {value!r} is not a plain number"
             if record["kind"] == "fixed" and not currency:
                 return "a fixed amount with a value needs a currency"
@@ -174,7 +175,7 @@ def _shape(layer: str, record: Any, *, draft: bool = False) -> list[str]:
         known |= {"found_by", "checked", "disputed", "mentions", "uses"}
     problems += [f"has an unknown field {field!r}" for field in sorted(record.keys() - known)]
     for field, value in record.items():
-        if value is None and field not in needed | values:
+        if draft and value is None and field not in needed | values:
             continue
         if field in values and not _text(value):
             problems.append(f"{field} must be nonempty text")
@@ -410,6 +411,28 @@ def _bad_quotes(layer: str, record: dict[str, Any], text: str) -> Iterator[str]:
             yield field
 
 
+def review_problem(summary: Any) -> str | None:
+    """Check the reviewer list and optional counts before using them in a rebuild."""
+    people = summary.get("by") if isinstance(summary, dict) else None
+    if not isinstance(people, list) or not people or not all(_text(p) for p in people):
+        return "a file checked by a person must say who"
+    contested = summary.get("contested", {})
+    if not isinstance(contested, dict) or not all(_text(key) for key in contested):
+        return "review.contested must identify the contested records"
+    groups = list(contested.values())
+    if "incomplete" in summary:
+        groups.append(summary["incomplete"])
+    for group in groups:
+        if (
+            not isinstance(group, dict)
+            or not _text(group.get("print"))
+            or type(group.get("reviewers")) is not int
+            or not 0 < group["reviewers"] <= len(people)
+        ):
+            return "review contains an invalid reader count or fingerprint"
+    return None
+
+
 def check(data: dict[str, Any], text: str) -> list[str]:
     """Everything wrong with a finished label file. An empty list means it can be used."""
     if not isinstance(data, dict):
@@ -451,7 +474,8 @@ def check(data: dict[str, Any], text: str) -> list[str]:
         problems += _graph(data)
     review = data.get("review")
     if by_people or review is not None:
-        people = review.get("by") if isinstance(review, dict) else None
-        if not isinstance(people, list) or not people or not all(_text(p) for p in people):
-            problems.append("a file checked by a person must say who")
+        if problem := review_problem(review):
+            problems.append(problem)
+        elif by_people and (review.get("contested") or review.get("incomplete")):
+            problems.append("a fully reviewed file cannot have open objections")
     return problems

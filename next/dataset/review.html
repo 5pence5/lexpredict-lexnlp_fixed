@@ -27,7 +27,8 @@ button:disabled { color: var(--soft); background: var(--back); border-color: var
 .wrong-note { width: 100%; margin-top: 8px; } .note { font-size: 14px; color: var(--soft); }
 .help { font-size: 14px; color: var(--soft); margin: 8px 0; }
 .card, #text, h1, #resume { overflow-wrap: anywhere; }
-#resume, #warning, #load-error { flex-basis: 100%; margin: 0; }
+#resume, #warning, #load-error, #copy-box { flex-basis: 100%; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+#out { display: block; width: 100%; font: 14px/1.4 monospace; }
 #warning, #load-error { color: var(--no); }
 @media (max-width: 800px) {
   main { display: block; }
@@ -45,9 +46,14 @@ button:disabled { color: var(--soft); background: var(--back); border-color: var
   <label>Your name <input id="name" autocomplete="name" size="16"></label>
   <button id="load">Resume from file</button>
   <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="copy">Copy answers</button>
   <button id="save">Download answers</button>
+  <div id="copy-box" class="help" hidden>
+    <span id="told" role="status"></span>
+    <textarea id="out" aria-label="Your answers" rows="3" readonly></textarea>
+  </div>
   <p class="help" id="resume" hidden><span id="restored"></span> <button id="reset">Start a new review</button></p>
-  <p id="warning" role="alert" hidden>Progress cannot be saved in this browser. Download your answers before closing.</p>
+  <p id="warning" role="alert" hidden>Progress cannot be saved in this browser. Export your answers before closing.</p>
   <p id="load-error" role="alert" hidden></p>
 </header>
 <main>
@@ -80,27 +86,48 @@ const blank = () => !Object.keys(state.answers).length && !state.missed.length &
 function showProgress() {
   $("load").hidden = !blank();
   if ($("load").hidden) $("load-error").hidden = true;
-  $("save").disabled = blank();
+  $("save").hidden = self !== top;
+  $("copy").disabled = $("save").disabled = blank();
 }
 function resumed() {
   $("restored").textContent = state.name.trim() ? "Resumed the review by " + state.name.trim() + "." : "Resumed a review saved in this browser.";
   $("resume").hidden = false;
 }
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (saved) {
-    for (const [id, a] of Object.entries(saved.answers || {})) {
-      if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") continue;
-      state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
+function missedItem(item) {
+  if (!item) return;
+  const { start, end, quote, note } = item;
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
+      typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
+  return { start, end, quote, note };
+}
+const progress = browserReview(key);
+const saved = progress.saved;
+if (saved) {
+  let skipped = !Array.isArray(saved.missed) || !saved.answers ||
+    typeof saved.answers !== "object" || Array.isArray(saved.answers);
+  for (const [id, a] of Object.entries(saved.answers || {})) {
+    if (!Object.hasOwn(byId, id) || a?.print !== prints[id] || typeof a.right !== "boolean") {
+      skipped = true;
+      continue;
     }
-    if (Array.isArray(saved.missed)) state.missed = saved.missed;
-    state.through = saved.revision === revision && saved.through === true && !state.missed.length;
-    if (!blank() && typeof saved.name === "string") state.name = saved.name;
-    if (!blank()) resumed();
+    state.answers[id] = { print: prints[id], right: a.right, note: !a.right && typeof a.note === "string" ? a.note : "" };
   }
-} catch { $("warning").hidden = false; }
+  if (Array.isArray(saved.missed)) for (const item of saved.missed) {
+    const valid = missedItem(item);
+    if (valid) state.missed.push(valid);
+    else skipped = true;
+  }
+  if (skipped) showWarning("Some saved items could not be matched. Check the restored answers against your last download.");
+  state.through = !skipped && saved.revision === revision && saved.through === true && !state.missed.length;
+  if (!blank() && typeof saved.name === "string") state.name = saved.name;
+  if (!blank()) resumed();
+}
 let current = null;
-const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { $("warning").hidden = false; } };
+const keep = () => {
+  $("copy-box").hidden = true;
+  $("out").value = $("told").textContent = "";
+  progress.keep(state);
+};
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const short = s => { s = s.replace(/\s+/g, " "); return s.length > 220 ? s.slice(0, 150) + " … " + s.slice(-60) : s; };
 const spot = (layer, r) => r[main[layer] || "at"];
@@ -220,7 +247,7 @@ $("todo").onchange = () => {
   draw();
 };
 $("reset").onclick = () => {
-  if (!confirm("Clear the answers saved in this browser for this contract? Download them first if you need a copy.")) return;
+  if (!confirm("Clear the answers saved in this browser for this contract? Export them first if you need a copy.")) return;
   state = empty(); current = null; $("name").value = ""; $("todo").checked = false;
   $("resume").hidden = $("load-error").hidden = true; keep(); paint(null); draw();
 };
@@ -247,10 +274,10 @@ offerResume(blank, doc => {
         Object.hasOwn(saved.answers, a.record)) return;
     saved.answers[a.record] = { print: a.print, right: a.right, note: a.note };
   }
-  for (const { start, end, quote, note } of doc.missed) {
-    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= end || end > chars.length ||
-        typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
-    saved.missed.push({ start, end, quote, note });
+  for (const item of doc.missed) {
+    const valid = missedItem(item);
+    if (!valid) return;
+    saved.missed.push(valid);
   }
   return saved;
 }, saved => {
@@ -259,11 +286,23 @@ offerResume(blank, doc => {
   $("name").value = state.name;
   resumed(); keep(); paint(null); draw();
 });
-$("save").onclick = () => {
+function submission() {
   if (!$("name").value.trim()) { $("count").textContent = "Add your name first"; $("name").focus(); return; }
   const now = new Date(), two = n => String(n).padStart(2, "0");
   const out = { revision, id: labels.id, sha256: labels.sha256, record_set: data.record_set, by: $("name").value.trim(), on: now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()), read_through: state.through, missed: state.missed, answers: Object.entries(state.answers).map(([record, a]) => ({ record, ...a })) };
-  const link = make("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: labels.id + "." + out.by.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" });
+  return { text: JSON.stringify(out, null, 1), name: labels.id + "." + out.by.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json" };
+}
+$("copy").onclick = () => {
+  const file = submission();
+  if (!file) return;
+  $("out").value = file.text;
+  $("copy-box").hidden = false;
+  copyAnswers(file.name);
+};
+$("save").onclick = () => {
+  const file = submission();
+  if (!file) return;
+  const link = make("a", { href: URL.createObjectURL(new Blob([file.text], { type: "application/json" })), download: file.name });
   link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 document.addEventListener("keydown", e => {

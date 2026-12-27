@@ -102,11 +102,10 @@ class Plain:
         if layer == "times":
             unit = record.get("unit", "").replace("_", " ")
             value = record.get("value")
-            if value and unit:
-                unit = f" {unit}" if value == "1" else f" {unit}s"
-            return f"{said} is {value}{unit}" if value else f"{said} is a {record['kind']} with no exact value", [
-                ("Used as", record.get("role", "other"))
-            ]
+            if unit:
+                unit = f" {unit}" if value in (1, "1") else f" {unit}s"
+            reading = f"{value}{unit}" if value is not None else f"a {record['kind']} with no exact value"
+            return f"{said} is {reading}", [("Used as", record.get("role", "other"))]
         if layer == "deadlines":
             start = record.get("anchor")
             return f"{said} is a time limit", [
@@ -211,8 +210,10 @@ def page(
 
 def split(answers: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Turn the answers from one quick page into one review for each contract."""
-    if not isinstance(answers, Mapping) or not isinstance(answers.get("quick"), list):
-        raise ValueError("a quick review needs a list of answers")
+    if not isinstance(answers, Mapping) or not isinstance(answers.get("quick"), list) or not answers["quick"]:
+        raise ValueError("a quick review needs a nonempty list of answers")
+    if any(field in answers for field in ("answers", "missed", "read_through")):
+        raise ValueError("keep quick checks and whole-contract reviews in separate files")
     out: dict[str, dict[str, Any]] = {}
     for answer in answers["quick"]:
         if not isinstance(answer, dict) or not all(

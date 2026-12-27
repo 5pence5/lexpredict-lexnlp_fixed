@@ -21,10 +21,12 @@ python -m next.dataset check                      # every quote and link is soun
 python -m next.dataset check --split dev          # only the development contracts
 python -m next.dataset finish --split dev --dry-run  # preview the rebuild without writing
 python -m next.dataset review uk-c2c-extension-notice page.html   # check labels by hand
-python -m next.dataset scoreboard set.jsonl       # flat spans, in the scoreboard's format
+python -m next.dataset scoreboard dev.jsonl --split dev  # flat spans for development
 ```
 
 Run these from the repository root with Python 3.12 or later. Nothing needs installing.
+
+Omit `--split` from `scoreboard` to export both splits. It checks each selected label file against its text and writes one UTF-8 JSON object per line. If a check or a write fails, the previous export stays in place. Write amounts as plain numbers. Use a quoted decimal string to preserve all digits of a precise amount.
 
 - `texts/<id>.txt` is the contract. `labels/<id>.json` is its labels. `GUIDE.md` defines every field.
 - Positions count Unicode code points from 0, end excluded. Every span carries its exact words.
@@ -44,6 +46,8 @@ If a quote starts in a different unit, the checker lists up to four exact starts
 Run `python -m next.dataset finish --split dev --dry-run` to check the drafts, disputes and submitted reviews together. The preview lists each label file whose bytes would change. It creates no files. Once you have inspected the list, omit `--dry-run` to rebuild the selected labels. Without `--split` the command covers both splits. It validates review downloads before selecting contracts, since one download can include both splits.
 
 The preview lists checks that would be lost and warns when a previously reviewed contract has no submissions. Recover missing downloads before rebuilding. A dispute must include its reason in `why`. The rebuild lists historical disputes whose ids are no longer in the final draft. Check for a typo or a deliberately removed record. The original check file stays intact. Restore a lost `passes/<id>.check.json` before removing existing disputes. To record that all disputes have been resolved, retain the check file and set its `disputed` field to `{}`. The AI rebuild cannot replace entirely human labels.
+
+The preview names records that would disappear, including ones nobody has reviewed yet. Check these against the old draft. An empty final pass cannot clear a populated label file. If the contract id or source text has changed, the rebuild stops even when every quote still resolves. Restore the matching text, including its original line endings. For a deliberate new edition, keep the old checkout and its reviews together and label the new edition separately.
 
 The rebuild checks the entire selected batch before the first write. Each file is replaced individually. If a write is interrupted, run the preview again to see which files remain, then rerun the rebuild. `check` reports a missing finished file even when the rest of the selection is complete.
 
@@ -104,7 +108,13 @@ Add `--context` to include **Read full contract** on each card. It opens the ent
 
 **A whole contract:** `review` makes a page that works offline. The reviewer marks each record right or wrong, notes anything missing, and downloads their answers. Put that file in `reviews/` and run `finish`.
 
-Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after downloading any work you want to keep. If the browser blocks storage, download before closing the page. Downloads stay on your device until you move or share them. The quick page also lets you copy the JSON.
+Use UTF-8 for the question list and a separate HTML file for each batch. Both commands write UTF-8 even on machines with another default encoding. They replace the previous page only after the new one is complete. Keep a copy of the original page if anyone has started answering it.
+
+Both pages try to save progress in the current browser. When resuming on a shared device, check the name before continuing. Choose **Start a new review** to clear that page's saved answers after exporting any work you want to keep. If the browser blocks storage, export before closing the page.
+
+Open the page on its own to download your answers. If it is embedded in another site, use **Copy answers** or **Copy my answers**. If automatic copying is blocked, copy the selected text yourself. Save it as plain UTF-8 text with the displayed JSON filename. Keep it on your device to resume later or put it in `reviews/` for `finish`.
+
+Use one tab for each review. If another tab has changed the saved answers, the next save in this tab stops with a warning. Export both copies before closing either tab. Keep the copies separate until the reviewer has resolved any differences.
 
 To switch devices, take the original HTML page and your latest JSON download with you. Open the blank page, select **Resume** or **Resume from file** and choose the JSON. Quick checks continue at the next unanswered card. A file for a different edition leaves the page unchanged. Older downloads without a page revision can still go to `finish` for checks against individual labels.
 
@@ -115,6 +125,12 @@ When the contract or question changes, old answers may no longer apply. Export y
 A contract becomes `ai+human` only when named people have marked every record right and one of them has confirmed reading it all with nothing missed. If a record changes afterwards, it needs checking again. `OPEN_QUESTIONS.md` lists the labels most worth a lawyer's time.
 
 Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks from these files. A wrong or unsure answer leaves the record open even if someone else approved it. A change to a linked claim can reopen related records. After changing the set of labels, ask a reader to confirm again that nothing is missing.
+
+Use `finish --dry-run` to see the file name and record ids for any outdated answers. Matching answers in the same download still count. A confirmation that nothing is missing applies to the edition that was read. A missed item's quoted words must match its offsets when supplied. Restore the original download if a file is empty, combines both kinds of review or points to different words. A missing reviews directory stops a rebuild that would lose existing reviews.
+
+**If a download goes missing**, the preview reports disappeared reviewers and drops in the number of people who checked an unchanged contested claim or addressed an open report of a missing label. A rebuild stops before writing the batch. Restore the files and preview again. To confirm an intentional withdrawal, add `--allow-missing-reviews <id>` for each affected contract. This applies only to the named contracts in the selected split.
+
+Revising a vote in a replacement download or correcting a linked claim with the original submissions present needs no override. The review summary keeps a fingerprint and a distinct reader count only for open objections. It does not preserve individual votes or comments. Older summaries can flag a missing reviewer but cannot identify a lost batch from someone who still has another submission.
 
 For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
 

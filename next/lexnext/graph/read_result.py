@@ -426,6 +426,7 @@ class _Reader:
             self.unclear_days[spot] = _OTHER_DAY
         self.barred = {p.start for f in self.of("prohibition") for p in f.parts_of("timing")}
         self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
+        self.payment_rows: set[Range] = set()
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.targets: dict[tuple[str, str], list[str]] = defaultdict(list)
         for relation in result.relations:
@@ -746,7 +747,15 @@ class _Reader:
                 for place in norm.conditions:
                     if place[1] <= norm.action[0]:
                         first[place] = min(first.get(place, norm.action[0]), norm.action[0])
-        for norm in norms:
+        for original in norms:
+            norm = original
+            events: tuple[Range, ...] = ()
+            if figures and norm.id not in joined:
+                after = bisect_right(starts, norm.start)
+                stop = starts[after] if after < len(starts) else len(self.text)
+                events = payment_times(self.text, norm, figures, stop)
+                if events:
+                    norm = self.separate_events(norm, events)
             extra = list(self.billing_times(norm, first))
             home = joined.get(norm.id, norm.range)
             for use in _inside(uses, home):
@@ -757,21 +766,36 @@ class _Reader:
                 cue = _DATE_CUE.search(self.text, max(norm.start, use[0] - 40), use[0])
                 if cue:
                     extra.append((cue.start(), use[1]))
-            if figures and norm.id not in joined:
-                after = bisect_right(starts, norm.start)
-                stop = starts[after] if after < len(starts) else len(self.text)
-                for due in payment_times(self.text, norm, figures, stop):
-                    # "Upon completion" can be the precise condition and
-                    # payment event. A date inside a longer condition cannot.
-                    conditions = [c for c in norm.conditions if c != due]
-                    if not _touches(due, [*norm.timing, *conditions, *norm.exceptions, *extra]):
-                        extra.append(due)
+            for due in events:
+                # "Upon completion" can be the precise condition and
+                # payment event. A date inside a longer condition cannot.
+                conditions = [c for c in norm.conditions if c != due]
+                if not _touches(due, [*norm.timing, *conditions, *norm.exceptions, *extra]):
+                    extra.append(due)
             parts = (*norm.timing, *extra)
             if services:
                 for place in _inside(services, home):
                     parts = self.with_service(norm, parts, place)
             timing = tuple(self.day_phrase(*p) for p in parts)
             yield replace(norm, timing=timing) if timing != norm.timing else norm
+
+    def separate_events(self, norm: Norm, events: tuple[Range, ...]) -> Norm:
+        """End an instalment's event before the price and time of the next one."""
+        rows = {a: (b, following[1]) for (a, b), following in pairwise(events)}
+        self.payment_rows.update(events[:-1])
+
+        def clip(part: Range) -> Range:
+            # "upon delivery, $400 at closing" can be read as a single
+            # condition. Only shorten it if it spans another complete row.
+            if (row := rows.get(part[0])) and part[1] >= row[1]:
+                return part[0], row[0]
+            return part
+
+        return replace(
+            norm,
+            timing=tuple(map(clip, norm.timing)),
+            conditions=tuple(map(clip, norm.conditions)),
+        )
 
     def with_service(self, norm: Norm, parts: tuple[Range, ...], place: Range) -> tuple[Range, ...]:
         """Separate 'during the Term' from 'with a maximum response time of four hours'."""
@@ -1240,6 +1264,7 @@ class _Reader:
             and (
                 (_CLOCK_STOP.search(self.text, start, stop) and homes.starts_near(stop))
                 or self.next_date(stop, ends)
+                or (start, stop) in self.payment_rows
             )
         ):
             end = stop

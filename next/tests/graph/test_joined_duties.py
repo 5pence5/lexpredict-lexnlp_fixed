@@ -213,3 +213,33 @@ def test_the_bearer_alone_does_not_answer_an_action_question(opening):
     assert ask(graph, "What must the Buyer do?").matches
     assert ask(graph, "What must the Buyer insure?").matches
     assert ask(graph, "What must the Buyer do about insurance?").matches
+
+
+def test_delivery_and_payment_under_one_shall_have_separate_due_dates():
+    text = (
+        'This agreement is between Orla Ltd ("Seller") and Pike Ltd ("Buyer"). '
+        "The Seller shall ship the Goods by 1 July 2030 and pay the Buyer $100 by 15 July 2030."
+    )
+    graph = read(text)
+    (delivery,) = ask(graph, "What must the Seller do by 1 July 2030?").matches
+    assert delivery.matched_action.text == "ship the Goods"
+    assert [q.text for q in delivery.deadlines] == ["by 1 July 2030"]
+    assert not delivery.amounts
+    assert not ask(graph, "What must the Seller pay by 1 July 2030?").matches
+    (payment,) = ask(graph, "Who must pay the Buyer?").matches
+    assert payment.matched_action.text == "pay the Buyer $100"
+    assert [q.text for q in payment.deadlines] == ["by 15 July 2030"]
+    assert [q.text for q in payment.amounts] == ["$100"]
+    for match in (delivery, payment):
+        for part in (match.quote, match.matched_action, *match.deadlines, *match.amounts):
+            assert graph.quote(part.span) == part.text
+
+
+def test_local_negative_does_not_turn_into_a_duty_to_disclose():
+    graph = read("The Seller must inspect the files and not disclose the results.")
+    (inspect,) = ask(graph, "Who must inspect the files?").matches
+    assert inspect.matched_action.text == "inspect the files"
+    assert not ask(graph, "Who must disclose the results?").matches
+    (ban,) = ask(graph, "Who is prohibited from disclosing the results?").matches
+    assert ban.matched_action.text == "disclose the results"
+    assert "not disclose" in ban.quote.text

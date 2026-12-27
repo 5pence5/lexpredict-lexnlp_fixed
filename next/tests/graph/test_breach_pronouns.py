@@ -10,7 +10,7 @@ from lexnext.graph import describe
 from .helpers import party
 from .test_any_breach import garden
 from .test_duty_terms import saved
-from .test_graph_links import duty
+from .test_graph_links import contract, duty
 
 PERSONAL = [
     "if you breach this Agreement",
@@ -101,6 +101,7 @@ def test_an_untagged_remedy_quotes_the_responsible_party_together_with_the_trigg
         "if the other party breaches this Agreement",
         "if the other materially breaches this Agreement",
         "if the other party is materially in breach of the terms of this Agreement",
+        "upon the other party\u2019s breach of this Agreement",
         "upon any material breach by the other party",
         "upon any breach of this Agreement by the other party",
     ],
@@ -129,6 +130,7 @@ def test_the_plural_can_identify_both_other_parties(first):
     [
         "if the other party's staff breach this Agreement",
         "if Pike's agents breach this Agreement",
+        "upon Pike\u2019s representative\u2019s breach of this Agreement",
         "where its contractor breaches this Agreement",
         "if a customer commits a material breach of this Agreement",
         "upon any breach of this Agreement by your subcontractors",
@@ -138,3 +140,120 @@ def test_a_partys_staff_are_not_the_party_in_default(event):
     graph = claim(event, aliases=("p",))
     assert not graph.into("claim", "on_breach")
     assert not stated(graph)
+
+
+@pytest.mark.parametrize("first", [True, False])
+@pytest.mark.parametrize("tagged", [True, False])
+def test_either_of_two_named_parties_can_act_against_the_other_but_not_a_third(first, tagged):
+    event = ("If" if first else "if") + " the other party breaches this Agreement"
+    grant = ("either" if first else "Either") + " the Buyer or the Seller may recover damages"
+    phrase = f"{event}, {grant}" if first else f"{grant} {event}"
+    items = [
+        duty("milk", "Lark must supply milk", "Lark"),
+        duty("light", "Lighting must be installed", None),
+    ]
+    if tagged:
+        # The supplied bearer begins at the name, omitting "either the".
+        items.append(
+            duty(
+                "claim",
+                phrase,
+                "Buyer or the Seller",
+                kind="right",
+                action="recover damages",
+                conditions=[event],
+            )
+        )
+    facts = garden(
+        f"Lark Ltd agrees. Lark must supply milk. Lighting must be installed. {phrase}", *items
+    )
+    parties = (
+        party(facts.text, "o", "Orla Ltd", "Orla", "Buyer"),
+        party(facts.text, "p", "Pike Ltd", "Pike", "Seller"),
+        party(facts.text, "l", "Lark Ltd", "Lark"),
+    )
+    graph = saved(replace(facts, parties=parties))
+    assert stated(graph) == {"mow", "pay"}
+    assert not any(c.stated for c in describe(graph, "light").consequences)
+    if tagged:
+        assert {e.source for e in graph.into("claim", "on_breach")} == {"mow", "pay"}
+        for source in ("mow", "pay"):
+            (answer,) = describe(graph, source).consequences
+            assert answer.duty == "claim"
+            assert answer.why[0].text == event
+
+
+@pytest.mark.parametrize("first", [True, False])
+@pytest.mark.parametrize("tagged", [True, False])
+@pytest.mark.parametrize(
+    ("failure", "covered"),
+    [
+        ("Pike's breach of this Agreement", {"mow"}),
+        ("Pike\u2019s material breach of this Agreement", {"mow"}),
+        ("Lark\u2019s failure to perform its obligations under this Agreement", {"milk"}),
+        ("Pike or Lark's breach of this Agreement", {"mow", "milk"}),
+        ("Pike\u2019s or Lark\u2019s breach of this Agreement", {"mow", "milk"}),
+        ("Finch\u2019s breach of this Agreement", set()),
+    ],
+)
+def test_a_possessive_identifies_who_broke_the_agreement(first, tagged, failure, covered):
+    event = f"upon {failure}"
+    graph = claim(event, first=first, tagged=tagged)
+    assert stated(graph) == covered
+    if tagged:
+        assert {e.source for e in graph.into("claim", "on_breach")} == covered
+    for key in covered:
+        (answer,) = describe(graph, key).consequences
+        assert answer.why[0].text == (
+            ("Upon " if first else "upon ") + failure if tagged else failure
+        )
+
+
+@pytest.mark.parametrize("condition", [True, False])
+def test_indemnity_for_the_indemnitors_own_breach_keeps_its_actor_in_the_evidence(condition):
+    event = "Pike\u2019s breach of this Agreement"
+    phrase = f"Pike shall indemnify Orla against losses resulting from {event}"
+    item = duty(
+        "claim",
+        phrase,
+        "Pike",
+        action="indemnify Orla",
+        conditions=["breach of this Agreement"] if condition else [],
+    )
+    graph = saved(garden(phrase, item))
+    (edge,) = graph.edges("on_breach")
+    assert (edge.source, edge.target) == ("mow", "claim")
+    assert graph.quote(edge.evidence[0]) == event
+    (answer,) = describe(graph, "mow").consequences
+    assert answer.duty == "claim"
+    assert answer.stated
+    assert not describe(graph, "pay").consequences
+
+
+@pytest.mark.parametrize("tagged", [False, True])
+@pytest.mark.parametrize(
+    ("action", "failure", "grant"),
+    [
+        ("return the key", "failure to return the key", "suspend access"),
+        ("pay rent", "failure to pay rent", "charge a penalty"),
+        ("pay rent", "non-payment of rent", "charge a penalty"),
+        ("pay rent", "late payment of rent", "charge interest"),
+        ("pay rent", "failure to pay any sum", "charge interest"),
+    ],
+)
+def test_a_possessive_selects_one_of_several_matching_duties(action, failure, grant, tagged):
+    event = f"upon Pike\u2019s {failure}"
+    phrase = f"Orla may {grant} {event}"
+    rows = [("a", "Orla"), ("b", "Pike"), ("c", "Lark")]
+    items = [duty(key, f"{name} must {action}", name, action=action) for key, name in rows]
+    text = ". ".join([*(item[1] for item in items), phrase]) + "."
+    if tagged:
+        items.append(duty("claim", phrase, "Orla", kind="right", conditions=[event]))
+    facts = contract(text, items)
+    graph = saved(replace(facts, parties=(*facts.parties, party(facts.text, "l", "Lark"))))
+    assert {key for key, _ in rows if describe(graph, key).consequences} == {"b"}
+    (answer,) = describe(graph, "b").consequences
+    assert "Pike\u2019s" in answer.why[0].text
+    if tagged:
+        (edge,) = graph.edges("on_breach")
+        assert (edge.source, edge.target) == ("b", "claim")

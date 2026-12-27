@@ -22,7 +22,7 @@ from itertools import accumulate
 from math import log
 from typing import Final
 
-from . import breach_refs, breach_topics, duty_terms, requirements
+from . import breach_refs, breach_topics, duty_terms, late_payments, requirements
 from .any_breach import GIVES_REMEDY, can_fail, default_only, folded, foreign_terms, sentences
 from .facts import Facts, Norm, Range
 from .topics import NEAR
@@ -44,7 +44,7 @@ _MAY_BAN: Final = re.compile(
 _MAY_BREAK: Final = re.compile(r"breach|violat|contraven|non|default|disregard|deviat|contrary")
 _MONEY: Final = (
     r"(?:payments?|amounts?|sums?|invoices?|balances?|fees?|charges?|royalt(?:y|ies)"
-    r"|instal?lments?|rents?|mon(?:ies|ey|eys)|dues|premiums?|price|deposit)"
+    r"|instal?lments?|rents?|mon(?:ies|ey|eys)|dues|premiums?|price|deposits?)"
 )
 # Not paid, or paid late. What is not paid may stand on either side.
 _UNPAID: Final = re.compile(
@@ -226,7 +226,7 @@ _ANY: Final = re.compile(
 )
 _RUNS_ON: Final = re.compile(
     r"\b(?:bears?|accrues?|subject\s+to|charged?|incur|pay|payable|assess\w*|carry|attract"
-    r"|add(?:ed)?|impos\w+|results?|claim|recover)\b",
+    r"|add(?:ed)?|impos\w+|lev(?:y|ied)|results?|claim|recover|demand)\b",
     re.I,
 )
 _ENDS_UP: Final = re.compile(
@@ -234,9 +234,7 @@ _ENDS_UP: Final = re.compile(
     r"|penalt\w+|cost|expense|deemed|considered|declin\w*|disqualif\w+|not\s+be)\b",
     re.I,
 )
-_RUNS: Final = re.compile(
-    r"\b(?:interest|surcharge|finance|service\s+(?:fee|charge)|penalt\w+)\b", re.I
-)
+_RUNS: Final = re.compile(r"\b(?:finance|service\s+(?:fee|charge))\b", re.I)
 _TO_BE_PAID: Final = re.compile(
     rf"\b(?:shall|must|will|agrees?\s+to|to)\s+(?:\w+\s+){{0,2}}?(?:pay|be\s+(?:\w+\s+)?(?:paid"
     rf"|payable|due))\b"
@@ -404,9 +402,18 @@ def read_named(
                 reader = _Reader(facts, parties, bound)
                 if not reader.duties:
                     return []
-            found = reader.match(one, (start, end))
+            place = (start + one.start, start + one.end)
+            actor = None
+            if owner := parties.failure_owner(place):
+                place, actor = owner
+                if not actor.parties:
+                    continue
+            found = reader.match(one, (start, end), actor)
+            if not found and one.how == "unpaid" and late_payments.debts(one.what):
+                # Do not retry "fails to pay rent" as a generic failure of
+                # the only payment, such as a deposit measured by the rent.
+                taken.append((one.start, one.end))
             if found:
-                place = (start + one.start, start + one.end)
                 terms = terms or duty_terms.Index(facts)
                 if terms.due_by(place, end) or terms.invoked(place):
                     continue  # The definition supplies the clause to check.
@@ -482,8 +489,11 @@ class _Reader:
         self.inside: defaultdict[str, list[_Duty]] = defaultdict(list)
         """The duties in each clause."""
         for d in self.duties:
-            for home in d.home:
-                self.inside[home].append(d)
+            start, end = breach_refs.target(d.norm)
+            covers_end = set(self.home(end - 1))
+            for home in self.home(start):
+                if home in covers_end:
+                    self.inside[home].append(d)
         self.bearers = {
             w for d in self.duties if d.norm.bearer for w in content(self.says(d.norm.bearer))
         }
@@ -532,6 +542,10 @@ class _Reader:
         """Whether a sentence gives no remedy for a failure it speaks of."""
         if breach_refs.ALL_PROVISIONS.match(said, one.start):
             return True
+        if one.how == "unpaid" and (
+            late_payments.denied(said) or late_payments.LATE_ITEM.search(one.what)
+        ):
+            return True
         rest = said[: one.start] + " " + said[one.end :]
         near = said[max(0, one.start - 200) : one.end + 260]
         if _DENIES.search(near) or not _GIVES.search(rest) or _MEANS.search(said[: one.start]):
@@ -552,7 +566,8 @@ class _Reader:
                 return False
         if one.how == "unpaid":
             late = _LATE.search(said, one.start, one.end + 40)
-            return not (late and _RUNS.search(rest) and _RUNS_ON.search(rest))
+            charge = _RUNS.search(rest) or late_payments.INTEREST_DUE.search(rest)
+            return not (late and charge and _RUNS_ON.search(rest))
         if one.how == "not_done" and not _ANY.match(said, one.start):
             return True
         return not GIVES_REMEDY.search(rest) and not (_ANY.search(lead) and _ENDS_UP.search(rest))
@@ -570,10 +585,13 @@ class _Reader:
         ]
         negative = missed or _NO.search(lower)
         unpaid = negative or _MAY_OWE.search(lower)
-        for m in _UNPAID.finditer(said) if unpaid else ():
+        place = (0, len(said))
+        if unpaid and late_payments.INTEREST_DUE.search(said):
+            place = late_payments.trigger(said, place)
+        for m in _UNPAID.finditer(late_payments.without_fee_label(said), *place) if unpaid else ():
             sum_ = m[0]
             if _SUM_FOLLOWS.search(sum_):  # "fails to pay" is followed by what
-                sum_ += cls.cut(said[m.end() : m.end() + 60])
+                sum_ += cls.cut(said[m.end() : min(place[1], m.end() + 60)])
             out.append(_Failure("unpaid", *m.span(), sum_))
         if negative or "fall" in lower:
             out += cls.not_done(said)
@@ -620,11 +638,20 @@ class _Reader:
 
     # -- whose duty it was ----------------------------------------------------
 
-    def match(self, one: _Failure, sentence: Range) -> _Found | None:
+    def match(self, one: _Failure, sentence: Range, owner: Who | None = None) -> _Found | None:
         """Find the duties a failure is a failure of, or nothing when none fits well."""
         a, b = sentence[0] + one.start, sentence[0] + one.end
-        who = self.failing(sentence, a, b)
+        who = owner or self.failing(sentence, a, b)
         blamed = set(who.parties) if not who.generic else set()
+        # In "Pike shall pay Orla a penalty", the nearest party is
+        # the recipient. Use the payer when the clause singles one out.
+        if (
+            one.how == "unpaid"
+            and not owner
+            and (not blamed or late_payments.PAYS_CHARGE.search(self.text, sentence[0], a))
+            and (payer := late_payments.payer(self.text, sentence, (a, b), self.parties))
+        ):
+            blamed = set(payer)
         if one.how == "same":
             return self.just_stated(blamed, a, b)
         failure = self.text[a:b] if one.how == "not_done" else ""
@@ -646,7 +673,7 @@ class _Reader:
             return True
 
         if one.how == "unpaid":
-            return self.unpaid(fits, a, one.what)
+            return self.unpaid(fits, a, one.what, bool(blamed))
         among: list[_Duty] | None = None  # the duties of a clause that is named
         if one.how == "banned":
             if any(d.norm.kind == "prohibition" for d in self.around(a)):
@@ -826,9 +853,13 @@ class _Reader:
             and not _UNPAID.search(self.text, max(0, d.norm.start - 120), d.norm.end)
         ]
 
-    def unpaid(self, fits: _Fits, at: int, what: str) -> _Found | None:
+    def unpaid(self, fits: _Fits, at: int, what: str, named_payer: bool) -> _Found | None:
         """Find the payments that a failure to pay is about."""
         pays = [d for d in self.payments if fits(d)]
+        if debts := late_payments.debts(what):
+            pays = [d for d in pays if late_payments.debts(d.said, action=d.act) & debts]
+            if len(debts) == 1 and named_payer:
+                pays = [d for d in pays if d.who] or pays
         home = self.home(at)
         goods = _GOODS.search(what)
         firm = content(goods[0], self.names) - _LOOSE - _PAY_WORDS if goods else set()

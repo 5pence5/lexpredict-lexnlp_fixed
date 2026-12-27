@@ -296,6 +296,8 @@ class _Payment:
     owing: bool
     goods: frozenset[str]
     """What it pays for, such as "rent"."""
+    debts: frozenset[str]
+    """Specific debts paid by the action, excluding incidental mentions."""
 
 
 class _Builder:
@@ -321,8 +323,10 @@ class _Builder:
         self.dated = {d.id for d in facts.deadlines if d.value is not None or d.date is not None}
         self.by_clause: dict[str, list[_Duty]] = defaultdict(list)
         for duty in self.duties:
-            if duty.clause:
-                self.by_clause[duty.clause].append(duty)
+            # A reference to a list item follows the act in it. The graph's
+            # containment edge still describes the full quotation.
+            if home := self.clause_at(*breach_refs.target(duty.norm)):
+                self.by_clause[home].append(duty)
         # Two duties may quote the same sentence. Prefer the local action
         # for a sum, date or reference, retaining the shared lead as fallback.
         places = [(*self.joined[d.norm.id], d) for d in self.duties if d.norm.id in self.joined]
@@ -1172,7 +1176,13 @@ class _Builder:
                         general.append((limb, report.breaker, report))
                     continue
                 group = general if cue and not report else named
-                group.append((limb, self.blame(duty, limb), report))
+                failure = FAILURE.search(self.text, *limb)
+                if failure and (owner := self.parties.failure_owner(limb, at=failure.start())):
+                    span, actor = owner
+                    if actor.parties:
+                        group.append((span, actor, report))
+                else:
+                    group.append((limb, self.blame(duty, limb), report))
         # Named failures go first, so that a catch-all does not take their links.
         parts = named + general
         shared = next((actor for _, actor, report in parts if not report and actor.parties), None)
@@ -1375,8 +1385,9 @@ class _Builder:
         return event
 
     def faults(self, place: Range) -> str:
-        """Return the words of a passage, with sums that are only owed blanked out."""
-        return ONLY_OWED.sub(lambda m: " " * len(m[0]), self.says(place))
+        """Blank out words of fees and sums owed that do not imply a failure."""
+        said = late_payments.without_fee_label(self.says(place))
+        return ONLY_OWED.sub(lambda m: " " * len(m[0]), said)
 
     def is_remedy(self, duty: _Duty) -> bool:
         """Whether a norm can be what follows from a breach at all."""
@@ -1401,7 +1412,8 @@ class _Builder:
             return []  # "liability for any breach shall not exceed £5" limits what others give
         original = self.says(norm.range)
         lower = folded(original)
-        if "interest" in lower and late_payments.denied(original):
+        charge = late_payments.INTEREST_DUE.search(original)
+        if charge and late_payments.denied(original):
             return []
         out = [
             c for c in norm.conditions
@@ -1419,8 +1431,11 @@ class _Builder:
             return [event.trigger]
         faults = self.faults(norm.range)
         said = NO_FAILURE.sub(lambda m: " " * len(m[0]), faults)
-        if INTEREST.search(said) and UNPAID.search(said):
-            return [late_payments.trigger(self.text, norm.range)]
+        if (
+            INTEREST.search(said) or (charge and late_payments.charged(original))
+        ) and UNPAID.search(said):
+            trigger = late_payments.trigger(self.text, norm.range)
+            return [trigger] if late_payments.unpaid(self.faults(trigger)) else []
         if (
             MONEY_BACK.search(said)
             and (cue := FAILURE.search(said))
@@ -1588,8 +1603,9 @@ class _Builder:
                 if len(dates) == 1:
                     self.fail_by_payment_date(remedy, place, dates[0], targets, at_fault)
                 return
-            self.fail_by_payment(remedy, place, said, words, targets, at_fault)
-            if self.g.into(remedy.norm.id, "on_breach"):
+            debts = late_payments.debts(said)
+            self.fail_by_payment(remedy, place, said, words, targets, at_fault, debts)
+            if debts or self.g.into(remedy.norm.id, "on_breach"):
                 return
         self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
 
@@ -1674,10 +1690,12 @@ class _Builder:
             and bool(ACTS_ON_BREACH.search(act))
         )
         extra = tuple(c for c in remedy.norm.conditions if c != place) if express else ()
+        # A reciprocal right for a named pair does not cover an unknown outsider.
+        unnamed = len(at_fault.parties) > 1 and not at_fault.alternatives
         for duty in targets:
             if self.states_fact(duty):
                 continue
-            if duty.who.parties or (len(at_fault.parties) > 1 and self.can_be_broken(duty)):
+            if duty.who.parties or (unnamed and self.can_be_broken(duty)):
                 self.breach(
                     duty,
                     remedy,
@@ -1801,6 +1819,7 @@ class _Builder:
         words: set[str],
         targets: dict[_Duty, None],
         at_fault: Who,
+        debts: set[str],
     ) -> None:
         goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
         if ANY_MONEY.search(said):
@@ -1808,17 +1827,32 @@ class _Builder:
         # Interest that is itself unpaid counts, but interest does not run on interest.
         every = bool(UNPAID.search(said)) and not RUNS.search(self.says(remedy.norm.range))
         owed = [d for d in targets if self.is_payment(d, goods, at_fault, interest=every)]
+        if debts:
+            owed = [d for d in owed if self.payment(d).debts & debts]
         words = late_payments.sum_words(said, words)
         apart = words - _ANY_SUM  # what tells the sum apart: "rent", "deposit"
         any_sum = bool(ANY_SUM.search(said))
         asked = any(c[0] <= place[0] < c[1] for c in remedy.norm.conditions)
-        late = asked or bool(WHEN_LATE.search(said))
+        charge = len(debts) == 1 and bool(
+            late_payments.INTEREST_DUE.search(self.says(remedy.norm.range))
+        )
+        late = asked or bool(WHEN_LATE.search(said)) or bool(charge and FAILURE.search(said))
         group = late_payments.local_group(self.f, place)
-        for duty in self.which_sum(owed, goods, words):
+        owed = self.which_sum(owed, goods, words)
+        if len(debts) == 1 and at_fault.parties:
+            # Prefer an obligation of the payer to a passive restatement
+            # of the same sum, such as where it is to be remitted.
+            owed = [d for d in owed if d.who.parties] or owed
+        for duty in owed:
             owes = not at_fault.parties or set(duty.who.parties) == set(at_fault.parties)
             named = 2 * len(apart & duty.words) >= len(apart) if apart else False
             local = group is None or (group[0] <= duty.norm.start and duty.norm.end <= group[1])
-            plain = owes and (named or any_sum) and late and local
+            plain = (
+                owes
+                and (named or any_sum or (charge and bool(duty.who.parties)))
+                and late
+                and local
+            )
             self.breach(duty, remedy, "duty", "unpaid", place, 0.8, certain=plain)
 
     def able_to_fail(self, remedy: _Duty, place: Range, at_fault: Who) -> dict[_Duty, None]:
@@ -1901,7 +1935,8 @@ class _Builder:
         norm = remedy.norm
         if norm.kind in {"permission", "right"} and len(remedy.who.parties) == 1:
             return self.parties.other_than([remedy.who])
-        if INTEREST.search(self.says(norm.action or norm.range)):
+        act = self.says(norm.action or norm.range)
+        if INTEREST.search(act) or late_payments.INTEREST_DUE.search(act):
             return remedy.who  # whoever pays the interest is the one who paid late
         return UNKNOWN
 
@@ -2057,6 +2092,7 @@ class _Builder:
                 back=bool(re.search(r"\b(?:refund|reimburse)", action, re.I)),
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
+                debts=frozenset(late_payments.debts(said, action=action)),
             )
         return known
 
@@ -2113,6 +2149,8 @@ class _Builder:
                     goods = {m[1].lower() for m in PAY_GOODS.finditer(said)}
                     if goods and any(self.payment(d).goods for d in chosen):
                         chosen = [d for d in chosen if self.payment(d).goods & goods]
+                    if debts := late_payments.debts(said):
+                        chosen = [d for d in chosen if self.payment(d).debts & debts]
                 elif len(here) > 1 and not all_duties:
                     share = {id(d): len(words & d.words) for d in here}
                     top = max(share.values())

@@ -44,6 +44,18 @@ CONTROL_VERBS = lx.word_set("""
     ask request encourage appoint order
 """)
 """In "allow the Buyer to inspect and to copy", the Buyer does both."""
+_PARALLEL_VERBS = (
+    lx.ACTION_VERBS - CONTROL_VERBS - lx.word_set("ensure procure help agree undertake do not")
+)
+_OBJECTS = lx.DETERMINERS | lx.word_set("it them us me him")
+_AFTER_TO = _OBJECTS | lx.PREPOSITIONS
+_DIRECT_RECIPIENT = lx.word_set("notify inform advise pay reimburse refund indemnify")
+_NESTED = (
+    lx.RELATIVES
+    | lx.SUBORDINATORS
+    | lx.MODALS
+    | lx.word_set("either neither nor or provided except without otherwise whether including")
+)
 JOINS = ("and", "or", "but")
 SEPARATORS = (*JOINS, ",", ";")
 REACH = 400
@@ -230,6 +242,64 @@ class ListReader(SubjectReader):
             k = max(entry.action.end, k + 1)
             for part in self._actions(entry.action, listed=True):
                 yield Entry(lead, part, mark)
+
+    def _with_object(self, verb: int, end: int) -> bool:
+        """Prefer a determiner or pronoun to a possible noun such as 'support costs'."""
+        if verb + 1 >= end or self._low(verb) not in _PARALLEL_VERBS:
+            return False
+        obj = self._low(verb + 1)
+        if obj in _OBJECTS:
+            return obj not in lx.DETERMINERS or (verb + 2 < end and self.toks[verb + 2].word)
+        if obj in ("$", "£", "€"):
+            return verb + 2 < end and self._low(verb + 2)[:1].isdigit()
+        # "notify Pike" and "pay Moss" even in a short fragment without a preamble.
+        return self._low(verb) in _DIRECT_RECIPIENT and self.toks[verb + 1].cap
+
+    def _nested_action(self, i: int, end: int) -> bool:
+        """Check whether another actor could govern the rest of the sentence."""
+        word = self._low(i)
+        if word == "to" and i + 1 < end:
+            # "a licence to copy" vs "deliver the goods to the Buyer".
+            after = self.toks[i + 1]
+            return after.word and not after.cap and after.low not in _AFTER_TO
+        if self.toks[i].label or word in ("(", ")", ":", ";"):
+            return True
+        return word in _NESTED and not self._month_of_may(i)
+
+    def _modal_actions(self, first: int, end: int, *, allow_ban: bool) -> list[Action]:
+        """Separate 'shall inspect the goods and sign the receipt' under one actor.
+
+        Require an object for each verb, a final 'and' for a series, and no
+        intervening condition or infinitive that could introduce another actor.
+        A shared negative can forbid the combination rather than either act.
+        """
+        if end - first > 80 or not self._with_object(first, end):
+            return []
+        out: list[Action] = []
+        current = Action(first, end, False)
+        closing = False
+        for j in range(first + 1, end):
+            if j <= current.verb:
+                continue
+            if self._nested_action(j, end):
+                return []
+            word = self._low(j)
+            if word not in ("and", ",") or j <= current.verb + 1:
+                continue
+            mid: list[tuple[int, int]] = []
+            verb, neg = self._modifiers(j + 1, end, mid) if word == "and" else (j + 1, 0)
+            if not self._with_object(verb, end) or self.toks[verb].cap:
+                continue
+            if current.negative or (neg and not allow_ban):
+                return []
+            out.append(replace(current, end=j))
+            marker = None
+            if neg:
+                start = neg - 1 if self._low(neg - 1) in ("not", "never") else j + 1
+                marker = start, neg
+            current = Action(verb, end, bool(neg), marker, tuple(mid))
+            closing = word == "and"
+        return [*out, current] if closing else []
 
     def _actions(self, current: Action, *, listed: bool) -> Iterator[Action]:
         """Keep the opening and any intervening modifiers with their own action."""

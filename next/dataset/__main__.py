@@ -7,6 +7,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 
 from . import compare, export, quick, records, review, spans, store, texts
@@ -144,16 +145,17 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
             if question := asked["disputed"].get(record["id"]):
                 record["disputed"] = " Should be: ".join(question.values())
     data = store.prepare(name, source, out, source_text=text, guide=asked.get("guide", store.GUIDE))
-    outstanding = review.apply(data, submissions)
+    warnings: list[str] = []
+    outstanding = review.apply(data, submissions, text=text, warnings=warnings)
     if submissions:
-        for problem in outstanding:
+        for problem in warnings + outstanding:
             print(f"{name}: {problem}")
     if problems := records.check(data, text):
         raise ValueError("\n".join(problems))
     return data
 
 
-def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
+def _review_changes(path: Path, data: dict, submissions: list[dict], *, preview: bool, allow_missing: bool) -> None:
     """Flag lost review inputs and identify approvals that a rebuild would remove."""
     if not path.exists():
         return
@@ -165,6 +167,11 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         return
     if old.get("labelled_by") == "human":
         raise ValueError("cannot replace human labels with labels rebuilt from AI drafts")
+    if "id" in old and old["id"] != data["id"]:
+        raise ValueError(f"{path.name}: contract id does not match the file name")
+    if "sha256" in old and old["sha256"] != data["sha256"]:
+        # A changed sentence can reverse a duty even when all the quotes still resolve.
+        raise ValueError(f"{path.name}: contract text has changed. Restore the matching edition before rebuilding.")
 
     def ids(labels: dict, key: str) -> set[str]:
         return {
@@ -175,7 +182,12 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
             if isinstance(row, dict) and isinstance(row.get("id"), str) and key in row
         }
 
-    if old.get("review") and not submitted:
+    previous, rebuilt = ids(old, "id"), ids(data, "id")
+    if previous and not rebuilt:
+        raise ValueError(f"{data['id']}.final.json: no records. Restore the completed draft before rebuilding.")
+    if removed := previous - rebuilt:
+        print(f"{path.name}: records to remove ({len(removed)}): {', '.join(sorted(removed))}")
+    if old.get("review") and not submissions:
         print(f"{path.name}: no review downloads found for this previously reviewed contract.")
     if reopened := ids(old, "checked") - ids(data, "checked"):
         print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
@@ -184,28 +196,50 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         if not (store.DRAFTS / check).exists():
             raise ValueError(f"missing {check} would drop existing disputes. Restore the third check first.")
         print(f"{path.name}: removing disputes for {', '.join(sorted(removed))}")
+    summary = old.get("review")
+    if summary and not submissions and not store.REVIEWS.is_dir():
+        message = f"{path.name}: missing review directory. Restore the original downloads before rebuilding."
+        if not preview:
+            raise ValueError(message)
+        print(f"{message} Rebuild blocked.")
+    elif isinstance(summary, dict) and (losses := review.missing_inputs(summary, data, submissions)):
+        message = f"{path.name}: " + ". ".join(losses) + "."
+        if old.get("labelled_by") != data["labelled_by"]:
+            message += f" Status would change from {old.get('labelled_by')} to {data['labelled_by']}."
+        if allow_missing:
+            print(f"{message} Missing reviews explicitly allowed for this contract.")
+        else:
+            message += f" Restore the downloads or confirm withdrawal with --allow-missing-reviews {data['id']}."
+            if not preview:
+                raise ValueError(message)
+            print(f"{message} Rebuild blocked.")
 
 
 def finish(args: argparse.Namespace) -> int:
     """Rebuild every selected contract, checking the entire batch before writing anything."""
     sources = texts.sources()
+    selected = _selected(sources, args)
+    preview = getattr(args, "dry_run", False)
+    allowed = set(getattr(args, "allow_missing_reviews", []))
+    if outside := allowed - selected.keys():
+        raise SystemExit(f"--allow-missing-reviews outside the selected contracts: {', '.join(sorted(outside))}")
     try:
-        groups, pages = store.submissions()
+        groups, pages = store.submissions(include_download=True)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     if unknown := groups.keys() - sources.keys():
         raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
-    selected = _selected(sources, args)
     changes = []
     current = {}
     errors = []
     for name, source in selected.items():
         try:
-            data = _settled(name, source, groups.get(name, []))
+            submissions = groups.get(name, [])
+            data = _settled(name, source, submissions)
             if pages and name in groups:
                 current[name] = review.fingerprints(data)
             if change := store.pending(data):
-                _review_changes(change[0], data, submitted=bool(groups.get(name)))
+                _review_changes(change[0], data, submissions, preview=preview, allow_missing=name in allowed)
                 changes.append(change)
         except (ValueError, OSError) as error:
             errors.append(f"{name}: {error}")
@@ -213,7 +247,7 @@ def finish(args: argparse.Namespace) -> int:
         raise SystemExit("\n".join([*errors, "No label files were written."]))
     if pages:
         print(quick.tally(pages, current=current))
-    if getattr(args, "dry_run", False):
+    if preview:
         for path, _ in changes:
             print(f"Would write {path.name}")
         print(f"Checked {len(selected)} contracts. Files to update: {len(changes)}. No label files were written.")
@@ -227,11 +261,13 @@ def _contract(name: str) -> tuple[dict, str]:
     data, text = store.labels(name), store.text(name)
     if data.get("id") != name or data.get("sha256") != records.digest(text):
         raise SystemExit(f"The labels do not match the current text of {name}.")
+    if problems := records.check(data, text):
+        raise SystemExit("\n".join(f"{name}.json: {problem}" for problem in problems))
     return data, text
 
 
 def review_page(args: argparse.Namespace) -> int:
-    args.out.write_text(review.page(*_contract(args.id)))
+    store.write_page(args.out, review.page(*_contract(args.id)))
     print(f"Open {args.out} in a browser. Put the file it downloads in {store.REVIEWS}, then run finish.")
     return 0
 
@@ -239,7 +275,7 @@ def review_page(args: argparse.Namespace) -> int:
 def _questions(path: Path, files: dict[str, tuple[dict, str]], known: set[str]) -> dict[tuple[str, str], str]:
     """Keep named questions for the selected contracts. Report stale labels."""
     first = {}
-    for number, line in enumerate(path.read_text().splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         words = line.split(maxsplit=2)
@@ -291,21 +327,30 @@ def quick_page(args: argparse.Namespace) -> int:
         html = quick.page(files, args.doubtful, sample, first, context=args.context)
     except ValueError as error:
         raise SystemExit(str(error)) from error
-    args.out.write_text(html)
+    store.write_page(args.out, html, questions=args.first)
     print(f"Open {args.out}. Save the quick.<name>.<page>.json download in {store.REVIEWS}, then run finish.")
     return 0
 
 
 def scoreboard(args: argparse.Namespace) -> int:
-    with args.out.open("w") as file:
-        for name in store.names():
-            file.write(
-                json.dumps(
-                    export.flat(store.labels(name), store.text(name)),
-                    ensure_ascii=False,
-                )
-                + "\n"
-            )
+    selected = _selected(texts.sources(), args)
+    if not selected:
+        raise ValueError("No contracts selected for export.")
+
+    def rows() -> Iterator[str]:
+        for name, source in selected.items():
+            data, text = _contract(name)
+            if data.get("split") != source["split"]:
+                raise ValueError(f"{name}.json: split does not match sources.toml")
+            for field in ("language", "group", "jurisdiction", "type", "page", "licence"):
+                value = data.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"{name}.json: export needs a nonempty {field}")
+            if any("mentions" not in party for party in data["parties"]):
+                raise ValueError(f"{name}.json: export needs mentions for every party")
+            yield json.dumps(export.flat(data, text), ensure_ascii=False) + "\n"
+
+    store.write_export(args.out, rows())
     return 0
 
 
@@ -358,6 +403,13 @@ def main() -> int:
         "--dry-run", action="store_true", help="list the label files that would change without writing"
     )
     command.add_argument("--split", choices=("dev", "test"), help="only rebuild contracts in this split")
+    command.add_argument(
+        "--allow-missing-reviews",
+        action="append",
+        default=[],
+        metavar="CONTRACT",
+        help="acknowledge withdrawn reviews for one contract (repeat for each affected contract)",
+    )
     command = add("agree", agree, "measure how far two sets of drafts agree")
     command.add_argument("ids", nargs="*")
     command.add_argument("-a", default="a")
@@ -377,7 +429,9 @@ def main() -> int:
     command.add_argument("--context", action="store_true", help="embed the full text of contracts shown on cards")
     command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
     command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
-    add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
+    command = add("scoreboard", scoreboard, "write the set in the scoreboard's format")
+    command.add_argument("out", type=Path)
+    command.add_argument("--split", choices=("dev", "test"), help="only export contracts in this split")
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")
     )

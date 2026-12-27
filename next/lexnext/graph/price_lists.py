@@ -35,7 +35,8 @@ _RATE_LABEL: Final = re.compile(
     r"(?:\([a-z\d]{1,5}\)\s*)?[\w\u2019'/& -]{1,65}[:\-\u2013\u2014]?", re.I
 )
 _ROW_START: Final = re.compile(r"\s*(?:(?:\([a-z\d]{1,5}\)|\d{1,2}[.)]|-)\s*)?", re.I)
-_NEXT_ROW: Final = re.compile(r"(?:\s*and\b)?" + _ROW_START.pattern, re.I)
+_NEXT_ROW: Final = re.compile(r",?(?:\s*and\b)?" + _ROW_START.pattern, re.I)
+_INLINE_ROW: Final = re.compile(r"(?:,(?:\s*and\b)?|\s+and\b)" + _ROW_START.pattern + r"\Z", re.I)
 _ALTERNATIVE: Final = re.compile(rf"\s*(?:(?:and|but)\s+)?(?:{_QUALIFIER})\b", re.I)
 _PAIR: Final = re.compile(r"\s*(?:(?:deposit|instal{1,2}ment)\s*)?\(\s*", re.I)
 _CLOSE: Final = re.compile(r"\s*\)")
@@ -57,6 +58,20 @@ _TOTAL: Final = re.compile(
 )
 _SCHEDULE: Final = re.compile(
     r"\s*[.;]?\s*(?:payment\s+schedule|schedule\s+of\s+payments|instal{1,2}ments)\s*:\s*", re.I
+)
+_NUMBERS: Final = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+_NUMBER: Final = rf"(?:{'|'.join(_NUMBERS)}|\d{{1,2}})"
+_COUNT: Final = re.compile(rf"\b({_NUMBER})\s+(?:equal\s+)?instal{{1,2}}ments?\b", re.I)
+_PARTS: Final = re.compile(
+    r"\s*,?\s*(?:(?:payable|to\s+be\s+paid)\s+)?(?:as\s+follows|"
+    rf"in\s+(?:(?:the\s+)?following\s+|(?:{_NUMBER}\s+)?(?:equal\s+)?)instal{{1,2}}ments)"
+    r"\s*",
+    re.I,
+)
+_LIMITED: Final = re.compile(
+    r"\b(?:above|below|over|under|up\s+to|more\s+than|less\s+than|exceed(?:ing)?|"
+    r"limited\s+to|least|most|maximum|minimum|cap|threshold|between)\b",
+    re.I,
 )
 _LIMIT: Final = 1800
 
@@ -110,7 +125,7 @@ def following(text: str, norm: Norm, amounts: Within[Amount], stop: int) -> Pric
     if not re.match(r"(?:pay|remit)\b", text[start:colon], re.I):
         return None
     figures = [(a.start, a.end, "money" if a.kind == "fixed" else a.kind) for a in rows]
-    schedule = _schedule(text, colon, stop, figures)
+    schedule = _schedule(text, start, colon, stop, figures)
     if not schedule:
         return None
     return _instalments(text, norm, colon, schedule, rows, amounts)
@@ -192,8 +207,15 @@ def _check(entries: list[Amount], total: Amount | None, shape: str) -> str:
     return "The percentages and amounts describe the same instalments. Count each payment once."
 
 
-def _event_end(text: str, start: int, stop: int) -> int | None:
+def _event_end(text: str, start: int, stop: int, next_figure: int | None) -> int | None:
     limit = min(stop, start + 120)
+    # Search back from a known price. A comma within a date or an "and"
+    # joining parts of a single event cannot by itself end the row.
+    split = None
+    if next_figure is not None and start < next_figure <= limit:
+        split = _INLINE_ROW.search(text, start, next_figure)
+        if split:
+            limit = split.start()
     for mark in _END.finditer(text, start, limit):
         if mark[0] == "." and (
             _ABBREVIATION.search(text, start, mark.start())
@@ -203,7 +225,7 @@ def _event_end(text: str, start: int, stop: int) -> int | None:
         end = mark.end()
         break
     else:
-        if limit != len(text):
+        if not split and limit != len(text):
             return None
         end = limit
     event = text[start:end]
@@ -223,12 +245,12 @@ def payment_times(text: str, norm: Norm, figures: Within[str], stop: int) -> tup
     ):
         return ()
     stop = min(stop, colon + _LIMIT)
-    schedule = _schedule(text, colon, stop, figures.overlapping(colon + 1, stop))
+    schedule = _schedule(text, start, colon, stop, figures.overlapping(colon + 1, stop))
     return schedule.times if schedule else ()
 
 
 def _schedule(
-    text: str, colon: int, stop: int, rows: Sequence[tuple[int, int, str]]
+    text: str, start: int, colon: int, stop: int, rows: Sequence[tuple[int, int, str]]
 ) -> _Schedule | None:
     """Use identical row boundaries for the quoted amounts and the time reader."""
     prev = colon + 1
@@ -253,7 +275,8 @@ def _schedule(
             return None
         shape = kind
         when = _DUE.match(text, right, stop)
-        if not when or not (end := _event_end(text, when.end(), stop)):
+        next_figure = rows[i][0] if i < len(rows) else None
+        if not when or not (end := _event_end(text, when.end(), stop, next_figure)):
             return None
         if _ALTERNATIVE.match(text, end, stop):
             return None
@@ -262,6 +285,10 @@ def _schedule(
         prev = end
     if len(times) < 2:
         return None
+    if count := _COUNT.search(text, start, colon):
+        n = count[1].lower()
+        if len(times) != (_NUMBERS.index(n) + 1 if n in _NUMBERS else int(n)):
+            return None
     # Do not report a mismatch when one further instalment is visible but
     # the amount reader stopped early or did not return a typed figure.
     gap = _NEXT_ROW.match(text, prev, min(stop, prev + 48))
@@ -297,7 +324,22 @@ def _instalments(
         return None
     start = norm.start
     total = None
-    if currency and (before := _total(text, norm, amounts)):
+    leading = amounts.overlapping(norm.action[0] if norm.action else norm.start, colon)
+    if leading:
+        # "Pay $500 as follows" supplies a total in the lead itself. Never
+        # count it as an extra instalment or treat a threshold as a total.
+        left, right, charge = leading[0]
+        if (
+            len(leading) != 1
+            or charge.kind != "fixed"
+            or not charge.currency
+            or (currency and currency != charge.currency)
+            or _LIMITED.search(text, norm.start, left)
+            or not _PARTS.fullmatch(text, right, colon)
+        ):
+            return None
+        total = charge
+    elif currency and (before := _total(text, norm, amounts)):
         start, total = before
         if total.currency != currency:
             return None

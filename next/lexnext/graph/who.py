@@ -37,7 +37,8 @@ _JOINT: Final = re.compile(
     r"""["“'\u2018]\s*(?:the\s+)?([^"“”'\u2019]{1,80})["”'\u2019]""",
     re.I,
 )
-_ALTERNATIVES: Final = re.compile(r"\b(?:either|neither)\b[^.;]{1,180}\b(?:or|nor)\b", re.I)
+_EITHER: Final = re.compile(r"\b(either|neither)\s+(?:the\s+)?$", re.I)
+_OR: Final = re.compile(r"\s*,?\s*(or|nor)\s+(?:the\s+)?", re.I)
 _SUBSET: Final = re.compile(
     r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+|some|several"
     r"|majority|minority|more|fewer|subset)\s+of\s+(?:the\s+)?$",
@@ -90,6 +91,22 @@ class Who:
 
 UNKNOWN: Final = Who()
 _AMBIGUOUS: Final = Who(rule="ambiguous")
+_NOMINAL_FAULT: Final = re.compile(
+    r"(?:breach(?:es)?|defaults?|failures?|refusals?|violations?|neglect|non-?compliance"
+    r"|non-?payment|late\s+(?:rent|payments?|instal{1,2}ments?)|overdue\s+payments?)\b",
+    re.I,
+)
+_POSSESSIVE: Final = re.compile(
+    r"(?:['\u2019]s|(?<=s)['\u2019])\s+"
+    r"(?:(?:material|substantial|repeated|serious|continued|persistent|wilful|willful|uncured|own)\s+){0,2}$",
+    re.I,
+)
+_GENERIC_OWNER: Final = re.compile(
+    r"\b(?:(?:either|any|each|all|both|breaching|defaulting|the\s+other|a|one|such)\s+"
+    r"part(?:y|ies)|the\s+parties|the\s+other)$",
+    re.I,
+)
+_JOINED_OWNER: Final = re.compile(r"(?:['\u2019]s?)?\s+(and|or)\s+(?:the\s+)?$", re.I)
 _ARTICLE: Final = re.compile(r"the(?:\s+|$)", re.I)
 _ALTERNATIVE: Final = re.compile(r"[,/&]|\b(?:and|or)\b", re.I)
 _OPEN: Final = re.compile(
@@ -407,6 +424,37 @@ class Parties:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
         return [(s, e, p) for s, e, owners in self._inside(start, end) for p in owners]
 
+    def failure_owner(self, trigger: Range, *, at: int | None = None) -> tuple[Range, Who] | None:
+        """Read "Pike's breach", including a possessive outside a tagged trigger.
+
+        An unidentified owner still blocks guessing another party. In
+        "Pike's agent's breach" the agent is the one in breach.
+        """
+        at = trigger[0] if at is None else at
+        if not _NOMINAL_FAULT.match(self._text, at):
+            return None
+        mark = _POSSESSIVE.search(self._text, max(0, at - 80), at)
+        if not mark:
+            return None
+        end = mark.start()
+        if _GENERIC_OWNER.search(self._text, max(0, end - 40), end):
+            return None
+        names = self._inside(max(0, end - 160), end)
+        if not names or names[-1][1] != end:
+            return trigger, UNKNOWN
+        start, _, owners = names[-1]
+        if not owners:
+            return trigger, _AMBIGUOUS
+        # "Pike or Lark's breach" and "Pike's or Lark's breach".
+        either = False
+        if join := _JOINED_OWNER.search(self._text, max(0, start - 24), start):
+            prior = self._inside(max(0, join.start() - 160), join.start())
+            if prior and prior[-1][1] == join.start() and prior[-1][2]:
+                start = prior[-1][0]
+                owners = tuple(dict.fromkeys((*prior[-1][2], *owners)))
+                either = join[1].lower() == "or"
+        return (min(start, trigger[0]), trigger[1]), Who(owners, "named", 0.9, alternatives=either)
+
     def _inside(self, start: int, end: int) -> list[tuple[int, int, tuple[str, ...]]]:
         """Keep unresolved mentions so the next person named cannot take their place."""
         out: list[tuple[int, int, tuple[str, ...]]] = []
@@ -445,6 +493,19 @@ class Parties:
             return True
         return self._text[position : min(position + 2, end)] in {"'s", "\u2019s", "' ", "\u2019 "}
 
+    def _alternatives(self, mentions: Sequence[tuple[int, int, tuple[str, ...]]]) -> bool:
+        """Read 'either A or B' even when the bearer span starts at A."""
+        if len(mentions) != 2:
+            return False
+        (start, end, left), (second, _, right) = mentions
+        if len(left) != 1 or len(right) != 1 or left == right:
+            return False
+        pair = _EITHER.search(self._text, max(0, start - 40), start)
+        join = _OR.fullmatch(self._text, end, second)
+        if not pair or not join:
+            return False
+        return (pair[1].lower(), join[1].lower()) in {("either", "or"), ("neither", "nor")}
+
     def resolve(self, where: Range | None, before: Sequence[Range | Who] = ()) -> Who:
         """Who a bearer means.
 
@@ -467,7 +528,7 @@ class Parties:
         mentions = self._inside(*where)
         named = tuple(dict.fromkeys(p for _, _, owners in mentions for p in owners))
         if named:
-            pair = len(named) == 2 and bool(_ALTERNATIVES.search(text))
+            pair = self._alternatives(mentions)
             return Who(named, "named", 0.98, alternatives=pair)
         if mentions:
             return _AMBIGUOUS
@@ -510,7 +571,7 @@ class Parties:
                 between = self._text[first[1] : named[1][0]]
                 if re.fullmatch(r"\s*(?:,|and|or|nor|and/or)?\s*(?:the\s+)?", between, re.I):
                     parties = tuple(dict.fromkeys((*parties, *named[1][2])))
-            pair = len(parties) == 2 and bool(_ALTERNATIVES.search(text))
+            pair = len(parties) == 2 and self._alternatives(named[:2])
             who = Who(parties, "named", 0.9, alternatives=pair) if parties else _AMBIGUOUS
             hits.append((offset, who))
             # "A Party" is still generic even if someone uses the label
@@ -570,6 +631,9 @@ class Parties:
             who = place if isinstance(place, Who) else self.subject(place)
             if who is _AMBIGUOUS:
                 return _AMBIGUOUS
+            if who.alternatives and len(who.parties) < len(self.ids):
+                # The two sides can trade places. A third party cannot.
+                return Who(who.parties, "the_other", 0.7, alternatives=True)
             if who.generic or who.alternatives:
                 return Who(who.parties, "every_party", 0.7)
             if who.parties:
