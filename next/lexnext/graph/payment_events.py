@@ -28,6 +28,25 @@ _AFTER: Final = re.compile(
 _JOINT: Final = re.compile(r"\s*,?\s*(?:&|(?:and|or)\b)", re.I)
 
 
+_PREDICATE: Final = re.compile(
+    r"(?:(?:(?:has|have|had)\s+)?fail(?:s|ed)?\s+to\s+"
+    r"|(?:does|do|did|has|have|had|will|would)(?:\s+not|n['\u2019]t)\s+"
+    r"|(?:can(?:not|['\u2019]t|\s+not)|won['\u2019]t|never|has|have|had)\s+)?"
+    r"(?:(?:fully|promptly|timely|directly|immediately)\s+){0,2}(?:pay|pays|paid)\b",
+    re.I,
+)
+
+
+def direct(text: str, known: str) -> bool:
+    """Check that the payment is the actor's own act, not one it reports or requests."""
+    subject = re.match(
+        rf"^\s*(?:(?:if|when|unless)\s+)?(?:the\s+)?(?:{known or r'(?!)'}|I|we|it|they|you)\s+",
+        text,
+        re.I,
+    )
+    return bool(subject and _PREDICATE.match(text, subject.end()))
+
+
 def recipient(text: str, known: str) -> re.Match[str] | None:
     """Return one payee in the first payment phrase, preserving its literal span.
 
