@@ -127,6 +127,8 @@ def validate(review: Mapping[str, Any]) -> None:
     """Reject malformed submissions before interpreting a verdict or changing a label."""
     if not isinstance(review, Mapping):
         raise ValueError("a review must be a JSON object")
+    if "quick" in review:
+        raise ValueError("keep quick checks and whole-contract reviews in separate files")
     by, on = review.get("by"), review.get("on")
     try:
         valid_date = isinstance(on, str) and date.fromisoformat(on).isoformat() == on
@@ -141,6 +143,8 @@ def validate(review: Mapping[str, Any]) -> None:
     answers, missed = review.get("answers", []), review.get("missed", [])
     if not isinstance(answers, list) or not isinstance(missed, list):
         raise ValueError("answers and missed must be lists")
+    if not answers and not missed and not review.get("read_through"):
+        raise ValueError("this review has no answers, missing labels or read-through confirmation")
     seen = set()
     for answer in answers:
         if not isinstance(answer, dict) or not all(
@@ -167,7 +171,13 @@ def validate(review: Mapping[str, Any]) -> None:
                 raise ValueError("a missed item's offsets must span its quote")
 
 
-def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
+def apply(
+    data: dict[str, Any],
+    reviews: list[dict[str, Any]],
+    *,
+    text: str | None = None,
+    warnings: list[str] | None = None,
+) -> list[str]:
     """Rebuild checks from the full review history and return outstanding concerns."""
     if data.get("labelled_by") == "human":
         raise ValueError("cannot rebuild human labels from reviews of AI labels")
@@ -182,16 +192,19 @@ def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
     for review in reviews:
         validate(review)
         by, on = review["by"].strip(), review["on"]
+        source = review.get("_download", f"{by} ({on})")
         if review.get("id") != data["id"] or review.get("sha256") != data["sha256"]:
-            raise ValueError(f"this review is not for the current text of {data['id']}")
+            raise ValueError(f"{source}: this review is not for the current text of {data['id']}")
         answers = review.get("answers", [])
         # Older downloads lack a record-set stamp. Only an exhaustive set
         # of matching answers can establish which edition was read.
         current = review["record_set"] == record_set if "record_set" in review else len(answers) == len(known)
+        outdated = []
         for answer in answers:
             key = answer["record"]
             if prints.get(key) != answer["print"]:
                 current = False
+                outdated.append(key)
                 continue
             people.add(by)
             if answer["right"] is True:
@@ -200,7 +213,18 @@ def apply(data: dict[str, Any], reviews: list[dict[str, Any]]) -> list[str]:
                 disputed.add(key)
                 reason = "not sure" if answer["right"] is None else "marked wrong"
                 left.append(f"{key} {reason}: {answer.get('note', '')}".strip())
+        # A newer review can settle these claims. Keep diagnostics separate
+        # from the outstanding objections that prevent full approval.
+        if warnings is not None:
+            if outdated:
+                warnings.append(f"{source}: skipped outdated answers for {', '.join(outdated)}")
+            if not current and review.get("read_through"):
+                warnings.append(f"{source}: skipped the read-through confirmation for an earlier or unknown edition")
         missed = review.get("missed", [])
+        if text is not None:
+            for item in missed:
+                if "start" in item and text[item["start"] : item["end"]] != item["quote"]:
+                    raise ValueError(f"{source}: missed item's quote does not match the contract at its offsets")
         if missed or (current and review.get("read_through")):
             people.add(by)
         left += [

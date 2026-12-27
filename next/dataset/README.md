@@ -120,6 +120,8 @@ A contract becomes `ai+human` only when named people have marked every record ri
 
 Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks from these files. A wrong or unsure answer leaves the record open even if someone else approved it. A change to a linked claim can reopen related records. After changing the set of labels, ask a reader to confirm again that nothing is missing.
 
+Use `finish --dry-run` to see the file name and record ids for any outdated answers. Matching answers in the same download still count. A confirmation that nothing is missing applies to the edition that was read. A missed item's quoted words must match its offsets when supplied. Restore the original download if a file is empty, combines both kinds of review or points to different words. A missing reviews directory stops a rebuild that would lose existing reviews.
+
 For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
 
 To correct a label, edit `passes/<id>.final.json`, preview the changes with `finish --dry-run` and run `finish`.

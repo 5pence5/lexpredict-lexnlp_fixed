@@ -211,8 +211,10 @@ def page(
 
 def split(answers: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Turn the answers from one quick page into one review for each contract."""
-    if not isinstance(answers, Mapping) or not isinstance(answers.get("quick"), list):
-        raise ValueError("a quick review needs a list of answers")
+    if not isinstance(answers, Mapping) or not isinstance(answers.get("quick"), list) or not answers["quick"]:
+        raise ValueError("a quick review needs a nonempty list of answers")
+    if any(field in answers for field in ("answers", "missed", "read_through")):
+        raise ValueError("keep quick checks and whole-contract reviews in separate files")
     out: dict[str, dict[str, Any]] = {}
     for answer in answers["quick"]:
         if not isinstance(answer, dict) or not all(

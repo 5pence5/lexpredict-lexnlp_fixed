@@ -144,9 +144,10 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
             if question := asked["disputed"].get(record["id"]):
                 record["disputed"] = " Should be: ".join(question.values())
     data = store.prepare(name, source, out, source_text=text, guide=asked.get("guide", store.GUIDE))
-    outstanding = review.apply(data, submissions)
+    warnings: list[str] = []
+    outstanding = review.apply(data, submissions, text=text, warnings=warnings)
     if submissions:
-        for problem in outstanding:
+        for problem in warnings + outstanding:
             print(f"{name}: {problem}")
     if problems := records.check(data, text):
         raise ValueError("\n".join(problems))
@@ -186,6 +187,8 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
     if removed := previous - rebuilt:
         print(f"{path.name}: records to remove ({len(removed)}): {', '.join(sorted(removed))}")
     if old.get("review") and not submitted:
+        if not store.REVIEWS.is_dir():
+            raise ValueError(f"{path.name}: missing review directory. Restore the original downloads before rebuilding.")
         print(f"{path.name}: no review downloads found for this previously reviewed contract.")
     if reopened := ids(old, "checked") - ids(data, "checked"):
         print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
@@ -200,7 +203,7 @@ def finish(args: argparse.Namespace) -> int:
     """Rebuild every selected contract, checking the entire batch before writing anything."""
     sources = texts.sources()
     try:
-        groups, pages = store.submissions()
+        groups, pages = store.submissions(include_download=True)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     if unknown := groups.keys() - sources.keys():

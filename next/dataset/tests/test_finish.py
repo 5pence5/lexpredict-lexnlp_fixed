@@ -522,3 +522,86 @@ def test_a_review_page_cannot_overwrite_its_own_inputs(
     with pytest.raises(ValueError, match="different output"):
         store.write_page(questions, "new page", questions=questions)
     assert questions.read_text() == "first n1 What does the buyer owe?"
+
+
+@pytest.mark.parametrize("quick", [False, True])
+def test_skipped_answers_are_reported_by_file_without_overruling_current_reviews(
+    contracts: dict[str, dict], capsys: pytest.CaptureFixture, quick: bool
+) -> None:
+    current = contracts["first"]
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(current))
+    old = dict(
+        current,
+        by="Older Reader",
+        answers=[
+            {"record": "p1", "print": "old version", "right": False},
+            {"record": "gone", "print": "deleted", "right": True},
+        ],
+    )
+    name = "quick.old.json" if quick else "first.old.json"
+    (store.REVIEWS / name).write_text(json.dumps(_quick_for(old) if quick else old))
+    for preview in (True, False):
+        assert commands.finish(argparse.Namespace(dry_run=preview)) == 0
+        report = capsys.readouterr().out
+        assert f"{name}: skipped outdated answers for p1, gone" in report
+        assert (f"{name}: skipped the read-through confirmation" in report) is not quick
+    assert store.labels("first")["labelled_by"] == "ai+human"
+    assert store.labels("first")["review"]["by"] == ["A Person"]
+
+
+def test_a_matching_edition_can_still_have_a_bad_missed_quote(contracts: dict[str, dict]) -> None:
+    submission = dict(contracts["second"], read_through=False, missed=[{"start": 4, "end": 9, "quote": "Wrong"}])
+    path = store.REVIEWS / "second.person.json"
+    path.write_text(json.dumps(submission))
+    with pytest.raises(SystemExit, match=r"second\.person\.json.*missed.*quote"):
+        commands.finish(argparse.Namespace())
+    assert (store.LABELS / "first.json").read_text() == "previous file for first"
+    submission["missed"][0]["quote"] = "Buyer"
+    path.write_text(json.dumps(submission))
+    assert commands.finish(argparse.Namespace()) == 0
+    assert store.labels("second")["labelled_by"] == "ai"
+
+
+@pytest.mark.parametrize("quick", [True, False])
+@pytest.mark.parametrize("damage", ["empty", "mixed"])
+def test_finish_refuses_empty_or_mixed_downloads(
+    contracts: dict[str, dict], quick: bool, damage: str
+) -> None:
+    full = contracts["second"]
+    if damage == "mixed":
+        given = {**full, **_quick_for(full)}
+    elif quick:
+        given = dict(_quick_for(full), quick=[])
+    else:
+        given = dict(full, answers=[], read_through=False)
+    name = "quick.person.json" if quick else "second.person.json"
+    (store.REVIEWS / name).write_text(json.dumps(given))
+    with pytest.raises(SystemExit, match=name):
+        commands.finish(argparse.Namespace())
+    assert (store.LABELS / "first.json").read_text() == "previous file for first"
+
+
+def test_reviews_are_not_silently_lost_to_extension_case_or_unreadable_directories(
+    contracts: dict[str, dict], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (store.REVIEWS / "first.person.JSON").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    assert store.labels("first")["labelled_by"] == "ai+human"
+    assert store.reviews("first") == [contracts["first"]]
+    before = {p: p.read_bytes() for p in store.LABELS.iterdir()}
+    monkeypatch.setattr(store, "REVIEWS", store.REVIEWS / "first.person.JSON")
+    with pytest.raises(SystemExit, match="cannot list review downloads"):
+        commands.finish(argparse.Namespace())
+    assert {p: p.read_bytes() for p in store.LABELS.iterdir()} == before
+
+
+def test_a_missing_reviews_folder_only_blocks_rebuilds_that_would_lose_history(contracts: dict[str, dict]) -> None:
+    store.REVIEWS.rmdir()
+    assert commands.finish(argparse.Namespace()) == 0
+    store.REVIEWS.mkdir()
+    (store.REVIEWS / "first.person.json").write_text(json.dumps(contracts["first"]))
+    assert commands.finish(argparse.Namespace()) == 0
+    store.REVIEWS.rename(store.REVIEWS.with_name("archived"))
+    with pytest.raises(SystemExit, match="missing review directory"):
+        commands.finish(argparse.Namespace())
+    assert store.labels("first")["labelled_by"] == "ai+human"
