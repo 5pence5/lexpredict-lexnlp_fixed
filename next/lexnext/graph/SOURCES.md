@@ -16,6 +16,8 @@ The expressions for omitted shipping documents, packing failures and matching sh
 
 The wording for breaches by a party in a defined role or by its representative was written for this project on 2026-12-27 under the MIT licence. We checked it on invented role-switching agreements and the development splits of the linked contracts and graph questions.
 
+The phrases for questions about orders to disclose protected information, associated notices and assistance were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
+
 The phrases for missing labels and the distinction between a marking and the item that carries it were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
 The phrases for sharing credentials, granting access and identifying authorised users in `access_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
