@@ -1107,6 +1107,52 @@ class _Builder:
                         duty, remedy, "clause", kind, case.event, 0.85, title, case.grant, where
                     )
 
+    def link_restraint(self, remedy: _Duty) -> bool:
+        """Resolve 'restrain Pike from violating this covenant' within its own clause."""
+        norm = remedy.norm
+        if norm.kind not in {"right", "permission"}:
+            return False
+        act = norm.action or norm.range
+        case = breach_refs.RESTRAINT.search(self.text, *act)
+        if not case:
+            return False
+        owner = self.parties.lookup(case["actor"])
+        home = remedy.clause
+        if (
+            not owner
+            or not home
+            or len(remedy.who.parties) != 1
+            or remedy.who.rule != "named"
+            or norm.exceptions
+            or norm.conditions
+            or owner in remedy.who.parties
+            or not breach_refs.INJUNCTION.search(self.text, norm.start, case.start())
+            or re.match(r"\s+\w", self.text[case.end() : norm.end])
+            or any(r.targets != (home,) for r in self.refs_in(*case.span("ref")))
+        ):
+            return True
+        earlier = [
+            duty
+            for duty in self.by_clause[home]
+            if duty.norm.end <= norm.start
+            and duty.norm.kind == "prohibition"
+            and (not duty.who.parties or owner in duty.who.parties)
+        ]
+        if len(earlier) != 1:
+            return True
+        duty = earlier[0]
+        if duty.who.parties != (owner,) or duty.who.rule != "named":
+            return True
+        if any(
+            d.norm.kind == "obligation"
+            and owner in d.who.parties
+            and duty.norm.end <= d.norm.start < norm.start
+            for d in self.by_clause[home]
+        ):
+            return True  # A later undertaking could be "this covenant".
+        self.breach(duty, remedy, "duty", "restrained_party", case.span(), 0.9, duty.norm.range)
+        return True
+
     def link_invoice_rejection(self, remedy: _Duty) -> bool:
         """Keep a refusal tied to the specified sender, invoice form and supporting document."""
         case = submissions.rejection(self.text, remedy.norm)
@@ -1170,7 +1216,7 @@ class _Builder:
                 or self.link_late_filing(duty)
             ):
                 continue
-            if breach_refs.denies_remedy(self.says(duty.norm.range)):
+            if breach_refs.denies_remedy(self.says(duty.norm.range)) or self.link_restraint(duty):
                 continue
             if self.f.terms:
                 self.link_service_level(duty)

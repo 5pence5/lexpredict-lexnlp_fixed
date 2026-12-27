@@ -1176,6 +1176,14 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
     caps = graph.into(remedy.id, "limits")
     indemnity = indemnities.evidence(graph, edge, remedy)
     credit = edge.rule == "service_credit" and edge.attrs.get("certain")
+    restraint = (
+        edge.rule == "restrained_party"
+        and edge.attrs.get("certain")
+        and edge.evidence
+        and not graph.out(edge.source, "unless")
+        and not graph.out(edge.source, "if")
+        and graph.quote(remedy.spans[0]).rstrip(" .").endswith(graph.quote(edge.evidence[0]))
+    )
     return Consequence(
         duty=remedy.id,
         scope=str(edge.attrs["scope"]),
@@ -1191,7 +1199,7 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             for s in indemnity or edge.evidence
         ),
         rule=NAMES_DUTY
-        if indemnity or credit or duty_terms.names_duty(graph, edge, remedy)
+        if indemnity or credit or restraint or duty_terms.names_duty(graph, edge, remedy)
         else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),

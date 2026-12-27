@@ -12,6 +12,19 @@ from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED, SUCH_BRE
 
 # "This clause 3" already says which clause. Leave numbered references alone.
 LOCAL: Final = re.compile(r"\bthis\s+(?:clause|section|paragraph)\b(?!\s*(?:\d|\([a-z0-9]))", re.I)
+# A singular restriction enforced against one named person is narrower
+# than all the promises in the clause that contains it.
+RESTRAINT: Final = re.compile(
+    r"\b(?:restrain|prevent|enjoin)(?:ing)?\s+(?P<actor>[\w-]+(?:\s+[\w-]+){0,4}?)\s+"
+    r"from\s+(?:violating|breaching)\s+(?P<ref>this\s+(?:covenant|restriction|prohibition))\b",
+    re.I,
+)
+INJUNCTION: Final = re.compile(
+    r"\b(?:may|can|has\s+the\s+right\s+to|(?:is|shall\s+be|will\s+be)\s+entitled\s+to)\s+"
+    r"(?:seek|obtain|apply\s+for)\s+(?:an?\s+injunction|injunctive\s+relief)"
+    r"(?:\s+(?:to|for\s+the\s+purpose\s+of))?\s+$",
+    re.I,
+)
 COLLECTIVE: Final = re.compile(
     r"\b(?:covenants|obligations|undertakings|duties|provisions|requirements)\b", re.I
 )
@@ -37,7 +50,8 @@ _DENIED_REMEDY: Final = re.compile(
     r"|be\s+enforced\s+(?:by|through|with)\b"
     r"|recover|deduct|offset|set[\s-]off|re-?enter|repossess|sue|claim|charge|collect"
     r"|(?:impose|assess|levy)\s+(?:(?:any|a|late|payment)\s+){0,3}(?:penalt(?:y|ies)|surcharges?|fees?|charges?)"
-    r"|damages|compensation|interest|indemnify|indemnification|seek\s+(?:an?\s+)?injunction)\b",
+    r"|damages|compensation|interest|indemnify|indemnification"
+    r"|(?:seek|obtain|apply\s+for)\s+(?:(?:an?\s+)?injunction|injunctive\s+relief))\b",
     re.I,
 )
 _NO_LIABILITY: Final = re.compile(
