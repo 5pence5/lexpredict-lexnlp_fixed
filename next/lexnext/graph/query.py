@@ -27,6 +27,7 @@ from . import (
     duty_terms,
     failure_questions,
     indemnities,
+    inspection_questions,
     late_payments,
     payment_questions,
     price_lists,
@@ -411,6 +412,11 @@ def _select(
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
+    inspection = (
+        query.consequences
+        and not (act or applies or query.payee)
+        and inspection_questions.requested(query.failed_verb, query.topic)
+    )
     for duty in duties:
         notes = _eligible(graph, duty, query, scope)
         if notes is None:
@@ -427,7 +433,14 @@ def _select(
         ):
             continue
         other_failure = query.consequences and _other_failure(duty, query)
-        if item or direct_pay:
+        if inspection:
+            score, caution = inspection_questions.fit(
+                graph, duty, _action_text(graph, duty, query.topic), query.topic
+            )
+            if not score:
+                continue
+            notes = (*notes, *caution)
+        elif item or direct_pay:
             if not _transfer_matches(graph, duty, query, item, bool(bound)):
                 continue
             score = 1.0
@@ -458,19 +471,25 @@ def _select(
                 continue
             fits.append((score, duty, notes, bool(bound)))
     if query.topic and fits:
-        best = max(f[0] for f in fits)
-        near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
-        fits = [f for f in fits if f[0] >= near * best]
-        if index and query.consequences and len(query.topic) > 1 and len(fits) > 1:
-            # Two duties can share a heading and a defined term without
-            # describing the same failure. Prefer an explicit description.
-            direct = [f for f in fits if index.mentions(f[1].id, query.topic)]
-            if any(f[0] == best for f in direct):
-                fits = direct
+        fits = _near_best(query, index, fits)
         if query.kinds == _MUST_NOT and not (applies or item or direct_pay):
             fits = _bans_beside(graph, fits, query, scope)
     if fits and query.consequences and (query.topic or query._original_debt):
         fits = _causes(graph, fits, query, scope)
+    return fits
+
+
+def _near_best(query: Query, index: _Index | None, fits: list[_Fit]) -> list[_Fit]:
+    """Keep the closest matches, preferring explicit descriptions of the failure."""
+    best = max(f[0] for f in fits)
+    near = 0.5 if query.kinds == _MUST_NOT else 0.8  # a list of bans is wanted whole
+    fits = [f for f in fits if f[0] >= near * best]
+    if index and query.consequences and len(query.topic) > 1 and len(fits) > 1:
+        # Two duties can share a heading and a defined term without
+        # describing the same failure. Prefer an explicit description.
+        direct = [f for f in fits if index.mentions(f[1].id, query.topic)]
+        if any(f[0] == best for f in direct):
+            return direct
     return fits
 
 
@@ -927,6 +946,8 @@ def _by_its_words(graph: ContractGraph, index: _Index, duty: Node, query: Query)
     failed = index.failures.get(duty.id)
     if not failed or graph.into(duty.id, "on_breach") or _other_failure(duty, query):
         return False
+    if inspection_questions.requested(query.failed_verb, query.topic):
+        return inspection_questions.states(graph, duty, failed, query.topic)
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic) >= _SAME_FAILURE
 
@@ -963,6 +984,10 @@ def _follows(
             continue
         duty = graph.node(key)
         if _other_failure(duty, query):
+            continue
+        if inspection_questions.requested(
+            query.failed_verb, query.topic
+        ) and not inspection_questions.states(graph, duty, failed, query.topic):
             continue
         score = index.cover(dict.fromkeys(subject(" ".join(failed)), 1.0), query.topic)
         if score < _SAME_FAILURE:
@@ -2558,7 +2583,14 @@ def _interpret(
         )
         if event:
             command = event.question
-    query = _read_command(command, condition, names, asked_by, cutoff)
+    inspection = (
+        None
+        if condition or cutoff or problem or event_problem
+        else inspection_questions.rephrase(plain, names)
+    )
+    query = _read_command(inspection or command, condition, names, asked_by, cutoff)
+    if inspection and query.consequences and "inspect" in query.topic:
+        query = replace(query, failed_verb="inspect")
     if event_problem:
         query = replace(query, consequences=False, payee_on_duty=False, event_problem=event_problem)
     if event and event.unclear:
