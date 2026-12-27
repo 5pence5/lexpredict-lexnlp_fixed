@@ -268,8 +268,9 @@ def build_server(tools: Toolbox) -> MCPServer[Any]:
         For a payment schedule, "matched_instalments" quotes individual rows that meet due_by
         or within. Read them with the schedule and notes. Use read_clause with the positions
         in "shortened_amounts" for long quotations. "price_review" quotes a fee list
-        whose individual charges could not be established. Use work_out_deadlines to
-        count days from events.
+        whose individual charges could not be established. "related" quotes separate
+        wording for context only. It does not add matches or inherit time limits.
+        Use work_out_deadlines to count days from events.
         """
         return tools.find_duties(
             contract,

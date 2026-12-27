@@ -315,6 +315,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         When only the possibility of a ban is mentioned, skip its predicate
         so that the ordinary passive reader cannot treat it as a duty.
         """
+        if breach := activities.exclusion(self.toks, i, b):
+            lo = self._left_edge_at(i, a)
+            start = activities.excluded_act(self.toks, lo, i)
+            if start is None or self.people.full_phrase(start, i) == i:
+                return None
+            verb, stop = breach
+            trigger = Trigger(i, stop, "exemption", verb, "breach-exclusion", act=i)
+            subject = Subject(start, i, lo, False)
+            end = self._right_edge(trigger, b, None)
+            if self._low(end - 1) == "?":
+                return None
+            return stop, Draft(trigger, subject, "exemption", i, end, [], None, [], 0.85, clause=lo)
         pred = activities.predicate(self.toks, i, b)
         if pred is None:
             return None
@@ -718,6 +730,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         out: list[Phrase] = []
         if s.inherited and prev:
             out = list(prev.fronted)
+            for start, end in prev.trig.mid:
+                if s.b <= start < end <= prev.trig.a:
+                    # “The parts, except the seals, shall … and shall …”
+                    out.extend(p for p in phrases(toks, start, end, True) if p.kind == "exception")
             if f_lo < s.clause < t.a and s.clause >= prev.trig.verb:
                 out += phrases(toks, s.clause, t.a, True)
         elif f_lo < f_hi:
@@ -1054,6 +1070,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         if k > d.trig.a and toks[k].low == "be":
             act = k  # "may not | be sold"
         found = list(d.fronted) + [Phrase("timing", x, y, "") for x, y in d.trig.times]
+        if d.trig.rule == "breach-exclusion" and d.subj:
+            # Keep the act with this exclusion so later duties do not inherit it.
+            found.append(Phrase("condition", d.subj.a, d.subj.b, ""))
         for a, b in d.trig.mid:
             found += phrases(toks, a, b, True)
         if d.trig.rule == "exempt-objects":

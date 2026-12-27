@@ -135,6 +135,25 @@ def _failed(event: str) -> bool:
     return bool(_OMISSION.search(event) or _FAILURE.search(LATE_CHARGE.sub("fee", event)))
 
 
+_PERFORMANCE: Final = re.compile(r"what(?:\s+(?:happens?|follows))?", re.I)
+_PAYMENT: Final = re.compile(r"\b(?:pay(?:s|ing)?|paid)\b", re.I)
+_AFTER_DUE: Final = re.compile(
+    r"\b(?:(?:after|past)\s+(?:(?:the|its)\s+)?(?:due\s+date|deadline)|past\s+due)\b", re.I
+)
+
+
+def ordinary_payment(condition: str) -> bool:
+    """Recognise payment without an indication that it was missed or late."""
+    return bool(
+        _PAYMENT.search(condition) and not _failed(condition) and not _AFTER_DUE.search(condition)
+    )
+
+
+def asks_about_payment(command: str, condition: str) -> bool:
+    """Read “What if Pike pays?” as a condition for an act in the contract."""
+    return bool(_PERFORMANCE.fullmatch(command.strip(" ,;?.")) and ordinary_payment(condition))
+
+
 def asks_permission(command: str, condition: str) -> bool:
     """Read a positive condition as a request for the first party's permitted actions."""
     if _failed(condition):

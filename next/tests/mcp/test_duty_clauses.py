@@ -161,3 +161,18 @@ def test_time_from_a_condition_has_its_own_quote_and_cannot_satisfy_a_cutoff(tmp
     assert item["time"]["quote"] == "by June 21, 2027"
     for part in ("context", "time"):
         assert item[part]["quote"] == text[slice(*item[part]["at"])]
+
+
+def test_quoted_confirmation_is_context_only_for_a_deadline_search(tmp_path):
+    text = (
+        "1. Copies\r\nThe files must be deleted within six days "
+        "and the Buyer must confirm in writing that this has been done."
+    )
+    (tmp_path / "files.txt").write_bytes(text.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    (row,) = tools.find_duties("files.txt", within="6 days")["items"]
+    (extra,) = row["related"]
+    assert extra["quote"] == text[slice(*extra["at"])]
+    assert extra["quote"] == "the Buyer must confirm in writing that this has been done"
+    assert "may not apply" in row["notes"][-1]
+    assert tools.find_duties("files.txt", within="5 days")["total"] == 0

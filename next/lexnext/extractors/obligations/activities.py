@@ -30,11 +30,16 @@ _ADJUNCT = lx.word_set(
 )
 _BAN = lx.word_set("prohibited forbidden banned")
 _STATUS = _BAN | lx.word_set("permitted allowed")
-AUXILIARIES = lx.word_set("is are shall must will may can cannot")
+AUXILIARIES = lx.word_set("is are do does shall must will may can cannot")
 _OTHER_CLAUSE = lx.MODALS | lx.word_set(
     "is are was were whether if unless that which who because not no where "
     "hypothetical example examples illustration question sample scenario"
 )
+_EVENT = _NOUN | _ACTIVITY | lx.word_set("failure delay omission nonpayment nonperformance")
+_REPORTED = _OTHER_CLAUSE | lx.word_set("""
+    says said believes believed argues argued asserts asserted alleges alleged thinks thought
+    states stated ruled decided held found
+""")
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,8 +74,8 @@ def predicate(toks: list[Token], i: int, b: int) -> Predicate | None:
     return Predicate(k + 1, "prohibition" if denied or negative else "right")
 
 
-def activity(toks: list[Token], lo: int, end: int) -> tuple[int, int] | None:
-    """Find the subject and the activity, omitting an article only from the latter."""
+def _subject_start(toks: list[Token], lo: int, end: int) -> int:
+    """Skip clause numbers and short qualifiers before the subject."""
     lo = after_number(toks, lo, end)
     if (
         lo + 2 < end
@@ -101,7 +106,12 @@ def activity(toks: list[Token], lo: int, end: int) -> tuple[int, int] | None:
         lo += 5
         if toks[lo].text == ",":
             lo += 1
-    start = lo
+    return lo
+
+
+def activity(toks: list[Token], lo: int, end: int) -> tuple[int, int] | None:
+    """Find the subject and the activity, omitting an article only from the latter."""
+    start = lo = _subject_start(toks, lo, end)
     if lo < end and toks[lo].low in ("the", "any", "all", "no"):
         lo += 1
     if lo >= end:
@@ -119,3 +129,52 @@ def activity(toks: list[Token], lo: int, end: int) -> tuple[int, int] | None:
         if toks[i].low in _OTHER_CLAUSE:
             return None
     return start, lo
+
+
+def exclusion(toks: list[Token], i: int, b: int) -> tuple[int, int] | None:
+    """Find the verb and end of an express exclusion such as “is not a breach”."""
+    if i + 3 >= b or toks[i + 1].low != "not":
+        return None
+    modal = toks[i].low
+    verb, j = i, i + 2
+    if modal in ("do", "does", "shall", "will"):
+        verb = j
+        if toks[j].low == "amount" and toks[j + 1].low == "to":
+            j += 1
+        elif toks[j].low != "constitute" and not (
+            modal in ("shall", "will") and toks[j].low == "be"
+        ):
+            return None
+        j += 1
+    elif modal not in ("is", "are"):
+        return None  # “may not be a breach” is uncertain.
+    if toks[verb].low in ("is", "are", "be"):
+        if toks[j].low in ("deemed", "considered"):
+            j += 1
+            if j + 1 < b and toks[j].low == "to" and toks[j + 1].low in ("be", "constitute"):
+                j += 2
+        elif j + 1 < b and toks[j].low == "treated" and toks[j + 1].low == "as":
+            j += 2
+    if j + 1 >= b or toks[j].low != "a" or toks[j + 1].low != "breach":
+        return None  # A denial of a *material* breach can still leave a breach.
+    end = j + 2
+    if (
+        end < b
+        and toks[end].word
+        and toks[end].low not in lx.PREPOSITIONS | lx.SUBORDINATORS | lx.CONJ | {"provided"}
+    ):
+        return None  # “A reminder is not a breach notice.”
+    return verb, end
+
+
+def excluded_act(toks: list[Token], lo: int, end: int) -> int | None:
+    """Check the subject for an event and exclude reported opinions."""
+    start = _subject_start(toks, lo, end)
+    if not 0 < end - start <= 24:
+        return None
+    head = toks[start].low
+    if not ((head in lx.DETERMINERS and end > start + 1) or head in _EVENT):
+        return None
+    if any(not t.word or t.low in _REPORTED for t in toks[start:end]):
+        return None
+    return start

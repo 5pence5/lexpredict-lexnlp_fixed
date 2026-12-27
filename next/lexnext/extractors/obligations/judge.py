@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from . import lexicon as lx
+from . import quality
 from .base import TextReader
 from .model import NormKind
 from .phrases import cue_at, request_end
@@ -44,6 +45,21 @@ class JudgeReader(TextReader):
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
     ) -> Verdict | None:
         """Is this a rule about conduct? If so: its kind, who is bound, and how sure."""
+        if t.rule == "defect-warranty":
+            # Check only a direct undertaking, never a hypothetical or a denial.
+            if (
+                s.negative
+                or s.relative
+                or s.clause != s.a
+                or self._low(s.a - 1) in ("that", "if", "whether", "unless", "when")
+                or self._low(b - 1) == "?"
+                or quality.speaker_end(self.toks, s.a, t.a) != s.b
+                or not (s.person or self._name_like(s.a, s.b))
+            ):
+                return None
+            return "obligation", (s.a, s.b), 0.95
+        if t.rule == "defect-standard":
+            return ("obligation", s.promisor, 0.75) if self._product(s) else None
         found = self._first_look(t, s, b, d_counter)
         if found and found[0] == "prohibition":
             return self._ban(t, s, b, found)
@@ -55,6 +71,14 @@ class JudgeReader(TextReader):
         ):
             return found[0], actor, found[2]
         return found
+
+    def _product(self, s: Subject) -> bool:
+        """Keep the standard in a denied or reported warranty out of the duty list."""
+        if s.negative or s.relative or (s.promisor and self._neg(s.promisor[0])):
+            return False
+        if not s.inherited and self._low(s.a - 1) == "that" and not s.promisor:
+            return False
+        return quality.product(self.toks, s.a, s.b)
 
     def _originator(self, t: Trigger, s: Subject) -> tuple[int, int] | None:
         """Find the author or performer when a standard governs their own work."""
@@ -235,6 +259,16 @@ class JudgeReader(TextReader):
         happens = ("incurred", "suffered", "sustained", "arise", "occur", "result", "happen")
         if t.modal in ("may", "can") and verb in happens and not t.negative and not neg:
             return None  # "expenses that may be incurred by the Buyer"
+        if (
+            t.modal in ("may", "can")
+            and not t.negative
+            and verb in ("increase", "decrease", "rise", "fall", "drop")
+            and s.clause < s.a
+            and s.b == s.a + 1
+            and self._low(s.a) not in lx.PERSON_NOUNS | lx.PRONOUNS
+            and (t.verb + 1 >= b or self._low(t.verb + 1) in ("by", "to", "from", ".", ";", ","))
+        ):
+            return None  # “After that date Demand may increase” describes a possibility.
         if verb == "operate" and self._low(t.verb + 1) in ("to", "as"):
             return None  # "delay shall operate to extend the Term"
         if t.passive:
@@ -385,6 +419,8 @@ class JudgeReader(TextReader):
         # a thing with an active verb
         if t.modal in ("may", "can", "should"):
             return None
+        if quality.standard(self.toks, t) and self._product(s):
+            return kind, s.promisor, 0.75
         if verb == "include" and t.modal == "will":
             return None
         if verb in ("exceed", "extend") and (t.negative or neg):

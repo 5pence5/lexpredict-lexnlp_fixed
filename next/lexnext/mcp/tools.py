@@ -679,6 +679,7 @@ class Toolbox:
                 matched_action=self._quote(c, m.matched_action) if m.matched_action else None,
                 matched_instalments=[self._quote(c, row) for row in m.matched_instalments],
                 price_review=self._quote(c, m.price_review) if m.price_review else None,
+                related=[self._quote(c, quote) for quote in m.related],
                 time_limits=words(m.deadlines),
                 condition_times=[
                     {

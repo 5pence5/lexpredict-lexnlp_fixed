@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from . import lexicon as lx
+from . import quality
 from .base import LIST_OPENERS, NEGATIVES, TextReader
 from .model import NormKind
 from .people import is_adverb
@@ -48,6 +49,8 @@ class TriggerReader(TextReader):
 
     def _trigger(self, i: int, b: int) -> Trigger | None:
         low = self._low(i)
+        if low in quality.WARRANTIES and (free := quality.warranty(self.toks, i, b)):
+            return Trigger(i, i + 1, "obligation", free, "defect-warranty", act=i)
         if low in lx.MODALS:
             return None if self.people.modal_in_company(i, b) else self._modal(i, b)
         if low in ("is", "be") and (t := self._task(i, b)):
@@ -376,6 +379,10 @@ class TriggerReader(TextReader):
         w = self._low(k)
         n = self._low(k + 1)
         t: Trigger | None = None
+        if w == "free" and quality.defect_free(self.toks, k, b):
+            if neg or modal not in ("must", "shall"):
+                return None
+            return Trigger(a, be, "obligation", k, "defect-standard", act=be, modal=modal)
         if w == "under" and n in ("no", "any", "an", "a") and self._low(k + 2) in lx.HAVE_DUTY:
             kind: NormKind = "exemption" if neg or n == "no" else "obligation"
             to, kind = self._infinitive(k + 3, b, kind)

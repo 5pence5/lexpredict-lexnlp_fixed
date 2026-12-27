@@ -749,6 +749,18 @@ class _Reader:
         if one.how == "same":
             return self.just_stated(blamed, a, b, who.role)
         failure = self.text[a:b] if one.how == "not_done" else ""
+        missed = breach_topics.missed_act(failure)
+        # A generic retry can describe the same payment. In "if Ash
+        # does not pay Elm", its normalized wording loses the negation.
+        payment = one.what if one.how == "unpaid" else failure
+        creditor = late_payments.creditor(payment, self.parties, failed=True)
+        if (
+            creditor
+            and not blamed
+            and who == UNKNOWN
+            and (debtor := late_payments.debtor(self.text, sentence, (a, b), self.parties))
+        ):
+            blamed.add(debtor)
 
         def fits(d: _Duty) -> bool:
             """Whether this can be a failure of a duty, going by who and where."""
@@ -757,6 +769,10 @@ class _Reader:
             if d.norm.start <= a < d.norm.end:
                 return False
             if failure and breach_refs.unmet_goal(d.act, failure):
+                return False
+            if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
+                return False
+            if creditor and self.creditors.get(d.norm.id) not in {None, creditor}:
                 return False
             if blamed and not (
                 self.unnamed(d, blamed, a, b) if not d.who else not blamed.isdisjoint(d.who)
@@ -941,6 +957,15 @@ class _Reader:
         if verb in duty.words or NEAR.get(verb, _NONE) & duty.words:
             return True
         return verb in _GIVING and bool(_GIVING & duty.words)
+
+    @cached_property
+    def creditors(self) -> dict[str, str]:
+        """Record explicit payees once, including for generic failure descriptions."""
+        return {
+            d.norm.id: party
+            for d in self.duties
+            if (party := late_payments.owed_to(self.text, d.norm, self.parties))
+        }
 
     @cached_property
     def payments(self) -> list[_Duty]:
