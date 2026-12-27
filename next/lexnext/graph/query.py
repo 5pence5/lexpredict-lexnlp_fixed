@@ -45,6 +45,8 @@ from . import (
     restrictions,
     service_terms,
     shipment_questions,
+    signature_events,
+    signature_questions,
     transfer_events,
     warranty_questions,
 )
@@ -522,13 +524,17 @@ type _FailedAction = (
     | shipment_questions.Request
     | marking_questions.Request
     | access_questions.Request
+    | signature_questions.Request
 )
 
 
-def _failed_action(query: Query) -> _FailedAction | None:
+def _failed_action(graph: ContractGraph, query: Query) -> _FailedAction | None:
     """Restrict a clear failure to the exact act and object in the question."""
     if not (query.consequences and query.failed_verb) or query.action_verb or query.payee:
         return None
+    if item := signature_questions.document(query.topic, query.failed_verb):
+        names = graph._cached(_party_names)
+        return signature_questions.Request(item, names, _names_pattern(names), query.party)
     return (
         inspection_questions.requested(query.failed_verb, query.topic)
         or shipment_questions.requested(query.failed_verb, query.topic)
@@ -567,7 +573,7 @@ def _select(
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
-    failure = None if act or applies else _failed_action(query)
+    failure = None if act or applies else _failed_action(graph, query)
     terms = failure.terms if isinstance(failure, access_questions.Request) else query.topic
     duties = index.candidates(terms) if index and query.minimum_topic > 0 else graph.nodes("duty")
     for duty in duties:
@@ -828,6 +834,10 @@ _PAYMENT: Final = re.compile(
 
 def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
     """Look for the act itself, excluding actors, headings and separate conditions."""
+    if item := signature_questions.document(topic, verb):
+        return signature_questions.matches(
+            item, signature_events.direct(_action_text(graph, duty, topic))
+        )
     if billing_questions.disputes_bill(topic, verb):
         return billing_questions.challenges(graph, duty, _action_text(graph, duty, topic))
     return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
@@ -1276,7 +1286,7 @@ def _failure_score(
     """Check a trigger's own act and object before falling back on shared words."""
     if query._recipient:
         return float(any(_to_recipient(graph, query, t, trigger=True) for t in failed))
-    if failure := _failed_action(query):
+    if failure := _failed_action(graph, query):
         return float(failure.stated(graph, duty, failed))
     words = dict.fromkeys(subject(" ".join(failed)), 1.0)
     return index.cover(words, query.topic)
@@ -2910,6 +2920,14 @@ def _event_kinds(condition: str) -> tuple[str, ...]:
     return ("if", "due") if condition.lower().startswith("when") else ("if",)
 
 
+def _same_limit(text: str, limit: Length, strict: bool) -> bool:
+    """Require the event to give the same time window, including its end point."""
+    stated, exclusive, _ = _time_limit(text)
+    return bool(
+        stated and strict == exclusive and limit.fits(stated) == stated.fits(limit) == "yes"
+    )
+
+
 def _conditioned(
     graph: ContractGraph,
     query: Query,
@@ -2930,7 +2948,9 @@ def _conditioned(
     condition = failure_questions.condition_words(condition)
     negative = bool(_NOT_DONE.search(condition))
     payment = failure_questions.ordinary_payment(condition)
-    direct = payment_events.direct(condition, _names_pattern(names, condition))
+    known = _names_pattern(names, condition)
+    direct = payment_events.direct(condition, known)
+    signing = signature_events.event(condition, known)
     substitute = _asks_who_covers(asked)
     if substitute and not (actor and direct and negative):
         return Answer(
@@ -2968,14 +2988,12 @@ def _conditioned(
                 continue
             if direct and not payment_events.direct(text, _names_pattern(names, text)):
                 continue
-            if limit:
-                stated, exclusive, _ = _time_limit(text)
-                if (
-                    not stated
-                    or strict != exclusive
-                    or not (limit.fits(stated) == stated.fits(limit) == "yes")
-                ):
-                    continue
+            if signing and not signature_questions.matches(
+                signing, signature_events.event(text, _names_pattern(names, text))
+            ):
+                continue
+            if limit and not _same_limit(text, limit, strict):
+                continue
             if substitute and not payment_guarantees.covers(
                 graph,
                 duty,
@@ -3419,6 +3437,8 @@ def _read_command(
     asked_by: str | None,
     cutoff: date | None,
 ) -> Query:
+    if signature_events.several(original) or (condition and signature_events.several(condition)):
+        return Query(refusal=_Refusal("Ask about signing one document at a time."))
     roles = _question_parties(original, names, asked_by, conditional=bool(condition))
     if roles.problem:
         return Query(refusal=_Refusal(roles.problem))
@@ -3488,12 +3508,11 @@ def _read_command(
         and not asks_for_reply(topic)
     ):
         verb = failure_questions.missed_act(wording(rest))
-    if verb and stem(verb) not in topic:
-        verb = None
+    verb = verb if verb and stem(verb) in topic else None
     return Query(
         party=party,
         payee=payee,
-        action_verb=None if breach else verb,
+        action_verb=None if breach else verb or signature_questions.action(topic),
         failed_verb=verb if breach else None,
         payee_on_duty=bool(payee and breach and (roles.missed or second)),
         ambiguous_party=ambiguous,
@@ -3644,6 +3663,7 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
         words.add("pay")
     if ends_contract(plain):
         words.add("contract")
+    signature_questions.qualify(plain, words)
     if failure_questions.LATE_CHARGE.search(plain):
         words.add(stem("late"))
     # In “fails to pay the penalty”, the penalty is the object of the
