@@ -46,6 +46,7 @@ from .query import (
     Query,
     _actor,
     _category_request,
+    _clause_command,
     _command_and_condition,
     _eligible,
     _mentioned,
@@ -415,11 +416,12 @@ class FactPicker:
             # when the introduction does not explicitly give it as an alias.
             names = self._timeline._cached(_party_names)
             conditional = bool(_command_and_condition(question, names)[1])
+        command = _clause_command(question)[1]
         if (
             not conditional
-            and not receipt_questions.CUE.search(question)
+            and not receipt_questions.CUE.search(command)
             and (ask.wants or not seeks_payment(ask.duty.topic))
-            and not could_name_recipient(question)
+            and not could_name_recipient(command)
         ):
             return None
         graph = self._timeline

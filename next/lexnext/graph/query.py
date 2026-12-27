@@ -2260,6 +2260,14 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
     fails?” asks about Pike. A second question about remedies stays intact.
     """
     cut = _CONDITION.search(question)
+    if (
+        cut
+        and cut[0].lower() == "when"
+        and _WHEN.match(question)
+        and re.match(rf"\s+(?:{_YES_NO}|will)\b", question[cut.end() :], re.I)
+    ):
+        # “When must Orla pay if Pike accepts?” asks when, then names a condition.
+        cut = _CONDITION.search(question, cut.end())
     if not cut or _AND_IF_NOT.search(question):
         return question, ""
     if (known := _names_pattern(names, question)) and any(
@@ -2295,6 +2303,7 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         or _NOT_DO.search(masked)
         or _DIRECT_ACT.match(masked)
         or receipt_questions.ASKS.match(masked)
+        or _open_payment(masked)
         or (start and (_CAPITALS.match(masked, start.end()) or _ROLE_ASKED.match(masked)))
         or failure_questions.asks_permission(masked, condition)
         or (
@@ -2423,13 +2432,28 @@ def _owed_answer(answer: Answer, recipient: str, owed: Sequence[Match]) -> Answe
     )
 
 
+def _clause_command(question: str) -> tuple[str | None, str]:
+    """Keep a leading clause citation out of the command and its subject."""
+    clause, rest = read_clause(question)
+    if clause:
+        rest = re.sub(
+            r"^\s*(?:under|in|from|per)\s*,?\s*"
+            rf"(?=(?:what|which|who|when|by when|how|will|{_YES_NO})\b)",
+            "",
+            rest,
+            flags=re.I,
+        )
+        rest = re.sub(r"\b(?:under|in|per)\s*(?=[?.!]|$)", "", rest, flags=re.I)
+    return clause, rest
+
+
 def _read_receipt(
     query: Query, asked: str, names: Mapping[str, str | None], asked_by: str | None
 ) -> _Receipt:
     """Resolve a source separately from the recipient and the item."""
     if _unused_limit(asked, query):
         return _Receipt(None, False, problem="time")
-    clause, asked = read_clause(asked)
+    clause, asked = _clause_command(asked)
     if clause:
         asked = re.sub(r"\bfrom\s*(?=[?.!,]|$)", "", asked, flags=re.I)
     command = _actor(asked, names)[2]
@@ -2663,26 +2687,11 @@ def _read_command(
         party, ambiguous = None, ambiguous or unclear_event
     if not asked_by and (personal := _MY_APPROVAL.match(condition)):
         party, ambiguous = None, ambiguous or personal[1]
-    if _LIST.match(question) and (assigned := _ASSIGNED.search(question)):
-        noun = assigned[1]
-        if noun.lower() in {"tasks", "task", "jobs", "job"}:
-            noun = "duties"
-        if assigned[2].lower() in {"us", "me"} and not (party or ambiguous):
-            party = asked_by
-        question = question[: assigned.start()] + noun + question[assigned.end() :]
     asked = _question_part(question)
     ahead, rest = _time_ahead(asked)
     limit, strict, rest = (None, False, rest) if ahead else _time_limit(asked)
     rest = question.removesuffix(asked) + rest
-    if (
-        not party
-        and not ambiguous
-        and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", question)
-    ):
-        party = asked_by
-    clause, rest = read_clause(rest)
-    if clause:
-        rest = re.sub(r"^\s*(?:under|in|from|per)\s*,?\s*(?=what|which|who)", "", rest, flags=re.I)
+    clause, rest = _clause_command(rest)
     # An explicit "What penalty must X pay if ...?" already names a result.
     # Do not swap it for the cause when checking that very condition.
     breach = not condition and bool(
@@ -2695,8 +2704,7 @@ def _read_command(
     if second and _MUST_ASK.search(rest[: second.start()]):
         breach = True
         rest = rest[: second.start()]
-    caps = bool(_CAP_ASK.search(question))
-    if caps:
+    if _CAP_ASK.search(question):
         if not party and not ambiguous:
             party, ambiguous = _mentioned(question, names)
         return Query(
@@ -2711,24 +2719,26 @@ def _read_command(
         kinds, rest = _requested(rest, kinds)
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
-    if (
-        (party or condition)
-        and not (payee or breach)
-        and (
-            not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I)
-            or (receipt_questions.ASKS.match(rest) and re.search(r"\bfrom\s+", rest, re.I))
-            or ((direct := _DIRECT_ACT.match(rest)) and direct["verb"].lower() == "pay")
-        )
-    ):
+    payment = _open_payment(rest) if not (payee or breach) else None
+    if (party or condition) and not (payee or breach or payment) and _asks_directly(rest):
         verb, topic = _direct_topic(rest, names)
-        if verb == "pay":
-            payee, unclear = payment_questions.named_payee(
-                rest, names, _names_pattern(names, rest), asked_by
-            )
-            if unclear:
-                party, ambiguous = None, ambiguous or unclear
+    elif payment:
+        verb, topic = "pay", _topic(payment, names, False)
     else:
         verb, topic = None, _topic(rest, names, breach)
+    if verb == "pay":
+        payee, unclear = payment_questions.named_payee(
+            payment or rest, names, _names_pattern(names, rest), asked_by
+        )
+        if unclear:
+            party, ambiguous = None, ambiguous or unclear
+        if payment and not payee and payment_questions.seeks_payment(topic):
+            # Generic invoice questions also match settling bills and passive schedules.
+            verb = None
+        elif payment:
+            kinds = _MUST
+    if payee and not (party or ambiguous) and (speaker := re.search(r"\b(?:we|I)\b", rest)):
+        ambiguous = speaker[0]
     if (
         breach
         and not (payee or second or ambiguous)
@@ -2755,6 +2765,39 @@ def _read_command(
         clause=clause,
         consequences=breach,
     )
+
+
+def _asks_directly(rest: str) -> bool:
+    """Check one action, allowing a payment or receipt to name both parties."""
+    if not re.search(r"\b(?:if|when|unless|because|once|where|and|or)\b", rest, re.I):
+        return True
+    if receipt_questions.ASKS.match(rest) and (
+        _WHEN.match(rest) or re.search(r"\bfrom\s+", rest, re.I)
+    ):
+        return True
+    direct = _DIRECT_ACT.match(rest)
+    return bool(direct and direct["verb"].lower() == "pay")
+
+
+def _open_payment(rest: str) -> str | None:
+    """Read the payment in a question about who pays, when or how much."""
+    if who := re.match(
+        r"^who\s+(?:pays|(?:must|shall|has to|needs to|is required to)\s+pay)\s+", rest, re.I
+    ):
+        return f"pay {rest[who.end() :]}"
+    if (item := payment_questions.ITEM_FIRST.match(rest)) and re.fullmatch(
+        _ACTOR, item["actor"], re.I
+    ):
+        return f"pay {item['item']}"
+    lead = _WHEN.match(rest) or re.match(r"^(?:who|to whom|how much)\b", rest, re.I)
+    if (
+        lead
+        and (act := _DIRECT_ACT.match(rest[lead.end() :]))
+        and act["verb"].lower() == "pay"
+        and (_MUST_ASK.search(act[0]) or re.match(r"\s*(?:do|does|will)\b", act[0], re.I))
+    ):
+        return act.string[act.start("verb") :]
+    return None
 
 
 def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | None, set[str]]:
@@ -2935,6 +2978,15 @@ def _question_parties(
         party, ambiguous = _event_actor(event, names)
         if not party and not ambiguous and re.match(r"\s*(?:I|we)\b", event, re.I):
             party = asked_by
+    if _LIST.match(rest) and (assigned := _ASSIGNED.search(rest)):
+        noun = assigned[1]
+        if noun.lower() in {"tasks", "task", "jobs", "job"}:
+            noun = "duties"
+        if assigned[2].lower() in {"us", "me"} and not (party or ambiguous):
+            party = asked_by
+        rest = rest[: assigned.start()] + noun + rest[assigned.end() :]
+    if not party and not ambiguous and re.search(rf"\b(?:we|I)\b|\b(?:our|my)\s+{_OWN}\b", rest):
+        party = asked_by
     return party, payee, ambiguous, rest + (second[0] if second else ""), bool(missed)
 
 

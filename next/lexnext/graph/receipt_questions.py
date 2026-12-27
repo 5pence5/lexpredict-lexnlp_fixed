@@ -18,13 +18,17 @@ _GET: Final = (
     r"(?!(?:\s+[\w'\u2019-]+){1,8}\s+back\b)"
 )
 GET_ITEM: Final = re.compile(rf"^{_GET}\s+", re.I)
+_TIME: Final = r"(?:(?:by\s+)?when|how\s+(?:soon|quickly|fast))\s+"
 # A passage may use a short company name that only the graph knows.
 CUE: Final = re.compile(
-    rf"^\s*(?:do|does|will|can|could|may|is|are|am|must|shall)\b[^?;]*?\b(?:receive|{_GET})\s+",
+    rf"(?:^|,)\s*(?:{_TIME})?(?:do|does|will|can|could|may|is|are|am|must|shall)\b"
+    rf"[^?;]*?\b(?:receive|{_GET})\s+",
     re.I,
 )
 ASKS: Final = re.compile(
-    rf"^(?:do|does|will|can|could|may)\s+(?:the\s+)?(?:it|we|I)\s+(?P<verb>{_GET}|receive)\s+", re.I
+    rf"^(?:{_TIME})?(?:do|does|will|can|could|may)\s+(?:the\s+)?(?:it|we|I)\s+"
+    rf"(?P<verb>{_GET}|receive)\s+",
+    re.I,
 )
 _MODAL: Final = (
     r"^\W*(?:(?:shall|must|will|may|can|should|not|never|also|each)\s+|"
