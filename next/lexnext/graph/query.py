@@ -1182,6 +1182,15 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
         "maintained_standard",
         "defined_work",
     } and edge.attrs.get("certain")
+    filing = (
+        edge.rule == "filing_refusal"
+        and edge.attrs.get("certain")
+        and edge.evidence
+        and remedy.spans[0].contains(edge.evidence[0])
+        and len(graph.out(remedy.id, "if")) == 1
+        and not graph.out(remedy.id, "unless")
+        and not graph.quote(remedy.spans[0]).rstrip().endswith(("(", ":", ","))
+    )
     restraint = (
         edge.rule == "restrained_party"
         and edge.attrs.get("certain")
@@ -1205,7 +1214,11 @@ def _consequence(graph: ContractGraph, edge: Edge) -> Consequence:
             for s in indemnity or edge.evidence
         ),
         rule=NAMES_DUTY
-        if indemnity or explicit or restraint or duty_terms.names_duty(graph, edge, remedy)
+        if indemnity
+        or explicit
+        or filing
+        or restraint
+        or duty_terms.names_duty(graph, edge, remedy)
         else edge.rule,
         confidence=edge.confidence,
         certain=bool(edge.attrs.get("certain", True)),
