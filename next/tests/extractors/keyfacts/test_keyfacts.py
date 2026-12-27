@@ -27,6 +27,7 @@ from lexnext.extractors.keyfacts import (
     RenewalValue,
     TerminationValue,
 )
+from lexnext.extractors.keyfacts.term import Times, read_end
 from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
 
 CONTRACT = """EXHIBIT 10.4
@@ -215,6 +216,40 @@ def test_end(text: str, value: EndValue) -> None:
 )
 def test_not_the_end(text: str) -> None:
     assert find(text, "contract.end") == []
+
+
+@pytest.mark.parametrize(
+    "aside",
+    [
+        " (as renewed last year by both of the original signatories)",
+        " (including the Annex) (other than the licence under section 8),",
+        ", unless previously terminated by an order of the court,",
+        "\t(called the Services Agreement in the annexes)\u00a0",
+        ", subject to the consent of both parties in accordance with clause 10,",
+    ],
+)
+def test_end_after_a_qualification(aside: str) -> None:
+    text = f"This Agreement{aside} shall expire on 30 April 2028."
+    assert one(text, "contract.end").value == EndValue("date", DateValue(2028, 4, 30))
+
+
+def test_qualifications_before_an_unrelated_verb_leave_the_end_open() -> None:
+    aside = (
+        " (including the plans, staffing schedule, delivery schedule, specifications,"
+        " order confirmations, price list and signed annexes)"
+    )
+    text = f"This Agreement{aside} records the work carried out until 30 April 2028."
+    assert not find(text, "contract.end")
+
+
+def test_end_reader_accepts_line_breaks_inside_one_supplied_sentence() -> None:
+    text = (
+        "This Agreement\r\n\t(called the Services Agreement in the annexes)"
+        "\u00a0shall expire upon completion of the Project."
+    )
+    end = read_end(text, 0, len(text), Times([], []))
+    assert end is not None
+    assert end.value == EndValue("event")
 
 
 MADE = "This Agreement is made on 1 March 2021 between Alder Ltd and Birch Ltd.\n\n"
