@@ -88,6 +88,15 @@ ending and other agreeing facts, listed in `reasons`. Similar names come back as
 `registers.Edgar(lines)` looks companies up in the list of filers that the US Securities and Exchange
 Commission publishes (`cik-lookup-data.txt`). You download the file once and it uses no network.
 
+## Paired acceptance signatures
+
+In a flattened signature block, "Acceptance by Supplier North Harbour Suppliers, Inc. By: /s/ Lee Hart"
+can identify the company and its role. The reader requires an execution statement and two signed
+company headings with distinct names and roles. If the opening has already named one of the companies,
+the reader keeps its original name and position. A conflicting role prevents this reading.
+Two earlier uses of "North Harbour Suppliers" can then identify the same supplier by its full name
+without the legal ending.
+
 ## Parties named only on signature pages
 
 A loan may say "the lenders party hereto" and name them only where they sign. `signing.py` reads those
