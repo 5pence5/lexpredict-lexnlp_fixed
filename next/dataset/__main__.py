@@ -154,7 +154,7 @@ def _settled(name: str, source: dict, submissions: list[dict]) -> dict:
     return data
 
 
-def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
+def _review_changes(path: Path, data: dict, submissions: list[dict], *, preview: bool, allow_missing: bool) -> None:
     """Flag lost review inputs and identify approvals that a rebuild would remove."""
     if not path.exists():
         return
@@ -186,9 +186,7 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         raise ValueError(f"{data['id']}.final.json: no records. Restore the completed draft before rebuilding.")
     if removed := previous - rebuilt:
         print(f"{path.name}: records to remove ({len(removed)}): {', '.join(sorted(removed))}")
-    if old.get("review") and not submitted:
-        if not store.REVIEWS.is_dir():
-            raise ValueError(f"{path.name}: missing review directory. Restore the original downloads before rebuilding.")
+    if old.get("review") and not submissions:
         print(f"{path.name}: no review downloads found for this previously reviewed contract.")
     if reopened := ids(old, "checked") - ids(data, "checked"):
         print(f"{path.name}: removing checks from {len(reopened)} records: {', '.join(sorted(reopened))}")
@@ -197,28 +195,50 @@ def _review_changes(path: Path, data: dict, *, submitted: bool) -> None:
         if not (store.DRAFTS / check).exists():
             raise ValueError(f"missing {check} would drop existing disputes. Restore the third check first.")
         print(f"{path.name}: removing disputes for {', '.join(sorted(removed))}")
+    summary = old.get("review")
+    if summary and not submissions and not store.REVIEWS.is_dir():
+        message = f"{path.name}: missing review directory. Restore the original downloads before rebuilding."
+        if not preview:
+            raise ValueError(message)
+        print(f"{message} Rebuild blocked.")
+    elif isinstance(summary, dict) and (losses := review.missing_inputs(summary, data, submissions)):
+        message = f"{path.name}: " + ". ".join(losses) + "."
+        if old.get("labelled_by") != data["labelled_by"]:
+            message += f" Status would change from {old.get('labelled_by')} to {data['labelled_by']}."
+        if allow_missing:
+            print(f"{message} Missing reviews explicitly allowed for this contract.")
+        else:
+            message += f" Restore the downloads or confirm withdrawal with --allow-missing-reviews {data['id']}."
+            if not preview:
+                raise ValueError(message)
+            print(f"{message} Rebuild blocked.")
 
 
 def finish(args: argparse.Namespace) -> int:
     """Rebuild every selected contract, checking the entire batch before writing anything."""
     sources = texts.sources()
+    selected = _selected(sources, args)
+    preview = getattr(args, "dry_run", False)
+    allowed = set(getattr(args, "allow_missing_reviews", []))
+    if outside := allowed - selected.keys():
+        raise SystemExit(f"--allow-missing-reviews outside the selected contracts: {', '.join(sorted(outside))}")
     try:
         groups, pages = store.submissions(include_download=True)
     except ValueError as error:
         raise SystemExit(str(error)) from error
     if unknown := groups.keys() - sources.keys():
         raise SystemExit(f"Reviews for unknown contracts: {', '.join(sorted(unknown))}")
-    selected = _selected(sources, args)
     changes = []
     current = {}
     errors = []
     for name, source in selected.items():
         try:
-            data = _settled(name, source, groups.get(name, []))
+            submissions = groups.get(name, [])
+            data = _settled(name, source, submissions)
             if pages and name in groups:
                 current[name] = review.fingerprints(data)
             if change := store.pending(data):
-                _review_changes(change[0], data, submitted=bool(groups.get(name)))
+                _review_changes(change[0], data, submissions, preview=preview, allow_missing=name in allowed)
                 changes.append(change)
         except (ValueError, OSError) as error:
             errors.append(f"{name}: {error}")
@@ -226,7 +246,7 @@ def finish(args: argparse.Namespace) -> int:
         raise SystemExit("\n".join([*errors, "No label files were written."]))
     if pages:
         print(quick.tally(pages, current=current))
-    if getattr(args, "dry_run", False):
+    if preview:
         for path, _ in changes:
             print(f"Would write {path.name}")
         print(f"Checked {len(selected)} contracts. Files to update: {len(changes)}. No label files were written.")
@@ -373,6 +393,13 @@ def main() -> int:
         "--dry-run", action="store_true", help="list the label files that would change without writing"
     )
     command.add_argument("--split", choices=("dev", "test"), help="only rebuild contracts in this split")
+    command.add_argument(
+        "--allow-missing-reviews",
+        action="append",
+        default=[],
+        metavar="CONTRACT",
+        help="acknowledge withdrawn reviews for one contract (repeat for each affected contract)",
+    )
     command = add("agree", agree, "measure how far two sets of drafts agree")
     command.add_argument("ids", nargs="*")
     command.add_argument("-a", default="a")

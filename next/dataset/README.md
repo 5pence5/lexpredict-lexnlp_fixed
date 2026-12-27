@@ -124,6 +124,10 @@ Keep all current submissions in `reviews/`. Each run of `finish` rebuilds checks
 
 Use `finish --dry-run` to see the file name and record ids for any outdated answers. Matching answers in the same download still count. A confirmation that nothing is missing applies to the edition that was read. A missed item's quoted words must match its offsets when supplied. Restore the original download if a file is empty, combines both kinds of review or points to different words. A missing reviews directory stops a rebuild that would lose existing reviews.
 
+**If a download goes missing**, the preview reports disappeared reviewers and drops in the number of people who checked an unchanged contested claim or addressed an open report of a missing label. A rebuild stops before writing the batch. Restore the files and preview again. To confirm an intentional withdrawal, add `--allow-missing-reviews <id>` for each affected contract. This applies only to the named contracts in the selected split.
+
+Revising a vote in a replacement download or correcting a linked claim with the original submissions present needs no override. The review summary keeps a fingerprint and a distinct reader count only for open objections. It does not preserve individual votes or comments. Older summaries can flag a missing reviewer but cannot identify a lost batch from someone who still has another submission.
+
 For old downloads without a `record_set` fingerprint, a confirmation that nothing is missing counts only if the download includes an answer for every current record. A partial download still contributes each matching answer.
 
 To correct a label, edit `passes/<id>.final.json`, preview the changes with `finish --dry-run` and run `finish`.
