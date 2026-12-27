@@ -51,7 +51,19 @@ graph = build_graph(facts)
 print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what if they don't?")))
 ```
 
-You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
+The question command requests just the graph inputs from the installed plug-ins. In Python you can do the same with `graph_kinds`. Use the same locale and engine for both calls. This keeps the links to defined terms, parties and clauses while skipping unrelated work such as classifying case citations.
+
+```python
+from lexnext import extract
+from lexnext.graph import ask, build_graph, facts_from_result, graph_kinds
+
+text = "The Buyer shall pay £400 within 14 days."
+result = extract(text, locale="en", kinds=graph_kinds(locale="en"))
+graph = build_graph(facts_from_result(result))
+answer = ask(graph, "When must the Buyer pay?")
+```
+
+If you already have a complete extraction, pass it straight to `facts_from_result`. Keep full extraction when you also need other results, such as case citations, passage search with `FactPicker` or diagnostics from other plug-ins.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - “Who keeps the plans and when can we obtain them?” searches for custody and release of the same item. With a named recipient or a specified caller, look for an explicit release to that party. Without a caller, the answer can quote terms for several recipients. Read the conditions and deadlines on the release itself. A separate restriction that cites the release clause may appear in `match.related`.

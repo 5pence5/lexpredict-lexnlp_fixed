@@ -15,7 +15,7 @@ from pathlib import Path
 from lexnext import CoreError, Document, extract, open_document
 from lexnext.markdown import plain
 
-from . import Consequence, ask, build_graph, facts_from_result, to_markdown
+from . import Consequence, ask, build_graph, facts_from_result, graph_kinds, to_markdown
 
 _EXAMPLE = (
     'This Agreement is between Orla Limited (the "Buyer") and Pike Limited (the "Seller").\n\n'
@@ -92,7 +92,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
     document = Document(_EXAMPLE) if args.demo else open_document(args.file, encoding=args.encoding)
     if not document.text.strip():
         parser.error("No readable text. For a scanned document, provide OCR text.")
-    result = extract(document, locale="en")
+    result = extract(document, locale="en", kinds=graph_kinds(locale="en"))
     issues = tuple(dict.fromkeys((*document.issues, *result.issues)))
     for issue in issues:
         sys.stderr.write(_safe(f"{issue.code} | {issue.message}\n"))
