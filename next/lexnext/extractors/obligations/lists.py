@@ -19,7 +19,7 @@ from .phrases import cue_at
 from .records import Trigger
 from .subjects import SubjectReader
 from .times import NUMBERS
-from .tokens import ends_sentence, label_style
+from .tokens import ends_citation, ends_sentence, label_style
 
 PROMISES = lx.word_set("""
     covenants covenant agrees agree undertakes undertake promises promise
@@ -48,10 +48,15 @@ CONTROL_VERBS = lx.word_set("""
 """In "allow the Buyer to inspect and to copy", the Buyer does both."""
 _PARALLEL_VERBS = (
     lx.ACTION_VERBS - CONTROL_VERBS - lx.word_set("ensure procure help agree undertake do not")
-)
+) | lx.word_set("amend revise transmit forward follow upload download analyse analyze consider")
 _OBJECTS = lx.DETERMINERS | lx.word_set("it them us me him")
 _AFTER_TO = _OBJECTS | lx.PREPOSITIONS
 _DIRECT_RECIPIENT = lx.word_set("notify inform advise pay reimburse refund indemnify")
+_WITH_OBJECT = lx.word_set("meet cooperate comply")
+_TO_OBJECT = lx.word_set("report respond")
+_EVIDENCE = lx.word_set("evidence proof confirmation documentation")
+_DESCRIPTORS = lx.word_set("documentary written supporting satisfactory sufficient")
+_PROOF_VERBS = lx.word_set("submit furnish provide supply send produce obtain deliver give retain")
 _NESTED = (
     lx.RELATIVES
     | lx.SUBORDINATORS
@@ -256,8 +261,35 @@ class ListReader(SubjectReader):
             return obj not in lx.DETERMINERS or (verb + 2 < end and self.toks[verb + 2].word)
         if obj in ("$", "£", "€"):
             return verb + 2 < end and self._low(verb + 2)[:1].isdigit()
+        v = self._low(verb)
+        if verb + 2 < end:
+            if v in _PROOF_VERBS and obj in _DESCRIPTORS and self._low(verb + 2) in _EVIDENCE:
+                return True
+            if (obj == "with" and v in _WITH_OBJECT) or (obj == "to" and v in _TO_OBJECT):
+                target = self.toks[verb + 2]
+                return target.cap or (target.low in _OBJECTS and verb + 3 < end)
         # "notify Pike" and "pay Moss" even in a short fragment without a preamble.
-        return self._low(verb) in _DIRECT_RECIPIENT and self.toks[verb + 1].cap
+        return v in _DIRECT_RECIPIENT and self.toks[verb + 1].cap
+
+    def _aside(self, start: int, end: int) -> int | None:
+        """Pass a short attachment or title, never a second clause or instruction."""
+        k = start + 1
+        if k >= end:
+            return None
+        if self._low(k) in ("along", "together") and self._low(k + 1) == "with":
+            k += 2
+        elif not self.toks[k].cap or not (
+            ends_citation(self.toks, max(0, start - 6), start)
+            or (start > 0 and self.toks[start - 1].cap and self._low(start - 1).count(".") >= 2)
+        ):
+            return None
+        for j in range(k, min(k + 10, end)):
+            token = self.toks[j]
+            if token.text == ")":
+                return j if j > k else None
+            if not token.word or token.low in _NESTED | lx.BE_FORMS | _PARALLEL_VERBS | {"to"}:
+                return None
+        return None
 
     def _nested_action(self, i: int, end: int) -> bool:
         """Check whether another actor could govern the rest of the sentence."""
@@ -270,7 +302,9 @@ class ListReader(SubjectReader):
             return True
         return word in _NESTED and not self._month_of_may(i)
 
-    def _modal_actions(self, first: int, end: int, *, allow_ban: bool) -> list[Action]:
+    def _modal_actions(
+        self, first: int, end: int, *, allow_ban: bool, repeat_to: bool = False
+    ) -> list[Action]:
         """Separate 'shall inspect the goods and sign the receipt' under one actor.
 
         Require an object for each verb, a final 'and' for a series, and no
@@ -282,16 +316,24 @@ class ListReader(SubjectReader):
         out: list[Action] = []
         current = Action(first, end, False)
         closing = False
+        through = first
         for j in range(first + 1, end):
-            if j <= current.verb:
+            if j <= current.verb or j <= through:
+                continue
+            if self._low(j) == "(" and (close := self._aside(j, end)):
+                through = close
                 continue
             if self._nested_action(j, end):
                 return []
             word = self._low(j)
             if word not in ("and", ",") or j <= current.verb + 1:
                 continue
+            if repeat_to and (word != "and" or self._low(j + 1) != "to"):
+                continue
             mid: list[tuple[int, int]] = []
-            verb, neg = self._modifiers(j + 1, end, mid) if word == "and" else (j + 1, 0)
+            verb, neg = (
+                self._modifiers(j + 1 + repeat_to, end, mid) if word == "and" else (j + 1, 0)
+            )
             if not self._with_object(verb, end) or self.toks[verb].cap:
                 continue
             if current.negative or (neg and not allow_ban):

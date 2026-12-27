@@ -17,6 +17,11 @@ entity type, place of formation with its ISO 3166 code, address, registration nu
 and signatories. Values carry their position in the text. Through the engine the kinds are `party`,
 `mention.party` and `mention.reference`.
 
+Some forms give each side a choice between a person and a company. If both names are blank,
+the reader can keep two parties with different IDs and `name=None`. Each record points to its
+own field. A later clause that calls either side the recipient when it receives something
+does not give the second party a permanent alias.
+
 - `mentions`: names, labels and short names. A joint label ("the Parties") points to several records.
 - `references`: "it", "such party", "neither party", "the Supplier's affiliates". When it is not clear
   who is meant, `party_ids` is empty.

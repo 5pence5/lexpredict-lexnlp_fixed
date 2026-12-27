@@ -1,5 +1,7 @@
 # Sources
 
+The checks for unnamed parties and roles that pass between the parties in `read_result.py` and `who.py` were written here on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
+
 The questions and expressions for custody, release and restrictions in `custody.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented clauses and the development split of the graph questions.
 
 The expressions for adjacent confirmation duties and the checks on shared quotations in `related.py` were written for this project on 2026-12-27 under the MIT licence. The tests use original examples and the development split of the graph questions.
@@ -13,6 +15,8 @@ The checks on requests, demands and names of on-demand services in `condition_ti
 The preliminary checks on adverse events, payments and denials in `one_duty.py` and `breach_refs.py` use this project's MIT expressions. We checked them on 2026-12-27 with original examples and the development split of the [linked contracts](../../dataset/README.md).
 
 The expressions for comparing an omitted act with a prohibited act in `breach_topics.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
+The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
@@ -87,6 +91,8 @@ The expressions distinguishing a direct payment from a report, a promise or a la
 The questions about a substitute payer and expressions for an outstanding debt in `payment_guarantees.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented financial arrangements and the development split of the linked contracts.
 
 The expressions for single and competing clause references in conditions in `locations.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with multiple debts and reporting obligations.
+
+The expressions for the holder and scope of a specific conditional permission in `query.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with overlapping permissions, obligations and prohibitions.
 
 Used to develop and measure them, and not shipped in the package:
 

@@ -1,5 +1,11 @@
 # Sources
 
+The rules for blank name alternatives, line separators and a new subject after the introduction
+in `template.py` and `introduction.py` were written here on 2026-12-27 under the MIT licence. We
+used invented forms and the development split of the [linked contracts](../../../dataset/README.md).
+See the [source manifest](../../../dataset/sources.toml) and [reuse terms](../../../dataset/LICENCES.md)
+for the text licences and CC BY 4.0 labels.
+
 The code was written without opening the source of LexNLP. The table lists sources used on 2026-12-23.
 
 | What | Where from | Licence |
