@@ -5,9 +5,10 @@
 from __future__ import annotations
 
 from . import lexicon as lx
+from . import quality
 from .base import TextReader
 from .people import _COMPANY, is_adverb
-from .phrases import EVENTS, cue_at
+from .phrases import EVENTS, cue_at, phrases
 from .records import Draft, Subject, Trigger
 from .tokens import after_number, after_reference
 
@@ -127,6 +128,8 @@ class SubjectReader(TextReader):
         first = after_number(self.toks, lo, t.a)
         if first > lo and self.toks[first].low not in _COMPANY:
             lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
+        if t.rule == "defect-warranty" and (end := self._warrantor_end(lo, t.a)):
+            return Subject(lo, end, lo, True)
         if (
             not t.inverted
             and t.a - lo > 2
@@ -146,6 +149,42 @@ class SubjectReader(TextReader):
                 s = Subject(lo, e, lo, True, self._neg(lo))  # "The Tenant, and any guest, shall"
         if s is None and not t.inverted and t.a > lo:
             s = self._after_opening(t, lo)
+        if (
+            s
+            and not s.inherited
+            and quality.standard(self.toks, t)
+            and quality.product(self.toks, s.a, s.b)
+        ):
+            return self._warranty_subject(s, lo)
+        return s
+
+    def _warrantor_end(self, lo: int, verb: int) -> int | None:
+        end = quality.speaker_end(self.toks, lo, verb)
+        if end and (self.people.full_phrase(lo, end) == end or self._named_actor(lo, end)):
+            return end
+        return None
+
+    def _warranty_subject(self, s: Subject, lo: int) -> Subject | None:
+        """Read “Orla warrants that for one year, the products shall …” as one clause."""
+        that = s.a - 1
+        if self._low(that) == ",":
+            that = next(
+                (i for i in range(that - 1, max(lo - 1, that - 32), -1) if self._low(i) == "that"),
+                -1,
+            )
+            if that < lo:
+                return s
+            p = that + 1 + (self._low(that + 1) == ",")
+            times = phrases(self.toks, p, s.a - 1, True)
+            if len(times) != 1 or (times[0].kind, times[0].a, times[0].b) != ("timing", p, s.a - 1):
+                return s
+        if that < lo or self._low(that) != "that" or self._low(that - 1) in lx.PROMISE_VERBS:
+            return s
+        if self._low(that - 1) not in quality.WARRANTIES:
+            return None  # An assertion or disclaimer of warranty does not establish a duty.
+        if not (end := self._warrantor_end(lo, that - 1)):
+            return None
+        s.promisor = lo, end
         return s
 
     def _qualified_actor(self, start: int, end: int) -> int | None:
@@ -364,6 +403,7 @@ class SubjectReader(TextReader):
             and lo < cs
             and (best is None or self._low(best - 1) in lx.PREPOSITIONS)
             and not self._starts_np(cs)
+            and not (quality.standard(self.toks, t) and quality.product(self.toks, cs, e))
             and toks[cs - 1].text == ","
         ):
             t.a, keep = cs, t.a  # another inserted phrase: look further left
