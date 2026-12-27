@@ -549,6 +549,10 @@ def test_previous_match_state_defaults_to_no_fee_review():
 
     original = _answer(_facts(_RATES, verb="pay at the following rates"))
     clone = type(original).__new__(type(original))
-    clone.__setstate__(original.__getstate__()[:-1])
+    earlier = (
+        "duty kind who quote deadlines amounts conditions exceptions gives_way_to "
+        "consequences confidence notes look_at matched_action matched_instalments"
+    )
+    clone.__setstate__([getattr(original, key) for key in earlier.split()])
     assert clone.price_review is None
     assert original == clone == pickle.loads(pickle.dumps(original))

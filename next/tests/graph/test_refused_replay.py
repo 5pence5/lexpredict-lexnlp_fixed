@@ -3,12 +3,13 @@
 
 import copy
 import pickle
-from dataclasses import asdict, fields, replace
+from dataclasses import asdict, replace
 
 import pytest
 
 from lexnext.graph import ContractGraph, Query, ask, find, read_question
 
+from .helpers import query_before
 from .test_graph_query import pair
 
 
@@ -87,7 +88,7 @@ def test_malformed_refusals_and_unknown_parties_fail_before_search(graph):
 
 def test_queries_saved_before_refusals_keep_their_existing_meaning(graph):
     expected = Query(party="p", show_remedies=True)
-    state = [getattr(expected, f.name) for f in fields(expected) if f.name != "refusal"]
+    state = query_before(expected, "refusal")
     older = object.__new__(Query)
     older.__setstate__(state)
     assert older == expected

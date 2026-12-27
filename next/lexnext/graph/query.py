@@ -12,6 +12,7 @@ the passages to read before relying on that.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field, fields, replace
@@ -19,7 +20,7 @@ from datetime import date, datetime
 from decimal import MAX_EMAX, MIN_EMIN, Context, Decimal, DecimalException, Inexact
 from functools import lru_cache
 from math import isfinite, log
-from typing import Final, Literal, NamedTuple
+from typing import Any, Final, Literal
 
 from . import (
     breach_refs,
@@ -37,6 +38,7 @@ from .confirm import BreachLink, Confirm, excerpt
 from .locations import Scope, citation, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
+from .query_state import _Condition, _Receipt, _Refusal, checked_fields, plain_fields, unique_keys
 from .timing import (
     CHECK_CLOCK,
     CLOCK,
@@ -69,29 +71,6 @@ _MUST_NOT: Final = frozenset({"prohibition"})
 _MAY: Final = frozenset({"permission", "right"})
 _NEED_NOT: Final = frozenset({"exemption"})
 _TIME_LIMITS: Final = frozenset({"within", "by"})
-
-
-class _Condition(NamedTuple):
-    """Inputs needed to replay a conditional question, including after asdict()."""
-
-    question: str
-    trigger_only: frozenset[str]
-    asked_by: str | None
-
-
-class _Receipt(NamedTuple):
-    """Only the sender and search choices are needed, never the original question."""
-
-    sender: str | None
-    search_sender: bool
-    problem: Literal["sender", "time"] | None = None
-
-
-class _Refusal(NamedTuple):
-    """A reason for declining before search, and whether to suggest nearby quotes."""
-
-    reason: str
-    suggest: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,9 +124,31 @@ class Query:
     """Include remedies for the obligations and bans found by the ordinary search."""
     refusal: _Refusal | None = field(default=None, kw_only=True, repr=False)
     """Name, limit or scope problem from read_question. Can include words from the question."""
+    prefer_dated: bool = field(default=False, kw_only=True)
+    """Prefer direct duties with deadlines if any of the results have them."""
+    recipient_fallback: Literal["named", "two_party"] | None = field(default=None, kw_only=True)
+    """If the party has no such duty, check who owes it to them as a second reading."""
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return JSON-ready fields, including any saved parts of the question."""
+        return plain_fields(self)
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Query:
+        """Read a complete query from the graph command, to_dict or dataclasses.asdict."""
+        return cls(**checked_fields(cls, data))
+
+    def to_json(self, *, indent: int | None = None) -> str:
+        """Save the query, which may include sensitive wording. The graph is separate."""
+        return json.dumps(self.to_dict(), ensure_ascii=False, allow_nan=False, indent=indent)
+
+    @classmethod
+    def from_json(cls, text: str) -> Query:
+        """Read a saved query, rejecting incomplete, repeated or unknown fields."""
+        return cls.from_dict(json.loads(text, object_pairs_hook=unique_keys))
 
     @property
     def _direct_payment(self) -> bool:
@@ -296,6 +297,8 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         # alongside an ordinary answer must keep the original duties and order.
         answer = find(graph, replace(query, show_remedies=False), confirm=confirm)
         return _add_remedies(graph, answer, confirm)
+    if query.recipient_fallback not in (None, "named", "two_party"):
+        raise ValueError("recipient_fallback must be named, two_party or None")
     if query.remedy_for is not None:
         _check_party(graph, query.remedy_for)
         if not query.consequences:
@@ -324,7 +327,42 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     else:
         answer = _search(graph, query, confirm)
     if query.remedy_for and (answer.matches or answer.unnamed):
-        return _for_party(graph, answer, query.remedy_for)
+        answer = _for_party(graph, answer, query.remedy_for)
+    if query.prefer_dated and answer.matches:
+        dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
+        if dated:
+            answer = replace(answer, matches=dated)
+    if query.recipient_fallback is not None:
+        return _check_beneficiary(graph, answer, confirm)
+    return answer
+
+
+def _check_beneficiary(graph: ContractGraph, answer: Answer, confirm: Confirm | None) -> Answer:
+    """Keep the actor visible when the question can name a recipient instead."""
+    query = answer.query
+    direct = any(BY_ITS_WORDS not in m.notes for m in answer.matches)
+    if not direct and query.party and query.topic:
+        # Other wording can also refer to the beneficiary of the duty.
+        broad = replace(query, party=None, recipient_fallback=None, prefer_dated=False)
+        wider = find(graph, broad, confirm=confirm)
+        other = (
+            query.recipient_fallback == "two_party" and sum(1 for _ in graph.nodes("party")) == 2
+        )
+        owed = []
+        for match in wider.matches:
+            recipients = {e.target for e in graph.out(match.duty, "owed_to")}
+            if (
+                not query.action_verb
+                and match.who
+                and (query.party in recipients or (not recipients and other))
+            ):
+                owed.append(match)
+        name = graph.node(query.party).label
+        if owed:
+            return _owed_answer(answer, name, owed)
+        if any(m.who for m in wider.matches) and not answer.unnamed and not answer.matches:
+            others = _and(sorted({w for m in wider.matches for w in m.who}))
+            return replace(answer, reason=f"This was not found for {name}, only for {others}.")
     return answer
 
 
@@ -1443,6 +1481,9 @@ def _match(
 ) -> Match:
     clause = graph.clause_of(duty.id)
     first = graph.into(clause.id, "overrides") if clause else []
+    if len(first) > 1:
+        # JSON groups links by source, so incoming links can change order on reload.
+        first.sort(key=lambda e: (graph.node(e.source).spans[0], e.source))
     bound = graph.out(duty.id, "bound")
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
@@ -2171,7 +2212,19 @@ def _check_question(
         if query.kinds == ALL_KINDS and not _MUST_ASK.search(question):
             reason = "The question could not be matched to anything specific."
             return replace(query, refusal=_Refusal(reason)), "", ""
+    if not (query.receipt or query.condition):
+        if _WHEN.search(question) and _MUST_ASK.search(question) and graph._cached(_has_deadlines):
+            query = replace(query, prefer_dated=True)
+        if query.party and query.topic and _could_receive(query, asked):
+            query = replace(
+                query, recipient_fallback="two_party" if _IS_OWED.search(asked) else "named"
+            )
     return query, asked, condition
+
+
+def _has_deadlines(graph: ContractGraph) -> bool:
+    """Skip redundant time preferences in graphs with no deadlines."""
+    return next(graph.nodes("deadline"), None) is not None
 
 
 def _answer_question(
@@ -2197,33 +2250,7 @@ def _answer_question(
             graph, command_query, asked, condition, names, confirm, saved.asked_by
         )
         return replace(answer, query=query)
-    answer = find(graph, query, confirm=confirm)
-    if query.receipt:
-        return answer
-    if answer.matches and _WHEN.search(question) and _MUST_ASK.search(question):
-        dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
-        answer = replace(answer, matches=dated or answer.matches)
-    direct = [m for m in answer.matches if BY_ITS_WORDS not in m.notes]
-    if not direct and query.party and query.topic and _could_receive(query, asked):
-        # Other wording can also refer to the beneficiary of the duty.
-        wider = find(graph, replace(query, party=None), confirm=confirm)
-        other = bool(_IS_OWED.search(asked)) and sum(1 for _ in graph.nodes("party")) == 2
-        owed = []
-        for match in wider.matches:
-            recipients = {e.target for e in graph.out(match.duty, "owed_to")}
-            if (
-                not query.action_verb
-                and match.who
-                and (query.party in recipients or (not recipients and other))
-            ):
-                owed.append(match)
-        name = graph.node(query.party).label
-        if owed:
-            return _owed_answer(answer, name, owed)
-        if any(m.who for m in wider.matches) and not answer.unnamed and not answer.matches:
-            others = _and(sorted({w for m in wider.matches for w in m.who}))
-            return replace(answer, reason=f"This was not found for {name}, only for {others}.")
-    return answer
+    return find(graph, query, confirm=confirm)
 
 
 def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tuple[str, str]:

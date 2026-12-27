@@ -57,6 +57,8 @@ Replace `PARTY_ID` with an ID from `--parties` for the same text. You can also r
 
 Add `--json` for one record per question. Each includes the question, the answer, any reading issues and the SHA-256 of the reader's UTF-8 text. A quote uses character positions in that text, starting at zero and excluding the end. Keep the exact line endings. In an answer, `unnamed` holds duties whose actor could not be established. A consequence with `stated: false` is a passage to check. Even a stated link needs review. Output can contain sensitive contract text.
 
+To use a saved search with the Python API, read its complete query with `Query.from_dict(row["answer"]["query"])`. Check `text_sha256` against the original reader text and use the same graph. A saved query can contain part or all of the question.
+
 An answered or unanswered search exits with status 0. Status 1 indicates a processing error and 2 indicates invalid arguments or input. For PDFs install the `pdf` extra. Scans need readable text first.
 
 ## Ask a question
