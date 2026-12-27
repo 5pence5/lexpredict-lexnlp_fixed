@@ -12,10 +12,10 @@ from collections import defaultdict
 from collections.abc import Mapping, Set
 from typing import Final
 
+from . import payment_questions
 from .words import content, stem
 
 _GROUPS: Final = """
-pay settle bill invoice sum payment
 bill invoice
 price charge fee cost rate
 end terminate terminates finish cancel quit expire exit walk leave
@@ -138,8 +138,10 @@ def _build(lines: str) -> dict[str, frozenset[str]]:
     return {k: frozenset(v) for k, v in groups.items()}
 
 
-NEAR: Final = _build(_GROUPS + "return back give\n")
-SYNONYMS: Final = _build(_GROUPS + "ask request\n")
+# A bill can help locate a related remedy. Merely issuing a bill cannot
+# establish payment when looking for the action that a party must perform.
+NEAR: Final = _build(_GROUPS + "pay settle bill invoice sum payment\nreturn back give\n")
+SYNONYMS: Final = _build(_GROUPS + "pay payment\nask request\n")
 FORMS: Final = _build(_INFLECTIONS)
 RELATED: Final = SYNONYMS | {
     word: forms | SYNONYMS.get(word, frozenset()) for word, forms in FORMS.items()
@@ -267,6 +269,8 @@ def wording(text: str, *, duty: bool = False) -> str:
         # Accepting or rejecting a request is one way to answer it. The
         # reverse need not hold, so add the word to the index only.
         text += " respond"
+    if not duty and "settl" in lower:
+        text = payment_questions.SETTLE.sub("pay ", text)
     if "answer" in lower or "repl" in lower or "response" in lower:
         text = _REPLY.sub("respond to ", text)
     if "up" in lower:
@@ -309,12 +313,17 @@ def ends_contract(text: str) -> bool:
     return bool(_ENDS_CONTRACT.search(text))
 
 
+_MONEY_WORDS: Final = frozenset(content("pay payment payable settle bill invoice"))
+
+
 def subject(text: str) -> set[str]:
     """Words to index for a question, independent of the graph builder's word list."""
     plain = wording(text, duty=True)
     words = content(plain)
     if ends_contract(plain):
         words.add("contract")
+    if not words.isdisjoint(_MONEY_WORDS) and payment_questions.pays(plain):
+        words.update(("pay", "payment"))
     return words
 
 

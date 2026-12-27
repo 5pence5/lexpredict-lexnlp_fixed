@@ -261,6 +261,10 @@ def _timed_duties(facts: Facts) -> ContractGraph:
     facts.check()
     builder = _Builder(facts, BuildOptions())
     builder.link_duties()
+    # A remittance can be a document or a sum. Only the second case
+    # supports a payment answer. Other timing queries need no amount links.
+    if facts.amounts and "remit" in facts.text.lower():
+        builder.link_amounts()
     return builder.g
 
 
