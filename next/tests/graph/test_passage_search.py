@@ -238,3 +238,26 @@ def test_payment_checks_keep_non_ascii_spellings_and_passives(passage):
     from lexnext.graph.payment_questions import pays
 
     assert pays(passage)
+
+
+@pytest.mark.parametrize(
+    ("opening", "any_breach", "late"),
+    [
+        ("On ANY BREACH OF TH\u0130S AGREEMENT", True, False),
+        ("In the event of a material default", True, False),
+        ("For delay in any of their OBL\u0131GATIONS", True, False),
+        ("When a payment is not made", False, True),
+        ("If an invoice is UNPA\u0130D", False, True),
+        ("\u0130F no receipt is issued", False, False),
+        ("\u017fHOULD no receipt arrive", False, False),
+        ("Where the agency is unable to apply", False, False),
+        ("Unless the work is not ready", False, False),
+    ],
+)
+def test_remedy_scan_keeps_the_same_scope_and_payment_flags(opening, any_breach, late):
+    text = opening + ", the Provider may suspend the service."
+    ((place, both, general, unpaid),) = Look(ContractGraph({"d": text})).remedies()
+    assert both
+    assert general is any_breach
+    assert unpaid is late
+    assert place.text == text
