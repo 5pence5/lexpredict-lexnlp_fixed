@@ -19,7 +19,7 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 ## What to expect
 
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
-- Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
+- Each item of a labelled list is its own norm, with the shared opening's actor and conditions. In “The Tenant is not permitted without consent to (a) sublet the flat or (b) alter the roof”, both prohibitions carry the same consent exception.
 - A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
 - An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - A shared “shall”, “must”, “will” or “may” can cover several actions. “Shall notify the Buyer within five days and reimburse the Agent within thirty days” gives each action its own recipient and deadline. “Inspect and repair the Goods” shares an object and stays together. Alternatives, nested instructions and ambiguous conditions can also stay together. Read the full quote before deciding which qualifications apply.

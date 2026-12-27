@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from . import lexicon as lx
-from .base import NEGATIVES, TextReader
+from .base import LIST_OPENERS, NEGATIVES, TextReader
 from .model import NormKind
 from .people import is_adverb
 from .phrases import cue_at
@@ -74,7 +74,7 @@ class TriggerReader(TextReader):
             for j in range(i + 1, min(b, i + 5)):
                 if self._low(j) in ("right", "rights"):
                     m: list[tuple[int, int]] = []
-                    q = self._skip(j + 1, b, m)
+                    q = self._skip_link(j + 1, b, m)
                     q, reserve = self._infinitive(q, b, "right")
                     if self._low(q) == "to":
                         return self._done(Trigger(i, q + 1, reserve, q + 1, "reserve", mid=m), b)
@@ -141,6 +141,29 @@ class TriggerReader(TextReader):
             return t
         return None
 
+    def _skip_link(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Leave 'to' in place in 'permitted without consent to: (a) sell ...'.
+
+        An ordinary modal needs no link. Its reader can skip the whole
+        insertion up to the list, which would swallow the infinitive here.
+        """
+        if self._low(k) in LIST_OPENERS:
+            for j in range(k + 1, min(b - 1, k + 25)):
+                tok = self.toks[j]
+                if tok.label or tok.text in ".;:," or tok.low in lx.MODALS:
+                    break
+                if tok.low != "to":
+                    continue
+                item = j + 1 + (self._low(j + 1) in (":", "—"))
+                if item + 1 < b and self.toks[item].label:
+                    verb, _ = self._list_action(item + 1, b, [])
+                    if verb < b and self._low(verb) in lx.ACTION_VERBS | {"be"}:
+                        end = j - (self._low(j - 1) in ("not", "never"))
+                        mid.append((k, end))
+                        return end
+                break
+        return self._skip(k, b, mid)
+
     def _infinitive(self, k: int, b: int, kind: NormKind) -> tuple[int, NormKind]:
         """Keep 'required not to' separate from 'not required to'."""
         end = self._negative_end(k, b)
@@ -160,7 +183,11 @@ class TriggerReader(TextReader):
             k = self._skip(k + 1, b, t.mid)
         if k >= b:
             return None
-        if self.toks[k].text == ":" or self.toks[k].label:
+        if (
+            self.toks[k].text == ":"
+            or self.toks[k].label
+            or (self.toks[k].text == "—" and k + 1 < b and self.toks[k + 1].label)
+        ):
             t.list_next, t.verb = True, k
             return t
         if not self.toks[k].word:
@@ -377,7 +404,7 @@ class TriggerReader(TextReader):
             j = k + 1
             m: list[tuple[int, int]] = []
             if self._low(j) not in ("to", "for", "from", "in", "of"):
-                j = self._skip(j, b, m)
+                j = self._skip_link(j, b, m)
             if w == "entitled" and self._low(j) in ("without", "at", "so", "upon"):
                 for q in range(j + 1, min(b, j + 20)):
                     if self._low(q) == "to" and self._low(q + 1) in lx.ACTION_VERBS | {":"}:
@@ -549,7 +576,7 @@ class TriggerReader(TextReader):
                 if neg or no:
                     kind = "prohibition" if kind == "right" else "exemption"
                 m: list[tuple[int, int]] = []
-                q = self._skip(j + 1, b, m) if n not in ("to", "for", "of") else j + 1
+                q = self._skip_link(j + 1, b, m) if n not in ("to", "for", "of") else j + 1
                 if self._low(q) in ("whatsoever", "whatever"):
                     q += 1
                 q, kind = self._infinitive(q, b, kind)
