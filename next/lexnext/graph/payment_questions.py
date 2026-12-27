@@ -79,6 +79,11 @@ MISSED: Final = re.compile(
     r"(?:\s+to)?\s+(?P<article>the\s+)?",
     re.I,
 )
+ITEM_FIRST: Final = re.compile(
+    r"^(?:what|which)\s+(?P<item>[\w-]+(?:\s+[\w-]+){0,3})\s+"
+    r"(?:must|shall)\s+(?P<actor>[^?;]{1,120})\s+pay\s*\??$",
+    re.I,
+)
 _PASSIVE_PAY: Final = re.compile(r"\b(?:paid|owed|payable)\b", re.I)
 _AFTER_NAME: Final = re.compile(
     r"\s*(?:$|[?;,.!]|(?:if|for|by|when|within|under|on|upon|in|after|before|late)\b)", re.I
@@ -87,7 +92,12 @@ _AFTER_NAME: Final = re.compile(
 
 def could_name_recipient(question: str) -> bool:
     """Skip building links for passage searches without a payment and a recipient."""
-    return bool(DIRECT.search(question) or DEBT.search(question) or _PASSIVE_PAY.search(question))
+    return bool(
+        DIRECT.search(question)
+        or DEBT.search(question)
+        or _PASSIVE_PAY.search(question)
+        or ITEM_FIRST.match(question)
+    )
 
 
 def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> str | None:
@@ -100,7 +110,7 @@ def _party(name: str, names: Mapping[str, str | None], asked_by: str | None) -> 
 # A party before an unmarked noun may be a modifier (“pay Pike invoices”).
 # Some objects, e.g. “pay Pike rent”, ordinarily take no article.
 _PAYEE_OBJECT: Final = re.compile(
-    r"\s*(?:$|[?.!$£€]|(?:an?|the|its|my|our|their|each|any|all|some|"
+    r"\s*(?:$|[?.!$£€]|(?:an?|the|its|my|our|their|each|any|all|some|as\s+(?:an?|the)|"
     r"rent|damages|interest|compensation|royalties|fees?|rebates?|bonuses|commissions?)\b)",
     re.I,
 )
