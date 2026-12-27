@@ -525,6 +525,63 @@ def test_a_review_page_cannot_overwrite_its_own_inputs(
     assert questions.read_text() == "first n1 What does the buyer owe?"
 
 
+@pytest.fixture
+def prepared_export(contracts: dict[str, dict]) -> Path:
+    for source in texts.sources().values():
+        source.update(group="demo", jurisdiction="uk", type="licence", page="source", licence="Prêt № 7")
+    texts.sources()["second"]["split"] = "test"
+    assert commands.finish(argparse.Namespace()) == 0
+    return store.LABELS.parent / "set.jsonl"
+
+
+@pytest.mark.parametrize("flaw", ["stale text", "exponent", "missing licence", "missing mentions", "wrong split"])
+def test_a_failed_flat_export_keeps_the_previous_file(
+    prepared_export: Path, flaw: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = prepared_export
+    monkeypatch.setattr(sys, "argv", ["dataset", "scoreboard", str(out)])
+    assert commands.main() == 0
+    previous = out.read_bytes()
+    assert len(previous.splitlines()) == 2 and "Prêt № 7" in previous.decode("utf-8")
+    last = store.labels("second")
+    if flaw == "stale text":
+        last["sha256"] = "another edition"
+    elif flaw == "exponent":
+        last["amounts"].append(
+            dict(id="a1", kind="fixed", at=last["norms"][0]["action"], currency="GBP", value="1e20000")
+        )
+    elif flaw == "missing licence":
+        del last["licence"]
+    elif flaw == "missing mentions":
+        del last["parties"][0]["mentions"]
+    else:
+        last["split"] = "dev"
+    store.save(last)
+    before = set(out.parent.iterdir())
+    with pytest.raises(SystemExit, match="second"):
+        commands.main()
+    assert out.read_bytes() == previous
+    assert set(out.parent.iterdir()) == before
+
+
+def test_a_flat_export_checks_only_its_split_and_preserves_the_inputs(
+    prepared_export: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (store.LABELS / "second.json").write_bytes(b"{")
+    out = prepared_export
+    monkeypatch.setattr(sys, "argv", ["dataset", "scoreboard", str(out), "--split", "dev"])
+    assert commands.main() == 0
+    assert json.loads(out.read_bytes()) == export.flat(store.labels("first"), TEXT)
+    source = store.TEXTS / "first.txt"
+    with pytest.raises(ValueError, match="different output"):
+        commands.scoreboard(argparse.Namespace(out=source, split="dev"))
+    assert source.read_text() == TEXT
+    del texts.sources()["first"]
+    with pytest.raises(SystemExit, match="No contracts"):
+        commands.main()
+    assert json.loads(out.read_bytes())["id"] == "first"
+
+
 @pytest.mark.parametrize("quick", [False, True])
 def test_skipped_answers_are_reported_by_file_without_overruling_current_reviews(
     contracts: dict[str, dict], capsys: pytest.CaptureFixture, quick: bool

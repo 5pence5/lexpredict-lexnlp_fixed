@@ -10,16 +10,28 @@ import pytest
 from .. import export, quick, records, store
 
 
-def _amount(value: object, kind: str = "fixed") -> dict:
+def _labels(value: object, kind: str = "fixed") -> dict:
     row = {"id": "a1", "kind": kind, "at": "1|fee", "value": value}
     if kind == "fixed":
         row["currency"] = "GBP"
     layers, errors = records.build({"amounts": [row]}, "fee")
     assert not errors
     source = dict(split="dev", group="demo", jurisdiction="uk", type="licence", page="sample", licence="sample")
-    data = store.prepare("demo", source, layers, source_text="fee", guide="1.7")
-    (span,) = export.flat(data, "fee")["spans"]
+    return store.prepare("demo", source, layers, source_text="fee", guide="1.7")
+
+
+def _amount(value: object, kind: str = "fixed") -> dict:
+    (span,) = export.flat(_labels(value, kind), "fee")["spans"]
     return span
+
+
+@pytest.mark.parametrize("value", ["1e20000", "1e-20000", "NaN", "Infinity", "1_000"])
+def test_a_direct_export_cannot_expand_or_coerce_invalid_amounts(value: str) -> None:
+    data = _labels(1)
+    data["amounts"][0]["value"] = value
+    assert any("plain number" in problem for problem in records.check(data, "fee"))
+    with pytest.raises(ValueError, match="plain number"):
+        export.flat(data, "fee")
 
 
 @pytest.mark.parametrize(
