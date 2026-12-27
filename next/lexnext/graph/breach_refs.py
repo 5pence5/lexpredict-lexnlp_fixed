@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Final
 
 from .facts import Facts, Norm, Range, Term
-from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED, SUCH_BREACH
+from .words import FAILURE, IS_BROKEN, NO_DUTY, NO_FAILURE, NOT_AGREED, SUCH_BREACH, fold_literals
 
 # "This clause 3" already says which clause. Leave numbered references alone.
 LOCAL: Final = re.compile(r"\bthis\s+(?:clause|section|paragraph)\b(?!\s*(?:\d|\([a-z0-9]))", re.I)
@@ -36,7 +36,9 @@ EARLIER: Final = re.compile(
 )
 # A negated failure can be a trigger. A negated right to act on that
 # failure cannot support a claim that the remedy is available.
-_MAY_DENY: Final = re.compile(r"no|never|neither|n['\u2019]t", re.I)
+# Every denial here has a space after "no", "not", "never",
+# "neither" or a negative contraction. "Notice" alone is frequent.
+_MAY_DENY: Final = re.compile(r"n(?:ot?|ever|either|['\u2019]t)\s")
 _DENIED_REMEDY: Final = re.compile(
     r"\b(?:(?:(?:shall|will|may|must|can|is|are)\s+(?:not|never)|cannot"
     r"|(?:wo|ca|sha|is|are)n['\u2019]t"
@@ -89,11 +91,14 @@ def denies_remedy(said: str, at: int | None = None) -> bool:
     if at is not None and ";" in said:
         end = said.find(";", at)
         said = said[said.rfind(";", 0, at) + 1 : end if end >= 0 else None]
-    if not _MAY_DENY.search(said):
+    lower = fold_literals(said)
+    if not _MAY_DENY.search(lower):
         return False
     if _DENIED_REMEDY.search(said):
         return True
-    denial = _NO_LIABILITY.search(said) or _NO_CHARGE.search(said)
+    liability = "liab" in lower or "responsible" in lower
+    charge = "damages" in lower or "credit" in lower
+    denial = (liability and _NO_LIABILITY.search(said)) or (charge and _NO_CHARGE.search(said))
     return bool(
         denial
         and not _SEPARATE_GRANT.search(said, 0, denial.start())

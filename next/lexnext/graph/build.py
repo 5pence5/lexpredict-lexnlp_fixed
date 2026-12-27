@@ -312,6 +312,8 @@ class _Payment:
     """What it pays for, such as "rent"."""
     debts: frozenset[str]
     """Specific debts paid by the action, excluding incidental mentions."""
+    creditor: str | None
+    """Recipient directly identified by the payment command, if unambiguous."""
 
 
 class _Builder:
@@ -2173,6 +2175,21 @@ class _Builder:
             targets = dict.fromkeys(
                 d for d in targets if not omitted.excludes(d.norm.action or d.norm.range)
             )
+        if not general and (verb := breach_topics.missed_act(self.says(place))):
+            targets = dict.fromkeys(
+                d
+                for d in targets
+                if d.norm.kind != "prohibition"
+                or not breach_topics.forbids(verb, self.says(d.norm.action or d.norm.range))
+            )
+        if not general and (
+            creditor := late_payments.creditor(self.says(place), self.parties, failed=True)
+        ):
+            # Exclude only contradictions. An unnamed recipient is not evidence
+            # either way. Keep the limit through citation and topic fallbacks.
+            targets = dict.fromkeys(
+                d for d in targets if self.payment(d).creditor in {None, creditor}
+            )
         return targets, at_fault
 
     def specified_failure(
@@ -2805,6 +2822,16 @@ class _Builder:
         if re.search(r"\bthe\s+others?\b", self.says(lead) or said, re.I):
             return self.parties.other_than([remedy.who])
         who = self.parties.subject(lead) if cue and lead[0] < lead[1] else UNKNOWN
+        if (
+            who == UNKNOWN
+            and cue < len(said)
+            and (
+                payer := late_payments.debtor(
+                    self.text, place, (place[0] + cue, place[0] + cue + 1), self.parties
+                )
+            )
+        ):
+            return Who((payer,), "named", 0.9)
         heard = re.search(r"\b(?:heard|received|had|got)\b[^.;,]{0,40}?\bfrom\s+", said[cue:], re.I)
         if heard:  # "if you have not heard from us" is the silence of "us"
             silent = self.parties.subject((place[0] + cue + heard.end(), place[1]))
@@ -2887,6 +2914,7 @@ class _Builder:
                 owing=bool(OWING.search(action)),
                 goods=frozenset(m[1].lower() for m in PAY_GOODS.finditer(said)),
                 debts=frozenset(late_payments.owed(self.text, norm.range, action)),
+                creditor=late_payments.owed_to(self.text, norm, self.parties),
             )
         return known
 

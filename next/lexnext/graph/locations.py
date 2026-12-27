@@ -21,6 +21,21 @@ _CLAUSE: Final = re.compile(
     rf"|(?P<box>{_BOX})(?:(?:\s*,\s*(?:{_WORD})?|\s+{_WORD})(?P<inner>{_NUMBER}))?",
     re.I,
 )
+_PLURAL: Final = re.compile(
+    rf"(?:\b(?:clauses|sections|paragraphs|articles)\s+|§§\s*){_NUMBER}", re.I
+)
+_RANGE: Final = re.compile(
+    r"\s*(?:[-\u2013\u2014,]|(?:to|through|and|or)\b)\s*(?:\d|\([a-z0-9]+\)|[ivxl]+\b)", re.I
+)
+
+
+def _label(match: re.Match[str]) -> str:
+    box = match["box"] or match["outer"]
+    number = match["part"] or match["inner"]
+    parts = [" ".join(box.split())] if box else []
+    if number:
+        parts.append("".join(number.split()))
+    return ", ".join(parts)
 
 
 def read_clause(question: str) -> tuple[str | None, str]:
@@ -28,12 +43,23 @@ def read_clause(question: str) -> tuple[str | None, str]:
     match = _CLAUSE.search(question)
     if not match:
         return None, question
-    box = match["box"] or match["outer"]
-    number = match["part"] or match["inner"]
-    parts = [" ".join(box.split())] if box else []
-    if number:
-        parts.append("".join(number.split()))
-    return ", ".join(parts), f"{question[: match.start()]} {question[match.end() :]}"
+    return _label(match), f"{question[: match.start()]} {question[match.end() :]}"
+
+
+def condition_reference(text: str) -> str | None:
+    """Key for a cited clause, empty if absent, None for competing references.
+
+    An event may name a clause in another document. Compare the words of
+    that event without treating its citation as the location of the answer.
+    """
+    if _PLURAL.search(text):
+        return None
+    match = _CLAUSE.search(text)
+    if not match:
+        return ""
+    if _RANGE.match(text, match.end()) or _CLAUSE.search(text, match.end()):
+        return None
+    return _key(_label(match))
 
 
 def citation(graph: ContractGraph, clause: Node | None) -> str | None:

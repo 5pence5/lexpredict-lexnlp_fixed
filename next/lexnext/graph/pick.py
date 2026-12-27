@@ -33,7 +33,13 @@ from lexnext.search import ClauseSearch
 from lexnext.search.pieces import cut, place
 from lexnext.search.words import legal_words, terms
 
-from . import cap_questions, failure_questions, receipt_questions
+from . import (
+    billing_questions,
+    cap_questions,
+    failure_questions,
+    payment_guarantees,
+    receipt_questions,
+)
 from .build import _timed_duties
 from .facts import Party
 from .locations import Scope, citation
@@ -395,11 +401,18 @@ class FactPicker:
         An empty list means no duty met the conditions. None leaves the
         question to ordinary passage ranking, including searches for remedies.
         """
-        conditional = False
-        if _CONDITION.search(question) and (
-            ask.duty.party
-            or ask.duty.action_verb
-            or re.search(rf"(?:^|,)\s*{_YES_NO}\b", question, re.I)
+        # An open question such as “Who must inspect if ...?” has no
+        # named actor or yes/no verb but still requires the same evidence.
+        conditional = ask.duty.condition is not None
+        if (
+            not conditional
+            and _CONDITION.search(question)
+            and (
+                ask.duty.party
+                or ask.duty.action_verb
+                or payment_guarantees.REQUEST.search(question)
+                or re.search(rf"(?:^|,)\s*{_YES_NO}\b", question, re.I)
+            )
         ):
             # A short legal name may identify a party in the graph even
             # when the introduction does not explicitly give it as an alias.
@@ -410,6 +423,7 @@ class FactPicker:
             not conditional
             and not receipt_questions.CUE.search(command)
             and (ask.wants or not seeks_payment(ask.duty.topic))
+            and not billing_questions.disputes_bill(ask.duty.topic, ask.duty.action_verb)
             and not could_name_recipient(command)
         ):
             return None
@@ -425,6 +439,7 @@ class FactPicker:
                 or query.payee
                 or query.action_verb == "pay"
                 or seeks_payment(query.topic)
+                or billing_questions.disputes_bill(query.topic, query.action_verb)
                 or query.receipt
             )
             or query.consequences
@@ -828,7 +843,7 @@ class _Question:
                 # Preserve the original search when an answer can span several
                 # clauses or needs links beyond the action in this passage.
                 # Keep incomplete dates too. Otherwise "by 2028" lists every duty.
-                duty = Query(ambiguous_party=duty.ambiguous_party)
+                duty = Query(ambiguous_party=duty.ambiguous_party, condition=duty.condition)
             elif duty.party and (duty.kinds != ALL_KINDS or duty.action_verb) and not wants:
                 # The actor, kind and deadline are checked on the same action.
                 # Ranking on the legal name alone just picks the introduction.
