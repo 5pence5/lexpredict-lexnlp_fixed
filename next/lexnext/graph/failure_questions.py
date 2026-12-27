@@ -19,8 +19,18 @@ _THEN: Final = re.compile(
 _PARTY: Final = r"(?:(?:the\s+)?it|we|you|I|they|us|me|them)"
 _MISSED_ACT: Final = re.compile(
     rf"^what\s+happens\s+if\s+(?:{_PARTY}|someone|somebody)\s+"
-    r"(?:fail(?:s|ed)?\s+to|never|can(?:['\u2019]t|\s*not)|"
-    r"(?:do|does|did)(?:n['\u2019]t|\s+not))\s+([^\W\d_]+)\b",
+    r"(?:(?:(?:has|have|had)\s+)?(?:fail(?:s|ed)?\s+to|never)|can(?:['\u2019]t|\s*not)|"
+    r"(?:do|does|did|has|have|had)(?:n['\u2019]t|\s+not))\s+([^\W\d_]+)\b",
+    re.I,
+)
+# “Pike submits the report late” and “Pike gives written notice late”
+# have an active subject. “Pike reports arrive late” can use Pike only as
+# a modifier, so look for an inflected verb followed by an apparent object.
+PREDICATE: Final = re.compile(
+    r"(?:never\b|failed\s+to\b|(?:was|were|had)(?:n['\u2019]t|\s+(?:not|never|failed))\b"
+    r"|[^\W\d_]+(?:s|ed)\s+"
+    r"(?:(?:an?|the|its|our|their|your|all|any|each|every|some|[^\W\d_]+(?:ed|en|ly))\s+"
+    r"\w+|[^\W\d_]{3,}s)\b(?=[^?;]*\blate\b))",
     re.I,
 )
 _CAN_DO: Final = rf"what\s+(?:can|could|may|should)\s+{_PARTY}\s+do"
