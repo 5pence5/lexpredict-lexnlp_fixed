@@ -19,6 +19,7 @@ from typing import Final
 from . import (
     breach_refs,
     breach_reports,
+    breach_reviews,
     breach_topics,
     confidentiality,
     defects,
@@ -1723,6 +1724,15 @@ class _Builder:
         omitted = breach_refs.exclusions(self.f, place, *remedy.norm.exceptions)
         if omitted is None or self.elsewhere(said):
             return
+        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
+            if (
+                not via
+                and not omitted.clauses
+                and not remedy.norm.exceptions
+                and self.parties.lookup(assessment["party"]) in at_fault.parties
+            ):
+                self.link_assessment(remedy, place, assessment.end(), at_fault)
+            return
         if groups := self.duty_terms.invoked(place):
             if len(groups) == 1 and not via:
                 self.fail_defined_duties(remedy, place, groups[0], omitted)
@@ -1798,6 +1808,40 @@ class _Builder:
                 return
         if not unmet.nonreceipt(said):
             self.fail_by_topic(index, remedy, place, words, targets, weights, at_fault)
+
+    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
+        """Identify the promise being assessed, without asserting an actual failure."""
+        if len(at_fault.parties) != 1 or remedy.norm.kind not in {
+            "right",
+            "permission",
+            "obligation",
+        }:
+            return
+        body = start, place[1]
+        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
+        if not case:
+            return
+        targets = self.able_to_fail(remedy, place, at_fault)
+        if case.ref:
+            targets = {d: None for d in self.duties_under(case.ref.targets) if d in targets}
+        matches = [
+            d
+            for d in targets
+            if d.norm.kind == "obligation"
+            and d.norm.end <= place[0]
+            and d.who.parties == at_fault.parties
+            and d.who.rule == "named"
+            and not d.norm.conditions
+            and not d.norm.exceptions
+            and case.matches(self.says(d.norm.action or d.norm.range))
+        ]
+        if len(matches) == 1:
+            duty = matches[0]
+            cited = (case.ref.range,) if case.ref else ()
+            self.breach(
+                duty, remedy, "duty", "performance_review", place, 0.88,
+                *cited, duty.norm.action or duty.norm.range, certain=bool(case.ref),
+            )  # fmt: skip
 
     def fail_previous_list(
         self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
@@ -2193,6 +2237,9 @@ class _Builder:
 
     def blame(self, remedy: _Duty, place: Range) -> Who:
         """Who a passage says has failed."""
+        if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
+            actor = self.parties.lookup(assessment["party"])
+            return Who((actor,), "named", 0.9) if actor else UNKNOWN
         cue = FAILURE.search(self.says(place))
         return self.at_fault(remedy, place, cue.start() if cue else place[1] - place[0])
 
@@ -2314,6 +2361,44 @@ class _Builder:
         named = at_fault.parties and duty.who.parties
         return bool(about.pays or (named and about.owing))
 
+    def follow_assessment(
+        self,
+        remedy: _Duty,
+        place: Range,
+        ref: Reference,
+        referral: _Duty,
+        targets: dict[_Duty, None],
+        at_fault: Who,
+    ) -> bool:
+        """Follow a finding citing a referral clause back to the question under review."""
+        norm = referral.norm
+        if (
+            not norm.action
+            or not breach_reviews.REFERRAL.match(self.text, *norm.action)
+            or not any(breach_reviews.ASSESSMENT.search(self.text, *c) for c in norm.conditions)
+            or not (finding := breach_reviews.FINDING.search(self.text, *place))
+        ):
+            return False
+        # A passive referral is not the performance being challenged. Suggest
+        # the subject of a single earlier review only for the same actor and act.
+        prior = self.g.into(norm.id, "on_breach")
+        case = breach_reviews.performance(self.text, (finding.end(), place[1]), [ref])
+        if not case or len(prior) != 1 or prior[0].rule != "performance_review":
+            return True
+        review = prior[0]
+        for duty in targets:
+            if (
+                duty.norm.id == review.source
+                and duty.who.parties == at_fault.parties
+                and case.matches(self.says(duty.norm.action or duty.norm.range))
+            ):
+                evidence = [(s.start, s.end) for s in review.evidence]
+                self.breach(
+                    duty, remedy, "duty", "review_finding", place, 0.79,
+                    ref.range, norm.action, *evidence, certain=False,
+                )  # fmt: skip
+        return True
+
     def fail_by_reference(
         self,
         remedy: _Duty,
@@ -2332,6 +2417,13 @@ class _Builder:
             for clause_id in ref.targets:
                 here = [d for d in self.duties_under([clause_id]) if d in targets]
                 if not here:
+                    continue
+                if (
+                    not all_duties
+                    and not via
+                    and len(refs) == len(here) == 1
+                    and self.follow_assessment(remedy, place, ref, here[0], targets, at_fault)
+                ):
                     continue
                 chosen = here
                 if not all_duties and unpaid:
