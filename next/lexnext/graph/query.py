@@ -86,6 +86,13 @@ class _Receipt(NamedTuple):
     problem: Literal["sender", "time"] | None = None
 
 
+class _Refusal(NamedTuple):
+    """A reason for declining before search, and whether to suggest nearby quotes."""
+
+    reason: str
+    suggest: bool = False
+
+
 @dataclass(frozen=True, slots=True)
 class Query:
     """What to look for, including the roles and limits in a question."""
@@ -135,6 +142,8 @@ class Query:
     """Sender and direction checks from read_question. Manual queries stay on the bearer."""
     show_remedies: bool = field(default=False, kw_only=True)
     """Include remedies for the obligations and bans found by the ordinary search."""
+    refusal: _Refusal | None = field(default=None, kw_only=True, repr=False)
+    """Name, limit or scope problem from read_question. Can include words from the question."""
 
     def __setstate__(self, state: list[object]) -> None:
         _restore(self, state)
@@ -303,6 +312,9 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
         if not isinstance(query.condition, _Condition):
             raise TypeError("condition must be the conditional context from read_question")
         _check_party(graph, query.condition.asked_by)
+    if query.refusal is not None:
+        return _search(graph, query, None)
+    if query.condition is not None:
         answer = _answer_question(
             graph, query, query.condition.question, graph._cached(_party_names), confirm
         )
@@ -331,6 +343,24 @@ def _search(
         raise TypeError("due_by must be a calendar date without a time")
     if problem := query.calendar_problem or query.event_problem:
         return Answer(query, reason=problem)
+    if query.refusal is not None:
+        refusal = query.refusal
+        if not (
+            isinstance(refusal, _Refusal)
+            and isinstance(refusal.reason, str)
+            and isinstance(refusal.suggest, bool)
+        ):
+            raise TypeError("refusal must be the refusal from read_question")
+        if not refusal.suggest:
+            return Answer(query, reason=refusal.reason)
+        scope = Scope(graph, query.clause, query.passages)
+        places = _places(graph, query, scope)
+        return Answer(
+            query,
+            reason=refusal.reason,
+            look_at=places,
+            closest=_closest(graph, query, places, scope),
+        )
     if query.ambiguous_party and query.party is None:
         return Answer(
             query,
@@ -2082,6 +2112,43 @@ def ask(
     return _add_remedies(graph, answer, confirm) if show_remedies else answer
 
 
+def _check_question(
+    graph: ContractGraph, query: Query, question: str, names: _PartyNames
+) -> tuple[Query, str, str]:
+    """Keep refusals that would otherwise look like a valid, often unlimited search."""
+    if (
+        query.calendar_problem
+        or query.event_problem
+        or (not query.topic and not query.party and _category_request(question) == query)
+        or (not query.condition and query.receipt and (query.receipt.problem or not query.party))
+        or (query.ambiguous_party and receipt_questions.CUE.search(question))
+    ):
+        return query, "", ""
+    if stranger := _stranger(graph, read_clause(question)[1], names):
+        reason = f'"{stranger}" was not found in this contract. It may use another name.'
+        issue = _Refusal(reason, suggest=not query.ambiguous_party)
+        return replace(query, refusal=issue), "", ""
+    if query.ambiguous_party:
+        return query, "", ""
+    command, condition = _command_and_condition(" ".join(question.split()), names)
+    asked = _question_part(command)
+    if unused := _unused_limit(asked, query):
+        reason = f'The time limit "{unused}" could not be used to search the contract.'
+        return replace(query, refusal=_Refusal(reason)), "", ""
+    if query.caps and query.condition is None:
+        return query, "", ""
+    if not (
+        query.topic or query.within or query.ahead or query.due_by or query.clause or query.payee
+    ):
+        if not query.party:
+            reason = "The question names no party, time limit or topic to look for."
+            return replace(query, refusal=_Refusal(reason)), "", ""
+        if query.kinds == ALL_KINDS and not _MUST_ASK.search(question):
+            reason = "The question could not be matched to anything specific."
+            return replace(query, refusal=_Refusal(reason)), "", ""
+    return query, asked, condition
+
+
 def _answer_question(
     graph: ContractGraph,
     query: Query,
@@ -2090,56 +2157,13 @@ def _answer_question(
     confirm: Confirm | None,
 ) -> Answer:
     """Keep the same name and time checks when replaying a conditional question."""
-    if query.calendar_problem or query.event_problem:
+    query, asked, condition = _check_question(graph, query, question, names)
+    if query.calendar_problem or query.event_problem or query.refusal:
         return _search(graph, query, None)
-    if not query.topic and not query.party and _category_request(question) == query:
-        return _search(graph, query, confirm)
     if not query.condition and query.receipt and (query.receipt.problem or not query.party):
         return find(graph, query)
-    if query.ambiguous_party and receipt_questions.CUE.search(question):
+    if query.ambiguous_party or (query.caps and query.condition is None):
         return _search(graph, query, None)
-    stranger = _stranger(graph, read_clause(question)[1], names)
-    if stranger:
-        reason = f'"{stranger}" was not found in this contract. It may use another name.'
-        if query.ambiguous_party:
-            return Answer(query, reason=reason)
-        scope = Scope(graph, query.clause, query.passages)
-        return Answer(
-            query,
-            (),
-            reason=reason,
-            look_at=(places := _places(graph, query, scope)),
-            closest=_closest(graph, query, places, scope),
-        )
-    if query.ambiguous_party:
-        return _search(graph, query, None)
-    command, condition = _command_and_condition(" ".join(question.split()), names)
-    asked = _question_part(command)
-    if unused := _unused_limit(asked, query):
-        return Answer(
-            query, (), reason=f'The time limit "{unused}" could not be used to search the contract.'
-        )
-    if query.caps and query.condition is None:
-        return _search(graph, query, None)
-    if (
-        not query.topic
-        and not (query.within or query.ahead or query.due_by)
-        and not query.clause
-        and not query.party
-        and not query.payee
-    ):
-        return Answer(
-            query, (), reason="The question names no party, time limit or topic to look for."
-        )
-    if (
-        not query.topic
-        and not (query.within or query.ahead or query.due_by)
-        and not query.clause
-        and query.kinds == ALL_KINDS
-        and not query.payee
-        and not _MUST_ASK.search(question)
-    ):
-        return Answer(query, (), reason="The question could not be matched to anything specific.")
     if saved := query.condition:
         if not condition:
             return Answer(query, reason="The saved condition could not be read in this contract.")
@@ -2495,7 +2519,9 @@ def read_question(
     Keep ``Query.receipt`` when replaying a receipt question with ``find``.
     It records the requested sender and whether to check another party's duty.
     """
-    query = _read_question(question, graph._cached(_party_names), asked_by)
+    names = graph._cached(_party_names)
+    query, question = _interpret(question, names, asked_by)
+    query, _, _ = _check_question(graph, query, question, names)
     return replace(query, show_remedies=True) if show_remedies else query
 
 
