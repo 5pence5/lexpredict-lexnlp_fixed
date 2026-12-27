@@ -629,7 +629,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             in ("take", "do", "choose", "elect", "have", "undertake", "perform", "engage")
         ):
             k = t.verb + 1
-            told = "following" in (self._low(k), self._low(k + 1))
+            if self._limited_choice(k):
+                return
+            options = self._low(k) == "any" and self._low(k + 1) == "of"
+            if options:
+                # “May do any of” grants each right. “Must do any of” can
+                # be satisfied by a single action.
+                if (
+                    t.kind not in ("right", "prohibition")
+                    or self._low(t.verb) not in ("take", "do", "perform")
+                    or self._low(k + 2) != "the"
+                    or self._low(k + 3) != "following"
+                    or self._low(k + 4) not in ("steps", "actions", "measures", "acts", ":", "—")
+                ):
+                    return
+                k += 4 + (self._low(k + 4) not in (":", "—"))
+            opening = k
+            told = options or "following" in (self._low(k), self._low(k + 1))
             while (
                 k < min(b, t.verb + (45 if told else 18))
                 and not toks[k].label
@@ -643,8 +659,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ):
                 v = self._skip(k + 1, b, [])
                 v += self._low(v) == "to"  # "take all steps in order— (a) to prevent"
+                if options and self._low(v) not in lx.LIST_VERBS and not self._with_object(v, b):
+                    return
                 sure = told or self._low(v - 1) == "to"
                 if v < b and (sure or (self._low(v) in lx.ACTION_VERBS and not toks[v].cap)):
+                    if options and opening < k - 1:
+                        t.mid.append((opening, k - 1))
                     t.list_next, t.verb = True, k
 
     def _shared_object(self, prev: Draft, s: Subject) -> bool:
@@ -1051,7 +1071,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
 
     def _own_clause(self, a: int, b: int) -> bool:
         own = {"shall", "will", "must", "does", "do", "is", "are", "has"}
-        return any(self._low(k) in own for k in range(a + 1, min(b, a + 8))) and self._starts_np(a)
+        for k in range(a + 1, min(b, a + 8)):
+            if self._low(k) not in own:
+                continue
+            if (
+                self._low(k) == "has"
+                and self._low(k - 1) in lx.PRONOUNS
+                and self._low(a) in lx.ACTION_VERBS
+                and self._low(a + 1) in lx.DETERMINERS
+            ):
+                continue  # “Exercise any rights it has” is one instruction.
+            return self._starts_np(a)
+        return False
 
     def _build(
         self,
