@@ -23,6 +23,7 @@ from . import (
     breach_topics,
     confidentiality,
     defects,
+    defined_work,
     duty_terms,
     late_payments,
     payment_defaults,
@@ -315,6 +316,7 @@ class _Builder:
         self.judge = judge
         self.o = options
         self.text = facts.text
+        self.work_triggers: list[Range] = []
         self.g = ContractGraph({facts.doc: facts.text})
         self.clauses: dict[str, Clause] = {c.id: c for c in facts.clauses}
         self.children: dict[str, list[str]] = defaultdict(list)
@@ -430,6 +432,14 @@ class _Builder:
             self.g.mark(self.document, remedies=found)
         bound = {d.norm.id: d.who.parties for d in self.duties}
         matches = read_named(self.f, self.parties, bound, parts=parts, terms=self.duty_terms)
+        if self.work_triggers:
+            # A nearby report *about* a defined service is not the work
+            # itself. Do not let the word matcher retry a resolved object.
+            matches = [
+                m
+                for m in matches
+                if not any(a < m.trigger[1] and m.trigger[0] < b for a, b in self.work_triggers)
+            ]
         named = [n.as_data() for n in matches]
         if named:
             self.g.mark(self.document, named_remedies=named)
@@ -1032,6 +1042,71 @@ class _Builder:
                     )
         return {d.norm.id for d, _ in claims}
 
+    def link_defined_work(self, remedy: _Duty) -> bool:
+        """Follow the defined object of a failure to provide work back to the promise."""
+        case = defined_work.shortfall(self.text, remedy.norm)
+        if not case:
+            return False
+        uses = []
+        sources = []
+        for a, b, term in self.uses.overlapping(case.after, case.trigger[1]):
+            if (
+                not isinstance(term, Term)
+                or term.end > case.trigger[0]
+                or term.term.lower() in {"agreement", "contract"}
+            ):
+                continue
+            uses.append((a, b))
+            source = self.stated.around(term.end - 1, term.end)
+            if source and defined_work.declared(self.text, source.norm, term):
+                sources.append((source, (a, b)))
+        if not sources:
+            return False
+        self.work_triggers.append(case.trigger)
+        actor = self.parties.lookup(case.actor)
+        if (
+            not actor
+            or remedy.who.parties != (actor,)
+            or remedy.who.rule != "named"
+            or not case.refund(self.text, remedy.norm)
+            or breach_refs.denies_remedy(self.says(remedy.norm.range))
+            or self.elsewhere(self.says(case.trigger))
+            or self.excuses(remedy)
+        ):
+            return True
+        if not case.names(self.text, sorted(uses)):
+            # A report on the work may carry its own refund. Require the
+            # actual promise to repeat the entire act in that case.
+            wording = case.wording(self.text)
+            match = self.reviewed_duty(
+                remedy,
+                case.trigger,
+                Who((actor,), "named", 0.9),
+                lambda act: " ".join(act.lower().split()).rstrip(",.;") == wording,
+            )
+            if match:
+                self.breach(
+                    match, remedy, "duty", "defined_work", case.trigger, 0.9, match.norm.range
+                )
+            return True
+        for duty, use in sources:
+            if (
+                duty.who.parties == (actor,)
+                and duty.who.rule == "named"
+                and case.promised(self.text, duty.norm)
+            ):
+                self.breach(
+                    duty,
+                    remedy,
+                    "duty",
+                    "defined_work",
+                    case.trigger,
+                    0.9,
+                    use,
+                    duty.norm.range,
+                )
+        return True
+
     def link_service_level(self, remedy: _Duty) -> None:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
@@ -1260,6 +1335,7 @@ class _Builder:
         for index, duty in enumerate(self.duties):
             if (
                 duty.norm.id in standards
+                or (self.f.terms and self.link_defined_work(duty))
                 or self.excuses(duty)
                 or self.link_invoice_rejection(duty)
                 or self.link_late_filing(duty)
@@ -1754,6 +1830,10 @@ class _Builder:
             if not via and index and not omitted.clauses:
                 self.link_remittance(self.duties[index - 1], remedy, place)
             return True
+        if standard := breach_reviews.STANDARD.search(self.text, *place):
+            if not via and not omitted.clauses and standard.span() == place:
+                self.link_standard_review(remedy, place, standard)
+            return True
         if assessment := breach_reviews.ASSESSMENT.search(self.text, *place):
             if (
                 not via
@@ -1878,21 +1958,24 @@ class _Builder:
         ):
             self.breach(duty, remedy, "duty", "unremitted", place, 0.9, duty.norm.range)
 
-    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
-        """Identify the promise being assessed, without asserting an actual failure."""
-        if len(at_fault.parties) != 1 or remedy.norm.kind not in {
-            "right",
-            "permission",
-            "obligation",
-        }:
-            return
-        body = start, place[1]
-        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
-        if not case:
-            return
+    def reviewed_duty(
+        self,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        accepts: Callable[[str], bool],
+        ref: Reference | None = None,
+    ) -> _Duty | None:
+        """Identify a single express promise of the party under review."""
+        if (
+            len(at_fault.parties) != 1
+            or remedy.norm.kind not in {"right", "permission", "obligation"}
+            or remedy.norm.exceptions
+        ):
+            return None
         targets = self.able_to_fail(remedy, place, at_fault)
-        if case.ref:
-            targets = {d: None for d in self.duties_under(case.ref.targets) if d in targets}
+        if ref:
+            targets = {d: None for d in self.duties_under(ref.targets) if d in targets}
         matches = [
             d
             for d in targets
@@ -1902,15 +1985,46 @@ class _Builder:
             and d.who.rule == "named"
             and not d.norm.conditions
             and not d.norm.exceptions
-            and case.matches(self.says(d.norm.action or d.norm.range))
+            and accepts(self.says(d.norm.action or d.norm.range))
         ]
-        if len(matches) == 1:
-            duty = matches[0]
+        return matches[0] if len(matches) == 1 else None
+
+    def link_assessment(self, remedy: _Duty, place: Range, start: int, at_fault: Who) -> None:
+        """Identify the promise being assessed, without asserting an actual failure."""
+        body = start, place[1]
+        case = breach_reviews.performance(self.text, body, self.refs_in(*body))
+        if case and (duty := self.reviewed_duty(remedy, place, at_fault, case.matches, case.ref)):
             cited = (case.ref.range,) if case.ref else ()
             self.breach(
                 duty, remedy, "duty", "performance_review", place, 0.88,
                 *cited, duty.norm.action or duty.norm.range, certain=bool(case.ref),
             )  # fmt: skip
+
+    def link_standard_review(self, remedy: _Duty, place: Range, case: re.Match[str]) -> None:
+        """Require the reviewer to act on a finding about the other party's own product."""
+        reviewer = self.parties.lookup(case["reviewer"])
+        owner = self.parties.lookup(case["owner"])
+        norm = remedy.norm
+        if (
+            not reviewer
+            or not owner
+            or owner == reviewer
+            or remedy.who.parties != (reviewer,)
+            or remedy.who.rule != "named"
+            or norm.conditions != (place,)
+            or not norm.action
+            or not (norm.start <= place[0] and place[1] <= norm.action[0])
+            or breach_reviews.TENTATIVE.search(self.text, place[1], norm.end)
+        ):
+            return
+        duty = self.reviewed_duty(
+            remedy,
+            place,
+            Who((owner,), "named", 0.9),
+            lambda act: breach_reviews.maintains(case, act),
+        )
+        if duty and not breach_reviews.TENTATIVE.search(self.text, *duty.norm.range):
+            self.breach(duty, remedy, "duty", "maintained_standard", place, 0.9, duty.norm.range)
 
     def fail_previous_list(
         self, remedy: _Duty, prior: previous.Promises, targets: dict[_Duty, None], at_fault: Who
