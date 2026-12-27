@@ -395,6 +395,29 @@ def _without_figures(line: str) -> str:
     return " ".join(re.sub(r"\d+", "0", line).split())
 
 
+class _Boundaries:
+    """Reuse identical short contexts for one lookup, without retaining the source."""
+
+    __slots__ = ("_check", "_text")
+
+    def __init__(self, text: str) -> None:
+        self._text = text
+        self._check = lru_cache(maxsize=16)(cuts_a_word)
+
+    def cut(self, span: Span) -> bool:
+        # The word and number tests inspect at most _NEARBY characters
+        # on each side, except that they can skip arbitrarily many invisible
+        # characters. ASCII has none of those. Keep the full source for
+        # other cases and avoid copying long quotes just to compare them.
+        start, end = span.start, span.end
+        if end - start <= _NEARBY:
+            left = max(0, start - _NEARBY)
+            context = self._text[left : end + _NEARBY]
+            if context.isascii():
+                return self._check(context, start - left, end - left)
+        return cuts_a_word(self._text, start, end)
+
+
 class QuoteFinder:
     """Looks up quotes in one text. Build it once and reuse it."""
 
@@ -418,6 +441,7 @@ class QuoteFinder:
         if sum(char.isalnum() for char in quote) < MIN_LETTERS:
             return Failure("too_short")
         allowed = merge_spans(within) if within is not None else (Span(0, len(self.text)),)
+        boundaries = _Boundaries(self.text)
         cut = False
         found: dict[Span, bool] = {}
         for candidate in _spellings(quote):
@@ -425,21 +449,21 @@ class QuoteFinder:
                 span = Span(start, start + len(candidate))
                 if not _inside(span, allowed):
                     continue
-                if cuts_a_word(self.text, span.start, span.end):
+                if boundaries.cut(span):
                     cut = True
                 else:
                     found.setdefault(span, True)
             for span in self._loose(candidate):
                 if span in found or not _inside(span, allowed):
                     continue
-                if cuts_a_word(self.text, span.start, span.end):
+                if boundaries.cut(span):
                     cut = True
                 else:
                     found[span] = False
             if found:
                 return tuple(Match(span, exact) for span, exact in sorted(found.items()))
             over = [s for s in self._over_page_breaks(candidate) if _inside(s, allowed)]
-            whole = [s for s in over if not cuts_a_word(self.text, s.start, s.end)]
+            whole = [s for s in over if not boundaries.cut(s)]
             if whole:
                 return tuple(Match(span, exact=False, over_page_break=True) for span in whole)
             cut = cut or bool(over)
@@ -500,6 +524,8 @@ def merge_spans(spans: Iterable[Span]) -> tuple[Span, ...]:
 
 
 def _inside(span: Span, allowed: tuple[Span, ...]) -> bool:
+    if len(allowed) == 1:
+        return allowed[0].contains(span)
     index = bisect_left(allowed, Span(span.start + 1, span.start + 1)) - 1
     return index >= 0 and allowed[index].contains(span)
 
