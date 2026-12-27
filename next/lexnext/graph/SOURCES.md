@@ -46,6 +46,8 @@ The checks for a shared actor in consecutively numbered instructions in `who.py`
 
 The expressions in `agencies.py` for public bodies, representation, government office names and regulatory responsibilities were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the linked contracts.
 
+The wording for liability caps in `cap_questions.py`, `query.py`, `pick.py` and `wants.py` was written here on 2026-12-27 under the MIT licence. The examples use invented agreements with different limits for each party.
+
 Used to develop and measure them, and not shipped in the package:
 
 - `tests/graph/gold` and `gold2`: 14 invented contracts, written and labelled by an AI.
