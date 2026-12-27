@@ -20,6 +20,7 @@ from typing import Any, Final, cast
 
 from lexnext import Extraction, ExtractionResult
 
+from .agencies import agencies
 from .facts import (
     Amount,
     AmountKind,
@@ -448,13 +449,16 @@ class _Reader:
         days = self.named_days(terms)
         uses = self.timed_uses(terms, days)
         norms = tuple(self.timed(self.cured(tuple(self.norms())), uses))
+        governments = {
+            p.id for p in self.of("party") if getattr(p.value, "kind", "") == "government"
+        }
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
         facts = Facts(
             doc=doc,
             text=self.text,
             title=title or first_line[:120],
             clauses=tuple(self.clauses()),
-            parties=parties,
+            parties=agencies(self.text, parties, terms, norms, governments),
             terms=terms,
             references=tuple(self.references()),
             norms=norms,

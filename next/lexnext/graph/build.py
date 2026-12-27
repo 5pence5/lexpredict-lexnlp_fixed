@@ -33,6 +33,7 @@ from . import (
     submissions,
     unmet,
 )
+from .agencies import AGENCY
 from .any_breach import (
     MAY_BREACH,
     OTHER_PARTY,
@@ -440,6 +441,8 @@ class _Builder:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
         for party in self.parties.entries:
             self.node(party, "party", party.name, skip=("mentions", "name"))
+            if party.rule == AGENCY:
+                self.g.mark(party.id, contracting=False)
         for term in f.terms:
             self.node(term, "term", term.term, skip=("uses", "term"))
         for deadline in f.deadlines:
