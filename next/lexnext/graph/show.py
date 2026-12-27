@@ -124,6 +124,12 @@ def _match(match: Match, breach: bool) -> Iterable[str]:
     ):
         for quote in quotes:
             yield f"  - {title}: {_cite(quote)}"
+    for period in match.condition_times:
+        if period.kind == "failure":
+            yield f"  - Check which failure this time applies to: {_cite(period.context)}"
+            continue
+        where = "exception" if period.kind == "unless" else "condition"
+        yield f"  - Time in {where}: {_cite(period.quote)}"
     if breach and BY_ITS_WORDS not in match.notes:
         yield from _if_not_done(match)
     for note in match.notes:

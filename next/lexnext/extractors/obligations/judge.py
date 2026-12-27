@@ -18,6 +18,12 @@ MONEY = lx.word_set("""
     payment payments interest fee fees compensation refund refunds sum sums amount amounts damages
     charge charges commission bonus penalty benefits reimbursement indemnification
 """)
+_GIVEN = lx.word_set("""
+    payment payments refund refunds rebate rebates compensation
+    notice notices notification notifications
+""")
+_DELIVERY = lx.word_set("hand courier post mail fax email e-mail")
+_BANK_METHOD = lx.word_set("transfer wire draft card cheque check")
 
 
 def rest_of(toks: list[Token], verb: int) -> set[str]:
@@ -83,6 +89,8 @@ class JudgeReader(TextReader):
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
     ) -> Verdict | None:
         if s.b <= s.a:
+            return None
+        if t.modal == "need" and not (s.negative and self._given_object(s.a, s.b)):
             return None
         kind = t.kind
         verb = self._low(t.verb)
@@ -196,7 +204,11 @@ class JudgeReader(TextReader):
             about = {self._low(q) for q in range(s.a, s.b)}
             if verb == "limited" and about & {"liability", "liabilities"}:
                 return "exemption", None, 0.7
-            if verb == "given" and about & {"refund", "refunds", "payment", "compensation"}:
+            if verb == "given" and self._given_object(s.a, s.b):
+                k = t.verb + 1
+                k += self._low(k) in ("full", "due", "legal", "proper")
+                if self._low(k) in ("effect", "priority", "weight", "precedence", "up"):
+                    return None
                 return kind, by, 0.6
             if kind == "right" and (
                 near & {"counterpart", "counterparts"} or (verb == "amended" and not s.person)
@@ -210,6 +222,15 @@ class JudgeReader(TextReader):
             ):
                 return None
             if by:
+                # “The Tenant shall be given notice by the Agent.” The named
+                # agent does not displace the recipient in subject position.
+                if (
+                    hands_over
+                    and not d_counter
+                    and not s.promisor
+                    and self._given_object(t.verb + 1, by[0] - 1)
+                ):
+                    d_counter.append((s.a, s.b))
                 return kind, by, 0.85
             if s.person and s.promisor is None:
                 if verb in (
@@ -387,6 +408,20 @@ class JudgeReader(TextReader):
                 return False
         return False
 
+    def _given_object(self, a: int, b: int) -> bool:
+        """Recognise the transfer of a rebate or notice, excluding legal effects."""
+        for i in range(a, b):
+            word = self._low(i)
+            if word in lx.PREPOSITIONS | lx.RELATIVES:
+                break  # “consideration of the notice” is not a notice
+            if word in _GIVEN and (
+                i + 1 == b
+                or self._low(i + 1) in lx.PREPOSITIONS | lx.RELATIVES
+                or self._participle(i + 1)
+            ):
+                return True
+        return False
+
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
         for j in range(k + 1, min(b, k + 40)):
             t = self.toks[j]
@@ -404,6 +439,14 @@ class JudgeReader(TextReader):
                     and not self.toks[min(j + 2, b - 1)].cap
                 ):
                     e = j + 2
+                if e == j + 2:
+                    name = self._low(j + 1)
+                    if name in lx.MONTHS:
+                        continue  # “by June” alone is not evidence of an actor.
+                    if self._low(k) in ("given", "paid", "delivered", "sent") and (
+                        name in _DELIVERY or (name == "bank" and self._low(j + 2) in _BANK_METHOD)
+                    ):
+                        continue  # “by bank transfer” describes the method.
                 p = self._low(j - 1)
                 if e is None or (
                     self._participle(j - 1)

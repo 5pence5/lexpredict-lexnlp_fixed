@@ -7,6 +7,8 @@ from lexnext import extract
 from lexnext.graph import (
     ContractGraph,
     FactPicker,
+    Length,
+    Query,
     ask,
     build_graph,
     facts_from_result,
@@ -132,3 +134,109 @@ def test_interrogative_when_preserves_a_later_trigger(terms, question, clauses):
     assert answer == find(graph, query)
     assert [m.quote.clause for m in answer.matches] == clauses
     assert [p.clause for p in picker.choose(question)] == clauses
+
+
+@pytest.mark.parametrize(
+    ("question", "payer", "recipient", "clauses"),
+    [
+        ("When is Manta paid a rebate by Lark?", "Buyer", "Vendor", ["1.1"]),
+        ("By when is the Agent owed a rebate by the Buyer?", "Buyer", "Agent", ["1.2"]),
+        ("When is Manta paid a rebate within 15 days by Wren?", "Agent", "Vendor", ["1.3"]),
+        ("When must Manta be paid a rebate by Wren within 14 days?", "Agent", "Vendor", []),
+        ("When must Manta be paid a rebate?", None, "Vendor", ["1.1", "1.3"]),
+        ("Who is paid a rebate by Lark?", "Buyer", None, ["1.1", "1.2"]),
+        ("When is Wren paid a rebate by Manta?", "Vendor", "Agent", []),
+        ("When is Lark paid a rebate by Wren?", "Agent", "Buyer", []),
+        (
+            "When is Manta paid a bonus by Lark if Wren approves the invoice?",
+            "Buyer",
+            "Vendor",
+            ["1.10"],
+        ),
+        ("When is Manta paid a bonus by Lark if Wren rejects the invoice?", "Buyer", "Vendor", []),
+        (
+            "Under clause 1.10, when is Manta paid a bonus by Lark if Wren rejects it?",
+            "Buyer",
+            "Vendor",
+            [],
+        ),
+        (
+            "Under clause 1.10, when is Manta paid a bonus by Lark if Wren approves the invoice?",
+            "Buyer",
+            "Vendor",
+            ["1.10"],
+        ),
+    ],
+)
+def test_passive_subject_receives_the_item(terms, question, payer, recipient, clauses):
+    graph, picker, roles = terms
+    query = read_question(graph, question, show_remedies=True)
+    assert query.party == roles.get(payer)
+    assert query.payee == roles.get(recipient)
+    assert query.action_verb == "pay"
+    answer = ask(graph, question, show_remedies=True)
+    assert answer == find(graph, Query.from_json(query.to_json()))
+    assert [m.quote.clause for m in answer.matches] == clauses
+    assert [p.clause for p in picker.choose(question)] == clauses
+
+
+def test_save_both_parties_the_limit_and_the_clause_together(terms):
+    graph, _, roles = terms
+    question = "Under clause 1.3, when am I paid a rebate by Wren within 15 days?"
+    asked = read_question(graph, question, asked_by=roles["Vendor"])
+    saved = Query.from_json(asked.to_json())
+    assert saved.party == roles["Agent"]
+    assert saved.payee == roles["Vendor"]
+    assert saved.clause == "1.3"
+    assert saved.within == Length(15, "day")
+    answer = ask(graph, question, asked_by=roles["Vendor"])
+    assert find(graph, saved) == answer
+    (payment,) = answer.matches
+    assert payment.quote.clause == "1.3"
+    assert not ask(graph, question)
+    assert not ask(graph, question, asked_by=roles["Buyer"])
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "by Lark or Wren",
+        "by Lark\u2019s agent",
+        "by Vela",
+        "approved by Lark",
+        "for work by Wren",
+        "after delivery by Wren",
+        "by Lark for work by Wren",
+        "by us",
+    ],
+)
+def test_an_uncertain_payer_cannot_be_dropped_or_reversed(terms, source):
+    graph, picker, _ = terms
+    question = f"When is Manta paid a rebate {source}?"
+    query = read_question(graph, question)
+    assert query.ambiguous_party or query.refusal
+    answer = ask(graph, question)
+    assert answer == find(graph, Query.from_json(query.to_json()))
+    assert not answer
+    assert answer.reason
+    assert not picker.choose(question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "When are Manta and Wren paid a rebate by Lark?",
+        "When is Manta or Wren paid a rebate by Lark?",
+        "When is Manta not paid a rebate by Lark?",
+        "When must Manta not be paid a rebate by Lark?",
+        "When is Manta paid $50 by Wren?",
+        "When is Manta paid by Lark's agent?",
+    ],
+)
+def test_unsupported_passive_forms_never_turn_the_recipient_into_the_payer(terms, question):
+    graph, picker, _ = terms
+    answer = ask(graph, question)
+    assert answer.query.refusal or answer.query.ambiguous_party
+    assert not answer
+    assert find(graph, read_question(graph, question)) == answer
+    assert not picker.choose(question)

@@ -1,10 +1,16 @@
 # Sources
 
+The time phrases, failure verbs and checks on list boundaries in `condition_times.py` were written here on 2026-12-27 under the MIT licence. We checked them with original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the contract licences and the CC BY 4.0 labels.
+
 The ASCII word boundaries and payment checks in `words.py`, `payment_questions.py` and `look.py` were derived from the existing MIT rules here on 2026-12-27. Examples are original.
 
 The wording for lists by kind of rule in `query.py` was written for this project on 2026-12-27 under the MIT licence. The tests use invented questions and agreements.
 
 The missed inspection phrases and checks on the item being inspected were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the graph questions.
+
+The expressions for omitted shipping documents, packing failures and matching shipment exemptions were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
+
+The wording for breaches by a party in a defined role or by its representative was written for this project on 2026-12-27 under the MIT licence. We checked it on invented role-switching agreements and the development splits of the linked contracts and graph questions.
 
 The rules and word lists here were written for this project, without opening the source of LexNLP. They use no outside word list, model or table.
 
@@ -16,7 +22,7 @@ The wording for questions about failures, remedies, attendance, frequency, insur
 
 The expressions for one-line instalment schedules, remittances and settling invoices, and the examples in the local question command were written here on 2026-12-27 under the MIT licence. They use invented agreements.
 
-The wording for questions about obligations, rights, approvals, receipts of documents, passive transfers, direct payments, who pays and when, uncured defects and failures to act in `query.py`, `payment_questions.py`, `receipt_questions.py` and `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
+The wording for questions about obligations, rights, approvals, receipts of documents, passive transfers, direct payments, who pays and when a recipient is paid, uncured defects and failures to act in `query.py`, `payment_questions.py`, `receipt_questions.py` and `failure_questions.py` was written here on 2026-12-27 under the MIT licence. The checks use invented agreements.
 
 The expressions in `who.py` for joint declarations, paired role definitions, roles in attached agreements, legal forms, separators between party names, first-person statements by a partnership, definitions of the contracting parties, references to the opposite side and references to outsiders were written for this project on 2026-12-27 under the MIT licence. The checks use invented examples and the development split of the linked contracts.
 

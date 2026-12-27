@@ -403,6 +403,8 @@ class Toolbox:
         """Return who must, may or must not do what.
 
         Give due_by as YYYY-MM-DD to include only fixed deadlines on or before that day.
+        Both due_by and within apply to time_limits. Check condition_times separately
+        for periods mentioned in conditions, exceptions or possible failures.
         """
         wanted = frozenset(k.strip().lower() for k in kinds)
         if wanted - _DUTIES:
@@ -678,6 +680,14 @@ class Toolbox:
                 matched_instalments=[self._quote(c, row) for row in m.matched_instalments],
                 price_review=self._quote(c, m.price_review) if m.price_review else None,
                 time_limits=words(m.deadlines),
+                condition_times=[
+                    {
+                        "kind": period.kind,
+                        "time": self._quote(c, period.quote),
+                        "context": self._quote(c, period.context),
+                    }
+                    for period in m.condition_times
+                ],
                 amounts=amounts,
                 shortened_amounts=shortened,
                 conditions=words(m.conditions),

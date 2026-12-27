@@ -392,12 +392,13 @@ def read_named(
     parties: Parties,
     bound: Mapping[str, Iterable[str]],
     *,
+    roles: Mapping[str, str] | None = None,
     parts: Sequence[Range] | None = None,
     terms: duty_terms.Index | None = None,
 ) -> list[Named]:
     """Return the passages that name a failure, with the duties it is a failure of.
 
-    ``bound`` says which parties owe each duty.
+    ``bound`` says which parties owe each duty. ``roles`` keeps their capacities distinct.
     """
     if not facts.norms:
         return []
@@ -439,7 +440,7 @@ def read_named(
             ):
                 continue
             if reader is None:
-                reader = _Reader(facts, parties, bound)
+                reader = _Reader(facts, parties, bound, roles)
                 if not reader.duties:
                     return []
             place = (start + one.start, start + one.end)
@@ -504,8 +505,19 @@ class _Homes:
 
 
 class _Reader:
-    def __init__(self, facts: Facts, parties: Parties, bound: Mapping[str, Iterable[str]]) -> None:
+    def __init__(
+        self,
+        facts: Facts,
+        parties: Parties,
+        bound: Mapping[str, Iterable[str]],
+        roles: Mapping[str, str] | None = None,
+    ) -> None:
         self.facts, self.parties, self.text = facts, parties, facts.text
+        self.roles = (
+            roles
+            if roles is not None
+            else {n.id: parties.subject(n.bearer).role for n in facts.norms if n.bearer}
+        )
         self.names = {w for name in parties.names for w in content(name)}
         self.homes = _Homes(facts)
         self.duties = [
@@ -695,11 +707,13 @@ class _Reader:
         ):
             blamed = set(payer)
         if one.how == "same":
-            return self.just_stated(blamed, a, b)
+            return self.just_stated(blamed, a, b, who.role)
         failure = self.text[a:b] if one.how == "not_done" else ""
 
         def fits(d: _Duty) -> bool:
             """Whether this can be a failure of a duty, going by who and where."""
+            if who.role and self.roles.get(d.norm.id) != who.role:
+                return False
             if d.norm.start <= a < d.norm.end:
                 return False
             if failure and breach_refs.unmet_goal(d.act, failure):
@@ -748,11 +762,11 @@ class _Reader:
                 return duty
         return None
 
-    def just_stated(self, blamed: set[str], a: int, b: int) -> _Found | None:
+    def just_stated(self, blamed: set[str], a: int, b: int, role: str) -> _Found | None:
         """Return the duty that "failure to do so" is about: the last one before it."""
         before = range(bisect_left(self.starts, a - 20) - 1, -1, -1)
         last = next((d for k in before if not self.fails(d := self.duties[k], a)), None)
-        if last is None:
+        if last is None or (role and self.roles.get(last.norm.id) != role):
             return None
         gap = self.text[min(last.norm.end, a) : a]  # a duty may run on past the failure
         stops = len(re.findall(r"[.;](?=\s)", gap))

@@ -46,12 +46,6 @@ _TRANSFERRED: Final = "|".join(_PAST)
 TRANSFER_BY: Final = re.compile(
     rf"\bbe\s+(?:{_TRANSFERRED})\b(?P<object>[^;!?]{{0,160}})(?P<by>\bby\s+(?:the\s+)?)$", re.I
 )
-_OTHER_ACT: Final = re.compile(
-    r"\b(?:for|after|before|upon|on|if|unless|about|against|from|by|regarding)\b"
-    r"|\b(?:approved|billed|calculated|signed|requested|issued|performed|supplied|"
-    r"certified|prepared|completed|determined|provided|earned|charged|ordered)\s*$",
-    re.I,
-)
 _RECEIVE: Final = re.compile(
     _MODAL + rf"(?:get|receive|(?P<passive>be\s+(?:{_TRANSFERRED})))\s+",
     re.I,
@@ -107,7 +101,7 @@ def stated_sender(text: str, names: Mapping[str, str | None], known: str) -> str
             receive
             and receive["passive"]
             and part[0].lower() == "by"
-            and not _OTHER_ACT.search(text, receive.end(), part.start())
+            and not payment_questions.OTHER_ACT.search(text, receive.end(), part.start())
         )
     ):
         return sender(text[part.end() :].lstrip(), names, known)
@@ -172,7 +166,7 @@ _PASSIVE: Final = re.compile(
 
 def active_transfer(text: str, before_by: str) -> str:
     """Put the passive subject back into an action with a named sender."""
-    if _OTHER_ACT.search(before_by):
+    if payment_questions.OTHER_ACT.search(before_by):
         return ""  # “a rebate for services by Pike” need not be paid by Pike.
     passive = _PASSIVE.match(text)
     if not passive or re.search(r"\b(?:shall|must|may|will|if|unless)\b", passive["subject"], re.I):

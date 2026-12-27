@@ -144,3 +144,20 @@ def test_find_duties_distinguishes_actions_in_the_same_sentence(tmp_path):
         matched = row["matched_action"]
         assert matched["quote"] == text[slice(*matched["at"])] == action
         assert action in row["quote"]
+
+
+def test_time_from_a_condition_has_its_own_quote_and_cannot_satisfy_a_cutoff(tmp_path):
+    text = (
+        "1. Fees\r\nIf the notice arrives by June 21, 2027, "
+        "the Buyer shall pay the fee by 31 July 2027."
+    )
+    (tmp_path / "terms.txt").write_bytes(text.encode())
+    tools = Toolbox(Folders([tmp_path]), locale="en")
+    assert tools.find_duties("terms.txt", due_by="2027-06-21")["total"] == 0
+    (match,) = tools.find_duties("terms.txt", due_by="2027-07-31")["items"]
+    assert match["time_limits"] == ["by 31 July 2027"]
+    (item,) = match["condition_times"]
+    assert item["kind"] == "if"
+    assert item["time"]["quote"] == "by June 21, 2027"
+    for part in ("context", "time"):
+        assert item[part]["quote"] == text[slice(*item[part]["at"])]

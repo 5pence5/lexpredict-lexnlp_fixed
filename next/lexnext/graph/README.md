@@ -55,6 +55,8 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - “When must Pike pay?” prefers matches that give a deadline. If none has a deadline, the reader keeps the undated matches for review. `Query.prefer_dated` carries this choice through replay. It differs from a `within` or `due_by` limit, which a duty must meet to appear.
+- “If Orla fails to pay within 3 days, Pike may terminate within 30 days” gives Pike 30 days. The 3 days belong to the condition. Look in `match.deadlines` for the time to act and `match.condition_times` for times mentioned in conditions and exceptions. Only the former count toward a `within` or `due_by` search.
+- Each `ConditionTime` quotes a time (`quote`) and its surrounding words (`context`). Its `kind` is `if` for a condition or `unless` for an exception. When a list has lost its boundaries, `failure` flags a possible missed deadline for review. Read the source to check which failure it belongs to. A period named without a length stays unquantified.
 - For wording that might identify the recipient, `Query.recipient_fallback` preserves the second search if no direct duty was found. `"named"` checks for a link to that recipient. `"two_party"` can also infer the other party when there are exactly two and no recipient is named. Check the cited words before relying on that inference. Manual searches have neither preference by default.
 - Keep `Query.refusal` when saving a question. If a name was missing, a time limit could not be applied or the request was too vague, `find` preserves that reason and any suggestions. A manually constructed `Query()` intentionally lists everything. The refusal can contain a name or time phrase from the question. Its printed representation omits that field.
 - To see what may follow a breach alongside ordinary results, use `ask(graph, "What must the Supplier deliver?", show_remedies=True)`. The same option works with `read_question` and `Query`. It looks up remedies only after selecting the obligations and prohibitions. It preserves the duties, their order and any refusal. It can include agreement-wide provisions and suggestions with `stated=False`. Check each quote before relying on a link. A missing link tells you nothing about whether the contract contains a remedy.
@@ -83,6 +85,7 @@ You will rarely write facts by hand. With the extractor plug-ins installed, `fac
 - Save the graph separately with `graph.to_json()` and use the same contract when you call `find(graph, saved_query)`. The query does not identify the contract. Treat saved questions and answers as sensitive. Only unpickle data you trust.
 - “Can Orla pay Pike a rebate?” and “Must Orla pay a rebate to Pike?” check the item and the recipient together. A fee for processing a rebate is a different payment. A ban or a permission can answer a direct question. These questions can use an explicit recipient in the payment phrase even if the `owed_to` link is missing. A passive clause such as “Pike shall be paid a rebate” leaves the payer open.
 - “When must Orla pay Pike a rebate?” and “Who pays Pike a rebate?” use the same check for the item and recipient, limited to obligations. “When does Pike receive a rebate from Orla?” can also find an express right to receive it. A matching clause may leave the time open. Check its `deadlines` before relying on a date.
+- “When is Pike paid a rebate by Orla?” puts Orla in `Query.party` and Pike in `Query.payee`. A limit can precede or follow “by Orla”. The saved query keeps both parties, the item, the time limit and any clause reference. If “by Orla” could describe approval or other work, the search asks for a clearer payment question.
 - “What does Orla owe Pike?”, “How much must Orla pay Pike?” and “How much is Pike owed by Orla?” read Orla as `Query.party` and Pike as `Query.payee`. “Who must pay me?” takes the recipient from `asked_by`. Ask about one payer and one recipient at a time. This searches for a payment that names Pike as its recipient. It requires an `owed_to` link in the payment itself. Missing links or indirect wording can leave out a debt. With `consequences=True` it also finds duties linked to such a payment on breach. Check `Consequence.stated` before relying on that link.
 - “What happens if Orla fails to pay Pike?” sets `payee_on_duty=True` and `consequences=True`. This checks Pike against the original payment and shows all its remedies, including nonfinancial ones. In a two-party contract an explicit right for Pike on an unpaid invoice can also locate the invoice. A note flags that the payment clause does not name the payee. For “What does Orla owe Pike if they copy the plans?”, the payment can itself be the remedy. The answer checks the recipient of that payment.
 - If two parties share a name or a role, use the full name. A question like “What must Halden pay?” with both Halden One and Halden Two sets `Query.ambiguous_party`. Both `ask` and `find` then return a reason to clarify the name.
@@ -195,11 +198,14 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 | `bound`, `owed_to` | a duty to the party who must act, and to the one who benefits |
 | `if`, `unless` | a duty to its conditions and exceptions |
 | `due`, `amount` | a duty to its time limits and sums |
+| `condition_time` | a duty to a time in a condition, exception or possible failure. The first evidence span gives the surrounding words |
 | `on_breach` | a duty to what applies when it is not performed. `scope` is `duty`, `clause` or `agreement` |
 | `limits` | a cap to the duties whose cost it limits |
 | `uses`, `defines`, `names` | defined terms |
 | `refers_to`, `overrides` | clauses to each other |
 | `amends`, `makes`, `changes` | an amendment to its contract and clauses |
+
+Graphs saved before `condition_time` still load. Rebuild from the source to populate these links. Older readers with a fixed set of link names can reject graphs containing the new link.
 
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 

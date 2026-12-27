@@ -26,6 +26,7 @@ from .model import ContractGraph, Edge, Node, Span
 from .pick import FactPicker, PickedFact, choose_facts
 from .query import (
     Answer,
+    ConditionTime,
     Consequence,
     Match,
     Query,
@@ -48,6 +49,7 @@ __all__ = [
     "BuildOptions",
     "Candidate",
     "Clause",
+    "ConditionTime",
     "Confirm",
     "Consequence",
     "Consolidated",

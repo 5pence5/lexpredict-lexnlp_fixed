@@ -12,6 +12,7 @@ from typing import Final
 
 from .agencies import AGENCY
 from .facts import Clause, Facts, Norm, Party, Range, Term
+from .words import FAILURE
 
 # "Customer Data" and "Supplier Personnel" are not the Customer or the Supplier.
 _COMPOUND: Final = re.compile(
@@ -207,6 +208,34 @@ _GENERIC_OWNER: Final = re.compile(
     re.I,
 )
 _JOINED_OWNER: Final = re.compile(r"(?:['\u2019]s?)?\s+(and|or)\s+(?:the\s+)?$", re.I)
+_DELEGATE: Final = (
+    r"(?:(?:independent|outside|authori[sz]ed)\s+)?"
+    r"(?:(?:sub-?)?contractors?|employees?|representatives?|agents?|consultants?|staff|"
+    r"officers?|affiliates?)\b"
+)
+_FOR_ROLE: Final = rf"{_DELEGATE}\s+(?:of|for)\s+(?:(?:an?|the|any)\s+)?"
+_ACTS_FOR: Final = re.compile(rf"\b{_FOR_ROLE}$", re.I)
+_ROLE_AGENT: Final = re.compile(rf"(?:['\u2019]s)?\s+{_DELEGATE}", re.I)
+_ROLE_LEAD: Final = re.compile(
+    r"(?:^|[.;:,()\n]|\b(?:if|when|unless|where|that|upon|(?:event|case)\s+of|should|because))\s*"
+    r"(?:(?:the|an?|any|each|such)\s+)?$",
+    re.I,
+)
+_ROLE_ACT: Final = re.compile(
+    r"(?:['\u2019]s)?\s+(?:(?:has|had|shall|will|commit(?:s|ted)?|an?|any|"
+    r"material(?:ly)?|repeated(?:ly)?|serious|knowingly|intentionally|wilfully|own)\s+){0,4}",
+    re.I,
+)
+_ROLE_BY: Final = re.compile(
+    r"\s+(?:(?:of|under)\s+(?:(?:this|the|its|any)\s+)?"
+    r"(?:agreement|contract|obligations?|(?:section|clause|article|paragraph)\s+"
+    r"[\w.()\-]{1,20})\s+)?by\s+(?:(?:the|an?|any|each)\s+)?"
+    rf"(?P<delegate>{_FOR_ROLE})?",
+    re.I,
+)
+_AFTER_ROLE: Final = re.compile(
+    r"\s*(?:$|[.,;:)]|\b(?:of|under|in|against|shall|must|may|will|to|that)\b)", re.I
+)
 _ARTICLE: Final = re.compile(r"the(?:\s+|$)", re.I)
 _ALTERNATIVE: Final = re.compile(r"[,/&]|\b(?:and|or)\b", re.I)
 _OPEN: Final = re.compile(
@@ -1094,6 +1123,41 @@ class Parties:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
         return [(s, e, p) for s, e, owners in self._inside(start, end) for p in owners]
 
+    def _failure_role(self, trigger: Range, at: int) -> tuple[Range, Who] | None:
+        """Read a defined role acting in a default, even if every signer can fill it."""
+        if not self._role:
+            return None
+        text = self._text
+        cue = FAILURE.search(text, at, min(trigger[1], at + 120))
+        if not cue:
+            return None
+        for role in self._role.finditer(text, max(0, cue.start() - 140), cue.end() + 150):
+            if role.end() <= cue.start():
+                lead = text[max(0, role.start() - 64) : role.start()]
+                agent = _ROLE_AGENT.match(text, role.end(), cue.start())
+                if not _ROLE_ACT.fullmatch(text, agent.end() if agent else role.end(), cue.start()):
+                    continue
+                if agent or _ACTS_FOR.search(lead):
+                    return trigger, UNKNOWN
+                if not _ROLE_LEAD.search(lead):
+                    continue
+            elif role.start() >= cue.end():
+                # A recipient of a notice of breach is not necessarily the
+                # party identified in "a breach of section 4 by the Supplier".
+                by = _ROLE_BY.fullmatch(text, cue.end(), role.start())
+                if not by:
+                    continue
+                if by["delegate"] or _ROLE_AGENT.match(text, role.end()):
+                    return trigger, UNKNOWN
+                if not _AFTER_ROLE.match(text, role.end()):
+                    continue
+            else:
+                continue
+            who = self.subject(role.span())
+            if who.role:
+                return (min(trigger[0], role.start()), max(trigger[1], role.end())), who
+        return None
+
     def failure_owner(self, trigger: Range, *, at: int | None = None) -> tuple[Range, Who] | None:
         """Read "Pike's breach", including a possessive outside a tagged trigger.
 
@@ -1101,6 +1165,8 @@ class Parties:
         "Pike's agent's breach" the agent is the one in breach.
         """
         at = trigger[0] if at is None else at
+        if self._role and (role := self._failure_role(trigger, at)):
+            return role
         if not _NOMINAL_FAULT.match(self._text, at):
             return None
         mark = _POSSESSIVE.search(self._text, max(0, at - 80), at)

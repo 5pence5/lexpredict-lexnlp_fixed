@@ -39,7 +39,8 @@ EDGE_KINDS = frozenset(
         "owed_to",  # duty -> party who benefits
         "if",  # duty -> condition that switches it on
         "unless",  # duty -> condition that switches it off
-        "due",  # duty -> deadline
+        "due",  # duty -> deadline for the requested action
+        "condition_time",  # duty -> time inside a condition or exception
         "amount",  # duty -> amount it states
         "on_breach",  # duty -> duty that applies when the first is not performed
         "limits",  # amount (a cap) -> duty whose cost it limits

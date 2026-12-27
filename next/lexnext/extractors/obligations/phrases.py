@@ -19,7 +19,8 @@ from .times import (
 )
 from .tokens import Token, ends_citation
 
-WHOLE = frozenset(("without consent", "without approval"))
+EVENTS = frozenset(("in such event", "in this event", "in such case", "in such cases"))
+WHOLE = frozenset(("without consent", "without approval")) | EVENTS
 """Cues that say enough with nothing after them."""
 
 type PhraseKind = Literal["condition", "exception", "timing", "override"]
@@ -367,8 +368,18 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
         return "for a time", "timing", i + 1
     if low == "at" and any(
         t.low in ("request", "discretion")
-        and toks[q - 1].low.endswith(("'s", "s'", "written", "its", "reasonable"))
-        for q, t in enumerate(toks[i + 1 : min(b, i + 6)], i + 1)
+        and (
+            toks[q - 1].low.endswith(("'s", "s'", "written", "its", "reasonable"))
+            or (
+                t.low == "discretion"
+                and i > 0
+                and (toks[i - 1].label or ("\n" in toks[i - 1].gap and toks[i - 1].low.isdecimal()))
+                and q >= i + 3
+                and toks[q - 1].low in ("sole", "absolute")
+                and toks[q - 2].low.endswith(("'s", "s'", "its"))
+            )
+        )
+        for q, t in enumerate(toks[i + 1 : min(b, i + 8)], i + 1)
     ):
         return "at a request", "condition", i + 1
     if toks[i].low == "without" and any(
