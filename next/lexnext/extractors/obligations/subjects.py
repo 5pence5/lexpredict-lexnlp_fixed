@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from . import custody, quality
+from . import custody, quality, referrals
 from . import lexicon as lx
 from .base import TextReader
 from .people import _COMPANY, is_adverb
@@ -130,6 +130,14 @@ class SubjectReader(TextReader):
             lo = first  # Keep "ORLA 1.1 Ltd" together when it names the company.
         if t.rule == "defect-warranty" and (end := self._warrantor_end(lo, t.a)):
             return Subject(lo, end, lo, True)
+        if (
+            t.passive
+            and t.modal in ("shall", "must", "will", "may")
+            and self._low(t.verb) == "referred"
+            and (issue := referrals.issue(self.toks, lo, t.a))
+        ):
+            t.rule = "modal-referral"
+            return issue
         if (
             not t.inverted
             and t.a - lo > 2
