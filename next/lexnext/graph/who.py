@@ -99,6 +99,8 @@ class Who:
     """A role that passes between the parties, such as "receiving party"."""
     alternatives: bool = False
     """The two sides can trade places, as in "neither Alder nor Birch may bind the other"."""
+    evidence: Range | None = None
+    """A holder stated outside the extracted bearer, as in 'it is the duty of Orla'."""
 
     @property
     def generic(self) -> bool:
@@ -117,6 +119,19 @@ _POSSESSIVE: Final = re.compile(
     r"(?:['\u2019]s|(?<=s)['\u2019])\s+"
     r"(?:(?:material|substantial|repeated|serious|continued|persistent|wilful|willful|uncured|own)\s+){0,2}$",
     re.I,
+)
+_HOLDER: Final = r"[\w][\w\s.,&'\u2019-]{0,99}?"
+_GENITIVE: Final = r"(?:['\u2019]s|(?<=s)['\u2019])"
+_DUTY: Final = r"(?:(?:sole|primary|exclusive)\s+)?(?:duty|responsibility|obligation)"
+_IS: Final = r"(?:is|remains|(?:shall|will)\s+(?:be|remain))"
+_DUTY_OF: Final = re.compile(
+    rf"\bit\s+{_IS}\s+(?:(?P<owner>{_HOLDER}){_GENITIVE}\s+{_DUTY}"
+    rf"|(?:the\s+)?{_DUTY}\s+of\s+(?P<holder>{_HOLDER}))\s+to\s+"
+    r"(?:[a-z]{2,30},?\s+and\s+(?:from\s+time\s+to\s+time\s+)?(?:to\s+)?)?\Z",
+    re.I,
+)
+_DUTY_SUBJECT: Final = re.compile(
+    rf"(?P<owner>{_HOLDER}){_GENITIVE}\s+(?:{_DUTY}|role)\s+{_IS}\s+to\s+", re.I
 )
 _GENERIC_OWNER: Final = re.compile(
     r"\b(?:(?:either|any|each|all|both|breaching|defaulting|the\s+other|a|one|such)\s+"
@@ -1066,6 +1081,25 @@ class Parties:
             return Who(who.parties, who.rule if who.generic else "done_by", 0.85, who.role)
         return UNKNOWN
 
+    def _responsible(self, norm: Norm) -> Who:
+        """Read an explicit assignment of responsibility immediately before the action."""
+        if norm.kind != "obligation" or not norm.action:
+            return UNKNOWN
+        start = (norm.bearer or norm.range)[0]
+        end = norm.action[0]
+        # The extracted words can start at "is" or just at the possessive.
+        match = _DUTY_OF.search(self._text, max(0, start - 24, end - 220), end)
+        if not match and norm.bearer:
+            match = _DUTY_SUBJECT.fullmatch(self._text, start, end)
+        if not match:
+            return UNKNOWN
+        group = "owner" if match["owner"] else "holder"
+        name = match[group]
+        # Require the whole name. The Supplier's manager is a different person.
+        if _bare(name).casefold() in _GENERIC or not (party := self.lookup(name)):
+            return _AMBIGUOUS  # The introductory "it" cannot refer to the previous actor.
+        return Who((party,), "responsibility", 0.9, evidence=match.span(group))
+
     def bearer(self, norm: Norm, before: Sequence[Range | Who]) -> Who:
         """Prefer the doer of a forbidden act over the person protected from it."""
         if norm.kind == "prohibition" and norm.bearer:
@@ -1074,6 +1108,10 @@ class Parties:
             if protected and (not norm.action or norm.action[0] <= protected.start("act")):
                 return self.doer(tail)
         who = self.resolve(norm.bearer, before)
+        if who.rule in ("unknown", "pronoun"):
+            assigned = self._responsible(norm)
+            if assigned is not UNKNOWN:
+                return assigned
         return who if who.parties else self.doer(norm.action or norm.range)
 
     def _antecedent(self, before: Sequence[Range | Who]) -> Who:
@@ -1083,7 +1121,9 @@ class Parties:
                 return _AMBIGUOUS
             if who.parties:
                 rule = who.rule if who.generic else "pronoun"
-                return replace(who, rule=rule, confidence=round(who.confidence * 0.85, 3))
+                return replace(
+                    who, rule=rule, confidence=round(who.confidence * 0.85, 3), evidence=None
+                )
         return UNKNOWN
 
     def _whole_side(self, place: Range | Who, who: Who) -> bool:
