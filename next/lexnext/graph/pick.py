@@ -45,6 +45,7 @@ from .query import (
     ALL_KINDS,
     Query,
     _actor,
+    _category_request,
     _command_and_condition,
     _eligible,
     _mentioned,
@@ -268,9 +269,14 @@ class FactPicker:
         ask = _Question.read(question, self._names, self._terms, self._cap_names)
         if not self._sentences or ask.duty.ambiguous_party:
             return ()
-        if not ask.terms and self._missing_name(question):
+        category = _category_request(question)
+        if not category and not ask.terms and self._missing_name(question):
             return ()
-        linked = self._linked(question, ask) if self._names and not ask.terms else None
+        linked: list[tuple[float, int, str]] | None
+        if category:
+            linked = self._passages({m.duty for m in ask_graph(self._timeline, question).matches})
+        else:
+            linked = self._linked(question, ask) if self._names and not ask.terms else None
         if linked is not None:
             ranked = linked
         else:
@@ -431,7 +437,10 @@ class FactPicker:
             or query.consequences
         ):
             return None
-        wanted = {m.duty for m in ask_graph(graph, question).matches}
+        return self._passages({m.duty for m in ask_graph(graph, question).matches})
+
+    def _passages(self, wanted: set[str]) -> list[tuple[float, int, str]]:
+        """Find the sentence that states each selected action, in source order."""
         found = []
         for i, sentence in enumerate(self._sentences):
             if not wanted:

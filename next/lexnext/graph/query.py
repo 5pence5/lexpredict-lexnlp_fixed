@@ -1908,6 +1908,61 @@ _LISTS: Final = (
     (re.compile(r"\bprohibitions?\b", re.I), _MUST_NOT),
     (re.compile(r"\bexemptions?\b", re.I), _NEED_NOT),
 )
+_CATEGORY: Final = {
+    "obligations": _MUST,
+    "duties": _MUST,
+    "prohibitions": _MUST_NOT,
+    "bans": _MUST_NOT,
+    "permissions": _MAY,
+    "rights": _MAY,
+    "exemptions": _NEED_NOT,
+}
+_LABEL: Final = "(?:" + "|".join(_CATEGORY) + ")"
+_CATEGORY_LIST: Final = re.compile(
+    rf"(?:(?:(?:list|show|give)(?: me| us)?|what are)(?: all)?(?: the)? "
+    rf"(?P<items>{_LABEL}(?:(?:, |,? and ){_LABEL})*)"
+    rf"|(?:what|which) (?P<single>{_LABEL}) (?:are there|apply))"
+)
+_ACTIVITY: Final = re.compile(
+    r"(?:what is|(?:what|which) (?:activities|actions|practices) are) "
+    r"(?P<status>(?:not )?(?:allowed|permitted)|banned|prohibited|forbidden)"
+)
+_CONTRACT_ACT: Final = re.compile(
+    r"what does (?:this|the) (?:contract|agreement) (allow|permit|prohibit|forbid|ban)"
+)
+_AGREEMENT: Final = re.compile(
+    r"^(?:under|in) (?:this|the) (?:contract|agreement),? "
+    r"| (?:in|under|by|of) (?:this|the) (?:contract|agreement)$"
+)
+
+
+def _category_request(question: str) -> Query | None:
+    """Recognise an explicit request for rules by kind without an actor or a topic.
+
+    Check the entire request before removing any party names or dates. Neither
+    “what must I do?” nor “what is prohibited on Friday?” asks for every ban.
+    """
+    if not _LIST.match(question) and not question.lstrip().lower().startswith(("under ", "in ")):
+        return None
+    clause, text = read_clause(question)
+    text = " ".join(text.lower().split()).strip(" .!?")
+    text = _AGREEMENT.sub("", text)
+    if clause:
+        text = re.sub(r"^(?:in|under) *,? *| (?:in|under)$", "", text)
+    if match := _CATEGORY_LIST.fullmatch(text):
+        items = match["items"] or match["single"]
+        kinds = frozenset[str]().union(*(_CATEGORY[name] for name in re.findall(_LABEL, items)))
+    elif match := _ACTIVITY.fullmatch(text):
+        kinds = _MAY if match["status"] in ("allowed", "permitted") else _MUST_NOT
+    elif match := _CONTRACT_ACT.fullmatch(text):
+        kinds = _MAY if match[1] in ("allow", "permit") else _MUST_NOT
+    elif text in ("what must not be done", "what must never be done"):
+        kinds = _MUST_NOT
+    else:
+        return None
+    return Query(kinds=kinds, clause=clause)
+
+
 _EXEMPT: Final = re.compile(r"\bexempt(?:ed)?\s+from(?:\s+doing\b)?", re.I)
 _ACTIONS: Final = re.compile(
     r"^(\W*(?:what|which))\s+actions?(?=\s+(?:is|are)\s+(?:permitted|allowed|forbidden|prohibited)\b)",
@@ -1976,6 +2031,8 @@ def _answer_question(
     """Keep the same name and time checks when replaying a conditional question."""
     if query.calendar_problem or query.event_problem:
         return _search(graph, query, None)
+    if not query.topic and not query.party and _category_request(question) == query:
+        return _search(graph, query, confirm)
     stranger = _stranger(graph, read_clause(question)[1], names)
     if stranger:
         reason = f'"{stranger}" was not found in this contract. It may use another name.'
@@ -2341,6 +2398,8 @@ def _interpret(
 ) -> tuple[Query, str]:
     """Remove the cutoff before interpreting a month name as a party or a topic."""
     plain = " ".join(question.split())
+    if requested := _category_request(plain):
+        return requested, plain
     command, condition = _command_and_condition(plain, names)
     asked = _question_part(command)
     cutoff, remaining, problem = read_cutoff(asked)
