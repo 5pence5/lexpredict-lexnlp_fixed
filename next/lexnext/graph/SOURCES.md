@@ -84,6 +84,8 @@ The expressions in `who.py` for joint declarations, paired role definitions, rol
 
 The patterns for labelled fees, defined percentages and limits in `price_lists.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented examples and the development split of the linked contract dataset.
 
+The checks in `who.py` for office holders named by employer and title were written here on 2026-12-27 under the MIT licence. We checked them with invented examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for text licences and CC BY 4.0 labels.
+
 The expressions in `who.py` for possessives and explicit assignments of responsibility were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The direct address and reader identification checks in `who.py` were written for this project on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
