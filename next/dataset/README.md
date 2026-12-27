@@ -21,10 +21,12 @@ python -m next.dataset check                      # every quote and link is soun
 python -m next.dataset check --split dev          # only the development contracts
 python -m next.dataset finish --split dev --dry-run  # preview the rebuild without writing
 python -m next.dataset review uk-c2c-extension-notice page.html   # check labels by hand
-python -m next.dataset scoreboard set.jsonl       # flat spans, in the scoreboard's format
+python -m next.dataset scoreboard dev.jsonl --split dev  # flat spans for development
 ```
 
 Run these from the repository root with Python 3.12 or later. Nothing needs installing.
+
+Omit `--split` from `scoreboard` to export both splits. It checks each selected label file against its text and writes one UTF-8 JSON object per line. If a check or a write fails, the previous export stays in place. Write amounts as plain numbers. Use a quoted decimal string to preserve all digits of a precise amount.
 
 - `texts/<id>.txt` is the contract. `labels/<id>.json` is its labels. `GUIDE.md` defines every field.
 - Positions count Unicode code points from 0, end excluded. Every span carries its exact words.

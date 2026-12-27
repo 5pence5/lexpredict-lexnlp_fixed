@@ -19,6 +19,8 @@ from .spans import QuoteError, Quotes
 
 FORMAT = "1.0"
 
+# Decimal() alone accepts NaN, infinity, underscores and exponents.
+PLAIN_AMOUNT = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)")
 NORMS = {"obligation", "prohibition", "right", "exemption"}
 UNITS = {"hour", "day", "business_day", "week", "month", "quarter", "year"}
 CHOICES: dict[tuple[str, str], set[str]] = {
@@ -155,8 +157,7 @@ def _value_problem(layer: str, record: dict[str, Any]) -> str | None:
         if currency is not None and (not isinstance(currency, str) or not re.fullmatch("[A-Z]{3}", currency)):
             return f"currency {currency!r} is not a three-letter code"
         if value is not None:
-            # Decimal() alone accepts NaN, infinity, underscores and exponents.
-            if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", str(value)):
+            if not PLAIN_AMOUNT.fullmatch(str(value)):
                 return f"amount value {value!r} is not a plain number"
             if record["kind"] == "fixed" and not currency:
                 return "a fixed amount with a value needs a currency"

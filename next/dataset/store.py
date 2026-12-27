@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any, Never
@@ -163,11 +164,16 @@ def save(data: dict[str, Any]) -> None:
 def replace_label(path: Path, content: bytes) -> None:
     """Replace a single checked label file without exposing a partial write."""
     LABELS.mkdir(exist_ok=True)
-    _replace(path, content)
+    _replace(path, (content,))
 
 
 def write_page(path: Path, html: str, *, questions: Path | None = None) -> None:
     """Keep the previous review page available until the new one is complete."""
+    write_export(path, (html,), questions=questions)
+
+
+def write_export(path: Path, chunks: Iterable[str], *, questions: Path | None = None) -> None:
+    """Stream generated text to a temporary file without overwriting dataset inputs."""
     target = path.resolve()
     inputs = (review.TEMPLATE, quick.TEMPLATE, HERE / "resume.js", HERE / "sources.toml", HERE / "quick.txt")
     if (
@@ -176,12 +182,12 @@ def write_page(path: Path, html: str, *, questions: Path | None = None) -> None:
         or (target.parent in (TEXTS, LABELS, DRAFTS, REVIEWS) and target.suffix.lower() in {".txt", ".json"})
     ):
         raise ValueError(f"{path} is a dataset input. Choose a different output file.")
-    _replace(path, html.encode("utf-8"))
+    _replace(path, (chunk.encode("utf-8") for chunk in chunks))
 
 
-def _replace(path: Path, content: bytes) -> None:
+def _replace(path: Path, chunks: Iterable[bytes]) -> None:
     with NamedTemporaryFile(dir=path.parent, delete_on_close=False) as draft:
-        draft.write(content)
+        draft.writelines(chunks)
         draft.close()
         Path(draft.name).replace(path)
 

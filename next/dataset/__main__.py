@@ -7,6 +7,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 
 from . import compare, export, quick, records, review, spans, store, texts
@@ -332,15 +333,24 @@ def quick_page(args: argparse.Namespace) -> int:
 
 
 def scoreboard(args: argparse.Namespace) -> int:
-    with args.out.open("w") as file:
-        for name in store.names():
-            file.write(
-                json.dumps(
-                    export.flat(store.labels(name), store.text(name)),
-                    ensure_ascii=False,
-                )
-                + "\n"
-            )
+    selected = _selected(texts.sources(), args)
+    if not selected:
+        raise ValueError("No contracts selected for export.")
+
+    def rows() -> Iterator[str]:
+        for name, source in selected.items():
+            data, text = _contract(name)
+            if data.get("split") != source["split"]:
+                raise ValueError(f"{name}.json: split does not match sources.toml")
+            for field in ("language", "group", "jurisdiction", "type", "page", "licence"):
+                value = data.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"{name}.json: export needs a nonempty {field}")
+            if any("mentions" not in party for party in data["parties"]):
+                raise ValueError(f"{name}.json: export needs mentions for every party")
+            yield json.dumps(export.flat(data, text), ensure_ascii=False) + "\n"
+
+    store.write_export(args.out, rows())
     return 0
 
 
@@ -419,7 +429,9 @@ def main() -> int:
     command.add_argument("--context", action="store_true", help="embed the full text of contracts shown on cards")
     command.add_argument("--doubtful", type=int, default=20, help="size of the default priority sample")
     command.add_argument("--random", type=int, help="extra random labels (default 20, or 0 with --disputed)")
-    add("scoreboard", scoreboard, "write the set in the scoreboard's format").add_argument("out", type=Path)
+    command = add("scoreboard", scoreboard, "write the set in the scoreboard's format")
+    command.add_argument("out", type=Path)
+    command.add_argument("--split", choices=("dev", "test"), help="only export contracts in this split")
     add("cuad", cuad, "compare with CUAD's own labels").add_argument(
         "--cache", type=Path, default=Path("/tmp/contract-sources")
     )
