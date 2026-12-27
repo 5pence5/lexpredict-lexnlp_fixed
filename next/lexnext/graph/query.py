@@ -1786,7 +1786,15 @@ def _clause_label(graph: ContractGraph, node_id: str) -> str | None:
 
 
 _PRICE_GROUPS: Final = frozenset(
-    {"price_table", "rate_list", "fee_list", "instalments", "defined_limits", "single_price"}
+    {
+        "price_table",
+        "rate_list",
+        "fee_list",
+        "instalments",
+        "defined_limits",
+        "single_price",
+        "named_price",
+    }
 )
 
 
@@ -1803,6 +1811,8 @@ def _quotes(graph: ContractGraph, edges: list[Edge]) -> tuple[Quote, ...]:
                 continue
             tables.add(span)
         label = _clause_label(graph, edge.target) or _clause_label(graph, edge.source)
+        if edge.rule == "named_price" and edge.attrs.get("via") in graph:
+            label = citation(graph, graph.node(edge.attrs["via"]))
         out.append(_quote(graph, span, label))
     return tuple(out)
 
@@ -1898,6 +1908,7 @@ def _match(
     due = graph.out(duty.id, "due")
     amounts = graph.out(duty.id, "amount")
     review = duty.attrs.get("price_review")
+    price_section = duty.attrs.get("price_section")
     cautions = [_time_caution(graph, duty, edge) for edge in due]
     context: tuple[Quote, ...] = ()
     if bound and (role := bound[0].attrs.get("role")):
@@ -1940,7 +1951,15 @@ def _match(
         condition_times=_condition_times(graph, duty),
         related=context,
         amounts=_quotes(graph, amounts),
-        price_review=_quote(graph, Span(duty.spans[0].doc, *review), label) if review else None,
+        price_review=_quote(
+            graph,
+            Span(duty.spans[0].doc, *review),
+            citation(graph, graph.node(price_section))
+            if price_section and price_section in graph
+            else label,
+        )
+        if review
+        else None,
         matched_instalments=tuple(_quote(graph, row, label) for row in rows),
         conditions=_quotes(graph, graph.out(duty.id, "if")),
         exceptions=_quotes(graph, graph.out(duty.id, "unless")),

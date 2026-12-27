@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Find the pricing table an action expressly incorporates.
+"""Find the price table or named fee section an action expressly incorporates.
 
 A reference to a whole schedule says very little by itself. Require a payment
 action, words tying its price to that schedule, and a matching table heading.
@@ -9,6 +9,7 @@ Keep the table intact. An entry may be a threshold, a share or a total.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Final
 
@@ -173,3 +174,125 @@ def read_table(text: str, clause: Clause, amounts: Within[Amount]) -> PriceTable
     if rows < 2 and (len(entries) < 4 or not _COLUMNS.search(heading)):
         return None
     return PriceTable(subject, (start, last), tuple(entries))
+
+
+@dataclass(frozen=True, slots=True)
+class NamedPrice:
+    """A specifically named section of a schedule. Without a figure, quote it for review."""
+
+    section: Clause
+    figure: Amount | None
+
+
+_NAME: Final = re.compile(
+    r"(?:[\w-]+\s+){1,4}(?:fees?|charges?|royalt(?:y|ies)|rents?|premiums?|"
+    r"contributions?|commissions?|deposits?|instal{1,2}ments?)",
+    re.I,
+)
+# Recognise a simple payee and an optional article. "Pay half of the"
+# and "pay an amount equal to the" change what is actually payable.
+_REMIT: Final = re.compile(
+    r"(?:pay|remit)(?: to (?:the )?[\w-]+)?(?: (?:the [\w-]+ )?(?:the|a|an))?"
+)
+_NUMBER: Final = re.compile(r"^\s*(?:\d{1,3}(?:\.\d{1,3})*[.)]?|\([a-z]\))\s+", re.I)
+_ANNIVERSARY: Final = (
+    r"anniversary(?:\s+of\s+(?:the\s+)?(?:effective\s+date|start\s+date|commencement|"
+    r"signing|execution|delivery))?"
+)
+_STATES: Final = re.compile(
+    r"\s*(?:(?:pursuant\s+to|under)\s+(?:this|the)\s+(?:contract|agreement)\s+)?"
+    r"(?:(?:is|are|equals?|shall\s+be|will\s+be)\s*)?[:=]?\s*"
+    rf"(?:(?:on\s+)?(?:(?:the\s+)?(?:1st|first)\s+{_ANNIVERSARY}\s+and\s+)?"
+    rf"each\s+(?:(?:subsequent|following)\s+)?{_ANNIVERSARY}(?:\s+during\s+the\s+term)?\s*:)?",
+    re.I,
+)
+_CITES: Final = re.compile(
+    r"\s+(?:(?:due|payable)\s+)?(?:under|pursuant\s+to|in)\s+"
+    r"(?:clause|section|paragraph|article)\s+\d",
+    re.I,
+)
+_UNCERTAIN: Final = re.compile(
+    r"\b(?:if|unless|except|or|plus|instead|including|additional|provided|less|"
+    r"subject\s+to|not|no|up\s+to|at\s+least|cap(?:ped)?|threshold|above|below|"
+    r"waived|discounted|reduced|refundable|nonbinding|maximum|deduct(?:ed|ible)?|"
+    r"multiplied|divided|adjust(?:able|ment|ed)|exclusive|excluding|approximately)\b",
+    re.I,
+)
+
+
+def _normal(text: str) -> str:
+    return " ".join(text.casefold().split()).replace("licence", "license")
+
+
+def _matches(section: Clause, payment: str) -> bool:
+    """Require the whole charge name, including qualifiers such as 'annual'."""
+    heading = _normal(section.heading).strip(" .:-")
+    if not _NAME.fullmatch(heading) or not payment.endswith(" " + heading):
+        return False
+    lead = payment[: -len(heading)].strip()
+    return _REMIT.fullmatch(lead) is not None
+
+
+def named_price(
+    text: str,
+    norm: Norm,
+    ref: Reference,
+    schedule: Clause,
+    children: Iterable[Clause],
+    amounts: Within[Amount],
+) -> NamedPrice | None:
+    """Read one charge explicitly incorporated from a uniquely titled schedule section."""
+    if not norm.action or _SAMPLE.search(schedule.heading):
+        return None
+    lead = text[norm.action[0] : ref.start]
+    point = _POINTS.search(lead)
+    if not point:
+        return None
+    payment, _, detail = _normal(lead[: point.start()]).partition(",")
+    sections = (schedule, *children)
+    first_child = min((c.start for c in sections[1:]), default=schedule.end)
+    if _SAMPLE.search(text, schedule.start, min(first_child, schedule.start + _MAX_HEADER)):
+        return None
+    options = [c for c in sections if _matches(c, payment.strip())]
+    if len(options) != 1:
+        return None
+    section = options[0]
+    if not schedule.start <= section.start < section.end <= schedule.end:
+        return None
+    if section.end - section.start > 1800 or _SAMPLE.search(text, *section.range):
+        return None
+    cells = amounts.overlapping(*section.range)
+    if not cells or any(a < section.start or b > section.end for a, b, _ in cells):
+        return None
+    start, _, first = cells[0]
+    heading = _normal(section.heading).strip(" .:-")
+    head = _normal(text[section.start : start])
+    pos = head.find(heading)
+    if pos < 0 or pos > 48:
+        return None
+    # "1. SERVICE FEE 1.1 The service fee is $40". A nearby figure in a
+    # sentence about expenses or a different charge is insufficient.
+    body = _NUMBER.sub("", head[pos + len(heading) :].lstrip(" .:-"))
+    body = body.removeprefix("the ")
+    if body.startswith(heading) and not body[len(heading) : len(heading) + 1].isalnum():
+        body = body[len(heading) :]
+    elif body:
+        return None
+    if not _STATES.fullmatch(body):
+        return NamedPrice(section, None) if _CITES.match(body) else None
+    if (
+        len(cells) != 1
+        or detail.strip(", ")
+        or _UNCERTAIN.search(text, *section.range)
+        or _UNCERTAIN.search(text, ref.end, norm.end)
+        or not re.fullmatch(r"\d+(?:\.\d+)?", first.value or "")
+        or first.cap is not None
+        or not first.currency
+        or first.caution
+        or not (
+            first.kind in {"fixed", "rate"}
+            or (first.kind == "floor" and heading.startswith("minimum "))
+        )
+    ):
+        return NamedPrice(section, None)
+    return NamedPrice(section, first)
