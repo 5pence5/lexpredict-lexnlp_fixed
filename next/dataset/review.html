@@ -77,7 +77,7 @@ const chars = Array.from(text);                       // offsets count code poin
 const main = { definitions: "term", norms: "action" };
 const byId = {}; const where = {};
 for (const layer in layers) for (const r of labels[layer]) { byId[r.id] = r; where[r.id] = layer; }
-const key = "contract-review:" + labels.id + ":" + labels.sha256;
+const legacyKey = "contract-review:" + labels.id + ":" + labels.sha256;
 const revision = /*REVISION*/null;
 /*RESUME*/
 const empty = () => ({ revision, answers: {}, missed: [], through: false, name: "" });
@@ -100,7 +100,7 @@ function missedItem(item) {
       typeof note !== "string" || chars.slice(start, end).join("") !== quote || !quote.trim()) return;
   return { start, end, quote, note };
 }
-const progress = browserReview(key);
+const progress = browserReview(legacyKey + ":" + revision, legacyKey);
 const saved = progress.saved;
 if (saved) {
   let skipped = !Array.isArray(saved.missed) || !saved.answers ||
@@ -247,7 +247,7 @@ $("todo").onchange = () => {
   draw();
 };
 $("reset").onclick = () => {
-  if (!confirm("Clear the answers saved in this browser for this contract? Export them first if you need a copy.")) return;
+  if (!confirm("Clear this edition’s answers in this browser? Export them first if you need a copy.")) return;
   state = empty(); current = null; $("name").value = ""; $("todo").checked = false;
   $("resume").hidden = $("load-error").hidden = true; keep(); paint(null); draw();
 };
