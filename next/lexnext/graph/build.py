@@ -1316,6 +1316,52 @@ class _Builder:
                 )
         return True
 
+    def link_repayment(self, remedy: _Duty) -> bool:
+        """Match a loan by its definition and an express promise by the same borrower."""
+        norm = remedy.norm
+        if (
+            norm.kind != "obligation"
+            or not norm.action
+            or not PAYS.search(self.says(norm.action))
+            or not norm.bearer
+            or norm.exceptions
+            or len(norm.conditions) != 1
+            or not remedy.who.parties
+            or remedy.who.rule not in {"named", "collective"}
+            or remedy.who.alternatives
+            or not (event := late_payments.REPAYMENT.fullmatch(self.text, *norm.conditions[0]))
+            or self.says(norm.bearer).casefold() != event["actor"].casefold()
+        ):
+            return False
+        loans = [
+            t
+            for a, b, t in self.uses.overlapping(*event.span("debt"))
+            if isinstance(t, Term)
+            and (a, b) == event.span("debt")
+            and t.term.casefold() == event["debt"].casefold()
+        ]
+        if len(loans) != 1:
+            return False
+        debt = loans[0]
+        matches = [
+            d
+            for d in self.duties
+            if debt.end <= d.norm.start
+            and d.norm.end <= event.start()
+            and d.who.parties == remedy.who.parties
+            and not d.who.alternatives
+            and d.norm.bearer
+            and self.says(d.norm.bearer).casefold() == event["actor"].casefold()
+            and late_payments.promises_repayment(self.text, d.norm, debt)
+        ]
+        if len(matches) != 1:
+            return False
+        self.breach(
+            matches[0], remedy, "duty", "defined_repayment", event.span(), 0.9,
+            debt.range, matches[0].norm.range,
+        )  # fmt: skip
+        return True
+
     def link_service_level(self, remedy: _Duty) -> bool:
         """Require one performance promise by the actor who failed to meet that very measure."""
         missed = service_levels.missed(self.text, remedy.norm)
@@ -1743,7 +1789,7 @@ class _Builder:
                 or self.link_service_charge(duty)
             ):
                 continue
-            if self.f.terms and self.link_service_level(duty):
+            if self.f.terms and (self.link_service_level(duty) or self.link_repayment(duty)):
                 continue
             if self.link_credit(duty) or self.link_unmet(duty):
                 continue

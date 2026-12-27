@@ -8,7 +8,7 @@ from typing import Final
 
 from . import payment_events, remittances
 from .breach_refs import makes_payment
-from .facts import Facts, Norm, Range
+from .facts import Facts, Norm, Range, Term
 from .who import Parties
 from .words import FAILURE, PAYMENT_MADE, PAYS, UNPAID
 
@@ -189,6 +189,52 @@ _DEFAULT: Final = re.compile(
     r"|non[- ]?payment)\b",
     re.I,
 )
+
+_TERMS: Final = r"(?:according\s+to|in\s+accordance\s+with)\s+(?:its|their)\s+terms"
+REPAYMENT: Final = re.compile(
+    r"(?:if|when|in\s+the\s+event\s+that)\s+(?P<actor>[\w-]+(?:\s+[\w-]+){0,4}?)\s+"
+    r"(?:fails?\s+to|(?:do|does)\s+not)\s+repay\s+the\s+"
+    rf"(?P<debt>(?:[\w-]+\s+){{1,4}}loans?)\s+{_TERMS}",
+    re.I,
+)
+_COMMAND: Final = re.compile(r"\b(?:shall|will|must|agrees?\s+to)\s+$", re.I)
+_REPAY: Final = re.compile(r"repay\s+the\s+", re.I)
+_AS_AGREED: Final = re.compile(rf"\s+{_TERMS}\.?", re.I)
+_CONTINUED: Final = re.compile(r",?\s+and\s+(?:shall|must|will)\s+", re.I)
+_ANOTHER: Final = re.compile(r"\bloans?\s*(?:[,;]|(?:[\w-]+\s+){0,2}(?:and|or)\b)", re.I)
+_BY_REPAYING: Final = re.compile(
+    r"(?:repay\s+(?:those|these|such)\s+loans|"
+    r"(?:extinguish|discharge|release)\s+the\s+(?:[\w-]+\s+){0,2}guarantee\s+"
+    rf"on\s+(?:those|these|such)\s+loans\s+by\s+repaying\s+them)\s+{_TERMS}\.?",
+    re.I,
+)
+
+
+def promises_repayment(text: str, norm: Norm, debt: Term) -> bool:
+    """Keep 'those loans' with the named loans immediately before the command."""
+    if (
+        norm.kind != "obligation"
+        or not norm.action
+        or norm.conditions
+        or norm.exceptions
+        or not _COMMAND.search(text, norm.start, norm.action[0])
+    ):
+        return False
+    start, end = norm.action
+    for a, b in debt.uses:
+        if not norm.start <= a < b <= end or text[a:b].casefold() != debt.term.casefold():
+            continue
+        if start <= a < b <= end:
+            if _REPAY.fullmatch(text, start, a) and _AS_AGREED.fullmatch(text, b, end):
+                return True
+        elif (
+            _CONTINUED.fullmatch(text, b, start)
+            and debt.term.casefold().endswith("loans")
+            and not _ANOTHER.search(text, norm.start, a)
+            and _BY_REPAYING.fullmatch(text, start, end)
+        ):
+            return True
+    return False
 
 
 def principal(text: str, norm: Norm, parties: Parties, label: str) -> str | None:
