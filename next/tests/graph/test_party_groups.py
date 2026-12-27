@@ -173,3 +173,74 @@ def test_an_unspecified_subset_cannot_bind_every_member_or_the_recipient(subject
     assert not reader.resolve(bearer).parties
     assert not reader.resolve(pronoun, [condition]).parties
     assert not reader.other_than([condition]).parties
+
+
+def _two_labels(*, include_quotes=False, before="", after="", subject="The Makers"):
+    first = 'Each of Orla and Pike is called a "Vendor" and collectively the "Vendors"'
+    second = 'each of the Vendors and Rowan is called a "Maker" and together the "Makers"'
+    duty = f"{subject} must ship the goods."
+    text = f"Orla, Pike, Rowan and Keel agree. {before}{first}, {second}{after}. {duty}"
+    terms = []
+    for statement, role in ((first, "Vendor"), (second, "Maker")):
+        start, _ = at(text, statement)
+        for label in (role, role + "s"):
+            end = at(text, f'"{label}"', start)[1] - (0 if include_quotes else 1)
+            terms.append(Term(id=label, term=label, start=start, end=end))
+    return Facts(
+        doc="roster",
+        text=text,
+        parties=tuple(
+            party(text, key, name)
+            for key, name in zip("oprk", ("Orla", "Pike", "Rowan", "Keel"), strict=True)
+        ),
+        terms=tuple(reversed(terms)),
+        norms=(norm(text, "ship", duty, bearer=subject),),
+    )
+
+
+@pytest.mark.parametrize("include_quotes", [False, True])
+@pytest.mark.parametrize("subject", ["The Makers", "Each of the Makers", "Each Maker"])
+def test_paired_labels_supply_a_nested_roster_without_extra_aliases(include_quotes, subject):
+    facts = _two_labels(include_quotes=include_quotes, subject=subject)
+    graph = build_graph(facts)
+    assert [e.target for e in graph.out("Vendors", "names")] == ["o", "p"]
+    assert [e.target for e in graph.out("Makers", "names")] == ["o", "p", "r"]
+    assert [e.target for e in graph.out("ship", "bound")] == ["o", "p", "r"]
+    assert not graph.out("Maker", "names")
+    assert not find(graph, Query(party="k"))
+
+
+@pytest.mark.parametrize(
+    "subject",
+    ["the Maker", "a Vendor", "one of the Makers", "the remaining Makers", "Each Maker's agents"],
+)
+def test_an_individual_or_partial_reference_leaves_the_roster_unresolved(subject):
+    assert not build_graph(_two_labels(subject=subject)).out("ship", "bound")
+
+
+@pytest.mark.parametrize(
+    "issue",
+    ["missing", "duplicate", "different", "offset", "overlap", "other", "prefix", "suffix"],
+)
+def test_the_two_definitions_must_agree_on_members_labels_and_scope(issue):
+    facts = _two_labels(
+        before="For the purposes of clause 3, " if issue == "prefix" else "",
+        after=" only in this paragraph" if issue == "suffix" else "",
+    )
+    many, one, *earlier = facts.terms
+    if issue == "missing":
+        facts = replace(facts, terms=(many, *earlier))
+    elif issue == "duplicate":
+        facts = replace(facts, terms=(*facts.terms, replace(one, id="copy")))
+    elif issue == "different":
+        facts = replace(facts, terms=(many, replace(one, term="Seller"), *earlier))
+    elif issue == "offset":
+        facts = replace(facts, terms=(many, replace(one, end=one.end - 1), *earlier))
+    elif issue == "overlap":
+        facts = replace(facts, text=facts.text.replace("Vendors and Rowan", "Vendors and Pike "))
+    elif issue == "other":
+        *members, other = facts.parties
+        facts = replace(facts, parties=(*members, replace(other, aliases=("Maker",))))
+    graph = build_graph(facts)
+    assert not graph.out("Makers", "names")
+    assert not graph.out("ship", "bound")

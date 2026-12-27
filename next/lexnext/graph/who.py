@@ -419,6 +419,30 @@ def _listed_group(
     return ids, role.casefold()
 
 
+def _paired_roles(
+    text: str, one: Term, many: Term, match: re.Match[str], end: int, previous: int
+) -> bool:
+    """Check two term spans naming the same people, down to the singular label."""
+    if one.start != many.start or match.start() or one.end >= many.end:
+        return False
+    first = " ".join(text[one.start : one.end].split())
+    if first not in (match.string[: match.end("one")], match.string[: match.end("e1")]):
+        return False
+    # Allow a series of definitions, never a local qualification before or after it.
+    prior = text[max(0, many.start - 50) : many.start].rstrip()
+    if (
+        prior
+        and not _BOUNDARY.search(prior)
+        and not (
+            0 < previous < many.start <= previous + 32
+            and re.fullmatch(r"\s*,\s*(?:and\s+)?", text[previous : many.start], re.I)
+        )
+    ):
+        return False
+    after = text[end : end + 80].lstrip()
+    return not after or bool(re.match(r"[.;]|,\s*(?:and\s+)?each\s+of\b", after, re.I))
+
+
 def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[str, ...]]:
     """Recognise a plural name only for exactly the parties declared to share the role."""
     groups: dict[str, tuple[str, ...]] = {}
@@ -431,7 +455,10 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         return tuple(ids) if ids and len(ids) == 1 else groups.get(key, ())
 
     counts = Counter(_bare(t.term).casefold() for t in facts.terms)
-    shared = any(len(ids) > 1 for ids in names.values())
+    single = {
+        _bare(t.term).casefold(): t for t in facts.terms if counts[_bare(t.term).casefold()] == 1
+    }
+    previous = 0
     for term in sorted(facts.terms, key=lambda t: t.end):
         label = _bare(term.term).casefold()
         if label in names or counts[label] != 1 or not label.endswith("s"):
@@ -443,9 +470,12 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
                 # Only the complete distributive phrase names the whole group.
                 groups[f"each {role}"] = ids
             continue
-        if not shared:
+        if label[:-1] not in names and label[:-1] not in single:
             continue
-        said = " ".join(facts.text[term.start : term.end].split())
+        end = term.end
+        if facts.text[end : end + 1] in _CLOSE.values():
+            end += 1
+        said = " ".join(facts.text[term.start : end].split())
         match = _COLLECTIVE.search(said)
         if not match or any(_CLOSE[match[q]] != match[e] for q, e in (("q1", "e1"), ("q2", "e2"))):
             continue
@@ -453,8 +483,19 @@ def _collectives(facts: Facts, names: dict[str, set[str]]) -> dict[str, tuple[st
         if role in _GENERIC or role + "s" != label or _bare(match["many"]).casefold() != label:
             continue
         left, right = members(match["left"]), members(match["right"])
-        if left and right and set(left).isdisjoint(right) and set(left + right) == names.get(role):
-            groups[label] = left + right
+        if not left or not right or not set(left).isdisjoint(right):
+            continue
+        if role in names:
+            if set(left + right) != names[role]:
+                continue
+        elif role not in single or not _paired_roles(
+            facts.text, single[role], term, match, end, previous
+        ):
+            continue
+        elif f"each {role}" not in names:
+            groups[f"each {role}"] = left + right
+        groups[label] = left + right
+        previous = end
     return groups
 
 
