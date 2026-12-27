@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import replace
 from typing import Final
 
@@ -27,6 +28,13 @@ _VIA: Final = re.compile(
 _OPEN: Final = re.compile(r"""\(\s*(["'“\u2018]?)\s*(?:(?i:the)\s+)?\Z""")
 _CLOSE: Final = re.compile(r"""\s*(["'”\u2019]?)\s*\)""")
 _QUOTES: Final = {"": "", "'": "'", '"': '"', "“": "”", "\u2018": "\u2019"}
+_ACTING: Final = re.compile(
+    rf"\b(?i:the)\s+(?P<body>{_BODY})\s*\(\s*(?i:acting\s+on\s+behalf\s+of\s+(?:the\s+)?)"
+    rf"(?P<principal>{_BODY})\s*\)"
+)
+_REGULATED: Final = re.compile(
+    rf"\b(?i:is|are)\s+regulated\s+by\s+(?P<body>{_BODY}|{_WORD})(?=[,;.])"
+)
 
 
 def _name(text: str) -> str:
@@ -100,6 +108,59 @@ def _keys(party: Party) -> set[str]:
     return {_name(s).casefold() for s in (party.name, *party.aliases)}
 
 
+def _offices(text: str, public: list[str]) -> Iterator[Range]:
+    """Read an operating agency with one principal, or an expressly named regulator."""
+    for match in _ACTING.finditer(text):
+        if not _PUBLIC.search(match["body"]):
+            continue
+        head = _name(match["principal"]).casefold()
+        if sum(p == head or p.startswith(f"{head} for ") for p in public) == 1:
+            yield match.span("body")
+    for match in _REGULATED.finditer(text):
+        # A second, possessive use must specify the regulator's function.
+        name = re.escape(_name(match["body"])).replace(r"\ ", r"\s+")
+        if re.compile(
+            rf"\b{name}['\u2019]s\s+regulatory\s+(?:duties|responsibilities|functions|powers)\b"
+        ).search(text, match.end(), match.end() + 400):
+            yield match.span("body")
+
+
+def _independent(
+    text: str,
+    parties: list[Party],
+    terms: tuple[Term, ...],
+    norms: tuple[Norm, ...],
+    governments: set[str],
+) -> Iterator[Party]:
+    """Require two distinct, explicit duty subjects after a single introduction."""
+    public = [_name(p.name).casefold() for p in parties if p.id in governments]
+    offices = list(_offices(text, public)) if public else []
+    if not offices:
+        return
+    taken = {k for p in parties for k in _keys(p)} | {_name(t.term).casefold() for t in terms}
+    counts = Counter(_name(text[slice(*place)]).casefold() for place in offices)
+    required: dict[str, list[Range]] = defaultdict(list)
+    for norm in norms:
+        if norm.kind in ("obligation", "prohibition") and norm.bearer:
+            required[_name(text[slice(*norm.bearer)])].append(norm.bearer)
+    for start, end in offices:
+        name = _name(text[start:end])
+        if name.casefold() in taken or counts[name.casefold()] != 1:
+            continue
+        duties = {place for place in required[name] if place[0] >= end}
+        # Two actions with one subject can differ only in the leading article.
+        if len({stop for _, stop in duties}) >= 2:
+            yield Party(
+                id=f"agency-{start}",
+                start=start,
+                end=end,
+                name=name,
+                rule=AGENCY,
+                confidence=0.8,
+                mentions=tuple(sorted(duties)),
+            )
+
+
 def agencies(
     text: str,
     parties: tuple[Party, ...],
@@ -108,7 +169,7 @@ def agencies(
     governments: set[str],
 ) -> tuple[Party, ...]:
     """Give a named agency its own duties, leaving the principal a contracting party."""
-    if not governments or not terms:
+    if not governments:
         return parties
     owners: dict[str, set[str]] = defaultdict(set)
     for p in parties:
@@ -149,4 +210,4 @@ def agencies(
             )
             result.append(replace(body, mentions=tuple(sorted(moved))))
             break
-    return tuple(result)
+    return (*result, *_independent(text, result, terms, norms, governments))
