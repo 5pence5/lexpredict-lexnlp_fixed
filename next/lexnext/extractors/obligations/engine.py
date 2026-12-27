@@ -984,21 +984,26 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         t = d.trig
         ban = d.kind == "prohibition"
         parts: Iterable[Action]
-        if (
-            t.rule == "modal"
-            and t.verb == t.b
-            and d.bearer
-            and d.kind in ("obligation", "right")
-            and not t.negative
-        ):
-            parts = self._modal_actions(t.verb, d.end, allow_ban=d.kind == "obligation")
+        modal = t.rule == "modal" and (
+            t.verb == t.b or (t.verb == t.b + 1 and self._low(t.b) == "also")
+        )
+        right = t.rule == "have-right" and d.kind == "right" and self._low(t.b - 1) == "to"
+        if (modal or right) and d.bearer and d.kind in ("obligation", "right") and not t.negative:
+            parts = self._modal_actions(
+                t.verb, d.end, allow_ban=d.kind == "obligation", repeat_to=right
+            )
             if not parts:
                 yield d
                 return
         elif (d.kind == "obligation" and self._low(t.b - 1) == "to") or (
             ban and t.rule == "promise"
         ):
-            parts = self._actions(Action(t.verb, d.end, ban), listed=False)
+            parallel = (
+                self._modal_actions(t.verb, d.end, allow_ban=False)
+                if t.rule == "promise" and not ban and d.bearer
+                else []
+            )
+            parts = parallel or self._actions(Action(t.verb, d.end, ban), listed=False)
         else:
             yield d
             return
