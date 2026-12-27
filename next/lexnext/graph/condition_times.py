@@ -10,27 +10,55 @@ from typing import Final
 
 from .facts import Deadline, Norm, Range
 
-_DEMAND: Final = re.compile(
-    r"(?:on|upon)\s+(?:written\s+)?(?:request|demand)(?=\s+(?:where|when|once)\b)", re.I
+_REQUEST: Final = re.compile(
+    r"(?i:(?:on|upon)\s+(?:the\s+)?(?:(?:written|first|reasonable)\s+)?"
+    r"(?:request|(?P<demand>demand)))(?:\s+(?i:by|of|from)\s+(?i:the\s+)?"
+    r"[A-Z][\w'\u2019-]*(?:\s+[A-Z][\w'\u2019-]*){0,4})?\b"
 )
+_FOLLOWS: Final = re.compile(r"\s+(?P<condition>where|when|once)\b", re.I)
+
+
+def on_demand(text: str, norm: Norm, limit: Deadline) -> bool:
+    """Recognize a demand that states when a right may be exercised."""
+    if (
+        norm.kind not in ("permission", "right")
+        or limit.relation != "on"
+        or limit.date is not None
+        or limit.value is not None
+        or limit.range not in norm.conditions
+    ):
+        return False
+    match = _REQUEST.fullmatch(text, *limit.range)
+    if not match or not match["demand"]:
+        return False
+    # "Pike may suspend if Orla fails to pay on demand" can split
+    # just before "on demand". It still qualifies the payment.
+    for start, end in (*norm.conditions, *norm.exceptions):
+        if start < limit.start and (end >= limit.start or text[end : limit.start].isspace()):
+            return False
+    return True
 
 
 def trim_demands(text: str, norms: tuple[Norm, ...], deadlines: list[Deadline]) -> None:
-    """End 'on demand where ...' at an independently recognized condition."""
+    """Stop an event at the next condition or at the action that resumes after it."""
     cuts: set[int] | None = None
+    requests: set[Range] = set()
     for i, limit in enumerate(deadlines):
         if limit.relation != "on" or limit.date or limit.value is not None:
             continue
-        match = _DEMAND.match(text, *limit.range)
+        match = _REQUEST.match(text, *limit.range)
         if not match:
+            continue
+        end = match.end()
+        if end == limit.end:
             continue
         if cuts is None:
             cuts = {a for n in norms for a, _ in n.conditions}
-        end = match.end()
-        start = end
-        while start < limit.end and text[start].isspace():
-            start += 1
-        if start not in cuts:
+            requests = {r for n in norms for r in n.conditions}
+        next_condition = _FOLLOWS.match(text, end, limit.end)
+        if match.span() not in requests and (
+            not next_condition or next_condition.start("condition") not in cuts
+        ):
             continue
         trigger = limit.trigger
         if trigger:
