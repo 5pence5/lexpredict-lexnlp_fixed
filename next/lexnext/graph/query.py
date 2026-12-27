@@ -24,6 +24,7 @@ from typing import Any, Final, Literal
 
 from . import (
     access_questions,
+    billing_questions,
     breach_refs,
     cap_questions,
     disclosure_questions,
@@ -36,6 +37,7 @@ from . import (
     payment_questions,
     price_lists,
     receipt_questions,
+    restrictions,
     shipment_questions,
 )
 from .any_breach import from_data
@@ -350,7 +352,7 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     if query.prefer_dated and answer.matches:
         dated = tuple(m for m in answer.matches if m.deadlines and BY_ITS_WORDS not in m.notes)
         if dated:
-            answer = replace(answer, matches=dated)
+            answer = replace(answer, matches=billing_questions.common_deadline(graph, query, dated))
     if query.recipient_fallback is not None:
         return _check_beneficiary(graph, answer, confirm)
     return answer
@@ -432,6 +434,9 @@ def _search(
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     index = graph._cached(_Index) if query.topic else None
     fits = _select(graph, query, scope, index, applies)
+    if fits and not (applies or query.consequences) and query.kinds == ALL_KINDS:
+        _billing_terms(graph, query, scope, fits)
+        _qualifications(graph, query, scope, fits)
     fits.sort(key=lambda f: (f[1].spans[0].doc, f[1].spans[0].start))
     named = [f for f in fits if f[3] or not query.party]
     unnamed = [f for f in fits if not f[3] and query.party]
@@ -487,7 +492,7 @@ def _select(
     if not applies and query.action_verb and query.action_verb in disclosure_questions.ACTIONS:
         return _disclosure_fits(graph, query, scope, query.action_verb)
     fits: list[_Fit] = []
-    act = query.action_verb or ("respond" if asks_for_reply(query.topic) else None)
+    act = _requested_act(query)
     money = act in {None, "pay"} and payment_questions.seeks_payment(query.topic)
     direct_pay = query._direct_payment
     item = receipt_questions.item(act, query.topic)
@@ -562,6 +567,24 @@ def _select(
     ):
         fits = _causes(graph, fits, query, scope)
     return fits
+
+
+def _requested_act(query: Query) -> str | None:
+    if query.action_verb:
+        return query.action_verb
+    if not query.consequences and billing_questions.disputes_bill(query.topic):
+        return "dispute"
+    return "respond" if asks_for_reply(query.topic) else None
+
+
+def _billing_terms(graph: ContractGraph, query: Query, scope: Scope, fits: list[_Fit]) -> None:
+    """Include a qualification only where the question leaves the kind of duty open."""
+    if query.action_verb or query.payee or not billing_questions.disputes_bill(query.topic):
+        return
+    for score, duty, _, _ in tuple(fits):
+        other = billing_questions.balance_due(graph, duty)
+        if other and (notes := _eligible(graph, other, query, scope)) is not None:
+            fits.append((score, other, (*notes, billing_questions.BALANCE_NOTE), True))
 
 
 def _disclosure_fits(graph: ContractGraph, query: Query, scope: Scope, verb: str) -> list[_Fit]:
@@ -671,6 +694,8 @@ _PAYMENT: Final = re.compile(
 
 def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
     """Look for the act itself, excluding actors, headings and separate conditions."""
+    if billing_questions.disputes_bill(topic, verb):
+        return billing_questions.challenges(graph, duty, _action_text(graph, duty, topic))
     return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
 
 
@@ -1172,6 +1197,26 @@ def _unlinked(graph: ContractGraph, matches: list[Match]) -> tuple[Match, ...]:
 
 
 type _Fit = tuple[float, Node, tuple[str, ...], bool]
+
+
+def _qualifications(graph: ContractGraph, query: Query, scope: Scope, fits: list[_Fit]) -> None:
+    """Keep express qualifications with a matched ban, applying the same search limits."""
+    if not query.topic or query.payee or query.caps or query.receipt or query._direct_payment:
+        return
+    if not any(d.attrs["kind"] == "prohibition" for _, d, _, _ in fits):
+        return
+    related = graph._cached(restrictions.qualifications)
+    if not related:
+        return
+    known = {d.id for _, d, _, _ in fits}
+    for key in sorted(known & related.keys()):
+        other, note = related[key]
+        if other in known:
+            continue
+        duty = graph.node(other)
+        if (notes := _eligible(graph, duty, query, scope)) is None:
+            continue
+        fits.append((query.minimum_topic, duty, (*notes, note), bool(graph.out(other, "bound"))))
 
 
 def _bans_beside(graph: ContractGraph, fits: list[_Fit], query: Query, scope: Scope) -> list[_Fit]:
@@ -2756,6 +2801,7 @@ def _could_receive(query: Query, question: str) -> bool:
         or asks_for_reply(query.topic)
         or query._direct_payment
         or payment_questions.seeks_payment(query.topic)
+        or billing_questions.disputes_bill(query.topic)
     ):
         return False
     if query.kinds == ALL_KINDS:
@@ -3099,6 +3145,14 @@ def _direct_topic(rest: str, names: Mapping[str, str | None]) -> tuple[str | Non
     if verb == "pay":
         rest = re.sub(r"\bdirectly\s+to\b", "to", rest, flags=re.I)
     topic = _topic(rest, names, False)
+    if (
+        act
+        and billing_questions.disputes_bill(topic, verb)
+        and (_CAN.match(act.string) or re.search(r"\b(?:allowed|permitted)\b", act[0], re.I))
+    ):
+        # Ask for the dispute provision, including a duty to pay the undisputed
+        # part. A manual action_verb still requests only the challenge itself.
+        verb = None
     if verb in {"get", "receive"} and re.search(
         r"\b(?:an?|the|our|its)\s+(?:\w+\s+){0,3}lists?\b",
         re.split(r"\bfrom\b", rest, maxsplit=1, flags=re.I)[0],

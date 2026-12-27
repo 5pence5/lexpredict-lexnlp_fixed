@@ -1,6 +1,10 @@
 # Sources
 
+The references to restrictions, exceptions and dated price changes in `restrictions.py` were written for this project on 2026-12-27 under the MIT licence. The checks use original examples and the development split of the graph questions.
+
 The checks on requests, demands and names of on-demand services in `condition_times.py` and `fit.py` were written for this project on 2026-12-27 under the MIT licence. We used original examples and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
+
+The preliminary checks on adverse events, payments and denials in `one_duty.py` and `breach_refs.py` use this project's MIT expressions. We checked them on 2026-12-27 with original examples and the development split of the [linked contracts](../../dataset/README.md).
 
 The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
@@ -17,6 +21,10 @@ The expressions for omitted shipping documents, packing failures and matching sh
 The wording for breaches by a party in a defined role or by its representative was written for this project on 2026-12-27 under the MIT licence. We checked it on invented role-switching agreements and the development splits of the linked contracts and graph questions.
 
 The phrases for questions about orders to disclose protected information, associated notices and assistance were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
+
+The checks for questions about sharing information with professional advisers, their status under a definition and responsibility for their conduct were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements and the development split of the graph questions.
+
+The phrases for identifying a copy held by counsel and the rules for pairing its retention with a disposal duty were written here on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
 The phrases for missing labels and the distinction between a marking and the item that carries it were written for this project on 2026-12-27 under the MIT licence. The checks use invented agreements and the development split of the graph questions.
 
@@ -59,6 +67,8 @@ The wording for liability caps in `cap_questions.py`, `query.py`, `pick.py` and 
 The expressions in `query.py` for commands triggered by an earlier breach and for failing to pay a penalty or costs were written here on 2026-12-27 under the MIT licence. We checked them with invented chains of duties and remedies.
 
 The expressions for payable invoices and follow-up questions about late payment in `payment_questions.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented payment schedules and the development split of the linked contracts.
+
+The invoice dispute expressions and checks for a repeated invoice deadline in `billing_questions.py` and `query.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 Used to develop and measure them, and not shipped in the package:
 

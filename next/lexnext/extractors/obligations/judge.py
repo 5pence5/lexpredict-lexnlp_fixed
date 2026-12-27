@@ -24,6 +24,12 @@ _GIVEN = lx.word_set("""
 """)
 _DELIVERY = lx.word_set("hand courier post mail fax email e-mail")
 _BANK_METHOD = lx.word_set("transfer wire draft card cheque check")
+_DOCUMENTS = lx.word_set("""
+    application applications proposal proposals submission submissions report reports
+    invoice invoices notice notices
+""")
+_WORK = lx.word_set("work works function functions service services task tasks")
+_AUTHORSHIP = lx.word_set("prepared submitted issued made given sent filed")
 
 
 def rest_of(toks: list[Token], verb: int) -> set[str]:
@@ -41,7 +47,48 @@ class JudgeReader(TextReader):
         found = self._first_look(t, s, b, d_counter)
         if found and found[0] == "prohibition":
             return self._ban(t, s, b, found)
+        if (
+            found
+            and found[0] == "obligation"
+            and found[1] is None
+            and (actor := self._originator(t, s))
+        ):
+            return found[0], actor, found[2]
         return found
+
+    def _originator(self, t: Trigger, s: Subject) -> tuple[int, int] | None:
+        """Find the author or performer when a standard governs their own work."""
+        if t.modal not in ("shall", "must") or t.passive or t.negative or s.relative:
+            return None
+        verb, after = self._low(t.verb), self._low(t.verb + 1)
+        if not (
+            (verb == "consistent" and after == "with")
+            or (verb == "in" and after in ("accordance", "compliance", "writing"))
+            or verb in ("comply", "conform", "meet", "include", "contain")
+        ):
+            return None
+        head = s.a + (self._low(s.a) in ("a", "an", "the", "all", "any", "each", "every"))
+        noun, k = self._low(head), head + 1
+        if noun in _DOCUMENTS:
+            if self._low(k) in _AUTHORSHIP:
+                k += 1
+            elif noun in ("notice", "notices"):
+                return None  # “notice by courier” specifies delivery.
+        elif noun in _WORK and self._low(k) in ("performed", "provided", "undertaken"):
+            k += 1
+        else:
+            return None
+        if (
+            k + 1 >= s.b
+            or self._low(k) != "by"
+            or self._low(k + 1) in lx.MONTHS | _DELIVERY
+            or ((cue := cue_at(self.toks, k, s.b)) and cue[1] == "timing")
+        ):
+            return None
+        end = self.people.full_phrase(k + 1, s.b)
+        if not end or (end < s.b and self._low(end) not in ("to", "for", "under")):
+            return None
+        return k + 1, end
 
     def _ban(self, t: Trigger, s: Subject, b: int, found: Verdict) -> Verdict | None:
         """Turn away what only sounds like a ban, and spot who is spared something."""
