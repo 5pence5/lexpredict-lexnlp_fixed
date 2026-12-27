@@ -36,6 +36,8 @@ from . import (
     requirements,
     restoration,
     service_levels,
+    signature_events,
+    signature_failures,
     submissions,
     transfer_events,
     unmet,
@@ -2346,6 +2348,33 @@ class _Builder:
             return True
         return False
 
+    def link_signature(
+        self,
+        remedy: _Duty,
+        place: Range,
+        at_fault: Who,
+        targets: dict[_Duty, None],
+        *,
+        cited: bool,
+    ) -> dict[_Duty, None]:
+        """Match the document, leaving clause citations and other acts to their own rules."""
+        if signature_failures.crosses_item(self.text, remedy.norm, place):
+            return {}
+        signing = signature_failures.read(self.text, place, self.parties, self.recipients.known)
+        matches = dict.fromkeys(
+            d for d in targets if signing.matches(self.text, d.norm, d.who.parties)
+        )
+        if cited or not signing.document:
+            return matches
+        if len(matches) == 1:
+            duty = next(iter(matches))
+            plain = not signing.combined and self.is_plain(duty, remedy, place, at_fault)
+            self.breach(
+                duty, remedy, "duty", "signed_document", place, 0.88,
+                duty.norm.action or duty.norm.range, certain=plain,
+            )  # fmt: skip
+        return {}
+
     def link_failure(
         self,
         index: int,
@@ -2390,6 +2419,10 @@ class _Builder:
         targets, at_fault = self.failure_targets(
             remedy, place, at_fault, omitted, broad if general and not refs else None
         )
+        if not general and signature_events.failed(said):
+            targets = self.link_signature(remedy, place, at_fault, targets, cited=bool(refs or via))
+            if not targets:
+                return
         if remittances.paperwork(said):
             targets = {
                 d: None
@@ -2826,6 +2859,14 @@ class _Builder:
         itself be the final subclause in that group.
         """
         refs = [r for r in self.refs_in(*place) if r.targets]
+        if refs and signature_events.failed(event := self.says(place)):
+            # Signing Schedule 2 is a duty concerning that document. Only
+            # "under Schedule 2" locates the duty inside it.
+            refs = [
+                ref
+                for ref in refs
+                if not signature_events.signed_attachment(event, ref.start - place[0])
+            ]
         match = breach_refs.LOCAL.search(self.text, *place)
         if match:
             before, after = self.text[place[0] : match.start()], self.text[match.end() : place[1]]

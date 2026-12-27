@@ -31,6 +31,8 @@ from . import (
     remittances,
     requirements,
     service_levels,
+    signature_events,
+    signature_failures,
     transfer_events,
     unmet,
 )
@@ -751,6 +753,13 @@ class _Reader:
         if one.how == "same":
             return self.just_stated(blamed, a, b, who.role)
         failure = self.text[a:b] if one.how == "not_done" else ""
+        signing = None
+        if failure and signature_events.failed(failure):
+            signing = signature_failures.read(
+                self.text, (sentence[0], b), self.parties, self.recipients.known
+            )
+            if signing.combined:
+                return None
         missed = breach_topics.missed_act(failure)
         recipient = self.recipients.missed(failure, missed)
         # A generic retry can describe the same payment. In "if Ash
@@ -772,6 +781,8 @@ class _Reader:
             if d.norm.start <= a < d.norm.end:
                 return False
             if failure and breach_refs.unmet_goal(d.act, failure):
+                return False
+            if signing and not signing.matches(self.text, d.norm, d.who):
                 return False
             if missed and d.norm.kind == "prohibition" and breach_topics.forbids(missed, d.act):
                 return False
@@ -802,6 +813,12 @@ class _Reader:
                 if plain:
                     return (among, 0.85) if 0 < len(among) <= _MOST_NAMED else None
             elif one.how == "broken" and _CITED.search(one.what):
+                return None
+        if signing and signing.document:
+            # A closer lexical match cannot decide which of two commands
+            # to sign the same document was missed.
+            candidates = self.duties if among is None else among
+            if sum(1 for duty in candidates if fits(duty)) != 1:
                 return None
         return self.by_words(fits, among, bool(blamed), a, one)
 
