@@ -1659,6 +1659,31 @@ class _Builder:
             self.breach(duty, remedy, "duty", "late_filing", late.fault, 0.85, source)
         return True
 
+    def link_omitted_notice(self, remedy: _Duty) -> bool:
+        """Link the cost of proceeding without the notice required just before."""
+        who = remedy.who
+        if len(who.parties) != 1 or who.rule not in {"named", "pronoun"}:
+            return False
+        event = breach_reports.omitted(self.text, remedy.norm, self.parties, who.parties[0])
+        if not event:
+            return False
+        matches = [
+            duty
+            for duty in self.able_to_fail(remedy, event.span(), who)
+            if duty.clause == remedy.clause
+            and duty.who.parties == who.parties
+            and duty.who.rule in {"named", "pronoun"}
+            and breach_reports.required_notice(self.text, duty.norm, event)
+        ]
+        if len(matches) == 1:
+            duty = matches[0]
+            self.breach(
+                duty, remedy, "duty", "omitted_notice", event.span(), 0.88,
+                duty.norm.range, *duty.norm.conditions,
+            )  # fmt: skip
+            return True
+        return False
+
     def link_service_charge(self, remedy: _Duty) -> bool:
         """Read 'late payments will be assessed a service fee' even with a statutory proviso."""
         norm = remedy.norm
@@ -1714,6 +1739,7 @@ class _Builder:
                 breach_refs.denies_remedy(self.says(duty.norm.range))
                 or self.link_restraint(duty)
                 or self.link_restoration(duty)
+                or self.link_omitted_notice(duty)
                 or self.link_service_charge(duty)
             ):
                 continue

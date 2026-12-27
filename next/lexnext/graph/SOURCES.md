@@ -22,6 +22,8 @@ The expressions for accelerated balances in cited payment schedules in `late_pay
 
 The distinction between damaged items and broken obligations in `breach_topics.py` was written here on 2026-12-27 under the MIT licence. The tests use invented agreements.
 
+The expressions for proceeding without a required notice and bearing the resulting costs in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
+
 The phrases for identifying the recipient of documents, goods and access rights in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
 The payment headings, percentage bases and checks on numbered payment terms in `price_lists.py` were written for this project on 2026-12-27 under the MIT licence. The checks use invented clauses and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
