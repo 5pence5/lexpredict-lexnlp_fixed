@@ -58,24 +58,26 @@ def _impact(name: str, text: str, proposed: dict) -> None:
 
 def check_draft(args: argparse.Namespace) -> int:
     failed = 0
+    impact = getattr(args, "impact", False)
     for path in args.files:
         name = path.name.split(".")[0]
+        skipped = f"\n{path.name}: Impact comparison skipped. Fix the errors and rerun --impact." if impact else ""
         try:
             draft = store.read_json(path)
             text = store.text(name)
         except ValueError as error:
-            _diagnostic(str(error))
+            _diagnostic(f"{error}{skipped}")
             failed = 1
             continue
         except OSError as error:
-            _diagnostic(f"{path.name}: cannot read the contract text: {error}")
+            _diagnostic(f"{path.name}: cannot read the contract text: {error}{skipped}")
             failed = 1
             continue
         out, problems = records.build(draft, text, suggest=getattr(args, "suggest", False))
         _diagnostic(f"{path.name}: " + ", ".join(f"{len(out[layer])} {layer}" for layer in records.LAYERS))
-        _diagnostic("\n".join(problems) if problems else "No problems.")
+        _diagnostic("\n".join(problems) + skipped if problems else "No problems.")
         failed |= bool(problems)
-        if getattr(args, "impact", False) and not problems:
+        if impact and not problems:
             try:
                 _impact(name, text, out)
             except ValueError as error:

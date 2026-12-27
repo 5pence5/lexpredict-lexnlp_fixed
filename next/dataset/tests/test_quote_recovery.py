@@ -201,10 +201,24 @@ def test_inspection_is_opt_in_and_never_accepts_or_edits_a_draft(
     ((candidate, a, b),) = spans.Quotes(source).candidates(ref)
     assert f"Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b})" in report
     assert "Buyer shall" in report
+    assert "Impact comparison skipped" not in report
     assert {file: file.read_bytes() for file in tmp_path.iterdir()} == before
     assert records.build(draft, source, suggest=True)[0]["norms"] == []
     draft["norms"][0]["action"] = candidate
     assert records.build(draft, source, suggest=True) == records.build(draft, source)
+
+
+def test_repeated_words_have_distinct_context_without_marking_up_the_source() -> None:
+    source = '📄 Buyer pays\r\n"Buyer".'
+    draft = {"parties": [dict(id="p1", name="Buyer", kind="company", at="1|Buyer")]}
+    _, (report,) = records.build(draft, source, suggest=True)
+    for n, start in enumerate((source.index("Buyer"), source.rindex("Buyer")), 1):
+        end = start + len("Buyer")
+        candidate = f"1#{n}|Buyer"
+        assert spans.Quotes(source).find(candidate) == (start, end)
+        before = json.dumps(source[:start], ensure_ascii=False)
+        after = json.dumps(source[end:], ensure_ascii=False)
+        assert f'Inspect "{candidate}" at [{start}, {end})\n    Before {before}  After {after}' in report
 
 
 def test_multiple_quote_failures_are_listed_in_stable_field_order() -> None:
@@ -250,5 +264,7 @@ def test_ascii_diagnostics_round_trip_json_and_continue_to_the_next_file(
     assert source[a:b] == source[source.index("pay") : -1]
     assert candidate.split("|", 1)[1] == source[a:b]
     assert f"at [{a}, {b})" in report
-    assert "demo.next.json" in report
+    assert r"demo.\u00e9.json: Impact comparison skipped" in report
+    assert report.count("Impact comparison skipped") == 1
+    assert report.index("Impact comparison skipped") < report.index("demo.next.json")
     assert r"New records: \u03b2" in report
