@@ -47,14 +47,31 @@ class SubjectReader(TextReader):
         toks = self.toks
         if end >= len(toks) or toks[end].gap.count("\n") >= 2:
             return None  # A detached "Agree to:" after a heading has no named subject.
-        for q in range(max(lo + 1, end - 8), end):
+        for q in range(max(lo + 1, end - 18), end):
             word, before = toks[q], toks[q - 1]
-            if (
-                word.gap.count("\n") < 2
-                or not word.cap
-                or not word.text[0].isalpha()
-                or word.low in _COMPANY
+            if word.gap.count("\n") < 2:
+                continue
+            # A page number can precede a fresh dotted clause. A citation
+            # in a new paragraph can also have a parenthesised title.
+            actor = q
+            if before.text[0].isdigit() and word.text[0].isdigit() and "." in word.text:
+                actor = after_number(toks, q, end)
+            elif (
+                word.low == "under"
+                and q + 1 < (ref := after_reference(toks, q + 1, end)) < end
+                and self._low(ref) == "("
+                and ref + 1 < end
+                and toks[ref + 1].cap
             ):
+                for k in range(ref + 1, min(ref + 9, end)):
+                    if self._low(k) == ")" and k > ref + 1:
+                        actor = k + 1
+                        break
+                    if not toks[k].word or self._low(k) in lx.MODALS | _EMBEDDED:
+                        break
+            if q < actor < end and self.people.full_phrase(actor, end) == end:
+                return actor
+            if end - q > 8 or not word.cap or not word.text[0].isalpha() or word.low in _COMPANY:
                 continue
             if (
                 before.low in lx.DETERMINERS | lx.CONJ | lx.PREPOSITIONS | lx.RELATIVES

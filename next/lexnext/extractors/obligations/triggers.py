@@ -212,6 +212,13 @@ class TriggerReader(TextReader):
         low = self._low(i)
         if low == "may" and self.toks[i].cap and self._month_of_may(i):
             return None
+        # Neither half of “will or will not” imposes separate conduct.
+        # In “discuss which assets will or will not transfer”, the whole
+        # choice belongs to the object of “discuss”.
+        if (self._low(i + 1) == "or" and self._low(i + 2) == low and self._low(i + 3) == "not") or (
+            self._low(i - 1) == "or" and self._low(i - 2) == low and self._low(i + 1) == "not"
+        ):
+            return None
         if low in ("will", "can", "must") and self._low(i - 1) in (
             "at",
             "good",
