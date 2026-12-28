@@ -52,7 +52,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.9.0",
+        version="1.10.1",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
@@ -62,7 +62,7 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
-        version, self._model = _lazy("3.1.0", model)
+        version, self._model = _lazy("3.2.1", model)
         self.spec = replace(
             self.spec,
             id="obligations.model",
@@ -98,7 +98,7 @@ class GuessExtractor:
     with a low score are wrong. For norms to rely on, use ``ObligationExtractor``.
     """
 
-    spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.0.0")
+    spec = replace(ObligationExtractor.spec, id="obligations.guesses", version="1.1.0")
 
     def __init__(self, model: neural.Model | str | Path) -> None:
         version, self._model = _lazy(self.spec.version, model)

@@ -37,8 +37,10 @@ _CUES_BY_KIND: dict[PhraseKind, str] = {
         event | in such case | in such cases | but only to the extent
     """,
     "timing": """
-        within | no later than | not later than | by no later than | on or before | on or
-        prior to | prior to | before | at least | not less than | no less than | after |
+        within | no later than | not later than | by no later than | by not later than |
+        no earlier than | not earlier than | no sooner than | not sooner than |
+        on or before | on or prior to | prior to | before | at least | not less than |
+        no less than | no more than | not more than | no fewer than | not fewer than | after |
         during | until | through | for a period | for the period | for the term | for the
         duration | for the remainder | throughout | at all times | at any time | at any and
         all | at any reasonable time | from time to time | at such time | at the time | at
@@ -141,7 +143,9 @@ _UNITS = frozenset(
         "weeks",
         "hour",
         "hours",
+        "minute",
         "minutes",
+        "seconds",
         "term",
         "period",
         "quarter",
@@ -150,6 +154,9 @@ _UNITS = frozenset(
         "basis",
     ]
 )
+
+
+_LENGTHS = _UNITS - {"date", "term", "basis", "period"}
 
 
 _FINITE = (
@@ -169,6 +176,48 @@ class Phrase:
     cue: str
 
 
+def _date_at(toks: list[Token], j: int, b: int) -> bool:
+    """Distinguish 'by May 1' and 'by the Closing Date' from 'by the Buyer'."""
+    if j >= b:
+        return False
+    first = toks[j].low
+    if first in lx.MONTHS:
+        return j + 1 < b and toks[j + 1].low.isdigit()
+    if first.isdigit() and j + 1 < b:
+        if toks[j + 1].low in lx.MONTHS:
+            return True
+        return (
+            j + 4 < b
+            and toks[j + 1].low in ("/", "-")
+            and toks[j + 1].low == toks[j + 3].low
+            and toks[j + 2].low.isdigit()
+            and toks[j + 4].low.isdigit()
+            and 4 in (len(first), len(toks[j + 4].low))
+        )
+    j += first == "the"
+    for k in range(j, min(j + 4, b)):
+        if toks[k].low in ("date", "deadline"):
+            return True
+        if not toks[k].cap and toks[k].low not in ("due", "closing", "expiry", "expiration"):
+            return False
+    return False
+
+
+def _time_amount(toks: list[Token], j: int, b: int) -> bool:
+    """Check for a length of time, excluding amounts such as '$500 per month'."""
+    for k in range(j, min(b, j + 9)):
+        w = toks[k].low.rstrip("'\u2019")
+        if w in ("per", "each", "every", "on", "in", "after", "before", "within", "for"):
+            break
+        if w in _LENGTHS:
+            return True
+        if w == "second" and k > j and toks[k - 1].low in ("1", "one"):
+            return True
+        if not toks[k].word and w not in ("(", ")", "-"):
+            break
+    return False
+
+
 def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | None:
     """Return the cue phrase starting at token ``i``, with the index after it."""
     for ws, kind in _TABLE.get(toks[i].low, ()):
@@ -177,11 +226,13 @@ def cue_at(toks: list[Token], i: int, b: int) -> tuple[str, PhraseKind, int] | N
             cue = " ".join(ws)
             return (cue, kind, j) if _really(toks, i, j, b, cue) else None
     low = toks[i].low
+    if low == "by" and _date_at(toks, i + 1, b):
+        return "by", "timing", i + 1
     if (
         low == "for"
         and i + 1 < b
         and (toks[i + 1].text[0].isdigit() or toks[i + 1].low in _NUMBERS)
-    ) and any(t.low in _UNITS for t in toks[i + 1 : min(b, i + 7)]):
+    ) and _time_amount(toks, i + 1, b):
         return "for a time", "timing", i + 1
     if low == "at" and any(
         t.low in ("request", "discretion")
@@ -215,7 +266,9 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         case "in advance":
             return nxt != "of"
         case "within":
-            return any(t.low in _UNITS for t in toks[j : min(b, j + 10)])
+            return any(t.low in _UNITS for t in toks[j : min(b, j + 10)]) or _time_amount(
+                toks, j, b
+            )
         case "through" | "before" | "following" | "after" | "by":
             if cue == "through":
                 return any(
@@ -228,18 +281,20 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
                     "account",
                     "terms",
                 )
-            return prev not in (
-                "day",
-                "days",
-                "months",
-                "years",
-                "hours",
-                "period",
-                "immediately",
-                "or",
-            )
-        case "at least" | "not less than" | "no less than":
+            if prev in _LENGTHS:
+                return i >= 2 and toks[i - 2].low in ("each", "every")
+            return prev not in ("period", "immediately", "or")
+        case "at least":
             return any(t.low in _UNITS for t in toks[j : min(b, j + 6)])
+        case (
+            "not less than"
+            | "no less than"
+            | "no more than"
+            | "not more than"
+            | "no fewer than"
+            | "not fewer than"
+        ):
+            return _time_amount(toks, j, b)
         case "if":
             return nxt not in ("any", ",", ")") or (
                 nxt == "any" and j + 1 < b and toks[j + 1].text not in ",.;)"
@@ -340,6 +395,8 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             continue
         if t.text in ".;":
             return k
+        if cue == "by" and t.low == "by" and k > j:
+            return k  # "paid by 1 May 2026 by the Buyer"
         if (
             k > j + 1
             and not finite
