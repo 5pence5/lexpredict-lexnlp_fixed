@@ -12,8 +12,8 @@ import re
 from bisect import bisect_right
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
-from decimal import Decimal
 
+from .digits import LONGEST_NUMBER, read_digits
 from .layout import (
     CODES,
     FIGURE,
@@ -23,6 +23,8 @@ from .layout import (
     SENTENCE,
     UNIT,
     Cell,
+    Figure,
+    figure_pattern,
     heading_unit,
     scale_of,
 )
@@ -106,12 +108,8 @@ def _stacked(run: list[_Line], only: Currency | None) -> Iterator[tuple[int, int
             if not found:
                 continue
             start = run[place].start
-            if heading and not found["sign"]:
-                cells.append(_cell(start, found, *heading))
-            elif found["sign"] and heading and heading[1]:
-                sign, end = start + found.start("sign"), start + found.end("number")
-                code = CODES.get(found["sign"].lower())
-                cells.append(Cell(sign, end, None, code, heading[1]))
+            if heading and (cell := Figure.read(start, found).cell(*heading)):
+                cells.append(cell)
         i = body + size * rows
         yield run[first].start, run[i - 1].start + len(run[i - 1].text), cells
 
@@ -150,11 +148,10 @@ def _captioned(
             row = range(place + 1, place + size + 1)
             if any(figures[k] is None and not _DASH.match(run[k].text) for k in row):
                 break
-            cells += [
-                _cell(run[k].start, found, code, scale)
-                for k in row
-                if (found := figures[k]) and not found["sign"]
-            ]
+            for k in row:
+                found = figures[k]
+                if found and (cell := Figure.read(run[k].start, found).cell(code, scale)):
+                    cells.append(cell)
             place += size + 1
         if place >= body + 2 * (size + 1):
             return place, cells
@@ -239,13 +236,6 @@ def _rows(
     return rows
 
 
-def _cell(start: int, found: re.Match[str], code: str | None, scale: int) -> Cell:
-    value = Decimal(found["number"].replace(",", ""))
-    return Cell(
-        start + found.start("number"), start + found.end("number"), value.scaleb(scale), code, scale
-    )
-
-
 # --------------------------------------------------------------------------- figures on one line
 
 _BIG = r"\d{1,3}(?:,\d{3})+(?:\.\d\d)?|\d+\.\d\d"
@@ -296,14 +286,16 @@ def line_runs(text: str, only: Currency | None) -> Iterator[Cell]:
             if not head:
                 continue
             start = head.start()
-            line = text[text.rfind("\n", 0, start) + 1 : start]
-            if _MEASURE.match(text, found.end()) or _OTHER.search(line[-200:]):
+            window = max(0, start - 200)
+            line = text[max(window, text.rfind("\n", window, start) + 1) : start]
+            if _MEASURE.match(text, found.end()) or _OTHER.search(line):
                 continue
             if not _WORD_AFTER.match(text, found.end()):
-                yield _plain_cell(start, text[start : found.end()], only.code)
+                yield from _plain_cell(start, text[start : found.end()], only.code)
 
 
-_SLASHES = re.compile(r"^.*(?://[^/\n]*){12,}$", re.MULTILINE)
+# Match the last twelve fields. The prefix already accepts any earlier fields.
+_SLASHES = re.compile(r"^.*(?://[^/\n]*){12}$", re.MULTILINE)
 _SLASHED = re.compile(r"(?<=// )\d{1,3}(?: \d{3})+(?= //|$)")
 _SLASHED_UNIT = re.compile(rf"\((?P<unit>ECU|{UNIT})\)")
 
@@ -317,38 +309,61 @@ def _slashed(text: str) -> Iterator[Cell]:
             code = "XEU" if unit == "ecu" else CODES.get(unit)
             for found in _SLASHED.finditer(line[0]):
                 start = line.start() + found.start()
-                value = Decimal(found[0].replace(" ", ""))
-                yield Cell(start, start + len(found[0]), value, code)
+                yield from _plain_cell(start, found[0], code)
 
 
-_MARK = rf"\((?P<unit>{UNIT})\)"
-_FOOTNOTE = r"(?:\[\d\]|\d|\*)?"
-_HEADINGS = re.compile(
-    rf"^[^\n\d]{{0,120}}\((?:{UNIT})\){_FOOTNOTE}(?:[ \t][^\n\d]{{0,60}}\((?:{UNIT})\){_FOOTNOTE})*"
-    r"[ \t]*$",
-    re.IGNORECASE | re.MULTILINE,
-)
-_ROW_END = re.compile(rf"(?:(?<=\s)(?:{_BIG})[ \t]+)*(?<=\s)(?:{_BIG})[ \t]*$")
+_MARK = re.compile(rf"\((?P<unit>{UNIT})\)(?:\[\d\]|\d|\*)?", re.IGNORECASE)
+_COLUMN_FIGURE = re.compile(figure_pattern(rf"(?P<number>{_BIG})"), re.IGNORECASE)
+
+
+def _heading_codes(line: str) -> list[str | None]:
+    """Read each marked column once, allowing a footnote after its unit."""
+    codes: list[str | None] = []
+    end = 0
+    for match in _MARK.finditer(line):
+        label = line[end : match.start()]
+        if codes and (not label.startswith((" ", "\t")) or len(label) > 61):
+            return []
+        if len(label) > 120 or any(c.isdecimal() for c in label):
+            return []
+        codes.append(CODES.get(match["unit"].lower()))
+        end = match.end()
+    return [] if line[end:].strip() else codes
 
 
 def _two_currencies(text: str) -> Iterator[Cell]:
     """Read rows that end in figures, under a line such as "Date Amount (USD)1 Amount (GBP)2"."""
-    for headings in _HEADINGS.finditer(text):
-        units = [CODES.get(m["unit"].lower()) for m in re.finditer(_MARK, headings[0], re.I)]
-        at = headings.end()
-        while at < len(text):
-            line_end = text.find("\n", at + 1)
-            line_end = len(text) if line_end < 0 else line_end
-            line = text[at:line_end]
-            if line.strip():
-                ending = _ROW_END.search(line[-200:])
-                numbers = list(_NUMBER.finditer(ending[0])) if ending else []
-                if not ending or len(numbers) != len(units):
-                    break
-                base = at + max(0, len(line) - 200) + ending.start()
-                for number, code in zip(numbers, units, strict=True):
-                    yield _plain_cell(base + number.start(), number[0], code)
-            at = line_end
+    if "(" not in text:
+        return
+    units: list[str | None] = []
+    at = 0
+    for line in text.splitlines(keepends=True):
+        base, at = at, at + len(line)
+        if "(" in line and (new := _heading_codes(line)):
+            units = new
+            continue
+        if not units or not line.strip():
+            continue
+        # Walk back over complete fields. A date or a row label is not a price.
+        figures: list[Figure] = []
+        end = len(line.rstrip())
+        while end and len(figures) <= len(units):
+            start = end
+            while start and not line[start - 1].isspace():
+                start -= 1
+            found = _COLUMN_FIGURE.fullmatch(line, start, end)
+            if not found:
+                break
+            figures.append(Figure.read(base, found))
+            end = start
+            while end and line[end - 1].isspace():
+                end -= 1
+        if len(figures) != len(units):
+            units = []
+            continue
+        for figure, code in zip(reversed(figures), units, strict=True):
+            if cell := figure.cell(code, 0):
+                yield cell
 
 
 def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
@@ -360,7 +375,7 @@ def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
     last = _LAST_LISTED.match(text, end)
     if last:  # "$5,000, 6,000 and 7,500"
         for found in (*listed, last):
-            yield _plain_cell(found.start("number"), found["number"], code)
+            yield from _plain_cell(found.start("number"), found["number"], code)
         return
     row = []
     end = at
@@ -371,7 +386,7 @@ def _after(text: str, at: int, code: str | None) -> Iterator[Cell]:
         end = found.end()
     if len(row) >= 2 and not _MEASURE.match(text, end):  # "Year 1 $10,000 Year 2 11,000 …"
         for found in row:
-            yield _plain_cell(found.start("number"), found["number"], code)
+            yield from _plain_cell(found.start("number"), found["number"], code)
 
 
 def _flattened(text: str) -> Iterator[Cell]:
@@ -407,11 +422,14 @@ def _flattened(text: str) -> Iterator[Cell]:
             continue
         read = end
         scale = scale_of(mark[0])
+        (code,) = codes
         for numbers in groups:
             for start, number in numbers[size - columns :]:
-                yield _plain_cell(start, number, codes.copy().pop(), scale)
+                yield from _plain_cell(start, number, code, scale)
 
 
-def _plain_cell(start: int, number: str, code: str | None, scale: int = 0) -> Cell:
-    value = Decimal(number.replace(",", "")).scaleb(scale)
-    return Cell(start, start + len(number), value, code, scale)
+def _plain_cell(start: int, number: str, code: str | None, scale: int = 0) -> Iterator[Cell]:
+    if len(number) <= LONGEST_NUMBER:
+        read = read_digits(number.replace(" ", ""), comma_decimal=False)
+        if read:
+            yield Cell(start, start + len(number), read[0].scaleb(scale), code, scale)

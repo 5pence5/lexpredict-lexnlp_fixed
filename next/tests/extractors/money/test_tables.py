@@ -31,6 +31,41 @@ def test_the_first_row_has_the_sign() -> None:
     assert " ".join(v for v, _ in money(FIRST_ROW_HAS_THE_SIGN)) == expected
 
 
+@pytest.mark.parametrize("label", ["B", "M", "K", "MM"])
+def test_next_row_or_column_cannot_supply_a_scale(label: str) -> None:
+    table = f"Item | Amount ($)\nA | $1,234\n{label} | 2,000"
+    assert money(table) == [("1234", "USD"), ("2000", "USD")]
+    assert money(f"Item\tAmount\tBand\nA\t£100\t{label}") == [("100", "GBP")]
+    assert money("The fee is $1.2\nmillion.") == [("1200000.0", "USD")]
+
+
+def test_a_repeated_figure_in_the_next_cell_is_separate() -> None:
+    for gap in ("\t", "\n", "\n\n"):
+        text = f"£500{gap}(£500)"
+        assert [text[m.start : m.end] for m in Reader(text).mentions()] == ["£500", "£500"]
+    assert money("Five hundred pounds\n(£500).") == [("500", "GBP")]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Item\tPrice ($)\n3\t$ 42", ["$ 42"]),
+        ("Item\tPrice (£)\n3\tGBP -100", ["GBP -100"]),
+        ("3\t$ 79\tEUR 6", ["$ 79", "EUR 6"]),
+        ("3 $ 12 per day", ["$ 12"]),
+        ("See section 12\nGBP 12.50", ["GBP 12.50"]),
+        ("12\nGBP 12.50", ["12", "GBP 12.50"]),  # two amounts in one column
+        ("5 USD 20", ["USD 20"]),
+        ("5 USD 10 EUR 20 GBP", ["5 USD", "10 EUR", "20 GBP"]),
+        ("1 234\nEUR", ["1 234\nEUR"]),
+        ("$1,000 USD 15 days later", ["$1,000 USD"]),
+        ("10 USD 5% tax", ["10 USD", "5%"]),
+    ],
+)
+def test_the_currency_belongs_to_the_price_not_the_count(text: str, expected: list[str]) -> None:
+    assert [text[m.start : m.end] for m in Reader(text).mentions()] == expected
+
+
 @pytest.mark.parametrize(
     ("heading", "row", "expected"),
     [
