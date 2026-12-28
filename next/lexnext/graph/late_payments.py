@@ -9,6 +9,7 @@ from typing import Final
 from . import payment_events, remittances
 from .breach_refs import makes_payment
 from .facts import Facts, Norm, Range, Term
+from .transfer_events import Recipients
 from .who import Parties
 from .words import FAILURE, PAYMENT_MADE, PAYS, UNPAID
 
@@ -421,7 +422,7 @@ def debtor(text: str, place: Range, failure: Range, parties: Parties) -> str | N
     return None
 
 
-def creditor(said: str, parties: Parties, *, failed: bool = False) -> str | None:
+def creditor(said: str, recipients: Recipients, start: int, *, failed: bool = False) -> str | None:
     """Read a single explicit payee in the failed event or the commanded payment."""
     if not failed and not (_OWES.match(said) or _PASSIVE.match(said)):
         return None
@@ -432,18 +433,17 @@ def creditor(said: str, parties: Parties, *, failed: bool = False) -> str | None
     # the surety might pay an agent if the customer fails to pay the lender.
     if failed and not any(m.start() <= pay.start() < m.end() for m in UNPAID.finditer(said)):
         return None
-    names = sorted(parties.names, key=lambda name: (-len(name), name))
-    known = "|".join(re.escape(name).replace(r"\ ", r"\s+") for name in names)
+    known, local = recipients.names_at(said, start)
     if not (recipient := payment_events.recipient(said, known)):
         return None
     if known and re.search(
         rf"\b(?:and|or)\s+(?:the\s+)?(?:{known})\b", said[recipient.end() :], re.I
     ):
         return None
-    return parties.lookup(recipient["name"])
+    return recipients.parties.lookup(recipient["name"]) or local.get(recipient["name"])
 
 
-def owed_to(text: str, norm: Norm, parties: Parties) -> str | None:
+def owed_to(norm: Norm, recipients: Recipients) -> str | None:
     """Read the name after 'pay' in the command, not one in a preceding condition."""
     if norm.action:
         start, end = norm.action
@@ -451,7 +451,7 @@ def owed_to(text: str, norm: Norm, parties: Parties) -> str | None:
         start, end = norm.bearer[1], norm.end
     else:
         return None
-    return creditor(text[start:end], parties)
+    return creditor(recipients.text[start:end], recipients, start)
 
 
 def other_act(action: str) -> bool:

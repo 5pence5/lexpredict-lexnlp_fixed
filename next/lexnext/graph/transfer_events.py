@@ -9,7 +9,7 @@ from typing import Final, NamedTuple
 
 from .facts import Norm
 from .who import Parties
-from .words import stem
+from .words import STOP, stem
 
 _VERBS: Final = (
     r"share|disclose|deliver|return|provide|submit|send|grant|assign|transfer|"
@@ -52,6 +52,21 @@ _DATIVE: Final = frozenset(
 )
 _ITEM: Final = re.compile(r"\s+(?:an?|the|all|any|its|our|each|their|access|notice)\b", re.I)
 _DESTINATION: Final = re.compile(r"\s+(?:to|with)\s+", re.I)
+_COMPANY: Final = re.compile(
+    r"([A-Z][a-z][A-Za-z]{2,}),?\s+(?i:ltd|llc|llp|plc|inc|corp|corporation|limited|incorporated)\.?"
+)
+_FIRST: Final = re.compile(r"(?:the\s+)?([a-z]+)", re.I)
+_ARTICLE: Final = re.compile(r"\b(?:an?|the)\s+$", re.I)
+# These can name an object of the transfer or a role, even when capitalised.
+_COMMON: Final = re.compile(
+    r"(?i:accounts?|amounts?|balances?|bills?|capital|cash|charges?|claims?|commissions?|"
+    r"compensation|copies|copy|costs?|credits?|damages|debts?|delivery|demands?|deposits?|"
+    r"documents?|fees?|funds?|goods|information|interest|invoices?|money|notices?|orders?|"
+    r"payments?|penalt(?:y|ies)|price|principal|profits?|records?|rent|reports?|royalties|"
+    r"services?|sums?|taxes|wages|agent|bank|broker|borrower|buyer|company|contractor|"
+    r"customer|director|landlord|lender|manager|owner|partner|party|purchaser|seller|"
+    r"supplier|tenant|trustee|vendor)"
+)
 
 
 def include_recipient(text: str, end: int, limit: int) -> int:
@@ -121,14 +136,56 @@ class Recipients:
         names = sorted(self.parties.names, key=lambda name: (-len(name), name))
         return "|".join(re.escape(name).replace(r"\ ", r"\s+") for name in names)
 
-    def missed(self, text: str, verb: str) -> str | None:
+    @cached_property
+    def _companies(self) -> dict[str, str]:
+        """Require a distinctive stem belonging to just one registered name."""
+        owners: dict[str, set[str]] = {}
+        for p in self.parties.entries:
+            for name in (p.name, *p.aliases):
+                if word := _FIRST.match(name.strip()):
+                    owners.setdefault(word[1].casefold(), set()).add(p.id)
+        return {
+            short: p.id
+            for p in self.parties.entries
+            if (company := _COMPANY.fullmatch(p.name))
+            and p.id in self.parties.ids
+            and (short := company[1]).casefold() not in STOP
+            and owners[short.casefold()] == {p.id}
+            and not self.parties.lookup(short)
+            and not _COMMON.fullmatch(short)
+        }
+
+    def names_at(self, text: str, start: int) -> tuple[str, dict[str, str]]:
+        """Allow a shorter recipient name only at its explicit mention.
+
+        A reconstructed failure may have different wording. Even a literal
+        quotation can contain two copies of a name, only one of them tagged.
+        In either case stay with the declared names.
+        """
+        local: dict[str, str] = {}
+        if self._companies and self.text.startswith(text, start):
+            for a, b, owner in self.parties.named_in(start, start + len(text)):
+                short = self.text[a:b]
+                if (
+                    self._companies.get(short) == owner
+                    and text.casefold().count(short.casefold()) == 1
+                    and not _ARTICLE.search(self.text, start, a)
+                ):
+                    local[short] = owner
+        known = self.known
+        if local:
+            known = "|".join((known, *local))
+        return known, local
+
+    def missed(self, text: str, verb: str, start: int) -> str | None:
         """Require the transfer itself to be the act that was omitted."""
         if not verb or not _VERB.search(text):
             return None
-        found = read(text, self.known)
+        known, local = self.names_at(text, start)
+        found = read(text, known)
         if not found or not found.name or stem(found.verb) != verb:
             return None
-        return self.parties.lookup(found.name)
+        return self.parties.lookup(found.name) or local.get(found.name)
 
     def command(self, duty: Norm) -> str | None:
         """Read the recipient in the command, excluding any condition before the actor."""
@@ -138,8 +195,11 @@ class Recipients:
                 end = include_recipient(self.text, end, duty.end)
             elif duty.bearer and start <= duty.bearer[1] < end:
                 start = duty.bearer[1]
-            found = read(self.text[start:end], self.known, command=True)
-            self.commands[duty.id] = (
-                self.parties.lookup(found.name) if found and found.name else None
-            )
+            text = self.text[start:end]
+            known, local = self.names_at(text, start)
+            found = read(text, known, command=True)
+            party = None
+            if found and found.name:
+                party = self.parties.lookup(found.name) or local.get(found.name)
+            self.commands[duty.id] = party
         return self.commands[duty.id]
