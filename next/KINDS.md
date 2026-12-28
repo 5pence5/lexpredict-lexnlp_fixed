@@ -15,7 +15,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `payment.schedule` | Instalments and dated payments | `payment.schedule_value` |
 | `date`, `date.effective`, `date.expiry`, `date.signature`, `date.agreement` | Calendar dates. `date.agreement` is the date a contract gives for itself ("is made on 17 December 2004"), `date.signature` the one next to a signature | `DateValue`, `RangeValue` |
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
-| `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
+| `deadline` | A date or period by which something is due, with the parts `offset` and `trigger`. A period with both dates written out can also have an `end`. | `DeadlineRule` |
 | `period.lookback` | A period that is measured and not due, such as "the 12 months before the claim" | `DeadlineRule` |
 | `period.event` | A time tied to an event with no amount, such as "during the Term" or "until the Closing". Not a deadline | `EventPeriod` |
 | `recurrence` | A time that repeats: "each calendar quarter" | `RecurrenceValue` |

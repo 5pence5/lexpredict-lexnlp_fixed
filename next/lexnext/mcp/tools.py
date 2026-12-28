@@ -21,7 +21,8 @@ from lexnext.compare.model import Change
 from lexnext.compare.report import title
 from lexnext.core.model import is_kind
 from lexnext.extractors.deadlines.calendars import available_calendars, get_calendar
-from lexnext.extractors.deadlines.timeline import TimelineEntry, timeline
+from lexnext.extractors.deadlines.events import event_type
+from lexnext.extractors.deadlines.timeline import TimelineEntry, timeline_with_unmatched
 from lexnext.extractors.terms import Definition
 from lexnext.graph import Consequence, Match, Query, Quote, find
 from lexnext.graph.timing import read_length
@@ -73,6 +74,12 @@ def _day(words: str, what: str) -> date:
         return datetime.fromisoformat(words) if "T" in words else date.fromisoformat(words)
     except ValueError:
         raise RefusedError(f"{what} must be a date such as 2026-05-31") from None
+
+
+def _window_day(words: str, what: str) -> date:
+    """Use local days for the window, even when a caller includes the time."""
+    day = _day(words, what)
+    return day.date() if isinstance(day, datetime) else day
 
 
 @final
@@ -313,7 +320,10 @@ class Toolbox:
             raise RefusedError("give both window_start and window_end")
         window = None
         if window_start:
-            window = (_day(window_start, "window_start"), _day(window_end, "window_end"))
+            window = (
+                _window_day(window_start, "window_start"),
+                _window_day(window_end, "window_end"),
+            )
             if not 0 <= (window[1] - window[0]).days <= 3_700:
                 raise RefusedError("window_end must come after window_start, by ten years at most")
         if calendar and calendar.strip().upper() not in available_calendars():
@@ -323,17 +333,9 @@ class Toolbox:
             inside = self._places(c, clause) if clause else ()
             days = get_calendar(calendar) if calendar else None
 
-            def work_out(events: Mapping[str, date]) -> tuple[TimelineEntry, ...]:
-                return timeline(
-                    c.text, events, calendar=days, window=window, day_first=self._day_first
-                )
-
-            entries = work_out(given)
-            unused = [
-                name
-                for name in given
-                if work_out({k: v for k, v in given.items() if k != name}) == entries
-            ]
+            entries, unused = timeline_with_unmatched(
+                c.text, given, calendar=days, window=window, day_first=self._day_first
+            )
             measured = c.result.of_kind("period.lookback")  # "fees of the last 12 months": not due
             entries = tuple(
                 e
@@ -344,14 +346,18 @@ class Toolbox:
             needed = Counter(
                 one_line(e.trigger)
                 for e in entries
-                if e.trigger and e.missing_code in ("event_date", "event_time")
+                if e.trigger
+                and (
+                    e.missing_code in ("event_date", "event_time")
+                    or (e.missing_code == "choice" and event_type(e.trigger) == "choice")
+                )
             )
             return lean(
                 contract=c.name,
                 version=c.version,
                 **page([self._deadline(c, e) for e in entries], max(0, offset), _limit(limit)),
                 dates_needed=[name for name, _ in needed.most_common(30)],
-                events_not_matched=unused,
+                events_not_matched=list(unused),
                 repeats="Some repeat. Give window_start and window_end to list each date."
                 if window is None and any(e.missing_code == "window" for e in entries)
                 else None,
@@ -583,7 +589,7 @@ class Toolbox:
     def _deadline(c: Contract, e: TimelineEntry) -> Item:
         out = c.quote(e.start, e.end) | lean(starts_from=one_line(e.trigger) if e.trigger else None)
         if e.due is None:
-            return out | lean(no_date=one_line(e.missing or ""))
+            return out | lean(no_date=one_line(e.missing or ""), missing_code=e.missing_code)
         return out | lean(
             date=e.due.date.isoformat(),
             date_is=e.meaning,

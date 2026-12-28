@@ -104,8 +104,9 @@ def test_a_named_term_and_an_unknown_start() -> None:
             "one Party notifying the other of a dispute", date(2021, 11, 10), "2022-01-09",
         ),
         (
+            # The second anniversary itself does not satisfy "more than".
             "more than two years after the claim accrues or becomes known, whichever is later",
-            "the claim accrues or becomes known, whichever is later", date(2022, 6, 20), "2024-06-20",
+            "the claim accrues or becomes known, whichever is later", date(2022, 6, 20), "2024-06-21",
         ),
         (
             "on the last day of the month in which the fifth anniversary of the Closing falls",
