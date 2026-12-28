@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from lexnext import Document, extract
-from lexnext.graph import build_graph, describe, facts_from_result
+from lexnext.graph import ask, build_graph, describe, facts_from_result
 
 from .test_duty_terms import saved
 from .test_graph_links import contract, duty
@@ -184,3 +184,74 @@ def test_short_party_name_and_lettered_annex_survive_raw_extraction():
     (link,) = graph.edges("on_breach")
     assert "sign Annex A" in graph.quote(graph.node(link.source).spans[0])
     assert "suspend service" in graph.quote(graph.node(link.target).spans[0])
+
+
+@pytest.mark.parametrize(
+    "ending",
+    [
+        " or Annex B",
+        " and sign Annex B",
+        " and/or B",
+        " or B by Friday",
+        " " * 120 + "or Annex B",
+        " or " + " " * 120 + "B",
+        ", B and C",
+        ", Annex B or Annex C",
+    ],
+)
+@pytest.mark.parametrize("clip_condition", [True, False])
+def test_a_clipped_list_cannot_commit_the_remedy_to_its_first_document(ending, clip_condition):
+    instruction = "sign Annex A"
+    event = "If Pike fails to sign Annex A"
+    source = "Pike must " + instruction + ("" if clip_condition else ending)
+    remedy = event + (ending if clip_condition else "") + ", Orla may suspend service"
+    facts = contract(
+        f"{source}. {remedy}.",
+        [
+            duty("sign", source, "Pike", action=instruction),
+            duty("hold", remedy, "Orla", kind="permission", conditions=[event]),
+        ],
+    )
+    assert sources(saved(facts)) == (set(), set())
+
+
+def test_a_later_request_to_sign_two_other_documents_does_not_change_this_one():
+    action = "sign Annex A"
+    source = f"Pike must {action}"
+    event = "If Pike fails to sign Annex A"
+    remedy = f"{event}, Orla may suspend service"
+    facts = contract(
+        f"{source}. Sign Annex B or C. {remedy}. Sign this agreement or an annex.",
+        [
+            duty("sign", source, "Pike", action=action),
+            duty("hold", remedy, "Orla", kind="permission", conditions=[event]),
+        ],
+    )
+    assert sources(saved(facts)) == ({"sign"}, {"sign"})
+
+
+@pytest.mark.parametrize(
+    ("event", "rest", "item"),
+    [
+        ("If Pike fails to sign Annex A", " or B", "Annex A"),
+        ("If Pike fails to sign Annex A", " and Annex B", "Annex A"),
+        ("If Pike fails to sign the contract", " amendment", "the contract"),
+        ("If Pike fails to sign Schedule 2", ".1", "Schedule 2"),
+    ],
+)
+def test_an_unlinked_remedy_still_needs_the_complete_condition(event, rest, item):
+    for suffix in ("", rest):
+        remedy = f"{event}{suffix}, Orla may suspend service"
+        graph = saved(
+            contract(
+                f"{remedy}.",
+                [duty("hold", remedy, "Orla", kind="permission", conditions=[event])],
+            )
+        )
+        for question in (
+            f"What if Pike fails to sign {item}?",
+            f"Who may suspend service if Pike fails to sign {item}?",
+        ):
+            answer = ask(graph, question)
+            assert [m.duty for m in answer.matches] == ([] if suffix else ["hold"])
+            assert not answer.unnamed

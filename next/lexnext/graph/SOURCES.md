@@ -1,6 +1,10 @@
 # Sources
 
+The expressions for events and participants in [deadline_questions.py](deadline_questions.py) and the checks in [query.py](query.py) and [pick.py](pick.py) were written for this project on 2026-12-28 under the MIT licence. We used [invented agreements and questions](../../tests/graph/test_deadline_questions.py) about deadlines, transfers, approvals and signatures.
+
 The list of input kinds and relations in `graph_kinds` was derived on 2026-12-27 from this project’s [graph reader](read_result.py) and [kind catalogue](../../KINDS.md), both under the MIT licence. The examples are original.
+
+The appointment phrases, office titles and checks for changes of role in [appointments.py](appointments.py) were written for this project on 2026-12-27 and 2026-12-28 under the MIT licence. We tested them with [invented agreements](../../tests/graph/test_appointments.py) written here on 2026-12-28 under the same licence.
 
 The tests for fee headings, dates and prices incorporated by reference in `price_tables.py` were written here on 2026-12-27 under the MIT licence. We used invented schedules and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
@@ -38,7 +42,11 @@ The expressions for missed signatures, local names, clipped document labels and 
 
 The words for invoice handling and distinguishing payment from other steps in `breach_topics.py` were written for this project on 2026-12-27 under the MIT licence. We tested them with invented agreements and the development split of the linked contracts.
 
+The past forms of invoice and transfer verbs, the quoted report checks and the distinction between a report and its own omission in `breach_topics.py`, `breach_reports.py` and `transfer_events.py` were written here on 2026-12-28 under the MIT licence. We used invented agreements.
+
 The checks on reports of missed invoice actions in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. They use invented agreements and the development split of the linked contracts.
+
+The checks on clipped company mentions, repeated names and adverbs before a missed payment in `transfer_events.py`, `breach_topics.py` and `late_payments.py` were written here on 2026-12-28 under the MIT licence. We tested them on invented transfers and invoices.
 
 The phrases for identifying the recipient of documents, goods and access rights and the checks for local mentions of a company in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 
@@ -121,6 +129,8 @@ The expressions for single and competing clause references in conditions in `loc
 The expressions for the holder and scope of a specific conditional permission in `query.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements with overlapping permissions, obligations and prohibitions.
 
 The expressions for mandatory conditional actions and alternatives that depend on the object in `query.py` and `topics.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented maintenance, insurance and reporting agreements.
+
+The checks for lists of signed documents and references cut short by annotation boundaries in `signature_events.py` and `signature_questions.py` were written here on 2026-12-28 under the MIT licence. They use the existing document grammar and invented agreements.
 
 The expressions for signing and executing a contract in `signature_events.py` and `signature_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements involving amendments, reporting duties and multiple signers.
 

@@ -65,6 +65,23 @@ def matches(item: str, actual: str | None) -> bool:
     return bool(actual and (actual == item or actual.partition(":")[0] == item))
 
 
+def command(graph: ContractGraph, duty: Node, action: str, item: str) -> bool:
+    """Do not turn a choice of documents into a duty to sign the first."""
+    if not matches(item, signature_events.direct(action)):
+        return False
+    if duty.attrs["kind"] != "obligation":
+        return True
+    span = duty.spans[0]
+    start, end = duty.attrs.get("action") or (span.start, span.end)
+    return not signature_events.several(graph.documents[span.doc], start, end, allow_pair=True)
+
+
+def single_condition(graph: ContractGraph, part: Node) -> bool:
+    """Check the whole source for a clipped label or competing signature."""
+    span = part.spans[0]
+    return not signature_events.several(graph.documents[span.doc], span.start, span.end)
+
+
 class Request(NamedTuple):
     """A failure to sign, separate from any other task in the same passage."""
 
@@ -73,20 +90,20 @@ class Request(NamedTuple):
     known: str
     party: str | None
 
-    def fit(self, _graph: ContractGraph, duty: Node, action: str) -> tuple[float, tuple[str, ...]]:
+    def fit(self, graph: ContractGraph, duty: Node, action: str) -> tuple[float, tuple[str, ...]]:
         """Require an express duty to sign this document."""
-        valid = duty.attrs["kind"] == "obligation" and matches(
-            self.item, signature_events.direct(action)
-        )
+        valid = duty.attrs["kind"] == "obligation" and command(graph, duty, action, self.item)
         return float(valid), ()
 
-    def stated(self, _graph: ContractGraph, _duty: Node, failures: Iterable[str]) -> bool:
+    def stated(self, graph: ContractGraph, duty: Node, failures: Iterable[str]) -> bool:
         """Require an unlinked remedy to name the missed signature itself."""
-        for text in failures:
-            if NO_FAILURE.search(text):
+        failed = set(failures)
+        for part in graph.targets(duty.id, "if"):
+            text = part.label
+            if text not in failed or NO_FAILURE.search(text):
                 continue
             missed = signature_events.event(text, self.known, missed=True)
-            if not matches(self.item, missed):
+            if not matches(self.item, missed) or not single_condition(graph, part):
                 continue
             signer = signature_events.actor(text, self.known)
             if not self.party or (signer and self.names.get(signer["name"].lower()) == self.party):

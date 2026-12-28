@@ -215,6 +215,9 @@ def test_speaker_remains_bound_to_the_signature_on_replay(events):
     [
         "Must the Client sign Annex A and Annex B?",
         "Must the Client sign Annex A and B?",
+        "Must the Client sign Annex A or B by Friday?",
+        "Must the Client sign Annex A, B and C?",
+        "Must the Client sign Annex A, Annex B or Annex C?",
         "Who must execute the agreement or the Addendum?",
         "Who may grant access if the Client signs Annex A or Annex B?",
         "What if the Client fails to sign the contract and the amendment?",
@@ -247,3 +250,42 @@ This Agreement is between Selene Limited (the "Operator") and Hazel Limited (the
     ]:
         _check(terms, f"Who must execute {label}?", [clause])
         _check(terms, f"What if the Client fails to sign {label}?", [clause])
+
+
+@pytest.fixture(scope="module")
+def competing():
+    return _build(
+        """SIGNING AGREEMENT
+
+This Agreement is between Selene Limited (the "Operator") and Hazel Limited (the "Client").
+
+1. SIGNATURES
+1.1 The Client must sign Annex A or Annex B.
+1.2 The Client must execute Schedule 1 or 2 within ten days.
+1.3 The Client must sign Annex C and Annex D.
+1.4 The Client must sign the Addendum.
+
+2. RIGHTS
+2.1 If the Client fails to sign Annex A or Annex B, the Operator may suspend work.
+2.2 If the Client signs Annex A and Annex B, the Operator may grant access.
+2.3 If the Client signs the Addendum, the Operator may record consent.
+"""
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Must the Client sign Annex A?", []),
+        ("Must the Client sign Annex B?", []),
+        ("Must the Client sign Schedule 1?", []),
+        ("Who must execute Schedule 2?", []),
+        ("What if the Client fails to sign Annex A?", []),
+        ("Who may grant access if the Client signs Annex A?", []),
+        ("Must the Client sign Annex C?", ["1.3"]),
+        ("Must the Client sign the Addendum?", ["1.4"]),
+        ("Who may record consent if the Client signs the Addendum?", ["2.3"]),
+    ],
+)
+def test_a_choice_does_not_require_the_first_document_on_its_own(competing, question, expected):
+    _check(competing, question, expected)

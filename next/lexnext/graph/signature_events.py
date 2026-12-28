@@ -23,8 +23,13 @@ _DOCUMENT: Final = re.compile(
     r"using|electronically)\b)",
     re.I,
 )
-_JOIN: Final = re.compile(r"\s*,?\s*(?:and(?:/or)?|or)\b(?:\s+(?:signs?|executes?))?", re.I)
-_ANOTHER: Final = re.compile(rf"\s+{_LABEL}(?=\s*(?:$|[.,;:?!()]))", re.I)
+_JOIN: Final = re.compile(
+    r"\s*+(?:(?:,\s*+)?(?P<word>and(?:/or)?|or)\b(?:\s+(?:signs?|executes?))?|(?P<comma>,))",
+    re.I,
+)
+_ANOTHER: Final = re.compile(
+    rf"\s+{_LABEL}(?=\s*(?:$|[.,;:?!()])|\s+(?:and|or|before|by|after|within)\b)", re.I
+)
 _MODAL: Final = r"(?:shall|must|may|can|could|will|should)"
 _UNDONE: Final = (
     r"(?:(?:(?:has|have|had)\s+)?(?:fails?|failed|failure|refuses?|refused)\s+to|"
@@ -51,12 +56,28 @@ _CONTEXT: Final = re.compile(
 )
 
 
-def _document(text: str, verb: re.Match[str] | None) -> str | None:
-    if not verb or not (item := _DOCUMENT.match(text, verb.end())):
+def document_at(text: str, pos: int) -> str | None:
+    """Read the document immediately after a signing verb ending at pos."""
+    if not (item := _DOCUMENT.match(text, pos)):
         return None
     name = (item["attachment"] or "contract").lower()
     label = "".join(item["id"].split()).lower() if item["id"] else ""
     return f"{name}:{label}" if label else name
+
+
+def _document(text: str, verb: re.Match[str] | None) -> str | None:
+    return document_at(text, verb.end()) if verb else None
+
+
+def single_action(text: str, start: int, end: int, document: str) -> bool:
+    """Require the same single document in the action span and its source."""
+    action = text[start:end]
+    verb = _DIRECT.match(action)
+    return bool(
+        verb
+        and document_at(action, verb.end()) == document == document_at(text, start + verb.end())
+        and not several(text, start, end)
+    )
 
 
 def direct(text: str) -> str | None:
@@ -73,14 +94,38 @@ def requested(text: str) -> str | None:
     return direct(text) or _document(text, _CONTEXT.search(text))
 
 
-def several(text: str) -> bool:
-    """Detect competing document names after a single signing request."""
-    for verb in _SIGN.finditer(text):
+def several(text: str, start: int = 0, end: int | None = None, *, allow_pair: bool = False) -> bool:
+    """Detect competing readings of the document after a single signing request.
+
+    A tagged span can stop at "sign Annex A" in "sign Annex A or B".
+    Allow the list to continue past its end, but never start a new
+    signing request in the following text. For a direct duty to sign
+    both A and B, A is mandatory. It need not be enough for a remedy.
+    """
+    for verb in _SIGN.finditer(text, start, len(text) if end is None else end):
         item = _DOCUMENT.match(text, verb.end())
+        # A shortened "Schedule 2.1" can look like a different document.
+        if (
+            end is not None
+            and (seen := _DOCUMENT.match(text, verb.end(), end))
+            and (not item or item.end() != seen.end())
+        ):
+            return True
         if not item or not (join := _JOIN.match(text, item.end())):
             continue
-        if _DOCUMENT.match(text, join.end()) or (item["id"] and _ANOTHER.match(text, join.end())):
-            return True
+        other = _DOCUMENT.match(text, join.end())
+        if not other and item["id"]:
+            other = _ANOTHER.match(text, join.end())
+        if not other:
+            continue
+        # A comma can simply introduce the consequence of a failure.
+        # Only count it as a list separator in "Annex A, B and C".
+        more = _JOIN.match(text, other.end())
+        if join["comma"] and not more:
+            continue
+        if allow_pair and not more and join["word"].lower() == "and":
+            continue
+        return True
     return False
 
 
