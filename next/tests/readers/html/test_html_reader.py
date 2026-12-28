@@ -12,7 +12,7 @@ import pytest
 from lexnext import Document
 from lexnext.files import open_document
 from lexnext.readers.html import HtmlReadError, read_html, reader
-from tests.clock import least_seconds
+from tests.clock import check_growth
 
 
 def read(page: str) -> Document:
@@ -353,24 +353,22 @@ def test_deep_nesting_keeps_the_words() -> None:
     assert "html.too_deep" in codes(d)
 
 
-@pytest.mark.parametrize(
-    "piece",
-    ["<", "<!--", "<a ", '<a b="', "&", "&#", "</", "<![CDATA[", "<b>", "<p>", "<table>", "<td>",
-     "<ol><li>", "</p>", "<b><p>", "<i><b></i>", "<table><tr><td>", "<script>", "<?", "<!DOCTYPE ",
-     '<div style="a:b;', " ", "\xa0", "\n", "<span><u>x</span>", "<u>a<s>b</u>c</s>",
-     "<meta charset=x>"],
-)  # fmt: skip
-def test_time_grows_with_the_size_only(piece: str) -> None:
-    def seconds(size: int) -> float:
-        page = (piece * (size // len(piece))).encode()
-        return least_seconds(lambda: read_html(page))
-
-    seconds(20_000)
-    assert seconds(400_000) < 8 * seconds(100_000) + 0.5
-
-
 def test_a_table_beside_other_text_keeps_its_rows() -> None:
     table = "<table><tr><td>Rate</td><td>5%</td></tr><tr><td>Fee</td><td>2%</td></tr></table>"
     document = read(f"<table><tr><td>{table}</td><td>Beside it</td></tr></table>")
     assert document.text == "Rate\t5%\nFee\t2%\n\nBeside it"
     assert len(document.blocks_of("table.row")) == 2
+
+
+@pytest.mark.parametrize(
+    "piece",
+    [
+        *("<", "<!--", "<a ", '<a b="', "&", "&#", "</", "<![CDATA[", "<b>", "<p>", "<table>"),
+        *("<td>", "<ol><li>", "</p>", "<b><p>", "<i><b></i>", "<table><tr><td>", "<script>"),
+        *("<?", "<!DOCTYPE ", '<div style="a:b;', " ", "\u00a0", "\n", "<span><u>x</span>"),
+        *("<u>a<s>b</u>c</s>", "<meta charset=x>"),
+    ],
+)
+def test_time_grows_with_the_length_of_the_page(piece: str) -> None:
+    raw = piece.encode()
+    check_growth(read_html, lambda size: raw * (size // len(raw) + 1), 200_000, repr(piece))

@@ -1,7 +1,6 @@
 """Tests for the check that a typed value is stated in a quote."""
 
 import datetime
-import time
 from collections.abc import Callable
 from decimal import Decimal, localcontext
 
@@ -19,6 +18,7 @@ from lexnext.ai.stated import (
     readings_percent,
     stated,
 )
+from tests.clock import check_growth
 
 D = Decimal
 READERS: list[Callable[[str], frozenset[object]]] = [
@@ -573,43 +573,6 @@ def test_decimal_context_of_the_caller_does_not_matter() -> None:
         assert not stated(D(1200000), "1,234,567.89")
 
 
-ADVERSARIAL = {
-    "digits": "1" * 100_000,
-    "spaces": "thirty" + " " * 100_000 + "days",
-    "number words": "one hundred and " * 100_000,
-    "falling scales": "one thousand and " * 30_000,
-    "scales": "million " * 30_000,
-    "tens": "thirty " * 30_000,
-    "spoken decimals": "one point " + "two " * 100_000,
-    "halves": "half " * 30_000,
-    "comma groups": "1" + ",000" * 50_000,
-    "space groups": "1" + " 000" * 50_000,
-    "commas": "," * 100_000,
-    "dots": "1.2." * 30_000,
-    "dashes": "5-" * 30_000,
-    "slashes": "1/" * 30_000,
-    "brackets": "(" * 100_000,
-    "restatements": "five (5) " * 30_000,
-    "ranges": "5 or " * 30_000 + "6 days",
-    "lists": "1" + ", 2" * 30_000 + " and 3 days",
-    "rising lists": ", ".join(map(str, range(30_000))) + " and 30000 days",
-    "codes": "USD " * 30_000,
-    "signs": "$" * 100_000,
-    "articles": "a " * 30_000,
-    "months": "1 March " * 30_000,
-    "letters": "a" * 100_000,
-}
-
-
-@pytest.mark.parametrize("name", ADVERSARIAL)
-def test_long_inputs_are_read_in_linear_time(name: str) -> None:
-    start = time.perf_counter()
-    for reader in READERS:
-        reader(ADVERSARIAL[name])
-    # Generous: Windows on GitHub needs 22 seconds for one. Quadratic behaviour would take minutes.
-    assert time.perf_counter() - start < 60
-
-
 FRAGMENTS = st.sampled_from(
     [
         "1",
@@ -770,3 +733,33 @@ def test_written_dates_have_one_reading(day: datetime.date) -> None:
     if 1800 <= day.year < 2200:
         assert readings_date(f"{day.day} {day:%B} {day.year}") == expected
         assert readings_date(f"{day:%B} {day.day}, {day.year}") == expected
+
+
+def _again(piece: str, start: str = "", end: str = "") -> Callable[[int], str]:
+    return lambda count: start + piece * count + end
+
+
+LONG_TEXTS: dict[str, Callable[[int], str]] = {
+    **{
+        piece: _again(piece)
+        for piece in (
+            *("1", "one hundred and ", "one thousand and ", "million ", "thirty ", "half ", ","),
+            *("1.2.", "5-", "1/", "(", "five (5) ", "USD ", "$", "a ", "1 March ", "a"),
+        )
+    },
+    "thirty, blanks, days": _again(" ", "thirty", "days"),
+    "one point two two": _again("two ", "one point "),
+    "1,000,000": _again(",000", "1"),
+    "1 000 000": _again(" 000", "1"),
+    "5 or 5 or 6 days": _again("5 or ", end="6 days"),
+    "1, 2, 2 and 3 days": _again(", 2", "1", " and 3 days"),
+    "0, 1, 2 and 30000 days": lambda count: ", ".join(map(str, range(count))) + " and 30000 days",
+}
+
+
+@pytest.mark.parametrize("text", LONG_TEXTS)
+@pytest.mark.parametrize("reader", READERS)
+def test_time_grows_with_the_length_of_the_quote(
+    reader: Callable[[str], frozenset[object]], text: str
+) -> None:
+    check_growth(reader, LONG_TEXTS[text], 8000, f"{reader.__name__} on {text!r}")

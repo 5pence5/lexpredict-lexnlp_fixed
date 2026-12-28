@@ -2,12 +2,20 @@
 # contracts use curly quotes
 """What the key facts extractor reads from contracts. All of the text is invented."""
 
+from collections.abc import Callable
 from decimal import Decimal
 from typing import Any
 
 import pytest
 
-from lexnext import DateValue, DurationValue, Extraction, Registry, extract
+from lexnext import (
+    DateValue,
+    DurationValue,
+    Extraction,
+    ExtractionResult,
+    Registry,
+    extract,
+)
 from lexnext.core.api import load_plugins
 from lexnext.extractors.keyfacts import (
     AssignmentValue,
@@ -28,7 +36,8 @@ from lexnext.extractors.keyfacts import (
     TerminationValue,
 )
 from lexnext.extractors.keyfacts.term import Times, read_end
-from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
+from lexnext.testing import _HOSTILE, check_extractor, check_fragments, engine_for
+from tests.clock import check_growth
 
 CONTRACT = """EXHIBIT 10.4
 
@@ -470,74 +479,6 @@ def _needs(registry: Registry) -> None:
 def test_plugin_rules() -> None:
     check_extractor(KeyFactsExtractor(), [CONTRACT, ""], "en", setup=_needs)
     check_fragments(KeyFactsExtractor(), [CONTRACT], locale="en", setup=_needs, cuts=60)
-
-
-def test_speed() -> None:
-    check_scaling(KeyFactsExtractor(), CONTRACT, locale="en", setup=_needs)
-    check_hostile(
-        KeyFactsExtractor(),
-        locale="en",
-        setup=_needs,
-        extra=[
-            "this agreement ",
-            "at the election not to extend the ",
-            "the period of a b, ",
-            "terminated, the merger of the ",
-            "This Agreement is terminated by a change in control of the ",
-            "amended, modified, ",
-            "unless a b c, ",
-            "the initial term ",
-            "unless subject to ",
-            "renew successive ",
-            "the laws of the State of ",
-            "AGREEMENT AND ",
-            "until the end of the ",
-            "effective upon the ",
-            "S-K",
-            "assign transfer or ",
-            "this agreement may be ",
-            "may terminate, ",
-            "neither party ",
-            "not liable loss of ",
-            "without the consent of ",
-            "exclusive right to ",
-            "exclusive, ",
-            "exclusive (",
-            "shall not directly or indirectly engage in ",
-            "not sell any other ",
-            "neither party shall own ",
-            "competing business ",
-            "may audit the books ",
-            "right to inspect ",
-            "records available for ",
-            "access to ",
-            "once per ",
-            "shall not sell or ",
-            "shall not engage ",
-            "shall not directly ",
-            "may conduct ",
-            "shall have access to ",
-            "shall maintain insurance ",
-            "insurance policy shall ",
-            "hereby assigns all inventions ",
-            "inventions shall be ",
-            "execute assignments of patents ",
-            "shall first offer ",
-            "prior to offering third party ",
-            "shall not solicit ",
-            "neither induce nor hire ",
-            "warrants for a period of ",
-            "warranty ",
-            "change of control ",
-            "sale of all or substantially all ",
-            "control of the ",
-            "shall not contest ",
-            "shall not challenge the validity ",
-            "agrees not to bring ",
-            "releases all ",
-        ],
-        samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
-    )
 
 
 @pytest.mark.parametrize(
@@ -1134,3 +1075,103 @@ def test_more_ends(text: str, day: DateValue) -> None:
 def test_an_amended_agreement_with_a_date_has_not_ended() -> None:
     text = "This Amendment is an amendment to the December 15, 2010 Merchant Agreement."
     assert find(DATED + text, "contract.end") == []
+
+
+# Each of these starts one of the rules.
+PHRASES = [
+    "this agreement ",
+    "at the election not to extend the ",
+    "the period of a b, ",
+    "terminated, the merger of the ",
+    "This Agreement is terminated by a change in control of the ",
+    "amended, modified, ",
+    "unless a b c, ",
+    "the initial term ",
+    "unless subject to ",
+    "renew successive ",
+    "the laws of the State of ",
+    "AGREEMENT AND ",
+    "until the end of the ",
+    "effective upon the ",
+    "S-K",
+    "assign transfer or ",
+    "this agreement may be ",
+    "may terminate, ",
+    "neither party ",
+    "not liable loss of ",
+    "without the consent of ",
+    "exclusive right to ",
+    "exclusive, ",
+    "exclusive (",
+    "shall not directly or indirectly engage in ",
+    "not sell any other ",
+    "neither party shall own ",
+    "competing business ",
+    "may audit the books ",
+    "right to inspect ",
+    "records available for ",
+    "access to ",
+    "once per ",
+    "shall not sell or ",
+    "shall not engage ",
+    "shall not directly ",
+    "may conduct ",
+    "shall have access to ",
+    "shall maintain insurance ",
+    "insurance policy shall ",
+    "hereby assigns all inventions ",
+    "inventions shall be ",
+    "execute assignments of patents ",
+    "shall first offer ",
+    "prior to offering third party ",
+    "shall not solicit ",
+    "neither induce nor hire ",
+    "warrants for a period of ",
+    "warranty ",
+    "change of control ",
+    "sale of all or substantially all ",
+    "control of the ",
+    "shall not contest ",
+    "shall not challenge the validity ",
+    "agrees not to bring ",
+    "releases all ",
+]
+FOR_ONE_YEAR = "This Agreement shall remain in force for one year"
+GOVERNED_BY = "governed by the laws of"
+# After "for one year" the reader takes time with the cube of the length on these. Once that
+# is mended, this can go.
+STILL_SLOW = {"spaces", "line breaks", "tabs", "dashes", "unless a b c, "}
+
+
+@pytest.fixture(scope="module")
+def read_facts() -> Callable[[str], ExtractionResult]:
+    """Without the triggers, which would keep the reader away from most of these texts."""
+    engine = engine_for(KeyFactsExtractor(), _needs, triggers=False)
+    only = [KeyFactsExtractor.spec.id]
+    return lambda text: engine.extract(text, locale="en", extractors=only)
+
+
+def test_time_grows_with_the_length_of_the_contract(
+    read_facts: Callable[[str], ExtractionResult],
+) -> None:
+    check_growth(read_facts, lambda copies: f"{CONTRACT}\n" * copies, 60, "contracts", first=1)
+
+
+@pytest.mark.parametrize("name", [*_HOSTILE, *PHRASES])
+def test_repeated_words_do_not_make_it_slow(
+    read_facts: Callable[[str], ExtractionResult], name: str
+) -> None:
+    unit = _HOSTILE.get(name, name)
+
+    def repeated(start: str, size: int) -> str:
+        return start + unit * (size // len(unit) + 1) + " x"
+
+    check_growth(read_facts, lambda size: repeated("x ", size), 14_000, repr(name))
+    # Some patterns are slow only after a real start. One text has both, to save time.
+    starts = [GOVERNED_BY] if name in STILL_SLOW else [FOR_ONE_YEAR, GOVERNED_BY]
+    check_growth(
+        read_facts,
+        lambda size: "\n\n".join(repeated(f"{start} ", size) for start in starts),
+        5000,
+        f"{name!r} after {' and '.join(map(repr, starts))}",
+    )

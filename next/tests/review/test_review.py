@@ -10,7 +10,7 @@ from lexnext import extract
 from lexnext.review import CHECKS, GROUPS, NEEDS, review, to_markdown
 from lexnext.review.__main__ import main
 from lexnext.review.conflicts import read_words
-from tests.clock import least_seconds
+from tests.clock import check_growth
 
 HEAD = (
     "SUPPLY AGREEMENT\n\n"
@@ -664,29 +664,6 @@ def test_text_cut_off_anywhere():
         review(ALL[cut:])
 
 
-@pytest.mark.parametrize(
-    "unit",
-    [
-        "not liable ",
-        "one ",
-        "[ ] ",
-        "____ ",
-        "( ",
-        "The Supplier shall not be liable to the Buyer. ",
-        "This Agreement shall automatically renew unless notice ",
-        "the Supplier and the Buyer or ",
-    ],
-)
-def test_repetitive_text_is_not_slow(unit):
-    def seconds(size):
-        result = extract((HEAD + unit * (size // len(unit)))[:size], locale="en")
-        return least_seconds(lambda: review(result))
-
-    seconds(2_000)
-    small, large = seconds(8_000), seconds(32_000)
-    assert large < 0.5 or large < 10 * small
-
-
 def test_markdown_shows_everything_and_hides_nothing_as_markup():
     text = HEAD + "1. The *Buyer* shall pay <b>sixty</b> (30) sixty (30) days after delivery.\n"
     page = to_markdown(review(text), "a_b.txt")
@@ -722,3 +699,23 @@ def test_command_line(tmp_path, capsys):
 )
 def test_reading_number_words(words, number):
     assert read_words(words) == number
+
+
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "not liable ",
+        "one ",
+        "[ ] ",
+        "____ ",
+        "( ",
+        "The Supplier shall not be liable to the Buyer. ",
+        "This Agreement shall automatically renew unless notice ",
+        "the Supplier and the Buyer or ",
+    ],
+)
+def test_time_grows_with_the_length_of_the_contract(unit):
+    def extracted(size):  # not part of the time that counts
+        return extract(HEAD + unit * (size // len(unit) + 1), locale="en")
+
+    check_growth(review, extracted, 30_000, repr(unit), times=15, first=1000)

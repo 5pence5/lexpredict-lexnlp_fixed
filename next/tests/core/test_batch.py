@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import multiprocessing
+import threading
 import time
 
 import pytest
@@ -42,12 +43,6 @@ def test_never_reads_too_far_ahead():
 
     for done, _ in enumerate(extract_many(source(), workers=2, max_pending=5, **OPTIONS)):
         assert read <= done + 5
-
-
-def test_large_documents_do_not_block():
-    texts = ["REF-1 " * 100_000] * 4
-    results = list(extract_many(texts, workers=2, max_pending=16, **OPTIONS))
-    assert [len(r) for r in results] == [100_000] * 4
 
 
 def test_closing_stops_the_workers():
@@ -147,3 +142,51 @@ def test_custom_values_can_be_written_by_the_caller():
     assert result.to_dict()["extractions"][0]["value"] == {"type": "fake.custom", "name": "x"}
     assert ExtractionResult.from_dict(result.to_dict(), Document("x"), codec=engine.codec) == result
     assert result.settings == engine.extract("x", locale="en").settings
+
+
+def run_or_fail(documents, **options):
+    """Run in a thread that can be left behind, so that a hang is a failure after a minute."""
+    results, errors = [], []
+
+    def run():
+        try:
+            results.extend(extract_many(documents, **options, **OPTIONS))
+        except Exception as error:
+            errors.append(error)
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    thread.join(60)
+    if thread.is_alive():
+        for process in multiprocessing.active_children():
+            process.kill()
+        pytest.fail("not done after a minute: the parent or a worker waits for ever")
+    assert not errors
+    return results
+
+
+def test_large_documents_and_results_do_not_block_each_other():
+    """A pipe holds some 200 KB. Each document is 500 KB long, and so are its results.
+
+    A parent that sends a document to a busy worker waits until the worker has read it, and the
+    worker waits until the parent has read its results. Nothing would end that.
+    """
+    counts = [8000 + i for i in range(6)]
+    texts = [f"{i} " + "REF-1 " * n + "word " * 90_000 for i, n in enumerate(counts)]
+    results = run_or_fail(texts, workers=2, max_pending=16)
+    assert [r.document.text[:2] for r in results] == [text[:2] for text in texts]
+    for result, text, count in zip(results, texts, counts, strict=True):
+        assert result.document.text == text
+        assert len(result) == count
+        assert result[-1].start == text.rindex("REF-1")
+
+
+def test_a_source_that_ends_after_all_work_is_done():
+    """The last results are in before the source says that it has no more documents."""
+
+    def source():
+        yield from (f"REF-{i}" for i in range(4))
+        time.sleep(0.3)  # the workers finish meanwhile
+
+    results = run_or_fail(source(), workers=2, max_pending=8)
+    assert [r.document.text for r in results] == [f"REF-{i}" for i in range(4)]

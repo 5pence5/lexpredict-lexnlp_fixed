@@ -19,6 +19,7 @@ from lexnext.packs.eu.provisions import _compare, reader
 from lexnext.packs.eu.references import ReferenceReader, references
 from lexnext.packs.eu.rules import Names, Rules, expand, languages, rules
 from lexnext.packs.eu.values import values
+from tests.clock import check_growth
 
 LANGUAGES = languages()
 JUNK = [
@@ -260,18 +261,6 @@ def _quick(run: Callable[[], object], limit: float) -> bool:
     return False
 
 
-@pytest.mark.parametrize("kind", HOSTILE)
-def test_time_grows_with_length_only(kind: str) -> None:
-    for code in LANGUAGES:
-        for name, read in readers(code).items():
-            list(read("C-1/12"))  # loads the tables
-            for size, limit in ((4_000, 0.6), (8_000, 1.2)):
-                text = HOSTILE[kind](size)
-                assert _quick(lambda read=read, text=text: list(read(text)), limit), (
-                    f"{code} {name} with {size} characters"
-                )
-
-
 @pytest.mark.parametrize("code", LANGUAGES)
 def test_long_lists_of_inner_units_are_read_once(code: str) -> None:
     """``para. 1, para. 1, …`` names no article. It was once read again from every item."""
@@ -321,3 +310,27 @@ def test_names_from_a_text_are_taken_letter_by_letter() -> None:
 )
 def test_order_of_items(last: str, value: str, order: int | None) -> None:
     assert _compare(last, value) == order
+
+
+@pytest.mark.parametrize("kind", HOSTILE)
+@pytest.mark.parametrize("code", LANGUAGES)
+def test_time_grows_with_the_length_of_hostile_text(code: str, kind: str) -> None:
+    """The languages share their code, and differ in words and patterns.
+
+    A slow pattern shows in a short text. What adds a little to each step needs a long one, and
+    for that one language is enough, which takes turns.
+    """
+    turn = LANGUAGES.index(code) + list(HOSTILE).index(kind)
+    # Each of several joined cases names all the others, so a list of them grows with its square.
+    listed = kind in {"cases", "old cases"}
+    text = cache(HOSTILE[kind])  # some take longer to write than to read
+    for number, (name, read) in enumerate(readers(code).items()):
+        long = (turn + number) % len(LANGUAGES) == 0 and not listed
+        check_growth(
+            lambda text, read=read: list(read(text)),
+            text,
+            20_000 if long else 4000,
+            f"{code} {name} on {kind}",
+            limit=6 if listed else 1.5,
+            least=0.00005,
+        )

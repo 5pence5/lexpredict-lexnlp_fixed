@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 import pytest
 
 from lexnext import Annotation, Document, Registry
-from lexnext.extractors.money import MoneyTerm, analyse, from_dict, to_dict
+from lexnext.extractors.money import FoundTerm, MoneyTerm, analyse, from_dict, to_dict
 from lexnext.extractors.money.plugin import MoneyExtractor, register
 from lexnext.testing import check_extractor, check_hostile, check_scaling, engine_for
-from tests.clock import least_seconds
+from tests.clock import check_growth
 
 SAMPLES = [
     'The Buyer shall pay $5,000,000 (the "Price"). Liability is capped at 10% of the Price.',
@@ -67,33 +69,6 @@ def test_shares_of_votes_are_not_payments() -> None:
     kinds = {e.kind for e in engine.extract(SAMPLES[3], locale="en")}
     assert "measure.term" in kinds
     assert "payment.floor" not in kinds
-
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        "the sum of " * 400 + "$5",
-        "the greater of " * 400 + "$5 and 3",
-        "$5 plus " * 1500 + "$5",
-        "5% of " * 1500 + "X",
-        "half of " * 2000,
-        "(" * 5000 + "$5",
-        "not less than $1 and " * 1500,
-        "000 " * 8000,
-        "two hundred thousand million " * 800,
-        "5% of Net Sales up to $1, " * 1000,
-        "$" + "9" * 50_000,
-        "the amount by which " * 800,
-        "10 / ² ½ € ) (",
-        "",
-    ],
-    ids=lambda text: repr(text[:20]),
-)
-def test_hostile_text(text: str) -> None:
-    for found in analyse(text).terms:
-        assert text[found.start : found.end].strip() == text[found.start : found.end]
-        assert from_dict(to_dict(found.term.formula)) == found.term.formula
-    assert least_seconds(lambda: analyse(text), 5) < 5
 
 
 def test_terms_never_overlap() -> None:
@@ -171,3 +146,46 @@ def test_a_single_sum_has_no_rate() -> None:
     (found,) = engine.extract("The price is $500.", locale="en", kinds={"money"})
     assert "per" not in dict(found.attributes)
     assert not found.parts
+
+
+@pytest.mark.parametrize(
+    ("start", "unit", "end", "count", "times"),
+    [
+        ("", "the sum of ", "$5", 600, 3),
+        ("", "the greater of ", "$5 and 3", 400, 8),
+        ("", "$5 plus ", "$5", 1500, 20),
+        ("", "5% of ", "X", 1500, 20),
+        ("", "half of ", "", 2000, 20),
+        ("", "(", "$5", 5000, 20),
+        ("", "not less than $1 and ", "", 800, 20),
+        ("", "000 ", "", 8000, 20),
+        ("", "two hundred thousand million ", "", 800, 20),
+        ("", "5% of Net Sales up to $1, ", "", 400, 20),
+        ("$", "9", "", 50_000, 20),
+        ("", "the amount by which ", "", 800, 8),
+    ],
+)
+def test_long_and_deep_terms_are_read_in_step_with_length(
+    start: str, unit: str, end: str, count: int, times: int
+) -> None:
+    def text(repeats: int) -> str:
+        return start + unit * repeats + end
+
+    # "The sum of" looks ahead over some hundred words. Its shorter text has to be past that.
+    found = check_growth(analyse, text, count, repr(unit), times=times, first=100, least=0)
+    _check_terms(found.terms, text(count))
+
+
+@pytest.mark.parametrize("text", ["", "10 / ² ½ € ) ("])
+def test_scraps_of_money_do_not_crash(text: str) -> None:
+    _check_terms(analyse(text).terms, text)
+
+
+def _check_terms(terms: Iterable[FoundTerm], text: str) -> None:
+    for term in terms:
+        words = text[term.start : term.end]
+        assert words, f"an empty term at {term.start}"
+        assert words == words.strip(), f"a blank at the edge of {words[:80]!r}"
+        formula = term.term.formula
+        same = from_dict(to_dict(formula)) == formula
+        assert same, f"the formula of {words[:80]!r} changes when it is written and read"

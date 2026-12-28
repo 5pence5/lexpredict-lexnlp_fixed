@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import ast
 import itertools
+import math
+import re
 import subprocess
 import sys
 import threading
@@ -14,6 +16,7 @@ import pytest
 import lexnext
 from lexnext import LazyResource, PluginLoadError, Registry, default_engine, extract, testing
 from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
+from tests.clock import least_seconds
 
 from .fakes import Fake, finder, spec
 
@@ -133,25 +136,6 @@ def test_kit_rejects(bad, message):
         check_extractor(bad, ["xx", "z"], "en")
 
 
-def test_kit_rejects_slow_extractors():
-    def quadratic(view, context):
-        for start in range(0, len(view.text), 20):
-            view.text.count("q", start)
-            sum(1 for _ in range(start // 20))
-        return []
-
-    slow = Fake(spec("t.slow"), quadratic)
-    with pytest.raises(AssertionError, match="times as long"):
-        check_scaling(slow, "some words " * 500)
-    backtracking = finder("t.slow", r"(?:a+)+$")
-    with pytest.raises(AssertionError, match="took"):
-        check_hostile(backtracking, characters=2600, seconds=0.2)
-    after_a_match = finder("t.slow", r"within \d+ days *,? *of")
-    check_hostile(after_a_match, characters=40_000, seconds=0.2)
-    with pytest.raises(AssertionError, match=r"after 'within 30 days' took"):
-        check_hostile(after_a_match, samples=["within 30 days."], characters=40_000, seconds=0.2)
-
-
 @pytest.fixture
 def clock(monkeypatch):
     """Replace the clock of the speed checks with one that a test moves on by hand."""
@@ -218,3 +202,67 @@ def test_registry_rejects_wrong_objects():
             spec("t.a", **bad)
     with pytest.raises(ValueError, match="dotted"):
         spec("plain")
+
+
+# The speed checks. Most run on the clock that a test moves on, with the limits that authors get.
+
+
+def costs(clock, seconds):
+    """An extractor that takes as long as ``seconds`` says for its number of characters."""
+
+    def run(view, context):
+        clock[0] += seconds(len(view.text))
+        return []
+
+    return Fake(spec("t.costs"), run)
+
+
+@pytest.mark.parametrize(
+    "seconds",
+    [lambda n: n / 10_000, lambda n: n * math.log(n) / 100_000, lambda n: n**1.3 / 200_000],
+    ids=["in step", "n log n", "a little more"],
+)
+def test_kit_accepts_a_slow_extractor_in_step_with_length(clock, seconds):
+    check_scaling(costs(clock, seconds), "some words")
+    check_hostile(costs(clock, seconds), samples=["some words."])
+
+
+def test_kit_rejects_cost_that_grows_too_fast(clock):
+    squared = costs(clock, lambda n: n**2 / 10**8)
+    with pytest.raises(AssertionError, match=r"took 6\d times as long"):
+        check_scaling(squared, "some words")
+    with pytest.raises(AssertionError, match=r"20000 characters of letters took 4\.0 s"):
+        check_hostile(squared)
+    with pytest.raises(AssertionError, match=r"3\d characters of letters took"):
+        check_hostile(costs(clock, lambda n: 2.0 ** (n - 35)))
+
+
+def test_kit_finds_a_slow_pattern_that_needs_a_real_start(clock):
+    def run(view, context):
+        for match in re.finditer(r"within \d+ days( *)", view.text):
+            clock[0] += len(match[1]) ** 2 / 10**8
+        return []
+
+    late = Fake(spec("t.late"), run)
+    check_hostile(late)
+    with pytest.raises(AssertionError, match=r"spaces after 'within 30 days' took 4\.0 s"):
+        check_hostile(late, samples=["within 30 days."])
+
+
+def test_kit_rejects_slow_patterns_on_the_real_clock():
+    endless = finder("t.endless", r"(?:a+)+$")
+
+    def guarded(view, context):
+        assert "a" * 50 not in view.text, "this would never end"
+        return endless.run(view, context)
+
+    with pytest.raises(AssertionError, match=r"\d\d characters of letters took"):
+        check_hostile(Fake(spec("t.guarded"), guarded), seconds=0.1)
+
+    # How long this takes depends on the machine, and so does the limit.
+    pattern = r"within \d+ days *,? *of"
+    text = "within 30 days" + " " * 6000 + " x"
+    limit = least_seconds(lambda: re.search(pattern, text), enough=0.03) / 4
+    late = finder("t.late", pattern)
+    with pytest.raises(AssertionError, match="after 'within 30 days' took"):
+        check_hostile(late, characters=6000, seconds=limit, samples=["within 30 days."])

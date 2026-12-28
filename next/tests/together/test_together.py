@@ -9,6 +9,7 @@ import warnings
 import pytest
 
 from lexnext import default_engine
+from tests.clock import without_collection
 from tests.together.snapshot import (
     CONTRACTS,
     DATASET,
@@ -95,20 +96,52 @@ def test_every_extractor_has_expected_results(current):
         pytest.skip(f"no current expected results yet for {', '.join(missing)}. {ACCEPT}")
 
 
-def test_dataset_results_have_not_changed(current):
-    path = EXPECTED / "dataset.json"
-    if not DATASET.is_dir() or not path.exists():
-        pytest.skip("the dataset or its expected results are not here")
-    before = json.loads(path.read_text(encoding="utf-8"))
-    after = dataset_summary(default_engine())
-    renewed = _with_new_version(current)
-    changes = [
-        f"{contract} {plugin}: {old or 'nothing'} -> {new or 'nothing'}"
-        for contract in sorted(before)  # new contracts may come in without this file
-        for plugin in sorted(before.get(contract, {}).keys() | after.get(contract, {}).keys())
-        if (old := before.get(contract, {}).get(plugin))
-        != (new := after.get(contract, {}).get(plugin))
-        and plugin not in renewed
-        and any(plugin in found for found in before.values())
+type Summary = dict[str, dict[str, str]]
+
+
+def _dataset_changes(before: Summary, after: Summary, renewed: set[str]) -> list[str]:
+    """Say what differs for the recorded contracts and extractors. Others are not compared."""
+    recorded = {plugin for found in before.values() for plugin in found}
+    changes = []
+    for contract, old in before.items():
+        new = after.get(contract)
+        if new is None:
+            changes.append(f"{contract}: no results any more")
+            continue
+        changes += [
+            f"{contract}: {plugin} found {old.get(plugin, 'nothing')} before "
+            f"and {new.get(plugin, 'nothing')} now"
+            for plugin in sorted(recorded - renewed)
+            if old.get(plugin) != new.get(plugin)
+        ]
+    return changes
+
+
+def test_results_on_the_dataset_have_not_changed(current):
+    record = EXPECTED / "dataset.json"
+    if not DATASET.is_dir() or not record.exists():
+        pytest.skip("no dataset, or no record of it")
+    before = json.loads(record.read_text(encoding="utf-8"))
+    assert before
+    with without_collection():
+        after = dataset_summary(default_engine())
+    changes = _dataset_changes(before, after, _with_new_version(current))
+    message = f"{len(changes)} results changed (a count and a fingerprint of each):"
+    assert not changes, "\n".join([message, *changes[:40], ACCEPT])
+
+
+def test_which_changes_on_the_dataset_count():
+    before = {"one": {"a": "3 xyz", "b": "1 abc"}, "two": {"a": "2 klm"}}
+    assert _dataset_changes(before, before, set()) == []
+    # A new contract, a new extractor, and an extractor with a new version
+    after = {"one": {"a": "3 xyz", "b": "9 new", "c": "1 n"}, "two": before["two"], "three": {}}
+    assert _dataset_changes(before, after, {"b"}) == []
+    assert _dataset_changes(before, after, set()) == ["one: b found 1 abc before and 9 new now"]
+    after = {"one": {"a": "3 other"}}
+    assert _dataset_changes(before, after, set()) == [
+        "one: a found 3 xyz before and 3 other now",
+        "one: b found 1 abc before and nothing now",
+        "two: no results any more",
     ]
-    assert not changes, "\n".join([*changes[:60], ACCEPT])
+    after = {**before, "two": {"a": "2 klm", "b": "1 abc"}}
+    assert _dataset_changes(before, after, set()) == ["two: b found nothing before and 1 abc now"]

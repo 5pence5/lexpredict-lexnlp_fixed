@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import time
 from pathlib import Path
 
 import pytest
@@ -13,6 +12,7 @@ from lexnext import extract as core_extract
 from lexnext.extractors.obligations import Norm, extract
 from lexnext.extractors.obligations.plugin import NormValue, ObligationExtractor, register
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+from tests.clock import check_growth
 
 SAMPLES = [
     "The Supplier shall deliver the Goods to the Buyer within 30 days after receipt of the Order.",
@@ -594,21 +594,6 @@ def test_duties_on_bullet_lines() -> None:
     assert {"manage", "prepare"} <= {n.verb.text for n in extract(text).norms}
 
 
-@pytest.mark.parametrize("unit", ["is entitled to ", "shall: ", "(a) shall ", "it shall pay, "])
-def test_an_endless_sentence_takes_time_in_step_with_its_length(unit: str) -> None:
-    def seconds(size: int) -> float:
-        text = (unit * size)[:size]
-        times = []
-        for _ in range(2):
-            start = time.process_time()
-            extract(text)
-            times.append(time.process_time() - start)
-        return min(times)
-
-    # About 12 times when nothing disturbs it, and 64 times if it were quadratic.
-    assert seconds(32_000) < 30 * seconds(4_000)
-
-
 @pytest.mark.parametrize(
     ("text", "kind", "actor"),
     [
@@ -920,3 +905,18 @@ def test_nothing_after_the_trigger_leaves_no_empty_part(text: str, action: str) 
 def test_public_bodies_and_groups_can_hold_a_duty(who):
     norms = extract(f"The {who} shall build the road.").norms
     assert [(n.kind, n.bearer.text) for n in norms] == [("obligation", f"The {who}")]
+
+
+@pytest.mark.parametrize("unit", ["is entitled to ", "shall: ", "(a) shall ", "it shall pay, "])
+def test_time_grows_with_the_length_of_an_endless_sentence(unit: str) -> None:
+    # It looks back over some thousand characters. The cost still grows a little faster than the
+    # length at this size: three times the text takes up to four times as long.
+    check_growth(
+        extract,
+        lambda size: unit * (size // len(unit) + 1),
+        18_000,
+        repr(unit),
+        times=3,
+        limit=1.8,
+        first=500,
+    )

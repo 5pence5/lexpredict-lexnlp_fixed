@@ -103,28 +103,6 @@ def test_a_reader_that_could_not_say_leaves_the_confidence_alone() -> None:
     assert fit_second(silent) is None
 
 
-def test_the_proven_limit_holds_and_more_is_accepted() -> None:
-    broken, gains = 0, []
-    for seed in range(12):
-        rng = random.Random(seed)
-        items = observations(rng, units=160)
-        both = [replace(o, opinion=read(rng, o, 1.0)) for o in items]
-        new = observations(rng, units=200, first_type=0)
-        fresh = [replace(o, opinion=read(rng, o, 1.0)) for o in new]
-        alone = build_reviewer(items, dataset="", date="", error=0.15)
-        reviewer = build_reviewer(both, dataset="", date="", error=0.15)
-        assert reviewer.second is not None
-        plain = [c for c in alone.model.claims(new) if alone.policy.accepts(c)]
-        rated = reviewer.second.apply(reviewer.model.claims(fresh))
-        passed = [c for c in rated if reviewer.policy.accepts(c)]
-        broken += sum(not c.item.correct for c in passed) > 0.15 * len(passed)
-        gains.append(
-            sum(bool(c.item.correct) for c in passed) - sum(bool(c.item.correct) for c in plain)
-        )
-    assert broken <= 3  # each may fail with a chance of 1 in 10
-    assert sorted(gains)[2] > 0
-
-
 def _labelled(run: Engine, rng: random.Random, documents: int) -> list[Observation]:
     out: list[Observation] = []
     for d in range(documents):
@@ -177,3 +155,42 @@ def test_unseen_types_are_rated_with_the_second_opinion_too() -> None:
         wrong = [c.confidence for c in kept_out.claims if not c.item.correct]
         right = [c.confidence for c in kept_out.claims if c.item.correct]
         assert max(wrong) < min(right)
+
+
+def test_the_error_limit_holds_and_the_second_reader_helps() -> None:
+    """Three worlds of 160 contracts to learn from and 200 new ones, with 6 claims in each."""
+    shares, stated, gains = [], [], []
+    for seed in range(3):
+        rng = random.Random(seed)
+        items = [replace(o, opinion=read(rng, o, 1.0)) for o in observations(rng, units=360)]
+        learn, fresh = items[: 160 * 6], items[160 * 6 :]
+        assert not {o.unit for o in learn} & {o.unit for o in fresh}
+        accepted = _accepted(learn, fresh)
+        alone = _accepted(_unread(learn), _unread(fresh))
+        # Unless told otherwise, a claim may be no more than twice as doubtful as the limit.
+        assert min(c.confidence for c in accepted) >= 0.7
+        right = sum(bool(c.item.correct) for c in accepted)
+        shares.append(1 - right / len(accepted))
+        stated.append(1 - sum(c.confidence for c in accepted) / len(accepted))
+        gains.append(right - sum(bool(c.item.correct) for c in alone))
+    # The promise may fail in one world of ten.
+    assert sum(share > 0.15 for share in shares) <= 1, f"wrong among the accepted: {shares}"
+    # About 600 of the 1200 new claims are right and sure enough. Alone, hardly any are.
+    assert min(gains) > 300, f"right claims accepted thanks to the second reader: {gains}"
+    # The confidence behind the decisions is honest too, which shows faults that a limit hides.
+    assert abs(sum(shares) - sum(stated)) < 0.09, f"wrong: {shares}, but expected: {stated}"
+
+
+def _unread(items: list[Observation]) -> list[Observation]:
+    return [replace(o, opinion=None) for o in items]
+
+
+def _accepted(learn: list[Observation], fresh: list[Observation]) -> list[Claim]:
+    reviewer = build_reviewer(learn, dataset="", date="", error=0.15)
+    claims = reviewer.model.claims(fresh)
+    if learn[0].opinion is None:
+        assert reviewer.second is None
+    else:
+        assert reviewer.second is not None
+        claims = reviewer.second.apply(claims)
+    return [c for c in claims if reviewer.policy.accepts(c)]

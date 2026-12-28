@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
 
-from functools import partial
 from pathlib import Path
 
 import pytest
@@ -17,7 +16,7 @@ from lexnext.graph.amend_read import (
     read_amendment,
     read_amendments,
 )
-from tests.clock import least_seconds
+from tests.clock import check_growth, least_seconds
 
 from . import score_amendments
 
@@ -515,27 +514,6 @@ def test_any_text_gives_ranges_inside_it(text: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "piece",
-    [
-        '{n}. Section {n}.1 is deleted and replaced with the following:\n\n"{n}.1 Pay."\n\n',
-        "“ ",
-        "'a ",
-        "Section 5, ",
-        "is hereby amended ",
-        "(a) ",
-        " ",
-        "\n",
-    ],
-)
-def test_time_grows_with_length_and_not_faster(piece: str) -> None:
-    def seconds(size: int) -> float:
-        parts = [piece.replace("{n}", str(n % 90 + 1)) for n in range(size // len(piece))]
-        return least_seconds(lambda: read_amendment("".join(parts)))
-
-    assert seconds(40_000) < 8 * seconds(10_000) + 0.5
-
-
-@pytest.mark.parametrize(
     "body",
     [
         "Clause 2 (other than clause 2.1) is deleted.",
@@ -698,23 +676,6 @@ def test_the_day_it_takes_effect_is_not_the_day_it_is_made(said, date):
         "1. Clause 2.1 is deleted.\n"
     )
     assert read_amendment(text).effective_date == date
-
-
-@pytest.mark.parametrize(
-    "unit",
-    [
-        "Amendment to Agreement\n",
-        '1. Clause 2.1 is replaced with the following: "Pay the Fee."\n\n',
-        "clause 2.1 is deleted and ",
-        '"a" is replaced with "b" and ',
-    ],
-)
-def test_repeated_text_takes_linear_time(unit):
-    times = []
-    for size in (15_000, 60_000):
-        text = UK.format(unit * (size // len(unit)))
-        times.append(least_seconds(partial(read_amendments, text)))
-    assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise
 
 
 def test_an_addition_that_names_no_number_does_not_crash() -> None:
@@ -956,3 +917,43 @@ def test_two_sections_that_each_name_the_contract_both_go():
     )
     items = read_amendment(US.format(words)).instructions
     assert [(i.op, i.target) for i in items] == [("delete_clause", "7"), ("delete_clause", "8")]
+
+
+def _replacements(count: int) -> str:
+    return "".join(
+        f'{n}. Section {n}.1 is deleted and replaced with the following:\n\n"{n}.1 Pay."\n\n'
+        for n in (1 + k % 90 for k in range(count))
+    )
+
+
+@pytest.mark.parametrize(
+    "piece",
+    ["“ ", "'a ", "Section 5, ", "is hereby amended ", "(a) ", " ", "\n", "replacements"],
+)
+def test_time_grows_with_the_length_of_an_amendment(piece: str) -> None:
+    def text(size: int) -> str:
+        if piece == "replacements":
+            return _replacements(size // 78 + 1)
+        return piece * (size // len(piece) + 1)
+
+    check_growth(read_amendment, text, 40_000, repr(piece))
+
+
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "Amendment to Agreement\n",
+        '1. Clause 2.1 is replaced with the following: "Pay the Fee."\n\n',
+        "clause 2.1 is deleted and ",
+        '"a" is replaced with "b" and ',
+    ],
+)
+def test_time_grows_with_the_length_of_several_amendments(unit: str) -> None:
+    # Between 3000 and 5000 characters the cost takes a step, so the shorter text is past that.
+    check_growth(
+        read_amendments,
+        lambda size: UK.format(unit * (size // len(unit) + 1)),
+        30_000,
+        repr(unit),
+        times=6,
+    )

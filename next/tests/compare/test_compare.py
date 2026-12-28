@@ -27,7 +27,7 @@ from lexnext import (
 from lexnext.compare import Comparison, compare
 from lexnext.compare.__main__ import main
 from lexnext.compare.report import to_html, to_markdown
-from tests.clock import least_seconds
+from tests.clock import check_growth
 
 HEAD = 'This Agreement is made between Acme Limited ("Supplier") and Beta Limited ("Customer").\n\n'
 OLD = (
@@ -353,22 +353,6 @@ def test_no_new_word_is_ever_hidden(nouns: list[str], data: st.DataObject) -> No
     result = compare("\n\n".join(clauses), "\n\n".join(changed))
     position = result.new_text.index(word)
     assert any(c.new and c.new.start <= position < c.new.end for c in result.substantive)
-
-
-def test_cost_grows_with_length_not_its_square() -> None:
-    def contract(size: int) -> str:
-        return "\n\n".join(
-            f"{n}. The Supplier shall deliver item{n} and part{n * 7} to site{n * 3} within "
-            f"{n % 60 + 1} days of order{n * 5}."
-            for n in range(1, size)
-        )
-
-    def cost(size: int) -> float:
-        text = contract(size)
-        return least_seconds(lambda: compare(text, text.replace("days", "weeks")))
-
-    cost(50)
-    assert cost(800) < 12 * cost(200) + 0.5
 
 
 def test_reports_escape_the_contract() -> None:
@@ -873,3 +857,24 @@ def test_a_report_shows_the_words_of_a_contract_and_never_runs_them() -> None:
     report = to_markdown(compare(old, new))
     assert "<" not in report
     assert not re.search(r"(?<!\\)\]\(", report)  # "\\](" makes no link
+
+
+def _other_in_every_clause(count: int) -> tuple[str, str]:
+    old = "\n\n".join(
+        f"{n}. The Supplier shall deliver item{n} and part{7 * n} to site{3 * n} "
+        f"within {n % 30 + 1} days of order{5 * n}."
+        for n in range(1, count + 1)
+    )
+    return old, old.replace("days", "weeks")
+
+
+def test_time_grows_with_the_number_of_clauses() -> None:
+    result = check_growth(
+        lambda pair: compare(*pair),
+        _other_in_every_clause,
+        1500,
+        "clauses that all changed",
+        times=5,
+        first=100,
+    )
+    assert len(result.substantive) == 1500
