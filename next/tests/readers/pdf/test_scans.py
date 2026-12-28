@@ -17,9 +17,18 @@ np = pytest.importorskip("numpy")
 
 from lexnext.readers.pdf import OcrWord, RapidOcr, read_pdf, reading_risk  # noqa: E402
 from lexnext.readers.pdf._bent import flatten  # noqa: E402
-from lexnext.readers.pdf.ocr import _bend  # noqa: E402
+from lexnext.readers.pdf.ocr import _bend, read_picture  # noqa: E402
+from lexnext.readers.pdf.second import _png  # noqa: E402
 
 SCALE = 200 / 72
+
+
+def test_picture_sent_to_the_second_reader_keeps_rgb_order_and_row_boundaries() -> None:
+    picture = np.arange(17 * 19 * 3, dtype=np.uint8).reshape((17, 19, 3))
+    for page in (picture, picture[:, ::-1]):
+        data = np.frombuffer(_png(page), np.uint8)
+        decoded = cv2.imdecode(data, cv2.IMREAD_COLOR)
+        assert np.array_equal(decoded[:, :, ::-1], page)
 
 
 class FakeEngine:
@@ -59,6 +68,45 @@ def test_words_keep_their_place_and_confidence() -> None:
     assert dict(doc.metadata)["page.1.source"] == "ocr"
 
 
+@pytest.mark.parametrize("interleaved", [False, True])
+def test_repeated_words_keep_their_own_bold_type_after_dropping_a_speck(interleaved: bool) -> None:
+    picture = np.full((150, 400, 3), 255, dtype=np.uint8)
+
+    def box(word: str, x: int, y: int, width: int, thickness: int, line: int = 1) -> OcrWord:
+        picture[y + 4 : y + 18, x + 2 : x + 2 + thickness] = 0
+        corners = (x, y), (x + width, y), (x + width, y + 20), (x, y + 20)
+        return OcrWord(word, 0.55, corners, line)
+
+    words = [
+        box("Fees", 0, 30, 8, 1),  # speck at the edge
+        box("Fees", 35, 30, 55, 7),
+        box("paid", 100, 30, 55, 1),
+        box("today", 165, 30, 55, 1),
+    ]
+    words.insert(2 if interleaved else 4, box("Buyer", 35, 73, 55, 1, 2))
+    page = read_picture(picture, words, 1, 1)
+    assert [(w.text, w.x0) for w in page.words if w.bold] == [("Fees", 35)]
+
+
+def test_numeric_scalars_from_an_ocr_engine_keep_their_risk_and_positions() -> None:
+    class Numeric(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            out = []
+            for w in super().read(picture):
+                corners = tuple((np.float32(x), np.float32(y)) for x, y in w.corners)
+                score = np.float32(0.6) if w.text == "thirty" else w.confidence
+                out.append(replace(w, confidence=score, corners=corners))
+            return out
+
+    doc = read_pdf(pdf(PAGE), ocr="always", engine=Numeric(*LINES), limits=None)
+    at = doc.text.index("thirty")
+    assert reading_risk(doc, at, at + 6) == 0.38
+    marked = [a for a in doc.annotations if a.kind == "reading.doubtful"]
+    assert [doc.text[a.start : a.end] for a in marked] == ["thirty"]
+    (origin,) = doc.origins_of(at, at + 6)
+    assert isinstance(dict(origin.attributes)["x0"], float)
+
+
 def test_misread_label_is_mended_in_the_label_not_in_the_text() -> None:
     doc = read_pdf(pdf(PAGE), ocr="always", engine=FakeEngine(*LINES))
     clauses = [b.label for b in doc.blocks if b.label]
@@ -66,6 +114,43 @@ def test_misread_label_is_mended_in_the_label_not_in_the_text() -> None:
     assert clauses[1].text == "l.1"
     assert clauses[1].origin == "inferred"
     assert "l.1\t" in doc.text
+
+
+@pytest.mark.parametrize(
+    ("numbers", "indent", "expected"),
+    [
+        (["1.", "2.1", "3.", "4."], 0, "2"),
+        (["1.", "2.1", "3.", "4."], 24, "2.1"),
+        (["2.", "2.1", "2.2", "3."], 0, "2.1"),
+        (["1.", "2.1", "2.2", "3."], 0, "2.1"),
+        (["1.", "2.1", "4.", "5."], 0, "2.1"),
+    ],
+)
+def test_disputed_clause_numbers_need_support_from_both_neighbours(
+    numbers: list[str], indent: int, expected: str
+) -> None:
+    class Two(FakeEngine):
+        def read(self, picture: Any) -> list[OcrWord]:
+            return [
+                replace(w, confidence=0.6, other="2.") if w.text == "2.1" else w
+                for w in super().read(picture)
+            ]
+
+    lines = [
+        (
+            72 + (indent if n == "2.1" else 0),
+            100 + 35 * i,
+            f"{n} The Supplier must return the goods.",
+        )
+        for i, n in enumerate(numbers)
+    ]
+    doc = read_pdf(pdf(PAGE), ocr="always", engine=Two(*lines), limits=None)
+    label = next(b.label for b in doc.blocks if b.label and b.label.text == "2.1")
+    assert label.full == expected
+    assert label.origin == ("inferred" if expected == "2" else "typed")
+    start = doc.text.index("2.1")
+    (origin,) = doc.origins_of(start, start + 3)
+    assert dict(origin.attributes)["other_reading"] == "2."
 
 
 def test_digital_pages_are_not_sent_to_ocr() -> None:

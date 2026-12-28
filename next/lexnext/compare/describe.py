@@ -41,6 +41,8 @@ def summarize(finding: Finding, old_text: str, new_text: str) -> str:
         if finding.new_value:
             return f"{name} of {finding.new_value} added: “{new}”."
         return f"{name} of {finding.old_value} removed: “{old}”."
+    if finding.rule == "value.unit":
+        return f"The unit changed from “{old}” to “{new}”."
     if finding.rule == "modality.swap":
         a, b = finding.old_value, finding.new_value
         return f"“{old}” became “{new}”: {a} is now {b}."

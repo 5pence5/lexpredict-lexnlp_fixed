@@ -17,6 +17,13 @@ from typing import TYPE_CHECKING, Final
 
 from lexnext.ai.errors import ModelError
 from lexnext.ai.models import Request
+from lexnext.ai.stated import (
+    readings_date,
+    readings_duration,
+    readings_money,
+    readings_number,
+    readings_percent,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -43,10 +50,11 @@ numbering.
 3 = probably only wording. 7 = probably changes the deal. 9 = certainly changes the deal.
 If you are not sure, do not go below 4."""
 
+_EFFECT_LIMIT = 220
 SCHEMA: Final = {
     "type": "object",
     "properties": {
-        "effect": {"type": "string", "maxLength": 220},
+        "effect": {"type": "string", "maxLength": _EFFECT_LIMIT},
         "verdict": {"type": "integer", "minimum": 0, "maximum": 9},
     },
     "required": ["effect", "verdict"],
@@ -57,11 +65,17 @@ _BEFORE, _AFTER, _LONGEST, _CLAUSE = 350, 250, 900, 700
 _OUTPUT_TOKENS = 160
 _BREAK = re.compile(r"[.;]\s+(?=[A-Z(])|\n\s*\n")
 _STOP = re.compile(r"\.\s+(?=[A-Z(])|\n\s*\n")
+_FIGURE = re.compile(r"\d+(?:,\d+)*(?:\.\d+)?")
+_MONEY_BEFORE = re.compile(r"(?i)(?:[$£€¥₹]|\b(?:USD|GBP|EUR|CAD|AUD|CHF))\s*[-\u2212]?\s*$")
+_UNIT_AFTER = re.compile(r"(?i)\s*(?:%|(?:per\s?cent|dollars?|euros?|pounds?)\b)")
 
 
 @dataclass(frozen=True, slots=True)
 class SecondLook:
-    """Reads every change of substance again with a model.
+    """Reads each substantive wording change again with a model.
+
+    Strikes and edits too long for the passage stay unrated because the
+    model cannot see the entire difference.
 
     Args:
         model: Any model of :mod:`lexnext.ai`. Text leaves this machine only if
@@ -77,12 +91,12 @@ class SecondLook:
 
     def __post_init__(self) -> None:
         """Refuse a limit that would set everything aside."""
-        if not 0 <= self.aside < HIGHEST:
+        if type(self.aside) is not int or not 0 <= self.aside < HIGHEST:
             msg = f"aside must be from 0 to {HIGHEST - 1}"
             raise ValueError(msg)
 
     def __call__(self, comparison: Comparison) -> Comparison:
-        """Return the comparison with a sentence and a rating on each change."""
+        """Return the comparison with a sentence and rating for each usable answer."""
         waiting = len(comparison.substantive)
         looked: dict[int, Change] = {}
         for done, change in enumerate(comparison.substantive, 1):
@@ -99,6 +113,10 @@ class SecondLook:
         )
 
     def _look(self, comparison: Comparison, change: Change) -> Change:
+        if change.kind == "strike" or any(
+            span and len(span) > _LONGEST for span in (change.old, change.new)
+        ):
+            return change
         before, after = passages(comparison, change)
         request = Request(
             system=SYSTEM,
@@ -117,27 +135,70 @@ class SecondLook:
         if found is None:
             return change
         effect, rating = found
-        if not _figures(effect) <= _figures(f"{before} {after}"):
-            # A figure that is in neither text is made up, so the sentence is worth nothing.
+        if not _supported(effect, before, after):
+            # A sentence that made up a figure must never put the change aside.
+            if rating <= self.aside:
+                return change
             effect = ""
         return replace(change, in_practice=effect, rating=rating, set_aside=rating <= self.aside)
 
 
+def _unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise ValueError("duplicate field in model reply")
+    return values
+
+
 def _read(text: str) -> tuple[str, int] | None:
     try:
-        data = json.loads(text)
-    except ValueError:
+        data = json.loads(text, object_pairs_hook=_unique)
+    except (ValueError, RecursionError):
         return None
-    if not isinstance(data, dict):
+    if not isinstance(data, dict) or data.keys() != {"effect", "verdict"}:
         return None
     effect, rating = data.get("effect"), data.get("verdict")
     if not isinstance(effect, str) or type(rating) is not int or not 0 <= rating <= HIGHEST:
+        return None
+    if (
+        not effect.strip()
+        or len(effect) > _EFFECT_LIMIT
+        or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", effect)
+    ):
         return None
     return " ".join(effect.split()), rating
 
 
 def _figures(text: str) -> set[str]:
-    return {m.replace(",", "") for m in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+    found = set()
+    for match in _FIGURE.finditer(text):
+        figure = match[0].replace(",", "")
+        # €20.00 can be written €20. Section 1.20 cannot be shortened to 1.2.
+        if "." in figure and (
+            _MONEY_BEFORE.search(text[max(0, match.start() - 16) : match.start()])
+            or _UNIT_AFTER.match(text, match.end())
+        ):
+            figure = figure.rstrip("0").rstrip(".")
+        found.add(figure)
+    return found
+
+
+def _supported(effect: str, before: str, after: str) -> bool:
+    """Check whole figures on each side, so 30 days cannot support $30 or 30%."""
+    old, new = (s.replace("[[", "").replace("]]", "") for s in (before, after))
+    if not _figures(effect) <= _figures(old) | _figures(new):
+        return False
+    for read in (
+        readings_money,
+        readings_percent,
+        readings_duration,
+        readings_date,
+        readings_number,
+    ):
+        claims = read(effect)
+        if claims and not claims <= read(old) | read(new):
+            return False
+    return True
 
 
 def passages(comparison: Comparison, change: Change) -> tuple[str, str]:

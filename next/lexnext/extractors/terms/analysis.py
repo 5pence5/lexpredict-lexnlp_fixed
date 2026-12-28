@@ -9,6 +9,8 @@ import re
 from collections.abc import Iterable, Sequence
 from typing import Any
 
+from lexnext.core.document import Intervals
+
 from .borrowed import asides, blankets, source_in
 from .definitions import Found, find_definitions, sentence_end, sentence_start
 from .described import Describer
@@ -17,7 +19,7 @@ from .labels import number
 from .mentions import Mention, find_mentions, mention_in
 from .model import Analysis, Clause, Definition, Import, Range, Reference, Use
 from .outline import Outline, outline_document, outline_text
-from .reader import Reader, Settings, Sighting, touching
+from .reader import Reader, Settings, Sighting
 from .references import resolve_mentions
 from .uses import find_uses, key, tokens
 
@@ -150,15 +152,15 @@ def _with_terms(
 ) -> list[Found]:
     """Drop doubtful terms that the model does not see, and add those it is sure of."""
     terms = [s for s in seen if s.kind == "term"]
+    supported = Intervals(s for s in terms if s.score >= limits.keep)
     out = [
         d
         for d in found
-        if text[max(0, d.start - 1) : d.start] in _MARKS
-        or any(s.score >= limits.keep for s in touching(terms, d.start, d.end))
+        if text[max(0, d.start - 1) : d.start] in _MARKS or supported.overlapping(d.start, d.end)
     ]
-    known = [Sighting(d.start, d.end, "term", 1.0) for d in out]
+    known = Intervals(out)
     for s in terms:
-        if s.score >= limits.add and not touching(known, s.start, s.end):
+        if s.score >= limits.add and not known.overlapping(s.start, s.end):
             term = " ".join(text[s.start : s.end].split())
             body = (sentence_start(text, s.start), sentence_end(text, s.end, len(text)))
             out.append(Found(term, s.start, s.end, "inline", body, "model", (1 << 26) + s.start))
@@ -170,14 +172,18 @@ def _with_references(
     text: str, mentions: list[Mention], seen: Sequence[Sighting], limits: Settings
 ) -> list[Sighting]:
     """Add the references that the model is sure of. Return those described in words."""
-    known = [Sighting(m.start, m.end, "reference", 1.0) for m in mentions]
     sure = [s for s in seen if s.kind != "term" and s.score >= limits.add]
+    if not sure:
+        mentions.sort(key=lambda m: m.start)
+        return []
+    known = Intervals(mentions)
+    pointed = Intervals(sure)
     for mention in mentions:
-        if kinds := {s.kind for s in touching(sure, mention.start, mention.end)}:
+        if kinds := {s.kind for s in pointed.overlapping(mention.start, mention.end)}:
             mention.foreign = kinds == {"outside"}
     described = []
-    for s in seen:
-        if s.kind == "term" or s.score < limits.add or touching(known, s.start, s.end):
+    for s in sure:
+        if known.overlapping(s.start, s.end):
             continue
         if found := mention_in(text, s.start, s.end):
             found.foreign = s.kind == "outside"

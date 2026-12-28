@@ -16,8 +16,9 @@ from __future__ import annotations
 
 import calendar as _calendar
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
+from fractions import Fraction
 from typing import Final, Literal
 
 from lexnext.core.values import DurationValue
@@ -27,6 +28,7 @@ from .contract import Roll
 
 type Direction = Literal["after", "before"]
 _MONTHS: Final = {"month": 1, "quarter": 3, "year": 12}
+_SECONDS: Final = {"hour": 3600, "minute": 60, "second": 1}
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,20 +52,55 @@ def add_months(start: date, months: int) -> date:
     return start.replace(year=year, month=month + 1, day=day)
 
 
+def check_roll(roll: Roll | None) -> None:
+    """Reject unknown rules before the day of the week can hide a mistake."""
+    if roll not in (None, "next", "previous", "modified_next"):
+        raise ValueError(f"unknown business day rule {roll!r}")
+
+
 def roll_date(day: date, roll: Roll, calendar: BusinessCalendar) -> date:
     """Move a date that is not a business day, as the contract's clause says."""
+    check_roll(roll)
     if roll == "previous":
         return calendar.previous_business_day(day)
-    moved = calendar.next_business_day(day)
-    if roll == "modified_next" and moved.month != day.month:
+    try:
+        moved = calendar.next_business_day(day)
+    except OverflowError:
+        if roll != "modified_next":
+            raise
+        return calendar.previous_business_day(day)
+    if roll == "modified_next" and (moved.year, moved.month) != (day.year, day.month):
         return calendar.previous_business_day(day)
     return moved
 
 
-def _whole(count: Decimal, unit: str) -> int:
+def calendar_count(period: DurationValue) -> tuple[int, str]:
+    """Express a calendar period in whole units, using months for fractions of years."""
+    count, unit = period.count, period.unit
+    if period.business and unit != "day":
+        raise ValueError("only days can be business days")
+    if count.copy_abs() > date.max.toordinal():
+        raise OverflowError("date value out of range")
     if count != count.to_integral_value():
+        if unit in {"quarter", "year"}:
+            # A small Decimal precision must not round a partial month up to a whole one.
+            if count.adjusted() >= -2:
+                months = Fraction(count) * _MONTHS[unit]
+                if months.denominator == 1:
+                    return months.numerator, "month"
+            raise ValueError(f"cannot count {count} {unit}s without a rule for part of a month")
         raise ValueError(f"cannot count {count} {unit}s without a rule for part of a {unit}")
-    return int(count)
+    return int(count), unit
+
+
+def _elapsed(count: Decimal, seconds: int) -> timedelta:
+    """Round once to the nearest microsecond, with ties to even as for timedelta."""
+    # Check the magnitude before expanding a decimal with a very large exponent.
+    if not count or count.adjusted() < -10:
+        return timedelta(0)
+    if count.adjusted() > 11:
+        raise OverflowError("date value out of range")
+    return timedelta(microseconds=round(Fraction(count) * seconds * 1_000_000))
 
 
 def _count_clock_time(event: date, period: DurationValue, sign: int) -> DueDate:
@@ -72,9 +109,22 @@ def _count_clock_time(event: date, period: DurationValue, sign: int) -> DueDate:
         raise ValueError("periods in hours need a datetime")
     if period.business:
         raise ValueError("business hours need opening times, which a calendar does not have")
-    seconds = {"hour": 3600, "minute": 60, "second": 1}[unit]
-    result = event + timedelta(seconds=float(period.count * seconds)) * sign
-    step = f"{'add' if sign > 0 else 'subtract'} {period.count} {unit}s"
+    delta = _elapsed(period.count, _SECONDS[unit]) * sign
+    zone = event.tzinfo
+    if zone is None or isinstance(zone, timezone) or event.utcoffset() is None:
+        result = event + delta
+    else:
+        # Datetime addition in the local zone can skip or repeat an hour. Go via
+        # UTC so a repeated hour keeps the correct offset and fold.
+        start = event.astimezone(UTC)
+        if start.astimezone(zone) != event:
+            raise ValueError("the event time does not exist in its time zone")
+        result = (start + delta).astimezone(zone)
+    step = f"{'add' if sign > 0 else 'subtract'} {period.count} {unit}"
+    if period.count != 1:
+        step += "s"
+    if event.utcoffset() is not None:
+        step += " of elapsed time"
     return DueDate(result, (f"start from {event.isoformat()}", step), ())
 
 
@@ -90,7 +140,9 @@ def count_from(
     """Count a period from the day of an event.
 
     Args:
-        event: The day of the event. A ``datetime`` is needed for hours.
+        event: The day of the event. Hours, minutes and seconds need a ``datetime``.
+            With a time zone these measure elapsed time across offset changes.
+            Days and larger units use the local calendar date.
         period: The period, in the unit the contract uses.
         direction: Whether to count forward or back.
         calendar: Which days are business days. Weekends only when left out.
@@ -104,28 +156,49 @@ def count_from(
     Raises:
         ValueError: For part of a day or month, or for hours without a time.
     """
+    return count_limit(
+        event,
+        period,
+        direction,
+        calendar=calendar,
+        roll=roll,
+        include_event_day=include_event_day,
+        adjacent=0,
+    )
+
+
+def count_limit(
+    event: date,
+    period: DurationValue,
+    direction: Direction,
+    *,
+    calendar: BusinessCalendar | None,
+    roll: Roll | None,
+    include_event_day: bool,
+    adjacent: int,
+) -> DueDate:
+    """Count a period and move off an excluded month boundary before rolling."""
+    if direction not in ("after", "before"):
+        raise ValueError(f"unknown counting direction {direction!r}")
+    check_roll(roll)
     sign = 1 if direction == "after" else -1
     steps: list[str] = [f"start from {event.isoformat()}"]
     assumptions: list[str] = []
     doubts: list[str] = []
     used = calendar or get_calendar("WEEKENDS")
-    unit = period.unit
     result: date
-    if unit in ("hour", "minute", "second"):
+    if period.unit in _SECONDS:
         return _count_clock_time(event, period, sign)
     if isinstance(event, datetime):
         event = event.date()
         assumptions.append("the time of day of the event was ignored")
-    amount = period.count
-    if unit in ("quarter", "year") and amount != amount.to_integral_value():
-        amount, unit = amount * _MONTHS[unit], "month"  # two and a half years are 30 months
-    count = _whole(amount, unit)
+    count, unit = calendar_count(period)
+    if count < 0:
+        count, sign = -count, -sign
     if period.business:
-        if unit != "day":
-            raise ValueError("only days can be business days")
         if calendar is None:
             doubts.append("no holiday calendar was given, so only weekends are skipped")
-        first = include_event_day and used.is_business_day(event)
+        first = include_event_day and count > 0 and used.is_business_day(event)
         result = used.add_business_days(event, sign * (count - first)) if count > first else event
         steps.append(f"{'add' if sign > 0 else 'subtract'} {count} business days ({used.code})")
         if first:
@@ -133,14 +206,19 @@ def count_from(
     else:
         if unit in _MONTHS:
             result = add_months(event, sign * count * _MONTHS[unit])
+            if include_event_day and count:
+                result -= timedelta(days=sign)
         else:
-            result = event + timedelta(days=sign * count * (7 if unit == "week" else 1))
+            days = count * (7 if unit == "week" else 1) - int(include_event_day and count > 0)
+            result = event + timedelta(days=sign * days)
         steps.append(
             f"{'add' if sign > 0 else 'subtract'} {count} {unit}{'s' if count != 1 else ''}"
         )
         if include_event_day and count:
-            result -= timedelta(days=sign)
             steps.append("the event's own day counts as day one")
+        if adjacent:
+            result += timedelta(days=sign * adjacent)
+            steps.append(f"the endpoint is excluded, so use {result.isoformat()}")
     if not include_event_day:
         assumptions.append("the day of the event is not counted")
     if roll is not None and not used.is_business_day(result):

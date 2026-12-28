@@ -8,11 +8,12 @@ import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Final
 
 from lexnext.ai.errors import MaskLeakError
 from lexnext.ai.models import estimate_tokens
-from lexnext.ai.quotes import merge_spans
+from lexnext.ai.quotes import merge_spans, sentences
 from lexnext.core.document import Document
 from lexnext.core.model import Span
 from lexnext.core.views import TextView, ViewBuilder, source_view
@@ -233,6 +234,32 @@ def _pieces(text: str, span: Span, dividers: tuple[re.Pattern[str], ...]) -> Ite
         yield from _pieces(text, Span(group_start, span.end), dividers[1:])
 
 
+def readable_runs(view: TextView) -> tuple[Span, ...] | None:
+    """Map runs of consecutive pages to the masked text, or None for an unbroken text."""
+    gaps = []
+    size = len(view.document.text)
+    for mark in view.document.annotations:
+        if mark.kind != "reading.gap":
+            continue
+        left = view.to_view(Span(0, mark.start))
+        right = view.to_view(Span(mark.end, size))
+        low = left.end if left else 0
+        high = right.start if right else len(view.text)
+        # A stand-in that spans the gap belongs to neither side.
+        gaps.append(Span(min(low, high), max(low, high)))
+    if not gaps:
+        return None
+    runs = []
+    start = 0
+    for gap in merge_spans(gaps):
+        if start < gap.start:
+            runs.append(Span(start, gap.start))
+        start = gap.end
+    if start < len(view.text):
+        runs.append(Span(start, len(view.text)))
+    return tuple(runs)
+
+
 def split_passages(text: str) -> tuple[Passage, ...]:
     """Cut a text into numbered passages. Together they cover all of it."""
     if not text:
@@ -251,6 +278,16 @@ def split_passages(text: str) -> tuple[Passage, ...]:
         Passage(number, span)
         for number, span in enumerate((s for s in spans if text[s.start : s.end].strip()), 1)
     )
+
+
+def passages_in(text: str, runs: Sequence[Span]) -> tuple[Passage, ...]:
+    """Give passages consecutive numbers across the breaks in a document."""
+    passages: list[Passage] = []
+    for run in runs:
+        for part in split_passages(text[run.start : run.end]):
+            span = Span(run.start + part.span.start, run.start + part.span.end)
+            passages.append(Passage(len(passages) + 1, span))
+    return tuple(passages)
 
 
 def cost(text: str, passage: Passage) -> int:
@@ -315,34 +352,75 @@ def _stem(word: str) -> str:
     return word
 
 
+class PassageIndex:
+    """Token costs and word counts shared by the questions about one masked document."""
+
+    def __init__(self, text: str, passages: Sequence[Passage]) -> None:
+        self.text: Final = text
+        self.passages: Final = tuple(passages)
+        self._sentences: Final[dict[Span, tuple[Span, ...]]] = {}
+
+    def pieces(self, window: Window) -> tuple[Span, ...]:
+        """Return sentences in window order. Split only the passages actually read."""
+        pieces: list[Span] = []
+        for passage in window.passages:
+            span = passage.span
+            if span not in self._sentences:
+                self._sentences[span] = sentences(self.text, span)
+            pieces.extend(self._sentences[span])
+        return tuple(pieces)
+
+    @cached_property
+    def costs(self) -> tuple[int, ...]:
+        """The token estimates in passage order."""
+        return tuple(cost(self.text, p) for p in self.passages)
+
+    @cached_property
+    def _words(self) -> tuple[dict[str, list[tuple[int, int]]], list[float]]:
+        """For each word, where it appears and how often, with BM25 length corrections."""
+        places: dict[str, list[tuple[int, int]]] = {}
+        sizes = []
+        for index, p in enumerate(self.passages):
+            words = _terms(self.text[p.span.start : p.span.end])
+            sizes.append(len(words))
+            for term, count in Counter(words).items():
+                places.setdefault(term, []).append((index, count))
+        average = (sum(sizes) / len(sizes) if sizes else 0) or 1.0
+        return places, [1.2 * (0.25 + 0.75 * size / average) for size in sizes]
+
+    def relevance(self, query: str) -> tuple[float, ...]:
+        """Return how much each passage shares with the query (BM25)."""
+        places, adjustment = self._words
+        scores = [0.0] * len(self.passages)
+        for term in sorted(set(_terms(query))):  # add in the same order on every run
+            found = places.get(term)
+            if not found:
+                continue
+            rarity = math.log(1 + (len(scores) - len(found) + 0.5) / (len(found) + 0.5))
+            for index, often in found:
+                scores[index] += rarity * often * 2.2 / (often + adjustment[index])
+        return tuple(scores)
+
+    def most_relevant(self, query: str, budget: int) -> tuple[Passage, ...]:
+        """Take the most relevant passages that fit, in document order."""
+        scores = self.relevance(query)
+        chosen: list[int] = []
+        used = 0
+        for index in sorted(range(len(scores)), key=lambda i: -scores[i]):
+            size = self.costs[index]
+            if not chosen or used + size <= budget:
+                chosen.append(index)
+                used += size
+        return tuple(self.passages[i] for i in sorted(chosen))
+
+
 def relevance(text: str, passages: Sequence[Passage], query: str) -> tuple[float, ...]:
     """Return how much each passage shares with the query (BM25)."""
-    counts = [Counter(_terms(text[p.span.start : p.span.end])) for p in passages]
-    sizes = [sum(c.values()) for c in counts]
-    average = (sum(sizes) / len(sizes) if sizes else 0) or 1.0
-    wanted = set(_terms(query))
-    present = {term: sum(term in c for c in counts) for term in wanted}
-    scores = []
-    for count, size in zip(counts, sizes, strict=True):
-        score = 0.0
-        for term in sorted(wanted & count.keys()):  # a set would add up in another order each run
-            rarity = math.log(1 + (len(counts) - present[term] + 0.5) / (present[term] + 0.5))
-            often = count[term]
-            score += rarity * often * 2.2 / (often + 1.2 * (0.25 + 0.75 * size / average))
-        scores.append(score)
-    return tuple(scores)
+    return PassageIndex(text, passages).relevance(query)
 
 
 def most_relevant(
     text: str, passages: Sequence[Passage], query: str, budget: int
 ) -> tuple[Passage, ...]:
     """Choose the passages that share most with the query, up to a token budget."""
-    scores = [(-score, index) for index, score in enumerate(relevance(text, passages, query))]
-    chosen: set[int] = set()
-    used = 0
-    for _, index in sorted(scores):
-        size = cost(text, passages[index])
-        if not chosen or used + size <= budget:
-            chosen.add(index)
-            used += size
-    return tuple(passages[i] for i in sorted(chosen))
+    return PassageIndex(text, passages).most_relevant(query, budget)

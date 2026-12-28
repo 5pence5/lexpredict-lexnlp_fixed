@@ -151,6 +151,8 @@ def prf(ok: float, got: float, gold: float) -> tuple[float, float, float]:
 
 
 def table(rows: dict[str, Counts]) -> str:
+    if not rows:
+        return "No documents to score."
     lines = [f"{'':12}{'micro P':>9}{'R':>7}{'F1':>7}{'doc-avg P':>12}{'R':>7}{'F1':>7}{'n':>6}"]
     total: Counts = Counter()
     for c in rows.values():

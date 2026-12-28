@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+from lexnext._output import check_output, write_whole
 from lexnext.core.errors import CoreError
 
 from .history import History, Version, read_history
@@ -42,7 +43,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("contract", type=Path, help="the contract as signed")
     parser.add_argument("amendments", type=Path, nargs="+", help="its amendments, oldest first")
-    parser.add_argument("--on", type=_date, metavar="DATE", help="such as 2026-01-31")
+    parser.add_argument(
+        "--on", type=_date, metavar="DATE", help="as of this day, including for a clause history"
+    )
     parser.add_argument("--clause", metavar="NUMBER", help="only this clause, over time")
     parser.add_argument(
         "--date",
@@ -80,15 +83,20 @@ def main(arguments: list[str] | None = None) -> int:
     """Run the command and return its exit status."""
     parser = _parser()
     options = parser.parse_args(arguments)
+    if len(dict(options.date)) != len(set(options.date)):
+        parser.error("two different --date values for the same amendment")
     how = _format(options)
     if how == "docx" and options.output is None:
         parser.error("a Word file needs -o FILE")
     if options.clause and how not in {"markdown", "json"}:
         parser.error("--clause gives markdown or json")
     try:
+        if options.output:
+            check_output(options.output, (options.contract, *options.amendments))
         history = read_history(options.contract, options.amendments, dates=dict(options.date))
         if options.clause:
-            versions = history.clause(options.clause)
+            versions = history.clause(options.clause, through=options.on)
+            sys.stderr.writelines(f"{w}\n" for w in history.warnings)
             shown: str | bytes = (
                 json.dumps([dataclasses.asdict(v) for v in versions], ensure_ascii=False, indent=2)
                 if how == "json"
@@ -105,9 +113,9 @@ def main(arguments: list[str] | None = None) -> int:
                     f"Not carried out: {p.amendment}: {p.reason}\n" for p in version.unclear
                 )
         if isinstance(shown, bytes):
-            options.output.write_bytes(shown)
+            write_whole(options.output, shown)
         elif options.output:
-            options.output.write_text(shown, encoding="utf-8", newline="")
+            write_whole(options.output, shown.encode("utf-8"))
         else:
             if isinstance(sys.stdout, io.TextIOWrapper):  # line endings stay those of the contract
                 sys.stdout.reconfigure(encoding="utf-8", errors="replace", newline="")

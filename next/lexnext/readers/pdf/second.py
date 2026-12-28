@@ -8,6 +8,8 @@ graphics card, but it takes about a minute a page without one.
 from __future__ import annotations
 
 import base64
+import codecs
+import io
 import json
 import math
 import struct
@@ -104,12 +106,60 @@ class LocalModel:
             if len(raw) > _LARGEST_REPLY:
                 raise ValueError("the reply is far too large")
             answer: Any = json.loads(raw)
-            tokens = answer["choices"][0]["logprobs"]["content"]
-            return [(t["token"], math.exp(t["logprob"])) for t in tokens]
-        except (OSError, ValueError, LookupError, TypeError, RecursionError) as error:
+            choice = answer["choices"][0]
+            if not isinstance(choice, dict) or choice.get("finish_reason") in {
+                "length",
+                "content_filter",
+            }:
+                raise ValueError("the transcription was cut short")
+            return _tokens(choice["logprobs"]["content"])
+        except (
+            OSError,
+            ValueError,
+            LookupError,
+            TypeError,
+            OverflowError,
+            RecursionError,
+        ) as error:
             if isinstance(error, urllib.error.HTTPError):
                 error.close()  # it holds the connection open
             raise SecondReaderError(f"no usable answer from the {self.name}: {error}") from error
+
+
+def _tokens(tokens: Any) -> list[tuple[str, float]]:
+    """Decode characters split across tokens with the least confidence of their bytes."""
+    if not isinstance(tokens, list) or not tokens:
+        raise ValueError("the model returned no tokens")
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    out: list[tuple[str, float]] = []
+    pending = 1.0
+    for piece in tokens:
+        token, score = piece["token"], piece["logprob"]
+        if (
+            not isinstance(token, str)
+            or type(score) not in (int, float)
+            or not -math.inf < score <= 0
+        ):
+            raise ValueError("expected a token with a finite, nonpositive log probability")
+        probability = math.exp(score)
+        data = piece.get("bytes")
+        if data is None:
+            data = token.encode()
+        elif not isinstance(data, list) or any(type(n) is not int for n in data):
+            raise ValueError("invalid token bytes")
+        text = decoder.decode(bytes(data))
+        if text and pending < 1:
+            out.append((text[0], min(pending, probability)))
+            pending = 1.0
+            text = text[1:]
+        if text:
+            out.append((text, probability))
+        if decoder.getstate()[0]:
+            pending = min(pending, probability)
+    decoder.decode(b"", final=True)
+    if not out:
+        raise ValueError("the model returned no text")
+    return out
 
 
 class SecondOpinion:
@@ -143,12 +193,20 @@ class SecondOpinion:
 def _png(picture: Picture) -> bytes:
     """Write an RGB picture as a PNG file."""
     high, wide = picture.shape[:2]
-    rows = b"".join(b"\0" + picture[y, :, :3].tobytes() for y in range(high))
+    # A page at reading resolution can be tens of megabytes. Compress the rows as
+    # they arrive so we need only one uncompressed row in addition to the picture.
+    encoder = zlib.compressobj(1)
+    compressed = io.BytesIO()
+    for row in picture:
+        compressed.write(encoder.compress(b"\0" + row[:, :3].tobytes()))
+    compressed.write(encoder.flush())
     parts = (
         (b"IHDR", struct.pack(">IIBBBBB", wide, high, 8, 2, 0, 0, 0)),
-        (b"IDAT", zlib.compress(rows, 1)),
+        (b"IDAT", compressed.getvalue()),
         (b"IEND", b""),
     )
-    return b"\x89PNG\r\n\x1a\n" + b"".join(
-        struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d)) for k, d in parts
-    )
+    output = [b"\x89PNG\r\n\x1a\n"]
+    for kind, data in parts:
+        crc = zlib.crc32(data, zlib.crc32(kind))
+        output.extend((struct.pack(">I", len(data)), kind, data, struct.pack(">I", crc)))
+    return b"".join(output)

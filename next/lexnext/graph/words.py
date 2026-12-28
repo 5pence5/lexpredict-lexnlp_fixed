@@ -9,10 +9,20 @@ from functools import lru_cache
 from typing import Final
 
 _WORD: Final = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
+_ASCII_WORD: Final = re.compile(r"[a-z]+(?:-[a-z]+)*")
+_LETTERS: Final = re.compile(r"[^\W\d_]+")
+# Lowercase and separate ASCII letter runs in one pass. The hyphen and
+# Unicode paths still need the original word boundaries.
+_ASCII_LETTERS: Final = str.maketrans(
+    {n: chr(n).lower() if chr(n).isalpha() else " " for n in range(128)}
+)
 # "Isn't", "we'll", "the Supplier's": what is left over is no word.
 _SHORT_FORM: Final = re.compile(
     r"\b(?:wo|ca|sha)n['\u2019]t\b|(?<=\w)(?:n['\u2019]t|['\u2019](?:s|re|ve|ll|d|m))\b", re.I
 )
+# Without a negative contraction, start at the apostrophe. Test the preceding
+# character only there, so a single possessive costs little on a long page.
+_APOSTROPHE: Final = re.compile(r"['\u2019](?<=\w.)(?:s|re|ve|ll|d|m)\b", re.I)
 # What a cap on liability can bite on. Withholding a price is not a liability.
 OWING: Final = re.compile(
     r"\b(?:pay|repay|reimburse|refund(?:ed)?|credit(?:ed)?|indemnify|make\s+good|compensate|recover)\b",
@@ -235,17 +245,69 @@ def stem(word: str) -> str:
     return word
 
 
+_ALTERNATES: Final = {
+    root: tuple(word for word in _IRREGULAR if root not in word and stem(word) == root)
+    for root in map(stem, _IRREGULAR)
+}
+
+
+def find_stem(text: str, root: str) -> bool | None:
+    """Check a stem in a lowercased contract with spaces between words.
+
+    Stemming only strips suffixes except for the irregular forms, e.g. "kept"
+    can supply "keep" even when those four letters never occur together. Check
+    the entire space-delimited fragment so apostrophes, hyphens and stop words
+    work as they do in content(). Defer to the full index for a common prefix
+    or very long fragments.
+    """
+    if not root:
+        return False
+    remaining = 24
+    for spelling in (root, *_ALTERNATES.get(root, ())):
+        pos = 0
+        while (i := text.find(spelling, pos)) >= 0:
+            left = text.rfind(" ", 0, i) + 1
+            right = text.find(" ", i + len(spelling))
+            if right < 0:
+                right = len(text)
+            if not remaining or right - left > 2048:
+                return None
+            if root in content(text[left:right]):
+                return True
+            pos = right + 1
+            remaining -= 1
+    return False
+
+
+def fold_literals(text: str) -> str:
+    """Match the ASCII literals accepted by re.I without changing word boundaries."""
+    if not text.isascii():
+        # Python also matches the Kelvin sign, which lower() already handles.
+        text = text.replace("\u0130", "i").replace("\u0131", "i").replace("\u017f", "s")
+    return text.lower()
+
+
 def content(text: str, drop: Iterable[str] = ()) -> set[str]:
     """Return the stems of the words that carry meaning."""
-    dropped = set(drop)
-    out = set()
-    for match in _WORD.finditer(_SHORT_FORM.sub(" ", text)):
-        for piece in (match[0], *match[0].split("-")):
-            word = piece.lower()
-            if word not in STOP and len(word) > 1:
-                root = stem(word)
-                if root not in dropped:
-                    out.add(root)
+    if "'" in text or "\u2019" in text:
+        negative = "'t" in text or "\u2019t" in text or "'T" in text or "\u2019T" in text
+        text = (_SHORT_FORM if negative else _APOSTROPHE).sub(" ", text)
+    # Only ASCII can be lowercased before splitting without changing word
+    # boundaries. For example, lowercasing İ introduces a combining mark.
+    compound = "-" in text
+    if text.isascii():
+        if compound:
+            words = set(_ASCII_WORD.findall(text.lower()))
+        else:
+            words = set(text.translate(_ASCII_LETTERS).split())
+    else:
+        pattern = _WORD if compound else _LETTERS
+        words = {word.lower() for word in pattern.findall(text)}
+    if compound:
+        words.update([part for word in words if "-" in word for part in word.split("-")])
+    words.difference_update(STOP)
+    out = {stem(word) for word in words if len(word) > 1}
+    out.difference_update(drop)
     return out
 
 
@@ -291,6 +353,7 @@ NO_FAILURE: Final = re.compile(
 NOT_AGREED: Final = re.compile(
     r"\bnot\s+(?:yet\s+)?(?:been\s+)?(?:agree|reach\w*\s+agree)"
     r"|\b(?:agreement|settlement|consensus|resolution)\s+(?:is|has|was|can|could)\s*(?:not|n['\u2019]t)"
+    r"(?!\s+(?:been\s+)?(?:paid|made\s+when\s+due)\b)"
     r"|\bfail\w*\s+(?:to\s+(?:agree|settle)|(?:such|an?|any)\s+(?:\w+\s+)?(?:agreement|settlement))\b",
     re.I,
 )
@@ -437,6 +500,9 @@ UNPAID: Final = re.compile(
             \b(?:late|outstanding|in\s+arrears)
       | (?:pays?|paid|paying)\s+(?:\w+\s+){0,3}?late
       | payments?\s+(?:\w+\s+){0,3}?(?:late\b|not\s+(?:made|received))
+      | payments?\s+(?:(?:due|payable)\s+)?(?:under|pursuant\s+to)\s+(?:this|the)\s+
+            (?:agreement|contract|lease|licen[cs]e|mortgage|settlement)\s+
+            (?:is|are|has|have)\s+not\s+(?:been\s+)?(?:made|received)
     )""",
     re.I | re.X,
 )

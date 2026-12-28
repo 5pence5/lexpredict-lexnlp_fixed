@@ -167,6 +167,22 @@ def test_document_structure():
     assert copy.block("c1a").label.full == "1(a)"
 
 
+def test_only_shared_characters_give_spans_and_origins_an_overlap():
+    # Include empty ranges, identical starts, nested ranges and touching ends.
+    spans = [Span(a, b) for a in range(6) for b in range(a, 6)]
+    origins = tuple(Origin(s.start, s.end, f"piece:{i}") for i, s in enumerate(spans) if len(s))
+    document = Document("abcde", origins=origins)
+    for span in spans:
+        positions = set(range(span.start, span.end))
+        for other in spans:
+            assert span.overlaps(other) == bool(
+                positions.intersection(range(other.start, other.end))
+            )
+        assert document.origins_of(span.start, span.end) == tuple(
+            o for o in origins if positions.intersection(range(o.start, o.end))
+        )
+
+
 @pytest.mark.parametrize(
     "blocks",
     [

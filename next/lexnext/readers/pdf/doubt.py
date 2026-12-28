@@ -20,9 +20,16 @@ DOUBTFUL: Final = 0.19
 """From this risk on, a word gets the annotation ``reading.doubtful``."""
 
 
+def checked_rating(rating: float) -> float:
+    """Keep OCR scores in the range the error table was measured on."""
+    if isinstance(rating, bool) or not 0 <= rating <= 1:
+        raise ValueError("OCR confidence must be between 0 and 1")
+    return float(rating)
+
+
 def word_risk(rating: float) -> float:
     """Return the chance that a word is wrong, given the rating of its worst letter."""
-    return _WRONG[bisect_right(_RATINGS, rating)]
+    return _WRONG[bisect_right(_RATINGS, checked_rating(rating))]
 
 
 def reading_risk(document: Document, start: int, end: int) -> float | None:

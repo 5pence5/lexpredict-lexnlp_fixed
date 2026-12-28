@@ -10,7 +10,9 @@ from typing import Any
 
 import pytest
 
+from lexnext import extract
 from lexnext.core.document import Block, Document
+from lexnext.portfolio.reading import read_row
 
 from .makepdf import paragraph, pdf, rule, text
 
@@ -219,6 +221,70 @@ def test_chosen_pages() -> None:
         read_pdf(pdf(SIMPLE), pages=[2])
 
 
+def _invoices(middle: str) -> bytes:
+    first = paragraph(72, 120, "1. Invoices", "The Client shall pay the invoice within")
+    last = text(72, 120, "ninety days from delivery. The Seller may terminate for good cause.")
+    return pdf(first, middle, last)
+
+
+def test_a_missing_page_cannot_turn_warranty_terms_into_a_payment_deadline() -> None:
+    file = _invoices(text(72, 110, "five days of receipt. The warranty runs for"))
+    adjacent = read_pdf(file, pages=[1, 2], limits=None)
+    assert "pay the invoice within five days" in adjacent.text
+    assert not adjacent.issues
+    doc = read_pdf(file, pages=[1, 3])
+    assert doc == read_pdf(file, pages=[1, 3], limits=None)
+    assert "within\n\n[…]\n\nninety days" in doc.text
+    (gap,) = (a for a in doc.annotations if a.kind == "reading.gap")
+    assert doc.text[gap.start : gap.end] == "[…]"
+    assert dict(gap.attributes) == {"before": 1, "after": 3}
+    assert not doc.origins_of(gap.start, gap.end)
+    assert [issue.code for issue in doc.issues] == ["pdf.page_gap"]
+    assert all(b.end <= gap.start or b.start >= gap.end for b in doc.blocks)
+    assert attributes(doc, "ninety")["page"] == 3
+    found = extract(doc, locale="en", kinds=["obligation", "permission", "deadline"])
+    assert all(e.end <= gap.start or e.start >= gap.end for e in found)
+    assert any("Seller may terminate" in e.text for e in found)
+    row = read_row(found, "sample.pdf")
+    assert row.status == "partly"
+    assert not row.cell("payment").shown
+    complete = extract(adjacent, locale="en", kinds=["deadline"])
+    assert read_row(complete, "sample.pdf").cell("payment").shown == "five days of receipt"
+
+
+def test_no_body_text_on_a_middle_page_also_breaks_the_paragraph() -> None:
+    doc = read_pdf(_invoices(""), limits=None, ocr="never")
+    assert "within\n\n[…]\n\nninety days" in doc.text
+    assert [issue.code for issue in doc.issues] == ["pdf.page_gap"]
+
+
+def test_reordered_pages_keep_the_chosen_order_and_all_the_breaks() -> None:
+    file = _invoices(text(72, 110, "five days of receipt. The warranty runs for"))
+    doc = read_pdf(file, pages=[3, 2, 1], limits=None)
+    assert doc.text.index("ninety") < doc.text.index("five") < doc.text.index("invoice")
+    assert [dict(a.attributes) for a in doc.annotations if a.kind == "reading.gap"] == [
+        {"before": 3, "after": 2},
+        {"before": 2, "after": 1},
+    ]
+
+
+def test_headers_and_footers_stay_with_the_pages_they_came_from() -> None:
+    doc = read_pdf(pdf(_long(1), _long(2), _long(3)), pages=[3, 1], limits=None)
+    (gap,) = (a for a in doc.annotations if a.kind == "reading.gap")
+    assert len(kinds(doc, "footer")) == 2
+    assert {dict(o.attributes)["page"] for o in doc.origins if o.end <= gap.start} == {3}
+    assert {dict(o.attributes)["page"] for o in doc.origins if o.start >= gap.end} == {1}
+
+
+@pytest.mark.parametrize("number", [True, 1.0, 1.5, None, "1"])
+@pytest.mark.parametrize("limits", [None, Limits()])
+def test_bad_page_numbers_are_not_reported_as_damaged_pdfs(
+    number: Any, limits: Limits | None
+) -> None:
+    with pytest.raises(ValueError, match="page numbers"):
+        read_pdf(pdf(SIMPLE, SIMPLE), pages=[number], limits=limits)
+
+
 def test_contents_page_without_numbers() -> None:
     titles = ["Definitions", "Term", "Rent", "Repairs", "Notices", "Governing law"]
     first = text(280, 80, "CONTENTS", font="F2")
@@ -305,6 +371,13 @@ def test_table_rows_at_the_edge_of_a_page_stay(ruled: bool) -> None:
     doc = read_pdf(pdf(_figures(1, ruled=ruled), _figures(37, ruled=ruled)))
     assert len(kinds(doc, "table.row")) == 72
     assert not kinds(doc, "header") + kinds(doc, "footer")
+
+
+def test_matching_columns_across_an_omitted_page_do_not_extend_the_table() -> None:
+    file = pdf(_figures(1, ruled=True), "", _figures(73, ruled=True))
+    doc = read_pdf(file, pages=[1, 3], limits=None)
+    assert len(kinds(doc, "table")) == 2
+    assert len(kinds(doc, "table.row")) == 72
 
 
 def test_like_clauses_at_the_edge_of_a_page_stay() -> None:

@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Final
 
+from lexnext._durations import duration_text, notice_text, renewal_limit_text
 from lexnext.core.model import Extraction
 from lexnext.core.result import ExtractionResult
 from lexnext.core.values import DateValue, DurationValue
@@ -417,6 +418,18 @@ def _law(result: ExtractionResult) -> _Written:
 def _end(result: ExtractionResult) -> _Written:
     for e in result.of_kind("contract.end"):
         until, length = getattr(e.value, "date", None), getattr(e.value, "length", None)
+        if e.alternatives:
+            days = [
+                _day(day)
+                for v in (e.value, *e.alternatives)
+                if (day := getattr(v, "date", None)) is not None
+            ]
+            if len(days) > 1:
+                why = e.attribute("doubt") if length else "check the date order"
+                yield e, f"Ends: {' or '.join(days)} ({why})"
+            else:
+                yield e, f"Ends: check the date order ({e.attribute('doubt')})"
+            continue
         match getattr(e.value, "outcome", None):
             case "date" if until is not None:
                 line = _day(until)
@@ -430,7 +443,12 @@ def _end(result: ExtractionResult) -> _Written:
             case "open":
                 line = "runs until somebody ends it"
             case "length" if length is not None:
-                line = f"after {_long(length)}, but the day it starts was not found"
+                if doubt := e.attribute("doubt"):
+                    line = f"check the term length ({doubt})"
+                elif getattr(e.value, "start", None):
+                    line = f"check the end date after {_long(length)}"
+                else:
+                    line = f"after {_long(length)}, but the day it starts was not found"
             case "blank":
                 line = "left blank"
             case _:
@@ -467,9 +485,13 @@ def _renewal(result: ExtractionResult) -> _Written:
             "agreed": "only if both sides agree",
             "none": "no",
         }.get(getattr(e.value, "how", ""), e.text)
+        if limit := renewal_limit_text(e):
+            how += f", {limit}"
         if length is not None:
             how += f", for {_long(length)}"
             how += " each time" if getattr(e.value, "repeats", False) else ""
+        if doubt := e.attribute("doubt"):
+            how += f", check the renewal period ({doubt})"
         yield e, f"Renews: {how}"
 
 
@@ -480,12 +502,26 @@ def _notice(result: ExtractionResult) -> _Written:
     doubted = any(isinstance(day, DateValue) and _made_later(result, day) for day in ends)
     for e in result.of_kind("contract.renewal_notice"):
         what = "Notice to renew" if asked else "Notice against renewal"
-        line = f"{what}: {_long(e.value)} before the end"
+        if doubt := e.attribute("doubt"):
+            yield e, f"{what}: check the period ({doubt})"
+            continue
+        line = f"{what}: {notice_text(e)} before the end"
+        if e.attribute("date_doubt"):
+            line += " (check the date order first)"
+        first = e.attribute("first_day_to_renew" if asked else "first_day")
         last = e.attribute("last_day_to_renew" if asked else "last_day")
         if isinstance(last, str) and not doubted:
-            day = date.fromisoformat(last)
-            line += f", so by {day.day} {_MONTHS[day.month - 1]} {day.year} (check how it is given)"
+            if isinstance(first, str):
+                line += f", from {_notice_day(first)} through {_notice_day(last)}"
+            else:
+                line += f", so by {_notice_day(last)}"
+            line += " (check how it is given)"
         yield e, line
+
+
+def _notice_day(iso: str) -> str:
+    day = date.fromisoformat(iso)
+    return f"{day.day} {_MONTHS[day.month - 1]} {day.year}"
 
 
 def _excerpt(e: Extraction[object]) -> str:
@@ -726,11 +762,7 @@ _RULES: Final[tuple[_Ruled, ...]] = (
 
 
 def _long(value: object) -> str:
-    if not isinstance(value, DurationValue):
-        return str(value)
-    count = f"{value.count.normalize():f}"
-    unit = f"business {value.unit}" if value.business else value.unit
-    return f"{count} {unit}{'' if value.count == 1 else 's'}"
+    return duration_text(value) if isinstance(value, DurationValue) else str(value)
 
 
 def _to_check(

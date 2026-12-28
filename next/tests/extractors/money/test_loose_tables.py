@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import pytest
 
+from lexnext.extractors.money import analyse
 from lexnext.extractors.money.read import Reader
 
 
@@ -15,6 +16,20 @@ def money(text: str) -> list[Decimal]:
 
 def cells(*words: str) -> str:
     return "\n\n".join(words) + "\n\n"
+
+
+def test_bad_figures_in_flattened_tables_are_skipped_individually() -> None:
+    damaged = "9" * 4500 + ".00"
+    for text, kept in [
+        (f"$1,000, {damaged} and 2,000", ["$1,000", "2,000"]),
+        (f"$1,000 Acme {damaged} Beta 1,100.00", ["$1,000", "1,100.00"]),
+        (
+            f"Item Count Price (£) Total (£) Lamps 12 {damaged} 540.00 Desks 5 120.00 600.00",
+            ["540.00", "120.00", "600.00"],
+        ),
+        ("Staff (ECU) // " + "44 000 // " * 14 + "33" + " 000" * 200, ["44 000"] * 14),
+    ]:
+        assert [text[m.start : m.end] for m in analyse(text).mentions] == kept
 
 
 READ = {

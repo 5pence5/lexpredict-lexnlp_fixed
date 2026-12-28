@@ -40,6 +40,7 @@ _KEYWORD = re.compile(
 _S = r"[ \t\xa0\u200b-\u200f\ufeff]"
 _GAP = rf"{_S}*+(?:\r?\n{_S}*+)?+"
 _ANY_GAP = re.compile(_GAP)
+_WRAPPED_ATTACHMENT = re.compile(r"\s{2,16}(?=\d{1,3}(?:\.\d{1,3})*[,;])")
 _MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
@@ -253,6 +254,8 @@ def _first_label(text: str, pos: int, keyword: str, word: str) -> tuple[int, int
     if at == pos and not word.endswith((".", "§")) and text[pos : pos + 1] != "(":
         return None
     if keyword in ATTACHMENTS:
+        if wrapped := _WRAPPED_ATTACHMENT.match(text, pos):
+            at = wrapped.end()
         m = _ATTACHMENT_LABEL.match(text, at)
         if m is None or m["id"] in NOT_IDS:
             return None

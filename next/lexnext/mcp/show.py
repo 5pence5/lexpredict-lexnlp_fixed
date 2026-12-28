@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Final
 
 type Item = dict[str, Any]
@@ -79,7 +79,7 @@ def plain(value: Any) -> Any:
         found = {
             str(k): plain(v)
             for k, v in value.items()
-            if k not in left_out and v not in (None, "", False)
+            if k not in left_out and v is not False and v not in (None, "")
         }
         return {k: v for k, v in found.items() if v not in ([], {})}
     if isinstance(value, list | tuple):
@@ -103,16 +103,24 @@ def to_json(data: Any) -> str:
 
 def page(items: Sequence[Item] | Iterable[Item], offset: int, limit: int) -> Item:
     """Return some of a list, and where to go on when something is left."""
-    items = list(items)
+    return render_page(items, offset, limit, lambda item: item)
+
+
+def render_page[T](
+    items: Iterable[T], offset: int, limit: int, render: Callable[[T], Item]
+) -> Item:
+    """Count all results but prepare quotes and values only for this page."""
+    rows = items if isinstance(items, Sequence) else tuple(items)
     shown: list[Item] = []
     used = 0
-    for item in items[offset : offset + limit]:
+    for row in rows[offset : offset + limit]:
+        item = render(row)
         used += len(to_json(item))
         if shown and used > BUDGET:
             break
         shown.append(item)
-    out: Item = {"total": len(items), "items": shown}
+    out: Item = {"total": len(rows), "items": shown}
     end = offset + len(shown)
-    if end < len(items):
+    if end < len(rows):
         out["next_offset"] = end
     return out

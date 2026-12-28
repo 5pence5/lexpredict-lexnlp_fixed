@@ -1,6 +1,6 @@
 # Parties
 
-One record for each party to a contract, with every later mention resolved to it.
+One record for each party found in a contract, with links from later mentions.
 
 ```python
 from lexnext.extractors.parties import extract_parties
@@ -17,11 +17,33 @@ entity type, place of formation with its ISO 3166 code, address, registration nu
 and signatories. Values carry their position in the text. Through the engine the kinds are `party`,
 `mention.party` and `mention.reference`.
 
+Some forms give each side a choice between a person and a company. If both names are blank,
+the reader can keep two parties with different IDs and `name=None`. Each record points to its
+own field. A later clause that calls either side the recipient when it receives something
+does not give the second party a permanent alias.
+
 - `mentions`: names, labels and short names. A joint label ("the Parties") points to several records.
 - `references`: "it", "such party", "neither party", "the Supplier's affiliates". When it is not clear
   who is meant, `party_ids` is empty.
 - `capacity_source` says whether the role word gives the capacity. If it is `text` or `title`, the
   capacity was worked out, and is often wrong (see below).
+
+## How to read the links
+
+If a contract names both Alder LLC and South Alder LLC, the label after South Alder LLC belongs
+to the longer name. If it names Alder Labs LLC and Alder Labs Inc., "Alder Labs, Incorporated"
+identifies the second company. "Alder Labs" alone needs an explicit label to tell them apart.
+This distinction also matters when reading signatures and notices.
+
+Check `alias.stated` to tell a label in the contract from a short name the reader inferred.
+An inferred name points to its first independent use. Repeating the full company name on
+a signature page is insufficient. A longer defined term such as "Buyer Records" can contain a
+role word without referring to the party.
+
+An address with `source == "notices"` is a mailing destination. The contract can name an
+affiliate as the contact. A blank or redacted field should stay empty when the only address
+belongs to the next recipient or to someone receiving a copy. Check side-by-side columns
+against the original document when the text has lost its layout.
 
 ## Choose how to find the parties
 
@@ -87,6 +109,15 @@ ending and other agreeing facts, listed in `reasons`. Similar names come back as
 
 `registers.Edgar(lines)` looks companies up in the list of filers that the US Securities and Exchange
 Commission publishes (`cik-lookup-data.txt`). You download the file once and it uses no network.
+
+## Paired acceptance signatures
+
+In a flattened signature block, "Acceptance by Supplier North Harbour Suppliers, Inc. By: /s/ Lee Hart"
+can identify the company and its role. The reader requires an execution statement and two signed
+company headings with distinct names and roles. If the opening has already named one of the companies,
+the reader keeps its original name and position. A conflicting role prevents this reading.
+Two earlier uses of "North Harbour Suppliers" can then identify the same supplier by its full name
+without the legal ending.
 
 ## Parties named only on signature pages
 

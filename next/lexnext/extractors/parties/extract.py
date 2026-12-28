@@ -22,14 +22,14 @@ from .introduction import (
     unnamed_label,
 )
 from .legal_forms import name_key, same_name, strip_form
-from .mentions import find_mentions, find_references, short_names
+from .mentions import find_mentions, find_references, short_names, used_short_names
 from .names import has_form
 from .notices import notice_addresses
 from .openings import first_company, read_openings
 from .places import place_code
 from .records import Party, PartyResult
 from .roles import infer_capacities, only_role, role_capacity
-from .signatures import parties_from_signatures, read_signatures
+from .signatures import accepted_pair, parties_from_signatures, read_signatures
 from .signing import signing_parties
 from .template import template_parties
 from .tidy import tidy
@@ -196,6 +196,8 @@ def _find_drafts(text: str) -> list[Draft]:
     add_shared_labels(text, drafts)
     if len(drafts) < 2:
         drafts = promise_parties(text, drafts)
+    if pair := accepted_pair(text, drafts):
+        return pair
     if len(drafts) < 2:
         signed = parties_from_signatures(text)
         known = [strip_form(d.name).lower() for d in drafts if d.name]
@@ -264,6 +266,7 @@ def complete(text: str, drafts: list[Draft], *, title: str | None = None) -> Par
             counts[alias.text.lower()] = counts.get(alias.text.lower(), 0) + 1
     shorts = [[a for a in group if counts[a.text.lower()] == 1] for group in shorts]
     mentions = find_mentions(text, drafts, ids, shorts)
+    shorts = used_short_names(text, ids, shorts, mentions)
     defined = {a.text for d in drafts for a in d.aliases}
     references = find_references(text, mentions, ids, defined)
     signatories = read_signatures(text, drafts)

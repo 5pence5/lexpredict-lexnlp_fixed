@@ -35,7 +35,9 @@ from lexnext.extractors.money.expr import (
     Sub,
     Tiered,
     Var,
+    shifted,
     swap,
+    walk,
 )
 
 
@@ -56,6 +58,20 @@ TIERS = Tiered(
         Bracket(rate(3), money(1000, "USD"), None),
     ),
 )
+
+
+def test_shifting_a_formula_keeps_each_mention_of_the_same_name() -> None:
+    first, second = Var("Fees", "Fees", 0, 4), Var("Fees", "Fees", 10, 14)
+    formula = Div(
+        Max((first, usd(5))),
+        Tiered(SALES, (Bracket(second, money(0, "USD"), None),)),
+    )
+    moved = shifted(formula, 12)
+    assert [(v.start, v.end) for v in walk(moved) if isinstance(v, Var)] == [
+        (12, 16),
+        (0, 0),  # the base had no position
+        (22, 26),
+    ]
 
 
 @pytest.mark.parametrize(

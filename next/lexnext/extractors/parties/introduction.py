@@ -356,8 +356,20 @@ _OR_LABEL = re.compile(
 )
 
 
+# The role in "Each party is called the Recipient when ..." cannot be
+# assigned to the company immediately before that sentence.
+_NEXT_SUBJECT = re.compile(
+    r"\b(?:each|either)\s+(?:party|of\s+the\s+parties)\b"
+    r"(?:\s+to\s+(?:this|the)\s+(?:agreement|contract|deed))?\s+"
+    r"(?:is|shall|will|may|must|undertakes|agrees|intends)\b",
+    re.I,
+)
+
+
 def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
     draft = drafts[index]
+    if subject := _NEXT_SUBJECT.search(text, draft.end, end):
+        end = subject.start()
     seen = {a.text for a in draft.aliases}
     spans = _parens(text, draft.end, end)
     for a, b in spans:
@@ -775,9 +787,9 @@ _LAW = re.compile(
 
 def settle_labels(text: str, drafts: list[Draft]) -> None:
     """Take away labels of laws, and leave a label to the party whose name it follows."""
-    names = [
-        (d, re.sub(r"(?i)^the\s+", "", clean(d.name)).lower().rstrip(".")) for d in drafts if d.name
-    ]
+    names = {
+        re.sub(r"(?i)^the\s+", "", clean(d.name)).lower().rstrip("."): d for d in drafts if d.name
+    }
     for draft in drafts:
         for alias in list(draft.aliases):
             before = clean(text[max(0, alias.start - 200) : alias.start])
@@ -785,7 +797,16 @@ def settle_labels(text: str, drafts: list[Draft]) -> None:
             if opened is None:
                 continue
             head = before[: opened.start()].lower()
-            owner = next((d for d, name in names if name and head.endswith(name)), None)
+            # Try whole names, longest first. "Alder LLC" does not own the label
+            # that follows "South Alder LLC" or "MacAlder LLC".
+            owner = next(
+                (
+                    names[tail]
+                    for word in re.finditer(r"(?<!\w)\S", head)
+                    if (tail := head[word.start() :]) in names
+                ),
+                None,
+            )
             if (owner is not None and owner is not draft) or (
                 _LAW.search(before)
                 and not (draft.source == "introduction" and only_role(alias.text))

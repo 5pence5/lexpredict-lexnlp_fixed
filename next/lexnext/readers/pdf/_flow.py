@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Final
 
-from ._labels import Found, Hint, decode, readings
+from ._labels import Found, Hint, Reading, decode, readings
 from ._page import Line, Table, Word, middle
 
 _LEADERS: Final = re.compile(r"(?:\.\s?){5,}|\u2026{2,}|_{8,}\s*\d+$")
@@ -92,15 +92,38 @@ class Note:
 
 @dataclass(slots=True, eq=False)
 class Flow:
-    """The content of a document in reading order."""
+    """The content of consecutive pages in reading order."""
 
+    first_page: int
+    last_page: int
     items: list[Paragraph | Table]
     notes: list[Note]
     found: list[Found]
 
 
-def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
+def read_flows(regions: Sequence[Sequence[Line | Table]]) -> list[Flow]:
+    """Never infer a sentence, table or clause across missing or reordered pages."""
+    flows: list[Flow] = []
+    run: list[Sequence[Line | Table]] = []
+    last = 0
+    for region in regions:
+        if not region:
+            continue
+        page = region[0].page
+        if run and page != last and page != last + 1:
+            flows.append(_read_flow(run))
+            run = []
+        run.append(region)
+        last = page
+    if run:
+        flows.append(_read_flow(run))
+    return flows
+
+
+def _read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
     """Work out paragraphs, headings, clause numbers and footnotes."""
+    # Joining two tables changes the page number of the first.
+    first, last = regions[0][0].page, regions[-1][0].page
     lines_of_all = [i for region in regions for i in region if isinstance(i, Line)]
     body_size = _body_size(lines_of_all)
     marks = {w.text.strip("()[]") for line in lines_of_all for w in line.words[1:] if w.raised} | {
@@ -130,6 +153,7 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
             before[index] = None
     hints: list[Hint] = []
     counted = _counted(lines)
+    alternatives = _supported_labels(lines)
     for index, line in enumerate(lines):
         chance = _chance(before[index], line)
         if index in counted:
@@ -143,15 +167,49 @@ def read_flow(regions: Sequence[Sequence[Line | Table]]) -> Flow:
                 scanned=line.words[0].confidence is not None,
                 introduced=index > 0 and lines[index - 1].text.endswith((":", ":-")),
                 fenced=index in contents,
+                alternative=alternatives.get(index),
             )
         )
     found = decode(hints)
     items = _paragraphs(stream, before, hints, found, contents)
     _find_titles(items, body_size)
-    return Flow(items, notes, found)
+    return Flow(first, last, items, notes, found)
 
 
 _COUNTED: Final = re.compile(r"\(?(\d{1,3})[.)]\s")
+
+
+def _supported_labels(lines: Sequence[Line]) -> dict[int, Reading]:
+    """Offer a disputed number to the decoder only in an uninterrupted count.
+
+    For 1., 2.1, 3. the second reader's 2. may be right. In 1., 2.1,
+    2.2, 3. it has no such support. Keep the printed words either way.
+    """
+    if not any(line.words[0].other for line in lines):
+        return {}
+    numbered = [
+        i
+        for i, line in enumerate(lines)
+        if re.fullmatch(r"\d{1,3}(?:\.\d{1,3})*\.?", line.words[0].text)
+    ]
+    out = {}
+    for left, index, right in zip(numbered, numbered[1:], numbered[2:], strict=False):
+        line = lines[index]
+        word = line.words[0]
+        if not word.other or not re.fullmatch(r"\d{1,3}\.", word.other):
+            continue
+        if not word.text.startswith(word.other) or word.text == word.other:
+            continue
+        n = int(word.other[:-1])
+        if lines[left].words[0].text != f"{n - 1}." or lines[right].words[0].text != f"{n + 1}.":
+            continue
+        if any(
+            lines[i].region != line.region or abs(lines[i].x0 - line.x0) > 1.5
+            for i in (left, right)
+        ):
+            continue
+        out[index] = Reading("1", (n,), word.text, len(word.text), str(n), 0.8, repaired=True)
+    return out
 
 
 def _counted(lines: Sequence[Line]) -> set[int]:

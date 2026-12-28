@@ -12,6 +12,10 @@ result.likely_findings  # the faults to show first
 
 `lexnext.extract` gives the same as `clause.numbered`, `term.definition`, `term.use`, `reference.clause` and `finding.drafting`.
 
+If a sentence gives every undefined term the meaning it has in another document, `analyze` also records that sentence in `result.imports`. Each record gives the other document's name, the positions of the sentence and the surrounding clause when known. `result.get(record.id)` and iteration include these records. The `terms/1` export from `result.to_dict()` includes them under `imports`. It leaves out the contract text.
+
+When a number appears twice, a title can tell the clauses apart. For example, “Section 2 (Payment Terms)” and “Section 2 (Delivery Terms)” can point to different paragraphs even from the same sentence. An untitled citation may still be ambiguous. Check the target and any `duplicate_number` finding.
+
 ## With the small model
 
 The rules find a term by its quotation marks or by set words such as "means". Contracts that use neither lose terms. An optional model, an Ettin 32M encoder, reads the sentence instead. It also sees references described in words, and tells references to another document or a law from references inside the contract.

@@ -286,6 +286,88 @@ def test_definitions_go_in_alphabetical_order_when_the_list_is_in_order() -> Non
     assert result.text.index('"Fee"') < result.text.index('"Group"') < result.text.index('"Term"')
 
 
+@pytest.mark.parametrize("label", ["Annual Fee", "Fee Schedule", "Coffee", "Notice"])
+def test_a_replacement_must_define_the_named_term(label: str) -> None:
+    result = run(
+        '1. The definition of "Fee" in clause 1 is replaced with the following: '
+        f'"{label}" means the Fee payable in June.'
+    )
+    assert only(result).code == "place_unclear"
+
+
+@pytest.mark.parametrize("target", ["2", "99"])
+@pytest.mark.parametrize(
+    "edit",
+    ["deleted", 'replaced with the following: "Fee" means £210.'],
+)
+def test_a_named_definition_in_another_clause_is_left_alone(target: str, edit: str) -> None:
+    result = run(f'1. The definition of "Fee" in clause {target} is {edit}.')
+    assert only(result).code in {"term_not_found", "clause_not_found"}
+
+
+def test_a_single_quoted_definition_stops_at_an_unquoted_entry() -> None:
+    base = BASE.replace('\n\n"Term" means', "\nTerm means")
+    result = run('1. The definition of "Fee" is deleted.', base=base)
+    assert not result.problems
+    assert result.text == base.replace('"Fee" means £100 per month.', "")
+
+
+def test_a_definition_in_parts_keeps_its_list() -> None:
+    entry = (
+        '"Fee" means\n\n(a) in relation to France has the meaning given in clause 7, and'
+        "\n\n(b) in relation to Spain has the meaning given in clause 8."
+    )
+    text = BASE.replace('"Fee" means £100 per month.', entry)
+    start = text.index(entry)
+    for extent in (len('"Fee" means'), len(entry)):
+        term = Term(id="1", term="Fee", start=start, end=start + extent)
+        base = dataclasses.replace(facts("base", text), terms=(term,))
+        result = consolidate(base, [amendment('1. The definition of "Fee" is deleted.')])
+        assert result.text == text.replace(entry, "")
+
+
+def test_an_overlong_record_cannot_remove_the_next_clause() -> None:
+    start = BASE.index('"Term" means')
+    term = Term(id="1", term="Term", start=start, end=len(BASE))
+    base = dataclasses.replace(facts("base", BASE), terms=(term,))
+    result = consolidate(base, [amendment('1. The definition of "Term" is deleted.')])
+    assert result.text == BASE.replace('"Term" means three years.', "")
+
+
+def test_a_definition_and_an_alias_are_distinct_after_the_words_have_moved() -> None:
+    alias = 'Alpha Limited (the "Buyer")'
+    entry = "Buyer means the person purchasing under this contract."
+    text = f"{alias}\n\n1. Terms\n\n{entry}\n\n2. Payment\n\nPay the sum."
+    start = text.index(entry)
+    terms = (
+        Term(id="alias", start=0, end=len(alias), term="Buyer"),
+        Term(id="entry", start=start, end=start + len(entry), term="Buyer"),
+    )
+    base = dataclasses.replace(facts("base", text), terms=terms)
+    edit = amendment('1. In clause 1, the word "person" is replaced by "company".')
+    result = consolidate(base, [edit])
+    at = result.find(None, "Buyer")
+    assert at is not None
+    assert result.text[slice(*at)] == entry.replace("person", "company")
+    assert result.text.startswith(alias)
+    assert result.find("2", "Buyer") == result.find("2")
+
+
+def test_two_real_definitions_are_still_ambiguous() -> None:
+    entry = '"Fee" means one pound.'
+    text = f"{entry}\n\n{entry}"
+    other = text.rindex(entry)
+    terms = (
+        Term(id="first", start=0, end=len(entry), term="Fee"),
+        Term(id="second", start=other, end=len(text), term="Fee"),
+    )
+    base = dataclasses.replace(facts("base", text), terms=terms)
+    result = consolidate(base, [amendment('1. The definition of "Fee" is deleted.')])
+    assert result.text == text
+    assert result.problems[0].code == "term_ambiguous"
+    assert result.find(None, "Fee") is None
+
+
 # -------------------------------------------------------- what is not applied
 
 
@@ -425,6 +507,29 @@ def test_origin_and_locate() -> None:
     assert result.locate("other", 0, 1) is None
     with pytest.raises(ValueError, match="range"):
         result.origin(0, len(result.text) + 1)
+
+
+def test_repeated_lookups_keep_the_contract_distinct_from_a_schedule() -> None:
+    result = run(FIRST)
+    for _ in range(2):
+        main = result.find("1")
+        item = result.find("Schedule 1 > 1")
+        assert main is not None
+        assert item is not None
+        assert main != item
+        assert result.text[slice(*item)].startswith("1. The Services are cleaning")
+        assert result.find("Clause 2.1") == result.find("2.1")
+        assert result.find("3(c)") == result.find("3")
+        assert result.find("3(c)", exact=True) is None
+        assert result.find("3(b)") != result.find("3")
+    assert dataclasses.replace(result, clauses=()).find("1") is None
+    assert result.find("1") == main
+
+
+def test_the_same_label_twice_stays_ambiguous() -> None:
+    result = run(base=BASE.replace("2.3 The Supplier", "2.1 The Supplier"))
+    assert result.find("2.1") is None
+    assert result.find("2.1(a)") is None
 
 
 def full_base() -> Facts:
@@ -662,6 +767,42 @@ def test_an_instruction_waits_for_its_own_date():
     done = consolidate(facts("base", BASE), [one], datetime.date(2022, 1, 1))
     assert [c.label for c in done.changes] == ["2.2"]
     assert [p.code for p in done.problems] == ["not_in_effect"]
+
+
+def test_a_delayed_instruction_builds_on_the_wording_in_force_when_it_starts():
+    base = facts("base", BASE)
+    deferred = amendment(
+        SECOND.removesuffix(".") + " effective 1 January 2030.\n\n2. Clause 2.2 is deleted."
+    )
+    middle = amendment(FIRST, "a2", "2 May 2025")
+    pairs = [deferred, middle]
+    before = consolidate(base, pairs, datetime.date(2029, 12, 31))
+    assert [c.label for c in before.changes] == ["2.2", "2.1"]
+    assert [p.reason for p in before.problems] == ["It takes effect on 2030-01-01"]
+    for date in (datetime.date(2030, 1, 1), None):
+        result = consolidate(base, pairs, date)
+        assert not result.problems
+        assert [c.doc for c in result.changes] == ["a1", "a2", "a1"]
+        assert "within 60 days" in result.text
+        assert result.changes[-1].before[0][0] == "a2"
+        check(result, {f.doc: f.text for f, _ in pairs} | {"base": BASE})
+
+
+def test_instructions_due_together_stay_in_the_order_given():
+    base = facts("base", BASE)
+    first = amendment(FIRST.removesuffix(".") + " effective 1 January 2030.")
+    second = amendment(SECOND, "a2", "1 January 2030")
+    result = consolidate(base, [first, second])
+    assert not result.problems
+    assert "within 60 days" in result.text
+
+
+def test_a_delayed_instruction_still_needs_an_amendment_date():
+    fact, read = amendment(FIRST.removesuffix(".") + " effective 1 January 2030.")
+    pair = fact, dataclasses.replace(read, effective_date=None)
+    result = consolidate(facts("base", BASE), [pair], datetime.date(2031, 1, 1))
+    assert only(result).code == "no_effective_date"
+    assert not result.changes
 
 
 def test_clauses_added_after_the_same_clause_keep_their_order():

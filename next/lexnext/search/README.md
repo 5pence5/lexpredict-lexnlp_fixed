@@ -12,9 +12,11 @@ for hit in search.search(text, "Can we get out of this early?"):
 
 It takes text, or a `Document` from the Word or PDF reader. It keeps its work on the last four contracts, so the next question is quick. Nothing is sent anywhere.
 
+If pages are missing, pass the `Document` to `search` or `scores`. A `reading.gap` annotation separates the passages on either side. Headings, definitions, clause links and nearby scores stay on their own side. The limit and character budget still apply to the whole document. Passing only the text loses these boundaries.
+
 - `limit=` is the most clauses, `characters=` the most text in all of them.
 - `reason` is why a clause is there: `words`, `model`, `definition`, `reference` or `nearby`. `detail` names the defined term or clause number that brought it.
-- **An empty list never means that the contract is silent.** It means that no word was shared.
+- **An empty list never means that the contract is silent.** A blank question or a budget too small for any hit also gives an empty list.
 - `scores(text, spans, question)` scores pieces you cut yourself, for filling a language model's window.
 
 ## How it works
@@ -22,7 +24,7 @@ It takes text, or a `Document` from the Word or PDF reader. It keeps its work on
 1. The contract is cut at clauses, paragraphs and definitions. Each piece keeps the titles above it and the words that introduce its list.
 2. Word search (BM25) looks for the words of the question and, with less weight, for the words contracts use instead: "get out early" also looks for "terminate" and "expire".
 3. A good clause lifts what stands beside it, the definitions it uses, and the clauses it points to or is pointed to by.
-4. With a model, every piece is also read together with the question.
+4. With a model, up to 600 pieces are read together with the question. Set `ClauseSearch(ranker, most=...)` to change the limit. In a longer contract the model reads the best pieces by word search. Other pieces can still appear through shared words or links. Only a piece the model read can have `model` as its reason.
 
 ## With a model
 

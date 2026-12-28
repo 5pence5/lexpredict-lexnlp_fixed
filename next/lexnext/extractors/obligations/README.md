@@ -18,12 +18,41 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 
 ## What to expect
 
+- In “If the Buyer fails, within ten days, to supply an invoice, the Seller may terminate within 90 days”, the ten days belong to the failure condition. Only the 90 days are a time for terminating.
+- In “Parking is forbidden in the courtyard”, the action is “Parking” and the quote keeps “in the courtyard”. No actor is named. “Parking may be prohibited” expresses a possibility, and “Parking is not expressly permitted” leaves the rule unresolved. Neither is read as a ban.
 - `bearer` is empty when the text does not say who: "All invoices shall be paid in euro." The optional model works it out.
-- Each item of a labelled list is its own norm, with the shared opening's actor and conditions.
+- “A rebate shall be given to Orla by Pike” and “Orla shall be given a rebate by Pike” both name Pike as the giver and Orla as the recipient. A date or payment method such as “by bank transfer” supplies no actor. “No written notice need be given” is an exemption. A clause that only says when notice is deemed given does not itself require delivery.
+- In “Notice shall be sent to Cedar & Vale AG by Shore Services SA”, the reader keeps both full company names. An ampersand alone does not establish a company name. Short forms such as “SA” and “NV” must directly follow the name so that an address such as “Reno, NV” stays separate.
+- In “After that date Orla may raise the price twice a year”, Orla holds the permission. The timing preserves both the reference to the date and the frequency. An opening date need not end with a comma.
+- “A public invitation is not a breach of this covenant” gives an exemption. The invitation is the condition. The reader keeps the negated wording and leaves the actor empty. “May not be a breach” leaves the outcome open, and “not a material breach” addresses only severity.
+- In “The Vendor warrants that the filters will be free from defects for six months”, the Vendor gives one warranty lasting six months. In “The parts must be free from defects”, the standard has no named bearer. Two standards for the same goods can share a warrantor, a stated period and a common exception. A denial or a forecast alone creates no warranty.
+- In “The Seller agrees to keep a register and, if asked, forward a copy”, each act has its own object. Only the second depends on a request. “The Seller has the right to inspect the register and to upload a scan” gives two rights. A shared object, a choice or a possible change of actor can keep acts together.
+- “The Dealer may take any of the following steps” can give separate rights. “The Dealer must take one of the following steps” preserves a single choice. Repeated middle dots can label duties. A complete opening such as “If an invoice is approved” can qualify every item even without a comma. An amount after taxes is a net amount, while “after taxes are deducted” can mark a time.
+- In “The files will be held by the Agent for two years, at which point retention will be reviewed”, the Agent keeps the files. The review has its own time and no named actor. A requirement to hold a deposit in escrow also identifies a custodian. A statement of ownership, a legal finding or the deletion of a clause does not establish a record-keeping duty.
+- In “If the price is not agreed the dispute shall be referred to an expert”, the disagreement is a condition and the expert is the recipient. Only a directly named agent such as “by the Buyer” identifies the person making the referral. For “may be referred” the rules also require a named agent or an express reference to authority such as “under clause 8”.
+- In “4. Duties of the Buyer 4.1 The Seller shall send notice”, the duty belongs to the Seller. The reader recognises headings followed by a matching subsection, inserted paragraph numbers such as “(3A)” and short lead-ins such as “As a result”. In “Depending on the length of the lease the Tenant must give notice”, it keeps the criterion with that duty even if an unpunctuated table comes first.
+- In “The River Service (acting on behalf of the Treasury)”, that statement lets the reader recognise a later promise by the River Service itself. A repeated role in lower case can also draw on an earlier undertaking. Compound subjects such as “the Council and participating organisations” keep both members, including after a titled citation or a page number. In a duty to discuss what “will or will not” happen, the alternatives stay in the discussion.
+- In “Each report prepared by the Seller shall include a summary”, the report is the subject and the Seller bears the duty. An express performer can likewise be responsible for meeting standards for the work. Review and approval do not establish authorship. A reference ending in a full stop such as “paragraph I.D.” can also end the preceding sentence.
+- Each item of a labelled list is its own norm, with the shared opening's actor and conditions. In “The Tenant is not permitted without consent to (a) sublet the flat or (b) alter the roof”, both prohibitions carry the same consent exception.
+- A new lead-in or a restart of the numbering on a later line can end a long list. In “The Dealer commits to the following”, the dealer takes on the listed duties. An item beginning “at the Dealer’s discretion, to …” gives that dealer a choice. Discretion assigned to a different person stays a condition.
+- A numbered promise can resume after a parenthesis. In “To maintain the pump (allowing the Inspector to inspect it) and will pay the costs”, the original promisor pays. An actor expressly named outside the parenthesis keeps their own duty. Paired modifiers such as “duly and punctually” or “directly or indirectly” leave the action verb with its clause.
+- In “The fee shall be paid by Orla on demand by Pike”, Orla is the payer and “on demand by Pike” is a condition. Without the first “by” phrase, the requester alone does not identify the payer.
+- In “The Dealer has no duty to replace: (a) glass and (b) hinges”, each object has its own exemption. The shared trigger includes “replace” and the verb field holds the head noun of the item. A qualification such as “other than brass” stays with the object it follows. If the items contain their own clauses, inspect the full quotation to check who has each duty.
+- In “If the Client signs Annex A, the Operator may grant access”, the condition includes the letter A. A period after “Annex B” can end a sentence before the next numbered duty or condition. In a separate object such as “a revised invoice”, the article stays with the object.
+- In “Subject to section 3.1 the Buyer may cancel”, the clause reference qualifies the right. The reader can also separate a short opening such as “Unless otherwise agreed” from the actor without a comma. More complex openings can still be ambiguous.
+- The rules recognise consecutive labels such as “2.a.1” and “2.a.2” below a colon when the entries begin with recognisable actions or qualifiers. A condition at the start of one item applies to that item. A decimal figure or a single citation alone does not establish a list.
+- In “appoint an officer who shall sign the report”, the officer is both the object of the appointment and the person who signs. Both quotes can include the same words. For marked lines, check the full quote, including any checkbox. The reader does not determine which boxes a party selected.
+- A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
+- An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
+- A shared “shall”, “must”, “will” or “may” can cover several actions. “Shall notify the Buyer within five days and reimburse the Agent within thirty days” gives each action its own recipient and deadline. “Inspect and repair the Goods” shares an object and stays together. Alternatives, nested instructions and ambiguous conditions can also stay together. Read the full quote before deciding which qualifications apply.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
+- In “may withdraw by giving the Tenant thirty days' notice”, `counterparties` includes “the Tenant” and `timing` keeps the full notice requirement. A phrase like “upon receipt of notice to the Tenant” does not identify the sender of that notice.
+- In “the fee shall be paid by the Buyer by 7 May”, the bearer is “the Buyer” and the timing is “by 7 May”. “Shall not later than 7 May pay” imposes a duty. “Shall not pay until 7 May” is a ban.
 - A `Consequence` is what follows from a failure when nobody is told to act: "Overdue sums bear interest at 5%."
 - Definitions, facts, predictions and "shall be deemed" clauses are left out on purpose.
+
+Keep the trigger with the action. “Is never permitted to sell” is a prohibition and “is never required to sell” is an exemption. “Has the right not to renew” grants a right to refrain. The trigger includes “not to” and the action starts at “renew”. Reading the action alone can reverse the meaning.
 
 ## How it works
 
@@ -70,6 +99,8 @@ Speed: about 0.5 million characters a second on one core.
 
 A small language model finds many of the norms that the rules miss. It is not part of the package. It needs a folder with its files and three more packages. [lexnext/models](../../models/README.md) loads it and checks its files.
 
+When the text names a party, the full name or role takes precedence over a shorter alias inside it. A role used for two parties leaves the list empty even if one party scores highly. With either wording, the original actor remains available in the text.
+
 ```
 pip install onnxruntime numpy "tokenizers<1"
 ```
@@ -86,7 +117,9 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
-The version ends in the first eight signs of the model's fingerprint, such as `3.1.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
+For a repeated prediction at the same verb, the combined reader takes the highest score. On a match it keeps negative wording from the rules and can restore a time limit that the model shortened or omitted. Other conditions can still be missed. Review the surrounding clause before relying on a duty or permission. Invalid probabilities, incompatible score dimensions and spans outside the text raise errors.
+
+The version ends in the first eight signs of the model's fingerprint, such as `3.2.0+1a2b3c4d`, because a confidence table fits one model only. The raw score is far too sure of itself, so do not show it as a confidence.
 
 ### Which party it falls on
 

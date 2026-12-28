@@ -14,13 +14,16 @@ version.changes  # each change, with the amendment and the words that made it
 version.unclear  # instructions that were NOT carried out, and why
 version.clause("5.1")  # one clause
 version.doubts("5.1")  # unclear instructions that may touch it
-history.clause("5.1")  # that clause from signing until today
+history.clause("5.1")  # that clause from signing through all dated changes
+history.clause("5.1", through="2024-06-30")  # stop at the end of that day
 Path("supply.html").write_text(to_html(version, history))
 ```
 
     python -m lexnext.inforce supply.docx amendment-1.docx amendment-2.docx --on 2024-06-30 -o supply.html
 
 The ending of the file sets the format: `.html`, `.md`, `.json`, `.txt` or `.docx`. The Word file has each amendment as tracked changes under its name, and what is unclear as comments. The exit status is 1 when a person has something to settle.
+
+The HTML and Word redlines compare the signed text with the wording on the chosen day. For example, if a fee went from $50 to $54 and then to $57, the redline replaces $50 with $57. The history keeps both instructions. In the contract body of the Word file, accepting all changes gives the chosen wording and rejecting them gives the starting wording. Word uses paragraphs for line endings and replaces characters that XML cannot store. Original layout is not retained.
 
 ## What to rely on
 
@@ -29,6 +32,8 @@ The ending of the file sets the format: `.html`, `.md`, `.json`, `.txt` or `.doc
 - **Every word has a source.** `version.source(start, end)` gives the document and the position it was copied from. No wording is written by the program.
 - **Do not use the text as final while `unclear` has entries.** Even with none, have a person check it: an instruction can be missed or misread.
 - **Warnings** tell when an amendment seems to be missing from a numbered series, has no date, takes effect on conditions, or names a contract with another date.
+
+For a change to a definition, check the term and the clause together. A party alias in the opening paragraph is not a standalone definition. If the name has already changed, the definition belongs to a different numbered clause, or its extent is unclear, the instruction needs a person. A definition in an unnumbered list can still be found by its name. Check the source wording for incomplete lists and unusual numbering.
 
 ## Changes marked in a copy
 
@@ -42,6 +47,10 @@ Many amendments say "delete the stricken text and add the double-underlined text
 `later` holds changes after the chosen date, `beside` terms that stand in an amendment only, and `other_documents` changes to another agreement.
 
 An amendment whose date cannot be read is left out on any date, and a warning says so. Give the date with `dates={"amendment-1.docx": "2024-03-01"}`, or `--date amendment-1.docx=2024-03-01`.
+
+An instruction that names a later day waits until that day. It acts on the wording then in force, including changes made by intervening amendments. Instructions due on the same day follow the order of the files and then the order in each file. A change cannot take effect before its amendment here. Check any intended retroactive effect separately.
+
+Use `--clause '5.1' --on 2024-06-30` for the history of that clause through 30 June. The history includes the instruction that deleted a clause and lists same-day changes together, even if one replaced the words of another. Undated amendments are left out of a clause history. Check `history.warnings` or the warnings on standard error.
 
 ## How well it works
 

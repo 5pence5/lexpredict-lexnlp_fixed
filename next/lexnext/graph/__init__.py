@@ -36,7 +36,7 @@ from .query import (
     find,
     read_question,
 )
-from .read_result import facts_from_result
+from .read_result import facts_from_result, graph_kinds
 from .show import to_markdown, to_mermaid
 from .timing import Length
 
@@ -86,6 +86,7 @@ __all__ = [
     "describe",
     "facts_from_result",
     "find",
+    "graph_kinds",
     "match_base",
     "read_amendment",
     "read_amendments",

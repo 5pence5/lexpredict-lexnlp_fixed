@@ -9,6 +9,7 @@ working on is affected.
 from __future__ import annotations
 
 import contextlib
+import math
 import multiprocessing
 import os
 import pickle
@@ -82,8 +83,8 @@ def extract_many(
     pending = 2 * count if max_pending is None else max_pending
     if count < 1 or pending < 1:
         raise ValueError("workers and max_pending must be at least 1")
-    if timeout is not None and not timeout > 0:
-        raise ValueError("timeout must be positive")
+    if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
+        raise ValueError("timeout must be positive and finite")
     choice: dict[str, Any] = {
         name: options.pop(name) for name in ("kinds", "extractors") if name in options
     }
@@ -272,10 +273,6 @@ class _Pool:
 
     def _dispatch(self) -> None:
         idle = [slot for slot in self.slots if slot.ready and not slot.work]
-        starting = sum(not slot.ready for slot in self.slots)
-        missing = min(self.workers - len(self.slots), len(self.queue) - len(idle) - starting)
-        for _ in range(missing):
-            self.slots.append(self._start())
         for slot in idle:
             if not self.queue:
                 break
@@ -294,6 +291,11 @@ class _Pool:
                 if self.idle_deaths > 10 * self.workers:
                     raise WorkerCrashError("workers keep dying while they are idle") from None
                 self._lost(slot, None)
+        # A failed send may have removed the last worker. Replace it before waiting.
+        starting = sum(not slot.ready for slot in self.slots)
+        missing = min(self.workers - len(self.slots), len(self.queue) - starting)
+        for _ in range(missing):
+            self.slots.append(self._start())
 
     def _receive(self, *, block: bool) -> None:
         by_connection = {slot.connection: slot for slot in self.slots}

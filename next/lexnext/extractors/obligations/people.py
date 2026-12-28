@@ -9,6 +9,9 @@ from collections import Counter
 from . import lexicon as lx
 from .tokens import Token
 
+# The tokenizer keeps a dotted abbreviation and its optional final stop together.
+# Both "Alder, L.L.C" and "Alder, L.L.C." need to pass the comma in one noun phrase.
+_DOTTED = ("l.l.c", "l.l.p", "l.p", "p.l.c", "n.v", "b.v", "s.a")
 _COMPANY = frozenset(
     [
         "inc",
@@ -23,15 +26,19 @@ _COMPANY = frozenset(
         "limited",
         "incorporated",
         "co.",
-        "l.p",
         "lp",
         "llp",
-        "n.v",
-        "b.v",
-        "s.a",
         "ag",
+        *(form + stop for form in _DOTTED for stop in ("", ".")),
     ]
 )
+# A lower-case abbreviation may end a proper name. The words "limited"
+# and "incorporated" can also modify an ordinary noun.
+_ABBREVIATIONS = _COMPANY - {"limited", "incorporated"}
+# These can also be place abbreviations or initials. Require capitals and
+# direct contact with a name, never a comma as in “Reno, NV”.
+_UPPER_ENDINGS = frozenset(("SA", "BV", "NV", "AB", "SARL", "SAS"))
+_LONG_ENDINGS = frozenset(("limited", "incorporated", "company", "corporation"))
 _QUOTED = re.compile(
     r"[(,]\s*(?:the|each|a|an|hereinafter|collectively|together|individually|or|,|\s)*[\"“]([^\"”]{2,40})[\"”]",
     re.I,
@@ -123,6 +130,7 @@ class People:
         self.names = set(seen)
         self.roles = self._roles()
         self.bodies = self._bodies()
+        self.agents = self._agents()
 
     def _roles(self) -> set[str]:
         """Return small-letter roles this text gives duties to, such as "the crofter"."""
@@ -132,11 +140,18 @@ class People:
         for i in range(1, len(toks) - 3):
             t = toks[i]
             if (
-                toks[i + 1].low in ("shall", "must", "may")
-                and toks[i - 1].low in ("the", "a", "any", "every", "each")
+                toks[i - 1].low in ("the", "a", "any", "every", "each")
                 and t.low not in lx.THING_NOUNS
                 and _ROLE.search(t.low)
             ):
+                # “The Bidder agrees to …” corroborates the same role
+                # written in lower case in a later rule.
+                if t.cap and toks[i + 1].low in lx.PROMISE_VERBS and toks[i + 2].low == "to":
+                    seen[t.low] += 1
+                    acts.add(t.low)
+                    continue
+                if toks[i + 1].low not in ("shall", "must", "may"):
+                    continue
                 verb = toks[i + 2 + (toks[i + 2].low == "not")].low
                 seen[t.low] += verb not in lx.BE_FORMS
                 acts |= {t.low} if verb in _ACTIVE else set()
@@ -159,6 +174,35 @@ class People:
                 if toks[i + 1].low not in lx.MODALS or toks[k].low in _ACTIVE | {"close", "issue"}:
                     found.add(toks[i].low)
         return found
+
+    def _agents(self) -> set[tuple[str, ...]]:
+        """Find complete office names explicitly acting on behalf of someone."""
+        names = set()
+        toks = self.toks
+        for i in range(3, len(toks) - 4):
+            if (
+                toks[i].low != "acting"
+                or toks[i + 1].low != "on"
+                or toks[i + 2].low != "behalf"
+                or toks[i + 3].low != "of"
+                or not toks[i + 4].word
+            ):
+                continue
+            end = i - (toks[i - 1].text in ("(", ","))
+            if toks[end - 1].low not in BODIES:
+                continue
+            start = end
+            while (
+                start > 0
+                and end - start < 5
+                and toks[start - 1].cap
+                and toks[start - 1].word
+                and toks[start - 1].low != "the"
+            ):
+                start -= 1
+            if end - start >= 2 and start and toks[start - 1].low == "the":
+                names.add(tuple(w.text for w in toks[start:end]))
+        return names
 
     def _modifier(self, i: int) -> bool:
         """Return whether the name follows an article, as in "the Closing"."""
@@ -198,6 +242,65 @@ class People:
                 return k + 1 if self.toks[k].low == "name" else None
         return None
 
+    def company_end(self, i: int, b: int) -> int | None:
+        """Keep a legal ending attached to names such as “Alder & Reed Services, plc”."""
+        toks = self.toks
+        joined = i > 0 and toks[i - 1].text == "&"
+        recipient = i > 0 and toks[i - 1].low == "to"
+        for k in range(i, min(b - 1, i + 7)):
+            part = toks[k]
+            if part.text == "&" and i < k and toks[k - 1].word and toks[k + 1].cap:
+                # “Alder & Reed Ltd” still needs an ending after the next word.
+                joined = True
+                continue
+            if not part.word or not part.cap:
+                break
+            # Next to an ampersand, “A” can be an initial and “May” a surname.
+            beside_join = toks[k + 1].text == "&" or (k > 0 and toks[k - 1].text == "&")
+            if (part.low in _STOP or part.low in lx.DETERMINERS) and not (
+                beside_join and (part.text == "A" or part.low in lx.MODALS)
+            ):
+                break
+            end = k + 1 + (toks[k + 1].text == ",")
+            if end >= b:
+                break
+            suffix = toks[end]
+            if not (
+                suffix.low in _ABBREVIATIONS
+                or (end == k + 1 and suffix.text in _UPPER_ENDINGS)
+                or ((joined or recipient) and suffix.cap and suffix.low in _LONG_ENDINGS)
+            ):
+                continue
+            end += 1
+            if end < b and toks[end].text == ".":
+                end += 1
+            if end == b or toks[end].low in (",", "and", "or", "nor", "&", "trading"):
+                return end
+            if (
+                i
+                and toks[i - 1].low in ("by", "to")
+                and toks[end].low in ("to", "within", "before", "after", "on", "by")
+            ):
+                return end  # “by North Transfer Ltd within seven days”
+        return None
+
+    def modal_in_company(self, i: int, b: int) -> bool:
+        """In “Alder & May Ltd shall …” the later modal governs the company."""
+        if not self.toks[i].cap:
+            return False
+        if i >= 2 and self.toks[i - 1].text == "&":
+            start = i - 2
+        elif i + 1 < b and self.toks[i + 1].text == "&":
+            start = i
+        else:
+            return False
+        if self.company_end(start, b) is not None:
+            return True  # “to May & Alder Ltd by the Tenant”
+        for end in range(i + 2, min(i + 8, b)):
+            if self.toks[end].low in lx.MODALS:
+                return self.company_end(start, end) == end
+        return False
+
     def phrase(self, i: int, b: int) -> int | None:
         """If a noun phrase naming a person starts at ``i``, return the index after it."""
         if i >= len(self.toks):
@@ -207,10 +310,38 @@ class People:
             return i + 1
         if blank := self._blank(i, b):
             return blank
-        if not t.word or (t.low in _STOP - lx.RELATIVES and t.low != "both"):
+        if not t.word:
             return None
+        if t.cap:
+            # “The Agent trading as Willow Services SA” has one subject. Block
+            # the fallback below as well, or “SA” could stand alone as a name.
+            start = i
+            while start > max(0, i - 7):
+                prev = self.toks[start - 1]
+                if prev.text != "&" and not (prev.cap and prev.word and prev.low != "as"):
+                    break
+                start -= 1
+            if start and self.toks[start - 1].low == "as":
+                if start > 1 and self.toks[start - 2].low == "trading":
+                    return None
+            elif company := self.company_end(i, b):
+                return company
+        if t.low in _STOP - lx.RELATIVES and t.low != "both":
+            return None
+        return self._noun_phrase(i, b)
+
+    def _noun_phrase(self, i: int, b: int) -> int | None:
+        """Read a role, name or body with its articles and modifiers."""
+        t = self.toks[i]
         j, last = i, None
         det = t.low in lx.DETERMINERS
+        if (
+            self.agents
+            and t.low == "the"
+            and 3 <= b - i <= 6
+            and tuple(w.text for w in self.toks[i + 1 : b]) in self.agents
+        ):
+            return b
         if (
             t.low in ("either", "both", "neither")
             and i + 3 < b
@@ -275,7 +406,14 @@ class People:
                 break
             if last is not None and not w.cap and not self.noun(k):
                 break
-            if self.noun(k):
+            if self.noun(k) or (
+                w.cap
+                and w.low.endswith("s")
+                and w.low[:-1] in lx.PERSON_NOUNS
+                and w.low not in lx.THING_NOUNS
+                and k + 1 < b
+                and self.toks[k + 1].low == "and"
+            ):
                 before = self.toks[k - 1]
                 if (
                     last is None
@@ -307,6 +445,13 @@ class People:
             while n < b and self.toks[n].low in ("and", "or"):
                 n += 1
             nxt = self.phrase(n, b) if n < b else None
+            if (
+                nxt is None
+                and n + 1 < b
+                and self.toks[n].low == "participating"
+                and self.toks[n + 1].low in lx.PERSON_NOUNS
+            ):
+                nxt = self.phrase(n + 1, b)
             if nxt is None or self.toks[n].low == self.toks[k - 1].low:
                 break
             if self.toks[k].text == ",":  # a comma only joins inside a list that ends in and/or

@@ -49,7 +49,11 @@ graph = build_graph(facts)
 print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what if they don't?")))
 ```
 
-You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
+You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them. To extract no more than a graph needs, pass `kinds=graph_kinds(locale="en")` to `extract`.
+
+- A form with two unlabelled name fields can show “First party” and “Second party” in introduction order. These labels distinguish the fields. Both legal names are still unknown.
+- An introduction such as “Orla Tools Ltd (‘Maker’ or the ‘Supplier’)” can restore a missing legal name. The quoted labels must match the extracted definitions and at least one must be used as a duty's actor. The graph keeps the party id and puts the party in its original place in the list.
+- Read `Deadline.date` together with `relation`. For 3 May, `on` means that day, `by` includes that day, `before` excludes it and `not_before` makes it the first permitted day. A choice of dates leaves the day unset with a caution. Use the [timeline](../extractors/deadlines/README.md#dates) to calculate a cutoff or check a time of day.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.

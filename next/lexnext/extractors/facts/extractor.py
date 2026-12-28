@@ -17,6 +17,7 @@ from lexnext import (
     Registry,
     TextView,
 )
+from lexnext.core.document import Intervals
 from lexnext.core.plugins import LazyResource
 from lexnext.extractors.deadlines import plugin as deadlines
 from lexnext.extractors.deadlines.finds import TimeFind, read_finds
@@ -87,23 +88,14 @@ class FactExtractor:
         """Yield all finds of the rules, then the new ones of the model."""
         known = [found for rule in self._rules for found in rule.extract(view, context)]
         facts = self._model.get().facts(view.text)
-        # "Annual" in "the annual funding agreement" is part of a name, not a limit.
-        times = [c for c in known if dict(c.attributes).get("role") != "name"]
-        limits = [c for c in times if c.kind in LIMITS]
-        new = [f for f in read_finds(view.text, facts.times) if not _touching(f, limits)]
-        seen = [c for c in times if c.kind == "deadline"] + new
-        marked = [
-            max(rivals, key=lambda c: _shared(c, find))
-            for find in facts.times
-            if not _touching(find, seen)
-            and (rivals := _touching(find, [c for c in times if c.kind in UNSURE]))
-        ]
+        new, marked = _limits(view.text, facts.times, known)
+        dates = Intervals(facts.dates)
         for found in known:
-            named = _with_purpose(found, facts.dates) if found.kind == "date" else found
-            yield _limited(named) if any(found is c for c in marked) else named
+            named = _with_purpose(found, dates) if found.kind == "date" else found
+            yield _limited(named) if id(found) in marked else named
             if found.kind == "date.agreement":
                 # The day of the last signature is often the only date that a contract has.
-                named = _with_purpose(found, facts.dates)
+                named = _with_purpose(found, dates)
                 if named.kind == "date.signature":
                     yield replace(named, key=None, links=(), attributes={})
         yield from _new_parties(facts.parties, known)
@@ -136,26 +128,49 @@ def time_limits(result: ExtractionResult) -> list[Extraction[object]]:
     ]
 
 
-def _shared(a: Candidate | TimeFind, b: Candidate | TimeFind) -> int:
+def _limits(
+    text: str, finds: Sequence[TimeFind], known: Sequence[Candidate]
+) -> tuple[list[Candidate], set[int]]:
+    """Return the new time limits and the identities of existing ones to mark."""
+    if not finds:
+        return [], set()
+    # "Annual" in "the annual funding agreement" is part of a name, not a limit.
+    kinds = LIMITS | UNSURE
+    times = [c for c in known if c.kind in kinds and c.attributes.get("role") != "name"]
+    limits = Intervals(c for c in times if c.kind in LIMITS)
+    new = [f for f in read_finds(text, finds) if not limits.overlapping(f.start, f.end)]
+    seen = Intervals([c for c in times if c.kind == "deadline"] + new)
+    unsure = Intervals(c for c in times if c.kind in UNSURE)
+    # Equal overlaps go to the first rule, even when its result starts later in the text.
+    order = {id(c): i for i, c in enumerate(times)}
+    marked = set()
+    for find in finds:
+        if seen.overlapping(find.start, find.end):
+            continue
+        rivals = unsure.overlapping(find.start, find.end)
+        if rivals:
+            winner = max(rivals, key=lambda c: (_shared(c, find), -order[id(c)]))
+            marked.add(id(winner))
+    return new, marked
+
+
+def _shared(a: Candidate, b: TimeFind) -> int:
     return min(a.end, b.end) - max(a.start, b.start)
-
-
-def _touching(find: Candidate | TimeFind, others: Sequence[Candidate]) -> list[Candidate]:
-    return [c for c in others if _shared(c, find) > 0]
 
 
 def _limited(found: Candidate) -> Candidate:
     return replace(found, attributes={**dict(found.attributes), LIMITED: True})
 
 
-def _with_purpose(date: Candidate, finds: Sequence[DateFind]) -> Candidate:
+def _with_purpose(date: Candidate, finds: Intervals[DateFind]) -> Candidate:
     """Say what a date is for, if the model can tell."""
-    for find in finds:
-        if date.start < find.end and find.start < date.end:
-            return replace(
-                date, kind=f"date.{find.role}", rule_id="model-date", raw_score=min(1.0, find.score)
-            )
-    return date
+    matches = finds.overlapping(date.start, date.end)
+    if not matches:
+        return date
+    find = matches[0]
+    return replace(
+        date, kind=f"date.{find.role}", rule_id="model-date", raw_score=min(1.0, find.score)
+    )
 
 
 def _new_parties(finds: Sequence[PartyFind], known: Sequence[Candidate]) -> Iterator[Candidate]:
