@@ -1,5 +1,7 @@
 # Sources
 
+The expressions for events and participants in [deadline_questions.py](deadline_questions.py) and the checks in [query.py](query.py) and [pick.py](pick.py) were written for this project on 2026-12-28 under the MIT licence. We used [invented agreements and questions](../../tests/graph/test_deadline_questions.py) about deadlines, transfers, approvals and signatures.
+
 The list of input kinds and relations in `graph_kinds` was derived on 2026-12-27 from this project’s [graph reader](read_result.py) and [kind catalogue](../../KINDS.md), both under the MIT licence. The examples are original.
 
 The appointment phrases, office titles and checks for changes of role in [appointments.py](appointments.py) were written for this project on 2026-12-27 and 2026-12-28 under the MIT licence. We tested them with [invented agreements](../../tests/graph/test_appointments.py) written here on 2026-12-28 under the same licence.

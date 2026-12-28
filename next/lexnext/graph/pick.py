@@ -36,6 +36,7 @@ from lexnext.search.words import legal_words, terms
 from . import (
     billing_questions,
     cap_questions,
+    deadline_questions,
     failure_questions,
     payment_guarantees,
     receipt_questions,
@@ -281,6 +282,8 @@ class FactPicker:
             # product alone could suggest an indemnity owed in the other direction.
             answer = ask_graph(self._with_remedies, question)
             linked = self._passages({m.duty for m in answer.matches})
+        elif not ask.terms and deadline_questions.requested(question):
+            linked = self._relative_deadline(question, ask)
         else:
             linked = self._linked(question, ask) if self._names and not ask.terms else None
         if linked is not None:
@@ -409,6 +412,23 @@ class FactPicker:
     def _with_remedies(self) -> ContractGraph:
         """Read direct links from original obligations to the actions that can follow."""
         return build_graph(facts_from_result(self._result))
+
+    def _relative_deadline(
+        self, question: str, ask: _Question
+    ) -> list[tuple[float, int, str]] | None:
+        """Apply the clock and its event even to an excerpt without a party table."""
+        if not self._names and _EXCERPT_CUE.search(question):
+            ask = self._in_excerpt(question, ask)
+            if ask.eligible is not None and not ask.eligible:
+                return []
+        answer = ask_graph(self._timeline, question)
+        if answer.query.refusal or answer.query.event_problem or answer.query.calendar_problem:
+            return []
+        if not answer.query.condition:
+            return self._linked(question, ask) if self._names else None
+        return self._passages(
+            {m.duty for m in answer.matches if ask.eligible is None or m.duty in ask.eligible}
+        )
 
     def _linked(self, question: str, ask: _Question) -> list[tuple[float, int, str]] | None:
         """Use the same actor and event checks for payments, receipts and conditional acts.

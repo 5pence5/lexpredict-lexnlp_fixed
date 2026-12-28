@@ -29,6 +29,7 @@ from . import (
     breach_topics,
     cap_questions,
     custody,
+    deadline_questions,
     disclosure_questions,
     duty_terms,
     failure_questions,
@@ -52,7 +53,7 @@ from . import (
 )
 from .any_breach import from_data
 from .confirm import BreachLink, Confirm, excerpt
-from .locations import Scope, citation, condition_reference, read_clause
+from .locations import DeadlineFilter, Scope, citation, condition_reference, read_clause
 from .look import Look
 from .model import ContractGraph, Edge, Node, Span
 from .query_state import (
@@ -458,6 +459,8 @@ def _search(
     query: Query,
     confirm: Confirm | None,
     applies: Callable[[Node], bool] | None = None,
+    *,
+    deadline: DeadlineFilter | None = None,
 ) -> Answer:
     """Check each requested condition before comparing the scores of competing duties."""
     _check_party(graph, query.party)
@@ -495,7 +498,7 @@ def _search(
                 "Use a full name or a role that identifies one party."
             ),
         )
-    scope = Scope(graph, query.clause, query.passages)
+    scope = Scope(graph, query.clause, query.passages, deadline=deadline)
     if query.clause and not scope.clauses:
         return Answer(query, (), reason=f"Clause {query.clause} was not found.")
     index = graph._cached(_Index) if query.topic and not query._any_transfer else None
@@ -527,7 +530,7 @@ def _search(
     if loose:
         return Answer(query, (), tuple(loose), "It was not found who this applies to.", check)
     places = _places(graph, query, scope, show.look)
-    if applies:
+    if applies or deadline:
         return Answer(
             query, reason="No matching duty with that condition was found.", look_at=places
         )
@@ -1169,7 +1172,7 @@ def _eligible(
             return None
     if query.ahead and not _is_ahead(graph, duty, query.ahead):
         return None
-    notes = _fits(graph, duty, query.within, query.strict_within) if query.within else ()
+    notes = _fits(graph, duty, query.within, query.strict_within, scope) if query.within else ()
     if notes is None:
         return None
     notes = (*notes, *review)
@@ -1199,6 +1202,7 @@ class _Show:
             self.look,
             self.confirm,
             query=self.query,
+            deadline=self.scope.deadline,
         )
         if self.query.payee and not self.query._original_debt and match.consequences:
             payments = _paid_on_breach(self.graph, duty, self.query)
@@ -1666,11 +1670,15 @@ def _within(
     return None
 
 
-def _fits(graph: ContractGraph, duty: Node, limit: Length, strict: bool) -> tuple[str, ...] | None:
+def _fits(
+    graph: ContractGraph, duty: Node, limit: Length, strict: bool, scope: Scope
+) -> tuple[str, ...] | None:
     """Prefer any definite match to the first match that depends on the calendar."""
     possible = None
     for edge in graph.out(duty.id, "due"):
         fit = _within(graph, duty, edge, limit, strict)
+        if fit is None or (scope.deadline and not scope.deadline(duty, edge)):
+            continue
         if fit == ():
             return ()
         if possible is None:
@@ -1924,6 +1932,7 @@ def _match(
     confirm: Confirm | None = None,
     *,
     query: Query | None = None,
+    deadline: DeadlineFilter | None = None,
 ) -> Match:
     clause = graph.clause_of(duty.id)
     first = graph.into(clause.id, "overrides") if clause else []
@@ -1953,7 +1962,8 @@ def _match(
         table = "Read the table headings and rows together to identify the applicable figures."
         notes = (*notes, *dict.fromkeys(str(e.attrs.get("caution", table)) for e in group))
         if query and any(e.rule == "instalments" for e in group):
-            rows = _matched_rows(graph, duty, query, group, due)
+            selected = [e for e in due if deadline(duty, e)] if deadline else due
+            rows = _matched_rows(graph, duty, query, group, selected)
             if query.within and query.due_by and not rows:
                 notes = (
                     *notes,
@@ -2692,6 +2702,20 @@ def _check_question(
     if unused := _unused_limit(asked, query):
         reason = f'The time limit "{unused}" could not be used to search the contract.'
         return replace(query, refusal=_Refusal(reason)), "", ""
+    if condition and query.within:
+        # A second duration or separate if-clause must not replace the
+        # starting event of the first deadline with a broader topic search.
+        remaining = _time_limit(asked)[2]
+        if _time_limit(remaining)[0] or deadline_questions.split(asked)[1]:
+            reason = "Ask about one time limit and its starting event at a time."
+            return replace(query, refusal=_Refusal(reason)), "", ""
+        if (
+            deadline_questions.relative(condition)
+            and _NOT_DONE.search(remaining)
+            and query.kinds not in (_MUST_NOT, _NEED_NOT)
+        ):
+            reason = "Specify whether the act is forbidden or excused."
+            return replace(query, refusal=_Refusal(reason)), "", ""
     if query.caps and query.condition is None:
         return query, "", ""
     if not (
@@ -2744,9 +2768,8 @@ def _answer_question(
         if not condition:
             return Answer(query, reason="The saved condition could not be read in this contract.")
         command_query = replace(query, topic=query.topic - saved.trigger_only, condition=None)
-        answer = _conditioned(
-            graph, command_query, asked, condition, names, confirm, saved.asked_by
-        )
+        search = _after_event if deadline_questions.relative(condition) else _conditioned
+        answer = search(graph, command_query, asked, condition, names, confirm, saved.asked_by)
         return replace(answer, query=query)
     return find(graph, query, confirm=confirm)
 
@@ -2785,6 +2808,9 @@ def _command_and_condition(question: str, names: Mapping[str, str | None]) -> tu
         # “When must Orla pay if Pike accepts?” asks when, then names a condition.
         cut = _CONDITION.search(question, cut.end())
     if not cut or _AND_IF_NOT.search(question):
+        command, event = deadline_questions.split(question)
+        if event and not cut and _time_limit(command)[0] and not _SEVERAL_LIMITS.search(question):
+            return command, event
         return question, ""
     if (known := _names_pattern(names, question)) and any(
         name.start() <= cut.start() < name.end() and name[0] != cut[0]
@@ -2955,6 +2981,31 @@ def _event_kinds(condition: str) -> tuple[str, ...]:
     return ("if", "due") if condition.lower().startswith("when") else ("if",)
 
 
+def _after_event(
+    graph: ContractGraph,
+    query: Query,
+    asked: str,
+    condition: str,
+    names: _PartyNames,
+    confirm: Confirm | None,
+    asked_by: str | None,
+) -> Answer:
+    """Check both the limit and the event starting the clock on the same edge."""
+    event = deadline_questions.read(condition, names, _names_pattern(names, condition), asked_by)
+    if not event or not query.within:
+        return Answer(query, reason="Specify one event and a time limit measured from it.")
+
+    def matches(duty: Node, link: Edge) -> bool:
+        text = deadline_questions.source(graph, duty, link)
+        if not text:
+            return False
+        return event.accepts(deadline_questions.read(text, names, _names_pattern(names, text)))
+
+    if isinstance(query.receipt, _Receipt):
+        return _receipt_answer(graph, query, query.receipt, names, command=asked, deadline=matches)
+    return _search(graph, query, confirm, deadline=matches)
+
+
 def _same_limit(text: str, limit: Length, strict: bool) -> bool:
     """Require the event to give the same time window, including its end point."""
     stated, exclusive, _ = _time_limit(text)
@@ -3120,6 +3171,7 @@ def _receipt_answer(
     applies: Callable[[Node], bool] | None = None,
     *,
     command: str = "",
+    deadline: DeadlineFilter | None = None,
 ) -> Answer:
     """Require the item and both parties in a request for receipt from a named sender."""
     recipient, sender = query.party, context.sender
@@ -3143,7 +3195,7 @@ def _receipt_answer(
         body = _action_text(graph, duty, frozenset())
         return receipt_questions.stated_sender(body, names, _names_pattern(names, body)) == sender
 
-    answer = _search(graph, query, None, stated_source if sender else applies)
+    answer = _search(graph, query, None, stated_source if sender else applies, deadline=deadline)
     if answer.matches or not context.search_sender or not recipient:
         return answer
     # “Pike shall be paid a rebate” identifies the recipient even when
@@ -3171,6 +3223,7 @@ def _receipt_answer(
         lambda duty: (
             _sends_to(graph, duty, recipient, item, names) and (applies is None or applies(duty))
         ),
+        deadline=deadline,
     )
     if wider.matches:
         return _owed_answer(answer, graph.node(recipient).label, wider.matches)
@@ -3508,7 +3561,7 @@ def _read_command(
         else ALL_KINDS
     )
     if not breach or second:
-        kinds, rest = _requested(rest, kinds)
+        kinds, rest = _requested(rest, kinds, relative=deadline_questions.relative(condition))
     if party:
         rest = re.sub(r"\bdeadlines?\b", " ", rest, flags=re.I)
     payment = rest if roles.paid_item else None
@@ -3728,7 +3781,7 @@ def _topic(rest: str, names: Mapping[str, str | None], breach: bool) -> set[str]
     return words
 
 
-def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]:
+def _requested(rest: str, default: frozenset[str], *, relative: bool) -> tuple[frozenset[str], str]:
     """Read a request for a list, preserving the subject of the duties.
 
     A yes/no question like "Can I sell?" can also be answered by a prohibition.
@@ -3737,6 +3790,10 @@ def _requested(rest: str, default: frozenset[str]) -> tuple[frozenset[str], str]
     rest = _ACTIONS.sub(r"\1", rest)
     # A negative in a condition belongs to the condition, not the command.
     command = re.split(r"\b(?:if|when|unless|where|because)\b", rest, maxsplit=1, flags=re.I)[0]
+    if relative and _NOT_DONE.search(command):
+        # “Must Pike not pay within ...?” needs the same prohibition
+        # check as “What must Pike not pay within ...?”.
+        command = "What " + command
     if _NOT_REQUIRED.search(command):
         return _NEED_NOT, re.sub(r"\bobligated\b", " ", rest, flags=re.I)
     if _NOT_DO.search(command):
