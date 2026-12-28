@@ -12,7 +12,7 @@ from typing import Final, Literal
 from lexnext import DurationValue
 
 from .chain import Step, find_chain
-from .term import Lasting
+from .term import Lasting, lengths_in
 from .values import ExclusivityValue, NonCompeteValue
 
 
@@ -306,7 +306,7 @@ def goes_on_after(text: str, low: int, high: int) -> bool:
 
 def how_long(lengths: Sequence[Lasting], text: str, low: int, high: int) -> Lasting | None:
     """Return how long a ban lasts, from the words between two places."""
-    for item in lengths:
+    for item in lengths_in(lengths, low, high):
         if (
             low <= item.start
             and item.end <= high

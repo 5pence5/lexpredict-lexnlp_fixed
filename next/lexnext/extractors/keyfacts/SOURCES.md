@@ -7,4 +7,7 @@ No code, table or word list was copied. The patterns were written for this libra
 - **The model for the end** (not stored here) starts from [Ettin 32M](https://huggingface.co/jhu-clsp/ettin-encoder-32m) (MIT). It learned from the end dates that people marked in 280 of CUAD's official training contracts, and from 197 KL3M EDGAR agreements in which an AI model marked the sentence that states the end. 187 of the CUAD contracts are in this project's own test half, so the model must not be scored there.
 - Place names come from the parties extractor: see [its sources](../parties/SOURCES.md).
 
+- **Renewal and notice wording** added on 2026-12-26 was written for this library. The bundled public agreements were checked for regressions, including the notice of termination in the HUD 811 lease.
+- **Notice window numbers** use the library’s English number reader in `extractors/deadlines/quantities.py`. The new tests use invented dates and clauses.
+
 All text in `tests/extractors/keyfacts/` is invented.

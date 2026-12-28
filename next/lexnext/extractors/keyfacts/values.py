@@ -25,7 +25,7 @@ class EndValue:
 
     outcome: Literal["date", "open", "event", "length", "blank"]
     """``date``: on a known day. ``open``: it runs until somebody ends it. ``event``: when
-    something happens. ``length``: the length is known but not the day it starts. ``blank``: a gap
+    something happens. ``length``: a length is given but the end is uncertain. ``blank``: a gap
     in a draft."""
     date: DateValue | None = None
     length: DurationValue | None = None
