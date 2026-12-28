@@ -1138,9 +1138,6 @@ PHRASES = [
 ]
 FOR_ONE_YEAR = "This Agreement shall remain in force for one year"
 GOVERNED_BY = "governed by the laws of"
-# After "for one year" the reader takes time with the cube of the length on these. Once that
-# is mended, this can go.
-STILL_SLOW = {"spaces", "line breaks", "tabs", "dashes", "unless a b c, "}
 
 
 @pytest.fixture(scope="module")
@@ -1168,7 +1165,7 @@ def test_repeated_words_do_not_make_it_slow(
 
     check_growth(read_facts, lambda size: repeated("x ", size), 14_000, repr(name))
     # Some patterns are slow only after a real start. One text has both, to save time.
-    starts = [GOVERNED_BY] if name in STILL_SLOW else [FOR_ONE_YEAR, GOVERNED_BY]
+    starts = [FOR_ONE_YEAR, GOVERNED_BY]
     check_growth(
         read_facts,
         lambda size: "\n\n".join(repeated(f"{start} ", size) for start in starts),
