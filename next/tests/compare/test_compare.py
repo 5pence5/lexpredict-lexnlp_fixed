@@ -266,6 +266,37 @@ def test_identical_texts() -> None:
     assert all(m.status == "matched" and m.similarity > 0.99 for m in result.matches if m.old)
 
 
+@pytest.mark.parametrize("side", ["old", "new"])
+def test_a_reused_money_result_cannot_hide_a_price_change(side: str) -> None:
+    old, new = "The Buyer shall pay $500.", "The Buyer shall pay $900."
+    stale = extract(old if side == "new" else new, locale="en", kinds={"money"})
+    assert stale
+    for facts in (stale, list(stale), iter(stale)):
+        before, after = (stale, facts) if side == "new" else (facts, stale)
+        with pytest.raises(ValueError, match=f"{side}_facts"):
+            compare(old, new, old_facts=before, new_facts=after)
+
+
+def test_the_result_identifies_the_whole_version_even_if_a_quote_still_fits() -> None:
+    old = "The Buyer shall pay $500."
+    new = old.replace("Buyer", "Agent")
+    facts = extract(old, locale="en", kinds={"money"})
+    with pytest.raises(ValueError, match="new_facts"):
+        compare(old, new, new_facts=facts)
+    # With a list of individual facts the only check available is the quote.
+    assert compare(old, new, new_facts=list(facts)).substantive
+    [amount] = facts
+    with pytest.raises(ValueError, match="old_facts"):
+        compare(old, new, old_facts=[replace(amount, start=-5, end=-1)])
+
+
+def test_an_out_of_bounds_extraction_is_not_truncated_to_fit() -> None:
+    old = "The price is $500"
+    [fact] = extract(old, locale="en", kinds={"money"})
+    with pytest.raises(ValueError, match="new_facts"):
+        compare(old, old, new_facts=[replace(fact, end=len(old) + 1)])
+
+
 @pytest.mark.parametrize("pair", [("", ""), ("", OLD), (OLD, ""), ("\n\n", "x"), ("1.", "(a)")])
 def test_odd_input(pair: tuple[str, str]) -> None:
     result = compare(*pair)
@@ -773,6 +804,40 @@ def test_words_known_to_be_the_same_are_not_reported() -> None:
 def test_same_text_that_is_not_the_same_is_refused() -> None:
     with pytest.raises(ValueError, match="differ"):
         compare("1. The Buyer pays.", "1. The Seller pays.", same=[_Same(0, 0, 10)])
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        _Same(0, 0, 8),
+        _Same(5, 5, 3),
+        _Same(9, 9, 0),
+        _Same(99, 99, 1),
+        _Same(False, 0, 2),
+        _Same(0, 0, -1),
+        _Same(0, 0, 1.5),  # type: ignore[arg-type]
+    ],
+)
+def test_unchanged_words_need_real_coordinates(bad: _Same) -> None:
+    with pytest.raises(ValueError, match="same"):
+        compare("pay pay", "pay pay", same=[bad])
+
+
+@pytest.mark.parametrize("other", [_Same(4, 0, 3), _Same(0, 4, 3)])
+def test_the_same_three_characters_cannot_be_in_two_places(other: _Same) -> None:
+    with pytest.raises(ValueError, match="overlap"):
+        compare("pay pay", "pay pay", same=[_Same(0, 0, 3), other])
+
+
+def test_overlapping_stretches_that_agree_keep_the_whole_word_pinned() -> None:
+    from lexnext.compare.known import Known
+    from lexnext.compare.tokens import Token
+
+    stretches = [_Same(4, 0, 2), _Same(5, 1, 2), _Same(0, 4, 3), _Same(4, 0, 0)]
+    known = Known(stretches, "pay pay", "pay pay")
+    assert known.twin(Token(4, 7, "pay", "word")) == (0, 3)
+    assert known.twin(Token(0, 3, "pay", "word")) == (4, 7)
+    assert not Known([_Same(7, 7, 0)], "pay pay", "pay pay")
 
 
 def test_known_words_do_not_hide_a_reference_that_leads_elsewhere() -> None:
