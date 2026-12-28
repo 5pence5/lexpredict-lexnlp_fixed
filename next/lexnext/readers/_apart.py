@@ -54,6 +54,12 @@ def read_apart(
     ``work`` is a :data:`Work` as ``module:function``. The process is stopped after ``seconds``,
     or after ``pause`` seconds without a sign of life. ``memory`` is in bytes, on Linux only.
     """
+    interval = seconds if pause is None else pause
+    for name, value in (("seconds", seconds), ("pause", interval)):
+        if isinstance(value, bool) or not 0 < value <= threading.TIMEOUT_MAX:
+            raise ValueError(f"{name} must be positive and at most {threading.TIMEOUT_MAX:g}")
+    if type(memory) is not int or not 0 < memory <= sys.maxsize:
+        raise ValueError("memory must be a positive whole number of bytes within system limits")
     head = json.dumps({"options": options, "memory": memory}).encode()
     try:
         process = subprocess.Popen(  # noqa: S603 - our own interpreter and a fixed program
@@ -69,14 +75,14 @@ def read_apart(
         raise RuntimeError(message) from error
     lines: queue.Queue[bytes] = queue.Queue()
     threads = [
-        threading.Thread(target=_send, args=(process.stdin, len(head).to_bytes(4) + head + data)),
+        threading.Thread(target=_send, args=(process.stdin, len(head).to_bytes(4) + head, data)),
         threading.Thread(target=_receive, args=(process.stdout, lines)),
     ]
     for thread in threads:
         thread.daemon = True
         thread.start()
     try:
-        return _wait(lines, seconds, seconds if pause is None else pause)
+        return _wait(lines, seconds, interval)
     finally:
         process.kill()
         process.wait()
@@ -84,19 +90,24 @@ def read_apart(
             thread.join()
 
 
-def _send(pipe: IO[bytes], data: bytes) -> None:
+def _send(pipe: IO[bytes], header: bytes, data: bytes) -> None:
     try:
         with pipe:
+            pipe.write(header)
             pipe.write(data)
     except OSError:  # it stopped before it had read everything
         return
 
 
 def _receive(pipe: IO[bytes], lines: queue.Queue[bytes]) -> None:
-    with pipe:
-        while line := pipe.readline(_LONGEST_ANSWER):
-            lines.put(line)
-    lines.put(b"")
+    try:
+        with pipe:
+            while line := pipe.readline(_LONGEST_ANSWER):
+                lines.put(line)
+    except OSError:
+        pass  # a broken pipe has the same meaning as an early end
+    finally:
+        lines.put(b"")
 
 
 def _wait(lines: queue.Queue[bytes], seconds: float, pause: float) -> Answer:
@@ -108,14 +119,14 @@ def _wait(lines: queue.Queue[bytes], seconds: float, pause: float) -> Answer:
             line = lines.get(timeout=max(0.0, left))
         except queue.Empty:
             return {"error": TOO_SLOW}
-        if not line:
+        if not line.endswith(b"\n"):
             return {"error": CRASHED}
         if line != b"\n":
             try:
                 answer: Answer = json.loads(line)
-            except ValueError:  # it ended in the middle of the line
+            except (ValueError, RecursionError):
                 return {"error": CRASHED}
-            return answer
+            return answer if isinstance(answer, dict) else {"error": CRASHED}
 
 
 def serve(name: str) -> None:
@@ -134,10 +145,12 @@ def serve(name: str) -> None:
         out.flush()
 
     try:
-        line = json.dumps(work(sys.stdin.buffer.read(), head["options"], alive)).encode()
+        answer = work(sys.stdin.buffer.read(), head["options"], alive)
+        line = json.dumps(answer, separators=(",", ":")).encode()
     except Exception:  # running out of memory too
         line = json.dumps({"error": CRASHED}).encode()
-    out.write(line + b"\n")
+    out.write(line)
+    out.write(b"\n")
     out.flush()
 
 
@@ -154,10 +167,18 @@ def _limit_memory(size: int) -> None:
 
 def as_json(document: Document) -> dict[str, Any]:
     """Return a document as plain data."""
-    out: dict[str, Any] = {"text": document.text, "metadata": document.metadata}
-    for name in ("blocks", "annotations", "origins", "issues"):
-        out[name] = [dataclasses.asdict(item) for item in getattr(document, name)]
-    return out
+    # There can be an origin for every word. Send the constructor arguments
+    # without recursively copying every coordinate and attribute pair.
+    return {
+        "text": document.text,
+        "metadata": document.metadata,
+        "blocks": [dataclasses.asdict(b) for b in document.blocks],
+        "annotations": [
+            (a.kind, a.start, a.end, a.text, dict(a.attributes)) for a in document.annotations
+        ],
+        "origins": [(o.start, o.end, o.locator, dict(o.attributes)) for o in document.origins],
+        "issues": [dataclasses.asdict(i) for i in document.issues],
+    }
 
 
 def document_from(data: dict[str, Any], source_id: str | None) -> Document:
@@ -166,12 +187,8 @@ def document_from(data: dict[str, Any], source_id: str | None) -> Document:
         data["text"],
         source_id,
         blocks=tuple(_block(b) for b in data["blocks"]),
-        annotations=tuple(
-            Annotation(**{**a, "attributes": _pairs(a["attributes"])}) for a in data["annotations"]
-        ),
-        origins=tuple(
-            Origin(**{**o, "attributes": _pairs(o["attributes"])}) for o in data["origins"]
-        ),
+        annotations=tuple(Annotation(*a) for a in data["annotations"]),
+        origins=tuple(Origin(*o) for o in data["origins"]),
         issues=tuple(Issue(**i) for i in data["issues"]),
         metadata=_pairs(data["metadata"]),
     )

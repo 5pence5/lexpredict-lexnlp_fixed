@@ -93,3 +93,4 @@ Readers mark what a file says about its text with these. The README of each read
 | `emphasis.strike` | Struck-out words. They stay in the text, and extractors read them | Word, web page |
 | `footnote.ref` | A note's number in the running text | PDF |
 | `reading.doubtful` | Words of a scan that were probably misread | PDF |
+| `reading.gap` | Break in the body between two nonconsecutive pages. The attributes `before` and `after` give their page numbers | PDF |
