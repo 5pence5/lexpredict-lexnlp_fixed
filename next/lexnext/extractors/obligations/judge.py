@@ -3,10 +3,11 @@
 
 from __future__ import annotations
 
+from . import custody, quality, referrals
 from . import lexicon as lx
 from .base import TextReader
 from .model import NormKind
-from .phrases import cue_at
+from .phrases import cue_at, request_end
 from .records import Subject, Trigger
 from .tokens import Token
 
@@ -18,6 +19,18 @@ MONEY = lx.word_set("""
     payment payments interest fee fees compensation refund refunds sum sums amount amounts damages
     charge charges commission bonus penalty benefits reimbursement indemnification
 """)
+_GIVEN = lx.word_set("""
+    payment payments refund refunds rebate rebates compensation
+    notice notices notification notifications
+""")
+_DELIVERY = lx.word_set("hand courier post mail fax email e-mail")
+_BANK_METHOD = lx.word_set("transfer wire draft card cheque check")
+_DOCUMENTS = lx.word_set("""
+    application applications proposal proposals submission submissions report reports
+    invoice invoices notice notices
+""")
+_WORK = lx.word_set("work works function functions service services task tasks")
+_AUTHORSHIP = lx.word_set("prepared submitted issued made given sent filed")
 
 
 def rest_of(toks: list[Token], verb: int) -> set[str]:
@@ -32,10 +45,74 @@ class JudgeReader(TextReader):
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
     ) -> Verdict | None:
         """Is this a rule about conduct? If so: its kind, who is bound, and how sure."""
+        if t.rule == "defect-warranty":
+            # Check only a direct undertaking, never a hypothetical or a denial.
+            if (
+                s.negative
+                or s.relative
+                or s.clause != s.a
+                or self._low(s.a - 1) in ("that", "if", "whether", "unless", "when")
+                or self._low(b - 1) == "?"
+                or quality.speaker_end(self.toks, s.a, t.a) != s.b
+                or not (s.person or self._name_like(s.a, s.b))
+            ):
+                return None
+            return "obligation", (s.a, s.b), 0.95
+        if t.rule == "defect-standard":
+            return ("obligation", s.promisor, 0.75) if self._product(s) else None
         found = self._first_look(t, s, b, d_counter)
         if found and found[0] == "prohibition":
             return self._ban(t, s, b, found)
+        if (
+            found
+            and found[0] == "obligation"
+            and found[1] is None
+            and (actor := self._originator(t, s))
+        ):
+            return found[0], actor, found[2]
         return found
+
+    def _product(self, s: Subject) -> bool:
+        """Keep the standard in a denied or reported warranty out of the duty list."""
+        if s.negative or s.relative or (s.promisor and self._neg(s.promisor[0])):
+            return False
+        if not s.inherited and self._low(s.a - 1) == "that" and not s.promisor:
+            return False
+        return quality.product(self.toks, s.a, s.b)
+
+    def _originator(self, t: Trigger, s: Subject) -> tuple[int, int] | None:
+        """Find the author or performer when a standard governs their own work."""
+        if t.modal not in ("shall", "must") or t.passive or t.negative or s.relative:
+            return None
+        verb, after = self._low(t.verb), self._low(t.verb + 1)
+        if not (
+            (verb == "consistent" and after == "with")
+            or (verb == "in" and after in ("accordance", "compliance", "writing"))
+            or verb in ("comply", "conform", "meet", "include", "contain")
+        ):
+            return None
+        head = s.a + (self._low(s.a) in ("a", "an", "the", "all", "any", "each", "every"))
+        noun, k = self._low(head), head + 1
+        if noun in _DOCUMENTS:
+            if self._low(k) in _AUTHORSHIP:
+                k += 1
+            elif noun in ("notice", "notices"):
+                return None  # “notice by courier” specifies delivery.
+        elif noun in _WORK and self._low(k) in ("performed", "provided", "undertaken"):
+            k += 1
+        else:
+            return None
+        if (
+            k + 1 >= s.b
+            or self._low(k) != "by"
+            or self._low(k + 1) in lx.MONTHS | _DELIVERY
+            or ((cue := cue_at(self.toks, k, s.b)) and cue[1] == "timing")
+        ):
+            return None
+        end = self.people.full_phrase(k + 1, s.b)
+        if not end or (end < s.b and self._low(end) not in ("to", "for", "under")):
+            return None
+        return k + 1, end
 
     def _ban(self, t: Trigger, s: Subject, b: int, found: Verdict) -> Verdict | None:
         """Turn away what only sounds like a ban, and spot who is spared something."""
@@ -60,8 +137,6 @@ class JudgeReader(TextReader):
             )
         ):
             return None
-        if t.rule == "promise-not" and self._low(t.verb + 1) == "for":
-            return None  # "accountable to Parliament and not to ministers for ..."
         spared = (
             (verb == "incur" and near & {"liability", "liabilities"})
             or verb in ("penalized", "penalised")
@@ -85,6 +160,8 @@ class JudgeReader(TextReader):
         self, t: Trigger, s: Subject, b: int, d_counter: list[tuple[int, int]]
     ) -> Verdict | None:
         if s.b <= s.a:
+            return None
+        if t.modal == "need" and not (s.negative and self._given_object(s.a, s.b)):
             return None
         kind = t.kind
         verb = self._low(t.verb)
@@ -124,8 +201,6 @@ class JudgeReader(TextReader):
         ):
             kind = "exemption"  # "shall not be in breach if ..."
         special = not t.rule.startswith("modal")
-        if t.rule == "promise-not" and (not s.inherited or verb in ("exceed", "be")):
-            return None
         if special and not t.modal and self._warranty(s.a, t.a):
             return None
         score = 0.95 if s.person else 0.75
@@ -159,6 +234,16 @@ class JudgeReader(TextReader):
                     return kind, None, 0.5
                 return None
             return kind, bearer, score
+        if (
+            verb == "held"
+            and t.passive
+            and t.modal in ("shall", "must", "will")
+            and self._low(t.verb + 1) == "by"
+            and (custodian := self._by_agent(t.verb, b))
+            and custodian[0] == t.verb + 2
+            and custody.held(self.toks, s, custodian[1], b)
+        ):
+            return kind, custodian, 0.85
         if verb in ("held", "deemed") and self._low(t.verb + 1) in (
             "to",
             "invalid",
@@ -184,10 +269,41 @@ class JudgeReader(TextReader):
         happens = ("incurred", "suffered", "sustained", "arise", "occur", "result", "happen")
         if t.modal in ("may", "can") and verb in happens and not t.negative and not neg:
             return None  # "expenses that may be incurred by the Buyer"
+        if (
+            t.modal in ("may", "can")
+            and not t.negative
+            and verb in ("increase", "decrease", "rise", "fall", "drop")
+            and s.clause < s.a
+            and s.b == s.a + 1
+            and self._low(s.a) not in lx.PERSON_NOUNS | lx.PRONOUNS
+            and (t.verb + 1 >= b or self._low(t.verb + 1) in ("by", "to", "from", ".", ";", ","))
+        ):
+            return None  # “After that date Demand may increase” describes a possibility.
         if verb == "operate" and self._low(t.verb + 1) in ("to", "as"):
             return None  # "delay shall operate to extend the Term"
         if t.passive:
             by = self._by_agent(t.verb, b) if verb not in ("received", "affected") else None
+            if t.rule == "modal-referral":
+                # “By arbitration” is a method, “appointed by X” names
+                # the appointer. Only a direct agent can be the referrer.
+                if by and self._low(by[0]) in _DELIVERY | {"arbitration", "mediation"}:
+                    by = None
+                before = by if by and by[0] == t.verb + 2 else None
+                end = referrals.destination(self.toks, before[1] if before else t.verb + 1, b)
+                if not end or self._low(b - 1) == "?":
+                    return None
+                after = (
+                    by
+                    if by
+                    and by[0] == end + 1
+                    and self._low(end - 1) not in ("arbitration", "mediation")
+                    else None
+                )
+                if kind == "right" and not (
+                    before or after or referrals.authority(self.toks, end, b)
+                ):
+                    return None
+                return kind, before or after, 0.8
             if (
                 verb in ("renewed", "deleted", "replaced", "amended", "extended", "terminated")
                 and t.modal in ("shall", "will")
@@ -195,12 +311,18 @@ class JudgeReader(TextReader):
                 and not neg
                 and not by
             ):
+                if verb == "deleted" and custody.disposal(self.toks, s, t, b):
+                    return kind, s.promisor, 0.75
                 return None
             near = {self._low(q) for q in range(t.verb + 1, min(b, t.verb + 6))}
             about = {self._low(q) for q in range(s.a, s.b)}
             if verb == "limited" and about & {"liability", "liabilities"}:
                 return "exemption", None, 0.7
-            if verb == "given" and about & {"refund", "refunds", "payment", "compensation"}:
+            if verb == "given" and self._given_object(s.a, s.b):
+                k = t.verb + 1
+                k += self._low(k) in ("full", "due", "legal", "proper")
+                if self._low(k) in ("effect", "priority", "weight", "precedence", "up"):
+                    return None
                 return kind, by, 0.6
             if kind == "right" and (
                 near & {"counterpart", "counterparts"} or (verb == "amended" and not s.person)
@@ -214,6 +336,15 @@ class JudgeReader(TextReader):
             ):
                 return None
             if by:
+                # “The Tenant shall be given notice by the Agent.” The named
+                # agent does not displace the recipient in subject position.
+                if (
+                    hands_over
+                    and not d_counter
+                    and not s.promisor
+                    and self._given_object(t.verb + 1, by[0] - 1)
+                ):
+                    d_counter.append((s.a, s.b))
                 return kind, by, 0.85
             if s.person and s.promisor is None:
                 if verb in (
@@ -321,6 +452,8 @@ class JudgeReader(TextReader):
         # a thing with an active verb
         if t.modal in ("may", "can", "should"):
             return None
+        if quality.standard(self.toks, t) and self._product(s):
+            return kind, s.promisor, 0.75
         if verb == "include" and t.modal == "will":
             return None
         if verb in ("exceed", "extend") and (t.negative or neg):
@@ -391,9 +524,35 @@ class JudgeReader(TextReader):
                 return False
         return False
 
+    def _given_object(self, a: int, b: int) -> bool:
+        """Recognise the transfer of a rebate or notice, excluding legal effects."""
+        for i in range(a, b):
+            word = self._low(i)
+            if word in lx.PREPOSITIONS | lx.RELATIVES:
+                break  # “consideration of the notice” is not a notice
+            if word in _GIVEN and (
+                i + 1 == b
+                or self._low(i + 1) in lx.PREPOSITIONS | lx.RELATIVES
+                or self._participle(i + 1)
+            ):
+                return True
+        return False
+
     def _by_agent(self, k: int, b: int) -> tuple[int, int] | None:
+        recipient_end = 0
         for j in range(k + 1, min(b, k + 40)):
+            if j < recipient_end:
+                continue
             t = self.toks[j]
+            if (
+                t.low == "to"
+                and (end := self.people.company_end(j + 1, b))
+                and end < b
+                and self.toks[end].low == "by"
+            ):
+                # “to Reed & May Inc. by …” contains no modal or sentence break.
+                recipient_end = end
+                continue
             if t.low == "may" and self._month_of_may(j):
                 continue
             if t.text in ".;:" or t.label or t.low in lx.MODALS | lx.RELATIVES | lx.SUBORDINATORS:
@@ -401,6 +560,10 @@ class JudgeReader(TextReader):
             if t.low == "by":
                 if (cue := cue_at(self.toks, j, b)) and cue[1] == "timing":
                     continue
+                if self._low(j - 1) in ("request", "demand") and any(
+                    request_end(self.toks, q, j) == j for q in range(max(k + 1, j - 4), j - 1)
+                ):
+                    continue  # “on demand by Pike” identifies the requester.
                 e = self.people.full_phrase(j + 1, b)
                 if (
                     e is None
@@ -408,9 +571,18 @@ class JudgeReader(TextReader):
                     and not self.toks[min(j + 2, b - 1)].cap
                 ):
                     e = j + 2
+                if e == j + 2:
+                    name = self._low(j + 1)
+                    if name in lx.MONTHS:
+                        continue  # “by June” alone is not evidence of an actor.
+                    if self._low(k) in ("given", "paid", "delivered", "sent") and (
+                        name in _DELIVERY or (name == "bank" and self._low(j + 2) in _BANK_METHOD)
+                    ):
+                        continue  # “by bank transfer” describes the method.
                 p = self._low(j - 1)
                 if e is None or (
                     self._participle(j - 1)
+                    and j != recipient_end  # “Limited” ends the name here.
                     and j - 1 != k
                     and self._low(j - 2) not in ("and", "or", ",", "otherwise")
                 ):

@@ -5,7 +5,8 @@
 from __future__ import annotations
 
 from . import lexicon as lx
-from .base import NEGATIVES, TextReader
+from . import quality
+from .base import LIST_OPENERS, NEGATIVES, TextReader
 from .model import NormKind
 from .people import is_adverb
 from .phrases import cue_at
@@ -26,6 +27,9 @@ NEGATED_ACTION: dict[NormKind, NormKind] = {
 
 ENABLES = lx.word_set("authorises authorizes authorise authorize entitles entitle")
 ENABLED_ELSEWHERE = lx.word_set("to not nor and or would could might that which")
+CLAIM_VERBS = lx.ACTION_VERBS | lx.word_set(
+    "accelerate claim demand raise refuse rescind revoke sue waive"
+)
 POINTERS = lx.word_set("""
     note see refer contact visit be read find consult consider remember call click
     specify confirm sign insert print indicate speak ask select tick describe list state
@@ -45,8 +49,10 @@ class TriggerReader(TextReader):
 
     def _trigger(self, i: int, b: int) -> Trigger | None:
         low = self._low(i)
+        if low in quality.WARRANTIES and (free := quality.warranty(self.toks, i, b)):
+            return Trigger(i, i + 1, "obligation", free, "defect-warranty", act=i)
         if low in lx.MODALS:
-            return self._modal(i, b)
+            return None if self.people.modal_in_company(i, b) else self._modal(i, b)
         if low in ("is", "be") and (t := self._task(i, b)):
             return t
         if low in ("is", "are") or (
@@ -71,7 +77,7 @@ class TriggerReader(TextReader):
             for j in range(i + 1, min(b, i + 5)):
                 if self._low(j) in ("right", "rights"):
                     m: list[tuple[int, int]] = []
-                    q = self._skip(j + 1, b, m)
+                    q = self._skip_link(j + 1, b, m)
                     q, reserve = self._infinitive(q, b, "right")
                     if self._low(q) == "to":
                         return self._done(Trigger(i, q + 1, reserve, q + 1, "reserve", mid=m), b)
@@ -94,14 +100,12 @@ class TriggerReader(TextReader):
             return self._grant(i, b)
         if low == "indemnifies":  # "Licensor indemnifies Licensee against all claims"
             return Trigger(i, i + 1, "obligation", i, "indemnify")
-        if (
-            low == "not"
-            and self._low(i + 1) == "to"
-            and self._low(i - 1) in ("and", "or", "but", ",")
-        ):
-            return self._done(Trigger(i, i + 2, "prohibition", i + 2, "promise-not"), b)
         if low == "need" and self._low(i + 1) == "not":
             return self._done(Trigger(i, i + 2, "exemption", i + 2, "need-not"), b)
+        if low == "need" and self._low(i + 1) == "be" and self._low(i + 2) == "given":
+            # “No prior notice need be given.” The subject supplies the negative.
+            t = Trigger(i, i + 1, "exemption", i + 1, "modal-passive", modal="need")
+            return self._done(t, b)
         if low in ("do", "does") and self._low(i + 1) == "not":
             if self._low(i + 2) in ("accept", "assume"):  # "does not assume any liability for"
                 for j in range(i + 3, min(b, i + 7)):
@@ -144,6 +148,29 @@ class TriggerReader(TextReader):
             return t
         return None
 
+    def _skip_link(self, k: int, b: int, mid: list[tuple[int, int]]) -> int:
+        """Leave 'to' in place in 'permitted without consent to: (a) sell ...'.
+
+        An ordinary modal needs no link. Its reader can skip the whole
+        insertion up to the list, which would swallow the infinitive here.
+        """
+        if self._low(k) in LIST_OPENERS:
+            for j in range(k + 1, min(b - 1, k + 25)):
+                tok = self.toks[j]
+                if tok.label or tok.text in ".;:," or tok.low in lx.MODALS:
+                    break
+                if tok.low != "to":
+                    continue
+                item = j + 1 + (self._low(j + 1) in (":", "—"))
+                if item + 1 < b and self.toks[item].label:
+                    verb, _ = self._list_action(item + 1, b, [])
+                    if verb < b and self._low(verb) in lx.ACTION_VERBS | {"be"}:
+                        end = j - (self._low(j - 1) in ("not", "never"))
+                        mid.append((k, end))
+                        return end
+                break
+        return self._skip(k, b, mid)
+
     def _infinitive(self, k: int, b: int, kind: NormKind) -> tuple[int, NormKind]:
         """Keep 'required not to' separate from 'not required to'."""
         end = self._negative_end(k, b)
@@ -163,7 +190,11 @@ class TriggerReader(TextReader):
             k = self._skip(k + 1, b, t.mid)
         if k >= b:
             return None
-        if self.toks[k].text == ":" or self.toks[k].label:
+        if (
+            self.toks[k].text == ":"
+            or self.toks[k].label
+            or (self.toks[k].text == "—" and k + 1 < b and self.toks[k + 1].label)
+        ):
             t.list_next, t.verb = True, k
             return t
         if not self.toks[k].word:
@@ -180,6 +211,13 @@ class TriggerReader(TextReader):
     def _modal(self, i: int, b: int) -> Trigger | None:
         low = self._low(i)
         if low == "may" and self.toks[i].cap and self._month_of_may(i):
+            return None
+        # Neither half of “will or will not” imposes separate conduct.
+        # In “discuss which assets will or will not transfer”, the whole
+        # choice belongs to the object of “discuss”.
+        if (self._low(i + 1) == "or" and self._low(i + 2) == low and self._low(i + 3) == "not") or (
+            self._low(i - 1) == "or" and self._low(i - 2) == low and self._low(i + 1) == "not"
+        ):
             return None
         if low in ("will", "can", "must") and self._low(i - 1) in (
             "at",
@@ -255,7 +293,7 @@ class TriggerReader(TextReader):
                     return None
             return k, e
         for j in range(k + 1, min(b, k + 14)):
-            if self._low(j) in ("be", "have"):
+            if self._low(j) in ("be", "have", "entitle"):
                 return k, j
         return None
 
@@ -275,7 +313,9 @@ class TriggerReader(TextReader):
             for j in range(k + 1, min(b, k + 5)):
                 if self._low(j) in ("due", "payable"):
                     return Trigger(a, end, kind, j, "modal-be", modal=modal, act=k, soft=True)
-        if w in ("have", "need") and self._low(k + 1) == "to":  # "will have to", "may need to"
+        if w == "entitle":
+            t = self._entitle(a, k, b, neg) if modal in ("shall", "will") else None
+        elif w in ("have", "need") and self._low(k + 1) == "to":  # "will have to", "may need to"
             if kind == "right":
                 return None
             t = self._done(Trigger(a, k + 2, "exemption" if neg else kind, k + 2, "have-to"), b)
@@ -346,6 +386,10 @@ class TriggerReader(TextReader):
         w = self._low(k)
         n = self._low(k + 1)
         t: Trigger | None = None
+        if w == "free" and quality.defect_free(self.toks, k, b):
+            if neg or modal not in ("must", "shall"):
+                return None
+            return Trigger(a, be, "obligation", k, "defect-standard", act=be, modal=modal)
         if w == "under" and n in ("no", "any", "an", "a") and self._low(k + 2) in lx.HAVE_DUTY:
             kind: NormKind = "exemption" if neg or n == "no" else "obligation"
             to, kind = self._infinitive(k + 3, b, kind)
@@ -378,7 +422,7 @@ class TriggerReader(TextReader):
             j = k + 1
             m: list[tuple[int, int]] = []
             if self._low(j) not in ("to", "for", "from", "in", "of"):
-                j = self._skip(j, b, m)
+                j = self._skip_link(j, b, m)
             if w == "entitled" and self._low(j) in ("without", "at", "so", "upon"):
                 for q in range(j + 1, min(b, j + 20)):
                     if self._low(q) == "to" and self._low(q + 1) in lx.ACTION_VERBS | {":"}:
@@ -440,7 +484,7 @@ class TriggerReader(TextReader):
             w == "to"
             and not modal
             and self.toks[min(k + 1, b - 1)].word
-            and (n in lx.ACTION_VERBS or n == "be")
+            and (n in lx.ACTION_VERBS or n in ("be", "incur"))
         ):
             return self._done(
                 Trigger(a, k + 1, "prohibition" if neg else "obligation", k + 1, "be-to"), b
@@ -550,7 +594,7 @@ class TriggerReader(TextReader):
                 if neg or no:
                     kind = "prohibition" if kind == "right" else "exemption"
                 m: list[tuple[int, int]] = []
-                q = self._skip(j + 1, b, m) if n not in ("to", "for", "of") else j + 1
+                q = self._skip_link(j + 1, b, m) if n not in ("to", "for", "of") else j + 1
                 if self._low(q) in ("whatsoever", "whatever"):
                     q += 1
                 q, kind = self._infinitive(q, b, kind)
@@ -680,6 +724,21 @@ class TriggerReader(TextReader):
         """Read "authorises the agent to incur costs", which gives the agent a right."""
         if self.toks[i - 1].label or self._low(i - 1) in ENABLED_ELSEWHERE:
             return None
+        if self._low(i) == "entitle":
+            # Do not retry a question, a hypothetical or a rejected modal as
+            # an unconditional grant, even with a few words in between.
+            end = i
+            if self._low(i - 1) in (",", ")"):
+                opening = "," if self._low(i - 1) == "," else "("
+                end = next(
+                    (k for k in range(i - 2, max(-1, i - 24), -1) if self._low(k) == opening),
+                    i,
+                )
+            for k in range(end - 1, max(-1, end - 15), -1):
+                if self.toks[k].text in ",.;:":
+                    break
+                if self._low(k) in lx.MODALS | {"never", "not", "would", "could", "might"}:
+                    return None
         e = self.people.full_phrase(i + 1, b)
         if e is None or self._low(e) != "to" or self._low(e + 1) in lx.DETERMINERS:
             return None
@@ -687,6 +746,49 @@ class TriggerReader(TextReader):
         if t is None or t.list_next:
             return None
         t.act = t.verb if t.act < 0 else t.act
+        return t
+
+    def _entitle(self, a: int, k: int, b: int, neg: bool) -> Trigger | None:
+        """Read 'will entitle the Buyer (at its option) to terminate' as the Buyer's right."""
+        start = k + 1
+        if start >= b or self._neg(start) or self._low(b - 1) == "?":
+            return None
+        end = self.people.full_phrase(start, b)
+        if end is None:
+            end = next(
+                (
+                    j
+                    for j in range(start + 1, min(b, start + 9))
+                    if self._low(j) in ("to", "(", ",")
+                ),
+                None,
+            )
+            if end is None or not self._name_like(start, end):
+                return None
+        mid: list[tuple[int, int]] = []
+        to = end
+        if self._low(end) == "(":
+            close = self._paren_close(end, b)
+            if close is None or any(
+                self._low(q) in lx.MODALS | {"not", "never", "nor", ";"}
+                for q in range(end + 1, close)
+            ):
+                return None
+            mid.append((end + 1, close))
+            to = close + 1
+        elif self._low(end) == ",":
+            to = self._skip(end, b, mid, plain=True)
+        if self._low(to) != "to" or to + 1 >= b:
+            return None
+        kind: NormKind = "prohibition" if neg else "right"
+        t = self._done(Trigger(a, k + 1, kind, to + 1, "entitle", grantee=(start, end), mid=mid), b)
+        if t is None or t.list_next or t.b != k + 1 or self._low(t.verb) not in CLAIM_VERBS:
+            return None
+        if self._low(t.verb) in ("charge", "credit", "pay", "refund", "rent", "use") and (
+            t.verb + 1 >= b or not self.toks[t.verb + 1].word or self._low(t.verb + 1) == "of"
+        ):
+            return None  # "to credit" or "to use of the hall" might name a thing.
+        t.act = t.verb
         return t
 
     def _grant(self, i: int, b: int) -> Trigger | None:

@@ -419,8 +419,10 @@ _MENTIONED: Final = re.compile(
     r"(?:(?:the|said|such|then[- ]current|entire|an?|or|and)\s+){0,3}[\"“”']?$",
     re.IGNORECASE,
 )
+# A masked parenthesis can leave a long run of spaces. None of the tokens
+# after each optional space needs one, so consume the whole run once.
 _VERB: Final = re.compile(
-    r"(?:\s+of\s+(?:employment|engagement|services?)\b)?[\"“”')]*\s*(?:\([^()]*\)\s*)?,?\s*(?:(?:(?:of|under|for|with|by|pursuant\s+to)\s+(?:this|the|each|(?:your|his|her|their|\w+(?:['’]s|s['’]))(?!\s+option))|granted|hereunder)\s+(?:(?!not\b)[\w’'-]+\s+){0,9}?(?:\([^()]{0,80}\)\s*)?)?[\"”)]*\s*,?\s*(?:and\s+(?:all|the)\s+(?:[\w’'-]+\s+){1,8}?)?"
+    r"(?:\s+of\s+(?:employment|engagement|services?)\b)?[\"“”')]*\s*+(?:\([^()]*\)\s*+)?,?\s*+(?:(?:(?:of|under|for|with|by|pursuant\s+to)\s+(?:this|the|each|(?:your|his|her|their|\w+(?:['’]s|s['’]))(?!\s+option))|granted|hereunder)\s+(?:(?!not\b)[\w’'-]+\s+){0,9}?(?:\([^()]{0,80}\)\s*+)?)?[\"”)]*\s*+,?\s*+(?:and\s+(?:all|the)\s+(?:[\w’'-]+\s+){1,8}?)?"
     r"(?:shall|will|is|are|means?|commence[sd]?|begins?|began|start(?:s|ed)?|becomes?|takes|remains?|continues?|expires?|ends?|terminates|has|have|:|for|from|runs?|lasts?|refers?\s+to|to\s+(?:last|remain|continue|run))"
     r"(?=\W)(?!\s+(?:\w+ly\s+)?(?:be\s+)?(?:\w+ly\s+)?(?:early\s+|earlier\s+)?(?:terminated(?!\s+(?:\w+ly\s+)?(?:up)?on\s+(?:the|any)\s+(?!part)|\s+at\s+the\s+earl|\s+in\s+the\s+event\s+that\b)|(?:here(?:by|in)\s+)?amended\s+(?:\w+ly\s+)?to\s+provide|surviv\w+|not\b|binding|governed|constru\w+|deemed|subject|appointed|made\b))",
     re.IGNORECASE,

@@ -173,6 +173,18 @@ _HINTS = (
     *("breach", "violat", "default", "fail", "contraven", "complian", "defin", "meaning"),
 )
 
+# A new verb or cross-reference cue can end the scope of a previous
+# "subject to". A comma or "and" by itself also occurs in lists of clauses.
+_JOIN = re.compile(r",\s*|\b(?:and|but|or)\s+", re.I)
+_NEW_ACT = re.compile(r"\b(?:shall|must|may|will|agrees?|undertakes?)\b", re.I)
+_NEW_POINT = re.compile(
+    r"\b(?:as\s+per|in\s+accordance\s+with|according\s+to"
+    r"|(?:listed|identified|set\s+(?:forth|out)|described|specified|shown|provided|laid\s+down)"
+    r"\s+(?:in|by|under))\s+(?:the\s+)?(?:attached\s+)?"
+    r"(?=$|(?:clauses?|sections?|articles?|paragraphs?|schedules?|annex(?:es)?|exhibits?)\b)",
+    re.I,
+)
+
 
 @dataclass(slots=True)
 class Resolution:
@@ -1029,9 +1041,15 @@ def _relation(text: str, pos: int) -> ReferenceRelation:
     low = before.lower()
     if not any(hint in low for hint in _HINTS):
         return "refers_to"
-    for name, pattern in _RELATIONS:
-        if pattern.search(before):
-            return name
+    # Read back through a list. Stop at a nearer independent phrase, as
+    # in "Despite clause 2, the Buyer shall pay as set out in clause 4".
+    points = [(0, False), *((m.end(), m[0].startswith(",")) for m in _JOIN.finditer(before))]
+    for start, comma in reversed(points):
+        for name, pattern in _RELATIONS:
+            if pattern.search(before, start):
+                return name
+        if _NEW_ACT.search(before, start) or (comma and _NEW_POINT.search(before, start)):
+            break
     return "refers_to"
 
 

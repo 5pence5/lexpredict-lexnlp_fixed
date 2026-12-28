@@ -29,7 +29,7 @@ from .openings import first_company, read_openings
 from .places import place_code
 from .records import Party, PartyResult
 from .roles import infer_capacities, only_role, role_capacity
-from .signatures import parties_from_signatures, read_signatures
+from .signatures import accepted_pair, parties_from_signatures, read_signatures
 from .signing import signing_parties
 from .template import template_parties
 from .tidy import tidy
@@ -196,6 +196,8 @@ def _find_drafts(text: str) -> list[Draft]:
     add_shared_labels(text, drafts)
     if len(drafts) < 2:
         drafts = promise_parties(text, drafts)
+    if pair := accepted_pair(text, drafts):
+        return pair
     if len(drafts) < 2:
         signed = parties_from_signatures(text)
         known = [strip_form(d.name).lower() for d in drafts if d.name]

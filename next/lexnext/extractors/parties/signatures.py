@@ -25,7 +25,8 @@ from .identity import CompanyNames
 from .introduction import Draft, clean
 from .legal_forms import FORM_RE, name_key, strip_form
 from .names import PERSON_RE, has_form, looks_organisational, read_name
-from .records import PartyKind, Signatory
+from .records import Alias, PartyKind, Signatory
+from .roles import is_role
 
 _ZONE = re.compile(
     r"(?i:\bin\s+witness\s*,?\s+(?:whereof|hereof)|\bin\s+witness\s+of\s+(?:which|the)|\bas\s+witness\s+the\s+hands|\baccepted\s+and\s+agreed|\bagreed\s+and\s+accepted|\bhave\s+caused\s+this\b"
@@ -36,7 +37,7 @@ _LABEL = re.compile(
     r"(?P<sign>(?<![\w])(?:By|BY|Per|PER|Signature|SIGNATURE|Signed|Sign)\s*:|(?<![\w])(?:By|BY)(?=\s{2,}|\s*_|\s*/s/|\s*\n)|(?<!\w)/?[sS]/(?=\s*[A-Z])|(?<!\w)/s(?=\s+[A-Z]))"
     r"|(?P<name>(?<![\w])(?:(?:Print(?:ed)?\s+)?Name|NAME|PRINT(?:ED)?\s+NAME)(?:\s*\([^)]{0,20}\))?(?:\s*:|(?=\s{2,})))"
     r"|(?P<title>(?<![\w])(?:Title|TITLE|Tilte|Its|ITS|Position|Capacity)(?:\s*:|(?=\s{3,})))"
-    r"|(?P<other>(?<![\w])(?:Date|DATE|Dated|DATED|Address|Witness|WITNESS|Attest|ATTEST|Attention|Fax|Tel|Telephone|Email|E-mail|Phone|Source|SOURCE)\b\s*:?)"
+    r"|(?P<other>(?<![\w])(?:Date|DATE|Dated|DATED|Address|Witness|WITNESS|Attest|ATTEST|Attention|Fax|Tel|Telephone|Email|E-mail|Phone|Source|SOURCE|(?i:Acceptance(?=\s+by\s)))\b\s*:?)"
 )
 _TITLE = re.compile(
     r"(?:(?:Senior|Executive|Sr\.?|Exec\.?|Group|Assistant|Asst\.?|Associate|Managing|General|Chief|Corporate|Co-|Regional|Global|Founding|First|Interim|Acting|Deputy|Sole|Authorized|Authorised|Duly\s+Authorized)[\s\-]*)*"
@@ -799,6 +800,81 @@ def _same_person(a: str, b: str) -> bool:
     if not left or not right or left[0][0] != right[0][0]:
         return False
     return left[-1] == right[-1] or SequenceMatcher(None, left[-1], right[-1]).ratio() > 0.8
+
+
+_ACCEPTANCE = re.compile(r"(?i)\bacceptance\s+by\s+(?:the\s+)?([a-z][a-z-]{1,32})\s*:?\s+")
+_SIGNED = re.compile(r"\s+(?:By|BY)\s*:\s*/[sS]/\s*")
+
+
+def _acceptance(text: str, head: re.Match[str], end: int) -> Draft | None:
+    """Read 'Acceptance by Buyer: Pike Ltd. By: /s/ Lee Gray' on one or more lines."""
+    if not is_role(head[1]):
+        return None
+    span = read_name(text, head.end(), min(end, head.end() + 140))
+    if not span or span[0] != head.end() or not has_form(name := clean(text[slice(*span)])):
+        return None
+    signature = _SIGNED.match(text, span[1], end)
+    if not signature or not _person(text, signature.end(), min(end, signature.end() + 70)):
+        return None
+    role = Alias(head[1], *head.span(1), is_role=True)
+    return Draft(name, *span, aliases=[role], source="signature", score=2.0)
+
+
+def accepted_pair(text: str, known: list[Draft]) -> list[Draft]:
+    """Recover a pair of signed, role-labelled companies when headings run into prose."""
+    if len(known) > 2 or not may_have_words(text, ("acceptance",)):
+        return []
+    zones = find_zones(text, [])
+    if len(zones) != 1:
+        return []
+    start, end = zones[0]
+    heads = list(_ACCEPTANCE.finditer(text, start, end))
+    if (
+        len(heads) != 2
+        or not _ZONE.search(text, start, heads[0].start())
+        or len(re.findall(r"/[sS]/", text[start:end])) != 2
+    ):
+        return []
+    first = _acceptance(text, heads[0], heads[1].start())
+    second = _acceptance(text, heads[1], end)
+    if (
+        not first
+        or not second
+        or first.aliases[0].text.casefold() == second.aliases[0].text.casefold()
+        or name_key(first.name or "")[0] == name_key(second.name or "")[0]
+    ):
+        return []
+    pair = [first, second]
+    # An opening-name fallback can take the role or even the heading
+    # as part of the company name. These are signatures, not introductions.
+    if all(
+        any(
+            head.start() <= d.start <= company.start and d.end == company.end
+            for head, company in zip(heads, pair, strict=True)
+        )
+        for d in known
+    ):
+        return pair
+    if len(known) != 1:
+        return []
+    # Preserve the original party's name, position and details. A similar
+    # name, conflicting role, or unrelated earlier party defeats this reading.
+    original = known[0]
+    for i, found in enumerate(pair):
+        label = found.aliases[0]
+        if not original.name or name_key(original.name) != name_key(found.name or ""):
+            continue
+        other = pair[1 - i].aliases[0].text.casefold()
+        if any(
+            a.text.casefold() == other or (a.is_role and a.text.casefold() != label.text.casefold())
+            for a in original.aliases
+        ):
+            return []
+        if not any(a.text.casefold() == label.text.casefold() for a in original.aliases):
+            original = replace(original, aliases=[*original.aliases, label])
+        pair[i] = original
+        return sorted(pair, key=lambda d: d.start)
+    return []
 
 
 def parties_from_signatures(text: str) -> list[Draft]:

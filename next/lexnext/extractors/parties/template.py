@@ -18,7 +18,7 @@ from .records import Alias
 from .roles import is_role, only_role
 
 _OPEN = re.compile(
-    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?-?[ \t]*(?=\n|\(1\)|[\[<])|(?m:^[ \t]*By:\d?[ \t]*$)|(?m:^)(?=\(1\)\s+[A-Z]{3})"
+    r"\b(?:BETWEEN|Between|between|AMONG|among|PARTIES|Parties)\b[ \t]*:?-?[ \t]*(?=\r?\n|\(1\)|[\[<])|(?m:^[ \t]*By:\d?[ \t]*$)|(?m:^)(?=\(1\)\s+[A-Z]{3})"
 )
 _NUMBER = re.compile(r"(?m)^[ \t]*\(?(\d)[.)]\s{1,12}(?=\S)")
 _END = re.compile(
@@ -84,7 +84,11 @@ _FIELD = re.compile(
 def _cover_fields(text: str) -> list[Draft]:
     """Read a title page of "[INSERT NAME OF OWNER]" lines."""
     drafts: list[Draft] = []
+    previous = None
     for match in _FIELD.finditer(text, 0, min(len(text), 3000)):
+        if previous is not None and text[previous : match.start()].strip().lower() == "or":
+            return []  # alternatives, not the names of two parties
+        previous = match.end()
         role = match["role"].title()
         used = re.search(rf"\b{role}\b", text)
         spot = used.span() if used else match.span("role")
@@ -116,6 +120,36 @@ def _holder_fields(text: str) -> list[Draft]:
 _CAPITALS = re.compile(
     r"\s*(?:THE\s+)?(?P<name>[A-Z][A-Z'’&\-]+(?:,?\s+[A-Z][A-Z'’&\-]*){3,24})(?=,\s+(?:whose|a|of|having)\s)"
 )
+
+# A form can offer a choice between a person's and a company's particulars on each side.
+# Keep one slot per side. Do not read the first clause to get a label for an empty slot.
+_JOIN = re.compile(r"(?im)^[ \t]*and[ \t]*\r?$")
+_NAME_SLOT = re.compile(
+    r"(?i)\[\s*(?:insert\s+)?(?:full\s+)?(?:legal\s+)?(?:party\s+)?name"
+    r"(?:\s+of\s+(?:the\s+)?(?:individual|person|company|party|organi[sz]ation|firm))?\s*\]"
+)
+_CHOICE = re.compile(r"(?i)\bor\s*$")
+
+
+def _blank_pair(text: str, start: int, end: int) -> list[Draft]:
+    """Read two blank names separated by a line saying 'and'."""
+    join = _JOIN.search(text, start, end)
+    if not join or _JOIN.search(text, join.end(), end):
+        return []
+    pair: list[Draft] = []
+    for left, right in ((start, join.start()), (join.end(), end)):
+        slots = list(_NAME_SLOT.finditer(text, left, right))
+        if not slots or len(slots) > 2 or text[left : slots[0].start()].strip():
+            return []
+        if len(slots) == 2 and not _CHOICE.search(text, slots[0].end(), slots[1].start()):
+            return []
+        draft = Draft(None, *slots[0].span(), kind="other", score=2.0)
+        if label := _label(text, slots[-1].end(), right):
+            if not label.is_role:
+                return []
+            draft.aliases.append(label)
+        pair.append(draft)
+    return pair
 
 
 def template_parties(text: str) -> list[Draft]:
@@ -158,4 +192,10 @@ def template_parties(text: str) -> list[Draft]:
         labels = {d.aliases[0].text for d in drafts}
         if len(drafts) >= 2 and (nameless or not plain) and len(labels) == len(drafts):
             return drafts
+        if (
+            opening.start() < 1600
+            and opening[0].casefold().startswith(("parties", "between"))
+            and (pair := _blank_pair(text, opening.end(), stop.start()))
+        ):
+            return pair
     return _cover_fields(text) or _holder_fields(text)
