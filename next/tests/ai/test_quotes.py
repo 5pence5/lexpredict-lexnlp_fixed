@@ -205,6 +205,39 @@ def test_a_quote_must_be_in_the_part_that_was_shown() -> None:
     assert finder.find("pays. The", within=[Span(0, 15), Span(16, 33)]) == Failure("not_in_text")
 
 
+def test_repeated_prices_in_different_contexts_keep_only_whole_amounts() -> None:
+    line = "The fee is 25 today. The bonus is 25 million. The balance is $25."
+    text = "\n".join([line] * 200)
+    finder = QuoteFinder(text)
+    offsets = [i * (len(line) + 1) + line.index("25") for i in range(200)]
+    matches = finder.find("25")
+    assert not isinstance(matches, Failure)
+    assert [m.span for m in matches] == [Span(i, i + 2) for i in offsets]
+    assert all(m.exact for m in matches)
+    # The same finder may now be used on a differently restricted excerpt.
+    assert finder.find("25", within=[Span(offsets[-1], offsets[-1] + 2)]) == matches[-1:]
+    assert finder.find("25", within=[Span(len(line), len(line))]) == Failure("not_in_text")
+
+
+@pytest.mark.parametrize(("left", "right"), [("a", " "), (" ", "b"), ("_", "9"), ("9", ".7")])
+def test_word_boundaries_can_lie_beyond_a_long_invisible_run(left: str, right: str) -> None:
+    gap = "\u200b" * 80
+    invalid = f"{left}{gap}25{gap}{right}"
+    valid = f" {gap}25{gap} "
+    for text in (invalid + valid, valid + invalid):
+        hits = QuoteFinder(text).find("25")
+        assert not isinstance(hits, Failure)
+        assert [m.span.start for m in hits] == [text.index(valid) + valid.index("25")]
+
+
+@pytest.mark.parametrize("length", [2, 12, 47, 48, 49, 100])
+def test_repeated_words_are_checked_at_both_edges(length: int) -> None:
+    word = "A" * length
+    parts = [word, "Z" + word, word + "Z", word + "-based", "non-" + word]
+    text = (" ".join(parts) + " ") * 80
+    assert found(text, word) == [word] * 80
+
+
 # What a quote leaves out
 
 
