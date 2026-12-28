@@ -2,6 +2,7 @@
 
 | What | From | Licence | Date |
 |---|---|---|---|
+| Short quote boundary checks and examples | Written here using the existing rules in [quotes.py](quotes.py) and invented examples | MIT | 2026-12-27 |
 | Number words, units, currency names and other word lists | Written for this package | MIT | 2026-12-23 |
 | Currency codes | ISO 4217 codes | Facts | 2026-12-23 |
 | Names of request and reply fields for Ollama | [Ollama API](https://github.com/ollama/ollama/blob/main/api/types.go) | MIT, nothing copied | 2026-12-23 |

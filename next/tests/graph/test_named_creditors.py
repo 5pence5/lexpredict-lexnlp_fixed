@@ -16,6 +16,7 @@ from lexnext.graph import (
     find,
     late_payments,
 )
+from lexnext.graph.transfer_events import Recipients
 from lexnext.graph.who import Parties
 
 from .helpers import at, clause, norm, party
@@ -169,4 +170,5 @@ def test_an_unrelated_creditors_right_does_not_answer_a_question_about_the_first
     ],
 )
 def test_an_incidental_or_joint_name_does_not_establish_a_unique_creditor(phrase):
-    assert late_payments.creditor(phrase, Parties(debts())) is None
+    facts = debts()
+    assert late_payments.creditor(phrase, Recipients(facts.text, Parties(facts)), 0) is None

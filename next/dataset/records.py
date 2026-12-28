@@ -262,8 +262,19 @@ def _graph(data: dict[str, Any], subtrees: dict[str, tuple[int, int]] | None = N
     return problems
 
 
-def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[dict[str, Any], list[str]]:
-    """Turn a draft into label layers. Returns the layers and every problem found."""
+def build(
+    draft: dict[str, Any],
+    text: str,
+    *,
+    suggest: bool = False,
+    quote_issues: list[dict[str, Any]] | None = None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Turn a draft into label layers. Returns the layers and every problem found.
+
+    Pass an empty list for quote_issues to receive failed field paths and any
+    suggested excerpts separately, without formatting excerpts into messages.
+    Paths use zero-based indices in the original draft, even for duplicate ids.
+    """
     out: dict[str, Any] = {layer: [] for layer in LAYERS}
     if not isinstance(draft, dict):
         return out, ["a draft must be a JSON object"]
@@ -272,18 +283,26 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
     if not draft.keys() & LAYERS.keys():
         return out, problems or ["a draft needs at least one label layer"]
 
-    def span(reference: Any, where: str) -> dict[str, Any] | None:
+    def span(reference: Any, where: str, path: list[str | int]) -> dict[str, Any] | None:
         try:
             start, end = quotes.find(reference if isinstance(reference, str) else str(reference))
         except QuoteError as error:
             message = f"{where}: {error}"
+            excerpts = []
             if suggest and isinstance(reference, str):
                 for candidate, a, b in quotes.candidates(reference):
                     # Short passages can fit several matches in the same excerpt.
-                    before = json.dumps(text[max(a - 24, 0) : a], ensure_ascii=False)
-                    after = json.dumps(text[b : b + 24], ensure_ascii=False)
-                    message += f"\n  Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b})"
-                    message += f"\n    Before {before}  After {after}"
+                    before, after = text[max(a - 24, 0) : a], text[b : b + 24]
+                    if quote_issues is None:
+                        message += f"\n  Inspect {json.dumps(candidate, ensure_ascii=False)} at [{a}, {b})"
+                        message += f"\n    Before {json.dumps(before, ensure_ascii=False)}"
+                        message += f"  After {json.dumps(after, ensure_ascii=False)}"
+                    else:
+                        excerpts.append(
+                            {"reference": candidate, "start": a, "end": b, "before": before, "after": after}
+                        )
+            if quote_issues is not None:
+                quote_issues.append({"path": path, "problem": len(problems), "candidates": excerpts})
             problems.append(message)
             return None
         return {"start": start, "end": end, "quote": text[start:end]}
@@ -294,7 +313,7 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
             problems.append(f"{layer} must be a list of records")
             continue
         fields = sorted(needed | optional)
-        for raw in rows:
+        for index, raw in enumerate(rows):
             name = raw.get("id") if isinstance(raw, dict) else None
             if wrong := _shape(layer, raw, draft=True):
                 problems += [f"{layer} {name}: {problem}" for problem in wrong]
@@ -303,14 +322,14 @@ def build(draft: dict[str, Any], text: str, *, suggest: bool = False) -> tuple[d
             good = True
             for field in fields:
                 if field in record:
-                    record[field] = span(record[field], f"{layer} {name} {field}")
+                    record[field] = span(record[field], f"{layer} {name} {field}", [layer, index, field])
                     good = good and record[field] is not None
             if good:
                 out[layer].append(record)
     end = len(text.rstrip())
     if draft.get("end") is not None and not _text(draft["end"]):
         problems.append("end needs a unit|quote reference")
-    elif draft.get("end") and (stop := span(draft["end"], "end")):
+    elif draft.get("end") and (stop := span(draft["end"], "end", ["end"])):
         end = stop["start"]
     if problems:
         return out, problems

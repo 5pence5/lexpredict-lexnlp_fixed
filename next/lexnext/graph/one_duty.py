@@ -767,11 +767,11 @@ class _Reader:
                 return None
         missed = breach_topics.missed_act(failure)
         operation = breach_topics.invoice_operation(failure)
-        recipient = self.recipients.missed(failure, missed)
+        recipient = self.recipients.missed(failure, missed, a)
         # A generic retry can describe the same payment. In "if Ash
         # does not pay Elm", its normalized wording loses the negation.
         payment = one.what if one.how == "unpaid" else failure
-        creditor = late_payments.creditor(payment, self.parties, failed=True)
+        creditor = late_payments.creditor(payment, self.recipients, a, failed=True)
         if (
             creditor
             and not blamed
@@ -994,7 +994,7 @@ class _Reader:
         return {
             d.norm.id: party
             for d in self.duties
-            if (party := late_payments.owed_to(self.text, d.norm, self.parties))
+            if (party := late_payments.owed_to(d.norm, self.recipients))
         }
 
     @cached_property
