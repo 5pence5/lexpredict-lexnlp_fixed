@@ -2,9 +2,9 @@
 
 import pytest
 
-from lexnext.ai import Request, ask
+from lexnext.ai import ModelError, Request, ask
 from lexnext.ai.guidance import guidance_for
-from tests.ai.fakes import NOTHING, Fake, Said, points
+from tests.ai.fakes import NOTHING, Fake, Said, filler, points
 from tests.ai.test_closest import FEE, FEE_ANSWER, LAW, TEXT, First, far_apart
 
 
@@ -74,6 +74,61 @@ def test_what_is_spread_over_the_contract_is_looked_for_in_the_next_passages_too
         answer = ask(text, question, model=model, search=First(LAW, "gardens 0", FEE), hints=None)
         assert len(model.completed) == times
         assert ("The fee is lost." in (answer.text or "")) == (times == 2)
+        assert all(any(span.contains(q.span) for span in answer.read) for q in answer.quotes)
+        assert not answer.read_all
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_only_successful_extra_readings_count_towards_coverage(failed: bool) -> None:
+    text = far_apart(LAW, FEE)
+    text = text[: text.index(FEE) + 1500]
+
+    def adds(request: Request) -> Said:
+        if FEE not in request.document:
+            return NOTHING
+        if failed:
+            raise ModelError("unreachable", "down")
+        return points(("The fee is lost.", FEE))(request)
+
+    model = Fake(points(("The law applies.", LAW)), adds=adds)
+    answer = ask(
+        text,
+        "What happens if the Buyer does not pay?",
+        model=model,
+        search=First(LAW, "gardens 0", FEE),
+        hints=None,
+    )
+    assert [FEE in r.document for r in model.completed] == [False, True]
+    assert answer.read_all is not failed
+    assert any(s.start <= text.index(FEE) < s.end for s in answer.read) is not failed
+    assert ("read_in_part" in {issue.code for issue in answer.issues}) is failed
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_the_neighbouring_clause_counts_only_if_the_writer_read_it(failed: bool) -> None:
+    rule = "If the Tenant keeps pets, the Tenant pays $200."
+    also = "The Landlord may then end the lease."
+    text = (
+        f"1. Rent\nRent is due monthly.\n\n2. Pets\n2.1 {rule} {filler('pets', 800)}\n\n"
+        f"2.2 {also} {filler('animals', 900)}"
+    )
+    model = Fake(
+        points((rule, rule)),
+        writes=ModelError("unreachable", "down") if failed else points((rule, rule), (also, also)),
+    )
+    answer = ask(
+        text,
+        "What happens if the Tenant keeps pets?",
+        model=model,
+        search=First(rule),
+        hints=None,
+        window_tokens=600,
+        rounds=1,
+    )
+    assert also not in model.reads[0].document
+    assert also in model.written[0].document
+    assert any(s.start <= text.index(also) < s.end for s in answer.read) is not failed
+    assert answer.read_all is not failed
 
 
 def test_the_checks_take_the_law_or_the_courts() -> None:

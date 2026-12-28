@@ -310,6 +310,7 @@ def lead_note(facts: Sequence[str]) -> str:
 
 PROBLEMS: Final[Mapping[str, str]] = {
     "not_in_text": "This quote is not in the document word for word: {quote}",
+    "reading_gap": "This quote spans a missing part of the document. Use one continuous passage.",
     "cuts_a_word": "This quote starts or stops in the middle of a word or number: {quote}",
     "too_short": "This quote is too short to prove anything: {quote}",
     "no_quote": "There was a statement without any quote.",
